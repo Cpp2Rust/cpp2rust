@@ -2398,15 +2398,19 @@ void ConverterRefCount::ConvertVarInit(clang::QualType qual_type,
   StrCat(BoxValue(ConvertVarInitValue(qual_type, expr)));
 }
 
+static const clang::VarDecl *GetGlobalValueDecl(const clang::Expr *expr) {
+  auto *ref = clang::dyn_cast<clang::DeclRefExpr>(expr->IgnoreImplicit());
+  auto *var = ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+  return var && IsGlobalVar(var) && !var->getType()->isReferenceType()
+             ? var
+             : nullptr;
+}
+
 bool ConverterRefCount::EmitGlobalValueAssign(clang::Expr *lhs,
                                               std::string_view assign_operator,
                                               std::string_view rhs) {
-  auto *decl_ref = clang::dyn_cast<clang::DeclRefExpr>(lhs->IgnoreImplicit());
-  if (!decl_ref) {
-    return false;
-  }
-  auto *var = clang::dyn_cast<clang::VarDecl>(decl_ref->getDecl());
-  if (!var || !IsGlobalVar(var) || var->getType()->isReferenceType()) {
+  auto *var = GetGlobalValueDecl(lhs);
+  if (!var) {
     return false;
   }
   PushBrace brace(*this, in_const_initializer_);
@@ -2454,7 +2458,31 @@ void ConverterRefCount::EmitCompoundSetOrAssign(clang::Expr *lhs,
 void ConverterRefCount::ConvertAssignment(
     clang::Expr *lhs, clang::Expr *rhs, std::string_view assign_operator,
     clang::CompoundAssignOperator *compound) {
-  if (compound || (isRValue() && NeedsAssignmentBinding(lhs, rhs))) {
+  auto *global = GetGlobalValueDecl(lhs);
+  if (global && compound &&
+      (lhs->getType()->isPointerType() || IsUnsignedArithOp(compound) ||
+       GetSafeTypeAsString(lhs->getType()) !=
+           GetSafeTypeAsString(compound->getComputationResultType()))) {
+    // The target is fixed, but the right operand can change its value.
+    PushBrace brace(*this);
+    auto right = NewTempName();
+    StrCat(keyword::kLet, right, token::kAssign, ConvertFreshRValue(rhs),
+           token::kSemiColon);
+    if (lhs->getType()->isPointerType()) {
+      EmitGlobalValueAssign(lhs, assign_operator,
+                            std::format("({} as isize)", right));
+      if (isRValue()) {
+        StrCat(token::kSemiColon, ConvertFreshRValue(lhs));
+      }
+      MarkFresh();
+    } else {
+      EmitCompoundSetOrAssign(
+          lhs, ConvertCompoundAssignValue(compound, ConvertRValue(lhs), right));
+    }
+    return;
+  }
+  if (!global &&
+      (compound || (isRValue() && NeedsAssignmentBinding(lhs, rhs)))) {
     // End target borrows before an enclosing expression consumes the result.
     PushBrace brace(*this);
     auto right = NewTempName();

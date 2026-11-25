@@ -3206,6 +3206,10 @@ Converter::ConvertCompoundAssignValue(clang::CompoundAssignOperator *expr,
     {
       PushParen inner(*this);
       StrCat(lhs_value.empty() ? ConvertRValue(lhs) : lhs_value);
+      if (lhs->getType()->isBooleanType() &&
+          computation_result_type->isFloatingType()) {
+        StrCat(keyword::kAs, "u8");
+      }
       ConvertCast(computation_result_type);
     }
     if (IsUnsignedArithOp(expr)) {
@@ -3223,7 +3227,8 @@ Converter::ConvertCompoundAssignValue(clang::CompoundAssignOperator *expr,
     }
   }
   if (lhs->getType()->isBooleanType()) {
-    StrCat(token::kDiff, token::kZero);
+    StrCat(token::kDiff,
+           computation_result_type->isFloatingType() ? "0.0" : "0");
   } else {
     ConvertCast(lhs->getType());
   }

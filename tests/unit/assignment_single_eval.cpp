@@ -56,11 +56,26 @@ template <class T> void test_comma() {
 int global = 10;
 int observe_global(int assigned) { return assigned + global; }
 int observe(int assigned, const int *stored) { return assigned + *stored; }
+struct GlobalRecord {
+  int value;
+} global_record{10};
+int observe_record(int assigned) { return assigned + global_record.value; }
+int targets[2] = {10, 20};
+int *cursor = targets;
 
 void test_borrows() {
   std::printf("%d\n", observe_global(global = 99));
   std::printf("%d\n", observe_global(global += 5));
   std::printf("%d\n", observe_global(global = observe(0, &global)));
+  static short promoted = 10;
+  int assigned = (promoted += (promoted = -1, 0.5));
+  std::printf("%d %d\n", assigned, int(promoted));
+  static bool flag = false;
+  bool enabled = (flag += (observe(0, &global), 0.5));
+  std::printf("%d %d\n", int(enabled), int(flag));
+  std::printf("%d\n", observe_record(global_record.value = 99));
+  int *shifted = (cursor -= (cursor = targets + 1, 1));
+  std::printf("%d %d\n", cursor == targets, shifted == cursor);
 
   int local = 10;
   std::printf("%d\n", observe(local = 99, &local));
