@@ -62,12 +62,8 @@ fn main_0() -> i32 {
     assert!((x == 8) && (s.with(|__s| __s.b) == 3));
     let mut y: i32 = 0;
     let __rhs = ({
-        match ({ 99 }, &mut (y)) {
-            (__tmp_2, __tmp_3) => {
-                (*__tmp_3) = __tmp_2;
-                (*__tmp_3).clone()
-            }
-        }
+        y = 99;
+        y
     });
     field!(s, c).write(__rhs);
     assert!((s.with(|__s| __s.c) == 99) && (y == 99));

@@ -50,11 +50,9 @@ unsafe fn main_0() -> i32 {
         }));
     assert!(((x) == (8)) && (((*s).b) == (3)));
     let mut y: i32 = 0;
-    (*s).c = (match ({ 99 }, &mut (y)) {
-        (__tmp_2, __tmp_3) => {
-            (*__tmp_3) = __tmp_2;
-            (*__tmp_3).clone()
-        }
+    (*s).c = ({
+        y = 99;
+        y
     });
     assert!((((*s).c) == (99)) && ((y) == (99)));
     (*s).a += (unsafe { bump_0(s) });

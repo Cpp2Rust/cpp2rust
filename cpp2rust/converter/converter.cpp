@@ -3069,13 +3069,21 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
   std::string_view opcode_as_string = expr->getOpcodeStr();
 
   auto *compound = clang::dyn_cast<clang::CompoundAssignOperator>(expr);
-  if (expr->isAssignmentOp() &&
-      (isRValue() ||
-       (compound &&
-        (IsUnsignedArithOp(expr) ||
-         GetUnsafeTypeAsString(lhs_type) !=
-             GetUnsafeTypeAsString(compound->getComputationResultType()))))) {
+  if (compound &&
+      (isRValue() || IsUnsignedArithOp(expr) ||
+       GetUnsafeTypeAsString(lhs_type) !=
+           GetUnsafeTypeAsString(compound->getComputationResultType())) &&
+      NeedsAssignmentBinding(lhs, rhs)) {
     ConvertAssignment(lhs, rhs, opcode_as_string, compound);
+  } else if (compound &&
+             GetUnsafeTypeAsString(lhs_type) !=
+                 GetUnsafeTypeAsString(compound->getComputationResultType())) {
+    PushBrace brace(*this, isRValue());
+    StrCat(ConvertLValue(lhs), token::kAssign,
+           ConvertCompoundAssignValue(compound));
+    if (isRValue()) {
+      StrCat(token::kSemiColon, ConvertFreshRValue(lhs));
+    }
   } else if (expr->isCommaOp()) {
     PushBrace brace(*this);
     {
@@ -3092,12 +3100,21 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
       Convert(rhs);
     }
   } else if (IsUnsignedArithOp(expr)) {
+    PushBrace brace(*this, compound && isRValue());
+    if (compound) {
+      Convert(lhs);
+      StrCat(token::kAssign);
+    }
     {
       PushParen paren(*this);
       ConvertUnsignedArithOperand(lhs, type);
     }
     ConvertUnsignedArithBinaryOperator(expr, rhs);
-    MarkFresh();
+    if (!compound) {
+      MarkFresh();
+    } else if (isRValue()) {
+      StrCat(token::kSemiColon, ConvertFreshRValue(lhs));
+    }
   } else if (expr->isAssignmentOp()) {
     if (expr->isCompoundAssignmentOp() && lhs_type->isPointerType() &&
         rhs_type->isIntegralOrEnumerationType()) {
@@ -3188,7 +3205,7 @@ Converter::ConvertCompoundAssignValue(clang::CompoundAssignOperator *expr,
     PushParen outer(*this);
     {
       PushParen inner(*this);
-      StrCat(lhs_value);
+      StrCat(lhs_value.empty() ? ConvertRValue(lhs) : lhs_value);
       ConvertCast(computation_result_type);
     }
     if (IsUnsignedArithOp(expr)) {
@@ -3197,8 +3214,12 @@ Converter::ConvertCompoundAssignValue(clang::CompoundAssignOperator *expr,
       std::string_view op = expr->getOpcodeStr();
       op.remove_suffix(1); // remove '=' from operator
       StrCat(op);
-      StrCat(
-          ConvertScalarCast(std::string(rhs_value), computation_result_type));
+      if (rhs_value.empty()) {
+        Convert(expr->getRHS(), computation_result_type);
+      } else {
+        StrCat(
+            ConvertScalarCast(std::string(rhs_value), computation_result_type));
+      }
     }
   }
   if (lhs->getType()->isBooleanType()) {
@@ -4943,10 +4964,27 @@ void Converter::ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
   }
 }
 
+bool Converter::NeedsAssignmentBinding(const clang::Expr *lhs,
+                                       const clang::Expr *rhs) const {
+  if (lhs->HasSideEffects(ctx_) || rhs->HasSideEffects(ctx_)) {
+    return true;
+  }
+  if (!isRValue()) {
+    return false;
+  }
+  // A store can change which element a composite target selects. Implicit
+  // variables and structured bindings can expand to such targets too.
+  const auto *ref =
+      clang::dyn_cast<clang::DeclRefExpr>(lhs->IgnoreParenImpCasts());
+  const auto *var =
+      ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+  return !var || var->isImplicit();
+}
+
 void Converter::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
                                   std::string_view assign_operator,
                                   clang::CompoundAssignOperator *compound) {
-  if (compound || isRValue()) {
+  if (compound || (isRValue() && NeedsAssignmentBinding(lhs, rhs))) {
     auto right = NewTempName();
     auto left = NewTempName();
     auto rhs_value = ConvertFreshRValue(

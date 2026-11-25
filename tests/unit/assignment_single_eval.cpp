@@ -1,5 +1,6 @@
 // ADDITIONAL_COMPILE_FLAGS: -std=c++17
 #include <cstdio>
+#include <tuple>
 #include <vector>
 
 template <class T> void test() {
@@ -15,6 +16,22 @@ template <class T> void test() {
   i = 0;
   T assigned = (a[i++] = 99);
   std::printf("simple %d %d %d %d\n", i, int(assigned), int(a[0]), int(a[1]));
+
+  T plain = 10;
+  plain += 5;
+  T plain_result = (plain += 2);
+  std::printf("plain %d %d\n", int(plain_result), int(plain));
+
+  i = 0;
+  a[i] += (i = 1, T(5));
+  std::printf("rhs target %d %d %d\n", i, int(a[0]), int(a[1]));
+
+  a[0] = 0;
+  T selected = (a[a[0]] += 1);
+  std::printf("self compound %d %d %d\n", int(selected), int(a[0]), int(a[1]));
+  a[0] = 0;
+  selected = (a[a[0]] = 1);
+  std::printf("self simple %d %d %d\n", int(selected), int(a[0]), int(a[1]));
 }
 
 template <class T> void test_comma() {
@@ -60,6 +77,28 @@ void test_borrows() {
   std::printf("%d\n", observe(values[0] += 5, &values[0]));
 }
 
+unsigned selected_values[3] = {0, 20, 30};
+struct IndexedBinding {
+  template <unsigned I> __attribute__((pure)) unsigned &get() {
+    return selected_values[selected_values[0]];
+  }
+};
+namespace std {
+template <> struct tuple_size<IndexedBinding> {
+  static constexpr unsigned value = 1;
+};
+template <> struct tuple_element<0, IndexedBinding> {
+  using type = unsigned;
+};
+} // namespace std
+
+void test_binding() {
+  IndexedBinding owner;
+  auto &[value] = owner;
+  unsigned result = (value += 1);
+  std::printf("binding compound %u %u\n", result, selected_values[0]);
+}
+
 int main() {
   test<unsigned>();
   test<short>();
@@ -72,5 +111,6 @@ int main() {
   unsigned result = ((++i, ref)[0] += 5);
   std::printf("array reference %d %u %u\n", i, result, values[0]);
   test_borrows();
+  test_binding();
   return 0;
 }

@@ -23,21 +23,13 @@ fn main_0() -> i32 {
     let mut a: i32 = 0;
     let mut b: i32 = 0_i32;
     if ({
-        match ({ a }, &mut (b)) {
-            (__tmp_0, __tmp_1) => {
-                (*__tmp_1) = __tmp_0;
-                (*__tmp_1).clone()
-            }
-        }
+        b = a;
+        b
     } != 0)
     {}
     'loop_: while (({
-        match ({ a }, &mut (b)) {
-            (__tmp_2, __tmp_3) => {
-                (*__tmp_3) = __tmp_2;
-                (*__tmp_3).clone()
-            }
-        }
+        b = a;
+        b
     }) != 0)
     {}
     if (a != 0) {}
@@ -46,30 +38,18 @@ fn main_0() -> i32 {
     assert!((a == b));
     assert!(
         !(({
-            match ({ b }, &mut (a)) {
-                (__tmp_4, __tmp_5) => {
-                    (*__tmp_5) = __tmp_4;
-                    (*__tmp_5).clone()
-                }
-            }
+            a = b;
+            a
         }) != 0)
     );
     let mut c: bool = false;
     c = ({
-        match ({ b }, &mut (a)) {
-            (__tmp_6, __tmp_7) => {
-                (*__tmp_7) = __tmp_6;
-                (*__tmp_7).clone()
-            }
-        }
+        a = b;
+        a
     } != 0);
     c = (({
-        match ({ a }, &mut (b)) {
-            (__tmp_8, __tmp_9) => {
-                (*__tmp_9) = __tmp_8;
-                (*__tmp_9).clone()
-            }
-        }
+        b = a;
+        b
     }) != 0);
     c = (a != 0);
     c = (a == b);

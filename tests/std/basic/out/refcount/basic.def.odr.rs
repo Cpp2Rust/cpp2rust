@@ -66,15 +66,8 @@ impl LifetimeTracked {
                             match (
                                 {
                                     {
-                                        match (
-                                            { 0 },
-                                            &mut (*useCount_4.with(Value::clone).borrow_mut()),
-                                        ) {
-                                            (__tmp_4, __tmp_5) => {
-                                                (*__tmp_5) = __tmp_4;
-                                                (*__tmp_5).clone()
-                                            }
-                                        }
+                                        useCount_4.with(|rc| *rc.borrow_mut() = 0);
+                                        useCount_4.with(|rc| *rc.borrow())
                                     }
                                 },
                                 &mut (*dtorCount_3.with(Value::clone).borrow_mut()),

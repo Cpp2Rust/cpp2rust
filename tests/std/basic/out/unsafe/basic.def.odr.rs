@@ -51,14 +51,9 @@ impl LifetimeTracked {
             {
                 match (
                     {
-                        match (
-                            { 0 },
-                            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)),
-                        ) {
-                            (__tmp_4, __tmp_5) => {
-                                (*__tmp_5) = __tmp_4;
-                                (*__tmp_5).clone()
-                            }
+                        {
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) = 0;
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4))
                         }
                     },
                     &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3)),

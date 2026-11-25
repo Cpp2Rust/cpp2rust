@@ -1592,23 +1592,43 @@ void ConverterRefCount::ConvertBinaryOperator(clang::BinaryOperator *expr) {
   std::string_view opcode_as_string = expr->getOpcodeStr();
 
   auto *compound = clang::dyn_cast<clang::CompoundAssignOperator>(expr);
-  if (expr->isAssignmentOp() &&
-      (isRValue() ||
-       (compound &&
-        (IsUnsignedArithOp(expr) ||
-         GetSafeTypeAsString(lhs_type) !=
-             GetSafeTypeAsString(compound->getComputationResultType()))))) {
+  if (compound &&
+      (isRValue() || IsUnsignedArithOp(expr) ||
+       GetSafeTypeAsString(lhs_type) !=
+           GetSafeTypeAsString(compound->getComputationResultType())) &&
+      NeedsAssignmentBinding(lhs, rhs)) {
     ConvertAssignment(lhs, rhs, opcode_as_string, compound);
     return;
   }
 
+  if (compound &&
+      GetSafeTypeAsString(lhs_type) !=
+          GetSafeTypeAsString(compound->getComputationResultType())) {
+    EmitCompoundSetOrAssign(lhs, ConvertCompoundAssignValue(compound));
+    return;
+  }
+
   if (IsUnsignedArithOp(expr)) {
+    std::optional<Buffer> buf;
+    if (compound) {
+      buf.emplace(*this);
+    }
     {
       PushParen paren(*this);
-      ConvertUnsignedArithOperand(lhs, expr->getType());
+      if (compound && lhs->isLValue()) {
+        StrCat(ConvertRValue(lhs));
+      } else {
+        ConvertUnsignedArithOperand(lhs, expr->getType());
+      }
     }
     ConvertUnsignedArithBinaryOperator(expr, rhs);
-    MarkFresh();
+    if (compound) {
+      auto value = std::move(*buf).str();
+      buf.reset();
+      EmitCompoundSetOrAssign(lhs, value);
+    } else {
+      MarkFresh();
+    }
     return;
   }
 
@@ -2422,10 +2442,19 @@ bool ConverterRefCount::CanBraceAssignedValue(
          !lhs->HasSideEffects(ctx_) && !rhs->HasSideEffects(ctx_);
 }
 
+void ConverterRefCount::EmitCompoundSetOrAssign(clang::Expr *lhs,
+                                                std::string_view value) {
+  PushBrace brace(*this, isRValue());
+  EmitSetOrAssign(lhs, std::format("{{ {} }}", value));
+  if (isRValue()) {
+    StrCat(token::kSemiColon, ConvertFreshRValue(lhs));
+  }
+}
+
 void ConverterRefCount::ConvertAssignment(
     clang::Expr *lhs, clang::Expr *rhs, std::string_view assign_operator,
     clang::CompoundAssignOperator *compound) {
-  if (compound || isRValue()) {
+  if (compound || (isRValue() && NeedsAssignmentBinding(lhs, rhs))) {
     // End target borrows before an enclosing expression consumes the result.
     PushBrace brace(*this);
     auto right = NewTempName();
