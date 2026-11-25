@@ -607,6 +607,34 @@ pub unsafe fn test_borrows_8() {
             }),
         )
     });
+    (unsafe {
+        libc::printf(
+            c"%d\n".as_ptr() as *const libc::c_char,
+            (unsafe {
+                observe_global_6(
+                    match (
+                        {
+                            (unsafe {
+                                observe_7(
+                                    0,
+                                    (&raw mut (*std::cell::LazyCell::force_mut(
+                                        &mut *&raw mut global_5,
+                                    )) as *mut i32)
+                                        .cast_const(),
+                                )
+                            })
+                        },
+                        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_5)),
+                    ) {
+                        (__tmp_56, __tmp_57) => {
+                            (*__tmp_57) = __tmp_56;
+                            (*__tmp_57).clone()
+                        }
+                    },
+                )
+            }),
+        )
+    });
     let mut local: i32 = 10;
     (unsafe {
         libc::printf(
@@ -640,9 +668,9 @@ pub unsafe fn test_borrows_8() {
             c"%d\n".as_ptr() as *const libc::c_char,
             (unsafe {
                 let _assigned: i32 = match ({ 99 }, &mut (record.value)) {
-                    (__tmp_56, __tmp_57) => {
-                        (*__tmp_57) = __tmp_56;
-                        (*__tmp_57).clone()
+                    (__tmp_58, __tmp_59) => {
+                        (*__tmp_59) = __tmp_58;
+                        (*__tmp_59).clone()
                     }
                 };
                 let _stored: *const i32 = (&mut record.value as *mut i32).cast_const();
@@ -655,9 +683,9 @@ pub unsafe fn test_borrows_8() {
             c"%d\n".as_ptr() as *const libc::c_char,
             (unsafe {
                 let _assigned: i32 = match ({ 5 }, &mut (record.value)) {
-                    (__tmp_58, __tmp_59) => {
-                        (*__tmp_59) = (((*__tmp_59) as i32) + (__tmp_58 as i32)) as i32;
-                        (*__tmp_59).clone()
+                    (__tmp_60, __tmp_61) => {
+                        (*__tmp_61) = (((*__tmp_61) as i32) + (__tmp_60 as i32)) as i32;
+                        (*__tmp_61).clone()
                     }
                 };
                 let _stored: *const i32 = (&mut record.value as *mut i32).cast_const();
@@ -671,9 +699,9 @@ pub unsafe fn test_borrows_8() {
             c"%d\n".as_ptr() as *const libc::c_char,
             (unsafe {
                 let _assigned: i32 = match ({ 99 }, &mut (values[(0_usize)])) {
-                    (__tmp_60, __tmp_61) => {
-                        (*__tmp_61) = __tmp_60;
-                        (*__tmp_61).clone()
+                    (__tmp_62, __tmp_63) => {
+                        (*__tmp_63) = __tmp_62;
+                        (*__tmp_63).clone()
                     }
                 };
                 let _stored: *const i32 = (&mut values[(0_usize)] as *mut i32).cast_const();
@@ -686,9 +714,9 @@ pub unsafe fn test_borrows_8() {
             c"%d\n".as_ptr() as *const libc::c_char,
             (unsafe {
                 let _assigned: i32 = match ({ 5 }, &mut (values[(0_usize)])) {
-                    (__tmp_62, __tmp_63) => {
-                        (*__tmp_63) = (((*__tmp_63) as i32) + (__tmp_62 as i32)) as i32;
-                        (*__tmp_63).clone()
+                    (__tmp_64, __tmp_65) => {
+                        (*__tmp_65) = (((*__tmp_65) as i32) + (__tmp_64 as i32)) as i32;
+                        (*__tmp_65).clone()
                     }
                 };
                 let _stored: *const i32 = (&mut values[(0_usize)] as *mut i32).cast_const();
@@ -722,9 +750,9 @@ pub unsafe fn test_binding_11() {
         { 1_u32 },
         &mut (*(unsafe { IndexedBinding::get_1_0(&mut (*__decomp_12)) })),
     ) {
-        (__tmp_64, __tmp_65) => {
-            (*__tmp_65) = (((*__tmp_65) as u32).wrapping_add((__tmp_64 as u32))) as u32;
-            (*__tmp_65).clone()
+        (__tmp_66, __tmp_67) => {
+            (*__tmp_67) = (((*__tmp_67) as u32).wrapping_add((__tmp_66 as u32))) as u32;
+            (*__tmp_67).clone()
         }
     });
     (unsafe {
@@ -757,9 +785,9 @@ unsafe fn main_0() -> i32 {
             (ref_).clone()
         }))[(0) as usize]),
     ) {
-        (__tmp_66, __tmp_67) => {
-            (*__tmp_67) = (((*__tmp_67) as u32).wrapping_add((__tmp_66 as u32))) as u32;
-            (*__tmp_67).clone()
+        (__tmp_68, __tmp_69) => {
+            (*__tmp_69) = (((*__tmp_69) as u32).wrapping_add((__tmp_68 as u32))) as u32;
+            (*__tmp_69).clone()
         }
     });
     (unsafe {

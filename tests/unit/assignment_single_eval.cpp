@@ -60,6 +60,7 @@ int observe(int assigned, const int *stored) { return assigned + *stored; }
 void test_borrows() {
   std::printf("%d\n", observe_global(global = 99));
   std::printf("%d\n", observe_global(global += 5));
+  std::printf("%d\n", observe_global(global = observe(0, &global)));
 
   int local = 10;
   std::printf("%d\n", observe(local = 99, &local));
