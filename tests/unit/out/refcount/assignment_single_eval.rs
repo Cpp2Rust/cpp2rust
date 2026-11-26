@@ -550,16 +550,24 @@ pub fn observe_7(mut assigned: i32, mut stored: Ptr<i32>) -> i32 {
 }
 #[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
-pub struct GlobalRecord {
+pub struct GlobalRecord_Inner {
     #[offset(0)]
     pub value: i32,
 }
+#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[byte_size(4)]
+pub struct GlobalRecord {
+    #[offset(0)]
+    #[byte_size(4)]
+    pub inner: GlobalRecord_Inner,
+}
 thread_local!(
-    pub static global_record_8: Value<GlobalRecord> =
-        Rc::new(RefCell::new(GlobalRecord { value: 10 }));
+    pub static global_record_8: Value<GlobalRecord> = Rc::new(RefCell::new(GlobalRecord {
+        inner: GlobalRecord_Inner { value: 10 },
+    }));
 );
 pub fn observe_record_9(mut assigned: i32) -> i32 {
-    return (assigned + { global_record_8.with(|rc| *rc.borrow()).value });
+    return (assigned + { global_record_8.with(|rc| *rc.borrow()).inner.value });
 }
 thread_local!(
     pub static targets_10: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([10, 20])));
@@ -602,10 +610,8 @@ pub fn test_borrows_12() {
             0.5_f64
         };
         {
-            promoted_13.with(|rc| {
-                *rc.borrow_mut() =
-                    { ((promoted_13.with(|rc| *rc.borrow()) as f64) + (__tmp_56 as f64)) as i16 }
-            });
+            let rhs_0 = ((promoted_13.with(|rc| *rc.borrow()) as f64) + (__tmp_56 as f64)) as i16;
+            promoted_13.with(|rc| *rc.borrow_mut() = rhs_0);
             promoted_13.with(|rc| *rc.borrow())
         }
     }) as i32);
@@ -614,16 +620,33 @@ pub fn test_borrows_12() {
         assigned,
         (promoted_13.with(|rc| *rc.borrow()) as i32)
     );
+    let aliased: Value<i16> = Rc::new(RefCell::new(10_i16));
+    let mut alias: Ptr<i16> = (aliased.as_pointer());
+    assigned = (({
+        match (
+            {
+                {
+                    alias.write((-1_i32 as i16));
+                    0.5_f64
+                }
+            },
+            &mut (*aliased.borrow_mut()),
+        ) {
+            (__tmp_57, __tmp_58) => {
+                (*__tmp_58) = (((*__tmp_58) as f64) + (__tmp_57 as f64)) as i16;
+                (*__tmp_58).clone()
+            }
+        }
+    }) as i32);
+    printf!(b"%d %d\n", assigned, ((*aliased.borrow()) as i32));
     let mut enabled: bool = ({
-        let __tmp_57 = {
+        let __tmp_59 = {
             ({ observe_7(0, (global_5.with(|v| v.as_pointer()))) });
             0.5_f64
         };
         {
-            flag_14.with(|rc| {
-                *rc.borrow_mut() =
-                    { ((flag_14.with(|rc| *rc.borrow()) as u8 as f64) + (__tmp_57 as f64)) != 0.0 }
-            });
+            let rhs_0 = ((flag_14.with(|rc| *rc.borrow()) as u8 as f64) + (__tmp_59 as f64)) != 0.0;
+            flag_14.with(|rc| *rc.borrow_mut() = rhs_0);
             flag_14.with(|rc| *rc.borrow())
         }
     });
@@ -638,23 +661,25 @@ pub fn test_borrows_12() {
             observe_record_9({
                 match (
                     { 99 },
-                    &mut ((*global_record_8.with(Value::clone).borrow_mut()).value),
+                    &mut ((*global_record_8.with(Value::clone).borrow_mut())
+                        .inner
+                        .value),
                 ) {
-                    (__tmp_58, __tmp_59) => {
-                        (*__tmp_59) = __tmp_58;
-                        (*__tmp_59).clone()
+                    (__tmp_60, __tmp_61) => {
+                        (*__tmp_61) = __tmp_60;
+                        (*__tmp_61).clone()
                     }
                 }
             })
         })
     );
     let mut shifted: Ptr<i32> = ({
-        let __tmp_60 = {
+        let __tmp_62 = {
             cursor_11
                 .with(|rc| *rc.borrow_mut() = targets_10.with(|v| v.decay()).offset((1) as isize));
             1
         };
-        cursor_11.with(|rc| *rc.borrow_mut() -= (__tmp_60 as isize));
+        cursor_11.with(|rc| *rc.borrow_mut() -= (__tmp_62 as isize));
         (*cursor_11.with(Value::clone).borrow()).clone()
     });
     printf!(
@@ -692,12 +717,8 @@ pub fn test_borrows_12() {
         b"%d\n",
         ({
             let _assigned: i32 = {
-                match ({ 99 }, &mut ((*record.borrow_mut()).value)) {
-                    (__tmp_61, __tmp_62) => {
-                        (*__tmp_62) = __tmp_61;
-                        (*__tmp_62).clone()
-                    }
-                }
+                (*record.borrow_mut()).value = 99;
+                { (*record.borrow()).value }
             };
             let _stored: Ptr<i32> = (field_ptr!(record.as_pointer(), value));
             observe_7(_assigned, _stored)
@@ -707,28 +728,44 @@ pub fn test_borrows_12() {
         b"%d\n",
         ({
             let _assigned: i32 = {
-                match ({ 5 }, &mut ((*record.borrow_mut()).value)) {
-                    (__tmp_63, __tmp_64) => {
-                        (*__tmp_64) = (((*__tmp_64) as i32) + (__tmp_63 as i32)) as i32;
-                        (*__tmp_64).clone()
-                    }
-                }
+                (*record.borrow_mut()).value += 5;
+                { (*record.borrow()).value }
             };
             let _stored: Ptr<i32> = (field_ptr!(record.as_pointer(), value));
             observe_7(_assigned, _stored)
         })
+    );
+    let first: Value<Link_16> = <Value<Link_16>>::default();
+    *first.borrow_mut() = Link_16 {
+        next: (first.as_pointer()),
+    };
+    let second: Value<Link_16> = Rc::new(RefCell::new(Link_16 {
+        next: (first.as_pointer()),
+    }));
+    let selector: Ptr<Ptr<Link_16>> = field_ptr!(first.as_pointer(), next);
+    let mut selected: Ptr<Link_16> = ({
+        match (
+            { (second.as_pointer()) },
+            &(field!((selector.read()), next)),
+        ) {
+            (__tmp_63, __tmp_64) => __tmp_64.with_mut(|__tmp_64| {
+                (*__tmp_64) = __tmp_63;
+                (*__tmp_64).clone()
+            }),
+        }
+    });
+    printf!(
+        b"%d %d\n",
+        (({ (selected).clone() } == { (second.as_pointer()) }) as i32),
+        (({ { (*first.borrow()).next.clone() } } == { (second.as_pointer()) }) as i32)
     );
     let values: Value<Vec<i32>> = Rc::new(RefCell::new(vec![10; 1_usize]));
     printf!(
         b"%d\n",
         ({
             let _assigned: i32 = {
-                match ({ 99 }, &mut ((*values.borrow_mut())[0_usize])) {
-                    (__tmp_65, __tmp_66) => {
-                        (*__tmp_66) = __tmp_65;
-                        (*__tmp_66).clone()
-                    }
-                }
+                (*values.borrow_mut())[0_usize] = 99;
+                { (*values.borrow())[0_usize] }
             };
             let _stored: Ptr<i32> = (values.decay().offset(0_usize));
             observe_7(_assigned, _stored)
@@ -738,12 +775,8 @@ pub fn test_borrows_12() {
         b"%d\n",
         ({
             let _assigned: i32 = {
-                match ({ 5 }, &mut ((*values.borrow_mut())[0_usize])) {
-                    (__tmp_67, __tmp_68) => {
-                        (*__tmp_68) = (((*__tmp_68) as i32) + (__tmp_67 as i32)) as i32;
-                        (*__tmp_68).clone()
-                    }
-                }
+                (*values.borrow_mut())[0_usize] += 5;
+                { (*values.borrow())[0_usize] }
             };
             let _stored: Ptr<i32> = (values.decay().offset(0_usize));
             observe_7(_assigned, _stored)
@@ -762,22 +795,29 @@ pub struct Record_15 {
     #[offset(0)]
     pub value: i32,
 }
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[byte_size(8)]
+pub struct Link_16 {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub next: Ptr<Link_16>,
+}
 thread_local!(
-    pub static selected_values_16: Value<Box<[u32]>> =
+    pub static selected_values_17: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
 );
 #[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
 #[byte_size(1)]
 pub struct IndexedBinding {}
-pub fn test_binding_17() {
+pub fn test_binding_18() {
     let owner: Value<IndexedBinding> = Rc::new(RefCell::new(<IndexedBinding>::default()));
-    let __decomp_18: Ptr<IndexedBinding> = owner.as_pointer();
-    let value: Ptr<u32> = ({ IndexedBindingImpl::get_1_0(&__decomp_18) });
+    let __decomp_19: Ptr<IndexedBinding> = owner.as_pointer();
+    let value: Ptr<u32> = ({ IndexedBindingImpl::get_1_0(&__decomp_19) });
     let mut result: u32 = ({
-        match ({ 1_u32 }, &({ IndexedBindingImpl::get_1_0(&__decomp_18) })) {
-            (__tmp_69, __tmp_70) => __tmp_70.with_mut(|__tmp_70| {
-                (*__tmp_70) = (((*__tmp_70) as u32).wrapping_add((__tmp_69 as u32))) as u32;
-                (*__tmp_70).clone()
+        match ({ 1_u32 }, &({ IndexedBindingImpl::get_1_0(&__decomp_19) })) {
+            (__tmp_65, __tmp_66) => __tmp_66.with_mut(|__tmp_66| {
+                (*__tmp_66) = (((*__tmp_66) as u32).wrapping_add((__tmp_65 as u32))) as u32;
+                (*__tmp_66).clone()
             }),
         }
     });
@@ -786,7 +826,7 @@ pub fn test_binding_17() {
         result,
         ({
             let __idx0 = (0) as usize;
-            selected_values_16.with(|rc| rc.borrow()[__idx0])
+            selected_values_17.with(|rc| rc.borrow()[__idx0])
         })
     );
 }
@@ -814,9 +854,9 @@ fn main_0() -> i32 {
                 0
             )),
         ) {
-            (__tmp_71, __tmp_72) => __tmp_72.with_mut(|__tmp_72| {
-                (*__tmp_72) = (((*__tmp_72) as u32).wrapping_add((__tmp_71 as u32))) as u32;
-                (*__tmp_72).clone()
+            (__tmp_67, __tmp_68) => __tmp_68.with_mut(|__tmp_68| {
+                (*__tmp_68) = (((*__tmp_68) as u32).wrapping_add((__tmp_67 as u32))) as u32;
+                (*__tmp_68).clone()
             }),
         }
     });
@@ -827,7 +867,7 @@ fn main_0() -> i32 {
         (*values.borrow())[(0) as usize]
     );
     ({ test_borrows_12() });
-    ({ test_binding_17() });
+    ({ test_binding_18() });
     return 0;
 }
 pub trait IndexedBindingImpl {
@@ -835,10 +875,10 @@ pub trait IndexedBindingImpl {
 }
 impl IndexedBindingImpl for Ptr<IndexedBinding> {
     fn get_1_0(&self) -> Ptr<u32> {
-        return selected_values_16.with(|v| v.decay()).offset(
+        return selected_values_17.with(|v| v.decay()).offset(
             ({
                 let __idx0 = (0) as usize;
-                selected_values_16.with(|rc| rc.borrow()[__idx0])
+                selected_values_17.with(|rc| rc.borrow()[__idx0])
             }),
         );
     }
@@ -848,5 +888,5 @@ pub fn __cpp2rust_init_globals() {
     let _ = global_record_8.with(|_| ());
     let _ = targets_10.with(|_| ());
     let _ = cursor_11.with(|_| ());
-    let _ = selected_values_16.with(|_| ());
+    let _ = selected_values_17.with(|_| ());
 }

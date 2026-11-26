@@ -23,6 +23,7 @@
 #include "converter/converter_lib.h"
 #include "converter/lex.h"
 #include "converter/mapper.h"
+#include "converter/models/boxed_vars.h"
 #include "converter/printer.h"
 #include "converter/rules/registry.h"
 
@@ -3073,7 +3074,7 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
       (isRValue() || IsUnsignedArithOp(expr) ||
        GetUnsafeTypeAsString(lhs_type) !=
            GetUnsafeTypeAsString(compound->getComputationResultType())) &&
-      NeedsAssignmentBinding(lhs, rhs)) {
+      NeedsAssignmentBinding(lhs, rhs, compound)) {
     ConvertAssignment(lhs, rhs, opcode_as_string, compound);
   } else if (compound &&
              GetUnsafeTypeAsString(lhs_type) !=
@@ -4969,21 +4970,63 @@ void Converter::ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
   }
 }
 
-bool Converter::NeedsAssignmentBinding(const clang::Expr *lhs,
-                                       const clang::Expr *rhs) const {
-  if (lhs->HasSideEffects(ctx_) || rhs->HasSideEffects(ctx_)) {
+bool Converter::NeedsAssignmentBinding(
+    const clang::Expr *lhs, const clang::Expr *rhs,
+    const clang::CompoundAssignOperator *compound) {
+  const auto *target = lhs->IgnoreParenImpCasts();
+  const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(target);
+  const auto *var =
+      ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+  bool rhs_effects = rhs->HasSideEffects(ctx_);
+  if (var && !var->isImplicit()) {
+    // A variable's storage never changes. Only compound assignments can read
+    // its old value too early, before an effectful right operand changes it.
+    if (!compound ||
+        (!IsUnsignedArithOp(compound) && !lhs->getType()->isPointerType() &&
+         ctx_.hasSameUnqualifiedType(lhs->getType(),
+                                     compound->getComputationResultType()))) {
+      return false;
+    }
+    if (!rhs_effects) {
+      return false;
+    }
+    if (!GetAllVars(rhs).contains(var)) {
+      if (!boxed_vars_) {
+        boxed_vars_ = std::make_shared<BoxedVars>(ctx_);
+      }
+      if (!boxed_vars_->contains(var)) {
+        return false;
+      }
+    }
     return true;
   }
-  if (!isRValue()) {
-    return false;
+  if (!rhs_effects) {
+    if (const auto *member = clang::dyn_cast<clang::MemberExpr>(target)) {
+      const auto *base = clang::dyn_cast<clang::DeclRefExpr>(
+          member->getBase()->IgnoreParenImpCasts());
+      const auto *object =
+          base ? clang::dyn_cast<clang::VarDecl>(base->getDecl()) : nullptr;
+      if (object && !object->isImplicit() &&
+          (!member->isArrow() || !object->getType()->isReferenceType()) &&
+          !lhs->HasSideEffects(ctx_)) {
+        return false;
+      }
+    }
+    // The standard flat-vector subscript is a call in the AST, but a constant
+    // index and an effect-free receiver keep selecting the same element.
+    if (const auto *call = clang::dyn_cast<clang::CXXOperatorCallExpr>(target);
+        call && call->getOperator() == clang::OO_Subscript &&
+        GetEnclosingObject(call) && !call->getArg(0)->HasSideEffects(ctx_) &&
+        call->getArg(1)->isIntegerConstantExpr(ctx_)) {
+      return false;
+    }
+  }
+  if (lhs->HasSideEffects(ctx_) || rhs_effects) {
+    return true;
   }
   // A store can change which element a composite target selects. Implicit
   // variables and structured bindings can expand to such targets too.
-  const auto *ref =
-      clang::dyn_cast<clang::DeclRefExpr>(lhs->IgnoreParenImpCasts());
-  const auto *var =
-      ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
-  return !var || var->isImplicit();
+  return isRValue();
 }
 
 void Converter::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,

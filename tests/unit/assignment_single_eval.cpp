@@ -57,9 +57,13 @@ int global = 10;
 int observe_global(int assigned) { return assigned + global; }
 int observe(int assigned, const int *stored) { return assigned + *stored; }
 struct GlobalRecord {
-  int value;
-} global_record{10};
-int observe_record(int assigned) { return assigned + global_record.value; }
+  struct Inner {
+    int value;
+  } inner;
+} global_record{{10}};
+int observe_record(int assigned) {
+  return assigned + global_record.inner.value;
+}
 int targets[2] = {10, 20};
 int *cursor = targets;
 
@@ -70,10 +74,14 @@ void test_borrows() {
   static short promoted = 10;
   int assigned = (promoted += (promoted = -1, 0.5));
   std::printf("%d %d\n", assigned, int(promoted));
+  short aliased = 10;
+  short *alias = &aliased;
+  assigned = (aliased += (*alias = -1, 0.5));
+  std::printf("%d %d\n", assigned, int(aliased));
   static bool flag = false;
   bool enabled = (flag += (observe(0, &global), 0.5));
   std::printf("%d %d\n", int(enabled), int(flag));
-  std::printf("%d\n", observe_record(global_record.value = 99));
+  std::printf("%d\n", observe_record(global_record.inner.value = 99));
   int *shifted = (cursor -= (cursor = targets + 1, 1));
   std::printf("%d %d\n", cursor == targets, shifted == cursor);
 
@@ -87,6 +95,14 @@ void test_borrows() {
   Record record{10};
   std::printf("%d\n", observe(record.value = 99, &record.value));
   std::printf("%d\n", observe(record.value += 5, &record.value));
+
+  struct Link {
+    Link *next;
+  };
+  Link first{&first}, second{&first};
+  Link *&selector = first.next;
+  Link *selected = (selector->next = &second);
+  std::printf("%d %d\n", selected == &second, first.next == &second);
 
   std::vector<int> values(1, 10);
   std::printf("%d\n", observe(values[0] = 99, &values[0]));

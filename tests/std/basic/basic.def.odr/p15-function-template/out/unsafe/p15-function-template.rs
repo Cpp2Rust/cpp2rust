@@ -17,29 +17,15 @@ pub struct LifetimeTracked {
 }
 impl LifetimeTracked {
     pub unsafe fn reset() {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) = match (
-            {
-                match (
-                    {
-                        {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) = 0;
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3))
-                        }
-                    },
-                    &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)),
-                ) {
-                    (__tmp_2, __tmp_3) => {
-                        (*__tmp_3) = __tmp_2;
-                        (*__tmp_3).clone()
-                    }
-                }
-            },
-            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)),
-        ) {
-            (__tmp_0, __tmp_1) => {
-                (*__tmp_1) = __tmp_0;
-                (*__tmp_1).clone()
-            }
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) = {
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)) = {
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) = {
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) = 0;
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3))
+                };
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2))
+            };
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
         };
     }
     pub unsafe fn new() -> Self {

@@ -458,7 +458,10 @@ private:
   bool CanBraceAssignedValue(clang::Expr *lhs, clang::Expr *rhs,
                              std::string_view assign_operator);
 
-  void EmitCompoundSetOrAssign(clang::Expr *lhs, std::string_view value);
+  // Emits `lhs = value`, where value is the result of the compound assignment
+  // `lhs op= rhs` and thus reads lhs.
+  void EmitCompoundSetOrAssign(clang::Expr *lhs, clang::Expr *rhs,
+                               std::string_view value);
 
   // If lhs is a direct reference to a global/static value (not a reference
   // type), emits `var.with(|rc| *rc.borrow_mut() <op> <rhs>)` and returns
@@ -580,7 +583,6 @@ private:
   // Whether expr is a field of an unboxed variable, or of a field of one,
   // which is stored in place, even if it is a reference.
   bool IsFieldOfUnboxedPlace(const clang::MemberExpr *expr) const;
-  std::shared_ptr<const BoxedVars> boxed_vars_;
 
   // Set when a constructor's translation refers to `this`, which then needs
   // the object being built to be in a Value.

@@ -120,22 +120,14 @@ fn main_0() -> i32 {
     s.z = 2;
     assert!(
         ({
-            match ({ 1 }, &mut (s.x)) {
-                (__tmp_0, __tmp_1) => {
-                    (*__tmp_1) = __tmp_0;
-                    (*__tmp_1).clone()
-                }
-            }
+            s.x = 1;
+            s.x
         } != 0)
     );
     assert!(
         ({
-            match ({ 2 }, &mut (s.z)) {
-                (__tmp_2, __tmp_3) => {
-                    (*__tmp_3) = __tmp_2;
-                    (*__tmp_3).clone()
-                }
-            }
+            s.z = 2;
+            s.z
         } != 0)
     );
     return 0;

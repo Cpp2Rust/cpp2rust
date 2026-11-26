@@ -42,11 +42,9 @@ unsafe fn main_0() -> i32 {
     }
     assert!((((*s).a) == (5)) && (((*s).c) == (1)));
     let mut x: i32 = (((*s).a)
-        + (match ({ 3 }, &mut ((*s).b)) {
-            (__tmp_0, __tmp_1) => {
-                (*__tmp_1) = __tmp_0;
-                (*__tmp_1).clone()
-            }
+        + ({
+            (*s).b = 3;
+            (*s).b
         }));
     assert!(((x) == (8)) && (((*s).b) == (3)));
     let mut y: i32 = 0;

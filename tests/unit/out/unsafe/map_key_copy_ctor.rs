@@ -94,22 +94,8 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
         != 0;
-    match (
-        { ((((*m.find(&a).iter_deref()).1) == (11)) as i32) },
-        &mut (ok),
-    ) {
-        (__tmp_0, __tmp_1) => {
-            (*__tmp_1) = (((*__tmp_1) as i32) & (__tmp_0 as i32)) != 0;
-        }
-    };
-    match (
-        { ((((*m.get(&b).expect("out of range!")).1) == (20)) as i32) },
-        &mut (ok),
-    ) {
-        (__tmp_2, __tmp_3) => {
-            (*__tmp_3) = (((*__tmp_3) as i32) & (__tmp_2 as i32)) != 0;
-        }
-    };
+    ok = ((ok as i32) & ((((*m.find(&a).iter_deref()).1) == (11)) as i32)) != 0;
+    ok = ((ok as i32) & ((((*m.get(&b).expect("out of range!")).1) == (20)) as i32)) != 0;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
         != 0;
@@ -136,80 +122,35 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)))
             && ((c.k) == (3))) as i32))
         != 0;
-    match ({ (((m.len()) == (4_usize)) as i32) }, &mut (ok)) {
-        (__tmp_4, __tmp_5) => {
-            (*__tmp_5) = (((*__tmp_5) as i32) & (__tmp_4 as i32)) != 0;
-        }
-    };
+    ok = ((ok as i32) & (((m.len()) == (4_usize)) as i32)) != 0;
     (*m.subscript(&(*m.begin().iter_deref()).0, || 0_i32)) += 1;
-    match (
-        {
-            ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2))
-                && ((*m.subscript(&a, || 0_i32)) == (12))) as i32)
-        },
-        &mut (ok),
-    ) {
-        (__tmp_6, __tmp_7) => {
-            (*__tmp_7) = (((*__tmp_7) as i32) & (__tmp_6 as i32)) != 0;
-        }
-    };
+    ok = ((ok as i32)
+        & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2))
+            && ((*m.subscript(&a, || 0_i32)) == (12))) as i32))
+        != 0;
     let mut first: *const Key = (&(*m.begin().iter_deref()).0 as *const Key);
     (*m.subscript_move(&mut Key::new({ 0 }), |__k| cpp_move_unsafe!(__k), || 0_i32)) = 0;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)) as i32))
         != 0;
-    match (
-        { (((&(*m.find(&a).iter_deref()).0 as *const Key) == (first)) as i32) },
-        &mut (ok),
-    ) {
-        (__tmp_8, __tmp_9) => {
-            (*__tmp_9) = (((*__tmp_9) as i32) & (__tmp_8 as i32)) != 0;
-        }
-    };
+    ok = ((ok as i32) & (((&(*m.find(&a).iter_deref()).0 as *const Key) == (first)) as i32)) != 0;
     let mut n: UnsafeMap<Key, (Key, i32)> = m.clone();
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((2) + (5))) as i32))
         != 0;
-    match (
-        { ((((n.len()) == (5_usize)) && ((*n.subscript(&a, || 0_i32)) == (12))) as i32) },
-        &mut (ok),
-    ) {
-        (__tmp_10, __tmp_11) => {
-            (*__tmp_11) = (((*__tmp_11) as i32) & (__tmp_10 as i32)) != 0;
-        }
-    };
+    ok = ((ok as i32)
+        & ((((n.len()) == (5_usize)) && ((*n.subscript(&a, || 0_i32)) == (12))) as i32))
+        != 0;
     m.erase(&m.find(&a));
-    match ({ (((m.erase_key(&b)) == (1_usize)) as i32) }, &mut (ok)) {
-        (__tmp_12, __tmp_13) => {
-            (*__tmp_13) = (((*__tmp_13) as i32) & (__tmp_12 as i32)) != 0;
-        }
-    };
-    match ({ (((m.erase_key(&b)) == (0_usize)) as i32) }, &mut (ok)) {
-        (__tmp_14, __tmp_15) => {
-            (*__tmp_15) = (((*__tmp_15) as i32) & (__tmp_14 as i32)) != 0;
-        }
-    };
-    match (
-        { (((m.erase_key(&(*m.begin().iter_deref()).0)) == (1_usize)) as i32) },
-        &mut (ok),
-    ) {
-        (__tmp_16, __tmp_17) => {
-            (*__tmp_17) = (((*__tmp_17) as i32) & (__tmp_16 as i32)) != 0;
-        }
-    };
+    ok = ((ok as i32) & (((m.erase_key(&b)) == (1_usize)) as i32)) != 0;
+    ok = ((ok as i32) & (((m.erase_key(&b)) == (0_usize)) as i32)) != 0;
+    ok = ((ok as i32) & (((m.erase_key(&(*m.begin().iter_deref()).0)) == (1_usize)) as i32)) != 0;
     ok = ((ok as i32)
         & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (7))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)))
             as i32))
         != 0;
-    match (
-        { ((((m.len()) == (2_usize)) && ((n.len()) == (5_usize))) as i32) },
-        &mut (ok),
-    ) {
-        (__tmp_18, __tmp_19) => {
-            (*__tmp_19) = (((*__tmp_19) as i32) & (__tmp_18 as i32)) != 0;
-        }
-    };
+    ok = ((ok as i32) & ((((m.len()) == (2_usize)) && ((n.len()) == (5_usize))) as i32)) != 0;
     let mut sum: i32 = 0;
     'loop_: for entry in IterRange::new(m.begin(), m.end()) {
         let entry: *const (Key, i32) = &(*entry.iter_deref());

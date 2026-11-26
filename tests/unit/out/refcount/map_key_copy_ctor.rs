@@ -88,56 +88,44 @@ fn main_0() -> i32 {
     .write(11);
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
     {
-        match (
-            {
-                (((*(*m
-                    .as_pointer()
-                    .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&a.as_pointer()))
-                    .iter_deref()
-                    .upgrade()
-                    .deref())
-                .1
-                .borrow())
-                    == 11) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_3, __tmp_4) => {
-                (*__tmp_4) = (((*__tmp_4) as i32) & (__tmp_3 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & (((*(*m
+                .as_pointer()
+                .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&a.as_pointer()))
+                .iter_deref()
+                .upgrade()
+                .deref())
+            .1
+            .borrow())
+                == 11) as i32))
+            != 0;
+        ok = rhs_0
     };
     {
-        match (
-            {
-                (((({
-                    (*m.borrow())
-                        .get(&b.as_pointer())
-                        .expect("out of range!")
-                        .borrow()
-                        .1
-                        .as_pointer()
-                })
-                .read())
-                    == 20) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_5, __tmp_6) => {
-                (*__tmp_6) = (((*__tmp_6) as i32) & (__tmp_5 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & (((({
+                (*m.borrow())
+                    .get(&b.as_pointer())
+                    .expect("out of range!")
+                    .borrow()
+                    .1
+                    .as_pointer()
+            })
+            .read())
+                == 20) as i32))
+            != 0;
+        ok = rhs_0
     };
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
     match (Rc::new(RefCell::new(({ make_key_3(4) }))).as_pointer(),) {
-        (__tmp_7,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_7, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_3,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_3, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(40);
     match (Rc::new(RefCell::new(({ make_key_3(4) }))).as_pointer(),) {
-        (__tmp_8,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_8, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_4,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_4, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(41);
@@ -148,14 +136,14 @@ fn main_0() -> i32 {
             != 0
     };
     match (c.as_pointer(),) {
-        (__tmp_9,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_9, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_5,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_5, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(30);
     match (c.as_pointer(),) {
-        (__tmp_10,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_10, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_6,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_6, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(31);
@@ -166,11 +154,8 @@ fn main_0() -> i32 {
             != 0
     };
     {
-        match ({ (((*m.borrow()).len() == 4_usize) as i32) }, &mut (ok)) {
-            (__tmp_11, __tmp_12) => {
-                (*__tmp_12) = (((*__tmp_12) as i32) & (__tmp_11 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32) & (((*m.borrow()).len() == 4_usize) as i32)) != 0;
+        ok = rhs_0
     };
     {
         match ((*m
@@ -182,26 +167,20 @@ fn main_0() -> i32 {
         .0
         .as_pointer(),)
         {
-            (__tmp_13,) => ({ (*m.borrow_mut()).subscript(__tmp_13, || 0_i32) }),
+            (__tmp_7,) => ({ (*m.borrow_mut()).subscript(__tmp_7, || 0_i32) }),
         }
         .with_mut(|__v| *__v = *__v + 1)
     };
     {
-        match (
-            {
-                (((copies_0.with(|rc| *rc.borrow()) == 2)
-                    && ((match (a.as_pointer(),) {
-                        (__tmp_16,) => ({ (*m.borrow_mut()).subscript(__tmp_16, || 0_i32) }),
-                    }
-                    .read())
-                        == 12)) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_14, __tmp_15) => {
-                (*__tmp_15) = (((*__tmp_15) as i32) & (__tmp_14 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & (((copies_0.with(|rc| *rc.borrow()) == 2)
+                && ((match (a.as_pointer(),) {
+                    (__tmp_8,) => ({ (*m.borrow_mut()).subscript(__tmp_8, || 0_i32) }),
+                }
+                .read())
+                    == 12)) as i32))
+            != 0;
+        ok = rhs_0
     };
     let mut first: Ptr<Key> = ((*m
         .as_pointer()
@@ -212,50 +191,38 @@ fn main_0() -> i32 {
     .0
     .as_pointer());
     match (Rc::new(RefCell::new(Key::new({ 0 }))).as_pointer(),) {
-        (__tmp_17,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_17, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_9,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_9, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(0);
     ok = { ((ok as i32) & ((moves_1.with(|rc| *rc.borrow()) == 3) as i32)) != 0 };
     {
-        match (
-            {
-                (({
-                    ((*m.as_pointer()
-                        .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&a.as_pointer()))
-                        .iter_deref()
-                        .upgrade()
-                        .deref())
-                    .0
-                    .as_pointer())
-                } == { (first).clone() }) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_18, __tmp_19) => {
-                (*__tmp_19) = (((*__tmp_19) as i32) & (__tmp_18 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & (({
+                ((*m.as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&a.as_pointer()))
+                    .iter_deref()
+                    .upgrade()
+                    .deref())
+                .0
+                .as_pointer())
+            } == { (first).clone() }) as i32))
+            != 0;
+        ok = rhs_0
     };
     let n: Value<Map<Key, (Value<Key>, Value<i32>)>> = Rc::new(RefCell::new((*m.borrow()).clone()));
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == (2 + 5)) as i32)) != 0 };
     {
-        match (
-            {
-                ((((*n.borrow()).len() == 5_usize)
-                    && ((match (a.as_pointer(),) {
-                        (__tmp_22,) => ({ (*n.borrow_mut()).subscript(__tmp_22, || 0_i32) }),
-                    }
-                    .read())
-                        == 12)) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_20, __tmp_21) => {
-                (*__tmp_21) = (((*__tmp_21) as i32) & (__tmp_20 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & ((((*n.borrow()).len() == 5_usize)
+                && ((match (a.as_pointer(),) {
+                    (__tmp_10,) => ({ (*n.borrow_mut()).subscript(__tmp_10, || 0_i32) }),
+                }
+                .read())
+                    == 12)) as i32))
+            != 0;
+        ok = rhs_0
     };
     Map::erase(
         m.as_pointer(),
@@ -263,45 +230,31 @@ fn main_0() -> i32 {
             .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&a.as_pointer())),
     );
     {
-        match (
-            { ((Map::erase_key(m.as_pointer(), &b.as_pointer()) == 1_usize) as i32) },
-            &mut (ok),
-        ) {
-            (__tmp_23, __tmp_24) => {
-                (*__tmp_24) = (((*__tmp_24) as i32) & (__tmp_23 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & ((Map::erase_key(m.as_pointer(), &b.as_pointer()) == 1_usize) as i32))
+            != 0;
+        ok = rhs_0
     };
     {
-        match (
-            { ((Map::erase_key(m.as_pointer(), &b.as_pointer()) == 0_usize) as i32) },
-            &mut (ok),
-        ) {
-            (__tmp_25, __tmp_26) => {
-                (*__tmp_26) = (((*__tmp_26) as i32) & (__tmp_25 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & ((Map::erase_key(m.as_pointer(), &b.as_pointer()) == 0_usize) as i32))
+            != 0;
+        ok = rhs_0
     };
     {
-        match (
-            {
-                ((Map::erase_key(
-                    m.as_pointer(),
-                    &(*m.as_pointer()
-                        .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
-                        .iter_deref()
-                        .upgrade()
-                        .deref())
-                    .0
-                    .as_pointer(),
-                ) == 1_usize) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_27, __tmp_28) => {
-                (*__tmp_28) = (((*__tmp_28) as i32) & (__tmp_27 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & ((Map::erase_key(
+                m.as_pointer(),
+                &(*m.as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
+                    .iter_deref()
+                    .upgrade()
+                    .deref())
+                .0
+                .as_pointer(),
+            ) == 1_usize) as i32))
+            != 0;
+        ok = rhs_0
     };
     ok = {
         ((ok as i32)
@@ -310,14 +263,10 @@ fn main_0() -> i32 {
             != 0
     };
     {
-        match (
-            { ((((*m.borrow()).len() == 2_usize) && ((*n.borrow()).len() == 5_usize)) as i32) },
-            &mut (ok),
-        ) {
-            (__tmp_29, __tmp_30) => {
-                (*__tmp_30) = (((*__tmp_30) as i32) & (__tmp_29 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & ((((*m.borrow()).len() == 2_usize) && ((*n.borrow()).len() == 5_usize)) as i32))
+            != 0;
+        ok = rhs_0
     };
     let mut sum: i32 = 0;
     'loop_: for entry in IterRange::new(

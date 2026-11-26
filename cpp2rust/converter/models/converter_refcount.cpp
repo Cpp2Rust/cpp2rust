@@ -37,8 +37,10 @@ ConverterRefCount::ConverterRefCount(std::string &rs_code,
 ConverterRefCount::ConverterRefCount(
     std::string &rs_code, clang::ASTContext &ctx,
     std::shared_ptr<const BoxedVars> boxed_vars)
-    : Converter(rs_code, ctx, "", ""), boxed_vars_(std::move(boxed_vars)),
-      conversion_kind_({ConversionKind::Unboxed}) {}
+    : Converter(rs_code, ctx, "", ""),
+      conversion_kind_({ConversionKind::Unboxed}) {
+  boxed_vars_ = std::move(boxed_vars);
+}
 
 void ConverterRefCount::EmitFilePreamble() {
   StrCat(R"(
@@ -1596,7 +1598,7 @@ void ConverterRefCount::ConvertBinaryOperator(clang::BinaryOperator *expr) {
       (isRValue() || IsUnsignedArithOp(expr) ||
        GetSafeTypeAsString(lhs_type) !=
            GetSafeTypeAsString(compound->getComputationResultType())) &&
-      NeedsAssignmentBinding(lhs, rhs)) {
+      NeedsAssignmentBinding(lhs, rhs, compound)) {
     ConvertAssignment(lhs, rhs, opcode_as_string, compound);
     return;
   }
@@ -1604,7 +1606,7 @@ void ConverterRefCount::ConvertBinaryOperator(clang::BinaryOperator *expr) {
   if (compound &&
       GetSafeTypeAsString(lhs_type) !=
           GetSafeTypeAsString(compound->getComputationResultType())) {
-    EmitCompoundSetOrAssign(lhs, ConvertCompoundAssignValue(compound));
+    EmitCompoundSetOrAssign(lhs, rhs, ConvertCompoundAssignValue(compound));
     return;
   }
 
@@ -1625,7 +1627,7 @@ void ConverterRefCount::ConvertBinaryOperator(clang::BinaryOperator *expr) {
     if (compound) {
       auto value = std::move(*buf).str();
       buf.reset();
-      EmitCompoundSetOrAssign(lhs, value);
+      EmitCompoundSetOrAssign(lhs, rhs, value);
     } else {
       MarkFresh();
     }
@@ -2447,9 +2449,16 @@ bool ConverterRefCount::CanBraceAssignedValue(
 }
 
 void ConverterRefCount::EmitCompoundSetOrAssign(clang::Expr *lhs,
+                                                clang::Expr *rhs,
                                                 std::string_view value) {
-  PushBrace brace(*this, isRValue());
-  EmitSetOrAssign(lhs, std::format("{{ {} }}", value));
+  bool can_brace = CanBraceAssignedValue(lhs, rhs, "=");
+  PushBrace brace(*this, isRValue() || !can_brace);
+  if (can_brace) {
+    EmitSetOrAssign(lhs, std::format("{{ {} }}", value));
+  } else {
+    StrCat(keyword::kLet, "rhs_0", token::kAssign, value, token::kSemiColon);
+    EmitSetOrAssign(lhs, "rhs_0");
+  }
   if (isRValue()) {
     StrCat(token::kSemiColon, ConvertFreshRValue(lhs));
   }
@@ -2477,7 +2486,8 @@ void ConverterRefCount::ConvertAssignment(
       MarkFresh();
     } else {
       EmitCompoundSetOrAssign(
-          lhs, ConvertCompoundAssignValue(compound, ConvertRValue(lhs), right));
+          lhs, rhs,
+          ConvertCompoundAssignValue(compound, ConvertRValue(lhs), right));
     }
     return;
   }

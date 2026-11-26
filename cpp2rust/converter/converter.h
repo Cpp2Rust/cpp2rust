@@ -27,6 +27,7 @@
 #include "logging.h"
 
 namespace cpp2rust {
+class BoxedVars;
 inline constexpr const char kDestructorName[] = "destructor";
 
 // Sets var to value while in scope.
@@ -794,8 +795,9 @@ protected:
   void EmitFlexibleArrayElementPtr(clang::Expr *array, clang::Expr *idx,
                                    bool is_mut);
 
-  bool NeedsAssignmentBinding(const clang::Expr *lhs,
-                              const clang::Expr *rhs) const;
+  bool NeedsAssignmentBinding(
+      const clang::Expr *lhs, const clang::Expr *rhs,
+      const clang::CompoundAssignOperator *compound = nullptr);
   virtual void
   ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
                     std::string_view assign_operator,
@@ -1050,6 +1052,7 @@ protected:
 
   std::string *rs_code_;
   clang::ASTContext &ctx_;
+  std::shared_ptr<const BoxedVars> boxed_vars_;
   std::unique_ptr<clang::MangleContext> mangle_context_;
   clang::FunctionDecl *curr_function_ = nullptr;
   clang::Expr *return_value_ = nullptr;

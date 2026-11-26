@@ -295,73 +295,48 @@ fn main_0() -> i32 {
                                                     let mut found : bool  = (*(*result.borrow()) .0.borrow())  == m .as_pointer() .with(|__m: &Map<i32  , (Value<i32  >, Value<i32  >)>| __m.find(&key .as_pointer() ))     ;
                                                     ok = { ((ok as i32) & (found as i32)) != 0 };
                                                     {
-                                                        match (
-                                                            {
-                                                                (((*(*({
-                                                                    (*(*result.borrow()).0.borrow())
-                                                                        .iter_deref()
-                                                                })
-                                                                .upgrade()
-                                                                .deref())
-                                                                .0
-                                                                .borrow())
-                                                                    == (*key.borrow()))
-                                                                    as i32)
-                                                            },
-                                                            &mut (ok),
-                                                        ) {
-                                                            (__tmp_6, __tmp_7) => {
-                                                                (*__tmp_7) = (((*__tmp_7) as i32)
-                                                                    & (__tmp_6 as i32))
-                                                                    != 0;
-                                                            }
-                                                        }
+                                                        let rhs_0 = ((ok as i32)
+                                                            & (((*(*({
+                                                                (*(*result.borrow()).0.borrow())
+                                                                    .iter_deref()
+                                                            })
+                                                            .upgrade()
+                                                            .deref())
+                                                            .0
+                                                            .borrow())
+                                                                == (*key.borrow()))
+                                                                as i32))
+                                                            != 0;
+                                                        ok = rhs_0
                                                     };
                                                     {
-                                                        match (
-                                                            {
-                                                                (((*(*({
-                                                                    (*(*result.borrow()).0.borrow())
-                                                                        .iter_deref()
-                                                                })
-                                                                .upgrade()
-                                                                .deref())
-                                                                .1
-                                                                .borrow())
-                                                                    == (if hit {
-                                                                        (10 + (*key.borrow()))
-                                                                    } else {
-                                                                        (initial
-                                                                            + (!(post != 0) as i32))
-                                                                    }))
-                                                                    as i32)
-                                                            },
-                                                            &mut (ok),
-                                                        ) {
-                                                            (__tmp_8, __tmp_9) => {
-                                                                (*__tmp_9) = (((*__tmp_9) as i32)
-                                                                    & (__tmp_8 as i32))
-                                                                    != 0;
-                                                            }
-                                                        }
+                                                        let rhs_0 = ((ok as i32)
+                                                            & (((*(*({
+                                                                (*(*result.borrow()).0.borrow())
+                                                                    .iter_deref()
+                                                            })
+                                                            .upgrade()
+                                                            .deref())
+                                                            .1
+                                                            .borrow())
+                                                                == (if hit {
+                                                                    (10 + (*key.borrow()))
+                                                                } else {
+                                                                    (initial
+                                                                        + (!(post != 0) as i32))
+                                                                }))
+                                                                as i32))
+                                                            != 0;
+                                                        ok = rhs_0
                                                     };
                                                     {
-                                                        match (
-                                                            {
-                                                                (((*m.borrow()).len()
-                                                                    == ((size + (!(hit) as i32))
-                                                                        as usize))
-                                                                    as i32)
-                                                            },
-                                                            &mut (ok),
-                                                        ) {
-                                                            (__tmp_10, __tmp_11) => {
-                                                                (*__tmp_11) = (((*__tmp_11)
-                                                                    as i32)
-                                                                    & (__tmp_10 as i32))
-                                                                    != 0;
-                                                            }
-                                                        }
+                                                        let rhs_0 = ((ok as i32)
+                                                            & (((*m.borrow()).len()
+                                                                == ((size + (!(hit) as i32))
+                                                                    as usize))
+                                                                as i32))
+                                                            != 0;
+                                                        ok = rhs_0
                                                     };
                                                     rows.prefix_inc();
                                                 }
@@ -411,12 +386,12 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ argument_4(source.as_pointer()) }),) {
-            (__tmp_12,) => {
+            (__tmp_6,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(key.as_pointer().read())),
-                            Rc::new(RefCell::new(Item::copy_from({ (__tmp_12).clone() }))),
+                            Rc::new(RefCell::new(Item::copy_from({ (__tmp_6).clone() }))),
                         )
                     });
                 (
@@ -434,31 +409,25 @@ fn main_0() -> i32 {
             != 0
     };
     {
-        match (
-            {
-                (((!(*(*hit.borrow()).1.borrow()))
-                    && (({ (*(*hit.borrow()).0.borrow()).iter_deref() })
-                        .with(|__s| (*__s.1.borrow()).value)
-                        == 10)) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_13, __tmp_14) => {
-                (*__tmp_14) = (((*__tmp_14) as i32) & (__tmp_13 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & (((!(*(*hit.borrow()).1.borrow()))
+                && (({ (*(*hit.borrow()).0.borrow()).iter_deref() })
+                    .with(|__s| (*__s.1.borrow()).value)
+                    == 10)) as i32))
+            != 0;
+        ok = rhs_0
     };
     let move_hit: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ argument_4(source.as_pointer()) }),) {
-            (__tmp_15,) => {
+            (__tmp_7,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(key.as_pointer().read())),
-                            Rc::new(RefCell::new(Item::move_from({ (__tmp_15).clone() }))),
+                            Rc::new(RefCell::new(Item::move_from({ (__tmp_7).clone() }))),
                         )
                     });
                 (
@@ -487,12 +456,12 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ argument_4(source.as_pointer()) }),) {
-            (__tmp_16,) => {
+            (__tmp_8,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(key.as_pointer().read())),
-                            Rc::new(RefCell::new(Item::copy_from({ (__tmp_16).clone() }))),
+                            Rc::new(RefCell::new(Item::copy_from({ (__tmp_8).clone() }))),
                         )
                     });
                 (
@@ -510,19 +479,13 @@ fn main_0() -> i32 {
             != 0
     };
     {
-        match (
-            {
-                (((*(*copied.borrow()).1.borrow())
-                    && (({ (*(*copied.borrow()).0.borrow()).iter_deref() })
-                        .with(|__s| (*__s.1.borrow()).value)
-                        == 20)) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_17, __tmp_18) => {
-                (*__tmp_18) = (((*__tmp_18) as i32) & (__tmp_17 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & (((*(*copied.borrow()).1.borrow())
+                && (({ (*(*copied.borrow()).0.borrow()).iter_deref() })
+                    .with(|__s| (*__s.1.borrow()).value)
+                    == 20)) as i32))
+            != 0;
+        ok = rhs_0
     };
     (*key.borrow_mut()).prefix_inc();
     let moved: Value<(
@@ -530,12 +493,12 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ argument_4(source.as_pointer()) }),) {
-            (__tmp_19,) => {
+            (__tmp_9,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(key.as_pointer().read())),
-                            Rc::new(RefCell::new(Item::move_from({ (__tmp_19).clone() }))),
+                            Rc::new(RefCell::new(Item::move_from({ (__tmp_9).clone() }))),
                         )
                     });
                 (
@@ -553,20 +516,14 @@ fn main_0() -> i32 {
             != 0
     };
     {
-        match (
-            {
-                ((((*(*moved.borrow()).1.borrow())
-                    && (({ (*(*moved.borrow()).0.borrow()).iter_deref() })
-                        .with(|__s| (*__s.1.borrow()).value)
-                        == 20))
-                    && ({ (*source.borrow()).value } == -1_i32)) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_20, __tmp_21) => {
-                (*__tmp_21) = (((*__tmp_21) as i32) & (__tmp_20 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & ((((*(*moved.borrow()).1.borrow())
+                && (({ (*(*moved.borrow()).0.borrow()).iter_deref() })
+                    .with(|__s| (*__s.1.borrow()).value)
+                    == 20))
+                && ({ (*source.borrow()).value } == -1_i32)) as i32))
+            != 0;
+        ok = rhs_0
     };
     let refs: Value<Map<i32, (Value<i32>, Value<RefItem>)>> = Rc::new(RefCell::new(Map::new()));
     (*key.borrow_mut()) = 0;
@@ -591,11 +548,11 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ reference_5(counter.as_pointer()) }),) {
-            (__tmp_22,) => {
+            (__tmp_10,) => {
                 let (__it, __inserted) = Map::emplace(refs.as_pointer(), &key.as_pointer(), || {
                     (
                         Rc::new(RefCell::new(key.as_pointer().read())),
-                        Rc::new(RefCell::new(RefItem::new_2({ (__tmp_22).clone() }, { 2 }))),
+                        Rc::new(RefCell::new(RefItem::new_2({ (__tmp_10).clone() }, { 2 }))),
                     )
                 });
                 (
@@ -618,11 +575,11 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match (({ reference_5(counter.as_pointer()) }),) {
-            (__tmp_23,) => {
+            (__tmp_11,) => {
                 let (__it, __inserted) = Map::emplace(refs.as_pointer(), &key.as_pointer(), || {
                     (
                         Rc::new(RefCell::new(key.as_pointer().read())),
-                        Rc::new(RefCell::new(RefItem::new_2({ (__tmp_23).clone() }, { 2 }))),
+                        Rc::new(RefCell::new(RefItem::new_2({ (__tmp_11).clone() }, { 2 }))),
                     )
                 });
                 (
@@ -640,21 +597,15 @@ fn main_0() -> i32 {
             != 0
     };
     {
-        match (
-            {
-                (((({ (*(*ref_hit.borrow()).0.borrow()).iter_deref() })
+        let rhs_0 = ((ok as i32)
+            & (((({ (*(*ref_hit.borrow()).0.borrow()).iter_deref() })
+                .with(|__s| (*__s.1.borrow()).value)
+                == 5)
+                && (({ (*(*ref_new.borrow()).0.borrow()).iter_deref() })
                     .with(|__s| (*__s.1.borrow()).value)
-                    == 5)
-                    && (({ (*(*ref_new.borrow()).0.borrow()).iter_deref() })
-                        .with(|__s| (*__s.1.borrow()).value)
-                        == 7)) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_24, __tmp_25) => {
-                (*__tmp_25) = (((*__tmp_25) as i32) & (__tmp_24 as i32)) != 0;
-            }
-        }
+                    == 7)) as i32))
+            != 0;
+        ok = rhs_0
     };
     (*key.borrow_mut()) = 0;
     made_1.with(|rc| {
@@ -672,18 +623,18 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_27: Value<Item>;
+        let __tmp_13: Value<Item>;
         match ({
-            __tmp_27 = Rc::new(RefCell::new(Item::new_1({ 30 })));
-            __tmp_27.as_pointer()
+            __tmp_13 = Rc::new(RefCell::new(Item::new_1({ 30 })));
+            __tmp_13.as_pointer()
         },)
         {
-            (__tmp_26,) => {
+            (__tmp_12,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(key.as_pointer().read())),
-                            Rc::new(RefCell::new(Item::move_from({ (__tmp_26).clone() }))),
+                            Rc::new(RefCell::new(Item::move_from({ (__tmp_12).clone() }))),
                         )
                     });
                 (
@@ -708,18 +659,18 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_29: Value<Item>;
+        let __tmp_15: Value<Item>;
         match ({
-            __tmp_29 = Rc::new(RefCell::new(Item::new_1({ 40 })));
-            __tmp_29.as_pointer()
+            __tmp_15 = Rc::new(RefCell::new(Item::new_1({ 40 })));
+            __tmp_15.as_pointer()
         },)
         {
-            (__tmp_28,) => {
+            (__tmp_14,) => {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
                             Rc::new(RefCell::new(key.as_pointer().read())),
-                            Rc::new(RefCell::new(Item::move_from({ (__tmp_28).clone() }))),
+                            Rc::new(RefCell::new(Item::move_from({ (__tmp_14).clone() }))),
                         )
                     });
                 (
@@ -738,18 +689,12 @@ fn main_0() -> i32 {
             != 0
     };
     {
-        match (
-            {
-                ((({ (*(*temporary_new.borrow()).0.borrow()).iter_deref() })
-                    .with(|__s| (*__s.1.borrow()).value)
-                    == 40) as i32)
-            },
-            &mut (ok),
-        ) {
-            (__tmp_30, __tmp_31) => {
-                (*__tmp_31) = (((*__tmp_31) as i32) & (__tmp_30 as i32)) != 0;
-            }
-        }
+        let rhs_0 = ((ok as i32)
+            & ((({ (*(*temporary_new.borrow()).0.borrow()).iter_deref() })
+                .with(|__s| (*__s.1.borrow()).value)
+                == 40) as i32))
+            != 0;
+        ok = rhs_0
     };
     printf!(
         b"%d %d %d %d %d\n",
