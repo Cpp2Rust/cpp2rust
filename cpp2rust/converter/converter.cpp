@@ -4970,6 +4970,100 @@ void Converter::ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
   }
 }
 
+namespace {
+// A local can be reread across an effectful RHS only if none of its uses can
+// escape its storage. Unknown lvalue uses are conservatively address-taking.
+void FindAssignmentAliases(const clang::Stmt *stmt,
+                           std::unordered_set<const clang::VarDecl *> &vars,
+                           bool value_use = false, bool discarded_use = false) {
+  if (!stmt) {
+    return;
+  }
+  if (const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(stmt)) {
+    if (!value_use) {
+      if (auto *var = clang::dyn_cast<clang::VarDecl>(ref->getDecl())) {
+        vars.insert(var);
+      }
+    }
+    return;
+  }
+  if (const auto *paren = clang::dyn_cast<clang::ParenExpr>(stmt)) {
+    FindAssignmentAliases(paren->getSubExpr(), vars, value_use, discarded_use);
+    return;
+  }
+  if (const auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(stmt)) {
+    FindAssignmentAliases(cleanups->getSubExpr(), vars, value_use,
+                          discarded_use);
+    return;
+  }
+  if (const auto *cast = clang::dyn_cast<clang::CastExpr>(stmt)) {
+    FindAssignmentAliases(cast->getSubExpr(), vars,
+                          cast->getCastKind() == clang::CK_LValueToRValue ||
+                              cast->getCastKind() == clang::CK_ToVoid);
+    return;
+  }
+  if (const auto *binary = clang::dyn_cast<clang::BinaryOperator>(stmt)) {
+    FindAssignmentAliases(
+        binary->getLHS(), vars,
+        binary->isAssignmentOp() &&
+            (value_use || discarded_use || binary->isPRValue()),
+        binary->isCommaOp());
+    FindAssignmentAliases(binary->getRHS(), vars,
+                          binary->isCommaOp() && value_use,
+                          binary->isCommaOp() && discarded_use);
+    return;
+  }
+  if (const auto *unary = clang::dyn_cast<clang::UnaryOperator>(stmt)) {
+    FindAssignmentAliases(unary->getSubExpr(), vars,
+                          unary->isIncrementDecrementOp() &&
+                              (value_use || discarded_use ||
+                               unary->isPostfix() || unary->isPRValue()));
+    return;
+  }
+  if (const auto *lambda = clang::dyn_cast<clang::LambdaExpr>(stmt)) {
+    for (const auto &capture : lambda->captures()) {
+      if (capture.capturesVariable()) {
+        vars.insert(clang::dyn_cast<clang::VarDecl>(capture.getCapturedVar()));
+      }
+    }
+  }
+  if (const auto *opaque = clang::dyn_cast<clang::OpaqueValueExpr>(stmt)) {
+    if (opaque->getSourceExpr()) {
+      FindAssignmentAliases(opaque->getSourceExpr(), vars);
+    } else {
+      vars.insert(nullptr);
+    }
+    return;
+  }
+  // These extensions may keep captures or yield an lvalue from a body. Bind
+  // all targets rather than assuming their statement children cannot alias.
+  if (clang::isa<clang::BlockExpr, clang::StmtExpr>(stmt)) {
+    vars.insert(nullptr);
+  }
+  for (const auto *child : stmt->children()) {
+    bool discarded = clang::isa<clang::CompoundStmt>(stmt);
+    if (const auto *branch = clang::dyn_cast<clang::IfStmt>(stmt)) {
+      discarded = child == branch->getThen() || child == branch->getElse();
+    } else if (const auto *loop = clang::dyn_cast<clang::ForStmt>(stmt)) {
+      discarded = child == loop->getInit() || child == loop->getInc() ||
+                  child == loop->getBody();
+    } else if (const auto *loop = clang::dyn_cast<clang::WhileStmt>(stmt)) {
+      discarded = child == loop->getBody();
+    } else if (const auto *loop = clang::dyn_cast<clang::DoStmt>(stmt)) {
+      discarded = child == loop->getBody();
+    } else if (const auto *loop =
+                   clang::dyn_cast<clang::CXXForRangeStmt>(stmt)) {
+      discarded = child == loop->getBody();
+    } else if (const auto *label = clang::dyn_cast<clang::LabelStmt>(stmt)) {
+      discarded = child == label->getSubStmt();
+    } else if (const auto *label = clang::dyn_cast<clang::SwitchCase>(stmt)) {
+      discarded = child == label->getSubStmt();
+    }
+    FindAssignmentAliases(child, vars, /*value_use=*/false, discarded);
+  }
+}
+} // namespace
+
 bool Converter::NeedsAssignmentBinding(
     const clang::Expr *lhs, const clang::Expr *rhs,
     const clang::CompoundAssignOperator *compound) {
@@ -4994,18 +5088,30 @@ bool Converter::NeedsAssignmentBinding(
         IsGlobalVar(var) || !curr_function_) {
       return true;
     }
-    if (!GetAllVars(rhs).contains(var)) {
-      auto *vars = boxed_vars_.get();
-      if (!vars) {
-        auto &cached = assignment_vars_[curr_function_];
-        if (!cached) {
-          cached = std::make_shared<BoxedVars>(ctx_, curr_function_);
-        }
-        vars = cached.get();
-      }
-      if (!vars->contains(var)) {
+    auto refers_to_var = [&](auto &&self, const clang::Stmt *stmt) -> bool {
+      if (!stmt) {
         return false;
       }
+      if (const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(stmt);
+          ref && ref->getDecl() == var) {
+        return true;
+      }
+      return std::ranges::any_of(stmt->children(), [&](const auto *child) {
+        return self(self, child);
+      });
+    };
+    if (!refers_to_var(refers_to_var, rhs)) {
+      if (boxed_vars_) {
+        return boxed_vars_->contains(var);
+      }
+      if (!var->getType()->isScalarType() || var->isInitCapture()) {
+        return true;
+      }
+      auto [entry, inserted] = assignment_vars_.try_emplace(curr_function_);
+      if (inserted) {
+        FindAssignmentAliases(curr_function_->getBody(), entry->second);
+      }
+      return entry->second.contains(nullptr) || entry->second.contains(var);
     }
     return true;
   }

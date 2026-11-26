@@ -1054,7 +1054,7 @@ protected:
   clang::ASTContext &ctx_;
   std::shared_ptr<const BoxedVars> boxed_vars_;
   std::unordered_map<const clang::FunctionDecl *,
-                     std::shared_ptr<const BoxedVars>>
+                     std::unordered_set<const clang::VarDecl *>>
       assignment_vars_;
   std::unique_ptr<clang::MangleContext> mangle_context_;
   clang::FunctionDecl *curr_function_ = nullptr;
