@@ -2500,9 +2500,17 @@ void ConverterRefCount::ConvertAssignment(
     auto rhs_value = ConvertFreshRValue(
         rhs, compound ? std::nullopt : std::optional(lhs->getType()));
     std::string lhs_value;
-    auto *subscript =
-        clang::dyn_cast<clang::ArraySubscriptExpr>(lhs->IgnoreParenImpCasts());
-    if (subscript && !IsPointerSubscript(subscript) && !IsUnboxedPlace(lhs)) {
+    auto *base = lhs->IgnoreParenImpCasts();
+    while (auto *member = clang::dyn_cast<clang::MemberExpr>(base)) {
+      if (member->isArrow()) {
+        break;
+      }
+      base = member->getBase()->IgnoreParenImpCasts();
+    }
+    auto *subscript = clang::dyn_cast<clang::ArraySubscriptExpr>(base);
+    bool boxed_array =
+        subscript && !IsPointerSubscript(subscript) && !IsUnboxedPlace(base);
+    if (boxed_array) {
       // Resolve the index before borrowing the array, as it may read the same
       // storage. The pointer keeps the selected element, not an active borrow.
       auto ptr = ConvertFreshPointer(lhs);
@@ -2517,7 +2525,7 @@ void ConverterRefCount::ConvertAssignment(
     // after the right operand, keeping its temporaries alive through the write.
     StrCat("match ({ ", rhs_value, " }, ");
     bool through_pointer = !pending_deref_.empty();
-    if (subscript && !IsPointerSubscript(subscript) && !IsUnboxedPlace(lhs)) {
+    if (boxed_array) {
       // End incidental index borrows before with_mut takes the write borrow.
       StrCat("{ let ", left, token::kAssign, pending_deref_.take(),
              token::kSemiColon, left, "}");

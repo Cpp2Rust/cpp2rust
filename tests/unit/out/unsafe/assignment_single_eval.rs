@@ -1116,6 +1116,259 @@ static mut saved_27: std::cell::LazyCell<[i16; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_i16, 20_i16, 30_i16] });
 pub static mut global_array_28: std::cell::LazyCell<[u32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+pub struct IndexedMember {
+    pub key: i32,
+    pub value: u32,
+    pub promoted: i16,
+}
+pub static mut global_members_29: std::cell::LazyCell<[IndexedMember; 2]> =
+    std::cell::LazyCell::new(|| unsafe {
+        [
+            IndexedMember {
+                key: 0,
+                value: 10_u32,
+                promoted: 10_i16,
+            },
+            IndexedMember {
+                key: 1,
+                value: 20_u32,
+                promoted: 20_i16,
+            },
+        ]
+    });
+pub unsafe fn test_local_members_30() {
+    let mut a: [IndexedMember; 2] = [
+        IndexedMember {
+            key: 0,
+            value: 10_u32,
+            promoted: 10_i16,
+        },
+        IndexedMember {
+            key: 1,
+            value: 20_u32,
+            promoted: 20_i16,
+        },
+    ];
+    let mut p: *mut IndexedMember = a.as_mut_ptr();
+    let mut i: i32 = 0;
+    let mut result: u32 = (match (
+        { 1_u32 },
+        &mut (a[(a[(i.postfix_inc()) as usize].key) as usize].value),
+    ) {
+        (__tmp_88, __tmp_89) => {
+            (*__tmp_89) = (((*__tmp_89) as u32).wrapping_add((__tmp_88 as u32))) as u32;
+            (*__tmp_89).clone()
+        }
+    });
+    (unsafe {
+        libc::printf(
+            c"member unsigned %d %u %u %u\n".as_ptr() as *const libc::c_char,
+            (i),
+            (result),
+            (a[(0) as usize].value),
+            (a[(1) as usize].value),
+        )
+    });
+    i = 0;
+    match (
+        { 1 },
+        &mut (a[(a[(i.postfix_inc()) as usize].key) as usize].promoted),
+    ) {
+        (__tmp_90, __tmp_91) => {
+            (*__tmp_91) = (((*__tmp_91) as i32) + (__tmp_90 as i32)) as i16;
+        }
+    };
+    (unsafe {
+        libc::printf(
+            c"member promoted %d %d %d\n".as_ptr() as *const libc::c_char,
+            (i),
+            (a[(0) as usize].promoted as i32),
+            (a[(1) as usize].promoted as i32),
+        )
+    });
+    i = 0;
+    result = (match (
+        { 99_u32 },
+        &mut (a[(a[(i.postfix_inc()) as usize].key) as usize].value),
+    ) {
+        (__tmp_92, __tmp_93) => {
+            (*__tmp_93) = __tmp_92;
+            (*__tmp_93).clone()
+        }
+    });
+    (unsafe {
+        libc::printf(
+            c"member simple %d %u %u %u\n".as_ptr() as *const libc::c_char,
+            (i),
+            (result),
+            (a[(0) as usize].value),
+            (a[(1) as usize].value),
+        )
+    });
+    (unsafe {
+        libc::printf(
+            c"member alias %u\n".as_ptr() as *const libc::c_char,
+            ((*p).value),
+        )
+    });
+}
+pub unsafe fn test_global_members_31() {
+    let mut i: i32 = 0;
+    let mut result: u32 = (match (
+        { 1_u32 },
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
+                [(i.postfix_inc()) as usize]
+                .key) as usize]
+            .value),
+    ) {
+        (__tmp_94, __tmp_95) => {
+            (*__tmp_95) = (((*__tmp_95) as u32).wrapping_add((__tmp_94 as u32))) as u32;
+            (*__tmp_95).clone()
+        }
+    });
+    (unsafe {
+        libc::printf(
+            c"member unsigned %d %u %u %u\n".as_ptr() as *const libc::c_char,
+            (i),
+            (result),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(0) as usize]
+                .value),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(1) as usize]
+                .value),
+        )
+    });
+    i = 0;
+    match (
+        { 1 },
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
+                [(i.postfix_inc()) as usize]
+                .key) as usize]
+            .promoted),
+    ) {
+        (__tmp_96, __tmp_97) => {
+            (*__tmp_97) = (((*__tmp_97) as i32) + (__tmp_96 as i32)) as i16;
+        }
+    };
+    (unsafe {
+        libc::printf(
+            c"member promoted %d %d %d\n".as_ptr() as *const libc::c_char,
+            (i),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(0) as usize]
+                .promoted as i32),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(1) as usize]
+                .promoted as i32),
+        )
+    });
+    i = 0;
+    result = (match (
+        { 99_u32 },
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
+                [(i.postfix_inc()) as usize]
+                .key) as usize]
+            .value),
+    ) {
+        (__tmp_98, __tmp_99) => {
+            (*__tmp_99) = __tmp_98;
+            (*__tmp_99).clone()
+        }
+    });
+    (unsafe {
+        libc::printf(
+            c"member simple %d %u %u %u\n".as_ptr() as *const libc::c_char,
+            (i),
+            (result),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(0) as usize]
+                .value),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(1) as usize]
+                .value),
+        )
+    });
+}
+pub unsafe fn test_static_members_32() {
+    let mut i: i32 = 0;
+    let mut result: u32 = (match (
+        { 1_u32 },
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(i.postfix_inc()) as usize]
+                .key) as usize]
+            .value),
+    ) {
+        (__tmp_100, __tmp_101) => {
+            (*__tmp_101) = (((*__tmp_101) as u32).wrapping_add((__tmp_100 as u32))) as u32;
+            (*__tmp_101).clone()
+        }
+    });
+    (unsafe {
+        libc::printf(
+            c"member unsigned %d %u %u %u\n".as_ptr() as *const libc::c_char,
+            (i),
+            (result),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(0) as usize].value),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(1) as usize].value),
+        )
+    });
+    i = 0;
+    match (
+        { 1 },
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(i.postfix_inc()) as usize]
+                .key) as usize]
+            .promoted),
+    ) {
+        (__tmp_102, __tmp_103) => {
+            (*__tmp_103) = (((*__tmp_103) as i32) + (__tmp_102 as i32)) as i16;
+        }
+    };
+    (unsafe {
+        libc::printf(
+            c"member promoted %d %d %d\n".as_ptr() as *const libc::c_char,
+            (i),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(0) as usize].promoted as i32),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(1) as usize].promoted as i32),
+        )
+    });
+    i = 0;
+    result = (match (
+        { 99_u32 },
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(i.postfix_inc()) as usize]
+                .key) as usize]
+            .value),
+    ) {
+        (__tmp_104, __tmp_105) => {
+            (*__tmp_105) = __tmp_104;
+            (*__tmp_105).clone()
+        }
+    });
+    (unsafe {
+        libc::printf(
+            c"member simple %d %u %u %u\n".as_ptr() as *const libc::c_char,
+            (i),
+            (result),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(0) as usize].value),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(1) as usize].value),
+        )
+    });
+}
+static mut a_33: std::cell::LazyCell<[IndexedMember; 2]> = std::cell::LazyCell::new(|| unsafe {
+    [
+        IndexedMember {
+            key: 0,
+            value: 10_u32,
+            promoted: 10_i16,
+        },
+        IndexedMember {
+            key: 1,
+            value: 20_u32,
+            promoted: 20_i16,
+        },
+    ]
+});
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -1123,6 +1376,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    (unsafe { test_local_members_30() });
+    (unsafe { test_global_members_31() });
+    (unsafe { test_static_members_32() });
     (unsafe { test_0() });
     (unsafe { test_1() });
     (unsafe { test_2() });
@@ -1138,9 +1394,9 @@ unsafe fn main_0() -> i32 {
             (ref_).clone()
         }))[(0) as usize]),
     ) {
-        (__tmp_88, __tmp_89) => {
-            (*__tmp_89) = (((*__tmp_89) as u32).wrapping_add((__tmp_88 as u32))) as u32;
-            (*__tmp_89).clone()
+        (__tmp_106, __tmp_107) => {
+            (*__tmp_107) = (((*__tmp_107) as u32).wrapping_add((__tmp_106 as u32))) as u32;
+            (*__tmp_107).clone()
         }
     });
     (unsafe {
@@ -1162,9 +1418,9 @@ unsafe fn main_0() -> i32 {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_28))[(0) as usize])
                 as usize]),
     ) {
-        (__tmp_90, __tmp_91) => {
-            (*__tmp_91) = (((*__tmp_91) as u32).wrapping_add((__tmp_90 as u32))) as u32;
-            (*__tmp_91).clone()
+        (__tmp_108, __tmp_109) => {
+            (*__tmp_109) = (((*__tmp_109) as u32).wrapping_add((__tmp_108 as u32))) as u32;
+            (*__tmp_109).clone()
         }
     });
     (unsafe {
@@ -1185,4 +1441,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const initializer_target_20);
     std::cell::LazyCell::force(&*&raw const initializer_result_22);
     std::cell::LazyCell::force(&*&raw const global_array_28);
+    std::cell::LazyCell::force(&*&raw const global_members_29);
 }

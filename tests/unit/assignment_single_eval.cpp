@@ -169,7 +169,44 @@ template <class T> void test_boxed_array() {
 }
 unsigned global_array[3] = {0, 20, 30};
 
+struct IndexedMember {
+  int key;
+  unsigned value;
+  short promoted;
+};
+IndexedMember global_members[2] = {{0, 10, 10}, {1, 20, 20}};
+
+#define TEST_MEMBERS(array)                                                    \
+  int i = 0;                                                                   \
+  unsigned result = (array[array[i++].key].value += 1);                        \
+  std::printf("member unsigned %d %u %u %u\n", i, result, array[0].value,      \
+              array[1].value);                                                 \
+  i = 0;                                                                       \
+  array[array[i++].key].promoted += 1;                                         \
+  std::printf("member promoted %d %d %d\n", i, int(array[0].promoted),         \
+              int(array[1].promoted));                                         \
+  i = 0;                                                                       \
+  result = (array[array[i++].key].value = 99);                                 \
+  std::printf("member simple %d %u %u %u\n", i, result, array[0].value,        \
+              array[1].value)
+
+void test_local_members() {
+  IndexedMember a[2] = {{0, 10, 10}, {1, 20, 20}};
+  IndexedMember *p = a;
+  TEST_MEMBERS(a);
+  std::printf("member alias %u\n", p->value);
+}
+void test_global_members() { TEST_MEMBERS(global_members); }
+void test_static_members() {
+  static IndexedMember a[2] = {{0, 10, 10}, {1, 20, 20}};
+  TEST_MEMBERS(a);
+}
+#undef TEST_MEMBERS
+
 int main() {
+  test_local_members();
+  test_global_members();
+  test_static_members();
   test<unsigned>();
   test<short>();
   test<int>();
