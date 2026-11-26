@@ -4990,11 +4990,20 @@ bool Converter::NeedsAssignmentBinding(
     if (!rhs_effects) {
       return false;
     }
+    if (!(var->isLocalVarDecl() || clang::isa<clang::ParmVarDecl>(var)) ||
+        IsGlobalVar(var) || !curr_function_) {
+      return true;
+    }
     if (!GetAllVars(rhs).contains(var)) {
-      if (!boxed_vars_) {
-        boxed_vars_ = std::make_shared<BoxedVars>(ctx_);
+      auto *vars = boxed_vars_.get();
+      if (!vars) {
+        auto &cached = assignment_vars_[curr_function_];
+        if (!cached) {
+          cached = std::make_shared<BoxedVars>(ctx_, curr_function_);
+        }
+        vars = cached.get();
       }
-      if (!boxed_vars_->contains(var)) {
+      if (!vars->contains(var)) {
         return false;
       }
     }

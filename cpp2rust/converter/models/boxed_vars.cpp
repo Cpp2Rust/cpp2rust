@@ -490,9 +490,12 @@ private:
 };
 } // namespace
 
-BoxedVars::BoxedVars(clang::ASTContext &ctx) : ctx_(ctx) {
+BoxedVars::BoxedVars(clang::ASTContext &ctx)
+    : BoxedVars(ctx, ctx.getTranslationUnitDecl()) {}
+
+BoxedVars::BoxedVars(clang::ASTContext &ctx, clang::Decl *scope) : ctx_(ctx) {
   AddressTakenVisitor(ctx, address_taken_, range_iterators_)
-      .TraverseDecl(ctx.getTranslationUnitDecl());
+      .TraverseDecl(scope);
 }
 
 bool BoxedVars::contains(const clang::VarDecl *decl) const {

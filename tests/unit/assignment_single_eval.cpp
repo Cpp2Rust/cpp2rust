@@ -131,6 +131,48 @@ void test_binding() {
   std::printf("binding compound %u %u\n", result, selected_values[0]);
 }
 
+unsigned initializer_target = 10;
+unsigned mutate_initializer() {
+  initializer_target = 20;
+  return 1;
+}
+unsigned initializer_result = (initializer_target += mutate_initializer());
+
+void test_alias_scopes(short parameter) {
+  short *p = &parameter;
+  short result = (parameter += (*p = -1, 0.5));
+  std::printf("parameter %d %d\n", int(result), int(parameter));
+  short local = 10;
+  auto mutate = [&local]() {
+    local = -1;
+    return 0.5;
+  };
+  result = (local += mutate());
+  std::printf("capture %d %d\n", int(result), int(local));
+  short addressed = 10;
+  auto address = [&addressed]() { return &addressed; };
+  result = (addressed += (*address() = -1, 0.5));
+  std::printf("lambda address %d %d\n", int(result), int(addressed));
+  std::printf("initializer %u %u\n", initializer_result, initializer_target);
+}
+
+template <class T> void test_boxed_array() {
+  T a[3] = {0, 20, 30};
+  T *p = a;
+  int i = 0;
+  T result = (a[a[i++]] += 1);
+  std::printf("boxed compound %d %d %d %d\n", i, int(result), int(a[0]),
+              int(*p));
+  a[0] = 0;
+  i = 0;
+  result = (a[a[i++]] = 1);
+  std::printf("boxed simple %d %d %d %d\n", i, int(result), int(a[0]), int(*p));
+  static T saved[3] = {0, 20, 30};
+  result = (saved[saved[0]] += 1);
+  std::printf("static array %d %d\n", int(result), int(saved[0]));
+}
+unsigned global_array[3] = {0, 20, 30};
+
 int main() {
   test<unsigned>();
   test<short>();
@@ -144,5 +186,10 @@ int main() {
   std::printf("array reference %d %u %u\n", i, result, values[0]);
   test_borrows();
   test_binding();
+  test_alias_scopes(10);
+  test_boxed_array<unsigned>();
+  test_boxed_array<short>();
+  unsigned global_result = (global_array[global_array[0]] += 1);
+  std::printf("global array %u %u\n", global_result, global_array[0]);
   return 0;
 }

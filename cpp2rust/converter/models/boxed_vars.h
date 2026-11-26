@@ -22,6 +22,7 @@ namespace cpp2rust {
 class BoxedVars {
 public:
   explicit BoxedVars(clang::ASTContext &ctx);
+  BoxedVars(clang::ASTContext &ctx, clang::Decl *scope);
 
   bool contains(const clang::VarDecl *decl) const;
 

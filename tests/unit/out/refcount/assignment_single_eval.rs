@@ -830,6 +830,259 @@ pub fn test_binding_18() {
         })
     );
 }
+thread_local!(
+    pub static initializer_target_20: Value<u32> = Rc::new(RefCell::new(10_u32));
+);
+pub fn mutate_initializer_21() -> u32 {
+    initializer_target_20.with(|rc| *rc.borrow_mut() = 20_u32);
+    return 1_u32;
+}
+thread_local!(
+    pub static initializer_result_22: Value<u32> = Rc::new(RefCell::new(
+        ({
+            let __tmp_67 = ({ mutate_initializer_21() });
+            {
+                let rhs_0 = ((initializer_target_20.with(|rc| *rc.borrow()) as u32)
+                    .wrapping_add((__tmp_67 as u32))) as u32;
+                {
+                    let __rhs = rhs_0;
+                    initializer_target_20.with(|rc| *rc.borrow_mut() = __rhs)
+                };
+                initializer_target_20.with(|rc| *rc.borrow())
+            }
+        }),
+    ));
+);
+pub fn test_alias_scopes_23(parameter: i16) {
+    let parameter: Value<i16> = Rc::new(RefCell::new(parameter));
+    let mut p: Ptr<i16> = (parameter.as_pointer());
+    let mut result: i16 = ({
+        match (
+            {
+                {
+                    p.write((-1_i32 as i16));
+                    0.5_f64
+                }
+            },
+            &mut (*parameter.borrow_mut()),
+        ) {
+            (__tmp_68, __tmp_69) => {
+                (*__tmp_69) = (((*__tmp_69) as f64) + (__tmp_68 as f64)) as i16;
+                (*__tmp_69).clone()
+            }
+        }
+    });
+    printf!(
+        b"parameter %d %d\n",
+        (result as i32),
+        ((*parameter.borrow()) as i32)
+    );
+    let local: Value<i16> = Rc::new(RefCell::new(10_i16));
+    let mutate: Value<FnPtr<fn() -> f64>> = Rc::new(RefCell::new(lambda!(
+        {
+            let local: Ptr<i16> = local.as_pointer();
+        },
+        || -> f64 {
+            local.write((-1_i32 as i16));
+            return 0.5_f64;
+        }
+    )));
+    result = ({
+        match (
+            { ({ (*mutate.borrow()).call() }).clone() },
+            &mut (*local.borrow_mut()),
+        ) {
+            (__tmp_70, __tmp_71) => {
+                (*__tmp_71) = (((*__tmp_71) as f64) + (__tmp_70 as f64)) as i16;
+                (*__tmp_71).clone()
+            }
+        }
+    });
+    printf!(
+        b"capture %d %d\n",
+        (result as i32),
+        ((*local.borrow()) as i32)
+    );
+    let addressed: Value<i16> = Rc::new(RefCell::new(10_i16));
+    let address: Value<FnPtr<fn() -> Ptr<i16>>> = Rc::new(RefCell::new(lambda!(
+        {
+            let addressed: Ptr<i16> = addressed.as_pointer();
+        },
+        || -> Ptr<i16> {
+            return (addressed).clone();
+        }
+    )));
+    result = ({
+        match (
+            {
+                {
+                    ({ (*address.borrow()).call() }).write((-1_i32 as i16));
+                    0.5_f64
+                }
+            },
+            &mut (*addressed.borrow_mut()),
+        ) {
+            (__tmp_72, __tmp_73) => {
+                (*__tmp_73) = (((*__tmp_73) as f64) + (__tmp_72 as f64)) as i16;
+                (*__tmp_73).clone()
+            }
+        }
+    });
+    printf!(
+        b"lambda address %d %d\n",
+        (result as i32),
+        ((*addressed.borrow()) as i32)
+    );
+    printf!(
+        b"initializer %u %u\n",
+        initializer_result_22.with(|rc| *rc.borrow()),
+        initializer_target_20.with(|rc| *rc.borrow())
+    );
+}
+pub fn test_boxed_array_24() {
+    let a: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+    let mut p: Ptr<u32> = a.decay();
+    let mut i: i32 = 0;
+    let mut result: u32 = ({
+        match ({ 1_u32 }, {
+            let __tmp_75 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
+            __tmp_75
+        }) {
+            (__tmp_74, __tmp_75) => __tmp_75.with_mut(|__tmp_75| {
+                (*__tmp_75) = (((*__tmp_75) as u32).wrapping_add((__tmp_74 as u32))) as u32;
+                (*__tmp_75).clone()
+            }),
+        }
+    });
+    printf!(
+        b"boxed compound %d %d %d %d\n",
+        i,
+        (result as i32),
+        ((*a.borrow())[(0) as usize] as i32),
+        ((p.read()) as i32)
+    );
+    (*a.borrow_mut())[(0) as usize] = 0_u32;
+    i = 0;
+    result = ({
+        match ({ 1_u32 }, {
+            let __tmp_77 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
+            __tmp_77
+        }) {
+            (__tmp_76, __tmp_77) => __tmp_77.with_mut(|__tmp_77| {
+                (*__tmp_77) = __tmp_76;
+                (*__tmp_77).clone()
+            }),
+        }
+    });
+    printf!(
+        b"boxed simple %d %d %d %d\n",
+        i,
+        (result as i32),
+        ((*a.borrow())[(0) as usize] as i32),
+        ((p.read()) as i32)
+    );
+    result = ({
+        match ({ 1_u32 }, {
+            let __tmp_79 = saved_25.with(|v| v.decay()).offset(
+                ({
+                    let __idx0 = (0) as usize;
+                    saved_25.with(|rc| rc.borrow()[__idx0])
+                }),
+            );
+            __tmp_79
+        }) {
+            (__tmp_78, __tmp_79) => __tmp_79.with_mut(|__tmp_79| {
+                (*__tmp_79) = (((*__tmp_79) as u32).wrapping_add((__tmp_78 as u32))) as u32;
+                (*__tmp_79).clone()
+            }),
+        }
+    });
+    printf!(
+        b"static array %d %d\n",
+        (result as i32),
+        (({
+            let __idx0 = (0) as usize;
+            saved_25.with(|rc| rc.borrow()[__idx0])
+        }) as i32)
+    );
+}
+pub fn test_boxed_array_26() {
+    let a: Value<Box<[i16]>> = Rc::new(RefCell::new(Box::new([0_i16, 20_i16, 30_i16])));
+    let mut p: Ptr<i16> = a.decay();
+    let mut i: i32 = 0;
+    let mut result: i16 = ({
+        match ({ 1 }, {
+            let __tmp_81 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
+            __tmp_81
+        }) {
+            (__tmp_80, __tmp_81) => __tmp_81.with_mut(|__tmp_81| {
+                (*__tmp_81) = (((*__tmp_81) as i32) + (__tmp_80 as i32)) as i16;
+                (*__tmp_81).clone()
+            }),
+        }
+    });
+    printf!(
+        b"boxed compound %d %d %d %d\n",
+        i,
+        (result as i32),
+        ((*a.borrow())[(0) as usize] as i32),
+        ((p.read()) as i32)
+    );
+    (*a.borrow_mut())[(0) as usize] = 0_i16;
+    i = 0;
+    result = ({
+        match ({ 1_i16 }, {
+            let __tmp_83 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
+            __tmp_83
+        }) {
+            (__tmp_82, __tmp_83) => __tmp_83.with_mut(|__tmp_83| {
+                (*__tmp_83) = __tmp_82;
+                (*__tmp_83).clone()
+            }),
+        }
+    });
+    printf!(
+        b"boxed simple %d %d %d %d\n",
+        i,
+        (result as i32),
+        ((*a.borrow())[(0) as usize] as i32),
+        ((p.read()) as i32)
+    );
+    result = ({
+        match ({ 1 }, {
+            let __tmp_85 = saved_27.with(|v| v.decay()).offset(
+                ({
+                    let __idx0 = (0) as usize;
+                    saved_27.with(|rc| rc.borrow()[__idx0])
+                }),
+            );
+            __tmp_85
+        }) {
+            (__tmp_84, __tmp_85) => __tmp_85.with_mut(|__tmp_85| {
+                (*__tmp_85) = (((*__tmp_85) as i32) + (__tmp_84 as i32)) as i16;
+                (*__tmp_85).clone()
+            }),
+        }
+    });
+    printf!(
+        b"static array %d %d\n",
+        (result as i32),
+        (({
+            let __idx0 = (0) as usize;
+            saved_27.with(|rc| rc.borrow()[__idx0])
+        }) as i32)
+    );
+}
+thread_local!(
+    static saved_25: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+);
+thread_local!(
+    static saved_27: Value<Box<[i16]>> = Rc::new(RefCell::new(Box::new([0_i16, 20_i16, 30_i16])));
+);
+thread_local!(
+    pub static global_array_28: Value<Box<[u32]>> =
+        Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
+);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -854,9 +1107,9 @@ fn main_0() -> i32 {
                 0
             )),
         ) {
-            (__tmp_67, __tmp_68) => __tmp_68.with_mut(|__tmp_68| {
-                (*__tmp_68) = (((*__tmp_68) as u32).wrapping_add((__tmp_67 as u32))) as u32;
-                (*__tmp_68).clone()
+            (__tmp_86, __tmp_87) => __tmp_87.with_mut(|__tmp_87| {
+                (*__tmp_87) = (((*__tmp_87) as u32).wrapping_add((__tmp_86 as u32))) as u32;
+                (*__tmp_87).clone()
             }),
         }
     });
@@ -868,6 +1121,33 @@ fn main_0() -> i32 {
     );
     ({ test_borrows_12() });
     ({ test_binding_18() });
+    ({ test_alias_scopes_23(10_i16) });
+    ({ test_boxed_array_24() });
+    ({ test_boxed_array_26() });
+    let mut global_result: u32 = ({
+        match ({ 1_u32 }, {
+            let __tmp_89 = global_array_28.with(|v| v.decay()).offset(
+                ({
+                    let __idx0 = (0) as usize;
+                    global_array_28.with(|rc| rc.borrow()[__idx0])
+                }),
+            );
+            __tmp_89
+        }) {
+            (__tmp_88, __tmp_89) => __tmp_89.with_mut(|__tmp_89| {
+                (*__tmp_89) = (((*__tmp_89) as u32).wrapping_add((__tmp_88 as u32))) as u32;
+                (*__tmp_89).clone()
+            }),
+        }
+    });
+    printf!(
+        b"global array %u %u\n",
+        global_result,
+        ({
+            let __idx0 = (0) as usize;
+            global_array_28.with(|rc| rc.borrow()[__idx0])
+        })
+    );
     return 0;
 }
 pub trait IndexedBindingImpl {
@@ -889,4 +1169,7 @@ pub fn __cpp2rust_init_globals() {
     let _ = targets_10.with(|_| ());
     let _ = cursor_11.with(|_| ());
     let _ = selected_values_17.with(|_| ());
+    let _ = initializer_target_20.with(|_| ());
+    let _ = initializer_result_22.with(|_| ());
+    let _ = global_array_28.with(|_| ());
 }

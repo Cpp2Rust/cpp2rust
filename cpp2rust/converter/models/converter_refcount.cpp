@@ -2499,7 +2499,17 @@ void ConverterRefCount::ConvertAssignment(
     auto left = NewTempName();
     auto rhs_value = ConvertFreshRValue(
         rhs, compound ? std::nullopt : std::optional(lhs->getType()));
-    auto lhs_value = ConvertLValue(lhs);
+    std::string lhs_value;
+    auto *subscript =
+        clang::dyn_cast<clang::ArraySubscriptExpr>(lhs->IgnoreParenImpCasts());
+    if (subscript && !IsPointerSubscript(subscript) && !IsUnboxedPlace(lhs)) {
+      // Resolve the index before borrowing the array, as it may read the same
+      // storage. The pointer keeps the selected element, not an active borrow.
+      auto ptr = ConvertFreshPointer(lhs);
+      pending_deref_.set(std::move(ptr), /*fresh=*/true);
+    } else {
+      lhs_value = ConvertLValue(lhs);
+    }
     auto read = std::format("(*{})", left);
     auto value =
         compound ? ConvertCompoundAssignValue(compound, read, right) : right;
@@ -2507,8 +2517,12 @@ void ConverterRefCount::ConvertAssignment(
     // after the right operand, keeping its temporaries alive through the write.
     StrCat("match ({ ", rhs_value, " }, ");
     bool through_pointer = !pending_deref_.empty();
-    StrCat(through_pointer ? "&" : "&mut ");
-    {
+    if (subscript && !IsPointerSubscript(subscript) && !IsUnboxedPlace(lhs)) {
+      // End incidental index borrows before with_mut takes the write borrow.
+      StrCat("{ let ", left, token::kAssign, pending_deref_.take(),
+             token::kSemiColon, left, "}");
+    } else {
+      StrCat(through_pointer ? "&" : "&mut ");
       PushParen paren(*this);
       StrCat(through_pointer ? pending_deref_.take() : lhs_value);
     }
