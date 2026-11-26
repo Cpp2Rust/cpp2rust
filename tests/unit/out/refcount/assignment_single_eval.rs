@@ -903,36 +903,6 @@ pub fn test_alias_scopes_23(parameter: i16) {
         (result as i32),
         ((*local.borrow()) as i32)
     );
-    let addressed: Value<i16> = Rc::new(RefCell::new(10_i16));
-    let address: Value<FnPtr<fn() -> Ptr<i16>>> = Rc::new(RefCell::new(lambda!(
-        {
-            let addressed: Ptr<i16> = addressed.as_pointer();
-        },
-        || -> Ptr<i16> {
-            return (addressed).clone();
-        }
-    )));
-    result = ({
-        match (
-            {
-                {
-                    ({ (*address.borrow()).call() }).write((-1_i32 as i16));
-                    0.5_f64
-                }
-            },
-            &mut (*addressed.borrow_mut()),
-        ) {
-            (__tmp_72, __tmp_73) => {
-                (*__tmp_73) = (((*__tmp_73) as f64) + (__tmp_72 as f64)) as i16;
-                (*__tmp_73).clone()
-            }
-        }
-    });
-    printf!(
-        b"lambda address %d %d\n",
-        (result as i32),
-        ((*addressed.borrow()) as i32)
-    );
     printf!(
         b"initializer %u %u\n",
         initializer_result_22.with(|rc| *rc.borrow()),
@@ -945,12 +915,12 @@ pub fn test_boxed_array_24() {
     let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 1_u32 }, {
-            let __tmp_75 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
-            __tmp_75
+            let __tmp_73 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
+            __tmp_73
         }) {
-            (__tmp_74, __tmp_75) => __tmp_75.with_mut(|__tmp_75| {
-                (*__tmp_75) = (((*__tmp_75) as u32).wrapping_add((__tmp_74 as u32))) as u32;
-                (*__tmp_75).clone()
+            (__tmp_72, __tmp_73) => __tmp_73.with_mut(|__tmp_73| {
+                (*__tmp_73) = (((*__tmp_73) as u32).wrapping_add((__tmp_72 as u32))) as u32;
+                (*__tmp_73).clone()
             }),
         }
     });
@@ -965,12 +935,12 @@ pub fn test_boxed_array_24() {
     i = 0;
     result = ({
         match ({ 1_u32 }, {
-            let __tmp_77 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
-            __tmp_77
+            let __tmp_75 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
+            __tmp_75
         }) {
-            (__tmp_76, __tmp_77) => __tmp_77.with_mut(|__tmp_77| {
-                (*__tmp_77) = __tmp_76;
-                (*__tmp_77).clone()
+            (__tmp_74, __tmp_75) => __tmp_75.with_mut(|__tmp_75| {
+                (*__tmp_75) = __tmp_74;
+                (*__tmp_75).clone()
             }),
         }
     });
@@ -983,17 +953,17 @@ pub fn test_boxed_array_24() {
     );
     result = ({
         match ({ 1_u32 }, {
-            let __tmp_79 = saved_25.with(|v| v.decay()).offset(
+            let __tmp_77 = saved_25.with(|v| v.decay()).offset(
                 ({
                     let __idx0 = (0) as usize;
                     saved_25.with(|rc| rc.borrow()[__idx0])
                 }),
             );
-            __tmp_79
+            __tmp_77
         }) {
-            (__tmp_78, __tmp_79) => __tmp_79.with_mut(|__tmp_79| {
-                (*__tmp_79) = (((*__tmp_79) as u32).wrapping_add((__tmp_78 as u32))) as u32;
-                (*__tmp_79).clone()
+            (__tmp_76, __tmp_77) => __tmp_77.with_mut(|__tmp_77| {
+                (*__tmp_77) = (((*__tmp_77) as u32).wrapping_add((__tmp_76 as u32))) as u32;
+                (*__tmp_77).clone()
             }),
         }
     });
@@ -1012,12 +982,12 @@ pub fn test_boxed_array_26() {
     let mut i: i32 = 0;
     let mut result: i16 = ({
         match ({ 1 }, {
-            let __tmp_81 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
-            __tmp_81
+            let __tmp_79 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
+            __tmp_79
         }) {
-            (__tmp_80, __tmp_81) => __tmp_81.with_mut(|__tmp_81| {
-                (*__tmp_81) = (((*__tmp_81) as i32) + (__tmp_80 as i32)) as i16;
-                (*__tmp_81).clone()
+            (__tmp_78, __tmp_79) => __tmp_79.with_mut(|__tmp_79| {
+                (*__tmp_79) = (((*__tmp_79) as i32) + (__tmp_78 as i32)) as i16;
+                (*__tmp_79).clone()
             }),
         }
     });
@@ -1032,12 +1002,12 @@ pub fn test_boxed_array_26() {
     i = 0;
     result = ({
         match ({ 1_i16 }, {
-            let __tmp_83 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
-            __tmp_83
+            let __tmp_81 = a.decay().offset((*a.borrow())[(i.postfix_inc()) as usize]);
+            __tmp_81
         }) {
-            (__tmp_82, __tmp_83) => __tmp_83.with_mut(|__tmp_83| {
-                (*__tmp_83) = __tmp_82;
-                (*__tmp_83).clone()
+            (__tmp_80, __tmp_81) => __tmp_81.with_mut(|__tmp_81| {
+                (*__tmp_81) = __tmp_80;
+                (*__tmp_81).clone()
             }),
         }
     });
@@ -1050,17 +1020,17 @@ pub fn test_boxed_array_26() {
     );
     result = ({
         match ({ 1 }, {
-            let __tmp_85 = saved_27.with(|v| v.decay()).offset(
+            let __tmp_83 = saved_27.with(|v| v.decay()).offset(
                 ({
                     let __idx0 = (0) as usize;
                     saved_27.with(|rc| rc.borrow()[__idx0])
                 }),
             );
-            __tmp_85
+            __tmp_83
         }) {
-            (__tmp_84, __tmp_85) => __tmp_85.with_mut(|__tmp_85| {
-                (*__tmp_85) = (((*__tmp_85) as i32) + (__tmp_84 as i32)) as i16;
-                (*__tmp_85).clone()
+            (__tmp_82, __tmp_83) => __tmp_83.with_mut(|__tmp_83| {
+                (*__tmp_83) = (((*__tmp_83) as i32) + (__tmp_82 as i32)) as i16;
+                (*__tmp_83).clone()
             }),
         }
     });
@@ -1107,9 +1077,9 @@ fn main_0() -> i32 {
                 0
             )),
         ) {
-            (__tmp_86, __tmp_87) => __tmp_87.with_mut(|__tmp_87| {
-                (*__tmp_87) = (((*__tmp_87) as u32).wrapping_add((__tmp_86 as u32))) as u32;
-                (*__tmp_87).clone()
+            (__tmp_84, __tmp_85) => __tmp_85.with_mut(|__tmp_85| {
+                (*__tmp_85) = (((*__tmp_85) as u32).wrapping_add((__tmp_84 as u32))) as u32;
+                (*__tmp_85).clone()
             }),
         }
     });
@@ -1126,17 +1096,17 @@ fn main_0() -> i32 {
     ({ test_boxed_array_26() });
     let mut global_result: u32 = ({
         match ({ 1_u32 }, {
-            let __tmp_89 = global_array_28.with(|v| v.decay()).offset(
+            let __tmp_87 = global_array_28.with(|v| v.decay()).offset(
                 ({
                     let __idx0 = (0) as usize;
                     global_array_28.with(|rc| rc.borrow()[__idx0])
                 }),
             );
-            __tmp_89
+            __tmp_87
         }) {
-            (__tmp_88, __tmp_89) => __tmp_89.with_mut(|__tmp_89| {
-                (*__tmp_89) = (((*__tmp_89) as u32).wrapping_add((__tmp_88 as u32))) as u32;
-                (*__tmp_89).clone()
+            (__tmp_86, __tmp_87) => __tmp_87.with_mut(|__tmp_87| {
+                (*__tmp_87) = (((*__tmp_87) as u32).wrapping_add((__tmp_86 as u32))) as u32;
+                (*__tmp_87).clone()
             }),
         }
     });

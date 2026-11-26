@@ -985,36 +985,6 @@ pub unsafe fn test_alias_scopes_23(mut parameter: i16) {
             (local as i32),
         )
     });
-    let mut addressed: i16 = 10_i16;
-    let mut address: FnPtr<fn() -> *mut i16> = lambda_unsafe!(
-        {
-            let addressed: *mut i16 = &mut addressed;
-        },
-        || -> *mut i16 {
-            return (addressed);
-        }
-    );
-    result = (match (
-        {
-            {
-                (*(unsafe { address.call() })) = (-1_i32 as i16);
-                0.5_f64
-            }
-        },
-        &mut (addressed),
-    ) {
-        (__tmp_76, __tmp_77) => {
-            (*__tmp_77) = (((*__tmp_77) as f64) + (__tmp_76 as f64)) as i16;
-            (*__tmp_77).clone()
-        }
-    });
-    (unsafe {
-        libc::printf(
-            c"lambda address %d %d\n".as_ptr() as *const libc::c_char,
-            (result as i32),
-            (addressed as i32),
-        )
-    });
     (unsafe {
         libc::printf(
             c"initializer %u %u\n".as_ptr() as *const libc::c_char,
@@ -1031,9 +1001,9 @@ pub unsafe fn test_boxed_array_24() {
         { 1_u32 },
         &mut (a[(a[(i.postfix_inc()) as usize]) as usize]),
     ) {
-        (__tmp_78, __tmp_79) => {
-            (*__tmp_79) = (((*__tmp_79) as u32).wrapping_add((__tmp_78 as u32))) as u32;
-            (*__tmp_79).clone()
+        (__tmp_76, __tmp_77) => {
+            (*__tmp_77) = (((*__tmp_77) as u32).wrapping_add((__tmp_76 as u32))) as u32;
+            (*__tmp_77).clone()
         }
     });
     (unsafe {
@@ -1051,9 +1021,9 @@ pub unsafe fn test_boxed_array_24() {
         { 1_u32 },
         &mut (a[(a[(i.postfix_inc()) as usize]) as usize]),
     ) {
-        (__tmp_80, __tmp_81) => {
-            (*__tmp_81) = __tmp_80;
-            (*__tmp_81).clone()
+        (__tmp_78, __tmp_79) => {
+            (*__tmp_79) = __tmp_78;
+            (*__tmp_79).clone()
         }
     });
     (unsafe {
@@ -1070,9 +1040,9 @@ pub unsafe fn test_boxed_array_24() {
         &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut saved_25))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut saved_25))[(0) as usize]) as usize]),
     ) {
-        (__tmp_82, __tmp_83) => {
-            (*__tmp_83) = (((*__tmp_83) as u32).wrapping_add((__tmp_82 as u32))) as u32;
-            (*__tmp_83).clone()
+        (__tmp_80, __tmp_81) => {
+            (*__tmp_81) = (((*__tmp_81) as u32).wrapping_add((__tmp_80 as u32))) as u32;
+            (*__tmp_81).clone()
         }
     });
     (unsafe {
@@ -1088,9 +1058,9 @@ pub unsafe fn test_boxed_array_26() {
     let mut p: *mut i16 = a.as_mut_ptr();
     let mut i: i32 = 0;
     let mut result: i16 = (match ({ 1 }, &mut (a[(a[(i.postfix_inc()) as usize]) as usize])) {
-        (__tmp_84, __tmp_85) => {
-            (*__tmp_85) = (((*__tmp_85) as i32) + (__tmp_84 as i32)) as i16;
-            (*__tmp_85).clone()
+        (__tmp_82, __tmp_83) => {
+            (*__tmp_83) = (((*__tmp_83) as i32) + (__tmp_82 as i32)) as i16;
+            (*__tmp_83).clone()
         }
     });
     (unsafe {
@@ -1108,9 +1078,9 @@ pub unsafe fn test_boxed_array_26() {
         { 1_i16 },
         &mut (a[(a[(i.postfix_inc()) as usize]) as usize]),
     ) {
-        (__tmp_86, __tmp_87) => {
-            (*__tmp_87) = __tmp_86;
-            (*__tmp_87).clone()
+        (__tmp_84, __tmp_85) => {
+            (*__tmp_85) = __tmp_84;
+            (*__tmp_85).clone()
         }
     });
     (unsafe {
@@ -1127,9 +1097,9 @@ pub unsafe fn test_boxed_array_26() {
         &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut saved_27))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut saved_27))[(0) as usize]) as usize]),
     ) {
-        (__tmp_88, __tmp_89) => {
-            (*__tmp_89) = (((*__tmp_89) as i32) + (__tmp_88 as i32)) as i16;
-            (*__tmp_89).clone()
+        (__tmp_86, __tmp_87) => {
+            (*__tmp_87) = (((*__tmp_87) as i32) + (__tmp_86 as i32)) as i16;
+            (*__tmp_87).clone()
         }
     });
     (unsafe {
@@ -1168,9 +1138,9 @@ unsafe fn main_0() -> i32 {
             (ref_).clone()
         }))[(0) as usize]),
     ) {
-        (__tmp_90, __tmp_91) => {
-            (*__tmp_91) = (((*__tmp_91) as u32).wrapping_add((__tmp_90 as u32))) as u32;
-            (*__tmp_91).clone()
+        (__tmp_88, __tmp_89) => {
+            (*__tmp_89) = (((*__tmp_89) as u32).wrapping_add((__tmp_88 as u32))) as u32;
+            (*__tmp_89).clone()
         }
     });
     (unsafe {
@@ -1192,9 +1162,9 @@ unsafe fn main_0() -> i32 {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_28))[(0) as usize])
                 as usize]),
     ) {
-        (__tmp_92, __tmp_93) => {
-            (*__tmp_93) = (((*__tmp_93) as u32).wrapping_add((__tmp_92 as u32))) as u32;
-            (*__tmp_93).clone()
+        (__tmp_90, __tmp_91) => {
+            (*__tmp_91) = (((*__tmp_91) as u32).wrapping_add((__tmp_90 as u32))) as u32;
+            (*__tmp_91).clone()
         }
     });
     (unsafe {

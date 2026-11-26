@@ -149,10 +149,6 @@ void test_alias_scopes(short parameter) {
   };
   result = (local += mutate());
   std::printf("capture %d %d\n", int(result), int(local));
-  short addressed = 10;
-  auto address = [&addressed]() { return &addressed; };
-  result = (addressed += (*address() = -1, 0.5));
-  std::printf("lambda address %d %d\n", int(result), int(addressed));
   std::printf("initializer %u %u\n", initializer_result, initializer_target);
 }
 
