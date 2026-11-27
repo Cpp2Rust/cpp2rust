@@ -1425,6 +1425,66 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([10, 20])));
+    let mut index: i32 = 1;
+    let mut value: i32 = ({
+        (*a.borrow_mut())[(index) as usize] = 99;
+        (*a.borrow())[(index) as usize]
+    });
+    printf!(
+        b"stable index %d %d %d %d\n",
+        index,
+        value,
+        (*a.borrow())[(0) as usize],
+        (*a.borrow())[(1) as usize]
+    );
+    value = ({
+        (*a.borrow_mut())[(index - 1) as usize] = 42;
+        (*a.borrow())[(index - 1) as usize]
+    });
+    printf!(
+        b"stable arithmetic %d %d %d\n",
+        value,
+        (*a.borrow())[(0) as usize],
+        (*a.borrow())[(1) as usize]
+    );
+    let mut selector: Index_35 = Index_35 { value: 1 };
+    value = ({
+        (*a.borrow_mut())[(selector.value) as usize] = 88;
+        (*a.borrow())[(selector.value) as usize]
+    });
+    let rows: Value<Box<[Box<[i32]>]>> =
+        Rc::new(RefCell::new(Box::new([Box::new([1, 2]), Box::new([3, 4])])));
+    let mut row_value: i32 = ({
+        (*rows.borrow_mut())[(index) as usize][(index) as usize] = 55;
+        (*rows.borrow())[(index) as usize][(index) as usize]
+    });
+    printf!(
+        b"stable composite %d %d %d\n",
+        value,
+        (*a.borrow())[(1) as usize],
+        row_value
+    );
+    let alias: Ptr<i32> = a.decay().offset(0);
+    alias.write(0);
+    let __rhs = ({
+        match ({ 1 }, {
+            let __tmp_103 = a.decay().offset((alias.read()));
+            __tmp_103
+        }) {
+            (__tmp_102, __tmp_103) => __tmp_103.with_mut(|__tmp_103| {
+                (*__tmp_103) = __tmp_102;
+                (*__tmp_103).clone()
+            }),
+        }
+    });
+    value = __rhs;
+    printf!(
+        b"aliased index %d %d %d\n",
+        value,
+        (*a.borrow())[(0) as usize],
+        (*a.borrow())[(1) as usize]
+    );
     ({ test_local_members_31() });
     ({ test_global_members_32() });
     ({ test_static_members_33() });
@@ -1447,9 +1507,9 @@ fn main_0() -> i32 {
                 0
             )),
         ) {
-            (__tmp_102, __tmp_103) => __tmp_103.with_mut(|__tmp_103| {
-                (*__tmp_103) = (((*__tmp_103) as u32).wrapping_add((__tmp_102 as u32))) as u32;
-                (*__tmp_103).clone()
+            (__tmp_104, __tmp_105) => __tmp_105.with_mut(|__tmp_105| {
+                (*__tmp_105) = (((*__tmp_105) as u32).wrapping_add((__tmp_104 as u32))) as u32;
+                (*__tmp_105).clone()
             }),
         }
     });
@@ -1466,17 +1526,17 @@ fn main_0() -> i32 {
     ({ test_boxed_array_26() });
     let mut global_result: u32 = ({
         match ({ 1_u32 }, {
-            let __tmp_105 = global_array_28.with(|v| v.decay()).offset(
+            let __tmp_107 = global_array_28.with(|v| v.decay()).offset(
                 ({
                     let __idx0 = (0) as usize;
                     global_array_28.with(|rc| rc.borrow()[__idx0])
                 }),
             );
-            __tmp_105
+            __tmp_107
         }) {
-            (__tmp_104, __tmp_105) => __tmp_105.with_mut(|__tmp_105| {
-                (*__tmp_105) = (((*__tmp_105) as u32).wrapping_add((__tmp_104 as u32))) as u32;
-                (*__tmp_105).clone()
+            (__tmp_106, __tmp_107) => __tmp_107.with_mut(|__tmp_107| {
+                (*__tmp_107) = (((*__tmp_107) as u32).wrapping_add((__tmp_106 as u32))) as u32;
+                (*__tmp_107).clone()
             }),
         }
     });
@@ -1491,7 +1551,7 @@ fn main_0() -> i32 {
     i = 0;
     result = ({
         match ({ 1_u32 }, {
-            let __tmp_107 = global_rows_29
+            let __tmp_109 = global_rows_29
                 .with(|v| v.decay())
                 .offset(
                     ({
@@ -1502,11 +1562,11 @@ fn main_0() -> i32 {
                 )
                 .decay()
                 .offset(0);
-            __tmp_107
+            __tmp_109
         }) {
-            (__tmp_106, __tmp_107) => __tmp_107.with_mut(|__tmp_107| {
-                (*__tmp_107) = (((*__tmp_107) as u32).wrapping_add((__tmp_106 as u32))) as u32;
-                (*__tmp_107).clone()
+            (__tmp_108, __tmp_109) => __tmp_109.with_mut(|__tmp_109| {
+                (*__tmp_109) = (((*__tmp_109) as u32).wrapping_add((__tmp_108 as u32))) as u32;
+                (*__tmp_109).clone()
             }),
         }
     });
@@ -1526,6 +1586,12 @@ fn main_0() -> i32 {
         })
     );
     return 0;
+}
+#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[byte_size(4)]
+pub struct Index_35 {
+    #[offset(0)]
+    pub value: i32,
 }
 pub trait IndexedBindingImpl {
     fn get_1_0(&self) -> Ptr<u32>;

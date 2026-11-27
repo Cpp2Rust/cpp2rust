@@ -205,6 +205,23 @@ void test_static_members() {
 #undef TEST_MEMBERS
 
 int main() {
+  int a[2] = {10, 20};
+  int index = 1;
+  int value = (a[index] = 99);
+  std::printf("stable index %d %d %d %d\n", index, value, a[0], a[1]);
+  value = (a[index - 1] = 42);
+  std::printf("stable arithmetic %d %d %d\n", value, a[0], a[1]);
+  struct Index {
+    int value;
+  } selector{1};
+  value = (a[selector.value] = 88);
+  int rows[2][2] = {{1, 2}, {3, 4}};
+  int row_value = (rows[index][index] = 55);
+  std::printf("stable composite %d %d %d\n", value, a[1], row_value);
+  int &alias = a[0];
+  alias = 0;
+  value = (a[alias] = 1);
+  std::printf("aliased index %d %d %d\n", value, a[0], a[1]);
   test_local_members();
   test_global_members();
   test_static_members();

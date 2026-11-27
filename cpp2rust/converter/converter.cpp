@@ -5127,14 +5127,70 @@ bool Converter::NeedsAssignmentBinding(
     }
     if (const auto *subscript =
             clang::dyn_cast<clang::ArraySubscriptExpr>(base);
-        subscript && subscript->getIdx()->isIntegerConstantExpr(ctx_) &&
-        !lhs->HasSideEffects(ctx_)) {
-      const auto *array = clang::dyn_cast<clang::DeclRefExpr>(
-          subscript->getBase()->IgnoreParenImpCasts());
+        subscript && !lhs->HasSideEffects(ctx_)) {
+      const auto *root = subscript->getBase()->IgnoreParenImpCasts();
+      while (const auto *row =
+                 clang::dyn_cast<clang::ArraySubscriptExpr>(root)) {
+        root = row->getBase()->IgnoreParenImpCasts();
+      }
+      const auto *array = clang::dyn_cast<clang::DeclRefExpr>(root);
       const auto *decl =
           array ? clang::dyn_cast<clang::VarDecl>(array->getDecl()) : nullptr;
       if (decl && !decl->isImplicit() && decl->getType()->isArrayType()) {
-        return false;
+        // An index made from independent by-value variables cannot change when
+        // this array element is stored. References and indirect reads can.
+        auto stable_index = [&](auto &&self, const clang::Expr *expr) -> bool {
+          if (expr->isIntegerConstantExpr(ctx_)) {
+            return true;
+          }
+          expr = expr->IgnoreParenImpCasts();
+          if (const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(expr)) {
+            const auto *index = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
+            return index && index != decl && !index->isImplicit() &&
+                   !index->getType()->isReferenceType();
+          }
+          if (const auto *member = clang::dyn_cast<clang::MemberExpr>(expr)) {
+            return !member->isArrow() &&
+                   !member->getMemberDecl()->getType()->isReferenceType() &&
+                   self(self, member->getBase());
+          }
+          if (const auto *element =
+                  clang::dyn_cast<clang::ArraySubscriptExpr>(expr)) {
+            return element->getBase()
+                       ->IgnoreParenImpCasts()
+                       ->getType()
+                       ->isArrayType() &&
+                   self(self, element->getBase()) &&
+                   self(self, element->getIdx());
+          }
+          if (const auto *binary = clang::dyn_cast<clang::BinaryOperator>(expr);
+              binary && binary->isPtrMemOp()) {
+            return false;
+          }
+          if (clang::isa<clang::BinaryOperator, clang::ConditionalOperator,
+                         clang::CastExpr>(expr) ||
+              (clang::isa<clang::UnaryOperator>(expr) &&
+               clang::cast<clang::UnaryOperator>(expr)->getOpcode() !=
+                   clang::UO_Deref)) {
+            return std::ranges::all_of(
+                expr->children(), [&](const auto *child) {
+                  const auto *value =
+                      clang::dyn_cast_or_null<clang::Expr>(child);
+                  return value && self(self, value);
+                });
+          }
+          return false;
+        };
+        bool stable = true;
+        for (const auto *element = subscript; element;) {
+          stable &= stable_index(stable_index, element->getIdx());
+          const auto *base = element->getBase()->IgnoreParenImpCasts();
+          stable &= base->getType()->isArrayType();
+          element = clang::dyn_cast<clang::ArraySubscriptExpr>(base);
+        }
+        if (stable) {
+          return false;
+        }
       }
     }
     if (const auto *member = clang::dyn_cast<clang::MemberExpr>(target)) {

@@ -1378,6 +1378,67 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    let mut a: [i32; 2] = [10, 20];
+    let mut index: i32 = 1;
+    let mut value: i32 = ({
+        a[(index) as usize] = 99;
+        a[(index) as usize]
+    });
+    (unsafe {
+        libc::printf(
+            c"stable index %d %d %d %d\n".as_ptr() as *const libc::c_char,
+            (index),
+            (value),
+            (a[(0) as usize]),
+            (a[(1) as usize]),
+        )
+    });
+    value = ({
+        a[((index) - (1)) as usize] = 42;
+        a[((index) - (1)) as usize]
+    });
+    (unsafe {
+        libc::printf(
+            c"stable arithmetic %d %d %d\n".as_ptr() as *const libc::c_char,
+            (value),
+            (a[(0) as usize]),
+            (a[(1) as usize]),
+        )
+    });
+    let mut selector: Index_35 = Index_35 { value: 1 };
+    value = ({
+        a[(selector.value) as usize] = 88;
+        a[(selector.value) as usize]
+    });
+    let mut rows: [[i32; 2]; 2] = [[1, 2], [3, 4]];
+    let mut row_value: i32 = ({
+        rows[(index) as usize][(index) as usize] = 55;
+        rows[(index) as usize][(index) as usize]
+    });
+    (unsafe {
+        libc::printf(
+            c"stable composite %d %d %d\n".as_ptr() as *const libc::c_char,
+            (value),
+            (a[(1) as usize]),
+            (row_value),
+        )
+    });
+    let alias: *mut i32 = &mut a[(0) as usize];
+    (*alias) = 0;
+    value = (match ({ 1 }, &mut (a[(*alias) as usize])) {
+        (__tmp_106, __tmp_107) => {
+            (*__tmp_107) = __tmp_106;
+            (*__tmp_107).clone()
+        }
+    });
+    (unsafe {
+        libc::printf(
+            c"aliased index %d %d %d\n".as_ptr() as *const libc::c_char,
+            (value),
+            (a[(0) as usize]),
+            (a[(1) as usize]),
+        )
+    });
     (unsafe { test_local_members_31() });
     (unsafe { test_global_members_32() });
     (unsafe { test_static_members_33() });
@@ -1396,9 +1457,9 @@ unsafe fn main_0() -> i32 {
             (ref_).clone()
         }))[(0) as usize]),
     ) {
-        (__tmp_106, __tmp_107) => {
-            (*__tmp_107) = (((*__tmp_107) as u32).wrapping_add((__tmp_106 as u32))) as u32;
-            (*__tmp_107).clone()
+        (__tmp_108, __tmp_109) => {
+            (*__tmp_109) = (((*__tmp_109) as u32).wrapping_add((__tmp_108 as u32))) as u32;
+            (*__tmp_109).clone()
         }
     });
     (unsafe {
@@ -1420,9 +1481,9 @@ unsafe fn main_0() -> i32 {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_28))[(0) as usize])
                 as usize]),
     ) {
-        (__tmp_108, __tmp_109) => {
-            (*__tmp_109) = (((*__tmp_109) as u32).wrapping_add((__tmp_108 as u32))) as u32;
-            (*__tmp_109).clone()
+        (__tmp_110, __tmp_111) => {
+            (*__tmp_111) = (((*__tmp_111) as u32).wrapping_add((__tmp_110 as u32))) as u32;
+            (*__tmp_111).clone()
         }
     });
     (unsafe {
@@ -1439,9 +1500,9 @@ unsafe fn main_0() -> i32 {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_29))
                 [(i.postfix_inc()) as usize][(0) as usize]) as usize][(0) as usize]),
     ) {
-        (__tmp_110, __tmp_111) => {
-            (*__tmp_111) = (((*__tmp_111) as u32).wrapping_add((__tmp_110 as u32))) as u32;
-            (*__tmp_111).clone()
+        (__tmp_112, __tmp_113) => {
+            (*__tmp_113) = (((*__tmp_113) as u32).wrapping_add((__tmp_112 as u32))) as u32;
+            (*__tmp_113).clone()
         }
     });
     (unsafe {
@@ -1456,6 +1517,11 @@ unsafe fn main_0() -> i32 {
         )
     });
     return 0;
+}
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+pub struct Index_35 {
+    pub value: i32,
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const global_5);
