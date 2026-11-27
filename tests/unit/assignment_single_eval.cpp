@@ -222,6 +222,24 @@ int main() {
   alias = 0;
   value = (a[alias] = 1);
   std::printf("aliased index %d %d %d\n", value, a[0], a[1]);
+  int *pointer = a;
+  int (&reference)[2] = a;
+  value = (pointer[index] = 66);
+  int reference_value = (reference[index] = 77);
+  int deref_value = (*pointer = 55);
+  std::printf("stable indirect %d %d %d %d %d\n", value, reference_value,
+              deref_value, a[0], a[1]);
+  int self_index = 0;
+  int *self = &self_index;
+  value = (self[self_index] = 1);
+  std::printf("aliased indirect %d %d\n", value, self_index);
+  int captured_index = 0;
+  int *captured_pointer = &captured_index;
+  auto assign_captured = [&] {
+    return (captured_pointer[captured_index] = 10000);
+  };
+  value = assign_captured();
+  std::printf("captured indirect %d %d\n", value, captured_index);
   test_local_members();
   test_global_members();
   test_static_members();

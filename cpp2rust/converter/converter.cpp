@@ -5071,6 +5071,19 @@ bool Converter::NeedsAssignmentBinding(
   const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(target);
   const auto *var =
       ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+  auto may_alias = [&](const clang::VarDecl *decl) {
+    if (boxed_vars_) {
+      return boxed_vars_->contains(decl);
+    }
+    if (!decl->getType()->isScalarType() || decl->isInitCapture()) {
+      return true;
+    }
+    auto [entry, inserted] = assignment_vars_.try_emplace(curr_function_);
+    if (inserted) {
+      FindAssignmentAliases(curr_function_->getBody(), entry->second);
+    }
+    return entry->second.contains(nullptr) || entry->second.contains(decl);
+  };
   bool rhs_effects = rhs->HasSideEffects(ctx_);
   if (var && !var->isImplicit()) {
     // A variable's storage never changes. Only compound assignments can read
@@ -5101,17 +5114,7 @@ bool Converter::NeedsAssignmentBinding(
       });
     };
     if (!refers_to_var(refers_to_var, rhs)) {
-      if (boxed_vars_) {
-        return boxed_vars_->contains(var);
-      }
-      if (!var->getType()->isScalarType() || var->isInitCapture()) {
-        return true;
-      }
-      auto [entry, inserted] = assignment_vars_.try_emplace(curr_function_);
-      if (inserted) {
-        FindAssignmentAliases(curr_function_->getBody(), entry->second);
-      }
-      return entry->second.contains(nullptr) || entry->second.contains(var);
+      return may_alias(var);
     }
     return true;
   }
@@ -5210,6 +5213,43 @@ bool Converter::NeedsAssignmentBinding(
         call && call->getOperator() == clang::OO_Subscript &&
         GetEnclosingObject(call) && !call->getArg(0)->HasSideEffects(ctx_) &&
         call->getArg(1)->isIntegerConstantExpr(ctx_)) {
+      return false;
+    }
+    // Indirect places can also be reread when all values used to select them
+    // are local scalars that no pointer can modify. Reference bindings do not
+    // rebind, but reading through a reference is not an isolated scalar read.
+    auto stable_reads = [&](auto &&self, const clang::Stmt *stmt) -> bool {
+      if (const auto *expr = clang::dyn_cast<clang::Expr>(stmt);
+          expr && expr->isIntegerConstantExpr(ctx_)) {
+        return true;
+      }
+      if (clang::isa<clang::CallExpr>(stmt)) {
+        return false;
+      }
+      if (const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(stmt)) {
+        const auto *decl = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
+        if (!decl || decl->isImplicit()) {
+          return false;
+        }
+      }
+      if (const auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(stmt);
+          cast && cast->getCastKind() == clang::CK_LValueToRValue) {
+        const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(
+            cast->getSubExpr()->IgnoreParenImpCasts());
+        const auto *read =
+            ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+        return read && !read->isImplicit() && curr_function_ &&
+               read->getDeclContext() == curr_function_ &&
+               (read->isLocalVarDecl() ||
+                clang::isa<clang::ParmVarDecl>(read)) &&
+               !IsGlobalVar(read) && !read->isInitCapture() &&
+               read->getType()->isScalarType() && !may_alias(read);
+      }
+      return std::ranges::all_of(stmt->children(), [&](const auto *child) {
+        return !child || self(self, child);
+      });
+    };
+    if (!lhs->HasSideEffects(ctx_) && stable_reads(stable_reads, lhs)) {
       return false;
     }
   }

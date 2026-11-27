@@ -2517,9 +2517,11 @@ void ConverterRefCount::ConvertAssignment(
     bool fixed_index = subscript && decl && !decl->isImplicit() &&
                        decl->getType()->isArrayType() &&
                        subscript->getIdx()->isIntegerConstantExpr(ctx_);
-    bool boxed_array = subscript && !IsPointerSubscript(subscript) &&
-                       !IsUnboxedPlace(base) && !fixed_index;
-    if (boxed_array) {
+    bool staged_subscript =
+        subscript && !fixed_index &&
+        ((!IsPointerSubscript(subscript) && !IsUnboxedPlace(base)) ||
+         (IsPointerSubscript(subscript) && ReadsMemory(subscript->getIdx())));
+    if (staged_subscript) {
       // Resolve the index before borrowing the array, as it may read the same
       // storage. The pointer keeps the selected element, not an active borrow.
       auto ptr = ConvertFreshPointer(lhs);
@@ -2534,7 +2536,7 @@ void ConverterRefCount::ConvertAssignment(
     // after the right operand, keeping its temporaries alive through the write.
     StrCat("match ({ ", rhs_value, " }, ");
     bool through_pointer = !pending_deref_.empty();
-    if (boxed_array) {
+    if (staged_subscript) {
       // End incidental index borrows before with_mut takes the write borrow.
       StrCat("{ let ", left, token::kAssign, pending_deref_.take(),
              token::kSemiColon, left, "}");
