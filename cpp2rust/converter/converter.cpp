@@ -5116,6 +5116,27 @@ bool Converter::NeedsAssignmentBinding(
     return true;
   }
   if (!rhs_effects) {
+    // Fixed array elements, including their fields, still select the same
+    // storage after the write. Keep their compact lowering too.
+    const auto *base = target;
+    while (const auto *member = clang::dyn_cast<clang::MemberExpr>(base)) {
+      if (member->isArrow()) {
+        break;
+      }
+      base = member->getBase()->IgnoreParenImpCasts();
+    }
+    if (const auto *subscript =
+            clang::dyn_cast<clang::ArraySubscriptExpr>(base);
+        subscript && subscript->getIdx()->isIntegerConstantExpr(ctx_) &&
+        !lhs->HasSideEffects(ctx_)) {
+      const auto *array = clang::dyn_cast<clang::DeclRefExpr>(
+          subscript->getBase()->IgnoreParenImpCasts());
+      const auto *decl =
+          array ? clang::dyn_cast<clang::VarDecl>(array->getDecl()) : nullptr;
+      if (decl && !decl->isImplicit() && decl->getType()->isArrayType()) {
+        return false;
+      }
+    }
     if (const auto *member = clang::dyn_cast<clang::MemberExpr>(target)) {
       const auto *base = clang::dyn_cast<clang::DeclRefExpr>(
           member->getBase()->IgnoreParenImpCasts());

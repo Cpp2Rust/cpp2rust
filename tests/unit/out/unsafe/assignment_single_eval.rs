@@ -1116,6 +1116,8 @@ static mut saved_27: std::cell::LazyCell<[i16; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_i16, 20_i16, 30_i16] });
 pub static mut global_array_28: std::cell::LazyCell<[u32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_u32, 20_u32, 30_u32] });
+pub static mut global_rows_29: std::cell::LazyCell<[[u32; 2]; 2]> =
+    std::cell::LazyCell::new(|| unsafe { [[0_u32, 10_u32], [20_u32, 30_u32]] });
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
 pub struct IndexedMember {
@@ -1123,7 +1125,7 @@ pub struct IndexedMember {
     pub value: u32,
     pub promoted: i16,
 }
-pub static mut global_members_29: std::cell::LazyCell<[IndexedMember; 2]> =
+pub static mut global_members_30: std::cell::LazyCell<[IndexedMember; 2]> =
     std::cell::LazyCell::new(|| unsafe {
         [
             IndexedMember {
@@ -1138,7 +1140,7 @@ pub static mut global_members_29: std::cell::LazyCell<[IndexedMember; 2]> =
             },
         ]
     });
-pub unsafe fn test_local_members_30() {
+pub unsafe fn test_local_members_31() {
     let mut a: [IndexedMember; 2] = [
         IndexedMember {
             key: 0,
@@ -1214,12 +1216,12 @@ pub unsafe fn test_local_members_30() {
         )
     });
 }
-pub unsafe fn test_global_members_31() {
+pub unsafe fn test_global_members_32() {
     let mut i: i32 = 0;
     let mut result: u32 = (match (
         { 1_u32 },
-        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))
                 [(i.postfix_inc()) as usize]
                 .key) as usize]
             .value),
@@ -1234,17 +1236,17 @@ pub unsafe fn test_global_members_31() {
             c"member unsigned %d %u %u %u\n".as_ptr() as *const libc::c_char,
             (i),
             (result),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(0) as usize]
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))[(0) as usize]
                 .value),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(1) as usize]
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))[(1) as usize]
                 .value),
         )
     });
     i = 0;
     match (
         { 1 },
-        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))
                 [(i.postfix_inc()) as usize]
                 .key) as usize]
             .promoted),
@@ -1257,17 +1259,17 @@ pub unsafe fn test_global_members_31() {
         libc::printf(
             c"member promoted %d %d %d\n".as_ptr() as *const libc::c_char,
             (i),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(0) as usize]
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))[(0) as usize]
                 .promoted as i32),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(1) as usize]
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))[(1) as usize]
                 .promoted as i32),
         )
     });
     i = 0;
     result = (match (
         { 99_u32 },
-        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))
                 [(i.postfix_inc()) as usize]
                 .key) as usize]
             .value),
@@ -1282,19 +1284,19 @@ pub unsafe fn test_global_members_31() {
             c"member simple %d %u %u %u\n".as_ptr() as *const libc::c_char,
             (i),
             (result),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(0) as usize]
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))[(0) as usize]
                 .value),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_29))[(1) as usize]
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_members_30))[(1) as usize]
                 .value),
         )
     });
 }
-pub unsafe fn test_static_members_32() {
+pub unsafe fn test_static_members_33() {
     let mut i: i32 = 0;
     let mut result: u32 = (match (
         { 1_u32 },
-        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(i.postfix_inc()) as usize]
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))[(i.postfix_inc()) as usize]
                 .key) as usize]
             .value),
     ) {
@@ -1308,15 +1310,15 @@ pub unsafe fn test_static_members_32() {
             c"member unsigned %d %u %u %u\n".as_ptr() as *const libc::c_char,
             (i),
             (result),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(0) as usize].value),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(1) as usize].value),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))[(0) as usize].value),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))[(1) as usize].value),
         )
     });
     i = 0;
     match (
         { 1 },
-        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(i.postfix_inc()) as usize]
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))[(i.postfix_inc()) as usize]
                 .key) as usize]
             .promoted),
     ) {
@@ -1328,15 +1330,15 @@ pub unsafe fn test_static_members_32() {
         libc::printf(
             c"member promoted %d %d %d\n".as_ptr() as *const libc::c_char,
             (i),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(0) as usize].promoted as i32),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(1) as usize].promoted as i32),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))[(0) as usize].promoted as i32),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))[(1) as usize].promoted as i32),
         )
     });
     i = 0;
     result = (match (
         { 99_u32 },
-        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(i.postfix_inc()) as usize]
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))[(i.postfix_inc()) as usize]
                 .key) as usize]
             .value),
     ) {
@@ -1350,12 +1352,12 @@ pub unsafe fn test_static_members_32() {
             c"member simple %d %u %u %u\n".as_ptr() as *const libc::c_char,
             (i),
             (result),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(0) as usize].value),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_33))[(1) as usize].value),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))[(0) as usize].value),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut a_34))[(1) as usize].value),
         )
     });
 }
-static mut a_33: std::cell::LazyCell<[IndexedMember; 2]> = std::cell::LazyCell::new(|| unsafe {
+static mut a_34: std::cell::LazyCell<[IndexedMember; 2]> = std::cell::LazyCell::new(|| unsafe {
     [
         IndexedMember {
             key: 0,
@@ -1376,9 +1378,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { test_local_members_30() });
-    (unsafe { test_global_members_31() });
-    (unsafe { test_static_members_32() });
+    (unsafe { test_local_members_31() });
+    (unsafe { test_global_members_32() });
+    (unsafe { test_static_members_33() });
     (unsafe { test_0() });
     (unsafe { test_1() });
     (unsafe { test_2() });
@@ -1430,6 +1432,29 @@ unsafe fn main_0() -> i32 {
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_28))[(0) as usize]),
         )
     });
+    i = 0;
+    result = (match (
+        { 1_u32 },
+        &mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_29))
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_29))
+                [(i.postfix_inc()) as usize][(0) as usize]) as usize][(0) as usize]),
+    ) {
+        (__tmp_110, __tmp_111) => {
+            (*__tmp_111) = (((*__tmp_111) as u32).wrapping_add((__tmp_110 as u32))) as u32;
+            (*__tmp_111).clone()
+        }
+    });
+    (unsafe {
+        libc::printf(
+            c"nested array %d %u %u %u\n".as_ptr() as *const libc::c_char,
+            (i),
+            (result),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_29))[(0) as usize]
+                [(0) as usize]),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_29))[(1) as usize]
+                [(0) as usize]),
+        )
+    });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
@@ -1441,5 +1466,6 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const initializer_target_20);
     std::cell::LazyCell::force(&*&raw const initializer_result_22);
     std::cell::LazyCell::force(&*&raw const global_array_28);
-    std::cell::LazyCell::force(&*&raw const global_members_29);
+    std::cell::LazyCell::force(&*&raw const global_rows_29);
+    std::cell::LazyCell::force(&*&raw const global_members_30);
 }

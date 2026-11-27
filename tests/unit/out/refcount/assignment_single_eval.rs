@@ -1053,6 +1053,12 @@ thread_local!(
     pub static global_array_28: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
 );
+thread_local!(
+    pub static global_rows_29: Value<Box<[Box<[u32]>]>> = Rc::new(RefCell::new(Box::new([
+        Box::new([0_u32, 10_u32]),
+        Box::new([20_u32, 30_u32]),
+    ])));
+);
 #[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
 #[byte_size(12)]
 pub struct IndexedMember {
@@ -1064,7 +1070,7 @@ pub struct IndexedMember {
     pub promoted: i16,
 }
 thread_local!(
-    pub static global_members_29: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
+    pub static global_members_30: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
         IndexedMember {
             key: 0,
             value: 10_u32,
@@ -1077,7 +1083,7 @@ thread_local!(
         },
     ])));
 );
-pub fn test_local_members_30() {
+pub fn test_local_members_31() {
     let a: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
         IndexedMember {
             key: 0,
@@ -1160,15 +1166,15 @@ pub fn test_local_members_30() {
     );
     printf!(b"member alias %u\n", p.with(|__s| __s.value));
 }
-pub fn test_global_members_31() {
+pub fn test_global_members_32() {
     let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 1_u32 }, {
             let __tmp_91 = field_ptr!(
-                global_members_29.with(|v| v.decay()).offset({
+                global_members_30.with(|v| v.decay()).offset({
                     ({
                         let __idx0 = (i.postfix_inc()) as usize;
-                        global_members_29.with(|rc| rc.borrow()[__idx0])
+                        global_members_30.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
                 }),
@@ -1189,14 +1195,14 @@ pub fn test_global_members_31() {
         {
             ({
                 let __idx0 = (0) as usize;
-                global_members_29.with(|rc| rc.borrow()[__idx0])
+                global_members_30.with(|rc| rc.borrow()[__idx0])
             })
             .value
         },
         {
             ({
                 let __idx0 = (1) as usize;
-                global_members_29.with(|rc| rc.borrow()[__idx0])
+                global_members_30.with(|rc| rc.borrow()[__idx0])
             })
             .value
         }
@@ -1205,10 +1211,10 @@ pub fn test_global_members_31() {
     {
         match ({ 1 }, {
             let __tmp_93 = field_ptr!(
-                global_members_29.with(|v| v.decay()).offset({
+                global_members_30.with(|v| v.decay()).offset({
                     ({
                         let __idx0 = (i.postfix_inc()) as usize;
-                        global_members_29.with(|rc| rc.borrow()[__idx0])
+                        global_members_30.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
                 }),
@@ -1227,14 +1233,14 @@ pub fn test_global_members_31() {
         ({
             ({
                 let __idx0 = (0) as usize;
-                global_members_29.with(|rc| rc.borrow()[__idx0])
+                global_members_30.with(|rc| rc.borrow()[__idx0])
             })
             .promoted
         } as i32),
         ({
             ({
                 let __idx0 = (1) as usize;
-                global_members_29.with(|rc| rc.borrow()[__idx0])
+                global_members_30.with(|rc| rc.borrow()[__idx0])
             })
             .promoted
         } as i32)
@@ -1243,10 +1249,10 @@ pub fn test_global_members_31() {
     result = ({
         match ({ 99_u32 }, {
             let __tmp_95 = field_ptr!(
-                global_members_29.with(|v| v.decay()).offset({
+                global_members_30.with(|v| v.decay()).offset({
                     ({
                         let __idx0 = (i.postfix_inc()) as usize;
-                        global_members_29.with(|rc| rc.borrow()[__idx0])
+                        global_members_30.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
                 }),
@@ -1267,28 +1273,28 @@ pub fn test_global_members_31() {
         {
             ({
                 let __idx0 = (0) as usize;
-                global_members_29.with(|rc| rc.borrow()[__idx0])
+                global_members_30.with(|rc| rc.borrow()[__idx0])
             })
             .value
         },
         {
             ({
                 let __idx0 = (1) as usize;
-                global_members_29.with(|rc| rc.borrow()[__idx0])
+                global_members_30.with(|rc| rc.borrow()[__idx0])
             })
             .value
         }
     );
 }
-pub fn test_static_members_32() {
+pub fn test_static_members_33() {
     let mut i: i32 = 0;
     let mut result: u32 = ({
         match ({ 1_u32 }, {
             let __tmp_97 = field_ptr!(
-                a_33.with(|v| v.decay()).offset({
+                a_34.with(|v| v.decay()).offset({
                     ({
                         let __idx0 = (i.postfix_inc()) as usize;
-                        a_33.with(|rc| rc.borrow()[__idx0])
+                        a_34.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
                 }),
@@ -1309,14 +1315,14 @@ pub fn test_static_members_32() {
         {
             ({
                 let __idx0 = (0) as usize;
-                a_33.with(|rc| rc.borrow()[__idx0])
+                a_34.with(|rc| rc.borrow()[__idx0])
             })
             .value
         },
         {
             ({
                 let __idx0 = (1) as usize;
-                a_33.with(|rc| rc.borrow()[__idx0])
+                a_34.with(|rc| rc.borrow()[__idx0])
             })
             .value
         }
@@ -1325,10 +1331,10 @@ pub fn test_static_members_32() {
     {
         match ({ 1 }, {
             let __tmp_99 = field_ptr!(
-                a_33.with(|v| v.decay()).offset({
+                a_34.with(|v| v.decay()).offset({
                     ({
                         let __idx0 = (i.postfix_inc()) as usize;
-                        a_33.with(|rc| rc.borrow()[__idx0])
+                        a_34.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
                 }),
@@ -1347,14 +1353,14 @@ pub fn test_static_members_32() {
         ({
             ({
                 let __idx0 = (0) as usize;
-                a_33.with(|rc| rc.borrow()[__idx0])
+                a_34.with(|rc| rc.borrow()[__idx0])
             })
             .promoted
         } as i32),
         ({
             ({
                 let __idx0 = (1) as usize;
-                a_33.with(|rc| rc.borrow()[__idx0])
+                a_34.with(|rc| rc.borrow()[__idx0])
             })
             .promoted
         } as i32)
@@ -1363,10 +1369,10 @@ pub fn test_static_members_32() {
     result = ({
         match ({ 99_u32 }, {
             let __tmp_101 = field_ptr!(
-                a_33.with(|v| v.decay()).offset({
+                a_34.with(|v| v.decay()).offset({
                     ({
                         let __idx0 = (i.postfix_inc()) as usize;
-                        a_33.with(|rc| rc.borrow()[__idx0])
+                        a_34.with(|rc| rc.borrow()[__idx0])
                     })
                     .key
                 }),
@@ -1387,21 +1393,21 @@ pub fn test_static_members_32() {
         {
             ({
                 let __idx0 = (0) as usize;
-                a_33.with(|rc| rc.borrow()[__idx0])
+                a_34.with(|rc| rc.borrow()[__idx0])
             })
             .value
         },
         {
             ({
                 let __idx0 = (1) as usize;
-                a_33.with(|rc| rc.borrow()[__idx0])
+                a_34.with(|rc| rc.borrow()[__idx0])
             })
             .value
         }
     );
 }
 thread_local!(
-    static a_33: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
+    static a_34: Value<Box<[IndexedMember]>> = Rc::new(RefCell::new(Box::new([
         IndexedMember {
             key: 0,
             value: 10_u32,
@@ -1419,9 +1425,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_local_members_30() });
-    ({ test_global_members_31() });
-    ({ test_static_members_32() });
+    ({ test_local_members_31() });
+    ({ test_global_members_32() });
+    ({ test_static_members_33() });
     ({ test_0() });
     ({ test_1() });
     ({ test_2() });
@@ -1482,6 +1488,43 @@ fn main_0() -> i32 {
             global_array_28.with(|rc| rc.borrow()[__idx0])
         })
     );
+    i = 0;
+    result = ({
+        match ({ 1_u32 }, {
+            let __tmp_107 = global_rows_29
+                .with(|v| v.decay())
+                .offset(
+                    ({
+                        let __idx0 = (i.postfix_inc()) as usize;
+                        let __idx1 = (0) as usize;
+                        global_rows_29.with(|rc| rc.borrow()[__idx0][__idx1])
+                    }),
+                )
+                .decay()
+                .offset(0);
+            __tmp_107
+        }) {
+            (__tmp_106, __tmp_107) => __tmp_107.with_mut(|__tmp_107| {
+                (*__tmp_107) = (((*__tmp_107) as u32).wrapping_add((__tmp_106 as u32))) as u32;
+                (*__tmp_107).clone()
+            }),
+        }
+    });
+    printf!(
+        b"nested array %d %u %u %u\n",
+        i,
+        result,
+        ({
+            let __idx0 = (0) as usize;
+            let __idx1 = (0) as usize;
+            global_rows_29.with(|rc| rc.borrow()[__idx0][__idx1])
+        }),
+        ({
+            let __idx0 = (1) as usize;
+            let __idx1 = (0) as usize;
+            global_rows_29.with(|rc| rc.borrow()[__idx0][__idx1])
+        })
+    );
     return 0;
 }
 pub trait IndexedBindingImpl {
@@ -1506,5 +1549,6 @@ pub fn __cpp2rust_init_globals() {
     let _ = initializer_target_20.with(|_| ());
     let _ = initializer_result_22.with(|_| ());
     let _ = global_array_28.with(|_| ());
-    let _ = global_members_29.with(|_| ());
+    let _ = global_rows_29.with(|_| ());
+    let _ = global_members_30.with(|_| ());
 }

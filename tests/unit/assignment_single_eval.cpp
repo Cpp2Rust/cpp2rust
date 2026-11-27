@@ -168,6 +168,7 @@ template <class T> void test_boxed_array() {
   std::printf("static array %d %d\n", int(result), int(saved[0]));
 }
 unsigned global_array[3] = {0, 20, 30};
+unsigned global_rows[2][2] = {{0, 10}, {20, 30}};
 
 struct IndexedMember {
   int key;
@@ -224,5 +225,9 @@ int main() {
   test_boxed_array<short>();
   unsigned global_result = (global_array[global_array[0]] += 1);
   std::printf("global array %u %u\n", global_result, global_array[0]);
+  i = 0;
+  result = (global_rows[global_rows[i++][0]][0] += 1);
+  std::printf("nested array %d %u %u %u\n", i, result, global_rows[0][0],
+              global_rows[1][0]);
   return 0;
 }

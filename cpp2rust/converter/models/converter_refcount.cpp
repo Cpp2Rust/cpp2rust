@@ -2508,8 +2508,17 @@ void ConverterRefCount::ConvertAssignment(
       base = member->getBase()->IgnoreParenImpCasts();
     }
     auto *subscript = clang::dyn_cast<clang::ArraySubscriptExpr>(base);
-    bool boxed_array =
-        subscript && !IsPointerSubscript(subscript) && !IsUnboxedPlace(base);
+    const auto *array = subscript
+                            ? clang::dyn_cast<clang::DeclRefExpr>(
+                                  subscript->getBase()->IgnoreParenImpCasts())
+                            : nullptr;
+    const auto *decl =
+        array ? clang::dyn_cast<clang::VarDecl>(array->getDecl()) : nullptr;
+    bool fixed_index = subscript && decl && !decl->isImplicit() &&
+                       decl->getType()->isArrayType() &&
+                       subscript->getIdx()->isIntegerConstantExpr(ctx_);
+    bool boxed_array = subscript && !IsPointerSubscript(subscript) &&
+                       !IsUnboxedPlace(base) && !fixed_index;
     if (boxed_array) {
       // Resolve the index before borrowing the array, as it may read the same
       // storage. The pointer keeps the selected element, not an active borrow.
