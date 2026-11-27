@@ -5002,6 +5002,17 @@ void FindAssignmentAliases(const clang::Stmt *stmt,
                               cast->getCastKind() == clang::CK_ToVoid);
     return;
   }
+  if (const auto *expr = clang::dyn_cast<clang::Expr>(stmt);
+      expr && clang::isa<clang::MemberExpr, clang::ArraySubscriptExpr>(expr)) {
+    if (const auto *object = GetEnclosingObject(expr)) {
+      if (const auto *element =
+              clang::dyn_cast<clang::ArraySubscriptExpr>(expr)) {
+        FindAssignmentAliases(element->getIdx(), vars);
+      }
+      FindAssignmentAliases(object, vars, value_use, discarded_use);
+      return;
+    }
+  }
   if (const auto *binary = clang::dyn_cast<clang::BinaryOperator>(stmt)) {
     FindAssignmentAliases(
         binary->getLHS(), vars,
@@ -5071,11 +5082,12 @@ bool Converter::NeedsAssignmentBinding(
   const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(target);
   const auto *var =
       ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
-  auto may_alias = [&](const clang::VarDecl *decl) {
+  auto may_alias = [&](const clang::VarDecl *decl, bool aggregate = false) {
     if (boxed_vars_) {
       return boxed_vars_->contains(decl);
     }
-    if (!decl->getType()->isScalarType() || decl->isInitCapture()) {
+    if ((!aggregate && !decl->getType()->isScalarType()) ||
+        decl->isInitCapture()) {
       return true;
     }
     auto [entry, inserted] = assignment_vars_.try_emplace(curr_function_);
@@ -5215,9 +5227,46 @@ bool Converter::NeedsAssignmentBinding(
         call->getArg(1)->isIntegerConstantExpr(ctx_)) {
       return false;
     }
+    auto storage_root = [](const clang::Expr *expr) {
+      expr = expr->IgnoreParenImpCasts();
+      while (const auto *object = GetEnclosingObject(expr)) {
+        if (const auto *member = clang::dyn_cast<clang::MemberExpr>(expr);
+            member && member->getMemberDecl()->getType()->isReferenceType()) {
+          break;
+        }
+        expr = object->IgnoreParenImpCasts();
+      }
+      return expr;
+    };
+    const auto *written_root =
+        clang::dyn_cast<clang::DeclRefExpr>(storage_root(target));
+    auto disjoint_members = [&](const clang::Expr *read) {
+      for (auto *left = target; left;) {
+        if (const auto *member = clang::dyn_cast<clang::MemberExpr>(left)) {
+          for (auto *right = read; right;) {
+            if (const auto *other = clang::dyn_cast<clang::MemberExpr>(right);
+                other && member->getMemberDecl() != other->getMemberDecl() &&
+                member->getMemberDecl()->getDeclContext() ==
+                    other->getMemberDecl()->getDeclContext()) {
+              return true;
+            }
+            right = GetEnclosingObject(right);
+            if (right) {
+              right = right->IgnoreParenImpCasts();
+            }
+          }
+        }
+        left = GetEnclosingObject(left);
+        if (left) {
+          left = left->IgnoreParenImpCasts();
+        }
+      }
+      return false;
+    };
     // Indirect places can also be reread when all values used to select them
-    // are local scalars that no pointer can modify. Reference bindings do not
-    // rebind, but reading through a reference is not an isolated scalar read.
+    // belong to local storage that no pointer can modify. Reference bindings do
+    // not rebind, but reading through a reference is not an isolated scalar
+    // read.
     auto stable_reads = [&](auto &&self, const clang::Stmt *stmt) -> bool {
       if (const auto *expr = clang::dyn_cast<clang::Expr>(stmt);
           expr && expr->isIntegerConstantExpr(ctx_)) {
@@ -5234,8 +5283,32 @@ bool Converter::NeedsAssignmentBinding(
       }
       if (const auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(stmt);
           cast && cast->getCastKind() == clang::CK_LValueToRValue) {
-        const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(
-            cast->getSubExpr()->IgnoreParenImpCasts());
+        const auto *place = cast->getSubExpr()->IgnoreParenImpCasts();
+        if (const auto *root =
+                clang::dyn_cast<clang::DeclRefExpr>(storage_root(place));
+            root && written_root &&
+            root->getDecl() == written_root->getDecl() &&
+            !disjoint_members(place)) {
+          return false;
+        }
+        while (
+            clang::isa<clang::MemberExpr, clang::ArraySubscriptExpr>(place)) {
+          if (const auto *member = clang::dyn_cast<clang::MemberExpr>(place);
+              member && member->getMemberDecl()->getType()->isReferenceType()) {
+            return false;
+          }
+          if (const auto *element =
+                  clang::dyn_cast<clang::ArraySubscriptExpr>(place);
+              element && !self(self, element->getIdx())) {
+            return false;
+          }
+          const auto *object = GetEnclosingObject(place);
+          if (!object) {
+            return false;
+          }
+          place = object->IgnoreParenImpCasts();
+        }
+        const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(place);
         const auto *read =
             ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
         return read && !read->isImplicit() && curr_function_ &&
@@ -5243,7 +5316,10 @@ bool Converter::NeedsAssignmentBinding(
                (read->isLocalVarDecl() ||
                 clang::isa<clang::ParmVarDecl>(read)) &&
                !IsGlobalVar(read) && !read->isInitCapture() &&
-               read->getType()->isScalarType() && !may_alias(read);
+               !read->getType()->isReferenceType() &&
+               (read->getType()->isScalarType() ||
+                read->getType().isTrivialType(ctx_)) &&
+               !may_alias(read, /*aggregate=*/true);
       }
       return std::ranges::all_of(stmt->children(), [&](const auto *child) {
         return !child || self(self, child);

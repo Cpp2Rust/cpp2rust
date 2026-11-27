@@ -229,6 +229,24 @@ int main() {
   int deref_value = (*pointer = 55);
   std::printf("stable indirect %d %d %d %d %d\n", value, reference_value,
               deref_value, a[0], a[1]);
+  int indices[2] = {1, 0};
+  value = (pointer[selector.value] = 55);
+  reference_value = (reference[indices[0]] = 44);
+  deref_value = (*(pointer + selector.value) = 33);
+  std::printf("aggregate selectors %d %d %d %d\n", value, reference_value,
+              deref_value, a[1]);
+  struct Owner {
+    int values[2];
+    int index;
+  } owner{{0, 20}, 0};
+  value = (owner.values[owner.values[0]] = 1);
+  reference_value = (owner.values[owner.index] = 11);
+  std::printf("owner selectors %d %d %d %d\n", value, reference_value,
+              owner.values[0], owner.values[1]);
+  Index alias_selector{0};
+  int *member_alias = &alias_selector.value;
+  value = (member_alias[alias_selector.value] = 1);
+  std::printf("member alias %d %d\n", value, alias_selector.value);
   int self_index = 0;
   int *self = &self_index;
   value = (self[self_index] = 1);
