@@ -1,5 +1,8 @@
 // ADDITIONAL_COMPILE_FLAGS: -std=c++17
+#include <array>
 #include <cstdio>
+#include <map>
+#include <string>
 #include <tuple>
 #include <vector>
 
@@ -267,7 +270,53 @@ void test_static_members() {
 }
 #undef TEST_MEMBERS
 
+void test_stable_containers() {
+  int k = 1;
+  unsigned char key = 3;
+  std::vector<unsigned char> buf(2, 10);
+  buf[k] ^= key;
+  std::array<unsigned, 2> a{10, 20};
+  a[k] += 1u;
+  std::string s = "ab";
+  s[k] += 1;
+  struct Counts {
+    std::vector<unsigned> counts;
+  } owner{{10, 20}};
+  owner.counts[k] += 1u;
+  std::vector<int> v(2, 10);
+  std::vector<unsigned> vector_values(2, 10);
+  std::vector<unsigned> &vr = vector_values;
+  vr[k] += 1u;
+  struct Pair {
+    unsigned u;
+    int f;
+  };
+  std::vector<Pair> ps(2, Pair{10, 20});
+  ps[k].u += 1u;
+  int compound = (v[k] += 1);
+  int simple = (v[k] = 2);
+  int member = (ps[k].f = 4);
+  std::vector<std::vector<int>> g(2, std::vector<int>(2, 10));
+  int nested = (g[k][k] = 5);
+  unsigned row[2] = {10, 20};
+  unsigned *pointers[2] = {row, row};
+  unsigned **rows = pointers;
+  int i = 0, j = 1;
+  unsigned indirect = (rows[i][j] = 3u);
+  std::printf("containers %u %u %d %u %u %u %d %d %d %d %u\n", unsigned(buf[k]),
+              a[k], int(s[k]), owner.counts[k], vr[k], ps[k].u, compound,
+              simple, member, nested, indirect);
+  // These two unsafe-model value expressions lacked a result on the base.
+  auto it = v.begin();
+  unsigned iterator_value = (*it += 1u);
+  std::map<int, unsigned> m;
+  m[k] = 10;
+  unsigned mapped_value = (m[k] += 1u);
+  std::printf("nonflat values %u %u\n", iterator_value, mapped_value);
+}
+
 int main() {
+  test_stable_containers();
   int a[2] = {10, 20};
   int index = 1;
   int value = (a[index] = 99);

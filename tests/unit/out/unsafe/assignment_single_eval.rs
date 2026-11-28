@@ -1694,6 +1694,125 @@ static mut a_47: std::cell::LazyCell<[IndexedMember; 2]> = std::cell::LazyCell::
         },
     ]
 });
+pub unsafe fn test_stable_containers_48() {
+    let mut k: i32 = 1;
+    let mut key: u8 = 3_u8;
+    let mut buf: Vec<u8> = vec![10_u8; 2_usize];
+    buf[(k as usize)] = ((buf[(k as usize)] as i32) ^ (key as i32)) as u8;
+    let mut a: [u32; 2] = [10_u32, 20_u32];
+    a[(k as usize)] = (a[(k as usize)]).wrapping_add((1_u32 as u32));
+    let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
+        c"ab".as_ptr(),
+        (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
+    )
+    .to_vec();
+    s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
+    let mut owner: Counts_49 = Counts_49 {
+        counts: Vec::from([10_u32, 20_u32]),
+    };
+    owner.counts[(k as usize)] = (owner.counts[(k as usize)]).wrapping_add((1_u32 as u32));
+    let mut v: Vec<i32> = vec![10; 2_usize];
+    let mut vector_values: Vec<u32> = vec![10_u32; 2_usize];
+    let vr: *mut Vec<u32> = &mut vector_values;
+    (&mut (*vr))[(k as usize)] = ((&mut (*vr))[(k as usize)]).wrapping_add((1_u32 as u32));
+    let mut ps: Vec<Pair_50> = vec![(Pair_50 { u: 10_u32, f: 20 }); 2_usize];
+    ps[(k as usize)].u = (ps[(k as usize)].u).wrapping_add((1_u32 as u32));
+    let mut compound: i32 = ({
+        v[(k as usize)] += 1;
+        v[(k as usize)]
+    });
+    let mut simple: i32 = ({
+        v[(k as usize)] = 2;
+        v[(k as usize)]
+    });
+    let mut member: i32 = ({
+        ps[(k as usize)].f = 4;
+        ps[(k as usize)].f
+    });
+    let mut g: Vec<Vec<i32>> = vec![vec![10; 2_usize]; 2_usize];
+    let mut nested: i32 = ({
+        (*{
+            let __idx = (k as usize);
+            &mut g[(k as usize)][__idx]
+        }) = 5;
+        (*{
+            let __idx = (k as usize);
+            &mut g[(k as usize)][__idx]
+        })
+    });
+    let mut row: [u32; 2] = [10_u32, 20_u32];
+    let mut pointers: [*mut u32; 2] = [row.as_mut_ptr(), row.as_mut_ptr()];
+    let mut rows: *mut *mut u32 = pointers.as_mut_ptr();
+    let mut i: i32 = 0;
+    let mut j: i32 = 1;
+    let mut indirect: u32 = ({
+        (*(*rows.offset((i) as isize)).offset((j) as isize)) = 3_u32;
+        (*(*rows.offset((i) as isize)).offset((j) as isize))
+    });
+    (unsafe {
+        libc::printf(
+            c"containers %u %u %d %u %u %u %d %d %d %d %u\n".as_ptr() as *const libc::c_char,
+            (buf[(k as usize)] as u32),
+            (a[(k as usize)]),
+            (s[(k as usize)] as i32),
+            (owner.counts[(k as usize)]),
+            ((&mut (*vr))[(k as usize)]),
+            (ps[(k as usize)].u),
+            (compound),
+            (simple),
+            (member),
+            (nested),
+            (indirect),
+        )
+    });
+    let mut it: UnsafeRandomAccessIterator<i32> = v.begin();
+    let mut iterator_value: u32 = ((match ({ 1_u32 }, &mut (*it.iter_deref())) {
+        (__tmp_136, __tmp_137) => {
+            (*__tmp_137) = (((*__tmp_137) as u32).wrapping_add((__tmp_136 as u32))) as i32;
+            (*__tmp_137).clone()
+        }
+    }) as u32);
+    let mut m: UnsafeMap<i32, (i32, u32)> = UnsafeMap::new();
+    (*m.subscript(&k, || 0_u32)) = 10_u32;
+    let mut mapped_value: u32 = (match ({ 1_u32 }, &mut (*m.subscript(&k, || 0_u32))) {
+        (__tmp_138, __tmp_139) => {
+            (*__tmp_139) = (((*__tmp_139) as u32).wrapping_add((__tmp_138 as u32))) as u32;
+            (*__tmp_139).clone()
+        }
+    });
+    (unsafe {
+        libc::printf(
+            c"nonflat values %u %u\n".as_ptr() as *const libc::c_char,
+            (iterator_value),
+            (mapped_value),
+        )
+    });
+}
+#[repr(C)]
+#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+pub struct Counts_49 {
+    pub counts: Vec<u32>,
+}
+impl Counts_49 {
+    pub unsafe fn move_from(_a0: *mut Counts_49) -> Self {
+        let mut this = Self {
+            counts: std::mem::take(&mut (*_a0).counts),
+        };
+        this
+    }
+    pub unsafe fn move_assign(&mut self, _a0: *mut Counts_49) -> *mut Counts_49 {
+        {
+            self.counts = std::mem::take(&mut (*_a0).counts);
+        };
+        return &mut (*(self as *mut Counts_49));
+    }
+}
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+pub struct Pair_50 {
+    pub u: u32,
+    pub f: i32,
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -1701,6 +1820,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    (unsafe { test_stable_containers_48() });
     let mut a: [i32; 2] = [10, 20];
     let mut index: i32 = 1;
     let mut value: i32 = ({
@@ -1728,7 +1848,7 @@ unsafe fn main_0() -> i32 {
             (a[(1) as usize]),
         )
     });
-    let mut selector: Index_48 = Index_48 { value: 1 };
+    let mut selector: Index_51 = Index_51 { value: 1 };
     value = ({
         a[(selector.value) as usize] = 88;
         a[(selector.value) as usize]
@@ -1749,9 +1869,9 @@ unsafe fn main_0() -> i32 {
     let alias: *mut i32 = &mut a[(0) as usize];
     (*alias) = 0;
     value = (match ({ 1 }, &mut (a[(*alias) as usize])) {
-        (__tmp_136, __tmp_137) => {
-            (*__tmp_137) = __tmp_136;
-            (*__tmp_137).clone()
+        (__tmp_140, __tmp_141) => {
+            (*__tmp_141) = __tmp_140;
+            (*__tmp_141).clone()
         }
     });
     (unsafe {
@@ -1808,7 +1928,7 @@ unsafe fn main_0() -> i32 {
             (a[(1) as usize]),
         )
     });
-    let mut owner: Owner_49 = Owner_49 {
+    let mut owner: Owner_52 = Owner_52 {
         values: [0, 20],
         index: 0,
     };
@@ -1816,9 +1936,9 @@ unsafe fn main_0() -> i32 {
         { 1 },
         &mut (owner.values[(owner.values[(0) as usize]) as usize]),
     ) {
-        (__tmp_138, __tmp_139) => {
-            (*__tmp_139) = __tmp_138;
-            (*__tmp_139).clone()
+        (__tmp_142, __tmp_143) => {
+            (*__tmp_143) = __tmp_142;
+            (*__tmp_143).clone()
         }
     });
     reference_value = ({
@@ -1834,15 +1954,15 @@ unsafe fn main_0() -> i32 {
             (owner.values[(1) as usize]),
         )
     });
-    let mut alias_selector: Index_48 = Index_48 { value: 0 };
+    let mut alias_selector: Index_51 = Index_51 { value: 0 };
     let mut member_alias: *mut i32 = (&mut alias_selector.value as *mut i32);
     value = (match (
         { 1 },
         &mut (*member_alias.offset((alias_selector.value) as isize)),
     ) {
-        (__tmp_140, __tmp_141) => {
-            (*__tmp_141) = __tmp_140;
-            (*__tmp_141).clone()
+        (__tmp_144, __tmp_145) => {
+            (*__tmp_145) = __tmp_144;
+            (*__tmp_145).clone()
         }
     });
     (unsafe {
@@ -1855,9 +1975,9 @@ unsafe fn main_0() -> i32 {
     let mut self_index: i32 = 0;
     let mut self_: *mut i32 = (&mut self_index as *mut i32);
     value = (match ({ 1 }, &mut (*self_.offset((self_index) as isize))) {
-        (__tmp_142, __tmp_143) => {
-            (*__tmp_143) = __tmp_142;
-            (*__tmp_143).clone()
+        (__tmp_146, __tmp_147) => {
+            (*__tmp_147) = __tmp_146;
+            (*__tmp_147).clone()
         }
     });
     (unsafe {
@@ -1879,9 +1999,9 @@ unsafe fn main_0() -> i32 {
                 { 10000 },
                 &mut (*(*captured_pointer).offset((*captured_index) as isize)),
             ) {
-                (__tmp_144, __tmp_145) => {
-                    (*__tmp_145) = __tmp_144;
-                    (*__tmp_145).clone()
+                (__tmp_148, __tmp_149) => {
+                    (*__tmp_149) = __tmp_148;
+                    (*__tmp_149).clone()
                 }
             });
         }
@@ -1918,9 +2038,9 @@ unsafe fn main_0() -> i32 {
             (ref_).clone()
         }))[(0) as usize]),
     ) {
-        (__tmp_146, __tmp_147) => {
-            (*__tmp_147) = (((*__tmp_147) as u32).wrapping_add((__tmp_146 as u32))) as u32;
-            (*__tmp_147).clone()
+        (__tmp_150, __tmp_151) => {
+            (*__tmp_151) = (((*__tmp_151) as u32).wrapping_add((__tmp_150 as u32))) as u32;
+            (*__tmp_151).clone()
         }
     });
     (unsafe {
@@ -1942,9 +2062,9 @@ unsafe fn main_0() -> i32 {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_41))[(0) as usize])
                 as usize]),
     ) {
-        (__tmp_148, __tmp_149) => {
-            (*__tmp_149) = (((*__tmp_149) as u32).wrapping_add((__tmp_148 as u32))) as u32;
-            (*__tmp_149).clone()
+        (__tmp_152, __tmp_153) => {
+            (*__tmp_153) = (((*__tmp_153) as u32).wrapping_add((__tmp_152 as u32))) as u32;
+            (*__tmp_153).clone()
         }
     });
     (unsafe {
@@ -1961,9 +2081,9 @@ unsafe fn main_0() -> i32 {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_42))
                 [(i.postfix_inc()) as usize][(0) as usize]) as usize][(0) as usize]),
     ) {
-        (__tmp_150, __tmp_151) => {
-            (*__tmp_151) = (((*__tmp_151) as u32).wrapping_add((__tmp_150 as u32))) as u32;
-            (*__tmp_151).clone()
+        (__tmp_154, __tmp_155) => {
+            (*__tmp_155) = (((*__tmp_155) as u32).wrapping_add((__tmp_154 as u32))) as u32;
+            (*__tmp_155).clone()
         }
     });
     (unsafe {
@@ -1981,12 +2101,12 @@ unsafe fn main_0() -> i32 {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
-pub struct Index_48 {
+pub struct Index_51 {
     pub value: i32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
-pub struct Owner_49 {
+pub struct Owner_52 {
     pub values: [i32; 2],
     pub index: i32,
 }

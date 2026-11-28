@@ -5141,6 +5141,52 @@ bool Converter::NeedsAssignmentBinding(
     return true;
   }
   if (!rhs_effects) {
+    auto stable_index = [&](auto &&self, const clang::Expr *expr,
+                            const clang::VarDecl *decl) -> bool {
+      if (expr->HasSideEffects(ctx_)) {
+        return false;
+      }
+      if (expr->isIntegerConstantExpr(ctx_)) {
+        return true;
+      }
+      expr = expr->IgnoreParenImpCasts();
+      if (const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(expr)) {
+        const auto *index = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
+        return index && index != decl && !index->isImplicit() &&
+               !IsGlobalVar(index) && curr_function_ &&
+               index->getDeclContext() == curr_function_ &&
+               !index->getType()->isReferenceType();
+      }
+      if (const auto *member = clang::dyn_cast<clang::MemberExpr>(expr)) {
+        return !member->isArrow() &&
+               !member->getMemberDecl()->getType()->isReferenceType() &&
+               self(self, member->getBase(), decl);
+      }
+      if (const auto *element =
+              clang::dyn_cast<clang::ArraySubscriptExpr>(expr)) {
+        return element->getBase()
+                   ->IgnoreParenImpCasts()
+                   ->getType()
+                   ->isArrayType() &&
+               self(self, element->getBase(), decl) &&
+               self(self, element->getIdx(), decl);
+      }
+      if (const auto *binary = clang::dyn_cast<clang::BinaryOperator>(expr);
+          binary && binary->isPtrMemOp()) {
+        return false;
+      }
+      if (clang::isa<clang::BinaryOperator, clang::ConditionalOperator,
+                     clang::CastExpr>(expr) ||
+          (clang::isa<clang::UnaryOperator>(expr) &&
+           clang::cast<clang::UnaryOperator>(expr)->getOpcode() !=
+               clang::UO_Deref)) {
+        return std::ranges::all_of(expr->children(), [&](const auto *child) {
+          const auto *value = clang::dyn_cast_or_null<clang::Expr>(child);
+          return value && self(self, value, decl);
+        });
+      }
+      return false;
+    };
     // Fixed array elements, including their fields, still select the same
     // storage after the write. Keep their compact lowering too.
     const auto *base = target;
@@ -5164,51 +5210,9 @@ bool Converter::NeedsAssignmentBinding(
       if (decl && !decl->isImplicit() && decl->getType()->isArrayType()) {
         // An index made from independent by-value variables cannot change when
         // this array element is stored. References and indirect reads can.
-        auto stable_index = [&](auto &&self, const clang::Expr *expr) -> bool {
-          if (expr->isIntegerConstantExpr(ctx_)) {
-            return true;
-          }
-          expr = expr->IgnoreParenImpCasts();
-          if (const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(expr)) {
-            const auto *index = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
-            return index && index != decl && !index->isImplicit() &&
-                   !index->getType()->isReferenceType();
-          }
-          if (const auto *member = clang::dyn_cast<clang::MemberExpr>(expr)) {
-            return !member->isArrow() &&
-                   !member->getMemberDecl()->getType()->isReferenceType() &&
-                   self(self, member->getBase());
-          }
-          if (const auto *element =
-                  clang::dyn_cast<clang::ArraySubscriptExpr>(expr)) {
-            return element->getBase()
-                       ->IgnoreParenImpCasts()
-                       ->getType()
-                       ->isArrayType() &&
-                   self(self, element->getBase()) &&
-                   self(self, element->getIdx());
-          }
-          if (const auto *binary = clang::dyn_cast<clang::BinaryOperator>(expr);
-              binary && binary->isPtrMemOp()) {
-            return false;
-          }
-          if (clang::isa<clang::BinaryOperator, clang::ConditionalOperator,
-                         clang::CastExpr>(expr) ||
-              (clang::isa<clang::UnaryOperator>(expr) &&
-               clang::cast<clang::UnaryOperator>(expr)->getOpcode() !=
-                   clang::UO_Deref)) {
-            return std::ranges::all_of(
-                expr->children(), [&](const auto *child) {
-                  const auto *value =
-                      clang::dyn_cast_or_null<clang::Expr>(child);
-                  return value && self(self, value);
-                });
-          }
-          return false;
-        };
         bool stable = true;
         for (const auto *element = subscript; element;) {
-          stable &= stable_index(stable_index, element->getIdx());
+          stable &= stable_index(stable_index, element->getIdx(), decl);
           const auto *base = element->getBase()->IgnoreParenImpCasts();
           stable &= base->getType()->isArrayType();
           element = clang::dyn_cast<clang::ArraySubscriptExpr>(base);
@@ -5229,12 +5233,49 @@ bool Converter::NeedsAssignmentBinding(
         return false;
       }
     }
-    // The standard flat-vector subscript is a call in the AST, but a constant
-    // index and an effect-free receiver keep selecting the same element.
-    if (const auto *call = clang::dyn_cast<clang::CXXOperatorCallExpr>(target);
-        call && call->getOperator() == clang::OO_Subscript &&
-        GetEnclosingObject(call) && !call->getArg(0)->HasSideEffects(ctx_) &&
-        call->getArg(1)->isIntegerConstantExpr(ctx_)) {
+    // Standard flat-container subscripts are calls in the AST, but independent
+    // indices and effect-free receivers keep selecting the same element.
+    auto enclosing_target = [](const clang::Expr *expr) -> const clang::Expr * {
+      if (const auto *object = GetEnclosingObject(expr)) {
+        return object;
+      }
+      if (const auto *call = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
+          call && call->getOperator() == clang::OO_Subscript) {
+        const auto *object = call->getArg(0)->IgnoreParenImpCasts();
+        const auto *record = object->getType()->getAsCXXRecordDecl();
+        if (record && record->isInStdNamespace() &&
+            (record->getName() == "array" || record->getName() == "vector" ||
+             record->getName() == "basic_string")) {
+          return object;
+        }
+      }
+      return nullptr;
+    };
+    const auto *container = target;
+    while (const auto *object = enclosing_target(container)) {
+      container = object->IgnoreParenImpCasts();
+    }
+    const auto *container_ref = clang::dyn_cast<clang::DeclRefExpr>(container);
+    const auto *container_decl =
+        container_ref
+            ? clang::dyn_cast<clang::VarDecl>(container_ref->getDecl())
+            : nullptr;
+    bool stable_container = container_decl && !container_decl->isImplicit();
+    bool has_subscript = false;
+    for (auto *part = target; stable_container && part != container;) {
+      if (const auto *call = clang::dyn_cast<clang::CXXOperatorCallExpr>(part);
+          call && call->getOperator() == clang::OO_Subscript) {
+        has_subscript = true;
+        stable_container &=
+            stable_index(stable_index, call->getArg(1), container_decl);
+      } else if (const auto *element =
+                     clang::dyn_cast<clang::ArraySubscriptExpr>(part)) {
+        stable_container &=
+            stable_index(stable_index, element->getIdx(), container_decl);
+      }
+      part = enclosing_target(part)->IgnoreParenImpCasts();
+    }
+    if (stable_container && has_subscript) {
       return false;
     }
     auto storage_root = [](const clang::Expr *expr) {
@@ -5300,6 +5341,14 @@ bool Converter::NeedsAssignmentBinding(
             root->getDecl() == written_root->getDecl() &&
             !disjoint_members(place)) {
           return false;
+        }
+        // A pointer-valued selector cannot overlap a non-character arithmetic
+        // target in a well-defined program. Still check its base and indices.
+        if (!clang::isa<clang::DeclRefExpr>(place) &&
+            place->getType()->isPointerType() &&
+            lhs->getType()->isArithmeticType() &&
+            !lhs->getType()->isAnyCharacterType()) {
+          return self(self, place);
         }
         while (
             clang::isa<clang::MemberExpr, clang::ArraySubscriptExpr>(place)) {
