@@ -270,6 +270,24 @@ void test_static_members() {
 }
 #undef TEST_MEMBERS
 
+unsigned scoped_values[2] = {10, 20};
+unsigned *scoped_pointers[1] = {scoped_values};
+struct PointerSelector {
+  unsigned *ptr;
+};
+PointerSelector scoped_record{scoped_values};
+
+void test_scoped_pointer_selectors() {
+  int i = 0, j = 1;
+  unsigned a = (scoped_pointers[i][j] = 3u);
+  static unsigned *saved[1] = {scoped_values};
+  unsigned b = (saved[i][j] = 4u);
+  unsigned c = (scoped_record.ptr[j] = 5u);
+  static PointerSelector saved_record{scoped_values};
+  unsigned d = (saved_record.ptr[j] = 6u);
+  std::printf("scoped pointers %u %u %u %u %u\n", a, b, c, d, scoped_values[j]);
+}
+
 void test_stable_containers() {
   int k = 1;
   unsigned char key = 3;
@@ -317,6 +335,7 @@ void test_stable_containers() {
 
 int main() {
   test_stable_containers();
+  test_scoped_pointer_selectors();
   int a[2] = {10, 20};
   int index = 1;
   int value = (a[index] = 99);

@@ -5328,7 +5328,8 @@ bool Converter::NeedsAssignmentBinding(
       }
       if (const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(stmt)) {
         const auto *decl = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
-        if (!decl || decl->isImplicit()) {
+        if (!decl || decl->isImplicit() || !curr_function_ ||
+            decl->getDeclContext() != curr_function_ || IsGlobalVar(decl)) {
           return false;
         }
       }
