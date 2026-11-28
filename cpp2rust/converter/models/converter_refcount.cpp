@@ -2536,10 +2536,16 @@ void ConverterRefCount::ConvertAssignment(
     // after the right operand, keeping its temporaries alive through the write.
     StrCat("match ({ ", rhs_value, " }, ");
     bool through_pointer = !pending_deref_.empty();
-    const auto *member =
-        clang::dyn_cast<clang::MemberExpr>(lhs->IgnoreParenImpCasts());
-    if (through_pointer && member &&
-        member->getMemberDecl()->getType()->isReferenceType()) {
+    bool through_reference_member = false;
+    for (const auto *part = lhs->IgnoreParenImpCasts(); part;) {
+      if (const auto *member = clang::dyn_cast<clang::MemberExpr>(part)) {
+        through_reference_member |=
+            member->getMemberDecl()->getType()->isReferenceType();
+      }
+      const auto *object = GetEnclosingObject(part);
+      part = object ? object->IgnoreParenImpCasts() : nullptr;
+    }
+    if (through_pointer && through_reference_member) {
       // Keep the referenced place, but end borrows used to select its owner.
       StrCat("{ let ", left, token::kAssign);
       {

@@ -90,6 +90,32 @@ void test_reference_pointer() {
   std::printf("reference pointer %d %d\n", p == &second, result == &second);
 }
 
+template <class T> void test_reference_subfields() {
+  struct Index {
+    T value;
+  };
+  struct Slot {
+    Index &ref;
+  };
+  Index index{0}, other{77};
+  Slot a[2] = {{index}, {other}};
+  T result = (a[index.value].ref.value += 1);
+  std::printf("reference subfield compound %d %d %d\n", int(result),
+              int(index.value), int(other.value));
+  index.value = 0;
+  result = (a[index.value].ref.value = 1);
+  std::printf("reference subfield simple %d %d %d\n", int(result),
+              int(index.value), int(other.value));
+}
+
+void test_captured_alias() {
+  short x = 10;
+  short *p = &x;
+  auto f = [&]() { return (x += (*p = -1, 0.5)); };
+  int result = f();
+  std::printf("captured outer alias %d %d\n", result, int(x));
+}
+
 int global = 10;
 int observe_global(int assigned) { return assigned + global; }
 int observe(int assigned, const int *stored) { return assigned + *stored; }
@@ -301,6 +327,9 @@ int main() {
   test_reference_members<unsigned>();
   test_reference_members<short>();
   test_reference_pointer();
+  test_reference_subfields<unsigned>();
+  test_reference_subfields<short>();
+  test_captured_alias();
   test<unsigned>();
   test<short>();
   test<int>();

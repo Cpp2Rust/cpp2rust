@@ -5079,10 +5079,14 @@ bool Converter::NeedsAssignmentBinding(
     const clang::Expr *lhs, const clang::Expr *rhs,
     const clang::CompoundAssignOperator *compound) {
   const auto *target = lhs->IgnoreParenImpCasts();
-  if (const auto *member = clang::dyn_cast<clang::MemberExpr>(target);
-      member && member->getMemberDecl()->getType()->isReferenceType()) {
-    // The referenced storage can also hold a value used to select the member.
-    return true;
+  for (const auto *part = target; part;) {
+    if (const auto *member = clang::dyn_cast<clang::MemberExpr>(part);
+        member && member->getMemberDecl()->getType()->isReferenceType()) {
+      // Referenced storage can also hold a value used to select the target.
+      return true;
+    }
+    const auto *object = GetEnclosingObject(part);
+    part = object ? object->IgnoreParenImpCasts() : nullptr;
   }
   const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(target);
   const auto *var =
@@ -5115,7 +5119,8 @@ bool Converter::NeedsAssignmentBinding(
       return false;
     }
     if (!(var->isLocalVarDecl() || clang::isa<clang::ParmVarDecl>(var)) ||
-        IsGlobalVar(var) || !curr_function_) {
+        IsGlobalVar(var) || !curr_function_ ||
+        var->getDeclContext() != curr_function_) {
       return true;
     }
     auto refers_to_var = [&](auto &&self, const clang::Stmt *stmt) -> bool {
