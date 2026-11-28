@@ -2536,7 +2536,18 @@ void ConverterRefCount::ConvertAssignment(
     // after the right operand, keeping its temporaries alive through the write.
     StrCat("match ({ ", rhs_value, " }, ");
     bool through_pointer = !pending_deref_.empty();
-    if (staged_subscript) {
+    const auto *member =
+        clang::dyn_cast<clang::MemberExpr>(lhs->IgnoreParenImpCasts());
+    if (through_pointer && member &&
+        member->getMemberDecl()->getType()->isReferenceType()) {
+      // Keep the referenced place, but end borrows used to select its owner.
+      StrCat("{ let ", left, token::kAssign);
+      {
+        PushParen paren(*this);
+        StrCat(pending_deref_.take());
+      }
+      StrCat(".clone()", token::kSemiColon, left, "}");
+    } else if (staged_subscript) {
       // End incidental index borrows before with_mut takes the write borrow.
       StrCat("{ let ", left, token::kAssign, pending_deref_.take(),
              token::kSemiColon, left, "}");

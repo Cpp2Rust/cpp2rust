@@ -5079,6 +5079,11 @@ bool Converter::NeedsAssignmentBinding(
     const clang::Expr *lhs, const clang::Expr *rhs,
     const clang::CompoundAssignOperator *compound) {
   const auto *target = lhs->IgnoreParenImpCasts();
+  if (const auto *member = clang::dyn_cast<clang::MemberExpr>(target);
+      member && member->getMemberDecl()->getType()->isReferenceType()) {
+    // The referenced storage can also hold a value used to select the member.
+    return true;
+  }
   const auto *ref = clang::dyn_cast<clang::DeclRefExpr>(target);
   const auto *var =
       ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;

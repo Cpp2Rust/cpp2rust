@@ -53,6 +53,43 @@ template <class T> void test_comma() {
   std::printf("indirect simple %d %d %d\n", i, int(result), int(*p));
 }
 
+template <class T> void test_reference_members() {
+  struct Slot {
+    T &value;
+  };
+  T index = 0, other = 77;
+  Slot a[2] = {{index}, {other}};
+  a[index].value += 1;
+  std::printf("reference void %d %d\n", int(index), int(other));
+  index = 0;
+  T result = (a[index].value += 1);
+  std::printf("reference compound %d %d %d\n", int(index), int(other),
+              int(result));
+  index = 0;
+  result = (a[index].value = 1);
+  std::printf("reference simple %d %d %d\n", int(index), int(other),
+              int(result));
+  index = 0;
+  result = (a[index++].value += 1);
+  std::printf("reference effect %d %d %d\n", int(index), int(other),
+              int(result));
+  index = 0;
+  result = (a[index].value += (index = 1, T(2)));
+  std::printf("reference rhs %d %d %d\n", int(index), int(other), int(result));
+}
+
+void test_reference_pointer() {
+  struct Node {
+    Node *&link;
+  };
+  Node *p = nullptr, *q = nullptr;
+  Node first{p}, second{q};
+  p = &first;
+  q = &first;
+  Node *result = (p->link = &second);
+  std::printf("reference pointer %d %d\n", p == &second, result == &second);
+}
+
 int global = 10;
 int observe_global(int assigned) { return assigned + global; }
 int observe(int assigned, const int *stored) { return assigned + *stored; }
@@ -261,6 +298,9 @@ int main() {
   test_local_members();
   test_global_members();
   test_static_members();
+  test_reference_members<unsigned>();
+  test_reference_members<short>();
+  test_reference_pointer();
   test<unsigned>();
   test<short>();
   test<int>();
