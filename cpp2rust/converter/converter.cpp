@@ -752,21 +752,19 @@ bool Converter::VarTypeNeedsDestructor(clang::QualType type) const {
 }
 
 std::string Converter::StaticDestructorCall(const clang::VarDecl *decl) {
-  auto destroy = AsLambdaClass(decl->getType()) ? "destroy" : kDestructorName;
-  return std::format(
-      "(*std::cell::LazyCell::force_mut(&mut *&raw mut {})).{}()",
-      GetNamedDeclAsString(decl), destroy);
+  return std::format("DestructibleUnsafe::destroy(&raw mut "
+                     "*std::cell::LazyCell::force_mut(&mut *&raw mut {}))",
+                     GetNamedDeclAsString(decl));
 }
 
 void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
   if (!NeedsScopedDestructor(decl)) {
     return;
   }
-  auto destroy = AsLambdaClass(decl->getType()) ? "destroy" : kDestructorName;
   StrCat(token::kSemiColon,
          std::format("let _dtor_{0} = std::mem::DropGuard::new(&raw mut {0}, "
-                     "|__p| unsafe {{ (*__p).{1}() }})",
-                     GetNamedDeclAsString(decl), destroy));
+                     "|__p| unsafe {{ DestructibleUnsafe::destroy(__p) }})",
+                     GetNamedDeclAsString(decl)));
 }
 
 bool Converter::RecordDerivesDefault(const clang::RecordDecl *decl) {
@@ -1027,17 +1025,8 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
   for (auto *field : FieldsToDestroy(decl)) {
     auto name = GetNamedDeclAsString(field);
     auto type = field->getType();
-    if (type->isArrayType()) {
-      auto *elem = type->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
-      assert(elem);
-      out +=
-          std::format("for __e in self.{0}.iter_mut() {{ {1}::{2}(__e); }}\n",
-                      name, GetRecordName(elem), kDestructorName);
-    } else {
-      out += std::format("{1}::{2}(&mut self.{0});\n", name,
-                         GetRecordName(type->getAsCXXRecordDecl()),
-                         kDestructorName);
-    }
+    out += std::format("DestructibleUnsafe::destroy(&raw mut self.{});\n",
+                       name);
   }
   return out;
 }
@@ -4164,11 +4153,10 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
     StrCat(
         std::format("for __i in (0..libcc2rs::malloc_usable_size(__p as *mut "
                     "::libc::c_void) / ::std::mem::size_of::<{0}>()).rev() {{ "
-                    "{0}::{1}(&mut *__p.add(__i)); }}",
-                    record_name, kDestructorName));
+                    "DestructibleUnsafe::destroy(__p.add(__i)); }}",
+                    record_name));
   } else {
-    StrCat(std::format("{}::{}(&mut *__p)", record_name, kDestructorName),
-           token::kSemiColon);
+    StrCat("DestructibleUnsafe::destroy(__p)", token::kSemiColon);
   }
   EmitDeallocation(expr, "__p");
   return false;
@@ -4775,7 +4763,7 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
 
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
       cxx && RecordNeedsDestruction(cxx)) {
-    struct_attrs.emplace_back("DestructorUnsafe");
+    struct_attrs.emplace_back("DestructibleUnsafe");
   }
 
   if (RecordDerivesDefault(decl)) {

@@ -17,7 +17,7 @@
 //     types without one; the other types are assigned as a whole, by moving
 //     the value with the move constructor (MoveCtor), or else by copying it
 //     (Clone);
-//   - the temporary is destroyed with the destructor, if any (Destructor).
+//   - the temporary is destroyed with the destructor, if any (Destructible).
 // The values are accessed one at a time, so they may be in the same
 // allocation, e.g., two fields of a struct.
 //
@@ -32,7 +32,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::capture::{
-    CopyAssign, CopyAssignUnsafe, Destructor, DestructorUnsafe, MoveAssign, MoveAssignUnsafe,
+    CopyAssign, CopyAssignUnsafe, Destructible, DestructibleUnsafe, MoveAssign, MoveAssignUnsafe,
     MoveCtor, MoveCtorUnsafe,
 };
 use crate::rc::{AsPointer, Ptr, Value};
@@ -138,14 +138,14 @@ trivial!(Trivial, Ptr<T>, HasNone,
     HasMoveCtor: MoveCtor for &&&&&Trivial<'_, T>,
     HasMoveAssign: MoveAssign for &&&&Trivial<'_, T>,
     HasCopyAssign: CopyAssign for &&&Trivial<'_, T>,
-    HasDestructor: Destructor for &&Trivial<'_, T>
+    HasDestructor: Destructible for &&Trivial<'_, T>
 );
 
 trivial!(TrivialUnsafe, *mut T, HasNoneUnsafe,
     HasMoveCtorUnsafe: MoveCtorUnsafe for &&&&&TrivialUnsafe<'_, T>,
     HasMoveAssignUnsafe: MoveAssignUnsafe for &&&&TrivialUnsafe<'_, T>,
     HasCopyAssignUnsafe: CopyAssignUnsafe for &&&TrivialUnsafe<'_, T>,
-    HasDestructorUnsafe: DestructorUnsafe for &&TrivialUnsafe<'_, T>
+    HasDestructorUnsafe: DestructibleUnsafe for &&TrivialUnsafe<'_, T>
 );
 
 #[cold]
@@ -282,7 +282,7 @@ pub trait DestroyNone {
     fn destroy(self);
 }
 
-impl<T: Destructor> DestroyWithDtor for &&Destroy<'_, T> {
+impl<T: Destructible> DestroyWithDtor for &&Destroy<'_, T> {
     fn destroy(self) {
         T::destroy(self.0.clone())
     }
@@ -386,7 +386,7 @@ pub trait DestroyNoneUnsafe {
     unsafe fn destroy(self);
 }
 
-impl<T: DestructorUnsafe> DestroyWithDtorUnsafe for &&DestroyUnsafe<T> {
+impl<T: DestructibleUnsafe> DestroyWithDtorUnsafe for &&DestroyUnsafe<T> {
     unsafe fn destroy(self) {
         unsafe { T::destroy(self.0) }
     }

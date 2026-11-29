@@ -13,7 +13,7 @@
 //   - a type that is not Clone is not copyable, and neither is the lambda,
 //     so its copy constructor is unreachable.
 // Likewise, the destructor of the lambda (`destroy_capture()`) destroys the
-// captures that have a C++ destructor (Destructor), in reverse order.
+// captures that have a C++ destructor (Destructible), in reverse order.
 // In the refcount model, a capture by value is a Value, which is copied
 // into a new Value, and a capture by reference is a Ptr, which is copied.
 
@@ -135,32 +135,32 @@ impl<T: MoveCtorUnsafe, const N: usize> MoveCtorUnsafe for [T; N] {
 }
 
 // The C++ destructor of a type, in the refcount model, for the types that
-// have one. Records implement it with #[derive(Destructor)].
-pub trait Destructor: Sized {
+// have one. Records implement it with #[derive(Destructible)].
+pub trait Destructible: Sized {
     fn destroy(p: Ptr<Self>);
 }
 
 // The C++ destructor of a type, in the unsafe model. Records implement it
-// with #[derive(DestructorUnsafe)].
-pub trait DestructorUnsafe: Sized {
+// with #[derive(DestructibleUnsafe)].
+pub trait DestructibleUnsafe: Sized {
     /// # Safety
     /// `p` must point to a live value.
     unsafe fn destroy(p: *mut Self);
 }
 
-impl<T: FnSig> Destructor for FnPtr<T> {
+impl<T: FnSig> Destructible for FnPtr<T> {
     fn destroy(p: Ptr<Self>) {
         p.with(|f| f.destroy())
     }
 }
 
-impl<T: FnSig> DestructorUnsafe for FnPtr<T> {
+impl<T: FnSig> DestructibleUnsafe for FnPtr<T> {
     unsafe fn destroy(p: *mut Self) {
         unsafe { (*p).destroy() }
     }
 }
 
-impl<T: DestructorUnsafe, const N: usize> DestructorUnsafe for [T; N] {
+impl<T: DestructibleUnsafe, const N: usize> DestructibleUnsafe for [T; N] {
     unsafe fn destroy(p: *mut Self) {
         let p = p as *mut T;
         for i in (0..N).rev() {
@@ -264,7 +264,7 @@ pub trait DestroyElems {
     fn destroy_capture(&self);
 }
 
-impl<T: Destructor> DestroyElems for &&Capture<'_, Value<Box<[T]>>> {
+impl<T: Destructible> DestroyElems for &&Capture<'_, Value<Box<[T]>>> {
     fn destroy_capture(&self) {
         let p: Ptr<T> = self.0.decay();
         for i in (0..self.0.borrow().len()).rev() {
@@ -277,7 +277,7 @@ pub trait DestroyWithDtor {
     fn destroy_capture(&self);
 }
 
-impl<T: Destructor> DestroyWithDtor for &Capture<'_, Value<T>> {
+impl<T: Destructible> DestroyWithDtor for &Capture<'_, Value<T>> {
     fn destroy_capture(&self) {
         T::destroy(AsPointer::<T>::as_pointer(self.0))
     }
@@ -359,7 +359,7 @@ pub trait DestroyWithDtorUnsafe {
     unsafe fn destroy_capture(&self);
 }
 
-impl<T: DestructorUnsafe> DestroyWithDtorUnsafe for &CaptureUnsafe<T> {
+impl<T: DestructibleUnsafe> DestroyWithDtorUnsafe for &CaptureUnsafe<T> {
     unsafe fn destroy_capture(&self) {
         unsafe { T::destroy(self.0) }
     }
