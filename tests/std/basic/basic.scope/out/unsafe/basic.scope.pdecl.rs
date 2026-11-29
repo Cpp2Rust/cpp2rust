@@ -19,7 +19,7 @@ pub unsafe fn test_0() {
     assert!(((level) == (5)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct p1_own_address_in_initializer_SelfLinked {
     pub next: *mut p1_own_address_in_initializer_SelfLinked,
     pub value: i32,
@@ -72,7 +72,7 @@ pub type anon_4 = u32;
 pub const anon_4_limit: anon_4 = 13;
 pub const anon_4_above: anon_4 = 14;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: *const libc::c_char,
 }
@@ -90,13 +90,10 @@ impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<
-                    p9_func_declared_before_function_body_RecordsConstructorName,
-                >::uninit();
-                p9_func_declared_before_function_body_RecordsConstructorName::new(
-                    &mut *__v.as_mut_ptr(),
-                );
-                __v.assume_init()
+                let mut __v: p9_func_declared_before_function_body_RecordsConstructorName =
+                    <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init();
+                p9_func_declared_before_function_body_RecordsConstructorName::new(&mut __v);
+                __v
             }
         }
     }
@@ -108,11 +105,10 @@ pub unsafe fn test_6() {
     assert!(((libc::strcmp((unsafe { plain_function_5() }), c"plain_function".as_ptr())) == (0)));
     assert!(((unsafe { plain_function_5() }) == (unsafe { plain_function_5() })));
     let mut object: p9_func_declared_before_function_body_RecordsConstructorName = {
-        let mut __v = ::std::mem::MaybeUninit::<
-            p9_func_declared_before_function_body_RecordsConstructorName,
-        >::uninit();
-        p9_func_declared_before_function_body_RecordsConstructorName::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: p9_func_declared_before_function_body_RecordsConstructorName =
+            <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init();
+        p9_func_declared_before_function_body_RecordsConstructorName::new(&mut __v);
+        __v
     };
     assert!(((libc::strcmp(object.name, c"RecordsConstructorName".as_ptr())) == (0)));
     let mut enclosing: *const libc::c_char = c"test".as_ptr();

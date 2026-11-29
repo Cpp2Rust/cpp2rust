@@ -323,7 +323,7 @@ fn main_0() -> i32 {
     (*ca.borrow_mut())[1_usize].v = 5;
     let cb: Value<Box<[Counted]>> = Rc::new(RefCell::new(
         (0..3)
-            .map(|__i| Counted::move_from(ca.decay().offset(__i)))
+            .map(|__i| <Counted as MoveCtor>::move_ctor(ca.decay().offset(__i)))
             .collect(),
     ));
     assert!(

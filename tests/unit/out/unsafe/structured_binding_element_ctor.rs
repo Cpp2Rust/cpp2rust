@@ -9,7 +9,7 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct Elem {
     pub v: i32,
@@ -35,14 +35,14 @@ impl Elem {
 impl Clone for Elem {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::copy_from(&mut *__v.as_mut_ptr(), self as *const Elem);
-            __v.assume_init()
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::copy_from(&mut __v, self as *const Elem);
+            __v
         }
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, Default)]
 pub struct Two {
     pub a: Elem,
     pub b: Elem,
@@ -51,14 +51,14 @@ impl Two {
     pub unsafe fn move_from(&mut self, _a0: *mut Two) {
         (self as *mut Self).write(Two {
             a: {
-                let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-                Elem::move_from(&mut *__v.as_mut_ptr(), { &mut (*_a0).a });
-                __v.assume_init()
+                let mut __v: Elem = <Elem>::zero_init();
+                Elem::move_from(&mut __v, { &mut (*_a0).a });
+                __v
             },
             b: {
-                let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-                Elem::move_from(&mut *__v.as_mut_ptr(), { &mut (*_a0).b });
-                __v.assume_init()
+                let mut __v: Elem = <Elem>::zero_init();
+                Elem::move_from(&mut __v, { &mut (*_a0).b });
+                __v
             },
         });
     }
@@ -66,14 +66,14 @@ impl Two {
 pub unsafe fn make_two_2() -> Two {
     return Two {
         a: {
-            let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::new(&mut *__v.as_mut_ptr(), { 1 });
-            __v.assume_init()
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::new(&mut __v, { 1 });
+            __v
         },
         b: {
-            let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::new(&mut *__v.as_mut_ptr(), { 2 });
-            __v.assume_init()
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::new(&mut __v, { 2 });
+            __v
         },
     };
 }
@@ -86,14 +86,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut t: Two = Two {
         a: {
-            let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::new(&mut *__v.as_mut_ptr(), { 1 });
-            __v.assume_init()
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::new(&mut __v, { 1 });
+            __v
         },
         b: {
-            let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::new(&mut *__v.as_mut_ptr(), { 2 });
-            __v.assume_init()
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::new(&mut __v, { 2 });
+            __v
         },
     };
     let mut base_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
@@ -109,9 +109,9 @@ unsafe fn main_0() -> i32 {
     (*__decomp_4).a.v = 50;
     assert!(((t.a.v) == (50)));
     let mut __decomp_5: Two = {
-        let mut __v = ::std::mem::MaybeUninit::<Two>::uninit();
-        Two::move_from(&mut *__v.as_mut_ptr(), { &mut t });
-        __v.assume_init()
+        let mut __v: Two = <Two>::zero_init();
+        Two::move_from(&mut __v, { &mut t });
+        __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == ((base_moves) + (2))));
     assert!(((__decomp_5.a.v) == (1050)));
@@ -125,14 +125,14 @@ unsafe fn main_0() -> i32 {
     assert!(((__decomp_6.a.v) == (1)));
     let mut p: (Elem, Elem) = (
         {
-            let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::new(&mut *__v.as_mut_ptr(), { 7 });
-            __v.assume_init()
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::new(&mut __v, { 7 });
+            __v
         },
         {
-            let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::new(&mut *__v.as_mut_ptr(), { 8 });
-            __v.assume_init()
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::new(&mut __v, { 8 });
+            __v
         },
     );
     before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));

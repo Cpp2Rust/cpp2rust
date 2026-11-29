@@ -13,7 +13,7 @@ pub unsafe fn test_0() {
     assert!(((source) == (1)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct p9_move_trivially_copyable_Point {
     pub x: i32,
     pub y: i32,
@@ -42,7 +42,7 @@ pub unsafe fn test_1() {
     assert!(((element.x) == (5)) && ((element.y) == (6)));
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct p10_move_constructor_A {
     pub value: i32,
@@ -60,28 +60,28 @@ impl p10_move_constructor_A {
 }
 pub unsafe fn test_2() {
     let mut source: p10_move_constructor_A = {
-        let mut __v = ::std::mem::MaybeUninit::<p10_move_constructor_A>::uninit();
-        p10_move_constructor_A::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
+        p10_move_constructor_A::new(&mut __v, { 1 });
+        __v
     };
     let mut target: p10_move_constructor_A = {
-        let mut __v = ::std::mem::MaybeUninit::<p10_move_constructor_A>::uninit();
-        p10_move_constructor_A::move_from(&mut *__v.as_mut_ptr(), { &mut source });
-        __v.assume_init()
+        let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
+        p10_move_constructor_A::move_from(&mut __v, { &mut source });
+        __v
     };
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
     let mut element: p10_move_constructor_A = {
-        let mut __v = ::std::mem::MaybeUninit::<p10_move_constructor_A>::uninit();
-        p10_move_constructor_A::new(&mut *__v.as_mut_ptr(), { 2 });
-        __v.assume_init()
+        let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
+        p10_move_constructor_A::new(&mut __v, { 2 });
+        __v
     };
     {
         let __a1 = {
-            let mut __v = ::std::mem::MaybeUninit::<p10_move_constructor_A>::uninit();
-            p10_move_constructor_A::move_from(&mut *__v.as_mut_ptr(), { &mut element });
-            __v.assume_init()
+            let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
+            p10_move_constructor_A::move_from(&mut __v, { &mut element });
+            __v
         };
         values.push(__a1)
     };

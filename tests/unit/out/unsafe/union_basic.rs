@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg)]
+#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe)]
 pub union basic {
     pub i: i32,
     pub f: f32,
@@ -18,7 +18,7 @@ impl Default for basic {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg)]
+#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe)]
 pub union empty {
     __empty: u8,
 }
@@ -28,7 +28,7 @@ impl Default for empty {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg)]
+#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe)]
 pub union underscores {
     pub __: i32,
     pub ___: f64,
@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg)]
+#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe)]
 pub union anon_0 {
     pub ai: i32,
     pub af: f32,

@@ -10,9 +10,9 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
     let mut guard: Guard_1 = {
-        let mut __v = ::std::mem::MaybeUninit::<Guard_1>::uninit();
-        Guard_1::new(&mut *__v.as_mut_ptr(), { &mut ap });
-        __v.assume_init()
+        let mut __v: Guard_1 = <Guard_1>::zero_init();
+        Guard_1::new(&mut __v, { &mut ap });
+        __v
     };
     let _dtor_guard =
         std::mem::DropGuard::new(&raw mut guard, |__p| unsafe { (*__p).destructor() });
@@ -29,7 +29,9 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     return total;
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CppFromUnsafe, DestructorUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructorUnsafe, Default,
+)]
 #[cpp_from(*const VaArg , new, mut_ptr)]
 pub struct Guard_1 {
     pub ap: *mut *const VaArg,
@@ -65,7 +67,7 @@ pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     return total;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Cursor_3 {
     pub ap: *mut *const VaArg,
 }

@@ -10,7 +10,7 @@ pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct Tracked {
     pub v: i32,
@@ -44,9 +44,9 @@ impl Tracked {
 impl Clone for Tracked {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-            Tracked::copy_from(&mut *__v.as_mut_ptr(), self as *const Tracked);
-            __v.assume_init()
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::copy_from(&mut __v, self as *const Tracked);
+            __v
         }
     }
 }
@@ -80,9 +80,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Tracked = {
-        let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new(&mut *__v.as_mut_ptr(), { 3 });
-        __v.assume_init()
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::new(&mut __v, { 3 });
+        __v
     };
     assert!(
         (((unsafe { forward_by_decltype_2(&mut a,) }) as i32) == (Overload_kLvalueOverload as i32))
@@ -91,18 +91,18 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((unsafe {
             let mut _x: Tracked = {
-                let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-                Tracked::new(&mut *__v.as_mut_ptr(), { 4 });
-                __v.assume_init()
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::new(&mut __v, { 4 });
+                __v
             };
             forward_by_decltype_3(&mut _x)
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
     let mut b: Tracked = {
-        let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new(&mut *__v.as_mut_ptr(), { 5 });
-        __v.assume_init()
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::new(&mut __v, { 5 });
+        __v
     };
     assert!(
         (((unsafe { forward_abbreviated_4(&mut b,) }) as i32) == (Overload_kLvalueOverload as i32))
@@ -111,25 +111,25 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((unsafe {
             let mut _x: Tracked = {
-                let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-                Tracked::new(&mut *__v.as_mut_ptr(), { 6 });
-                __v.assume_init()
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::new(&mut __v, { 6 });
+                __v
             };
             forward_abbreviated_5(&mut _x)
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
     let mut c: Tracked = {
-        let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new(&mut *__v.as_mut_ptr(), { 7 });
-        __v.assume_init()
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::new(&mut __v, { 7 });
+        __v
     };
     assert!(
         ((unsafe {
             let mut _args_1: Tracked = {
-                let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-                Tracked::new(&mut *__v.as_mut_ptr(), { 8 });
-                __v.assume_init()
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::new(&mut __v, { 8 });
+                __v
             };
             forward_abbreviated_pack_6(&mut c, &mut _args_1)
         }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))

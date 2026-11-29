@@ -9,7 +9,7 @@ use std::rc::Rc;
 pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Key {
     pub order: i32,
     pub identity: i32,
@@ -45,7 +45,7 @@ pub unsafe fn operator_eq_2(a: *const Key, b: *const Key) -> bool {
     return (((*a).identity) == ((*b).identity));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Mapped {
     pub value: i32,
 }
@@ -59,9 +59,9 @@ impl Default for Mapped {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<Mapped>::uninit();
-                Mapped::new(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: Mapped = <Mapped>::zero_init();
+                Mapped::new(&mut __v);
+                __v
             }
         }
     }

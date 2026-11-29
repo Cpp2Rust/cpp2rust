@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
@@ -25,9 +25,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
-        let mut __v = ::std::mem::MaybeUninit::<Point>::uninit();
-        Point::new(&mut *__v.as_mut_ptr(), { 3 }, { 4 });
-        __v.assume_init()
+        let mut __v: Point = <Point>::zero_init();
+        Point::new(&mut __v, { 3 }, { 4 });
+        __v
     }));
     assert!(a.is_some());
     let mut p: *mut Point = match (&mut a as *mut Option<Box<dyn std::any::Any>>)
@@ -54,9 +54,9 @@ unsafe fn main_0() -> i32 {
     );
     let q: *mut Point = {
         a = Some(Box::new({
-            let mut __v = ::std::mem::MaybeUninit::<Point>::uninit();
-            Point::new(&mut *__v.as_mut_ptr(), { 5 }, { 6 });
-            __v.assume_init()
+            let mut __v: Point = <Point>::zero_init();
+            Point::new(&mut __v, { 5 }, { 6 });
+            __v
         }));
         a.as_mut().unwrap().downcast_mut::<Point>().unwrap()
     };

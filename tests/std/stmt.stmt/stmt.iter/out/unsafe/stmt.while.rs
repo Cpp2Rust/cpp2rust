@@ -9,7 +9,9 @@ use std::rc::Rc;
 pub static mut ctorCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CppFromUnsafe, DestructorUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructorUnsafe, Default,
+)]
 #[cpp_from(i32, new, value)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
@@ -32,14 +34,12 @@ pub unsafe fn test_2() {
     let mut iterations: i32 = 0;
     'loop_: loop {
         let mut condition: p2_condition_variable_created_each_iteration_ConvertsToBool = {
-            let mut __v = ::std::mem::MaybeUninit::<
-                p2_condition_variable_created_each_iteration_ConvertsToBool,
-            >::uninit();
-            p2_condition_variable_created_each_iteration_ConvertsToBool::new(
-                &mut *__v.as_mut_ptr(),
-                { remaining },
-            );
-            __v.assume_init()
+            let mut __v: p2_condition_variable_created_each_iteration_ConvertsToBool =
+                <p2_condition_variable_created_each_iteration_ConvertsToBool>::zero_init();
+            p2_condition_variable_created_each_iteration_ConvertsToBool::new(&mut __v, {
+                remaining
+            });
+            __v
         };
         let _dtor_condition =
             std::mem::DropGuard::new(&raw mut condition, |__p| unsafe { (*__p).destructor() });
@@ -63,7 +63,9 @@ pub unsafe fn test_2() {
 pub static mut ctorCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CppFromUnsafe, DestructorUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructorUnsafe, Default,
+)]
 #[cpp_from(i32, new, value)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
@@ -87,13 +89,10 @@ pub unsafe fn test_5() {
     let mut completed: i32 = 0;
     'loop_: loop {
         let mut condition: p2_continue_destroys_condition_variable_ConvertsToBool = {
-            let mut __v = ::std::mem::MaybeUninit::<
-                p2_continue_destroys_condition_variable_ConvertsToBool,
-            >::uninit();
-            p2_continue_destroys_condition_variable_ConvertsToBool::new(&mut *__v.as_mut_ptr(), {
-                remaining
-            });
-            __v.assume_init()
+            let mut __v: p2_continue_destroys_condition_variable_ConvertsToBool =
+                <p2_continue_destroys_condition_variable_ConvertsToBool>::zero_init();
+            p2_continue_destroys_condition_variable_ConvertsToBool::new(&mut __v, { remaining });
+            __v
         };
         let _dtor_condition =
             std::mem::DropGuard::new(&raw mut condition, |__p| unsafe { (*__p).destructor() });

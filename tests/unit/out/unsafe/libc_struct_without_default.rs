@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe)]
 pub struct UserDefined {
     pub a: [i32; 1],
     pub v: Vec<i32>,
@@ -42,7 +42,7 @@ impl Default for UserDefined {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,
 }

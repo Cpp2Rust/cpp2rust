@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructorUnsafe, Default)]
 pub struct Tracker {
     pub tag: i32,
 }
@@ -23,9 +23,9 @@ impl Tracker {
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-            Tracker::new(&mut *__v.as_mut_ptr(), { 1 });
-            __v.assume_init()
+            let mut __v: Tracker = <Tracker>::zero_init();
+            Tracker::new(&mut __v, { 1 });
+            __v
         };
         libcc2rs::register_static_destructor(|| {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).destructor()
@@ -41,9 +41,9 @@ pub unsafe fn exit_from_nested_call_1() {
         )
     });
     let mut automatic: Tracker = {
-        let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-        Tracker::new(&mut *__v.as_mut_ptr(), { 3 });
-        __v.assume_init()
+        let mut __v: Tracker = <Tracker>::zero_init();
+        Tracker::new(&mut __v, { 3 });
+        __v
     };
     let _dtor_automatic =
         std::mem::DropGuard::new(&raw mut automatic, |__p| unsafe { (*__p).destructor() });
@@ -52,9 +52,9 @@ pub unsafe fn exit_from_nested_call_1() {
 static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-            Tracker::new(&mut *__v.as_mut_ptr(), { 2 });
-            __v.assume_init()
+            let mut __v: Tracker = <Tracker>::zero_init();
+            Tracker::new(&mut __v, { 2 });
+            __v
         };
         libcc2rs::register_static_destructor(|| {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).destructor()

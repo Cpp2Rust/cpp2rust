@@ -9,7 +9,15 @@ use std::rc::Rc;
 pub static mut alive_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CppFromUnsafe, CopyAssignUnsafe, DestructorUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    CopyAssignUnsafe,
+    DestructorUnsafe,
+    Default,
+)]
 #[cpp_from(i32, new, value)]
 pub struct Buffer {
     pub data: [i32; 4],
@@ -73,9 +81,9 @@ impl Buffer {
 impl Clone for Buffer {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-            Buffer::copy_from(&mut *__v.as_mut_ptr(), self as *const Buffer);
-            __v.assume_init()
+            let mut __v: Buffer = <Buffer>::zero_init();
+            Buffer::copy_from(&mut __v, self as *const Buffer);
+            __v
         }
     }
 }
@@ -101,15 +109,15 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut a: Buffer = {
-            let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-            Buffer::new(&mut *__v.as_mut_ptr(), { 4 });
-            __v.assume_init()
+            let mut __v: Buffer = <Buffer>::zero_init();
+            Buffer::new(&mut __v, { 4 });
+            __v
         };
         let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { (*__p).destructor() });
         let mut b: Buffer = {
-            let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-            Buffer::copy_from(&mut *__v.as_mut_ptr(), { &a });
-            __v.assume_init()
+            let mut __v: Buffer = <Buffer>::zero_init();
+            Buffer::copy_from(&mut __v, { &a });
+            __v
         };
         let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { (*__p).destructor() });
         assert!(
@@ -119,9 +127,9 @@ unsafe fn main_0() -> i32 {
         b.data[(0) as usize] = 100;
         assert!(((a.data[(0) as usize]) == (0)));
         let mut c: Buffer = {
-            let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-            Buffer::new(&mut *__v.as_mut_ptr(), { 2 });
-            __v.assume_init()
+            let mut __v: Buffer = <Buffer>::zero_init();
+            Buffer::new(&mut __v, { 2 });
+            __v
         };
         let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe { (*__p).destructor() });
         (unsafe { Buffer::copy_assign(&mut c, &a) });
@@ -138,9 +146,9 @@ unsafe fn main_0() -> i32 {
         assert!(((unsafe { sum_2(&a,) }) == (6)));
         assert!(((unsafe { sum_2(&b,) }) == (106)));
         let mut d: Buffer = {
-            let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-            Buffer::copy_from(&mut *__v.as_mut_ptr(), { &a });
-            __v.assume_init()
+            let mut __v: Buffer = <Buffer>::zero_init();
+            Buffer::copy_from(&mut __v, { &a });
+            __v
         };
         let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe { (*__p).destructor() });
         assert!(

@@ -9,7 +9,7 @@ use std::rc::Rc;
 pub static mut destroyed_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructorUnsafe, Default)]
 pub struct S {
     pub v: i32,
 }
@@ -27,7 +27,7 @@ pub unsafe fn with_default_3(mut s: S) -> i32 {
     return s.v;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Holder {
     pub v: i32,
 }
@@ -71,9 +71,9 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
         let mut h: Holder = {
-            let mut __v = ::std::mem::MaybeUninit::<Holder>::uninit();
-            Holder::new(&mut *__v.as_mut_ptr(), { S { v: 3 } });
-            __v.assume_init()
+            let mut __v: Holder = <Holder>::zero_init();
+            Holder::new(&mut __v, { S { v: 3 } });
+            __v
         };
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))

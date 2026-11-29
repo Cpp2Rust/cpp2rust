@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct S {
     pub a: i32,
     pub b: i32,
@@ -25,9 +25,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s1: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(&mut *__v.as_mut_ptr(), { 1 }, { 2 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new(&mut __v, { 1 }, { 2 });
+        __v
     };
     let s2: *mut S = &mut s1;
     assert!((((*s2).a) == (1)));

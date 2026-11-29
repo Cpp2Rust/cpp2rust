@@ -7,7 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Elem {
     pub id: i32,
     pub hist: [i32; 4],
@@ -38,7 +40,7 @@ impl Elem {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe)]
 pub struct State {
     pub count: i32,
     pub grid: [[i32; 3]; 2],
@@ -152,7 +154,9 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, CopyAssignUnsafe, MoveAssignUnsafe)]
+#[derive(
+    VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CopyAssignUnsafe, MoveAssignUnsafe,
+)]
 pub struct Counted {
     pub v: i32,
 }
@@ -181,9 +185,9 @@ impl Counted {
 impl Clone for Counted {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-            Counted::copy_from(&mut *__v.as_mut_ptr(), self as *const Counted);
-            __v.assume_init()
+            let mut __v: Counted = <Counted>::zero_init();
+            Counted::copy_from(&mut __v, self as *const Counted);
+            __v
         }
     }
 }
@@ -265,9 +269,9 @@ unsafe fn main_0() -> i32 {
         ((elems[(1_usize)].hist[(2) as usize]) == (5)) && (((*first).hist[(2) as usize]) == (0))
     );
     let mut moved: State = {
-        let mut __v = ::std::mem::MaybeUninit::<State>::uninit();
-        State::move_from(&mut *__v.as_mut_ptr(), { &mut t });
-        __v.assume_init()
+        let mut __v: State = <State>::zero_init();
+        State::move_from(&mut __v, { &mut t });
+        __v
     };
     assert!(
         ((moved.grid[(0) as usize][(0) as usize]) == (100))
@@ -287,7 +291,8 @@ unsafe fn main_0() -> i32 {
     assert!(((assigned.arr[(1_usize)]) == (7)) && ((moved.arr[(1_usize)]) == (7)));
     let mut ca: [Counted; 3] = std::array::from_fn::<_, 3, _>(|_| <Counted>::default());
     ca[(1_usize)].v = 5;
-    let mut cb: [Counted; 3] = std::array::from_fn(|__i| Counted::move_from(&mut ca[__i]));
+    let mut cb: [Counted; 3] =
+        std::array::from_fn(|__i| <Counted as MoveCtorUnsafe>::move_ctor(&mut ca[__i]));
     assert!(
         ((((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (3))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (0)))

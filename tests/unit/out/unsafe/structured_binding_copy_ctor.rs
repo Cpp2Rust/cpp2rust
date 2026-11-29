@@ -8,7 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CopyAssignUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, Default)]
 pub struct Counted {
     pub x: i32,
     pub y: i32,
@@ -33,17 +33,17 @@ impl Counted {
 impl Clone for Counted {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-            Counted::copy_from(&mut *__v.as_mut_ptr(), self as *const Counted);
-            __v.assume_init()
+            let mut __v: Counted = <Counted>::zero_init();
+            Counted::copy_from(&mut __v, self as *const Counted);
+            __v
         }
     }
 }
 pub unsafe fn make_counted_1() -> Counted {
     return {
-        let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::new(&mut *__v.as_mut_ptr(), { 5 }, { 6 });
-        __v.assume_init()
+        let mut __v: Counted = <Counted>::zero_init();
+        Counted::new(&mut __v, { 5 }, { 6 });
+        __v
     };
 }
 pub fn main() {
@@ -54,14 +54,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: Counted = {
-        let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::new(&mut *__v.as_mut_ptr(), { 1 }, { 2 });
-        __v.assume_init()
+        let mut __v: Counted = <Counted>::zero_init();
+        Counted::new(&mut __v, { 1 }, { 2 });
+        __v
     };
     let mut __decomp_2: Counted = {
-        let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::copy_from(&mut *__v.as_mut_ptr(), { &s });
-        __v.assume_init()
+        let mut __v: Counted = <Counted>::zero_init();
+        Counted::copy_from(&mut __v, { &s });
+        __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!(((__decomp_2.x) == (2)));

@@ -11,7 +11,7 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CopyAssignUnsafe, DestructorUnsafe)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructorUnsafe)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -51,9 +51,9 @@ impl LifetimeTracked {
 impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-            LifetimeTracked::copy_from(&mut *__v.as_mut_ptr(), self as *const LifetimeTracked);
-            __v.assume_init()
+            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+            LifetimeTracked::copy_from(&mut __v, self as *const LifetimeTracked);
+            __v
         }
     }
 }
@@ -61,15 +61,15 @@ impl Default for LifetimeTracked {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-                LifetimeTracked::new(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+                LifetimeTracked::new(&mut __v);
+                __v
             }
         }
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructorUnsafe, Default)]
 pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }
@@ -90,9 +90,9 @@ pub unsafe fn count_10() -> i32 {
 static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-            LifetimeTracked::new(&mut *__v.as_mut_ptr());
-            __v.assume_init()
+            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+            LifetimeTracked::new(&mut __v);
+            __v
         };
         libcc2rs::register_static_destructor(|| {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut t_5)).destructor()
@@ -104,9 +104,9 @@ static mut n_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 
 static mut t_8: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-            LifetimeTracked::new(&mut *__v.as_mut_ptr());
-            __v.assume_init()
+            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+            LifetimeTracked::new(&mut __v);
+            __v
         };
         libcc2rs::register_static_destructor(|| {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut t_8)).destructor()
@@ -118,9 +118,9 @@ static mut n_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 
 static mut t_11: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-            LifetimeTracked::new(&mut *__v.as_mut_ptr());
-            __v.assume_init()
+            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+            LifetimeTracked::new(&mut __v);
+            __v
         };
         libcc2rs::register_static_destructor(|| {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut t_11)).destructor()
@@ -160,7 +160,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct S_14 {}
 pub unsafe fn count_18() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_20)).prefix_inc());
@@ -168,9 +168,9 @@ pub unsafe fn count_18() -> i32 {
 static mut t_19: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-            LifetimeTracked::new(&mut *__v.as_mut_ptr());
-            __v.assume_init()
+            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+            LifetimeTracked::new(&mut __v);
+            __v
         };
         libcc2rs::register_static_destructor(|| {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut t_19)).destructor()
@@ -189,7 +189,7 @@ pub unsafe fn b_count_local_15() -> i32 {
     return (unsafe { count_18() });
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct S_21 {}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ctorCount_0);

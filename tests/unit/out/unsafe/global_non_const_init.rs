@@ -28,7 +28,7 @@ pub static mut depends_on_call_6: std::cell::LazyCell<i32> = std::cell::LazyCell
     ((*std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5)) + (1))
 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Ctor {
     pub v: i32,
 }
@@ -46,25 +46,25 @@ impl Default for Ctor {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<Ctor>::uninit();
-                Ctor::new_1(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: Ctor = <Ctor>::zero_init();
+                Ctor::new_1(&mut __v);
+                __v
             }
         }
     }
 }
 pub static mut default_ctor_7: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v = ::std::mem::MaybeUninit::<Ctor>::uninit();
-        Ctor::new_1(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: Ctor = <Ctor>::zero_init();
+        Ctor::new_1(&mut __v);
+        __v
     }
 });
 pub static mut arg_ctor_8: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v = ::std::mem::MaybeUninit::<Ctor>::uninit();
-        Ctor::new_2(&mut *__v.as_mut_ptr(), { 7 });
-        __v.assume_init()
+        let mut __v: Ctor = <Ctor>::zero_init();
+        Ctor::new_2(&mut __v, { 7 });
+        __v
     }
 });
 pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
@@ -77,13 +77,13 @@ pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
     });
 pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v = ::std::mem::MaybeUninit::<Ctor>::uninit();
-        Ctor::new_2(&mut *__v.as_mut_ptr(), { 5 });
-        __v.assume_init()
+        let mut __v: Ctor = <Ctor>::zero_init();
+        Ctor::new_2(&mut __v, { 5 });
+        __v
     }
 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Holder {}
 pub static mut member_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { (unsafe { next_0() }) });
@@ -95,13 +95,13 @@ static mut once_13: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { (unsafe { next_0() }) });
 static mut local_ctor_14: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v = ::std::mem::MaybeUninit::<Ctor>::uninit();
-        Ctor::new_2(&mut *__v.as_mut_ptr(), { 3 });
-        __v.assume_init()
+        let mut __v: Ctor = <Ctor>::zero_init();
+        Ctor::new_2(&mut __v, { 3 });
+        __v
     }
 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Singleton {
     pub hits: i32,
 }
@@ -117,18 +117,18 @@ impl Default for Singleton {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<Singleton>::uninit();
-                Singleton::new(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: Singleton = <Singleton>::zero_init();
+                Singleton::new(&mut __v);
+                __v
             }
         }
     }
 }
 static mut s_15: std::cell::LazyCell<Singleton> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v = ::std::mem::MaybeUninit::<Singleton>::uninit();
-        Singleton::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: Singleton = <Singleton>::zero_init();
+        Singleton::new(&mut __v);
+        __v
     }
 });
 pub fn main() {

@@ -8,7 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut assigns_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CopyAssignUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, Default)]
 pub struct Partial {
     pub v: i32,
     pub keep: i32,
@@ -35,14 +35,14 @@ impl Partial {
 impl Clone for Partial {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-            Partial::copy_from(&mut *__v.as_mut_ptr(), self as *const Partial);
-            __v.assume_init()
+            let mut __v: Partial = <Partial>::zero_init();
+            Partial::copy_from(&mut __v, self as *const Partial);
+            __v
         }
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct NonConstAssign {
     pub mark: i32,
 }
@@ -63,15 +63,15 @@ impl Default for NonConstAssign {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<NonConstAssign>::uninit();
-                NonConstAssign::new(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
+                NonConstAssign::new(&mut __v);
+                __v
             }
         }
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CopyAssignUnsafe)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe)]
 pub struct RefQualified {
     pub mark: i32,
 }
@@ -88,15 +88,15 @@ impl Default for RefQualified {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<RefQualified>::uninit();
-                RefQualified::new(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: RefQualified = <RefQualified>::zero_init();
+                RefQualified::new(&mut __v);
+                __v
             }
         }
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, Default)]
 pub struct Holder {
     pub p: Partial,
     pub arr: [Partial; 2],
@@ -124,7 +124,7 @@ impl Holder {
 }
 pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CppFromUnsafe, CopyAssignUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct CopyCounted {
     pub v: i32,
@@ -145,14 +145,14 @@ impl CopyCounted {
 impl Clone for CopyCounted {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<CopyCounted>::uninit();
-            CopyCounted::copy_from(&mut *__v.as_mut_ptr(), self as *const CopyCounted);
-            __v.assume_init()
+            let mut __v: CopyCounted = <CopyCounted>::zero_init();
+            CopyCounted::copy_from(&mut __v, self as *const CopyCounted);
+            __v
         }
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, Default)]
 pub struct HasCopyCounted {
     pub c: CopyCounted,
     pub arr: [CopyCounted; 2],
@@ -183,19 +183,19 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Partial = {
-        let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-        Partial::new(&mut *__v.as_mut_ptr(), { 1 }, { 100 });
-        __v.assume_init()
+        let mut __v: Partial = <Partial>::zero_init();
+        Partial::new(&mut __v, { 1 }, { 100 });
+        __v
     };
     let mut b: Partial = {
-        let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-        Partial::new(&mut *__v.as_mut_ptr(), { 2 }, { 200 });
-        __v.assume_init()
+        let mut __v: Partial = <Partial>::zero_init();
+        Partial::new(&mut __v, { 2 }, { 200 });
+        __v
     };
     let mut c: Partial = {
-        let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-        Partial::new(&mut *__v.as_mut_ptr(), { 3 }, { 300 });
-        __v.assume_init()
+        let mut __v: Partial = <Partial>::zero_init();
+        Partial::new(&mut __v, { 3 }, { 300 });
+        __v
     };
     (unsafe { Partial::copy_assign(&mut a, &b) });
     assert!(((a.v) == (2)) && ((a.keep) == (100)));
@@ -210,9 +210,9 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
     (unsafe {
         let mut _o: Partial = {
-            let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-            Partial::new(&mut *__v.as_mut_ptr(), { 9 }, { 900 });
-            __v.assume_init()
+            let mut __v: Partial = <Partial>::zero_init();
+            Partial::new(&mut __v, { 9 }, { 900 });
+            __v
         };
         Partial::copy_assign(&mut a, &mut _o)
     });
@@ -233,20 +233,20 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (6)));
     let mut h: Holder = Holder {
         p: {
-            let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-            Partial::new(&mut *__v.as_mut_ptr(), { 4 }, { 40 });
-            __v.assume_init()
+            let mut __v: Partial = <Partial>::zero_init();
+            Partial::new(&mut __v, { 4 }, { 40 });
+            __v
         },
         arr: [
             {
-                let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-                Partial::new(&mut *__v.as_mut_ptr(), { 5 }, { 50 });
-                __v.assume_init()
+                let mut __v: Partial = <Partial>::zero_init();
+                Partial::new(&mut __v, { 5 }, { 50 });
+                __v
             },
             {
-                let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-                Partial::new(&mut *__v.as_mut_ptr(), { 6 }, { 60 });
-                __v.assume_init()
+                let mut __v: Partial = <Partial>::zero_init();
+                Partial::new(&mut __v, { 6 }, { 60 });
+                __v
             },
         ],
     };
@@ -256,57 +256,57 @@ unsafe fn main_0() -> i32 {
     assert!(((h.arr[(1) as usize].v) == (2)) && ((h.arr[(1) as usize].keep) == (60)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (8)));
     let mut n: NonConstAssign = {
-        let mut __v = ::std::mem::MaybeUninit::<NonConstAssign>::uninit();
-        NonConstAssign::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
+        NonConstAssign::new(&mut __v);
+        __v
     };
     let mut n1: NonConstAssign = {
-        let mut __v = ::std::mem::MaybeUninit::<NonConstAssign>::uninit();
-        NonConstAssign::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
+        NonConstAssign::new(&mut __v);
+        __v
     };
     let mut n2: NonConstAssign = {
-        let mut __v = ::std::mem::MaybeUninit::<NonConstAssign>::uninit();
-        NonConstAssign::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
+        NonConstAssign::new(&mut __v);
+        __v
     };
     let cn: NonConstAssign = {
-        let mut __v = ::std::mem::MaybeUninit::<NonConstAssign>::uninit();
-        NonConstAssign::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
+        NonConstAssign::new(&mut __v);
+        __v
     };
     (unsafe { NonConstAssign::operator_assign_2(&mut n1, &mut n) });
     (unsafe { NonConstAssign::operator_assign_3(&mut n2, &cn) });
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
     let mut r: RefQualified = {
-        let mut __v = ::std::mem::MaybeUninit::<RefQualified>::uninit();
-        RefQualified::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: RefQualified = <RefQualified>::zero_init();
+        RefQualified::new(&mut __v);
+        __v
     };
     let mut r1: RefQualified = {
-        let mut __v = ::std::mem::MaybeUninit::<RefQualified>::uninit();
-        RefQualified::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: RefQualified = <RefQualified>::zero_init();
+        RefQualified::new(&mut __v);
+        __v
     };
     (unsafe { RefQualified::copy_assign(&mut r1, &r) });
     assert!(((r1.mark) == (1)));
     let mut h2: Holder = Holder {
         p: {
-            let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-            Partial::new(&mut *__v.as_mut_ptr(), { 7 }, { 70 });
-            __v.assume_init()
+            let mut __v: Partial = <Partial>::zero_init();
+            Partial::new(&mut __v, { 7 }, { 70 });
+            __v
         },
         arr: [
             {
-                let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-                Partial::new(&mut *__v.as_mut_ptr(), { 8 }, { 80 });
-                __v.assume_init()
+                let mut __v: Partial = <Partial>::zero_init();
+                Partial::new(&mut __v, { 8 }, { 80 });
+                __v
             },
             {
-                let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
-                Partial::new(&mut *__v.as_mut_ptr(), { 9 }, { 90 });
-                __v.assume_init()
+                let mut __v: Partial = <Partial>::zero_init();
+                Partial::new(&mut __v, { 9 }, { 90 });
+                __v
             },
         ],
     };
@@ -315,52 +315,52 @@ unsafe fn main_0() -> i32 {
     assert!(((h2.arr[(1) as usize].v) == (2)) && ((h2.arr[(1) as usize].keep) == (90)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (11)));
     let mut cc1: CopyCounted = {
-        let mut __v = ::std::mem::MaybeUninit::<CopyCounted>::uninit();
-        CopyCounted::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: CopyCounted = <CopyCounted>::zero_init();
+        CopyCounted::new(&mut __v, { 1 });
+        __v
     };
     let mut cc2: CopyCounted = {
-        let mut __v = ::std::mem::MaybeUninit::<CopyCounted>::uninit();
-        CopyCounted::new(&mut *__v.as_mut_ptr(), { 2 });
-        __v.assume_init()
+        let mut __v: CopyCounted = <CopyCounted>::zero_init();
+        CopyCounted::new(&mut __v, { 2 });
+        __v
     };
     (unsafe { CopyCounted::copy_assign(&mut cc1, &cc2) });
     assert!(((cc1.v) == (2)));
     let mut hc1: HasCopyCounted = HasCopyCounted {
         c: {
-            let mut __v = ::std::mem::MaybeUninit::<CopyCounted>::uninit();
-            CopyCounted::new(&mut *__v.as_mut_ptr(), { 1 });
-            __v.assume_init()
+            let mut __v: CopyCounted = <CopyCounted>::zero_init();
+            CopyCounted::new(&mut __v, { 1 });
+            __v
         },
         arr: [
             {
-                let mut __v = ::std::mem::MaybeUninit::<CopyCounted>::uninit();
-                CopyCounted::new(&mut *__v.as_mut_ptr(), { 2 });
-                __v.assume_init()
+                let mut __v: CopyCounted = <CopyCounted>::zero_init();
+                CopyCounted::new(&mut __v, { 2 });
+                __v
             },
             {
-                let mut __v = ::std::mem::MaybeUninit::<CopyCounted>::uninit();
-                CopyCounted::new(&mut *__v.as_mut_ptr(), { 3 });
-                __v.assume_init()
+                let mut __v: CopyCounted = <CopyCounted>::zero_init();
+                CopyCounted::new(&mut __v, { 3 });
+                __v
             },
         ],
     };
     let mut hc2: HasCopyCounted = HasCopyCounted {
         c: {
-            let mut __v = ::std::mem::MaybeUninit::<CopyCounted>::uninit();
-            CopyCounted::new(&mut *__v.as_mut_ptr(), { 4 });
-            __v.assume_init()
+            let mut __v: CopyCounted = <CopyCounted>::zero_init();
+            CopyCounted::new(&mut __v, { 4 });
+            __v
         },
         arr: [
             {
-                let mut __v = ::std::mem::MaybeUninit::<CopyCounted>::uninit();
-                CopyCounted::new(&mut *__v.as_mut_ptr(), { 5 });
-                __v.assume_init()
+                let mut __v: CopyCounted = <CopyCounted>::zero_init();
+                CopyCounted::new(&mut __v, { 5 });
+                __v
             },
             {
-                let mut __v = ::std::mem::MaybeUninit::<CopyCounted>::uninit();
-                CopyCounted::new(&mut *__v.as_mut_ptr(), { 6 });
-                __v.assume_init()
+                let mut __v: CopyCounted = <CopyCounted>::zero_init();
+                CopyCounted::new(&mut __v, { 6 });
+                __v
             },
         ],
     };

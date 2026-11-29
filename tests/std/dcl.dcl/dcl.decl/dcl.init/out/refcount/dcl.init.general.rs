@@ -201,22 +201,110 @@ pub struct p6_2_zero_initialized_padding_Padded {
     #[offset(4)]
     pub number: i32,
 }
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[byte_size(8)]
+pub struct p6_2_zero_initialized_padding_TailPadded {
+    #[offset(0)]
+    pub number: i32,
+    #[offset(4)]
+    pub letter: i8,
+}
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[byte_size(16)]
+pub struct p6_2_zero_initialized_padding_HoldsPadded {
+    #[offset(0)]
+    pub letter: i8,
+    #[offset(4)]
+    #[byte_size(8)]
+    pub inner: p6_2_zero_initialized_padding_Padded,
+    #[offset(12)]
+    pub small: i16,
+}
 thread_local!(
     pub static static_padded_16: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(
         RefCell::new(<p6_2_zero_initialized_padding_Padded>::default()),
     );
 );
-pub fn test_17() {
-    let mut bytes: Ptr<u8> = (static_padded_16.with(|v| v.as_pointer())).reinterpret_cast::<u8>();
+thread_local!(
+    pub static static_tail_padded_17: Value<p6_2_zero_initialized_padding_TailPadded> = Rc::new(
+        RefCell::new(<p6_2_zero_initialized_padding_TailPadded>::default()),
+    );
+);
+thread_local!(
+    pub static static_holds_padded_18: Value<p6_2_zero_initialized_padding_HoldsPadded> = Rc::new(
+        RefCell::new(<p6_2_zero_initialized_padding_HoldsPadded>::default()),
+    );
+);
+thread_local!(
+    pub static static_padded_array_19: Value<Box<[p6_2_zero_initialized_padding_Padded]>> =
+        Rc::new(RefCell::new(
+            (0..2)
+                .map(|_| <p6_2_zero_initialized_padding_Padded>::default())
+                .collect::<Box<[p6_2_zero_initialized_padding_Padded]>>(),
+        ));
+);
+pub fn check_zero_bytes_20(mut bytes: Ptr<u8>, mut size: u64) {
     {
         let mut i: u64 = 0_u64;
-        'loop_: while ((i as usize) < 8usize) {
+        'loop_: while (i < size) {
             'for_body: {
                 assert!((((elem!(bytes, i).read()) as i32) == 0));
             }
             i.prefix_inc();
         }
     }
+}
+pub fn test_21() {
+    ({
+        check_zero_bytes_20(
+            (static_padded_16.with(|v| v.as_pointer())).reinterpret_cast::<u8>(),
+            (8usize as u64),
+        )
+    });
+    ({
+        check_zero_bytes_20(
+            (static_tail_padded_17.with(|v| v.as_pointer())).reinterpret_cast::<u8>(),
+            (8usize as u64),
+        )
+    });
+    ({
+        check_zero_bytes_20(
+            (static_holds_padded_18.with(|v| v.as_pointer())).reinterpret_cast::<u8>(),
+            (16usize as u64),
+        )
+    });
+    ({
+        let _bytes: Ptr<u8> =
+            (static_padded_array_19.with(|v| v.as_pointer())).reinterpret_cast::<u8>();
+        let _size: u64 = (16usize as u64);
+        check_zero_bytes_20(_bytes, _size)
+    });
+    let value_padded: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(RefCell::new(
+        <p6_2_zero_initialized_padding_Padded>::default(),
+    ));
+    ({
+        check_zero_bytes_20(
+            (value_padded.as_pointer()).reinterpret_cast::<u8>(),
+            (8usize as u64),
+        )
+    });
+    let value_holds_padded: Value<p6_2_zero_initialized_padding_HoldsPadded> = Rc::new(
+        RefCell::new(<p6_2_zero_initialized_padding_HoldsPadded>::default()),
+    );
+    ({
+        check_zero_bytes_20(
+            (value_holds_padded.as_pointer()).reinterpret_cast::<u8>(),
+            (16usize as u64),
+        )
+    });
+    let mut heap_padded: Ptr<p6_2_zero_initialized_padding_Padded> =
+        Ptr::alloc(<p6_2_zero_initialized_padding_Padded>::default());
+    ({ check_zero_bytes_20(heap_padded.reinterpret_cast::<u8>(), (8usize as u64)) });
+    heap_padded.delete();
+    let mut heap_tail_padded: Ptr<p6_2_zero_initialized_padding_TailPadded> =
+        Ptr::alloc(<p6_2_zero_initialized_padding_TailPadded>::default());
+    ({ check_zero_bytes_20(heap_tail_padded.reinterpret_cast::<u8>(), (8usize as u64)) });
+    heap_tail_padded.delete();
 }
 #[derive(VaArg, FnPtrArg, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
@@ -242,12 +330,12 @@ impl Default for p6_3_zero_initialized_union_Number {
     }
 }
 thread_local!(
-    pub static static_number_18: Value<p6_3_zero_initialized_union_Number> =
+    pub static static_number_22: Value<p6_3_zero_initialized_union_Number> =
         Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
 );
-pub fn test_19() {
+pub fn test_23() {
     assert!(
-        ((p6_3_zero_initialized_union_Number::integer(static_number_18.with(|v| v.as_pointer()))
+        ((p6_3_zero_initialized_union_Number::integer(static_number_22.with(|v| v.as_pointer()))
             .read())
             == 0)
     );
@@ -264,25 +352,25 @@ pub struct p6_4_zero_initialized_array_Pair {
     pub second: i32,
 }
 thread_local!(
-    pub static static_numbers_20: Value<Box<[i32]>> =
+    pub static static_numbers_24: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..4).map(|_| 0_i32).collect::<Box<[i32]>>()));
 );
 thread_local!(
-    pub static static_matrix_21: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(
+    pub static static_matrix_25: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(
         (0..2)
             .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
             .collect::<Box<[Box<[i32]>]>>(),
     ));
 );
 thread_local!(
-    pub static static_pairs_22: Value<Box<[p6_4_zero_initialized_array_Pair]>> =
+    pub static static_pairs_26: Value<Box<[p6_4_zero_initialized_array_Pair]>> =
         Rc::new(RefCell::new(
             (0..2)
                 .map(|_| <p6_4_zero_initialized_array_Pair>::default())
                 .collect::<Box<[p6_4_zero_initialized_array_Pair]>>(),
         ));
 );
-pub fn test_23() {
+pub fn test_27() {
     {
         let mut i: i32 = 0;
         'loop_: while (i < 4) {
@@ -290,7 +378,7 @@ pub fn test_23() {
                 assert!(
                     (({
                         let __idx0 = (i) as usize;
-                        static_numbers_20.with(|rc| rc.borrow()[__idx0])
+                        static_numbers_24.with(|rc| rc.borrow()[__idx0])
                     }) == 0)
                 );
             }
@@ -309,7 +397,7 @@ pub fn test_23() {
                                 (({
                                     let __idx0 = (i) as usize;
                                     let __idx1 = (j) as usize;
-                                    static_matrix_21.with(|rc| rc.borrow()[__idx0][__idx1])
+                                    static_matrix_25.with(|rc| rc.borrow()[__idx0][__idx1])
                                 }) == 0)
                             );
                         }
@@ -328,7 +416,7 @@ pub fn test_23() {
                     ({
                         ({
                             let __idx0 = (i) as usize;
-                            static_pairs_22.with(|rc| rc.borrow()[__idx0])
+                            static_pairs_26.with(|rc| rc.borrow()[__idx0])
                         })
                         .first
                     } == 0)
@@ -337,7 +425,7 @@ pub fn test_23() {
                     ({
                         ({
                             let __idx0 = (i) as usize;
-                            static_pairs_22.with(|rc| rc.borrow()[__idx0])
+                            static_pairs_26.with(|rc| rc.borrow()[__idx0])
                         })
                         .second
                     } == 0)
@@ -406,7 +494,7 @@ pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     #[byte_size(4)]
     pub member: p9_1_2_zero_then_default_initialized_LeavesMemberAlone,
 }
-pub fn test_24() {
+pub fn test_28() {
     let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =
         <p9_1_2_zero_then_default_initialized_WithDefaultMember>::default();
     assert!((value.zeroed == 0));
@@ -434,10 +522,10 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_12() });
     ({ test_15() });
-    ({ test_17() });
-    ({ test_19() });
+    ({ test_21() });
     ({ test_23() });
-    ({ test_24() });
+    ({ test_27() });
+    ({ test_28() });
     return 0;
 }
 pub trait p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl {
@@ -462,8 +550,11 @@ pub fn __cpp2rust_init_globals() {
     let _ = thread_local_long_9.with(|_| ());
     let _ = static_outer_13.with(|_| ());
     let _ = static_padded_16.with(|_| ());
-    let _ = static_number_18.with(|_| ());
-    let _ = static_numbers_20.with(|_| ());
-    let _ = static_matrix_21.with(|_| ());
-    let _ = static_pairs_22.with(|_| ());
+    let _ = static_tail_padded_17.with(|_| ());
+    let _ = static_holds_padded_18.with(|_| ());
+    let _ = static_padded_array_19.with(|_| ());
+    let _ = static_number_22.with(|_| ());
+    let _ = static_numbers_24.with(|_| ());
+    let _ = static_matrix_25.with(|_| ());
+    let _ = static_pairs_26.with(|_| ());
 }

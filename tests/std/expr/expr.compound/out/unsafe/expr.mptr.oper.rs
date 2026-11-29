@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct p3_arrow_star_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -31,7 +31,7 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
 }
@@ -65,7 +65,7 @@ pub unsafe fn test_7() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_stamp_3)) == (2)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -94,7 +94,7 @@ pub unsafe fn test_8() {
 pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, Default)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     pub unsafe fn copy_from(
@@ -115,19 +115,18 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
 impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<
-                p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
-            >::uninit();
+            let mut __v: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
+                <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
             p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::copy_from(
-                &mut *__v.as_mut_ptr(),
+                &mut __v,
                 self as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
             );
-            __v.assume_init()
+            __v
         }
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, Default)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }
@@ -135,14 +134,12 @@ impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub unsafe fn move_from(&mut self, _a0: *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted) {
         (self as *mut Self).write(p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
             member: {
-                let mut __v = ::std::mem::MaybeUninit::<
-                    p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
-                >::uninit();
-                p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::move_from(
-                    &mut *__v.as_mut_ptr(),
-                    { &mut (*_a0).member },
-                );
-                __v.assume_init()
+                let mut __v: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
+                    <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
+                p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::move_from(&mut __v, {
+                    &mut (*_a0).member
+                });
+                __v
             },
         });
     }
@@ -153,34 +150,26 @@ pub unsafe fn test_11() {
     let mut holder: p6_data_member_of_rvalue_is_xvalue_HoldsCounted =
         <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default();
     let mut from_lvalue: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves = {
-        let mut __v = ::std::mem::MaybeUninit::<
-            p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
-        >::uninit();
-        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::copy_from(
-            &mut *__v.as_mut_ptr(),
-            {
-                &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                    .wrapping_byte_offset(pm)
-                    .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
-            },
-        );
-        __v.assume_init()
+        let mut __v: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
+            <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::copy_from(&mut __v, {
+            &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
+                .wrapping_byte_offset(pm)
+                .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
+        });
+        __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (0)));
     let mut from_xvalue: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves = {
-        let mut __v = ::std::mem::MaybeUninit::<
-            p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
-        >::uninit();
-        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::move_from(
-            &mut *__v.as_mut_ptr(),
-            {
-                &mut (*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                    .wrapping_byte_offset(pm)
-                    .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
-            },
-        );
-        __v.assume_init()
+        let mut __v: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
+            <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::move_from(&mut __v, {
+            &mut (*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
+                .wrapping_byte_offset(pm)
+                .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
+        });
+        __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (1)));

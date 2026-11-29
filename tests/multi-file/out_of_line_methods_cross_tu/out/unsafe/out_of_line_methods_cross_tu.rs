@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct S {
     pub v: i32,
 }
@@ -20,13 +20,13 @@ pub unsafe trait Base {
     unsafe fn apply(&mut self, x: i32) -> i32;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Derived {
     pub factor: i32,
 }
 impl Derived {}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -42,18 +42,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new(&mut __v, { 1 });
+        __v
     };
     assert!(((unsafe { S::get(&s,) }) == (1)));
     (unsafe { S::set(&mut s, 4) });
     assert!(((unsafe { S::get(&s,) }) == (4)));
     assert!(((unsafe { S::add(&mut s, 2,) }) == (6)));
     let mut derived: Derived = {
-        let mut __v = ::std::mem::MaybeUninit::<Derived>::uninit();
-        Derived::new(&mut *__v.as_mut_ptr(), { 3 });
-        __v.assume_init()
+        let mut __v: Derived = <Derived>::zero_init();
+        Derived::new(&mut __v, { 3 });
+        __v
     };
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
     assert!(((unsafe { (*base).apply(5,) }) == (15)));

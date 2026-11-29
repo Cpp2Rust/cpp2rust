@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new_1, value)]
 pub struct S {
     pub a_: i32,
@@ -81,9 +81,9 @@ impl S {
     }
     pub unsafe fn reset(&mut self) {
         (*(self as *mut S)) = {
-            let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-            S::new_1(&mut *__v.as_mut_ptr(), { 0 });
-            __v.assume_init()
+            let mut __v: S = <S>::zero_init();
+            S::new_1(&mut __v, { 0 });
+            __v
         };
     }
     pub unsafe fn copy_if_different_const(&mut self, mut other: *const S) -> bool {
@@ -107,7 +107,7 @@ pub unsafe fn bump_0(mut p: *mut S) {
     (*p).a_.postfix_inc();
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct D {
     pub a_: i32,
@@ -126,9 +126,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new_1(&mut __v, { 1 });
+        __v
     };
     let ref_: *mut S = (unsafe { S::returns_this_reference(&mut s) });
     (*ref_).a_.postfix_inc();
@@ -148,17 +148,17 @@ unsafe fn main_0() -> i32 {
     (unsafe { S::bump_me(&mut s) });
     assert!(((s.a_) == (9)));
     let mut d: D = {
-        let mut __v = ::std::mem::MaybeUninit::<D>::uninit();
-        D::new(&mut *__v.as_mut_ptr(), { 3 });
-        __v.assume_init()
+        let mut __v: D = <D>::zero_init();
+        D::new(&mut __v, { 3 });
+        __v
     };
     assert!(((d.a_) == (6)));
     let cr: *const S = (unsafe { S::cref(&s) });
     assert!((((*cr).a_) == (9)));
     let mut t: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(&mut *__v.as_mut_ptr(), { 0 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new_1(&mut __v, { 0 });
+        __v
     };
     assert!(
         (unsafe {
@@ -168,9 +168,9 @@ unsafe fn main_0() -> i32 {
     );
     assert!(!(unsafe { S::is(&s, (&mut t as *mut S).cast_const(),) }));
     let mut p: *mut S = (Box::leak(Box::new({
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new_1(&mut __v, { 1 });
+        __v
     })) as *mut S);
     let mut q: *mut S = (unsafe { S::returns_this_pointer(&mut (*p)) });
     (*q).a_.postfix_inc();
@@ -182,9 +182,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut h: *mut S = (Box::leak(Box::new({
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(&mut *__v.as_mut_ptr(), { 5 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new_1(&mut __v, { 5 });
+        __v
     })) as *mut S);
     (unsafe { S::destroy(&mut (*h)) });
     (unsafe { S::reset(&mut s) });
@@ -205,9 +205,9 @@ unsafe fn main_0() -> i32 {
             == (false as i32))
     );
     let mut other: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(&mut *__v.as_mut_ptr(), { 22 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new_1(&mut __v, { 22 });
+        __v
     };
     assert!(
         (((unsafe { S::copy_if_different(&mut s, (&mut other as *mut S),) }) as i32)
@@ -216,20 +216,20 @@ unsafe fn main_0() -> i32 {
     assert!(((s.a_) == (other.a_)));
     assert!(((s.self__) == (other.self__)));
     let mut u: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_2(&mut *__v.as_mut_ptr(), { 1 }, { (&mut s as *mut S) });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new_2(&mut __v, { 1 }, { (&mut s as *mut S) });
+        __v
     };
     assert!(((u.self__) == (&mut s as *mut S)));
     let s_const: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(&mut *__v.as_mut_ptr(), { 100 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new_1(&mut __v, { 100 });
+        __v
     };
     let mut u1: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_3(&mut *__v.as_mut_ptr(), { 1 }, { (&s_const as *const S) });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new_3(&mut __v, { 1 }, { (&s_const as *const S) });
+        __v
     };
     assert!((u1.self__).is_null());
     return 0;

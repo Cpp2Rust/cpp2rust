@@ -9,7 +9,15 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    MoveCtorUnsafe,
+    CppFromUnsafe,
+    CopyAssignUnsafe,
+    Default,
+)]
 #[cpp_from(i32, new, value)]
 pub struct Elem {
     pub v: i32,
@@ -34,9 +42,9 @@ impl Elem {
 impl Clone for Elem {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::copy_from(&mut *__v.as_mut_ptr(), self as *const Elem);
-            __v.assume_init()
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::copy_from(&mut __v, self as *const Elem);
+            __v
         }
     }
 }
@@ -53,23 +61,23 @@ unsafe fn main_0() -> i32 {
         v.reserve_exact(4_usize - len_0 as usize);
     };
     let mut a: Elem = {
-        let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-        Elem::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: Elem = <Elem>::zero_init();
+        Elem::new(&mut __v, { 1 });
+        __v
     };
     let mut b: Elem = {
-        let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-        Elem::new(&mut *__v.as_mut_ptr(), { 2 });
-        __v.assume_init()
+        let mut __v: Elem = <Elem>::zero_init();
+        Elem::new(&mut __v, { 2 });
+        __v
     };
     {
         let pos = <UnsafeRandomAccessIterator<Elem>>::from(v.end())
             .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))
             as usize;
         UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, {
-            let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::move_from(&mut *__v.as_mut_ptr(), { &mut a });
-            __v.assume_init()
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::move_from(&mut __v, { &mut a });
+            __v
         }))
     };
     {

@@ -7,18 +7,20 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Chunk {
     pub data: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Writer {
     pub output: *mut Vec<Chunk>,
     pub chunk: Chunk,
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct JPEGData {
     pub com_data: Vec<Vec<u8>>,
     pub app_data: Vec<Vec<u8>>,
@@ -106,7 +108,7 @@ pub unsafe fn self_ref_push_6(mut comps: *mut Vec<Chunk>) {
     };
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
 #[cpp_from(i32, new_1, value)]
 pub struct Pair {
     pub first: i32,
@@ -136,40 +138,40 @@ impl Default for Pair {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
-                Pair::new_2(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: Pair = <Pair>::zero_init();
+                Pair::new_2(&mut __v);
+                __v
             }
         }
     }
 }
 pub unsafe fn emplace_ctor_args_7(mut pairs: *mut Vec<Pair>) {
     (*pairs).push_mut({
-        let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
-        Pair::new_2(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::new_2(&mut __v);
+        __v
     });
     (*pairs).push_mut({
-        let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
-        Pair::new_1(&mut *__v.as_mut_ptr(), { 3 });
-        __v.assume_init()
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::new_1(&mut __v, { 3 });
+        __v
     });
     (*pairs).push_mut({
-        let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
-        Pair::new_3(&mut *__v.as_mut_ptr(), { 4 }, { 5 });
-        __v.assume_init()
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::new_3(&mut __v, { 4 }, { 5 });
+        __v
     });
 }
 pub unsafe fn emplace_deque_8(mut queue: *mut Vec<Pair>) {
     (*queue).push_mut({
-        let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
-        Pair::new_3(&mut *__v.as_mut_ptr(), { 6 }, { 7 });
-        __v.assume_init()
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::new_3(&mut __v, { 6 }, { 7 });
+        __v
     });
     (*queue).push_mut({
-        let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
-        Pair::new_2(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::new_2(&mut __v);
+        __v
     });
 }
 pub unsafe fn emplace_scalar_9(mut values: *mut Vec<i64>, mut x: i32) {
@@ -178,15 +180,15 @@ pub unsafe fn emplace_scalar_9(mut values: *mut Vec<i64>, mut x: i32) {
 }
 pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut Vec<Pair>) {
     let p: *mut Pair = (*pairs).push_mut({
-        let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
-        Pair::new_3(&mut *__v.as_mut_ptr(), { 1 }, { 2 });
-        __v.assume_init()
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::new_3(&mut __v, { 1 }, { 2 });
+        __v
     });
     (*p).second = 3;
     (*(*pairs).push_mut({
-        let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
-        Pair::new_1(&mut *__v.as_mut_ptr(), { 4 });
-        __v.assume_init()
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::new_1(&mut __v, { 4 });
+        __v
     }))
     .second += 1;
 }
@@ -197,9 +199,9 @@ pub unsafe fn emplace_self_reads_12(mut values: *mut Vec<i64>, mut pairs: *mut V
     (*values).push_mut((((*(values).cast_const()).len()) as i64));
     (*pairs).push_mut((&mut (*pairs))[(0_usize)]);
     (*pairs).push_mut({
-        let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
+        let mut __v: Pair = <Pair>::zero_init();
         Pair::new_3(
-            &mut *__v.as_mut_ptr(),
+            &mut __v,
             {
                 (*{
                     let __n = (*pairs).len() - 1;
@@ -209,14 +211,16 @@ pub unsafe fn emplace_self_reads_12(mut values: *mut Vec<i64>, mut pairs: *mut V
             },
             { (((*(pairs).cast_const()).len()) as i32) },
         );
-        __v.assume_init()
+        __v
     });
 }
 pub unsafe fn emplace_ref_self_read_13(values: *mut Vec<i64>) -> *mut i64 {
     return (*values).push_mut((&mut (*values))[0]);
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Bytes {
     pub v: Vec<Vec<u8>>,
     pub b: [u8; 3],
@@ -257,7 +261,7 @@ pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     });
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Plain {
     pub a: i32,
     pub b: [f64; 2],
@@ -272,7 +276,7 @@ pub unsafe fn emplace_plain_15(mut v: *mut Vec<Plain>) {
 pub static mut all_counted_16: std::cell::LazyCell<*mut Vec<Counted>> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Counted {
     pub seen: usize,
 }
@@ -287,9 +291,9 @@ impl Counted {
 impl Counted {}
 pub unsafe fn emplace_counted_17(mut v: *mut Vec<Counted>) {
     (*v).push_mut({
-        let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: Counted = <Counted>::zero_init();
+        Counted::new(&mut __v, { 1 });
+        __v
     });
 }
 pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
@@ -395,9 +399,9 @@ unsafe fn main_0() -> i32 {
     let mut self_values: Vec<i64> = Vec::from([7_i64]);
     let mut self_pairs: Vec<Pair> = Vec::new();
     self_pairs.push_mut({
-        let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
-        Pair::new_3(&mut *__v.as_mut_ptr(), { 1 }, { 2 });
-        __v.assume_init()
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::new_3(&mut __v, { 1 }, { 2 });
+        __v
     });
     (unsafe {
         emplace_self_reads_12(

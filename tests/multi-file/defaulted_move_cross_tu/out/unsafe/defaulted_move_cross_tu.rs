@@ -7,7 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default,
+)]
 #[cpp_from(i32, new, value)]
 pub struct S {
     pub v: Vec<i32>,
@@ -42,7 +44,9 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct T {
     pub v: Vec<i32>,
 }
@@ -73,9 +77,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(&mut *__v.as_mut_ptr(), { 2 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new(&mut __v, { 2 });
+        __v
     };
     assert!(((unsafe { sum_0(&s,) }) == (7)));
     assert!(((unsafe { shuffle_1(3,) }) == (10)));
@@ -87,28 +91,28 @@ unsafe fn main_0() -> i32 {
 }
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     let mut a: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(&mut *__v.as_mut_ptr(), { x });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new(&mut __v, { x });
+        __v
     };
     let mut b: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::move_from(&mut *__v.as_mut_ptr(), { &mut a });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::move_from(&mut __v, { &mut a });
+        __v
     };
     assert!(a.v.is_empty());
     let mut c: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new(&mut __v, { 1 });
+        __v
     };
     (unsafe { S::move_assign(&mut c, &mut b) });
     assert!(b.v.is_empty());
     let mut t: T = T { v: Vec::from([1]) };
     let mut u: T = {
-        let mut __v = ::std::mem::MaybeUninit::<T>::uninit();
-        T::move_from(&mut *__v.as_mut_ptr(), { &mut t });
-        __v.assume_init()
+        let mut __v: T = <T>::zero_init();
+        T::move_from(&mut __v, { &mut t });
+        __v
     };
     let mut w: T = <T>::default();
     (unsafe { T::move_assign(&mut w, &mut u) });

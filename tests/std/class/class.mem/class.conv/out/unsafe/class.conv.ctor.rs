@@ -14,7 +14,7 @@ impl p1_template_constructor_from_own_type_Probe {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new_2, value)]
 pub struct p1_template_constructor_from_own_type_Probe {
     pub value: i32,
@@ -26,16 +26,16 @@ impl p1_template_constructor_from_own_type_Probe {
 }
 pub unsafe fn test_0() {
     let mut probe: p1_template_constructor_from_own_type_Probe = {
-        let mut __v =
-            ::std::mem::MaybeUninit::<p1_template_constructor_from_own_type_Probe>::uninit();
-        p1_template_constructor_from_own_type_Probe::new_2(&mut *__v.as_mut_ptr(), { 22 });
-        __v.assume_init()
+        let mut __v: p1_template_constructor_from_own_type_Probe =
+            <p1_template_constructor_from_own_type_Probe>::zero_init();
+        p1_template_constructor_from_own_type_Probe::new_2(&mut __v, { 22 });
+        __v
     };
     let mut converted: p1_template_constructor_from_own_type_Probe = {
-        let mut __v =
-            ::std::mem::MaybeUninit::<p1_template_constructor_from_own_type_Probe>::uninit();
-        p1_template_constructor_from_own_type_Probe::new_1(&mut *__v.as_mut_ptr(), { &mut probe });
-        __v.assume_init()
+        let mut __v: p1_template_constructor_from_own_type_Probe =
+            <p1_template_constructor_from_own_type_Probe>::zero_init();
+        p1_template_constructor_from_own_type_Probe::new_1(&mut __v, { &mut probe });
+        __v
     };
     assert!(((converted.value) == (23)));
 }

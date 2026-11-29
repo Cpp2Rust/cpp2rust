@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct Degrees {
     pub value: i32,
@@ -52,9 +52,9 @@ unsafe fn main_0() -> i32 {
     assert!(((widened[(0_usize)]) == (1_i64)) && ((widened[(2_usize)]) == (3_i64)));
     let mut constructed: Vec<Degrees> = vec![
         {
-            let mut __v = ::std::mem::MaybeUninit::<Degrees>::uninit();
-            Degrees::new(&mut *__v.as_mut_ptr(), { 0 });
-            __v.assume_init()
+            let mut __v: Degrees = <Degrees>::zero_init();
+            Degrees::new(&mut __v, { 0 });
+            __v
         };
         3_usize
     ];

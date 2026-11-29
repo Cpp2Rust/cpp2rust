@@ -13,7 +13,7 @@ pub unsafe fn baz_1(mut a: *mut i32, mut b: *mut i32) -> bool {
     return ((a) == (b));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
 #[cpp_from(i32, new, value)]
 pub struct Bar {
     pub v: i32,
@@ -27,9 +27,9 @@ impl Default for Bar {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
-                Bar::new(&mut *__v.as_mut_ptr(), { 1 });
-                __v.assume_init()
+                let mut __v: Bar = <Bar>::zero_init();
+                Bar::new(&mut __v, { 1 });
+                __v
             }
         }
     }
@@ -46,9 +46,9 @@ pub unsafe fn by_ref_5(b: *const Bar) -> i32 {
 }
 pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
-        Bar::new(&mut *__v.as_mut_ptr(), { 9 });
-        __v.assume_init()
+        let mut __v: Bar = <Bar>::zero_init();
+        Bar::new(&mut __v, { 9 });
+        __v
     }
 });
 pub unsafe fn by_global_ref_7(b: *const Bar) -> i32 {
@@ -61,7 +61,7 @@ pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
     return (*r)[(0) as usize];
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Holder_int_ {
     pub v: i32,
 }
@@ -93,34 +93,34 @@ unsafe fn main_0() -> i32 {
             == (true as i32))
     );
     let mut b: Bar = {
-        let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
-        Bar::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: Bar = <Bar>::zero_init();
+        Bar::new(&mut __v, { 1 });
+        __v
     };
     assert!(((b.v) == (1)));
     assert!(
         (({
-            let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
-            Bar::new(&mut *__v.as_mut_ptr(), { 2 });
-            __v.assume_init()
+            let mut __v: Bar = <Bar>::zero_init();
+            Bar::new(&mut __v, { 2 });
+            __v
         }
         .v) == (2))
     );
     let mut arr: [Bar; 3] = [
         {
-            let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
-            Bar::new(&mut *__v.as_mut_ptr(), { 1 });
-            __v.assume_init()
+            let mut __v: Bar = <Bar>::zero_init();
+            Bar::new(&mut __v, { 1 });
+            __v
         },
         {
-            let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
-            Bar::new(&mut *__v.as_mut_ptr(), { 1 });
-            __v.assume_init()
+            let mut __v: Bar = <Bar>::zero_init();
+            Bar::new(&mut __v, { 1 });
+            __v
         },
         {
-            let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
-            Bar::new(&mut *__v.as_mut_ptr(), { 1 });
-            __v.assume_init()
+            let mut __v: Bar = <Bar>::zero_init();
+            Bar::new(&mut __v, { 1 });
+            __v
         },
     ];
     assert!(((arr[(0) as usize].v) == (1)));
@@ -132,9 +132,9 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _b: Bar = {
-                let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
-                Bar::new(&mut *__v.as_mut_ptr(), { 7 });
-                __v.assume_init()
+                let mut __v: Bar = <Bar>::zero_init();
+                Bar::new(&mut __v, { 7 });
+                __v
             };
             by_ref_5(&mut _b)
         }) == (7))
@@ -142,9 +142,9 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _b: Bar = {
-                let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
-                Bar::new(&mut *__v.as_mut_ptr(), { 3 });
-                __v.assume_init()
+                let mut __v: Bar = <Bar>::zero_init();
+                Bar::new(&mut __v, { 3 });
+                __v
             };
             by_ref_5(&mut _b)
         }) == (3))
@@ -157,17 +157,17 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _b: Bar = {
-                let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
-                Bar::new(&mut *__v.as_mut_ptr(), { 4 });
-                __v.assume_init()
+                let mut __v: Bar = <Bar>::zero_init();
+                Bar::new(&mut __v, { 4 });
+                __v
             };
             by_global_ref_7(&mut _b)
         }) == (4))
     );
     let mut h: Holder_int_ = {
-        let mut __v = ::std::mem::MaybeUninit::<Holder_int_>::uninit();
-        Holder_int_::new(&mut *__v.as_mut_ptr(), { 4 });
-        __v.assume_init()
+        let mut __v: Holder_int_ = <Holder_int_>::zero_init();
+        Holder_int_::new(&mut __v, { 4 });
+        __v
     };
     assert!(((h.v) == (4)));
     assert!(((unsafe { shifted_8(3, -1_i32,) }) == (2)));

@@ -13,7 +13,7 @@ pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
     return (((*x).data_) < ((*y).data_));
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct S {
     data_: i32,
@@ -60,19 +60,19 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new(&mut __v, { 1 });
+        __v
     };
     let mut b: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(&mut *__v.as_mut_ptr(), { 2 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new(&mut __v, { 2 });
+        __v
     };
     let mut c: S = {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new(&mut __v, { 1 });
+        __v
     };
     assert!(
         (unsafe {

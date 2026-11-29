@@ -7,7 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Outer {
     pub values: Vec<i32>,
 }
@@ -30,7 +32,7 @@ pub unsafe fn make_0() -> Outer {
     };
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(Vec<i32 > , new, ptr)]
 pub struct H {
     pub last: i32,
@@ -50,9 +52,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut h: H = {
-        let mut __v = ::std::mem::MaybeUninit::<H>::uninit();
-        H::new(&mut *__v.as_mut_ptr(), { &(unsafe { make_0() }).values });
-        __v.assume_init()
+        let mut __v: H = <H>::zero_init();
+        H::new(&mut __v, { &(unsafe { make_0() }).values });
+        __v
     };
     (unsafe { libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last)) });
     return 0;

@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, DestructorUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructorUnsafe)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
@@ -28,7 +28,7 @@ impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructorUnsafe, Default)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
@@ -38,7 +38,7 @@ impl Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub calls: i32,
@@ -64,7 +64,7 @@ impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub calls: i32,
@@ -76,7 +76,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe)]
 #[cpp_from(FnPtr<fn(i32 ,) -> i32 > , new, value)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
@@ -209,24 +209,22 @@ unsafe fn main_0() -> i32 {
     let mut ww: FnPtr<fn(i32) -> i32> = (unsafe { wrap_2(w.copy_from()) });
     assert!(((unsafe { ww.call(2,) }) == (202)));
     let mut m: Moving__lambda_at_lambda_as_field_cpp_64_12__ = {
-        let mut __v =
-            ::std::mem::MaybeUninit::<Moving__lambda_at_lambda_as_field_cpp_64_12__>::uninit();
-        Moving__lambda_at_lambda_as_field_cpp_64_12__::new(&mut *__v.as_mut_ptr(), {
+        let mut __v: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
+            <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init();
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::new(&mut __v, {
             FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
                 unsafe {
                     return ((x) * (2));
                 }
             })
         });
-        __v.assume_init()
+        __v
     };
     let mut m2: Moving__lambda_at_lambda_as_field_cpp_64_12__ = {
-        let mut __v =
-            ::std::mem::MaybeUninit::<Moving__lambda_at_lambda_as_field_cpp_64_12__>::uninit();
-        Moving__lambda_at_lambda_as_field_cpp_64_12__::move_from(&mut *__v.as_mut_ptr(), {
-            &mut m
-        });
-        __v.assume_init()
+        let mut __v: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
+            <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init();
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::move_from(&mut __v, { &mut m });
+        __v
     };
     assert!(((unsafe { m2.f.call(3,) }) == (6)));
     assert!(((m2.moves) == (1)));

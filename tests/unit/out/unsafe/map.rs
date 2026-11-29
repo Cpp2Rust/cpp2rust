@@ -13,7 +13,7 @@ pub unsafe fn bar_1(x: *mut u32) {
     (*x) = (*x).wrapping_add(1_u32);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
@@ -30,9 +30,9 @@ impl Default for Point {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<Point>::uninit();
-                Point::new_1(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: Point = <Point>::zero_init();
+                Point::new_1(&mut __v);
+                __v
             }
         }
     }
@@ -236,9 +236,9 @@ unsafe fn main_0() -> i32 {
     let mut points: UnsafeMap<i32, (i32, Point)> = UnsafeMap::new();
     let mut point_new: (UnsafeBidirectionalIterator<(i32, Point)>, bool) =
         points.try_emplace(key1, || {
-            let mut __v = ::std::mem::MaybeUninit::<Point>::uninit();
-            Point::new_2(&mut *__v.as_mut_ptr(), { 3 }, { 4 });
-            __v.assume_init()
+            let mut __v: Point = <Point>::zero_init();
+            Point::new_2(&mut __v, { 3 }, { 4 });
+            __v
         });
     assert!(((point_new.1) as bool));
     assert!(
@@ -250,9 +250,9 @@ unsafe fn main_0() -> i32 {
             == (4))
     );
     points.emplace((key8, {
-        let mut __v = ::std::mem::MaybeUninit::<Point>::uninit();
-        Point::new_2(&mut *__v.as_mut_ptr(), { 5 }, { 6 });
-        __v.assume_init()
+        let mut __v: Point = <Point>::zero_init();
+        Point::new_2(&mut __v, { 5 }, { 6 });
+        __v
     }));
     assert!(
         (((*points.subscript_move(&mut 8, |__k| cpp_move_unsafe!(__k), || <Point>::default())).x)

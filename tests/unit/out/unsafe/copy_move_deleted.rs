@@ -7,7 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default,
+)]
 #[cpp_from(i32, new, value)]
 pub struct NoCopy {
     pub v: i32,
@@ -27,7 +29,7 @@ impl NoCopy {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe)]
 pub struct PrivateCopy {
     pub v: i32,
 }
@@ -49,15 +51,15 @@ impl Default for PrivateCopy {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<PrivateCopy>::uninit();
-                PrivateCopy::new(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: PrivateCopy = <PrivateCopy>::zero_init();
+                PrivateCopy::new(&mut __v);
+                __v
             }
         }
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Immovable {
     pub v: i32,
 }
@@ -70,15 +72,15 @@ impl Default for Immovable {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<Immovable>::uninit();
-                Immovable::new(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: Immovable = <Immovable>::zero_init();
+                Immovable::new(&mut __v);
+                __v
             }
         }
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
 pub struct Container {
     pub inner: NoCopy,
     pub tag: i32,
@@ -87,9 +89,9 @@ impl Container {
     pub unsafe fn move_from(&mut self, _a0: *mut Container) {
         (self as *mut Self).write(Container {
             inner: {
-                let mut __v = ::std::mem::MaybeUninit::<NoCopy>::uninit();
-                NoCopy::move_from(&mut *__v.as_mut_ptr(), { &mut (*_a0).inner });
-                __v.assume_init()
+                let mut __v: NoCopy = <NoCopy>::zero_init();
+                NoCopy::move_from(&mut __v, { &mut (*_a0).inner });
+                __v
             },
             tag: (*_a0).tag,
         });
@@ -104,7 +106,7 @@ impl Container {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
 pub struct VecHolder {
     pub items: Vec<NoCopy>,
 }
@@ -135,14 +137,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: NoCopy = {
-        let mut __v = ::std::mem::MaybeUninit::<NoCopy>::uninit();
-        NoCopy::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: NoCopy = <NoCopy>::zero_init();
+        NoCopy::new(&mut __v, { 1 });
+        __v
     };
     let mut b: NoCopy = {
-        let mut __v = ::std::mem::MaybeUninit::<NoCopy>::uninit();
-        NoCopy::move_from(&mut *__v.as_mut_ptr(), { &mut a });
-        __v.assume_init()
+        let mut __v: NoCopy = <NoCopy>::zero_init();
+        NoCopy::move_from(&mut __v, { &mut a });
+        __v
     };
     assert!(((b.v) == (1)) && ((a.v) == (0)));
     (unsafe { NoCopy::move_assign(&mut a, &mut b) });
@@ -150,23 +152,23 @@ unsafe fn main_0() -> i32 {
     (unsafe { bump_0((&mut a as *mut NoCopy)) });
     assert!(((a.v) == (2)));
     let mut p: PrivateCopy = {
-        let mut __v = ::std::mem::MaybeUninit::<PrivateCopy>::uninit();
-        PrivateCopy::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: PrivateCopy = <PrivateCopy>::zero_init();
+        PrivateCopy::new(&mut __v);
+        __v
     };
     p.v = 3;
     let mut q: PrivateCopy = {
-        let mut __v = ::std::mem::MaybeUninit::<PrivateCopy>::uninit();
-        PrivateCopy::move_from(&mut *__v.as_mut_ptr(), { &mut p });
-        __v.assume_init()
+        let mut __v: PrivateCopy = <PrivateCopy>::zero_init();
+        PrivateCopy::move_from(&mut __v, { &mut p });
+        __v
     };
     assert!(((q.v) == (3)) && ((p.v) == (0)));
     (unsafe { PrivateCopy::move_assign(&mut p, &mut q) });
     assert!(((p.v) == (3)) && ((q.v) == (0)));
     let mut im: Immovable = {
-        let mut __v = ::std::mem::MaybeUninit::<Immovable>::uninit();
-        Immovable::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: Immovable = <Immovable>::zero_init();
+        Immovable::new(&mut __v);
+        __v
     };
     im.v = 4;
     (unsafe { bump_ref_1(&mut im) });
@@ -174,23 +176,23 @@ unsafe fn main_0() -> i32 {
     assert!((((*pim).v) == (5)));
     let mut c: Container = Container {
         inner: {
-            let mut __v = ::std::mem::MaybeUninit::<NoCopy>::uninit();
-            NoCopy::new(&mut *__v.as_mut_ptr(), { 6 });
-            __v.assume_init()
+            let mut __v: NoCopy = <NoCopy>::zero_init();
+            NoCopy::new(&mut __v, { 6 });
+            __v
         },
         tag: 7,
     };
     let mut d: Container = {
-        let mut __v = ::std::mem::MaybeUninit::<Container>::uninit();
-        Container::move_from(&mut *__v.as_mut_ptr(), { &mut c });
-        __v.assume_init()
+        let mut __v: Container = <Container>::zero_init();
+        Container::move_from(&mut __v, { &mut c });
+        __v
     };
     assert!((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0)));
     let mut h: VecHolder = <VecHolder>::default();
     let mut h2: VecHolder = {
-        let mut __v = ::std::mem::MaybeUninit::<VecHolder>::uninit();
-        VecHolder::move_from(&mut *__v.as_mut_ptr(), { &mut h });
-        __v.assume_init()
+        let mut __v: VecHolder = <VecHolder>::zero_init();
+        VecHolder::move_from(&mut __v, { &mut h });
+        __v
     };
     assert!(((h2.items.len()) == (0_usize)));
     return 0;

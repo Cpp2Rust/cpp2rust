@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
 #[cpp_from(i32, new_1, value)]
 pub struct A {
     pub v: i32,
@@ -24,15 +24,15 @@ impl Default for A {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<A>::uninit();
-                A::new_2(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: A = <A>::zero_init();
+                A::new_2(&mut __v);
+                __v
             }
         }
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct B {
     pub v: i32,
 }
@@ -45,15 +45,15 @@ impl Default for B {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<B>::uninit();
-                B::new(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: B = <B>::zero_init();
+                B::new(&mut __v);
+                __v
             }
         }
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct NoDefault {
     pub v: i32,
@@ -76,7 +76,7 @@ pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
     return x.v;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct S_NoDefault_ {
     pub v: i32,
@@ -99,27 +99,27 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             used_0({
-                let mut __v = ::std::mem::MaybeUninit::<A>::uninit();
-                A::new_2(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: A = <A>::zero_init();
+                A::new_2(&mut __v);
+                __v
             })
         }) == (1))
     );
     assert!(
         ((unsafe {
             used_0({
-                let mut __v = ::std::mem::MaybeUninit::<A>::uninit();
-                A::new_1(&mut *__v.as_mut_ptr(), { 5 });
-                __v.assume_init()
+                let mut __v: A = <A>::zero_init();
+                A::new_1(&mut __v, { 5 });
+                __v
             })
         }) == (5))
     );
     assert!(
         ((unsafe {
             used_1({
-                let mut __v = ::std::mem::MaybeUninit::<B>::uninit();
-                B::new(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: B = <B>::zero_init();
+                B::new(&mut __v);
+                __v
             })
         }) == (2))
     );
@@ -127,9 +127,9 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             scaled_2(
                 {
-                    let mut __v = ::std::mem::MaybeUninit::<A>::uninit();
-                    A::new_1(&mut *__v.as_mut_ptr(), { 3 });
-                    __v.assume_init()
+                    let mut __v: A = <A>::zero_init();
+                    A::new_1(&mut __v, { 3 });
+                    __v
                 },
                 (::std::mem::size_of::<A>() as i32),
             )
@@ -139,9 +139,9 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             scaled_2(
                 {
-                    let mut __v = ::std::mem::MaybeUninit::<A>::uninit();
-                    A::new_1(&mut *__v.as_mut_ptr(), { 3 });
-                    __v.assume_init()
+                    let mut __v: A = <A>::zero_init();
+                    A::new_1(&mut __v, { 3 });
+                    __v
                 },
                 2,
             )
@@ -150,23 +150,23 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             always_given_3({
-                let mut __v = ::std::mem::MaybeUninit::<NoDefault>::uninit();
-                NoDefault::new(&mut *__v.as_mut_ptr(), { 3 });
-                __v.assume_init()
+                let mut __v: NoDefault = <NoDefault>::zero_init();
+                NoDefault::new(&mut __v, { 3 });
+                __v
             })
         }) == (3))
     );
     let mut s: S_NoDefault_ = {
-        let mut __v = ::std::mem::MaybeUninit::<S_NoDefault_>::uninit();
-        S_NoDefault_::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: S_NoDefault_ = <S_NoDefault_>::zero_init();
+        S_NoDefault_::new(&mut __v, { 1 });
+        __v
     };
     assert!(
         ((unsafe {
             S_NoDefault_::get(&s, {
-                let mut __v = ::std::mem::MaybeUninit::<NoDefault>::uninit();
-                NoDefault::new(&mut *__v.as_mut_ptr(), { 4 });
-                __v.assume_init()
+                let mut __v: NoDefault = <NoDefault>::zero_init();
+                NoDefault::new(&mut __v, { 4 });
+                __v
             })
         }) == (5))
     );

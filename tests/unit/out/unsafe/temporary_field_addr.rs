@@ -7,7 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Inner {
     pub values: Vec<i32>,
 }
@@ -25,7 +27,9 @@ impl Inner {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,
@@ -36,9 +40,9 @@ impl Outer {
         (self as *mut Self).write(Outer {
             values: std::mem::take(&mut (*_a0).values),
             inner: {
-                let mut __v = ::std::mem::MaybeUninit::<Inner>::uninit();
-                Inner::move_from(&mut *__v.as_mut_ptr(), { &mut (*_a0).inner });
-                __v.assume_init()
+                let mut __v: Inner = <Inner>::zero_init();
+                Inner::move_from(&mut __v, { &mut (*_a0).inner });
+                __v
             },
             name: std::array::from_fn::<_, 8, _>(|__i: usize| (*_a0).name[(__i)]),
         });

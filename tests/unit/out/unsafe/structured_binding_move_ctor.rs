@@ -9,7 +9,7 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, Default)]
 pub struct Movable {
     pub x: i32,
     pub y: i32,
@@ -38,14 +38,16 @@ impl Movable {
 impl Clone for Movable {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<Movable>::uninit();
-            Movable::copy_from(&mut *__v.as_mut_ptr(), self as *const Movable);
-            __v.assume_init()
+            let mut __v: Movable = <Movable>::zero_init();
+            Movable::copy_from(&mut __v, self as *const Movable);
+            __v
         }
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Holder {
     pub xs: Vec<i32>,
     pub ys: Vec<i32>,
@@ -81,14 +83,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut m: Movable = {
-        let mut __v = ::std::mem::MaybeUninit::<Movable>::uninit();
-        Movable::new(&mut *__v.as_mut_ptr(), { 3 }, { 4 });
-        __v.assume_init()
+        let mut __v: Movable = <Movable>::zero_init();
+        Movable::new(&mut __v, { 3 }, { 4 });
+        __v
     };
     let mut __decomp_2: Movable = {
-        let mut __v = ::std::mem::MaybeUninit::<Movable>::uninit();
-        Movable::move_from(&mut *__v.as_mut_ptr(), { &mut m });
-        __v.assume_init()
+        let mut __v: Movable = <Movable>::zero_init();
+        Movable::move_from(&mut __v, { &mut m });
+        __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));

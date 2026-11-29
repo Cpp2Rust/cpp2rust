@@ -12,7 +12,7 @@ pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct Tracked {
     pub v: i32,
@@ -46,9 +46,9 @@ impl Tracked {
 impl Clone for Tracked {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-            Tracked::copy_from(&mut *__v.as_mut_ptr(), self as *const Tracked);
-            __v.assume_init()
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::copy_from(&mut __v, self as *const Tracked);
+            __v
         }
     }
 }
@@ -102,20 +102,20 @@ impl Pair {
     pub unsafe fn new(&mut self, x: *mut Tracked, y: *mut Tracked) {
         (self as *mut Self).write(Pair {
             a: {
-                let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-                Tracked::copy_from(&mut *__v.as_mut_ptr(), { x });
-                __v.assume_init()
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::copy_from(&mut __v, { x });
+                __v
             },
             b: {
-                let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-                Tracked::move_from(&mut *__v.as_mut_ptr(), { y });
-                __v.assume_init()
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::move_from(&mut __v, { y });
+                __v
             },
         });
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, Default)]
 pub struct Pair {
     pub a: Tracked,
     pub b: Tracked,
@@ -124,23 +124,23 @@ impl Pair {
     pub unsafe fn move_from(&mut self, _a0: *mut Pair) {
         (self as *mut Self).write(Pair {
             a: {
-                let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-                Tracked::move_from(&mut *__v.as_mut_ptr(), { &mut (*_a0).a });
-                __v.assume_init()
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::move_from(&mut __v, { &mut (*_a0).a });
+                __v
             },
             b: {
-                let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-                Tracked::move_from(&mut *__v.as_mut_ptr(), { &mut (*_a0).b });
-                __v.assume_init()
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::move_from(&mut __v, { &mut (*_a0).b });
+                __v
             },
         });
     }
 }
 pub unsafe fn forward_pack_into_ctor_8(args_0: *mut Tracked, args_1: *mut Tracked) -> Pair {
     return {
-        let mut __v = ::std::mem::MaybeUninit::<Pair>::uninit();
-        Pair::new(&mut *__v.as_mut_ptr(), { args_0 }, { args_1 });
-        __v.assume_init()
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::new(&mut __v, { args_0 }, { args_1 });
+        __v
     };
 }
 pub fn main() {
@@ -152,18 +152,18 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     assert!(((unsafe { forward_pack_4() }) == (0)));
     let mut a: Tracked = {
-        let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::new(&mut __v, { 1 });
+        __v
     };
     assert!(((unsafe { forward_pack_5(&mut a,) }) == (Overload_kLvalueOverload as i32)));
     assert!(((a.v) == (1)));
     assert!(
         ((unsafe {
             let mut _args: Tracked = {
-                let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-                Tracked::new(&mut *__v.as_mut_ptr(), { 2 });
-                __v.assume_init()
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::new(&mut __v, { 2 });
+                __v
             };
             forward_pack_6(&mut _args)
         }) == (Overload_kRvalueOverload as i32))
@@ -172,9 +172,9 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _args_1: Tracked = {
-                let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-                Tracked::new(&mut *__v.as_mut_ptr(), { 4 });
-                __v.assume_init()
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::new(&mut __v, { 4 });
+                __v
             };
             let mut _args_3: i32 = 5;
             forward_pack_7(&mut a, &mut _args_1, &mut i, &mut _args_3)
@@ -183,15 +183,15 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (1)));
     assert!(((i) == (3)));
     let mut lhs: Tracked = {
-        let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new(&mut *__v.as_mut_ptr(), { 6 });
-        __v.assume_init()
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::new(&mut __v, { 6 });
+        __v
     };
     let mut p: Pair = (unsafe {
         let mut _args_1: Tracked = {
-            let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-            Tracked::new(&mut *__v.as_mut_ptr(), { 7 });
-            __v.assume_init()
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::new(&mut __v, { 7 });
+            __v
         };
         forward_pack_into_ctor_8(&mut lhs, &mut _args_1)
     });

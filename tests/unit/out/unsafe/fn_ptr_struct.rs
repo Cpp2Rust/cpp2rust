@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Handler {
     pub tag: i32,
     pub cb: Option<unsafe fn(i32) -> i32>,
@@ -19,7 +19,7 @@ pub unsafe fn negate_1(mut x: i32) -> i32 {
     return -x;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct S {}
 impl S {
     pub unsafe fn pick_1(mut x: i32) -> i32 {
@@ -33,7 +33,7 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct MoveOnly {
     pub data_: i32,
@@ -52,18 +52,16 @@ impl MoveOnly {
 }
 pub unsafe fn make_move_only_2() -> MoveOnly {
     return {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(&mut *__v.as_mut_ptr(), { 4 });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::new(&mut __v, { 4 });
+        __v
     };
 }
 pub unsafe fn scale_move_only_3(mut x: MoveOnly) -> MoveOnly {
     return {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(&mut *__v.as_mut_ptr(), {
-            ((unsafe { MoveOnly::get(&x) }) * (10))
-        });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::new(&mut __v, { ((unsafe { MoveOnly::get(&x) }) * (10)) });
+        __v
     };
 }
 pub fn main() {
@@ -103,9 +101,9 @@ unsafe fn main_0() -> i32 {
     let mut sc: Option<unsafe fn(MoveOnly) -> MoveOnly> = Some(scale_move_only_3);
     let mut n: MoveOnly = (unsafe {
         (sc).unwrap()({
-            let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-            MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut m });
-            __v.assume_init()
+            let mut __v: MoveOnly = <MoveOnly>::zero_init();
+            MoveOnly::move_from(&mut __v, { &mut m });
+            __v
         })
     });
     assert!(((unsafe { MoveOnly::get(&n,) }) == (40)));

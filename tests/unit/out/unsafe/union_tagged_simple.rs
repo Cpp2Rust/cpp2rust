@@ -10,7 +10,7 @@ pub type Kind_enum = u32;
 pub const Kind_enum_KIND_NONE: Kind_enum = 0;
 pub const Kind_enum_KIND_DONE: Kind_enum = 1;
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg)]
+#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe)]
 pub union anon_0 {
     pub obj: *mut ::libc::c_void,
     pub code: i32,
@@ -21,7 +21,7 @@ impl Default for anon_0 {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Event {
     pub kind: Kind_enum,
     pub handle: *mut ::libc::c_void,

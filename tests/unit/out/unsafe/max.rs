@@ -17,7 +17,7 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))[(i) as usize];
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CppFromUnsafe, CopyAssignUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct Bag {
     pub n: i32,
@@ -65,9 +65,9 @@ impl std::cmp::Eq for Bag {}
 impl Clone for Bag {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<Bag>::uninit();
-            Bag::copy_from(&mut *__v.as_mut_ptr(), self as *const Bag);
-            __v.assume_init()
+            let mut __v: Bag = <Bag>::zero_init();
+            Bag::copy_from(&mut __v, self as *const Bag);
+            __v
         }
     }
 }
@@ -76,9 +76,9 @@ pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
 }
 pub unsafe fn make_5(mut n: i32) -> Bag {
     return {
-        let mut __v = ::std::mem::MaybeUninit::<Bag>::uninit();
-        Bag::new(&mut *__v.as_mut_ptr(), { n });
-        __v.assume_init()
+        let mut __v: Bag = <Bag>::zero_init();
+        Bag::new(&mut __v, { n });
+        __v
     };
 }
 pub fn main() {

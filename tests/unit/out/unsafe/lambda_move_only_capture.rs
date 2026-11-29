@@ -7,7 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, DestructorUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, DestructorUnsafe, Default,
+)]
 #[cpp_from(i32, new, value)]
 pub struct Owner {
     pub p: *mut i32,
@@ -34,9 +36,9 @@ impl Owner {
         return lambda_unsafe!(
             {
                 let self_: Owner = {
-                    let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-                    Owner::move_from(&mut *__v.as_mut_ptr(), { &mut (*(self as *mut Owner)) });
-                    __v.assume_init()
+                    let mut __v: Owner = <Owner>::zero_init();
+                    Owner::move_from(&mut __v, { &mut (*(self as *mut Owner)) });
+                    __v
                 };
             },
             || -> i32 {
@@ -53,17 +55,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut o: Owner = {
-        let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-        Owner::new(&mut *__v.as_mut_ptr(), { 5 });
-        __v.assume_init()
+        let mut __v: Owner = <Owner>::zero_init();
+        Owner::new(&mut __v, { 5 });
+        __v
     };
     let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe { (*__p).destructor() });
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
             let h: Owner = {
-                let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-                Owner::move_from(&mut *__v.as_mut_ptr(), { &mut o });
-                __v.assume_init()
+                let mut __v: Owner = <Owner>::zero_init();
+                Owner::move_from(&mut __v, { &mut o });
+                __v
             };
         },
         || -> i32 {
@@ -80,9 +82,9 @@ unsafe fn main_0() -> i32 {
     let mut consume: FnPtr<fn()> = lambda_unsafe!(
         {
             let h: Owner = {
-                let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-                Owner::new(&mut *__v.as_mut_ptr(), { 7 });
-                __v.assume_init()
+                let mut __v: Owner = <Owner>::zero_init();
+                Owner::new(&mut __v, { 7 });
+                __v
             };
             let total: *mut i32 = &mut total;
         },
@@ -97,9 +99,9 @@ unsafe fn main_0() -> i32 {
     (unsafe { consume.call() });
     assert!(((total) == (7)));
     let mut o2: Owner = {
-        let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-        Owner::new(&mut *__v.as_mut_ptr(), { 9 });
-        __v.assume_init()
+        let mut __v: Owner = <Owner>::zero_init();
+        Owner::new(&mut __v, { 9 });
+        __v
     };
     let _dtor_o2 = std::mem::DropGuard::new(&raw mut o2, |__p| unsafe { (*__p).destructor() });
     let mut t: FnPtr<fn() -> i32> = (unsafe { Owner::take(&mut o2) });

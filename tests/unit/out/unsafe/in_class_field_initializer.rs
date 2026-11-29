@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Inner {
     pub x: i32,
     pub y: i32,
@@ -18,7 +18,7 @@ impl Default for Inner {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct S {
     pub a: i32,
     pub b: libc::c_char,
@@ -38,7 +38,7 @@ impl Default for S {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Boxed_int_ {
     pub v: i32,
     pub tag: i32,
@@ -68,9 +68,9 @@ unsafe fn main_0() -> i32 {
     assert!(((s.d.x) == (3)));
     assert!(((s.d.y) == (4)));
     let mut boxed: Boxed_int_ = {
-        let mut __v = ::std::mem::MaybeUninit::<Boxed_int_>::uninit();
-        Boxed_int_::new(&mut *__v.as_mut_ptr(), { 5 }, { 9 });
-        __v.assume_init()
+        let mut __v: Boxed_int_ = <Boxed_int_>::zero_init();
+        Boxed_int_::new(&mut __v, { 5 }, { 9 });
+        __v
     };
     assert!(((boxed.v) == (5)));
     assert!(((boxed.tag) == (9)));

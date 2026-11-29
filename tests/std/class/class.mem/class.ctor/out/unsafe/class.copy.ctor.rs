@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
@@ -30,22 +30,19 @@ pub unsafe fn pass_0(
     mut object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {
     return {
-        let mut __v =
-            ::std::mem::MaybeUninit::<p11_defaulted_move_constructor_is_trivial_MoveOnly>::uninit();
-        p11_defaulted_move_constructor_is_trivial_MoveOnly::move_from(&mut *__v.as_mut_ptr(), {
-            &mut object
-        });
-        __v.assume_init()
+        let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
+            <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init();
+        p11_defaulted_move_constructor_is_trivial_MoveOnly::move_from(&mut __v, { &mut object });
+        __v
     };
 }
 pub unsafe fn test_1() {
     let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = (unsafe {
         pass_0({
-            let mut __v = ::std::mem::MaybeUninit::<
-                p11_defaulted_move_constructor_is_trivial_MoveOnly,
-            >::uninit();
-            p11_defaulted_move_constructor_is_trivial_MoveOnly::new(&mut *__v.as_mut_ptr(), { 7 });
-            __v.assume_init()
+            let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
+                <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init();
+            p11_defaulted_move_constructor_is_trivial_MoveOnly::new(&mut __v, { 7 });
+            __v
         })
     });
     assert!(((result.value) == (7)));

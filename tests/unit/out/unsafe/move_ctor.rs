@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct MoveOnly {
     pub v: i32,
@@ -22,7 +22,7 @@ impl MoveOnly {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe)]
 pub struct ConstMove {
     pub mark: i32,
 }
@@ -45,15 +45,15 @@ impl Default for ConstMove {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v = ::std::mem::MaybeUninit::<ConstMove>::uninit();
-                ConstMove::new(&mut *__v.as_mut_ptr());
-                __v.assume_init()
+                let mut __v: ConstMove = <ConstMove>::zero_init();
+                ConstMove::new(&mut __v);
+                __v
             }
         }
     }
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct ThrowingMove {
     pub v: i32,
@@ -87,14 +87,14 @@ impl ThrowingMove {
 impl Clone for ThrowingMove {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<ThrowingMove>::uninit();
-            ThrowingMove::copy_from(&mut *__v.as_mut_ptr(), self as *const ThrowingMove);
-            __v.assume_init()
+            let mut __v: ThrowingMove = <ThrowingMove>::zero_init();
+            ThrowingMove::copy_from(&mut __v, self as *const ThrowingMove);
+            __v
         }
     }
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct NoexceptMove {
     pub v: i32,
@@ -128,9 +128,9 @@ impl NoexceptMove {
 impl Clone for NoexceptMove {
     fn clone(&self) -> Self {
         unsafe {
-            let mut __v = ::std::mem::MaybeUninit::<NoexceptMove>::uninit();
-            NoexceptMove::copy_from(&mut *__v.as_mut_ptr(), self as *const NoexceptMove);
-            __v.assume_init()
+            let mut __v: NoexceptMove = <NoexceptMove>::zero_init();
+            NoexceptMove::copy_from(&mut __v, self as *const NoexceptMove);
+            __v
         }
     }
 }
@@ -139,14 +139,14 @@ pub unsafe fn by_value_0(mut m: MoveOnly) -> i32 {
 }
 pub unsafe fn make_1(mut v: i32) -> MoveOnly {
     let mut m: MoveOnly = {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(&mut *__v.as_mut_ptr(), { v });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::new(&mut __v, { v });
+        __v
     };
     return {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut m });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::move_from(&mut __v, { &mut m });
+        __v
     };
 }
 pub fn main() {
@@ -157,28 +157,28 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: MoveOnly = {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::new(&mut __v, { 1 });
+        __v
     };
     let mut b: MoveOnly = {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut a });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::move_from(&mut __v, { &mut a });
+        __v
     };
     assert!(((b.v) == (1)));
     assert!(((a.v) == (0)));
     let mut c: MoveOnly = {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut b });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::move_from(&mut __v, { &mut b });
+        __v
     };
     assert!(((c.v) == (1)));
     assert!(((b.v) == (0)));
     let mut d: MoveOnly = {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut c });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::move_from(&mut __v, { &mut c });
+        __v
     };
     assert!(((d.v) == (1)));
     assert!(((c.v) == (0)));
@@ -187,18 +187,18 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             by_value_0({
-                let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-                MoveOnly::new(&mut *__v.as_mut_ptr(), { 6 });
-                __v.assume_init()
+                let mut __v: MoveOnly = <MoveOnly>::zero_init();
+                MoveOnly::new(&mut __v, { 6 });
+                __v
             })
         }) == (6))
     );
     assert!(
         ((unsafe {
             by_value_0({
-                let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-                MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut e });
-                __v.assume_init()
+                let mut __v: MoveOnly = <MoveOnly>::zero_init();
+                MoveOnly::move_from(&mut __v, { &mut e });
+                __v
             })
         }) == (5))
     );
@@ -206,86 +206,86 @@ unsafe fn main_0() -> i32 {
     let mut vec_: Vec<MoveOnly> = Vec::new();
     {
         let __a1 = {
-            let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-            MoveOnly::new(&mut *__v.as_mut_ptr(), { 7 });
-            __v.assume_init()
+            let mut __v: MoveOnly = <MoveOnly>::zero_init();
+            MoveOnly::new(&mut __v, { 7 });
+            __v
         };
         vec_.push(__a1)
     };
     let mut f: MoveOnly = {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(&mut *__v.as_mut_ptr(), { 8 });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::new(&mut __v, { 8 });
+        __v
     };
     {
         let __a1 = {
-            let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-            MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut f });
-            __v.assume_init()
+            let mut __v: MoveOnly = <MoveOnly>::zero_init();
+            MoveOnly::move_from(&mut __v, { &mut f });
+            __v
         };
         vec_.push(__a1)
     };
     assert!(((vec_[(0_usize)].v) == (7)) && ((vec_[(1_usize)].v) == (8)));
     assert!(((f.v) == (0)));
     let mut m: ConstMove = {
-        let mut __v = ::std::mem::MaybeUninit::<ConstMove>::uninit();
-        ConstMove::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: ConstMove = <ConstMove>::zero_init();
+        ConstMove::new(&mut __v);
+        __v
     };
     let mut m1: ConstMove = {
-        let mut __v = ::std::mem::MaybeUninit::<ConstMove>::uninit();
-        ConstMove::new_1(&mut *__v.as_mut_ptr(), { &mut m });
-        __v.assume_init()
+        let mut __v: ConstMove = <ConstMove>::zero_init();
+        ConstMove::new_1(&mut __v, { &mut m });
+        __v
     };
     let cm: ConstMove = {
-        let mut __v = ::std::mem::MaybeUninit::<ConstMove>::uninit();
-        ConstMove::new(&mut *__v.as_mut_ptr());
-        __v.assume_init()
+        let mut __v: ConstMove = <ConstMove>::zero_init();
+        ConstMove::new(&mut __v);
+        __v
     };
     let mut m2: ConstMove = {
-        let mut __v = ::std::mem::MaybeUninit::<ConstMove>::uninit();
-        ConstMove::new_2(&mut *__v.as_mut_ptr(), { &cm });
-        __v.assume_init()
+        let mut __v: ConstMove = <ConstMove>::zero_init();
+        ConstMove::new_2(&mut __v, { &cm });
+        __v
     };
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));
     let mut t: ThrowingMove = {
-        let mut __v = ::std::mem::MaybeUninit::<ThrowingMove>::uninit();
-        ThrowingMove::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: ThrowingMove = <ThrowingMove>::zero_init();
+        ThrowingMove::new(&mut __v, { 1 });
+        __v
     };
     let mut t1: ThrowingMove = {
-        let mut __v = ::std::mem::MaybeUninit::<ThrowingMove>::uninit();
-        ThrowingMove::copy_from(&mut *__v.as_mut_ptr(), { &t });
-        __v.assume_init()
+        let mut __v: ThrowingMove = <ThrowingMove>::zero_init();
+        ThrowingMove::copy_from(&mut __v, { &t });
+        __v
     };
     assert!(((t1.v) == (1)));
     assert!(((t1.copies) == (1)));
     assert!(((t1.moves) == (0)));
     assert!(((t.v) == (1)));
     let mut n: NoexceptMove = {
-        let mut __v = ::std::mem::MaybeUninit::<NoexceptMove>::uninit();
-        NoexceptMove::new(&mut *__v.as_mut_ptr(), { 2 });
-        __v.assume_init()
+        let mut __v: NoexceptMove = <NoexceptMove>::zero_init();
+        NoexceptMove::new(&mut __v, { 2 });
+        __v
     };
     let mut n1: NoexceptMove = {
-        let mut __v = ::std::mem::MaybeUninit::<NoexceptMove>::uninit();
-        NoexceptMove::move_from(&mut *__v.as_mut_ptr(), { &mut n });
-        __v.assume_init()
+        let mut __v: NoexceptMove = <NoexceptMove>::zero_init();
+        NoexceptMove::move_from(&mut __v, { &mut n });
+        __v
     };
     assert!(((n1.v) == (2)));
     assert!(((n1.copies) == (0)));
     assert!(((n1.moves) == (1)));
     assert!(((n.v) == (0)));
     let mut g: MoveOnly = {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(&mut *__v.as_mut_ptr(), { 3 });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::new(&mut __v, { 3 });
+        __v
     };
     let mut g1: MoveOnly = {
-        let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut g });
-        __v.assume_init()
+        let mut __v: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::move_from(&mut __v, { &mut g });
+        __v
     };
     assert!(((g1.v) == (3)));
     assert!(((g.v) == (0)));

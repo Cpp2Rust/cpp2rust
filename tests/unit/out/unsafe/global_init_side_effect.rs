@@ -8,7 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct S {}
 impl S {
@@ -19,16 +19,16 @@ impl S {
 }
 pub static mut a_1: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(&mut *__v.as_mut_ptr(), { 1 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new(&mut __v, { 1 });
+        __v
     }
 });
 pub static mut b_2: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(&mut *__v.as_mut_ptr(), { 10 });
-        __v.assume_init()
+        let mut __v: S = <S>::zero_init();
+        S::new(&mut __v, { 10 });
+        __v
     }
 });
 pub fn main() {
