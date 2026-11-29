@@ -12,7 +12,9 @@ thread_local!(
 thread_local!(
     pub static dtorCount_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructor, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructor, Default,
+)]
 #[cpp_from(i32, new, value)]
 #[byte_size(4)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
@@ -60,7 +62,9 @@ thread_local!(
 thread_local!(
     pub static dtorCount_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructor, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructor, Default,
+)]
 #[cpp_from(i32, new, value)]
 #[byte_size(4)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {

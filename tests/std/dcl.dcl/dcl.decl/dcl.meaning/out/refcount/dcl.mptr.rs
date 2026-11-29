@@ -6,13 +6,14 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(16)]
 pub struct p2_pointer_to_array_member_HasIntArray {
     #[offset(0)]
     pub before: i32,
     #[offset(4)]
     #[byte_size(12)]
+    #[array_len(3)]
     pub elements: Box<[i32]>,
 }
 impl Default for p2_pointer_to_array_member_HasIntArray {
@@ -39,7 +40,7 @@ pub fn test_0() {
     assert!(((array_elem!(obj.as_pointer(), elements, 1).read()) == 7));
     assert!(({ ({ (*obj.borrow()).before } == 1) }));
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct p2_pointer_to_data_member_HasTwoInts {
     #[offset(0)]
@@ -67,7 +68,7 @@ pub fn test_1() {
 thread_local!(
     pub static pm_2: Value<isize> = Rc::new(RefCell::new(-1_isize));
 );
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct p2_pointer_to_member_of_incomplete_class_CompletedLater {
     #[offset(0)]
@@ -96,7 +97,7 @@ pub fn test_3() {
             == 4)
     );
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
     #[offset(0)]
@@ -104,7 +105,7 @@ pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(8)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
     #[offset(0)]
