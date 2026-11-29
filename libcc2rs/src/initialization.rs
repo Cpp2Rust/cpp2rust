@@ -11,6 +11,13 @@ pub trait ZeroInitialization {
     fn zero_init() -> Self;
 }
 
+pub trait ZeroInitializationUnsafe: Sized {
+    /// # Safety
+    /// Unless all zero bytes are a valid Self, the result must be overwritten
+    /// before it is used or destroyed.
+    unsafe fn zero_init() -> Self;
+}
+
 macro_rules! impl_zero_init {
     ($($ty:ty => $value:expr),* $(,)?) => {$(
         impl ZeroInitialization for $ty {

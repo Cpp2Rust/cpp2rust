@@ -165,6 +165,17 @@ pub fn derive_zero_initialization(input: TokenStream) -> TokenStream {
     initialization::expand(input)
 }
 
+//     #[derive(ZeroInitializationUnsafe)]
+//     pub struct S { ... }
+//
+// Implements libcc2rs::ZeroInitializationUnsafe for S, whose zero_init is S
+// with all its bytes zero.
+
+#[proc_macro_derive(ZeroInitializationUnsafe)]
+pub fn derive_zero_initialization_unsafe(input: TokenStream) -> TokenStream {
+    initialization::expand_unsafe(input)
+}
+
 //     #[derive(MoveCtor)]
 //     pub struct S { ... }
 //     impl S {
