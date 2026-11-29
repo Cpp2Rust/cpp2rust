@@ -127,14 +127,8 @@ pub trait BufferImpl {
 }
 impl BufferImpl for Ptr<Buffer> {
     fn new(&self, mut size: i32) {
-        {
-            let __f = (0..4).map(|_| 0_i32).collect::<Box<[i32]>>();
-            self.with_mut(|__s| __s.data = __f);
-        }
-        {
-            let __f = size;
-            self.with_mut(|__s| __s.size = __f);
-        }
+        field!((*self), data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!((*self), size).write(size);
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
@@ -150,14 +144,8 @@ impl BufferImpl for Ptr<Buffer> {
         (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();
     }
     fn copy_from(&self, o: Ptr<Buffer>) {
-        {
-            let __f = (0..4).map(|_| 0_i32).collect::<Box<[i32]>>();
-            self.with_mut(|__s| __s.data = __f);
-        }
-        {
-            let __f = o.with(|__s| __s.size);
-            self.with_mut(|__s| __s.size = __f);
-        }
+        field!((*self), data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!((*self), size).write(o.with(|__s| __s.size));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {

@@ -143,14 +143,8 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn move_from(&self, _a0: Ptr<Holder>) {
-        {
-            let __f = field!(_a0, values).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.values = __f);
-        }
-        {
-            let __f = field!(_a0, points).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.points = __f);
-        }
+        field!((*self), values).write(field!(_a0, values).with_mut(std::mem::take));
+        field!((*self), points).write(field!(_a0, points).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), values).with_mut(|__b0| {

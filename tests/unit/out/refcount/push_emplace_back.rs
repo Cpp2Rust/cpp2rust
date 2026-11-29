@@ -630,16 +630,10 @@ pub trait BytesImpl {
 }
 impl BytesImpl for Ptr<Bytes> {
     fn move_from(&self, _a0: Ptr<Bytes>) {
-        {
-            let __f = field!(_a0, v).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.v = __f);
-        }
-        {
-            let __f = Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
-                (*_a0.upgrade().deref()).b[(__i) as usize]
-            }));
-            self.with_mut(|__s| __s.b = __f);
-        }
+        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
+        field!((*self), b).write(Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).b[(__i) as usize]
+        })));
     }
     fn move_assign(&self, _a0: Ptr<Bytes>) -> Ptr<Bytes> {
         field!((*self), v).with_mut(|__b0| {
@@ -658,13 +652,12 @@ pub trait CountedImpl {
 }
 impl CountedImpl for Ptr<Counted> {
     fn new(&self, mut _a0: i32) {
-        {
-            let __f = (*(*all_counted_16.with(Value::clone).borrow())
+        field!((*self), seen).write(
+            (*(*all_counted_16.with(Value::clone).borrow())
                 .upgrade()
                 .deref())
-            .len();
-            self.with_mut(|__s| __s.seen = __f);
-        }
+            .len(),
+        );
     }
 }
 pub trait JPEGDataImpl {
@@ -673,14 +666,8 @@ pub trait JPEGDataImpl {
 }
 impl JPEGDataImpl for Ptr<JPEGData> {
     fn move_from(&self, _a0: Ptr<JPEGData>) {
-        {
-            let __f = field!(_a0, com_data).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.com_data = __f);
-        }
-        {
-            let __f = field!(_a0, app_data).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.app_data = __f);
-        }
+        field!((*self), com_data).write(field!(_a0, com_data).with_mut(std::mem::take));
+        field!((*self), app_data).write(field!(_a0, app_data).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<JPEGData>) -> Ptr<JPEGData> {
         field!((*self), com_data).with_mut(|__b0| {
@@ -699,34 +686,16 @@ pub trait PairImpl {
 }
 impl PairImpl for Ptr<Pair> {
     fn new_2(&self) {
-        {
-            let __f = -1_i32;
-            self.with_mut(|__s| __s.first = __f);
-        }
-        {
-            let __f = -1_i32;
-            self.with_mut(|__s| __s.second = __f);
-        }
+        field!((*self), first).write(-1_i32);
+        field!((*self), second).write(-1_i32);
     }
     fn new_1(&self, mut a: i32) {
-        {
-            let __f = a;
-            self.with_mut(|__s| __s.first = __f);
-        }
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.second = __f);
-        }
+        field!((*self), first).write(a);
+        field!((*self), second).write(0);
     }
     fn new_3(&self, mut a: i32, mut b: i32) {
-        {
-            let __f = a;
-            self.with_mut(|__s| __s.first = __f);
-        }
-        {
-            let __f = (b * 2);
-            self.with_mut(|__s| __s.second = __f);
-        }
+        field!((*self), first).write(a);
+        field!((*self), second).write((b * 2));
     }
 }
 pub fn __cpp2rust_init_globals() {

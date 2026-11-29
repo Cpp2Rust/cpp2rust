@@ -425,17 +425,11 @@ pub trait CountedImpl {
 }
 impl CountedImpl for Ptr<Counted> {
     fn copy_from(&self, o: Ptr<Counted>) {
-        {
-            let __f = o.with(|__s| __s.v);
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(o.with(|__s| __s.v));
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn move_from(&self, o: Ptr<Counted>) {
-        {
-            let __f = o.with(|__s| __s.v);
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -457,20 +451,11 @@ pub trait ElemImpl {
 }
 impl ElemImpl for Ptr<Elem> {
     fn move_from(&self, _a0: Ptr<Elem>) {
-        {
-            let __f = { (*_a0.upgrade().deref()).id };
-            self.with_mut(|__s| __s.id = __f);
-        }
-        {
-            let __f = Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
-                (*_a0.upgrade().deref()).hist[(__i) as usize]
-            }));
-            self.with_mut(|__s| __s.hist = __f);
-        }
-        {
-            let __f = field!(_a0, coeffs).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.coeffs = __f);
-        }
+        field!((*self), id).write({ (*_a0.upgrade().deref()).id });
+        field!((*self), hist).write(Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).hist[(__i) as usize]
+        })));
+        field!((*self), coeffs).write(field!(_a0, coeffs).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem> {
         field!((*self), id).write({ { (*_a0.upgrade().deref()).id } });
@@ -491,32 +476,19 @@ pub trait StateImpl {
 }
 impl StateImpl for Ptr<State> {
     fn move_from(&self, _a0: Ptr<State>) {
-        {
-            let __f = { (*_a0.upgrade().deref()).count };
-            self.with_mut(|__s| __s.count = __f);
-        }
-        {
-            let __f = Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-                Box::<[_]>::from(std::array::from_fn::<_, 3, _>(|__i2: usize| {
-                    (*_a0.upgrade().deref()).grid[(__i) as usize][(__i2) as usize]
-                }))
-            }));
-            self.with_mut(|__s| __s.grid = __f);
-        }
-        {
-            let __f = (0..3)
+        field!((*self), count).write({ (*_a0.upgrade().deref()).count });
+        field!((*self), grid).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            Box::<[_]>::from(std::array::from_fn::<_, 3, _>(|__i2: usize| {
+                (*_a0.upgrade().deref()).grid[(__i) as usize][(__i2) as usize]
+            }))
+        })));
+        field!((*self), arr).write(
+            (0..3)
                 .map(|__i| field_ref!(_a0, arr).decay().offset(__i).read())
-                .collect();
-            self.with_mut(|__s| __s.arr = __f);
-        }
-        {
-            let __f = field!(_a0, elems).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.elems = __f);
-        }
-        {
-            let __f = field!(_a0, rows).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.rows = __f);
-        }
+                .collect(),
+        );
+        field!((*self), elems).write(field!(_a0, elems).with_mut(std::mem::take));
+        field!((*self), rows).write(field!(_a0, rows).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<State>) -> Ptr<State> {
         field!((*self), count).write({ { (*_a0.upgrade().deref()).count } });

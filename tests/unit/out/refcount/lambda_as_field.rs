@@ -268,24 +268,12 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__Impl
 {
     fn new(&self, f: FnPtr<fn(i32) -> i32>) {
         let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
-        {
-            let __f = (*f.borrow()).copy_from();
-            self.with_mut(|__s| __s.f = __f);
-        }
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), f).write((*f.borrow()).copy_from());
+        field!((*self), moves).write(0);
     }
     fn move_from(&self, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
-        {
-            let __f = (*o.upgrade().deref()).f.move_from();
-            self.with_mut(|__s| __s.f = __f);
-        }
-        {
-            let __f = (o.with(|__s| __s.moves) + 1);
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), f).write((*o.upgrade().deref()).f.move_from());
+        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 pub fn __cpp2rust_init_globals() {

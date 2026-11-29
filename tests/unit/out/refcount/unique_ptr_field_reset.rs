@@ -71,14 +71,9 @@ impl HolderImpl for Ptr<Holder> {
         };
     }
     fn move_from(&self, _a0: Ptr<Holder>) {
-        {
-            let __f = field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take());
-            self.with_mut(|__s| __s.data = __f);
-        }
-        {
-            let __f = { (*_a0.upgrade().deref()).n };
-            self.with_mut(|__s| __s.n = __f);
-        }
+        field!((*self), data)
+            .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
+        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
     }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), data).with_mut(|__b0| {

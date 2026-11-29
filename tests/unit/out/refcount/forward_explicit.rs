@@ -124,46 +124,19 @@ pub trait TrackedImpl {
 }
 impl TrackedImpl for Ptr<Tracked> {
     fn new(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.v = __f);
-        }
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.copies = __f);
-        }
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), v).write(v);
+        field!((*self), copies).write(0);
+        field!((*self), moves).write(0);
     }
     fn copy_from(&self, o: Ptr<Tracked>) {
-        {
-            let __f = o.with(|__s| __s.v);
-            self.with_mut(|__s| __s.v = __f);
-        }
-        {
-            let __f = (o.with(|__s| __s.copies) + 1);
-            self.with_mut(|__s| __s.copies = __f);
-        }
-        {
-            let __f = o.with(|__s| __s.moves);
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), v).write(o.with(|__s| __s.v));
+        field!((*self), copies).write((o.with(|__s| __s.copies) + 1));
+        field!((*self), moves).write(o.with(|__s| __s.moves));
     }
     fn move_from(&self, o: Ptr<Tracked>) {
-        {
-            let __f = o.with(|__s| __s.v);
-            self.with_mut(|__s| __s.v = __f);
-        }
-        {
-            let __f = o.with(|__s| __s.copies);
-            self.with_mut(|__s| __s.copies = __f);
-        }
-        {
-            let __f = (o.with(|__s| __s.moves) + 1);
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), v).write(o.with(|__s| __s.v));
+        field!((*self), copies).write(o.with(|__s| __s.copies));
+        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
         field!(o, v).write(0);
     }
 }

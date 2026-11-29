@@ -310,10 +310,7 @@ pub trait p9_evaluated_each_time_called_WidgetImpl {
 }
 impl p9_evaluated_each_time_called_WidgetImpl for Ptr<p9_evaluated_each_time_called_Widget> {
     fn new(&self, mut id: i32) {
-        {
-            let __f = id;
-            self.with_mut(|__s| __s.id = __f);
-        }
+        field!((*self), id).write(id);
     }
 }
 pub trait p9_static_member_hides_namespace_variable_HasStaticStepImpl {

@@ -131,10 +131,7 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBoolImpl
     for Ptr<p2_condition_variable_created_each_iteration_ConvertsToBool>
 {
     fn new(&self, mut value: i32) {
-        {
-            let __f = value;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(value);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn destructor(&self) {
@@ -153,10 +150,7 @@ impl p2_continue_destroys_condition_variable_ConvertsToBoolImpl
     for Ptr<p2_continue_destroys_condition_variable_ConvertsToBool>
 {
     fn new(&self, mut value: i32) {
-        {
-            let __f = value;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(value);
         (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn destructor(&self) {

@@ -284,46 +284,19 @@ pub trait p10_forward_in_template_AImpl {
 }
 impl p10_forward_in_template_AImpl for Ptr<p10_forward_in_template_A> {
     fn new(&self, mut value: i32) {
-        {
-            let __f = value;
-            self.with_mut(|__s| __s.value = __f);
-        }
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.copies = __f);
-        }
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), value).write(value);
+        field!((*self), copies).write(0);
+        field!((*self), moves).write(0);
     }
     fn copy_from(&self, other: Ptr<p10_forward_in_template_A>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
-        {
-            let __f = (other.with(|__s| __s.copies) + 1);
-            self.with_mut(|__s| __s.copies = __f);
-        }
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
+        field!((*self), copies).write((other.with(|__s| __s.copies) + 1));
+        field!((*self), moves).write(0);
     }
     fn move_from(&self, other: Ptr<p10_forward_in_template_A>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.copies = __f);
-        }
-        {
-            let __f = (other.with(|__s| __s.moves) + 1);
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
+        field!((*self), copies).write(0);
+        field!((*self), moves).write((other.with(|__s| __s.moves) + 1));
         field!(other, value).write(0);
     }
 }
@@ -334,22 +307,13 @@ pub trait p11_move_if_noexcept_NoexceptMoveImpl {
 }
 impl p11_move_if_noexcept_NoexceptMoveImpl for Ptr<p11_move_if_noexcept_NoexceptMove> {
     fn new(&self, mut value: i32) {
-        {
-            let __f = value;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(value);
     }
     fn copy_from(&self, other: Ptr<p11_move_if_noexcept_NoexceptMove>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
     }
     fn move_from(&self, other: Ptr<p11_move_if_noexcept_NoexceptMove>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }
@@ -360,22 +324,13 @@ pub trait p11_move_if_noexcept_ThrowingMoveImpl {
 }
 impl p11_move_if_noexcept_ThrowingMoveImpl for Ptr<p11_move_if_noexcept_ThrowingMove> {
     fn new(&self, mut value: i32) {
-        {
-            let __f = value;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(value);
     }
     fn copy_from(&self, other: Ptr<p11_move_if_noexcept_ThrowingMove>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
     }
     fn move_from(&self, other: Ptr<p11_move_if_noexcept_ThrowingMove>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }
@@ -384,17 +339,12 @@ pub trait p6_forward_like_HolderImpl {
 }
 impl p6_forward_like_HolderImpl for Ptr<p6_forward_like_Holder> {
     fn move_from(&self, _a0: Ptr<p6_forward_like_Holder>) {
-        {
-            let __f = {
-                let __v: Value<p6_forward_like_Movable> =
-                    Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
-                p6_forward_like_MovableImpl::move_from(&__v.as_pointer(), {
-                    field_ptr!(_a0, member)
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            };
-            self.with_mut(|__s| __s.member = __f);
-        }
+        field!((*self), member).write({
+            let __v: Value<p6_forward_like_Movable> =
+                Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
+            p6_forward_like_MovableImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, member) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
     }
 }
 pub trait p6_forward_like_MovableImpl {
@@ -404,22 +354,13 @@ pub trait p6_forward_like_MovableImpl {
 }
 impl p6_forward_like_MovableImpl for Ptr<p6_forward_like_Movable> {
     fn new(&self, mut value: i32) {
-        {
-            let __f = value;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(value);
     }
     fn copy_from(&self, other: Ptr<p6_forward_like_Movable>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
     }
     fn move_from(&self, other: Ptr<p6_forward_like_Movable>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }
@@ -429,16 +370,10 @@ pub trait p9_move_MovableImpl {
 }
 impl p9_move_MovableImpl for Ptr<p9_move_Movable> {
     fn new(&self, mut value: i32) {
-        {
-            let __f = value;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(value);
     }
     fn move_from(&self, other: Ptr<p9_move_Movable>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }

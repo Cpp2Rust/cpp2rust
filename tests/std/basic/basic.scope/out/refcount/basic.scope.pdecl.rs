@@ -205,10 +205,7 @@ impl p9_func_declared_before_function_body_RecordsConstructorNameImpl
     for Ptr<p9_func_declared_before_function_body_RecordsConstructorName>
 {
     fn new(&self) {
-        {
-            let __f = Ptr::<i8>::from_string_literal(b"RecordsConstructorName");
-            self.with_mut(|__s| __s.name = __f);
-        }
+        field!((*self), name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
         assert!(
             ((*self).with(|__s| __s.name.clone())
                 == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))

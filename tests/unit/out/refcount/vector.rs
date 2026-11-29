@@ -618,14 +618,8 @@ pub trait FooImpl {
 }
 impl FooImpl for Ptr<Foo> {
     fn move_from(&self, _a0: Ptr<Foo>) {
-        {
-            let __f = field!(_a0, a).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.a = __f);
-        }
-        {
-            let __f = field!(_a0, b).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.b = __f);
-        }
+        field!((*self), a).write(field!(_a0, a).with_mut(std::mem::take));
+        field!((*self), b).write(field!(_a0, b).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<Foo>) -> Ptr<Foo> {
         field!((*self), a).with_mut(|__b0| {

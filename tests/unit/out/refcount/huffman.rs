@@ -452,28 +452,16 @@ impl MinHeapImpl for Ptr<MinHeap> {
         }
     }
     fn move_from(&self, _a0: Ptr<MinHeap>) {
-        {
-            let __f = { (*_a0.upgrade().deref()).size };
-            self.with_mut(|__s| __s.size = __f);
-        }
-        {
-            let __f = { (*_a0.upgrade().deref()).capacity };
-            self.with_mut(|__s| __s.capacity = __f);
-        }
-        {
-            let __f = field!(_a0, arr)
-                .with_mut(|__v: &mut Option<Value<Box<[Ptr<MinHeapNode>]>>>| __v.take());
-            self.with_mut(|__s| __s.arr = __f);
-        }
-        {
-            let __f = { (*_a0.upgrade().deref()).next };
-            self.with_mut(|__s| __s.next = __f);
-        }
-        {
-            let __f = field!(_a0, alloc)
-                .with_mut(|__v: &mut Option<Value<Box<[MinHeapNode]>>>| __v.take());
-            self.with_mut(|__s| __s.alloc = __f);
-        }
+        field!((*self), size).write({ (*_a0.upgrade().deref()).size });
+        field!((*self), capacity).write({ (*_a0.upgrade().deref()).capacity });
+        field!((*self), arr).write(
+            field!(_a0, arr)
+                .with_mut(|__v: &mut Option<Value<Box<[Ptr<MinHeapNode>]>>>| __v.take()),
+        );
+        field!((*self), next).write({ (*_a0.upgrade().deref()).next });
+        field!((*self), alloc).write(
+            field!(_a0, alloc).with_mut(|__v: &mut Option<Value<Box<[MinHeapNode]>>>| __v.take()),
+        );
     }
     fn move_assign(&self, _a0: Ptr<MinHeap>) -> Ptr<MinHeap> {
         field!((*self), size).write({ { (*_a0.upgrade().deref()).size } });

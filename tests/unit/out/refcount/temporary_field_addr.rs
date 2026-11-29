@@ -132,10 +132,7 @@ pub trait InnerImpl {
 }
 impl InnerImpl for Ptr<Inner> {
     fn move_from(&self, _a0: Ptr<Inner>) {
-        {
-            let __f = field!(_a0, values).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.values = __f);
-        }
+        field!((*self), values).write(field!(_a0, values).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<Inner>) -> Ptr<Inner> {
         field!((*self), values).with_mut(|__b0| {
@@ -150,24 +147,15 @@ pub trait OuterImpl {
 }
 impl OuterImpl for Ptr<Outer> {
     fn move_from(&self, _a0: Ptr<Outer>) {
-        {
-            let __f = field!(_a0, values).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.values = __f);
-        }
-        {
-            let __f = {
-                let __v: Value<Inner> = Rc::new(RefCell::new(<Inner>::zero_init()));
-                InnerImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, inner) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            };
-            self.with_mut(|__s| __s.inner = __f);
-        }
-        {
-            let __f = Box::new(std::array::from_fn::<_, 8, _>(|__i: usize| {
-                (*_a0.upgrade().deref()).name[(__i) as usize]
-            }));
-            self.with_mut(|__s| __s.name = __f);
-        }
+        field!((*self), values).write(field!(_a0, values).with_mut(std::mem::take));
+        field!((*self), inner).write({
+            let __v: Value<Inner> = Rc::new(RefCell::new(<Inner>::zero_init()));
+            InnerImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, inner) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), name).write(Box::new(std::array::from_fn::<_, 8, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).name[(__i) as usize]
+        })));
     }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
         field!((*self), values).with_mut(|__b0| {

@@ -87,10 +87,7 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl
     for Ptr<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
 {
     fn new(&self, mut amount: i32) {
-        {
-            let __f = (amount + 1);
-            self.with_mut(|__s| __s.amount = __f);
-        }
+        field!((*self), amount).write((amount + 1));
         amount += 10;
         assert!((amount == 14));
         assert!(((*self).with(|__s| __s.amount) == 5));

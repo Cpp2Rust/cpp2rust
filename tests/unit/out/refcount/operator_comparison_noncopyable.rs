@@ -75,16 +75,10 @@ pub trait SImpl {
 }
 impl SImpl for Ptr<S> {
     fn new(&self, mut data: i32) {
-        {
-            let __f = data;
-            self.with_mut(|__s| __s.data_ = __f);
-        }
+        field!((*self), data_).write(data);
     }
     fn move_from(&self, _a0: Ptr<S>) {
-        {
-            let __f = { (*_a0.upgrade().deref()).data_ };
-            self.with_mut(|__s| __s.data_ = __f);
-        }
+        field!((*self), data_).write({ (*_a0.upgrade().deref()).data_ });
     }
 }
 pub fn __cpp2rust_init_globals() {}

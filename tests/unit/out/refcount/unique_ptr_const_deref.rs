@@ -38,10 +38,8 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn move_from(&self, _a0: Ptr<Holder>) {
-        {
-            let __f = field!(_a0, val).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-            self.with_mut(|__s| __s.val = __f);
-        }
+        field!((*self), val)
+            .write(field!(_a0, val).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), val).with_mut(|__b0| {

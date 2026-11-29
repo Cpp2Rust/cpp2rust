@@ -107,14 +107,8 @@ pub trait SImpl {
 }
 impl SImpl for Ptr<S> {
     fn new(&self) {
-        {
-            let __f = 11;
-            self.with_mut(|__s| __s.a = __f);
-        }
-        {
-            let __f = true;
-            self.with_mut(|__s| __s.b = __f);
-        }
+        field!((*self), a).write(11);
+        field!((*self), b).write(true);
     }
 }
 pub fn __cpp2rust_init_globals() {

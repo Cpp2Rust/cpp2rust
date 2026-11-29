@@ -211,34 +211,16 @@ pub trait CountedImpl {
 }
 impl CountedImpl for Ptr<Counted> {
     fn new(&self) {
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.copies = __f);
-        }
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), copies).write(0);
+        field!((*self), moves).write(0);
     }
     fn copy_from(&self, o: Ptr<Counted>) {
-        {
-            let __f = (o.with(|__s| __s.copies) + 1);
-            self.with_mut(|__s| __s.copies = __f);
-        }
-        {
-            let __f = o.with(|__s| __s.moves);
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), copies).write((o.with(|__s| __s.copies) + 1));
+        field!((*self), moves).write(o.with(|__s| __s.moves));
     }
     fn move_from(&self, o: Ptr<Counted>) {
-        {
-            let __f = o.with(|__s| __s.copies);
-            self.with_mut(|__s| __s.copies = __f);
-        }
-        {
-            let __f = (o.with(|__s| __s.moves) + 1);
-            self.with_mut(|__s| __s.moves = __f);
-        }
+        field!((*self), copies).write(o.with(|__s| __s.copies));
+        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 pub trait DroppedImpl {

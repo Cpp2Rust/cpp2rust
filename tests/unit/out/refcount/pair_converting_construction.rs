@@ -343,10 +343,7 @@ pub trait CelsiusImpl {
 }
 impl CelsiusImpl for Ptr<Celsius> {
     fn new(&self, mut d: i32) {
-        {
-            let __f = d;
-            self.with_mut(|__s| __s.degrees = __f);
-        }
+        field!((*self), degrees).write(d);
     }
 }
 pub trait FallbackImpl {
@@ -354,10 +351,7 @@ pub trait FallbackImpl {
 }
 impl FallbackImpl for Ptr<Fallback> {
     fn new(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(v);
     }
 }
 pub trait HolderImpl {
@@ -365,10 +359,7 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn new(&self, mut c: Celsius) {
-        {
-            let __f = c.degrees;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(c.degrees);
     }
 }
 pub trait LabelImpl {
@@ -376,10 +367,7 @@ pub trait LabelImpl {
 }
 impl LabelImpl for Ptr<Label> {
     fn new(&self, c: Ptr<Celsius>) {
-        {
-            let __f = c.with(|__s| __s.degrees);
-            self.with_mut(|__s| __s.id = __f);
-        }
+        field!((*self), id).write(c.with(|__s| __s.degrees));
     }
 }
 pub trait MetersImpl {
@@ -395,10 +383,7 @@ pub trait NameImpl {
 }
 impl NameImpl for Ptr<Name> {
     fn new(&self, mut s: Ptr<i8>) {
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.len = __f);
-        }
+        field!((*self), len).write(0);
         'loop_: while ((elem!(s, (*self).with(|__s| __s.len)).read()) != 0) {
             field!((*self), len).with_mut(|__v| {
                 __v.prefix_inc();
@@ -411,10 +396,7 @@ pub trait ObserverImpl {
 }
 impl ObserverImpl for Ptr<Observer> {
     fn new(&self, c: Ptr<Counter>) {
-        {
-            let __f = c.with(|__s| __s.hits);
-            self.with_mut(|__s| __s.seen = __f);
-        }
+        field!((*self), seen).write(c.with(|__s| __s.hits));
         field!(c, hits).with_mut(|__v| __v.postfix_inc());
     }
 }
@@ -424,24 +406,12 @@ pub trait OwnerImpl {
 }
 impl OwnerImpl for Ptr<Owner> {
     fn new_1(&self, c: Ptr<Celsius>) {
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.taken = __f);
-        }
-        {
-            let __f = c.with(|__s| __s.degrees);
-            self.with_mut(|__s| __s.copied = __f);
-        }
+        field!((*self), taken).write(0);
+        field!((*self), copied).write(c.with(|__s| __s.degrees));
     }
     fn new_2(&self, c: Ptr<Celsius>) {
-        {
-            let __f = c.with(|__s| __s.degrees);
-            self.with_mut(|__s| __s.taken = __f);
-        }
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.copied = __f);
-        }
+        field!((*self), taken).write(c.with(|__s| __s.degrees));
+        field!((*self), copied).write(0);
     }
 }
 pub trait TagImpl {
@@ -449,10 +419,7 @@ pub trait TagImpl {
 }
 impl TagImpl for Ptr<Tag> {
     fn new(&self, u: Ptr<Celsius>) {
-        {
-            let __f = (u.with(|__s| __s.degrees) + 100);
-            self.with_mut(|__s| __s.code = __f);
-        }
+        field!((*self), code).write((u.with(|__s| __s.degrees) + 100));
     }
 }
 pub fn __cpp2rust_init_globals() {}

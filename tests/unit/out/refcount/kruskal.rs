@@ -366,19 +366,11 @@ impl DisjointSetImpl for Ptr<DisjointSet> {
         }
     }
     fn move_from(&self, _a0: Ptr<DisjointSet>) {
-        {
-            let __f = field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
-            self.with_mut(|__s| __s.rank = __f);
-        }
-        {
-            let __f =
-                field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
-            self.with_mut(|__s| __s.parent = __f);
-        }
-        {
-            let __f = { (*_a0.upgrade().deref()).n };
-            self.with_mut(|__s| __s.n = __f);
-        }
+        field!((*self), rank)
+            .write(field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
+        field!((*self), parent)
+            .write(field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
+        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
     }
     fn move_assign(&self, _a0: Ptr<DisjointSet>) -> Ptr<DisjointSet> {
         field!((*self), rank).with_mut(|__b0| {
@@ -398,19 +390,10 @@ pub trait GraphImpl {
 }
 impl GraphImpl for Ptr<Graph> {
     fn move_from(&self, _a0: Ptr<Graph>) {
-        {
-            let __f =
-                field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take());
-            self.with_mut(|__s| __s.edges = __f);
-        }
-        {
-            let __f = { (*_a0.upgrade().deref()).V };
-            self.with_mut(|__s| __s.V = __f);
-        }
-        {
-            let __f = { (*_a0.upgrade().deref()).E };
-            self.with_mut(|__s| __s.E = __f);
-        }
+        field!((*self), edges)
+            .write(field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take()));
+        field!((*self), V).write({ (*_a0.upgrade().deref()).V });
+        field!((*self), E).write({ (*_a0.upgrade().deref()).E });
     }
     fn move_assign(&self, _a0: Ptr<Graph>) -> Ptr<Graph> {
         field!((*self), edges).with_mut(|__b0| {

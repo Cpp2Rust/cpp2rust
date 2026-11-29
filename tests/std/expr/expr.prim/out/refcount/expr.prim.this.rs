@@ -67,14 +67,8 @@ impl p1_default_member_initializer_names_object_HolderImpl
     for Ptr<p1_default_member_initializer_names_object_Holder>
 {
     fn new(&self, mut value: i32) {
-        {
-            let __f = (*self).clone();
-            self.with_mut(|__s| __s.self_ = __f);
-        }
-        {
-            let __f = value;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), self_).write((*self).clone());
+        field!((*self), value).write(value);
         assert!(((*self).with(|__s| __s.self_.clone()) == (*self)));
         assert!(({ (*self).with(|__s| __s.self_.clone()).with(|__s| __s.value) } == { value }));
     }
@@ -84,14 +78,8 @@ pub trait p1_mem_initializer_names_object_HolderImpl {
 }
 impl p1_mem_initializer_names_object_HolderImpl for Ptr<p1_mem_initializer_names_object_Holder> {
     fn new(&self, mut value: i32) {
-        {
-            let __f = (*self).clone();
-            self.with_mut(|__s| __s.self_ = __f);
-        }
-        {
-            let __f = value;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), self_).write((*self).clone());
+        field!((*self), value).write(value);
         assert!(((*self).with(|__s| __s.self_.clone()) == (*self)));
         {
             field!((*self).with(|__s| __s.self_.clone()), value).with_mut(|__v| *__v = *__v + 1)

@@ -70,10 +70,7 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn move_from(&self, _a0: Ptr<Holder>) {
-        {
-            let __f = field!(_a0, v).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), v).with_mut(|__b0| {

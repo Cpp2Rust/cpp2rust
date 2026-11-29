@@ -735,30 +735,18 @@ pub trait ItemImpl {
 }
 impl ItemImpl for Ptr<Item> {
     fn new_2(&self) {
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(0);
     }
     fn new_1(&self, mut value: i32) {
-        {
-            let __f = value;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(value);
         (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_from(&self, other: Ptr<Item>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn move_from(&self, other: Ptr<Item>) {
-        {
-            let __f = other.with(|__s| __s.value);
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(other.with(|__s| __s.value));
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
         field!(other, value).write(-1_i32);
     }
@@ -769,22 +757,16 @@ pub trait RefItemImpl {
 }
 impl RefItemImpl for Ptr<RefItem> {
     fn new_1(&self) {
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(0);
     }
     fn new_2(&self, counter: Ptr<i32>, mut amount: i32) {
-        {
-            let __f = {
-                {
-                    let __rhs = { amount };
-                    counter.with_mut(|__v| *__v = *__v + __rhs)
-                };
-                (counter.read())
+        field!((*self), value).write({
+            {
+                let __rhs = { amount };
+                counter.with_mut(|__v| *__v = *__v + __rhs)
             };
-            self.with_mut(|__s| __s.value = __f);
-        }
+            (counter.read())
+        });
         (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

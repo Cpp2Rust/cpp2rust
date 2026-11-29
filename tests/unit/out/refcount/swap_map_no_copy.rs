@@ -794,22 +794,16 @@ pub trait ArraysImpl {
 }
 impl ArraysImpl for Ptr<Arrays> {
     fn move_from(&self, _a0: Ptr<Arrays>) {
-        {
-            let __f = Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::move_from(&__v.as_pointer(), { array_field_ptr!(_a0, a).offset(__i) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
-            self.with_mut(|__s| __s.a = __f);
-        }
-        {
-            let __f = Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::move_from(&__v.as_pointer(), { array_field_ptr!(_a0, b).offset(__i) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
-            self.with_mut(|__s| __s.b = __f);
-        }
+        field!((*self), a).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::move_from(&__v.as_pointer(), { array_field_ptr!(_a0, a).offset(__i) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })));
+        field!((*self), b).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::move_from(&__v.as_pointer(), { array_field_ptr!(_a0, b).offset(__i) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })));
     }
     fn copy_assign(&self, _a0: Ptr<Arrays>) -> Ptr<Arrays> {
         {
@@ -886,16 +880,10 @@ pub trait CopyOnlyImpl {
 }
 impl CopyOnlyImpl for Ptr<CopyOnly> {
     fn new(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(v);
     }
     fn copy_from(&self, o: Ptr<CopyOnly>) {
-        {
-            let __f = o.with(|__s| __s.v);
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(o.with(|__s| __s.v));
         (*copy_only_copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn destructor(&self) {
@@ -938,23 +926,14 @@ pub trait MovedImpl {
 }
 impl MovedImpl for Ptr<Moved> {
     fn new(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(v);
     }
     fn copy_from(&self, o: Ptr<Moved>) {
-        {
-            let __f = o.with(|__s| __s.v);
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn move_from(&self, o: Ptr<Moved>) {
-        {
-            let __f = o.with(|__s| __s.v);
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -981,22 +960,16 @@ pub trait MovedPairImpl {
 }
 impl MovedPairImpl for Ptr<MovedPair> {
     fn move_from(&self, _a0: Ptr<MovedPair>) {
-        {
-            let __f = {
-                let __v: Value<Moved> = Rc::new(RefCell::new(<Moved>::zero_init()));
-                MovedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, x) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            };
-            self.with_mut(|__s| __s.x = __f);
-        }
-        {
-            let __f = {
-                let __v: Value<Moved> = Rc::new(RefCell::new(<Moved>::zero_init()));
-                MovedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, y) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            };
-            self.with_mut(|__s| __s.y = __f);
-        }
+        field!((*self), x).write({
+            let __v: Value<Moved> = Rc::new(RefCell::new(<Moved>::zero_init()));
+            MovedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, x) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), y).write({
+            let __v: Value<Moved> = Rc::new(RefCell::new(<Moved>::zero_init()));
+            MovedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, y) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
     }
     fn copy_assign(&self, _a0: Ptr<MovedPair>) -> Ptr<MovedPair> {
         ({
@@ -1031,10 +1004,8 @@ pub trait OwnerImpl {
 }
 impl OwnerImpl for Ptr<Owner> {
     fn move_from(&self, _a0: Ptr<Owner>) {
-        {
-            let __f = field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-            self.with_mut(|__s| __s.p = __f);
-        }
+        field!((*self), p)
+            .write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
     fn move_assign(&self, _a0: Ptr<Owner>) -> Ptr<Owner> {
         field!((*self), p).with_mut(|__b0| {
@@ -1050,22 +1021,16 @@ pub trait PairImpl {
 }
 impl PairImpl for Ptr<Pair> {
     fn move_from(&self, _a0: Ptr<Pair>) {
-        {
-            let __f = {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, x) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            };
-            self.with_mut(|__s| __s.x = __f);
-        }
-        {
-            let __f = {
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, y) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            };
-            self.with_mut(|__s| __s.y = __f);
-        }
+        field!((*self), x).write({
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, x) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), y).write({
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, y) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
     }
     fn copy_assign(&self, _a0: Ptr<Pair>) -> Ptr<Pair> {
         ({
@@ -1100,29 +1065,17 @@ pub trait TrackedImpl {
 }
 impl TrackedImpl for Ptr<Tracked> {
     fn new_2(&self) {
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(0);
     }
     fn new_1(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(v);
     }
     fn copy_from(&self, o: Ptr<Tracked>) {
-        {
-            let __f = o.with(|__s| __s.v);
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn move_from(&self, o: Ptr<Tracked>) {
-        {
-            let __f = o.with(|__s| __s.v);
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(o.with(|__s| __s.v));
     }
     fn copy_assign(&self, o: Ptr<Tracked>) -> Ptr<Tracked> {
         field!((*self), v).write({ o.with(|__s| __s.v) });

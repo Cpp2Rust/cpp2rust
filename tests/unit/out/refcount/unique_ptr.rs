@@ -242,10 +242,8 @@ impl SafePointerImpl for Ptr<SafePointer> {
             });
     }
     fn move_from(&self, _a0: Ptr<SafePointer>) {
-        {
-            let __f = field!(_a0, ptr).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-            self.with_mut(|__s| __s.ptr = __f);
-        }
+        field!((*self), ptr)
+            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
     fn move_assign(&self, _a0: Ptr<SafePointer>) -> Ptr<SafePointer> {
         field!((*self), ptr).with_mut(|__b0| {

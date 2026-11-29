@@ -509,14 +509,8 @@ pub trait BagImpl {
 }
 impl BagImpl for Ptr<Bag> {
     fn move_from(&self, _a0: Ptr<Bag>) {
-        {
-            let __f = { (*_a0.upgrade().deref()).n };
-            self.with_mut(|__s| __s.n = __f);
-        }
-        {
-            let __f = field!(_a0, items).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.items = __f);
-        }
+        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
+        field!((*self), items).write(field!(_a0, items).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag> {
         field!((*self), n).write({ { (*_a0.upgrade().deref()).n } });

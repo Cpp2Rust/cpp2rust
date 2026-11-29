@@ -154,16 +154,10 @@ pub trait AImpl {
 }
 impl AImpl for Ptr<A> {
     fn new_2(&self) {
-        {
-            let __f = 1;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(1);
     }
     fn new_1(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(v);
     }
 }
 pub trait BImpl {
@@ -171,10 +165,7 @@ pub trait BImpl {
 }
 impl BImpl for Ptr<B> {
     fn new(&self) {
-        {
-            let __f = 2;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(2);
     }
 }
 pub trait NoDefaultImpl {
@@ -182,10 +173,7 @@ pub trait NoDefaultImpl {
 }
 impl NoDefaultImpl for Ptr<NoDefault> {
     fn new(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(v);
     }
 }
 pub trait S_NoDefault_Impl {
@@ -194,10 +182,7 @@ pub trait S_NoDefault_Impl {
 }
 impl S_NoDefault_Impl for Ptr<S_NoDefault_> {
     fn new(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(v);
     }
     fn get(&self, mut t: NoDefault) -> i32 {
         return ((*self).with(|__s| __s.v) + t.v);

@@ -39,14 +39,8 @@ pub trait p13_3_member_reads_earlier_member_PairImpl {
 }
 impl p13_3_member_reads_earlier_member_PairImpl for Ptr<p13_3_member_reads_earlier_member_Pair> {
     fn new(&self, mut first: i32) {
-        {
-            let __f = first;
-            self.with_mut(|__s| __s.first = __f);
-        }
-        {
-            let __f = ((*self).with(|__s| __s.first) + 1);
-            self.with_mut(|__s| __s.second = __f);
-        }
+        field!((*self), first).write(first);
+        field!((*self), second).write(((*self).with(|__s| __s.first) + 1));
     }
 }
 pub fn __cpp2rust_init_globals() {}

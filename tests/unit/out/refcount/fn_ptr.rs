@@ -131,10 +131,7 @@ pub trait HashHolder_unsigned_long__ptr__bool__Impl {
 }
 impl HashHolder_unsigned_long__ptr__bool__Impl for Ptr<HashHolder_unsigned_long__ptr__bool__> {
     fn new(&self, h: Ptr<FnPtr<fn(bool) -> u64>>) {
-        {
-            let __f = (h.read());
-            self.with_mut(|__s| __s.h = __f);
-        }
+        field!((*self), h).write((h.read()));
     }
 }
 pub fn __cpp2rust_init_globals() {

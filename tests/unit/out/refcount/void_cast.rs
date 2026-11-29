@@ -103,10 +103,8 @@ pub trait NonCopyableImpl {
 }
 impl NonCopyableImpl for Ptr<NonCopyable> {
     fn move_from(&self, _a0: Ptr<NonCopyable>) {
-        {
-            let __f = field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value)
+            .write(field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
     fn move_assign(&self, _a0: Ptr<NonCopyable>) -> Ptr<NonCopyable> {
         field!((*self), value).with_mut(|__b0| {
@@ -121,10 +119,7 @@ pub trait NonTrivialImpl {
 }
 impl NonTrivialImpl for Ptr<NonTrivial> {
     fn move_from(&self, _a0: Ptr<NonTrivial>) {
-        {
-            let __f = field!(_a0, data).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.data = __f);
-        }
+        field!((*self), data).write(field!(_a0, data).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<NonTrivial>) -> Ptr<NonTrivial> {
         field!((*self), data).with_mut(|__b0| {

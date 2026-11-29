@@ -215,10 +215,7 @@ pub trait DegreesImpl {
 }
 impl DegreesImpl for Ptr<Degrees> {
     fn new(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(v);
     }
 }
 pub trait ReadingImpl {

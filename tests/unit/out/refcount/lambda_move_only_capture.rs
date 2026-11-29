@@ -93,16 +93,10 @@ pub trait OwnerImpl {
 }
 impl OwnerImpl for Ptr<Owner> {
     fn new(&self, mut v: i32) {
-        {
-            let __f = Ptr::alloc(v);
-            self.with_mut(|__s| __s.p = __f);
-        }
+        field!((*self), p).write(Ptr::alloc(v));
     }
     fn move_from(&self, o: Ptr<Owner>) {
-        {
-            let __f = o.with(|__s| __s.p.clone());
-            self.with_mut(|__s| __s.p = __f);
-        }
+        field!((*self), p).write(o.with(|__s| __s.p.clone()));
         field!(o, p).write(Ptr::<i32>::null());
     }
     fn destructor(&self) {

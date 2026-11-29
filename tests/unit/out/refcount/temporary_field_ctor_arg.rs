@@ -49,10 +49,7 @@ pub trait HImpl {
 }
 impl HImpl for Ptr<H> {
     fn new(&self, values: Ptr<Vec<i32>>) {
-        {
-            let __f = (index!(values, 3_usize).read());
-            self.with_mut(|__s| __s.last = __f);
-        }
+        field!((*self), last).write((index!(values, 3_usize).read()));
     }
 }
 pub trait OuterImpl {
@@ -61,10 +58,7 @@ pub trait OuterImpl {
 }
 impl OuterImpl for Ptr<Outer> {
     fn move_from(&self, _a0: Ptr<Outer>) {
-        {
-            let __f = field!(_a0, values).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.values = __f);
-        }
+        field!((*self), values).write(field!(_a0, values).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
         field!((*self), values).with_mut(|__b0| {

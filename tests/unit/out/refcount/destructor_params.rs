@@ -78,10 +78,7 @@ pub trait HolderImpl {
 impl HolderImpl for Ptr<Holder> {
     fn new(&self, s: S) {
         let s: Value<S> = Rc::new(RefCell::new(s));
-        {
-            let __f = { (*s.borrow()).v };
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write({ (*s.borrow()).v });
     }
     fn add(&self, s: S) -> i32 {
         let s: Value<S> = Rc::new(RefCell::new(s));

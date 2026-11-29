@@ -48,16 +48,10 @@ impl p1_template_constructor_from_own_type_ProbeImpl
     for Ptr<p1_template_constructor_from_own_type_Probe>
 {
     fn new_1(&self, u: Ptr<p1_template_constructor_from_own_type_Probe>) {
-        {
-            let __f = (u.with(|__s| __s.value) + 1);
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write((u.with(|__s| __s.value) + 1));
     }
     fn new_2(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(v);
     }
 }
 pub fn __cpp2rust_init_globals() {}

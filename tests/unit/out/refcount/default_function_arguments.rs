@@ -172,10 +172,7 @@ pub trait BarImpl {
 }
 impl BarImpl for Ptr<Bar> {
     fn new(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(v);
     }
 }
 pub trait Holder_int_Impl {
@@ -183,10 +180,7 @@ pub trait Holder_int_Impl {
 }
 impl Holder_int_Impl for Ptr<Holder_int_> {
     fn new(&self, mut v: i32) {
-        {
-            let __f = v;
-            self.with_mut(|__s| __s.v = __f);
-        }
+        field!((*self), v).write(v);
     }
 }
 pub fn __cpp2rust_init_globals() {

@@ -47,10 +47,7 @@ pub trait OuterImpl {
 }
 impl OuterImpl for Ptr<Outer> {
     fn move_from(&self, _a0: Ptr<Outer>) {
-        {
-            let __f = field!(_a0, runs).with_mut(std::mem::take);
-            self.with_mut(|__s| __s.runs = __f);
-        }
+        field!((*self), runs).write(field!(_a0, runs).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
         field!((*self), runs).with_mut(|__b0| {

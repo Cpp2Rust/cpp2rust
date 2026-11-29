@@ -328,17 +328,11 @@ pub trait LifetimeTrackedImpl {
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
     fn new(&self) {
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.uses = __f);
-        }
+        field!((*self), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_from(&self, _a0: Ptr<LifetimeTracked>) {
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.uses = __f);
-        }
+        field!((*self), uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn destructor(&self) {

@@ -483,10 +483,7 @@ pub trait MappedImpl {
 }
 impl MappedImpl for Ptr<Mapped> {
     fn new(&self) {
-        {
-            let __f = 0;
-            self.with_mut(|__s| __s.value = __f);
-        }
+        field!((*self), value).write(0);
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
