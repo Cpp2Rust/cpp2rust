@@ -75,7 +75,6 @@ pub struct Observer {
     #[offset(0)]
     pub seen: i32,
 }
-impl Tag {}
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
 #[cpp_from(Celsius, new, ptr)]
 #[byte_size(4)]

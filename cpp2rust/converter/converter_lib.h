@@ -143,6 +143,8 @@ bool HasMoveAssignOperator(const clang::RecordDecl *decl);
 
 bool IsConvertibleImplicitMember(const clang::CXXMethodDecl *method);
 
+bool IsConvertedConstructor(const clang::CXXConstructorDecl *decl);
+
 clang::CXXConstructorDecl *
 GetUserDefinedCopyConstructor(const clang::RecordDecl *decl);
 

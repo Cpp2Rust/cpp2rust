@@ -997,6 +997,16 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
   AddDefaultTrait(decl);
 }
 
+void Converter::ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl) {
+  for (auto c : GetTemplateInstantiatedCtors(decl)) {
+    if (!decl_ids_.contains(GetID(c))) {
+      StrCat(keyword::kImpl, GetRecordName(decl));
+      PushBrace brace(*this);
+      VisitCXXMethodDecl(c);
+    }
+  }
+}
+
 void Converter::ConvertLateInstantiatedMethods(clang::CXXRecordDecl *decl) {
   ConvertCXXMethodDecls(
       decl, std::format("{} {}", keyword::kImpl, GetRecordName(decl)),
@@ -1132,13 +1142,7 @@ bool Converter::VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
   }
 
   if (!decl->isUnion()) {
-    for (auto c : GetTemplateInstantiatedCtors(decl)) {
-      if (!decl_ids_.contains(GetID(c))) {
-        StrCat(keyword::kImpl, GetRecordName(decl));
-        PushBrace brace(*this);
-        VisitCXXMethodDecl(c);
-      }
-    }
+    ConvertTemplateInstantiatedCtors(decl);
   }
 
   if (!record_decls_.MarkDefined(GetRecordName(decl))) {
@@ -1280,26 +1284,31 @@ std::string Converter::GetCtorName(clang::CXXConstructorDecl *decl) {
 }
 
 bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
-  if (decl->isOutOfLine() ||
-      (decl->isImplicit() && !IsConvertibleImplicitMember(decl))) {
+  if (!IsConvertedConstructor(decl)) {
     return false;
   }
   ScopedValue push_fn(curr_function_, decl);
 
-  if (decl->isCopyOrMoveConstructor() && !decl->hasBody()) {
-    return false;
+  if (method_target_ == MethodTarget::ValueImpl) {
+    StrCat(AccessSpecifierAsString(decl->getAccess()));
   }
-
-  StrCat(AccessSpecifierAsString(decl->getAccess()), keyword_unsafe_,
-         keyword::kFn, GetCtorName(decl));
+  StrCat(keyword_unsafe_, keyword::kFn, GetCtorName(decl));
   {
     PushParen paren(*this);
+    StrCat(GetConstructorSelf(), token::kComma);
     ConvertFunctionParameters(decl);
   }
-  StrCat(token::kArrow, "Self");
+  if (method_target_ == MethodTarget::TraitDecl) {
+    StrCat(token::kSemiColon);
+    return false;
+  }
   {
     PushBrace brace(*this);
-    ConvertCXXConstructorBody(decl);
+    if (method_target_ == MethodTarget::TraitDefault) {
+      StrCat("unimplemented!()");
+    } else {
+      ConvertCXXConstructorBody(decl);
+    }
   }
 
   return false;
@@ -1307,19 +1316,25 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
 
 void Converter::ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl) {
   EmitFunctionPreamble(decl);
-  StrCat(keyword::kLet, "mut", "this", token::kAssign);
   EmitConstructorInit(decl);
-  StrCat(token::kSemiColon);
   ConvertBodyStmts(decl->getBody());
-  StrCat("this");
 }
 
 void Converter::EmitConstructorInit(clang::CXXConstructorDecl *decl) {
-  if (decl->isDelegatingConstructor()) {
-    Convert((*decl->init_begin())->getInit());
-    return;
+  StrCat(GetConstructorWrite());
+  {
+    PushParen paren(*this);
+    if (decl->isDelegatingConstructor()) {
+      Convert((*decl->init_begin())->getInit());
+    } else {
+      StrCat(GetRecordName(decl->getParent()));
+      EmitConstructorFieldInits(decl);
+    }
   }
-  StrCat("Self");
+  StrCat(token::kSemiColon);
+}
+
+void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
   PushBrace this_init(*this);
   const auto *record_decl = decl->getParent();
   auto *definition_or_null = decl->getDefinition();
@@ -3766,7 +3781,7 @@ void Converter::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
                                 const clang::CXXMethodDecl *method) {
   if (clang::isa<clang::CXXThisExpr>(base->IgnoreParenImpCasts()) &&
       !AsLambdaOperatorCall(curr_function_)) {
-    ufcs_receiver_ = InConstructor() ? "&mut this" : keyword::kSelfValue;
+    ufcs_receiver_ = keyword::kSelfValue;
     return;
   }
   Buffer buf(*this);
@@ -3819,7 +3834,7 @@ void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
   bool bound_object = retain_bound_temporaries_ && isAddrOf();
   PushExprKind push(*this, isLValue() ? ExprKind::LValue : ExprKind::RValue);
   if (base_is_this) {
-    StrCat(InConstructor() ? "this" : keyword::kSelfValue);
+    StrCat(keyword::kSelfValue);
   } else if (expr->isArrow()) {
     ConvertArrow(base);
   } else if (bound_object) {
@@ -3867,9 +3882,7 @@ bool Converter::VisitCXXThisExpr(clang::CXXThisExpr *expr) {
                   : std::format("(&raw mut {})", name));
     return false;
   }
-  if (InConstructor()) {
-    StrCat("&raw mut this");
-  } else {
+  {
     PushParen paren(*this);
     StrCat(keyword::kSelfValue, keyword::kAs, ToString(expr->getType()));
   }
@@ -4206,23 +4219,47 @@ void Converter::ConvertArrayCXXConstructExpr(clang::CXXConstructExpr *expr) {
 void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
   HoistMaterializedTempBindings hoist_temps(*this, /*as_block=*/true);
   auto ctor = expr->getConstructor();
-  StrCat(GetRecordName(ctor->getParent()), token::kDoubleColon,
-         GetCtorName(ctor));
-  PushParen paren(*this);
-
-  for (unsigned i = 0; i < ctor->getNumParams(); ++i) {
-    assert(i < expr->getNumArgs());
-    clang::Expr *arg = expr->getArg(i);
-    if (auto *default_arg = clang::dyn_cast<clang::CXXDefaultArgExpr>(arg)) {
-      arg = default_arg->getExpr();
+  PushBrace block(*this);
+  StrCat(CreatePlacementStorage(GetRecordName(ctor->getParent())));
+  StrCat(GetConstructorPath(ctor), token::kDoubleColon, GetCtorName(ctor));
+  {
+    PushParen paren(*this);
+    StrCat(GetPlacementReceiver(), token::kComma);
+    for (unsigned i = 0; i < ctor->getNumParams(); ++i) {
+      assert(i < expr->getNumArgs());
+      clang::Expr *arg = expr->getArg(i);
+      if (auto *default_arg = clang::dyn_cast<clang::CXXDefaultArgExpr>(arg)) {
+        arg = default_arg->getExpr();
+      }
+      {
+        PushBrace brace(*this);
+        ConvertVarInit(ctor->getParamDecl(i)->getType(), arg);
+      }
+      StrCat(token::kComma);
     }
-    {
-      PushBrace brace(*this);
-      ConvertVarInit(ctor->getParamDecl(i)->getType(), arg);
-    }
-    StrCat(token::kComma);
   }
+  StrCat(token::kSemiColon, TakePlacementValue());
 }
+
+std::string Converter::GetConstructorSelf() const { return "&mut self"; }
+
+std::string Converter::GetConstructorWrite() const {
+  return "(self as *mut Self).write";
+}
+
+std::string
+Converter::GetConstructorPath(const clang::CXXConstructorDecl *ctor) const {
+  return GetRecordName(ctor->getParent());
+}
+
+std::string
+Converter::CreatePlacementStorage(const std::string &record_name) const {
+  return std::format("let mut __v: {0} = <{0}>::zero_init();", record_name);
+}
+
+std::string Converter::GetPlacementReceiver() const { return "&mut __v"; }
+
+std::string Converter::TakePlacementValue() const { return "__v"; }
 
 bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   if (expr->isElidable()) {
@@ -4736,7 +4773,7 @@ std::string Converter::GetRecordName(const clang::NamedDecl *decl) const {
 std::vector<const char *>
 Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   if (decl->isUnion()) {
-    return {"Copy", "Clone", "FnPtrArg", "VaArg"};
+    return {"Copy", "Clone", "FnPtrArg", "VaArg", "ZeroInitializationUnsafe"};
   }
 
   std::vector<const char *> struct_attrs;
@@ -4753,6 +4790,7 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
     struct_attrs.emplace_back("VaArg");
   }
   struct_attrs.emplace_back("FnPtrArg");
+  struct_attrs.emplace_back("ZeroInitializationUnsafe");
 
   if (HasMoveFromConstructor(decl)) {
     struct_attrs.emplace_back("MoveCtorUnsafe");
@@ -5275,11 +5313,12 @@ void Converter::AddCloneTrait(const clang::RecordDecl *decl) {
   StrCat("fn clone(&self) -> Self");
   PushBrace fn_brace(*this);
   auto source = ctor->getParamDecl(0)->getType().getNonReferenceType();
-  StrCat(std::format("unsafe {{ {}::{}(self as *const {}{}) }}", record_name,
-                     GetCtorName(ctor), record_name,
-                     source.isConstQualified()
-                         ? ""
-                         : std::format(" as *mut {}", record_name)));
+  StrCat(std::format(
+      "unsafe {{ {}{}::{}({}, self as *const {}{}); {} }}",
+      CreatePlacementStorage(record_name), GetConstructorPath(ctor),
+      GetCtorName(ctor), GetPlacementReceiver(), record_name,
+      source.isConstQualified() ? "" : std::format(" as *mut {}", record_name),
+      TakePlacementValue()));
 }
 
 bool Converter::RecordImplementsClone(const clang::RecordDecl *decl) {
@@ -6222,12 +6261,9 @@ std::string Converter::ConvertGenericCall(
   if (call.method == "move_ctor") {
     assert(call_args.size() == 1 && "move_ctor takes one argument");
     auto *record = type->getAsCXXRecordDecl();
-    if (record && HasMoveFromConstructor(record)) {
-      return std::format("{}::move_from({})", GetUnboxedTypeAsString(type),
-                         call_args[0]);
-    }
-    if (record && !IsUserDefinedDecl(record) &&
-        !record->hasTrivialMoveConstructor()) {
+    if (record && (HasMoveFromConstructor(record) ||
+                   (!IsUserDefinedDecl(record) &&
+                    !record->hasTrivialMoveConstructor()))) {
       return std::format("<{} as {}>::move_ctor({})",
                          GetUnboxedTypeAsString(type), GetMoveCtorTraitName(),
                          call_args[0]);

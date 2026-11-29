@@ -761,13 +761,22 @@ void ConverterRefCount::AddCloneTrait(const clang::RecordDecl *decl) {
     PushConversionKind push(*this, ConversionKind::FullRefCount);
     StrCat(std::format("let __src: Value<{}> = {};", record_name,
                        BoxValue(GetShallowCopy(decl, "self"))));
-    StrCat(std::format("{}::{}(__src.as_pointer())", record_name,
-                       GetCtorName(ctor)));
+    StrCat(CreatePlacementStorage(record_name));
+    StrCat(std::format("{}::{}({}, __src.as_pointer());",
+                       GetConstructorPath(ctor), GetCtorName(ctor),
+                       GetPlacementReceiver()));
+    StrCat(TakePlacementValue());
   } else {
     for (auto ctor : cxx->ctors()) {
       if (ctor->isCopyConstructor()) {
         PushConversionKind push(*this, ConversionKind::FullRefCount);
-        ConvertCXXConstructorBody(ctor);
+        StrCat(std::format("let __src: Value<{}> = {};", record_name,
+                           BoxValue(GetShallowCopy(decl, "self"))));
+        StrCat(CreatePlacementStorage(record_name));
+        StrCat(std::format("{}::{}({}, __src.as_pointer());",
+                           GetConstructorPath(ctor), GetCtorName(ctor),
+                           GetPlacementReceiver()));
+        StrCat(TakePlacementValue());
         break;
       }
     }
@@ -3540,10 +3549,7 @@ void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
                                          base->IgnoreParenImpCasts());
   if (clang::isa<clang::CXXThisExpr>(base->IgnoreParenImpCasts()) &&
       !AsLambdaOperatorCall(curr_function_)) {
-    if (InConstructor()) {
-      ctor_uses_this_ = true;
-      ufcs_receiver_ = "&this";
-    } else if (ThisIsRustPtr()) {
+    if (ThisIsRustPtr()) {
       ufcs_receiver_ = keyword::kSelfValue;
     } else {
       ufcs_receiver_ = token::kRef + ConvertPointer(base);
@@ -3621,7 +3627,8 @@ void ConverterRefCount::ConvertMethodOnPtrTraitDecl(
 }
 
 void ConverterRefCount::ConvertMethodOnPtr(clang::CXXMethodDecl *method) {
-  if (!method->isThisDeclarationADefinition()) {
+  if (!method->isThisDeclarationADefinition() &&
+      !clang::isa<clang::CXXConstructorDecl>(method)) {
     return;
   }
   Buffer buf(*this);
@@ -3632,6 +3639,16 @@ void ConverterRefCount::ConvertMethodOnPtr(clang::CXXMethodDecl *method) {
   MethodsOnPtrFor(method->getParent()).impl.body += std::move(buf).str();
 }
 
+void ConverterRefCount::ConvertTemplateInstantiatedCtors(
+    clang::CXXRecordDecl *decl) {
+  for (auto c : GetTemplateInstantiatedCtors(decl)) {
+    if (!decl_ids_.contains(GetID(c))) {
+      ConvertMethodOnPtrTraitDecl(c);
+      ConvertMethodOnPtr(c);
+    }
+  }
+}
+
 void ConverterRefCount::ConvertLateInstantiatedMethods(
     clang::CXXRecordDecl *decl) {
   Converter::ConvertCXXMethodDecls(
@@ -3639,11 +3656,14 @@ void ConverterRefCount::ConvertLateInstantiatedMethods(
       [](auto *method) {
         return IsEmittableMethod(method) && method->hasBody() &&
                !IsMethodOnPtr(method) &&
+               !clang::isa<clang::CXXConstructorDecl>(method) &&
                !decl_ids_.contains(GetMethodID(method));
       });
   ForEachMethod(decl, [&](clang::CXXMethodDecl *method) {
     if (IsEmittableMethod(method) && method->hasBody() &&
-        IsMethodOnPtr(method) && !decl_ids_.contains(GetMethodID(method))) {
+        (IsMethodOnPtr(method) ||
+         clang::isa<clang::CXXConstructorDecl>(method)) &&
+        !decl_ids_.contains(GetMethodID(method))) {
       ConvertMethodOnPtr(method);
     }
   });
@@ -3655,10 +3675,17 @@ void ConverterRefCount::ConvertCXXRecordMethods(clang::CXXRecordDecl *decl) {
   ConvertCXXMethodDecls(decl, std::format("{} {}", keyword::kImpl, struct_name),
                         [](auto *method) {
                           return IsEmittableMethod(method) &&
-                                 !IsMethodOnPtr(method);
+                                 !IsMethodOnPtr(method) &&
+                                 !clang::isa<clang::CXXConstructorDecl>(method);
                         });
 
   ForEachMethod(decl, [&](clang::CXXMethodDecl *method) {
+    if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
+        ctor && IsEmittableMethod(ctor) && IsConvertedConstructor(ctor) &&
+        !ctor->isDependentContext()) {
+      ConvertMethodOnPtrTraitDecl(ctor);
+      ConvertMethodOnPtr(ctor);
+    }
     if (IsMethodOnPtr(method) && !method->getReturnType()->isUndeducedType()) {
       ConvertMethodOnPtrTraitDecl(method);
       ConvertMethodOnPtr(method);
@@ -3694,42 +3721,30 @@ ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
   return out;
 }
 
-void ConverterRefCount::ConvertCXXConstructorBody(
-    clang::CXXConstructorDecl *decl) {
-  EmitFunctionPreamble(decl);
-  auto record_name = GetRecordName(decl->getParent());
-  auto saved_uses_this = std::exchange(ctor_uses_this_, false);
-  std::string init;
-  {
-    Buffer buf(*this);
-    EmitConstructorInit(decl);
-    init = std::move(buf).str();
-  }
-  std::string body;
-  {
-    Buffer buf(*this);
-    ConvertBodyStmts(decl->getBody());
-    body = std::move(buf).str();
-  }
-  bool uses_this = std::exchange(ctor_uses_this_, saved_uses_this);
+std::string ConverterRefCount::GetConstructorSelf() const { return "&self"; }
 
-  if (!uses_this) {
-    if (Trim(body).empty()) {
-      StrCat(init);
-    } else {
-      StrCat(keyword::kLet, "__this", token::kColon, record_name,
-             token::kAssign, init, token::kSemiColon, body, "__this");
-    }
-    return;
-  }
-  StrCat(keyword::kLet, "__this", token::kColon,
-         std::format("Value<{}>", record_name), token::kAssign,
-         std::format("Rc::new(RefCell::new({}))", init), token::kSemiColon);
-  StrCat(keyword::kLet, "this", token::kColon,
-         std::format("Ptr<{}>", record_name), token::kAssign,
-         "__this.as_pointer()", token::kSemiColon);
-  StrCat(body);
-  StrCat("Rc::try_unwrap(__this).ok().unwrap().into_inner()");
+std::string ConverterRefCount::GetConstructorWrite() const {
+  return "self.write";
+}
+
+std::string ConverterRefCount::GetConstructorPath(
+    const clang::CXXConstructorDecl *ctor) const {
+  return TraitName(ctor->getParent());
+}
+
+std::string ConverterRefCount::CreatePlacementStorage(
+    const std::string &record_name) const {
+  return std::format(
+      "let __v: Value<{0}> = Rc::new(RefCell::new(<{0}>::zero_init()));",
+      record_name);
+}
+
+std::string ConverterRefCount::GetPlacementReceiver() const {
+  return "&__v.as_pointer()";
+}
+
+std::string ConverterRefCount::TakePlacementValue() const {
+  return "Rc::try_unwrap(__v).ok().unwrap().into_inner()";
 }
 
 bool ConverterRefCount::VisitCXXThisExpr(
@@ -3745,12 +3760,7 @@ bool ConverterRefCount::VisitCXXThisExpr(
     }
     return false;
   }
-  if (InConstructor()) {
-    ctor_uses_this_ = true;
-    StrCat("this");
-  } else {
-    StrCat("(*", keyword::kSelfValue, ')');
-  }
+  StrCat("(*", keyword::kSelfValue, ')');
   MarkNotFresh();
   return false;
 }

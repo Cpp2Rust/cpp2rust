@@ -83,6 +83,12 @@ fn main_0() -> i32 {
     }
     return 0;
 }
+pub trait DeclaredImpl {
+    fn new(&self, mut _a0: i32) {
+        unimplemented!()
+    }
+}
+impl DeclaredImpl for Ptr<Declared> {}
 pub trait GraphImpl {
     fn push(&self, src: u32, dst: u32);
 }

@@ -89,7 +89,6 @@ pub fn forward_pack_7(
     };
     return digits;
 }
-impl Pair {}
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, Default)]
 #[byte_size(24)]
 pub struct Pair {

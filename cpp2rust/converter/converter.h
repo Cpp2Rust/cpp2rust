@@ -209,6 +209,8 @@ public:
 
   virtual void ConvertLateInstantiatedMethods(clang::CXXRecordDecl *decl);
 
+  virtual void ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl);
+
   virtual std::string DestroyMembers(const clang::CXXRecordDecl *decl);
 
   bool NeedsScopedDestructor(const clang::VarDecl *decl) const;
@@ -233,9 +235,25 @@ public:
 
   virtual bool ThisIsRustPtr() const { return false; }
 
-  virtual void ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl);
+  void ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl);
   // The object that decl constructs, before its body runs.
   void EmitConstructorInit(clang::CXXConstructorDecl *decl);
+
+  void EmitConstructorFieldInits(clang::CXXConstructorDecl *decl);
+
+  virtual std::string GetConstructorSelf() const;
+
+  virtual std::string GetConstructorWrite() const;
+
+  virtual std::string
+  GetConstructorPath(const clang::CXXConstructorDecl *ctor) const;
+
+  virtual std::string
+  CreatePlacementStorage(const std::string &record_name) const;
+
+  virtual std::string GetPlacementReceiver() const;
+
+  virtual std::string TakePlacementValue() const;
 
   virtual bool VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl);
 
@@ -1049,9 +1067,6 @@ protected:
   std::unique_ptr<clang::MangleContext> mangle_context_;
   clang::FunctionDecl *curr_function_ = nullptr;
   clang::Expr *return_value_ = nullptr;
-  bool InConstructor() const {
-    return clang::isa_and_present<clang::CXXConstructorDecl>(curr_function_);
-  }
   bool in_function_formals_ = false;
   enum class MethodTarget : uint8_t {
     ValueImpl,
@@ -1108,6 +1123,7 @@ protected:
     return std::format("__tmp_{}", materialized_temp_id_++);
   }
   std::string *materialized_temp_bindings_ = nullptr;
+
   // The variable whose initializer is converted, which extends the lifetime
   // of the temporaries bound to its reference to its own.
   const clang::VarDecl *extending_decl_ = nullptr;

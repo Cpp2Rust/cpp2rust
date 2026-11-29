@@ -38,8 +38,6 @@ pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
 pub fn chosen_overload_1(_a0: Ptr<Tracked>) -> Overload {
     return Overload_kRvalueOverload;
 }
-impl Holder {}
-impl Holder {}
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default,
 )]

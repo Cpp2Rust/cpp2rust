@@ -96,6 +96,12 @@ fn main_0() -> i32 {
     fs.delete();
     return 0;
 }
+pub trait DeclaredImpl {
+    fn new(&self) {
+        unimplemented!()
+    }
+}
+impl DeclaredImpl for Ptr<Declared> {}
 pub trait SImpl {
     fn new(&self);
 }

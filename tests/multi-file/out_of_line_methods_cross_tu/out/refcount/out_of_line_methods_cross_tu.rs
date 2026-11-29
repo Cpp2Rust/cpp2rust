@@ -72,7 +72,9 @@ impl Base for Derived {
     }
 }
 pub trait DerivedImpl {
-    fn new(&self, factor: i32);
+    fn new(&self, mut factor: i32) {
+        unimplemented!()
+    }
 }
 impl DerivedImpl for Ptr<Derived> {
     fn new(&self, mut factor: i32) {
@@ -80,6 +82,9 @@ impl DerivedImpl for Ptr<Derived> {
     }
 }
 pub trait SImpl {
+    fn new(&self, mut x: i32) {
+        unimplemented!()
+    }
     fn destructor(&self) {
         unimplemented!()
     }
@@ -90,7 +95,6 @@ pub trait SImpl {
     fn add(&self, mut x: i32) -> i32 {
         unimplemented!()
     }
-    fn new(&self, x: i32);
 }
 impl SImpl for Ptr<S> {
     fn get(&self) -> i32 {
