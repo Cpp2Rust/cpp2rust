@@ -48,9 +48,8 @@ void test() {
   check_zero_bytes(reinterpret_cast<const unsigned char *>(&value_padded),
                    sizeof(Padded));
   HoldsPadded value_holds_padded = HoldsPadded();
-  check_zero_bytes(
-      reinterpret_cast<const unsigned char *>(&value_holds_padded),
-      sizeof(HoldsPadded));
+  check_zero_bytes(reinterpret_cast<const unsigned char *>(&value_holds_padded),
+                   sizeof(HoldsPadded));
 
   Padded *heap_padded = new Padded();
   check_zero_bytes(reinterpret_cast<const unsigned char *>(heap_padded),
