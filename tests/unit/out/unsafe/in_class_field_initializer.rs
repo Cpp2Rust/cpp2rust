@@ -45,7 +45,8 @@ pub struct Boxed_int_ {
 }
 impl Boxed_int_ {
     pub unsafe fn new(&mut self, mut x: i32, mut t: i32) {
-        (self as *mut Self).write(Boxed_int_ { v: x, tag: t });
+        (&raw mut self.v).write(x);
+        (&raw mut self.tag).write(t);
     }
 }
 impl Default for Boxed_int_ {

@@ -100,12 +100,16 @@ pub trait p10_move_constructor_AImpl {
 }
 impl p10_move_constructor_AImpl for Ptr<p10_move_constructor_A> {
     fn new(&self, mut value: i32) {
-        self.write(p10_move_constructor_A { value: value });
+        {
+            let __f = value;
+            self.with_mut(|__s| __s.value = __f);
+        }
     }
     fn move_from(&self, other: Ptr<p10_move_constructor_A>) {
-        self.write(p10_move_constructor_A {
-            value: other.with(|__s| __s.value),
-        });
+        {
+            let __f = other.with(|__s| __s.value);
+            self.with_mut(|__s| __s.value = __f);
+        }
         field!(other, value).write(0);
     }
 }

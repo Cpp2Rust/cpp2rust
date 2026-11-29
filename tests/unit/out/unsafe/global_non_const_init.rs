@@ -34,12 +34,10 @@ pub struct Ctor {
 }
 impl Ctor {
     pub unsafe fn new_1(&mut self) {
-        (self as *mut Self).write(Ctor {
-            v: (unsafe { next_0() }),
-        });
+        (&raw mut self.v).write((unsafe { next_0() }));
     }
     pub unsafe fn new_2(&mut self, mut x: i32) {
-        (self as *mut Self).write(Ctor { v: x });
+        (&raw mut self.v).write(x);
     }
 }
 impl Default for Ctor {
@@ -107,7 +105,7 @@ pub struct Singleton {
 }
 impl Singleton {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(Singleton { hits: 0 });
+        (&raw mut self.hits).write(0);
     }
     pub unsafe fn instance() -> *mut Singleton {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15));

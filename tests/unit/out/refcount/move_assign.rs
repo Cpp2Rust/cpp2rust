@@ -156,7 +156,10 @@ pub trait ConstMoveAssignImpl {
 }
 impl ConstMoveAssignImpl for Ptr<ConstMoveAssign> {
     fn new(&self) {
-        self.write(ConstMoveAssign { mark: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.mark = __f);
+        }
     }
     fn operator_assign_2(&self, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign> {
         field!((*self), mark).write({ (o.with(|__s| __s.mark) + 1) });
@@ -174,12 +177,16 @@ pub trait MoveOnlyImpl {
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
     fn new(&self, mut v: i32) {
-        self.write(MoveOnly { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_from(&self, o: Ptr<MoveOnly>) {
-        self.write(MoveOnly {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
         field!(o, v).write(0);
     }
     fn move_assign(&self, o: Ptr<MoveOnly>) -> Ptr<MoveOnly> {

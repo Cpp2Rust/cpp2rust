@@ -142,7 +142,10 @@ pub trait DImpl {
 }
 impl DImpl for Ptr<D> {
     fn new(&self, mut a: i32) {
-        self.write(D { a_: a });
+        {
+            let __f = a;
+            self.with_mut(|__s| __s.a_ = __f);
+        }
         {
             field!((*self), a_).with_mut(|__v| *__v = *__v * 2)
         };
@@ -169,16 +172,24 @@ pub trait SImpl {
 }
 impl SImpl for Ptr<S> {
     fn new_1(&self, mut a: i32) {
-        self.write(S {
-            a_: a,
-            self__: Ptr::<S>::null(),
-        });
+        {
+            let __f = a;
+            self.with_mut(|__s| __s.a_ = __f);
+        }
+        {
+            let __f = Ptr::<S>::null();
+            self.with_mut(|__s| __s.self__ = __f);
+        }
     }
     fn new_2(&self, mut a: i32, mut other: Ptr<S>) {
-        self.write(S {
-            a_: a,
-            self__: Ptr::<S>::null(),
-        });
+        {
+            let __f = a;
+            self.with_mut(|__s| __s.a_ = __f);
+        }
+        {
+            let __f = Ptr::<S>::null();
+            self.with_mut(|__s| __s.self__ = __f);
+        }
         if ((*self) == other) {
             field!((*self), self__).write(Ptr::<S>::null());
         } else {
@@ -186,10 +197,14 @@ impl SImpl for Ptr<S> {
         }
     }
     fn new_3(&self, mut a: i32, mut other: Ptr<S>) {
-        self.write(S {
-            a_: a,
-            self__: Ptr::<S>::null(),
-        });
+        {
+            let __f = a;
+            self.with_mut(|__s| __s.a_ = __f);
+        }
+        {
+            let __f = Ptr::<S>::null();
+            self.with_mut(|__s| __s.self__ = __f);
+        }
         if ((*self) == other) {
             field!((*self), self__).write(Ptr::<S>::null());
         }

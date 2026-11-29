@@ -78,7 +78,10 @@ pub trait DerivedImpl {
 }
 impl DerivedImpl for Ptr<Derived> {
     fn new(&self, mut factor: i32) {
-        self.write(Derived { factor: factor });
+        {
+            let __f = factor;
+            self.with_mut(|__s| __s.factor = __f);
+        }
     }
 }
 pub trait SImpl {
@@ -101,7 +104,10 @@ impl SImpl for Ptr<S> {
         return (*self).with(|__s| __s.v);
     }
     fn new(&self, mut x: i32) {
-        self.write(S { v: x });
+        {
+            let __f = x;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn destructor(&self) {}
     fn set(&self, mut x: i32) {

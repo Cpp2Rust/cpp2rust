@@ -39,7 +39,7 @@ pub struct HashHolder_unsigned_long__ptr__bool__ {
 }
 impl HashHolder_unsigned_long__ptr__bool__ {
     pub unsafe fn new(&mut self, h: *const Option<unsafe fn(bool) -> u64>) {
-        (self as *mut Self).write(HashHolder_unsigned_long__ptr__bool__ { h: (*h) });
+        (&raw mut self.h).write((*h));
     }
 }
 pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });

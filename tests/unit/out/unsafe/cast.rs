@@ -38,10 +38,8 @@ pub struct Bag {
 }
 impl Bag {
     pub unsafe fn move_from(&mut self, _a0: *mut Bag) {
-        (self as *mut Self).write(Bag {
-            n: (*_a0).n,
-            items: std::mem::take(&mut (*_a0).items),
-        });
+        (&raw mut self.n).write((*_a0).n);
+        (&raw mut self.items).write(std::mem::take(&mut (*_a0).items));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Bag) -> *mut Bag {
         self.n = (*_a0).n;

@@ -23,7 +23,7 @@ impl S {
         self.v += 1;
     }
     pub unsafe fn new(&mut self, mut init: i32) {
-        (self as *mut Self).write(S { v: init });
+        (&raw mut self.v).write(init);
         (unsafe { S::mut_method(self) });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
             (unsafe { S::const_method(self) });
@@ -43,7 +43,8 @@ pub struct Point {
 }
 impl Point {
     pub unsafe fn new_2(&mut self, mut x: i32, mut y: i32) {
-        (self as *mut Self).write(Point { x: x, y: y });
+        (&raw mut self.x).write(x);
+        (&raw mut self.y).write(y);
     }
     pub unsafe fn new_1(&mut self, mut v: i32) {
         (self as *mut Self).write({

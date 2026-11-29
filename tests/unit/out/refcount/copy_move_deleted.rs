@@ -143,14 +143,18 @@ pub trait ContainerImpl {
 }
 impl ContainerImpl for Ptr<Container> {
     fn move_from(&self, _a0: Ptr<Container>) {
-        self.write(Container {
-            inner: {
+        {
+            let __f = {
                 let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
                 NoCopyImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, inner) });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            tag: { (*_a0.upgrade().deref()).tag },
-        });
+            };
+            self.with_mut(|__s| __s.inner = __f);
+        }
+        {
+            let __f = { (*_a0.upgrade().deref()).tag };
+            self.with_mut(|__s| __s.tag = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<Container>) -> Ptr<Container> {
         ({
@@ -166,7 +170,10 @@ pub trait ImmovableImpl {
 }
 impl ImmovableImpl for Ptr<Immovable> {
     fn new(&self) {
-        self.write(Immovable { v: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
 }
 pub trait NoCopyImpl {
@@ -176,12 +183,16 @@ pub trait NoCopyImpl {
 }
 impl NoCopyImpl for Ptr<NoCopy> {
     fn new(&self, mut v: i32) {
-        self.write(NoCopy { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_from(&self, o: Ptr<NoCopy>) {
-        self.write(NoCopy {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
         field!(o, v).write(0);
     }
     fn move_assign(&self, o: Ptr<NoCopy>) -> Ptr<NoCopy> {
@@ -200,12 +211,16 @@ pub trait PrivateCopyImpl {
 }
 impl PrivateCopyImpl for Ptr<PrivateCopy> {
     fn new(&self) {
-        self.write(PrivateCopy { v: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_from(&self, o: Ptr<PrivateCopy>) {
-        self.write(PrivateCopy {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
         field!(o, v).write(0);
     }
     fn move_assign(&self, o: Ptr<PrivateCopy>) -> Ptr<PrivateCopy> {
@@ -220,9 +235,10 @@ pub trait VecHolderImpl {
 }
 impl VecHolderImpl for Ptr<VecHolder> {
     fn move_from(&self, _a0: Ptr<VecHolder>) {
-        self.write(VecHolder {
-            items: field!(_a0, items).with_mut(std::mem::take),
-        });
+        {
+            let __f = field!(_a0, items).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.items = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<VecHolder>) -> Ptr<VecHolder> {
         field!((*self), items).with_mut(|__b0| {

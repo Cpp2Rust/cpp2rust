@@ -14,10 +14,10 @@ pub struct A {
 }
 impl A {
     pub unsafe fn new_2(&mut self) {
-        (self as *mut Self).write(A { v: 1 });
+        (&raw mut self.v).write(1);
     }
     pub unsafe fn new_1(&mut self, mut v: i32) {
-        (self as *mut Self).write(A { v: v });
+        (&raw mut self.v).write(v);
     }
 }
 impl Default for A {
@@ -38,7 +38,7 @@ pub struct B {
 }
 impl B {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(B { v: 2 });
+        (&raw mut self.v).write(2);
     }
 }
 impl Default for B {
@@ -60,7 +60,7 @@ pub struct NoDefault {
 }
 impl NoDefault {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(NoDefault { v: v });
+        (&raw mut self.v).write(v);
     }
 }
 pub unsafe fn used_0(mut x: A) -> i32 {
@@ -83,7 +83,7 @@ pub struct S_NoDefault_ {
 }
 impl S_NoDefault_ {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(S_NoDefault_ { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn get(&self, mut t: NoDefault) -> i32 {
         return ((self.v) + (t.v));

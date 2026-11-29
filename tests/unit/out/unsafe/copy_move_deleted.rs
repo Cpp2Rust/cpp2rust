@@ -16,10 +16,10 @@ pub struct NoCopy {
 }
 impl NoCopy {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(NoCopy { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn move_from(&mut self, o: *mut NoCopy) {
-        (self as *mut Self).write(NoCopy { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
     pub unsafe fn move_assign(&mut self, o: *mut NoCopy) -> *mut NoCopy {
@@ -35,10 +35,10 @@ pub struct PrivateCopy {
 }
 impl PrivateCopy {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(PrivateCopy { v: 0 });
+        (&raw mut self.v).write(0);
     }
     pub unsafe fn move_from(&mut self, o: *mut PrivateCopy) {
-        (self as *mut Self).write(PrivateCopy { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
     pub unsafe fn move_assign(&mut self, o: *mut PrivateCopy) -> *mut PrivateCopy {
@@ -65,7 +65,7 @@ pub struct Immovable {
 }
 impl Immovable {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(Immovable { v: 0 });
+        (&raw mut self.v).write(0);
     }
 }
 impl Default for Immovable {
@@ -87,14 +87,12 @@ pub struct Container {
 }
 impl Container {
     pub unsafe fn move_from(&mut self, _a0: *mut Container) {
-        (self as *mut Self).write(Container {
-            inner: {
-                let mut __v: NoCopy = <NoCopy>::zero_init();
-                NoCopy::move_from(&mut __v, { &mut (*_a0).inner });
-                __v
-            },
-            tag: (*_a0).tag,
+        (&raw mut self.inner).write({
+            let mut __v: NoCopy = <NoCopy>::zero_init();
+            NoCopy::move_from(&mut __v, { &mut (*_a0).inner });
+            __v
         });
+        (&raw mut self.tag).write((*_a0).tag);
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Container) -> *mut Container {
         (unsafe {
@@ -112,9 +110,7 @@ pub struct VecHolder {
 }
 impl VecHolder {
     pub unsafe fn move_from(&mut self, _a0: *mut VecHolder) {
-        (self as *mut Self).write(VecHolder {
-            items: std::mem::take(&mut (*_a0).items),
-        });
+        (&raw mut self.items).write(std::mem::take(&mut (*_a0).items));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut VecHolder) -> *mut VecHolder {
         {

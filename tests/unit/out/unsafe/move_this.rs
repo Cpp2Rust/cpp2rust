@@ -14,17 +14,13 @@ pub struct Chain {
 }
 impl Chain {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Chain { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const Chain) {
-        (self as *mut Self).write(Chain {
-            v: (((*o).v) + (100)),
-        });
+        (&raw mut self.v).write((((*o).v) + (100)));
     }
     pub unsafe fn move_from(&mut self, o: *mut Chain) {
-        (self as *mut Self).write(Chain {
-            v: (((*o).v) + (1)),
-        });
+        (&raw mut self.v).write((((*o).v) + (1)));
         (*o).v = 0;
     }
     pub unsafe fn add_4(&mut self, mut n: i32) -> *mut Chain {

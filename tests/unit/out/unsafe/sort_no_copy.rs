@@ -23,17 +23,17 @@ pub struct Tracked {
 }
 impl Tracked {
     pub unsafe fn new_2(&mut self) {
-        (self as *mut Self).write(Tracked { v: 0 });
+        (&raw mut self.v).write(0);
     }
     pub unsafe fn new_1(&mut self, mut v: i32) {
-        (self as *mut Self).write(Tracked { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const Tracked) {
-        (self as *mut Self).write(Tracked { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn move_from(&mut self, o: *mut Tracked) {
-        (self as *mut Self).write(Tracked { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
     }
     pub unsafe fn copy_assign(&mut self, o: *const Tracked) -> *mut Tracked {
         self.v = (*o).v;
@@ -108,10 +108,10 @@ pub struct MoveOnly {
 }
 impl MoveOnly {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(MoveOnly { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn move_from(&mut self, _a0: *mut MoveOnly) {
-        (self as *mut Self).write(MoveOnly { v: (*_a0).v });
+        (&raw mut self.v).write((*_a0).v);
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut MoveOnly) -> *mut MoveOnly {
         self.v = (*_a0).v;
@@ -157,9 +157,7 @@ pub struct Bag {
 }
 impl Bag {
     pub unsafe fn move_from(&mut self, _a0: *mut Bag) {
-        (self as *mut Self).write(Bag {
-            items: std::mem::take(&mut (*_a0).items),
-        });
+        (&raw mut self.items).write(std::mem::take(&mut (*_a0).items));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Bag) -> *mut Bag {
         {

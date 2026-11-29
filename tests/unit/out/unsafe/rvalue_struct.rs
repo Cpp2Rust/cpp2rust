@@ -14,7 +14,8 @@ pub struct S {
 }
 impl S {
     pub unsafe fn new(&mut self, mut a: i32, mut b: i32) {
-        (self as *mut Self).write(S { a: a, b: b });
+        (&raw mut self.a).write(a);
+        (&raw mut self.b).write(b);
     }
 }
 pub fn main() {

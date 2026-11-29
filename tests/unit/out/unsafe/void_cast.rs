@@ -16,9 +16,7 @@ pub struct NonTrivial {
 }
 impl NonTrivial {
     pub unsafe fn move_from(&mut self, _a0: *mut NonTrivial) {
-        (self as *mut Self).write(NonTrivial {
-            data: std::mem::take(&mut (*_a0).data),
-        });
+        (&raw mut self.data).write(std::mem::take(&mut (*_a0).data));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut NonTrivial) -> *mut NonTrivial {
         {
@@ -47,9 +45,7 @@ pub struct NonCopyable {
 }
 impl NonCopyable {
     pub unsafe fn move_from(&mut self, _a0: *mut NonCopyable) {
-        (self as *mut Self).write(NonCopyable {
-            value: (*_a0).value.take(),
-        });
+        (&raw mut self.value).write((*_a0).value.take());
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut NonCopyable) -> *mut NonCopyable {
         {

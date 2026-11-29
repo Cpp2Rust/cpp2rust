@@ -21,25 +21,19 @@ pub struct Tracked {
 }
 impl Tracked {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Tracked {
-            v: v,
-            copies: 0,
-            moves: 0,
-        });
+        (&raw mut self.v).write(v);
+        (&raw mut self.copies).write(0);
+        (&raw mut self.moves).write(0);
     }
     pub unsafe fn copy_from(&mut self, o: *const Tracked) {
-        (self as *mut Self).write(Tracked {
-            v: (*o).v,
-            copies: (((*o).copies) + (1)),
-            moves: (*o).moves,
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((((*o).copies) + (1)));
+        (&raw mut self.moves).write((*o).moves);
     }
     pub unsafe fn move_from(&mut self, o: *mut Tracked) {
-        (self as *mut Self).write(Tracked {
-            v: (*o).v,
-            copies: (*o).copies,
-            moves: (((*o).moves) + (1)),
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((*o).copies);
+        (&raw mut self.moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
 }

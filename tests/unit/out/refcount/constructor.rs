@@ -77,7 +77,14 @@ pub trait PointImpl {
 }
 impl PointImpl for Ptr<Point> {
     fn new_2(&self, mut x: i32, mut y: i32) {
-        self.write(Point { x: x, y: y });
+        {
+            let __f = x;
+            self.with_mut(|__s| __s.x = __f);
+        }
+        {
+            let __f = y;
+            self.with_mut(|__s| __s.y = __f);
+        }
     }
     fn new_1(&self, mut v: i32) {
         self.write({
@@ -116,7 +123,10 @@ impl SImpl for Ptr<S> {
         };
     }
     fn new(&self, mut init: i32) {
-        self.write(S { v: init });
+        {
+            let __f = init;
+            self.with_mut(|__s| __s.v = __f);
+        }
         ({ SImpl::mut_method(self) });
         total_0.with(|rc| *rc.borrow_mut() += ({ SImpl::const_method(self) }));
     }

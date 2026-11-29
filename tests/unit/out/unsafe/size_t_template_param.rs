@@ -18,9 +18,7 @@ pub struct PtrCtor_unsigned_long_ {
 }
 impl PtrCtor_unsigned_long_ {
     pub unsafe fn new(&mut self, mut p: *const u64) {
-        (self as *mut Self).write(PtrCtor_unsigned_long_ {
-            v: (*p.offset((1) as isize)),
-        });
+        (&raw mut self.v).write((*p.offset((1) as isize)));
     }
 }
 #[repr(C)]
@@ -31,9 +29,7 @@ pub struct RefCtor_unsigned_long_ {
 }
 impl RefCtor_unsigned_long_ {
     pub unsafe fn new(&mut self, x: *const u64) {
-        (self as *mut Self).write(RefCtor_unsigned_long_ {
-            v: (*x).wrapping_add(1_u64),
-        });
+        (&raw mut self.v).write((*x).wrapping_add(1_u64));
     }
 }
 pub unsafe fn neg_ll_1() -> i64 {

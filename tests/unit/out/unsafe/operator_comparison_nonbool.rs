@@ -120,7 +120,7 @@ pub struct MyBool {
 }
 impl MyBool {
     pub unsafe fn new(&mut self, mut v: bool) {
-        (self as *mut Self).write(MyBool { value: v });
+        (&raw mut self.value).write(v);
     }
     pub unsafe fn to_bool(&self) -> bool {
         return self.value;
@@ -188,7 +188,7 @@ pub struct RefBool {
 }
 impl RefBool {
     pub unsafe fn new(&mut self, mut v: bool) {
-        (self as *mut Self).write(RefBool { value: v });
+        (&raw mut self.value).write(v);
     }
     pub unsafe fn to_bool(&self) -> bool {
         return self.value;

@@ -18,22 +18,18 @@ pub struct Item {
 }
 impl Item {
     pub unsafe fn new_2(&mut self) {
-        (self as *mut Self).write(Item { value: 0 });
+        (&raw mut self.value).write(0);
     }
     pub unsafe fn new_1(&mut self, mut value: i32) {
-        (self as *mut Self).write(Item { value: value });
+        (&raw mut self.value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)).prefix_inc();
     }
     pub unsafe fn copy_from(&mut self, other: *const Item) {
-        (self as *mut Self).write(Item {
-            value: (*other).value,
-        });
+        (&raw mut self.value).write((*other).value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
     pub unsafe fn move_from(&mut self, other: *mut Item) {
-        (self as *mut Self).write(Item {
-            value: (*other).value,
-        });
+        (&raw mut self.value).write((*other).value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
         (*other).value = -1_i32;
     }
@@ -69,14 +65,12 @@ pub struct RefItem {
 }
 impl RefItem {
     pub unsafe fn new_1(&mut self) {
-        (self as *mut Self).write(RefItem { value: 0 });
+        (&raw mut self.value).write(0);
     }
     pub unsafe fn new_2(&mut self, counter: *mut i32, mut amount: i32) {
-        (self as *mut Self).write(RefItem {
-            value: {
-                (*counter) += amount;
-                (*counter)
-            },
+        (&raw mut self.value).write({
+            (*counter) += amount;
+            (*counter)
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)).prefix_inc();
     }

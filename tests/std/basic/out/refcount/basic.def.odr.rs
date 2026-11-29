@@ -781,12 +781,16 @@ pub trait HasConstexprCtorImpl {
 }
 impl HasConstexprCtorImpl for Ptr<HasConstexprCtor> {
     fn new(&self, mut v: i32) {
-        self.write(HasConstexprCtor { m: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.m = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<HasConstexprCtor>) {
-        self.write(HasConstexprCtor {
-            m: o.with(|__s| __s.m),
-        });
+        {
+            let __f = o.with(|__s| __s.m);
+            self.with_mut(|__s| __s.m = __f);
+        }
         (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<HasConstexprCtor>) -> Ptr<HasConstexprCtor> {
@@ -803,11 +807,17 @@ pub trait LifetimeTrackedImpl {
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
     fn new(&self) {
-        self.write(LifetimeTracked { uses: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.uses = __f);
+        }
         (*ctorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_from(&self, _a0: Ptr<LifetimeTracked>) {
-        self.write(LifetimeTracked { uses: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.uses = __f);
+        }
         (*copyCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn destructor(&self) {
@@ -836,16 +846,24 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMemberImpl
     for Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember>
 {
     fn new(&self, mut v: i32) {
-        self.write(p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-            value: v,
-            scratch: 0,
-        });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.value = __f);
+        }
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.scratch = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember>) {
-        self.write(p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-            value: o.with(|__s| __s.value),
-            scratch: o.with(|__s| __s.scratch),
-        });
+        {
+            let __f = o.with(|__s| __s.value);
+            self.with_mut(|__s| __s.value = __f);
+        }
+        {
+            let __f = o.with(|__s| __s.scratch);
+            self.with_mut(|__s| __s.scratch = __f);
+        }
         (*copies_18.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(
@@ -966,7 +984,6 @@ impl p9_destructor_not_potentially_invoked_HasUndefinedDestructorImpl
     for Ptr<p9_destructor_not_potentially_invoked_HasUndefinedDestructor>
 {
     fn new(&self) {
-        self.write(p9_destructor_not_potentially_invoked_HasUndefinedDestructor {});
         (*t_ctors_27.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -977,7 +994,10 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtorImpl
     for Ptr<p9_unused_copy_constructor_HasUndefinedCopyCtor>
 {
     fn new(&self) {
-        self.write(p9_unused_copy_constructor_HasUndefinedCopyCtor { value: 3 });
+        {
+            let __f = 3;
+            self.with_mut(|__s| __s.value = __f);
+        }
         (*ctor_calls_29.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -994,7 +1014,6 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignmentImpl
     for Ptr<p9_unused_implicit_assignment_HasUndefinedCopyAssignment>
 {
     fn new(&self) {
-        self.write(p9_unused_implicit_assignment_HasUndefinedCopyAssignment {});
         (*m_ctors_32.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

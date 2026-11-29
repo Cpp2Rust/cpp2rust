@@ -213,12 +213,16 @@ pub trait BagImpl {
 }
 impl BagImpl for Ptr<Bag> {
     fn new(&self, mut n: i32) {
-        self.write(Bag { n: n });
+        {
+            let __f = n;
+            self.with_mut(|__s| __s.n = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<Bag>) {
-        self.write(Bag {
-            n: o.with(|__s| __s.n),
-        });
+        {
+            let __f = o.with(|__s| __s.n);
+            self.with_mut(|__s| __s.n = __f);
+        }
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag> {

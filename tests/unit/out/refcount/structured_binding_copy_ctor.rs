@@ -73,13 +73,24 @@ pub trait CountedImpl {
 }
 impl CountedImpl for Ptr<Counted> {
     fn new(&self, mut x: i32, mut y: i32) {
-        self.write(Counted { x: x, y: y });
+        {
+            let __f = x;
+            self.with_mut(|__s| __s.x = __f);
+        }
+        {
+            let __f = y;
+            self.with_mut(|__s| __s.y = __f);
+        }
     }
     fn copy_from(&self, other: Ptr<Counted>) {
-        self.write(Counted {
-            x: (other.with(|__s| __s.x) * 2),
-            y: (other.with(|__s| __s.y) * 2),
-        });
+        {
+            let __f = (other.with(|__s| __s.x) * 2);
+            self.with_mut(|__s| __s.x = __f);
+        }
+        {
+            let __f = (other.with(|__s| __s.y) * 2);
+            self.with_mut(|__s| __s.y = __f);
+        }
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted> {

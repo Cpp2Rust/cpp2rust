@@ -17,11 +17,11 @@ pub struct Elem {
 }
 impl Elem {
     pub unsafe fn move_from(&mut self, _a0: *mut Elem) {
-        (self as *mut Self).write(Elem {
-            id: (*_a0).id,
-            hist: std::array::from_fn::<_, 4, _>(|__i: usize| (*_a0).hist[(__i)]),
-            coeffs: std::mem::take(&mut (*_a0).coeffs),
-        });
+        (&raw mut self.id).write((*_a0).id);
+        (&raw mut self.hist).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
+            (*_a0).hist[(__i)]
+        }));
+        (&raw mut self.coeffs).write(std::mem::take(&mut (*_a0).coeffs));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Elem) -> *mut Elem {
         self.id = (*_a0).id;
@@ -50,15 +50,13 @@ pub struct State {
 }
 impl State {
     pub unsafe fn move_from(&mut self, _a0: *mut State) {
-        (self as *mut Self).write(State {
-            count: (*_a0).count,
-            grid: std::array::from_fn::<_, 2, _>(|__i: usize| {
-                std::array::from_fn::<_, 3, _>(|__i2: usize| (*_a0).grid[(__i)][(__i2)])
-            }),
-            arr: (*_a0).arr.clone(),
-            elems: std::mem::take(&mut (*_a0).elems),
-            rows: std::mem::take(&mut (*_a0).rows),
-        });
+        (&raw mut self.count).write((*_a0).count);
+        (&raw mut self.grid).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            std::array::from_fn::<_, 3, _>(|__i2: usize| (*_a0).grid[(__i)][(__i2)])
+        }));
+        (&raw mut self.arr).write((*_a0).arr.clone());
+        (&raw mut self.elems).write(std::mem::take(&mut (*_a0).elems));
+        (&raw mut self.rows).write(std::mem::take(&mut (*_a0).rows));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut State) -> *mut State {
         self.count = (*_a0).count;
@@ -162,11 +160,11 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn copy_from(&mut self, o: *const Counted) {
-        (self as *mut Self).write(Counted { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
     pub unsafe fn move_from(&mut self, o: *mut Counted) {
-        (self as *mut Self).write(Counted { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
     }

@@ -29,11 +29,11 @@ impl LifetimeTracked {
         };
     }
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(LifetimeTracked { uses: 0 });
+        (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
     pub unsafe fn copy_from(&mut self, _a0: *const LifetimeTracked) {
-        (self as *mut Self).write(LifetimeTracked { uses: 0 });
+        (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
     pub unsafe fn destructor(&mut self) {

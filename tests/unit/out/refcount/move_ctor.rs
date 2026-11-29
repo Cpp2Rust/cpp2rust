@@ -238,17 +238,22 @@ pub trait ConstMoveImpl {
 }
 impl ConstMoveImpl for Ptr<ConstMove> {
     fn new(&self) {
-        self.write(ConstMove { mark: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.mark = __f);
+        }
     }
     fn new_1(&self, o: Ptr<ConstMove>) {
-        self.write(ConstMove {
-            mark: (o.with(|__s| __s.mark) + 1),
-        });
+        {
+            let __f = (o.with(|__s| __s.mark) + 1);
+            self.with_mut(|__s| __s.mark = __f);
+        }
     }
     fn new_2(&self, o: Ptr<ConstMove>) {
-        self.write(ConstMove {
-            mark: (o.with(|__s| __s.mark) + 10),
-        });
+        {
+            let __f = (o.with(|__s| __s.mark) + 10);
+            self.with_mut(|__s| __s.mark = __f);
+        }
     }
 }
 pub trait MoveOnlyImpl {
@@ -257,12 +262,16 @@ pub trait MoveOnlyImpl {
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
     fn new(&self, mut v: i32) {
-        self.write(MoveOnly { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_from(&self, o: Ptr<MoveOnly>) {
-        self.write(MoveOnly {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
         field!(o, v).write(0);
     }
 }
@@ -273,25 +282,46 @@ pub trait NoexceptMoveImpl {
 }
 impl NoexceptMoveImpl for Ptr<NoexceptMove> {
     fn new(&self, mut v: i32) {
-        self.write(NoexceptMove {
-            v: v,
-            copies: 0,
-            moves: 0,
-        });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.moves = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<NoexceptMove>) {
-        self.write(NoexceptMove {
-            v: o.with(|__s| __s.v),
-            copies: (o.with(|__s| __s.copies) + 1),
-            moves: o.with(|__s| __s.moves),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = (o.with(|__s| __s.copies) + 1);
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = o.with(|__s| __s.moves);
+            self.with_mut(|__s| __s.moves = __f);
+        }
     }
     fn move_from(&self, o: Ptr<NoexceptMove>) {
-        self.write(NoexceptMove {
-            v: o.with(|__s| __s.v),
-            copies: o.with(|__s| __s.copies),
-            moves: (o.with(|__s| __s.moves) + 1),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = o.with(|__s| __s.copies);
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = (o.with(|__s| __s.moves) + 1);
+            self.with_mut(|__s| __s.moves = __f);
+        }
         field!(o, v).write(0);
     }
 }
@@ -302,25 +332,46 @@ pub trait ThrowingMoveImpl {
 }
 impl ThrowingMoveImpl for Ptr<ThrowingMove> {
     fn new(&self, mut v: i32) {
-        self.write(ThrowingMove {
-            v: v,
-            copies: 0,
-            moves: 0,
-        });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.moves = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<ThrowingMove>) {
-        self.write(ThrowingMove {
-            v: o.with(|__s| __s.v),
-            copies: (o.with(|__s| __s.copies) + 1),
-            moves: o.with(|__s| __s.moves),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = (o.with(|__s| __s.copies) + 1);
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = o.with(|__s| __s.moves);
+            self.with_mut(|__s| __s.moves = __f);
+        }
     }
     fn move_from(&self, o: Ptr<ThrowingMove>) {
-        self.write(ThrowingMove {
-            v: o.with(|__s| __s.v),
-            copies: o.with(|__s| __s.copies),
-            moves: (o.with(|__s| __s.moves) + 1),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = o.with(|__s| __s.copies);
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = (o.with(|__s| __s.moves) + 1);
+            self.with_mut(|__s| __s.moves = __f);
+        }
         field!(o, v).write(0);
     }
 }

@@ -17,14 +17,14 @@ pub struct Key {
 }
 impl Key {
     pub unsafe fn new(&mut self, mut k: i32) {
-        (self as *mut Self).write(Key { k: k });
+        (&raw mut self.k).write(k);
     }
     pub unsafe fn copy_from(&mut self, o: *const Key) {
-        (self as *mut Self).write(Key { k: (*o).k });
+        (&raw mut self.k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn move_from(&mut self, o: *mut Key) {
-        (self as *mut Self).write(Key { k: (*o).k });
+        (&raw mut self.k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
     pub unsafe fn operator_lt(&self, o: *const Key) -> bool {

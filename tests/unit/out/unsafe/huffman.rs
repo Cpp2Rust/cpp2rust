@@ -235,13 +235,11 @@ impl MinHeap {
         }
     }
     pub unsafe fn move_from(&mut self, _a0: *mut MinHeap) {
-        (self as *mut Self).write(MinHeap {
-            size: (*_a0).size,
-            capacity: (*_a0).capacity,
-            arr: (*_a0).arr.take(),
-            next: (*_a0).next,
-            alloc: (*_a0).alloc.take(),
-        });
+        (&raw mut self.size).write((*_a0).size);
+        (&raw mut self.capacity).write((*_a0).capacity);
+        (&raw mut self.arr).write((*_a0).arr.take());
+        (&raw mut self.next).write((*_a0).next);
+        (&raw mut self.alloc).write((*_a0).alloc.take());
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut MinHeap) -> *mut MinHeap {
         self.size = (*_a0).size;

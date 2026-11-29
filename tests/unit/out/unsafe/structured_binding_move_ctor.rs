@@ -16,20 +16,17 @@ pub struct Movable {
 }
 impl Movable {
     pub unsafe fn new(&mut self, mut x: i32, mut y: i32) {
-        (self as *mut Self).write(Movable { x: x, y: y });
+        (&raw mut self.x).write(x);
+        (&raw mut self.y).write(y);
     }
     pub unsafe fn copy_from(&mut self, other: *const Movable) {
-        (self as *mut Self).write(Movable {
-            x: (*other).x,
-            y: (*other).y,
-        });
+        (&raw mut self.x).write((*other).x);
+        (&raw mut self.y).write((*other).y);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn move_from(&mut self, other: *mut Movable) {
-        (self as *mut Self).write(Movable {
-            x: (*other).x,
-            y: (*other).y,
-        });
+        (&raw mut self.x).write((*other).x);
+        (&raw mut self.y).write((*other).y);
         (*other).x = 0;
         (*other).y = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
@@ -60,10 +57,8 @@ impl Holder {
         };
     }
     pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
-        (self as *mut Self).write(Holder {
-            xs: std::mem::take(&mut (*_a0).xs),
-            ys: std::mem::take(&mut (*_a0).ys),
-        });
+        (&raw mut self.xs).write(std::mem::take(&mut (*_a0).xs));
+        (&raw mut self.ys).write(std::mem::take(&mut (*_a0).ys));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
         {

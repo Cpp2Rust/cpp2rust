@@ -348,12 +348,16 @@ pub trait CopyCountedImpl {
 }
 impl CopyCountedImpl for Ptr<CopyCounted> {
     fn new(&self, mut v: i32) {
-        self.write(CopyCounted { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<CopyCounted>) {
-        self.write(CopyCounted {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<CopyCounted>) -> Ptr<CopyCounted> {
@@ -412,7 +416,10 @@ pub trait NonConstAssignImpl {
 }
 impl NonConstAssignImpl for Ptr<NonConstAssign> {
     fn new(&self) {
-        self.write(NonConstAssign { mark: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.mark = __f);
+        }
     }
     fn operator_assign_2(&self, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign> {
         field!((*self), mark).write({ (o.with(|__s| __s.mark) + 1) });
@@ -430,13 +437,24 @@ pub trait PartialImpl {
 }
 impl PartialImpl for Ptr<Partial> {
     fn new(&self, mut v: i32, mut keep: i32) {
-        self.write(Partial { v: v, keep: keep });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = keep;
+            self.with_mut(|__s| __s.keep = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<Partial>) {
-        self.write(Partial {
-            v: o.with(|__s| __s.v),
-            keep: o.with(|__s| __s.keep),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = o.with(|__s| __s.keep);
+            self.with_mut(|__s| __s.keep = __f);
+        }
     }
     fn copy_assign(&self, o: Ptr<Partial>) -> Ptr<Partial> {
         if ((*self) == (o)) {
@@ -453,7 +471,10 @@ pub trait RefQualifiedImpl {
 }
 impl RefQualifiedImpl for Ptr<RefQualified> {
     fn new(&self) {
-        self.write(RefQualified { mark: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.mark = __f);
+        }
     }
     fn copy_assign(&self, o: Ptr<RefQualified>) -> Ptr<RefQualified> {
         field!((*self), mark).write({ (o.with(|__s| __s.mark) + 1) });

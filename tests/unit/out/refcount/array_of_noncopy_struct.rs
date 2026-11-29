@@ -49,10 +49,14 @@ pub trait NonCopyImpl {
 }
 impl NonCopyImpl for Ptr<NonCopy> {
     fn move_from(&self, _a0: Ptr<NonCopy>) {
-        self.write(NonCopy {
-            data: field!(_a0, data).with_mut(std::mem::take),
-            tag: { (*_a0.upgrade().deref()).tag },
-        });
+        {
+            let __f = field!(_a0, data).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.data = __f);
+        }
+        {
+            let __f = { (*_a0.upgrade().deref()).tag };
+            self.with_mut(|__s| __s.tag = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<NonCopy>) -> Ptr<NonCopy> {
         field!((*self), data).with_mut(|__b0| {

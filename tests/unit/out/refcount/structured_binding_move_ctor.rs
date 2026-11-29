@@ -91,10 +91,14 @@ impl HolderImpl for Ptr<Holder> {
         };
     }
     fn move_from(&self, _a0: Ptr<Holder>) {
-        self.write(Holder {
-            xs: field!(_a0, xs).with_mut(std::mem::take),
-            ys: field!(_a0, ys).with_mut(std::mem::take),
-        });
+        {
+            let __f = field!(_a0, xs).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.xs = __f);
+        }
+        {
+            let __f = field!(_a0, ys).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.ys = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), xs).with_mut(|__b0| {
@@ -113,20 +117,35 @@ pub trait MovableImpl {
 }
 impl MovableImpl for Ptr<Movable> {
     fn new(&self, mut x: i32, mut y: i32) {
-        self.write(Movable { x: x, y: y });
+        {
+            let __f = x;
+            self.with_mut(|__s| __s.x = __f);
+        }
+        {
+            let __f = y;
+            self.with_mut(|__s| __s.y = __f);
+        }
     }
     fn copy_from(&self, other: Ptr<Movable>) {
-        self.write(Movable {
-            x: other.with(|__s| __s.x),
-            y: other.with(|__s| __s.y),
-        });
+        {
+            let __f = other.with(|__s| __s.x);
+            self.with_mut(|__s| __s.x = __f);
+        }
+        {
+            let __f = other.with(|__s| __s.y);
+            self.with_mut(|__s| __s.y = __f);
+        }
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn move_from(&self, other: Ptr<Movable>) {
-        self.write(Movable {
-            x: other.with(|__s| __s.x),
-            y: other.with(|__s| __s.y),
-        });
+        {
+            let __f = other.with(|__s| __s.x);
+            self.with_mut(|__s| __s.x = __f);
+        }
+        {
+            let __f = other.with(|__s| __s.y);
+            self.with_mut(|__s| __s.y = __f);
+        }
         field!(other, x).write(0);
         field!(other, y).write(0);
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();

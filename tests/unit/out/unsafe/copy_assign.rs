@@ -15,13 +15,12 @@ pub struct Partial {
 }
 impl Partial {
     pub unsafe fn new(&mut self, mut v: i32, mut keep: i32) {
-        (self as *mut Self).write(Partial { v: v, keep: keep });
+        (&raw mut self.v).write(v);
+        (&raw mut self.keep).write(keep);
     }
     pub unsafe fn copy_from(&mut self, o: *const Partial) {
-        (self as *mut Self).write(Partial {
-            v: (*o).v,
-            keep: (*o).keep,
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.keep).write((*o).keep);
     }
     pub unsafe fn copy_assign(&mut self, o: *const Partial) -> *mut Partial {
         if (((self as *mut Partial).cast_const()) == (o)) {
@@ -48,7 +47,7 @@ pub struct NonConstAssign {
 }
 impl NonConstAssign {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(NonConstAssign { mark: 0 });
+        (&raw mut self.mark).write(0);
     }
     pub unsafe fn operator_assign_2(&mut self, o: *mut NonConstAssign) -> *mut NonConstAssign {
         self.mark = (((*o).mark) + (1));
@@ -77,7 +76,7 @@ pub struct RefQualified {
 }
 impl RefQualified {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(RefQualified { mark: 0 });
+        (&raw mut self.mark).write(0);
     }
     pub unsafe fn copy_assign(&mut self, o: *const RefQualified) -> *mut RefQualified {
         self.mark = (((*o).mark) + (1));
@@ -131,10 +130,10 @@ pub struct CopyCounted {
 }
 impl CopyCounted {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(CopyCounted { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const CopyCounted) {
-        (self as *mut Self).write(CopyCounted { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const CopyCounted) -> *mut CopyCounted {

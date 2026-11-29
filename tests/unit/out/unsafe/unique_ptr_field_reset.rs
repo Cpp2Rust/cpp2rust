@@ -29,10 +29,8 @@ impl Holder {
         };
     }
     pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
-        (self as *mut Self).write(Holder {
-            data: (*_a0).data.take(),
-            n: (*_a0).n,
-        });
+        (&raw mut self.data).write((*_a0).data.take());
+        (&raw mut self.n).write((*_a0).n);
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
         {

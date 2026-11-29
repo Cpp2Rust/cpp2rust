@@ -16,12 +16,10 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Owner {
-            p: (Box::leak(Box::new(v)) as *mut i32),
-        });
+        (&raw mut self.p).write((Box::leak(Box::new(v)) as *mut i32));
     }
     pub unsafe fn move_from(&mut self, o: *mut Owner) {
-        (self as *mut Self).write(Owner { p: (*o).p });
+        (&raw mut self.p).write((*o).p);
         (*o).p = std::ptr::null_mut();
     }
     pub unsafe fn destructor(&mut self) {

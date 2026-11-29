@@ -17,16 +17,12 @@ pub struct S {
 }
 impl S {
     pub unsafe fn new(&mut self, mut x: i32) {
-        (self as *mut Self).write(S {
-            v: vec![x; (x as usize)],
-            n: [x, ((x) + (1))],
-        });
+        (&raw mut self.v).write(vec![x; (x as usize)]);
+        (&raw mut self.n).write([x, ((x) + (1))]);
     }
     pub unsafe fn move_from(&mut self, _a0: *mut S) {
-        (self as *mut Self).write(S {
-            v: std::mem::take(&mut (*_a0).v),
-            n: std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).n[(__i)]),
-        });
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
+        (&raw mut self.n).write(std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).n[(__i)]));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
         {
@@ -55,9 +51,7 @@ impl T {
         return ((self.v.len()) as i32);
     }
     pub unsafe fn move_from(&mut self, _a0: *mut T) {
-        (self as *mut Self).write(T {
-            v: std::mem::take(&mut (*_a0).v),
-        });
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut T) -> *mut T {
         {

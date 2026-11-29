@@ -930,10 +930,24 @@ pub trait PointImpl {
 }
 impl PointImpl for Ptr<Point> {
     fn new_1(&self) {
-        self.write(Point { x: 0, y: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.x = __f);
+        }
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.y = __f);
+        }
     }
     fn new_2(&self, mut x: i32, mut y: i32) {
-        self.write(Point { x: x, y: y });
+        {
+            let __f = x;
+            self.with_mut(|__s| __s.x = __f);
+        }
+        {
+            let __f = y;
+            self.with_mut(|__s| __s.y = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -16,18 +16,14 @@ pub struct Elem {
 }
 impl Elem {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Elem { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, other: *const Elem) {
-        (self as *mut Self).write(Elem {
-            v: (((*other).v) + (100)),
-        });
+        (&raw mut self.v).write((((*other).v) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn move_from(&mut self, other: *mut Elem) {
-        (self as *mut Self).write(Elem {
-            v: (((*other).v) + (1000)),
-        });
+        (&raw mut self.v).write((((*other).v) + (1000)));
         (*other).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
@@ -49,17 +45,15 @@ pub struct Two {
 }
 impl Two {
     pub unsafe fn move_from(&mut self, _a0: *mut Two) {
-        (self as *mut Self).write(Two {
-            a: {
-                let mut __v: Elem = <Elem>::zero_init();
-                Elem::move_from(&mut __v, { &mut (*_a0).a });
-                __v
-            },
-            b: {
-                let mut __v: Elem = <Elem>::zero_init();
-                Elem::move_from(&mut __v, { &mut (*_a0).b });
-                __v
-            },
+        (&raw mut self.a).write({
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::move_from(&mut __v, { &mut (*_a0).a });
+            __v
+        });
+        (&raw mut self.b).write({
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::move_from(&mut __v, { &mut (*_a0).b });
+            __v
         });
     }
 }

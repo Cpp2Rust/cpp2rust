@@ -151,31 +151,34 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn new_1(&self, x: Ptr<Tracked>) {
-        self.write(Holder {
-            t: {
+        {
+            let __f = {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
                 TrackedImpl::copy_from(&__v.as_pointer(), { (x).clone() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        });
+            };
+            self.with_mut(|__s| __s.t = __f);
+        }
     }
     fn new_2(&self, x: Ptr<Tracked>) {
-        self.write(Holder {
-            t: {
+        {
+            let __f = {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
                 TrackedImpl::move_from(&__v.as_pointer(), { (x).clone() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        });
+            };
+            self.with_mut(|__s| __s.t = __f);
+        }
     }
     fn move_from(&self, _a0: Ptr<Holder>) {
-        self.write(Holder {
-            t: {
+        {
+            let __f = {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
                 TrackedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, t) });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        });
+            };
+            self.with_mut(|__s| __s.t = __f);
+        }
     }
 }
 pub trait TrackedImpl {
@@ -185,25 +188,46 @@ pub trait TrackedImpl {
 }
 impl TrackedImpl for Ptr<Tracked> {
     fn new(&self, mut v: i32) {
-        self.write(Tracked {
-            v: v,
-            copies: 0,
-            moves: 0,
-        });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.moves = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<Tracked>) {
-        self.write(Tracked {
-            v: o.with(|__s| __s.v),
-            copies: (o.with(|__s| __s.copies) + 1),
-            moves: o.with(|__s| __s.moves),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = (o.with(|__s| __s.copies) + 1);
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = o.with(|__s| __s.moves);
+            self.with_mut(|__s| __s.moves = __f);
+        }
     }
     fn move_from(&self, o: Ptr<Tracked>) {
-        self.write(Tracked {
-            v: o.with(|__s| __s.v),
-            copies: o.with(|__s| __s.copies),
-            moves: (o.with(|__s| __s.moves) + 1),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = o.with(|__s| __s.copies);
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = (o.with(|__s| __s.moves) + 1);
+            self.with_mut(|__s| __s.moves = __f);
+        }
         field!(o, v).write(0);
     }
 }

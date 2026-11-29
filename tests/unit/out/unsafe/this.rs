@@ -15,16 +15,12 @@ pub struct S {
 }
 impl S {
     pub unsafe fn new_1(&mut self, mut a: i32) {
-        (self as *mut Self).write(S {
-            a_: a,
-            self__: std::ptr::null_mut(),
-        });
+        (&raw mut self.a_).write(a);
+        (&raw mut self.self__).write(std::ptr::null_mut());
     }
     pub unsafe fn new_2(&mut self, mut a: i32, mut other: *mut S) {
-        (self as *mut Self).write(S {
-            a_: a,
-            self__: std::ptr::null_mut(),
-        });
+        (&raw mut self.a_).write(a);
+        (&raw mut self.self__).write(std::ptr::null_mut());
         if ((self as *mut S) == (other)) {
             self.self__ = std::ptr::null_mut();
         } else {
@@ -32,10 +28,8 @@ impl S {
         }
     }
     pub unsafe fn new_3(&mut self, mut a: i32, mut other: *const S) {
-        (self as *mut Self).write(S {
-            a_: a,
-            self__: std::ptr::null_mut(),
-        });
+        (&raw mut self.a_).write(a);
+        (&raw mut self.self__).write(std::ptr::null_mut());
         if (((self as *mut S).cast_const()) == (other)) {
             self.self__ = std::ptr::null_mut();
         }
@@ -114,7 +108,7 @@ pub struct D {
 }
 impl D {
     pub unsafe fn new(&mut self, mut a: i32) {
-        (self as *mut Self).write(D { a_: a });
+        (&raw mut self.a_).write(a);
         self.a_ *= 2;
     }
 }

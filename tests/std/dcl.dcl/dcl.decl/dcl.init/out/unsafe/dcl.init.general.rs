@@ -297,8 +297,7 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
 }
 impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self)
-            .write(p9_1_2_zero_then_default_initialized_LeavesMemberAlone { untouched: 0_i32 });
+        (&raw mut self.untouched).write(0_i32);
     }
 }
 impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {

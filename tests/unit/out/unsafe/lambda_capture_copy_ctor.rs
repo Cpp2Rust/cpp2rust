@@ -14,22 +14,16 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(Counted {
-            copies: 0,
-            moves: 0,
-        });
+        (&raw mut self.copies).write(0);
+        (&raw mut self.moves).write(0);
     }
     pub unsafe fn copy_from(&mut self, o: *const Counted) {
-        (self as *mut Self).write(Counted {
-            copies: (((*o).copies) + (1)),
-            moves: (*o).moves,
-        });
+        (&raw mut self.copies).write((((*o).copies) + (1)));
+        (&raw mut self.moves).write((*o).moves);
     }
     pub unsafe fn move_from(&mut self, o: *mut Counted) {
-        (self as *mut Self).write(Counted {
-            copies: (*o).copies,
-            moves: (((*o).moves) + (1)),
-        });
+        (&raw mut self.copies).write((*o).copies);
+        (&raw mut self.moves).write((((*o).moves) + (1)));
     }
 }
 impl Clone for Counted {
@@ -57,15 +51,9 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, DestructorUnsafe)]
 pub struct Dropped {}
 impl Dropped {
-    pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(Dropped {});
-    }
-    pub unsafe fn copy_from(&mut self, _a0: *const Dropped) {
-        (self as *mut Self).write(Dropped {});
-    }
-    pub unsafe fn move_from(&mut self, _a0: *mut Dropped) {
-        (self as *mut Self).write(Dropped {});
-    }
+    pub unsafe fn new(&mut self) {}
+    pub unsafe fn copy_from(&mut self, _a0: *const Dropped) {}
+    pub unsafe fn move_from(&mut self, _a0: *mut Dropped) {}
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)).postfix_inc();
     }

@@ -21,9 +21,7 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
-        (self as *mut Self).write(Outer {
-            runs: std::mem::take(&mut (*_a0).runs),
-        });
+        (&raw mut self.runs).write(std::mem::take(&mut (*_a0).runs));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {

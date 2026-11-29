@@ -15,14 +15,12 @@ pub struct Item {
 }
 impl Item {
     pub unsafe fn new_1(&mut self) {
-        (self as *mut Self).write(Item { value: 0 });
+        (&raw mut self.value).write(0);
     }
     pub unsafe fn new_2(&mut self, counter: *mut i32, mut amount: i32) {
-        (self as *mut Self).write(Item {
-            value: {
-                (*counter) += amount;
-                (*counter)
-            },
+        (&raw mut self.value).write({
+            (*counter) += amount;
+            (*counter)
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
     }
@@ -56,7 +54,8 @@ pub struct Temporary {
 }
 impl Temporary {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(Temporary { n: 5, data: [6, 7] });
+        (&raw mut self.n).write(5);
+        (&raw mut self.data).write([6, 7]);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
     }
 }
@@ -93,13 +92,11 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(Owner {
-            ptr: Some(Box::new({
-                let mut __v: Temporary = <Temporary>::zero_init();
-                Temporary::new(&mut __v);
-                __v
-            })),
-        });
+        (&raw mut self.ptr).write(Some(Box::new({
+            let mut __v: Temporary = <Temporary>::zero_init();
+            Temporary::new(&mut __v);
+            __v
+        })));
     }
     pub unsafe fn value(&mut self) -> *const i32 {
         return &(*self.ptr.as_deref().map_or(::std::ptr::null_mut(), |v| {
@@ -108,9 +105,7 @@ impl Owner {
         .n;
     }
     pub unsafe fn move_from(&mut self, _a0: *mut Owner) {
-        (self as *mut Self).write(Owner {
-            ptr: (*_a0).ptr.take(),
-        });
+        (&raw mut self.ptr).write((*_a0).ptr.take());
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Owner) -> *mut Owner {
         {
@@ -148,15 +143,13 @@ pub struct Held {
 }
 impl Held {
     pub unsafe fn new_2(&mut self) {
-        (self as *mut Self).write(Held {
-            ptr: std::ptr::null(),
-        });
+        (&raw mut self.ptr).write(std::ptr::null());
     }
     pub unsafe fn new_1(&mut self, n: *const i32) {
-        (self as *mut Self).write(Held { ptr: (n) });
+        (&raw mut self.ptr).write((n));
     }
     pub unsafe fn new_3(&mut self, n: *const [i32; 2], mut _a1: i32) {
-        (self as *mut Self).write(Held { ptr: (*n).as_ptr() });
+        (&raw mut self.ptr).write((*n).as_ptr());
     }
 }
 impl Default for Held {

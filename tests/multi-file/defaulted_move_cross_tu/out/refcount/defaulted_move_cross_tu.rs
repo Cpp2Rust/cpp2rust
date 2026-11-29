@@ -100,18 +100,26 @@ pub trait SImpl {
 }
 impl SImpl for Ptr<S> {
     fn new(&self, mut x: i32) {
-        self.write(S {
-            v: vec![x; (x as usize)],
-            n: Box::new([x, (x + 1)]),
-        });
+        {
+            let __f = vec![x; (x as usize)];
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = Box::new([x, (x + 1)]);
+            self.with_mut(|__s| __s.n = __f);
+        }
     }
     fn move_from(&self, _a0: Ptr<S>) {
-        self.write(S {
-            v: field!(_a0, v).with_mut(std::mem::take),
-            n: Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+        {
+            let __f = field!(_a0, v).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
                 (*_a0.upgrade().deref()).n[(__i) as usize]
-            })),
-        });
+            }));
+            self.with_mut(|__s| __s.n = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S> {
         field!((*self), v).with_mut(|__b0| {
@@ -135,9 +143,10 @@ impl TImpl for Ptr<T> {
         return (((*(*self).upgrade().deref()).v.len()) as i32);
     }
     fn move_from(&self, _a0: Ptr<T>) {
-        self.write(T {
-            v: field!(_a0, v).with_mut(std::mem::take),
-        });
+        {
+            let __f = field!(_a0, v).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<T>) -> Ptr<T> {
         field!((*self), v).with_mut(|__b0| {

@@ -18,8 +18,7 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub unsafe fn new(&mut self, mut value: i32) {
-        (self as *mut Self)
-            .write(p2_condition_variable_created_each_iteration_ConvertsToBool { value: value });
+        (&raw mut self.value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
     pub unsafe fn destructor(&mut self) {
@@ -72,8 +71,7 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
     pub unsafe fn new(&mut self, mut value: i32) {
-        (self as *mut Self)
-            .write(p2_continue_destroys_condition_variable_ConvertsToBool { value: value });
+        (&raw mut self.value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)).prefix_inc();
     }
     pub unsafe fn destructor(&mut self) {

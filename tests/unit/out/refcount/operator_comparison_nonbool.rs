@@ -351,7 +351,10 @@ pub trait MyBoolImpl {
 }
 impl MyBoolImpl for Ptr<MyBool> {
     fn new(&self, mut v: bool) {
-        self.write(MyBool { value: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.value = __f);
+        }
     }
     fn to_bool(&self) -> bool {
         return (*self).with(|__s| __s.value);
@@ -363,7 +366,10 @@ pub trait RefBoolImpl {
 }
 impl RefBoolImpl for Ptr<RefBool> {
     fn new(&self, mut v: bool) {
-        self.write(RefBool { value: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.value = __f);
+        }
     }
     fn to_bool(&self) -> bool {
         return (*self).with(|__s| __s.value);

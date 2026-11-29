@@ -15,10 +15,10 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Counted { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const Counted) {
-        (self as *mut Self).write(Counted { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Counted) -> *mut Counted {
@@ -42,17 +42,13 @@ pub struct NonConst {
 }
 impl NonConst {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(NonConst { mark: 0 });
+        (&raw mut self.mark).write(0);
     }
     pub unsafe fn new_1(&mut self, o: *mut NonConst) {
-        (self as *mut Self).write(NonConst {
-            mark: (((*o).mark) + (1)),
-        });
+        (&raw mut self.mark).write((((*o).mark) + (1)));
     }
     pub unsafe fn new_2(&mut self, o: *const NonConst) {
-        (self as *mut Self).write(NonConst {
-            mark: (((*o).mark) + (10)),
-        });
+        (&raw mut self.mark).write((((*o).mark) + (10)));
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const NonConst) -> *mut NonConst {
         self.mark = (*_a0).mark;
@@ -87,10 +83,10 @@ pub struct Ignored {
 }
 impl Ignored {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Ignored { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, _a0: *const Ignored) {
-        (self as *mut Self).write(Ignored { v: -1_i32 });
+        (&raw mut self.v).write(-1_i32);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Ignored) -> *mut Ignored {
@@ -138,13 +134,13 @@ pub struct Box_int_ {
 }
 impl Box_int_ {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Box_int_ { val: v });
+        (&raw mut self.val).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const Box_int_) {
-        (self as *mut Self).write(Box_int_ { val: (*o).val });
+        (&raw mut self.val).write((*o).val);
     }
     pub unsafe fn move_from(&mut self, _a0: *mut Box_int_) {
-        (self as *mut Self).write(Box_int_ { val: (*_a0).val });
+        (&raw mut self.val).write((*_a0).val);
     }
 }
 impl Clone for Box_int_ {
@@ -163,12 +159,10 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn move_from(&mut self, _a0: *mut Owner) {
-        (self as *mut Self).write(Owner {
-            box_: {
-                let mut __v: Box_int_ = <Box_int_>::zero_init();
-                Box_int_::move_from(&mut __v, { &mut (*_a0).box_ });
-                __v
-            },
+        (&raw mut self.box_).write({
+            let mut __v: Box_int_ = <Box_int_>::zero_init();
+            Box_int_::move_from(&mut __v, { &mut (*_a0).box_ });
+            __v
         });
     }
 }
@@ -180,12 +174,10 @@ pub struct OutOfLine {
 }
 impl OutOfLine {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(OutOfLine { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const OutOfLine) {
-        (self as *mut Self).write(OutOfLine {
-            v: (((*o).v) + (100)),
-        });
+        (&raw mut self.v).write((((*o).v) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const OutOfLine) -> *mut OutOfLine {
@@ -210,7 +202,7 @@ pub struct Tracked {
 }
 impl Tracked {
     pub unsafe fn copy_from(&mut self, o: *const Tracked) {
-        (self as *mut Self).write(Tracked { copied_from: 0 });
+        (&raw mut self.copied_from).write(0);
         (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, o: *const Tracked) -> *mut Tracked {

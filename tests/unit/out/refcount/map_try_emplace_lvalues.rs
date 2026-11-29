@@ -2419,15 +2419,22 @@ pub trait HeldImpl {
 }
 impl HeldImpl for Ptr<Held> {
     fn new_2(&self) {
-        self.write(Held {
-            ptr: Ptr::<i32>::null(),
-        });
+        {
+            let __f = Ptr::<i32>::null();
+            self.with_mut(|__s| __s.ptr = __f);
+        }
     }
     fn new_1(&self, n: Ptr<i32>) {
-        self.write(Held { ptr: (n).clone() });
+        {
+            let __f = (n).clone();
+            self.with_mut(|__s| __s.ptr = __f);
+        }
     }
     fn new_3(&self, n: Ptr<i32>, mut _a1: i32) {
-        self.write(Held { ptr: (n).clone() });
+        {
+            let __f = (n).clone();
+            self.with_mut(|__s| __s.ptr = __f);
+        }
     }
 }
 pub trait ItemImpl {
@@ -2436,18 +2443,22 @@ pub trait ItemImpl {
 }
 impl ItemImpl for Ptr<Item> {
     fn new_1(&self) {
-        self.write(Item { value: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.value = __f);
+        }
     }
     fn new_2(&self, counter: Ptr<i32>, mut amount: i32) {
-        self.write(Item {
-            value: {
+        {
+            let __f = {
                 {
                     let __rhs = { amount };
                     counter.with_mut(|__v| *__v = *__v + __rhs)
                 };
                 (counter.read())
-            },
-        });
+            };
+            self.with_mut(|__s| __s.value = __f);
+        }
         (*made_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -2459,21 +2470,23 @@ pub trait OwnerImpl {
 }
 impl OwnerImpl for Ptr<Owner> {
     fn new(&self) {
-        self.write(Owner {
-            ptr: Some(Rc::new(RefCell::new({
+        {
+            let __f = Some(Rc::new(RefCell::new({
                 let __v: Value<Temporary> = Rc::new(RefCell::new(<Temporary>::zero_init()));
                 TemporaryImpl::new(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }))),
-        });
+            })));
+            self.with_mut(|__s| __s.ptr = __f);
+        }
     }
     fn value(&self) -> Ptr<i32> {
         return field_ptr!((*self).with(|__s| __s.ptr.clone()).as_pointer(), n);
     }
     fn move_from(&self, _a0: Ptr<Owner>) {
-        self.write(Owner {
-            ptr: field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()),
-        });
+        {
+            let __f = field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take());
+            self.with_mut(|__s| __s.ptr = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<Owner>) -> Ptr<Owner> {
         field!((*self), ptr).with_mut(|__b0| {
@@ -2487,10 +2500,14 @@ pub trait TemporaryImpl {
 }
 impl TemporaryImpl for Ptr<Temporary> {
     fn new(&self) {
-        self.write(Temporary {
-            n: 5,
-            data: Box::new([6, 7]),
-        });
+        {
+            let __f = 5;
+            self.with_mut(|__s| __s.n = __f);
+        }
+        {
+            let __f = Box::new([6, 7]);
+            self.with_mut(|__s| __s.data = __f);
+        }
         (*temporary_calls_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

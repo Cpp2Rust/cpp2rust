@@ -14,16 +14,13 @@ pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
 }
 impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub unsafe fn new(&mut self, mut value: i32) {
-        (self as *mut Self)
-            .write(p11_defaulted_move_constructor_is_trivial_MoveOnly { value: value });
+        (&raw mut self.value).write(value);
     }
     pub unsafe fn move_from(
         &mut self,
         _a0: *mut p11_defaulted_move_constructor_is_trivial_MoveOnly,
     ) {
-        (self as *mut Self).write(p11_defaulted_move_constructor_is_trivial_MoveOnly {
-            value: (*_a0).value,
-        });
+        (&raw mut self.value).write((*_a0).value);
     }
 }
 pub unsafe fn pass_0(

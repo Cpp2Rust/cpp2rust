@@ -83,12 +83,16 @@ pub trait UserDefinedImpl {
 }
 impl UserDefinedImpl for Ptr<UserDefined> {
     fn move_from(&self, _a0: Ptr<UserDefined>) {
-        self.write(UserDefined {
-            a: (0..1)
+        {
+            let __f = (0..1)
                 .map(|__i| field_ref!(_a0, a).decay().offset(__i).read())
-                .collect(),
-            v: field!(_a0, v).with_mut(std::mem::take),
-        });
+                .collect();
+            self.with_mut(|__s| __s.a = __f);
+        }
+        {
+            let __f = field!(_a0, v).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<UserDefined>) -> Ptr<UserDefined> {
         {

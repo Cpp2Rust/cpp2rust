@@ -255,9 +255,10 @@ impl MyContainer_char_Impl for Ptr<MyContainer_char_> {
         };
     }
     fn move_from(&self, _a0: Ptr<MyContainer_char_>) {
-        self.write(MyContainer_char_ {
-            vec_: field!(_a0, vec_).with_mut(std::mem::take),
-        });
+        {
+            let __f = field!(_a0, vec_).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.vec_ = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<MyContainer_char_>) -> Ptr<MyContainer_char_> {
         field!((*self), vec_).with_mut(|__b0| {
@@ -302,9 +303,10 @@ impl MyContainer_float_Impl for Ptr<MyContainer_float_> {
         };
     }
     fn move_from(&self, _a0: Ptr<MyContainer_float_>) {
-        self.write(MyContainer_float_ {
-            vec_: field!(_a0, vec_).with_mut(std::mem::take),
-        });
+        {
+            let __f = field!(_a0, vec_).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.vec_ = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<MyContainer_float_>) -> Ptr<MyContainer_float_> {
         field!((*self), vec_).with_mut(|__b0| {
@@ -349,9 +351,10 @@ impl MyContainer_int_Impl for Ptr<MyContainer_int_> {
         };
     }
     fn move_from(&self, _a0: Ptr<MyContainer_int_>) {
-        self.write(MyContainer_int_ {
-            vec_: field!(_a0, vec_).with_mut(std::mem::take),
-        });
+        {
+            let __f = field!(_a0, vec_).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.vec_ = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<MyContainer_int_>) -> Ptr<MyContainer_int_> {
         field!((*self), vec_).with_mut(|__b0| {

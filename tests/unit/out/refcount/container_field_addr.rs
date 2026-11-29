@@ -63,10 +63,14 @@ pub trait SImpl {
 }
 impl SImpl for Ptr<S> {
     fn move_from(&self, _a0: Ptr<S>) {
-        self.write(S {
-            tag: { (*_a0.upgrade().deref()).tag },
-            v: field!(_a0, v).with_mut(std::mem::take),
-        });
+        {
+            let __f = { (*_a0.upgrade().deref()).tag };
+            self.with_mut(|__s| __s.tag = __f);
+        }
+        {
+            let __f = field!(_a0, v).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S> {
         field!((*self), tag).write({ { (*_a0.upgrade().deref()).tag } });

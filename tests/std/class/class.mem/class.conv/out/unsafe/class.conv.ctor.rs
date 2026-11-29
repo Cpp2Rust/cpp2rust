@@ -8,9 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 impl p1_template_constructor_from_own_type_Probe {
     pub unsafe fn new_1(&mut self, u: *mut p1_template_constructor_from_own_type_Probe) {
-        (self as *mut Self).write(p1_template_constructor_from_own_type_Probe {
-            value: (((*u).value) + (1)),
-        });
+        (&raw mut self.value).write((((*u).value) + (1)));
     }
 }
 #[repr(C)]
@@ -21,7 +19,7 @@ pub struct p1_template_constructor_from_own_type_Probe {
 }
 impl p1_template_constructor_from_own_type_Probe {
     pub unsafe fn new_2(&mut self, mut v: i32) {
-        (self as *mut Self).write(p1_template_constructor_from_own_type_Probe { value: v });
+        (&raw mut self.value).write(v);
     }
 }
 pub unsafe fn test_0() {

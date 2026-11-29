@@ -23,11 +23,9 @@ pub struct Explicit {
 }
 impl Explicit {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Explicit {
-            v: v,
-            inner: Inner { x: ((v) * (10)) },
-            arr: [v, ((v) + (1))],
-        });
+        (&raw mut self.v).write(v);
+        (&raw mut self.inner).write(Inner { x: ((v) * (10)) });
+        (&raw mut self.arr).write([v, ((v) + (1))]);
     }
     pub unsafe fn destructor(&mut self) {}
 }
@@ -56,10 +54,10 @@ pub struct DefaultCopyUserMove {
 }
 impl DefaultCopyUserMove {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(DefaultCopyUserMove { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn move_from(&mut self, o: *mut DefaultCopyUserMove) {
-        (self as *mut Self).write(DefaultCopyUserMove { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
     pub unsafe fn move_assign(&mut self, o: *mut DefaultCopyUserMove) -> *mut DefaultCopyUserMove {
@@ -85,15 +83,13 @@ pub struct UserCopyDefaultMove {
 }
 impl UserCopyDefaultMove {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(UserCopyDefaultMove { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const UserCopyDefaultMove) {
-        (self as *mut Self).write(UserCopyDefaultMove {
-            v: (((*o).v) + (100)),
-        });
+        (&raw mut self.v).write((((*o).v) + (100)));
     }
     pub unsafe fn move_from(&mut self, _a0: *mut UserCopyDefaultMove) {
-        (self as *mut Self).write(UserCopyDefaultMove { v: (*_a0).v });
+        (&raw mut self.v).write((*_a0).v);
     }
     pub unsafe fn copy_assign(
         &mut self,
@@ -132,24 +128,22 @@ pub struct Buffer {
 }
 impl Buffer {
     pub unsafe fn new(&mut self, mut n: i32) {
-        (self as *mut Self).write(Buffer {
-            data: vec![n; (n as usize)],
-            rows: Vec::new(),
-            n: n,
-            arr: [n, ((n) + (1))],
-        });
+        (&raw mut self.data).write(vec![n; (n as usize)]);
+        (&raw mut self.rows).write(Vec::new());
+        (&raw mut self.n).write(n);
+        (&raw mut self.arr).write([n, ((n) + (1))]);
         {
             let a0_clone = self.data.clone();
             self.rows.push(a0_clone)
         };
     }
     pub unsafe fn move_from(&mut self, _a0: *mut Buffer) {
-        (self as *mut Self).write(Buffer {
-            data: std::mem::take(&mut (*_a0).data),
-            rows: std::mem::take(&mut (*_a0).rows),
-            n: (*_a0).n,
-            arr: std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).arr[(__i)]),
-        });
+        (&raw mut self.data).write(std::mem::take(&mut (*_a0).data));
+        (&raw mut self.rows).write(std::mem::take(&mut (*_a0).rows));
+        (&raw mut self.n).write((*_a0).n);
+        (&raw mut self.arr).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0).arr[(__i)]
+        }));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Buffer) -> *mut Buffer {
         {
@@ -180,12 +174,12 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn move_from(&mut self, _a0: *mut Owner) {
-        (self as *mut Self).write(Owner {
-            data: std::mem::take(&mut (*_a0).data),
-            n: (*_a0).n,
-            arr: std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).arr[(__i)]),
-            p: (*_a0).p.take(),
-        });
+        (&raw mut self.data).write(std::mem::take(&mut (*_a0).data));
+        (&raw mut self.n).write((*_a0).n);
+        (&raw mut self.arr).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0).arr[(__i)]
+        }));
+        (&raw mut self.p).write((*_a0).p.take());
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Owner) -> *mut Owner {
         {
@@ -215,9 +209,7 @@ pub struct Copyable {
 }
 impl Copyable {
     pub unsafe fn move_from(&mut self, _a0: *mut Copyable) {
-        (self as *mut Self).write(Copyable {
-            data: std::mem::take(&mut (*_a0).data),
-        });
+        (&raw mut self.data).write(std::mem::take(&mut (*_a0).data));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Copyable) -> *mut Copyable {
         {
@@ -244,22 +236,18 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Holder {
-            inner: Inner { x: v },
-            e: {
-                let mut __v: Explicit = <Explicit>::zero_init();
-                Explicit::new(&mut __v, { v });
-                __v
-            },
-            p: None,
+        (&raw mut self.inner).write(Inner { x: v });
+        (&raw mut self.e).write({
+            let mut __v: Explicit = <Explicit>::zero_init();
+            Explicit::new(&mut __v, { v });
+            __v
         });
+        (&raw mut self.p).write(None);
     }
     pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
-        (self as *mut Self).write(Holder {
-            inner: (*_a0).inner,
-            e: (*_a0).e.clone(),
-            p: (*_a0).p.take(),
-        });
+        (&raw mut self.inner).write((*_a0).inner);
+        (&raw mut self.e).write((*_a0).e.clone());
+        (&raw mut self.p).write((*_a0).p.take());
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
         self.inner = (*_a0).inner;

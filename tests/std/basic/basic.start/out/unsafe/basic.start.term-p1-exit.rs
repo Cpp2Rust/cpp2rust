@@ -13,7 +13,7 @@ pub struct Tracker {
 }
 impl Tracker {
     pub unsafe fn new(&mut self, mut tag: i32) {
-        (self as *mut Self).write(Tracker { tag: tag });
+        (&raw mut self.tag).write(tag);
         (unsafe { libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag)) });
     }
     pub unsafe fn destructor(&mut self) {

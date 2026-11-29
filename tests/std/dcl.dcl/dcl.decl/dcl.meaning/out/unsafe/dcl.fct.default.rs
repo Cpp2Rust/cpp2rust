@@ -112,7 +112,7 @@ pub struct p9_evaluated_each_time_called_Widget {
 }
 impl p9_evaluated_each_time_called_Widget {
     pub unsafe fn new(&mut self, mut id: i32) {
-        (self as *mut Self).write(p9_evaluated_each_time_called_Widget { id: id });
+        (&raw mut self.id).write(id);
     }
 }
 impl Default for p9_evaluated_each_time_called_Widget {

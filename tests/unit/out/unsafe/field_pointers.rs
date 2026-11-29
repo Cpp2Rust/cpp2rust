@@ -44,14 +44,16 @@ impl Outer {
         };
     }
     pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
-        (self as *mut Self).write(Outer {
-            x: (*_a0).x,
-            inner: (*_a0).inner,
-            items: std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).items[(__i)]),
-            v: std::mem::take(&mut (*_a0).v),
-            cursor: (*_a0).cursor,
-            buf: std::array::from_fn::<_, 4, _>(|__i: usize| (*_a0).buf[(__i)]),
-        });
+        (&raw mut self.x).write((*_a0).x);
+        (&raw mut self.inner).write((*_a0).inner);
+        (&raw mut self.items).write(std::array::from_fn::<_, 3, _>(|__i: usize| {
+            (*_a0).items[(__i)]
+        }));
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
+        (&raw mut self.cursor).write((*_a0).cursor);
+        (&raw mut self.buf).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
+            (*_a0).buf[(__i)]
+        }));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         self.x = (*_a0).x;

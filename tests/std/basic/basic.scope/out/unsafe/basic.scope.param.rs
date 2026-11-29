@@ -14,11 +14,7 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub unsafe fn new(&mut self, mut amount: i32) {
-        (self as *mut Self).write(
-            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-                amount: ((amount) + (1)),
-            },
-        );
+        (&raw mut self.amount).write(((amount) + (1)));
         amount += 10;
         assert!(((amount) == (14)));
         assert!(((self.amount) == (5)));

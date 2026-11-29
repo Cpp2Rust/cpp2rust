@@ -101,17 +101,22 @@ pub trait ChainImpl {
 }
 impl ChainImpl for Ptr<Chain> {
     fn new(&self, mut v: i32) {
-        self.write(Chain { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<Chain>) {
-        self.write(Chain {
-            v: (o.with(|__s| __s.v) + 100),
-        });
+        {
+            let __f = (o.with(|__s| __s.v) + 100);
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_from(&self, o: Ptr<Chain>) {
-        self.write(Chain {
-            v: (o.with(|__s| __s.v) + 1),
-        });
+        {
+            let __f = (o.with(|__s| __s.v) + 1);
+            self.with_mut(|__s| __s.v = __f);
+        }
         field!(o, v).write(0);
     }
     fn add_4(&self, mut n: i32) -> Ptr<Chain> {

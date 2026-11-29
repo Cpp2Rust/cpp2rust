@@ -308,18 +308,23 @@ pub trait KeyImpl {
 }
 impl KeyImpl for Ptr<Key> {
     fn new(&self, mut k: i32) {
-        self.write(Key { k: k });
+        {
+            let __f = k;
+            self.with_mut(|__s| __s.k = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<Key>) {
-        self.write(Key {
-            k: o.with(|__s| __s.k),
-        });
+        {
+            let __f = o.with(|__s| __s.k);
+            self.with_mut(|__s| __s.k = __f);
+        }
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn move_from(&self, o: Ptr<Key>) {
-        self.write(Key {
-            k: o.with(|__s| __s.k),
-        });
+        {
+            let __f = o.with(|__s| __s.k);
+            self.with_mut(|__s| __s.k = __f);
+        }
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn operator_lt(&self, o: Ptr<Key>) -> bool {

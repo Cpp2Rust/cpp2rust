@@ -14,7 +14,7 @@ pub struct Celsius {
 }
 impl Celsius {
     pub unsafe fn new(&mut self, mut d: i32) {
-        (self as *mut Self).write(Celsius { degrees: d });
+        (&raw mut self.degrees).write(d);
     }
 }
 #[repr(C)]
@@ -36,7 +36,7 @@ pub struct Label {
 }
 impl Label {
     pub unsafe fn new(&mut self, c: *const Celsius) {
-        (self as *mut Self).write(Label { id: (*c).degrees });
+        (&raw mut self.id).write((*c).degrees);
     }
 }
 #[repr(C)]
@@ -49,16 +49,12 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn new_1(&mut self, c: *const Celsius) {
-        (self as *mut Self).write(Owner {
-            taken: 0,
-            copied: (*c).degrees,
-        });
+        (&raw mut self.taken).write(0);
+        (&raw mut self.copied).write((*c).degrees);
     }
     pub unsafe fn new_2(&mut self, c: *mut Celsius) {
-        (self as *mut Self).write(Owner {
-            taken: (*c).degrees,
-            copied: 0,
-        });
+        (&raw mut self.taken).write((*c).degrees);
+        (&raw mut self.copied).write(0);
     }
 }
 #[repr(C)]
@@ -69,7 +65,7 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn new(&mut self, mut c: Celsius) {
-        (self as *mut Self).write(Holder { value: c.degrees });
+        (&raw mut self.value).write(c.degrees);
     }
 }
 #[repr(C)]
@@ -80,7 +76,7 @@ pub struct Fallback {
 }
 impl Fallback {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Fallback { value: v });
+        (&raw mut self.value).write(v);
     }
 }
 impl Default for Fallback {
@@ -107,15 +103,13 @@ pub struct Observer {
 }
 impl Observer {
     pub unsafe fn new(&mut self, c: *mut Counter) {
-        (self as *mut Self).write(Observer { seen: (*c).hits });
+        (&raw mut self.seen).write((*c).hits);
         (*c).hits.postfix_inc();
     }
 }
 impl Tag {
     pub unsafe fn new(&mut self, u: *const Celsius) {
-        (self as *mut Self).write(Tag {
-            code: (((*u).degrees) + (100)),
-        });
+        (&raw mut self.code).write((((*u).degrees) + (100)));
     }
 }
 #[repr(C)]
@@ -132,7 +126,7 @@ pub struct Name {
 }
 impl Name {
     pub unsafe fn new(&mut self, mut s: *const libc::c_char) {
-        (self as *mut Self).write(Name { len: 0 });
+        (&raw mut self.len).write(0);
         'loop_: while ((*s.offset((self.len) as isize)) != 0) {
             self.len.prefix_inc();
         }

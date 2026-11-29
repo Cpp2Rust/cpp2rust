@@ -35,7 +35,10 @@ pub trait SImpl {
 }
 impl SImpl for Ptr<S> {
     fn new(&self, x: Ptr<i32>) {
-        self.write(S { r: (x).clone() });
+        {
+            let __f = (x).clone();
+            self.with_mut(|__s| __s.r = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

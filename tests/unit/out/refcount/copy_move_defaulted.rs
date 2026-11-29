@@ -532,26 +532,46 @@ pub trait BufferImpl {
 }
 impl BufferImpl for Ptr<Buffer> {
     fn new(&self, mut n: i32) {
-        self.write(Buffer {
-            data: vec![n; (n as usize)],
-            rows: Vec::new(),
-            n: n,
-            arr: Box::new([n, (n + 1)]),
-        });
+        {
+            let __f = vec![n; (n as usize)];
+            self.with_mut(|__s| __s.data = __f);
+        }
+        {
+            let __f = Vec::new();
+            self.with_mut(|__s| __s.rows = __f);
+        }
+        {
+            let __f = n;
+            self.with_mut(|__s| __s.n = __f);
+        }
+        {
+            let __f = Box::new([n, (n + 1)]);
+            self.with_mut(|__s| __s.arr = __f);
+        }
         {
             let a0_clone = (*(*self).upgrade().deref()).data.clone();
             field!((*self), rows).with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(a0_clone))
         };
     }
     fn move_from(&self, _a0: Ptr<Buffer>) {
-        self.write(Buffer {
-            data: field!(_a0, data).with_mut(std::mem::take),
-            rows: field!(_a0, rows).with_mut(std::mem::take),
-            n: { (*_a0.upgrade().deref()).n },
-            arr: Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+        {
+            let __f = field!(_a0, data).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.data = __f);
+        }
+        {
+            let __f = field!(_a0, rows).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.rows = __f);
+        }
+        {
+            let __f = { (*_a0.upgrade().deref()).n };
+            self.with_mut(|__s| __s.n = __f);
+        }
+        {
+            let __f = Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
                 (*_a0.upgrade().deref()).arr[(__i) as usize]
-            })),
-        });
+            }));
+            self.with_mut(|__s| __s.arr = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<Buffer>) -> Ptr<Buffer> {
         field!((*self), data).with_mut(|__b0| {
@@ -575,9 +595,10 @@ pub trait CopyableImpl {
 }
 impl CopyableImpl for Ptr<Copyable> {
     fn move_from(&self, _a0: Ptr<Copyable>) {
-        self.write(Copyable {
-            data: field!(_a0, data).with_mut(std::mem::take),
-        });
+        {
+            let __f = field!(_a0, data).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.data = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<Copyable>) -> Ptr<Copyable> {
         field!((*self), data).with_mut(|__b0| {
@@ -593,12 +614,16 @@ pub trait DefaultCopyUserMoveImpl {
 }
 impl DefaultCopyUserMoveImpl for Ptr<DefaultCopyUserMove> {
     fn new(&self, mut v: i32) {
-        self.write(DefaultCopyUserMove { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_from(&self, o: Ptr<DefaultCopyUserMove>) {
-        self.write(DefaultCopyUserMove {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
         field!(o, v).write(0);
     }
     fn move_assign(&self, o: Ptr<DefaultCopyUserMove>) -> Ptr<DefaultCopyUserMove> {
@@ -613,11 +638,18 @@ pub trait ExplicitImpl {
 }
 impl ExplicitImpl for Ptr<Explicit> {
     fn new(&self, mut v: i32) {
-        self.write(Explicit {
-            v: v,
-            inner: Inner { x: (v * 10) },
-            arr: Box::new([v, (v + 1)]),
-        });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = Inner { x: (v * 10) };
+            self.with_mut(|__s| __s.inner = __f);
+        }
+        {
+            let __f = Box::new([v, (v + 1)]);
+            self.with_mut(|__s| __s.arr = __f);
+        }
     }
     fn destructor(&self) {}
 }
@@ -629,22 +661,36 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn new(&self, mut v: i32) {
-        self.write(Holder {
-            inner: Inner { x: v },
-            e: {
+        {
+            let __f = Inner { x: v };
+            self.with_mut(|__s| __s.inner = __f);
+        }
+        {
+            let __f = {
                 let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
                 ExplicitImpl::new(&__v.as_pointer(), { v });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            p: None,
-        });
+            };
+            self.with_mut(|__s| __s.e = __f);
+        }
+        {
+            let __f = None;
+            self.with_mut(|__s| __s.p = __f);
+        }
     }
     fn move_from(&self, _a0: Ptr<Holder>) {
-        self.write(Holder {
-            inner: { (*_a0.upgrade().deref()).inner },
-            e: { (*_a0.upgrade().deref()).e.clone() },
-            p: field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()),
-        });
+        {
+            let __f = { (*_a0.upgrade().deref()).inner };
+            self.with_mut(|__s| __s.inner = __f);
+        }
+        {
+            let __f = { (*_a0.upgrade().deref()).e.clone() };
+            self.with_mut(|__s| __s.e = __f);
+        }
+        {
+            let __f = field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+            self.with_mut(|__s| __s.p = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), inner).write({ { (*_a0.upgrade().deref()).inner } });
@@ -664,14 +710,24 @@ pub trait OwnerImpl {
 }
 impl OwnerImpl for Ptr<Owner> {
     fn move_from(&self, _a0: Ptr<Owner>) {
-        self.write(Owner {
-            data: field!(_a0, data).with_mut(std::mem::take),
-            n: { (*_a0.upgrade().deref()).n },
-            arr: Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+        {
+            let __f = field!(_a0, data).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.data = __f);
+        }
+        {
+            let __f = { (*_a0.upgrade().deref()).n };
+            self.with_mut(|__s| __s.n = __f);
+        }
+        {
+            let __f = Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
                 (*_a0.upgrade().deref()).arr[(__i) as usize]
-            })),
-            p: field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()),
-        });
+            }));
+            self.with_mut(|__s| __s.arr = __f);
+        }
+        {
+            let __f = field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+            self.with_mut(|__s| __s.p = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<Owner>) -> Ptr<Owner> {
         field!((*self), data).with_mut(|__b0| {
@@ -698,17 +754,22 @@ pub trait UserCopyDefaultMoveImpl {
 }
 impl UserCopyDefaultMoveImpl for Ptr<UserCopyDefaultMove> {
     fn new(&self, mut v: i32) {
-        self.write(UserCopyDefaultMove { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<UserCopyDefaultMove>) {
-        self.write(UserCopyDefaultMove {
-            v: (o.with(|__s| __s.v) + 100),
-        });
+        {
+            let __f = (o.with(|__s| __s.v) + 100);
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_from(&self, _a0: Ptr<UserCopyDefaultMove>) {
-        self.write(UserCopyDefaultMove {
-            v: { (*_a0.upgrade().deref()).v },
-        });
+        {
+            let __f = { (*_a0.upgrade().deref()).v };
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn copy_assign(&self, o: Ptr<UserCopyDefaultMove>) -> Ptr<UserCopyDefaultMove> {
         field!((*self), v).write({ (o.with(|__s| __s.v) + 100) });

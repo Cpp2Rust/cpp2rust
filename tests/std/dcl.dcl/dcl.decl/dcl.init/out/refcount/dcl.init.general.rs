@@ -421,7 +421,10 @@ impl p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl
     for Ptr<p9_1_2_zero_then_default_initialized_LeavesMemberAlone>
 {
     fn new(&self) {
-        self.write(p9_1_2_zero_then_default_initialized_LeavesMemberAlone { untouched: 0_i32 });
+        {
+            let __f = 0_i32;
+            self.with_mut(|__s| __s.untouched = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {

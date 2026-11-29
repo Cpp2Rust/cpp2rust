@@ -14,10 +14,8 @@ pub struct NonCopy {
 }
 impl NonCopy {
     pub unsafe fn move_from(&mut self, _a0: *mut NonCopy) {
-        (self as *mut Self).write(NonCopy {
-            data: std::mem::take(&mut (*_a0).data),
-            tag: (*_a0).tag,
-        });
+        (&raw mut self.data).write(std::mem::take(&mut (*_a0).data));
+        (&raw mut self.tag).write((*_a0).tag);
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut NonCopy) -> *mut NonCopy {
         {

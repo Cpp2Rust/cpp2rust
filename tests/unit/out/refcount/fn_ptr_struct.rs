@@ -113,12 +113,16 @@ pub trait MoveOnlyImpl {
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
     fn new(&self, mut data: i32) {
-        self.write(MoveOnly { data_: data });
+        {
+            let __f = data;
+            self.with_mut(|__s| __s.data_ = __f);
+        }
     }
     fn move_from(&self, x: Ptr<MoveOnly>) {
-        self.write(MoveOnly {
-            data_: x.with(|__s| __s.data_),
-        });
+        {
+            let __f = x.with(|__s| __s.data_);
+            self.with_mut(|__s| __s.data_ = __f);
+        }
         field!(x, data_).write(0);
     }
     fn get(&self) -> i32 {

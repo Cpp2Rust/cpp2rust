@@ -24,14 +24,14 @@ pub struct Elem {
 }
 impl Elem {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Elem { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const Elem) {
-        (self as *mut Self).write(Elem { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn move_from(&mut self, o: *mut Elem) {
-        (self as *mut Self).write(Elem { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Elem) -> *mut Elem {

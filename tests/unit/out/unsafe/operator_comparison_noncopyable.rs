@@ -20,12 +20,10 @@ pub struct S {
 }
 impl S {
     pub unsafe fn new(&mut self, mut data: i32) {
-        (self as *mut Self).write(S { data_: data });
+        (&raw mut self.data_).write(data);
     }
     pub unsafe fn move_from(&mut self, _a0: *mut S) {
-        (self as *mut Self).write(S {
-            data_: (*_a0).data_,
-        });
+        (&raw mut self.data_).write((*_a0).data_);
     }
 }
 impl std::cmp::Ord for S {

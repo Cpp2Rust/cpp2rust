@@ -74,12 +74,16 @@ impl p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl
     for Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>
 {
     fn new(&self, mut value: i32) {
-        self.write(p11_defaulted_move_constructor_is_trivial_MoveOnly { value: value });
+        {
+            let __f = value;
+            self.with_mut(|__s| __s.value = __f);
+        }
     }
     fn move_from(&self, _a0: Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>) {
-        self.write(p11_defaulted_move_constructor_is_trivial_MoveOnly {
-            value: { (*_a0.upgrade().deref()).value },
-        });
+        {
+            let __f = { (*_a0.upgrade().deref()).value };
+            self.with_mut(|__s| __s.value = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

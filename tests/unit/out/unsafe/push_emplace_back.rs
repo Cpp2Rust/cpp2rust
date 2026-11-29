@@ -27,10 +27,8 @@ pub struct JPEGData {
 }
 impl JPEGData {
     pub unsafe fn move_from(&mut self, _a0: *mut JPEGData) {
-        (self as *mut Self).write(JPEGData {
-            com_data: std::mem::take(&mut (*_a0).com_data),
-            app_data: std::mem::take(&mut (*_a0).app_data),
-        });
+        (&raw mut self.com_data).write(std::mem::take(&mut (*_a0).com_data));
+        (&raw mut self.app_data).write(std::mem::take(&mut (*_a0).app_data));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut JPEGData) -> *mut JPEGData {
         {
@@ -116,22 +114,16 @@ pub struct Pair {
 }
 impl Pair {
     pub unsafe fn new_2(&mut self) {
-        (self as *mut Self).write(Pair {
-            first: -1_i32,
-            second: -1_i32,
-        });
+        (&raw mut self.first).write(-1_i32);
+        (&raw mut self.second).write(-1_i32);
     }
     pub unsafe fn new_1(&mut self, mut a: i32) {
-        (self as *mut Self).write(Pair {
-            first: a,
-            second: 0,
-        });
+        (&raw mut self.first).write(a);
+        (&raw mut self.second).write(0);
     }
     pub unsafe fn new_3(&mut self, mut a: i32, mut b: i32) {
-        (self as *mut Self).write(Pair {
-            first: a,
-            second: ((b) * (2)),
-        });
+        (&raw mut self.first).write(a);
+        (&raw mut self.second).write(((b) * (2)));
     }
 }
 impl Default for Pair {
@@ -227,10 +219,8 @@ pub struct Bytes {
 }
 impl Bytes {
     pub unsafe fn move_from(&mut self, _a0: *mut Bytes) {
-        (self as *mut Self).write(Bytes {
-            v: std::mem::take(&mut (*_a0).v),
-            b: std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).b[(__i)]),
-        });
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
+        (&raw mut self.b).write(std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).b[(__i)]));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Bytes) -> *mut Bytes {
         {
@@ -282,10 +272,9 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn new(&mut self, mut _a0: i32) {
-        (self as *mut Self).write(Counted {
-            seen: (*(*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_16)).cast_const())
-                .len(),
-        });
+        (&raw mut self.seen).write(
+            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_16)).cast_const()).len(),
+        );
     }
 }
 impl Counted {}

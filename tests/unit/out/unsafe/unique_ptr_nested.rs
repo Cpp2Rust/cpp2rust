@@ -19,9 +19,7 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
-        (self as *mut Self).write(Outer {
-            inner: (*_a0).inner.take(),
-        });
+        (&raw mut self.inner).write((*_a0).inner.take());
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {

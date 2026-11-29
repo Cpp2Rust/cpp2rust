@@ -40,10 +40,10 @@ pub struct MoveOnly {
 }
 impl MoveOnly {
     pub unsafe fn new(&mut self, mut data: i32) {
-        (self as *mut Self).write(MoveOnly { data_: data });
+        (&raw mut self.data_).write(data);
     }
     pub unsafe fn move_from(&mut self, x: *mut MoveOnly) {
-        (self as *mut Self).write(MoveOnly { data_: (*x).data_ });
+        (&raw mut self.data_).write((*x).data_);
         (*x).data_ = 0;
     }
     pub unsafe fn get(&self) -> i32 {

@@ -33,7 +33,7 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn new(&mut self, mut s: S) {
-        (self as *mut Self).write(Holder { v: s.v });
+        (&raw mut self.v).write(s.v);
     }
     pub unsafe fn add(&self, mut s: S) -> i32 {
         return ((self.v) + (s.v));

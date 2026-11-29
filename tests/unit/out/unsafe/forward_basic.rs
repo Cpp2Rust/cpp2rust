@@ -19,25 +19,19 @@ pub struct Tracked {
 }
 impl Tracked {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Tracked {
-            v: v,
-            copies: 0,
-            moves: 0,
-        });
+        (&raw mut self.v).write(v);
+        (&raw mut self.copies).write(0);
+        (&raw mut self.moves).write(0);
     }
     pub unsafe fn copy_from(&mut self, o: *const Tracked) {
-        (self as *mut Self).write(Tracked {
-            v: (*o).v,
-            copies: (((*o).copies) + (1)),
-            moves: (*o).moves,
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((((*o).copies) + (1)));
+        (&raw mut self.moves).write((*o).moves);
     }
     pub unsafe fn move_from(&mut self, o: *mut Tracked) {
-        (self as *mut Self).write(Tracked {
-            v: (*o).v,
-            copies: (*o).copies,
-            moves: (((*o).moves) + (1)),
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((*o).copies);
+        (&raw mut self.moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
 }
@@ -58,23 +52,19 @@ pub unsafe fn chosen_overload_1(_a0: *mut Tracked) -> Overload {
 }
 impl Holder {
     pub unsafe fn new_1(&mut self, x: *mut Tracked) {
-        (self as *mut Self).write(Holder {
-            t: {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::copy_from(&mut __v, { x });
-                __v
-            },
+        (&raw mut self.t).write({
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::copy_from(&mut __v, { x });
+            __v
         });
     }
 }
 impl Holder {
     pub unsafe fn new_2(&mut self, x: *mut Tracked) {
-        (self as *mut Self).write(Holder {
-            t: {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::move_from(&mut __v, { x });
-                __v
-            },
+        (&raw mut self.t).write({
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::move_from(&mut __v, { x });
+            __v
         });
     }
 }
@@ -89,12 +79,10 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
-        (self as *mut Self).write(Holder {
-            t: {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::move_from(&mut __v, { &mut (*_a0).t });
-                __v
-            },
+        (&raw mut self.t).write({
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::move_from(&mut __v, { &mut (*_a0).t });
+            __v
         });
     }
 }

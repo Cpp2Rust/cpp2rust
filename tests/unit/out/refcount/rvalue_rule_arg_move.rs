@@ -86,18 +86,23 @@ pub trait ElemImpl {
 }
 impl ElemImpl for Ptr<Elem> {
     fn new(&self, mut v: i32) {
-        self.write(Elem { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<Elem>) {
-        self.write(Elem {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn move_from(&self, o: Ptr<Elem>) {
-        self.write(Elem {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem> {

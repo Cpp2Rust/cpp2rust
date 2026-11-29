@@ -49,12 +49,10 @@ pub struct p10_move_constructor_A {
 }
 impl p10_move_constructor_A {
     pub unsafe fn new(&mut self, mut value: i32) {
-        (self as *mut Self).write(p10_move_constructor_A { value: value });
+        (&raw mut self.value).write(value);
     }
     pub unsafe fn move_from(&mut self, other: *mut p10_move_constructor_A) {
-        (self as *mut Self).write(p10_move_constructor_A {
-            value: (*other).value,
-        });
+        (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
 }

@@ -15,13 +15,12 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn new(&mut self, mut x: i32, mut y: i32) {
-        (self as *mut Self).write(Counted { x: x, y: y });
+        (&raw mut self.x).write(x);
+        (&raw mut self.y).write(y);
     }
     pub unsafe fn copy_from(&mut self, other: *const Counted) {
-        (self as *mut Self).write(Counted {
-            x: (((*other).x) * (2)),
-            y: (((*other).y) * (2)),
-        });
+        (&raw mut self.x).write((((*other).x) * (2)));
+        (&raw mut self.y).write((((*other).y) * (2)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Counted) -> *mut Counted {

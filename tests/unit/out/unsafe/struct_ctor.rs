@@ -14,7 +14,8 @@ pub struct StructWithCtor {
 }
 impl StructWithCtor {
     pub unsafe fn new(&mut self, mut x1: i32, mut x2: i32) {
-        (self as *mut Self).write(StructWithCtor { x1_: x1, x2_: x2 });
+        (&raw mut self.x1_).write(x1);
+        (&raw mut self.x2_).write(x2);
         self.x1_.prefix_inc();
         self.x2_.prefix_dec();
     }
@@ -36,7 +37,7 @@ pub struct Value_ {
 }
 impl Value_ {
     pub unsafe fn new(&mut self, mut u: i32) {
-        (self as *mut Self).write(Value_ { v: u });
+        (&raw mut self.v).write(u);
     }
 }
 #[repr(C)]
@@ -47,17 +48,15 @@ pub struct Ptr_ {
 }
 impl Ptr_ {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(Ptr_ {
-            v1: {
-                let mut __v: Value_ = <Value_>::zero_init();
-                Value_::new(&mut __v, { 11 });
-                __v
-            },
-            v2: {
-                let mut __v: Value_ = <Value_>::zero_init();
-                Value_::new(&mut __v, { 22 });
-                __v
-            },
+        (&raw mut self.v1).write({
+            let mut __v: Value_ = <Value_>::zero_init();
+            Value_::new(&mut __v, { 11 });
+            __v
+        });
+        (&raw mut self.v2).write({
+            let mut __v: Value_ = <Value_>::zero_init();
+            Value_::new(&mut __v, { 22 });
+            __v
         });
     }
 }

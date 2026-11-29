@@ -214,7 +214,10 @@ pub trait TrackerImpl {
 }
 impl TrackerImpl for Ptr<Tracker> {
     fn new(&self, mut tag: i32) {
-        self.write(Tracker { tag: tag });
+        {
+            let __f = tag;
+            self.with_mut(|__s| __s.tag = __f);
+        }
         printf!(b"construct %d\n", tag);
     }
     fn destructor(&self) {

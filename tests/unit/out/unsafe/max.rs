@@ -24,10 +24,10 @@ pub struct Bag {
 }
 impl Bag {
     pub unsafe fn new(&mut self, mut n: i32) {
-        (self as *mut Self).write(Bag { n: n });
+        (&raw mut self.n).write(n);
     }
     pub unsafe fn copy_from(&mut self, o: *const Bag) {
-        (self as *mut Self).write(Bag { n: (*o).n });
+        (&raw mut self.n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Bag) -> *mut Bag {

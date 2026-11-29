@@ -21,25 +21,19 @@ pub struct Tracked {
 }
 impl Tracked {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Tracked {
-            v: v,
-            copies: 0,
-            moves: 0,
-        });
+        (&raw mut self.v).write(v);
+        (&raw mut self.copies).write(0);
+        (&raw mut self.moves).write(0);
     }
     pub unsafe fn copy_from(&mut self, o: *const Tracked) {
-        (self as *mut Self).write(Tracked {
-            v: (*o).v,
-            copies: (((*o).copies) + (1)),
-            moves: (*o).moves,
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((((*o).copies) + (1)));
+        (&raw mut self.moves).write((*o).moves);
     }
     pub unsafe fn move_from(&mut self, o: *mut Tracked) {
-        (self as *mut Self).write(Tracked {
-            v: (*o).v,
-            copies: (*o).copies,
-            moves: (((*o).moves) + (1)),
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((*o).copies);
+        (&raw mut self.moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
 }
@@ -100,17 +94,15 @@ pub unsafe fn forward_pack_7(
 }
 impl Pair {
     pub unsafe fn new(&mut self, x: *mut Tracked, y: *mut Tracked) {
-        (self as *mut Self).write(Pair {
-            a: {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::copy_from(&mut __v, { x });
-                __v
-            },
-            b: {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::move_from(&mut __v, { y });
-                __v
-            },
+        (&raw mut self.a).write({
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::copy_from(&mut __v, { x });
+            __v
+        });
+        (&raw mut self.b).write({
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::move_from(&mut __v, { y });
+            __v
         });
     }
 }
@@ -122,17 +114,15 @@ pub struct Pair {
 }
 impl Pair {
     pub unsafe fn move_from(&mut self, _a0: *mut Pair) {
-        (self as *mut Self).write(Pair {
-            a: {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::move_from(&mut __v, { &mut (*_a0).a });
-                __v
-            },
-            b: {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::move_from(&mut __v, { &mut (*_a0).b });
-                __v
-            },
+        (&raw mut self.a).write({
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::move_from(&mut __v, { &mut (*_a0).a });
+            __v
+        });
+        (&raw mut self.b).write({
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::move_from(&mut __v, { &mut (*_a0).b });
+            __v
         });
     }
 }

@@ -49,9 +49,10 @@ impl p2_reference_does_not_instantiate_HolderImpl
     for Ptr<p2_reference_does_not_instantiate_Holder>
 {
     fn move_from(&self, _a0: Ptr<p2_reference_does_not_instantiate_Holder>) {
-        self.write(p2_reference_does_not_instantiate_Holder {
-            member: { (*_a0.upgrade().deref()).member },
-        });
+        {
+            let __f = { (*_a0.upgrade().deref()).member };
+            self.with_mut(|__s| __s.member = __f);
+        }
     }
 }
 pub trait p2_reference_does_not_instantiate_MemberImpl {
@@ -61,7 +62,10 @@ impl p2_reference_does_not_instantiate_MemberImpl
     for Ptr<p2_reference_does_not_instantiate_Member>
 {
     fn new_1(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>) {
-        self.write(p2_reference_does_not_instantiate_Member { value: 2 });
+        {
+            let __f = 2;
+            self.with_mut(|__s| __s.value = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

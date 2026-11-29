@@ -67,12 +67,12 @@ unsafe fn main_0() -> i32 {
 }
 impl S {
     pub unsafe fn new(&mut self, mut x: i32) {
-        (self as *mut Self).write(S { v: x });
+        (&raw mut self.v).write(x);
     }
 }
 impl Derived {
     pub unsafe fn new(&mut self, mut factor: i32) {
-        (self as *mut Self).write(Derived { factor: factor });
+        (&raw mut self.factor).write(factor);
     }
 }
 impl S {}

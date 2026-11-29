@@ -14,10 +14,8 @@ pub struct UserDefined {
 }
 impl UserDefined {
     pub unsafe fn move_from(&mut self, _a0: *mut UserDefined) {
-        (self as *mut Self).write(UserDefined {
-            a: (*_a0).a.clone(),
-            v: std::mem::take(&mut (*_a0).v),
-        });
+        (&raw mut self.a).write((*_a0).a.clone());
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut UserDefined) -> *mut UserDefined {
         {

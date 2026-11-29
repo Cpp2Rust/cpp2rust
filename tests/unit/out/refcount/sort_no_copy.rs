@@ -567,9 +567,10 @@ pub trait BagImpl {
 }
 impl BagImpl for Ptr<Bag> {
     fn move_from(&self, _a0: Ptr<Bag>) {
-        self.write(Bag {
-            items: field!(_a0, items).with_mut(std::mem::take),
-        });
+        {
+            let __f = field!(_a0, items).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.items = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag> {
         field!((*self), items).with_mut(|__b0| {
@@ -585,12 +586,16 @@ pub trait MoveOnlyImpl {
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
     fn new(&self, mut v: i32) {
-        self.write(MoveOnly { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_from(&self, _a0: Ptr<MoveOnly>) {
-        self.write(MoveOnly {
-            v: { (*_a0.upgrade().deref()).v },
-        });
+        {
+            let __f = { (*_a0.upgrade().deref()).v };
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
         field!((*self), v).write({ { (*_a0.upgrade().deref()).v } });
@@ -607,21 +612,29 @@ pub trait TrackedImpl {
 }
 impl TrackedImpl for Ptr<Tracked> {
     fn new_2(&self) {
-        self.write(Tracked { v: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn new_1(&self, mut v: i32) {
-        self.write(Tracked { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<Tracked>) {
-        self.write(Tracked {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn move_from(&self, o: Ptr<Tracked>) {
-        self.write(Tracked {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn copy_assign(&self, o: Ptr<Tracked>) -> Ptr<Tracked> {
         field!((*self), v).write({ o.with(|__s| __s.v) });

@@ -71,9 +71,10 @@ pub trait PtrCtor_unsigned_long_Impl {
 }
 impl PtrCtor_unsigned_long_Impl for Ptr<PtrCtor_unsigned_long_> {
     fn new(&self, mut p: Ptr<u64>) {
-        self.write(PtrCtor_unsigned_long_ {
-            v: (elem!(p, 1).read()),
-        });
+        {
+            let __f = (elem!(p, 1).read());
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
 }
 pub trait RefCtor_unsigned_long_Impl {
@@ -81,9 +82,10 @@ pub trait RefCtor_unsigned_long_Impl {
 }
 impl RefCtor_unsigned_long_Impl for Ptr<RefCtor_unsigned_long_> {
     fn new(&self, x: Ptr<u64>) {
-        self.write(RefCtor_unsigned_long_ {
-            v: (x.read()).wrapping_add(1_u64),
-        });
+        {
+            let __f = (x.read()).wrapping_add(1_u64);
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

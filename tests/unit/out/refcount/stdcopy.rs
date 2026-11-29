@@ -102,7 +102,10 @@ pub trait DegreesImpl {
 }
 impl DegreesImpl for Ptr<Degrees> {
     fn new(&self, mut v: i32) {
-        self.write(Degrees { value: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.value = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

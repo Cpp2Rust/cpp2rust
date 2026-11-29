@@ -211,22 +211,34 @@ pub trait CountedImpl {
 }
 impl CountedImpl for Ptr<Counted> {
     fn new(&self) {
-        self.write(Counted {
-            copies: 0,
-            moves: 0,
-        });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.moves = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<Counted>) {
-        self.write(Counted {
-            copies: (o.with(|__s| __s.copies) + 1),
-            moves: o.with(|__s| __s.moves),
-        });
+        {
+            let __f = (o.with(|__s| __s.copies) + 1);
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = o.with(|__s| __s.moves);
+            self.with_mut(|__s| __s.moves = __f);
+        }
     }
     fn move_from(&self, o: Ptr<Counted>) {
-        self.write(Counted {
-            copies: o.with(|__s| __s.copies),
-            moves: (o.with(|__s| __s.moves) + 1),
-        });
+        {
+            let __f = o.with(|__s| __s.copies);
+            self.with_mut(|__s| __s.copies = __f);
+        }
+        {
+            let __f = (o.with(|__s| __s.moves) + 1);
+            self.with_mut(|__s| __s.moves = __f);
+        }
     }
 }
 pub trait DroppedImpl {
@@ -236,15 +248,9 @@ pub trait DroppedImpl {
     fn destructor(&self);
 }
 impl DroppedImpl for Ptr<Dropped> {
-    fn new(&self) {
-        self.write(Dropped {});
-    }
-    fn copy_from(&self, _a0: Ptr<Dropped>) {
-        self.write(Dropped {});
-    }
-    fn move_from(&self, _a0: Ptr<Dropped>) {
-        self.write(Dropped {});
-    }
+    fn new(&self) {}
+    fn copy_from(&self, _a0: Ptr<Dropped>) {}
+    fn move_from(&self, _a0: Ptr<Dropped>) {}
     fn destructor(&self) {
         (*drops_0.with(Value::clone).borrow_mut()).postfix_inc();
     }

@@ -28,10 +28,8 @@ pub struct Buffer {
 }
 impl Buffer {
     pub unsafe fn new(&mut self, mut size: i32) {
-        (self as *mut Self).write(Buffer {
-            data: [0_i32; 4],
-            size: size,
-        });
+        (&raw mut self.data).write([0_i32; 4]);
+        (&raw mut self.size).write(size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
@@ -47,10 +45,8 @@ impl Buffer {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
     }
     pub unsafe fn copy_from(&mut self, o: *const Buffer) {
-        (self as *mut Self).write(Buffer {
-            data: [0_i32; 4],
-            size: (*o).size,
-        });
+        (&raw mut self.data).write([0_i32; 4]);
+        (&raw mut self.size).write((*o).size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
@@ -64,10 +60,8 @@ impl Buffer {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
     }
     pub unsafe fn move_from(&mut self, o: *mut Buffer) {
-        (self as *mut Self).write(Buffer {
-            data: [0_i32; 4],
-            size: (*o).size,
-        });
+        (&raw mut self.data).write([0_i32; 4]);
+        (&raw mut self.size).write((*o).size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {

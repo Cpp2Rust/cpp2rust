@@ -14,10 +14,10 @@ pub struct MoveOnly {
 }
 impl MoveOnly {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(MoveOnly { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn move_from(&mut self, o: *mut MoveOnly) {
-        (self as *mut Self).write(MoveOnly { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
 }
@@ -28,17 +28,13 @@ pub struct ConstMove {
 }
 impl ConstMove {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(ConstMove { mark: 0 });
+        (&raw mut self.mark).write(0);
     }
     pub unsafe fn new_1(&mut self, o: *mut ConstMove) {
-        (self as *mut Self).write(ConstMove {
-            mark: (((*o).mark) + (1)),
-        });
+        (&raw mut self.mark).write((((*o).mark) + (1)));
     }
     pub unsafe fn new_2(&mut self, o: *const ConstMove) {
-        (self as *mut Self).write(ConstMove {
-            mark: (((*o).mark) + (10)),
-        });
+        (&raw mut self.mark).write((((*o).mark) + (10)));
     }
 }
 impl Default for ConstMove {
@@ -62,25 +58,19 @@ pub struct ThrowingMove {
 }
 impl ThrowingMove {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(ThrowingMove {
-            v: v,
-            copies: 0,
-            moves: 0,
-        });
+        (&raw mut self.v).write(v);
+        (&raw mut self.copies).write(0);
+        (&raw mut self.moves).write(0);
     }
     pub unsafe fn copy_from(&mut self, o: *const ThrowingMove) {
-        (self as *mut Self).write(ThrowingMove {
-            v: (*o).v,
-            copies: (((*o).copies) + (1)),
-            moves: (*o).moves,
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((((*o).copies) + (1)));
+        (&raw mut self.moves).write((*o).moves);
     }
     pub unsafe fn move_from(&mut self, o: *mut ThrowingMove) {
-        (self as *mut Self).write(ThrowingMove {
-            v: (*o).v,
-            copies: (*o).copies,
-            moves: (((*o).moves) + (1)),
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((*o).copies);
+        (&raw mut self.moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
 }
@@ -103,25 +93,19 @@ pub struct NoexceptMove {
 }
 impl NoexceptMove {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(NoexceptMove {
-            v: v,
-            copies: 0,
-            moves: 0,
-        });
+        (&raw mut self.v).write(v);
+        (&raw mut self.copies).write(0);
+        (&raw mut self.moves).write(0);
     }
     pub unsafe fn copy_from(&mut self, o: *const NoexceptMove) {
-        (self as *mut Self).write(NoexceptMove {
-            v: (*o).v,
-            copies: (((*o).copies) + (1)),
-            moves: (*o).moves,
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((((*o).copies) + (1)));
+        (&raw mut self.moves).write((*o).moves);
     }
     pub unsafe fn move_from(&mut self, o: *mut NoexceptMove) {
-        (self as *mut Self).write(NoexceptMove {
-            v: (*o).v,
-            copies: (*o).copies,
-            moves: (((*o).moves) + (1)),
-        });
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((*o).copies);
+        (&raw mut self.moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
 }

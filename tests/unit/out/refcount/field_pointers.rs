@@ -242,18 +242,34 @@ impl OuterImpl for Ptr<Outer> {
         };
     }
     fn move_from(&self, _a0: Ptr<Outer>) {
-        self.write(Outer {
-            x: { (*_a0.upgrade().deref()).x },
-            inner: { (*_a0.upgrade().deref()).inner.clone() },
-            items: Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
+        {
+            let __f = { (*_a0.upgrade().deref()).x };
+            self.with_mut(|__s| __s.x = __f);
+        }
+        {
+            let __f = { (*_a0.upgrade().deref()).inner.clone() };
+            self.with_mut(|__s| __s.inner = __f);
+        }
+        {
+            let __f = Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
                 ((*_a0.upgrade().deref()).items[(__i) as usize]).clone()
-            })),
-            v: field!(_a0, v).with_mut(std::mem::take),
-            cursor: { (*_a0.upgrade().deref()).cursor.clone() },
-            buf: Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
+            }));
+            self.with_mut(|__s| __s.items = __f);
+        }
+        {
+            let __f = field!(_a0, v).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = { (*_a0.upgrade().deref()).cursor.clone() };
+            self.with_mut(|__s| __s.cursor = __f);
+        }
+        {
+            let __f = Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
                 (*_a0.upgrade().deref()).buf[(__i) as usize]
-            })),
-        });
+            }));
+            self.with_mut(|__s| __s.buf = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
         field!((*self), x).write({ { (*_a0.upgrade().deref()).x } });

@@ -84,7 +84,14 @@ pub trait Boxed_int_Impl {
 }
 impl Boxed_int_Impl for Ptr<Boxed_int_> {
     fn new(&self, mut x: i32, mut t: i32) {
-        self.write(Boxed_int_ { v: x, tag: t });
+        {
+            let __f = x;
+            self.with_mut(|__s| __s.v = __f);
+        }
+        {
+            let __f = t;
+            self.with_mut(|__s| __s.tag = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

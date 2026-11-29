@@ -78,11 +78,7 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
 }
 impl p9_func_declared_before_function_body_RecordsConstructorName {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(
-            p9_func_declared_before_function_body_RecordsConstructorName {
-                name: c"RecordsConstructorName".as_ptr(),
-            },
-        );
+        (&raw mut self.name).write(c"RecordsConstructorName".as_ptr());
         assert!(((self.name) == (c"RecordsConstructorName".as_ptr())));
     }
 }

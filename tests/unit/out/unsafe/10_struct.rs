@@ -37,7 +37,7 @@ pub struct Partial {
 }
 impl Partial {
     pub unsafe fn new_1(&mut self, mut q: *mut i32) {
-        (self as *mut Self).write(Partial { p: q });
+        (&raw mut self.p).write(q);
     }
 }
 impl Default for Partial {

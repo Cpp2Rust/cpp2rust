@@ -83,10 +83,14 @@ pub trait Guard_1Impl {
 }
 impl Guard_1Impl for Ptr<Guard_1> {
     fn new(&self, val: Ptr<Ptr<VaArg>>) {
-        self.write(Guard_1 {
-            ap: (val).clone(),
-            active: true,
-        });
+        {
+            let __f = (val).clone();
+            self.with_mut(|__s| __s.ap = __f);
+        }
+        {
+            let __f = true;
+            self.with_mut(|__s| __s.active = __f);
+        }
     }
     fn destructor(&self) {
         if (*self).with(|__s| __s.active) {}

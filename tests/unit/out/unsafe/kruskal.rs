@@ -290,11 +290,9 @@ impl DisjointSet {
         }
     }
     pub unsafe fn move_from(&mut self, _a0: *mut DisjointSet) {
-        (self as *mut Self).write(DisjointSet {
-            rank: (*_a0).rank.take(),
-            parent: (*_a0).parent.take(),
-            n: (*_a0).n,
-        });
+        (&raw mut self.rank).write((*_a0).rank.take());
+        (&raw mut self.parent).write((*_a0).parent.take());
+        (&raw mut self.n).write((*_a0).n);
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut DisjointSet) -> *mut DisjointSet {
         {
@@ -316,11 +314,9 @@ pub struct Graph {
 }
 impl Graph {
     pub unsafe fn move_from(&mut self, _a0: *mut Graph) {
-        (self as *mut Self).write(Graph {
-            edges: (*_a0).edges.take(),
-            V: (*_a0).V,
-            E: (*_a0).E,
-        });
+        (&raw mut self.edges).write((*_a0).edges.take());
+        (&raw mut self.V).write((*_a0).V);
+        (&raw mut self.E).write((*_a0).E);
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Graph) -> *mut Graph {
         {

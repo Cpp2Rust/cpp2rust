@@ -34,7 +34,14 @@ pub trait SImpl {
 }
 impl SImpl for Ptr<S> {
     fn new(&self, mut a: i32, mut b: i32) {
-        self.write(S { a: a, b: b });
+        {
+            let __f = a;
+            self.with_mut(|__s| __s.a = __f);
+        }
+        {
+            let __f = b;
+            self.with_mut(|__s| __s.b = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

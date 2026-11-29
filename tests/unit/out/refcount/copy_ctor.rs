@@ -344,17 +344,22 @@ pub trait Box_int_Impl {
 }
 impl Box_int_Impl for Ptr<Box_int_> {
     fn new(&self, mut v: i32) {
-        self.write(Box_int_ { val: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.val = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<Box_int_>) {
-        self.write(Box_int_ {
-            val: o.with(|__s| __s.val),
-        });
+        {
+            let __f = o.with(|__s| __s.val);
+            self.with_mut(|__s| __s.val = __f);
+        }
     }
     fn move_from(&self, _a0: Ptr<Box_int_>) {
-        self.write(Box_int_ {
-            val: { (*_a0.upgrade().deref()).val },
-        });
+        {
+            let __f = { (*_a0.upgrade().deref()).val };
+            self.with_mut(|__s| __s.val = __f);
+        }
     }
 }
 pub trait CountedImpl {
@@ -364,12 +369,16 @@ pub trait CountedImpl {
 }
 impl CountedImpl for Ptr<Counted> {
     fn new(&self, mut v: i32) {
-        self.write(Counted { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<Counted>) {
-        self.write(Counted {
-            v: o.with(|__s| __s.v),
-        });
+        {
+            let __f = o.with(|__s| __s.v);
+            self.with_mut(|__s| __s.v = __f);
+        }
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted> {
@@ -401,10 +410,16 @@ pub trait IgnoredImpl {
 }
 impl IgnoredImpl for Ptr<Ignored> {
     fn new(&self, mut v: i32) {
-        self.write(Ignored { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn copy_from(&self, _a0: Ptr<Ignored>) {
-        self.write(Ignored { v: -1_i32 });
+        {
+            let __f = -1_i32;
+            self.with_mut(|__s| __s.v = __f);
+        }
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<Ignored>) -> Ptr<Ignored> {
@@ -420,17 +435,22 @@ pub trait NonConstImpl {
 }
 impl NonConstImpl for Ptr<NonConst> {
     fn new(&self) {
-        self.write(NonConst { mark: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.mark = __f);
+        }
     }
     fn new_1(&self, o: Ptr<NonConst>) {
-        self.write(NonConst {
-            mark: (o.with(|__s| __s.mark) + 1),
-        });
+        {
+            let __f = (o.with(|__s| __s.mark) + 1);
+            self.with_mut(|__s| __s.mark = __f);
+        }
     }
     fn new_2(&self, o: Ptr<NonConst>) {
-        self.write(NonConst {
-            mark: (o.with(|__s| __s.mark) + 10),
-        });
+        {
+            let __f = (o.with(|__s| __s.mark) + 10);
+            self.with_mut(|__s| __s.mark = __f);
+        }
     }
     fn copy_assign(&self, _a0: Ptr<NonConst>) -> Ptr<NonConst> {
         field!((*self), mark).write({ _a0.with(|__s| __s.mark) });
@@ -444,12 +464,16 @@ pub trait OutOfLineImpl {
 }
 impl OutOfLineImpl for Ptr<OutOfLine> {
     fn new(&self, mut v: i32) {
-        self.write(OutOfLine { v: v });
+        {
+            let __f = v;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn copy_from(&self, o: Ptr<OutOfLine>) {
-        self.write(OutOfLine {
-            v: (o.with(|__s| __s.v) + 100),
-        });
+        {
+            let __f = (o.with(|__s| __s.v) + 100);
+            self.with_mut(|__s| __s.v = __f);
+        }
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<OutOfLine>) -> Ptr<OutOfLine> {
@@ -462,13 +486,14 @@ pub trait OwnerImpl {
 }
 impl OwnerImpl for Ptr<Owner> {
     fn move_from(&self, _a0: Ptr<Owner>) {
-        self.write(Owner {
-            box_: {
+        {
+            let __f = {
                 let __v: Value<Box_int_> = Rc::new(RefCell::new(<Box_int_>::zero_init()));
                 Box_int_Impl::move_from(&__v.as_pointer(), { field_ptr!(_a0, box_) });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        });
+            };
+            self.with_mut(|__s| __s.box_ = __f);
+        }
     }
 }
 pub trait TrackedImpl {
@@ -477,7 +502,10 @@ pub trait TrackedImpl {
 }
 impl TrackedImpl for Ptr<Tracked> {
     fn copy_from(&self, o: Ptr<Tracked>) {
-        self.write(Tracked { copied_from: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.copied_from = __f);
+        }
         field!(o, copied_from).with_mut(|__v| {
             __v.prefix_inc();
         });

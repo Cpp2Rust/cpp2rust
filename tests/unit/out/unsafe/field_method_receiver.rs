@@ -44,12 +44,12 @@ impl S {
         });
     }
     pub unsafe fn move_from(&mut self, _a0: *mut S) {
-        (self as *mut Self).write(S {
-            tag: (*_a0).tag,
-            c: (*_a0).c,
-            arr: std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).arr[(__i)]),
-            v: std::mem::take(&mut (*_a0).v),
-        });
+        (&raw mut self.tag).write((*_a0).tag);
+        (&raw mut self.c).write((*_a0).c);
+        (&raw mut self.arr).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0).arr[(__i)]
+        }));
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
         self.tag = (*_a0).tag;

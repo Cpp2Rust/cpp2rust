@@ -20,7 +20,7 @@ pub struct Bar {
 }
 impl Bar {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Bar { v: v });
+        (&raw mut self.v).write(v);
     }
 }
 impl Default for Bar {
@@ -67,7 +67,7 @@ pub struct Holder_int_ {
 }
 impl Holder_int_ {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Holder_int_ { v: v });
+        (&raw mut self.v).write(v);
     }
 }
 pub fn main() {

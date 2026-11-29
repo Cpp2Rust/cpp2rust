@@ -39,10 +39,8 @@ pub struct Guard_1 {
 }
 impl Guard_1 {
     pub unsafe fn new(&mut self, val: *mut *const VaArg) {
-        (self as *mut Self).write(Guard_1 {
-            ap: val,
-            active: true,
-        });
+        (&raw mut self.ap).write(val);
+        (&raw mut self.active).write(true);
     }
     pub unsafe fn destructor(&mut self) {
         if self.active {}

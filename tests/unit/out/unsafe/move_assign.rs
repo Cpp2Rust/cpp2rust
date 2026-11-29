@@ -16,10 +16,10 @@ pub struct MoveOnly {
 }
 impl MoveOnly {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(MoveOnly { v: v });
+        (&raw mut self.v).write(v);
     }
     pub unsafe fn move_from(&mut self, o: *mut MoveOnly) {
-        (self as *mut Self).write(MoveOnly { v: (*o).v });
+        (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
     pub unsafe fn move_assign(&mut self, o: *mut MoveOnly) -> *mut MoveOnly {
@@ -38,7 +38,7 @@ pub struct ConstMoveAssign {
 }
 impl ConstMoveAssign {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(ConstMoveAssign { mark: 0 });
+        (&raw mut self.mark).write(0);
     }
     pub unsafe fn operator_assign_2(&mut self, o: *mut ConstMoveAssign) -> *mut ConstMoveAssign {
         self.mark = (((*o).mark) + (1));

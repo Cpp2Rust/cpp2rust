@@ -22,17 +22,13 @@ pub struct p6_forward_like_Movable {
 }
 impl p6_forward_like_Movable {
     pub unsafe fn new(&mut self, mut value: i32) {
-        (self as *mut Self).write(p6_forward_like_Movable { value: value });
+        (&raw mut self.value).write(value);
     }
     pub unsafe fn copy_from(&mut self, other: *const p6_forward_like_Movable) {
-        (self as *mut Self).write(p6_forward_like_Movable {
-            value: (*other).value,
-        });
+        (&raw mut self.value).write((*other).value);
     }
     pub unsafe fn move_from(&mut self, other: *mut p6_forward_like_Movable) {
-        (self as *mut Self).write(p6_forward_like_Movable {
-            value: (*other).value,
-        });
+        (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
 }
@@ -52,12 +48,10 @@ pub struct p6_forward_like_Holder {
 }
 impl p6_forward_like_Holder {
     pub unsafe fn move_from(&mut self, _a0: *mut p6_forward_like_Holder) {
-        (self as *mut Self).write(p6_forward_like_Holder {
-            member: {
-                let mut __v: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
-                p6_forward_like_Movable::move_from(&mut __v, { &mut (*_a0).member });
-                __v
-            },
+        (&raw mut self.member).write({
+            let mut __v: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
+            p6_forward_like_Movable::move_from(&mut __v, { &mut (*_a0).member });
+            __v
         });
     }
 }
@@ -103,12 +97,10 @@ pub struct p9_move_Movable {
 }
 impl p9_move_Movable {
     pub unsafe fn new(&mut self, mut value: i32) {
-        (self as *mut Self).write(p9_move_Movable { value: value });
+        (&raw mut self.value).write(value);
     }
     pub unsafe fn move_from(&mut self, other: *mut p9_move_Movable) {
-        (self as *mut Self).write(p9_move_Movable {
-            value: (*other).value,
-        });
+        (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
 }
@@ -163,25 +155,19 @@ pub struct p10_forward_in_template_A {
 }
 impl p10_forward_in_template_A {
     pub unsafe fn new(&mut self, mut value: i32) {
-        (self as *mut Self).write(p10_forward_in_template_A {
-            value: value,
-            copies: 0,
-            moves: 0,
-        });
+        (&raw mut self.value).write(value);
+        (&raw mut self.copies).write(0);
+        (&raw mut self.moves).write(0);
     }
     pub unsafe fn copy_from(&mut self, other: *const p10_forward_in_template_A) {
-        (self as *mut Self).write(p10_forward_in_template_A {
-            value: (*other).value,
-            copies: (((*other).copies) + (1)),
-            moves: 0,
-        });
+        (&raw mut self.value).write((*other).value);
+        (&raw mut self.copies).write((((*other).copies) + (1)));
+        (&raw mut self.moves).write(0);
     }
     pub unsafe fn move_from(&mut self, other: *mut p10_forward_in_template_A) {
-        (self as *mut Self).write(p10_forward_in_template_A {
-            value: (*other).value,
-            copies: 0,
-            moves: (((*other).moves) + (1)),
-        });
+        (&raw mut self.value).write((*other).value);
+        (&raw mut self.copies).write(0);
+        (&raw mut self.moves).write((((*other).moves) + (1)));
         (*other).value = 0;
     }
 }
@@ -243,17 +229,13 @@ pub struct p11_move_if_noexcept_NoexceptMove {
 }
 impl p11_move_if_noexcept_NoexceptMove {
     pub unsafe fn new(&mut self, mut value: i32) {
-        (self as *mut Self).write(p11_move_if_noexcept_NoexceptMove { value: value });
+        (&raw mut self.value).write(value);
     }
     pub unsafe fn copy_from(&mut self, other: *const p11_move_if_noexcept_NoexceptMove) {
-        (self as *mut Self).write(p11_move_if_noexcept_NoexceptMove {
-            value: (*other).value,
-        });
+        (&raw mut self.value).write((*other).value);
     }
     pub unsafe fn move_from(&mut self, other: *mut p11_move_if_noexcept_NoexceptMove) {
-        (self as *mut Self).write(p11_move_if_noexcept_NoexceptMove {
-            value: (*other).value,
-        });
+        (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
 }
@@ -278,17 +260,13 @@ pub struct p11_move_if_noexcept_ThrowingMove {
 }
 impl p11_move_if_noexcept_ThrowingMove {
     pub unsafe fn new(&mut self, mut value: i32) {
-        (self as *mut Self).write(p11_move_if_noexcept_ThrowingMove { value: value });
+        (&raw mut self.value).write(value);
     }
     pub unsafe fn copy_from(&mut self, other: *const p11_move_if_noexcept_ThrowingMove) {
-        (self as *mut Self).write(p11_move_if_noexcept_ThrowingMove {
-            value: (*other).value,
-        });
+        (&raw mut self.value).write((*other).value);
     }
     pub unsafe fn move_from(&mut self, other: *mut p11_move_if_noexcept_ThrowingMove) {
-        (self as *mut Self).write(p11_move_if_noexcept_ThrowingMove {
-            value: (*other).value,
-        });
+        (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
 }

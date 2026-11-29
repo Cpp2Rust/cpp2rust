@@ -13,7 +13,7 @@ pub struct p2_reference_does_not_instantiate_Member {
 }
 impl p2_reference_does_not_instantiate_Member {
     pub unsafe fn new_1(&mut self, _a0: *const p2_reference_does_not_instantiate_Wrapper_int_) {
-        (self as *mut Self).write(p2_reference_does_not_instantiate_Member { value: 2 });
+        (&raw mut self.value).write(2);
     }
 }
 impl Default for p2_reference_does_not_instantiate_Member {
@@ -28,9 +28,7 @@ pub struct p2_reference_does_not_instantiate_Holder {
 }
 impl p2_reference_does_not_instantiate_Holder {
     pub unsafe fn move_from(&mut self, _a0: *mut p2_reference_does_not_instantiate_Holder) {
-        (self as *mut Self).write(p2_reference_does_not_instantiate_Holder {
-            member: (*_a0).member,
-        });
+        (&raw mut self.member).write((*_a0).member);
     }
 }
 pub unsafe fn test_0() {

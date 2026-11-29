@@ -174,10 +174,16 @@ pub trait CtorImpl {
 }
 impl CtorImpl for Ptr<Ctor> {
     fn new_1(&self) {
-        self.write(Ctor { v: ({ next_0() }) });
+        {
+            let __f = ({ next_0() });
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
     fn new_2(&self, mut x: i32) {
-        self.write(Ctor { v: x });
+        {
+            let __f = x;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
 }
 pub trait SingletonImpl {
@@ -185,7 +191,10 @@ pub trait SingletonImpl {
 }
 impl SingletonImpl for Ptr<Singleton> {
     fn new(&self) {
-        self.write(Singleton { hits: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.hits = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {

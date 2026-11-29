@@ -55,9 +55,10 @@ pub trait OuterImpl {
 }
 impl OuterImpl for Ptr<Outer> {
     fn move_from(&self, _a0: Ptr<Outer>) {
-        self.write(Outer {
-            inner: field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take()),
-        });
+        {
+            let __f = field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take());
+            self.with_mut(|__s| __s.inner = __f);
+        }
     }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
         field!((*self), inner).with_mut(|__b0| {

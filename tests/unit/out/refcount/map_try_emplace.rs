@@ -735,22 +735,30 @@ pub trait ItemImpl {
 }
 impl ItemImpl for Ptr<Item> {
     fn new_2(&self) {
-        self.write(Item { value: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.value = __f);
+        }
     }
     fn new_1(&self, mut value: i32) {
-        self.write(Item { value: value });
+        {
+            let __f = value;
+            self.with_mut(|__s| __s.value = __f);
+        }
         (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_from(&self, other: Ptr<Item>) {
-        self.write(Item {
-            value: other.with(|__s| __s.value),
-        });
+        {
+            let __f = other.with(|__s| __s.value);
+            self.with_mut(|__s| __s.value = __f);
+        }
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn move_from(&self, other: Ptr<Item>) {
-        self.write(Item {
-            value: other.with(|__s| __s.value),
-        });
+        {
+            let __f = other.with(|__s| __s.value);
+            self.with_mut(|__s| __s.value = __f);
+        }
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
         field!(other, value).write(-1_i32);
     }
@@ -761,18 +769,22 @@ pub trait RefItemImpl {
 }
 impl RefItemImpl for Ptr<RefItem> {
     fn new_1(&self) {
-        self.write(RefItem { value: 0 });
+        {
+            let __f = 0;
+            self.with_mut(|__s| __s.value = __f);
+        }
     }
     fn new_2(&self, counter: Ptr<i32>, mut amount: i32) {
-        self.write(RefItem {
-            value: {
+        {
+            let __f = {
                 {
                     let __rhs = { amount };
                     counter.with_mut(|__v| *__v = *__v + __rhs)
                 };
                 (counter.read())
-            },
-        });
+            };
+            self.with_mut(|__s| __s.value = __f);
+        }
         (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

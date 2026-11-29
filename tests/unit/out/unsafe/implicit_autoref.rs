@@ -15,9 +15,7 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
-        (self as *mut Self).write(Holder {
-            v: std::mem::take(&mut (*_a0).v),
-        });
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
         {

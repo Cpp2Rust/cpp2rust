@@ -20,9 +20,7 @@ impl SafePointer {
         .prefix_inc();
     }
     pub unsafe fn move_from(&mut self, _a0: *mut SafePointer) {
-        (self as *mut Self).write(SafePointer {
-            ptr: (*_a0).ptr.take(),
-        });
+        (&raw mut self.ptr).write((*_a0).ptr.take());
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut SafePointer) -> *mut SafePointer {
         {

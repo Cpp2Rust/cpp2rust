@@ -75,18 +75,22 @@ pub trait Ptr_Impl {
 }
 impl Ptr_Impl for Ptr<Ptr_> {
     fn new(&self) {
-        self.write(Ptr_ {
-            v1: {
+        {
+            let __f = {
                 let __v: Value<Value_> = Rc::new(RefCell::new(<Value_>::zero_init()));
                 Value_Impl::new(&__v.as_pointer(), { 11 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-            v2: {
+            };
+            self.with_mut(|__s| __s.v1 = __f);
+        }
+        {
+            let __f = {
                 let __v: Value<Value_> = Rc::new(RefCell::new(<Value_>::zero_init()));
                 Value_Impl::new(&__v.as_pointer(), { 22 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        });
+            };
+            self.with_mut(|__s| __s.v2 = __f);
+        }
     }
 }
 pub trait StructWithCtorImpl {
@@ -96,7 +100,14 @@ pub trait StructWithCtorImpl {
 }
 impl StructWithCtorImpl for Ptr<StructWithCtor> {
     fn new(&self, mut x1: i32, mut x2: i32) {
-        self.write(StructWithCtor { x1_: x1, x2_: x2 });
+        {
+            let __f = x1;
+            self.with_mut(|__s| __s.x1_ = __f);
+        }
+        {
+            let __f = x2;
+            self.with_mut(|__s| __s.x2_ = __f);
+        }
         field!((*self), x1_).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -116,7 +127,10 @@ pub trait Value_Impl {
 }
 impl Value_Impl for Ptr<Value_> {
     fn new(&self, mut u: i32) {
-        self.write(Value_ { v: u });
+        {
+            let __f = u;
+            self.with_mut(|__s| __s.v = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

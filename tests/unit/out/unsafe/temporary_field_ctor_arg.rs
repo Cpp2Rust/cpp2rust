@@ -15,9 +15,7 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
-        (self as *mut Self).write(Outer {
-            values: std::mem::take(&mut (*_a0).values),
-        });
+        (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {
@@ -39,9 +37,7 @@ pub struct H {
 }
 impl H {
     pub unsafe fn new(&mut self, values: *const Vec<i32>) {
-        (self as *mut Self).write(H {
-            last: (&(*values))[(3_usize)],
-        });
+        (&raw mut self.last).write((&(*values))[(3_usize)]);
     }
 }
 pub fn main() {

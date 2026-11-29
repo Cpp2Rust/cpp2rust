@@ -40,7 +40,6 @@ pub trait SImpl {
 }
 impl SImpl for Ptr<S> {
     fn new(&self, mut x: i32) {
-        self.write(S {});
         total_0.with(|rc| *rc.borrow_mut() += x);
     }
 }

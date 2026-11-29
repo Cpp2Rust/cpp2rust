@@ -120,7 +120,10 @@ pub trait PartialImpl {
 }
 impl PartialImpl for Ptr<Partial> {
     fn new_1(&self, mut q: Ptr<i32>) {
-        self.write(Partial { p: (q).clone() });
+        {
+            let __f = (q).clone();
+            self.with_mut(|__s| __s.p = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

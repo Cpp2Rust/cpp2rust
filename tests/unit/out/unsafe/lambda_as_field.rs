@@ -84,16 +84,12 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
 }
 impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub unsafe fn new(&mut self, mut f: FnPtr<fn(i32) -> i32>) {
-        (self as *mut Self).write(Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-            f: f.copy_from(),
-            moves: 0,
-        });
+        (&raw mut self.f).write(f.copy_from());
+        (&raw mut self.moves).write(0);
     }
     pub unsafe fn move_from(&mut self, o: *mut Moving__lambda_at_lambda_as_field_cpp_64_12__) {
-        (self as *mut Self).write(Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-            f: (*o).f.move_from(),
-            moves: (((*o).moves) + (1)),
-        });
+        (&raw mut self.f).write((*o).f.move_from());
+        (&raw mut self.moves).write((((*o).moves) + (1)));
     }
 }
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {

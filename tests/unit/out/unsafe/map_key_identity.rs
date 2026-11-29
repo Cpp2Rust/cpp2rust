@@ -51,7 +51,7 @@ pub struct Mapped {
 }
 impl Mapped {
     pub unsafe fn new(&mut self) {
-        (self as *mut Self).write(Mapped { value: 0 });
+        (&raw mut self.value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
 }

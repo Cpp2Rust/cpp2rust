@@ -101,14 +101,12 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         &mut self,
         _a0: *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
     ) {
-        (self as *mut Self).write(p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {});
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)).prefix_inc();
     }
     pub unsafe fn move_from(
         &mut self,
         _a0: *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
     ) {
-        (self as *mut Self).write(p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {});
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();
     }
 }
@@ -132,15 +130,13 @@ pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
 }
 impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub unsafe fn move_from(&mut self, _a0: *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted) {
-        (self as *mut Self).write(p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
-            member: {
-                let mut __v: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
-                    <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
-                p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::move_from(&mut __v, {
-                    &mut (*_a0).member
-                });
-                __v
-            },
+        (&raw mut self.member).write({
+            let mut __v: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
+                <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
+            p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::move_from(&mut __v, {
+                &mut (*_a0).member
+            });
+            __v
         });
     }
 }

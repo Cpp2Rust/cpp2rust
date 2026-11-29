@@ -14,7 +14,7 @@ pub struct Degrees {
 }
 impl Degrees {
     pub unsafe fn new(&mut self, mut v: i32) {
-        (self as *mut Self).write(Degrees { value: v });
+        (&raw mut self.value).write(v);
     }
 }
 pub fn main() {

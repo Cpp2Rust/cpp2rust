@@ -22,10 +22,8 @@ pub struct Foo {
 }
 impl Foo {
     pub unsafe fn move_from(&mut self, _a0: *mut Foo) {
-        (self as *mut Self).write(Foo {
-            a: std::mem::take(&mut (*_a0).a),
-            b: std::mem::take(&mut (*_a0).b),
-        });
+        (&raw mut self.a).write(std::mem::take(&mut (*_a0).a));
+        (&raw mut self.b).write(std::mem::take(&mut (*_a0).b));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Foo) -> *mut Foo {
         {

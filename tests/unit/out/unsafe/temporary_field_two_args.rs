@@ -15,9 +15,7 @@ pub struct Inner {
 }
 impl Inner {
     pub unsafe fn move_from(&mut self, _a0: *mut Inner) {
-        (self as *mut Self).write(Inner {
-            values: std::mem::take(&mut (*_a0).values),
-        });
+        (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Inner) -> *mut Inner {
         {
@@ -36,13 +34,11 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
-        (self as *mut Self).write(Outer {
-            values: std::mem::take(&mut (*_a0).values),
-            inner: {
-                let mut __v: Inner = <Inner>::zero_init();
-                Inner::move_from(&mut __v, { &mut (*_a0).inner });
-                __v
-            },
+        (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
+        (&raw mut self.inner).write({
+            let mut __v: Inner = <Inner>::zero_init();
+            Inner::move_from(&mut __v, { &mut (*_a0).inner });
+            __v
         });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {

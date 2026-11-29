@@ -137,10 +137,14 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn move_from(&self, _a0: Ptr<Holder>) {
-        self.write(Holder {
-            ref_: ({ (*_a0.upgrade().deref()).ref_.clone() }).clone(),
-            vec_: field!(_a0, vec_).with_mut(std::mem::take),
-        });
+        {
+            let __f = ({ (*_a0.upgrade().deref()).ref_.clone() }).clone();
+            self.with_mut(|__s| __s.ref_ = __f);
+        }
+        {
+            let __f = field!(_a0, vec_).with_mut(std::mem::take);
+            self.with_mut(|__s| __s.vec_ = __f);
+        }
     }
 }
 pub fn __cpp2rust_init_globals() {}

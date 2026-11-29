@@ -13,7 +13,6 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub struct S {}
 impl S {
     pub unsafe fn new(&mut self, mut x: i32) {
-        (self as *mut Self).write(S {});
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) += x;
     }
 }
