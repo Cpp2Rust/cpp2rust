@@ -241,6 +241,10 @@ public:
 
   void EmitConstructorFieldInits(clang::CXXConstructorDecl *decl);
 
+  virtual std::string
+  ConvertConstructorFieldWrite(const std::string &field_name,
+                               const std::string &value);
+
   virtual std::string GetConstructorSelf() const;
 
   virtual std::string GetConstructorWrite() const;

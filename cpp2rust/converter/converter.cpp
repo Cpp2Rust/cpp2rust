@@ -1321,21 +1321,19 @@ void Converter::ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl) {
 }
 
 void Converter::EmitConstructorInit(clang::CXXConstructorDecl *decl) {
-  StrCat(GetConstructorWrite());
-  {
-    PushParen paren(*this);
-    if (decl->isDelegatingConstructor()) {
+  if (decl->isDelegatingConstructor()) {
+    StrCat(GetConstructorWrite());
+    {
+      PushParen paren(*this);
       Convert((*decl->init_begin())->getInit());
-    } else {
-      StrCat(GetRecordName(decl->getParent()));
-      EmitConstructorFieldInits(decl);
     }
+    StrCat(token::kSemiColon);
+    return;
   }
-  StrCat(token::kSemiColon);
+  EmitConstructorFieldInits(decl);
 }
 
 void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
-  PushBrace this_init(*this);
   const auto *record_decl = decl->getParent();
   auto *definition_or_null = decl->getDefinition();
   assert(definition_or_null);
@@ -1351,11 +1349,22 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
       }
     }
 
-    StrCat(field_name, token::kColon);
-    ConvertFieldInit(field, ctor_initializer ? ctor_initializer->getInit()
-                                             : field->getInClassInitializer());
-    StrCat(token::kComma);
+    std::string value;
+    {
+      Buffer buf(*this);
+      ConvertFieldInit(field, ctor_initializer
+                                  ? ctor_initializer->getInit()
+                                  : field->getInClassInitializer());
+      value = std::move(buf).str();
+    }
+    StrCat(ConvertConstructorFieldWrite(field_name, value));
   }
+}
+
+std::string
+Converter::ConvertConstructorFieldWrite(const std::string &field_name,
+                                        const std::string &value) {
+  return std::format("(&raw mut self.{}).write({});", field_name, value);
 }
 
 bool Converter::VisitFieldDecl(clang::FieldDecl *decl) {
@@ -5342,6 +5351,10 @@ void Converter::AddDefaultTrait(const clang::RecordDecl *decl) {
     StrCat(keyword_unsafe_);
     PushBrace unsafe_brace(*this);
     auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+    if (cxx && !cxx->hasDefaultConstructor()) {
+      StrCat(std::format("<{}>::zero_init()", GetRecordName(decl)));
+      return;
+    }
     if (auto *default_ctor =
             cxx ? GetUserDefinedDefaultConstructor(cxx) : nullptr) {
       std::vector<clang::Expr *> args;

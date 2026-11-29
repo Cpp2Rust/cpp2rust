@@ -24,12 +24,7 @@ impl p1_default_member_initializer_names_object_Holder {
 }
 impl Default for p1_default_member_initializer_names_object_Holder {
     fn default() -> Self {
-        unsafe {
-            p1_default_member_initializer_names_object_Holder {
-                self_: (self as *mut p1_default_member_initializer_names_object_Holder),
-                value: 0_i32,
-            }
-        }
+        unsafe { <p1_default_member_initializer_names_object_Holder>::zero_init() }
     }
 }
 pub unsafe fn test_0() {

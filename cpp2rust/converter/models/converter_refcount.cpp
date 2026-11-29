@@ -3723,6 +3723,13 @@ ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
 
 std::string ConverterRefCount::GetConstructorSelf() const { return "&self"; }
 
+std::string
+ConverterRefCount::ConvertConstructorFieldWrite(const std::string &field_name,
+                                                const std::string &value) {
+  return std::format("{{ let __f = {}; self.with_mut(|__s| __s.{} = __f); }}",
+                     value, field_name);
+}
+
 std::string ConverterRefCount::GetConstructorWrite() const {
   return "self.write";
 }

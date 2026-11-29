@@ -51,7 +51,7 @@ impl Boxed_int_ {
 }
 impl Default for Boxed_int_ {
     fn default() -> Self {
-        unsafe { Boxed_int_ { v: 0_i32, tag: 7 } }
+        unsafe { <Boxed_int_>::zero_init() }
     }
 }
 pub fn main() {

@@ -156,13 +156,7 @@ impl Clone for p10_forward_in_template_A {
 }
 impl Default for p10_forward_in_template_A {
     fn default() -> Self {
-        {
-            p10_forward_in_template_A {
-                value: 0_i32,
-                copies: 0,
-                moves: 0,
-            }
-        }
+        { <p10_forward_in_template_A>::zero_init() }
     }
 }
 pub fn make_5(source: Ptr<p10_forward_in_template_A>) -> p10_forward_in_template_A {

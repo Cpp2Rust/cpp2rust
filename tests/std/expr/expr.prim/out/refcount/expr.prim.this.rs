@@ -18,12 +18,7 @@ pub struct p1_default_member_initializer_names_object_Holder {
 }
 impl Default for p1_default_member_initializer_names_object_Holder {
     fn default() -> Self {
-        {
-            p1_default_member_initializer_names_object_Holder {
-                self_: (*self).clone(),
-                value: 0_i32,
-            }
-        }
+        { <p1_default_member_initializer_names_object_Holder>::zero_init() }
     }
 }
 pub fn test_0() {

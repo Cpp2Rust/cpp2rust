@@ -50,12 +50,7 @@ impl Clone for Buffer {
 }
 impl Default for Buffer {
     fn default() -> Self {
-        {
-            Buffer {
-                data: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                size: 0_i32,
-            }
-        }
+        { <Buffer>::zero_init() }
     }
 }
 pub fn make_3(mut size: i32) -> Buffer {

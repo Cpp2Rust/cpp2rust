@@ -28,13 +28,7 @@ pub struct Explicit {
 }
 impl Default for Explicit {
     fn default() -> Self {
-        {
-            Explicit {
-                v: 0_i32,
-                inner: <Inner>::default(),
-                arr: (0..2).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
+        { <Explicit>::zero_init() }
     }
 }
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
@@ -127,14 +121,7 @@ pub struct Buffer {
 }
 impl Default for Buffer {
     fn default() -> Self {
-        {
-            Buffer {
-                data: Default::default(),
-                rows: Default::default(),
-                n: 0_i32,
-                arr: (0..2).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
+        { <Buffer>::zero_init() }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign)]

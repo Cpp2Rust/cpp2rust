@@ -75,16 +75,7 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
 }
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     fn default() -> Self {
-        {
-            Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-                f: FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
-                    {
-                        return (x * 2);
-                    }
-                }),
-                moves: 0,
-            }
-        }
+        { <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init() }
     }
 }
 pub fn wrap_1(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {

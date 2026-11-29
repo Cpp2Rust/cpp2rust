@@ -185,13 +185,7 @@ impl Clone for p10_forward_in_template_A {
 }
 impl Default for p10_forward_in_template_A {
     fn default() -> Self {
-        unsafe {
-            p10_forward_in_template_A {
-                value: 0_i32,
-                copies: 0,
-                moves: 0,
-            }
-        }
+        unsafe { <p10_forward_in_template_A>::zero_init() }
     }
 }
 pub unsafe fn make_5(source: *mut p10_forward_in_template_A) -> p10_forward_in_template_A {

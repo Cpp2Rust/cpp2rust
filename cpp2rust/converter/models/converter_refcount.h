@@ -89,6 +89,9 @@ public:
 
   std::string GetConstructorWrite() const override;
 
+  std::string ConvertConstructorFieldWrite(const std::string &field_name,
+                                           const std::string &value) override;
+
   std::string
   GetConstructorPath(const clang::CXXConstructorDecl *ctor) const override;
 

@@ -94,16 +94,7 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
 }
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     fn default() -> Self {
-        unsafe {
-            Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-                f: FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
-                    unsafe {
-                        return ((x) * (2));
-                    }
-                }),
-                moves: 0,
-            }
-        }
+        unsafe { <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init() }
     }
 }
 pub unsafe fn wrap_1(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {

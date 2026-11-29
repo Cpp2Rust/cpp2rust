@@ -20,12 +20,7 @@ pub struct S {
 }
 impl Default for S {
     fn default() -> Self {
-        {
-            S {
-                v: Default::default(),
-                n: (0..2).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
+        { <S>::zero_init() }
     }
 }
 #[derive(
