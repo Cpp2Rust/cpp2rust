@@ -240,6 +240,33 @@ fn main_0() -> i32 {
         (result as i32),
         (flags[(0) as usize] as i32)
     );
+    let a: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([10_u32, 20_u32])));
+    let ref_: Ptr<u32> = a.decay();
+    i = 0;
+    let mut v: u32 = ({
+        match (
+            { 5_u32 },
+            &(elem!(
+                {
+                    i.prefix_inc();
+                    (ref_).clone()
+                },
+                0
+            )),
+        ) {
+            (__tmp_26, __tmp_27) => __tmp_27.with_mut(|__tmp_27| {
+                (*__tmp_27) = (((*__tmp_27) as u32).wrapping_add((__tmp_26 as u32))) as u32;
+                (*__tmp_27).clone()
+            }),
+        }
+    });
+    printf!(
+        b"%d %u %u %u\n",
+        i,
+        v,
+        (*a.borrow())[(0) as usize],
+        (*a.borrow())[(1) as usize]
+    );
     0
 }
 #[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]

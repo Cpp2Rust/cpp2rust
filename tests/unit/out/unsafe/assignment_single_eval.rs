@@ -204,6 +204,30 @@ unsafe fn main_0() -> i32 {
             (flags[(0) as usize] as i32),
         )
     });
+    let mut a: [u32; 2] = [10_u32, 20_u32];
+    let ref_: *mut [u32; 2] = &mut a;
+    i = 0;
+    let mut v: u32 = (match (
+        { 5_u32 },
+        &mut ((*({
+            i.prefix_inc();
+            (ref_).clone()
+        }))[(0) as usize]),
+    ) {
+        (__tmp_26, __tmp_27) => {
+            (*__tmp_27) = (((*__tmp_27) as u32).wrapping_add((__tmp_26 as u32))) as u32;
+            (*__tmp_27).clone()
+        }
+    });
+    (unsafe {
+        libc::printf(
+            c"%d %u %u %u\n".as_ptr() as *const libc::c_char,
+            (i),
+            (v),
+            (a[(0) as usize]),
+            (a[(1) as usize]),
+        )
+    });
     0
 }
 #[repr(C)]

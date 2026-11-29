@@ -52,4 +52,9 @@ int main() {
   int i = 0;
   bool result = (flags[i++] += 0.5);
   std::printf("%d %d %d\n", i, (int)result, (int)flags[0]);
+  unsigned a[2] = {10, 20};
+  unsigned (&ref)[2] = a;
+  i = 0;
+  unsigned v = ((++i, ref)[0] += 5);
+  std::printf("%d %u %u %u\n", i, v, a[0], a[1]);
 }
