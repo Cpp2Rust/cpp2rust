@@ -160,6 +160,15 @@ impl<T: FnSig> DestructibleUnsafe for FnPtr<T> {
     }
 }
 
+impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
+    fn destroy(p: Ptr<Self>) {
+        let elems = p.decay();
+        for i in (0..elems.len()).rev() {
+            T::destroy(elems.offset(i));
+        }
+    }
+}
+
 impl<T: DestructibleUnsafe, const N: usize> DestructibleUnsafe for [T; N] {
     unsafe fn destroy(p: *mut Self) {
         let p = p as *mut T;

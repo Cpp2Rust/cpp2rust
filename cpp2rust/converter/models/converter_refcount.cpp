@@ -3637,17 +3637,8 @@ std::string
 ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
-    auto name = GetNamedDeclAsString(field);
-    if (field->getType()->isArrayType()) {
-      out += std::format(
-          "{{ let __p = array_field_ptr!(self, {}); for __i in "
-          "(0..__p.len()).rev() {{ Destructible::destroy(__p.offset(__i as "
-          "isize)); }} }}\n",
-          name);
-    } else {
-      out += std::format("Destructible::destroy(field_ptr!(self, {}));\n",
-                         name);
-    }
+    out += std::format("Destructible::destroy(field_ptr!(self, {}));\n",
+                       GetNamedDeclAsString(field));
   }
   return out;
 }

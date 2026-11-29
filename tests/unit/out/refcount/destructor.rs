@@ -208,12 +208,7 @@ pub trait ArrayMemberImpl {
 }
 impl ArrayMemberImpl for Ptr<ArrayMember> {
     fn destructor(&self) {
-        {
-            let __p = array_field_ptr!(self, items);
-            for __i in (0..__p.len()).rev() {
-                Destructible::destroy(__p.offset(__i as isize));
-            }
-        }
+        Destructible::destroy(field_ptr!(self, items));
     }
 }
 pub trait CopiedImpl {
