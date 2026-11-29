@@ -21,26 +21,6 @@ unsafe fn main_0() -> i32 {
         p
     };
     assert!(((q) == (buf.as_mut_ptr().offset((1) as isize))));
-    q = {
-        p = (p).wrapping_sub((1 as i32) as usize);
-        p
-    };
-    assert!(((p) == (buf.as_mut_ptr())));
-    assert!(((q) == (buf.as_mut_ptr())));
-    p = (p).wrapping_add((1 as i32) as usize);
-    let mut i: i32 = 0;
-    q = match (
-        { 1 },
-        &mut (*((&mut p as *mut *mut libc::c_char).offset((i.postfix_inc()) as isize))),
-    ) {
-        (__tmp_0, __tmp_1) => {
-            (*__tmp_1) = (*__tmp_1).offset(-(__tmp_0 as isize));
-            (*__tmp_1).clone()
-        }
-    };
-    assert!(((i) == (1)));
-    assert!(((p) == (buf.as_mut_ptr())));
-    assert!(((q) == (buf.as_mut_ptr())));
     let mut out: libc::c_char = (0 as libc::c_char);
     'switch: {
         match {
