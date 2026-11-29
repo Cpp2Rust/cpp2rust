@@ -33,6 +33,21 @@ int main() {
   int j = 0;
   int *q = (*(&p + j++) -= 1);
   std::printf("%d %d %d\n", j, p == values, q == values);
+  unsigned x = 10;
+  unsigned *alias = &x;
+  auto mutate = [alias]() {
+    *alias = 20;
+    return 5u;
+  };
+  x += mutate();
+  std::printf("%u\n", x);
+  unsigned captured = 10;
+  auto change = [&captured]() {
+    captured = 20;
+    return 5u;
+  };
+  captured += change();
+  std::printf("%u\n", captured);
   bool flags[] = {false};
   int i = 0;
   bool result = (flags[i++] += 0.5);

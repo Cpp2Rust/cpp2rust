@@ -155,12 +155,45 @@ unsafe fn main_0() -> i32 {
             (((q) == (values.as_mut_ptr())) as i32),
         )
     });
+    let mut x: u32 = 10_u32;
+    let mut alias: *mut u32 = (&mut x as *mut u32);
+    let mut mutate: FnPtr<fn() -> u32> = lambda_unsafe!(
+        {
+            let alias: *mut u32 = alias;
+        },
+        || -> u32 {
+            (*alias) = 20_u32;
+            return 5_u32;
+        }
+    );
+    match ({ (unsafe { mutate.call() }).clone() }, &mut (x)) {
+        (__tmp_20, __tmp_21) => {
+            (*__tmp_21) = (((*__tmp_21) as u32).wrapping_add((__tmp_20 as u32))) as u32;
+        }
+    };
+    (unsafe { libc::printf(c"%u\n".as_ptr() as *const libc::c_char, (x)) });
+    let mut captured: u32 = 10_u32;
+    let mut change: FnPtr<fn() -> u32> = lambda_unsafe!(
+        {
+            let captured: *mut u32 = &mut captured;
+        },
+        || -> u32 {
+            (*captured) = 20_u32;
+            return 5_u32;
+        }
+    );
+    match ({ (unsafe { change.call() }).clone() }, &mut (captured)) {
+        (__tmp_22, __tmp_23) => {
+            (*__tmp_23) = (((*__tmp_23) as u32).wrapping_add((__tmp_22 as u32))) as u32;
+        }
+    };
+    (unsafe { libc::printf(c"%u\n".as_ptr() as *const libc::c_char, (captured)) });
     let mut flags: [bool; 1] = [false];
     let mut i: i32 = 0;
     let mut result: bool = (match ({ 0.5_f64 }, &mut (flags[(i.postfix_inc()) as usize])) {
-        (__tmp_20, __tmp_21) => {
-            (*__tmp_21) = (((*__tmp_21) as u8 as f64) + (__tmp_20 as f64)) != 0.0;
-            (*__tmp_21).clone()
+        (__tmp_24, __tmp_25) => {
+            (*__tmp_25) = (((*__tmp_25) as u8 as f64) + (__tmp_24 as f64)) != 0.0;
+            (*__tmp_25).clone()
         }
     });
     (unsafe {

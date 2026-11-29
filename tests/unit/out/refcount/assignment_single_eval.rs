@@ -181,13 +181,56 @@ fn main_0() -> i32 {
         (({ (*p.borrow()).clone() } == { values.decay() }) as i32),
         (({ (q).clone() } == { values.decay() }) as i32)
     );
+    let x: Value<u32> = Rc::new(RefCell::new(10_u32));
+    let alias: Value<Ptr<u32>> = Rc::new(RefCell::new((x.as_pointer())));
+    let mutate: Value<FnPtr<fn() -> u32>> = Rc::new(RefCell::new(lambda!(
+        {
+            let alias: Value<Ptr<u32>> = Rc::new(RefCell::new((*alias.borrow()).clone()));
+        },
+        || -> u32 {
+            (*alias.borrow()).write(20_u32);
+            return 5_u32;
+        }
+    )));
+    {
+        match (
+            { ({ (*mutate.borrow()).call() }).clone() },
+            &mut (*x.borrow_mut()),
+        ) {
+            (__tmp_20, __tmp_21) => {
+                (*__tmp_21) = (((*__tmp_21) as u32).wrapping_add((__tmp_20 as u32))) as u32;
+            }
+        }
+    };
+    printf!(b"%u\n", (*x.borrow()));
+    let captured: Value<u32> = Rc::new(RefCell::new(10_u32));
+    let change: Value<FnPtr<fn() -> u32>> = Rc::new(RefCell::new(lambda!(
+        {
+            let captured: Ptr<u32> = captured.as_pointer();
+        },
+        || -> u32 {
+            captured.write(20_u32);
+            return 5_u32;
+        }
+    )));
+    {
+        match (
+            { ({ (*change.borrow()).call() }).clone() },
+            &mut (*captured.borrow_mut()),
+        ) {
+            (__tmp_22, __tmp_23) => {
+                (*__tmp_23) = (((*__tmp_23) as u32).wrapping_add((__tmp_22 as u32))) as u32;
+            }
+        }
+    };
+    printf!(b"%u\n", (*captured.borrow()));
     let mut flags: [bool; 1] = [false];
     let mut i: i32 = 0;
     let mut result: bool = ({
         match ({ 0.5_f64 }, &mut (flags[(i.postfix_inc()) as usize])) {
-            (__tmp_20, __tmp_21) => {
-                (*__tmp_21) = (((*__tmp_21) as u8 as f64) + (__tmp_20 as f64)) != 0.0;
-                (*__tmp_21).clone()
+            (__tmp_24, __tmp_25) => {
+                (*__tmp_25) = (((*__tmp_25) as u8 as f64) + (__tmp_24 as f64)) != 0.0;
+                (*__tmp_25).clone()
             }
         }
     });
