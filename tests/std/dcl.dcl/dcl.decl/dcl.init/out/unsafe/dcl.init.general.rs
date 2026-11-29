@@ -61,7 +61,7 @@ pub static mut static_char_5: std::cell::LazyCell<libc::c_char> =
 pub static mut static_pointer_6: std::cell::LazyCell<*mut i32> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut static_enum_7: std::cell::LazyCell<p6_1_zero_initialized_scalars_Color> =
-    std::cell::LazyCell::new(|| unsafe { p6_1_zero_initialized_scalars_Color_red });
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut static_function_pointer_8: std::cell::LazyCell<Option<unsafe fn()>> =
     std::cell::LazyCell::new(|| unsafe { None });
 pub static mut thread_local_long_9: std::cell::LazyCell<i64> =

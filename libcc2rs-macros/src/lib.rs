@@ -9,6 +9,7 @@ mod cpp_from;
 mod destructor;
 mod fn_ptr_arg;
 mod goto;
+mod initialization;
 mod lambda;
 mod move_ctor;
 mod record;
@@ -146,6 +147,22 @@ pub fn derive_fn_ptr_arg(input: TokenStream) -> TokenStream {
 #[proc_macro_derive(Record, attributes(offset))]
 pub fn derive_record(input: TokenStream) -> TokenStream {
     record::expand(input)
+}
+
+//     #[derive(ZeroInitialization)]
+//     pub struct S {
+//         pub a: i32,
+//         #[array_len(2, 3)]
+//         pub b: Box<[Box<[i32]>]>,
+//     }
+//
+// Implements libcc2rs::ZeroInitialization for S, whose zero_init is the
+// zero_init of each of its fields. The arguments of the array_len attribute are the lengths of
+// the dimensions of a field that is an array, outermost first.
+
+#[proc_macro_derive(ZeroInitialization, attributes(array_len))]
+pub fn derive_zero_initialization(input: TokenStream) -> TokenStream {
+    initialization::expand(input)
 }
 
 //     #[derive(MoveCtor)]
