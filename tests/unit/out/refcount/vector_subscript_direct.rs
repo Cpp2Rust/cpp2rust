@@ -27,11 +27,11 @@ pub struct Holder {
     pub points: Vec<Point>,
 }
 impl Holder {
-    pub fn move_from(_a0: Ptr<Holder>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
+        this.write(Self {
             values: field!(_a0, values).with_mut(std::mem::take),
             points: field!(_a0, points).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn push_and_index_0(v: Ptr<Vec<i32>>) -> i32 {

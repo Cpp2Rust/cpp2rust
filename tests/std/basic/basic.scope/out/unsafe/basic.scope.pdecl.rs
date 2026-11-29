@@ -77,17 +77,24 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: *const libc::c_char,
 }
 impl p9_func_declared_before_function_body_RecordsConstructorName {
-    pub unsafe fn new() -> Self {
-        let mut this = Self {
+    pub unsafe fn new(this: *mut Self) {
+        this.write(Self {
             name: c"RecordsConstructorName".as_ptr(),
-        };
-        assert!(((this.name) == (c"RecordsConstructorName".as_ptr())));
-        this
+        });
+        assert!((((*this).name) == (c"RecordsConstructorName".as_ptr())));
     }
 }
 impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
     fn default() -> Self {
-        unsafe { p9_func_declared_before_function_body_RecordsConstructorName::new() }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<
+                    p9_func_declared_before_function_body_RecordsConstructorName,
+                >::uninit();
+                p9_func_declared_before_function_body_RecordsConstructorName::new(__v.as_mut_ptr());
+                __v.assume_init()
+            }
+        }
     }
 }
 pub unsafe fn plain_function_5() -> *const libc::c_char {
@@ -96,8 +103,13 @@ pub unsafe fn plain_function_5() -> *const libc::c_char {
 pub unsafe fn test_6() {
     assert!(((libc::strcmp((unsafe { plain_function_5() }), c"plain_function".as_ptr())) == (0)));
     assert!(((unsafe { plain_function_5() }) == (unsafe { plain_function_5() })));
-    let mut object: p9_func_declared_before_function_body_RecordsConstructorName =
-        p9_func_declared_before_function_body_RecordsConstructorName::new();
+    let mut object: p9_func_declared_before_function_body_RecordsConstructorName = {
+        let mut __v = ::std::mem::MaybeUninit::<
+            p9_func_declared_before_function_body_RecordsConstructorName,
+        >::uninit();
+        p9_func_declared_before_function_body_RecordsConstructorName::new(__v.as_mut_ptr());
+        __v.assume_init()
+    };
     assert!(((libc::strcmp(object.name, c"RecordsConstructorName".as_ptr())) == (0)));
     let mut enclosing: *const libc::c_char = c"test".as_ptr();
     let mut lambda: FnPtr<fn() -> *const libc::c_char> =

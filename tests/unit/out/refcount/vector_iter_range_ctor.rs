@@ -14,8 +14,8 @@ pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub fn new(mut v: i32) -> Self {
-        Self { value: v }
+    pub fn new(this: Ptr<Self>, mut v: i32) {
+        this.write(Self { value: v });
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]

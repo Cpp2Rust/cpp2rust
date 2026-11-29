@@ -102,15 +102,19 @@ thread_local!(
 #[byte_size(1)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
-    pub fn copy_from(_a0: Ptr<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>) -> Self {
-        let __this: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves = Self {};
+    pub fn copy_from(
+        this: Ptr<Self>,
+        _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
+    ) {
+        this.write(Self {});
         (*copyCount_9.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
-    pub fn move_from(_a0: Ptr<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>) -> Self {
-        let __this: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves = Self {};
+    pub fn move_from(
+        this: Ptr<Self>,
+        _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
+    ) {
+        this.write(Self {});
         (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
@@ -118,7 +122,14 @@ impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         let __src: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> = Rc::new(
             RefCell::new(p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}),
         );
-        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::copy_from(__src.as_pointer())
+        let __v: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> = Rc::new(
+            RefCell::new(<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init()),
+        );
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::copy_from(
+            __v.as_pointer(),
+            __src.as_pointer(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, Default)]
@@ -129,12 +140,20 @@ pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }
 impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
-    pub fn move_from(_a0: Ptr<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>) -> Self {
-        Self {
-            member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::move_from({
-                field_ptr!(_a0, member)
-            }),
-        }
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>) {
+        this.write(Self {
+            member: {
+                let __v: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> =
+                    Rc::new(RefCell::new(
+                        <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init(),
+                    ));
+                p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::move_from(
+                    __v.as_pointer(),
+                    { field_ptr!(_a0, member) },
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+        });
     }
 }
 pub fn test_11() {
@@ -143,18 +162,28 @@ pub fn test_11() {
     let holder: Value<p6_data_member_of_rvalue_is_xvalue_HoldsCounted> = Rc::new(RefCell::new(
         <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default(),
     ));
-    let mut from_lvalue: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
-        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::copy_from({
+    let mut from_lvalue: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves = {
+        let __v: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> = Rc::new(
+            RefCell::new(<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init()),
+        );
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::copy_from(__v.as_pointer(), {
             (holder.as_pointer())
                 .member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
         });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((copyCount_9.with(|rc| *rc.borrow()) == 1));
     assert!((moveCount_10.with(|rc| *rc.borrow()) == 0));
-    let mut from_xvalue: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
-        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::move_from({
+    let mut from_xvalue: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves = {
+        let __v: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> = Rc::new(
+            RefCell::new(<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init()),
+        );
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::move_from(__v.as_pointer(), {
             (holder.as_pointer())
                 .member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
         });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((copyCount_9.with(|rc| *rc.borrow()) == 1));
     assert!((moveCount_10.with(|rc| *rc.borrow()) == 1));
 }

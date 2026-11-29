@@ -14,10 +14,10 @@ pub struct SafePointer {
     pub ptr: Option<Value<i32>>,
 }
 impl SafePointer {
-    pub fn move_from(_a0: Ptr<SafePointer>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<SafePointer>) {
+        this.write(Self {
             ptr: field!(_a0, ptr).with_mut(|__v: &mut Option<Value<i32>>| __v.take()),
-        }
+        });
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]

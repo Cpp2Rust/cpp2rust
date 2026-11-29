@@ -32,9 +32,8 @@ pub struct Holder {
     pub v: i32,
 }
 impl Holder {
-    pub unsafe fn new(mut s: S) -> Self {
-        let mut this = Self { v: s.v };
-        this
+    pub unsafe fn new(this: *mut Self, mut s: S) {
+        this.write(Self { v: s.v });
     }
     pub unsafe fn add(&self, mut s: S) -> i32 {
         return ((self.v) + (s.v));
@@ -71,7 +70,11 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        let mut h: Holder = Holder::new({ S { v: 3 } });
+        let mut h: Holder = {
+            let mut __v = ::std::mem::MaybeUninit::<Holder>::uninit();
+            Holder::new(__v.as_mut_ptr(), { S { v: 3 } });
+            __v.assume_init()
+        };
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (3))

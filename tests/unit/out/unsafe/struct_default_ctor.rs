@@ -13,14 +13,19 @@ pub struct S {
     pub b: bool,
 }
 impl S {
-    pub unsafe fn new() -> Self {
-        let mut this = Self { a: 11, b: true };
-        this
+    pub unsafe fn new(this: *mut Self) {
+        this.write(Self { a: 11, b: true });
     }
 }
 impl Default for S {
     fn default() -> Self {
-        unsafe { S::new() }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+                S::new(__v.as_mut_ptr());
+                __v.assume_init()
+            }
+        }
     }
 }
 #[repr(C)]
@@ -58,7 +63,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut d: *mut Declared = std::ptr::null_mut();
     assert!((d).is_null());
-    let mut s: S = S::new();
+    let mut s: S = {
+        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+        S::new(__v.as_mut_ptr());
+        __v.assume_init()
+    };
     assert!(((s.a) == (11)));
     assert!(((s.b as i32) == (true as i32)));
     let mut h: *mut Holder = Box::leak(

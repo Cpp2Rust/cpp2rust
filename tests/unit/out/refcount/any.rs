@@ -15,8 +15,8 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn new(mut x: i32, mut y: i32) -> Self {
-        Self { x: x, y: y }
+    pub fn new(this: Ptr<Self>, mut x: i32, mut y: i32) {
+        this.write(Self { x: x, y: y });
     }
 }
 pub fn main() {
@@ -24,9 +24,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Option<Rc<dyn std::any::Any>>> = Rc::new(RefCell::new(Some(Rc::new(
-        RefCell::new(Point::new({ 3 }, { 4 })),
-    ))));
+    let a: Value<Option<Rc<dyn std::any::Any>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
+            let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+            Point::new(__v.as_pointer(), { 3 }, { 4 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })))));
     assert!(({ (*a.borrow()).is_some() }));
     let mut p: Ptr<Point> = {
         let mut __tmp_0 = { (a.as_pointer()) };
@@ -61,7 +64,13 @@ fn main_0() -> i32 {
         .is_null()
     );
     let q: Ptr<Point> = {
-        let mut __tmp_2 = { Point::new({ 5 }, { 6 }) };
+        let mut __tmp_2 = {
+            {
+                let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+                Point::new(__v.as_pointer(), { 5 }, { 6 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         let __value: Value<Point> = Rc::new(RefCell::new(__tmp_2));
         let __ptr = __value.as_pointer();
         (*a.borrow_mut()) = Some(__value);

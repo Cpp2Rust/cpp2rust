@@ -76,8 +76,8 @@ pub struct MyBool {
     pub value: bool,
 }
 impl MyBool {
-    pub fn new(mut v: bool) -> Self {
-        Self { value: v }
+    pub fn new(this: Ptr<Self>, mut v: bool) {
+        this.write(Self { value: v });
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
@@ -103,10 +103,18 @@ impl CppEq for Boolish {
     }
 }
 pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
-    return MyBool::new({ (a.v == b.v) });
+    return {
+        let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
+        MyBool::new(__v.as_pointer(), { (a.v == b.v) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
-    return MyBool::new({ (a.v < b.v) });
+    return {
+        let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
+        MyBool::new(__v.as_pointer(), { (a.v < b.v) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Default)]
 #[cpp_into(bool, to_bool)]
@@ -116,12 +124,16 @@ pub struct RefBool {
     pub value: bool,
 }
 impl RefBool {
-    pub fn new(mut v: bool) -> Self {
-        Self { value: v }
+    pub fn new(this: Ptr<Self>, mut v: bool) {
+        this.write(Self { value: v });
     }
 }
 thread_local!(
-    pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new(RefBool::new({ true })));
+    pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
+        let __v: Value<RefBool> = Rc::new(RefCell::new(<RefBool>::zero_init()));
+        RefBool::new(__v.as_pointer(), { true });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]

@@ -14,8 +14,8 @@ pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub fn new(mut v: i32) -> Self {
-        Self { value: v }
+    pub fn new(this: Ptr<Self>, mut v: i32) {
+        this.write(Self { value: v });
     }
 }
 pub fn main() {
@@ -57,8 +57,14 @@ fn main_0() -> i32 {
                 && ({ (*widened.borrow())[2_usize] } == 3_i64)
         })
     );
-    let constructed: Value<Vec<Degrees>> =
-        Rc::new(RefCell::new(vec![Degrees::new({ 0 },); 3_usize]));
+    let constructed: Value<Vec<Degrees>> = Rc::new(RefCell::new(vec![
+        {
+            let __v: Value<Degrees> = Rc::new(RefCell::new(<Degrees>::zero_init()));
+            Degrees::new(__v.as_pointer(), { 0 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
+        3_usize
+    ]));
     {
         let mut __tmp_2 = { input.decay().offset((3) as isize) };
         let mut __first = input.decay();

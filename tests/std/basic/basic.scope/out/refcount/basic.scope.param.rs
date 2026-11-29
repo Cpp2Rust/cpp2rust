@@ -14,24 +14,25 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
     pub amount: i32,
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub fn new(mut amount: i32) -> Self {
-        let __this: Value<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> =
-            Rc::new(RefCell::new(Self {
-                amount: (amount + 1),
-            }));
-        let this: Ptr<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> =
-            __this.as_pointer();
+    pub fn new(this: Ptr<Self>, mut amount: i32) {
+        this.write(Self {
+            amount: (amount + 1),
+        });
         amount += 10;
         assert!((amount == 14));
         assert!((this.with(|__s| __s.amount) == 5));
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
     }
 }
 pub fn test_0() {
     let object: Value<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> =
-        Rc::new(RefCell::new(
-            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::new({ 4 }),
-        ));
+        Rc::new(RefCell::new({
+            let __v: Value<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> = Rc::new(RefCell::new(<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>::zero_init()));
+            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::new(
+                __v.as_pointer(),
+                { 4 },
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
     assert!(({ ({ (*object.borrow()).amount } == 5) }));
     assert!(
         (({

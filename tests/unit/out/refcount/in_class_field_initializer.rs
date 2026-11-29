@@ -54,8 +54,8 @@ pub struct Boxed_int_ {
     pub tag: i32,
 }
 impl Boxed_int_ {
-    pub fn new(mut x: i32, mut t: i32) -> Self {
-        Self { v: x, tag: t }
+    pub fn new(this: Ptr<Self>, mut x: i32, mut t: i32) {
+        this.write(Self { v: x, tag: t });
     }
 }
 impl Default for Boxed_int_ {
@@ -75,7 +75,11 @@ fn main_0() -> i32 {
     assert!((s.c.y == 4));
     assert!((s.d.x == 3));
     assert!((s.d.y == 4));
-    let mut boxed: Boxed_int_ = Boxed_int_::new({ 5 }, { 9 });
+    let mut boxed: Boxed_int_ = {
+        let __v: Value<Boxed_int_> = Rc::new(RefCell::new(<Boxed_int_>::zero_init()));
+        Boxed_int_::new(__v.as_pointer(), { 5 }, { 9 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((boxed.v == 5));
     assert!((boxed.tag == 9));
     return 0;

@@ -81,23 +81,28 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: Ptr<i8>,
 }
 impl p9_func_declared_before_function_body_RecordsConstructorName {
-    pub fn new() -> Self {
-        let __this: Value<p9_func_declared_before_function_body_RecordsConstructorName> =
-            Rc::new(RefCell::new(Self {
-                name: Ptr::<i8>::from_string_literal(b"RecordsConstructorName"),
-            }));
-        let this: Ptr<p9_func_declared_before_function_body_RecordsConstructorName> =
-            __this.as_pointer();
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self {
+            name: Ptr::<i8>::from_string_literal(b"RecordsConstructorName"),
+        });
         assert!(
             (this.with(|__s| __s.name.clone())
                 == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
         );
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
     }
 }
 impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
     fn default() -> Self {
-        { p9_func_declared_before_function_body_RecordsConstructorName::new() }
+        {
+            {
+                let __v: Value<p9_func_declared_before_function_body_RecordsConstructorName> =
+                    Rc::new(RefCell::new(
+                        <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
+                    ));
+                p9_func_declared_before_function_body_RecordsConstructorName::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn plain_function_5() -> Ptr<i8> {
@@ -122,8 +127,14 @@ pub fn test_6() {
         } == 0)
     );
     assert!((({ plain_function_5() }) == ({ plain_function_5() })));
-    let mut object: p9_func_declared_before_function_body_RecordsConstructorName =
-        p9_func_declared_before_function_body_RecordsConstructorName::new();
+    let mut object: p9_func_declared_before_function_body_RecordsConstructorName = {
+        let __v: Value<p9_func_declared_before_function_body_RecordsConstructorName> =
+            Rc::new(RefCell::new(
+                <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
+            ));
+        p9_func_declared_before_function_body_RecordsConstructorName::new(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!(
         ({
             let mut __it1 = object.name.to_c_string_iterator();

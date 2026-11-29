@@ -18,11 +18,11 @@ pub struct S {
     pub a: i32,
 }
 impl S {
-    pub fn move_from(_a0: Ptr<S>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<S>) {
+        this.write(Self {
             v: field!(_a0, v).with_mut(std::mem::take),
             a: { (*_a0.upgrade().deref()).a },
-        }
+        });
     }
 }
 pub fn main() {

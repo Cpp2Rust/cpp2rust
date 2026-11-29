@@ -19,14 +19,19 @@ pub struct Bar {
     pub v: i32,
 }
 impl Bar {
-    pub unsafe fn new(mut v: i32) -> Self {
-        let mut this = Self { v: v };
-        this
+    pub unsafe fn new(this: *mut Self, mut v: i32) {
+        this.write(Self { v: v });
     }
 }
 impl Default for Bar {
     fn default() -> Self {
-        unsafe { Bar::new({ 1 }) }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
+                Bar::new(__v.as_mut_ptr(), { 1 });
+                __v.assume_init()
+            }
+        }
     }
 }
 pub static mut counter_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -39,8 +44,13 @@ pub unsafe fn lazy_4(mut x: i32) -> i32 {
 pub unsafe fn by_ref_5(b: *const Bar) -> i32 {
     return (*b).v;
 }
-pub static mut global_bar_6: std::cell::LazyCell<Bar> =
-    std::cell::LazyCell::new(|| unsafe { Bar::new({ 9 }) });
+pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
+        Bar::new(__v.as_mut_ptr(), { 9 });
+        __v.assume_init()
+    }
+});
 pub unsafe fn by_global_ref_7(b: *const Bar) -> i32 {
     return (*b).v;
 }
@@ -56,9 +66,8 @@ pub struct Holder_int_ {
     pub v: i32,
 }
 impl Holder_int_ {
-    pub unsafe fn new(mut v: i32) -> Self {
-        let mut this = Self { v: v };
-        this
+    pub unsafe fn new(this: *mut Self, mut v: i32) {
+        this.write(Self { v: v });
     }
 }
 pub fn main() {
@@ -83,10 +92,37 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (true as i32))
     );
-    let mut b: Bar = Bar::new({ 1 });
+    let mut b: Bar = {
+        let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
+        Bar::new(__v.as_mut_ptr(), { 1 });
+        __v.assume_init()
+    };
     assert!(((b.v) == (1)));
-    assert!(((Bar::new({ 2 },).v) == (2)));
-    let mut arr: [Bar; 3] = [Bar::new({ 1 }), Bar::new({ 1 }), Bar::new({ 1 })];
+    assert!(
+        (({
+            let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
+            Bar::new(__v.as_mut_ptr(), { 2 });
+            __v.assume_init()
+        }
+        .v) == (2))
+    );
+    let mut arr: [Bar; 3] = [
+        {
+            let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
+            Bar::new(__v.as_mut_ptr(), { 1 });
+            __v.assume_init()
+        },
+        {
+            let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
+            Bar::new(__v.as_mut_ptr(), { 1 });
+            __v.assume_init()
+        },
+        {
+            let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
+            Bar::new(__v.as_mut_ptr(), { 1 });
+            __v.assume_init()
+        },
+    ];
     assert!(((arr[(0) as usize].v) == (1)));
     assert!(((arr[(2) as usize].v) == (1)));
     assert!(((unsafe { lazy_4(5,) }) == (5)));
@@ -95,13 +131,21 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (1)));
     assert!(
         ((unsafe {
-            let mut _b: Bar = Bar::new({ 7 });
+            let mut _b: Bar = {
+                let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
+                Bar::new(__v.as_mut_ptr(), { 7 });
+                __v.assume_init()
+            };
             by_ref_5(&mut _b)
         }) == (7))
     );
     assert!(
         ((unsafe {
-            let mut _b: Bar = Bar::new({ 3 });
+            let mut _b: Bar = {
+                let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
+                Bar::new(__v.as_mut_ptr(), { 3 });
+                __v.assume_init()
+            };
             by_ref_5(&mut _b)
         }) == (3))
     );
@@ -112,11 +156,19 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         ((unsafe {
-            let mut _b: Bar = Bar::new({ 4 });
+            let mut _b: Bar = {
+                let mut __v = ::std::mem::MaybeUninit::<Bar>::uninit();
+                Bar::new(__v.as_mut_ptr(), { 4 });
+                __v.assume_init()
+            };
             by_global_ref_7(&mut _b)
         }) == (4))
     );
-    let mut h: Holder_int_ = Holder_int_::new({ 4 });
+    let mut h: Holder_int_ = {
+        let mut __v = ::std::mem::MaybeUninit::<Holder_int_>::uninit();
+        Holder_int_::new(__v.as_mut_ptr(), { 4 });
+        __v.assume_init()
+    };
     assert!(((h.v) == (4)));
     assert!(((unsafe { shifted_8(3, -1_i32,) }) == (2)));
     assert!(((unsafe { shifted_8(3, 4,) }) == (7)));

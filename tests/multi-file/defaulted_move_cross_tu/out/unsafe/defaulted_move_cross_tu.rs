@@ -14,19 +14,17 @@ pub struct S {
     pub n: [i32; 2],
 }
 impl S {
-    pub unsafe fn new(mut x: i32) -> Self {
-        let mut this = Self {
+    pub unsafe fn new(this: *mut Self, mut x: i32) {
+        this.write(Self {
             v: vec![x; (x as usize)],
             n: [x, ((x) + (1))],
-        };
-        this
+        });
     }
-    pub unsafe fn move_from(_a0: *mut S) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut S) {
+        this.write(Self {
             v: std::mem::take(&mut (*_a0).v),
             n: std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).n[(__i)]),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
         {
@@ -52,11 +50,10 @@ impl T {
     pub unsafe fn size(&self) -> i32 {
         return ((self.v.len()) as i32);
     }
-    pub unsafe fn move_from(_a0: *mut T) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut T) {
+        this.write(Self {
             v: std::mem::take(&mut (*_a0).v),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut T) -> *mut T {
         {
@@ -75,7 +72,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = S::new({ 2 });
+    let mut s: S = {
+        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+        S::new(__v.as_mut_ptr(), { 2 });
+        __v.assume_init()
+    };
     assert!(((unsafe { sum_0(&s,) }) == (7)));
     assert!(((unsafe { shuffle_1(3,) }) == (10)));
     let mut t: T = T {
@@ -85,14 +86,30 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
-    let mut a: S = S::new({ x });
-    let mut b: S = S::move_from({ &mut a });
+    let mut a: S = {
+        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+        S::new(__v.as_mut_ptr(), { x });
+        __v.assume_init()
+    };
+    let mut b: S = {
+        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+        S::move_from(__v.as_mut_ptr(), { &mut a });
+        __v.assume_init()
+    };
     assert!(a.v.is_empty());
-    let mut c: S = S::new({ 1 });
+    let mut c: S = {
+        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+        S::new(__v.as_mut_ptr(), { 1 });
+        __v.assume_init()
+    };
     (unsafe { S::move_assign(&mut c, &mut b) });
     assert!(b.v.is_empty());
     let mut t: T = T { v: Vec::from([1]) };
-    let mut u: T = T::move_from({ &mut t });
+    let mut u: T = {
+        let mut __v = ::std::mem::MaybeUninit::<T>::uninit();
+        T::move_from(__v.as_mut_ptr(), { &mut t });
+        __v.assume_init()
+    };
     let mut w: T = <T>::default();
     (unsafe { T::move_assign(&mut w, &mut u) });
     assert!(

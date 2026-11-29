@@ -13,22 +13,19 @@ pub struct Chain {
     pub v: i32,
 }
 impl Chain {
-    pub unsafe fn new(mut v: i32) -> Self {
-        let mut this = Self { v: v };
-        this
+    pub unsafe fn new(this: *mut Self, mut v: i32) {
+        this.write(Self { v: v });
     }
-    pub unsafe fn copy_from(o: *const Chain) -> Self {
-        let mut this = Self {
+    pub unsafe fn copy_from(this: *mut Self, o: *const Chain) {
+        this.write(Self {
             v: (((*o).v) + (100)),
-        };
-        this
+        });
     }
-    pub unsafe fn move_from(o: *mut Chain) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, o: *mut Chain) {
+        this.write(Self {
             v: (((*o).v) + (1)),
-        };
+        });
         (*o).v = 0;
-        this
     }
     pub unsafe fn add_4(&mut self, mut n: i32) -> *mut Chain {
         self.v += n;
@@ -39,10 +36,18 @@ impl Chain {
         return &mut (*(self as *mut Chain));
     }
     pub unsafe fn take(&mut self) -> Chain {
-        return Chain::move_from({ &mut (*(self as *mut Chain)) });
+        return {
+            let mut __v = ::std::mem::MaybeUninit::<Chain>::uninit();
+            Chain::move_from(__v.as_mut_ptr(), { &mut (*(self as *mut Chain)) });
+            __v.assume_init()
+        };
     }
     pub unsafe fn copy(&self) -> Chain {
-        return Chain::copy_from({ &(*(self as *const Chain)) });
+        return {
+            let mut __v = ::std::mem::MaybeUninit::<Chain>::uninit();
+            Chain::copy_from(__v.as_mut_ptr(), { &(*(self as *const Chain)) });
+            __v.assume_init()
+        };
     }
     pub unsafe fn self_(&mut self) -> *mut Chain {
         return &mut (*(self as *mut Chain));
@@ -50,7 +55,11 @@ impl Chain {
 }
 impl Clone for Chain {
     fn clone(&self) -> Self {
-        unsafe { Chain::copy_from(self as *const Chain) }
+        unsafe {
+            let mut __v = ::std::mem::MaybeUninit::<Chain>::uninit();
+            Chain::copy_from(__v.as_mut_ptr(), self as *const Chain);
+            __v.assume_init()
+        }
     }
 }
 pub unsafe fn consume_0(mut c: Chain) -> i32 {
@@ -63,24 +72,55 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Chain = Chain::new({ 1 });
+    let mut a: Chain = {
+        let mut __v = ::std::mem::MaybeUninit::<Chain>::uninit();
+        Chain::new(__v.as_mut_ptr(), { 1 });
+        __v.assume_init()
+    };
     (unsafe { Chain::add_4(&mut (*(unsafe { Chain::add_4(&mut a, 1) })), 1) });
     assert!(((a.v) == (3)));
-    let mut b0: Chain = Chain::new({ 5 });
-    let mut b: Chain = Chain::move_from({
-        (unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&mut b0, 1) })), 1) })
-    });
+    let mut b0: Chain = {
+        let mut __v = ::std::mem::MaybeUninit::<Chain>::uninit();
+        Chain::new(__v.as_mut_ptr(), { 5 });
+        __v.assume_init()
+    };
+    let mut b: Chain = {
+        let mut __v = ::std::mem::MaybeUninit::<Chain>::uninit();
+        Chain::move_from(__v.as_mut_ptr(), {
+            (unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&mut b0, 1) })), 1) })
+        });
+        __v.assume_init()
+    };
     assert!(((b.v) == (8)) && ((b0.v) == (0)));
-    let mut c: Chain = (unsafe { Chain::take(&mut Chain::new({ 10 })) });
+    let mut c: Chain = (unsafe {
+        Chain::take(&mut {
+            let mut __v = ::std::mem::MaybeUninit::<Chain>::uninit();
+            Chain::new(__v.as_mut_ptr(), { 10 });
+            __v.assume_init()
+        })
+    });
     assert!(((c.v) == (11)));
     let mut d: Chain = (unsafe { Chain::copy(&c) });
     assert!(((d.v) == (111)) && ((c.v) == (11)));
-    let mut g: Chain = Chain::new({ 20 });
+    let mut g: Chain = {
+        let mut __v = ::std::mem::MaybeUninit::<Chain>::uninit();
+        Chain::new(__v.as_mut_ptr(), { 20 });
+        __v.assume_init()
+    };
     assert!(
-        ((unsafe { consume_0(Chain::move_from({ (unsafe { Chain::self_(&mut g,) }) },),) })
-            == (21))
+        ((unsafe {
+            consume_0({
+                let mut __v = ::std::mem::MaybeUninit::<Chain>::uninit();
+                Chain::move_from(__v.as_mut_ptr(), { (unsafe { Chain::self_(&mut g) }) });
+                __v.assume_init()
+            })
+        }) == (21))
     );
-    let mut e: Chain = Chain::new({ 30 });
+    let mut e: Chain = {
+        let mut __v = ::std::mem::MaybeUninit::<Chain>::uninit();
+        Chain::new(__v.as_mut_ptr(), { 30 });
+        __v.assume_init()
+    };
     let mut f: Chain = (unsafe { Chain::take(&mut e) });
     assert!(((f.v) == (31)) && ((e.v) == (0)));
     return 0;

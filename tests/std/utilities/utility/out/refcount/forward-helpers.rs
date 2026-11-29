@@ -22,20 +22,19 @@ pub struct p6_forward_like_Movable {
     pub value: i32,
 }
 impl p6_forward_like_Movable {
-    pub fn new(mut value: i32) -> Self {
-        Self { value: value }
+    pub fn new(this: Ptr<Self>, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub fn copy_from(other: Ptr<p6_forward_like_Movable>) -> Self {
-        Self {
+    pub fn copy_from(this: Ptr<Self>, other: Ptr<p6_forward_like_Movable>) {
+        this.write(Self {
             value: other.with(|__s| __s.value),
-        }
+        });
     }
-    pub fn move_from(other: Ptr<p6_forward_like_Movable>) -> Self {
-        let __this: p6_forward_like_Movable = Self {
+    pub fn move_from(this: Ptr<Self>, other: Ptr<p6_forward_like_Movable>) {
+        this.write(Self {
             value: other.with(|__s| __s.value),
-        };
+        });
         field!(other, value).write(0);
-        __this
     }
 }
 impl Clone for p6_forward_like_Movable {
@@ -44,7 +43,10 @@ impl Clone for p6_forward_like_Movable {
             Rc::new(RefCell::new(p6_forward_like_Movable {
                 value: self.value.clone(),
             }));
-        p6_forward_like_Movable::copy_from(__src.as_pointer())
+        let __v: Value<p6_forward_like_Movable> =
+            Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
+        p6_forward_like_Movable::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor)]
@@ -55,26 +57,46 @@ pub struct p6_forward_like_Holder {
     pub member: p6_forward_like_Movable,
 }
 impl p6_forward_like_Holder {
-    pub fn move_from(_a0: Ptr<p6_forward_like_Holder>) -> Self {
-        Self {
-            member: p6_forward_like_Movable::move_from({ field_ptr!(_a0, member) }),
-        }
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<p6_forward_like_Holder>) {
+        this.write(Self {
+            member: {
+                let __v: Value<p6_forward_like_Movable> =
+                    Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
+                p6_forward_like_Movable::move_from(__v.as_pointer(), { field_ptr!(_a0, member) });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+        });
     }
 }
 impl Default for p6_forward_like_Holder {
     fn default() -> Self {
         {
             p6_forward_like_Holder {
-                member: p6_forward_like_Movable::new({ 1 }),
+                member: {
+                    let __v: Value<p6_forward_like_Movable> =
+                        Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
+                    p6_forward_like_Movable::new(__v.as_pointer(), { 1 });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                },
             }
         }
     }
 }
 pub fn take_1(self_: Ptr<p6_forward_like_Holder>) -> p6_forward_like_Movable {
-    return p6_forward_like_Movable::copy_from({ field_ptr!(self_, member) });
+    return {
+        let __v: Value<p6_forward_like_Movable> =
+            Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
+        p6_forward_like_Movable::copy_from(__v.as_pointer(), { field_ptr!(self_, member) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn take_2(self_: Ptr<p6_forward_like_Holder>) -> p6_forward_like_Movable {
-    return p6_forward_like_Movable::move_from({ field_ptr!(self_, member) });
+    return {
+        let __v: Value<p6_forward_like_Movable> =
+            Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
+        p6_forward_like_Movable::move_from(__v.as_pointer(), { field_ptr!(self_, member) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn test_3() {
     let holder: Value<p6_forward_like_Holder> =
@@ -92,15 +114,14 @@ pub struct p9_move_Movable {
     pub value: i32,
 }
 impl p9_move_Movable {
-    pub fn new(mut value: i32) -> Self {
-        Self { value: value }
+    pub fn new(this: Ptr<Self>, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub fn move_from(other: Ptr<p9_move_Movable>) -> Self {
-        let __this: p9_move_Movable = Self {
+    pub fn move_from(this: Ptr<Self>, other: Ptr<p9_move_Movable>) {
+        this.write(Self {
             value: other.with(|__s| __s.value),
-        };
+        });
         field!(other, value).write(0);
-        __this
     }
 }
 pub fn test_4() {
@@ -114,8 +135,16 @@ pub fn test_4() {
         ({ (moved_pointer).clone() } == { (target.as_pointer()) })
             && ({ (pointer).clone() } == { (target.as_pointer()) })
     );
-    let source: Value<p9_move_Movable> = Rc::new(RefCell::new(p9_move_Movable::new({ 3 })));
-    let mut destination: p9_move_Movable = p9_move_Movable::move_from({ source.as_pointer() });
+    let source: Value<p9_move_Movable> = Rc::new(RefCell::new({
+        let __v: Value<p9_move_Movable> = Rc::new(RefCell::new(<p9_move_Movable>::zero_init()));
+        p9_move_Movable::new(__v.as_pointer(), { 3 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let mut destination: p9_move_Movable = {
+        let __v: Value<p9_move_Movable> = Rc::new(RefCell::new(<p9_move_Movable>::zero_init()));
+        p9_move_Movable::move_from(__v.as_pointer(), { source.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!(({ (destination.value == 3) && ({ (*source.borrow()).value } == 0) }));
     let strings: Value<Vec<Vec<i8>>> = Rc::new(RefCell::new(Vec::new()));
     let mut text: Vec<i8> = {
@@ -151,28 +180,27 @@ pub struct p10_forward_in_template_A {
     pub moves: i32,
 }
 impl p10_forward_in_template_A {
-    pub fn new(mut value: i32) -> Self {
-        Self {
+    pub fn new(this: Ptr<Self>, mut value: i32) {
+        this.write(Self {
             value: value,
             copies: 0,
             moves: 0,
-        }
+        });
     }
-    pub fn copy_from(other: Ptr<p10_forward_in_template_A>) -> Self {
-        Self {
+    pub fn copy_from(this: Ptr<Self>, other: Ptr<p10_forward_in_template_A>) {
+        this.write(Self {
             value: other.with(|__s| __s.value),
             copies: (other.with(|__s| __s.copies) + 1),
             moves: 0,
-        }
+        });
     }
-    pub fn move_from(other: Ptr<p10_forward_in_template_A>) -> Self {
-        let __this: p10_forward_in_template_A = Self {
+    pub fn move_from(this: Ptr<Self>, other: Ptr<p10_forward_in_template_A>) {
+        this.write(Self {
             value: other.with(|__s| __s.value),
             copies: 0,
             moves: (other.with(|__s| __s.moves) + 1),
-        };
+        });
         field!(other, value).write(0);
-        __this
     }
 }
 impl Clone for p10_forward_in_template_A {
@@ -183,7 +211,10 @@ impl Clone for p10_forward_in_template_A {
                 copies: self.copies.clone(),
                 moves: self.moves.clone(),
             }));
-        p10_forward_in_template_A::copy_from(__src.as_pointer())
+        let __v: Value<p10_forward_in_template_A> =
+            Rc::new(RefCell::new(<p10_forward_in_template_A>::zero_init()));
+        p10_forward_in_template_A::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 impl Default for p10_forward_in_template_A {
@@ -198,14 +229,28 @@ impl Default for p10_forward_in_template_A {
     }
 }
 pub fn make_5(source: Ptr<p10_forward_in_template_A>) -> p10_forward_in_template_A {
-    return p10_forward_in_template_A::copy_from({ (source).clone() });
+    return {
+        let __v: Value<p10_forward_in_template_A> =
+            Rc::new(RefCell::new(<p10_forward_in_template_A>::zero_init()));
+        p10_forward_in_template_A::copy_from(__v.as_pointer(), { (source).clone() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn make_6(source: Ptr<p10_forward_in_template_A>) -> p10_forward_in_template_A {
-    return p10_forward_in_template_A::move_from({ (source).clone() });
+    return {
+        let __v: Value<p10_forward_in_template_A> =
+            Rc::new(RefCell::new(<p10_forward_in_template_A>::zero_init()));
+        p10_forward_in_template_A::move_from(__v.as_pointer(), { (source).clone() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn test_7() {
-    let a: Value<p10_forward_in_template_A> =
-        Rc::new(RefCell::new(p10_forward_in_template_A::new({ 1 })));
+    let a: Value<p10_forward_in_template_A> = Rc::new(RefCell::new({
+        let __v: Value<p10_forward_in_template_A> =
+            Rc::new(RefCell::new(<p10_forward_in_template_A>::zero_init()));
+        p10_forward_in_template_A::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let mut copied: p10_forward_in_template_A = ({ make_5(a.as_pointer()) });
     assert!(((copied.value == 1) && (copied.copies == 1)) && (copied.moves == 0));
     assert!(({ ({ (*a.borrow()).value } == 1) }));
@@ -221,20 +266,19 @@ pub struct p11_move_if_noexcept_NoexceptMove {
     pub value: i32,
 }
 impl p11_move_if_noexcept_NoexceptMove {
-    pub fn new(mut value: i32) -> Self {
-        Self { value: value }
+    pub fn new(this: Ptr<Self>, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub fn copy_from(other: Ptr<p11_move_if_noexcept_NoexceptMove>) -> Self {
-        Self {
+    pub fn copy_from(this: Ptr<Self>, other: Ptr<p11_move_if_noexcept_NoexceptMove>) {
+        this.write(Self {
             value: other.with(|__s| __s.value),
-        }
+        });
     }
-    pub fn move_from(other: Ptr<p11_move_if_noexcept_NoexceptMove>) -> Self {
-        let __this: p11_move_if_noexcept_NoexceptMove = Self {
+    pub fn move_from(this: Ptr<Self>, other: Ptr<p11_move_if_noexcept_NoexceptMove>) {
+        this.write(Self {
             value: other.with(|__s| __s.value),
-        };
+        });
         field!(other, value).write(0);
-        __this
     }
 }
 impl Clone for p11_move_if_noexcept_NoexceptMove {
@@ -243,7 +287,11 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
             Rc::new(RefCell::new(p11_move_if_noexcept_NoexceptMove {
                 value: self.value.clone(),
             }));
-        p11_move_if_noexcept_NoexceptMove::copy_from(__src.as_pointer())
+        let __v: Value<p11_move_if_noexcept_NoexceptMove> = Rc::new(RefCell::new(
+            <p11_move_if_noexcept_NoexceptMove>::zero_init(),
+        ));
+        p11_move_if_noexcept_NoexceptMove::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
@@ -254,20 +302,19 @@ pub struct p11_move_if_noexcept_ThrowingMove {
     pub value: i32,
 }
 impl p11_move_if_noexcept_ThrowingMove {
-    pub fn new(mut value: i32) -> Self {
-        Self { value: value }
+    pub fn new(this: Ptr<Self>, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub fn copy_from(other: Ptr<p11_move_if_noexcept_ThrowingMove>) -> Self {
-        Self {
+    pub fn copy_from(this: Ptr<Self>, other: Ptr<p11_move_if_noexcept_ThrowingMove>) {
+        this.write(Self {
             value: other.with(|__s| __s.value),
-        }
+        });
     }
-    pub fn move_from(other: Ptr<p11_move_if_noexcept_ThrowingMove>) -> Self {
-        let __this: p11_move_if_noexcept_ThrowingMove = Self {
+    pub fn move_from(this: Ptr<Self>, other: Ptr<p11_move_if_noexcept_ThrowingMove>) {
+        this.write(Self {
             value: other.with(|__s| __s.value),
-        };
+        });
         field!(other, value).write(0);
-        __this
     }
 }
 impl Clone for p11_move_if_noexcept_ThrowingMove {
@@ -276,19 +323,45 @@ impl Clone for p11_move_if_noexcept_ThrowingMove {
             Rc::new(RefCell::new(p11_move_if_noexcept_ThrowingMove {
                 value: self.value.clone(),
             }));
-        p11_move_if_noexcept_ThrowingMove::copy_from(__src.as_pointer())
+        let __v: Value<p11_move_if_noexcept_ThrowingMove> = Rc::new(RefCell::new(
+            <p11_move_if_noexcept_ThrowingMove>::zero_init(),
+        ));
+        p11_move_if_noexcept_ThrowingMove::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn test_8() {
-    let moved_from: Value<p11_move_if_noexcept_NoexceptMove> =
-        Rc::new(RefCell::new(p11_move_if_noexcept_NoexceptMove::new({ 1 })));
-    let mut moved: p11_move_if_noexcept_NoexceptMove =
-        p11_move_if_noexcept_NoexceptMove::move_from({ moved_from.as_pointer() });
+    let moved_from: Value<p11_move_if_noexcept_NoexceptMove> = Rc::new(RefCell::new({
+        let __v: Value<p11_move_if_noexcept_NoexceptMove> = Rc::new(RefCell::new(
+            <p11_move_if_noexcept_NoexceptMove>::zero_init(),
+        ));
+        p11_move_if_noexcept_NoexceptMove::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let mut moved: p11_move_if_noexcept_NoexceptMove = {
+        let __v: Value<p11_move_if_noexcept_NoexceptMove> = Rc::new(RefCell::new(
+            <p11_move_if_noexcept_NoexceptMove>::zero_init(),
+        ));
+        p11_move_if_noexcept_NoexceptMove::move_from(__v.as_pointer(), { moved_from.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!(({ (moved.value == 1) && ({ (*moved_from.borrow()).value } == 0) }));
-    let copied_from: Value<p11_move_if_noexcept_ThrowingMove> =
-        Rc::new(RefCell::new(p11_move_if_noexcept_ThrowingMove::new({ 2 })));
-    let mut copied: p11_move_if_noexcept_ThrowingMove =
-        p11_move_if_noexcept_ThrowingMove::copy_from({ copied_from.as_pointer() });
+    let copied_from: Value<p11_move_if_noexcept_ThrowingMove> = Rc::new(RefCell::new({
+        let __v: Value<p11_move_if_noexcept_ThrowingMove> = Rc::new(RefCell::new(
+            <p11_move_if_noexcept_ThrowingMove>::zero_init(),
+        ));
+        p11_move_if_noexcept_ThrowingMove::new(__v.as_pointer(), { 2 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let mut copied: p11_move_if_noexcept_ThrowingMove = {
+        let __v: Value<p11_move_if_noexcept_ThrowingMove> = Rc::new(RefCell::new(
+            <p11_move_if_noexcept_ThrowingMove>::zero_init(),
+        ));
+        p11_move_if_noexcept_ThrowingMove::copy_from(__v.as_pointer(), {
+            copied_from.as_pointer()
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!(({ (copied.value == 2) && ({ (*copied_from.borrow()).value } == 2) }));
 }
 pub fn main() {

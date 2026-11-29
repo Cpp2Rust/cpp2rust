@@ -19,12 +19,11 @@ pub struct Foo {
     pub b: Vec<i32>,
 }
 impl Foo {
-    pub unsafe fn move_from(_a0: *mut Foo) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut Foo) {
+        this.write(Self {
             a: std::mem::take(&mut (*_a0).a),
             b: std::mem::take(&mut (*_a0).b),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Foo) -> *mut Foo {
         {

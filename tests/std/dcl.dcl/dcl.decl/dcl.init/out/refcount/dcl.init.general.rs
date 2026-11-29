@@ -384,13 +384,22 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub untouched: i32,
 }
 impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    pub fn new() -> Self {
-        Self { untouched: 0_i32 }
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { untouched: 0_i32 });
     }
 }
 impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     fn default() -> Self {
-        { p9_1_2_zero_then_default_initialized_LeavesMemberAlone::new() }
+        {
+            {
+                let __v: Value<p9_1_2_zero_then_default_initialized_LeavesMemberAlone> =
+                    Rc::new(RefCell::new(
+                        <p9_1_2_zero_then_default_initialized_LeavesMemberAlone>::zero_init(),
+                    ));
+                p9_1_2_zero_then_default_initialized_LeavesMemberAlone::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]

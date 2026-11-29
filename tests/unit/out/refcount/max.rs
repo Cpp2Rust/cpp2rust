@@ -28,15 +28,14 @@ pub struct Bag {
     pub n: i32,
 }
 impl Bag {
-    pub fn new(mut n: i32) -> Self {
-        Self { n: n }
+    pub fn new(this: Ptr<Self>, mut n: i32) {
+        this.write(Self { n: n });
     }
-    pub fn copy_from(o: Ptr<Bag>) -> Self {
-        let __this: Bag = Self {
+    pub fn copy_from(this: Ptr<Self>, o: Ptr<Bag>) {
+        this.write(Self {
             n: o.with(|__s| __s.n),
-        };
+        });
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl CppLess for Bag {
@@ -53,14 +52,20 @@ impl CppEq for Bag {
 impl Clone for Bag {
     fn clone(&self) -> Self {
         let __src: Value<Bag> = Rc::new(RefCell::new(Bag { n: self.n.clone() }));
-        Bag::copy_from(__src.as_pointer())
+        let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+        Bag::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }
 pub fn make_5(mut n: i32) -> Bag {
-    return Bag::new({ n });
+    return {
+        let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+        Bag::new(__v.as_pointer(), { n });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();

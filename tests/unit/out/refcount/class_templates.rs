@@ -16,10 +16,10 @@ pub struct MyContainer_int_ {
     vec_: Vec<i32>,
 }
 impl MyContainer_int_ {
-    pub fn move_from(_a0: Ptr<MyContainer_int_>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<MyContainer_int_>) {
+        this.write(Self {
             vec_: field!(_a0, vec_).with_mut(std::mem::take),
-        }
+        });
     }
 }
 #[derive(
@@ -32,10 +32,10 @@ pub struct MyContainer_char_ {
     vec_: Vec<i8>,
 }
 impl MyContainer_char_ {
-    pub fn move_from(_a0: Ptr<MyContainer_char_>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<MyContainer_char_>) {
+        this.write(Self {
             vec_: field!(_a0, vec_).with_mut(std::mem::take),
-        }
+        });
     }
 }
 #[derive(
@@ -48,10 +48,10 @@ pub struct MyContainer_float_ {
     vec_: Vec<f32>,
 }
 impl MyContainer_float_ {
-    pub fn move_from(_a0: Ptr<MyContainer_float_>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<MyContainer_float_>) {
+        this.write(Self {
             vec_: field!(_a0, vec_).with_mut(std::mem::take),
-        }
+        });
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]

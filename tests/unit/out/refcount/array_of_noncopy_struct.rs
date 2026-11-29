@@ -16,11 +16,11 @@ pub struct NonCopy {
     pub tag: i32,
 }
 impl NonCopy {
-    pub fn move_from(_a0: Ptr<NonCopy>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<NonCopy>) {
+        this.write(Self {
             data: field!(_a0, data).with_mut(std::mem::take),
             tag: { (*_a0.upgrade().deref()).tag },
-        }
+        });
     }
 }
 impl Default for NonCopy {

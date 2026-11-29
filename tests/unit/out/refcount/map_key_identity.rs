@@ -40,15 +40,20 @@ pub struct Mapped {
     pub value: i32,
 }
 impl Mapped {
-    pub fn new() -> Self {
-        let __this: Mapped = Self { value: 0 };
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { value: 0 });
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Default for Mapped {
     fn default() -> Self {
-        { Mapped::new() }
+        {
+            {
+                let __v: Value<Mapped> = Rc::new(RefCell::new(<Mapped>::zero_init()));
+                Mapped::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn main() {

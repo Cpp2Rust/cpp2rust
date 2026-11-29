@@ -19,12 +19,10 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn new(mut init: i32) -> Self {
-        let __this: Value<S> = Rc::new(RefCell::new(Self { v: init }));
-        let this: Ptr<S> = __this.as_pointer();
+    pub fn new(this: Ptr<Self>, mut init: i32) {
+        this.write(Self { v: init });
         ({ SImpl::mut_method(&this) });
         total_0.with(|rc| *rc.borrow_mut() += ({ SImpl::const_method(&this) }));
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom)]
@@ -37,29 +35,31 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn new_2(mut x: i32, mut y: i32) -> Self {
-        Self { x: x, y: y }
+    pub fn new_2(this: Ptr<Self>, mut x: i32, mut y: i32) {
+        this.write(Self { x: x, y: y });
     }
-    pub fn new_1(mut v: i32) -> Self {
-        let __this: Value<Point> = Rc::new(RefCell::new(Point::new_2({ v }, { (v + 1) })));
-        let this: Ptr<Point> = __this.as_pointer();
+    pub fn new_1(this: Ptr<Self>, mut v: i32) {
+        Point::new_2(this, { v }, { (v + 1) });
         {
             field!(this, y).with_mut(|__v| *__v = *__v * 10)
         };
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
     }
-    pub fn new_3() -> Self {
-        let __this: Value<Point> = Rc::new(RefCell::new(Point::new_1({ 4 })));
-        let this: Ptr<Point> = __this.as_pointer();
+    pub fn new_3(this: Ptr<Self>) {
+        Point::new_1(this, { 4 });
         {
             field!(this, x).with_mut(|__v| *__v = *__v + 100)
         };
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
     }
 }
 impl Default for Point {
     fn default() -> Self {
-        { Point::new_3() }
+        {
+            {
+                let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+                Point::new_3(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn main() {
@@ -68,16 +68,28 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let s: Value<S> = Rc::new(RefCell::new(S::new({ 3 })));
+        let s: Value<S> = Rc::new(RefCell::new({
+            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+            S::new(__v.as_pointer(), { 3 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| __p.as_pointer().destructor());
         assert!(({ ({ (*s.borrow()).v } == 4) }));
         assert!((total_0.with(|rc| *rc.borrow()) == 8));
     }
     assert!((total_0.with(|rc| *rc.borrow()) == 18));
-    let mut p: Point = Point::new_3();
+    let mut p: Point = {
+        let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+        Point::new_3(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((p.x == 104));
     assert!((p.y == 50));
-    let mut q: Point = Point::new_1({ 7 });
+    let mut q: Point = {
+        let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+        Point::new_1(__v.as_pointer(), { 7 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((q.x == 7));
     assert!((q.y == 80));
     return 0;

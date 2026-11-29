@@ -16,15 +16,14 @@ pub struct NoCopy {
     pub v: i32,
 }
 impl NoCopy {
-    pub fn new(mut v: i32) -> Self {
-        Self { v: v }
+    pub fn new(this: Ptr<Self>, mut v: i32) {
+        this.write(Self { v: v });
     }
-    pub fn move_from(o: Ptr<NoCopy>) -> Self {
-        let __this: NoCopy = Self {
+    pub fn move_from(this: Ptr<Self>, o: Ptr<NoCopy>) {
+        this.write(Self {
             v: o.with(|__s| __s.v),
-        };
+        });
         field!(o, v).write(0);
-        __this
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign)]
@@ -34,20 +33,25 @@ pub struct PrivateCopy {
     pub v: i32,
 }
 impl PrivateCopy {
-    pub fn new() -> Self {
-        Self { v: 0 }
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { v: 0 });
     }
-    pub fn move_from(o: Ptr<PrivateCopy>) -> Self {
-        let __this: PrivateCopy = Self {
+    pub fn move_from(this: Ptr<Self>, o: Ptr<PrivateCopy>) {
+        this.write(Self {
             v: o.with(|__s| __s.v),
-        };
+        });
         field!(o, v).write(0);
-        __this
     }
 }
 impl Default for PrivateCopy {
     fn default() -> Self {
-        { PrivateCopy::new() }
+        {
+            {
+                let __v: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
+                PrivateCopy::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
@@ -57,13 +61,19 @@ pub struct Immovable {
     pub v: i32,
 }
 impl Immovable {
-    pub fn new() -> Self {
-        Self { v: 0 }
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { v: 0 });
     }
 }
 impl Default for Immovable {
     fn default() -> Self {
-        { Immovable::new() }
+        {
+            {
+                let __v: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
+                Immovable::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
@@ -76,11 +86,15 @@ pub struct Container {
     pub tag: i32,
 }
 impl Container {
-    pub fn move_from(_a0: Ptr<Container>) -> Self {
-        Self {
-            inner: NoCopy::move_from({ field_ptr!(_a0, inner) }),
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Container>) {
+        this.write(Self {
+            inner: {
+                let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
+                NoCopy::move_from(__v.as_pointer(), { field_ptr!(_a0, inner) });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
             tag: { (*_a0.upgrade().deref()).tag },
-        }
+        });
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
@@ -91,10 +105,10 @@ pub struct VecHolder {
     pub items: Vec<NoCopy>,
 }
 impl VecHolder {
-    pub fn move_from(_a0: Ptr<VecHolder>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<VecHolder>) {
+        this.write(Self {
             items: field!(_a0, items).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
@@ -108,32 +122,64 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<NoCopy> = Rc::new(RefCell::new(NoCopy::new({ 1 })));
-    let b: Value<NoCopy> = Rc::new(RefCell::new(NoCopy::move_from({ a.as_pointer() })));
+    let a: Value<NoCopy> = Rc::new(RefCell::new({
+        let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
+        NoCopy::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let b: Value<NoCopy> = Rc::new(RefCell::new({
+        let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
+        NoCopy::move_from(__v.as_pointer(), { a.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!(({ ({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0) }));
     ({ NoCopyImpl::move_assign(&a.as_pointer(), b.as_pointer()) });
     assert!(({ ({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0) }));
     ({ bump_0((a.as_pointer())) });
     assert!(({ ({ (*a.borrow()).v } == 2) }));
-    let p: Value<PrivateCopy> = Rc::new(RefCell::new(PrivateCopy::new()));
+    let p: Value<PrivateCopy> = Rc::new(RefCell::new({
+        let __v: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
+        PrivateCopy::new(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     (*p.borrow_mut()).v = 3;
-    let q: Value<PrivateCopy> = Rc::new(RefCell::new(PrivateCopy::move_from({ p.as_pointer() })));
+    let q: Value<PrivateCopy> = Rc::new(RefCell::new({
+        let __v: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
+        PrivateCopy::move_from(__v.as_pointer(), { p.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!(({ ({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0) }));
     ({ PrivateCopyImpl::move_assign(&p.as_pointer(), q.as_pointer()) });
     assert!(({ ({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0) }));
-    let im: Value<Immovable> = Rc::new(RefCell::new(Immovable::new()));
+    let im: Value<Immovable> = Rc::new(RefCell::new({
+        let __v: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
+        Immovable::new(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     (*im.borrow_mut()).v = 4;
     ({ bump_ref_1(im.as_pointer()) });
     let mut pim: Ptr<Immovable> = (im.as_pointer());
     assert!((pim.with(|__s| __s.v) == 5));
     let c: Value<Container> = Rc::new(RefCell::new(Container {
-        inner: NoCopy::new({ 6 }),
+        inner: {
+            let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
+            NoCopy::new(__v.as_pointer(), { 6 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
         tag: 7,
     }));
-    let mut d: Container = Container::move_from({ c.as_pointer() });
+    let mut d: Container = {
+        let __v: Value<Container> = Rc::new(RefCell::new(<Container>::zero_init()));
+        Container::move_from(__v.as_pointer(), { c.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!(({ ((d.inner.v == 6) && (d.tag == 7)) && ({ (*c.borrow()).inner.v } == 0) }));
     let h: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::default()));
-    let mut h2: VecHolder = VecHolder::move_from({ h.as_pointer() });
+    let mut h2: VecHolder = {
+        let __v: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::zero_init()));
+        VecHolder::move_from(__v.as_pointer(), { h.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((h2.items.len() == 0_usize));
     return 0;
 }

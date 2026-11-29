@@ -16,19 +16,16 @@ pub struct Key {
     pub k: i32,
 }
 impl Key {
-    pub unsafe fn new(mut k: i32) -> Self {
-        let mut this = Self { k: k };
-        this
+    pub unsafe fn new(this: *mut Self, mut k: i32) {
+        this.write(Self { k: k });
     }
-    pub unsafe fn copy_from(o: *const Key) -> Self {
-        let mut this = Self { k: (*o).k };
+    pub unsafe fn copy_from(this: *mut Self, o: *const Key) {
+        this.write(Self { k: (*o).k });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        this
     }
-    pub unsafe fn move_from(o: *mut Key) -> Self {
-        let mut this = Self { k: (*o).k };
+    pub unsafe fn move_from(this: *mut Self, o: *mut Key) {
+        this.write(Self { k: (*o).k });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
-        this
     }
     pub unsafe fn operator_lt(&self, o: *const Key) -> bool {
         return ((self.k) < ((*o).k));
@@ -63,12 +60,20 @@ impl std::cmp::PartialEq for Key {
 impl std::cmp::Eq for Key {}
 impl Clone for Key {
     fn clone(&self) -> Self {
-        unsafe { Key::copy_from(self as *const Key) }
+        unsafe {
+            let mut __v = ::std::mem::MaybeUninit::<Key>::uninit();
+            Key::copy_from(__v.as_mut_ptr(), self as *const Key);
+            __v.assume_init()
+        }
     }
 }
 pub unsafe fn make_key_3(mut k: i32) -> Key {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
-    return Key::new({ k });
+    return {
+        let mut __v = ::std::mem::MaybeUninit::<Key>::uninit();
+        Key::new(__v.as_mut_ptr(), { k });
+        __v.assume_init()
+    };
 }
 pub fn main() {
     unsafe {
@@ -79,9 +84,21 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut ok: bool = true;
     let mut m: UnsafeMap<Key, (Key, i32)> = UnsafeMap::new();
-    let mut a: Key = Key::new({ 1 });
-    let mut b: Key = Key::new({ 2 });
-    let mut c: Key = Key::new({ 3 });
+    let mut a: Key = {
+        let mut __v = ::std::mem::MaybeUninit::<Key>::uninit();
+        Key::new(__v.as_mut_ptr(), { 1 });
+        __v.assume_init()
+    };
+    let mut b: Key = {
+        let mut __v = ::std::mem::MaybeUninit::<Key>::uninit();
+        Key::new(__v.as_mut_ptr(), { 2 });
+        __v.assume_init()
+    };
+    let mut c: Key = {
+        let mut __v = ::std::mem::MaybeUninit::<Key>::uninit();
+        Key::new(__v.as_mut_ptr(), { 3 });
+        __v.assume_init()
+    };
     (*m.subscript(&a, || 0_i32)) = 10;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)) as i32))
@@ -129,7 +146,15 @@ unsafe fn main_0() -> i32 {
             && ((*m.subscript(&a, || 0_i32)) == (12))) as i32))
         != 0;
     let mut first: *const Key = (&(*m.begin().iter_deref()).0 as *const Key);
-    (*m.subscript_move(&mut Key::new({ 0 }), |__k| cpp_move_unsafe!(__k), || 0_i32)) = 0;
+    (*m.subscript_move(
+        &mut {
+            let mut __v = ::std::mem::MaybeUninit::<Key>::uninit();
+            Key::new(__v.as_mut_ptr(), { 0 });
+            __v.assume_init()
+        },
+        |__k| cpp_move_unsafe!(__k),
+        || 0_i32,
+    )) = 0;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)) as i32))
         != 0;

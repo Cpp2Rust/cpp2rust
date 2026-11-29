@@ -14,17 +14,24 @@ thread_local!(
 #[byte_size(1)]
 pub struct S {}
 impl S {
-    pub fn new(mut x: i32) -> Self {
-        let __this: S = Self {};
+    pub fn new(this: Ptr<Self>, mut x: i32) {
+        this.write(Self {});
         total_0.with(|rc| *rc.borrow_mut() += x);
-        __this
     }
 }
 thread_local!(
-    pub static a_1: Value<S> = Rc::new(RefCell::new(S::new({ 1 })));
+    pub static a_1: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        S::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
 thread_local!(
-    pub static b_2: Value<S> = Rc::new(RefCell::new(S::new({ 10 })));
+    pub static b_2: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        S::new(__v.as_pointer(), { 10 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
 pub fn main() {
     __cpp2rust_init_globals();

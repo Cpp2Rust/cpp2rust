@@ -21,27 +21,31 @@ pub struct p6_forward_like_Movable {
     pub value: i32,
 }
 impl p6_forward_like_Movable {
-    pub unsafe fn new(mut value: i32) -> Self {
-        let mut this = Self { value: value };
-        this
+    pub unsafe fn new(this: *mut Self, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub unsafe fn copy_from(other: *const p6_forward_like_Movable) -> Self {
-        let mut this = Self {
+    pub unsafe fn copy_from(this: *mut Self, other: *const p6_forward_like_Movable) {
+        this.write(Self {
             value: (*other).value,
-        };
-        this
+        });
     }
-    pub unsafe fn move_from(other: *mut p6_forward_like_Movable) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, other: *mut p6_forward_like_Movable) {
+        this.write(Self {
             value: (*other).value,
-        };
+        });
         (*other).value = 0;
-        this
     }
 }
 impl Clone for p6_forward_like_Movable {
     fn clone(&self) -> Self {
-        unsafe { p6_forward_like_Movable::copy_from(self as *const p6_forward_like_Movable) }
+        unsafe {
+            let mut __v = ::std::mem::MaybeUninit::<p6_forward_like_Movable>::uninit();
+            p6_forward_like_Movable::copy_from(
+                __v.as_mut_ptr(),
+                self as *const p6_forward_like_Movable,
+            );
+            __v.assume_init()
+        }
     }
 }
 #[repr(C)]
@@ -50,27 +54,42 @@ pub struct p6_forward_like_Holder {
     pub member: p6_forward_like_Movable,
 }
 impl p6_forward_like_Holder {
-    pub unsafe fn move_from(_a0: *mut p6_forward_like_Holder) -> Self {
-        let mut this = Self {
-            member: p6_forward_like_Movable::move_from({ &mut (*_a0).member }),
-        };
-        this
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut p6_forward_like_Holder) {
+        this.write(Self {
+            member: {
+                let mut __v = ::std::mem::MaybeUninit::<p6_forward_like_Movable>::uninit();
+                p6_forward_like_Movable::move_from(__v.as_mut_ptr(), { &mut (*_a0).member });
+                __v.assume_init()
+            },
+        });
     }
 }
 impl Default for p6_forward_like_Holder {
     fn default() -> Self {
         unsafe {
             p6_forward_like_Holder {
-                member: p6_forward_like_Movable::new({ 1 }),
+                member: {
+                    let mut __v = ::std::mem::MaybeUninit::<p6_forward_like_Movable>::uninit();
+                    p6_forward_like_Movable::new(__v.as_mut_ptr(), { 1 });
+                    __v.assume_init()
+                },
             }
         }
     }
 }
 pub unsafe fn take_1(self_: *mut p6_forward_like_Holder) -> p6_forward_like_Movable {
-    return p6_forward_like_Movable::copy_from({ &(*self_).member });
+    return {
+        let mut __v = ::std::mem::MaybeUninit::<p6_forward_like_Movable>::uninit();
+        p6_forward_like_Movable::copy_from(__v.as_mut_ptr(), { &(*self_).member });
+        __v.assume_init()
+    };
 }
 pub unsafe fn take_2(self_: *mut p6_forward_like_Holder) -> p6_forward_like_Movable {
-    return p6_forward_like_Movable::move_from({ &mut (*self_).member });
+    return {
+        let mut __v = ::std::mem::MaybeUninit::<p6_forward_like_Movable>::uninit();
+        p6_forward_like_Movable::move_from(__v.as_mut_ptr(), { &mut (*self_).member });
+        __v.assume_init()
+    };
 }
 pub unsafe fn test_3() {
     let mut holder: p6_forward_like_Holder = <p6_forward_like_Holder>::default();
@@ -86,16 +105,14 @@ pub struct p9_move_Movable {
     pub value: i32,
 }
 impl p9_move_Movable {
-    pub unsafe fn new(mut value: i32) -> Self {
-        let mut this = Self { value: value };
-        this
+    pub unsafe fn new(this: *mut Self, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub unsafe fn move_from(other: *mut p9_move_Movable) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, other: *mut p9_move_Movable) {
+        this.write(Self {
             value: (*other).value,
-        };
+        });
         (*other).value = 0;
-        this
     }
 }
 pub unsafe fn test_4() {
@@ -108,8 +125,16 @@ pub unsafe fn test_4() {
     assert!(
         ((moved_pointer) == (&mut target as *mut i32)) && ((pointer) == (&mut target as *mut i32))
     );
-    let mut source: p9_move_Movable = p9_move_Movable::new({ 3 });
-    let mut destination: p9_move_Movable = p9_move_Movable::move_from({ &mut source });
+    let mut source: p9_move_Movable = {
+        let mut __v = ::std::mem::MaybeUninit::<p9_move_Movable>::uninit();
+        p9_move_Movable::new(__v.as_mut_ptr(), { 3 });
+        __v.assume_init()
+    };
+    let mut destination: p9_move_Movable = {
+        let mut __v = ::std::mem::MaybeUninit::<p9_move_Movable>::uninit();
+        p9_move_Movable::move_from(__v.as_mut_ptr(), { &mut source });
+        __v.assume_init()
+    };
     assert!(((destination.value) == (3)) && ((source.value) == (0)));
     let mut strings: Vec<Vec<libc::c_char>> = Vec::new();
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -140,35 +165,39 @@ pub struct p10_forward_in_template_A {
     pub moves: i32,
 }
 impl p10_forward_in_template_A {
-    pub unsafe fn new(mut value: i32) -> Self {
-        let mut this = Self {
+    pub unsafe fn new(this: *mut Self, mut value: i32) {
+        this.write(Self {
             value: value,
             copies: 0,
             moves: 0,
-        };
-        this
+        });
     }
-    pub unsafe fn copy_from(other: *const p10_forward_in_template_A) -> Self {
-        let mut this = Self {
+    pub unsafe fn copy_from(this: *mut Self, other: *const p10_forward_in_template_A) {
+        this.write(Self {
             value: (*other).value,
             copies: (((*other).copies) + (1)),
             moves: 0,
-        };
-        this
+        });
     }
-    pub unsafe fn move_from(other: *mut p10_forward_in_template_A) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, other: *mut p10_forward_in_template_A) {
+        this.write(Self {
             value: (*other).value,
             copies: 0,
             moves: (((*other).moves) + (1)),
-        };
+        });
         (*other).value = 0;
-        this
     }
 }
 impl Clone for p10_forward_in_template_A {
     fn clone(&self) -> Self {
-        unsafe { p10_forward_in_template_A::copy_from(self as *const p10_forward_in_template_A) }
+        unsafe {
+            let mut __v = ::std::mem::MaybeUninit::<p10_forward_in_template_A>::uninit();
+            p10_forward_in_template_A::copy_from(
+                __v.as_mut_ptr(),
+                self as *const p10_forward_in_template_A,
+            );
+            __v.assume_init()
+        }
     }
 }
 impl Default for p10_forward_in_template_A {
@@ -183,13 +212,25 @@ impl Default for p10_forward_in_template_A {
     }
 }
 pub unsafe fn make_5(source: *mut p10_forward_in_template_A) -> p10_forward_in_template_A {
-    return p10_forward_in_template_A::copy_from({ source });
+    return {
+        let mut __v = ::std::mem::MaybeUninit::<p10_forward_in_template_A>::uninit();
+        p10_forward_in_template_A::copy_from(__v.as_mut_ptr(), { source });
+        __v.assume_init()
+    };
 }
 pub unsafe fn make_6(source: *mut p10_forward_in_template_A) -> p10_forward_in_template_A {
-    return p10_forward_in_template_A::move_from({ source });
+    return {
+        let mut __v = ::std::mem::MaybeUninit::<p10_forward_in_template_A>::uninit();
+        p10_forward_in_template_A::move_from(__v.as_mut_ptr(), { source });
+        __v.assume_init()
+    };
 }
 pub unsafe fn test_7() {
-    let mut a: p10_forward_in_template_A = p10_forward_in_template_A::new({ 1 });
+    let mut a: p10_forward_in_template_A = {
+        let mut __v = ::std::mem::MaybeUninit::<p10_forward_in_template_A>::uninit();
+        p10_forward_in_template_A::new(__v.as_mut_ptr(), { 1 });
+        __v.assume_init()
+    };
     let mut copied: p10_forward_in_template_A = (unsafe { make_5(&mut a) });
     assert!((((copied.value) == (1)) && ((copied.copies) == (1))) && ((copied.moves) == (0)));
     assert!(((a.value) == (1)));
@@ -204,30 +245,30 @@ pub struct p11_move_if_noexcept_NoexceptMove {
     pub value: i32,
 }
 impl p11_move_if_noexcept_NoexceptMove {
-    pub unsafe fn new(mut value: i32) -> Self {
-        let mut this = Self { value: value };
-        this
+    pub unsafe fn new(this: *mut Self, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub unsafe fn copy_from(other: *const p11_move_if_noexcept_NoexceptMove) -> Self {
-        let mut this = Self {
+    pub unsafe fn copy_from(this: *mut Self, other: *const p11_move_if_noexcept_NoexceptMove) {
+        this.write(Self {
             value: (*other).value,
-        };
-        this
+        });
     }
-    pub unsafe fn move_from(other: *mut p11_move_if_noexcept_NoexceptMove) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, other: *mut p11_move_if_noexcept_NoexceptMove) {
+        this.write(Self {
             value: (*other).value,
-        };
+        });
         (*other).value = 0;
-        this
     }
 }
 impl Clone for p11_move_if_noexcept_NoexceptMove {
     fn clone(&self) -> Self {
         unsafe {
+            let mut __v = ::std::mem::MaybeUninit::<p11_move_if_noexcept_NoexceptMove>::uninit();
             p11_move_if_noexcept_NoexceptMove::copy_from(
+                __v.as_mut_ptr(),
                 self as *const p11_move_if_noexcept_NoexceptMove,
-            )
+            );
+            __v.assume_init()
         }
     }
 }
@@ -238,43 +279,55 @@ pub struct p11_move_if_noexcept_ThrowingMove {
     pub value: i32,
 }
 impl p11_move_if_noexcept_ThrowingMove {
-    pub unsafe fn new(mut value: i32) -> Self {
-        let mut this = Self { value: value };
-        this
+    pub unsafe fn new(this: *mut Self, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub unsafe fn copy_from(other: *const p11_move_if_noexcept_ThrowingMove) -> Self {
-        let mut this = Self {
+    pub unsafe fn copy_from(this: *mut Self, other: *const p11_move_if_noexcept_ThrowingMove) {
+        this.write(Self {
             value: (*other).value,
-        };
-        this
+        });
     }
-    pub unsafe fn move_from(other: *mut p11_move_if_noexcept_ThrowingMove) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, other: *mut p11_move_if_noexcept_ThrowingMove) {
+        this.write(Self {
             value: (*other).value,
-        };
+        });
         (*other).value = 0;
-        this
     }
 }
 impl Clone for p11_move_if_noexcept_ThrowingMove {
     fn clone(&self) -> Self {
         unsafe {
+            let mut __v = ::std::mem::MaybeUninit::<p11_move_if_noexcept_ThrowingMove>::uninit();
             p11_move_if_noexcept_ThrowingMove::copy_from(
+                __v.as_mut_ptr(),
                 self as *const p11_move_if_noexcept_ThrowingMove,
-            )
+            );
+            __v.assume_init()
         }
     }
 }
 pub unsafe fn test_8() {
-    let mut moved_from: p11_move_if_noexcept_NoexceptMove =
-        p11_move_if_noexcept_NoexceptMove::new({ 1 });
-    let mut moved: p11_move_if_noexcept_NoexceptMove =
-        p11_move_if_noexcept_NoexceptMove::move_from({ &mut moved_from });
+    let mut moved_from: p11_move_if_noexcept_NoexceptMove = {
+        let mut __v = ::std::mem::MaybeUninit::<p11_move_if_noexcept_NoexceptMove>::uninit();
+        p11_move_if_noexcept_NoexceptMove::new(__v.as_mut_ptr(), { 1 });
+        __v.assume_init()
+    };
+    let mut moved: p11_move_if_noexcept_NoexceptMove = {
+        let mut __v = ::std::mem::MaybeUninit::<p11_move_if_noexcept_NoexceptMove>::uninit();
+        p11_move_if_noexcept_NoexceptMove::move_from(__v.as_mut_ptr(), { &mut moved_from });
+        __v.assume_init()
+    };
     assert!(((moved.value) == (1)) && ((moved_from.value) == (0)));
-    let mut copied_from: p11_move_if_noexcept_ThrowingMove =
-        p11_move_if_noexcept_ThrowingMove::new({ 2 });
-    let mut copied: p11_move_if_noexcept_ThrowingMove =
-        p11_move_if_noexcept_ThrowingMove::copy_from({ &copied_from });
+    let mut copied_from: p11_move_if_noexcept_ThrowingMove = {
+        let mut __v = ::std::mem::MaybeUninit::<p11_move_if_noexcept_ThrowingMove>::uninit();
+        p11_move_if_noexcept_ThrowingMove::new(__v.as_mut_ptr(), { 2 });
+        __v.assume_init()
+    };
+    let mut copied: p11_move_if_noexcept_ThrowingMove = {
+        let mut __v = ::std::mem::MaybeUninit::<p11_move_if_noexcept_ThrowingMove>::uninit();
+        p11_move_if_noexcept_ThrowingMove::copy_from(__v.as_mut_ptr(), { &copied_from });
+        __v.assume_init()
+    };
     assert!(((copied.value) == (2)) && ((copied_from.value) == (2)));
 }
 pub fn main() {

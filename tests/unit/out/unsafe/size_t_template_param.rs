@@ -17,11 +17,10 @@ pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
 impl PtrCtor_unsigned_long_ {
-    pub unsafe fn new(mut p: *const u64) -> Self {
-        let mut this = Self {
+    pub unsafe fn new(this: *mut Self, mut p: *const u64) {
+        this.write(Self {
             v: (*p.offset((1) as isize)),
-        };
-        this
+        });
     }
 }
 #[repr(C)]
@@ -31,11 +30,10 @@ pub struct RefCtor_unsigned_long_ {
     pub v: u64,
 }
 impl RefCtor_unsigned_long_ {
-    pub unsafe fn new(x: *const u64) -> Self {
-        let mut this = Self {
+    pub unsafe fn new(this: *mut Self, x: *const u64) {
+        this.write(Self {
             v: (*x).wrapping_add(1_u64),
-        };
-        this
+        });
     }
 }
 pub unsafe fn neg_ll_1() -> i64 {
@@ -58,13 +56,20 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { array_ref_0(&mut *(&raw mut a1).cast::<[u64; 3]>(),) }) == (3_u64)));
     assert!(((a1[(0) as usize]) == (2_usize)));
     let mut a2: [usize; 2] = [4_usize, 5_usize];
-    let mut pc: PtrCtor_unsigned_long_ = PtrCtor_unsigned_long_::new({
-        ((a2.as_mut_ptr()).cast_const() as *const usize).cast::<u64>()
-    });
+    let mut pc: PtrCtor_unsigned_long_ = {
+        let mut __v = ::std::mem::MaybeUninit::<PtrCtor_unsigned_long_>::uninit();
+        PtrCtor_unsigned_long_::new(__v.as_mut_ptr(), {
+            ((a2.as_mut_ptr()).cast_const() as *const usize).cast::<u64>()
+        });
+        __v.assume_init()
+    };
     assert!(((pc.v) == (5_u64)));
     let mut v1: usize = 6_usize;
-    let mut rc: RefCtor_unsigned_long_ =
-        RefCtor_unsigned_long_::new({ &*(&raw const v1).cast::<u64>() });
+    let mut rc: RefCtor_unsigned_long_ = {
+        let mut __v = ::std::mem::MaybeUninit::<RefCtor_unsigned_long_>::uninit();
+        RefCtor_unsigned_long_::new(__v.as_mut_ptr(), { &*(&raw const v1).cast::<u64>() });
+        __v.assume_init()
+    };
     assert!(((rc.v) == (7_u64)));
     assert!(((unsafe { neg_ll_1() }) == (-9000000_i32 as i64)));
     assert!((((unsafe { neg_char_2() }) as i32) == ((b'\x80' as libc::c_char) as i32)));

@@ -16,10 +16,10 @@ pub struct Holder {
     pub v: Vec<i32>,
 }
 impl Holder {
-    pub fn move_from(_a0: Ptr<Holder>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
+        this.write(Self {
             v: field!(_a0, v).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn write_through_0(mut p: Ptr<i32>) {

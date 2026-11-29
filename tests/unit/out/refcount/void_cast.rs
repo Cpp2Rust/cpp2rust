@@ -17,10 +17,10 @@ pub struct NonTrivial {
     pub data: Vec<i32>,
 }
 impl NonTrivial {
-    pub fn move_from(_a0: Ptr<NonTrivial>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<NonTrivial>) {
+        this.write(Self {
             data: field!(_a0, data).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
@@ -46,10 +46,10 @@ pub struct NonCopyable {
     pub value: Option<Value<i32>>,
 }
 impl NonCopyable {
-    pub fn move_from(_a0: Ptr<NonCopyable>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<NonCopyable>) {
+        this.write(Self {
             value: field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()),
-        }
+        });
     }
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}

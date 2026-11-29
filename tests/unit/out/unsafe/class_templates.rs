@@ -34,11 +34,10 @@ impl MyContainer_int_ {
             self.vec_.push(a0_clone)
         };
     }
-    pub unsafe fn move_from(_a0: *mut MyContainer_int_) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut MyContainer_int_) {
+        this.write(Self {
             vec_: std::mem::take(&mut (*_a0).vec_),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut MyContainer_int_) -> *mut MyContainer_int_ {
         {
@@ -75,11 +74,10 @@ impl MyContainer_char_ {
             self.vec_.push(a0_clone)
         };
     }
-    pub unsafe fn move_from(_a0: *mut MyContainer_char_) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut MyContainer_char_) {
+        this.write(Self {
             vec_: std::mem::take(&mut (*_a0).vec_),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut MyContainer_char_) -> *mut MyContainer_char_ {
         {
@@ -116,11 +114,10 @@ impl MyContainer_float_ {
             self.vec_.push(a0_clone)
         };
     }
-    pub unsafe fn move_from(_a0: *mut MyContainer_float_) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut MyContainer_float_) {
+        this.write(Self {
             vec_: std::mem::take(&mut (*_a0).vec_),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut MyContainer_float_) -> *mut MyContainer_float_ {
         {

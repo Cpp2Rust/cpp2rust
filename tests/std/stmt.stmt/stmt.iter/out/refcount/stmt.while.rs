@@ -22,11 +22,9 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
-    pub fn new(mut value: i32) -> Self {
-        let __this: p2_condition_variable_created_each_iteration_ConvertsToBool =
-            Self { value: value };
+    pub fn new(this: Ptr<Self>, mut value: i32) {
+        this.write(Self { value: value });
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 pub fn test_2() {
@@ -34,9 +32,17 @@ pub fn test_2() {
     let mut iterations: i32 = 0;
     'loop_: loop {
         let condition: Value<p2_condition_variable_created_each_iteration_ConvertsToBool> =
-            Rc::new(RefCell::new(
-                p2_condition_variable_created_each_iteration_ConvertsToBool::new({ remaining }),
-            ));
+            Rc::new(RefCell::new({
+                let __v: Value<p2_condition_variable_created_each_iteration_ConvertsToBool> =
+                    Rc::new(RefCell::new(
+                        <p2_condition_variable_created_each_iteration_ConvertsToBool>::zero_init(),
+                    ));
+                p2_condition_variable_created_each_iteration_ConvertsToBool::new(
+                    __v.as_pointer(),
+                    { remaining },
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }));
         let _dtor_condition =
             std::mem::DropGuard::new(condition.clone(), |__p| __p.as_pointer().destructor());
         if !({
@@ -72,10 +78,9 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
-    pub fn new(mut value: i32) -> Self {
-        let __this: p2_continue_destroys_condition_variable_ConvertsToBool = Self { value: value };
+    pub fn new(this: Ptr<Self>, mut value: i32) {
+        this.write(Self { value: value });
         (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 pub fn test_5() {
@@ -84,9 +89,16 @@ pub fn test_5() {
     let mut completed: i32 = 0;
     'loop_: loop {
         let condition: Value<p2_continue_destroys_condition_variable_ConvertsToBool> =
-            Rc::new(RefCell::new(
-                p2_continue_destroys_condition_variable_ConvertsToBool::new({ remaining }),
-            ));
+            Rc::new(RefCell::new({
+                let __v: Value<p2_continue_destroys_condition_variable_ConvertsToBool> =
+                    Rc::new(RefCell::new(
+                        <p2_continue_destroys_condition_variable_ConvertsToBool>::zero_init(),
+                    ));
+                p2_continue_destroys_condition_variable_ConvertsToBool::new(__v.as_pointer(), {
+                    remaining
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }));
         let _dtor_condition =
             std::mem::DropGuard::new(condition.clone(), |__p| __p.as_pointer().destructor());
         if !({

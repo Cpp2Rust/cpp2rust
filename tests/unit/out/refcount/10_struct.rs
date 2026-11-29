@@ -32,8 +32,8 @@ pub struct Partial {
     pub p: Ptr<i32>,
 }
 impl Partial {
-    pub fn new_1(mut q: Ptr<i32>) -> Self {
-        Self { p: (q).clone() }
+    pub fn new_1(this: Ptr<Self>, mut q: Ptr<i32>) {
+        this.write(Self { p: (q).clone() });
     }
 }
 impl Default for Partial {
@@ -68,7 +68,11 @@ fn main_0() -> i32 {
         adj: Ptr::<Ptr<GraphNode>>::null(),
     };
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
-    let mut it: Partial = Partial::new_1({ arr.decay() });
+    let mut it: Partial = {
+        let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
+        Partial::new_1(__v.as_pointer(), { arr.decay() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     if ({ (it.p).clone() } != { arr.decay() }) {
         return 1;
     }

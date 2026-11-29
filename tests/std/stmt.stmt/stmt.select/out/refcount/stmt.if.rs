@@ -43,15 +43,13 @@ impl LifetimeTracked {
             }
         });
     }
-    pub fn new() -> Self {
-        let __this: LifetimeTracked = Self { uses: 0 };
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { uses: 0 });
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
-    pub fn copy_from(_a0: Ptr<LifetimeTracked>) -> Self {
-        let __this: LifetimeTracked = Self { uses: 0 };
+    pub fn copy_from(this: Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
+        this.write(Self { uses: 0 });
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Clone for LifetimeTracked {
@@ -59,12 +57,21 @@ impl Clone for LifetimeTracked {
         let __src: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked {
             uses: self.uses.clone(),
         }));
-        LifetimeTracked::copy_from(__src.as_pointer())
+        let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTracked::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 impl Default for LifetimeTracked {
     fn default() -> Self {
-        { LifetimeTracked::new() }
+        {
+            {
+                let __v: Value<LifetimeTracked> =
+                    Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+                LifetimeTracked::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 thread_local!(
@@ -77,7 +84,11 @@ pub fn test_6() {
     ({ LifetimeTracked::reset() });
     let mut choice: i32 = 9;
     {
-        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
+        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new({
+            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+            LifetimeTracked::new(__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         let _dtor_guard =
             std::mem::DropGuard::new(guard.clone(), |__p| __p.as_pointer().destructor());
         let mut choice: i32 = 0;
@@ -95,7 +106,11 @@ pub fn test_6() {
     assert!((else_runs_5.with(|rc| *rc.borrow()) == 1));
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
     {
-        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
+        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new({
+            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+            LifetimeTracked::new(__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         let _dtor_guard =
             std::mem::DropGuard::new(guard.clone(), |__p| __p.as_pointer().destructor());
         let mut choice: i32 = 4;

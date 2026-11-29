@@ -24,10 +24,10 @@ pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
 }
 impl Outer {
-    pub fn move_from(_a0: Ptr<Outer>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Outer>) {
+        this.write(Self {
             runs: field!(_a0, runs).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn main() {

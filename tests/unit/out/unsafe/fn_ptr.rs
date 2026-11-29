@@ -38,9 +38,8 @@ pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: Option<unsafe fn(bool) -> u64>,
 }
 impl HashHolder_unsigned_long__ptr__bool__ {
-    pub unsafe fn new(h: *const Option<unsafe fn(bool) -> u64>) -> Self {
-        let mut this = Self { h: (*h) };
-        this
+    pub unsafe fn new(this: *mut Self, h: *const Option<unsafe fn(bool) -> u64>) {
+        this.write(Self { h: (*h) });
     }
 }
 pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -90,7 +89,12 @@ unsafe fn main_0() -> i32 {
             Option<unsafe fn(bool) -> usize>,
             Option<unsafe fn(bool) -> u64>,
         >(Some(identity_hash_6));
-        HashHolder_unsigned_long__ptr__bool__::new({ &mut __tmp_0 })
+        {
+            let mut __v =
+                ::std::mem::MaybeUninit::<HashHolder_unsigned_long__ptr__bool__>::uninit();
+            HashHolder_unsigned_long__ptr__bool__::new(__v.as_mut_ptr(), { &mut __tmp_0 });
+            __v.assume_init()
+        }
     };
     assert!(((unsafe { (hh.h).unwrap()(true,) }) == (1_u64)));
     let mut handler: Option<unsafe fn(i32)> = Some(add_to_total_8);

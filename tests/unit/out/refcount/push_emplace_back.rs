@@ -35,11 +35,11 @@ pub struct JPEGData {
     pub app_data: Vec<Vec<u8>>,
 }
 impl JPEGData {
-    pub fn move_from(_a0: Ptr<JPEGData>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<JPEGData>) {
+        this.write(Self {
             com_data: field!(_a0, com_data).with_mut(std::mem::take),
             app_data: field!(_a0, app_data).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn push_param_0(mut dest: Ptr<Vec<Vec<u8>>>) {
@@ -126,50 +126,86 @@ pub struct Pair {
     pub second: i32,
 }
 impl Pair {
-    pub fn new_2() -> Self {
-        Self {
+    pub fn new_2(this: Ptr<Self>) {
+        this.write(Self {
             first: -1_i32,
             second: -1_i32,
-        }
+        });
     }
-    pub fn new_1(mut a: i32) -> Self {
-        Self {
+    pub fn new_1(this: Ptr<Self>, mut a: i32) {
+        this.write(Self {
             first: a,
             second: 0,
-        }
+        });
     }
-    pub fn new_3(mut a: i32, mut b: i32) -> Self {
-        Self {
+    pub fn new_3(this: Ptr<Self>, mut a: i32, mut b: i32) {
+        this.write(Self {
             first: a,
             second: (b * 2),
-        }
+        });
     }
 }
 impl Default for Pair {
     fn default() -> Self {
-        { Pair::new_2() }
+        {
+            {
+                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+                Pair::new_2(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn emplace_ctor_args_7(mut pairs: Ptr<Vec<Pair>>) {
     {
-        pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(Pair::new_2()));
+        pairs.with_mut(|__v: &mut Vec<Pair>| {
+            __v.push({
+                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+                Pair::new_2(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })
+        });
     };
     {
-        let mut __tmp_4 = { Pair::new_1({ 3 }) };
+        let mut __tmp_4 = {
+            {
+                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+                Pair::new_1(__v.as_pointer(), { 3 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_4));
     };
     {
-        let mut __tmp_5 = { Pair::new_3({ 4 }, { 5 }) };
+        let mut __tmp_5 = {
+            {
+                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+                Pair::new_3(__v.as_pointer(), { 4 }, { 5 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_5));
     };
 }
 pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
     {
-        let mut __tmp_6 = { Pair::new_3({ 6 }, { 7 }) };
+        let mut __tmp_6 = {
+            {
+                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+                Pair::new_3(__v.as_pointer(), { 6 }, { 7 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         queue.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_6));
     };
     {
-        queue.with_mut(|__v: &mut Vec<Pair>| __v.push(Pair::new_2()));
+        queue.with_mut(|__v: &mut Vec<Pair>| {
+            __v.push({
+                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+                Pair::new_2(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })
+        });
     };
 }
 pub fn emplace_scalar_9(mut values: Ptr<Vec<i64>>, x: i32) {
@@ -183,7 +219,13 @@ pub fn emplace_scalar_9(mut values: Ptr<Vec<i64>>, x: i32) {
 }
 pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<Vec<Pair>>) {
     let p: Ptr<Pair> = {
-        let mut __tmp_7 = { Pair::new_3({ 1 }, { 2 }) };
+        let mut __tmp_7 = {
+            {
+                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+                Pair::new_3(__v.as_pointer(), { 1 }, { 2 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         pairs.with_mut(|__b0| {
             (*__b0).push(__tmp_7);
             let __n = (*__b0).len() - 1;
@@ -194,7 +236,13 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<Vec<Pair>>) {
     {
         field!(
             {
-                let mut __tmp_8 = { Pair::new_1({ 4 }) };
+                let mut __tmp_8 = {
+                    {
+                        let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+                        Pair::new_1(__v.as_pointer(), { 4 });
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }
+                };
                 pairs.with_mut(|__b0| {
                     (*__b0).push(__tmp_8);
                     let __n = (*__b0).len() - 1;
@@ -224,20 +272,25 @@ pub fn emplace_self_reads_12(mut values: Ptr<Vec<i64>>, mut pairs: Ptr<Vec<Pair>
     };
     {
         let mut __tmp_11 = {
-            Pair::new_3(
-                {
-                    pairs.with(|__s| {
-                        (*{
-                            let __n = __s.len() - 1;
-                            pairs.decay().offset((__n) as isize)
-                        }
-                        .upgrade()
-                        .deref())
-                        .first
-                    })
-                },
-                { (((*pairs.upgrade().deref()).len()) as i32) },
-            )
+            {
+                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+                Pair::new_3(
+                    __v.as_pointer(),
+                    {
+                        pairs.with(|__s| {
+                            (*{
+                                let __n = __s.len() - 1;
+                                pairs.decay().offset((__n) as isize)
+                            }
+                            .upgrade()
+                            .deref())
+                            .first
+                        })
+                    },
+                    { (((*pairs.upgrade().deref()).len()) as i32) },
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         };
         pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_11));
     };
@@ -264,13 +317,13 @@ pub struct Bytes {
     pub b: Box<[u8]>,
 }
 impl Bytes {
-    pub fn move_from(_a0: Ptr<Bytes>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Bytes>) {
+        this.write(Self {
             v: field!(_a0, v).with_mut(std::mem::take),
             b: Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
                 (*_a0.upgrade().deref()).b[(__i) as usize]
             })),
-        }
+        });
     }
 }
 impl Default for Bytes {
@@ -341,19 +394,25 @@ pub struct Counted {
     pub seen: usize,
 }
 impl Counted {
-    pub fn new(mut _a0: i32) -> Self {
-        Self {
+    pub fn new(this: Ptr<Self>, mut _a0: i32) {
+        this.write(Self {
             seen: (*(*all_counted_16.with(Value::clone).borrow())
                 .upgrade()
                 .deref())
             .len(),
-        }
+        });
     }
 }
 impl Counted {}
 pub fn emplace_counted_17(mut v: Ptr<Vec<Counted>>) {
     {
-        let mut __tmp_16 = { Counted::new({ 1 }) };
+        let mut __tmp_16 = {
+            {
+                let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+                Counted::new(__v.as_pointer(), { 1 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         v.with_mut(|__v: &mut Vec<Counted>| __v.push(__tmp_16));
     };
 }
@@ -540,7 +599,13 @@ fn main_0() -> i32 {
     let self_values: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::from([7_i64])));
     let self_pairs: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut __tmp_19 = { Pair::new_3({ 1 }, { 2 }) };
+        let mut __tmp_19 = {
+            {
+                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+                Pair::new_3(__v.as_pointer(), { 1 }, { 2 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         (*self_pairs.borrow_mut()).push(__tmp_19);
     };
     ({ emplace_self_reads_12((self_values.as_pointer()), (self_pairs.as_pointer())) });

@@ -39,12 +39,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new(S::new({ 1 })));
+    let s: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        S::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 1));
     ({ SImpl::set(&s.as_pointer(), 4) });
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 4));
     assert!((({ SImpl::add(&s.as_pointer(), 2,) }) == 6));
-    let derived: Value<Derived> = Rc::new(RefCell::new(Derived::new({ 3 })));
+    let derived: Value<Derived> = Rc::new(RefCell::new({
+        let __v: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
+        Derived::new(__v.as_pointer(), { 3 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
     assert!((({ (*base.upgrade().deref_mut()).apply(5,) }) == 15));
     let pair: Value<Pair> = Rc::new(RefCell::new(Pair {
@@ -56,13 +64,13 @@ fn main_0() -> i32 {
     return 0;
 }
 impl S {
-    pub fn new(mut x: i32) -> Self {
-        Self { v: x }
+    pub fn new(this: Ptr<Self>, mut x: i32) {
+        this.write(Self { v: x });
     }
 }
 impl Derived {
-    pub fn new(mut factor: i32) -> Self {
-        Self { factor: factor }
+    pub fn new(this: Ptr<Self>, mut factor: i32) {
+        this.write(Self { factor: factor });
     }
 }
 impl S {}

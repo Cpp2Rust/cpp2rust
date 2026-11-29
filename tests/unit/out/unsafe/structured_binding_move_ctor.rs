@@ -15,32 +15,33 @@ pub struct Movable {
     pub y: i32,
 }
 impl Movable {
-    pub unsafe fn new(mut x: i32, mut y: i32) -> Self {
-        let mut this = Self { x: x, y: y };
-        this
+    pub unsafe fn new(this: *mut Self, mut x: i32, mut y: i32) {
+        this.write(Self { x: x, y: y });
     }
-    pub unsafe fn copy_from(other: *const Movable) -> Self {
-        let mut this = Self {
+    pub unsafe fn copy_from(this: *mut Self, other: *const Movable) {
+        this.write(Self {
             x: (*other).x,
             y: (*other).y,
-        };
+        });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        this
     }
-    pub unsafe fn move_from(other: *mut Movable) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, other: *mut Movable) {
+        this.write(Self {
             x: (*other).x,
             y: (*other).y,
-        };
+        });
         (*other).x = 0;
         (*other).y = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
-        this
     }
 }
 impl Clone for Movable {
     fn clone(&self) -> Self {
-        unsafe { Movable::copy_from(self as *const Movable) }
+        unsafe {
+            let mut __v = ::std::mem::MaybeUninit::<Movable>::uninit();
+            Movable::copy_from(__v.as_mut_ptr(), self as *const Movable);
+            __v.assume_init()
+        }
     }
 }
 #[repr(C)]
@@ -56,12 +57,11 @@ impl Holder {
             ys: std::mem::take(&mut self.ys),
         };
     }
-    pub unsafe fn move_from(_a0: *mut Holder) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut Holder) {
+        this.write(Self {
             xs: std::mem::take(&mut (*_a0).xs),
             ys: std::mem::take(&mut (*_a0).ys),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
         {
@@ -80,8 +80,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut m: Movable = Movable::new({ 3 }, { 4 });
-    let mut __decomp_2: Movable = Movable::move_from({ &mut m });
+    let mut m: Movable = {
+        let mut __v = ::std::mem::MaybeUninit::<Movable>::uninit();
+        Movable::new(__v.as_mut_ptr(), { 3 }, { 4 });
+        __v.assume_init()
+    };
+    let mut __decomp_2: Movable = {
+        let mut __v = ::std::mem::MaybeUninit::<Movable>::uninit();
+        Movable::move_from(__v.as_mut_ptr(), { &mut m });
+        __v.assume_init()
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     assert!(((__decomp_2.x) == (3)));

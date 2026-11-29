@@ -20,14 +20,14 @@ pub struct Elem {
     pub coeffs: Vec<i16>,
 }
 impl Elem {
-    pub fn move_from(_a0: Ptr<Elem>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Elem>) {
+        this.write(Self {
             id: { (*_a0.upgrade().deref()).id },
             hist: Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
                 (*_a0.upgrade().deref()).hist[(__i) as usize]
             })),
             coeffs: field!(_a0, coeffs).with_mut(std::mem::take),
-        }
+        });
     }
 }
 impl Default for Elem {
@@ -62,8 +62,8 @@ pub struct State {
     pub rows: Vec<Vec<i32>>,
 }
 impl State {
-    pub fn move_from(_a0: Ptr<State>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<State>) {
+        this.write(Self {
             count: { (*_a0.upgrade().deref()).count },
             grid: Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
                 Box::<[_]>::from(std::array::from_fn::<_, 3, _>(|__i2: usize| {
@@ -75,7 +75,7 @@ impl State {
                 .collect(),
             elems: field!(_a0, elems).with_mut(std::mem::take),
             rows: field!(_a0, rows).with_mut(std::mem::take),
-        }
+        });
     }
 }
 impl Default for State {
@@ -166,26 +166,26 @@ pub struct Counted {
     pub v: i32,
 }
 impl Counted {
-    pub fn copy_from(o: Ptr<Counted>) -> Self {
-        let __this: Counted = Self {
+    pub fn copy_from(this: Ptr<Self>, o: Ptr<Counted>) {
+        this.write(Self {
             v: o.with(|__s| __s.v),
-        };
+        });
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
-    pub fn move_from(o: Ptr<Counted>) -> Self {
-        let __this: Counted = Self {
+    pub fn move_from(this: Ptr<Self>, o: Ptr<Counted>) {
+        this.write(Self {
             v: o.with(|__s| __s.v),
-        };
+        });
         field!(o, v).write(-1_i32);
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Clone for Counted {
     fn clone(&self) -> Self {
         let __src: Value<Counted> = Rc::new(RefCell::new(Counted { v: self.v.clone() }));
-        Counted::copy_from(__src.as_pointer())
+        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+        Counted::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 impl Default for Counted {
@@ -311,7 +311,11 @@ fn main_0() -> i32 {
         ((array_elem!(elems.decay().offset(1_usize), hist, 2).read()) == 5)
             && ((array_elem!(first, hist, 2).read()) == 0)
     );
-    let moved: Value<State> = Rc::new(RefCell::new(State::move_from({ t.as_pointer() })));
+    let moved: Value<State> = Rc::new(RefCell::new({
+        let __v: Value<State> = Rc::new(RefCell::new(<State>::zero_init()));
+        State::move_from(__v.as_pointer(), { t.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!(
         ({
             ((*moved.borrow()).grid[(0) as usize][(0) as usize] == 100)

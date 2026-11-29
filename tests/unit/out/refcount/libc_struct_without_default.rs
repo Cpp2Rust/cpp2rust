@@ -18,13 +18,13 @@ pub struct UserDefined {
     pub v: Vec<i32>,
 }
 impl UserDefined {
-    pub fn move_from(_a0: Ptr<UserDefined>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<UserDefined>) {
+        this.write(Self {
             a: (0..1)
                 .map(|__i| field_ref!(_a0, a).decay().offset(__i).read())
                 .collect(),
             v: field!(_a0, v).with_mut(std::mem::take),
-        }
+        });
     }
 }
 impl Default for UserDefined {

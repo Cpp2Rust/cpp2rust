@@ -7,11 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 impl p1_template_constructor_from_own_type_Probe {
-    pub unsafe fn new_1(u: *mut p1_template_constructor_from_own_type_Probe) -> Self {
-        let mut this = Self {
+    pub unsafe fn new_1(this: *mut Self, u: *mut p1_template_constructor_from_own_type_Probe) {
+        this.write(Self {
             value: (((*u).value) + (1)),
-        };
-        this
+        });
     }
 }
 #[repr(C)]
@@ -21,16 +20,23 @@ pub struct p1_template_constructor_from_own_type_Probe {
     pub value: i32,
 }
 impl p1_template_constructor_from_own_type_Probe {
-    pub unsafe fn new_2(mut v: i32) -> Self {
-        let mut this = Self { value: v };
-        this
+    pub unsafe fn new_2(this: *mut Self, mut v: i32) {
+        this.write(Self { value: v });
     }
 }
 pub unsafe fn test_0() {
-    let mut probe: p1_template_constructor_from_own_type_Probe =
-        p1_template_constructor_from_own_type_Probe::new_2({ 22 });
-    let mut converted: p1_template_constructor_from_own_type_Probe =
-        p1_template_constructor_from_own_type_Probe::new_1({ &mut probe });
+    let mut probe: p1_template_constructor_from_own_type_Probe = {
+        let mut __v =
+            ::std::mem::MaybeUninit::<p1_template_constructor_from_own_type_Probe>::uninit();
+        p1_template_constructor_from_own_type_Probe::new_2(__v.as_mut_ptr(), { 22 });
+        __v.assume_init()
+    };
+    let mut converted: p1_template_constructor_from_own_type_Probe = {
+        let mut __v =
+            ::std::mem::MaybeUninit::<p1_template_constructor_from_own_type_Probe>::uninit();
+        p1_template_constructor_from_own_type_Probe::new_1(__v.as_mut_ptr(), { &mut probe });
+        __v.assume_init()
+    };
     assert!(((converted.value) == (23)));
 }
 pub fn main() {

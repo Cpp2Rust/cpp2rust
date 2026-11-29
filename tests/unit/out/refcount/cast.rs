@@ -64,11 +64,11 @@ pub struct Bag {
     pub items: Vec<i32>,
 }
 impl Bag {
-    pub fn move_from(_a0: Ptr<Bag>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Bag>) {
+        this.write(Self {
             n: { (*_a0.upgrade().deref()).n },
             items: field!(_a0, items).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn adjacent_arrays_0() {

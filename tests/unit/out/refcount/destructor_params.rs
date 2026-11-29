@@ -34,11 +34,11 @@ pub struct Holder {
     pub v: i32,
 }
 impl Holder {
-    pub fn new(s: S) -> Self {
+    pub fn new(this: Ptr<Self>, s: S) {
         let s: Value<S> = Rc::new(RefCell::new(s));
-        Self {
+        this.write(Self {
             v: { (*s.borrow()).v },
-        }
+        });
     }
 }
 pub fn main() {
@@ -63,7 +63,11 @@ fn main_0() -> i32 {
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 5));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        let h: Value<Holder> = Rc::new(RefCell::new(Holder::new({ S { v: 3 } })));
+        let h: Value<Holder> = Rc::new(RefCell::new({
+            let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+            Holder::new(__v.as_pointer(), { S { v: 3 } });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 3)
         );

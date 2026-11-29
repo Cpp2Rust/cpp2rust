@@ -14,16 +14,22 @@ pub struct A {
     pub v: i32,
 }
 impl A {
-    pub fn new_2() -> Self {
-        Self { v: 1 }
+    pub fn new_2(this: Ptr<Self>) {
+        this.write(Self { v: 1 });
     }
-    pub fn new_1(mut v: i32) -> Self {
-        Self { v: v }
+    pub fn new_1(this: Ptr<Self>, mut v: i32) {
+        this.write(Self { v: v });
     }
 }
 impl Default for A {
     fn default() -> Self {
-        { A::new_2() }
+        {
+            {
+                let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
+                A::new_2(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
@@ -33,13 +39,19 @@ pub struct B {
     pub v: i32,
 }
 impl B {
-    pub fn new() -> Self {
-        Self { v: 2 }
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { v: 2 });
     }
 }
 impl Default for B {
     fn default() -> Self {
-        { B::new() }
+        {
+            {
+                let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
+                B::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
@@ -50,8 +62,8 @@ pub struct NoDefault {
     pub v: i32,
 }
 impl NoDefault {
-    pub fn new(mut v: i32) -> Self {
-        Self { v: v }
+    pub fn new(this: Ptr<Self>, mut v: i32) {
+        this.write(Self { v: v });
     }
 }
 pub fn used_0(mut x: A) -> i32 {
@@ -74,8 +86,8 @@ pub struct S_NoDefault_ {
     pub v: i32,
 }
 impl S_NoDefault_ {
-    pub fn new(mut v: i32) -> Self {
-        Self { v: v }
+    pub fn new(this: Ptr<Self>, mut v: i32) {
+        this.write(Self { v: v });
     }
 }
 pub fn main() {
@@ -83,14 +95,80 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!((({ used_0(A::new_2(),) }) == 1));
-    assert!((({ used_0(A::new_1({ 5 },),) }) == 5));
-    assert!((({ used_1(B::new(),) }) == 2));
-    assert!((({ scaled_2(A::new_1({ 3 },), (4usize as i32),) }) == (3 * (4usize as i32))));
-    assert!((({ scaled_2(A::new_1({ 3 },), 2,) }) == 6));
-    assert!((({ always_given_3(NoDefault::new({ 3 },),) }) == 3));
-    let s: Value<S_NoDefault_> = Rc::new(RefCell::new(S_NoDefault_::new({ 1 })));
-    assert!((({ S_NoDefault_Impl::get(&s.as_pointer(), NoDefault::new({ 4 },),) }) == 5));
+    assert!(
+        (({
+            used_0({
+                let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
+                A::new_2(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })
+        }) == 1)
+    );
+    assert!(
+        (({
+            used_0({
+                let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
+                A::new_1(__v.as_pointer(), { 5 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })
+        }) == 5)
+    );
+    assert!(
+        (({
+            used_1({
+                let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
+                B::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })
+        }) == 2)
+    );
+    assert!(
+        (({
+            scaled_2(
+                {
+                    let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
+                    A::new_1(__v.as_pointer(), { 3 });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                },
+                (4usize as i32),
+            )
+        }) == (3 * (4usize as i32)))
+    );
+    assert!(
+        (({
+            scaled_2(
+                {
+                    let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
+                    A::new_1(__v.as_pointer(), { 3 });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                },
+                2,
+            )
+        }) == 6)
+    );
+    assert!(
+        (({
+            always_given_3({
+                let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
+                NoDefault::new(__v.as_pointer(), { 3 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })
+        }) == 3)
+    );
+    let s: Value<S_NoDefault_> = Rc::new(RefCell::new({
+        let __v: Value<S_NoDefault_> = Rc::new(RefCell::new(<S_NoDefault_>::zero_init()));
+        S_NoDefault_::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    assert!(
+        (({
+            S_NoDefault_Impl::get(&s.as_pointer(), {
+                let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
+                NoDefault::new(__v.as_pointer(), { 4 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })
+        }) == 5)
+    );
     return 0;
 }
 pub trait S_NoDefault_Impl {

@@ -13,12 +13,11 @@ pub struct NonCopy {
     pub tag: i32,
 }
 impl NonCopy {
-    pub unsafe fn move_from(_a0: *mut NonCopy) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut NonCopy) {
+        this.write(Self {
             data: std::mem::take(&mut (*_a0).data),
             tag: (*_a0).tag,
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut NonCopy) -> *mut NonCopy {
         {

@@ -58,8 +58,8 @@ pub struct Outer {
     pub buf: Box<[i32]>,
 }
 impl Outer {
-    pub fn move_from(_a0: Ptr<Outer>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Outer>) {
+        this.write(Self {
             x: { (*_a0.upgrade().deref()).x },
             inner: { (*_a0.upgrade().deref()).inner.clone() },
             items: Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
@@ -70,7 +70,7 @@ impl Outer {
             buf: Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
                 (*_a0.upgrade().deref()).buf[(__i) as usize]
             })),
-        }
+        });
     }
 }
 impl Default for Outer {

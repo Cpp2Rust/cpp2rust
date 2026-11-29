@@ -39,23 +39,37 @@ pub struct Ctor {
     pub v: i32,
 }
 impl Ctor {
-    pub fn new_1() -> Self {
-        Self { v: ({ next_0() }) }
+    pub fn new_1(this: Ptr<Self>) {
+        this.write(Self { v: ({ next_0() }) });
     }
-    pub fn new_2(mut x: i32) -> Self {
-        Self { v: x }
+    pub fn new_2(this: Ptr<Self>, mut x: i32) {
+        this.write(Self { v: x });
     }
 }
 impl Default for Ctor {
     fn default() -> Self {
-        { Ctor::new_1() }
+        {
+            {
+                let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
+                Ctor::new_1(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 thread_local!(
-    pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new(Ctor::new_1()));
+    pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new({
+        let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
+        Ctor::new_1(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
 thread_local!(
-    pub static arg_ctor_8: Value<Ctor> = Rc::new(RefCell::new(Ctor::new_2({ 7 })));
+    pub static arg_ctor_8: Value<Ctor> = Rc::new(RefCell::new({
+        let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
+        Ctor::new_2(__v.as_pointer(), { 7 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
 thread_local!(
     pub static str_9: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -65,7 +79,11 @@ thread_local!(
     }));
 );
 thread_local!(
-    pub static inline_member_11: Value<Ctor> = Rc::new(RefCell::new(Ctor::new_2({ 5 })));
+    pub static inline_member_11: Value<Ctor> = Rc::new(RefCell::new({
+        let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
+        Ctor::new_2(__v.as_pointer(), { 5 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(1)]
@@ -80,7 +98,11 @@ thread_local!(
     static once_13: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
 );
 thread_local!(
-    static local_ctor_14: Value<Ctor> = Rc::new(RefCell::new(Ctor::new_2({ 3 })));
+    static local_ctor_14: Value<Ctor> = Rc::new(RefCell::new({
+        let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
+        Ctor::new_2(__v.as_pointer(), { 3 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(4)]
@@ -89,8 +111,8 @@ pub struct Singleton {
     pub hits: i32,
 }
 impl Singleton {
-    pub fn new() -> Self {
-        Self { hits: 0 }
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { hits: 0 });
     }
     pub fn instance() -> Ptr<Singleton> {
         return s_15.with(|v| v.as_pointer());
@@ -98,11 +120,21 @@ impl Singleton {
 }
 impl Default for Singleton {
     fn default() -> Self {
-        { Singleton::new() }
+        {
+            {
+                let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
+                Singleton::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 thread_local!(
-    static s_15: Value<Singleton> = Rc::new(RefCell::new(Singleton::new()));
+    static s_15: Value<Singleton> = Rc::new(RefCell::new({
+        let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
+        Singleton::new(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
 pub fn main() {
     __cpp2rust_init_globals();

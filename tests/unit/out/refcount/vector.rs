@@ -26,11 +26,11 @@ pub struct Foo {
     pub b: Vec<i32>,
 }
 impl Foo {
-    pub fn move_from(_a0: Ptr<Foo>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Foo>) {
+        this.write(Self {
             a: field!(_a0, a).with_mut(std::mem::take),
             b: field!(_a0, b).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn exchange_1(x: Ptr<Vec<i32>>, y: Ptr<Vec<i32>>) {

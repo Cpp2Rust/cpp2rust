@@ -111,14 +111,22 @@ pub struct p9_evaluated_each_time_called_Widget {
     pub id: i32,
 }
 impl p9_evaluated_each_time_called_Widget {
-    pub unsafe fn new(mut id: i32) -> Self {
-        let mut this = Self { id: id };
-        this
+    pub unsafe fn new(this: *mut Self, mut id: i32) {
+        this.write(Self { id: id });
     }
 }
 impl Default for p9_evaluated_each_time_called_Widget {
     fn default() -> Self {
-        unsafe { p9_evaluated_each_time_called_Widget::new({ (unsafe { count_default_13() }) }) }
+        unsafe {
+            {
+                let mut __v =
+                    ::std::mem::MaybeUninit::<p9_evaluated_each_time_called_Widget>::uninit();
+                p9_evaluated_each_time_called_Widget::new(__v.as_mut_ptr(), {
+                    (unsafe { count_default_13() })
+                });
+                __v.assume_init()
+            }
+        }
     }
 }
 static mut base_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
@@ -158,12 +166,25 @@ pub unsafe fn test_17() {
     );
     assert!(((first) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (3)));
-    let mut a: p9_evaluated_each_time_called_Widget =
-        p9_evaluated_each_time_called_Widget::new({ (unsafe { count_default_13() }) });
-    let mut b: p9_evaluated_each_time_called_Widget =
-        p9_evaluated_each_time_called_Widget::new({ 40 });
-    let mut c: p9_evaluated_each_time_called_Widget =
-        p9_evaluated_each_time_called_Widget::new({ (unsafe { count_default_13() }) });
+    let mut a: p9_evaluated_each_time_called_Widget = {
+        let mut __v = ::std::mem::MaybeUninit::<p9_evaluated_each_time_called_Widget>::uninit();
+        p9_evaluated_each_time_called_Widget::new(__v.as_mut_ptr(), {
+            (unsafe { count_default_13() })
+        });
+        __v.assume_init()
+    };
+    let mut b: p9_evaluated_each_time_called_Widget = {
+        let mut __v = ::std::mem::MaybeUninit::<p9_evaluated_each_time_called_Widget>::uninit();
+        p9_evaluated_each_time_called_Widget::new(__v.as_mut_ptr(), { 40 });
+        __v.assume_init()
+    };
+    let mut c: p9_evaluated_each_time_called_Widget = {
+        let mut __v = ::std::mem::MaybeUninit::<p9_evaluated_each_time_called_Widget>::uninit();
+        p9_evaluated_each_time_called_Widget::new(__v.as_mut_ptr(), {
+            (unsafe { count_default_13() })
+        });
+        __v.assume_init()
+    };
     assert!(((a.id) == (4)));
     assert!(((b.id) == (40)));
     assert!(((c.id) == (5)));

@@ -15,10 +15,9 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
-    pub unsafe fn new(mut value: i32) -> Self {
-        let mut this = Self { value: value };
+    pub unsafe fn new(this: *mut Self, mut value: i32) {
+        this.write(Self { value: value });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
-        this
     }
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
@@ -31,8 +30,15 @@ pub unsafe fn test_2() {
     let mut remaining: i32 = 2;
     let mut iterations: i32 = 0;
     'loop_: loop {
-        let mut condition: p2_condition_variable_created_each_iteration_ConvertsToBool =
-            p2_condition_variable_created_each_iteration_ConvertsToBool::new({ remaining });
+        let mut condition: p2_condition_variable_created_each_iteration_ConvertsToBool = {
+            let mut __v = ::std::mem::MaybeUninit::<
+                p2_condition_variable_created_each_iteration_ConvertsToBool,
+            >::uninit();
+            p2_condition_variable_created_each_iteration_ConvertsToBool::new(__v.as_mut_ptr(), {
+                remaining
+            });
+            __v.assume_init()
+        };
         let _dtor_condition =
             std::mem::DropGuard::new(&raw mut condition, |__p| unsafe { (*__p).destructor() });
         if !(unsafe {
@@ -61,10 +67,9 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
-    pub unsafe fn new(mut value: i32) -> Self {
-        let mut this = Self { value: value };
+    pub unsafe fn new(this: *mut Self, mut value: i32) {
+        this.write(Self { value: value });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)).prefix_inc();
-        this
     }
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)).prefix_inc();
@@ -78,8 +83,15 @@ pub unsafe fn test_5() {
     let mut continued: i32 = 0;
     let mut completed: i32 = 0;
     'loop_: loop {
-        let mut condition: p2_continue_destroys_condition_variable_ConvertsToBool =
-            p2_continue_destroys_condition_variable_ConvertsToBool::new({ remaining });
+        let mut condition: p2_continue_destroys_condition_variable_ConvertsToBool = {
+            let mut __v = ::std::mem::MaybeUninit::<
+                p2_continue_destroys_condition_variable_ConvertsToBool,
+            >::uninit();
+            p2_continue_destroys_condition_variable_ConvertsToBool::new(__v.as_mut_ptr(), {
+                remaining
+            });
+            __v.assume_init()
+        };
         let _dtor_condition =
             std::mem::DropGuard::new(&raw mut condition, |__p| unsafe { (*__p).destructor() });
         if !(unsafe { p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(&condition) })

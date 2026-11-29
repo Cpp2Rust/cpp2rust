@@ -7,10 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 impl p1_template_constructor_from_own_type_Probe {
-    pub fn new_1(u: Ptr<p1_template_constructor_from_own_type_Probe>) -> Self {
-        Self {
+    pub fn new_1(this: Ptr<Self>, u: Ptr<p1_template_constructor_from_own_type_Probe>) {
+        this.write(Self {
             value: (u.with(|__s| __s.value) + 1),
-        }
+        });
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
@@ -21,16 +21,27 @@ pub struct p1_template_constructor_from_own_type_Probe {
     pub value: i32,
 }
 impl p1_template_constructor_from_own_type_Probe {
-    pub fn new_2(mut v: i32) -> Self {
-        Self { value: v }
+    pub fn new_2(this: Ptr<Self>, mut v: i32) {
+        this.write(Self { value: v });
     }
 }
 pub fn test_0() {
-    let probe: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
-        p1_template_constructor_from_own_type_Probe::new_2({ 22 }),
-    ));
-    let mut converted: p1_template_constructor_from_own_type_Probe =
-        p1_template_constructor_from_own_type_Probe::new_1({ probe.as_pointer() });
+    let probe: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new({
+        let __v: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
+            <p1_template_constructor_from_own_type_Probe>::zero_init(),
+        ));
+        p1_template_constructor_from_own_type_Probe::new_2(__v.as_pointer(), { 22 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let mut converted: p1_template_constructor_from_own_type_Probe = {
+        let __v: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
+            <p1_template_constructor_from_own_type_Probe>::zero_init(),
+        ));
+        p1_template_constructor_from_own_type_Probe::new_1(__v.as_pointer(), {
+            probe.as_pointer()
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((converted.value == 23));
 }
 pub fn main() {

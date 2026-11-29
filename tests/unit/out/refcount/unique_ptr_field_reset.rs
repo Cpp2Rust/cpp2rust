@@ -22,11 +22,11 @@ pub struct Holder {
     pub n: i32,
 }
 impl Holder {
-    pub fn move_from(_a0: Ptr<Holder>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
+        this.write(Self {
             data: field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()),
             n: { (*_a0.upgrade().deref()).n },
-        }
+        });
     }
 }
 pub fn main() {

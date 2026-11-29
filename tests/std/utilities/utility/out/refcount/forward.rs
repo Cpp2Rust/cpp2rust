@@ -51,29 +51,45 @@ pub struct p10_move_constructor_A {
     pub value: i32,
 }
 impl p10_move_constructor_A {
-    pub fn new(mut value: i32) -> Self {
-        Self { value: value }
+    pub fn new(this: Ptr<Self>, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub fn move_from(other: Ptr<p10_move_constructor_A>) -> Self {
-        let __this: p10_move_constructor_A = Self {
+    pub fn move_from(this: Ptr<Self>, other: Ptr<p10_move_constructor_A>) {
+        this.write(Self {
             value: other.with(|__s| __s.value),
-        };
+        });
         field!(other, value).write(0);
-        __this
     }
 }
 pub fn test_2() {
-    let source: Value<p10_move_constructor_A> =
-        Rc::new(RefCell::new(p10_move_constructor_A::new({ 1 })));
-    let mut target: p10_move_constructor_A =
-        p10_move_constructor_A::move_from({ source.as_pointer() });
+    let source: Value<p10_move_constructor_A> = Rc::new(RefCell::new({
+        let __v: Value<p10_move_constructor_A> =
+            Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
+        p10_move_constructor_A::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let mut target: p10_move_constructor_A = {
+        let __v: Value<p10_move_constructor_A> =
+            Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
+        p10_move_constructor_A::move_from(__v.as_pointer(), { source.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((target.value == 1));
     assert!(({ ({ (*source.borrow()).value } == 0) }));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
-    let element: Value<p10_move_constructor_A> =
-        Rc::new(RefCell::new(p10_move_constructor_A::new({ 2 })));
+    let element: Value<p10_move_constructor_A> = Rc::new(RefCell::new({
+        let __v: Value<p10_move_constructor_A> =
+            Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
+        p10_move_constructor_A::new(__v.as_pointer(), { 2 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     {
-        let __a1 = p10_move_constructor_A::move_from({ element.as_pointer() });
+        let __a1 = {
+            let __v: Value<p10_move_constructor_A> =
+                Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
+            p10_move_constructor_A::move_from(__v.as_pointer(), { element.as_pointer() });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
         values.push(__a1)
     };
     assert!((values[0_usize].value == 2));

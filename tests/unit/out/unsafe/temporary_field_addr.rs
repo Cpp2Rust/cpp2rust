@@ -12,11 +12,10 @@ pub struct Inner {
     pub values: Vec<i32>,
 }
 impl Inner {
-    pub unsafe fn move_from(_a0: *mut Inner) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut Inner) {
+        this.write(Self {
             values: std::mem::take(&mut (*_a0).values),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Inner) -> *mut Inner {
         {
@@ -33,13 +32,16 @@ pub struct Outer {
     pub name: [libc::c_char; 8],
 }
 impl Outer {
-    pub unsafe fn move_from(_a0: *mut Outer) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut Outer) {
+        this.write(Self {
             values: std::mem::take(&mut (*_a0).values),
-            inner: Inner::move_from({ &mut (*_a0).inner }),
+            inner: {
+                let mut __v = ::std::mem::MaybeUninit::<Inner>::uninit();
+                Inner::move_from(__v.as_mut_ptr(), { &mut (*_a0).inner });
+                __v.assume_init()
+            },
             name: std::array::from_fn::<_, 8, _>(|__i: usize| (*_a0).name[(__i)]),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {

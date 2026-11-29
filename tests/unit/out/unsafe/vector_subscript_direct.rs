@@ -24,12 +24,11 @@ pub struct Holder {
     pub points: Vec<Point>,
 }
 impl Holder {
-    pub unsafe fn move_from(_a0: *mut Holder) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut Holder) {
+        this.write(Self {
             values: std::mem::take(&mut (*_a0).values),
             points: std::mem::take(&mut (*_a0).points),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
         {

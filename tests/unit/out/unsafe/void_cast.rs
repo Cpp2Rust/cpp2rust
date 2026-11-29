@@ -13,11 +13,10 @@ pub struct NonTrivial {
     pub data: Vec<i32>,
 }
 impl NonTrivial {
-    pub unsafe fn move_from(_a0: *mut NonTrivial) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut NonTrivial) {
+        this.write(Self {
             data: std::mem::take(&mut (*_a0).data),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut NonTrivial) -> *mut NonTrivial {
         {
@@ -45,11 +44,10 @@ pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }
 impl NonCopyable {
-    pub unsafe fn move_from(_a0: *mut NonCopyable) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut NonCopyable) {
+        this.write(Self {
             value: (*_a0).value.take(),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut NonCopyable) -> *mut NonCopyable {
         {

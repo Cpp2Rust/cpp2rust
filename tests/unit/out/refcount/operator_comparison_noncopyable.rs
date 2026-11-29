@@ -20,13 +20,13 @@ pub struct S {
     data_: i32,
 }
 impl S {
-    pub fn new(mut data: i32) -> Self {
-        Self { data_: data }
+    pub fn new(this: Ptr<Self>, mut data: i32) {
+        this.write(Self { data_: data });
     }
-    pub fn move_from(_a0: Ptr<S>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<S>) {
+        this.write(Self {
             data_: { (*_a0.upgrade().deref()).data_ },
-        }
+        });
     }
 }
 impl CppLess for S {
@@ -44,9 +44,21 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<S> = Rc::new(RefCell::new(S::new({ 1 })));
-    let b: Value<S> = Rc::new(RefCell::new(S::new({ 2 })));
-    let c: Value<S> = Rc::new(RefCell::new(S::new({ 1 })));
+    let a: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        S::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let b: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        S::new(__v.as_pointer(), { 2 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let c: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        S::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!(
         ({
             let _x: Ptr<S> = a.as_pointer();

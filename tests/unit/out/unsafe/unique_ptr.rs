@@ -19,11 +19,10 @@ impl SafePointer {
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
         .prefix_inc();
     }
-    pub unsafe fn move_from(_a0: *mut SafePointer) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut SafePointer) {
+        this.write(Self {
             ptr: (*_a0).ptr.take(),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut SafePointer) -> *mut SafePointer {
         {

@@ -43,15 +43,13 @@ impl LifetimeTracked {
             }
         });
     }
-    pub fn new() -> Self {
-        let __this: LifetimeTracked = Self { uses: 0 };
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { uses: 0 });
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
-    pub fn copy_from(_a0: Ptr<LifetimeTracked>) -> Self {
-        let __this: LifetimeTracked = Self { uses: 0 };
+    pub fn copy_from(this: Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
+        this.write(Self { uses: 0 });
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Clone for LifetimeTracked {
@@ -59,12 +57,21 @@ impl Clone for LifetimeTracked {
         let __src: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked {
             uses: self.uses.clone(),
         }));
-        LifetimeTracked::copy_from(__src.as_pointer())
+        let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTracked::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 impl Default for LifetimeTracked {
     fn default() -> Self {
-        { LifetimeTracked::new() }
+        {
+            {
+                let __v: Value<LifetimeTracked> =
+                    Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+                LifetimeTracked::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
@@ -84,7 +91,11 @@ thread_local!(
 );
 thread_local!(
     pub static shared_5: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+            LifetimeTracked::new(__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             shared_5.with(Value::clone).as_pointer().destructor()
         });

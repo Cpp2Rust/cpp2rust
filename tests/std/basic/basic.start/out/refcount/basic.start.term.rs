@@ -13,10 +13,9 @@ pub struct Tracker {
     pub tag: i32,
 }
 impl Tracker {
-    pub fn new(mut tag: i32) -> Self {
-        let __this: Tracker = Self { tag: tag };
+    pub fn new(this: Ptr<Self>, mut tag: i32) {
+        this.write(Self { tag: tag });
         printf!(b"construct %d\n", tag);
-        __this
     }
 }
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
@@ -34,7 +33,11 @@ pub struct TriviallyDestructible {
 }
 thread_local!(
     pub static global_0: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new(Tracker::new({ 1 })));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
+            Tracker::new(__v.as_pointer(), { 1 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             global_0.with(Value::clone).as_pointer().destructor()
         });
@@ -49,7 +52,11 @@ pub fn test_3() {
 }
 thread_local!(
     static never_constructed_2: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new(Tracker::new({ 100 })));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
+            Tracker::new(__v.as_pointer(), { 100 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             never_constructed_2
                 .with(Value::clone)
@@ -64,7 +71,11 @@ pub fn local_static_during_global_init_4() -> Ptr<Tracker> {
 }
 thread_local!(
     pub static before_6: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new(Tracker::new({ 2 })));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
+            Tracker::new(__v.as_pointer(), { 2 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             before_6.with(Value::clone).as_pointer().destructor()
         });
@@ -73,9 +84,13 @@ thread_local!(
 );
 thread_local!(
     pub static after_7: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new(Tracker::new({
-            (({ local_static_during_global_init_4() }).with(|__s| __s.tag) + 1)
-        })));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
+            Tracker::new(__v.as_pointer(), {
+                (({ local_static_during_global_init_4() }).with(|__s| __s.tag) + 1)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             after_7.with(Value::clone).as_pointer().destructor()
         });
@@ -85,7 +100,11 @@ thread_local!(
 thread_local!(
     pub static holder_8: Value<HoldsTracker> = {
         let __static = Rc::new(RefCell::new(HoldsTracker {
-            member: Tracker::new({ 5 }),
+            member: {
+                let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
+                Tracker::new(__v.as_pointer(), { 5 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
         }));
         libcc2rs::register_static_destructor(|| {
             holder_8.with(Value::clone).as_pointer().destructor()
@@ -102,7 +121,11 @@ thread_local!(
 pub struct p3_reverse_completion_order_WithStaticMember {}
 thread_local!(
     pub static member_10: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new(Tracker::new({ 7 })));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
+            Tracker::new(__v.as_pointer(), { 7 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             member_10.with(Value::clone).as_pointer().destructor()
         });
@@ -113,7 +136,11 @@ thread_local!(
     pub static capturing_11: Value<FnPtr<fn() -> i32>> = {
         let __static = Rc::new(RefCell::new(lambda!(
             {
-                let captured: Value<Tracker> = Rc::new(RefCell::new(Tracker::new({ 8 })));
+                let captured: Value<Tracker> = Rc::new(RefCell::new({
+                    let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
+                    Tracker::new(__v.as_pointer(), { 8 });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }));
             },
             || -> i32 {
                 return { (*captured.borrow()).tag };
@@ -144,7 +171,11 @@ pub fn test_14() {
 }
 thread_local!(
     static during_init_5: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new(Tracker::new({ 3 })));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
+            Tracker::new(__v.as_pointer(), { 3 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             during_init_5.with(Value::clone).as_pointer().destructor()
         });
@@ -153,7 +184,11 @@ thread_local!(
 );
 thread_local!(
     static during_main_13: Value<Tracker> = {
-        let __static = Rc::new(RefCell::new(Tracker::new({ 9 })));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
+            Tracker::new(__v.as_pointer(), { 9 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             during_main_13.with(Value::clone).as_pointer().destructor()
         });

@@ -14,24 +14,28 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub unsafe fn new_1() -> Self {
-        let mut this = Self { value: 0 };
-        this
+    pub unsafe fn new_1(this: *mut Self) {
+        this.write(Self { value: 0 });
     }
-    pub unsafe fn new_2(counter: *mut i32, mut amount: i32) -> Self {
-        let mut this = Self {
+    pub unsafe fn new_2(this: *mut Self, counter: *mut i32, mut amount: i32) {
+        this.write(Self {
             value: {
                 (*counter) += amount;
                 (*counter)
             },
-        };
+        });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
-        this
     }
 }
 impl Default for Item {
     fn default() -> Self {
-        unsafe { Item::new_1() }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+                Item::new_1(__v.as_mut_ptr());
+                __v.assume_init()
+            }
+        }
     }
 }
 pub unsafe fn receiver_2(m: *mut UnsafeMap<i32, (i32, Item)>) -> *mut UnsafeMap<i32, (i32, Item)> {
@@ -51,15 +55,20 @@ pub struct Temporary {
     pub data: [i32; 2],
 }
 impl Temporary {
-    pub unsafe fn new() -> Self {
-        let mut this = Self { n: 5, data: [6, 7] };
+    pub unsafe fn new(this: *mut Self) {
+        this.write(Self { n: 5, data: [6, 7] });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
-        this
     }
 }
 impl Default for Temporary {
     fn default() -> Self {
-        unsafe { Temporary::new() }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<Temporary>::uninit();
+                Temporary::new(__v.as_mut_ptr());
+                __v.assume_init()
+            }
+        }
     }
 }
 #[repr(C)]
@@ -68,7 +77,11 @@ pub struct Nested {
     pub inner: Temporary,
 }
 pub unsafe fn make_temporary_5() -> Temporary {
-    return Temporary::new();
+    return {
+        let mut __v = ::std::mem::MaybeUninit::<Temporary>::uninit();
+        Temporary::new(__v.as_mut_ptr());
+        __v.assume_init()
+    };
 }
 pub unsafe fn make_nested_6() -> Nested {
     return <Nested>::default();
@@ -79,11 +92,14 @@ pub struct Owner {
     pub ptr: Option<Box<Temporary>>,
 }
 impl Owner {
-    pub unsafe fn new() -> Self {
-        let mut this = Self {
-            ptr: Some(Box::new(Temporary::new())),
-        };
-        this
+    pub unsafe fn new(this: *mut Self) {
+        this.write(Self {
+            ptr: Some(Box::new({
+                let mut __v = ::std::mem::MaybeUninit::<Temporary>::uninit();
+                Temporary::new(__v.as_mut_ptr());
+                __v.assume_init()
+            })),
+        });
     }
     pub unsafe fn value(&mut self) -> *const i32 {
         return &(*self.ptr.as_deref().map_or(::std::ptr::null_mut(), |v| {
@@ -91,11 +107,10 @@ impl Owner {
         }))
         .n;
     }
-    pub unsafe fn move_from(_a0: *mut Owner) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut Owner) {
+        this.write(Self {
             ptr: (*_a0).ptr.take(),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Owner) -> *mut Owner {
         {
@@ -106,7 +121,13 @@ impl Owner {
 }
 impl Default for Owner {
     fn default() -> Self {
-        unsafe { Owner::new() }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
+                Owner::new(__v.as_mut_ptr());
+                __v.assume_init()
+            }
+        }
     }
 }
 #[repr(C)]
@@ -126,24 +147,27 @@ pub struct Held {
     pub ptr: *const i32,
 }
 impl Held {
-    pub unsafe fn new_2() -> Self {
-        let mut this = Self {
+    pub unsafe fn new_2(this: *mut Self) {
+        this.write(Self {
             ptr: std::ptr::null(),
-        };
-        this
+        });
     }
-    pub unsafe fn new_1(n: *const i32) -> Self {
-        let mut this = Self { ptr: (n) };
-        this
+    pub unsafe fn new_1(this: *mut Self, n: *const i32) {
+        this.write(Self { ptr: (n) });
     }
-    pub unsafe fn new_3(n: *const [i32; 2], mut _a1: i32) -> Self {
-        let mut this = Self { ptr: (*n).as_ptr() };
-        this
+    pub unsafe fn new_3(this: *mut Self, n: *const [i32; 2], mut _a1: i32) {
+        this.write(Self { ptr: (*n).as_ptr() });
     }
 }
 impl Default for Held {
     fn default() -> Self {
-        unsafe { Held::new_2() }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<Held>::uninit();
+                Held::new_2(__v.as_mut_ptr());
+                __v.assume_init()
+            }
+        }
     }
 }
 pub static mut global_values_7: std::cell::LazyCell<UnsafeMap<i32, (i32, i32)>> =
@@ -209,7 +233,11 @@ pub static mut global_owned_16: std::cell::LazyCell<(
     {
         let mut __tmp_6: Option<Box<Temporary>>;
         match ((&mut (*(*{
-            __tmp_6 = Some(Box::new(Temporary::new()));
+            __tmp_6 = Some(Box::new({
+                let mut __v = ::std::mem::MaybeUninit::<Temporary>::uninit();
+                Temporary::new(__v.as_mut_ptr());
+                __v.assume_init()
+            }));
             &mut __tmp_6
         })
         .as_deref()
@@ -259,7 +287,11 @@ unsafe fn main_0() -> i32 {
     let mut m: UnsafeMap<i32, (i32, Item)> = UnsafeMap::new();
     let mut key: i32 = 0;
     let mut counter: i32 = 0;
-    m.try_emplace(key, || Item::new_2({ &mut counter }, { 3 }));
+    m.try_emplace(key, || {
+        let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+        Item::new_2(__v.as_mut_ptr(), { &mut counter }, { 3 });
+        __v.assume_init()
+    });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) = 0;
     let mut hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = match (
         ((unsafe { receiver_2(&mut m) }) as *mut UnsafeMap<i32, (i32, Item)>),
@@ -269,7 +301,11 @@ unsafe fn main_0() -> i32 {
             __tmp_9
         } as *mut i32),
     ) {
-        (__tmp_7, __tmp_8) => (*__tmp_7).try_emplace(key, || Item::new_2({ __tmp_8 }, { 2 })),
+        (__tmp_7, __tmp_8) => (*__tmp_7).try_emplace(key, || {
+            let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+            Item::new_2(__v.as_mut_ptr(), { __tmp_8 }, { 2 });
+            __v.assume_init()
+        }),
     };
     assert!(
         ((((counter) == (4)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (0)))
@@ -283,7 +319,11 @@ unsafe fn main_0() -> i32 {
         __tmp_11
     } as *mut i32),)
     {
-        (__tmp_10,) => m.try_emplace(key, || Item::new_2({ __tmp_10 }, { 2 })),
+        (__tmp_10,) => m.try_emplace(key, || {
+            let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+            Item::new_2(__v.as_mut_ptr(), { __tmp_10 }, { 2 });
+            __v.assume_init()
+        }),
     };
     assert!(
         (((counter) == (7)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (1)))
@@ -297,7 +337,11 @@ unsafe fn main_0() -> i32 {
             }
         } as *mut i32),)
         {
-            (__tmp_12,) => m.try_emplace(key, || Item::new_2({ __tmp_12 }, { 2 })),
+            (__tmp_12,) => m.try_emplace(key, || {
+                let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+                Item::new_2(__v.as_mut_ptr(), { __tmp_12 }, { 2 });
+                __v.assume_init()
+            }),
         };
     assert!(
         (((counter) == (9)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (1)))
@@ -312,7 +356,11 @@ unsafe fn main_0() -> i32 {
             }
         } as *mut i32),)
         {
-            (__tmp_15,) => m.try_emplace(key, || Item::new_2({ __tmp_15 }, { 2 })),
+            (__tmp_15,) => m.try_emplace(key, || {
+                let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+                Item::new_2(__v.as_mut_ptr(), { __tmp_15 }, { 2 });
+                __v.assume_init()
+            }),
         };
     assert!(
         (((counter) == (15)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (2)))
@@ -331,7 +379,11 @@ unsafe fn main_0() -> i32 {
         __tmp_19
     } as *mut i32),)
     {
-        (__tmp_18,) => m.try_emplace(key, || Item::new_2({ __tmp_18 }, { 3 })),
+        (__tmp_18,) => m.try_emplace(key, || {
+            let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+            Item::new_2(__v.as_mut_ptr(), { __tmp_18 }, { 3 });
+            __v.assume_init()
+        }),
     };
     assert!(
         (((index) == (1)) && ((array[(0) as usize]) == (4)))
@@ -348,7 +400,11 @@ unsafe fn main_0() -> i32 {
         }
     } as *mut i32),)
     {
-        (__tmp_20,) => m.try_emplace(key, || Item::new_2({ __tmp_20 }, { 3 })),
+        (__tmp_20,) => m.try_emplace(key, || {
+            let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+            Item::new_2(__v.as_mut_ptr(), { __tmp_20 }, { 3 });
+            __v.assume_init()
+        }),
     };
     assert!(
         (((index) == (2)) && ((array[(1) as usize]) == (8)))
@@ -361,7 +417,11 @@ unsafe fn main_0() -> i32 {
         }
     } as *mut i32),)
     {
-        (__tmp_23,) => m.try_emplace(key, || Item::new_2({ __tmp_23 }, { 3 })),
+        (__tmp_23,) => m.try_emplace(key, || {
+            let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+            Item::new_2(__v.as_mut_ptr(), { __tmp_23 }, { 3 });
+            __v.assume_init()
+        }),
     };
     assert!(
         ((counter) == (16)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (4))
@@ -383,7 +443,11 @@ unsafe fn main_0() -> i32 {
         } as *mut i32)
     } as *mut i32),)
     {
-        (__tmp_26,) => m.try_emplace(key, || Item::new_2({ __tmp_26 }, { 3 })),
+        (__tmp_26,) => m.try_emplace(key, || {
+            let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+            Item::new_2(__v.as_mut_ptr(), { __tmp_26 }, { 3 });
+            __v.assume_init()
+        }),
     };
     assert!(
         (((a) == (0)) && ((b) == (1)))
@@ -404,7 +468,11 @@ unsafe fn main_0() -> i32 {
         } as *mut i32)
     } as *mut i32),)
     {
-        (__tmp_29,) => m.try_emplace(key, || Item::new_2({ __tmp_29 }, { 3 })),
+        (__tmp_29,) => m.try_emplace(key, || {
+            let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+            Item::new_2(__v.as_mut_ptr(), { __tmp_29 }, { 3 });
+            __v.assume_init()
+        }),
     };
     assert!(
         (((a) == (1)) && ((b) == (1)))
@@ -415,7 +483,11 @@ unsafe fn main_0() -> i32 {
         &mut counter
     } as *mut i32),)
     {
-        (__tmp_32,) => m.try_emplace(key, || Item::new_2({ __tmp_32 }, { 3 })),
+        (__tmp_32,) => m.try_emplace(key, || {
+            let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+            Item::new_2(__v.as_mut_ptr(), { __tmp_32 }, { 3 });
+            __v.assume_init()
+        }),
     };
     assert!(
         ((counter) == (17)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (4))
@@ -643,7 +715,9 @@ unsafe fn main_0() -> i32 {
                                 } as *mut i32),)
                                 {
                                     (__tmp_60,) => selected.try_emplace(keys[(0) as usize], || {
-                                        Item::new_2({ __tmp_60 }, { 2 })
+                                        let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+                                        Item::new_2(__v.as_mut_ptr(), { __tmp_60 }, { 2 });
+                                        __v.assume_init()
                                     }),
                                 };
                             let mut assignment: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
@@ -664,7 +738,9 @@ unsafe fn main_0() -> i32 {
                                 } as *mut i32),)
                                 {
                                     (__tmp_63,) => selected.try_emplace(keys[(1) as usize], || {
-                                        Item::new_2({ __tmp_63 }, { 2 })
+                                        let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+                                        Item::new_2(__v.as_mut_ptr(), { __tmp_63 }, { 2 });
+                                        __v.assume_init()
                                     }),
                                 };
                             let mut compound: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
@@ -689,7 +765,9 @@ unsafe fn main_0() -> i32 {
                                 } as *mut i32),)
                                 {
                                     (__tmp_68,) => selected.try_emplace(keys[(2) as usize], || {
-                                        Item::new_2({ __tmp_68 }, { 2 })
+                                        let mut __v = ::std::mem::MaybeUninit::<Item>::uninit();
+                                        Item::new_2(__v.as_mut_ptr(), { __tmp_68 }, { 2 });
+                                        __v.assume_init()
                                     }),
                                 };
                             assert!(
@@ -826,7 +904,11 @@ unsafe fn main_0() -> i32 {
                             let mut references: UnsafeMap<i32, (i32, Held)> = UnsafeMap::new();
                             let mut ordinary: i32 = 9;
                             if (hit != 0) {
-                                references.try_emplace(key, || Held::new_1({ &ordinary }));
+                                references.try_emplace(key, || {
+                                    let mut __v = ::std::mem::MaybeUninit::<Held>::uninit();
+                                    Held::new_1(__v.as_mut_ptr(), { &ordinary });
+                                    __v.assume_init()
+                                });
                             }
                             before =
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4));
@@ -853,8 +935,11 @@ unsafe fn main_0() -> i32 {
                                             as *mut i32)
                                     } as *mut i32),)
                                     {
-                                        (__tmp_79,) => references
-                                            .try_emplace(key, || Held::new_1({ __tmp_79 })),
+                                        (__tmp_79,) => references.try_emplace(key, || {
+                                            let mut __v = ::std::mem::MaybeUninit::<Held>::uninit();
+                                            Held::new_1(__v.as_mut_ptr(), { __tmp_79 });
+                                            __v.assume_init()
+                                        }),
                                     };
                                     value =
                                         (*(*references.subscript(&key, || <Held>::default())).ptr)
@@ -877,7 +962,11 @@ unsafe fn main_0() -> i32 {
                             let mut arrays: UnsafeMap<i32, (i32, Held)> = UnsafeMap::new();
                             let ordinary_array: [i32; 2] = [9, 10];
                             if (hit != 0) {
-                                arrays.try_emplace(key, || Held::new_3({ &ordinary_array }, { 0 }));
+                                arrays.try_emplace(key, || {
+                                    let mut __v = ::std::mem::MaybeUninit::<Held>::uninit();
+                                    Held::new_3(__v.as_mut_ptr(), { &ordinary_array }, { 0 });
+                                    __v.assume_init()
+                                });
                             }
                             before =
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4));
@@ -902,8 +991,11 @@ unsafe fn main_0() -> i32 {
                                             as *mut [i32; 2])
                                     } as *mut [i32; 2]),)
                                     {
-                                        (__tmp_82,) => arrays
-                                            .try_emplace(key, || Held::new_3({ __tmp_82 }, { 0 })),
+                                        (__tmp_82,) => arrays.try_emplace(key, || {
+                                            let mut __v = ::std::mem::MaybeUninit::<Held>::uninit();
+                                            Held::new_3(__v.as_mut_ptr(), { __tmp_82 }, { 0 });
+                                            __v.assume_init()
+                                        }),
                                     };
                                     value = (*(*arrays.subscript(&key, || <Held>::default()))
                                         .ptr
@@ -944,7 +1036,11 @@ unsafe fn main_0() -> i32 {
                 let mut arrow: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = {
                     let mut __tmp_86: Option<Box<Temporary>>;
                     match ((&mut (*(*{
-                        __tmp_86 = Some(Box::new(Temporary::new()));
+                        __tmp_86 = Some(Box::new({
+                            let mut __v = ::std::mem::MaybeUninit::<Temporary>::uninit();
+                            Temporary::new(__v.as_mut_ptr());
+                            __v.assume_init()
+                        }));
                         &mut __tmp_86
                     })
                     .as_deref()
@@ -975,7 +1071,11 @@ unsafe fn main_0() -> i32 {
                 let mut element: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = {
                     let mut __tmp_90: Option<Box<Temporary>>;
                     match ((&mut (*(*{
-                        __tmp_90 = Some(Box::new(Temporary::new()));
+                        __tmp_90 = Some(Box::new({
+                            let mut __v = ::std::mem::MaybeUninit::<Temporary>::uninit();
+                            Temporary::new(__v.as_mut_ptr());
+                            __v.assume_init()
+                        }));
                         &mut __tmp_90
                     })
                     .as_deref()
@@ -990,7 +1090,11 @@ unsafe fn main_0() -> i32 {
                 let mut get: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = {
                     let mut __tmp_92: Option<Box<Temporary>>;
                     match ((&mut (*(*{
-                        __tmp_92 = Some(Box::new(Temporary::new()));
+                        __tmp_92 = Some(Box::new({
+                            let mut __v = ::std::mem::MaybeUninit::<Temporary>::uninit();
+                            Temporary::new(__v.as_mut_ptr());
+                            __v.assume_init()
+                        }));
                         &mut __tmp_92
                     })
                     .as_deref_mut()
@@ -1003,7 +1107,11 @@ unsafe fn main_0() -> i32 {
                 let mut deref: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = {
                     let mut __tmp_94: Option<Box<Temporary>>;
                     match ((&mut (*((*{
-                        __tmp_94 = Some(Box::new(Temporary::new()));
+                        __tmp_94 = Some(Box::new({
+                            let mut __v = ::std::mem::MaybeUninit::<Temporary>::uninit();
+                            Temporary::new(__v.as_mut_ptr());
+                            __v.assume_init()
+                        }));
                         &mut __tmp_94
                     })
                     .as_deref()
@@ -1018,7 +1126,11 @@ unsafe fn main_0() -> i32 {
                 let mut indirect: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = {
                     let mut __tmp_96: Option<Box<Option<Box<Temporary>>>>;
                     match ((&mut (*((*(*{
-                        __tmp_96 = Some(Box::new(Some(Box::new(Temporary::new()))));
+                        __tmp_96 = Some(Box::new(Some(Box::new({
+                            let mut __v = ::std::mem::MaybeUninit::<Temporary>::uninit();
+                            Temporary::new(__v.as_mut_ptr());
+                            __v.assume_init()
+                        }))));
                         &mut __tmp_96
                     })
                     .as_deref()
@@ -1067,7 +1179,11 @@ unsafe fn main_0() -> i32 {
                             let mut references: UnsafeMap<i32, (i32, Held)> = UnsafeMap::new();
                             let mut ordinary: i32 = 9;
                             if (hit != 0) {
-                                references.try_emplace(key, || Held::new_1({ &ordinary }));
+                                references.try_emplace(key, || {
+                                    let mut __v = ::std::mem::MaybeUninit::<Held>::uninit();
+                                    Held::new_1(__v.as_mut_ptr(), { &ordinary });
+                                    __v.assume_init()
+                                });
                             }
                             before =
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4));
@@ -1079,7 +1195,12 @@ unsafe fn main_0() -> i32 {
                                 {
                                     match ((if (choose != 0) {
                                         (&mut (*(*{
-                                            __tmp_98 = Some(Box::new(Temporary::new()));
+                                            __tmp_98 = Some(Box::new({
+                                                let mut __v =
+                                                    ::std::mem::MaybeUninit::<Temporary>::uninit();
+                                                Temporary::new(__v.as_mut_ptr());
+                                                __v.assume_init()
+                                            }));
                                             &mut __tmp_98
                                         })
                                         .as_deref()
@@ -1089,7 +1210,12 @@ unsafe fn main_0() -> i32 {
                                         .n as *mut i32)
                                     } else {
                                         (&mut (*(*{
-                                            __tmp_99 = Some(Box::new(Temporary::new()));
+                                            __tmp_99 = Some(Box::new({
+                                                let mut __v =
+                                                    ::std::mem::MaybeUninit::<Temporary>::uninit();
+                                                Temporary::new(__v.as_mut_ptr());
+                                                __v.assume_init()
+                                            }));
                                             &mut __tmp_99
                                         })
                                         .as_deref()
@@ -1101,8 +1227,11 @@ unsafe fn main_0() -> i32 {
                                             as *mut i32)
                                     } as *mut i32),)
                                     {
-                                        (__tmp_97,) => references
-                                            .try_emplace(key, || Held::new_1({ __tmp_97 })),
+                                        (__tmp_97,) => references.try_emplace(key, || {
+                                            let mut __v = ::std::mem::MaybeUninit::<Held>::uninit();
+                                            Held::new_1(__v.as_mut_ptr(), { __tmp_97 });
+                                            __v.assume_init()
+                                        }),
                                     };
                                     value =
                                         (*(*references.subscript(&key, || <Held>::default())).ptr)
@@ -1129,15 +1258,22 @@ unsafe fn main_0() -> i32 {
                                     match (((unsafe {
                                         Owner::value(
                                             &mut (*{
-                                                __tmp_101 = Owner::new();
+                                                __tmp_101 = {
+                                                    let mut __v =
+                                                        ::std::mem::MaybeUninit::<Owner>::uninit();
+                                                    Owner::new(__v.as_mut_ptr());
+                                                    __v.assume_init()
+                                                };
                                                 &mut __tmp_101
                                             }),
                                         )
                                     }) as *const i32),)
                                     {
-                                        (__tmp_100,) => {
-                                            owners.try_emplace(key, || Held::new_1({ __tmp_100 }))
-                                        }
+                                        (__tmp_100,) => owners.try_emplace(key, || {
+                                            let mut __v = ::std::mem::MaybeUninit::<Held>::uninit();
+                                            Held::new_1(__v.as_mut_ptr(), { __tmp_100 });
+                                            __v.assume_init()
+                                        }),
                                     };
                                     value = (*(*owners.subscript(&key, || <Held>::default())).ptr)
                                 }

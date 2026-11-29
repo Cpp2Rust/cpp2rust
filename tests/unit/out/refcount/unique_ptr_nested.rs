@@ -22,10 +22,10 @@ pub struct Outer {
     pub inner: Option<Value<Inner>>,
 }
 impl Outer {
-    pub fn move_from(_a0: Ptr<Outer>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Outer>) {
+        this.write(Self {
             inner: field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take()),
-        }
+        });
     }
 }
 pub fn main() {

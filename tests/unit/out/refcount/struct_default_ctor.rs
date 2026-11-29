@@ -15,13 +15,19 @@ pub struct S {
     pub b: bool,
 }
 impl S {
-    pub fn new() -> Self {
-        Self { a: 11, b: true }
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { a: 11, b: true });
     }
 }
 impl Default for S {
     fn default() -> Self {
-        { S::new() }
+        {
+            {
+                let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+                S::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
@@ -73,7 +79,11 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut d: Ptr<Declared> = Ptr::<Declared>::null();
     assert!((d).is_null());
-    let mut s: S = S::new();
+    let mut s: S = {
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        S::new(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((s.a == 11));
     assert!(((s.b as i32) == (true as i32)));
     let mut h: Ptr<Holder> = Ptr::alloc_array(

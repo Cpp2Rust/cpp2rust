@@ -18,11 +18,10 @@ pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
 }
 impl Outer {
-    pub unsafe fn move_from(_a0: *mut Outer) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut Outer) {
+        this.write(Self {
             runs: std::mem::take(&mut (*_a0).runs),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {

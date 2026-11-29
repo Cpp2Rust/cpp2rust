@@ -13,9 +13,8 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn new(mut x: i32, mut y: i32) -> Self {
-        let mut this = Self { x: x, y: y };
-        this
+    pub unsafe fn new(this: *mut Self, mut x: i32, mut y: i32) {
+        this.write(Self { x: x, y: y });
     }
 }
 pub fn main() {
@@ -25,7 +24,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new(Point::new({ 3 }, { 4 })));
+    let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
+        let mut __v = ::std::mem::MaybeUninit::<Point>::uninit();
+        Point::new(__v.as_mut_ptr(), { 3 }, { 4 });
+        __v.assume_init()
+    }));
     assert!(a.is_some());
     let mut p: *mut Point = match (&mut a as *mut Option<Box<dyn std::any::Any>>)
         .as_mut()
@@ -50,7 +53,11 @@ unsafe fn main_0() -> i32 {
         .is_null()
     );
     let q: *mut Point = {
-        a = Some(Box::new(Point::new({ 5 }, { 6 })));
+        a = Some(Box::new({
+            let mut __v = ::std::mem::MaybeUninit::<Point>::uninit();
+            Point::new(__v.as_mut_ptr(), { 5 }, { 6 });
+            __v.assume_init()
+        }));
         a.as_mut().unwrap().downcast_mut::<Point>().unwrap()
     };
     assert!((((*q).x) == (5)));

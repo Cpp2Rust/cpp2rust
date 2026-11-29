@@ -16,10 +16,10 @@ pub struct Inner {
     pub values: Vec<i32>,
 }
 impl Inner {
-    pub fn move_from(_a0: Ptr<Inner>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Inner>) {
+        this.write(Self {
             values: field!(_a0, values).with_mut(std::mem::take),
-        }
+        });
     }
 }
 #[derive(
@@ -35,11 +35,15 @@ pub struct Outer {
     pub inner: Inner,
 }
 impl Outer {
-    pub fn move_from(_a0: Ptr<Outer>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Outer>) {
+        this.write(Self {
             values: field!(_a0, values).with_mut(std::mem::take),
-            inner: Inner::move_from({ field_ptr!(_a0, inner) }),
-        }
+            inner: {
+                let __v: Value<Inner> = Rc::new(RefCell::new(<Inner>::zero_init()));
+                Inner::move_from(__v.as_pointer(), { field_ptr!(_a0, inner) });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+        });
     }
 }
 pub fn make_0() -> Outer {

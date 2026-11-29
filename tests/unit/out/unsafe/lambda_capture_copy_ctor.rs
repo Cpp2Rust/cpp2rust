@@ -13,36 +13,43 @@ pub struct Counted {
     pub moves: i32,
 }
 impl Counted {
-    pub unsafe fn new() -> Self {
-        let mut this = Self {
+    pub unsafe fn new(this: *mut Self) {
+        this.write(Self {
             copies: 0,
             moves: 0,
-        };
-        this
+        });
     }
-    pub unsafe fn copy_from(o: *const Counted) -> Self {
-        let mut this = Self {
+    pub unsafe fn copy_from(this: *mut Self, o: *const Counted) {
+        this.write(Self {
             copies: (((*o).copies) + (1)),
             moves: (*o).moves,
-        };
-        this
+        });
     }
-    pub unsafe fn move_from(o: *mut Counted) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, o: *mut Counted) {
+        this.write(Self {
             copies: (*o).copies,
             moves: (((*o).moves) + (1)),
-        };
-        this
+        });
     }
 }
 impl Clone for Counted {
     fn clone(&self) -> Self {
-        unsafe { Counted::copy_from(self as *const Counted) }
+        unsafe {
+            let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
+            Counted::copy_from(__v.as_mut_ptr(), self as *const Counted);
+            __v.assume_init()
+        }
     }
 }
 impl Default for Counted {
     fn default() -> Self {
-        unsafe { Counted::new() }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
+                Counted::new(__v.as_mut_ptr());
+                __v.assume_init()
+            }
+        }
     }
 }
 pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -50,17 +57,14 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(VaArg, FnPtrArg, MoveCtorUnsafe, DestructorUnsafe)]
 pub struct Dropped {}
 impl Dropped {
-    pub unsafe fn new() -> Self {
-        let mut this = Self {};
-        this
+    pub unsafe fn new(this: *mut Self) {
+        this.write(Self {});
     }
-    pub unsafe fn copy_from(_a0: *const Dropped) -> Self {
-        let mut this = Self {};
-        this
+    pub unsafe fn copy_from(this: *mut Self, _a0: *const Dropped) {
+        this.write(Self {});
     }
-    pub unsafe fn move_from(_a0: *mut Dropped) -> Self {
-        let mut this = Self {};
-        this
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut Dropped) {
+        this.write(Self {});
     }
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)).postfix_inc();
@@ -68,12 +72,22 @@ impl Dropped {
 }
 impl Clone for Dropped {
     fn clone(&self) -> Self {
-        unsafe { Dropped::copy_from(self as *const Dropped) }
+        unsafe {
+            let mut __v = ::std::mem::MaybeUninit::<Dropped>::uninit();
+            Dropped::copy_from(__v.as_mut_ptr(), self as *const Dropped);
+            __v.assume_init()
+        }
     }
 }
 impl Default for Dropped {
     fn default() -> Self {
-        unsafe { Dropped::new() }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<Dropped>::uninit();
+                Dropped::new(__v.as_mut_ptr());
+                __v.assume_init()
+            }
+        }
     }
 }
 pub fn main() {
@@ -83,10 +97,18 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut c: Counted = Counted::new();
+    let mut c: Counted = {
+        let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
+        Counted::new(__v.as_mut_ptr());
+        __v.assume_init()
+    };
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
-            let c: Counted = Counted::copy_from({ &c });
+            let c: Counted = {
+                let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
+                Counted::copy_from(__v.as_mut_ptr(), { &c });
+                __v.assume_init()
+            };
         },
         || -> i32 {
             return (((c.copies) * (10)) + (c.moves));
@@ -101,21 +123,36 @@ unsafe fn main_0() -> i32 {
     let mut returned: i32 = (unsafe {
         lambda_unsafe!(
             {
-                let c: Counted = Counted::copy_from({ &c });
+                let c: Counted = {
+                    let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
+                    Counted::copy_from(__v.as_mut_ptr(), { &c });
+                    __v.assume_init()
+                };
             },
             || -> Counted {
-                return Counted::copy_from({ &c });
+                return {
+                    let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
+                    Counted::copy_from(__v.as_mut_ptr(), { &c });
+                    __v.assume_init()
+                };
             }
         )
         .call()
     })
     .copies;
     assert!(((returned) == (2)));
-    let mut arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|_| Counted::new());
+    let mut arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|_| {
+        let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
+        Counted::new(__v.as_mut_ptr());
+        __v.assume_init()
+    });
     let mut a: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
-            let arr: [Counted; 2] =
-                std::array::from_fn::<_, 2, _>(|__i: usize| Counted::copy_from({ &arr[(__i)] }));
+            let arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|__i: usize| {
+                let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
+                Counted::copy_from(__v.as_mut_ptr(), { &arr[(__i)] });
+                __v.assume_init()
+            });
         },
         || -> i32 {
             return ((arr[(0) as usize].copies) + (arr[(1) as usize].copies));
@@ -129,7 +166,11 @@ unsafe fn main_0() -> i32 {
     {
         let mut m: FnPtr<fn()> = lambda_unsafe!(
             {
-                let d: Dropped = Dropped::new();
+                let d: Dropped = {
+                    let mut __v = ::std::mem::MaybeUninit::<Dropped>::uninit();
+                    Dropped::new(__v.as_mut_ptr());
+                    __v.assume_init()
+                };
             },
             || {}
         );
@@ -141,7 +182,11 @@ unsafe fn main_0() -> i32 {
     {
         let mut k: FnPtr<fn()> = lambda_unsafe!(
             {
-                let d: Dropped = Dropped::new();
+                let d: Dropped = {
+                    let mut __v = ::std::mem::MaybeUninit::<Dropped>::uninit();
+                    Dropped::new(__v.as_mut_ptr());
+                    __v.assume_init()
+                };
             },
             || {}
         );
@@ -153,7 +198,11 @@ unsafe fn main_0() -> i32 {
     {
         let mut inner: FnPtr<fn()> = lambda_unsafe!(
             {
-                let d: Dropped = Dropped::new();
+                let d: Dropped = {
+                    let mut __v = ::std::mem::MaybeUninit::<Dropped>::uninit();
+                    Dropped::new(__v.as_mut_ptr());
+                    __v.assume_init()
+                };
             },
             || {}
         );

@@ -15,8 +15,8 @@ pub struct S {
     pub b: i32,
 }
 impl S {
-    pub fn new(mut a: i32, mut b: i32) -> Self {
-        Self { a: a, b: b }
+    pub fn new(this: Ptr<Self>, mut a: i32, mut b: i32) {
+        this.write(Self { a: a, b: b });
     }
 }
 pub fn main() {
@@ -24,7 +24,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s1: Value<S> = Rc::new(RefCell::new(S::new({ 1 }, { 2 })));
+    let s1: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        S::new(__v.as_pointer(), { 1 }, { 2 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let s2: Ptr<S> = s1.as_pointer();
     assert!((s2.with(|__s| __s.a) == 1));
     assert!((s2.with(|__s| __s.b) == 2));

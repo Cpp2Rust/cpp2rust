@@ -13,22 +13,29 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
     pub amount: i32,
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub unsafe fn new(mut amount: i32) -> Self {
-        let mut this = Self {
+    pub unsafe fn new(this: *mut Self, mut amount: i32) {
+        this.write(Self {
             amount: ((amount) + (1)),
-        };
+        });
         amount += 10;
         assert!(((amount) == (14)));
-        assert!(((this.amount) == (5)));
-        this
+        assert!((((*this).amount) == (5)));
     }
     pub unsafe fn add(&self, mut amount: i32) -> i32 {
         return ((self.amount) + (amount));
     }
 }
 pub unsafe fn test_0() {
-    let mut object: p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter =
-        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::new({ 4 });
+    let mut object: p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter = {
+        let mut __v = ::std::mem::MaybeUninit::<
+            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter,
+        >::uninit();
+        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::new(
+            __v.as_mut_ptr(),
+            { 4 },
+        );
+        __v.assume_init()
+    };
     assert!(((object.amount) == (5)));
     assert!(
         ((unsafe {

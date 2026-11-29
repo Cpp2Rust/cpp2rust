@@ -15,8 +15,8 @@ pub struct S {
     pub r: Ptr<i32>,
 }
 impl S {
-    pub fn new(x: Ptr<i32>) -> Self {
-        Self { r: (x).clone() }
+    pub fn new(this: Ptr<Self>, x: Ptr<i32>) {
+        this.write(Self { r: (x).clone() });
     }
 }
 pub fn main() {
@@ -26,7 +26,11 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut s: S = {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
-        S::new({ __tmp_0.as_pointer() })
+        {
+            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+            S::new(__v.as_pointer(), { __tmp_0.as_pointer() });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }
     };
     assert!(((s.r.read()) == 5));
     return 0;

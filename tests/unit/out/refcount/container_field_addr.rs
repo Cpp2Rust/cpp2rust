@@ -18,11 +18,11 @@ pub struct S {
     pub v: Vec<i32>,
 }
 impl S {
-    pub fn move_from(_a0: Ptr<S>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<S>) {
+        this.write(Self {
             tag: { (*_a0.upgrade().deref()).tag },
             v: field!(_a0, v).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn add_0(mut v: Ptr<Vec<i32>>, mut k: i32) {

@@ -19,15 +19,13 @@ pub struct S {
     data_: i32,
 }
 impl S {
-    pub unsafe fn new(mut data: i32) -> Self {
-        let mut this = Self { data_: data };
-        this
+    pub unsafe fn new(this: *mut Self, mut data: i32) {
+        this.write(Self { data_: data });
     }
-    pub unsafe fn move_from(_a0: *mut S) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut S) {
+        this.write(Self {
             data_: (*_a0).data_,
-        };
-        this
+        });
     }
 }
 impl std::cmp::Ord for S {
@@ -61,9 +59,21 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: S = S::new({ 1 });
-    let mut b: S = S::new({ 2 });
-    let mut c: S = S::new({ 1 });
+    let mut a: S = {
+        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+        S::new(__v.as_mut_ptr(), { 1 });
+        __v.assume_init()
+    };
+    let mut b: S = {
+        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+        S::new(__v.as_mut_ptr(), { 2 });
+        __v.assume_init()
+    };
+    let mut c: S = {
+        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+        S::new(__v.as_mut_ptr(), { 1 });
+        __v.assume_init()
+    };
     assert!(
         (unsafe {
             let _x: *const S = &a;

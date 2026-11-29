@@ -28,15 +28,13 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
         };
     }
-    pub unsafe fn new() -> Self {
-        let mut this = Self { uses: 0 };
+    pub unsafe fn new(this: *mut Self) {
+        this.write(Self { uses: 0 });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
-        this
     }
-    pub unsafe fn copy_from(_a0: *const LifetimeTracked) -> Self {
-        let mut this = Self { uses: 0 };
+    pub unsafe fn copy_from(this: *mut Self, _a0: *const LifetimeTracked) {
+        this.write(Self { uses: 0 });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
-        this
     }
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
@@ -52,12 +50,22 @@ impl LifetimeTracked {
 }
 impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
-        unsafe { LifetimeTracked::copy_from(self as *const LifetimeTracked) }
+        unsafe {
+            let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
+            LifetimeTracked::copy_from(__v.as_mut_ptr(), self as *const LifetimeTracked);
+            __v.assume_init()
+        }
     }
 }
 impl Default for LifetimeTracked {
     fn default() -> Self {
-        unsafe { LifetimeTracked::new() }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
+                LifetimeTracked::new(__v.as_mut_ptr());
+                __v.assume_init()
+            }
+        }
     }
 }
 #[repr(C)]
@@ -81,7 +89,11 @@ pub unsafe fn count_10() -> i32 {
 }
 static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = LifetimeTracked::new();
+        let __static = {
+            let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
+            LifetimeTracked::new(__v.as_mut_ptr());
+            __v.assume_init()
+        };
         libcc2rs::register_static_destructor(|| {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut t_5)).destructor()
         });
@@ -91,7 +103,11 @@ static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(
 static mut n_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 static mut t_8: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = LifetimeTracked::new();
+        let __static = {
+            let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
+            LifetimeTracked::new(__v.as_mut_ptr());
+            __v.assume_init()
+        };
         libcc2rs::register_static_destructor(|| {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut t_8)).destructor()
         });
@@ -101,7 +117,11 @@ static mut t_8: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(
 static mut n_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 static mut t_11: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = LifetimeTracked::new();
+        let __static = {
+            let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
+            LifetimeTracked::new(__v.as_mut_ptr());
+            __v.assume_init()
+        };
         libcc2rs::register_static_destructor(|| {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut t_11)).destructor()
         });
@@ -147,7 +167,11 @@ pub unsafe fn count_18() -> i32 {
 }
 static mut t_19: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = LifetimeTracked::new();
+        let __static = {
+            let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
+            LifetimeTracked::new(__v.as_mut_ptr());
+            __v.assume_init()
+        };
         libcc2rs::register_static_destructor(|| {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut t_19)).destructor()
         });

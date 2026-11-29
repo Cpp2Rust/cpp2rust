@@ -22,28 +22,28 @@ pub struct Elem {
     pub v: i32,
 }
 impl Elem {
-    pub fn new(mut v: i32) -> Self {
-        Self { v: v }
+    pub fn new(this: Ptr<Self>, mut v: i32) {
+        this.write(Self { v: v });
     }
-    pub fn copy_from(o: Ptr<Elem>) -> Self {
-        let __this: Elem = Self {
+    pub fn copy_from(this: Ptr<Self>, o: Ptr<Elem>) {
+        this.write(Self {
             v: o.with(|__s| __s.v),
-        };
+        });
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
-    pub fn move_from(o: Ptr<Elem>) -> Self {
-        let __this: Elem = Self {
+    pub fn move_from(this: Ptr<Self>, o: Ptr<Elem>) {
+        this.write(Self {
             v: o.with(|__s| __s.v),
-        };
+        });
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Clone for Elem {
     fn clone(&self) -> Self {
         let __src: Value<Elem> = Rc::new(RefCell::new(Elem { v: self.v.clone() }));
-        Elem::copy_from(__src.as_pointer())
+        let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
+        Elem::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn main() {
@@ -58,11 +58,23 @@ fn main_0() -> i32 {
             (*__b0).reserve_exact(4_usize - len_0 as usize);
         }
     });
-    let a: Value<Elem> = Rc::new(RefCell::new(Elem::new({ 1 })));
-    let mut b: Elem = Elem::new({ 2 });
+    let a: Value<Elem> = Rc::new(RefCell::new({
+        let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
+        Elem::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let mut b: Elem = {
+        let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
+        Elem::new(__v.as_pointer(), { 2 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     {
         let mut __tmp_0 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
-        (*v.borrow_mut()).insert(__tmp_0.index(), Elem::move_from({ a.as_pointer() }));
+        (*v.borrow_mut()).insert(__tmp_0.index(), {
+            let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
+            Elem::move_from(__v.as_pointer(), { a.as_pointer() });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
         (__tmp_0).clone()
     };
     {

@@ -13,8 +13,8 @@ pub struct p2_reference_does_not_instantiate_Member {
     pub value: i32,
 }
 impl p2_reference_does_not_instantiate_Member {
-    pub fn new_1(_a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>) -> Self {
-        Self { value: 2 }
+    pub fn new_1(this: Ptr<Self>, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>) {
+        this.write(Self { value: 2 });
     }
 }
 impl Default for p2_reference_does_not_instantiate_Member {
@@ -30,10 +30,10 @@ pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
 }
 impl p2_reference_does_not_instantiate_Holder {
-    pub fn move_from(_a0: Ptr<p2_reference_does_not_instantiate_Holder>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<p2_reference_does_not_instantiate_Holder>) {
+        this.write(Self {
             member: { (*_a0.upgrade().deref()).member },
-        }
+        });
     }
 }
 pub fn test_0() {

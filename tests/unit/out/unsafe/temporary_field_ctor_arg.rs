@@ -12,11 +12,10 @@ pub struct Outer {
     pub values: Vec<i32>,
 }
 impl Outer {
-    pub unsafe fn move_from(_a0: *mut Outer) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut Outer) {
+        this.write(Self {
             values: std::mem::take(&mut (*_a0).values),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {
@@ -37,11 +36,10 @@ pub struct H {
     pub last: i32,
 }
 impl H {
-    pub unsafe fn new(values: *const Vec<i32>) -> Self {
-        let mut this = Self {
+    pub unsafe fn new(this: *mut Self, values: *const Vec<i32>) {
+        this.write(Self {
             last: (&(*values))[(3_usize)],
-        };
-        this
+        });
     }
 }
 pub fn main() {
@@ -51,7 +49,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut h: H = H::new({ &(unsafe { make_0() }).values });
+    let mut h: H = {
+        let mut __v = ::std::mem::MaybeUninit::<H>::uninit();
+        H::new(__v.as_mut_ptr(), { &(unsafe { make_0() }).values });
+        __v.assume_init()
+    };
     (unsafe { libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last)) });
     return 0;
 }

@@ -61,8 +61,8 @@ pub struct MinHeap {
     pub alloc: Option<Value<Box<[MinHeapNode]>>>,
 }
 impl MinHeap {
-    pub fn move_from(_a0: Ptr<MinHeap>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<MinHeap>) {
+        this.write(Self {
             size: { (*_a0.upgrade().deref()).size },
             capacity: { (*_a0.upgrade().deref()).capacity },
             arr: field!(_a0, arr)
@@ -70,7 +70,7 @@ impl MinHeap {
             next: { (*_a0.upgrade().deref()).next },
             alloc: field!(_a0, alloc)
                 .with_mut(|__v: &mut Option<Value<Box<[MinHeapNode]>>>| __v.take()),
-        }
+        });
     }
 }
 pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {

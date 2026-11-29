@@ -83,19 +83,20 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub moves: i32,
 }
 impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    pub unsafe fn new(mut f: FnPtr<fn(i32) -> i32>) -> Self {
-        let mut this = Self {
+    pub unsafe fn new(this: *mut Self, mut f: FnPtr<fn(i32) -> i32>) {
+        this.write(Self {
             f: f.copy_from(),
             moves: 0,
-        };
-        this
+        });
     }
-    pub unsafe fn move_from(o: *mut Moving__lambda_at_lambda_as_field_cpp_64_12__) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(
+        this: *mut Self,
+        o: *mut Moving__lambda_at_lambda_as_field_cpp_64_12__,
+    ) {
+        this.write(Self {
             f: (*o).f.move_from(),
             moves: (((*o).moves) + (1)),
-        };
-        this
+        });
     }
 }
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
@@ -210,16 +211,24 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { w.call(2,) }) == (201)));
     let mut ww: FnPtr<fn(i32) -> i32> = (unsafe { wrap_2(w.copy_from()) });
     assert!(((unsafe { ww.call(2,) }) == (202)));
-    let mut m: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
-        Moving__lambda_at_lambda_as_field_cpp_64_12__::new({
+    let mut m: Moving__lambda_at_lambda_as_field_cpp_64_12__ = {
+        let mut __v =
+            ::std::mem::MaybeUninit::<Moving__lambda_at_lambda_as_field_cpp_64_12__>::uninit();
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::new(__v.as_mut_ptr(), {
             FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
                 unsafe {
                     return ((x) * (2));
                 }
             })
         });
-    let mut m2: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
-        Moving__lambda_at_lambda_as_field_cpp_64_12__::move_from({ &mut m });
+        __v.assume_init()
+    };
+    let mut m2: Moving__lambda_at_lambda_as_field_cpp_64_12__ = {
+        let mut __v =
+            ::std::mem::MaybeUninit::<Moving__lambda_at_lambda_as_field_cpp_64_12__>::uninit();
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::move_from(__v.as_mut_ptr(), { &mut m });
+        __v.assume_init()
+    };
     assert!(((unsafe { m2.f.call(3,) }) == (6)));
     assert!(((m2.moves) == (1)));
     return 0;

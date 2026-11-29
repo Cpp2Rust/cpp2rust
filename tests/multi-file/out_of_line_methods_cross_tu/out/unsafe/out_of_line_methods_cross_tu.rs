@@ -41,12 +41,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = S::new({ 1 });
+    let mut s: S = {
+        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+        S::new(__v.as_mut_ptr(), { 1 });
+        __v.assume_init()
+    };
     assert!(((unsafe { S::get(&s,) }) == (1)));
     (unsafe { S::set(&mut s, 4) });
     assert!(((unsafe { S::get(&s,) }) == (4)));
     assert!(((unsafe { S::add(&mut s, 2,) }) == (6)));
-    let mut derived: Derived = Derived::new({ 3 });
+    let mut derived: Derived = {
+        let mut __v = ::std::mem::MaybeUninit::<Derived>::uninit();
+        Derived::new(__v.as_mut_ptr(), { 3 });
+        __v.assume_init()
+    };
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
     assert!(((unsafe { (*base).apply(5,) }) == (15)));
     let mut pair: Pair = Pair {
@@ -58,15 +66,13 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl S {
-    pub unsafe fn new(mut x: i32) -> Self {
-        let mut this = Self { v: x };
-        this
+    pub unsafe fn new(this: *mut Self, mut x: i32) {
+        this.write(Self { v: x });
     }
 }
 impl Derived {
-    pub unsafe fn new(mut factor: i32) -> Self {
-        let mut this = Self { factor: factor };
-        this
+    pub unsafe fn new(this: *mut Self, mut factor: i32) {
+        this.write(Self { factor: factor });
     }
 }
 impl S {}

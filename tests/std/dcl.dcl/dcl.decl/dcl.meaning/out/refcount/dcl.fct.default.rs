@@ -113,13 +113,23 @@ pub struct p9_evaluated_each_time_called_Widget {
     pub id: i32,
 }
 impl p9_evaluated_each_time_called_Widget {
-    pub fn new(mut id: i32) -> Self {
-        Self { id: id }
+    pub fn new(this: Ptr<Self>, mut id: i32) {
+        this.write(Self { id: id });
     }
 }
 impl Default for p9_evaluated_each_time_called_Widget {
     fn default() -> Self {
-        { p9_evaluated_each_time_called_Widget::new({ ({ count_default_13() }) }) }
+        {
+            {
+                let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
+                    <p9_evaluated_each_time_called_Widget>::zero_init(),
+                ));
+                p9_evaluated_each_time_called_Widget::new(__v.as_pointer(), {
+                    ({ count_default_13() })
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 thread_local!(
@@ -156,12 +166,27 @@ pub fn test_17() {
     assert!((({ combine_14((*first.prefix_inc()), ({ count_default_13() }),) }) == 103));
     assert!((first == 1));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 3));
-    let mut a: p9_evaluated_each_time_called_Widget =
-        p9_evaluated_each_time_called_Widget::new({ ({ count_default_13() }) });
-    let mut b: p9_evaluated_each_time_called_Widget =
-        p9_evaluated_each_time_called_Widget::new({ 40 });
-    let mut c: p9_evaluated_each_time_called_Widget =
-        p9_evaluated_each_time_called_Widget::new({ ({ count_default_13() }) });
+    let mut a: p9_evaluated_each_time_called_Widget = {
+        let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
+            <p9_evaluated_each_time_called_Widget>::zero_init(),
+        ));
+        p9_evaluated_each_time_called_Widget::new(__v.as_pointer(), { ({ count_default_13() }) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
+    let mut b: p9_evaluated_each_time_called_Widget = {
+        let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
+            <p9_evaluated_each_time_called_Widget>::zero_init(),
+        ));
+        p9_evaluated_each_time_called_Widget::new(__v.as_pointer(), { 40 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
+    let mut c: p9_evaluated_each_time_called_Widget = {
+        let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
+            <p9_evaluated_each_time_called_Widget>::zero_init(),
+        ));
+        p9_evaluated_each_time_called_Widget::new(__v.as_pointer(), { ({ count_default_13() }) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((a.id == 4));
     assert!((b.id == 40));
     assert!((c.id == 5));

@@ -13,9 +13,8 @@ pub struct S {
     pub b: i32,
 }
 impl S {
-    pub unsafe fn new(mut a: i32, mut b: i32) -> Self {
-        let mut this = Self { a: a, b: b };
-        this
+    pub unsafe fn new(this: *mut Self, mut a: i32, mut b: i32) {
+        this.write(Self { a: a, b: b });
     }
 }
 pub fn main() {
@@ -25,7 +24,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s1: S = S::new({ 1 }, { 2 });
+    let mut s1: S = {
+        let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
+        S::new(__v.as_mut_ptr(), { 1 }, { 2 });
+        __v.assume_init()
+    };
     let s2: *mut S = &mut s1;
     assert!((((*s2).a) == (1)));
     assert!((((*s2).b) == (2)));

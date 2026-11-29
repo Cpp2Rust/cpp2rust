@@ -9,7 +9,11 @@ use std::rc::Rc;
 pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut guard: Guard_1 = Guard_1::new({ &mut ap });
+    let mut guard: Guard_1 = {
+        let mut __v = ::std::mem::MaybeUninit::<Guard_1>::uninit();
+        Guard_1::new(__v.as_mut_ptr(), { &mut ap });
+        __v.assume_init()
+    };
     let _dtor_guard =
         std::mem::DropGuard::new(&raw mut guard, |__p| unsafe { (*__p).destructor() });
     let mut total: i32 = 0;
@@ -32,12 +36,11 @@ pub struct Guard_1 {
     pub active: bool,
 }
 impl Guard_1 {
-    pub unsafe fn new(val: *mut *const VaArg) -> Self {
-        let mut this = Self {
+    pub unsafe fn new(this: *mut Self, val: *mut *const VaArg) {
+        this.write(Self {
             ap: val,
             active: true,
-        };
-        this
+        });
     }
     pub unsafe fn destructor(&mut self) {
         if self.active {}

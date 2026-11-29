@@ -18,16 +18,15 @@ pub struct Counted {
     pub y: i32,
 }
 impl Counted {
-    pub fn new(mut x: i32, mut y: i32) -> Self {
-        Self { x: x, y: y }
+    pub fn new(this: Ptr<Self>, mut x: i32, mut y: i32) {
+        this.write(Self { x: x, y: y });
     }
-    pub fn copy_from(other: Ptr<Counted>) -> Self {
-        let __this: Counted = Self {
+    pub fn copy_from(this: Ptr<Self>, other: Ptr<Counted>) {
+        this.write(Self {
             x: (other.with(|__s| __s.x) * 2),
             y: (other.with(|__s| __s.y) * 2),
-        };
+        });
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Clone for Counted {
@@ -36,19 +35,33 @@ impl Clone for Counted {
             x: self.x.clone(),
             y: self.y.clone(),
         }));
-        Counted::copy_from(__src.as_pointer())
+        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+        Counted::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn make_counted_1() -> Counted {
-    return Counted::new({ 5 }, { 6 });
+    return {
+        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+        Counted::new(__v.as_pointer(), { 5 }, { 6 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<Counted> = Rc::new(RefCell::new(Counted::new({ 1 }, { 2 })));
-    let __decomp_2: Value<Counted> = Rc::new(RefCell::new(Counted::copy_from({ s.as_pointer() })));
+    let s: Value<Counted> = Rc::new(RefCell::new({
+        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+        Counted::new(__v.as_pointer(), { 1 }, { 2 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
+        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+        Counted::copy_from(__v.as_pointer(), { s.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
     assert!(({ ({ (*__decomp_2.borrow()).x } == 2) }));
     assert!(({ ({ (*__decomp_2.borrow()).y } == 4) }));

@@ -129,12 +129,12 @@ pub struct DisjointSet {
     pub n: i32,
 }
 impl DisjointSet {
-    pub fn move_from(_a0: Ptr<DisjointSet>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<DisjointSet>) {
+        this.write(Self {
             rank: field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()),
             parent: field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()),
             n: { (*_a0.upgrade().deref()).n },
-        }
+        });
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
@@ -149,12 +149,12 @@ pub struct Graph {
     pub E: i32,
 }
 impl Graph {
-    pub fn move_from(_a0: Ptr<Graph>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Graph>) {
+        this.write(Self {
             edges: field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take()),
             V: { (*_a0.upgrade().deref()).V },
             E: { (*_a0.upgrade().deref()).E },
-        }
+        });
     }
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {

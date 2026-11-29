@@ -29,15 +29,15 @@ pub struct S {
     pub v: Vec<i32>,
 }
 impl S {
-    pub fn move_from(_a0: Ptr<S>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<S>) {
+        this.write(Self {
             tag: { (*_a0.upgrade().deref()).tag },
             c: { (*_a0.upgrade().deref()).c },
             arr: Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
                 (*_a0.upgrade().deref()).arr[(__i) as usize]
             })),
             v: field!(_a0, v).with_mut(std::mem::take),
-        }
+        });
     }
 }
 impl Default for S {

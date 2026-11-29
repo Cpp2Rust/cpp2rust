@@ -13,27 +13,39 @@ pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
 }
 impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    pub unsafe fn new(mut value: i32) -> Self {
-        let mut this = Self { value: value };
-        this
+    pub unsafe fn new(this: *mut Self, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub unsafe fn move_from(_a0: *mut p11_defaulted_move_constructor_is_trivial_MoveOnly) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(
+        this: *mut Self,
+        _a0: *mut p11_defaulted_move_constructor_is_trivial_MoveOnly,
+    ) {
+        this.write(Self {
             value: (*_a0).value,
-        };
-        this
+        });
     }
 }
 pub unsafe fn pass_0(
     mut object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    return p11_defaulted_move_constructor_is_trivial_MoveOnly::move_from({ &mut object });
+    return {
+        let mut __v =
+            ::std::mem::MaybeUninit::<p11_defaulted_move_constructor_is_trivial_MoveOnly>::uninit();
+        p11_defaulted_move_constructor_is_trivial_MoveOnly::move_from(__v.as_mut_ptr(), {
+            &mut object
+        });
+        __v.assume_init()
+    };
 }
 pub unsafe fn test_1() {
     let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = (unsafe {
-        pass_0(p11_defaulted_move_constructor_is_trivial_MoveOnly::new({
-            7
-        }))
+        pass_0({
+            let mut __v = ::std::mem::MaybeUninit::<
+                p11_defaulted_move_constructor_is_trivial_MoveOnly,
+            >::uninit();
+            p11_defaulted_move_constructor_is_trivial_MoveOnly::new(__v.as_mut_ptr(), { 7 });
+            __v.assume_init()
+        })
     });
     assert!(((result.value) == (7)));
 }

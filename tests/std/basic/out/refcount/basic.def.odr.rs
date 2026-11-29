@@ -20,22 +20,23 @@ impl HasConstexprCtor {
     pub fn reset() {
         copyCount_0.with(|rc| *rc.borrow_mut() = 0);
     }
-    pub fn new(mut v: i32) -> Self {
-        Self { m: v }
+    pub fn new(this: Ptr<Self>, mut v: i32) {
+        this.write(Self { m: v });
     }
-    pub fn copy_from(o: Ptr<HasConstexprCtor>) -> Self {
-        let __this: HasConstexprCtor = Self {
+    pub fn copy_from(this: Ptr<Self>, o: Ptr<HasConstexprCtor>) {
+        this.write(Self {
             m: o.with(|__s| __s.m),
-        };
+        });
         (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Clone for HasConstexprCtor {
     fn clone(&self) -> Self {
         let __src: Value<HasConstexprCtor> =
             Rc::new(RefCell::new(HasConstexprCtor { m: self.m.clone() }));
-        HasConstexprCtor::copy_from(__src.as_pointer())
+        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+        HasConstexprCtor::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 thread_local!(
@@ -75,15 +76,13 @@ impl LifetimeTracked {
             }
         });
     }
-    pub fn new() -> Self {
-        let __this: LifetimeTracked = Self { uses: 0 };
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { uses: 0 });
         (*ctorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
-    pub fn copy_from(_a0: Ptr<LifetimeTracked>) -> Self {
-        let __this: LifetimeTracked = Self { uses: 0 };
+    pub fn copy_from(this: Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
+        this.write(Self { uses: 0 });
         (*copyCount_2.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Clone for LifetimeTracked {
@@ -91,22 +90,56 @@ impl Clone for LifetimeTracked {
         let __src: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked {
             uses: self.uses.clone(),
         }));
-        LifetimeTracked::copy_from(__src.as_pointer())
+        let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTracked::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 impl Default for LifetimeTracked {
     fn default() -> Self {
-        { LifetimeTracked::new() }
+        {
+            {
+                let __v: Value<LifetimeTracked> =
+                    Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+                LifetimeTracked::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn test_5() {
     ({ HasConstexprCtor::reset() });
-    let mut arr: [HasConstexprCtor; 2] =
-        [HasConstexprCtor::new({ 3 }), HasConstexprCtor::new({ 4 })];
+    let mut arr: [HasConstexprCtor; 2] = [
+        {
+            let __v: Value<HasConstexprCtor> =
+                Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+            HasConstexprCtor::new(__v.as_pointer(), { 3 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
+        {
+            let __v: Value<HasConstexprCtor> =
+                Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+            HasConstexprCtor::new(__v.as_pointer(), { 4 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
+    ];
     let f: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                return [HasConstexprCtor::new({ 3 }), HasConstexprCtor::new({ 4 })][(1) as usize]
+                return [
+                    {
+                        let __v: Value<HasConstexprCtor> =
+                            Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+                        HasConstexprCtor::new(__v.as_pointer(), { 3 });
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
+                    {
+                        let __v: Value<HasConstexprCtor> =
+                            Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+                        HasConstexprCtor::new(__v.as_pointer(), { 4 });
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    },
+                ][(1) as usize]
                     .m;
             }
         })));
@@ -116,11 +149,21 @@ pub fn test_5() {
 }
 pub fn test_6() {
     ({ HasConstexprCtor::reset() });
-    let mut k: HasConstexprCtor = HasConstexprCtor::new({ 5 });
+    let mut k: HasConstexprCtor = {
+        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+        HasConstexprCtor::new(__v.as_pointer(), { 5 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     let f: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
-                return HasConstexprCtor::new({ 5 }).m;
+                return {
+                    let __v: Value<HasConstexprCtor> =
+                        Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+                    HasConstexprCtor::new(__v.as_pointer(), { 5 });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }
+                .m;
             }
         })));
     assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
@@ -129,16 +172,34 @@ pub fn test_6() {
 }
 pub fn test_7() {
     ({ HasConstexprCtor::reset() });
-    let mut k1: HasConstexprCtor = HasConstexprCtor::new({ 7 });
-    let mut k2: HasConstexprCtor = HasConstexprCtor::new({ 9 });
+    let mut k1: HasConstexprCtor = {
+        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+        HasConstexprCtor::new(__v.as_pointer(), { 7 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
+    let mut k2: HasConstexprCtor = {
+        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+        HasConstexprCtor::new(__v.as_pointer(), { 9 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     let f: Value<FnPtr<fn(bool) -> i32>> = Rc::new(RefCell::new(FnPtr::<fn(bool) -> i32>::new(
         |mut b: bool| -> i32 {
             {
                 return {
                     (if b {
-                        HasConstexprCtor::new({ 7 })
+                        {
+                            let __v: Value<HasConstexprCtor> =
+                                Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+                            HasConstexprCtor::new(__v.as_pointer(), { 7 });
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }
                     } else {
-                        HasConstexprCtor::new({ 9 })
+                        {
+                            let __v: Value<HasConstexprCtor> =
+                                Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+                            HasConstexprCtor::new(__v.as_pointer(), { 9 });
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }
                     })
                     .m
                 };
@@ -155,14 +216,23 @@ thread_local!(
 );
 pub fn test_9() {
     ({ HasConstexprCtor::reset() });
-    let k: Value<HasConstexprCtor> = Rc::new(RefCell::new(HasConstexprCtor::new({ 5 })));
+    let k: Value<HasConstexprCtor> = Rc::new(RefCell::new({
+        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+        HasConstexprCtor::new(__v.as_pointer(), { 5 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let f: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
                 return {
                     {
                         (*left_8.with(Value::clone).borrow_mut()).prefix_inc();
-                        HasConstexprCtor::new({ 5 })
+                        {
+                            let __v: Value<HasConstexprCtor> =
+                                Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+                            HasConstexprCtor::new(__v.as_pointer(), { 5 });
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }
                     }
                     .m
                 };
@@ -194,7 +264,11 @@ pub fn test_11() {
 }
 thread_local!(
     pub static global_12: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+            LifetimeTracked::new(__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             global_12.with(Value::clone).as_pointer().destructor()
         });
@@ -215,13 +289,21 @@ pub fn test_13() {
 }
 pub fn test_14() {
     ({ LifetimeTracked::reset() });
-    let t: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
+    let t: Value<LifetimeTracked> = Rc::new(RefCell::new({
+        let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTracked::new(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let _dtor_t = std::mem::DropGuard::new(t.clone(), |__p| __p.as_pointer().destructor());
     let r: Ptr<LifetimeTracked> = t.as_pointer();
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
         {
-            let r: Value<LifetimeTracked> =
-                Rc::new(RefCell::new(LifetimeTracked::copy_from({ (r).clone() })));
+            let r: Value<LifetimeTracked> = Rc::new(RefCell::new({
+                let __v: Value<LifetimeTracked> =
+                    Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+                LifetimeTracked::copy_from(__v.as_pointer(), { (r).clone() });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }));
         },
         || {
             ({ LifetimeTrackedImpl::use_(&r.as_pointer()) });
@@ -250,15 +332,27 @@ pub fn test_15() {
 }
 pub fn test_16() {
     ({ HasConstexprCtor::reset() });
-    let k: Value<HasConstexprCtor> = Rc::new(RefCell::new(HasConstexprCtor::new({ 5 })));
+    let k: Value<HasConstexprCtor> = Rc::new(RefCell::new({
+        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+        HasConstexprCtor::new(__v.as_pointer(), { 5 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let k: Value<HasConstexprCtor> = Rc::new(RefCell::new(HasConstexprCtor::copy_from({
-                k.as_pointer()
-            })));
+            let k: Value<HasConstexprCtor> = Rc::new(RefCell::new({
+                let __v: Value<HasConstexprCtor> =
+                    Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+                HasConstexprCtor::copy_from(__v.as_pointer(), { k.as_pointer() });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }));
         },
         || -> i32 {
-            let mut c: HasConstexprCtor = HasConstexprCtor::copy_from({ k.as_pointer() });
+            let mut c: HasConstexprCtor = {
+                let __v: Value<HasConstexprCtor> =
+                    Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+                HasConstexprCtor::copy_from(__v.as_pointer(), { k.as_pointer() });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            };
             return c.m;
         }
     )));
@@ -289,19 +383,18 @@ pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     pub scratch: i32,
 }
 impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-    pub fn new(mut v: i32) -> Self {
-        Self {
+    pub fn new(this: Ptr<Self>, mut v: i32) {
+        this.write(Self {
             value: v,
             scratch: 0,
-        }
+        });
     }
-    pub fn copy_from(o: Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember>) -> Self {
-        let __this: p5_2_mutable_subobject_is_odr_used_HasMutableMember = Self {
+    pub fn copy_from(this: Ptr<Self>, o: Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember>) {
+        this.write(Self {
             value: o.with(|__s| __s.value),
             scratch: o.with(|__s| __s.scratch),
-        };
+        });
         (*copies_18.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Clone for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
@@ -312,21 +405,38 @@ impl Clone for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
                 scratch: self.scratch.clone(),
             }),
         );
-        p5_2_mutable_subobject_is_odr_used_HasMutableMember::copy_from(__src.as_pointer())
+        let __v: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> = Rc::new(
+            RefCell::new(<p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init()),
+        );
+        p5_2_mutable_subobject_is_odr_used_HasMutableMember::copy_from(
+            __v.as_pointer(),
+            __src.as_pointer(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn test_19() {
-    let k: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> = Rc::new(RefCell::new(
-        p5_2_mutable_subobject_is_odr_used_HasMutableMember::new({ 5 }),
-    ));
+    let k: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> = Rc::new(RefCell::new({
+        let __v: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> = Rc::new(
+            RefCell::new(<p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init()),
+        );
+        p5_2_mutable_subobject_is_odr_used_HasMutableMember::new(__v.as_pointer(), { 5 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let k: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> =
-                Rc::new(RefCell::new(
-                    p5_2_mutable_subobject_is_odr_used_HasMutableMember::copy_from({
-                        k.as_pointer()
-                    }),
-                ));
+                Rc::new(RefCell::new({
+                    let __v: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> =
+                        Rc::new(RefCell::new(
+                            <p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init(),
+                        ));
+                    p5_2_mutable_subobject_is_odr_used_HasMutableMember::copy_from(
+                        __v.as_pointer(),
+                        { k.as_pointer() },
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }));
         },
         || -> i32 {
             return { (*k.borrow()).value };
@@ -352,8 +462,18 @@ pub fn test_20() {
     ({ LifetimeTracked::reset() });
     let p: Value<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> = Rc::new(RefCell::new(
         p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-            a: LifetimeTracked::new(),
-            b: LifetimeTracked::new(),
+            a: {
+                let __v: Value<LifetimeTracked> =
+                    Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+                LifetimeTracked::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            b: {
+                let __v: Value<LifetimeTracked> =
+                    Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+                LifetimeTracked::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
         },
     ));
     let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| __p.as_pointer().destructor());
@@ -456,20 +576,34 @@ thread_local!(
 #[byte_size(1)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    pub fn new() -> Self {
-        let __this: p9_destructor_not_potentially_invoked_HasUndefinedDestructor = Self {};
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self {});
         (*t_ctors_27.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Default for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     fn default() -> Self {
-        { p9_destructor_not_potentially_invoked_HasUndefinedDestructor::new() }
+        {
+            {
+                let __v: Value<p9_destructor_not_potentially_invoked_HasUndefinedDestructor> =
+                    Rc::new(RefCell::new(
+                        <p9_destructor_not_potentially_invoked_HasUndefinedDestructor>::zero_init(),
+                    ));
+                p9_destructor_not_potentially_invoked_HasUndefinedDestructor::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn test_28() {
-    let mut p: Ptr<p9_destructor_not_potentially_invoked_HasUndefinedDestructor> =
-        Ptr::alloc(p9_destructor_not_potentially_invoked_HasUndefinedDestructor::new());
+    let mut p: Ptr<p9_destructor_not_potentially_invoked_HasUndefinedDestructor> = Ptr::alloc({
+        let __v: Value<p9_destructor_not_potentially_invoked_HasUndefinedDestructor> =
+            Rc::new(RefCell::new(
+                <p9_destructor_not_potentially_invoked_HasUndefinedDestructor>::zero_init(),
+            ));
+        p9_destructor_not_potentially_invoked_HasUndefinedDestructor::new(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     assert!(!((p).is_null()));
     assert!((t_ctors_27.with(|rc| *rc.borrow()) == 1));
 }
@@ -483,24 +617,35 @@ pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     pub value: i32,
 }
 impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    pub fn new() -> Self {
-        let __this: p9_unused_copy_constructor_HasUndefinedCopyCtor = Self { value: 3 };
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self { value: 3 });
         (*ctor_calls_29.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Default for p9_unused_copy_constructor_HasUndefinedCopyCtor {
     fn default() -> Self {
-        { p9_unused_copy_constructor_HasUndefinedCopyCtor::new() }
+        {
+            {
+                let __v: Value<p9_unused_copy_constructor_HasUndefinedCopyCtor> = Rc::new(
+                    RefCell::new(<p9_unused_copy_constructor_HasUndefinedCopyCtor>::zero_init()),
+                );
+                p9_unused_copy_constructor_HasUndefinedCopyCtor::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn read_30(object: Ptr<p9_unused_copy_constructor_HasUndefinedCopyCtor>) -> i32 {
     return object.with(|__s| __s.value);
 }
 pub fn test_31() {
-    let a: Value<p9_unused_copy_constructor_HasUndefinedCopyCtor> = Rc::new(RefCell::new(
-        p9_unused_copy_constructor_HasUndefinedCopyCtor::new(),
-    ));
+    let a: Value<p9_unused_copy_constructor_HasUndefinedCopyCtor> = Rc::new(RefCell::new({
+        let __v: Value<p9_unused_copy_constructor_HasUndefinedCopyCtor> = Rc::new(RefCell::new(
+            <p9_unused_copy_constructor_HasUndefinedCopyCtor>::zero_init(),
+        ));
+        p9_unused_copy_constructor_HasUndefinedCopyCtor::new(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!((({ read_30(a.as_pointer(),) }) == 3));
     assert!((ctor_calls_29.with(|rc| *rc.borrow()) == 1));
 }
@@ -511,15 +656,23 @@ thread_local!(
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    pub fn new() -> Self {
-        let __this: p9_unused_implicit_assignment_HasUndefinedCopyAssignment = Self {};
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self {});
         (*m_ctors_32.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     fn default() -> Self {
-        { p9_unused_implicit_assignment_HasUndefinedCopyAssignment::new() }
+        {
+            {
+                let __v: Value<p9_unused_implicit_assignment_HasUndefinedCopyAssignment> =
+                    Rc::new(RefCell::new(
+                        <p9_unused_implicit_assignment_HasUndefinedCopyAssignment>::zero_init(),
+                    ));
+                p9_unused_implicit_assignment_HasUndefinedCopyAssignment::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]

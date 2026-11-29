@@ -21,26 +21,24 @@ pub struct Movable {
     pub y: i32,
 }
 impl Movable {
-    pub fn new(mut x: i32, mut y: i32) -> Self {
-        Self { x: x, y: y }
+    pub fn new(this: Ptr<Self>, mut x: i32, mut y: i32) {
+        this.write(Self { x: x, y: y });
     }
-    pub fn copy_from(other: Ptr<Movable>) -> Self {
-        let __this: Movable = Self {
+    pub fn copy_from(this: Ptr<Self>, other: Ptr<Movable>) {
+        this.write(Self {
             x: other.with(|__s| __s.x),
             y: other.with(|__s| __s.y),
-        };
+        });
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
-    pub fn move_from(other: Ptr<Movable>) -> Self {
-        let __this: Movable = Self {
+    pub fn move_from(this: Ptr<Self>, other: Ptr<Movable>) {
+        this.write(Self {
             x: other.with(|__s| __s.x),
             y: other.with(|__s| __s.y),
-        };
+        });
         field!(other, x).write(0);
         field!(other, y).write(0);
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl Clone for Movable {
@@ -49,7 +47,9 @@ impl Clone for Movable {
             x: self.x.clone(),
             y: self.y.clone(),
         }));
-        Movable::copy_from(__src.as_pointer())
+        let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
+        Movable::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 #[derive(
@@ -65,11 +65,11 @@ pub struct Holder {
     pub ys: Vec<i32>,
 }
 impl Holder {
-    pub fn move_from(_a0: Ptr<Holder>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
+        this.write(Self {
             xs: field!(_a0, xs).with_mut(std::mem::take),
             ys: field!(_a0, ys).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn main() {
@@ -77,8 +77,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let m: Value<Movable> = Rc::new(RefCell::new(Movable::new({ 3 }, { 4 })));
-    let __decomp_2: Value<Movable> = Rc::new(RefCell::new(Movable::move_from({ m.as_pointer() })));
+    let m: Value<Movable> = Rc::new(RefCell::new({
+        let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
+        Movable::new(__v.as_pointer(), { 3 }, { 4 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
+        let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
+        Movable::move_from(__v.as_pointer(), { m.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     assert!(({ ({ (*__decomp_2.borrow()).x } == 3) }));

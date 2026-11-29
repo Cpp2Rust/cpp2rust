@@ -14,10 +14,10 @@ pub struct Holder {
     pub val: Option<Value<i32>>,
 }
 impl Holder {
-    pub fn move_from(_a0: Ptr<Holder>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
+        this.write(Self {
             val: field!(_a0, val).with_mut(|__v: &mut Option<Value<i32>>| __v.take()),
-        }
+        });
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {

@@ -23,22 +23,20 @@ pub struct Key {
     pub k: i32,
 }
 impl Key {
-    pub fn new(mut k: i32) -> Self {
-        Self { k: k }
+    pub fn new(this: Ptr<Self>, mut k: i32) {
+        this.write(Self { k: k });
     }
-    pub fn copy_from(o: Ptr<Key>) -> Self {
-        let __this: Key = Self {
+    pub fn copy_from(this: Ptr<Self>, o: Ptr<Key>) {
+        this.write(Self {
             k: o.with(|__s| __s.k),
-        };
+        });
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
-    pub fn move_from(o: Ptr<Key>) -> Self {
-        let __this: Key = Self {
+    pub fn move_from(this: Ptr<Self>, o: Ptr<Key>) {
+        this.write(Self {
             k: o.with(|__s| __s.k),
-        };
+        });
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
     }
 }
 impl CppLess for Key {
@@ -55,12 +53,18 @@ impl CppEq for Key {
 impl Clone for Key {
     fn clone(&self) -> Self {
         let __src: Value<Key> = Rc::new(RefCell::new(Key { k: self.k.clone() }));
-        Key::copy_from(__src.as_pointer())
+        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        Key::copy_from(__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn make_key_3(mut k: i32) -> Key {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
-    return Key::new({ k });
+    return {
+        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        Key::new(__v.as_pointer(), { k });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -69,9 +73,21 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut ok: bool = true;
     let m: Value<Map<Key, (Value<Key>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let a: Value<Key> = Rc::new(RefCell::new(Key::new({ 1 })));
-    let b: Value<Key> = Rc::new(RefCell::new(Key::new({ 2 })));
-    let c: Value<Key> = Rc::new(RefCell::new(Key::new({ 3 })));
+    let a: Value<Key> = Rc::new(RefCell::new({
+        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        Key::new(__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let b: Value<Key> = Rc::new(RefCell::new({
+        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        Key::new(__v.as_pointer(), { 2 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let c: Value<Key> = Rc::new(RefCell::new({
+        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        Key::new(__v.as_pointer(), { 3 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     match (a.as_pointer(),) {
         (__tmp_0,) => ({ (*m.borrow_mut()).subscript(__tmp_0, || 0_i32) }),
     }
@@ -190,7 +206,13 @@ fn main_0() -> i32 {
         .deref())
     .0
     .as_pointer());
-    match (Rc::new(RefCell::new(Key::new({ 0 }))).as_pointer(),) {
+    match (Rc::new(RefCell::new({
+        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        Key::new(__v.as_pointer(), { 0 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }))
+    .as_pointer(),)
+    {
         (__tmp_9,) => {
             ({ (*m.borrow_mut()).subscript_move(__tmp_9, |__k| cpp_move!(__k), || 0_i32) })
         }

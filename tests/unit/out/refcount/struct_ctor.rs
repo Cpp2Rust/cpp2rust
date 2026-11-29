@@ -15,16 +15,14 @@ pub struct StructWithCtor {
     x2_: i32,
 }
 impl StructWithCtor {
-    pub fn new(mut x1: i32, mut x2: i32) -> Self {
-        let __this: Value<StructWithCtor> = Rc::new(RefCell::new(Self { x1_: x1, x2_: x2 }));
-        let this: Ptr<StructWithCtor> = __this.as_pointer();
+    pub fn new(this: Ptr<Self>, mut x1: i32, mut x2: i32) {
+        this.write(Self { x1_: x1, x2_: x2 });
         field!(this, x1_).with_mut(|__v| {
             __v.prefix_inc();
         });
         field!(this, x2_).with_mut(|__v| {
             __v.prefix_dec();
         });
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
     }
 }
 pub fn foo_0(x: Ptr<i32>) -> Ptr<i32> {
@@ -38,8 +36,8 @@ pub struct Value_ {
     pub v: i32,
 }
 impl Value_ {
-    pub fn new(mut u: i32) -> Self {
-        Self { v: u }
+    pub fn new(this: Ptr<Self>, mut u: i32) {
+        this.write(Self { v: u });
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
@@ -53,16 +51,30 @@ pub struct Ptr_ {
     pub v2: Value_,
 }
 impl Ptr_ {
-    pub fn new() -> Self {
-        Self {
-            v1: Value_::new({ 11 }),
-            v2: Value_::new({ 22 }),
-        }
+    pub fn new(this: Ptr<Self>) {
+        this.write(Self {
+            v1: {
+                let __v: Value<Value_> = Rc::new(RefCell::new(<Value_>::zero_init()));
+                Value_::new(__v.as_pointer(), { 11 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+            v2: {
+                let __v: Value<Value_> = Rc::new(RefCell::new(<Value_>::zero_init()));
+                Value_::new(__v.as_pointer(), { 22 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+        });
     }
 }
 impl Default for Ptr_ {
     fn default() -> Self {
-        { Ptr_::new() }
+        {
+            {
+                let __v: Value<Ptr_> = Rc::new(RefCell::new(<Ptr_>::zero_init()));
+                Ptr_::new(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn main() {
@@ -70,15 +82,22 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let struct_with_ctor: Value<StructWithCtor> =
-        Rc::new(RefCell::new(StructWithCtor::new({ 1 }, { 2 })));
+    let struct_with_ctor: Value<StructWithCtor> = Rc::new(RefCell::new({
+        let __v: Value<StructWithCtor> = Rc::new(RefCell::new(<StructWithCtor>::zero_init()));
+        StructWithCtor::new(__v.as_pointer(), { 1 }, { 2 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let x: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
         (((({ foo_0(x.as_pointer(),) }).read()) == 3)
             && ((({ StructWithCtorImpl::x1(&struct_with_ctor.as_pointer(),) }).read()) == 2))
             && ((({ StructWithCtorImpl::x2(&struct_with_ctor.as_pointer(),) }).read()) == 1)
     );
-    let mut p: Ptr_ = Ptr_::new();
+    let mut p: Ptr_ = {
+        let __v: Value<Ptr_> = Rc::new(RefCell::new(<Ptr_>::zero_init()));
+        Ptr_::new(__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((p.v1.v == 11));
     assert!((p.v2.v == 22));
     return 0;

@@ -36,9 +36,8 @@ pub struct Partial {
     pub p: *mut i32,
 }
 impl Partial {
-    pub unsafe fn new_1(mut q: *mut i32) -> Self {
-        let mut this = Self { p: q };
-        this
+    pub unsafe fn new_1(this: *mut Self, mut q: *mut i32) {
+        this.write(Self { p: q });
     }
 }
 impl Default for Partial {
@@ -72,7 +71,11 @@ unsafe fn main_0() -> i32 {
         adj: std::ptr::null_mut(),
     };
     let mut arr: [i32; 3] = [3, 1, 4];
-    let mut it: Partial = Partial::new_1({ arr.as_mut_ptr() });
+    let mut it: Partial = {
+        let mut __v = ::std::mem::MaybeUninit::<Partial>::uninit();
+        Partial::new_1(__v.as_mut_ptr(), { arr.as_mut_ptr() });
+        __v.assume_init()
+    };
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }

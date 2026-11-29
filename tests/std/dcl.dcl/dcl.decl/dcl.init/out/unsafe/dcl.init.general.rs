@@ -320,14 +320,21 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub untouched: i32,
 }
 impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    pub unsafe fn new() -> Self {
-        let mut this = Self { untouched: 0_i32 };
-        this
+    pub unsafe fn new(this: *mut Self) {
+        this.write(Self { untouched: 0_i32 });
     }
 }
 impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     fn default() -> Self {
-        unsafe { p9_1_2_zero_then_default_initialized_LeavesMemberAlone::new() }
+        unsafe {
+            {
+                let mut __v = ::std::mem::MaybeUninit::<
+                    p9_1_2_zero_then_default_initialized_LeavesMemberAlone,
+                >::uninit();
+                p9_1_2_zero_then_default_initialized_LeavesMemberAlone::new(__v.as_mut_ptr());
+                __v.assume_init()
+            }
+        }
     }
 }
 #[repr(C)]

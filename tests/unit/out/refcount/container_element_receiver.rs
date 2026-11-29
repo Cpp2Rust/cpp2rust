@@ -17,11 +17,11 @@ pub struct Holder {
     pub vec_: Vec<i32>,
 }
 impl Holder {
-    pub fn move_from(_a0: Ptr<Holder>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
+        this.write(Self {
             ref_: ({ (*_a0.upgrade().deref()).ref_.clone() }).clone(),
             vec_: field!(_a0, vec_).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn pick_0(a: Ptr<Vec<i32>>, b: Ptr<Vec<i32>>, mut first: bool) -> Ptr<Vec<i32>> {

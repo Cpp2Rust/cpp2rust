@@ -48,27 +48,41 @@ pub struct p10_move_constructor_A {
     pub value: i32,
 }
 impl p10_move_constructor_A {
-    pub unsafe fn new(mut value: i32) -> Self {
-        let mut this = Self { value: value };
-        this
+    pub unsafe fn new(this: *mut Self, mut value: i32) {
+        this.write(Self { value: value });
     }
-    pub unsafe fn move_from(other: *mut p10_move_constructor_A) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, other: *mut p10_move_constructor_A) {
+        this.write(Self {
             value: (*other).value,
-        };
+        });
         (*other).value = 0;
-        this
     }
 }
 pub unsafe fn test_2() {
-    let mut source: p10_move_constructor_A = p10_move_constructor_A::new({ 1 });
-    let mut target: p10_move_constructor_A = p10_move_constructor_A::move_from({ &mut source });
+    let mut source: p10_move_constructor_A = {
+        let mut __v = ::std::mem::MaybeUninit::<p10_move_constructor_A>::uninit();
+        p10_move_constructor_A::new(__v.as_mut_ptr(), { 1 });
+        __v.assume_init()
+    };
+    let mut target: p10_move_constructor_A = {
+        let mut __v = ::std::mem::MaybeUninit::<p10_move_constructor_A>::uninit();
+        p10_move_constructor_A::move_from(__v.as_mut_ptr(), { &mut source });
+        __v.assume_init()
+    };
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
-    let mut element: p10_move_constructor_A = p10_move_constructor_A::new({ 2 });
+    let mut element: p10_move_constructor_A = {
+        let mut __v = ::std::mem::MaybeUninit::<p10_move_constructor_A>::uninit();
+        p10_move_constructor_A::new(__v.as_mut_ptr(), { 2 });
+        __v.assume_init()
+    };
     {
-        let __a1 = p10_move_constructor_A::move_from({ &mut element });
+        let __a1 = {
+            let mut __v = ::std::mem::MaybeUninit::<p10_move_constructor_A>::uninit();
+            p10_move_constructor_A::move_from(__v.as_mut_ptr(), { &mut element });
+            __v.assume_init()
+        };
         values.push(__a1)
     };
     assert!(((values[(0_usize)].value) == (2)));

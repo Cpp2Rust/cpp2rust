@@ -16,10 +16,10 @@ pub struct Outer {
     pub values: Vec<i32>,
 }
 impl Outer {
-    pub fn move_from(_a0: Ptr<Outer>) -> Self {
-        Self {
+    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Outer>) {
+        this.write(Self {
             values: field!(_a0, values).with_mut(std::mem::take),
-        }
+        });
     }
 }
 pub fn make_0() -> Outer {
@@ -35,10 +35,10 @@ pub struct H {
     pub last: i32,
 }
 impl H {
-    pub fn new(values: Ptr<Vec<i32>>) -> Self {
-        Self {
+    pub fn new(this: Ptr<Self>, values: Ptr<Vec<i32>>) {
+        this.write(Self {
             last: (index!(values, 3_usize).read()),
-        }
+        });
     }
 }
 pub fn main() {
@@ -46,11 +46,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut h: H = H::new({
-        (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
-            __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
-        })
-    });
+    let mut h: H = {
+        let __v: Value<H> = Rc::new(RefCell::new(<H>::zero_init()));
+        H::new(__v.as_pointer(), {
+            (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
+                __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+            })
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     printf!(b"%d\n", h.last);
     return 0;
 }

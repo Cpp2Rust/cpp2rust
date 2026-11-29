@@ -234,15 +234,14 @@ impl MinHeap {
             }
         }
     }
-    pub unsafe fn move_from(_a0: *mut MinHeap) -> Self {
-        let mut this = Self {
+    pub unsafe fn move_from(this: *mut Self, _a0: *mut MinHeap) {
+        this.write(Self {
             size: (*_a0).size,
             capacity: (*_a0).capacity,
             arr: (*_a0).arr.take(),
             next: (*_a0).next,
             alloc: (*_a0).alloc.take(),
-        };
-        this
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut MinHeap) -> *mut MinHeap {
         self.size = (*_a0).size;
