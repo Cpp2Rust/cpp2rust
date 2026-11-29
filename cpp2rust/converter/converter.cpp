@@ -1024,7 +1024,6 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
     auto name = GetNamedDeclAsString(field);
-    auto type = field->getType();
     out += std::format("DestructibleUnsafe::destroy(&raw mut self.{});\n",
                        name);
   }

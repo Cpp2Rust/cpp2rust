@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, DestructorUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, DestructibleUnsafe)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
@@ -28,7 +28,7 @@ impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, DestructibleUnsafe, Default)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
@@ -147,7 +147,9 @@ unsafe fn main_0() -> i32 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut count_0)).postfix_inc();
                 }),
             };
-        let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { (*__p).destructor() });
+        let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_0)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_0)) == (1)));
@@ -175,7 +177,9 @@ unsafe fn main_0() -> i32 {
                     }
                 ),
             };
-        let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { (*__p).destructor() });
+        let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         assert!(((cleaned) == (0)));
     }
     assert!(((cleaned) == (1)));

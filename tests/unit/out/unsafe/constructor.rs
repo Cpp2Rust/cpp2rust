@@ -8,7 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CppFromUnsafe, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, CppFromUnsafe, DestructibleUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct S {
     pub v: i32,
@@ -70,7 +70,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut s: S = S::new({ 3 });
-        let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe { (*__p).destructor() });
+        let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         assert!(((s.v) == (4)));
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (8)));
     }

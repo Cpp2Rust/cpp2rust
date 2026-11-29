@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, DestructorUnsafe, Default)]
+#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct Owner {
     pub p: *mut i32,
@@ -51,7 +51,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut o: Owner = Owner::new({ 5 });
-    let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe { (*__p).destructor() });
+    let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
             let h: Owner = Owner::move_from({ &mut o });
@@ -60,11 +62,15 @@ unsafe fn main_0() -> i32 {
             return (*h.p);
         }
     );
-    let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { (*__p).destroy() });
+    let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     assert!((o.p).is_null());
     assert!(((unsafe { f.call() }) == (5)));
     let mut g: FnPtr<fn() -> i32> = f.move_from();
-    let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { (*__p).destroy() });
+    let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     assert!(((unsafe { g.call() }) == (5)));
     let mut total: i32 = 0;
     let mut consume: FnPtr<fn()> = lambda_unsafe!(
@@ -77,15 +83,20 @@ unsafe fn main_0() -> i32 {
             (*h.p) = 0;
         }
     );
-    let _dtor_consume =
-        std::mem::DropGuard::new(&raw mut consume, |__p| unsafe { (*__p).destroy() });
+    let _dtor_consume = std::mem::DropGuard::new(&raw mut consume, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     (unsafe { consume.call() });
     (unsafe { consume.call() });
     assert!(((total) == (7)));
     let mut o2: Owner = Owner::new({ 9 });
-    let _dtor_o2 = std::mem::DropGuard::new(&raw mut o2, |__p| unsafe { (*__p).destructor() });
+    let _dtor_o2 = std::mem::DropGuard::new(&raw mut o2, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut t: FnPtr<fn() -> i32> = (unsafe { Owner::take(&mut o2) });
-    let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { (*__p).destroy() });
+    let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     assert!((o2.p).is_null());
     assert!(((unsafe { t.call() }) == (9)));
     return 0;

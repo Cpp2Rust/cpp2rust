@@ -50,7 +50,7 @@ thread_local!(
 thread_local!(
     pub static useCount_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructor)]
+#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructible)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -196,7 +196,7 @@ thread_local!(
     pub static global_12: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
         libcc2rs::register_static_destructor(|| {
-            global_12.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(global_12.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -216,7 +216,8 @@ pub fn test_13() {
 pub fn test_14() {
     ({ LifetimeTracked::reset() });
     let t: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
-    let _dtor_t = std::mem::DropGuard::new(t.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_t =
+        std::mem::DropGuard::new(t.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let r: Ptr<LifetimeTracked> = t.as_pointer();
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
         {
@@ -228,7 +229,7 @@ pub fn test_14() {
         }
     )));
     let _dtor_f =
-        std::mem::DropGuard::new(f.clone(), |__p| __p.as_pointer().with(|__f| __f.destroy()));
+        std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));
     ({ (*f.borrow()).call() });
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));
@@ -336,7 +337,7 @@ pub fn test_19() {
     assert!(({ (({ (*f.borrow()).call() }) == 5) }));
     assert!((copies_18.with(|rc| *rc.borrow()) == 1));
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructible, Default)]
 #[byte_size(8)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     #[offset(0)]
@@ -354,7 +355,8 @@ pub fn test_20() {
             b: LifetimeTracked::new(),
         },
     ));
-    let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_p =
+        std::mem::DropGuard::new(p.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let __decomp_21: Ptr<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> = p.as_pointer();
     let f: Value<FnPtr<fn() -> usize>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> usize>::new(|| -> usize {
@@ -367,7 +369,7 @@ pub fn test_20() {
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
     assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructor)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructible)]
 #[byte_size(8)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     #[offset(0)]
@@ -391,7 +393,8 @@ pub fn test_22() {
     let c: Value<p7_member_access_captures_this_HasMemberUsedInLambda> = Rc::new(RefCell::new(
         <p7_member_access_captures_this_HasMemberUsedInLambda>::default(),
     ));
-    let _dtor_c = std::mem::DropGuard::new(c.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_c =
+        std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(
         ({ p7_member_access_captures_this_HasMemberUsedInLambdaImpl::makeLambda(&c.as_pointer()) }),
     ));
@@ -403,7 +406,7 @@ pub fn test_22() {
     assert!(({ ({ (*c.borrow()).x.uses } == 2) }));
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructible, Default)]
 #[byte_size(4)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     #[offset(0)]
@@ -415,7 +418,8 @@ pub fn test_23() {
     let c: Value<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda> = Rc::new(
         RefCell::new(<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>::default()),
     );
-    let _dtor_c = std::mem::DropGuard::new(c.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_c =
+        std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let f: Value<FnPtr<fn() -> usize>> = Rc::new(RefCell::new(
         ({
             p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl::sizer(&c.as_pointer())
@@ -735,8 +739,8 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembersImpl
         return (*self).clone();
     }
     fn destructor(&self) {
-        field_ptr!(self, b).destructor();
-        field_ptr!(self, a).destructor();
+        Destructible::destroy(field_ptr!(self, b));
+        Destructible::destroy(field_ptr!(self, a));
     }
 }
 pub trait p7_member_access_captures_this_HasMemberUsedInLambdaImpl {
@@ -774,7 +778,7 @@ impl p7_member_access_captures_this_HasMemberUsedInLambdaImpl
         return (*self).clone();
     }
     fn destructor(&self) {
-        field_ptr!(self, x).destructor();
+        Destructible::destroy(field_ptr!(self, x));
     }
 }
 pub trait p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl {
@@ -806,7 +810,7 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl
         return (*self).clone();
     }
     fn destructor(&self) {
-        field_ptr!(self, x).destructor();
+        Destructible::destroy(field_ptr!(self, x));
     }
 }
 pub trait p9_destructor_not_potentially_invoked_HasUndefinedDestructorImpl {

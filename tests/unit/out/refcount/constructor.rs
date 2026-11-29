@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static total_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, new, value)]
 #[byte_size(4)]
 pub struct S {
@@ -67,7 +67,8 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         let s: Value<S> = Rc::new(RefCell::new(S::new({ 3 })));
-        let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_s =
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!(({ ({ (*s.borrow()).v } == 4) }));
         assert!((total_0.with(|rc| *rc.borrow()) == 8));
     }

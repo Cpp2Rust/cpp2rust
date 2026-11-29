@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructor)]
+#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructible)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -76,7 +76,7 @@ thread_local!(
 thread_local!(
     pub static dtorCount_6: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
     #[offset(0)]
@@ -87,8 +87,9 @@ pub fn test_7() {
         let condition: Value<p1_1_condition_variable_visible_in_else_ConvertsToBool> = Rc::new(
             RefCell::new(p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 0 }),
         );
-        let _dtor_condition =
-            std::mem::DropGuard::new(condition.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        });
         if ({
             p1_1_condition_variable_visible_in_else_ConvertsToBoolImpl::to_bool(
                 &condition.as_pointer(),
@@ -108,8 +109,9 @@ pub fn test_7() {
         let condition: Value<p1_1_condition_variable_visible_in_else_ConvertsToBool> = Rc::new(
             RefCell::new(p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 6 }),
         );
-        let _dtor_condition =
-            std::mem::DropGuard::new(condition.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        });
         if ({
             p1_1_condition_variable_visible_in_else_ConvertsToBoolImpl::to_bool(
                 &condition.as_pointer(),
@@ -147,16 +149,18 @@ pub fn test_8() {
 pub fn test_9() {
     ({ LifetimeTracked::reset() });
     let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
-    let _dtor_scoped =
-        std::mem::DropGuard::new(scoped.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 1));
     {
         let mut index: i32 = 0;
         'loop_: while (index < 3) {
             'for_body: {
                 let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
-                let _dtor_scoped =
-                    std::mem::DropGuard::new(scoped.clone(), |__p| __p.as_pointer().destructor());
+                let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
+                    Destructible::destroy(__p.as_pointer())
+                });
             }
             index.prefix_inc();
         }
@@ -165,16 +169,18 @@ pub fn test_9() {
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 3));
     if (ctorCount_0.with(|rc| *rc.borrow()) == 4) {
         let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
-        let _dtor_scoped =
-            std::mem::DropGuard::new(scoped.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        });
     }
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 5));
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 4));
     if (ctorCount_0.with(|rc| *rc.borrow()) == 0) {
     } else {
         let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
-        let _dtor_scoped =
-            std::mem::DropGuard::new(scoped.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        });
     }
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 6));
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 5));
@@ -204,12 +210,14 @@ pub fn test_10() {
 pub fn test_11() {
     ({ LifetimeTracked::reset() });
     let tracked: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
-    let _dtor_tracked =
-        std::mem::DropGuard::new(tracked.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_tracked = std::mem::DropGuard::new(tracked.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     {
         let tracked: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
-        let _dtor_tracked =
-            std::mem::DropGuard::new(tracked.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_tracked = std::mem::DropGuard::new(tracked.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        });
         assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
         ({ LifetimeTrackedImpl::use_(&tracked.as_pointer()) });
         assert!(({ ({ (*tracked.borrow()).uses } == 1) }));

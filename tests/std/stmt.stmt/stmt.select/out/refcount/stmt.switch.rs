@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructor)]
+#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructible)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -76,7 +76,7 @@ thread_local!(
 thread_local!(
     pub static dtorCount_6: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_into(i32, to_i32)]
 #[byte_size(4)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
@@ -89,8 +89,9 @@ pub fn test_7() {
             Rc::new(RefCell::new(
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt { value: 2 },
             ));
-        let _dtor_selector =
-            std::mem::DropGuard::new(selector.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_selector = std::mem::DropGuard::new(selector.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        });
         'switch: {
             match {
                 ({
@@ -128,7 +129,7 @@ pub fn test_10() {
     {
         let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
         let _dtor_guard =
-            std::mem::DropGuard::new(guard.clone(), |__p| __p.as_pointer().destructor());
+            std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let mut selector: i32 = 2;
         'switch: {
             match { selector } {

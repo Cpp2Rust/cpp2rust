@@ -12,7 +12,7 @@ pub struct Inner {
     #[offset(0)]
     pub x: i32,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructor)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructible)]
 #[cpp_from(i32, new, value)]
 #[byte_size(16)]
 pub struct Explicit {
@@ -225,7 +225,7 @@ impl Copyable {
         }
     }
 }
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, CppFrom, MoveAssign, Destructor, Default)]
+#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, CppFrom, MoveAssign, Destructible, Default)]
 #[cpp_from(i32, new, value)]
 #[byte_size(32)]
 pub struct Holder {
@@ -267,22 +267,28 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Value<Explicit> = Rc::new(RefCell::new(Explicit::new({ 1 })));
-    let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_a =
+        std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let b: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_b =
+        std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let c: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_c = std::mem::DropGuard::new(c.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_c =
+        std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let d: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_d = std::mem::DropGuard::new(d.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_d =
+        std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(
         (({ same_0(b.as_pointer(), a.as_pointer(),) })
             && ({ same_0(c.as_pointer(), a.as_pointer(),) }))
             && ({ same_0(d.as_pointer(), a.as_pointer(),) })
     );
     let e: Value<Explicit> = Rc::new(RefCell::new(Explicit::new({ 2 })));
-    let _dtor_e = std::mem::DropGuard::new(e.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_e =
+        std::mem::DropGuard::new(e.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let f: Value<Explicit> = Rc::new(RefCell::new(Explicit::new({ 3 })));
-    let _dtor_f = std::mem::DropGuard::new(f.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_f =
+        std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     (*e.borrow_mut()) = (*b.borrow()).clone();
     (*f.borrow_mut()) = (*c.borrow()).clone();
     assert!(
@@ -290,7 +296,8 @@ fn main_0() -> i32 {
             && ({ same_0(f.as_pointer(), c.as_pointer(),) })
     );
     let g: Value<Explicit> = Rc::new(RefCell::new(Explicit::new({ 4 })));
-    let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_g =
+        std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     (*g.borrow_mut()) = {
         (*e.borrow_mut()) = (*f.borrow()).clone();
         (*e.borrow()).clone()
@@ -450,13 +457,15 @@ fn main_0() -> i32 {
         })
     );
     let h1: Value<Holder> = Rc::new(RefCell::new(Holder::new({ 4 })));
-    let _dtor_h1 = std::mem::DropGuard::new(h1.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_h1 =
+        std::mem::DropGuard::new(h1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     {
         let _p: Ptr<_> = Ptr::alloc(9);
         field_ptr!(h1.as_pointer(), p).write(_p.to_owned_opt())
     };
     let h2: Value<Holder> = Rc::new(RefCell::new(Holder::move_from({ h1.as_pointer() })));
-    let _dtor_h2 = std::mem::DropGuard::new(h2.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_h2 =
+        std::mem::DropGuard::new(h2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     assert!(
         ({
             ((({ (*h2.borrow()).inner.x } == 4) && ({ (*h2.borrow()).e.v } == 4))
@@ -465,7 +474,8 @@ fn main_0() -> i32 {
         })
     );
     let h3: Value<Holder> = Rc::new(RefCell::new(Holder::new({ 1 })));
-    let _dtor_h3 = std::mem::DropGuard::new(h3.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_h3 =
+        std::mem::DropGuard::new(h3.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     ({ HolderImpl::move_assign(&h3.as_pointer(), h2.as_pointer()) });
     assert!(
         ({
@@ -538,7 +548,7 @@ impl HolderImpl for Ptr<Holder> {
         return (*self).clone();
     }
     fn destructor(&self) {
-        field_ptr!(self, e).destructor();
+        Destructible::destroy(field_ptr!(self, e));
     }
 }
 pub trait OwnerImpl {

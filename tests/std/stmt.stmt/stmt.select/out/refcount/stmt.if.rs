@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructor)]
+#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructible)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -79,7 +79,7 @@ pub fn test_6() {
     {
         let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
         let _dtor_guard =
-            std::mem::DropGuard::new(guard.clone(), |__p| __p.as_pointer().destructor());
+            std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let mut choice: i32 = 0;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
@@ -97,7 +97,7 @@ pub fn test_6() {
     {
         let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked::new()));
         let _dtor_guard =
-            std::mem::DropGuard::new(guard.clone(), |__p| __p.as_pointer().destructor());
+            std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
