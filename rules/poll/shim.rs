@@ -1,10 +1,10 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{ByteRepr, Record};
+use crate::{ByteRepr, Record, ZeroInitialization};
 use std::mem::{offset_of, size_of};
 
-#[derive(Clone, Default, Record, ByteRepr)]
+#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization)]
 #[byte_size(size_of::<::libc::pollfd>())]
 pub struct Pollfd {
     #[offset(offset_of!(::libc::pollfd, fd))]

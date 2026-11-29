@@ -50,6 +50,12 @@ pub struct BrotliDecoderState {
 
 impl ByteRepr for BrotliDecoderState {}
 
+impl crate::ZeroInitialization for BrotliDecoderState {
+    fn zero_init() -> Self {
+        Self::default()
+    }
+}
+
 impl Default for BrotliDecoderState {
     fn default() -> Self {
         Self {
