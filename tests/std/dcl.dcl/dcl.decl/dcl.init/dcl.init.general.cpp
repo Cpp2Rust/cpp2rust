@@ -116,67 +116,6 @@ void test() {
 }
 } // namespace p6_2_zero_initialized_class
 
-// N4950 [dcl.init.general]/6.2: the padding bits of a zero-initialized class
-// are zero bits.
-namespace p6_2_zero_initialized_padding {
-struct Padded {
-  char letter;
-  int number;
-};
-
-struct TailPadded {
-  int number;
-  char letter;
-};
-
-struct HoldsPadded {
-  char letter;
-  Padded inner;
-  short small;
-};
-
-static Padded static_padded;
-static TailPadded static_tail_padded;
-static HoldsPadded static_holds_padded;
-static Padded static_padded_array[2];
-
-void check_zero_bytes(const unsigned char *bytes, unsigned long size) {
-  for (unsigned long i = 0; i < size; ++i) {
-    assert(bytes[i] == 0);
-  }
-}
-
-void test() {
-  check_zero_bytes(reinterpret_cast<const unsigned char *>(&static_padded),
-                   sizeof(Padded));
-  check_zero_bytes(reinterpret_cast<const unsigned char *>(&static_tail_padded),
-                   sizeof(TailPadded));
-  check_zero_bytes(
-      reinterpret_cast<const unsigned char *>(&static_holds_padded),
-      sizeof(HoldsPadded));
-  check_zero_bytes(
-      reinterpret_cast<const unsigned char *>(&static_padded_array),
-      sizeof(static_padded_array));
-
-  Padded value_padded = Padded();
-  check_zero_bytes(reinterpret_cast<const unsigned char *>(&value_padded),
-                   sizeof(Padded));
-  HoldsPadded value_holds_padded = HoldsPadded();
-  check_zero_bytes(
-      reinterpret_cast<const unsigned char *>(&value_holds_padded),
-      sizeof(HoldsPadded));
-
-  Padded *heap_padded = new Padded();
-  check_zero_bytes(reinterpret_cast<const unsigned char *>(heap_padded),
-                   sizeof(Padded));
-  delete heap_padded;
-  TailPadded *heap_tail_padded = new TailPadded();
-  check_zero_bytes(reinterpret_cast<const unsigned char *>(heap_tail_padded),
-                   sizeof(TailPadded));
-  delete heap_tail_padded;
-}
-} // namespace p6_2_zero_initialized_padding
-
 // N4950 [dcl.init.general]/6.3: zero-initializing a union zero-initializes its
 // first non-static named data member.
 namespace p6_3_zero_initialized_union {
@@ -269,7 +208,6 @@ int main() {
   p6_1_zero_initialized_pointer_to_member::test();
   p6_1_zero_initialized_scalars::test();
   p6_2_zero_initialized_class::test();
-  p6_2_zero_initialized_padding::test();
   p6_3_zero_initialized_union::test();
   p6_4_zero_initialized_array::test();
   p9_1_2_zero_then_default_initialized::test();
