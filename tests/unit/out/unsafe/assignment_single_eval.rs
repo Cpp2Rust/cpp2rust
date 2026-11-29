@@ -1719,47 +1719,33 @@ pub static mut scoped_record_50: std::cell::LazyCell<PointerSelector> =
 pub unsafe fn test_scoped_pointer_selectors_51() {
     let mut i: i32 = 0;
     let mut j: i32 = 1;
-    let mut a: u32 = (match (
-        { 3_u32 },
-        &mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_pointers_49))[(i) as usize]
-            .offset((j) as isize)),
-    ) {
-        (__tmp_138, __tmp_139) => {
-            (*__tmp_139) = __tmp_138;
-            (*__tmp_139).clone()
-        }
+    let mut a: u32 = ({
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_pointers_49))[(i) as usize]
+            .offset((j) as isize)) = 3_u32;
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_pointers_49))[(i) as usize]
+            .offset((j) as isize))
     });
-    let mut b: u32 = (match (
-        { 4_u32 },
-        &mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut saved_52))[(i) as usize]
-            .offset((j) as isize)),
-    ) {
-        (__tmp_140, __tmp_141) => {
-            (*__tmp_141) = __tmp_140;
-            (*__tmp_141).clone()
-        }
+    let mut b: u32 = ({
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut saved_52))[(i) as usize]
+            .offset((j) as isize)) = 4_u32;
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut saved_52))[(i) as usize]
+            .offset((j) as isize))
     });
-    let mut c: u32 = (match (
-        { 5_u32 },
-        &mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_record_50))
+    let mut c: u32 = ({
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_record_50))
             .ptr
-            .offset((j) as isize)),
-    ) {
-        (__tmp_142, __tmp_143) => {
-            (*__tmp_143) = __tmp_142;
-            (*__tmp_143).clone()
-        }
-    });
-    let mut d: u32 = (match (
-        { 6_u32 },
-        &mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut saved_record_53))
+            .offset((j) as isize)) = 5_u32;
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut scoped_record_50))
             .ptr
-            .offset((j) as isize)),
-    ) {
-        (__tmp_144, __tmp_145) => {
-            (*__tmp_145) = __tmp_144;
-            (*__tmp_145).clone()
-        }
+            .offset((j) as isize))
+    });
+    let mut d: u32 = ({
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut saved_record_53))
+            .ptr
+            .offset((j) as isize)) = 6_u32;
+        (*(*std::cell::LazyCell::force_mut(&mut *&raw mut saved_record_53))
+            .ptr
+            .offset((j) as isize))
     });
     (unsafe {
         libc::printf(
@@ -1854,17 +1840,17 @@ pub unsafe fn test_stable_containers_54() {
     });
     let mut it: UnsafeRandomAccessIterator<i32> = v.begin();
     let mut iterator_value: u32 = ((match ({ 1_u32 }, &mut (*it.iter_deref())) {
-        (__tmp_146, __tmp_147) => {
-            (*__tmp_147) = (((*__tmp_147) as u32).wrapping_add((__tmp_146 as u32))) as i32;
-            (*__tmp_147).clone()
+        (__tmp_138, __tmp_139) => {
+            (*__tmp_139) = (((*__tmp_139) as u32).wrapping_add((__tmp_138 as u32))) as i32;
+            (*__tmp_139).clone()
         }
     }) as u32);
     let mut m: UnsafeMap<i32, (i32, u32)> = UnsafeMap::new();
     (*m.subscript(&k, || 0_u32)) = 10_u32;
     let mut mapped_value: u32 = (match ({ 1_u32 }, &mut (*m.subscript(&k, || 0_u32))) {
-        (__tmp_148, __tmp_149) => {
-            (*__tmp_149) = (((*__tmp_149) as u32).wrapping_add((__tmp_148 as u32))) as u32;
-            (*__tmp_149).clone()
+        (__tmp_140, __tmp_141) => {
+            (*__tmp_141) = (((*__tmp_141) as u32).wrapping_add((__tmp_140 as u32))) as u32;
+            (*__tmp_141).clone()
         }
     });
     (unsafe {
@@ -1957,9 +1943,9 @@ unsafe fn main_0() -> i32 {
     let alias: *mut i32 = &mut a[(0) as usize];
     (*alias) = 0;
     value = (match ({ 1 }, &mut (a[(*alias) as usize])) {
-        (__tmp_150, __tmp_151) => {
-            (*__tmp_151) = __tmp_150;
-            (*__tmp_151).clone()
+        (__tmp_142, __tmp_143) => {
+            (*__tmp_143) = __tmp_142;
+            (*__tmp_143).clone()
         }
     });
     (unsafe {
@@ -2024,9 +2010,9 @@ unsafe fn main_0() -> i32 {
         { 1 },
         &mut (owner.values[(owner.values[(0) as usize]) as usize]),
     ) {
-        (__tmp_152, __tmp_153) => {
-            (*__tmp_153) = __tmp_152;
-            (*__tmp_153).clone()
+        (__tmp_144, __tmp_145) => {
+            (*__tmp_145) = __tmp_144;
+            (*__tmp_145).clone()
         }
     });
     reference_value = ({
@@ -2048,9 +2034,9 @@ unsafe fn main_0() -> i32 {
         { 1 },
         &mut (*member_alias.offset((alias_selector.value) as isize)),
     ) {
-        (__tmp_154, __tmp_155) => {
-            (*__tmp_155) = __tmp_154;
-            (*__tmp_155).clone()
+        (__tmp_146, __tmp_147) => {
+            (*__tmp_147) = __tmp_146;
+            (*__tmp_147).clone()
         }
     });
     (unsafe {
@@ -2063,9 +2049,9 @@ unsafe fn main_0() -> i32 {
     let mut self_index: i32 = 0;
     let mut self_: *mut i32 = (&mut self_index as *mut i32);
     value = (match ({ 1 }, &mut (*self_.offset((self_index) as isize))) {
-        (__tmp_156, __tmp_157) => {
-            (*__tmp_157) = __tmp_156;
-            (*__tmp_157).clone()
+        (__tmp_148, __tmp_149) => {
+            (*__tmp_149) = __tmp_148;
+            (*__tmp_149).clone()
         }
     });
     (unsafe {
@@ -2087,9 +2073,9 @@ unsafe fn main_0() -> i32 {
                 { 10000 },
                 &mut (*(*captured_pointer).offset((*captured_index) as isize)),
             ) {
-                (__tmp_158, __tmp_159) => {
-                    (*__tmp_159) = __tmp_158;
-                    (*__tmp_159).clone()
+                (__tmp_150, __tmp_151) => {
+                    (*__tmp_151) = __tmp_150;
+                    (*__tmp_151).clone()
                 }
             });
         }
@@ -2126,9 +2112,9 @@ unsafe fn main_0() -> i32 {
             (ref_).clone()
         }))[(0) as usize]),
     ) {
-        (__tmp_160, __tmp_161) => {
-            (*__tmp_161) = (((*__tmp_161) as u32).wrapping_add((__tmp_160 as u32))) as u32;
-            (*__tmp_161).clone()
+        (__tmp_152, __tmp_153) => {
+            (*__tmp_153) = (((*__tmp_153) as u32).wrapping_add((__tmp_152 as u32))) as u32;
+            (*__tmp_153).clone()
         }
     });
     (unsafe {
@@ -2150,9 +2136,9 @@ unsafe fn main_0() -> i32 {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_array_41))[(0) as usize])
                 as usize]),
     ) {
-        (__tmp_162, __tmp_163) => {
-            (*__tmp_163) = (((*__tmp_163) as u32).wrapping_add((__tmp_162 as u32))) as u32;
-            (*__tmp_163).clone()
+        (__tmp_154, __tmp_155) => {
+            (*__tmp_155) = (((*__tmp_155) as u32).wrapping_add((__tmp_154 as u32))) as u32;
+            (*__tmp_155).clone()
         }
     });
     (unsafe {
@@ -2169,9 +2155,9 @@ unsafe fn main_0() -> i32 {
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut global_rows_42))
                 [(i.postfix_inc()) as usize][(0) as usize]) as usize][(0) as usize]),
     ) {
-        (__tmp_164, __tmp_165) => {
-            (*__tmp_165) = (((*__tmp_165) as u32).wrapping_add((__tmp_164 as u32))) as u32;
-            (*__tmp_165).clone()
+        (__tmp_156, __tmp_157) => {
+            (*__tmp_157) = (((*__tmp_157) as u32).wrapping_add((__tmp_156 as u32))) as u32;
+            (*__tmp_157).clone()
         }
     });
     (unsafe {

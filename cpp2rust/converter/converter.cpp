@@ -5345,11 +5345,21 @@ bool Converter::NeedsAssignmentBinding(
         }
         // A pointer-valued selector cannot overlap a non-character arithmetic
         // target in a well-defined program. Still check its base and indices.
-        if (!clang::isa<clang::DeclRefExpr>(place) &&
-            place->getType()->isPointerType() &&
+        if (place->getType()->isPointerType() &&
             lhs->getType()->isArithmeticType() &&
             !lhs->getType()->isAnyCharacterType()) {
-          return self(self, place);
+          for (const auto *part = place;;) {
+            if (const auto *element =
+                    clang::dyn_cast<clang::ArraySubscriptExpr>(part);
+                element && !self(self, element->getIdx())) {
+              return false;
+            }
+            const auto *object = GetEnclosingObject(part);
+            if (!object) {
+              return clang::isa<clang::DeclRefExpr>(part) || self(self, part);
+            }
+            part = object->IgnoreParenImpCasts();
+          }
         }
         while (
             clang::isa<clang::MemberExpr, clang::ArraySubscriptExpr>(place)) {
