@@ -87,6 +87,22 @@ pub fn main() {
 fn main_0() -> i32 {
     ({ test_0() });
     ({ test_1() });
+    let mut flags: [bool; 1] = [false];
+    let mut i: i32 = 0;
+    let mut result: bool = ({
+        match ({ 0.5_f64 }, &mut (flags[(i.postfix_inc()) as usize])) {
+            (__tmp_12, __tmp_13) => {
+                (*__tmp_13) = (((*__tmp_13) as u8 as f64) + (__tmp_12 as f64)) != 0.0;
+                (*__tmp_13).clone()
+            }
+        }
+    });
+    printf!(
+        b"%d %d %d\n",
+        i,
+        (result as i32),
+        (flags[(0) as usize] as i32)
+    );
     0
 }
 pub fn __cpp2rust_init_globals() {}

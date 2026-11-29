@@ -13,4 +13,8 @@ template <class T> void test() {
 int main() {
   test<unsigned>();
   test<short>();
+  bool flags[] = {false};
+  int i = 0;
+  bool result = (flags[i++] += 0.5);
+  std::printf("%d %d %d\n", i, (int)result, (int)flags[0]);
 }
