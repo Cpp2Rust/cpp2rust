@@ -11,7 +11,7 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     ap = __args.as_ptr();
     let mut guard: Guard_1 = {
         let mut __v = ::std::mem::MaybeUninit::<Guard_1>::uninit();
-        Guard_1::new(__v.as_mut_ptr(), { &mut ap });
+        Guard_1::new(&mut *__v.as_mut_ptr(), { &mut ap });
         __v.assume_init()
     };
     let _dtor_guard =
@@ -36,8 +36,8 @@ pub struct Guard_1 {
     pub active: bool,
 }
 impl Guard_1 {
-    pub unsafe fn new(this: *mut Self, val: *mut *const VaArg) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, val: *mut *const VaArg) {
+        (self as *mut Self).write(Guard_1 {
             ap: val,
             active: true,
         });

@@ -15,27 +15,11 @@ pub struct MoveOnly {
     #[offset(0)]
     pub v: i32,
 }
-impl MoveOnly {
-    pub fn new(this: Ptr<Self>, mut v: i32) {
-        this.write(Self { v: v });
-    }
-    pub fn move_from(this: Ptr<Self>, o: Ptr<MoveOnly>) {
-        this.write(Self {
-            v: o.with(|__s| __s.v),
-        });
-        field!(o, v).write(0);
-    }
-}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
 #[byte_size(4)]
 pub struct ConstMoveAssign {
     #[offset(0)]
     pub mark: i32,
-}
-impl ConstMoveAssign {
-    pub fn new(this: Ptr<Self>) {
-        this.write(Self { mark: 0 });
-    }
 }
 impl Default for ConstMoveAssign {
     fn default() -> Self {
@@ -43,7 +27,7 @@ impl Default for ConstMoveAssign {
             {
                 let __v: Value<ConstMoveAssign> =
                     Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-                ConstMoveAssign::new(__v.as_pointer());
+                ConstMoveAssignImpl::new(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -52,12 +36,12 @@ impl Default for ConstMoveAssign {
 pub fn make_0(mut v: i32) -> MoveOnly {
     let m: Value<MoveOnly> = Rc::new(RefCell::new({
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnly::new(__v.as_pointer(), { v });
+        MoveOnlyImpl::new(&__v.as_pointer(), { v });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     return {
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnly::move_from(__v.as_pointer(), { m.as_pointer() });
+        MoveOnlyImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -68,17 +52,17 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<MoveOnly> = Rc::new(RefCell::new({
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnly::new(__v.as_pointer(), { 1 });
+        MoveOnlyImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let b: Value<MoveOnly> = Rc::new(RefCell::new({
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnly::new(__v.as_pointer(), { 2 });
+        MoveOnlyImpl::new(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let c: Value<MoveOnly> = Rc::new(RefCell::new({
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnly::new(__v.as_pointer(), { 3 });
+        MoveOnlyImpl::new(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ MoveOnlyImpl::move_assign(&a.as_pointer(), b.as_pointer()) });
@@ -87,7 +71,7 @@ fn main_0() -> i32 {
     ({
         let _o: Value<MoveOnly> = Rc::new(RefCell::new({
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            MoveOnly::new(__v.as_pointer(), { 3 });
+            MoveOnlyImpl::new(&__v.as_pointer(), { 3 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         MoveOnlyImpl::move_assign(&b.as_pointer(), _o.as_pointer())
@@ -106,7 +90,7 @@ fn main_0() -> i32 {
     ({
         let _o: Value<MoveOnly> = Rc::new(RefCell::new({
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            MoveOnly::new(__v.as_pointer(), { 5 });
+            MoveOnlyImpl::new(&__v.as_pointer(), { 5 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         MoveOnlyImpl::move_assign(&a.as_pointer(), _o.as_pointer())
@@ -126,14 +110,14 @@ fn main_0() -> i32 {
     {
         let __a1 = {
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            MoveOnly::new(__v.as_pointer(), { 7 });
+            MoveOnlyImpl::new(&__v.as_pointer(), { 7 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         (*vec_.borrow_mut()).push(__a1)
     };
     let d: Value<MoveOnly> = Rc::new(RefCell::new({
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnly::new(__v.as_pointer(), { 8 });
+        MoveOnlyImpl::new(&__v.as_pointer(), { 8 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ MoveOnlyImpl::move_assign(&vec_.decay().offset(0_usize), d.as_pointer()) });
@@ -141,22 +125,22 @@ fn main_0() -> i32 {
     assert!(({ ({ (*d.borrow()).v } == 0) }));
     let m: Value<ConstMoveAssign> = Rc::new(RefCell::new({
         let __v: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-        ConstMoveAssign::new(__v.as_pointer());
+        ConstMoveAssignImpl::new(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new({
         let __v: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-        ConstMoveAssign::new(__v.as_pointer());
+        ConstMoveAssignImpl::new(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let m2: Value<ConstMoveAssign> = Rc::new(RefCell::new({
         let __v: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-        ConstMoveAssign::new(__v.as_pointer());
+        ConstMoveAssignImpl::new(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let cm: Value<ConstMoveAssign> = Rc::new(RefCell::new({
         let __v: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-        ConstMoveAssign::new(__v.as_pointer());
+        ConstMoveAssignImpl::new(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ ConstMoveAssignImpl::operator_assign_2(&m1.as_pointer(), m.as_pointer()) });
@@ -166,10 +150,14 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait ConstMoveAssignImpl {
+    fn new(&self);
     fn operator_assign_2(&self, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign>;
     fn operator_assign_3(&self, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign>;
 }
 impl ConstMoveAssignImpl for Ptr<ConstMoveAssign> {
+    fn new(&self) {
+        self.write(ConstMoveAssign { mark: 0 });
+    }
     fn operator_assign_2(&self, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign> {
         field!((*self), mark).write({ (o.with(|__s| __s.mark) + 1) });
         return (*self).clone();
@@ -180,9 +168,20 @@ impl ConstMoveAssignImpl for Ptr<ConstMoveAssign> {
     }
 }
 pub trait MoveOnlyImpl {
+    fn new(&self, v: i32);
+    fn move_from(&self, o: Ptr<MoveOnly>);
     fn move_assign(&self, o: Ptr<MoveOnly>) -> Ptr<MoveOnly>;
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
+    fn new(&self, mut v: i32) {
+        self.write(MoveOnly { v: v });
+    }
+    fn move_from(&self, o: Ptr<MoveOnly>) {
+        self.write(MoveOnly {
+            v: o.with(|__s| __s.v),
+        });
+        field!(o, v).write(0);
+    }
     fn move_assign(&self, o: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
         if ((*self) == (o)) {
             return (*self).clone();

@@ -21,28 +21,11 @@ pub struct Elem {
     #[offset(0)]
     pub v: i32,
 }
-impl Elem {
-    pub fn new(this: Ptr<Self>, mut v: i32) {
-        this.write(Self { v: v });
-    }
-    pub fn copy_from(this: Ptr<Self>, o: Ptr<Elem>) {
-        this.write(Self {
-            v: o.with(|__s| __s.v),
-        });
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    pub fn move_from(this: Ptr<Self>, o: Ptr<Elem>) {
-        this.write(Self {
-            v: o.with(|__s| __s.v),
-        });
-        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl Clone for Elem {
     fn clone(&self) -> Self {
         let __src: Value<Elem> = Rc::new(RefCell::new(Elem { v: self.v.clone() }));
         let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-        Elem::copy_from(__v.as_pointer(), __src.as_pointer());
+        ElemImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -60,19 +43,19 @@ fn main_0() -> i32 {
     });
     let a: Value<Elem> = Rc::new(RefCell::new({
         let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-        Elem::new(__v.as_pointer(), { 1 });
+        ElemImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut b: Elem = {
         let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-        Elem::new(__v.as_pointer(), { 2 });
+        ElemImpl::new(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     {
         let mut __tmp_0 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
         (*v.borrow_mut()).insert(__tmp_0.index(), {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            Elem::move_from(__v.as_pointer(), { a.as_pointer() });
+            ElemImpl::move_from(&__v.as_pointer(), { a.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
         (__tmp_0).clone()
@@ -96,9 +79,27 @@ fn main_0() -> i32 {
     return if ok { 0 } else { 1 };
 }
 pub trait ElemImpl {
+    fn new(&self, v: i32);
+    fn copy_from(&self, o: Ptr<Elem>);
+    fn move_from(&self, o: Ptr<Elem>);
     fn copy_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem>;
 }
 impl ElemImpl for Ptr<Elem> {
+    fn new(&self, mut v: i32) {
+        self.write(Elem { v: v });
+    }
+    fn copy_from(&self, o: Ptr<Elem>) {
+        self.write(Elem {
+            v: o.with(|__s| __s.v),
+        });
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    fn move_from(&self, o: Ptr<Elem>) {
+        self.write(Elem {
+            v: o.with(|__s| __s.v),
+        });
+        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn copy_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem> {
         field!((*self), v).write({ _a0.with(|__s| __s.v) });
         return (*self).clone();

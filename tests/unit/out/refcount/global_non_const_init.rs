@@ -38,20 +38,12 @@ pub struct Ctor {
     #[offset(0)]
     pub v: i32,
 }
-impl Ctor {
-    pub fn new_1(this: Ptr<Self>) {
-        this.write(Self { v: ({ next_0() }) });
-    }
-    pub fn new_2(this: Ptr<Self>, mut x: i32) {
-        this.write(Self { v: x });
-    }
-}
 impl Default for Ctor {
     fn default() -> Self {
         {
             {
                 let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-                Ctor::new_1(__v.as_pointer());
+                CtorImpl::new_1(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -60,14 +52,14 @@ impl Default for Ctor {
 thread_local!(
     pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        Ctor::new_1(__v.as_pointer());
+        CtorImpl::new_1(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 thread_local!(
     pub static arg_ctor_8: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        Ctor::new_2(__v.as_pointer(), { 7 });
+        CtorImpl::new_2(&__v.as_pointer(), { 7 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -81,7 +73,7 @@ thread_local!(
 thread_local!(
     pub static inline_member_11: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        Ctor::new_2(__v.as_pointer(), { 5 });
+        CtorImpl::new_2(&__v.as_pointer(), { 5 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -100,7 +92,7 @@ thread_local!(
 thread_local!(
     static local_ctor_14: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        Ctor::new_2(__v.as_pointer(), { 3 });
+        CtorImpl::new_2(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -111,9 +103,6 @@ pub struct Singleton {
     pub hits: i32,
 }
 impl Singleton {
-    pub fn new(this: Ptr<Self>) {
-        this.write(Self { hits: 0 });
-    }
     pub fn instance() -> Ptr<Singleton> {
         return s_15.with(|v| v.as_pointer());
     }
@@ -123,7 +112,7 @@ impl Default for Singleton {
         {
             {
                 let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
-                Singleton::new(__v.as_pointer());
+                SingletonImpl::new(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -132,7 +121,7 @@ impl Default for Singleton {
 thread_local!(
     static s_15: Value<Singleton> = Rc::new(RefCell::new({
         let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
-        Singleton::new(__v.as_pointer());
+        SingletonImpl::new(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -178,6 +167,26 @@ fn main_0() -> i32 {
     assert!((({ Singleton::instance() }).with(|__s| __s.hits) == 2));
     assert!((({ Singleton::instance() }) == ({ Singleton::instance() })));
     return 0;
+}
+pub trait CtorImpl {
+    fn new_1(&self);
+    fn new_2(&self, x: i32);
+}
+impl CtorImpl for Ptr<Ctor> {
+    fn new_1(&self) {
+        self.write(Ctor { v: ({ next_0() }) });
+    }
+    fn new_2(&self, mut x: i32) {
+        self.write(Ctor { v: x });
+    }
+}
+pub trait SingletonImpl {
+    fn new(&self);
+}
+impl SingletonImpl for Ptr<Singleton> {
+    fn new(&self) {
+        self.write(Singleton { hits: 0 });
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = signature_3.with(|_| ());

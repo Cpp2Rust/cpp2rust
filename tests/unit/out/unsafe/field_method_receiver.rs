@@ -41,8 +41,8 @@ impl S {
             Counter::add(&mut self.c, _k)
         });
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut S) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut S) {
+        (self as *mut Self).write(S {
             tag: (*_a0).tag,
             c: (*_a0).c,
             arr: std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).arr[(__i)]),

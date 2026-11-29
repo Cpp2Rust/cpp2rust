@@ -14,26 +14,6 @@ pub struct Counted {
     #[offset(4)]
     pub moves: i32,
 }
-impl Counted {
-    pub fn new(this: Ptr<Self>) {
-        this.write(Self {
-            copies: 0,
-            moves: 0,
-        });
-    }
-    pub fn copy_from(this: Ptr<Self>, o: Ptr<Counted>) {
-        this.write(Self {
-            copies: (o.with(|__s| __s.copies) + 1),
-            moves: o.with(|__s| __s.moves),
-        });
-    }
-    pub fn move_from(this: Ptr<Self>, o: Ptr<Counted>) {
-        this.write(Self {
-            copies: o.with(|__s| __s.copies),
-            moves: (o.with(|__s| __s.moves) + 1),
-        });
-    }
-}
 impl Clone for Counted {
     fn clone(&self) -> Self {
         let __src: Value<Counted> = Rc::new(RefCell::new(Counted {
@@ -41,7 +21,7 @@ impl Clone for Counted {
             moves: self.moves.clone(),
         }));
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::copy_from(__v.as_pointer(), __src.as_pointer());
+        CountedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -50,7 +30,7 @@ impl Default for Counted {
         {
             {
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                Counted::new(__v.as_pointer());
+                CountedImpl::new(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -62,22 +42,11 @@ thread_local!(
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, Destructor)]
 #[byte_size(1)]
 pub struct Dropped {}
-impl Dropped {
-    pub fn new(this: Ptr<Self>) {
-        this.write(Self {});
-    }
-    pub fn copy_from(this: Ptr<Self>, _a0: Ptr<Dropped>) {
-        this.write(Self {});
-    }
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Dropped>) {
-        this.write(Self {});
-    }
-}
 impl Clone for Dropped {
     fn clone(&self) -> Self {
         let __src: Value<Dropped> = Rc::new(RefCell::new(Dropped {}));
         let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-        Dropped::copy_from(__v.as_pointer(), __src.as_pointer());
+        DroppedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -86,7 +55,7 @@ impl Default for Dropped {
         {
             {
                 let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                Dropped::new(__v.as_pointer());
+                DroppedImpl::new(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -99,14 +68,14 @@ pub fn main() {
 fn main_0() -> i32 {
     let c: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::new(__v.as_pointer());
+        CountedImpl::new(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let c: Value<Counted> = Rc::new(RefCell::new({
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                Counted::copy_from(__v.as_pointer(), { c.as_pointer() });
+                CountedImpl::copy_from(&__v.as_pointer(), { c.as_pointer() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
@@ -126,14 +95,14 @@ fn main_0() -> i32 {
                 {
                     let c: Value<Counted> = Rc::new(RefCell::new({
                         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                        Counted::copy_from(__v.as_pointer(), { c.as_pointer() });
+                        CountedImpl::copy_from(&__v.as_pointer(), { c.as_pointer() });
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }));
                 },
                 || -> Counted {
                     return {
                         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                        Counted::copy_from(__v.as_pointer(), { c.as_pointer() });
+                        CountedImpl::copy_from(&__v.as_pointer(), { c.as_pointer() });
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     };
                 }
@@ -146,7 +115,7 @@ fn main_0() -> i32 {
     let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(
         std::array::from_fn::<_, 2, _>(|_| {
             let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-            Counted::new(__v.as_pointer());
+            CountedImpl::new(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }),
     )));
@@ -155,7 +124,7 @@ fn main_0() -> i32 {
             let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(
                 std::array::from_fn::<_, 2, _>(|__i: usize| {
                     let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                    Counted::copy_from(__v.as_pointer(), { arr.decay().offset(__i) });
+                    CountedImpl::copy_from(&__v.as_pointer(), { arr.decay().offset(__i) });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }),
             )));
@@ -176,7 +145,7 @@ fn main_0() -> i32 {
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
                     let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                    Dropped::new(__v.as_pointer());
+                    DroppedImpl::new(&__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
@@ -194,7 +163,7 @@ fn main_0() -> i32 {
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
                     let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                    Dropped::new(__v.as_pointer());
+                    DroppedImpl::new(&__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
@@ -212,7 +181,7 @@ fn main_0() -> i32 {
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
                     let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                    Dropped::new(__v.as_pointer());
+                    DroppedImpl::new(&__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
@@ -235,10 +204,47 @@ fn main_0() -> i32 {
     assert!((drops_0.with(|rc| *rc.borrow()) == 6));
     return 0;
 }
+pub trait CountedImpl {
+    fn new(&self);
+    fn copy_from(&self, o: Ptr<Counted>);
+    fn move_from(&self, o: Ptr<Counted>);
+}
+impl CountedImpl for Ptr<Counted> {
+    fn new(&self) {
+        self.write(Counted {
+            copies: 0,
+            moves: 0,
+        });
+    }
+    fn copy_from(&self, o: Ptr<Counted>) {
+        self.write(Counted {
+            copies: (o.with(|__s| __s.copies) + 1),
+            moves: o.with(|__s| __s.moves),
+        });
+    }
+    fn move_from(&self, o: Ptr<Counted>) {
+        self.write(Counted {
+            copies: o.with(|__s| __s.copies),
+            moves: (o.with(|__s| __s.moves) + 1),
+        });
+    }
+}
 pub trait DroppedImpl {
+    fn new(&self);
+    fn copy_from(&self, _a0: Ptr<Dropped>);
+    fn move_from(&self, _a0: Ptr<Dropped>);
     fn destructor(&self);
 }
 impl DroppedImpl for Ptr<Dropped> {
+    fn new(&self) {
+        self.write(Dropped {});
+    }
+    fn copy_from(&self, _a0: Ptr<Dropped>) {
+        self.write(Dropped {});
+    }
+    fn move_from(&self, _a0: Ptr<Dropped>) {
+        self.write(Dropped {});
+    }
     fn destructor(&self) {
         (*drops_0.with(Value::clone).borrow_mut()).postfix_inc();
     }

@@ -20,8 +20,8 @@ pub struct Explicit {
     pub arr: [i32; 2],
 }
 impl Explicit {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(Explicit {
             v: v,
             inner: Inner { x: ((v) * (10)) },
             arr: [v, ((v) + (1))],
@@ -45,11 +45,11 @@ pub struct DefaultCopyUserMove {
     pub v: i32,
 }
 impl DefaultCopyUserMove {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { v: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(DefaultCopyUserMove { v: v });
     }
-    pub unsafe fn move_from(this: *mut Self, o: *mut DefaultCopyUserMove) {
-        this.write(Self { v: (*o).v });
+    pub unsafe fn move_from(&mut self, o: *mut DefaultCopyUserMove) {
+        (self as *mut Self).write(DefaultCopyUserMove { v: (*o).v });
         (*o).v = 0;
     }
     pub unsafe fn move_assign(&mut self, o: *mut DefaultCopyUserMove) -> *mut DefaultCopyUserMove {
@@ -67,16 +67,16 @@ pub struct UserCopyDefaultMove {
     pub v: i32,
 }
 impl UserCopyDefaultMove {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { v: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(UserCopyDefaultMove { v: v });
     }
-    pub unsafe fn copy_from(this: *mut Self, o: *const UserCopyDefaultMove) {
-        this.write(Self {
+    pub unsafe fn copy_from(&mut self, o: *const UserCopyDefaultMove) {
+        (self as *mut Self).write(UserCopyDefaultMove {
             v: (((*o).v) + (100)),
         });
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut UserCopyDefaultMove) {
-        this.write(Self { v: (*_a0).v });
+    pub unsafe fn move_from(&mut self, _a0: *mut UserCopyDefaultMove) {
+        (self as *mut Self).write(UserCopyDefaultMove { v: (*_a0).v });
     }
     pub unsafe fn copy_assign(
         &mut self,
@@ -97,7 +97,10 @@ impl Clone for UserCopyDefaultMove {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<UserCopyDefaultMove>::uninit();
-            UserCopyDefaultMove::copy_from(__v.as_mut_ptr(), self as *const UserCopyDefaultMove);
+            UserCopyDefaultMove::copy_from(
+                &mut *__v.as_mut_ptr(),
+                self as *const UserCopyDefaultMove,
+            );
             __v.assume_init()
         }
     }
@@ -112,20 +115,20 @@ pub struct Buffer {
     pub arr: [i32; 2],
 }
 impl Buffer {
-    pub unsafe fn new(this: *mut Self, mut n: i32) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, mut n: i32) {
+        (self as *mut Self).write(Buffer {
             data: vec![n; (n as usize)],
             rows: Vec::new(),
             n: n,
             arr: [n, ((n) + (1))],
         });
         {
-            let a0_clone = (*this).data.clone();
-            (*this).rows.push(a0_clone)
+            let a0_clone = self.data.clone();
+            self.rows.push(a0_clone)
         };
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Buffer) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Buffer) {
+        (self as *mut Self).write(Buffer {
             data: std::mem::take(&mut (*_a0).data),
             rows: std::mem::take(&mut (*_a0).rows),
             n: (*_a0).n,
@@ -160,8 +163,8 @@ pub struct Owner {
     pub p: Option<Box<i32>>,
 }
 impl Owner {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Owner) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Owner) {
+        (self as *mut Self).write(Owner {
             data: std::mem::take(&mut (*_a0).data),
             n: (*_a0).n,
             arr: std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).arr[(__i)]),
@@ -193,8 +196,8 @@ pub struct Copyable {
     pub data: Vec<i32>,
 }
 impl Copyable {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Copyable) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Copyable) {
+        (self as *mut Self).write(Copyable {
             data: std::mem::take(&mut (*_a0).data),
         });
     }
@@ -214,19 +217,19 @@ pub struct Holder {
     pub p: Option<Box<i32>>,
 }
 impl Holder {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(Holder {
             inner: Inner { x: v },
             e: {
                 let mut __v = ::std::mem::MaybeUninit::<Explicit>::uninit();
-                Explicit::new(__v.as_mut_ptr(), { v });
+                Explicit::new(&mut *__v.as_mut_ptr(), { v });
                 __v.assume_init()
             },
             p: None,
         });
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Holder) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
+        (self as *mut Self).write(Holder {
             inner: (*_a0).inner,
             e: (*_a0).e.clone(),
             p: (*_a0).p.take(),
@@ -260,7 +263,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Explicit = {
         let mut __v = ::std::mem::MaybeUninit::<Explicit>::uninit();
-        Explicit::new(__v.as_mut_ptr(), { 1 });
+        Explicit::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { (*__p).destructor() });
@@ -276,13 +279,13 @@ unsafe fn main_0() -> i32 {
     );
     let mut e: Explicit = {
         let mut __v = ::std::mem::MaybeUninit::<Explicit>::uninit();
-        Explicit::new(__v.as_mut_ptr(), { 2 });
+        Explicit::new(&mut *__v.as_mut_ptr(), { 2 });
         __v.assume_init()
     };
     let _dtor_e = std::mem::DropGuard::new(&raw mut e, |__p| unsafe { (*__p).destructor() });
     let mut f: Explicit = {
         let mut __v = ::std::mem::MaybeUninit::<Explicit>::uninit();
-        Explicit::new(__v.as_mut_ptr(), { 3 });
+        Explicit::new(&mut *__v.as_mut_ptr(), { 3 });
         __v.assume_init()
     };
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { (*__p).destructor() });
@@ -291,7 +294,7 @@ unsafe fn main_0() -> i32 {
     assert!((unsafe { same_0(&e, &b,) }) && (unsafe { same_0(&f, &c,) }));
     let mut g: Explicit = {
         let mut __v = ::std::mem::MaybeUninit::<Explicit>::uninit();
-        Explicit::new(__v.as_mut_ptr(), { 4 });
+        Explicit::new(&mut *__v.as_mut_ptr(), { 4 });
         __v.assume_init()
     };
     let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { (*__p).destructor() });
@@ -324,7 +327,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a1 = {
             let mut __v = ::std::mem::MaybeUninit::<Explicit>::uninit();
-            Explicit::new(__v.as_mut_ptr(), { 9 });
+            Explicit::new(&mut *__v.as_mut_ptr(), { 9 });
             __v.assume_init()
         };
         vec_.push(__a1)
@@ -332,24 +335,24 @@ unsafe fn main_0() -> i32 {
     assert!(((vec_[(0_usize)].v) == (1)) && ((vec_[(1_usize)].v) == (9)));
     let mut m: DefaultCopyUserMove = {
         let mut __v = ::std::mem::MaybeUninit::<DefaultCopyUserMove>::uninit();
-        DefaultCopyUserMove::new(__v.as_mut_ptr(), { 7 });
+        DefaultCopyUserMove::new(&mut *__v.as_mut_ptr(), { 7 });
         __v.assume_init()
     };
     let mut m1: DefaultCopyUserMove = m;
     let mut m2: DefaultCopyUserMove = {
         let mut __v = ::std::mem::MaybeUninit::<DefaultCopyUserMove>::uninit();
-        DefaultCopyUserMove::move_from(__v.as_mut_ptr(), { &mut m });
+        DefaultCopyUserMove::move_from(&mut *__v.as_mut_ptr(), { &mut m });
         __v.assume_init()
     };
     assert!((((m1.v) == (7)) && ((m2.v) == (7))) && ((m.v) == (0)));
     let mut m3: DefaultCopyUserMove = {
         let mut __v = ::std::mem::MaybeUninit::<DefaultCopyUserMove>::uninit();
-        DefaultCopyUserMove::new(__v.as_mut_ptr(), { 1 });
+        DefaultCopyUserMove::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let mut m4: DefaultCopyUserMove = {
         let mut __v = ::std::mem::MaybeUninit::<DefaultCopyUserMove>::uninit();
-        DefaultCopyUserMove::new(__v.as_mut_ptr(), { 1 });
+        DefaultCopyUserMove::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     m3 = m1;
@@ -357,28 +360,28 @@ unsafe fn main_0() -> i32 {
     assert!((((m3.v) == (7)) && ((m4.v) == (7))) && ((m1.v) == (0)));
     let mut u: UserCopyDefaultMove = {
         let mut __v = ::std::mem::MaybeUninit::<UserCopyDefaultMove>::uninit();
-        UserCopyDefaultMove::new(__v.as_mut_ptr(), { 8 });
+        UserCopyDefaultMove::new(&mut *__v.as_mut_ptr(), { 8 });
         __v.assume_init()
     };
     let mut u1: UserCopyDefaultMove = {
         let mut __v = ::std::mem::MaybeUninit::<UserCopyDefaultMove>::uninit();
-        UserCopyDefaultMove::copy_from(__v.as_mut_ptr(), { &u });
+        UserCopyDefaultMove::copy_from(&mut *__v.as_mut_ptr(), { &u });
         __v.assume_init()
     };
     let mut u2: UserCopyDefaultMove = {
         let mut __v = ::std::mem::MaybeUninit::<UserCopyDefaultMove>::uninit();
-        UserCopyDefaultMove::move_from(__v.as_mut_ptr(), { &mut u });
+        UserCopyDefaultMove::move_from(&mut *__v.as_mut_ptr(), { &mut u });
         __v.assume_init()
     };
     assert!((((u1.v) == (108)) && ((u2.v) == (8))) && ((u.v) == (8)));
     let mut u3: UserCopyDefaultMove = {
         let mut __v = ::std::mem::MaybeUninit::<UserCopyDefaultMove>::uninit();
-        UserCopyDefaultMove::new(__v.as_mut_ptr(), { 1 });
+        UserCopyDefaultMove::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let mut u4: UserCopyDefaultMove = {
         let mut __v = ::std::mem::MaybeUninit::<UserCopyDefaultMove>::uninit();
-        UserCopyDefaultMove::new(__v.as_mut_ptr(), { 1 });
+        UserCopyDefaultMove::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     (unsafe { UserCopyDefaultMove::copy_assign(&mut u3, &u2) });
@@ -386,12 +389,12 @@ unsafe fn main_0() -> i32 {
     assert!(((u3.v) == (108)) && ((u4.v) == (8)));
     let mut p: Buffer = {
         let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-        Buffer::new(__v.as_mut_ptr(), { 3 });
+        Buffer::new(&mut *__v.as_mut_ptr(), { 3 });
         __v.assume_init()
     };
     let mut q: Buffer = {
         let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-        Buffer::move_from(__v.as_mut_ptr(), { &mut p });
+        Buffer::move_from(&mut *__v.as_mut_ptr(), { &mut p });
         __v.assume_init()
     };
     assert!(
@@ -400,7 +403,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut r: Buffer = {
         let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-        Buffer::new(__v.as_mut_ptr(), { 1 });
+        Buffer::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     (unsafe { Buffer::move_assign(&mut r, &mut q) });
@@ -416,7 +419,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a1 = {
             let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-            Buffer::move_from(__v.as_mut_ptr(), { &mut r });
+            Buffer::move_from(&mut *__v.as_mut_ptr(), { &mut r });
             __v.assume_init()
         };
         bufs.push(__a1)
@@ -425,7 +428,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_4 = {
             {
                 let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-                Buffer::move_from(__v.as_mut_ptr(), { &mut bufs[(0_usize)] });
+                Buffer::move_from(&mut *__v.as_mut_ptr(), { &mut bufs[(0_usize)] });
                 __v.assume_init()
             }
         };
@@ -453,7 +456,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut o2: Owner = {
         let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-        Owner::move_from(__v.as_mut_ptr(), { &mut o1 });
+        Owner::move_from(&mut *__v.as_mut_ptr(), { &mut o1 });
         __v.assume_init()
     };
     assert!(
@@ -496,7 +499,7 @@ unsafe fn main_0() -> i32 {
     let mut c2: Copyable = c1.clone();
     let mut c3: Copyable = {
         let mut __v = ::std::mem::MaybeUninit::<Copyable>::uninit();
-        Copyable::move_from(__v.as_mut_ptr(), { &mut c1 });
+        Copyable::move_from(&mut *__v.as_mut_ptr(), { &mut c1 });
         __v.assume_init()
     };
     assert!(((c2.data.len()) == (2_usize)) && ((c3.data.len()) == (2_usize)));
@@ -506,7 +509,7 @@ unsafe fn main_0() -> i32 {
     assert!(((c4.data[(1_usize)]) == (2)) && (c3.data.is_empty()));
     let mut h1: Holder = {
         let mut __v = ::std::mem::MaybeUninit::<Holder>::uninit();
-        Holder::new(__v.as_mut_ptr(), { 4 });
+        Holder::new(&mut *__v.as_mut_ptr(), { 4 });
         __v.assume_init()
     };
     let _dtor_h1 = std::mem::DropGuard::new(&raw mut h1, |__p| unsafe { (*__p).destructor() });
@@ -520,7 +523,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut h2: Holder = {
         let mut __v = ::std::mem::MaybeUninit::<Holder>::uninit();
-        Holder::move_from(__v.as_mut_ptr(), { &mut h1 });
+        Holder::move_from(&mut *__v.as_mut_ptr(), { &mut h1 });
         __v.assume_init()
     };
     let _dtor_h2 = std::mem::DropGuard::new(&raw mut h2, |__p| unsafe { (*__p).destructor() });
@@ -539,7 +542,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut h3: Holder = {
         let mut __v = ::std::mem::MaybeUninit::<Holder>::uninit();
-        Holder::new(__v.as_mut_ptr(), { 1 });
+        Holder::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let _dtor_h3 = std::mem::DropGuard::new(&raw mut h3, |__p| unsafe { (*__p).destructor() });

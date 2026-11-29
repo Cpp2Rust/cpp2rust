@@ -21,13 +21,6 @@ pub struct Outer {
     #[byte_size(8)]
     pub inner: Option<Value<Inner>>,
 }
-impl Outer {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Outer>) {
-        this.write(Self {
-            inner: field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take()),
-        });
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -57,9 +50,15 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait OuterImpl {
+    fn move_from(&self, _a0: Ptr<Outer>);
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer>;
 }
 impl OuterImpl for Ptr<Outer> {
+    fn move_from(&self, _a0: Ptr<Outer>) {
+        self.write(Outer {
+            inner: field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take()),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
         field!((*self), inner).with_mut(|__b0| {
             (*__b0) = field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take());

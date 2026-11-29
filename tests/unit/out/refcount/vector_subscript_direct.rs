@@ -26,14 +26,6 @@ pub struct Holder {
     #[byte_size(24)]
     pub points: Vec<Point>,
 }
-impl Holder {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
-        this.write(Self {
-            values: field!(_a0, values).with_mut(std::mem::take),
-            points: field!(_a0, points).with_mut(std::mem::take),
-        });
-    }
-}
 pub fn push_and_index_0(v: Ptr<Vec<i32>>) -> i32 {
     {
         let __a1 = 42;
@@ -146,9 +138,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait HolderImpl {
+    fn move_from(&self, _a0: Ptr<Holder>);
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder>;
 }
 impl HolderImpl for Ptr<Holder> {
+    fn move_from(&self, _a0: Ptr<Holder>) {
+        self.write(Holder {
+            values: field!(_a0, values).with_mut(std::mem::take),
+            points: field!(_a0, points).with_mut(std::mem::take),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), values).with_mut(|__b0| {
             (*__b0) = field!(_a0, values).with_mut(std::mem::take);

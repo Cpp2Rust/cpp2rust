@@ -13,8 +13,8 @@ pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { value: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(Degrees { value: v });
     }
 }
 #[repr(C)]

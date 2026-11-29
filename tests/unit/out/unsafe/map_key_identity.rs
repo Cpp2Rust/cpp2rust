@@ -50,8 +50,8 @@ pub struct Mapped {
     pub value: i32,
 }
 impl Mapped {
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self { value: 0 });
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(Mapped { value: 0 });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
 }
@@ -60,7 +60,7 @@ impl Default for Mapped {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<Mapped>::uninit();
-                Mapped::new(__v.as_mut_ptr());
+                Mapped::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }

@@ -22,23 +22,6 @@ pub struct Key {
     #[offset(0)]
     pub k: i32,
 }
-impl Key {
-    pub fn new(this: Ptr<Self>, mut k: i32) {
-        this.write(Self { k: k });
-    }
-    pub fn copy_from(this: Ptr<Self>, o: Ptr<Key>) {
-        this.write(Self {
-            k: o.with(|__s| __s.k),
-        });
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    pub fn move_from(this: Ptr<Self>, o: Ptr<Key>) {
-        this.write(Self {
-            k: o.with(|__s| __s.k),
-        });
-        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl CppLess for Key {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         KeyImpl::operator_lt(__lhs, __rhs.clone())
@@ -54,7 +37,7 @@ impl Clone for Key {
     fn clone(&self) -> Self {
         let __src: Value<Key> = Rc::new(RefCell::new(Key { k: self.k.clone() }));
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        Key::copy_from(__v.as_pointer(), __src.as_pointer());
+        KeyImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -62,7 +45,7 @@ pub fn make_key_3(mut k: i32) -> Key {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
     return {
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        Key::new(__v.as_pointer(), { k });
+        KeyImpl::new(&__v.as_pointer(), { k });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -75,17 +58,17 @@ fn main_0() -> i32 {
     let m: Value<Map<Key, (Value<Key>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let a: Value<Key> = Rc::new(RefCell::new({
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        Key::new(__v.as_pointer(), { 1 });
+        KeyImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let b: Value<Key> = Rc::new(RefCell::new({
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        Key::new(__v.as_pointer(), { 2 });
+        KeyImpl::new(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let c: Value<Key> = Rc::new(RefCell::new({
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        Key::new(__v.as_pointer(), { 3 });
+        KeyImpl::new(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     match (a.as_pointer(),) {
@@ -208,7 +191,7 @@ fn main_0() -> i32 {
     .as_pointer());
     match (Rc::new(RefCell::new({
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        Key::new(__v.as_pointer(), { 0 });
+        KeyImpl::new(&__v.as_pointer(), { 0 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }))
     .as_pointer(),)
@@ -318,9 +301,27 @@ fn main_0() -> i32 {
     return if ok { 0 } else { 1 };
 }
 pub trait KeyImpl {
+    fn new(&self, k: i32);
+    fn copy_from(&self, o: Ptr<Key>);
+    fn move_from(&self, o: Ptr<Key>);
     fn operator_lt(&self, o: Ptr<Key>) -> bool;
 }
 impl KeyImpl for Ptr<Key> {
+    fn new(&self, mut k: i32) {
+        self.write(Key { k: k });
+    }
+    fn copy_from(&self, o: Ptr<Key>) {
+        self.write(Key {
+            k: o.with(|__s| __s.k),
+        });
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    fn move_from(&self, o: Ptr<Key>) {
+        self.write(Key {
+            k: o.with(|__s| __s.k),
+        });
+        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn operator_lt(&self, o: Ptr<Key>) -> bool {
         return ({ (*self).with(|__s| __s.k) } < { o.with(|__s| __s.k) });
     }

@@ -13,11 +13,11 @@ pub struct MoveOnly {
     pub v: i32,
 }
 impl MoveOnly {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { v: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(MoveOnly { v: v });
     }
-    pub unsafe fn move_from(this: *mut Self, o: *mut MoveOnly) {
-        this.write(Self { v: (*o).v });
+    pub unsafe fn move_from(&mut self, o: *mut MoveOnly) {
+        (self as *mut Self).write(MoveOnly { v: (*o).v });
         (*o).v = 0;
     }
 }
@@ -27,16 +27,16 @@ pub struct ConstMove {
     pub mark: i32,
 }
 impl ConstMove {
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self { mark: 0 });
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(ConstMove { mark: 0 });
     }
-    pub unsafe fn new_1(this: *mut Self, o: *mut ConstMove) {
-        this.write(Self {
+    pub unsafe fn new_1(&mut self, o: *mut ConstMove) {
+        (self as *mut Self).write(ConstMove {
             mark: (((*o).mark) + (1)),
         });
     }
-    pub unsafe fn new_2(this: *mut Self, o: *const ConstMove) {
-        this.write(Self {
+    pub unsafe fn new_2(&mut self, o: *const ConstMove) {
+        (self as *mut Self).write(ConstMove {
             mark: (((*o).mark) + (10)),
         });
     }
@@ -46,7 +46,7 @@ impl Default for ConstMove {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<ConstMove>::uninit();
-                ConstMove::new(__v.as_mut_ptr());
+                ConstMove::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -61,22 +61,22 @@ pub struct ThrowingMove {
     pub moves: i32,
 }
 impl ThrowingMove {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(ThrowingMove {
             v: v,
             copies: 0,
             moves: 0,
         });
     }
-    pub unsafe fn copy_from(this: *mut Self, o: *const ThrowingMove) {
-        this.write(Self {
+    pub unsafe fn copy_from(&mut self, o: *const ThrowingMove) {
+        (self as *mut Self).write(ThrowingMove {
             v: (*o).v,
             copies: (((*o).copies) + (1)),
             moves: (*o).moves,
         });
     }
-    pub unsafe fn move_from(this: *mut Self, o: *mut ThrowingMove) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, o: *mut ThrowingMove) {
+        (self as *mut Self).write(ThrowingMove {
             v: (*o).v,
             copies: (*o).copies,
             moves: (((*o).moves) + (1)),
@@ -88,7 +88,7 @@ impl Clone for ThrowingMove {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<ThrowingMove>::uninit();
-            ThrowingMove::copy_from(__v.as_mut_ptr(), self as *const ThrowingMove);
+            ThrowingMove::copy_from(&mut *__v.as_mut_ptr(), self as *const ThrowingMove);
             __v.assume_init()
         }
     }
@@ -102,22 +102,22 @@ pub struct NoexceptMove {
     pub moves: i32,
 }
 impl NoexceptMove {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(NoexceptMove {
             v: v,
             copies: 0,
             moves: 0,
         });
     }
-    pub unsafe fn copy_from(this: *mut Self, o: *const NoexceptMove) {
-        this.write(Self {
+    pub unsafe fn copy_from(&mut self, o: *const NoexceptMove) {
+        (self as *mut Self).write(NoexceptMove {
             v: (*o).v,
             copies: (((*o).copies) + (1)),
             moves: (*o).moves,
         });
     }
-    pub unsafe fn move_from(this: *mut Self, o: *mut NoexceptMove) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, o: *mut NoexceptMove) {
+        (self as *mut Self).write(NoexceptMove {
             v: (*o).v,
             copies: (*o).copies,
             moves: (((*o).moves) + (1)),
@@ -129,7 +129,7 @@ impl Clone for NoexceptMove {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<NoexceptMove>::uninit();
-            NoexceptMove::copy_from(__v.as_mut_ptr(), self as *const NoexceptMove);
+            NoexceptMove::copy_from(&mut *__v.as_mut_ptr(), self as *const NoexceptMove);
             __v.assume_init()
         }
     }
@@ -140,12 +140,12 @@ pub unsafe fn by_value_0(mut m: MoveOnly) -> i32 {
 pub unsafe fn make_1(mut v: i32) -> MoveOnly {
     let mut m: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { v });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { v });
         __v.assume_init()
     };
     return {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(__v.as_mut_ptr(), { &mut m });
+        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut m });
         __v.assume_init()
     };
 }
@@ -158,26 +158,26 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 1 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let mut b: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(__v.as_mut_ptr(), { &mut a });
+        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut a });
         __v.assume_init()
     };
     assert!(((b.v) == (1)));
     assert!(((a.v) == (0)));
     let mut c: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(__v.as_mut_ptr(), { &mut b });
+        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut b });
         __v.assume_init()
     };
     assert!(((c.v) == (1)));
     assert!(((b.v) == (0)));
     let mut d: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(__v.as_mut_ptr(), { &mut c });
+        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut c });
         __v.assume_init()
     };
     assert!(((d.v) == (1)));
@@ -188,7 +188,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             by_value_0({
                 let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-                MoveOnly::new(__v.as_mut_ptr(), { 6 });
+                MoveOnly::new(&mut *__v.as_mut_ptr(), { 6 });
                 __v.assume_init()
             })
         }) == (6))
@@ -197,7 +197,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             by_value_0({
                 let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-                MoveOnly::move_from(__v.as_mut_ptr(), { &mut e });
+                MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut e });
                 __v.assume_init()
             })
         }) == (5))
@@ -207,20 +207,20 @@ unsafe fn main_0() -> i32 {
     {
         let __a1 = {
             let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-            MoveOnly::new(__v.as_mut_ptr(), { 7 });
+            MoveOnly::new(&mut *__v.as_mut_ptr(), { 7 });
             __v.assume_init()
         };
         vec_.push(__a1)
     };
     let mut f: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 8 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 8 });
         __v.assume_init()
     };
     {
         let __a1 = {
             let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-            MoveOnly::move_from(__v.as_mut_ptr(), { &mut f });
+            MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut f });
             __v.assume_init()
         };
         vec_.push(__a1)
@@ -229,34 +229,34 @@ unsafe fn main_0() -> i32 {
     assert!(((f.v) == (0)));
     let mut m: ConstMove = {
         let mut __v = ::std::mem::MaybeUninit::<ConstMove>::uninit();
-        ConstMove::new(__v.as_mut_ptr());
+        ConstMove::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     let mut m1: ConstMove = {
         let mut __v = ::std::mem::MaybeUninit::<ConstMove>::uninit();
-        ConstMove::new_1(__v.as_mut_ptr(), { &mut m });
+        ConstMove::new_1(&mut *__v.as_mut_ptr(), { &mut m });
         __v.assume_init()
     };
     let cm: ConstMove = {
         let mut __v = ::std::mem::MaybeUninit::<ConstMove>::uninit();
-        ConstMove::new(__v.as_mut_ptr());
+        ConstMove::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     let mut m2: ConstMove = {
         let mut __v = ::std::mem::MaybeUninit::<ConstMove>::uninit();
-        ConstMove::new_2(__v.as_mut_ptr(), { &cm });
+        ConstMove::new_2(&mut *__v.as_mut_ptr(), { &cm });
         __v.assume_init()
     };
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));
     let mut t: ThrowingMove = {
         let mut __v = ::std::mem::MaybeUninit::<ThrowingMove>::uninit();
-        ThrowingMove::new(__v.as_mut_ptr(), { 1 });
+        ThrowingMove::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let mut t1: ThrowingMove = {
         let mut __v = ::std::mem::MaybeUninit::<ThrowingMove>::uninit();
-        ThrowingMove::copy_from(__v.as_mut_ptr(), { &t });
+        ThrowingMove::copy_from(&mut *__v.as_mut_ptr(), { &t });
         __v.assume_init()
     };
     assert!(((t1.v) == (1)));
@@ -265,12 +265,12 @@ unsafe fn main_0() -> i32 {
     assert!(((t.v) == (1)));
     let mut n: NoexceptMove = {
         let mut __v = ::std::mem::MaybeUninit::<NoexceptMove>::uninit();
-        NoexceptMove::new(__v.as_mut_ptr(), { 2 });
+        NoexceptMove::new(&mut *__v.as_mut_ptr(), { 2 });
         __v.assume_init()
     };
     let mut n1: NoexceptMove = {
         let mut __v = ::std::mem::MaybeUninit::<NoexceptMove>::uninit();
-        NoexceptMove::move_from(__v.as_mut_ptr(), { &mut n });
+        NoexceptMove::move_from(&mut *__v.as_mut_ptr(), { &mut n });
         __v.assume_init()
     };
     assert!(((n1.v) == (2)));
@@ -279,12 +279,12 @@ unsafe fn main_0() -> i32 {
     assert!(((n.v) == (0)));
     let mut g: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 3 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 3 });
         __v.assume_init()
     };
     let mut g1: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(__v.as_mut_ptr(), { &mut g });
+        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut g });
         __v.assume_init()
     };
     assert!(((g1.v) == (3)));

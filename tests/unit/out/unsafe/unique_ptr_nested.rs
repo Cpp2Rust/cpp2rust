@@ -18,8 +18,8 @@ pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }
 impl Outer {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Outer) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
+        (self as *mut Self).write(Outer {
             inner: (*_a0).inner.take(),
         });
     }

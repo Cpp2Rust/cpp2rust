@@ -12,7 +12,6 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-impl S {}
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
@@ -22,7 +21,6 @@ pub struct Derived {
     #[offset(8)]
     pub factor: i32,
 }
-impl Derived {}
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Pair {
@@ -41,7 +39,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        S::new(__v.as_pointer(), { 1 });
+        SImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 1));
@@ -50,7 +48,7 @@ fn main_0() -> i32 {
     assert!((({ SImpl::add(&s.as_pointer(), 2,) }) == 6));
     let derived: Value<Derived> = Rc::new(RefCell::new({
         let __v: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
-        Derived::new(__v.as_pointer(), { 3 });
+        DerivedImpl::new(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
@@ -63,16 +61,6 @@ fn main_0() -> i32 {
     assert!((({ pair_diff_0((pair.as_pointer()),) }) == 4));
     return 0;
 }
-impl S {
-    pub fn new(this: Ptr<Self>, mut x: i32) {
-        this.write(Self { v: x });
-    }
-}
-impl Derived {
-    pub fn new(this: Ptr<Self>, mut factor: i32) {
-        this.write(Self { factor: factor });
-    }
-}
 impl S {}
 impl Derived {}
 pub fn pair_sum_1(mut p: Ptr<Pair>) -> i32 {
@@ -81,6 +69,14 @@ pub fn pair_sum_1(mut p: Ptr<Pair>) -> i32 {
 impl Base for Derived {
     fn apply(&mut self, mut x: i32) -> i32 {
         return ({ self.factor } * x);
+    }
+}
+pub trait DerivedImpl {
+    fn new(&self, factor: i32);
+}
+impl DerivedImpl for Ptr<Derived> {
+    fn new(&self, mut factor: i32) {
+        self.write(Derived { factor: factor });
     }
 }
 pub trait SImpl {
@@ -94,10 +90,14 @@ pub trait SImpl {
     fn add(&self, mut x: i32) -> i32 {
         unimplemented!()
     }
+    fn new(&self, x: i32);
 }
 impl SImpl for Ptr<S> {
     fn get(&self) -> i32 {
         return (*self).with(|__s| __s.v);
+    }
+    fn new(&self, mut x: i32) {
+        self.write(S { v: x });
     }
     fn destructor(&self) {}
     fn set(&self, mut x: i32) {

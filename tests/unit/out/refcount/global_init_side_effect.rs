@@ -13,23 +13,17 @@ thread_local!(
 #[cpp_from(i32, new, value)]
 #[byte_size(1)]
 pub struct S {}
-impl S {
-    pub fn new(this: Ptr<Self>, mut x: i32) {
-        this.write(Self {});
-        total_0.with(|rc| *rc.borrow_mut() += x);
-    }
-}
 thread_local!(
     pub static a_1: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        S::new(__v.as_pointer(), { 1 });
+        SImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 thread_local!(
     pub static b_2: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        S::new(__v.as_pointer(), { 10 });
+        SImpl::new(&__v.as_pointer(), { 10 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -40,6 +34,15 @@ pub fn main() {
 fn main_0() -> i32 {
     assert!((total_0.with(|rc| *rc.borrow()) == 11));
     return 0;
+}
+pub trait SImpl {
+    fn new(&self, x: i32);
+}
+impl SImpl for Ptr<S> {
+    fn new(&self, mut x: i32) {
+        self.write(S {});
+        total_0.with(|rc| *rc.borrow_mut() += x);
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = total_0.with(|_| ());

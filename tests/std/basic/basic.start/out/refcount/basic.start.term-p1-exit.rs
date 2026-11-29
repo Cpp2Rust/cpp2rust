@@ -12,17 +12,11 @@ pub struct Tracker {
     #[offset(0)]
     pub tag: i32,
 }
-impl Tracker {
-    pub fn new(this: Ptr<Self>, mut tag: i32) {
-        this.write(Self { tag: tag });
-        printf!(b"construct %d\n", tag);
-    }
-}
 thread_local!(
     pub static global_0: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            Tracker::new(__v.as_pointer(), { 1 });
+            TrackerImpl::new(&__v.as_pointer(), { 1 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -37,7 +31,7 @@ pub fn exit_from_nested_call_1() {
     });
     let automatic: Value<Tracker> = Rc::new(RefCell::new({
         let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-        Tracker::new(__v.as_pointer(), { 3 });
+        TrackerImpl::new(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_automatic =
@@ -48,7 +42,7 @@ thread_local!(
     static local_static_2: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            Tracker::new(__v.as_pointer(), { 2 });
+            TrackerImpl::new(&__v.as_pointer(), { 2 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -67,9 +61,14 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait TrackerImpl {
+    fn new(&self, tag: i32);
     fn destructor(&self);
 }
 impl TrackerImpl for Ptr<Tracker> {
+    fn new(&self, mut tag: i32) {
+        self.write(Tracker { tag: tag });
+        printf!(b"construct %d\n", tag);
+    }
     fn destructor(&self) {
         printf!(b"destroy %d\n", (*self).with(|__s| __s.tag));
     }

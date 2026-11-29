@@ -13,8 +13,8 @@ pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { value: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(Degrees { value: v });
     }
 }
 pub fn main() {
@@ -53,7 +53,7 @@ unsafe fn main_0() -> i32 {
     let mut constructed: Vec<Degrees> = vec![
         {
             let mut __v = ::std::mem::MaybeUninit::<Degrees>::uninit();
-            Degrees::new(__v.as_mut_ptr(), { 0 });
+            Degrees::new(&mut *__v.as_mut_ptr(), { 0 });
             __v.assume_init()
         };
         3_usize

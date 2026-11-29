@@ -14,11 +14,11 @@ pub struct Counted {
     pub y: i32,
 }
 impl Counted {
-    pub unsafe fn new(this: *mut Self, mut x: i32, mut y: i32) {
-        this.write(Self { x: x, y: y });
+    pub unsafe fn new(&mut self, mut x: i32, mut y: i32) {
+        (self as *mut Self).write(Counted { x: x, y: y });
     }
-    pub unsafe fn copy_from(this: *mut Self, other: *const Counted) {
-        this.write(Self {
+    pub unsafe fn copy_from(&mut self, other: *const Counted) {
+        (self as *mut Self).write(Counted {
             x: (((*other).x) * (2)),
             y: (((*other).y) * (2)),
         });
@@ -34,7 +34,7 @@ impl Clone for Counted {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-            Counted::copy_from(__v.as_mut_ptr(), self as *const Counted);
+            Counted::copy_from(&mut *__v.as_mut_ptr(), self as *const Counted);
             __v.assume_init()
         }
     }
@@ -42,7 +42,7 @@ impl Clone for Counted {
 pub unsafe fn make_counted_1() -> Counted {
     return {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::new(__v.as_mut_ptr(), { 5 }, { 6 });
+        Counted::new(&mut *__v.as_mut_ptr(), { 5 }, { 6 });
         __v.assume_init()
     };
 }
@@ -55,12 +55,12 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: Counted = {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::new(__v.as_mut_ptr(), { 1 }, { 2 });
+        Counted::new(&mut *__v.as_mut_ptr(), { 1 }, { 2 });
         __v.assume_init()
     };
     let mut __decomp_2: Counted = {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::copy_from(__v.as_mut_ptr(), { &s });
+        Counted::copy_from(&mut *__v.as_mut_ptr(), { &s });
         __v.assume_init()
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));

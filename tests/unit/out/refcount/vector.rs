@@ -25,14 +25,6 @@ pub struct Foo {
     #[byte_size(24)]
     pub b: Vec<i32>,
 }
-impl Foo {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Foo>) {
-        this.write(Self {
-            a: field!(_a0, a).with_mut(std::mem::take),
-            b: field!(_a0, b).with_mut(std::mem::take),
-        });
-    }
-}
 pub fn exchange_1(x: Ptr<Vec<i32>>, y: Ptr<Vec<i32>>) {
     x.swap_with(&(y).clone(), |__v| __v.with_mut(std::mem::take));
 }
@@ -621,9 +613,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait FooImpl {
+    fn move_from(&self, _a0: Ptr<Foo>);
     fn move_assign(&self, _a0: Ptr<Foo>) -> Ptr<Foo>;
 }
 impl FooImpl for Ptr<Foo> {
+    fn move_from(&self, _a0: Ptr<Foo>) {
+        self.write(Foo {
+            a: field!(_a0, a).with_mut(std::mem::take),
+            b: field!(_a0, b).with_mut(std::mem::take),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<Foo>) -> Ptr<Foo> {
         field!((*self), a).with_mut(|__b0| {
             (*__b0) = field!(_a0, a).with_mut(std::mem::take);

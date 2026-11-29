@@ -23,13 +23,6 @@ pub struct Outer {
     #[byte_size(24)]
     pub runs: Vec<Outer_RunInfo>,
 }
-impl Outer {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Outer>) {
-        this.write(Self {
-            runs: field!(_a0, runs).with_mut(std::mem::take),
-        });
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -49,9 +42,15 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait OuterImpl {
+    fn move_from(&self, _a0: Ptr<Outer>);
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer>;
 }
 impl OuterImpl for Ptr<Outer> {
+    fn move_from(&self, _a0: Ptr<Outer>) {
+        self.write(Outer {
+            runs: field!(_a0, runs).with_mut(std::mem::take),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
         field!((*self), runs).with_mut(|__b0| {
             (*__b0) = field!(_a0, runs).with_mut(std::mem::take);

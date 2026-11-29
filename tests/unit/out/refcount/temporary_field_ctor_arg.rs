@@ -15,13 +15,6 @@ pub struct Outer {
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
-impl Outer {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Outer>) {
-        this.write(Self {
-            values: field!(_a0, values).with_mut(std::mem::take),
-        });
-    }
-}
 pub fn make_0() -> Outer {
     return Outer {
         values: Vec::from([1, 2, 3, 4]),
@@ -34,13 +27,6 @@ pub struct H {
     #[offset(0)]
     pub last: i32,
 }
-impl H {
-    pub fn new(this: Ptr<Self>, values: Ptr<Vec<i32>>) {
-        this.write(Self {
-            last: (index!(values, 3_usize).read()),
-        });
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -48,7 +34,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut h: H = {
         let __v: Value<H> = Rc::new(RefCell::new(<H>::zero_init()));
-        H::new(__v.as_pointer(), {
+        HImpl::new(&__v.as_pointer(), {
             (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
                 __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
             })
@@ -58,10 +44,26 @@ fn main_0() -> i32 {
     printf!(b"%d\n", h.last);
     return 0;
 }
+pub trait HImpl {
+    fn new(&self, values: Ptr<Vec<i32>>);
+}
+impl HImpl for Ptr<H> {
+    fn new(&self, values: Ptr<Vec<i32>>) {
+        self.write(H {
+            last: (index!(values, 3_usize).read()),
+        });
+    }
+}
 pub trait OuterImpl {
+    fn move_from(&self, _a0: Ptr<Outer>);
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer>;
 }
 impl OuterImpl for Ptr<Outer> {
+    fn move_from(&self, _a0: Ptr<Outer>) {
+        self.write(Outer {
+            values: field!(_a0, values).with_mut(std::mem::take),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
         field!((*self), values).with_mut(|__b0| {
             (*__b0) = field!(_a0, values).with_mut(std::mem::take);

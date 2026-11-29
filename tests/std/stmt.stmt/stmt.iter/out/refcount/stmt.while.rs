@@ -21,12 +21,6 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
-impl p2_condition_variable_created_each_iteration_ConvertsToBool {
-    pub fn new(this: Ptr<Self>, mut value: i32) {
-        this.write(Self { value: value });
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 pub fn test_2() {
     let mut remaining: i32 = 2;
     let mut iterations: i32 = 0;
@@ -37,8 +31,8 @@ pub fn test_2() {
                     Rc::new(RefCell::new(
                         <p2_condition_variable_created_each_iteration_ConvertsToBool>::zero_init(),
                     ));
-                p2_condition_variable_created_each_iteration_ConvertsToBool::new(
-                    __v.as_pointer(),
+                p2_condition_variable_created_each_iteration_ConvertsToBoolImpl::new(
+                    &__v.as_pointer(),
                     { remaining },
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -77,12 +71,6 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
-impl p2_continue_destroys_condition_variable_ConvertsToBool {
-    pub fn new(this: Ptr<Self>, mut value: i32) {
-        this.write(Self { value: value });
-        (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 pub fn test_5() {
     let mut remaining: i32 = 3;
     let mut continued: i32 = 0;
@@ -94,9 +82,10 @@ pub fn test_5() {
                     Rc::new(RefCell::new(
                         <p2_continue_destroys_condition_variable_ConvertsToBool>::zero_init(),
                     ));
-                p2_continue_destroys_condition_variable_ConvertsToBool::new(__v.as_pointer(), {
-                    remaining
-                });
+                p2_continue_destroys_condition_variable_ConvertsToBoolImpl::new(
+                    &__v.as_pointer(),
+                    { remaining },
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         let _dtor_condition =
@@ -134,12 +123,17 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p2_condition_variable_created_each_iteration_ConvertsToBoolImpl {
+    fn new(&self, value: i32);
     fn destructor(&self);
     fn to_bool(&self) -> bool;
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBoolImpl
     for Ptr<p2_condition_variable_created_each_iteration_ConvertsToBool>
 {
+    fn new(&self, mut value: i32) {
+        self.write(p2_condition_variable_created_each_iteration_ConvertsToBool { value: value });
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn destructor(&self) {
         (*dtorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -148,12 +142,17 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBoolImpl
     }
 }
 pub trait p2_continue_destroys_condition_variable_ConvertsToBoolImpl {
+    fn new(&self, value: i32);
     fn destructor(&self);
     fn to_bool(&self) -> bool;
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBoolImpl
     for Ptr<p2_continue_destroys_condition_variable_ConvertsToBool>
 {
+    fn new(&self, mut value: i32) {
+        self.write(p2_continue_destroys_condition_variable_ConvertsToBool { value: value });
+        (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn destructor(&self) {
         (*dtorCount_4.with(Value::clone).borrow_mut()).prefix_inc();
     }

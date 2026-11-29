@@ -19,16 +19,6 @@ pub struct S {
     #[offset(0)]
     data_: i32,
 }
-impl S {
-    pub fn new(this: Ptr<Self>, mut data: i32) {
-        this.write(Self { data_: data });
-    }
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<S>) {
-        this.write(Self {
-            data_: { (*_a0.upgrade().deref()).data_ },
-        });
-    }
-}
 impl CppLess for S {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_lt_1(__lhs.clone(), __rhs.clone())
@@ -46,17 +36,17 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        S::new(__v.as_pointer(), { 1 });
+        SImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let b: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        S::new(__v.as_pointer(), { 2 });
+        SImpl::new(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let c: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        S::new(__v.as_pointer(), { 1 });
+        SImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!(
@@ -78,5 +68,19 @@ fn main_0() -> i32 {
         })
     );
     return 0;
+}
+pub trait SImpl {
+    fn new(&self, data: i32);
+    fn move_from(&self, _a0: Ptr<S>);
+}
+impl SImpl for Ptr<S> {
+    fn new(&self, mut data: i32) {
+        self.write(S { data_: data });
+    }
+    fn move_from(&self, _a0: Ptr<S>) {
+        self.write(S {
+            data_: { (*_a0.upgrade().deref()).data_ },
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

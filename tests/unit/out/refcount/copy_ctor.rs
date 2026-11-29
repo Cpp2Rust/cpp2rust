@@ -16,22 +16,11 @@ pub struct Counted {
     #[offset(0)]
     pub v: i32,
 }
-impl Counted {
-    pub fn new(this: Ptr<Self>, mut v: i32) {
-        this.write(Self { v: v });
-    }
-    pub fn copy_from(this: Ptr<Self>, o: Ptr<Counted>) {
-        this.write(Self {
-            v: o.with(|__s| __s.v),
-        });
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl Clone for Counted {
     fn clone(&self) -> Self {
         let __src: Value<Counted> = Rc::new(RefCell::new(Counted { v: self.v.clone() }));
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::copy_from(__v.as_pointer(), __src.as_pointer());
+        CountedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -41,28 +30,13 @@ pub struct NonConst {
     #[offset(0)]
     pub mark: i32,
 }
-impl NonConst {
-    pub fn new(this: Ptr<Self>) {
-        this.write(Self { mark: 0 });
-    }
-    pub fn new_1(this: Ptr<Self>, o: Ptr<NonConst>) {
-        this.write(Self {
-            mark: (o.with(|__s| __s.mark) + 1),
-        });
-    }
-    pub fn new_2(this: Ptr<Self>, o: Ptr<NonConst>) {
-        this.write(Self {
-            mark: (o.with(|__s| __s.mark) + 10),
-        });
-    }
-}
 impl Clone for NonConst {
     fn clone(&self) -> Self {
         let __src: Value<NonConst> = Rc::new(RefCell::new(NonConst {
             mark: self.mark.clone(),
         }));
         let __v: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::zero_init()));
-        NonConst::new_1(__v.as_pointer(), __src.as_pointer());
+        NonConstImpl::new_1(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -71,7 +45,7 @@ impl Default for NonConst {
         {
             {
                 let __v: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::zero_init()));
-                NonConst::new(__v.as_pointer());
+                NonConstImpl::new(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -84,20 +58,11 @@ pub struct Ignored {
     #[offset(0)]
     pub v: i32,
 }
-impl Ignored {
-    pub fn new(this: Ptr<Self>, mut v: i32) {
-        this.write(Self { v: v });
-    }
-    pub fn copy_from(this: Ptr<Self>, _a0: Ptr<Ignored>) {
-        this.write(Self { v: -1_i32 });
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl Clone for Ignored {
     fn clone(&self) -> Self {
         let __src: Value<Ignored> = Rc::new(RefCell::new(Ignored { v: self.v.clone() }));
         let __v: Value<Ignored> = Rc::new(RefCell::new(<Ignored>::zero_init()));
-        Ignored::copy_from(__v.as_pointer(), __src.as_pointer());
+        IgnoredImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -131,28 +96,13 @@ pub struct Box_int_ {
     #[offset(0)]
     pub val: i32,
 }
-impl Box_int_ {
-    pub fn new(this: Ptr<Self>, mut v: i32) {
-        this.write(Self { val: v });
-    }
-    pub fn copy_from(this: Ptr<Self>, o: Ptr<Box_int_>) {
-        this.write(Self {
-            val: o.with(|__s| __s.val),
-        });
-    }
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Box_int_>) {
-        this.write(Self {
-            val: { (*_a0.upgrade().deref()).val },
-        });
-    }
-}
 impl Clone for Box_int_ {
     fn clone(&self) -> Self {
         let __src: Value<Box_int_> = Rc::new(RefCell::new(Box_int_ {
             val: self.val.clone(),
         }));
         let __v: Value<Box_int_> = Rc::new(RefCell::new(<Box_int_>::zero_init()));
-        Box_int_::copy_from(__v.as_pointer(), __src.as_pointer());
+        Box_int_Impl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -163,17 +113,6 @@ pub struct Owner {
     #[byte_size(4)]
     pub box_: Box_int_,
 }
-impl Owner {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Owner>) {
-        this.write(Self {
-            box_: {
-                let __v: Value<Box_int_> = Rc::new(RefCell::new(<Box_int_>::zero_init()));
-                Box_int_::move_from(__v.as_pointer(), { field_ptr!(_a0, box_) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        });
-    }
-}
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, CopyAssign, Default)]
 #[cpp_from(i32, new, value)]
 #[byte_size(4)]
@@ -181,22 +120,11 @@ pub struct OutOfLine {
     #[offset(0)]
     pub v: i32,
 }
-impl OutOfLine {
-    pub fn new(this: Ptr<Self>, mut v: i32) {
-        this.write(Self { v: v });
-    }
-    pub fn copy_from(this: Ptr<Self>, o: Ptr<OutOfLine>) {
-        this.write(Self {
-            v: (o.with(|__s| __s.v) + 100),
-        });
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl Clone for OutOfLine {
     fn clone(&self) -> Self {
         let __src: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { v: self.v.clone() }));
         let __v: Value<OutOfLine> = Rc::new(RefCell::new(<OutOfLine>::zero_init()));
-        OutOfLine::copy_from(__v.as_pointer(), __src.as_pointer());
+        OutOfLineImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -207,21 +135,13 @@ pub struct Tracked {
     #[offset(0)]
     pub copied_from: i32,
 }
-impl Tracked {
-    pub fn copy_from(this: Ptr<Self>, o: Ptr<Tracked>) {
-        this.write(Self { copied_from: 0 });
-        field!(o, copied_from).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-    }
-}
 impl Clone for Tracked {
     fn clone(&self) -> Self {
         let __src: Value<Tracked> = Rc::new(RefCell::new(Tracked {
             copied_from: self.copied_from.clone(),
         }));
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        Tracked::copy_from(__v.as_pointer(), __src.as_pointer());
+        TrackedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -241,12 +161,12 @@ pub fn by_value_2(mut c: Counted) -> i32 {
 pub fn make_3(mut v: i32) -> Counted {
     let c: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::new(__v.as_pointer(), { v });
+        CountedImpl::new(&__v.as_pointer(), { v });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     return {
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::copy_from(__v.as_pointer(), { c.as_pointer() });
+        CountedImpl::copy_from(&__v.as_pointer(), { c.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -257,22 +177,22 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::new(__v.as_pointer(), { 1 });
+        CountedImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut b: Counted = {
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::copy_from(__v.as_pointer(), { a.as_pointer() });
+        CountedImpl::copy_from(&__v.as_pointer(), { a.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     let mut c: Counted = {
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::copy_from(__v.as_pointer(), { a.as_pointer() });
+        CountedImpl::copy_from(&__v.as_pointer(), { a.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     let mut d: Counted = {
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::copy_from(__v.as_pointer(), { a.as_pointer() });
+        CountedImpl::copy_from(&__v.as_pointer(), { a.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((copies_0.with(|rc| *rc.borrow()) == 3));
@@ -281,7 +201,7 @@ fn main_0() -> i32 {
         (({
             by_value_2({
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                Counted::copy_from(__v.as_pointer(), { a.as_pointer() });
+                CountedImpl::copy_from(&__v.as_pointer(), { a.as_pointer() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 1)
@@ -292,19 +212,19 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 5));
     let mut f: Counted = {
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::new(__v.as_pointer(), { 6 });
+        CountedImpl::new(&__v.as_pointer(), { 6 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((f.v == 6));
     assert!((copies_0.with(|rc| *rc.borrow()) == 5));
     let g: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::new(__v.as_pointer(), { 7 });
+        CountedImpl::new(&__v.as_pointer(), { 7 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut h: Counted = {
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::copy_from(__v.as_pointer(), { g.as_pointer() });
+        CountedImpl::copy_from(&__v.as_pointer(), { g.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((h.v == 7));
@@ -312,18 +232,18 @@ fn main_0() -> i32 {
     let hold: Value<Holder> = Rc::new(RefCell::new(Holder {
         c: {
             let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-            Counted::new(__v.as_pointer(), { 8 });
+            CountedImpl::new(&__v.as_pointer(), { 8 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         arr: Box::new([
             {
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                Counted::new(__v.as_pointer(), { 9 });
+                CountedImpl::new(&__v.as_pointer(), { 9 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             {
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                Counted::new(__v.as_pointer(), { 10 });
+                CountedImpl::new(&__v.as_pointer(), { 10 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
         ]),
@@ -342,12 +262,12 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 10));
     let i1: Value<Ignored> = Rc::new(RefCell::new({
         let __v: Value<Ignored> = Rc::new(RefCell::new(<Ignored>::zero_init()));
-        Ignored::new(__v.as_pointer(), { 1 });
+        IgnoredImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut i2: Ignored = {
         let __v: Value<Ignored> = Rc::new(RefCell::new(<Ignored>::zero_init()));
-        Ignored::copy_from(__v.as_pointer(), { i1.as_pointer() });
+        IgnoredImpl::copy_from(&__v.as_pointer(), { i1.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!(({ ({ (*i1.borrow()).v } == 1) && (i2.v == -1_i32) }));
@@ -355,46 +275,46 @@ fn main_0() -> i32 {
     let o: Value<Owner> = Rc::new(RefCell::new(Owner {
         box_: {
             let __v: Value<Box_int_> = Rc::new(RefCell::new(<Box_int_>::zero_init()));
-            Box_int_::new(__v.as_pointer(), { 3 });
+            Box_int_Impl::new(&__v.as_pointer(), { 3 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     }));
     let mut o2: Owner = {
         let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-        Owner::move_from(__v.as_pointer(), { o.as_pointer() });
+        OwnerImpl::move_from(&__v.as_pointer(), { o.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((o2.box_.val == 3));
     let ol1: Value<OutOfLine> = Rc::new(RefCell::new({
         let __v: Value<OutOfLine> = Rc::new(RefCell::new(<OutOfLine>::zero_init()));
-        OutOfLine::new(__v.as_pointer(), { 5 });
+        OutOfLineImpl::new(&__v.as_pointer(), { 5 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut ol2: OutOfLine = {
         let __v: Value<OutOfLine> = Rc::new(RefCell::new(<OutOfLine>::zero_init()));
-        OutOfLine::copy_from(__v.as_pointer(), { ol1.as_pointer() });
+        OutOfLineImpl::copy_from(&__v.as_pointer(), { ol1.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((ol2.v == 105));
     assert!((copies_0.with(|rc| *rc.borrow()) == 12));
     let n: Value<NonConst> = Rc::new(RefCell::new({
         let __v: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::zero_init()));
-        NonConst::new(__v.as_pointer());
+        NonConstImpl::new(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut n1: NonConst = {
         let __v: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::zero_init()));
-        NonConst::new_1(__v.as_pointer(), { n.as_pointer() });
+        NonConstImpl::new_1(&__v.as_pointer(), { n.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     let cn: Value<NonConst> = Rc::new(RefCell::new({
         let __v: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::zero_init()));
-        NonConst::new(__v.as_pointer());
+        NonConstImpl::new(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut n2: NonConst = {
         let __v: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::zero_init()));
-        NonConst::new_2(__v.as_pointer(), { cn.as_pointer() });
+        NonConstImpl::new_2(&__v.as_pointer(), { cn.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((n1.mark == 1));
@@ -402,7 +322,7 @@ fn main_0() -> i32 {
     let t1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     let t2: Value<Tracked> = Rc::new(RefCell::new({
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        Tracked::copy_from(__v.as_pointer(), { t1.as_pointer() });
+        TrackedImpl::copy_from(&__v.as_pointer(), { t1.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ TrackedImpl::copy_assign(&t2.as_pointer(), t1.as_pointer()) });
@@ -410,17 +330,48 @@ fn main_0() -> i32 {
     let ct: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     let mut t3: Tracked = {
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        Tracked::copy_from(__v.as_pointer(), { ct.as_pointer() });
+        TrackedImpl::copy_from(&__v.as_pointer(), { ct.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     ({ touch_1((ct.as_pointer())) });
     assert!(({ ({ (*ct.borrow()).copied_from } == 2) }));
     return 0;
 }
+pub trait Box_int_Impl {
+    fn new(&self, v: i32);
+    fn copy_from(&self, o: Ptr<Box_int_>);
+    fn move_from(&self, _a0: Ptr<Box_int_>);
+}
+impl Box_int_Impl for Ptr<Box_int_> {
+    fn new(&self, mut v: i32) {
+        self.write(Box_int_ { val: v });
+    }
+    fn copy_from(&self, o: Ptr<Box_int_>) {
+        self.write(Box_int_ {
+            val: o.with(|__s| __s.val),
+        });
+    }
+    fn move_from(&self, _a0: Ptr<Box_int_>) {
+        self.write(Box_int_ {
+            val: { (*_a0.upgrade().deref()).val },
+        });
+    }
+}
 pub trait CountedImpl {
+    fn new(&self, v: i32);
+    fn copy_from(&self, o: Ptr<Counted>);
     fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted>;
 }
 impl CountedImpl for Ptr<Counted> {
+    fn new(&self, mut v: i32) {
+        self.write(Counted { v: v });
+    }
+    fn copy_from(&self, o: Ptr<Counted>) {
+        self.write(Counted {
+            v: o.with(|__s| __s.v),
+        });
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted> {
         field!((*self), v).write({ _a0.with(|__s| __s.v) });
         return (*self).clone();
@@ -444,36 +395,93 @@ impl HolderImpl for Ptr<Holder> {
     }
 }
 pub trait IgnoredImpl {
+    fn new(&self, v: i32);
+    fn copy_from(&self, _a0: Ptr<Ignored>);
     fn copy_assign(&self, _a0: Ptr<Ignored>) -> Ptr<Ignored>;
 }
 impl IgnoredImpl for Ptr<Ignored> {
+    fn new(&self, mut v: i32) {
+        self.write(Ignored { v: v });
+    }
+    fn copy_from(&self, _a0: Ptr<Ignored>) {
+        self.write(Ignored { v: -1_i32 });
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn copy_assign(&self, _a0: Ptr<Ignored>) -> Ptr<Ignored> {
         field!((*self), v).write({ _a0.with(|__s| __s.v) });
         return (*self).clone();
     }
 }
 pub trait NonConstImpl {
+    fn new(&self);
+    fn new_1(&self, o: Ptr<NonConst>);
+    fn new_2(&self, o: Ptr<NonConst>);
     fn copy_assign(&self, _a0: Ptr<NonConst>) -> Ptr<NonConst>;
 }
 impl NonConstImpl for Ptr<NonConst> {
+    fn new(&self) {
+        self.write(NonConst { mark: 0 });
+    }
+    fn new_1(&self, o: Ptr<NonConst>) {
+        self.write(NonConst {
+            mark: (o.with(|__s| __s.mark) + 1),
+        });
+    }
+    fn new_2(&self, o: Ptr<NonConst>) {
+        self.write(NonConst {
+            mark: (o.with(|__s| __s.mark) + 10),
+        });
+    }
     fn copy_assign(&self, _a0: Ptr<NonConst>) -> Ptr<NonConst> {
         field!((*self), mark).write({ _a0.with(|__s| __s.mark) });
         return (*self).clone();
     }
 }
 pub trait OutOfLineImpl {
+    fn new(&self, v: i32);
+    fn copy_from(&self, o: Ptr<OutOfLine>);
     fn copy_assign(&self, _a0: Ptr<OutOfLine>) -> Ptr<OutOfLine>;
 }
 impl OutOfLineImpl for Ptr<OutOfLine> {
+    fn new(&self, mut v: i32) {
+        self.write(OutOfLine { v: v });
+    }
+    fn copy_from(&self, o: Ptr<OutOfLine>) {
+        self.write(OutOfLine {
+            v: (o.with(|__s| __s.v) + 100),
+        });
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn copy_assign(&self, _a0: Ptr<OutOfLine>) -> Ptr<OutOfLine> {
         field!((*self), v).write({ _a0.with(|__s| __s.v) });
         return (*self).clone();
     }
 }
+pub trait OwnerImpl {
+    fn move_from(&self, _a0: Ptr<Owner>);
+}
+impl OwnerImpl for Ptr<Owner> {
+    fn move_from(&self, _a0: Ptr<Owner>) {
+        self.write(Owner {
+            box_: {
+                let __v: Value<Box_int_> = Rc::new(RefCell::new(<Box_int_>::zero_init()));
+                Box_int_Impl::move_from(&__v.as_pointer(), { field_ptr!(_a0, box_) });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+        });
+    }
+}
 pub trait TrackedImpl {
+    fn copy_from(&self, o: Ptr<Tracked>);
     fn copy_assign(&self, o: Ptr<Tracked>) -> Ptr<Tracked>;
 }
 impl TrackedImpl for Ptr<Tracked> {
+    fn copy_from(&self, o: Ptr<Tracked>) {
+        self.write(Tracked { copied_from: 0 });
+        field!(o, copied_from).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+    }
     fn copy_assign(&self, o: Ptr<Tracked>) -> Ptr<Tracked> {
         field!(o, copied_from).with_mut(|__v| {
             __v.prefix_inc();

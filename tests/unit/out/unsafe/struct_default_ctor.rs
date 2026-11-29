@@ -13,8 +13,8 @@ pub struct S {
     pub b: bool,
 }
 impl S {
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self { a: 11, b: true });
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(S { a: 11, b: true });
     }
 }
 impl Default for S {
@@ -22,7 +22,7 @@ impl Default for S {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-                S::new(__v.as_mut_ptr());
+                S::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -65,7 +65,7 @@ unsafe fn main_0() -> i32 {
     assert!((d).is_null());
     let mut s: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(__v.as_mut_ptr());
+        S::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     assert!(((s.a) == (11)));

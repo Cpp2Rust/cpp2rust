@@ -14,18 +14,18 @@ pub struct Tracked {
     pub v: i32,
 }
 impl Tracked {
-    pub unsafe fn new_2(this: *mut Self) {
-        this.write(Self { v: 0 });
+    pub unsafe fn new_2(&mut self) {
+        (self as *mut Self).write(Tracked { v: 0 });
     }
-    pub unsafe fn new_1(this: *mut Self, mut v: i32) {
-        this.write(Self { v: v });
+    pub unsafe fn new_1(&mut self, mut v: i32) {
+        (self as *mut Self).write(Tracked { v: v });
     }
-    pub unsafe fn copy_from(this: *mut Self, o: *const Tracked) {
-        this.write(Self { v: (*o).v });
+    pub unsafe fn copy_from(&mut self, o: *const Tracked) {
+        (self as *mut Self).write(Tracked { v: (*o).v });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn move_from(this: *mut Self, o: *mut Tracked) {
-        this.write(Self { v: (*o).v });
+    pub unsafe fn move_from(&mut self, o: *mut Tracked) {
+        (self as *mut Self).write(Tracked { v: (*o).v });
     }
     pub unsafe fn copy_assign(&mut self, o: *const Tracked) -> *mut Tracked {
         self.v = (*o).v;
@@ -68,7 +68,7 @@ impl Clone for Tracked {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-            Tracked::copy_from(__v.as_mut_ptr(), self as *const Tracked);
+            Tracked::copy_from(&mut *__v.as_mut_ptr(), self as *const Tracked);
             __v.assume_init()
         }
     }
@@ -78,7 +78,7 @@ impl Default for Tracked {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-                Tracked::new_2(__v.as_mut_ptr());
+                Tracked::new_2(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -97,11 +97,11 @@ pub struct MoveOnly {
     pub v: i32,
 }
 impl MoveOnly {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { v: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(MoveOnly { v: v });
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut MoveOnly) {
-        this.write(Self { v: (*_a0).v });
+    pub unsafe fn move_from(&mut self, _a0: *mut MoveOnly) {
+        (self as *mut Self).write(MoveOnly { v: (*_a0).v });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut MoveOnly) -> *mut MoveOnly {
         self.v = (*_a0).v;
@@ -144,8 +144,8 @@ pub struct Bag {
     pub items: Vec<Tracked>,
 }
 impl Bag {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Bag) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Bag) {
+        (self as *mut Self).write(Bag {
             items: std::mem::take(&mut (*_a0).items),
         });
     }
@@ -196,27 +196,27 @@ unsafe fn main_0() -> i32 {
     let mut arr: [Tracked; 5] = [
         {
             let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-            Tracked::new_1(__v.as_mut_ptr(), { 3 });
+            Tracked::new_1(&mut *__v.as_mut_ptr(), { 3 });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-            Tracked::new_1(__v.as_mut_ptr(), { 1 });
+            Tracked::new_1(&mut *__v.as_mut_ptr(), { 1 });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-            Tracked::new_1(__v.as_mut_ptr(), { 4 });
+            Tracked::new_1(&mut *__v.as_mut_ptr(), { 4 });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-            Tracked::new_1(__v.as_mut_ptr(), { 1 });
+            Tracked::new_1(&mut *__v.as_mut_ptr(), { 1 });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-            Tracked::new_1(__v.as_mut_ptr(), { 5 });
+            Tracked::new_1(&mut *__v.as_mut_ptr(), { 5 });
             __v.assume_init()
         },
     ];
@@ -250,22 +250,22 @@ unsafe fn main_0() -> i32 {
     };
     vec_.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new_1(__v.as_mut_ptr(), { 2 });
+        Tracked::new_1(&mut *__v.as_mut_ptr(), { 2 });
         __v.assume_init()
     });
     vec_.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new_1(__v.as_mut_ptr(), { 7 });
+        Tracked::new_1(&mut *__v.as_mut_ptr(), { 7 });
         __v.assume_init()
     });
     vec_.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new_1(__v.as_mut_ptr(), { 1 });
+        Tracked::new_1(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     });
     vec_.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new_1(__v.as_mut_ptr(), { 8 });
+        Tracked::new_1(&mut *__v.as_mut_ptr(), { 8 });
         __v.assume_init()
     });
     {
@@ -388,17 +388,17 @@ unsafe fn main_0() -> i32 {
     let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| <Bag>::default());
     bags[(0) as usize].items.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new_1(__v.as_mut_ptr(), { 1 });
+        Tracked::new_1(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     });
     bags[(0) as usize].items.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new_1(__v.as_mut_ptr(), { 2 });
+        Tracked::new_1(&mut *__v.as_mut_ptr(), { 2 });
         __v.assume_init()
     });
     bags[(2) as usize].items.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new_1(__v.as_mut_ptr(), { 3 });
+        Tracked::new_1(&mut *__v.as_mut_ptr(), { 3 });
         __v.assume_init()
     });
     {
@@ -425,17 +425,17 @@ unsafe fn main_0() -> i32 {
     let mut bag_vec: Vec<Bag> = Vec::from_fn(3_usize, |_| <Bag>::default());
     bag_vec[(1_usize)].items.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new_1(__v.as_mut_ptr(), { 4 });
+        Tracked::new_1(&mut *__v.as_mut_ptr(), { 4 });
         __v.assume_init()
     });
     bag_vec[(1_usize)].items.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new_1(__v.as_mut_ptr(), { 5 });
+        Tracked::new_1(&mut *__v.as_mut_ptr(), { 5 });
         __v.assume_init()
     });
     bag_vec[(2_usize)].items.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::new_1(__v.as_mut_ptr(), { 6 });
+        Tracked::new_1(&mut *__v.as_mut_ptr(), { 6 });
         __v.assume_init()
     });
     {
@@ -517,17 +517,17 @@ unsafe fn main_0() -> i32 {
     let mut moves: Vec<MoveOnly> = Vec::new();
     moves.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 3 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 3 });
         __v.assume_init()
     });
     moves.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 1 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     });
     moves.push_mut({
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 2 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 2 });
         __v.assume_init()
     });
     {

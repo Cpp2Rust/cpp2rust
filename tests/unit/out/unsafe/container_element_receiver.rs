@@ -13,8 +13,8 @@ pub struct Holder {
     pub vec_: Vec<i32>,
 }
 impl Holder {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Holder) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
+        (self as *mut Self).write(Holder {
             ref_: (*_a0).ref_,
             vec_: std::mem::take(&mut (*_a0).vec_),
         });

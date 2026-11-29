@@ -383,11 +383,6 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     #[offset(0)]
     pub untouched: i32,
 }
-impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    pub fn new(this: Ptr<Self>) {
-        this.write(Self { untouched: 0_i32 });
-    }
-}
 impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     fn default() -> Self {
         {
@@ -396,7 +391,7 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
                     Rc::new(RefCell::new(
                         <p9_1_2_zero_then_default_initialized_LeavesMemberAlone>::zero_init(),
                     ));
-                p9_1_2_zero_then_default_initialized_LeavesMemberAlone::new(__v.as_pointer());
+                p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl::new(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -444,6 +439,16 @@ fn main_0() -> i32 {
     ({ test_23() });
     ({ test_24() });
     return 0;
+}
+pub trait p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl {
+    fn new(&self);
+}
+impl p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl
+    for Ptr<p9_1_2_zero_then_default_initialized_LeavesMemberAlone>
+{
+    fn new(&self) {
+        self.write(p9_1_2_zero_then_default_initialized_LeavesMemberAlone { untouched: 0_i32 });
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = static_pm_0.with(|_| ());

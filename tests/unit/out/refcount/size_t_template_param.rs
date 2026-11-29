@@ -17,26 +17,12 @@ pub struct PtrCtor_unsigned_long_ {
     #[offset(0)]
     pub v: u64,
 }
-impl PtrCtor_unsigned_long_ {
-    pub fn new(this: Ptr<Self>, mut p: Ptr<u64>) {
-        this.write(Self {
-            v: (elem!(p, 1).read()),
-        });
-    }
-}
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
 #[cpp_from(u64, new, ptr)]
 #[byte_size(8)]
 pub struct RefCtor_unsigned_long_ {
     #[offset(0)]
     pub v: u64,
-}
-impl RefCtor_unsigned_long_ {
-    pub fn new(this: Ptr<Self>, x: Ptr<u64>) {
-        this.write(Self {
-            v: (x.read()).wrapping_add(1_u64),
-        });
-    }
 }
 pub fn neg_ll_1() -> i64 {
     return -9000000_i64;
@@ -59,7 +45,9 @@ fn main_0() -> i32 {
     let mut pc: PtrCtor_unsigned_long_ = {
         let __v: Value<PtrCtor_unsigned_long_> =
             Rc::new(RefCell::new(<PtrCtor_unsigned_long_>::zero_init()));
-        PtrCtor_unsigned_long_::new(__v.as_pointer(), { (a2.decay()).reinterpret_cast::<u64>() });
+        PtrCtor_unsigned_long_Impl::new(&__v.as_pointer(), {
+            (a2.decay()).reinterpret_cast::<u64>()
+        });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((pc.v == 5_u64));
@@ -67,7 +55,7 @@ fn main_0() -> i32 {
     let mut rc: RefCtor_unsigned_long_ = {
         let __v: Value<RefCtor_unsigned_long_> =
             Rc::new(RefCell::new(<RefCtor_unsigned_long_>::zero_init()));
-        RefCtor_unsigned_long_::new(__v.as_pointer(), {
+        RefCtor_unsigned_long_Impl::new(&__v.as_pointer(), {
             (v1.as_pointer()).reinterpret_cast::<u64>()
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -77,5 +65,25 @@ fn main_0() -> i32 {
     assert!(((({ neg_char_2() }) as i32) == ((b'\x80' as i8) as i32)));
     assert!((({ neg_int_3() }) == -1_i32));
     return 0;
+}
+pub trait PtrCtor_unsigned_long_Impl {
+    fn new(&self, p: Ptr<u64>);
+}
+impl PtrCtor_unsigned_long_Impl for Ptr<PtrCtor_unsigned_long_> {
+    fn new(&self, mut p: Ptr<u64>) {
+        self.write(PtrCtor_unsigned_long_ {
+            v: (elem!(p, 1).read()),
+        });
+    }
+}
+pub trait RefCtor_unsigned_long_Impl {
+    fn new(&self, x: Ptr<u64>);
+}
+impl RefCtor_unsigned_long_Impl for Ptr<RefCtor_unsigned_long_> {
+    fn new(&self, x: Ptr<u64>) {
+        self.write(RefCtor_unsigned_long_ {
+            v: (x.read()).wrapping_add(1_u64),
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

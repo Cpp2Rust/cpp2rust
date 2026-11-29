@@ -16,13 +16,6 @@ pub struct NonTrivial {
     #[byte_size(24)]
     pub data: Vec<i32>,
 }
-impl NonTrivial {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<NonTrivial>) {
-        this.write(Self {
-            data: field!(_a0, data).with_mut(std::mem::take),
-        });
-    }
-}
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
 thread_local!(
@@ -44,13 +37,6 @@ pub struct NonCopyable {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Option<Value<i32>>,
-}
-impl NonCopyable {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<NonCopyable>) {
-        this.write(Self {
-            value: field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()),
-        });
-    }
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
 pub fn main() {
@@ -112,9 +98,15 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait NonCopyableImpl {
+    fn move_from(&self, _a0: Ptr<NonCopyable>);
     fn move_assign(&self, _a0: Ptr<NonCopyable>) -> Ptr<NonCopyable>;
 }
 impl NonCopyableImpl for Ptr<NonCopyable> {
+    fn move_from(&self, _a0: Ptr<NonCopyable>) {
+        self.write(NonCopyable {
+            value: field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<NonCopyable>) -> Ptr<NonCopyable> {
         field!((*self), value).with_mut(|__b0| {
             (*__b0) = field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
@@ -123,9 +115,15 @@ impl NonCopyableImpl for Ptr<NonCopyable> {
     }
 }
 pub trait NonTrivialImpl {
+    fn move_from(&self, _a0: Ptr<NonTrivial>);
     fn move_assign(&self, _a0: Ptr<NonTrivial>) -> Ptr<NonTrivial>;
 }
 impl NonTrivialImpl for Ptr<NonTrivial> {
+    fn move_from(&self, _a0: Ptr<NonTrivial>) {
+        self.write(NonTrivial {
+            data: field!(_a0, data).with_mut(std::mem::take),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<NonTrivial>) -> Ptr<NonTrivial> {
         field!((*self), data).with_mut(|__b0| {
             (*__b0) = field!(_a0, data).with_mut(std::mem::take);

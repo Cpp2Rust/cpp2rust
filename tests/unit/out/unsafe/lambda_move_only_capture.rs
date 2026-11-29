@@ -13,13 +13,13 @@ pub struct Owner {
     pub p: *mut i32,
 }
 impl Owner {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(Owner {
             p: (Box::leak(Box::new(v)) as *mut i32),
         });
     }
-    pub unsafe fn move_from(this: *mut Self, o: *mut Owner) {
-        this.write(Self { p: (*o).p });
+    pub unsafe fn move_from(&mut self, o: *mut Owner) {
+        (self as *mut Self).write(Owner { p: (*o).p });
         (*o).p = std::ptr::null_mut();
     }
     pub unsafe fn destructor(&mut self) {
@@ -35,7 +35,7 @@ impl Owner {
             {
                 let self_: Owner = {
                     let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-                    Owner::move_from(__v.as_mut_ptr(), { &mut (*(self as *mut Owner)) });
+                    Owner::move_from(&mut *__v.as_mut_ptr(), { &mut (*(self as *mut Owner)) });
                     __v.assume_init()
                 };
             },
@@ -54,7 +54,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut o: Owner = {
         let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-        Owner::new(__v.as_mut_ptr(), { 5 });
+        Owner::new(&mut *__v.as_mut_ptr(), { 5 });
         __v.assume_init()
     };
     let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe { (*__p).destructor() });
@@ -62,7 +62,7 @@ unsafe fn main_0() -> i32 {
         {
             let h: Owner = {
                 let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-                Owner::move_from(__v.as_mut_ptr(), { &mut o });
+                Owner::move_from(&mut *__v.as_mut_ptr(), { &mut o });
                 __v.assume_init()
             };
         },
@@ -81,7 +81,7 @@ unsafe fn main_0() -> i32 {
         {
             let h: Owner = {
                 let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-                Owner::new(__v.as_mut_ptr(), { 7 });
+                Owner::new(&mut *__v.as_mut_ptr(), { 7 });
                 __v.assume_init()
             };
             let total: *mut i32 = &mut total;
@@ -98,7 +98,7 @@ unsafe fn main_0() -> i32 {
     assert!(((total) == (7)));
     let mut o2: Owner = {
         let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-        Owner::new(__v.as_mut_ptr(), { 9 });
+        Owner::new(&mut *__v.as_mut_ptr(), { 9 });
         __v.assume_init()
     };
     let _dtor_o2 = std::mem::DropGuard::new(&raw mut o2, |__p| unsafe { (*__p).destructor() });

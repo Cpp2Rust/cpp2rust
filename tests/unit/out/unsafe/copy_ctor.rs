@@ -14,11 +14,11 @@ pub struct Counted {
     pub v: i32,
 }
 impl Counted {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { v: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(Counted { v: v });
     }
-    pub unsafe fn copy_from(this: *mut Self, o: *const Counted) {
-        this.write(Self { v: (*o).v });
+    pub unsafe fn copy_from(&mut self, o: *const Counted) {
+        (self as *mut Self).write(Counted { v: (*o).v });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Counted) -> *mut Counted {
@@ -30,7 +30,7 @@ impl Clone for Counted {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-            Counted::copy_from(__v.as_mut_ptr(), self as *const Counted);
+            Counted::copy_from(&mut *__v.as_mut_ptr(), self as *const Counted);
             __v.assume_init()
         }
     }
@@ -41,16 +41,16 @@ pub struct NonConst {
     pub mark: i32,
 }
 impl NonConst {
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self { mark: 0 });
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(NonConst { mark: 0 });
     }
-    pub unsafe fn new_1(this: *mut Self, o: *mut NonConst) {
-        this.write(Self {
+    pub unsafe fn new_1(&mut self, o: *mut NonConst) {
+        (self as *mut Self).write(NonConst {
             mark: (((*o).mark) + (1)),
         });
     }
-    pub unsafe fn new_2(this: *mut Self, o: *const NonConst) {
-        this.write(Self {
+    pub unsafe fn new_2(&mut self, o: *const NonConst) {
+        (self as *mut Self).write(NonConst {
             mark: (((*o).mark) + (10)),
         });
     }
@@ -63,7 +63,10 @@ impl Clone for NonConst {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<NonConst>::uninit();
-            NonConst::new_1(__v.as_mut_ptr(), self as *const NonConst as *mut NonConst);
+            NonConst::new_1(
+                &mut *__v.as_mut_ptr(),
+                self as *const NonConst as *mut NonConst,
+            );
             __v.assume_init()
         }
     }
@@ -73,7 +76,7 @@ impl Default for NonConst {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<NonConst>::uninit();
-                NonConst::new(__v.as_mut_ptr());
+                NonConst::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -86,11 +89,11 @@ pub struct Ignored {
     pub v: i32,
 }
 impl Ignored {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { v: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(Ignored { v: v });
     }
-    pub unsafe fn copy_from(this: *mut Self, _a0: *const Ignored) {
-        this.write(Self { v: -1_i32 });
+    pub unsafe fn copy_from(&mut self, _a0: *const Ignored) {
+        (self as *mut Self).write(Ignored { v: -1_i32 });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Ignored) -> *mut Ignored {
@@ -102,7 +105,7 @@ impl Clone for Ignored {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<Ignored>::uninit();
-            Ignored::copy_from(__v.as_mut_ptr(), self as *const Ignored);
+            Ignored::copy_from(&mut *__v.as_mut_ptr(), self as *const Ignored);
             __v.assume_init()
         }
     }
@@ -137,21 +140,21 @@ pub struct Box_int_ {
     pub val: i32,
 }
 impl Box_int_ {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { val: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(Box_int_ { val: v });
     }
-    pub unsafe fn copy_from(this: *mut Self, o: *const Box_int_) {
-        this.write(Self { val: (*o).val });
+    pub unsafe fn copy_from(&mut self, o: *const Box_int_) {
+        (self as *mut Self).write(Box_int_ { val: (*o).val });
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Box_int_) {
-        this.write(Self { val: (*_a0).val });
+    pub unsafe fn move_from(&mut self, _a0: *mut Box_int_) {
+        (self as *mut Self).write(Box_int_ { val: (*_a0).val });
     }
 }
 impl Clone for Box_int_ {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<Box_int_>::uninit();
-            Box_int_::copy_from(__v.as_mut_ptr(), self as *const Box_int_);
+            Box_int_::copy_from(&mut *__v.as_mut_ptr(), self as *const Box_int_);
             __v.assume_init()
         }
     }
@@ -162,11 +165,11 @@ pub struct Owner {
     pub box_: Box_int_,
 }
 impl Owner {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Owner) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Owner) {
+        (self as *mut Self).write(Owner {
             box_: {
                 let mut __v = ::std::mem::MaybeUninit::<Box_int_>::uninit();
-                Box_int_::move_from(__v.as_mut_ptr(), { &mut (*_a0).box_ });
+                Box_int_::move_from(&mut *__v.as_mut_ptr(), { &mut (*_a0).box_ });
                 __v.assume_init()
             },
         });
@@ -179,11 +182,11 @@ pub struct OutOfLine {
     pub v: i32,
 }
 impl OutOfLine {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { v: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(OutOfLine { v: v });
     }
-    pub unsafe fn copy_from(this: *mut Self, o: *const OutOfLine) {
-        this.write(Self {
+    pub unsafe fn copy_from(&mut self, o: *const OutOfLine) {
+        (self as *mut Self).write(OutOfLine {
             v: (((*o).v) + (100)),
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
@@ -197,7 +200,7 @@ impl Clone for OutOfLine {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<OutOfLine>::uninit();
-            OutOfLine::copy_from(__v.as_mut_ptr(), self as *const OutOfLine);
+            OutOfLine::copy_from(&mut *__v.as_mut_ptr(), self as *const OutOfLine);
             __v.assume_init()
         }
     }
@@ -209,8 +212,8 @@ pub struct Tracked {
     pub copied_from: i32,
 }
 impl Tracked {
-    pub unsafe fn copy_from(this: *mut Self, o: *const Tracked) {
-        this.write(Self { copied_from: 0 });
+    pub unsafe fn copy_from(&mut self, o: *const Tracked) {
+        (self as *mut Self).write(Tracked { copied_from: 0 });
         (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, o: *const Tracked) -> *mut Tracked {
@@ -222,7 +225,7 @@ impl Clone for Tracked {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-            Tracked::copy_from(__v.as_mut_ptr(), self as *const Tracked);
+            Tracked::copy_from(&mut *__v.as_mut_ptr(), self as *const Tracked);
             __v.assume_init()
         }
     }
@@ -241,12 +244,12 @@ pub unsafe fn by_value_2(mut c: Counted) -> i32 {
 pub unsafe fn make_3(mut v: i32) -> Counted {
     let mut c: Counted = {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::new(__v.as_mut_ptr(), { v });
+        Counted::new(&mut *__v.as_mut_ptr(), { v });
         __v.assume_init()
     };
     return {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::copy_from(__v.as_mut_ptr(), { &c });
+        Counted::copy_from(&mut *__v.as_mut_ptr(), { &c });
         __v.assume_init()
     };
 }
@@ -259,22 +262,22 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Counted = {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::new(__v.as_mut_ptr(), { 1 });
+        Counted::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let mut b: Counted = {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::copy_from(__v.as_mut_ptr(), { &a });
+        Counted::copy_from(&mut *__v.as_mut_ptr(), { &a });
         __v.assume_init()
     };
     let mut c: Counted = {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::copy_from(__v.as_mut_ptr(), { &a });
+        Counted::copy_from(&mut *__v.as_mut_ptr(), { &a });
         __v.assume_init()
     };
     let mut d: Counted = {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::copy_from(__v.as_mut_ptr(), { &a });
+        Counted::copy_from(&mut *__v.as_mut_ptr(), { &a });
         __v.assume_init()
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (3)));
@@ -283,7 +286,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             by_value_2({
                 let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-                Counted::copy_from(__v.as_mut_ptr(), { &a });
+                Counted::copy_from(&mut *__v.as_mut_ptr(), { &a });
                 __v.assume_init()
             })
         }) == (1))
@@ -294,19 +297,19 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
     let mut f: Counted = {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::new(__v.as_mut_ptr(), { 6 });
+        Counted::new(&mut *__v.as_mut_ptr(), { 6 });
         __v.assume_init()
     };
     assert!(((f.v) == (6)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
     let g: Counted = {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::new(__v.as_mut_ptr(), { 7 });
+        Counted::new(&mut *__v.as_mut_ptr(), { 7 });
         __v.assume_init()
     };
     let mut h: Counted = {
         let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-        Counted::copy_from(__v.as_mut_ptr(), { &g });
+        Counted::copy_from(&mut *__v.as_mut_ptr(), { &g });
         __v.assume_init()
     };
     assert!(((h.v) == (7)));
@@ -314,18 +317,18 @@ unsafe fn main_0() -> i32 {
     let mut hold: Holder = Holder {
         c: {
             let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-            Counted::new(__v.as_mut_ptr(), { 8 });
+            Counted::new(&mut *__v.as_mut_ptr(), { 8 });
             __v.assume_init()
         },
         arr: [
             {
                 let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-                Counted::new(__v.as_mut_ptr(), { 9 });
+                Counted::new(&mut *__v.as_mut_ptr(), { 9 });
                 __v.assume_init()
             },
             {
                 let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-                Counted::new(__v.as_mut_ptr(), { 10 });
+                Counted::new(&mut *__v.as_mut_ptr(), { 10 });
                 __v.assume_init()
             },
         ],
@@ -345,12 +348,12 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (10)));
     let mut i1: Ignored = {
         let mut __v = ::std::mem::MaybeUninit::<Ignored>::uninit();
-        Ignored::new(__v.as_mut_ptr(), { 1 });
+        Ignored::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let mut i2: Ignored = {
         let mut __v = ::std::mem::MaybeUninit::<Ignored>::uninit();
-        Ignored::copy_from(__v.as_mut_ptr(), { &i1 });
+        Ignored::copy_from(&mut *__v.as_mut_ptr(), { &i1 });
         __v.assume_init()
     };
     assert!(((i1.v) == (1)) && ((i2.v) == (-1_i32)));
@@ -358,46 +361,46 @@ unsafe fn main_0() -> i32 {
     let mut o: Owner = Owner {
         box_: {
             let mut __v = ::std::mem::MaybeUninit::<Box_int_>::uninit();
-            Box_int_::new(__v.as_mut_ptr(), { 3 });
+            Box_int_::new(&mut *__v.as_mut_ptr(), { 3 });
             __v.assume_init()
         },
     };
     let mut o2: Owner = {
         let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-        Owner::move_from(__v.as_mut_ptr(), { &mut o });
+        Owner::move_from(&mut *__v.as_mut_ptr(), { &mut o });
         __v.assume_init()
     };
     assert!(((o2.box_.val) == (3)));
     let mut ol1: OutOfLine = {
         let mut __v = ::std::mem::MaybeUninit::<OutOfLine>::uninit();
-        OutOfLine::new(__v.as_mut_ptr(), { 5 });
+        OutOfLine::new(&mut *__v.as_mut_ptr(), { 5 });
         __v.assume_init()
     };
     let mut ol2: OutOfLine = {
         let mut __v = ::std::mem::MaybeUninit::<OutOfLine>::uninit();
-        OutOfLine::copy_from(__v.as_mut_ptr(), { &ol1 });
+        OutOfLine::copy_from(&mut *__v.as_mut_ptr(), { &ol1 });
         __v.assume_init()
     };
     assert!(((ol2.v) == (105)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (12)));
     let mut n: NonConst = {
         let mut __v = ::std::mem::MaybeUninit::<NonConst>::uninit();
-        NonConst::new(__v.as_mut_ptr());
+        NonConst::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     let mut n1: NonConst = {
         let mut __v = ::std::mem::MaybeUninit::<NonConst>::uninit();
-        NonConst::new_1(__v.as_mut_ptr(), { &mut n });
+        NonConst::new_1(&mut *__v.as_mut_ptr(), { &mut n });
         __v.assume_init()
     };
     let cn: NonConst = {
         let mut __v = ::std::mem::MaybeUninit::<NonConst>::uninit();
-        NonConst::new(__v.as_mut_ptr());
+        NonConst::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     let mut n2: NonConst = {
         let mut __v = ::std::mem::MaybeUninit::<NonConst>::uninit();
-        NonConst::new_2(__v.as_mut_ptr(), { &cn });
+        NonConst::new_2(&mut *__v.as_mut_ptr(), { &cn });
         __v.assume_init()
     };
     assert!(((n1.mark) == (1)));
@@ -405,7 +408,7 @@ unsafe fn main_0() -> i32 {
     let mut t1: Tracked = <Tracked>::default();
     let mut t2: Tracked = {
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::copy_from(__v.as_mut_ptr(), { &t1 });
+        Tracked::copy_from(&mut *__v.as_mut_ptr(), { &t1 });
         __v.assume_init()
     };
     (unsafe { Tracked::copy_assign(&mut t2, &t1) });
@@ -413,7 +416,7 @@ unsafe fn main_0() -> i32 {
     let ct: Tracked = <Tracked>::default();
     let mut t3: Tracked = {
         let mut __v = ::std::mem::MaybeUninit::<Tracked>::uninit();
-        Tracked::copy_from(__v.as_mut_ptr(), { &ct });
+        Tracked::copy_from(&mut *__v.as_mut_ptr(), { &ct });
         __v.assume_init()
     };
     (unsafe { touch_1((&ct as *const Tracked)) });

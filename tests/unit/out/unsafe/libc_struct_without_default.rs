@@ -13,8 +13,8 @@ pub struct UserDefined {
     pub v: Vec<i32>,
 }
 impl UserDefined {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut UserDefined) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut UserDefined) {
+        (self as *mut Self).write(UserDefined {
             a: (*_a0).a.clone(),
             v: std::mem::take(&mut (*_a0).v),
         });

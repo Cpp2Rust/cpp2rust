@@ -43,7 +43,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(__v.as_mut_ptr(), { 1 });
+        S::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     assert!(((unsafe { S::get(&s,) }) == (1)));
@@ -52,7 +52,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { S::add(&mut s, 2,) }) == (6)));
     let mut derived: Derived = {
         let mut __v = ::std::mem::MaybeUninit::<Derived>::uninit();
-        Derived::new(__v.as_mut_ptr(), { 3 });
+        Derived::new(&mut *__v.as_mut_ptr(), { 3 });
         __v.assume_init()
     };
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
@@ -66,13 +66,13 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl S {
-    pub unsafe fn new(this: *mut Self, mut x: i32) {
-        this.write(Self { v: x });
+    pub unsafe fn new(&mut self, mut x: i32) {
+        (self as *mut Self).write(S { v: x });
     }
 }
 impl Derived {
-    pub unsafe fn new(this: *mut Self, mut factor: i32) {
-        this.write(Self { factor: factor });
+    pub unsafe fn new(&mut self, mut factor: i32) {
+        (self as *mut Self).write(Derived { factor: factor });
     }
 }
 impl S {}

@@ -12,8 +12,8 @@ pub struct Tracker {
     pub tag: i32,
 }
 impl Tracker {
-    pub unsafe fn new(this: *mut Self, mut tag: i32) {
-        this.write(Self { tag: tag });
+    pub unsafe fn new(&mut self, mut tag: i32) {
+        (self as *mut Self).write(Tracker { tag: tag });
         (unsafe { libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag)) });
     }
     pub unsafe fn destructor(&mut self) {
@@ -42,7 +42,7 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
     {
         let __static = {
             let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-            Tracker::new(__v.as_mut_ptr(), { 1 });
+            Tracker::new(&mut *__v.as_mut_ptr(), { 1 });
             __v.assume_init()
         };
         libcc2rs::register_static_destructor(|| {
@@ -64,7 +64,7 @@ static mut never_constructed_2: std::cell::LazyCell<Tracker> =
         {
             let __static = {
                 let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-                Tracker::new(__v.as_mut_ptr(), { 100 });
+                Tracker::new(&mut *__v.as_mut_ptr(), { 100 });
                 __v.assume_init()
             };
             libcc2rs::register_static_destructor(|| {
@@ -80,7 +80,7 @@ pub static mut before_6: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
     {
         let __static = {
             let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-            Tracker::new(__v.as_mut_ptr(), { 2 });
+            Tracker::new(&mut *__v.as_mut_ptr(), { 2 });
             __v.assume_init()
         };
         libcc2rs::register_static_destructor(|| {
@@ -93,7 +93,7 @@ pub static mut after_7: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(
     {
         let __static = {
             let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-            Tracker::new(__v.as_mut_ptr(), {
+            Tracker::new(&mut *__v.as_mut_ptr(), {
                 (((*(unsafe { local_static_during_global_init_4() })).tag) + (1))
             });
             __v.assume_init()
@@ -109,7 +109,7 @@ pub static mut holder_8: std::cell::LazyCell<HoldsTracker> = std::cell::LazyCell
         let __static = HoldsTracker {
             member: {
                 let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-                Tracker::new(__v.as_mut_ptr(), { 5 });
+                Tracker::new(&mut *__v.as_mut_ptr(), { 5 });
                 __v.assume_init()
             },
         };
@@ -128,7 +128,7 @@ pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::ne
     {
         let __static = {
             let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-            Tracker::new(__v.as_mut_ptr(), { 7 });
+            Tracker::new(&mut *__v.as_mut_ptr(), { 7 });
             __v.assume_init()
         };
         libcc2rs::register_static_destructor(|| {
@@ -144,7 +144,7 @@ pub static mut capturing_11: std::cell::LazyCell<FnPtr<fn() -> i32>> =
                 {
                     let captured: Tracker = {
                         let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-                        Tracker::new(__v.as_mut_ptr(), { 8 });
+                        Tracker::new(&mut *__v.as_mut_ptr(), { 8 });
                         __v.assume_init()
                     };
                 },
@@ -183,7 +183,7 @@ static mut during_init_5: std::cell::LazyCell<Tracker> = std::cell::LazyCell::ne
     {
         let __static = {
             let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-            Tracker::new(__v.as_mut_ptr(), { 3 });
+            Tracker::new(&mut *__v.as_mut_ptr(), { 3 });
             __v.assume_init()
         };
         libcc2rs::register_static_destructor(|| {
@@ -196,7 +196,7 @@ static mut during_main_13: std::cell::LazyCell<Tracker> = std::cell::LazyCell::n
     {
         let __static = {
             let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-            Tracker::new(__v.as_mut_ptr(), { 9 });
+            Tracker::new(&mut *__v.as_mut_ptr(), { 9 });
             __v.assume_init()
         };
         libcc2rs::register_static_destructor(|| {

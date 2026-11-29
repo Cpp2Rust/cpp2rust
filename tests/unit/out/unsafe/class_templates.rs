@@ -34,8 +34,8 @@ impl MyContainer_int_ {
             self.vec_.push(a0_clone)
         };
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut MyContainer_int_) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut MyContainer_int_) {
+        (self as *mut Self).write(MyContainer_int_ {
             vec_: std::mem::take(&mut (*_a0).vec_),
         });
     }
@@ -74,8 +74,8 @@ impl MyContainer_char_ {
             self.vec_.push(a0_clone)
         };
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut MyContainer_char_) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut MyContainer_char_) {
+        (self as *mut Self).write(MyContainer_char_ {
             vec_: std::mem::take(&mut (*_a0).vec_),
         });
     }
@@ -114,8 +114,8 @@ impl MyContainer_float_ {
             self.vec_.push(a0_clone)
         };
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut MyContainer_float_) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut MyContainer_float_) {
+        (self as *mut Self).write(MyContainer_float_ {
             vec_: std::mem::take(&mut (*_a0).vec_),
         });
     }

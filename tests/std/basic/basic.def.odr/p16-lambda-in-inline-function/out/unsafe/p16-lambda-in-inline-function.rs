@@ -28,12 +28,12 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
         };
     }
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self { uses: 0 });
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(LifetimeTracked { uses: 0 });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
-    pub unsafe fn copy_from(this: *mut Self, _a0: *const LifetimeTracked) {
-        this.write(Self { uses: 0 });
+    pub unsafe fn copy_from(&mut self, _a0: *const LifetimeTracked) {
+        (self as *mut Self).write(LifetimeTracked { uses: 0 });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
     pub unsafe fn destructor(&mut self) {
@@ -52,7 +52,7 @@ impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-            LifetimeTracked::copy_from(__v.as_mut_ptr(), self as *const LifetimeTracked);
+            LifetimeTracked::copy_from(&mut *__v.as_mut_ptr(), self as *const LifetimeTracked);
             __v.assume_init()
         }
     }
@@ -62,7 +62,7 @@ impl Default for LifetimeTracked {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-                LifetimeTracked::new(__v.as_mut_ptr());
+                LifetimeTracked::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -100,7 +100,7 @@ static mut local_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::
     {
         let __static = {
             let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-            LifetimeTracked::new(__v.as_mut_ptr());
+            LifetimeTracked::new(&mut *__v.as_mut_ptr());
             __v.assume_init()
         };
         libcc2rs::register_static_destructor(|| {

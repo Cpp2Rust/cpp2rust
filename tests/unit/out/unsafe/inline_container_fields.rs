@@ -14,8 +14,8 @@ pub struct Elem {
     pub coeffs: Vec<i16>,
 }
 impl Elem {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Elem) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Elem) {
+        (self as *mut Self).write(Elem {
             id: (*_a0).id,
             hist: std::array::from_fn::<_, 4, _>(|__i: usize| (*_a0).hist[(__i)]),
             coeffs: std::mem::take(&mut (*_a0).coeffs),
@@ -47,8 +47,8 @@ pub struct State {
     pub rows: Vec<Vec<i32>>,
 }
 impl State {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut State) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut State) {
+        (self as *mut Self).write(State {
             count: (*_a0).count,
             grid: std::array::from_fn::<_, 2, _>(|__i: usize| {
                 std::array::from_fn::<_, 3, _>(|__i2: usize| (*_a0).grid[(__i)][(__i2)])
@@ -157,12 +157,12 @@ pub struct Counted {
     pub v: i32,
 }
 impl Counted {
-    pub unsafe fn copy_from(this: *mut Self, o: *const Counted) {
-        this.write(Self { v: (*o).v });
+    pub unsafe fn copy_from(&mut self, o: *const Counted) {
+        (self as *mut Self).write(Counted { v: (*o).v });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
-    pub unsafe fn move_from(this: *mut Self, o: *mut Counted) {
-        this.write(Self { v: (*o).v });
+    pub unsafe fn move_from(&mut self, o: *mut Counted) {
+        (self as *mut Self).write(Counted { v: (*o).v });
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
     }
@@ -182,7 +182,7 @@ impl Clone for Counted {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<Counted>::uninit();
-            Counted::copy_from(__v.as_mut_ptr(), self as *const Counted);
+            Counted::copy_from(&mut *__v.as_mut_ptr(), self as *const Counted);
             __v.assume_init()
         }
     }
@@ -266,7 +266,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut moved: State = {
         let mut __v = ::std::mem::MaybeUninit::<State>::uninit();
-        State::move_from(__v.as_mut_ptr(), { &mut t });
+        State::move_from(&mut *__v.as_mut_ptr(), { &mut t });
         __v.assume_init()
     };
     assert!(

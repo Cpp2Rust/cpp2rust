@@ -13,8 +13,8 @@ pub struct Celsius {
     pub degrees: i32,
 }
 impl Celsius {
-    pub unsafe fn new(this: *mut Self, mut d: i32) {
-        this.write(Self { degrees: d });
+    pub unsafe fn new(&mut self, mut d: i32) {
+        (self as *mut Self).write(Celsius { degrees: d });
     }
 }
 #[repr(C)]
@@ -35,8 +35,8 @@ pub struct Label {
     pub id: i32,
 }
 impl Label {
-    pub unsafe fn new(this: *mut Self, c: *const Celsius) {
-        this.write(Self { id: (*c).degrees });
+    pub unsafe fn new(&mut self, c: *const Celsius) {
+        (self as *mut Self).write(Label { id: (*c).degrees });
     }
 }
 #[repr(C)]
@@ -48,14 +48,14 @@ pub struct Owner {
     pub copied: i32,
 }
 impl Owner {
-    pub unsafe fn new_1(this: *mut Self, c: *const Celsius) {
-        this.write(Self {
+    pub unsafe fn new_1(&mut self, c: *const Celsius) {
+        (self as *mut Self).write(Owner {
             taken: 0,
             copied: (*c).degrees,
         });
     }
-    pub unsafe fn new_2(this: *mut Self, c: *mut Celsius) {
-        this.write(Self {
+    pub unsafe fn new_2(&mut self, c: *mut Celsius) {
+        (self as *mut Self).write(Owner {
             taken: (*c).degrees,
             copied: 0,
         });
@@ -68,8 +68,8 @@ pub struct Holder {
     pub value: i32,
 }
 impl Holder {
-    pub unsafe fn new(this: *mut Self, mut c: Celsius) {
-        this.write(Self { value: c.degrees });
+    pub unsafe fn new(&mut self, mut c: Celsius) {
+        (self as *mut Self).write(Holder { value: c.degrees });
     }
 }
 #[repr(C)]
@@ -79,8 +79,8 @@ pub struct Fallback {
     pub value: i32,
 }
 impl Fallback {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { value: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(Fallback { value: v });
     }
 }
 impl Default for Fallback {
@@ -88,7 +88,7 @@ impl Default for Fallback {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<Fallback>::uninit();
-                Fallback::new(__v.as_mut_ptr(), { -1_i32 });
+                Fallback::new(&mut *__v.as_mut_ptr(), { -1_i32 });
                 __v.assume_init()
             }
         }
@@ -106,14 +106,14 @@ pub struct Observer {
     pub seen: i32,
 }
 impl Observer {
-    pub unsafe fn new(this: *mut Self, c: *mut Counter) {
-        this.write(Self { seen: (*c).hits });
+    pub unsafe fn new(&mut self, c: *mut Counter) {
+        (self as *mut Self).write(Observer { seen: (*c).hits });
         (*c).hits.postfix_inc();
     }
 }
 impl Tag {
-    pub unsafe fn new(this: *mut Self, u: *const Celsius) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, u: *const Celsius) {
+        (self as *mut Self).write(Tag {
             code: (((*u).degrees) + (100)),
         });
     }
@@ -131,10 +131,10 @@ pub struct Name {
     pub len: i32,
 }
 impl Name {
-    pub unsafe fn new(this: *mut Self, mut s: *const libc::c_char) {
-        this.write(Self { len: 0 });
-        'loop_: while ((*s.offset(((*this).len) as isize)) != 0) {
-            (*this).len.prefix_inc();
+    pub unsafe fn new(&mut self, mut s: *const libc::c_char) {
+        (self as *mut Self).write(Name { len: 0 });
+        'loop_: while ((*s.offset((self.len) as isize)) != 0) {
+            self.len.prefix_inc();
         }
     }
 }
@@ -151,12 +151,12 @@ unsafe fn main_0() -> i32 {
     let mut from_ints: (Celsius, Celsius) = (
         {
             let mut __v = ::std::mem::MaybeUninit::<Celsius>::uninit();
-            Celsius::new(__v.as_mut_ptr(), { 1 });
+            Celsius::new(&mut *__v.as_mut_ptr(), { 1 });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<Celsius>::uninit();
-            Celsius::new(__v.as_mut_ptr(), { 2 });
+            Celsius::new(&mut *__v.as_mut_ptr(), { 2 });
             __v.assume_init()
         },
     );
@@ -191,12 +191,12 @@ unsafe fn main_0() -> i32 {
     let mut celsius: (Celsius, Celsius) = (
         {
             let mut __v = ::std::mem::MaybeUninit::<Celsius>::uninit();
-            Celsius::new(__v.as_mut_ptr(), { 10 });
+            Celsius::new(&mut *__v.as_mut_ptr(), { 10 });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<Celsius>::uninit();
-            Celsius::new(__v.as_mut_ptr(), { 11 });
+            Celsius::new(&mut *__v.as_mut_ptr(), { 11 });
             __v.assume_init()
         },
     );
@@ -210,12 +210,12 @@ unsafe fn main_0() -> i32 {
     let mut from_moved_record_pair: (Label, Owner) = match ((&mut (
         {
             let mut __v = ::std::mem::MaybeUninit::<Celsius>::uninit();
-            Celsius::new(__v.as_mut_ptr(), { 12 });
+            Celsius::new(&mut *__v.as_mut_ptr(), { 12 });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<Celsius>::uninit();
-            Celsius::new(__v.as_mut_ptr(), { 13 });
+            Celsius::new(&mut *__v.as_mut_ptr(), { 13 });
             __v.assume_init()
         },
     ) as *mut (Celsius, Celsius)),)
@@ -237,12 +237,12 @@ unsafe fn main_0() -> i32 {
     let mut from_moved_by_value_pair: (Holder, Holder) = match ((&mut (
         {
             let mut __v = ::std::mem::MaybeUninit::<Celsius>::uninit();
-            Celsius::new(__v.as_mut_ptr(), { 14 });
+            Celsius::new(&mut *__v.as_mut_ptr(), { 14 });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<Celsius>::uninit();
-            Celsius::new(__v.as_mut_ptr(), { 15 });
+            Celsius::new(&mut *__v.as_mut_ptr(), { 15 });
             __v.assume_init()
         },
     ) as *mut (Celsius, Celsius)),)
@@ -256,7 +256,7 @@ unsafe fn main_0() -> i32 {
     assert!(((from_moved_by_value_pair.1.value) == (15)));
     let mut defaulted: Fallback = {
         let mut __v = ::std::mem::MaybeUninit::<Fallback>::uninit();
-        Fallback::new(__v.as_mut_ptr(), { -1_i32 });
+        Fallback::new(&mut *__v.as_mut_ptr(), { -1_i32 });
         __v.assume_init()
     };
     assert!(((defaulted.value) == (-1_i32)));
@@ -270,7 +270,7 @@ unsafe fn main_0() -> i32 {
     let mut forwarded_mutable_ref: (Observer, i32) = (
         {
             let mut __v = ::std::mem::MaybeUninit::<Observer>::uninit();
-            Observer::new(__v.as_mut_ptr(), { &mut counter });
+            Observer::new(&mut *__v.as_mut_ptr(), { &mut counter });
             __v.assume_init()
         },
         0,
@@ -285,23 +285,23 @@ unsafe fn main_0() -> i32 {
     assert!(((from_template_ctor.1.code) == (111)));
     let mut lvalue_source: Celsius = {
         let mut __v = ::std::mem::MaybeUninit::<Celsius>::uninit();
-        Celsius::new(__v.as_mut_ptr(), { 16 });
+        Celsius::new(&mut *__v.as_mut_ptr(), { 16 });
         __v.assume_init()
     };
     let mut moved_source: Celsius = {
         let mut __v = ::std::mem::MaybeUninit::<Celsius>::uninit();
-        Celsius::new(__v.as_mut_ptr(), { 17 });
+        Celsius::new(&mut *__v.as_mut_ptr(), { 17 });
         __v.assume_init()
     };
     let mut forwarded_records: (Label, Owner) = (
         {
             let mut __v = ::std::mem::MaybeUninit::<Label>::uninit();
-            Label::new(__v.as_mut_ptr(), { &lvalue_source });
+            Label::new(&mut *__v.as_mut_ptr(), { &lvalue_source });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<Owner>::uninit();
-            Owner::new_2(__v.as_mut_ptr(), { &mut moved_source });
+            Owner::new_2(&mut *__v.as_mut_ptr(), { &mut moved_source });
             __v.assume_init()
         },
     );
@@ -311,12 +311,12 @@ unsafe fn main_0() -> i32 {
     let mut from_string_literals: (Name, Name) = (
         {
             let mut __v = ::std::mem::MaybeUninit::<Name>::uninit();
-            Name::new(__v.as_mut_ptr(), { c"ab".as_ptr() });
+            Name::new(&mut *__v.as_mut_ptr(), { c"ab".as_ptr() });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<Name>::uninit();
-            Name::new(__v.as_mut_ptr(), { c"cde".as_ptr() });
+            Name::new(&mut *__v.as_mut_ptr(), { c"cde".as_ptr() });
             __v.assume_init()
         },
     );

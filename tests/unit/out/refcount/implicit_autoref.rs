@@ -15,13 +15,6 @@ pub struct Holder {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl Holder {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
-        this.write(Self {
-            v: field!(_a0, v).with_mut(std::mem::take),
-        });
-    }
-}
 pub fn write_through_0(mut p: Ptr<i32>) {
     p.write(42);
 }
@@ -72,9 +65,15 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait HolderImpl {
+    fn move_from(&self, _a0: Ptr<Holder>);
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder>;
 }
 impl HolderImpl for Ptr<Holder> {
+    fn move_from(&self, _a0: Ptr<Holder>) {
+        self.write(Holder {
+            v: field!(_a0, v).with_mut(std::mem::take),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), v).with_mut(|__b0| {
             (*__b0) = field!(_a0, v).with_mut(std::mem::take);

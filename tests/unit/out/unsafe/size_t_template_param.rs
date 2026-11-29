@@ -17,8 +17,8 @@ pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
 impl PtrCtor_unsigned_long_ {
-    pub unsafe fn new(this: *mut Self, mut p: *const u64) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, mut p: *const u64) {
+        (self as *mut Self).write(PtrCtor_unsigned_long_ {
             v: (*p.offset((1) as isize)),
         });
     }
@@ -30,8 +30,8 @@ pub struct RefCtor_unsigned_long_ {
     pub v: u64,
 }
 impl RefCtor_unsigned_long_ {
-    pub unsafe fn new(this: *mut Self, x: *const u64) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, x: *const u64) {
+        (self as *mut Self).write(RefCtor_unsigned_long_ {
             v: (*x).wrapping_add(1_u64),
         });
     }
@@ -58,7 +58,7 @@ unsafe fn main_0() -> i32 {
     let mut a2: [usize; 2] = [4_usize, 5_usize];
     let mut pc: PtrCtor_unsigned_long_ = {
         let mut __v = ::std::mem::MaybeUninit::<PtrCtor_unsigned_long_>::uninit();
-        PtrCtor_unsigned_long_::new(__v.as_mut_ptr(), {
+        PtrCtor_unsigned_long_::new(&mut *__v.as_mut_ptr(), {
             ((a2.as_mut_ptr()).cast_const() as *const usize).cast::<u64>()
         });
         __v.assume_init()
@@ -67,7 +67,7 @@ unsafe fn main_0() -> i32 {
     let mut v1: usize = 6_usize;
     let mut rc: RefCtor_unsigned_long_ = {
         let mut __v = ::std::mem::MaybeUninit::<RefCtor_unsigned_long_>::uninit();
-        RefCtor_unsigned_long_::new(__v.as_mut_ptr(), { &*(&raw const v1).cast::<u64>() });
+        RefCtor_unsigned_long_::new(&mut *__v.as_mut_ptr(), { &*(&raw const v1).cast::<u64>() });
         __v.assume_init()
     };
     assert!(((rc.v) == (7_u64)));

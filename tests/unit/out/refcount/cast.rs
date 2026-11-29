@@ -63,14 +63,6 @@ pub struct Bag {
     #[byte_size(24)]
     pub items: Vec<i32>,
 }
-impl Bag {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Bag>) {
-        this.write(Self {
-            n: { (*_a0.upgrade().deref()).n },
-            items: field!(_a0, items).with_mut(std::mem::take),
-        });
-    }
-}
 pub fn adjacent_arrays_0() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
     let b: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([5, 6, 7, 8])));
@@ -512,9 +504,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait BagImpl {
+    fn move_from(&self, _a0: Ptr<Bag>);
     fn move_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag>;
 }
 impl BagImpl for Ptr<Bag> {
+    fn move_from(&self, _a0: Ptr<Bag>) {
+        self.write(Bag {
+            n: { (*_a0.upgrade().deref()).n },
+            items: field!(_a0, items).with_mut(std::mem::take),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag> {
         field!((*self), n).write({ { (*_a0.upgrade().deref()).n } });
         field!((*self), items).with_mut(|__b0| {

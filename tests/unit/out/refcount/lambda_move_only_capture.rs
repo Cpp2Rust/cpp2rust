@@ -16,17 +16,6 @@ pub struct Owner {
     #[byte_size(8)]
     pub p: Ptr<i32>,
 }
-impl Owner {
-    pub fn new(this: Ptr<Self>, mut v: i32) {
-        this.write(Self { p: Ptr::alloc(v) });
-    }
-    pub fn move_from(this: Ptr<Self>, o: Ptr<Owner>) {
-        this.write(Self {
-            p: o.with(|__s| __s.p.clone()),
-        });
-        field!(o, p).write(Ptr::<i32>::null());
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -34,7 +23,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let o: Value<Owner> = Rc::new(RefCell::new({
         let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-        Owner::new(__v.as_pointer(), { 5 });
+        OwnerImpl::new(&__v.as_pointer(), { 5 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_o = std::mem::DropGuard::new(o.clone(), |__p| __p.as_pointer().destructor());
@@ -42,7 +31,7 @@ fn main_0() -> i32 {
         {
             let h: Value<Owner> = Rc::new(RefCell::new({
                 let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-                Owner::move_from(__v.as_pointer(), { o.as_pointer() });
+                OwnerImpl::move_from(&__v.as_pointer(), { o.as_pointer() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
@@ -63,7 +52,7 @@ fn main_0() -> i32 {
         {
             let h: Value<Owner> = Rc::new(RefCell::new({
                 let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-                Owner::new(__v.as_pointer(), { 7 });
+                OwnerImpl::new(&__v.as_pointer(), { 7 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
             let total: Ptr<i32> = total.as_pointer();
@@ -84,7 +73,7 @@ fn main_0() -> i32 {
     assert!(({ ((*total.borrow()) == 7) }));
     let o2: Value<Owner> = Rc::new(RefCell::new({
         let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-        Owner::new(__v.as_pointer(), { 9 });
+        OwnerImpl::new(&__v.as_pointer(), { 9 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_o2 = std::mem::DropGuard::new(o2.clone(), |__p| __p.as_pointer().destructor());
@@ -97,10 +86,21 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait OwnerImpl {
+    fn new(&self, v: i32);
+    fn move_from(&self, o: Ptr<Owner>);
     fn destructor(&self);
     fn take(&self) -> FnPtr<fn() -> i32>;
 }
 impl OwnerImpl for Ptr<Owner> {
+    fn new(&self, mut v: i32) {
+        self.write(Owner { p: Ptr::alloc(v) });
+    }
+    fn move_from(&self, o: Ptr<Owner>) {
+        self.write(Owner {
+            p: o.with(|__s| __s.p.clone()),
+        });
+        field!(o, p).write(Ptr::<i32>::null());
+    }
     fn destructor(&self) {
         (*self).with(|__s| __s.p.clone()).delete();
     }
@@ -109,7 +109,7 @@ impl OwnerImpl for Ptr<Owner> {
             {
                 let self_: Value<Owner> = Rc::new(RefCell::new({
                     let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-                    Owner::move_from(__v.as_pointer(), { (*self).clone() });
+                    OwnerImpl::move_from(&__v.as_pointer(), { (*self).clone() });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },

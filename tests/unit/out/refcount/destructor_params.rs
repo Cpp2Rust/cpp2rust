@@ -33,14 +33,6 @@ pub struct Holder {
     #[offset(0)]
     pub v: i32,
 }
-impl Holder {
-    pub fn new(this: Ptr<Self>, s: S) {
-        let s: Value<S> = Rc::new(RefCell::new(s));
-        this.write(Self {
-            v: { (*s.borrow()).v },
-        });
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -65,7 +57,7 @@ fn main_0() -> i32 {
     {
         let h: Value<Holder> = Rc::new(RefCell::new({
             let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-            Holder::new(__v.as_pointer(), { S { v: 3 } });
+            HolderImpl::new(&__v.as_pointer(), { S { v: 3 } });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         assert!(
@@ -80,9 +72,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait HolderImpl {
+    fn new(&self, s: S);
     fn add(&self, s: S) -> i32;
 }
 impl HolderImpl for Ptr<Holder> {
+    fn new(&self, s: S) {
+        let s: Value<S> = Rc::new(RefCell::new(s));
+        self.write(Holder {
+            v: { (*s.borrow()).v },
+        });
+    }
     fn add(&self, s: S) -> i32 {
         let s: Value<S> = Rc::new(RefCell::new(s));
         return ((*self).with(|__s| __s.v) + { (*s.borrow()).v });

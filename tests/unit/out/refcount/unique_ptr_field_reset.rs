@@ -21,14 +21,6 @@ pub struct Holder {
     #[offset(8)]
     pub n: i32,
 }
-impl Holder {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
-        this.write(Self {
-            data: field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()),
-            n: { (*_a0.upgrade().deref()).n },
-        });
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -68,6 +60,7 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn set(&self, p: Ptr<Data>);
+    fn move_from(&self, _a0: Ptr<Holder>);
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder>;
 }
 impl HolderImpl for Ptr<Holder> {
@@ -76,6 +69,12 @@ impl HolderImpl for Ptr<Holder> {
             let _p: Ptr<_> = (p).clone();
             field_ptr!((*self), data).write(_p.to_owned_opt())
         };
+    }
+    fn move_from(&self, _a0: Ptr<Holder>) {
+        self.write(Holder {
+            data: field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()),
+            n: { (*_a0.upgrade().deref()).n },
+        });
     }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), data).with_mut(|__b0| {

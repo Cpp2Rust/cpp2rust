@@ -17,11 +17,11 @@ impl HasConstexprCtor {
     pub unsafe fn reset() {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) = 0;
     }
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { m: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(HasConstexprCtor { m: v });
     }
-    pub unsafe fn copy_from(this: *mut Self, o: *const HasConstexprCtor) {
-        this.write(Self { m: (*o).m });
+    pub unsafe fn copy_from(&mut self, o: *const HasConstexprCtor) {
+        (self as *mut Self).write(HasConstexprCtor { m: (*o).m });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const HasConstexprCtor) -> *mut HasConstexprCtor {
@@ -33,7 +33,7 @@ impl Clone for HasConstexprCtor {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-            HasConstexprCtor::copy_from(__v.as_mut_ptr(), self as *const HasConstexprCtor);
+            HasConstexprCtor::copy_from(&mut *__v.as_mut_ptr(), self as *const HasConstexprCtor);
             __v.assume_init()
         }
     }
@@ -60,12 +60,12 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2))
         };
     }
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self { uses: 0 });
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(LifetimeTracked { uses: 0 });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)).prefix_inc();
     }
-    pub unsafe fn copy_from(this: *mut Self, _a0: *const LifetimeTracked) {
-        this.write(Self { uses: 0 });
+    pub unsafe fn copy_from(&mut self, _a0: *const LifetimeTracked) {
+        (self as *mut Self).write(LifetimeTracked { uses: 0 });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)).prefix_inc();
     }
     pub unsafe fn destructor(&mut self) {
@@ -84,7 +84,7 @@ impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-            LifetimeTracked::copy_from(__v.as_mut_ptr(), self as *const LifetimeTracked);
+            LifetimeTracked::copy_from(&mut *__v.as_mut_ptr(), self as *const LifetimeTracked);
             __v.assume_init()
         }
     }
@@ -94,7 +94,7 @@ impl Default for LifetimeTracked {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-                LifetimeTracked::new(__v.as_mut_ptr());
+                LifetimeTracked::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -105,12 +105,12 @@ pub unsafe fn test_5() {
     let arr: [HasConstexprCtor; 2] = [
         {
             let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-            HasConstexprCtor::new(__v.as_mut_ptr(), { 3 });
+            HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 3 });
             __v.assume_init()
         },
         {
             let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-            HasConstexprCtor::new(__v.as_mut_ptr(), { 4 });
+            HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 4 });
             __v.assume_init()
         },
     ];
@@ -119,12 +119,12 @@ pub unsafe fn test_5() {
             return [
                 {
                     let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-                    HasConstexprCtor::new(__v.as_mut_ptr(), { 3 });
+                    HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 3 });
                     __v.assume_init()
                 },
                 {
                     let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-                    HasConstexprCtor::new(__v.as_mut_ptr(), { 4 });
+                    HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 4 });
                     __v.assume_init()
                 },
             ][(1) as usize]
@@ -139,14 +139,14 @@ pub unsafe fn test_6() {
     (unsafe { HasConstexprCtor::reset() });
     let k: HasConstexprCtor = {
         let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-        HasConstexprCtor::new(__v.as_mut_ptr(), { 5 });
+        HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 5 });
         __v.assume_init()
     };
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
             return {
                 let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-                HasConstexprCtor::new(__v.as_mut_ptr(), { 5 });
+                HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 5 });
                 __v.assume_init()
             }
             .m;
@@ -160,12 +160,12 @@ pub unsafe fn test_7() {
     (unsafe { HasConstexprCtor::reset() });
     let k1: HasConstexprCtor = {
         let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-        HasConstexprCtor::new(__v.as_mut_ptr(), { 7 });
+        HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 7 });
         __v.assume_init()
     };
     let k2: HasConstexprCtor = {
         let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-        HasConstexprCtor::new(__v.as_mut_ptr(), { 9 });
+        HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 9 });
         __v.assume_init()
     };
     let mut f: FnPtr<fn(bool) -> i32> = FnPtr::<fn(bool) -> i32>::new(|mut b: bool| -> i32 {
@@ -173,13 +173,13 @@ pub unsafe fn test_7() {
             return (if b {
                 {
                     let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-                    HasConstexprCtor::new(__v.as_mut_ptr(), { 7 });
+                    HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 7 });
                     __v.assume_init()
                 }
             } else {
                 {
                     let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-                    HasConstexprCtor::new(__v.as_mut_ptr(), { 9 });
+                    HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 9 });
                     __v.assume_init()
                 }
             })
@@ -196,7 +196,7 @@ pub unsafe fn test_9() {
     (unsafe { HasConstexprCtor::reset() });
     let k: HasConstexprCtor = {
         let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-        HasConstexprCtor::new(__v.as_mut_ptr(), { 5 });
+        HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 5 });
         __v.assume_init()
     };
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
@@ -205,7 +205,7 @@ pub unsafe fn test_9() {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut left_8)).prefix_inc();
                 {
                     let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-                    HasConstexprCtor::new(__v.as_mut_ptr(), { 5 });
+                    HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 5 });
                     __v.assume_init()
                 }
             }
@@ -239,7 +239,7 @@ pub static mut global_12: std::cell::LazyCell<LifetimeTracked> =
         {
             let __static = {
                 let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-                LifetimeTracked::new(__v.as_mut_ptr());
+                LifetimeTracked::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             };
             libcc2rs::register_static_destructor(|| {
@@ -266,7 +266,7 @@ pub unsafe fn test_14() {
     (unsafe { LifetimeTracked::reset() });
     let mut t: LifetimeTracked = {
         let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-        LifetimeTracked::new(__v.as_mut_ptr());
+        LifetimeTracked::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { (*__p).destructor() });
@@ -275,7 +275,7 @@ pub unsafe fn test_14() {
         {
             let r: LifetimeTracked = {
                 let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-                LifetimeTracked::copy_from(__v.as_mut_ptr(), { r });
+                LifetimeTracked::copy_from(&mut *__v.as_mut_ptr(), { r });
                 __v.assume_init()
             };
         },
@@ -307,21 +307,21 @@ pub unsafe fn test_16() {
     (unsafe { HasConstexprCtor::reset() });
     let k: HasConstexprCtor = {
         let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-        HasConstexprCtor::new(__v.as_mut_ptr(), { 5 });
+        HasConstexprCtor::new(&mut *__v.as_mut_ptr(), { 5 });
         __v.assume_init()
     };
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
             let k: HasConstexprCtor = {
                 let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-                HasConstexprCtor::copy_from(__v.as_mut_ptr(), { &k });
+                HasConstexprCtor::copy_from(&mut *__v.as_mut_ptr(), { &k });
                 __v.assume_init()
             };
         },
         || -> i32 {
             let mut c: HasConstexprCtor = {
                 let mut __v = ::std::mem::MaybeUninit::<HasConstexprCtor>::uninit();
-                HasConstexprCtor::copy_from(__v.as_mut_ptr(), { &k });
+                HasConstexprCtor::copy_from(&mut *__v.as_mut_ptr(), { &k });
                 __v.assume_init()
             };
             return c.m;
@@ -349,17 +349,17 @@ pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     pub scratch: i32,
 }
 impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(p5_2_mutable_subobject_is_odr_used_HasMutableMember {
             value: v,
             scratch: 0,
         });
     }
     pub unsafe fn copy_from(
-        this: *mut Self,
+        &mut self,
         o: *const p5_2_mutable_subobject_is_odr_used_HasMutableMember,
     ) {
-        this.write(Self {
+        (self as *mut Self).write(p5_2_mutable_subobject_is_odr_used_HasMutableMember {
             value: (*o).value,
             scratch: (*o).scratch,
         });
@@ -381,7 +381,7 @@ impl Clone for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
                 p5_2_mutable_subobject_is_odr_used_HasMutableMember,
             >::uninit();
             p5_2_mutable_subobject_is_odr_used_HasMutableMember::copy_from(
-                __v.as_mut_ptr(),
+                &mut *__v.as_mut_ptr(),
                 self as *const p5_2_mutable_subobject_is_odr_used_HasMutableMember,
             );
             __v.assume_init()
@@ -393,7 +393,7 @@ pub unsafe fn test_19() {
         let mut __v =
             ::std::mem::MaybeUninit::<p5_2_mutable_subobject_is_odr_used_HasMutableMember>::uninit(
             );
-        p5_2_mutable_subobject_is_odr_used_HasMutableMember::new(__v.as_mut_ptr(), { 5 });
+        p5_2_mutable_subobject_is_odr_used_HasMutableMember::new(&mut *__v.as_mut_ptr(), { 5 });
         __v.assume_init()
     };
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
@@ -402,9 +402,10 @@ pub unsafe fn test_19() {
                 let mut __v = ::std::mem::MaybeUninit::<
                     p5_2_mutable_subobject_is_odr_used_HasMutableMember,
                 >::uninit();
-                p5_2_mutable_subobject_is_odr_used_HasMutableMember::copy_from(__v.as_mut_ptr(), {
-                    &k
-                });
+                p5_2_mutable_subobject_is_odr_used_HasMutableMember::copy_from(
+                    &mut *__v.as_mut_ptr(),
+                    { &k },
+                );
                 __v.assume_init()
             };
         },
@@ -450,12 +451,12 @@ pub unsafe fn test_20() {
         p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
             a: {
                 let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-                LifetimeTracked::new(__v.as_mut_ptr());
+                LifetimeTracked::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             },
             b: {
                 let mut __v = ::std::mem::MaybeUninit::<LifetimeTracked>::uninit();
-                LifetimeTracked::new(__v.as_mut_ptr());
+                LifetimeTracked::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             },
         };
@@ -598,8 +599,8 @@ pub static mut t_ctors_27: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 #[derive(Copy, Clone, VaArg, FnPtrArg)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self {});
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(p9_destructor_not_potentially_invoked_HasUndefinedDestructor {});
         (*std::cell::LazyCell::force_mut(&mut *&raw mut t_ctors_27)).prefix_inc();
     }
 }
@@ -610,7 +611,9 @@ impl Default for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
                 let mut __v = ::std::mem::MaybeUninit::<
                     p9_destructor_not_potentially_invoked_HasUndefinedDestructor,
                 >::uninit();
-                p9_destructor_not_potentially_invoked_HasUndefinedDestructor::new(__v.as_mut_ptr());
+                p9_destructor_not_potentially_invoked_HasUndefinedDestructor::new(
+                    &mut *__v.as_mut_ptr(),
+                );
                 __v.assume_init()
             }
         }
@@ -622,7 +625,9 @@ pub unsafe fn test_28() {
             let mut __v = ::std::mem::MaybeUninit::<
                 p9_destructor_not_potentially_invoked_HasUndefinedDestructor,
             >::uninit();
-            p9_destructor_not_potentially_invoked_HasUndefinedDestructor::new(__v.as_mut_ptr());
+            p9_destructor_not_potentially_invoked_HasUndefinedDestructor::new(
+                &mut *__v.as_mut_ptr(),
+            );
             __v.assume_init()
         })) as *mut p9_destructor_not_potentially_invoked_HasUndefinedDestructor);
     assert!(!((p).is_null()));
@@ -636,8 +641,8 @@ pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     pub value: i32,
 }
 impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self { value: 3 });
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(p9_unused_copy_constructor_HasUndefinedCopyCtor { value: 3 });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)).prefix_inc();
     }
 }
@@ -648,7 +653,7 @@ impl Default for p9_unused_copy_constructor_HasUndefinedCopyCtor {
                 let mut __v = ::std::mem::MaybeUninit::<
                     p9_unused_copy_constructor_HasUndefinedCopyCtor,
                 >::uninit();
-                p9_unused_copy_constructor_HasUndefinedCopyCtor::new(__v.as_mut_ptr());
+                p9_unused_copy_constructor_HasUndefinedCopyCtor::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -661,7 +666,7 @@ pub unsafe fn test_31() {
     let mut a: p9_unused_copy_constructor_HasUndefinedCopyCtor = {
         let mut __v =
             ::std::mem::MaybeUninit::<p9_unused_copy_constructor_HasUndefinedCopyCtor>::uninit();
-        p9_unused_copy_constructor_HasUndefinedCopyCtor::new(__v.as_mut_ptr());
+        p9_unused_copy_constructor_HasUndefinedCopyCtor::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     assert!(((unsafe { read_30(&a,) }) == (3)));
@@ -672,8 +677,8 @@ pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 #[derive(Copy, Clone, VaArg, FnPtrArg)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self {});
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(p9_unused_implicit_assignment_HasUndefinedCopyAssignment {});
         (*std::cell::LazyCell::force_mut(&mut *&raw mut m_ctors_32)).prefix_inc();
     }
 }
@@ -684,7 +689,9 @@ impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
                 let mut __v = ::std::mem::MaybeUninit::<
                     p9_unused_implicit_assignment_HasUndefinedCopyAssignment,
                 >::uninit();
-                p9_unused_implicit_assignment_HasUndefinedCopyAssignment::new(__v.as_mut_ptr());
+                p9_unused_implicit_assignment_HasUndefinedCopyAssignment::new(
+                    &mut *__v.as_mut_ptr(),
+                );
                 __v.assume_init()
             }
         }

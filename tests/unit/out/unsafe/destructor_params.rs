@@ -32,8 +32,8 @@ pub struct Holder {
     pub v: i32,
 }
 impl Holder {
-    pub unsafe fn new(this: *mut Self, mut s: S) {
-        this.write(Self { v: s.v });
+    pub unsafe fn new(&mut self, mut s: S) {
+        (self as *mut Self).write(Holder { v: s.v });
     }
     pub unsafe fn add(&self, mut s: S) -> i32 {
         return ((self.v) + (s.v));
@@ -72,7 +72,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut h: Holder = {
             let mut __v = ::std::mem::MaybeUninit::<Holder>::uninit();
-            Holder::new(__v.as_mut_ptr(), { S { v: 3 } });
+            Holder::new(&mut *__v.as_mut_ptr(), { S { v: 3 } });
             __v.assume_init()
         };
         assert!(

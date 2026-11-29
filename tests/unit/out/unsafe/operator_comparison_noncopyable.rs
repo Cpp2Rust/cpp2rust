@@ -19,11 +19,11 @@ pub struct S {
     data_: i32,
 }
 impl S {
-    pub unsafe fn new(this: *mut Self, mut data: i32) {
-        this.write(Self { data_: data });
+    pub unsafe fn new(&mut self, mut data: i32) {
+        (self as *mut Self).write(S { data_: data });
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut S) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut S) {
+        (self as *mut Self).write(S {
             data_: (*_a0).data_,
         });
     }
@@ -61,17 +61,17 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(__v.as_mut_ptr(), { 1 });
+        S::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let mut b: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(__v.as_mut_ptr(), { 2 });
+        S::new(&mut *__v.as_mut_ptr(), { 2 });
         __v.assume_init()
     };
     let mut c: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(__v.as_mut_ptr(), { 1 });
+        S::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     assert!(

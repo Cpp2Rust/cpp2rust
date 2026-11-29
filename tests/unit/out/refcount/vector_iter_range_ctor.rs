@@ -13,11 +13,6 @@ pub struct Degrees {
     #[offset(0)]
     pub value: i32,
 }
-impl Degrees {
-    pub fn new(this: Ptr<Self>, mut v: i32) {
-        this.write(Self { value: v });
-    }
-}
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
 #[cpp_into(i64, to_i64)]
 #[byte_size(4)]
@@ -214,6 +209,14 @@ fn main_0() -> i32 {
     };
     assert!((v8[0_usize] == 40_i64) && (v8[1_usize] == 50_i64));
     return 0;
+}
+pub trait DegreesImpl {
+    fn new(&self, v: i32);
+}
+impl DegreesImpl for Ptr<Degrees> {
+    fn new(&self, mut v: i32) {
+        self.write(Degrees { value: v });
+    }
 }
 pub trait ReadingImpl {
     fn to_i64(&self) -> i64;

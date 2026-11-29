@@ -80,17 +80,6 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     #[byte_size(8)]
     pub name: Ptr<i8>,
 }
-impl p9_func_declared_before_function_body_RecordsConstructorName {
-    pub fn new(this: Ptr<Self>) {
-        this.write(Self {
-            name: Ptr::<i8>::from_string_literal(b"RecordsConstructorName"),
-        });
-        assert!(
-            (this.with(|__s| __s.name.clone())
-                == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
-        );
-    }
-}
 impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
     fn default() -> Self {
         {
@@ -99,7 +88,9 @@ impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
                     Rc::new(RefCell::new(
                         <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
                     ));
-                p9_func_declared_before_function_body_RecordsConstructorName::new(__v.as_pointer());
+                p9_func_declared_before_function_body_RecordsConstructorNameImpl::new(
+                    &__v.as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -132,7 +123,7 @@ pub fn test_6() {
             Rc::new(RefCell::new(
                 <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
             ));
-        p9_func_declared_before_function_body_RecordsConstructorName::new(__v.as_pointer());
+        p9_func_declared_before_function_body_RecordsConstructorNameImpl::new(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!(
@@ -206,5 +197,23 @@ fn main_0() -> i32 {
     ({ test_6() });
     ({ test_7() });
     return 0;
+}
+pub trait p9_func_declared_before_function_body_RecordsConstructorNameImpl {
+    fn new(&self);
+}
+impl p9_func_declared_before_function_body_RecordsConstructorNameImpl
+    for Ptr<p9_func_declared_before_function_body_RecordsConstructorName>
+{
+    fn new(&self) {
+        self.write(
+            p9_func_declared_before_function_body_RecordsConstructorName {
+                name: Ptr::<i8>::from_string_literal(b"RecordsConstructorName"),
+            },
+        );
+        assert!(
+            ((*self).with(|__s| __s.name.clone())
+                == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -14,17 +14,12 @@ pub struct S {
     #[offset(4)]
     pub b: bool,
 }
-impl S {
-    pub fn new(this: Ptr<Self>) {
-        this.write(Self { a: 11, b: true });
-    }
-}
 impl Default for S {
     fn default() -> Self {
         {
             {
                 let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-                S::new(__v.as_pointer());
+                SImpl::new(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -36,7 +31,6 @@ pub struct Declared {
     #[offset(0)]
     pub v: i32,
 }
-impl Declared {}
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(16)]
 pub struct Holder {
@@ -81,7 +75,7 @@ fn main_0() -> i32 {
     assert!((d).is_null());
     let mut s: S = {
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        S::new(__v.as_pointer());
+        SImpl::new(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((s.a == 11));
@@ -101,6 +95,14 @@ fn main_0() -> i32 {
     assert!((elem!(fs, 1).with(|__s| __s.v) == 3));
     fs.delete();
     return 0;
+}
+pub trait SImpl {
+    fn new(&self);
+}
+impl SImpl for Ptr<S> {
+    fn new(&self) {
+        self.write(S { a: 11, b: true });
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = kInit_0.with(|_| ());

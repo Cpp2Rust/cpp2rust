@@ -20,20 +20,12 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-impl Point {
-    pub fn new_1(this: Ptr<Self>) {
-        this.write(Self { x: 0, y: 0 });
-    }
-    pub fn new_2(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        this.write(Self { x: x, y: y });
-    }
-}
 impl Default for Point {
     fn default() -> Self {
         {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                Point::new_1(__v.as_pointer());
+                PointImpl::new_1(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -739,7 +731,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(key1.as_pointer().read())),
                 Rc::new(RefCell::new({
                     let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                    Point::new_2(__v.as_pointer(), { 3 }, { 4 });
+                    PointImpl::new_2(&__v.as_pointer(), { 3 }, { 4 });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })),
             )
@@ -786,7 +778,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(({ (*key8.borrow()) }))),
                 Rc::new(RefCell::new({
                     let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                    Point::new_2(__v.as_pointer(), { 5 }, { 6 });
+                    PointImpl::new_2(&__v.as_pointer(), { 5 }, { 6 });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })),
             )
@@ -931,5 +923,17 @@ fn main_0() -> i32 {
     );
     assert!(({ ((*pk1.borrow()) == 0) && ((*pk2.borrow()) == 0) }));
     return 0;
+}
+pub trait PointImpl {
+    fn new_1(&self);
+    fn new_2(&self, x: i32, y: i32);
+}
+impl PointImpl for Ptr<Point> {
+    fn new_1(&self) {
+        self.write(Point { x: 0, y: 0 });
+    }
+    fn new_2(&self, mut x: i32, mut y: i32) {
+        self.write(Point { x: x, y: y });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

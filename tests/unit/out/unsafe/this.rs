@@ -14,30 +14,30 @@ pub struct S {
     pub self__: *mut S,
 }
 impl S {
-    pub unsafe fn new_1(this: *mut Self, mut a: i32) {
-        this.write(Self {
+    pub unsafe fn new_1(&mut self, mut a: i32) {
+        (self as *mut Self).write(S {
             a_: a,
             self__: std::ptr::null_mut(),
         });
     }
-    pub unsafe fn new_2(this: *mut Self, mut a: i32, mut other: *mut S) {
-        this.write(Self {
+    pub unsafe fn new_2(&mut self, mut a: i32, mut other: *mut S) {
+        (self as *mut Self).write(S {
             a_: a,
             self__: std::ptr::null_mut(),
         });
-        if ((this) == (other)) {
-            (*this).self__ = std::ptr::null_mut();
+        if ((self as *mut S) == (other)) {
+            self.self__ = std::ptr::null_mut();
         } else {
-            (*this).self__ = other;
+            self.self__ = other;
         }
     }
-    pub unsafe fn new_3(this: *mut Self, mut a: i32, mut other: *const S) {
-        this.write(Self {
+    pub unsafe fn new_3(&mut self, mut a: i32, mut other: *const S) {
+        (self as *mut Self).write(S {
             a_: a,
             self__: std::ptr::null_mut(),
         });
-        if (((this).cast_const()) == (other)) {
-            (*this).self__ = std::ptr::null_mut();
+        if (((self as *mut S).cast_const()) == (other)) {
+            self.self__ = std::ptr::null_mut();
         }
     }
     pub unsafe fn returns_this_reference(&mut self) -> *mut S {
@@ -82,7 +82,7 @@ impl S {
     pub unsafe fn reset(&mut self) {
         (*(self as *mut S)) = {
             let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-            S::new_1(__v.as_mut_ptr(), { 0 });
+            S::new_1(&mut *__v.as_mut_ptr(), { 0 });
             __v.assume_init()
         };
     }
@@ -113,9 +113,9 @@ pub struct D {
     pub a_: i32,
 }
 impl D {
-    pub unsafe fn new(this: *mut Self, mut a: i32) {
-        this.write(Self { a_: a });
-        (*this).a_ *= 2;
+    pub unsafe fn new(&mut self, mut a: i32) {
+        (self as *mut Self).write(D { a_: a });
+        self.a_ *= 2;
     }
 }
 pub fn main() {
@@ -127,7 +127,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(__v.as_mut_ptr(), { 1 });
+        S::new_1(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let ref_: *mut S = (unsafe { S::returns_this_reference(&mut s) });
@@ -149,7 +149,7 @@ unsafe fn main_0() -> i32 {
     assert!(((s.a_) == (9)));
     let mut d: D = {
         let mut __v = ::std::mem::MaybeUninit::<D>::uninit();
-        D::new(__v.as_mut_ptr(), { 3 });
+        D::new(&mut *__v.as_mut_ptr(), { 3 });
         __v.assume_init()
     };
     assert!(((d.a_) == (6)));
@@ -157,7 +157,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*cr).a_) == (9)));
     let mut t: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(__v.as_mut_ptr(), { 0 });
+        S::new_1(&mut *__v.as_mut_ptr(), { 0 });
         __v.assume_init()
     };
     assert!(
@@ -169,7 +169,7 @@ unsafe fn main_0() -> i32 {
     assert!(!(unsafe { S::is(&s, (&mut t as *mut S).cast_const(),) }));
     let mut p: *mut S = (Box::leak(Box::new({
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(__v.as_mut_ptr(), { 1 });
+        S::new_1(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     })) as *mut S);
     let mut q: *mut S = (unsafe { S::returns_this_pointer(&mut (*p)) });
@@ -183,7 +183,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut h: *mut S = (Box::leak(Box::new({
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(__v.as_mut_ptr(), { 5 });
+        S::new_1(&mut *__v.as_mut_ptr(), { 5 });
         __v.assume_init()
     })) as *mut S);
     (unsafe { S::destroy(&mut (*h)) });
@@ -206,7 +206,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut other: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(__v.as_mut_ptr(), { 22 });
+        S::new_1(&mut *__v.as_mut_ptr(), { 22 });
         __v.assume_init()
     };
     assert!(
@@ -217,18 +217,18 @@ unsafe fn main_0() -> i32 {
     assert!(((s.self__) == (other.self__)));
     let mut u: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_2(__v.as_mut_ptr(), { 1 }, { (&mut s as *mut S) });
+        S::new_2(&mut *__v.as_mut_ptr(), { 1 }, { (&mut s as *mut S) });
         __v.assume_init()
     };
     assert!(((u.self__) == (&mut s as *mut S)));
     let s_const: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_1(__v.as_mut_ptr(), { 100 });
+        S::new_1(&mut *__v.as_mut_ptr(), { 100 });
         __v.assume_init()
     };
     let mut u1: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new_3(__v.as_mut_ptr(), { 1 }, { (&s_const as *const S) });
+        S::new_3(&mut *__v.as_mut_ptr(), { 1 }, { (&s_const as *const S) });
         __v.assume_init()
     };
     assert!((u1.self__).is_null());

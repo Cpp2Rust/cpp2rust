@@ -33,13 +33,13 @@ pub struct Ctor {
     pub v: i32,
 }
 impl Ctor {
-    pub unsafe fn new_1(this: *mut Self) {
-        this.write(Self {
+    pub unsafe fn new_1(&mut self) {
+        (self as *mut Self).write(Ctor {
             v: (unsafe { next_0() }),
         });
     }
-    pub unsafe fn new_2(this: *mut Self, mut x: i32) {
-        this.write(Self { v: x });
+    pub unsafe fn new_2(&mut self, mut x: i32) {
+        (self as *mut Self).write(Ctor { v: x });
     }
 }
 impl Default for Ctor {
@@ -47,7 +47,7 @@ impl Default for Ctor {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<Ctor>::uninit();
-                Ctor::new_1(__v.as_mut_ptr());
+                Ctor::new_1(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -56,14 +56,14 @@ impl Default for Ctor {
 pub static mut default_ctor_7: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v = ::std::mem::MaybeUninit::<Ctor>::uninit();
-        Ctor::new_1(__v.as_mut_ptr());
+        Ctor::new_1(&mut *__v.as_mut_ptr());
         __v.assume_init()
     }
 });
 pub static mut arg_ctor_8: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v = ::std::mem::MaybeUninit::<Ctor>::uninit();
-        Ctor::new_2(__v.as_mut_ptr(), { 7 });
+        Ctor::new_2(&mut *__v.as_mut_ptr(), { 7 });
         __v.assume_init()
     }
 });
@@ -78,7 +78,7 @@ pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
 pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v = ::std::mem::MaybeUninit::<Ctor>::uninit();
-        Ctor::new_2(__v.as_mut_ptr(), { 5 });
+        Ctor::new_2(&mut *__v.as_mut_ptr(), { 5 });
         __v.assume_init()
     }
 });
@@ -96,7 +96,7 @@ static mut once_13: std::cell::LazyCell<i32> =
 static mut local_ctor_14: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v = ::std::mem::MaybeUninit::<Ctor>::uninit();
-        Ctor::new_2(__v.as_mut_ptr(), { 3 });
+        Ctor::new_2(&mut *__v.as_mut_ptr(), { 3 });
         __v.assume_init()
     }
 });
@@ -106,8 +106,8 @@ pub struct Singleton {
     pub hits: i32,
 }
 impl Singleton {
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self { hits: 0 });
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(Singleton { hits: 0 });
     }
     pub unsafe fn instance() -> *mut Singleton {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15));
@@ -118,7 +118,7 @@ impl Default for Singleton {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<Singleton>::uninit();
-                Singleton::new(__v.as_mut_ptr());
+                Singleton::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -127,7 +127,7 @@ impl Default for Singleton {
 static mut s_15: std::cell::LazyCell<Singleton> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v = ::std::mem::MaybeUninit::<Singleton>::uninit();
-        Singleton::new(__v.as_mut_ptr());
+        Singleton::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     }
 });

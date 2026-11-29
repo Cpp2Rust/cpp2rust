@@ -75,11 +75,6 @@ pub struct MyBool {
     #[offset(0)]
     pub value: bool,
 }
-impl MyBool {
-    pub fn new(this: Ptr<Self>, mut v: bool) {
-        this.write(Self { value: v });
-    }
-}
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Boolish {
@@ -105,14 +100,14 @@ impl CppEq for Boolish {
 pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
-        MyBool::new(__v.as_pointer(), { (a.v == b.v) });
+        MyBoolImpl::new(&__v.as_pointer(), { (a.v == b.v) });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
-        MyBool::new(__v.as_pointer(), { (a.v < b.v) });
+        MyBoolImpl::new(&__v.as_pointer(), { (a.v < b.v) });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -123,15 +118,10 @@ pub struct RefBool {
     #[offset(0)]
     pub value: bool,
 }
-impl RefBool {
-    pub fn new(this: Ptr<Self>, mut v: bool) {
-        this.write(Self { value: v });
-    }
-}
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
         let __v: Value<RefBool> = Rc::new(RefCell::new(<RefBool>::zero_init()));
-        RefBool::new(__v.as_pointer(), { true });
+        RefBoolImpl::new(&__v.as_pointer(), { true });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -356,17 +346,25 @@ impl MixedImpl for Ptr<Mixed> {
     }
 }
 pub trait MyBoolImpl {
+    fn new(&self, v: bool);
     fn to_bool(&self) -> bool;
 }
 impl MyBoolImpl for Ptr<MyBool> {
+    fn new(&self, mut v: bool) {
+        self.write(MyBool { value: v });
+    }
     fn to_bool(&self) -> bool {
         return (*self).with(|__s| __s.value);
     }
 }
 pub trait RefBoolImpl {
+    fn new(&self, v: bool);
     fn to_bool(&self) -> bool;
 }
 impl RefBoolImpl for Ptr<RefBool> {
+    fn new(&self, mut v: bool) {
+        self.write(RefBool { value: v });
+    }
     fn to_bool(&self) -> bool {
         return (*self).with(|__s| __s.value);
     }

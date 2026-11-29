@@ -41,8 +41,8 @@ impl Outer {
             self.v.push(__a1)
         };
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Outer) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
+        (self as *mut Self).write(Outer {
             x: (*_a0).x,
             inner: (*_a0).inner,
             items: std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).items[(__i)]),

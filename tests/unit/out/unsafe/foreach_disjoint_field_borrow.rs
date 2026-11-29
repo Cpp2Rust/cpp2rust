@@ -13,8 +13,8 @@ pub struct S {
     pub a: i32,
 }
 impl S {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut S) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut S) {
+        (self as *mut Self).write(S {
             v: std::mem::take(&mut (*_a0).v),
             a: (*_a0).a,
         });

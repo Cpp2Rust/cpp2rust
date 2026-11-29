@@ -25,41 +25,6 @@ pub struct Buffer {
     #[offset(16)]
     pub size: i32,
 }
-impl Buffer {
-    pub fn new(this: Ptr<Self>, mut size: i32) {
-        this.write(Self {
-            data: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            size: size,
-        });
-        {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
-                'for_body: {
-                    array_elem!(this, data, i).write({ if (i < size) { i } else { -1_i32 } });
-                }
-                i.prefix_inc();
-            }
-        }
-        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    pub fn copy_from(this: Ptr<Self>, o: Ptr<Buffer>) {
-        this.write(Self {
-            data: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            size: o.with(|__s| __s.size),
-        });
-        {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
-                'for_body: {
-                    array_elem!(this, data, i).write({ (array_elem!(o, data, i).read()) });
-                }
-                i.prefix_inc();
-            }
-        }
-        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
-        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl Clone for Buffer {
     fn clone(&self) -> Self {
         let __src: Value<Buffer> = Rc::new(RefCell::new(Buffer {
@@ -67,7 +32,7 @@ impl Clone for Buffer {
             size: self.size.clone(),
         }));
         let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        Buffer::copy_from(__v.as_pointer(), __src.as_pointer());
+        BufferImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -102,13 +67,13 @@ fn main_0() -> i32 {
     {
         let a: Value<Buffer> = Rc::new(RefCell::new({
             let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-            Buffer::new(__v.as_pointer(), { 4 });
+            BufferImpl::new(&__v.as_pointer(), { 4 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| __p.as_pointer().destructor());
         let b: Value<Buffer> = Rc::new(RefCell::new({
             let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-            Buffer::copy_from(__v.as_pointer(), { a.as_pointer() });
+            BufferImpl::copy_from(&__v.as_pointer(), { a.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| __p.as_pointer().destructor());
@@ -117,7 +82,7 @@ fn main_0() -> i32 {
         assert!(((array_elem!(a.as_pointer(), data, 0).read()) == 0));
         let c: Value<Buffer> = Rc::new(RefCell::new({
             let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-            Buffer::new(__v.as_pointer(), { 2 });
+            BufferImpl::new(&__v.as_pointer(), { 2 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         let _dtor_c = std::mem::DropGuard::new(c.clone(), |__p| __p.as_pointer().destructor());
@@ -138,7 +103,7 @@ fn main_0() -> i32 {
         assert!((({ sum_2(b.as_pointer(),) }) == 106));
         let d: Value<Buffer> = Rc::new(RefCell::new({
             let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-            Buffer::copy_from(__v.as_pointer(), { a.as_pointer() });
+            BufferImpl::copy_from(&__v.as_pointer(), { a.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         let _dtor_d = std::mem::DropGuard::new(d.clone(), |__p| __p.as_pointer().destructor());
@@ -160,12 +125,47 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait BufferImpl {
+    fn new(&self, size: i32);
     fn destructor(&self);
+    fn copy_from(&self, o: Ptr<Buffer>);
     fn copy_assign(&self, o: Ptr<Buffer>) -> Ptr<Buffer>;
 }
 impl BufferImpl for Ptr<Buffer> {
+    fn new(&self, mut size: i32) {
+        self.write(Buffer {
+            data: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
+            size: size,
+        });
+        {
+            let mut i: i32 = 0;
+            'loop_: while (i < 4) {
+                'for_body: {
+                    array_elem!((*self), data, i).write({ if (i < size) { i } else { -1_i32 } });
+                }
+                i.prefix_inc();
+            }
+        }
+        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn destructor(&self) {
         (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();
+    }
+    fn copy_from(&self, o: Ptr<Buffer>) {
+        self.write(Buffer {
+            data: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
+            size: o.with(|__s| __s.size),
+        });
+        {
+            let mut i: i32 = 0;
+            'loop_: while (i < 4) {
+                'for_body: {
+                    array_elem!((*self), data, i).write({ (array_elem!(o, data, i).read()) });
+                }
+                i.prefix_inc();
+            }
+        }
+        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, o: Ptr<Buffer>) -> Ptr<Buffer> {
         if ((*self) == (o)) {

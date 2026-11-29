@@ -35,8 +35,8 @@ pub struct Bag {
     pub items: Vec<i32>,
 }
 impl Bag {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut Bag) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut Bag) {
+        (self as *mut Self).write(Bag {
             n: (*_a0).n,
             items: std::mem::take(&mut (*_a0).items),
         });

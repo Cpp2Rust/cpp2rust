@@ -17,14 +17,6 @@ pub struct S {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl S {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<S>) {
-        this.write(Self {
-            tag: { (*_a0.upgrade().deref()).tag },
-            v: field!(_a0, v).with_mut(std::mem::take),
-        });
-    }
-}
 pub fn add_0(mut v: Ptr<Vec<i32>>, mut k: i32) {
     {
         let a0_clone = k.clone();
@@ -66,9 +58,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait SImpl {
+    fn move_from(&self, _a0: Ptr<S>);
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S>;
 }
 impl SImpl for Ptr<S> {
+    fn move_from(&self, _a0: Ptr<S>) {
+        self.write(S {
+            tag: { (*_a0.upgrade().deref()).tag },
+            v: field!(_a0, v).with_mut(std::mem::take),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S> {
         field!((*self), tag).write({ { (*_a0.upgrade().deref()).tag } });
         field!((*self), v).with_mut(|__b0| {

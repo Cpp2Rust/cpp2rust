@@ -15,15 +15,15 @@ pub struct Elem {
     pub v: i32,
 }
 impl Elem {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { v: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(Elem { v: v });
     }
-    pub unsafe fn copy_from(this: *mut Self, o: *const Elem) {
-        this.write(Self { v: (*o).v });
+    pub unsafe fn copy_from(&mut self, o: *const Elem) {
+        (self as *mut Self).write(Elem { v: (*o).v });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn move_from(this: *mut Self, o: *mut Elem) {
-        this.write(Self { v: (*o).v });
+    pub unsafe fn move_from(&mut self, o: *mut Elem) {
+        (self as *mut Self).write(Elem { v: (*o).v });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Elem) -> *mut Elem {
@@ -35,7 +35,7 @@ impl Clone for Elem {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::copy_from(__v.as_mut_ptr(), self as *const Elem);
+            Elem::copy_from(&mut *__v.as_mut_ptr(), self as *const Elem);
             __v.assume_init()
         }
     }
@@ -54,12 +54,12 @@ unsafe fn main_0() -> i32 {
     };
     let mut a: Elem = {
         let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-        Elem::new(__v.as_mut_ptr(), { 1 });
+        Elem::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let mut b: Elem = {
         let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-        Elem::new(__v.as_mut_ptr(), { 2 });
+        Elem::new(&mut *__v.as_mut_ptr(), { 2 });
         __v.assume_init()
     };
     {
@@ -68,7 +68,7 @@ unsafe fn main_0() -> i32 {
             as usize;
         UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, {
             let mut __v = ::std::mem::MaybeUninit::<Elem>::uninit();
-            Elem::move_from(__v.as_mut_ptr(), { &mut a });
+            Elem::move_from(&mut *__v.as_mut_ptr(), { &mut a });
             __v.assume_init()
         }))
     };

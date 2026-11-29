@@ -36,11 +36,6 @@ pub struct HashHolder_unsigned_long__ptr__bool__ {
     #[byte_size(8)]
     pub h: FnPtr<fn(bool) -> u64>,
 }
-impl HashHolder_unsigned_long__ptr__bool__ {
-    pub fn new(this: Ptr<Self>, h: Ptr<FnPtr<fn(bool) -> u64>>) {
-        this.write(Self { h: (h.read()) });
-    }
-}
 thread_local!(
     pub static total_7: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -93,7 +88,9 @@ fn main_0() -> i32 {
             let __v: Value<HashHolder_unsigned_long__ptr__bool__> = Rc::new(RefCell::new(
                 <HashHolder_unsigned_long__ptr__bool__>::zero_init(),
             ));
-            HashHolder_unsigned_long__ptr__bool__::new(__v.as_pointer(), { __tmp_0.as_pointer() });
+            HashHolder_unsigned_long__ptr__bool__Impl::new(&__v.as_pointer(), {
+                __tmp_0.as_pointer()
+            });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     };
@@ -128,6 +125,14 @@ fn main_0() -> i32 {
             == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
     );
     return 0;
+}
+pub trait HashHolder_unsigned_long__ptr__bool__Impl {
+    fn new(&self, h: Ptr<FnPtr<fn(bool) -> u64>>);
+}
+impl HashHolder_unsigned_long__ptr__bool__Impl for Ptr<HashHolder_unsigned_long__ptr__bool__> {
+    fn new(&self, h: Ptr<FnPtr<fn(bool) -> u64>>) {
+        self.write(HashHolder_unsigned_long__ptr__bool__ { h: (h.read()) });
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = total_7.with(|_| ());

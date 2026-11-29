@@ -13,11 +13,11 @@ pub struct MoveOnly {
     pub v: i32,
 }
 impl MoveOnly {
-    pub unsafe fn new(this: *mut Self, mut v: i32) {
-        this.write(Self { v: v });
+    pub unsafe fn new(&mut self, mut v: i32) {
+        (self as *mut Self).write(MoveOnly { v: v });
     }
-    pub unsafe fn move_from(this: *mut Self, o: *mut MoveOnly) {
-        this.write(Self { v: (*o).v });
+    pub unsafe fn move_from(&mut self, o: *mut MoveOnly) {
+        (self as *mut Self).write(MoveOnly { v: (*o).v });
         (*o).v = 0;
     }
     pub unsafe fn move_assign(&mut self, o: *mut MoveOnly) -> *mut MoveOnly {
@@ -35,8 +35,8 @@ pub struct ConstMoveAssign {
     pub mark: i32,
 }
 impl ConstMoveAssign {
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self { mark: 0 });
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(ConstMoveAssign { mark: 0 });
     }
     pub unsafe fn operator_assign_2(&mut self, o: *mut ConstMoveAssign) -> *mut ConstMoveAssign {
         self.mark = (((*o).mark) + (1));
@@ -52,7 +52,7 @@ impl Default for ConstMoveAssign {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<ConstMoveAssign>::uninit();
-                ConstMoveAssign::new(__v.as_mut_ptr());
+                ConstMoveAssign::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -61,12 +61,12 @@ impl Default for ConstMoveAssign {
 pub unsafe fn make_0(mut v: i32) -> MoveOnly {
     let mut m: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { v });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { v });
         __v.assume_init()
     };
     return {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::move_from(__v.as_mut_ptr(), { &mut m });
+        MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut m });
         __v.assume_init()
     };
 }
@@ -79,17 +79,17 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 1 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     let mut b: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 2 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 2 });
         __v.assume_init()
     };
     let mut c: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 3 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 3 });
         __v.assume_init()
     };
     (unsafe { MoveOnly::move_assign(&mut a, &mut b) });
@@ -98,7 +98,7 @@ unsafe fn main_0() -> i32 {
     (unsafe {
         let mut _o: MoveOnly = {
             let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-            MoveOnly::new(__v.as_mut_ptr(), { 3 });
+            MoveOnly::new(&mut *__v.as_mut_ptr(), { 3 });
             __v.assume_init()
         };
         MoveOnly::move_assign(&mut b, &mut _o)
@@ -113,7 +113,7 @@ unsafe fn main_0() -> i32 {
     (unsafe {
         let mut _o: MoveOnly = {
             let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-            MoveOnly::new(__v.as_mut_ptr(), { 5 });
+            MoveOnly::new(&mut *__v.as_mut_ptr(), { 5 });
             __v.assume_init()
         };
         MoveOnly::move_assign(&mut a, &mut _o)
@@ -133,14 +133,14 @@ unsafe fn main_0() -> i32 {
     {
         let __a1 = {
             let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-            MoveOnly::new(__v.as_mut_ptr(), { 7 });
+            MoveOnly::new(&mut *__v.as_mut_ptr(), { 7 });
             __v.assume_init()
         };
         vec_.push(__a1)
     };
     let mut d: MoveOnly = {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 8 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 8 });
         __v.assume_init()
     };
     (unsafe { MoveOnly::move_assign(&mut vec_[(0_usize)], &mut d) });
@@ -148,22 +148,22 @@ unsafe fn main_0() -> i32 {
     assert!(((d.v) == (0)));
     let mut m: ConstMoveAssign = {
         let mut __v = ::std::mem::MaybeUninit::<ConstMoveAssign>::uninit();
-        ConstMoveAssign::new(__v.as_mut_ptr());
+        ConstMoveAssign::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     let mut m1: ConstMoveAssign = {
         let mut __v = ::std::mem::MaybeUninit::<ConstMoveAssign>::uninit();
-        ConstMoveAssign::new(__v.as_mut_ptr());
+        ConstMoveAssign::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     let mut m2: ConstMoveAssign = {
         let mut __v = ::std::mem::MaybeUninit::<ConstMoveAssign>::uninit();
-        ConstMoveAssign::new(__v.as_mut_ptr());
+        ConstMoveAssign::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     let cm: ConstMoveAssign = {
         let mut __v = ::std::mem::MaybeUninit::<ConstMoveAssign>::uninit();
-        ConstMoveAssign::new(__v.as_mut_ptr());
+        ConstMoveAssign::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     (unsafe { ConstMoveAssign::operator_assign_2(&mut m1, &mut m) });

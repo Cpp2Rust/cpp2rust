@@ -39,18 +39,12 @@ pub struct Mapped {
     #[offset(0)]
     pub value: i32,
 }
-impl Mapped {
-    pub fn new(this: Ptr<Self>) {
-        this.write(Self { value: 0 });
-        (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl Default for Mapped {
     fn default() -> Self {
         {
             {
                 let __v: Value<Mapped> = Rc::new(RefCell::new(<Mapped>::zero_init()));
-                Mapped::new(__v.as_pointer());
+                MappedImpl::new(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -483,6 +477,15 @@ fn main_0() -> i32 {
         ok = rhs_0
     };
     return if ok { 0 } else { 1 };
+}
+pub trait MappedImpl {
+    fn new(&self);
+}
+impl MappedImpl for Ptr<Mapped> {
+    fn new(&self) {
+        self.write(Mapped { value: 0 });
+        (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = default_constructions_0.with(|_| ());

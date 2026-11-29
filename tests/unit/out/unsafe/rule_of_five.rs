@@ -26,8 +26,8 @@ pub struct Buffer {
     pub size: i32,
 }
 impl Buffer {
-    pub unsafe fn new(this: *mut Self, mut size: i32) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, mut size: i32) {
+        (self as *mut Self).write(Buffer {
             data: [0_i32; 4],
             size: size,
         });
@@ -35,7 +35,7 @@ impl Buffer {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    (*this).data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
+                    self.data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
                 }
                 i.prefix_inc();
             }
@@ -45,8 +45,8 @@ impl Buffer {
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
     }
-    pub unsafe fn copy_from(this: *mut Self, o: *const Buffer) {
-        this.write(Self {
+    pub unsafe fn copy_from(&mut self, o: *const Buffer) {
+        (self as *mut Self).write(Buffer {
             data: [0_i32; 4],
             size: (*o).size,
         });
@@ -54,7 +54,7 @@ impl Buffer {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
+                    self.data[(i) as usize] = (*o).data[(i) as usize];
                 }
                 i.prefix_inc();
             }
@@ -62,8 +62,8 @@ impl Buffer {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
     }
-    pub unsafe fn move_from(this: *mut Self, o: *mut Buffer) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, o: *mut Buffer) {
+        (self as *mut Self).write(Buffer {
             data: [0_i32; 4],
             size: (*o).size,
         });
@@ -71,7 +71,7 @@ impl Buffer {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
+                    self.data[(i) as usize] = (*o).data[(i) as usize];
                     (*o).data[(i) as usize] = -1_i32;
                 }
                 i.prefix_inc();
@@ -122,7 +122,7 @@ impl Clone for Buffer {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-            Buffer::copy_from(__v.as_mut_ptr(), self as *const Buffer);
+            Buffer::copy_from(&mut *__v.as_mut_ptr(), self as *const Buffer);
             __v.assume_init()
         }
     }
@@ -130,13 +130,13 @@ impl Clone for Buffer {
 pub unsafe fn make_3(mut size: i32) -> Buffer {
     let mut b: Buffer = {
         let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-        Buffer::new(__v.as_mut_ptr(), { size });
+        Buffer::new(&mut *__v.as_mut_ptr(), { size });
         __v.assume_init()
     };
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { (*__p).destructor() });
     return {
         let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-        Buffer::move_from(__v.as_mut_ptr(), { &mut b });
+        Buffer::move_from(&mut *__v.as_mut_ptr(), { &mut b });
         __v.assume_init()
     };
 }
@@ -150,13 +150,13 @@ unsafe fn main_0() -> i32 {
     {
         let mut a: Buffer = {
             let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-            Buffer::new(__v.as_mut_ptr(), { 4 });
+            Buffer::new(&mut *__v.as_mut_ptr(), { 4 });
             __v.assume_init()
         };
         let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { (*__p).destructor() });
         let mut b: Buffer = {
             let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-            Buffer::copy_from(__v.as_mut_ptr(), { &a });
+            Buffer::copy_from(&mut *__v.as_mut_ptr(), { &a });
             __v.assume_init()
         };
         let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { (*__p).destructor() });
@@ -169,7 +169,7 @@ unsafe fn main_0() -> i32 {
         assert!(((a.data[(0) as usize]) == (0)));
         let mut c: Buffer = {
             let mut __v = ::std::mem::MaybeUninit::<Buffer>::uninit();
-            Buffer::move_from(__v.as_mut_ptr(), { &mut a });
+            Buffer::move_from(&mut *__v.as_mut_ptr(), { &mut a });
             __v.assume_init()
         };
         let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe { (*__p).destructor() });

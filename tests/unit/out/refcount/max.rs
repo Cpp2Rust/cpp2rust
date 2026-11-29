@@ -27,17 +27,6 @@ pub struct Bag {
     #[offset(0)]
     pub n: i32,
 }
-impl Bag {
-    pub fn new(this: Ptr<Self>, mut n: i32) {
-        this.write(Self { n: n });
-    }
-    pub fn copy_from(this: Ptr<Self>, o: Ptr<Bag>) {
-        this.write(Self {
-            n: o.with(|__s| __s.n),
-        });
-        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl CppLess for Bag {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_lt_4(__lhs.clone(), __rhs.clone())
@@ -53,7 +42,7 @@ impl Clone for Bag {
     fn clone(&self) -> Self {
         let __src: Value<Bag> = Rc::new(RefCell::new(Bag { n: self.n.clone() }));
         let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-        Bag::copy_from(__v.as_pointer(), __src.as_pointer());
+        BagImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -63,7 +52,7 @@ pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
 pub fn make_5(mut n: i32) -> Bag {
     return {
         let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-        Bag::new(__v.as_pointer(), { n });
+        BagImpl::new(&__v.as_pointer(), { n });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -218,9 +207,20 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait BagImpl {
+    fn new(&self, n: i32);
+    fn copy_from(&self, o: Ptr<Bag>);
     fn copy_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag>;
 }
 impl BagImpl for Ptr<Bag> {
+    fn new(&self, mut n: i32) {
+        self.write(Bag { n: n });
+    }
+    fn copy_from(&self, o: Ptr<Bag>) {
+        self.write(Bag {
+            n: o.with(|__s| __s.n),
+        });
+        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn copy_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag> {
         field!((*self), n).write({ _a0.with(|__s| __s.n) });
         return (*self).clone();

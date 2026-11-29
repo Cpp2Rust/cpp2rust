@@ -73,21 +73,6 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     #[offset(4)]
     pub moves: i32,
 }
-impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    pub fn new(this: Ptr<Self>, f: FnPtr<fn(i32) -> i32>) {
-        let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
-        this.write(Self {
-            f: (*f.borrow()).copy_from(),
-            moves: 0,
-        });
-    }
-    pub fn move_from(this: Ptr<Self>, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
-        this.write(Self {
-            f: (*o.upgrade().deref()).f.move_from(),
-            moves: (o.with(|__s| __s.moves) + 1),
-        });
-    }
-}
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     fn default() -> Self {
         {
@@ -219,7 +204,7 @@ fn main_0() -> i32 {
         let __v: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
             <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
         ));
-        Moving__lambda_at_lambda_as_field_cpp_64_12__::new(__v.as_pointer(), {
+        Moving__lambda_at_lambda_as_field_cpp_64_12__Impl::new(&__v.as_pointer(), {
             FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
                 {
                     return (x * 2);
@@ -232,7 +217,7 @@ fn main_0() -> i32 {
         let __v: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
             <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
         ));
-        Moving__lambda_at_lambda_as_field_cpp_64_12__::move_from(__v.as_pointer(), {
+        Moving__lambda_at_lambda_as_field_cpp_64_12__Impl::move_from(&__v.as_pointer(), {
             m.as_pointer()
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -281,6 +266,27 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__Impl
     fn call(&self, mut x: i32) -> i32 {
         field!((*self), calls).with_mut(|__v| __v.postfix_inc());
         return ({ (*(*self).upgrade().deref()).f.call(x) });
+    }
+}
+pub trait Moving__lambda_at_lambda_as_field_cpp_64_12__Impl {
+    fn new(&self, f: FnPtr<fn(i32) -> i32>);
+    fn move_from(&self, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>);
+}
+impl Moving__lambda_at_lambda_as_field_cpp_64_12__Impl
+    for Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>
+{
+    fn new(&self, f: FnPtr<fn(i32) -> i32>) {
+        let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
+        self.write(Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+            f: (*f.borrow()).copy_from(),
+            moves: 0,
+        });
+    }
+    fn move_from(&self, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
+        self.write(Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+            f: (*o.upgrade().deref()).f.move_from(),
+            moves: (o.with(|__s| __s.moves) + 1),
+        });
     }
 }
 pub fn __cpp2rust_init_globals() {

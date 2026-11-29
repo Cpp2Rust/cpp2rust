@@ -16,14 +16,6 @@ pub struct Holder {
     #[byte_size(24)]
     pub vec_: Vec<i32>,
 }
-impl Holder {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
-        this.write(Self {
-            ref_: ({ (*_a0.upgrade().deref()).ref_.clone() }).clone(),
-            vec_: field!(_a0, vec_).with_mut(std::mem::take),
-        });
-    }
-}
 pub fn pick_0(a: Ptr<Vec<i32>>, b: Ptr<Vec<i32>>, mut first: bool) -> Ptr<Vec<i32>> {
     return if first { (a).clone() } else { (b).clone() };
 }
@@ -139,5 +131,16 @@ fn main_0() -> i32 {
     );
     assert!((({ sum_1(v.as_pointer(),) }) == 7));
     return 0;
+}
+pub trait HolderImpl {
+    fn move_from(&self, _a0: Ptr<Holder>);
+}
+impl HolderImpl for Ptr<Holder> {
+    fn move_from(&self, _a0: Ptr<Holder>) {
+        self.write(Holder {
+            ref_: ({ (*_a0.upgrade().deref()).ref_.clone() }).clone(),
+            vec_: field!(_a0, vec_).with_mut(std::mem::take),
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

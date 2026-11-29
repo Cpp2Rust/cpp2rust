@@ -119,8 +119,8 @@ pub struct MyBool {
     pub value: bool,
 }
 impl MyBool {
-    pub unsafe fn new(this: *mut Self, mut v: bool) {
-        this.write(Self { value: v });
+    pub unsafe fn new(&mut self, mut v: bool) {
+        (self as *mut Self).write(MyBool { value: v });
     }
     pub unsafe fn to_bool(&self) -> bool {
         return self.value;
@@ -169,14 +169,14 @@ impl std::cmp::Eq for Boolish {}
 pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v = ::std::mem::MaybeUninit::<MyBool>::uninit();
-        MyBool::new(__v.as_mut_ptr(), { ((a.v) == (b.v)) });
+        MyBool::new(&mut *__v.as_mut_ptr(), { ((a.v) == (b.v)) });
         __v.assume_init()
     };
 }
 pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v = ::std::mem::MaybeUninit::<MyBool>::uninit();
-        MyBool::new(__v.as_mut_ptr(), { ((a.v) < (b.v)) });
+        MyBool::new(&mut *__v.as_mut_ptr(), { ((a.v) < (b.v)) });
         __v.assume_init()
     };
 }
@@ -187,8 +187,8 @@ pub struct RefBool {
     pub value: bool,
 }
 impl RefBool {
-    pub unsafe fn new(this: *mut Self, mut v: bool) {
-        this.write(Self { value: v });
+    pub unsafe fn new(&mut self, mut v: bool) {
+        (self as *mut Self).write(RefBool { value: v });
     }
     pub unsafe fn to_bool(&self) -> bool {
         return self.value;
@@ -197,7 +197,7 @@ impl RefBool {
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v = ::std::mem::MaybeUninit::<RefBool>::uninit();
-        RefBool::new(__v.as_mut_ptr(), { true });
+        RefBool::new(&mut *__v.as_mut_ptr(), { true });
         __v.assume_init()
     }
 });

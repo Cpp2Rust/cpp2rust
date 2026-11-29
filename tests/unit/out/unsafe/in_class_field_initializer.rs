@@ -44,8 +44,8 @@ pub struct Boxed_int_ {
     pub tag: i32,
 }
 impl Boxed_int_ {
-    pub unsafe fn new(this: *mut Self, mut x: i32, mut t: i32) {
-        this.write(Self { v: x, tag: t });
+    pub unsafe fn new(&mut self, mut x: i32, mut t: i32) {
+        (self as *mut Self).write(Boxed_int_ { v: x, tag: t });
     }
 }
 impl Default for Boxed_int_ {
@@ -69,7 +69,7 @@ unsafe fn main_0() -> i32 {
     assert!(((s.d.y) == (4)));
     let mut boxed: Boxed_int_ = {
         let mut __v = ::std::mem::MaybeUninit::<Boxed_int_>::uninit();
-        Boxed_int_::new(__v.as_mut_ptr(), { 5 }, { 9 });
+        Boxed_int_::new(&mut *__v.as_mut_ptr(), { 5 }, { 9 });
         __v.assume_init()
     };
     assert!(((boxed.v) == (5)));

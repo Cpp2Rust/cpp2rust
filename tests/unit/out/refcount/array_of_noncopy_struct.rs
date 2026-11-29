@@ -15,14 +15,6 @@ pub struct NonCopy {
     #[offset(24)]
     pub tag: i32,
 }
-impl NonCopy {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<NonCopy>) {
-        this.write(Self {
-            data: field!(_a0, data).with_mut(std::mem::take),
-            tag: { (*_a0.upgrade().deref()).tag },
-        });
-    }
-}
 impl Default for NonCopy {
     fn default() -> Self {
         {
@@ -52,9 +44,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait NonCopyImpl {
+    fn move_from(&self, _a0: Ptr<NonCopy>);
     fn move_assign(&self, _a0: Ptr<NonCopy>) -> Ptr<NonCopy>;
 }
 impl NonCopyImpl for Ptr<NonCopy> {
+    fn move_from(&self, _a0: Ptr<NonCopy>) {
+        self.write(NonCopy {
+            data: field!(_a0, data).with_mut(std::mem::take),
+            tag: { (*_a0.upgrade().deref()).tag },
+        });
+    }
     fn move_assign(&self, _a0: Ptr<NonCopy>) -> Ptr<NonCopy> {
         field!((*self), data).with_mut(|__b0| {
             (*__b0) = field!(_a0, data).with_mut(std::mem::take);

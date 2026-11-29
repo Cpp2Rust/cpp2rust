@@ -39,11 +39,11 @@ pub struct MoveOnly {
     pub data_: i32,
 }
 impl MoveOnly {
-    pub unsafe fn new(this: *mut Self, mut data: i32) {
-        this.write(Self { data_: data });
+    pub unsafe fn new(&mut self, mut data: i32) {
+        (self as *mut Self).write(MoveOnly { data_: data });
     }
-    pub unsafe fn move_from(this: *mut Self, x: *mut MoveOnly) {
-        this.write(Self { data_: (*x).data_ });
+    pub unsafe fn move_from(&mut self, x: *mut MoveOnly) {
+        (self as *mut Self).write(MoveOnly { data_: (*x).data_ });
         (*x).data_ = 0;
     }
     pub unsafe fn get(&self) -> i32 {
@@ -53,14 +53,14 @@ impl MoveOnly {
 pub unsafe fn make_move_only_2() -> MoveOnly {
     return {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), { 4 });
+        MoveOnly::new(&mut *__v.as_mut_ptr(), { 4 });
         __v.assume_init()
     };
 }
 pub unsafe fn scale_move_only_3(mut x: MoveOnly) -> MoveOnly {
     return {
         let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-        MoveOnly::new(__v.as_mut_ptr(), {
+        MoveOnly::new(&mut *__v.as_mut_ptr(), {
             ((unsafe { MoveOnly::get(&x) }) * (10))
         });
         __v.assume_init()
@@ -104,7 +104,7 @@ unsafe fn main_0() -> i32 {
     let mut n: MoveOnly = (unsafe {
         (sc).unwrap()({
             let mut __v = ::std::mem::MaybeUninit::<MoveOnly>::uninit();
-            MoveOnly::move_from(__v.as_mut_ptr(), { &mut m });
+            MoveOnly::move_from(&mut *__v.as_mut_ptr(), { &mut m });
             __v.assume_init()
         })
     });

@@ -20,27 +20,6 @@ pub struct Movable {
     #[offset(4)]
     pub y: i32,
 }
-impl Movable {
-    pub fn new(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        this.write(Self { x: x, y: y });
-    }
-    pub fn copy_from(this: Ptr<Self>, other: Ptr<Movable>) {
-        this.write(Self {
-            x: other.with(|__s| __s.x),
-            y: other.with(|__s| __s.y),
-        });
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    pub fn move_from(this: Ptr<Self>, other: Ptr<Movable>) {
-        this.write(Self {
-            x: other.with(|__s| __s.x),
-            y: other.with(|__s| __s.y),
-        });
-        field!(other, x).write(0);
-        field!(other, y).write(0);
-        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl Clone for Movable {
     fn clone(&self) -> Self {
         let __src: Value<Movable> = Rc::new(RefCell::new(Movable {
@@ -48,7 +27,7 @@ impl Clone for Movable {
             y: self.y.clone(),
         }));
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        Movable::copy_from(__v.as_pointer(), __src.as_pointer());
+        MovableImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -64,14 +43,6 @@ pub struct Holder {
     #[byte_size(24)]
     pub ys: Vec<i32>,
 }
-impl Holder {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Holder>) {
-        this.write(Self {
-            xs: field!(_a0, xs).with_mut(std::mem::take),
-            ys: field!(_a0, ys).with_mut(std::mem::take),
-        });
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -79,12 +50,12 @@ pub fn main() {
 fn main_0() -> i32 {
     let m: Value<Movable> = Rc::new(RefCell::new({
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        Movable::new(__v.as_pointer(), { 3 }, { 4 });
+        MovableImpl::new(&__v.as_pointer(), { 3 }, { 4 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        Movable::move_from(__v.as_pointer(), { m.as_pointer() });
+        MovableImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));
@@ -109,6 +80,7 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn extract(&self) -> Holder;
+    fn move_from(&self, _a0: Ptr<Holder>);
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder>;
 }
 impl HolderImpl for Ptr<Holder> {
@@ -118,6 +90,12 @@ impl HolderImpl for Ptr<Holder> {
             ys: field!((*self), ys).with_mut(std::mem::take),
         };
     }
+    fn move_from(&self, _a0: Ptr<Holder>) {
+        self.write(Holder {
+            xs: field!(_a0, xs).with_mut(std::mem::take),
+            ys: field!(_a0, ys).with_mut(std::mem::take),
+        });
+    }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), xs).with_mut(|__b0| {
             (*__b0) = field!(_a0, xs).with_mut(std::mem::take);
@@ -126,6 +104,32 @@ impl HolderImpl for Ptr<Holder> {
             (*__b0) = field!(_a0, ys).with_mut(std::mem::take);
         });
         return (*self).clone();
+    }
+}
+pub trait MovableImpl {
+    fn new(&self, x: i32, y: i32);
+    fn copy_from(&self, other: Ptr<Movable>);
+    fn move_from(&self, other: Ptr<Movable>);
+}
+impl MovableImpl for Ptr<Movable> {
+    fn new(&self, mut x: i32, mut y: i32) {
+        self.write(Movable { x: x, y: y });
+    }
+    fn copy_from(&self, other: Ptr<Movable>) {
+        self.write(Movable {
+            x: other.with(|__s| __s.x),
+            y: other.with(|__s| __s.y),
+        });
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    fn move_from(&self, other: Ptr<Movable>) {
+        self.write(Movable {
+            x: other.with(|__s| __s.x),
+            y: other.with(|__s| __s.y),
+        });
+        field!(other, x).write(0);
+        field!(other, y).write(0);
+        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

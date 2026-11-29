@@ -13,10 +13,10 @@ pub struct StructWithCtor {
     x2_: i32,
 }
 impl StructWithCtor {
-    pub unsafe fn new(this: *mut Self, mut x1: i32, mut x2: i32) {
-        this.write(Self { x1_: x1, x2_: x2 });
-        (*this).x1_.prefix_inc();
-        (*this).x2_.prefix_dec();
+    pub unsafe fn new(&mut self, mut x1: i32, mut x2: i32) {
+        (self as *mut Self).write(StructWithCtor { x1_: x1, x2_: x2 });
+        self.x1_.prefix_inc();
+        self.x2_.prefix_dec();
     }
     pub unsafe fn x1(&self) -> *const i32 {
         return &self.x1_;
@@ -35,8 +35,8 @@ pub struct Value_ {
     pub v: i32,
 }
 impl Value_ {
-    pub unsafe fn new(this: *mut Self, mut u: i32) {
-        this.write(Self { v: u });
+    pub unsafe fn new(&mut self, mut u: i32) {
+        (self as *mut Self).write(Value_ { v: u });
     }
 }
 #[repr(C)]
@@ -46,16 +46,16 @@ pub struct Ptr_ {
     pub v2: Value_,
 }
 impl Ptr_ {
-    pub unsafe fn new(this: *mut Self) {
-        this.write(Self {
+    pub unsafe fn new(&mut self) {
+        (self as *mut Self).write(Ptr_ {
             v1: {
                 let mut __v = ::std::mem::MaybeUninit::<Value_>::uninit();
-                Value_::new(__v.as_mut_ptr(), { 11 });
+                Value_::new(&mut *__v.as_mut_ptr(), { 11 });
                 __v.assume_init()
             },
             v2: {
                 let mut __v = ::std::mem::MaybeUninit::<Value_>::uninit();
-                Value_::new(__v.as_mut_ptr(), { 22 });
+                Value_::new(&mut *__v.as_mut_ptr(), { 22 });
                 __v.assume_init()
             },
         });
@@ -66,7 +66,7 @@ impl Default for Ptr_ {
         unsafe {
             {
                 let mut __v = ::std::mem::MaybeUninit::<Ptr_>::uninit();
-                Ptr_::new(__v.as_mut_ptr());
+                Ptr_::new(&mut *__v.as_mut_ptr());
                 __v.assume_init()
             }
         }
@@ -81,7 +81,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut struct_with_ctor: StructWithCtor = {
         let mut __v = ::std::mem::MaybeUninit::<StructWithCtor>::uninit();
-        StructWithCtor::new(__v.as_mut_ptr(), { 1 }, { 2 });
+        StructWithCtor::new(&mut *__v.as_mut_ptr(), { 1 }, { 2 });
         __v.assume_init()
     };
     let mut x: i32 = 3;
@@ -92,7 +92,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut p: Ptr_ = {
         let mut __v = ::std::mem::MaybeUninit::<Ptr_>::uninit();
-        Ptr_::new(__v.as_mut_ptr());
+        Ptr_::new(&mut *__v.as_mut_ptr());
         __v.assume_init()
     };
     assert!(((p.v1.v) == (11)));

@@ -13,8 +13,8 @@ pub struct NonTrivial {
     pub data: Vec<i32>,
 }
 impl NonTrivial {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut NonTrivial) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut NonTrivial) {
+        (self as *mut Self).write(NonTrivial {
             data: std::mem::take(&mut (*_a0).data),
         });
     }
@@ -44,8 +44,8 @@ pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }
 impl NonCopyable {
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut NonCopyable) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut NonCopyable) {
+        (self as *mut Self).write(NonCopyable {
             value: (*_a0).value.take(),
         });
     }

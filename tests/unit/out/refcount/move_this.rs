@@ -13,27 +13,11 @@ pub struct Chain {
     #[offset(0)]
     pub v: i32,
 }
-impl Chain {
-    pub fn new(this: Ptr<Self>, mut v: i32) {
-        this.write(Self { v: v });
-    }
-    pub fn copy_from(this: Ptr<Self>, o: Ptr<Chain>) {
-        this.write(Self {
-            v: (o.with(|__s| __s.v) + 100),
-        });
-    }
-    pub fn move_from(this: Ptr<Self>, o: Ptr<Chain>) {
-        this.write(Self {
-            v: (o.with(|__s| __s.v) + 1),
-        });
-        field!(o, v).write(0);
-    }
-}
 impl Clone for Chain {
     fn clone(&self) -> Self {
         let __src: Value<Chain> = Rc::new(RefCell::new(Chain { v: self.v.clone() }));
         let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        Chain::copy_from(__v.as_pointer(), __src.as_pointer());
+        ChainImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -47,19 +31,19 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<Chain> = Rc::new(RefCell::new({
         let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        Chain::new(__v.as_pointer(), { 1 });
+        ChainImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ ChainImpl::add_4(&({ ChainImpl::add_4(&a.as_pointer(), 1) }), 1) });
     assert!(({ ({ (*a.borrow()).v } == 3) }));
     let b0: Value<Chain> = Rc::new(RefCell::new({
         let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        Chain::new(__v.as_pointer(), { 5 });
+        ChainImpl::new(&__v.as_pointer(), { 5 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut b: Chain = {
         let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        Chain::move_from(__v.as_pointer(), {
+        ChainImpl::move_from(&__v.as_pointer(), {
             ({ ChainImpl::add_5(&({ ChainImpl::add_5(&b0.as_pointer(), 1) }), 1) })
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -70,7 +54,7 @@ fn main_0() -> i32 {
             ChainImpl::take(
                 &Rc::new(RefCell::new({
                     let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-                    Chain::new(__v.as_pointer(), { 10 });
+                    ChainImpl::new(&__v.as_pointer(), { 10 });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }))
                 .as_pointer(),
@@ -82,14 +66,14 @@ fn main_0() -> i32 {
     assert!(({ (d.v == 111) && ({ (*c.borrow()).v } == 11) }));
     let g: Value<Chain> = Rc::new(RefCell::new({
         let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        Chain::new(__v.as_pointer(), { 20 });
+        ChainImpl::new(&__v.as_pointer(), { 20 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!(
         (({
             consume_0({
                 let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-                Chain::move_from(__v.as_pointer(), {
+                ChainImpl::move_from(&__v.as_pointer(), {
                     ({ ChainImpl::self_(&g.as_pointer()) })
                 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -98,7 +82,7 @@ fn main_0() -> i32 {
     );
     let e: Value<Chain> = Rc::new(RefCell::new({
         let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        Chain::new(__v.as_pointer(), { 30 });
+        ChainImpl::new(&__v.as_pointer(), { 30 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut f: Chain = ({ ChainImpl::take(&e.as_pointer()) });
@@ -106,6 +90,9 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait ChainImpl {
+    fn new(&self, v: i32);
+    fn copy_from(&self, o: Ptr<Chain>);
+    fn move_from(&self, o: Ptr<Chain>);
     fn add_4(&self, n: i32) -> Ptr<Chain>;
     fn add_5(&self, n: i32) -> Ptr<Chain>;
     fn take(&self) -> Chain;
@@ -113,6 +100,20 @@ pub trait ChainImpl {
     fn self_(&self) -> Ptr<Chain>;
 }
 impl ChainImpl for Ptr<Chain> {
+    fn new(&self, mut v: i32) {
+        self.write(Chain { v: v });
+    }
+    fn copy_from(&self, o: Ptr<Chain>) {
+        self.write(Chain {
+            v: (o.with(|__s| __s.v) + 100),
+        });
+    }
+    fn move_from(&self, o: Ptr<Chain>) {
+        self.write(Chain {
+            v: (o.with(|__s| __s.v) + 1),
+        });
+        field!(o, v).write(0);
+    }
     fn add_4(&self, mut n: i32) -> Ptr<Chain> {
         {
             let __rhs = n;
@@ -130,14 +131,14 @@ impl ChainImpl for Ptr<Chain> {
     fn take(&self) -> Chain {
         return {
             let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-            Chain::move_from(__v.as_pointer(), { (*self).clone() });
+            ChainImpl::move_from(&__v.as_pointer(), { (*self).clone() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     }
     fn copy(&self) -> Chain {
         return {
             let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-            Chain::copy_from(__v.as_pointer(), { (*self).clone() });
+            ChainImpl::copy_from(&__v.as_pointer(), { (*self).clone() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     }

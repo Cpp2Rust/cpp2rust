@@ -12,8 +12,8 @@ pub struct Tracker {
     pub tag: i32,
 }
 impl Tracker {
-    pub unsafe fn new(this: *mut Self, mut tag: i32) {
-        this.write(Self { tag: tag });
+    pub unsafe fn new(&mut self, mut tag: i32) {
+        (self as *mut Self).write(Tracker { tag: tag });
         (unsafe { libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag)) });
     }
     pub unsafe fn destructor(&mut self) {
@@ -24,7 +24,7 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
     {
         let __static = {
             let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-            Tracker::new(__v.as_mut_ptr(), { 1 });
+            Tracker::new(&mut *__v.as_mut_ptr(), { 1 });
             __v.assume_init()
         };
         libcc2rs::register_static_destructor(|| {
@@ -42,7 +42,7 @@ pub unsafe fn exit_from_nested_call_1() {
     });
     let mut automatic: Tracker = {
         let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-        Tracker::new(__v.as_mut_ptr(), { 3 });
+        Tracker::new(&mut *__v.as_mut_ptr(), { 3 });
         __v.assume_init()
     };
     let _dtor_automatic =
@@ -53,7 +53,7 @@ static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::n
     {
         let __static = {
             let mut __v = ::std::mem::MaybeUninit::<Tracker>::uninit();
-            Tracker::new(__v.as_mut_ptr(), { 2 });
+            Tracker::new(&mut *__v.as_mut_ptr(), { 2 });
             __v.assume_init()
         };
         libcc2rs::register_static_destructor(|| {

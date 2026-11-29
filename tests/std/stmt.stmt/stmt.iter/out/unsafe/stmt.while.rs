@@ -15,8 +15,9 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
-    pub unsafe fn new(this: *mut Self, mut value: i32) {
-        this.write(Self { value: value });
+    pub unsafe fn new(&mut self, mut value: i32) {
+        (self as *mut Self)
+            .write(p2_condition_variable_created_each_iteration_ConvertsToBool { value: value });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
     pub unsafe fn destructor(&mut self) {
@@ -34,9 +35,10 @@ pub unsafe fn test_2() {
             let mut __v = ::std::mem::MaybeUninit::<
                 p2_condition_variable_created_each_iteration_ConvertsToBool,
             >::uninit();
-            p2_condition_variable_created_each_iteration_ConvertsToBool::new(__v.as_mut_ptr(), {
-                remaining
-            });
+            p2_condition_variable_created_each_iteration_ConvertsToBool::new(
+                &mut *__v.as_mut_ptr(),
+                { remaining },
+            );
             __v.assume_init()
         };
         let _dtor_condition =
@@ -67,8 +69,9 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
-    pub unsafe fn new(this: *mut Self, mut value: i32) {
-        this.write(Self { value: value });
+    pub unsafe fn new(&mut self, mut value: i32) {
+        (self as *mut Self)
+            .write(p2_continue_destroys_condition_variable_ConvertsToBool { value: value });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)).prefix_inc();
     }
     pub unsafe fn destructor(&mut self) {
@@ -87,7 +90,7 @@ pub unsafe fn test_5() {
             let mut __v = ::std::mem::MaybeUninit::<
                 p2_continue_destroys_condition_variable_ConvertsToBool,
             >::uninit();
-            p2_continue_destroys_condition_variable_ConvertsToBool::new(__v.as_mut_ptr(), {
+            p2_continue_destroys_condition_variable_ConvertsToBool::new(&mut *__v.as_mut_ptr(), {
                 remaining
             });
             __v.assume_init()

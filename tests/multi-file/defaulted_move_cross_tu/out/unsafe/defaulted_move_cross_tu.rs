@@ -14,14 +14,14 @@ pub struct S {
     pub n: [i32; 2],
 }
 impl S {
-    pub unsafe fn new(this: *mut Self, mut x: i32) {
-        this.write(Self {
+    pub unsafe fn new(&mut self, mut x: i32) {
+        (self as *mut Self).write(S {
             v: vec![x; (x as usize)],
             n: [x, ((x) + (1))],
         });
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut S) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut S) {
+        (self as *mut Self).write(S {
             v: std::mem::take(&mut (*_a0).v),
             n: std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).n[(__i)]),
         });
@@ -50,8 +50,8 @@ impl T {
     pub unsafe fn size(&self) -> i32 {
         return ((self.v.len()) as i32);
     }
-    pub unsafe fn move_from(this: *mut Self, _a0: *mut T) {
-        this.write(Self {
+    pub unsafe fn move_from(&mut self, _a0: *mut T) {
+        (self as *mut Self).write(T {
             v: std::mem::take(&mut (*_a0).v),
         });
     }
@@ -74,7 +74,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(__v.as_mut_ptr(), { 2 });
+        S::new(&mut *__v.as_mut_ptr(), { 2 });
         __v.assume_init()
     };
     assert!(((unsafe { sum_0(&s,) }) == (7)));
@@ -88,18 +88,18 @@ unsafe fn main_0() -> i32 {
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     let mut a: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(__v.as_mut_ptr(), { x });
+        S::new(&mut *__v.as_mut_ptr(), { x });
         __v.assume_init()
     };
     let mut b: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::move_from(__v.as_mut_ptr(), { &mut a });
+        S::move_from(&mut *__v.as_mut_ptr(), { &mut a });
         __v.assume_init()
     };
     assert!(a.v.is_empty());
     let mut c: S = {
         let mut __v = ::std::mem::MaybeUninit::<S>::uninit();
-        S::new(__v.as_mut_ptr(), { 1 });
+        S::new(&mut *__v.as_mut_ptr(), { 1 });
         __v.assume_init()
     };
     (unsafe { S::move_assign(&mut c, &mut b) });
@@ -107,7 +107,7 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     let mut t: T = T { v: Vec::from([1]) };
     let mut u: T = {
         let mut __v = ::std::mem::MaybeUninit::<T>::uninit();
-        T::move_from(__v.as_mut_ptr(), { &mut t });
+        T::move_from(&mut *__v.as_mut_ptr(), { &mut t });
         __v.assume_init()
     };
     let mut w: T = <T>::default();

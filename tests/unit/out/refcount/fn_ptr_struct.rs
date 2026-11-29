@@ -42,21 +42,10 @@ pub struct MoveOnly {
     #[offset(0)]
     pub data_: i32,
 }
-impl MoveOnly {
-    pub fn new(this: Ptr<Self>, mut data: i32) {
-        this.write(Self { data_: data });
-    }
-    pub fn move_from(this: Ptr<Self>, x: Ptr<MoveOnly>) {
-        this.write(Self {
-            data_: x.with(|__s| __s.data_),
-        });
-        field!(x, data_).write(0);
-    }
-}
 pub fn make_move_only_2() -> MoveOnly {
     return {
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnly::new(__v.as_pointer(), { 4 });
+        MoveOnlyImpl::new(&__v.as_pointer(), { 4 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -64,7 +53,7 @@ pub fn scale_move_only_3(x: MoveOnly) -> MoveOnly {
     let x: Value<MoveOnly> = Rc::new(RefCell::new(x));
     return {
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnly::new(__v.as_pointer(), {
+        MoveOnlyImpl::new(&__v.as_pointer(), {
             (({ MoveOnlyImpl::get(&x.as_pointer()) }) * 10)
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -108,7 +97,7 @@ fn main_0() -> i32 {
         ({
             sc.call({
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveOnly::move_from(__v.as_pointer(), { m.as_pointer() });
+                MoveOnlyImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }),
@@ -118,9 +107,20 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait MoveOnlyImpl {
+    fn new(&self, data: i32);
+    fn move_from(&self, x: Ptr<MoveOnly>);
     fn get(&self) -> i32;
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
+    fn new(&self, mut data: i32) {
+        self.write(MoveOnly { data_: data });
+    }
+    fn move_from(&self, x: Ptr<MoveOnly>) {
+        self.write(MoveOnly {
+            data_: x.with(|__s| __s.data_),
+        });
+        field!(x, data_).write(0);
+    }
     fn get(&self) -> i32 {
         return (*self).with(|__s| __s.data_);
     }

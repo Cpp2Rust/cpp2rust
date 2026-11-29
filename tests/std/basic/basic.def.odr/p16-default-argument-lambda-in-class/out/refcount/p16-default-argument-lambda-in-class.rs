@@ -43,14 +43,6 @@ impl LifetimeTracked {
             }
         });
     }
-    pub fn new(this: Ptr<Self>) {
-        this.write(Self { uses: 0 });
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    pub fn copy_from(this: Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
-        this.write(Self { uses: 0 });
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
 }
 impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
@@ -58,7 +50,7 @@ impl Clone for LifetimeTracked {
             uses: self.uses.clone(),
         }));
         let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTracked::copy_from(__v.as_pointer(), __src.as_pointer());
+        LifetimeTrackedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -68,7 +60,7 @@ impl Default for LifetimeTracked {
             {
                 let __v: Value<LifetimeTracked> =
                     Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-                LifetimeTracked::new(__v.as_pointer());
+                LifetimeTrackedImpl::new(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -87,7 +79,7 @@ thread_local!(
     static local_4: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTracked::new(__v.as_pointer());
+            LifetimeTrackedImpl::new(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -149,11 +141,21 @@ impl AssertsDtorCountAtExitImpl for Ptr<AssertsDtorCountAtExit> {
     }
 }
 pub trait LifetimeTrackedImpl {
+    fn new(&self);
+    fn copy_from(&self, _a0: Ptr<LifetimeTracked>);
     fn destructor(&self);
     fn use_(&self);
     fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked>;
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
+    fn new(&self) {
+        self.write(LifetimeTracked { uses: 0 });
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    fn copy_from(&self, _a0: Ptr<LifetimeTracked>) {
+        self.write(LifetimeTracked { uses: 0 });
+        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn destructor(&self) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }

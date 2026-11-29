@@ -18,13 +18,6 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-impl S {
-    pub fn new(this: Ptr<Self>, mut init: i32) {
-        this.write(Self { v: init });
-        ({ SImpl::mut_method(&this) });
-        total_0.with(|rc| *rc.borrow_mut() += ({ SImpl::const_method(&this) }));
-    }
-}
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom)]
 #[cpp_from(i32, new_1, value)]
 #[byte_size(8)]
@@ -34,29 +27,12 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-impl Point {
-    pub fn new_2(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        this.write(Self { x: x, y: y });
-    }
-    pub fn new_1(this: Ptr<Self>, mut v: i32) {
-        Point::new_2(this, { v }, { (v + 1) });
-        {
-            field!(this, y).with_mut(|__v| *__v = *__v * 10)
-        };
-    }
-    pub fn new_3(this: Ptr<Self>) {
-        Point::new_1(this, { 4 });
-        {
-            field!(this, x).with_mut(|__v| *__v = *__v + 100)
-        };
-    }
-}
 impl Default for Point {
     fn default() -> Self {
         {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                Point::new_3(__v.as_pointer());
+                PointImpl::new_3(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -70,7 +46,7 @@ fn main_0() -> i32 {
     {
         let s: Value<S> = Rc::new(RefCell::new({
             let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            S::new(__v.as_pointer(), { 3 });
+            SImpl::new(&__v.as_pointer(), { 3 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| __p.as_pointer().destructor());
@@ -80,23 +56,54 @@ fn main_0() -> i32 {
     assert!((total_0.with(|rc| *rc.borrow()) == 18));
     let mut p: Point = {
         let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-        Point::new_3(__v.as_pointer());
+        PointImpl::new_3(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((p.x == 104));
     assert!((p.y == 50));
     let mut q: Point = {
         let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-        Point::new_1(__v.as_pointer(), { 7 });
+        PointImpl::new_1(&__v.as_pointer(), { 7 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((q.x == 7));
     assert!((q.y == 80));
     return 0;
 }
+pub trait PointImpl {
+    fn new_2(&self, x: i32, y: i32);
+    fn new_1(&self, v: i32);
+    fn new_3(&self);
+}
+impl PointImpl for Ptr<Point> {
+    fn new_2(&self, mut x: i32, mut y: i32) {
+        self.write(Point { x: x, y: y });
+    }
+    fn new_1(&self, mut v: i32) {
+        self.write({
+            let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+            PointImpl::new_2(&__v.as_pointer(), { v }, { (v + 1) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        {
+            field!((*self), y).with_mut(|__v| *__v = *__v * 10)
+        };
+    }
+    fn new_3(&self) {
+        self.write({
+            let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+            PointImpl::new_1(&__v.as_pointer(), { 4 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        {
+            field!((*self), x).with_mut(|__v| *__v = *__v + 100)
+        };
+    }
+}
 pub trait SImpl {
     fn const_method(&self) -> i32;
     fn mut_method(&self);
+    fn new(&self, init: i32);
     fn destructor(&self);
 }
 impl SImpl for Ptr<S> {
@@ -107,6 +114,11 @@ impl SImpl for Ptr<S> {
         {
             field!((*self), v).with_mut(|__v| *__v = *__v + 1)
         };
+    }
+    fn new(&self, mut init: i32) {
+        self.write(S { v: init });
+        ({ SImpl::mut_method(self) });
+        total_0.with(|rc| *rc.borrow_mut() += ({ SImpl::const_method(self) }));
     }
     fn destructor(&self) {
         ({ SImpl::mut_method(self) });

@@ -13,7 +13,7 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     (*ap.borrow_mut()) = __args.decay();
     let guard: Value<Guard_1> = Rc::new(RefCell::new({
         let __v: Value<Guard_1> = Rc::new(RefCell::new(<Guard_1>::zero_init()));
-        Guard_1::new(__v.as_pointer(), { ap.as_pointer() });
+        Guard_1Impl::new(&__v.as_pointer(), { ap.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| __p.as_pointer().destructor());
@@ -40,14 +40,6 @@ pub struct Guard_1 {
     pub ap: Ptr<Ptr<VaArg>>,
     #[offset(8)]
     pub active: bool,
-}
-impl Guard_1 {
-    pub fn new(this: Ptr<Self>, val: Ptr<Ptr<VaArg>>) {
-        this.write(Self {
-            ap: (val).clone(),
-            active: true,
-        });
-    }
 }
 pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
@@ -86,9 +78,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait Guard_1Impl {
+    fn new(&self, val: Ptr<Ptr<VaArg>>);
     fn destructor(&self);
 }
 impl Guard_1Impl for Ptr<Guard_1> {
+    fn new(&self, val: Ptr<Ptr<VaArg>>) {
+        self.write(Guard_1 {
+            ap: (val).clone(),
+            active: true,
+        });
+    }
     fn destructor(&self) {
         if (*self).with(|__s| __s.active) {}
     }

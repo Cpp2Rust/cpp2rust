@@ -53,11 +53,6 @@ pub struct Boxed_int_ {
     #[offset(4)]
     pub tag: i32,
 }
-impl Boxed_int_ {
-    pub fn new(this: Ptr<Self>, mut x: i32, mut t: i32) {
-        this.write(Self { v: x, tag: t });
-    }
-}
 impl Default for Boxed_int_ {
     fn default() -> Self {
         { Boxed_int_ { v: 0_i32, tag: 7 } }
@@ -77,11 +72,19 @@ fn main_0() -> i32 {
     assert!((s.d.y == 4));
     let mut boxed: Boxed_int_ = {
         let __v: Value<Boxed_int_> = Rc::new(RefCell::new(<Boxed_int_>::zero_init()));
-        Boxed_int_::new(__v.as_pointer(), { 5 }, { 9 });
+        Boxed_int_Impl::new(&__v.as_pointer(), { 5 }, { 9 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((boxed.v == 5));
     assert!((boxed.tag == 9));
     return 0;
+}
+pub trait Boxed_int_Impl {
+    fn new(&self, x: i32, t: i32);
+}
+impl Boxed_int_Impl for Ptr<Boxed_int_> {
+    fn new(&self, mut x: i32, mut t: i32) {
+        self.write(Boxed_int_ { v: x, tag: t });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

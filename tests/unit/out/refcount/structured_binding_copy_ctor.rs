@@ -17,18 +17,6 @@ pub struct Counted {
     #[offset(4)]
     pub y: i32,
 }
-impl Counted {
-    pub fn new(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        this.write(Self { x: x, y: y });
-    }
-    pub fn copy_from(this: Ptr<Self>, other: Ptr<Counted>) {
-        this.write(Self {
-            x: (other.with(|__s| __s.x) * 2),
-            y: (other.with(|__s| __s.y) * 2),
-        });
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl Clone for Counted {
     fn clone(&self) -> Self {
         let __src: Value<Counted> = Rc::new(RefCell::new(Counted {
@@ -36,14 +24,14 @@ impl Clone for Counted {
             y: self.y.clone(),
         }));
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::copy_from(__v.as_pointer(), __src.as_pointer());
+        CountedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn make_counted_1() -> Counted {
     return {
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::new(__v.as_pointer(), { 5 }, { 6 });
+        CountedImpl::new(&__v.as_pointer(), { 5 }, { 6 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -54,12 +42,12 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::new(__v.as_pointer(), { 1 }, { 2 });
+        CountedImpl::new(&__v.as_pointer(), { 1 }, { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        Counted::copy_from(__v.as_pointer(), { s.as_pointer() });
+        CountedImpl::copy_from(&__v.as_pointer(), { s.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
@@ -79,9 +67,21 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait CountedImpl {
+    fn new(&self, x: i32, y: i32);
+    fn copy_from(&self, other: Ptr<Counted>);
     fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted>;
 }
 impl CountedImpl for Ptr<Counted> {
+    fn new(&self, mut x: i32, mut y: i32) {
+        self.write(Counted { x: x, y: y });
+    }
+    fn copy_from(&self, other: Ptr<Counted>) {
+        self.write(Counted {
+            x: (other.with(|__s| __s.x) * 2),
+            y: (other.with(|__s| __s.y) * 2),
+        });
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted> {
         field!((*self), x).write({ _a0.with(|__s| __s.x) });
         field!((*self), y).write({ _a0.with(|__s| __s.y) });

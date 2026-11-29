@@ -31,11 +31,6 @@ pub struct Partial {
     #[byte_size(8)]
     pub p: Ptr<i32>,
 }
-impl Partial {
-    pub fn new_1(this: Ptr<Self>, mut q: Ptr<i32>) {
-        this.write(Self { p: (q).clone() });
-    }
-}
 impl Default for Partial {
     fn default() -> Self {
         {
@@ -48,7 +43,6 @@ impl Default for Partial {
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(1)]
 pub struct Declared {}
-impl Declared {}
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(16)]
 pub struct S {
@@ -70,7 +64,7 @@ fn main_0() -> i32 {
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
     let mut it: Partial = {
         let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-        Partial::new_1(__v.as_pointer(), { arr.decay() });
+        PartialImpl::new_1(&__v.as_pointer(), { arr.decay() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     if ({ (it.p).clone() } != { arr.decay() }) {
@@ -107,6 +101,7 @@ impl GraphImpl for Ptr<Graph> {
     }
 }
 pub trait PartialImpl {
+    fn new_1(&self, q: Ptr<i32>);
     fn get(&self) -> Ptr<i32> {
         unimplemented!()
     }
@@ -117,5 +112,9 @@ pub trait PartialImpl {
         unimplemented!()
     }
 }
-impl PartialImpl for Ptr<Partial> {}
+impl PartialImpl for Ptr<Partial> {
+    fn new_1(&self, mut q: Ptr<i32>) {
+        self.write(Partial { p: (q).clone() });
+    }
+}
 pub fn __cpp2rust_init_globals() {}

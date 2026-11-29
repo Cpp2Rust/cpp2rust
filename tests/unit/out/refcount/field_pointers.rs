@@ -57,22 +57,6 @@ pub struct Outer {
     #[array_len(4)]
     pub buf: Box<[i32]>,
 }
-impl Outer {
-    pub fn move_from(this: Ptr<Self>, _a0: Ptr<Outer>) {
-        this.write(Self {
-            x: { (*_a0.upgrade().deref()).x },
-            inner: { (*_a0.upgrade().deref()).inner.clone() },
-            items: Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
-                ((*_a0.upgrade().deref()).items[(__i) as usize]).clone()
-            })),
-            v: field!(_a0, v).with_mut(std::mem::take),
-            cursor: { (*_a0.upgrade().deref()).cursor.clone() },
-            buf: Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
-                (*_a0.upgrade().deref()).buf[(__i) as usize]
-            })),
-        });
-    }
-}
 impl Default for Outer {
     fn default() -> Self {
         {
@@ -236,6 +220,7 @@ pub trait OuterImpl {
     fn next(&self) -> i32;
     fn sum(&self) -> i32;
     fn push(&self, k: i32);
+    fn move_from(&self, _a0: Ptr<Outer>);
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer>;
 }
 impl OuterImpl for Ptr<Outer> {
@@ -255,6 +240,20 @@ impl OuterImpl for Ptr<Outer> {
             let __a1 = (k + (*self).with(|__s| __s.x));
             field!((*self), v).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
         };
+    }
+    fn move_from(&self, _a0: Ptr<Outer>) {
+        self.write(Outer {
+            x: { (*_a0.upgrade().deref()).x },
+            inner: { (*_a0.upgrade().deref()).inner.clone() },
+            items: Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
+                ((*_a0.upgrade().deref()).items[(__i) as usize]).clone()
+            })),
+            v: field!(_a0, v).with_mut(std::mem::take),
+            cursor: { (*_a0.upgrade().deref()).cursor.clone() },
+            buf: Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
+                (*_a0.upgrade().deref()).buf[(__i) as usize]
+            })),
+        });
     }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
         field!((*self), x).write({ { (*_a0.upgrade().deref()).x } });

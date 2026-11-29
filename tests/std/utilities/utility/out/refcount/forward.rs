@@ -50,28 +50,17 @@ pub struct p10_move_constructor_A {
     #[offset(0)]
     pub value: i32,
 }
-impl p10_move_constructor_A {
-    pub fn new(this: Ptr<Self>, mut value: i32) {
-        this.write(Self { value: value });
-    }
-    pub fn move_from(this: Ptr<Self>, other: Ptr<p10_move_constructor_A>) {
-        this.write(Self {
-            value: other.with(|__s| __s.value),
-        });
-        field!(other, value).write(0);
-    }
-}
 pub fn test_2() {
     let source: Value<p10_move_constructor_A> = Rc::new(RefCell::new({
         let __v: Value<p10_move_constructor_A> =
             Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-        p10_move_constructor_A::new(__v.as_pointer(), { 1 });
+        p10_move_constructor_AImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut target: p10_move_constructor_A = {
         let __v: Value<p10_move_constructor_A> =
             Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-        p10_move_constructor_A::move_from(__v.as_pointer(), { source.as_pointer() });
+        p10_move_constructor_AImpl::move_from(&__v.as_pointer(), { source.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((target.value == 1));
@@ -80,14 +69,14 @@ pub fn test_2() {
     let element: Value<p10_move_constructor_A> = Rc::new(RefCell::new({
         let __v: Value<p10_move_constructor_A> =
             Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-        p10_move_constructor_A::new(__v.as_pointer(), { 2 });
+        p10_move_constructor_AImpl::new(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     {
         let __a1 = {
             let __v: Value<p10_move_constructor_A> =
                 Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-            p10_move_constructor_A::move_from(__v.as_pointer(), { element.as_pointer() });
+            p10_move_constructor_AImpl::move_from(&__v.as_pointer(), { element.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         values.push(__a1)
@@ -104,5 +93,20 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_2() });
     return 0;
+}
+pub trait p10_move_constructor_AImpl {
+    fn new(&self, value: i32);
+    fn move_from(&self, other: Ptr<p10_move_constructor_A>);
+}
+impl p10_move_constructor_AImpl for Ptr<p10_move_constructor_A> {
+    fn new(&self, mut value: i32) {
+        self.write(p10_move_constructor_A { value: value });
+    }
+    fn move_from(&self, other: Ptr<p10_move_constructor_A>) {
+        self.write(p10_move_constructor_A {
+            value: other.with(|__s| __s.value),
+        });
+        field!(other, value).write(0);
+    }
 }
 pub fn __cpp2rust_init_globals() {}
