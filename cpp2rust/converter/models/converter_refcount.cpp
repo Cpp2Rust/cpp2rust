@@ -3574,7 +3574,7 @@ std::string ConverterRefCount::ConvertPointeeType(clang::QualType ptr_type) {
 
 bool ConverterRefCount::ShouldConvertMethod(const clang::CXXMethodDecl *decl) {
   if (clang::isa<clang::CXXDestructorDecl>(decl)) {
-    return IsMethodOnPtr(decl);
+    return GetRecordTrait(decl) != nullptr;
   }
   return Converter::ShouldConvertMethod(decl);
 }

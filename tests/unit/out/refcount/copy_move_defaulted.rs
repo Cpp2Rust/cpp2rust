@@ -23,18 +23,7 @@ pub struct Inner {
     #[offset(0)]
     pub x: i32,
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(16)]
 pub struct Explicit {
@@ -90,6 +79,7 @@ impl Default for Implicit {
     FnPtrArg,
     CppFrom,
     Destructible,
+    CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,

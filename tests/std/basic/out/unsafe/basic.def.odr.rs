@@ -479,6 +479,12 @@ pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     pub a: LifetimeTracked,
     pub b: LifetimeTracked,
 }
+impl DestructibleUnsafe for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
+    unsafe fn destroy(&mut self) {
+        DestructibleUnsafe::destroy(&mut self.b);
+        DestructibleUnsafe::destroy(&mut self.a);
+    }
+}
 impl CopyAssignableUnsafe for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     unsafe fn copy_assign(
         &mut self,
@@ -493,12 +499,6 @@ impl CopyAssignableUnsafe for p6_unevaluated_binding_needs_no_capture_HasTwoMemb
             CopyAssignableUnsafe::copy_assign(&mut self.b, _arg0)
         });
         return &mut (*(self as *mut p6_unevaluated_binding_needs_no_capture_HasTwoMembers));
-    }
-}
-impl DestructibleUnsafe for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-    unsafe fn destroy(&mut self) {
-        DestructibleUnsafe::destroy(&mut self.b);
-        DestructibleUnsafe::destroy(&mut self.a);
     }
 }
 pub unsafe fn test_20() {
@@ -559,6 +559,11 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
         );
     }
 }
+impl DestructibleUnsafe for p7_member_access_captures_this_HasMemberUsedInLambda {
+    unsafe fn destroy(&mut self) {
+        DestructibleUnsafe::destroy(&mut self.x);
+    }
+}
 impl CopyAssignableUnsafe for p7_member_access_captures_this_HasMemberUsedInLambda {
     unsafe fn copy_assign(
         &mut self,
@@ -570,11 +575,6 @@ impl CopyAssignableUnsafe for p7_member_access_captures_this_HasMemberUsedInLamb
         });
         self.n = (*_a0).n;
         return &mut (*(self as *mut p7_member_access_captures_this_HasMemberUsedInLambda));
-    }
-}
-impl DestructibleUnsafe for p7_member_access_captures_this_HasMemberUsedInLambda {
-    unsafe fn destroy(&mut self) {
-        DestructibleUnsafe::destroy(&mut self.x);
     }
 }
 impl Default for p7_member_access_captures_this_HasMemberUsedInLambda {
@@ -628,6 +628,11 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
         });
     }
 }
+impl DestructibleUnsafe for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
+    unsafe fn destroy(&mut self) {
+        DestructibleUnsafe::destroy(&mut self.x);
+    }
+}
 impl CopyAssignableUnsafe for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     unsafe fn copy_assign(
         &mut self,
@@ -638,11 +643,6 @@ impl CopyAssignableUnsafe for p7_unevaluated_this_needs_no_capture_HasMemberUsed
             CopyAssignableUnsafe::copy_assign(&mut self.x, _arg0)
         });
         return &mut (*(self as *mut p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda));
-    }
-}
-impl DestructibleUnsafe for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    unsafe fn destroy(&mut self) {
-        DestructibleUnsafe::destroy(&mut self.x);
     }
 }
 pub unsafe fn test_23() {
@@ -681,9 +681,7 @@ pub unsafe fn test_26() {
 }
 pub static mut t_ctors_27: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     pub unsafe fn construct(&mut self) {
