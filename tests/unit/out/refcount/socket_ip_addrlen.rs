@@ -364,8 +364,7 @@ fn main_0() -> i32 {
         (__tmp_13).clone()
     };
     (*in_.borrow_mut()).sin_family = 2_u16;
-    let __rhs = ((u32::to_be(2130706433_u32)) as ::libc::in_addr_t);
-    (*in_.borrow_mut()).sin_addr.s_addr = __rhs;
+    (*in_.borrow_mut()).sin_addr.s_addr = ((u32::to_be(2130706433_u32)) as ::libc::in_addr_t);
     ({
         check_name_0(
             (in_.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),

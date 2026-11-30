@@ -591,6 +591,10 @@ struct Place {
   const clang::VarDecl *var = nullptr;
   llvm::SmallVector<const clang::ValueDecl *, 4> path;
   clang::QualType type;
+
+  // Whether it is in the state of a library, like errno or a stream, which
+  // isn't a variable of the program.
+  bool library_state = false;
 };
 
 // The expression that ref is translated to, like that of a structured
@@ -686,7 +690,8 @@ bool PlacesMayAlias(
   }
 
   // An object reached through a pointer isn't a variable that no pointer is
-  // made to, nor a scalar variable, if it's a field or in one.
+  // made to, nor a scalar variable, if it's a field or in one. The state of a
+  // library isn't a variable either.
   auto is_field = [](const Place &place) {
     return llvm::any_of(place.path, [](const clang::ValueDecl *decl) {
       return decl && clang::isa<clang::FieldDecl>(decl);
@@ -696,7 +701,8 @@ bool PlacesMayAlias(
     return place.var && place.path.empty() &&
            place.var->getType()->isScalarType();
   };
-  if ((a.var && !pointed_to(a.var)) || (b.var && !pointed_to(b.var)) ||
+  if ((a.var && (!pointed_to(a.var) || b.library_state)) ||
+      (b.var && (!pointed_to(b.var) || a.library_state)) ||
       (scalar_var(a) && is_field(b)) || (scalar_var(b) && is_field(a))) {
     return false;
   }
@@ -735,6 +741,31 @@ bool CallMayHaveSideEffects(clang::ASTContext &ctx,
   return !method || !method->isConst() || !RuleRegistry::GetExprRule(ctx, call);
 }
 
+// Whether call may only write to the state of the library, but not to the
+// program's objects. A library function can't name them, and so only reaches
+// them through its arguments: not if they are numbers or point to constant
+// numbers.
+bool WritesOnlyLibraryState(const clang::CallExpr *call) {
+  auto *callee = call->getDirectCallee();
+  if (!callee || IsUserDefinedDecl(callee) || !callee->hasPrototype() ||
+      callee->isVariadic() || clang::isa<clang::CXXMethodDecl>(callee)) {
+    return false;
+  }
+
+  return llvm::all_of(
+      callee->parameters(), [](const clang::ParmVarDecl *param) {
+        auto type = param->getType();
+        if (auto pointee = type->getPointeeType(); !pointee.isNull()) {
+          if (!pointee.isConstQualified()) {
+            return false;
+          }
+          type = pointee;
+        }
+        return type->isArithmeticType() || type->isEnumeralType() ||
+               type->isVoidType();
+      });
+}
+
 // Adds the objects that evaluating stmt reads, or writes, to places.
 // Increments and compound assignments do both. Calls that don't just compute
 // a place may read any object.
@@ -750,7 +781,8 @@ void AddAccesses(clang::ASTContext &ctx, const clang::Stmt *stmt, bool writes,
   if (auto *call = clang::dyn_cast<clang::CallExpr>(stmt)) {
     if (writes ? CallMayHaveSideEffects(ctx, call)
                : !ComputesPlace(ctx, call)) {
-      places.emplace_back();
+      places.push_back(
+          {.library_state = writes && WritesOnlyLibraryState(call)});
     }
   } else if (unary && unary->isIncrementDecrementOp()) {
     places.push_back(GetPlace(ctx, unary->getSubExpr()));

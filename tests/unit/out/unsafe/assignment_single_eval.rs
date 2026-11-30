@@ -1989,6 +1989,12 @@ pub struct Pair_60 {
     pub u: u32,
     pub f: i32,
 }
+pub unsafe fn test_library_call_61() {
+    let mut n: i32 = 0;
+    let mut p: *mut i32 = (&mut n as *mut i32);
+    n = ((((libc::puts(c"library call".as_ptr())) >= (0)) as i32) + (1));
+    (unsafe { libc::printf(c"library call %d\n".as_ptr() as *const libc::c_char, (*p)) });
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -2025,7 +2031,7 @@ unsafe fn main_0() -> i32 {
             (a[(1) as usize]),
         )
     });
-    let mut selector: Index_61 = Index_61 { value: 1 };
+    let mut selector: Index_62 = Index_62 { value: 1 };
     value = ({
         a[(selector.value) as usize] = 88;
         a[(selector.value) as usize]
@@ -2105,7 +2111,7 @@ unsafe fn main_0() -> i32 {
             (a[(1) as usize]),
         )
     });
-    let mut owner: Owner_62 = Owner_62 {
+    let mut owner: Owner_63 = Owner_63 {
         values: [0, 20],
         index: 0,
     };
@@ -2131,7 +2137,7 @@ unsafe fn main_0() -> i32 {
             (owner.values[(1) as usize]),
         )
     });
-    let mut alias_selector: Index_61 = Index_61 { value: 0 };
+    let mut alias_selector: Index_62 = Index_62 { value: 0 };
     let mut member_alias: *mut i32 = (&mut alias_selector.value as *mut i32);
     value = (match (
         { 1 },
@@ -2232,6 +2238,7 @@ unsafe fn main_0() -> i32 {
     });
     (unsafe { test_borrows_29() });
     (unsafe { test_binding_35() });
+    (unsafe { test_library_call_61() });
     (unsafe { test_alias_scopes_40(10_i16) });
     (unsafe { test_boxed_array_41() });
     (unsafe { test_boxed_array_43() });
@@ -2280,12 +2287,12 @@ unsafe fn main_0() -> i32 {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
-pub struct Index_61 {
+pub struct Index_62 {
     pub value: i32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
-pub struct Owner_62 {
+pub struct Owner_63 {
     pub values: [i32; 2],
     pub index: i32,
 }
