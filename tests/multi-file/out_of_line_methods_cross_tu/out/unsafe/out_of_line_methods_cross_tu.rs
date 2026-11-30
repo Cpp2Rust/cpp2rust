@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct S {
     pub v: i32,
 }
@@ -20,13 +29,31 @@ pub unsafe trait Base {
     unsafe fn apply(&mut self, x: i32) -> i32;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Derived {
     pub factor: i32,
 }
 impl Derived {}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -76,8 +103,8 @@ impl Derived {
     }
 }
 impl S {}
-impl S {
-    pub unsafe fn destructor(&mut self) {}
+impl DestructibleUnsafe for S {
+    unsafe fn destroy(&mut self) {}
 }
 impl S {
     pub unsafe fn set(&mut self, mut x: i32) {

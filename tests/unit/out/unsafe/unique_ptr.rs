@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, SwappableUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
 pub struct SafePointer {
     pub ptr: Option<Box<i32>>,
 }
@@ -34,7 +34,16 @@ impl MoveAssignableUnsafe for SafePointer {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,

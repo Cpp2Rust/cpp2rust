@@ -11,6 +11,7 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DestructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -63,7 +64,6 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -71,15 +71,17 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub struct Dropped {}
 impl Dropped {
     pub unsafe fn construct(&mut self) {}
-    pub unsafe fn destructor(&mut self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)).postfix_inc();
-    }
 }
 impl CopyConstructibleUnsafe for Dropped {
     unsafe fn copy_constructor(&mut self, _a0: *const Dropped) {}
 }
 impl MoveConstructibleUnsafe for Dropped {
     unsafe fn move_constructor(&mut self, _a0: *mut Dropped) {}
+}
+impl DestructibleUnsafe for Dropped {
+    unsafe fn destroy(&mut self) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)).postfix_inc();
+    }
 }
 impl Clone for Dropped {
     fn clone(&self) -> Self {
@@ -186,11 +188,11 @@ unsafe fn main_0() -> i32 {
             || {}
         );
         let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         let mut m2: FnPtr<fn()> = m.move_from();
         let _dtor_m2 = std::mem::DropGuard::new(&raw mut m2, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (2)));
@@ -206,11 +208,11 @@ unsafe fn main_0() -> i32 {
             || {}
         );
         let _dtor_k = std::mem::DropGuard::new(&raw mut k, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         let mut k2: FnPtr<fn()> = k.copy_from();
         let _dtor_k2 = std::mem::DropGuard::new(&raw mut k2, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (4)));
@@ -226,7 +228,7 @@ unsafe fn main_0() -> i32 {
             || {}
         );
         let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         let mut outer: FnPtr<fn()> = lambda_unsafe!(
             {
@@ -235,7 +237,7 @@ unsafe fn main_0() -> i32 {
             || {}
         );
         let _dtor_outer = std::mem::DropGuard::new(&raw mut outer, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (6)));

@@ -9,32 +9,30 @@ use std::rc::Rc;
 pub static mut destroyed_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe, Default,
-)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
 pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn destructor(&mut self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)).postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) = self.v;
-    }
     pub unsafe fn get(&self) -> i32 {
         return self.v;
     }
 }
+impl DestructibleUnsafe for S {
+    unsafe fn destroy(&mut self) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)).postfix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) = self.v;
+    }
+}
 #[repr(C)]
-#[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe, Default,
-)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
 pub struct Outer {
     pub inner: S,
     pub w: i32,
 }
-impl Outer {
-    pub unsafe fn destructor(&mut self) {
-        DestructibleUnsafe::destroy(&raw mut self.inner);
+impl DestructibleUnsafe for Outer {
+    unsafe fn destroy(&mut self) {
+        DestructibleUnsafe::destroy(&mut self.inner);
     }
 }
 pub unsafe fn make_2(mut v: i32) -> S {
@@ -138,7 +136,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut s: S = S { v: 12 };
         let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         s = (unsafe { make_2(13) });
         assert!(

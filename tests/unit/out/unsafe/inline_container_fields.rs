@@ -12,6 +12,7 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DestructibleUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
@@ -54,6 +55,7 @@ impl MoveAssignableUnsafe for Elem {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DestructibleUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
@@ -171,7 +173,7 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, SwappableUnsafe)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe)]
 pub struct Counted {
     pub v: i32,
 }

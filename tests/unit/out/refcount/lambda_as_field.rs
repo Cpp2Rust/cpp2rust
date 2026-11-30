@@ -6,12 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
 #[byte_size(1)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     #[offset(0)]
     #[byte_size(1)]
     pub f: FnPtr<fn()>,
+}
+impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
+    fn destroy(this: &Ptr<Self>) {
+        ({ (*(*this).upgrade().deref()).f.call() });
+    }
 }
 impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     fn default() -> Self {
@@ -24,16 +29,19 @@ impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
         }
     }
 }
-#[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
-)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(8)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     #[offset(0)]
     #[byte_size(8)]
     pub f: FnPtr<fn()>,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
+    fn destroy(this: &Ptr<Self>) {
+        ({ (*(*this).upgrade().deref()).f.call() });
+    }
+}
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     #[offset(0)]
@@ -56,7 +64,9 @@ impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     #[offset(0)]
@@ -65,7 +75,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     #[offset(4)]
     pub calls: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible)]
 #[cpp_from(FnPtr<fn(i32 ,) -> i32 > , construct, value)]
 #[byte_size(8)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
@@ -126,7 +136,7 @@ fn main_0() -> i32 {
                 }),
             }));
         let _dtor_g =
-            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         assert!((count_0.with(|rc| *rc.borrow()) == 0));
     }
     assert!((count_0.with(|rc| *rc.borrow()) == 1));
@@ -158,7 +168,7 @@ fn main_0() -> i32 {
                 ),
             }));
         let _dtor_g =
-            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         assert!(({ ((*cleaned.borrow()) == 0) }));
     }
     assert!(({ ((*cleaned.borrow()) == 1) }));
@@ -226,26 +236,6 @@ fn main_0() -> i32 {
     assert!(({ (({ (*m2.borrow()).f.call(3,) }) == 6) }));
     assert!(({ (*m2.borrow()).moves } == 1));
     return 0;
-}
-pub trait Guard__lambda_at_lambda_as_field_cpp_34_13__Impl {
-    fn destructor(&self);
-}
-impl Guard__lambda_at_lambda_as_field_cpp_34_13__Impl
-    for Ptr<Guard__lambda_at_lambda_as_field_cpp_34_13__>
-{
-    fn destructor(&self) {
-        ({ (*(*self).upgrade().deref()).f.call() });
-    }
-}
-pub trait Guard__lambda_at_lambda_as_field_cpp_45_13__Impl {
-    fn destructor(&self);
-}
-impl Guard__lambda_at_lambda_as_field_cpp_45_13__Impl
-    for Ptr<Guard__lambda_at_lambda_as_field_cpp_45_13__>
-{
-    fn destructor(&self) {
-        ({ (*(*self).upgrade().deref()).f.call() });
-    }
 }
 pub trait Holder__lambda_at_lambda_as_field_cpp_39_12__Impl {
     fn call(&self, x: i32) -> i32;

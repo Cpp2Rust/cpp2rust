@@ -8,7 +8,15 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct Celsius {
@@ -21,7 +29,15 @@ impl Celsius {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_into(i32, to_i32)]
 pub struct Meters {
@@ -34,7 +50,15 @@ impl Meters {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_from(Celsius, construct, ptr)]
 pub struct Label {
@@ -47,7 +71,15 @@ impl Label {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_from(Celsius, construct_1, ptr)]
 #[cpp_from_move(Celsius, construct_2, ptr)]
@@ -67,7 +99,15 @@ impl Owner {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_from(Celsius, construct, value)]
 pub struct Holder {
@@ -79,7 +119,16 @@ impl Holder {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct Fallback {
     pub value: i32,
@@ -101,13 +150,30 @@ impl Default for Fallback {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Counter {
     pub hits: i32,
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_from(Counter, construct, mut_ptr)]
 pub struct Observer {
@@ -126,7 +192,15 @@ impl Tag {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_from(Celsius, construct, ptr)]
 pub struct Tag {
@@ -134,7 +208,15 @@ pub struct Tag {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_from(*const libc::c_char , construct, value)]
 pub struct Name {

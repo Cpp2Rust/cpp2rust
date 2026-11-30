@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssignable, MoveAssignable, Swappable,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
 )]
 #[byte_size(8)]
 pub struct Counted {
@@ -54,15 +62,7 @@ thread_local!(
     pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssignable, MoveAssignable, Swappable,
 )]
 #[byte_size(1)]
 pub struct Dropped {}
@@ -71,6 +71,11 @@ impl CopyConstructible for Dropped {
 }
 impl MoveConstructible for Dropped {
     fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
+}
+impl Destructible for Dropped {
+    fn destroy(this: &Ptr<Self>) {
+        (*drops_0.with(Value::clone).borrow_mut()).postfix_inc();
+    }
 }
 impl Clone for Dropped {
     fn clone(&self) -> Self {
@@ -184,10 +189,10 @@ fn main_0() -> i32 {
             || {}
         )));
         let _dtor_m =
-            std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         let m2: Value<FnPtr<fn()>> = Rc::new(RefCell::new((*m.borrow()).move_from()));
         let _dtor_m2 =
-            std::mem::DropGuard::new(m2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(m2.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     }
     assert!((drops_0.with(|rc| *rc.borrow()) == 2));
     {
@@ -202,10 +207,10 @@ fn main_0() -> i32 {
             || {}
         )));
         let _dtor_k =
-            std::mem::DropGuard::new(k.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(k.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         let k2: Value<FnPtr<fn()>> = Rc::new(RefCell::new((*k.borrow()).copy_from()));
         let _dtor_k2 =
-            std::mem::DropGuard::new(k2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(k2.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     }
     assert!((drops_0.with(|rc| *rc.borrow()) == 4));
     {
@@ -219,8 +224,9 @@ fn main_0() -> i32 {
             },
             || {}
         )));
-        let _dtor_inner =
-            std::mem::DropGuard::new(inner.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_inner = std::mem::DropGuard::new(inner.clone(), |__p| {
+            Destructible::destroy(&__p.as_pointer())
+        });
         let outer: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
                 let inner: Value<FnPtr<fn()>> =
@@ -228,8 +234,9 @@ fn main_0() -> i32 {
             },
             || {}
         )));
-        let _dtor_outer =
-            std::mem::DropGuard::new(outer.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_outer = std::mem::DropGuard::new(outer.clone(), |__p| {
+            Destructible::destroy(&__p.as_pointer())
+        });
     }
     assert!((drops_0.with(|rc| *rc.borrow()) == 6));
     return 0;
@@ -245,13 +252,9 @@ impl CountedImpl for Ptr<Counted> {
 }
 pub trait DroppedImpl {
     fn construct(&self);
-    fn destructor(&self);
 }
 impl DroppedImpl for Ptr<Dropped> {
     fn construct(&self) {}
-    fn destructor(&self) {
-        (*drops_0.with(Value::clone).borrow_mut()).postfix_inc();
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = drops_0.with(|_| ());

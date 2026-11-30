@@ -14,6 +14,7 @@ pub fn unused_param_0(mut x: i32) {}
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     CopyConstructible,
     CopyAssignable,
     Swappable,
@@ -47,13 +48,24 @@ pub fn bump_and_return_4() -> i32 {
     (*side_effect_counter_3.with(Value::clone).borrow_mut()).prefix_inc();
     return side_effect_counter_3.with(|rc| *rc.borrow());
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
     pub field: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Swappable, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Default)]
 #[byte_size(8)]
 pub struct NonCopyable {
     #[offset(0)]

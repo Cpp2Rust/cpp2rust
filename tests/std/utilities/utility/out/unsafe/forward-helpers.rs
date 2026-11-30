@@ -20,6 +20,7 @@ pub unsafe fn test_0() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DestructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -63,6 +64,7 @@ impl Clone for p6_forward_like_Movable {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DestructibleUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
@@ -115,7 +117,7 @@ pub unsafe fn test_3() {
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct p9_move_Movable {
     pub value: i32,
@@ -178,6 +180,7 @@ pub unsafe fn test_4() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DestructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -260,6 +263,7 @@ pub unsafe fn test_7() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DestructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -304,6 +308,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DestructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,

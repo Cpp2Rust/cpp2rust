@@ -22,6 +22,7 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DestructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,

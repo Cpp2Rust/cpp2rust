@@ -6,7 +6,18 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Inner {
     #[offset(0)]
@@ -20,7 +31,6 @@ pub struct Inner {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -38,12 +48,15 @@ pub struct Explicit {
     #[array_len(2)]
     pub arr: Box<[i32]>,
 }
+impl Destructible for Explicit {
+    fn destroy(this: &Ptr<Self>) {}
+}
 impl Default for Explicit {
     fn default() -> Self {
         { <Explicit>::zero_init() }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
 #[byte_size(16)]
 pub struct Implicit {
     #[offset(0)]
@@ -76,6 +89,7 @@ impl Default for Implicit {
     VaArg,
     FnPtrArg,
     CppFrom,
+    Destructible,
     CopyAssignable,
     Swappable,
     Default,
@@ -99,7 +113,9 @@ impl MoveAssignable for DefaultCopyUserMove {
         return (*this).clone();
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Swappable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Swappable, Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct UserCopyDefaultMove {
@@ -138,7 +154,7 @@ impl Clone for UserCopyDefaultMove {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Swappable)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(64)]
 pub struct Buffer {
@@ -187,7 +203,7 @@ impl Default for Buffer {
         { <Buffer>::zero_init() }
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Swappable)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable)]
 #[byte_size(48)]
 pub struct Owner {
     #[offset(0)]
@@ -250,6 +266,7 @@ impl Default for Owner {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     CopyConstructible,
     CopyAssignable,
     Swappable,
@@ -274,9 +291,7 @@ impl MoveAssignable for Copyable {
         return (*this).clone();
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Swappable, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(32)]
 pub struct Holder {
@@ -308,6 +323,11 @@ impl MoveAssignable for Holder {
         return (*this).clone();
     }
 }
+impl Destructible for Holder {
+    fn destroy(this: &Ptr<Self>) {
+        Destructible::destroy(&field_ptr!(this, e));
+    }
+}
 pub fn same_0(a: Ptr<Explicit>, b: Ptr<Explicit>) -> bool {
     return ((({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) })
         && ({ a.with(|__s| __s.inner.x) } == { b.with(|__s| __s.inner.x) }))
@@ -325,16 +345,16 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_a =
-        std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let b: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
     let _dtor_b =
-        std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let c: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
     let _dtor_c =
-        std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let d: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
     let _dtor_d =
-        std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     assert!(
         (({ same_0(b.as_pointer(), a.as_pointer(),) })
             && ({ same_0(c.as_pointer(), a.as_pointer(),) }))
@@ -346,14 +366,14 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_e =
-        std::mem::DropGuard::new(e.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(e.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let f: Value<Explicit> = Rc::new(RefCell::new({
         let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
         ExplicitImpl::construct(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_f =
-        std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     (*e.borrow_mut()) = (*b.borrow()).clone();
     (*f.borrow_mut()) = (*c.borrow()).clone();
     assert!(
@@ -366,7 +386,7 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_g =
-        std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let __rhs = {
         (*e.borrow_mut()) = (*f.borrow()).clone();
         (*e.borrow()).clone()
@@ -609,7 +629,7 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_h1 =
-        std::mem::DropGuard::new(h1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(h1.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     {
         let _p: Ptr<_> = Ptr::alloc(9);
         field_ptr!(h1.as_pointer(), p).write(_p.to_owned_opt())
@@ -620,7 +640,7 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_h2 =
-        std::mem::DropGuard::new(h2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(h2.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     assert!(
         ((({ (*h2.borrow()).inner.x } == 4) && ({ (*h2.borrow()).e.v } == 4))
             && (({ (*h2.borrow()).p.clone() }.as_pointer().read()) == 9))
@@ -632,7 +652,7 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_h3 =
-        std::mem::DropGuard::new(h3.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(h3.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     ({ MoveAssignable::move_assign(&h3.as_pointer(), h2.as_pointer()) });
     assert!(
         ((({ (*h3.borrow()).inner.x } == 4)
@@ -667,7 +687,6 @@ impl DefaultCopyUserMoveImpl for Ptr<DefaultCopyUserMove> {
 }
 pub trait ExplicitImpl {
     fn construct(&self, v: i32);
-    fn destructor(&self);
 }
 impl ExplicitImpl for Ptr<Explicit> {
     fn construct(&self, mut v: i32) {
@@ -675,11 +694,9 @@ impl ExplicitImpl for Ptr<Explicit> {
         field!((*self), inner).write(Inner { x: (v * 10) });
         field!((*self), arr).write(Box::new([v, (v + 1)]));
     }
-    fn destructor(&self) {}
 }
 pub trait HolderImpl {
     fn construct(&self, v: i32);
-    fn destructor(&self);
 }
 impl HolderImpl for Ptr<Holder> {
     fn construct(&self, mut v: i32) {
@@ -690,9 +707,6 @@ impl HolderImpl for Ptr<Holder> {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
         field!((*self), p).write(None);
-    }
-    fn destructor(&self) {
-        Destructible::destroy(field_ptr!(self, e));
     }
 }
 pub trait UserCopyDefaultMoveImpl {

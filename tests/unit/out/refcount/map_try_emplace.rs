@@ -25,6 +25,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     CppFrom,
+    Destructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -73,7 +74,9 @@ pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return (item).clone();
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+)]
 #[byte_size(4)]
 pub struct RefItem {
     #[offset(0)]

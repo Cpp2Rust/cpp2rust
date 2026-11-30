@@ -6,7 +6,18 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     #[offset(0)]
@@ -14,7 +25,9 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     #[offset(0)]
@@ -111,7 +124,9 @@ pub fn test_12() {
 thread_local!(
     static counter_11: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(24)]
 pub struct p6_2_zero_initialized_class_Inner {
     #[offset(0)]
@@ -122,7 +137,7 @@ pub struct p6_2_zero_initialized_class_Inner {
     #[byte_size(8)]
     pub pointer: Ptr<i32>,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
 #[byte_size(96)]
 pub struct p6_2_zero_initialized_class_Outer {
     #[offset(0)]
@@ -193,7 +208,7 @@ pub fn test_15() {
     ({ check_14((heap_outer).clone()) });
     heap_outer.delete();
 }
-#[derive(VaArg, FnPtrArg, Copyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Destructible, Copyable, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct p6_3_zero_initialized_union_Number {
     #[offset(0)]
@@ -230,7 +245,18 @@ pub fn test_17() {
         Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
     assert!(((p6_3_zero_initialized_union_Number::integer(value_number.as_pointer()).read()) == 0));
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct p6_4_zero_initialized_array_Pair {
     #[offset(0)]
@@ -334,7 +360,9 @@ pub fn test_21() {
     }
     heap_numbers.delete();
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     #[offset(0)]
@@ -352,7 +380,9 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
         }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+)]
 #[byte_size(4)]
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     #[offset(0)]
@@ -374,7 +404,18 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
         }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     #[offset(0)]

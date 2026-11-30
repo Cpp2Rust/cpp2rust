@@ -13,7 +13,16 @@ pub unsafe fn test_0() {
     assert!(((source) == (1)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct p9_move_trivially_copyable_Point {
     pub x: i32,
     pub y: i32,
@@ -42,7 +51,7 @@ pub unsafe fn test_1() {
     assert!(((element.x) == (5)) && ((element.y) == (6)));
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct p10_move_constructor_A {
     pub value: i32,

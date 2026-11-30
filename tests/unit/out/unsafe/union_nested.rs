@@ -7,13 +7,24 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct record {
     pub code: u16,
     pub pad: [libc::c_char; 14],
 }
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, CopyableUnsafe)]
+#[derive(
+    Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+)]
 pub union anon_0 {
     pub h: record,
     pub raw_: [libc::c_char; 128],
@@ -24,12 +35,23 @@ impl Default for anon_0 {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct inner {
     pub view: anon_0,
 }
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, CopyableUnsafe)]
+#[derive(
+    Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+)]
 pub union anon_1 {
     pub h: record,
     pub nested: inner,
@@ -40,7 +62,16 @@ impl Default for anon_1 {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Outer {
     pub kind: i32,
     pub level: i32,

@@ -16,8 +16,9 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
         Guard_1Impl::construct(&__v.as_pointer(), { ap.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    let _dtor_guard =
-        std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| {
+        Destructible::destroy(&__p.as_pointer())
+    });
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -31,16 +32,7 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     return total;
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    Copyable,
-    Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable, Default,
 )]
 #[cpp_from(Ptr<VaArg> , construct, mut_ptr)]
 #[byte_size(16)]
@@ -50,6 +42,11 @@ pub struct Guard_1 {
     pub ap: Ptr<Ptr<VaArg>>,
     #[offset(8)]
     pub active: bool,
+}
+impl Destructible for Guard_1 {
+    fn destroy(this: &Ptr<Self>) {
+        if (*this).with(|__s| __s.active) {}
+    }
 }
 pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
@@ -71,7 +68,9 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     };
     return total;
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(8)]
 pub struct Cursor_3 {
     #[offset(0)]
@@ -89,15 +88,11 @@ fn main_0() -> i32 {
 }
 pub trait Guard_1Impl {
     fn construct(&self, val: Ptr<Ptr<VaArg>>);
-    fn destructor(&self);
 }
 impl Guard_1Impl for Ptr<Guard_1> {
     fn construct(&self, val: Ptr<Ptr<VaArg>>) {
         field!((*self), ap).write((val).clone());
         field!((*self), active).write(true);
-    }
-    fn destructor(&self) {
-        if (*self).with(|__s| __s.active) {}
     }
 }
 pub fn __cpp2rust_init_globals() {}

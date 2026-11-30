@@ -12,6 +12,7 @@ pub static mut assigns_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DestructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -53,7 +54,9 @@ impl Clone for Partial {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe)]
+#[derive(
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+)]
 pub struct NonConstAssign {
     pub mark: i32,
 }
@@ -88,6 +91,7 @@ impl Default for NonConstAssign {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DestructibleUnsafe,
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
@@ -124,6 +128,7 @@ impl Default for RefQualified {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DestructibleUnsafe,
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
@@ -162,6 +167,7 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DestructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -203,6 +209,7 @@ impl Clone for CopyCounted {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DestructibleUnsafe,
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,

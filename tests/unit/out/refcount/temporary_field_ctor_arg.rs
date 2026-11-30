@@ -13,6 +13,7 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     CopyConstructible,
     CopyAssignable,
     Swappable,
@@ -43,7 +44,17 @@ pub fn make_0() -> Outer {
     };
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Copyable,
+    Default,
 )]
 #[cpp_from(Vec<i32 > , construct, ptr)]
 #[byte_size(4)]

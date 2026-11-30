@@ -7,7 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, SwappableUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe, Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct NoCopy {
     pub v: i32,
@@ -31,7 +33,7 @@ impl MoveAssignableUnsafe for NoCopy {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, SwappableUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe)]
 pub struct PrivateCopy {
     pub v: i32,
 }
@@ -65,7 +67,7 @@ impl Default for PrivateCopy {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
 pub struct Immovable {
     pub v: i32,
 }
@@ -86,7 +88,7 @@ impl Default for Immovable {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, SwappableUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
 pub struct Container {
     pub inner: NoCopy,
     pub tag: i32,
@@ -112,7 +114,7 @@ impl MoveAssignableUnsafe for Container {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, SwappableUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
 pub struct VecHolder {
     pub items: Vec<NoCopy>,
 }

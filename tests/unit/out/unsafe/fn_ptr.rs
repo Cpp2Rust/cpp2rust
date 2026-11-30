@@ -33,7 +33,15 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_from(Option<unsafe fn(bool ,) -> u64 > , construct, ptr)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {

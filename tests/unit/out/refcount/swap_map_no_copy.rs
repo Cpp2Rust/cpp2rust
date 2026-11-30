@@ -9,7 +9,9 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Swappable)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Swappable,
+)]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(4)]
 pub struct Tracked {
@@ -66,6 +68,7 @@ impl Default for Tracked {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     CopyConstructible,
     Swappable,
     Default,
@@ -108,7 +111,15 @@ impl MoveAssignable for Pair {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, Swappable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    Swappable,
 )]
 #[byte_size(16)]
 pub struct Arrays {
@@ -232,7 +243,6 @@ thread_local!(
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
@@ -248,6 +258,11 @@ impl CopyConstructible for CopyOnly {
     fn copy_constructor(this: &Ptr<Self>, o: Ptr<CopyOnly>) {
         field!((*this), v).write(o.with(|__s| __s.v));
         (*copy_only_copies_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl Destructible for CopyOnly {
+    fn destroy(this: &Ptr<Self>) {
+        (*copy_only_dtors_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for CopyOnly {
@@ -272,7 +287,6 @@ impl Clone for CopyOnly {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
@@ -295,6 +309,12 @@ impl CopyAssignable for CopyOnlyPair {
         return (*this).clone();
     }
 }
+impl Destructible for CopyOnlyPair {
+    fn destroy(this: &Ptr<Self>) {
+        Destructible::destroy(&field_ptr!(this, y));
+        Destructible::destroy(&field_ptr!(this, x));
+    }
+}
 thread_local!(
     pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -304,9 +324,7 @@ thread_local!(
 thread_local!(
     pub static moved_dtors_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Swappable, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Moved {
@@ -341,6 +359,11 @@ impl MoveAssignable for Moved {
         return (*this).clone();
     }
 }
+impl Destructible for Moved {
+    fn destroy(this: &Ptr<Self>) {
+        (*moved_dtors_5.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
 impl Clone for Moved {
     fn clone(&self) -> Self {
         let __src: Value<Moved> = Rc::new(RefCell::new(Moved { v: self.v.clone() }));
@@ -356,7 +379,6 @@ impl Clone for Moved {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
     CopyConstructible,
     Swappable,
     Default,
@@ -398,6 +420,12 @@ impl MoveAssignable for MovedPair {
         return (*this).clone();
     }
 }
+impl Destructible for MovedPair {
+    fn destroy(this: &Ptr<Self>) {
+        Destructible::destroy(&field_ptr!(this, y));
+        Destructible::destroy(&field_ptr!(this, x));
+    }
+}
 pub fn swapped_once_6() -> bool {
     let mut ok: bool = ((moves_3.with(|rc| *rc.borrow()) == 1)
         && (move_assigns_4.with(|rc| *rc.borrow()) == 2))
@@ -415,7 +443,7 @@ pub fn swapped_once_6() -> bool {
     });
     return ok;
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Swappable, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Default)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
@@ -889,14 +917,14 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_c1 =
-        std::mem::DropGuard::new(c1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(c1.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let c2: Value<CopyOnly> = Rc::new(RefCell::new({
         let __v: Value<CopyOnly> = Rc::new(RefCell::new(<CopyOnly>::zero_init()));
         CopyOnlyImpl::construct(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_c2 =
-        std::mem::DropGuard::new(c2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(c2.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     Swappable::swap(&c1.as_pointer(), c2.as_pointer());
     assert!(({ (*c1.borrow()).v } == 2) && ({ (*c2.borrow()).v } == 1));
     assert!(
@@ -916,7 +944,7 @@ fn main_0() -> i32 {
         },
     }));
     let _dtor_cp =
-        std::mem::DropGuard::new(cp.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(cp.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     Swappable::swap(
         &field_ptr!(cp.as_pointer(), x),
         field_ptr!(cp.as_pointer(), y),
@@ -952,14 +980,14 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_mv1 =
-        std::mem::DropGuard::new(mv1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(mv1.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let mv2: Value<Moved> = Rc::new(RefCell::new({
         let __v: Value<Moved> = Rc::new(RefCell::new(<Moved>::zero_init()));
         MovedImpl::construct(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_mv2 =
-        std::mem::DropGuard::new(mv2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(mv2.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     Swappable::swap(&mv1.as_pointer(), mv2.as_pointer());
     assert!(({ (*mv1.borrow()).v } == 2) && ({ (*mv2.borrow()).v } == 1));
     assert!(({ swapped_once_6() }));
@@ -976,7 +1004,7 @@ fn main_0() -> i32 {
         },
     }));
     let _dtor_mp =
-        std::mem::DropGuard::new(mp.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        std::mem::DropGuard::new(mp.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     Swappable::swap(
         &field_ptr!(mp.as_pointer(), x),
         field_ptr!(mp.as_pointer(), y),
@@ -1019,44 +1047,18 @@ fn main_0() -> i32 {
 }
 pub trait CopyOnlyImpl {
     fn construct(&self, v: i32);
-    fn destructor(&self);
 }
 impl CopyOnlyImpl for Ptr<CopyOnly> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
-    fn destructor(&self) {
-        (*copy_only_dtors_2.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-pub trait CopyOnlyPairImpl {
-    fn destructor(&self);
-}
-impl CopyOnlyPairImpl for Ptr<CopyOnlyPair> {
-    fn destructor(&self) {
-        Destructible::destroy(field_ptr!(self, y));
-        Destructible::destroy(field_ptr!(self, x));
-    }
 }
 pub trait MovedImpl {
     fn construct(&self, v: i32);
-    fn destructor(&self);
 }
 impl MovedImpl for Ptr<Moved> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-    fn destructor(&self) {
-        (*moved_dtors_5.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-pub trait MovedPairImpl {
-    fn destructor(&self);
-}
-impl MovedPairImpl for Ptr<MovedPair> {
-    fn destructor(&self) {
-        Destructible::destroy(field_ptr!(self, y));
-        Destructible::destroy(field_ptr!(self, x));
     }
 }
 pub trait TrackedImpl {

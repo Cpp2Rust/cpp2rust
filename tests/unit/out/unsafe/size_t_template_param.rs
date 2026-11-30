@@ -12,7 +12,15 @@ pub unsafe fn array_ref_0(a: *mut [u64; 3]) -> u64 {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_from(*const u64 , construct, value)]
 pub struct PtrCtor_unsigned_long_ {
@@ -25,7 +33,15 @@ impl PtrCtor_unsigned_long_ {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
 )]
 #[cpp_from(u64, construct, ptr)]
 pub struct RefCtor_unsigned_long_ {

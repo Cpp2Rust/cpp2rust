@@ -13,6 +13,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
+    Destructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,

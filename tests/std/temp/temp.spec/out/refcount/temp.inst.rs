@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Member {
     #[offset(0)]
@@ -17,7 +19,7 @@ impl Default for p2_reference_does_not_instantiate_Member {
         { p2_reference_does_not_instantiate_Member { value: 1 } }
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Holder {
     #[offset(0)]

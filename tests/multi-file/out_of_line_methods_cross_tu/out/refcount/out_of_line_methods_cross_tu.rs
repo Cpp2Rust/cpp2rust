@@ -6,7 +6,18 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -15,13 +26,35 @@ pub struct S {
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(16)]
 pub struct Derived {
     #[offset(8)]
     pub factor: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -62,6 +95,9 @@ fn main_0() -> i32 {
     return 0;
 }
 impl S {}
+impl Destructible for S {
+    fn destroy(this: &Ptr<Self>) {}
+}
 impl Derived {}
 pub fn pair_sum_1(mut p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
@@ -103,7 +139,6 @@ impl SImpl for Ptr<S> {
     fn construct(&self, mut x: i32) {
         field!((*self), v).write(x);
     }
-    fn destructor(&self) {}
     fn set(&self, mut x: i32) {
         field!((*self), v).write(x);
     }

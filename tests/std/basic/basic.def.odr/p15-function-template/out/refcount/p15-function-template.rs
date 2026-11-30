@@ -24,7 +24,6 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
@@ -60,6 +59,11 @@ impl CopyConstructible for LifetimeTracked {
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl Destructible for LifetimeTracked {
+    fn destroy(this: &Ptr<Self>) {
+        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
 impl CopyAssignable for LifetimeTracked {
     fn copy_assign(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
         field!((*this), uses).write(_a0.with(|__s| __s.uses));
@@ -88,13 +92,16 @@ impl Default for LifetimeTracked {
         }
     }
 }
-#[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
-)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
     pub expected: i32,
+}
+impl Destructible for AssertsDtorCountAtExit {
+    fn destroy(this: &Ptr<Self>) {
+        assert!((dtorCount_2.with(|rc| *rc.borrow()) == (*this).with(|__s| __s.expected)));
+    }
 }
 pub fn count_4() -> i32 {
     return (*(*n_6.with(Value::clone).borrow_mut()).prefix_inc());
@@ -113,7 +120,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(t_5.with(Value::clone).as_pointer())
+            Destructible::destroy(&t_5.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -129,7 +136,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(t_8.with(Value::clone).as_pointer())
+            Destructible::destroy(&t_8.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -145,7 +152,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(t_11.with(Value::clone).as_pointer())
+            Destructible::destroy(&t_11.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -157,7 +164,7 @@ thread_local!(
     pub static check_13: Value<AssertsDtorCountAtExit> = {
         let __static = Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 4 }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(check_13.with(Value::clone).as_pointer())
+            Destructible::destroy(&check_13.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -180,7 +187,18 @@ fn main_0() -> i32 {
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 4));
     return 0;
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(1)]
 pub struct S_14 {}
 pub fn count_18() -> i32 {
@@ -194,7 +212,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(t_19.with(Value::clone).as_pointer())
+            Destructible::destroy(&t_19.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -211,29 +229,28 @@ pub fn b_count_long_17() -> i32 {
 pub fn b_count_local_15() -> i32 {
     return ({ count_18() });
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(1)]
 pub struct S_21 {}
-pub trait AssertsDtorCountAtExitImpl {
-    fn destructor(&self);
-}
-impl AssertsDtorCountAtExitImpl for Ptr<AssertsDtorCountAtExit> {
-    fn destructor(&self) {
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == (*self).with(|__s| __s.expected)));
-    }
-}
 pub trait LifetimeTrackedImpl {
     fn construct(&self);
-    fn destructor(&self);
     fn use_(&self);
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
     fn construct(&self) {
         field!((*self), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn destructor(&self) {
-        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn use_(&self) {
         field!((*self), uses).with_mut(|__v| {

@@ -11,7 +11,17 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     return (elem!(a, (3_u64 as u64).wrapping_sub(1_u64)).read());
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Copyable,
+    Default,
 )]
 #[cpp_from(Ptr< u64 > , construct, value)]
 #[byte_size(8)]
@@ -20,7 +30,17 @@ pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Copyable,
+    Default,
 )]
 #[cpp_from(u64, construct, ptr)]
 #[byte_size(8)]

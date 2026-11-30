@@ -24,7 +24,6 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
@@ -58,6 +57,11 @@ impl CopyConstructible for LifetimeTracked {
     fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
         field!((*this), uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl Destructible for LifetimeTracked {
+    fn destroy(this: &Ptr<Self>) {
+        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for LifetimeTracked {
@@ -96,12 +100,23 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(member_4.with(Value::clone).as_pointer())
+            Destructible::destroy(&member_4.with(Value::clone).as_pointer())
         });
         __static
     };
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(1)]
 pub struct HasStaticMember_int_ {}
 thread_local!(
@@ -112,12 +127,23 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(member_5.with(Value::clone).as_pointer())
+            Destructible::destroy(&member_5.with(Value::clone).as_pointer())
         });
         __static
     };
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(1)]
 pub struct HasStaticMember_long_ {}
 pub fn main() {
@@ -146,16 +172,12 @@ pub fn b_int_address_8() -> Ptr<LifetimeTracked> {
 }
 pub trait LifetimeTrackedImpl {
     fn construct(&self);
-    fn destructor(&self);
     fn use_(&self);
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
     fn construct(&self) {
         field!((*self), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn destructor(&self) {
-        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn use_(&self) {
         field!((*self), uses).with_mut(|__v| {

@@ -15,6 +15,7 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
@@ -54,7 +55,9 @@ impl Clone for Partial {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+)]
 #[byte_size(4)]
 pub struct NonConstAssign {
     #[offset(0)]
@@ -80,6 +83,7 @@ impl Default for NonConstAssign {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
@@ -114,6 +118,7 @@ impl Default for RefQualified {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
@@ -171,6 +176,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     CppFrom,
+    Destructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
@@ -209,6 +215,7 @@ impl Clone for CopyCounted {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,

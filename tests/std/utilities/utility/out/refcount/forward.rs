@@ -12,7 +12,18 @@ pub fn test_0() {
     assert!((target == 1));
     assert!((source == 1));
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct p9_move_trivially_copyable_Point {
     #[offset(0)]
@@ -43,7 +54,7 @@ pub fn test_1() {
     assert!((points[0_usize].x == 5) && (points[0_usize].y == 6));
     assert!((element.x == 5) && (element.y == 6));
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p10_move_constructor_A {

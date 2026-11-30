@@ -14,7 +14,6 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -40,7 +39,9 @@ impl Buffer {
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
     }
-    pub unsafe fn destructor(&mut self) {
+}
+impl DestructibleUnsafe for Buffer {
+    unsafe fn destroy(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
     }
 }
@@ -116,7 +117,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         let mut b: Buffer = {
             let mut __v: Buffer = <Buffer>::zero_init();
@@ -124,7 +125,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
@@ -138,7 +139,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         (unsafe { CopyAssignableUnsafe::copy_assign(&mut c, &a) });
         assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
@@ -159,7 +160,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (4))

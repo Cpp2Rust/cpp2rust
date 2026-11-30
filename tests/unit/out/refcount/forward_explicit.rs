@@ -18,6 +18,7 @@ pub const Overload_kIntRvalueOverload: Overload = 4;
     VaArg,
     FnPtrArg,
     CppFrom,
+    Destructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,

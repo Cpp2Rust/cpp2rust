@@ -13,6 +13,7 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     CopyConstructible,
     CopyAssignable,
     Swappable,
@@ -70,6 +71,7 @@ impl Default for Elem {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     CopyConstructible,
     CopyAssignable,
     Swappable,
@@ -220,7 +222,7 @@ thread_local!(
 thread_local!(
     pub static move_assigns_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Swappable)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Swappable)]
 #[byte_size(4)]
 pub struct Counted {
     #[offset(0)]

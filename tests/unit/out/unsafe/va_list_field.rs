@@ -15,7 +15,7 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
         __v
     };
     let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
-        DestructibleUnsafe::destroy(__p)
+        DestructibleUnsafe::destroy(&mut *__p)
     });
     let mut total: i32 = 0;
     {
@@ -31,14 +31,7 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
 )]
 #[cpp_from(*const VaArg , construct, mut_ptr)]
 pub struct Guard_1 {
@@ -50,7 +43,9 @@ impl Guard_1 {
         (&raw mut self.ap).write(val);
         (&raw mut self.active).write(true);
     }
-    pub unsafe fn destructor(&mut self) {
+}
+impl DestructibleUnsafe for Guard_1 {
+    unsafe fn destroy(&mut self) {
         if self.active {}
     }
 }
@@ -73,7 +68,16 @@ pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     return total;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Cursor_3 {
     pub ap: *mut *const VaArg,
 }

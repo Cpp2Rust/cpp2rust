@@ -21,6 +21,7 @@ pub fn test_0() {
     VaArg,
     FnPtrArg,
     CppFrom,
+    Destructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -62,6 +63,7 @@ impl Clone for p6_forward_like_Movable {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    Destructible,
     CopyConstructible,
     CopyAssignable,
     MoveAssignable,
@@ -121,7 +123,7 @@ pub fn test_3() {
     let mut moved: p6_forward_like_Movable = ({ take_2(holder.as_pointer()) });
     assert!((moved.value == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p9_move_Movable {
@@ -185,6 +187,7 @@ pub fn test_4() {
     VaArg,
     FnPtrArg,
     CppFrom,
+    Destructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -270,6 +273,7 @@ pub fn test_7() {
     VaArg,
     FnPtrArg,
     CppFrom,
+    Destructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -312,6 +316,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     VaArg,
     FnPtrArg,
     CppFrom,
+    Destructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,

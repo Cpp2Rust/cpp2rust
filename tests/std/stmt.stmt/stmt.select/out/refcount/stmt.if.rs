@@ -24,7 +24,6 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
@@ -58,6 +57,11 @@ impl CopyConstructible for LifetimeTracked {
     fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
         field!((*this), uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl Destructible for LifetimeTracked {
+    fn destroy(this: &Ptr<Self>) {
+        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for LifetimeTracked {
@@ -103,8 +107,9 @@ pub fn test_6() {
             LifetimeTrackedImpl::construct(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
-        let _dtor_guard =
-            std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| {
+            Destructible::destroy(&__p.as_pointer())
+        });
         let mut choice: i32 = 0;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
@@ -125,8 +130,9 @@ pub fn test_6() {
             LifetimeTrackedImpl::construct(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
-        let _dtor_guard =
-            std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| {
+            Destructible::destroy(&__p.as_pointer())
+        });
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
@@ -222,16 +228,12 @@ fn main_0() -> i32 {
 }
 pub trait LifetimeTrackedImpl {
     fn construct(&self);
-    fn destructor(&self);
     fn use_(&self);
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
     fn construct(&self) {
         field!((*self), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn destructor(&self) {
-        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn use_(&self) {
         field!((*self), uses).with_mut(|__v| {

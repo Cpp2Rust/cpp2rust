@@ -24,7 +24,6 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
@@ -58,6 +57,11 @@ impl CopyConstructible for LifetimeTracked {
     fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
         field!((*this), uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl Destructible for LifetimeTracked {
+    fn destroy(this: &Ptr<Self>) {
+        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for LifetimeTracked {
@@ -98,22 +102,18 @@ thread_local!(
     pub static dtorCount_6: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    Copyable,
-    Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable, Default,
 )]
 #[cpp_into(i32, to_i32)]
 #[byte_size(4)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     #[offset(0)]
     pub value: i32,
+}
+impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
+    fn destroy(this: &Ptr<Self>) {
+        (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
+    }
 }
 pub fn test_7() {
     {
@@ -122,7 +122,7 @@ pub fn test_7() {
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt { value: 2 },
             ));
         let _dtor_selector = std::mem::DropGuard::new(selector.clone(), |__p| {
-            Destructible::destroy(__p.as_pointer())
+            Destructible::destroy(&__p.as_pointer())
         });
         'switch: {
             match {
@@ -164,8 +164,9 @@ pub fn test_10() {
             LifetimeTrackedImpl::construct(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
-        let _dtor_guard =
-            std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| {
+            Destructible::destroy(&__p.as_pointer())
+        });
         let mut selector: i32 = 2;
         'switch: {
             match { selector } {
@@ -238,16 +239,12 @@ fn main_0() -> i32 {
 }
 pub trait LifetimeTrackedImpl {
     fn construct(&self);
-    fn destructor(&self);
     fn use_(&self);
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
     fn construct(&self) {
         field!((*self), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn destructor(&self) {
-        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn use_(&self) {
         field!((*self), uses).with_mut(|__v| {
@@ -258,16 +255,12 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
 }
 pub trait p2_condition_variable_lives_for_whole_statement_ConvertsToIntImpl {
     fn to_i32(&self) -> i32;
-    fn destructor(&self);
 }
 impl p2_condition_variable_lives_for_whole_statement_ConvertsToIntImpl
     for Ptr<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>
 {
     fn to_i32(&self) -> i32 {
         return (*self).with(|__s| __s.value);
-    }
-    fn destructor(&self) {
-        (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

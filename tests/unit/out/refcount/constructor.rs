@@ -10,6 +10,23 @@ thread_local!(
     pub static total_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable, Default,
+)]
+#[cpp_from(i32, construct, value)]
+#[byte_size(4)]
+pub struct S {
+    #[offset(0)]
+    pub v: i32,
+}
+impl Destructible for S {
+    fn destroy(this: &Ptr<Self>) {
+        ({ SImpl::mut_method(this) });
+        let __rhs = ({ SImpl::const_method(this) });
+        total_0.with(|rc| *rc.borrow_mut() += __rhs);
+    }
+}
+#[derive(
+    Copy,
     Clone,
     Record,
     ByteRepr,
@@ -19,15 +36,7 @@ thread_local!(
     CppFrom,
     Destructible,
     Copyable,
-    Default,
 )]
-#[cpp_from(i32, construct, value)]
-#[byte_size(4)]
-pub struct S {
-    #[offset(0)]
-    pub v: i32,
-}
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable)]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(8)]
 pub struct Point {
@@ -59,7 +68,7 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         let _dtor_s =
-            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         assert!(({ (*s.borrow()).v } == 4));
         assert!((total_0.with(|rc| *rc.borrow()) == 8));
     }
@@ -115,7 +124,6 @@ pub trait SImpl {
     fn const_method(&self) -> i32;
     fn mut_method(&self);
     fn construct(&self, init: i32);
-    fn destructor(&self);
 }
 impl SImpl for Ptr<S> {
     fn const_method(&self) -> i32 {
@@ -128,11 +136,6 @@ impl SImpl for Ptr<S> {
     }
     fn construct(&self, mut init: i32) {
         field!((*self), v).write(init);
-        ({ SImpl::mut_method(self) });
-        let __rhs = ({ SImpl::const_method(self) });
-        total_0.with(|rc| *rc.borrow_mut() += __rhs);
-    }
-    fn destructor(&self) {
         ({ SImpl::mut_method(self) });
         let __rhs = ({ SImpl::const_method(self) });
         total_0.with(|rc| *rc.borrow_mut() += __rhs);

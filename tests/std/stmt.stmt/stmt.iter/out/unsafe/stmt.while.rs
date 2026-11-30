@@ -10,14 +10,7 @@ pub static mut ctorCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
@@ -28,11 +21,13 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
         (&raw mut self.value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
-    pub unsafe fn destructor(&mut self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
-    }
     pub unsafe fn to_bool(&self) -> bool {
         return ((self.value) != (0));
+    }
+}
+impl DestructibleUnsafe for p2_condition_variable_created_each_iteration_ConvertsToBool {
+    unsafe fn destroy(&mut self) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
     }
 }
 pub unsafe fn test_2() {
@@ -48,7 +43,7 @@ pub unsafe fn test_2() {
             __v
         };
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         if !(unsafe {
             p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(&condition)
@@ -71,14 +66,7 @@ pub static mut ctorCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
@@ -89,11 +77,13 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
         (&raw mut self.value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)).prefix_inc();
     }
-    pub unsafe fn destructor(&mut self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)).prefix_inc();
-    }
     pub unsafe fn to_bool(&self) -> bool {
         return ((self.value) != (0));
+    }
+}
+impl DestructibleUnsafe for p2_continue_destroys_condition_variable_ConvertsToBool {
+    unsafe fn destroy(&mut self) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)).prefix_inc();
     }
 }
 pub unsafe fn test_5() {
@@ -110,7 +100,7 @@ pub unsafe fn test_5() {
             __v
         };
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         if !(unsafe { p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(&condition) })
         {
