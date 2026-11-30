@@ -1,4 +1,5 @@
 #include <cstdio>
+#include <memory>
 
 unsigned rows[2][2] = {{0, 10}, {20, 30}};
 unsigned global = 10;
@@ -10,6 +11,20 @@ struct Holder {
   unsigned value;
 } holder{10};
 unsigned inspect(unsigned value) { return value + holder.value; }
+
+unsigned selections;
+struct Temp {
+  std::unique_ptr<unsigned> value = std::make_unique<unsigned>(10);
+  unsigned &get() {
+    ++selections;
+    return *value;
+  }
+  unsigned *data() {
+    ++selections;
+    return value.get();
+  }
+};
+int read(unsigned &value) { return value; }
 
 template <class T> void test() {
   T a[] = {10, 20, 30, 40};
@@ -29,6 +44,10 @@ template <class T> void test() {
 int main() {
   test<unsigned>();
   test<short>();
+  Temp{}.get() += 5;
+  unsigned temporary = (Temp{}.data()[0] += 5);
+  int read_result = read(Temp{}.get() = 99);
+  std::printf("%d %u %u\n", read_result, temporary, selections);
   int row = 0;
   unsigned nested = (rows[rows[row++][0]][0] += 1);
   unsigned global_result = (global += mutate_global());

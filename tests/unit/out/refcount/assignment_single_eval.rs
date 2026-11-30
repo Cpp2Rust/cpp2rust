@@ -31,7 +31,36 @@ thread_local!(
 pub fn inspect_4(mut value: u32) -> u32 {
     return (value).wrapping_add({ holder_3.with(|rc| *rc.borrow()).value });
 }
-pub fn test_5() {
+thread_local!(
+    pub static selections_5: Value<u32> = Rc::new(RefCell::new(0_u32));
+);
+#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign)]
+#[byte_size(8)]
+pub struct Temp {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub value: Option<Value<u32>>,
+}
+impl Temp {
+    pub fn move_from(_a0: Ptr<Temp>) -> Self {
+        Self {
+            value: field!(_a0, value).with_mut(|__v: &mut Option<Value<u32>>| __v.take()),
+        }
+    }
+}
+impl Default for Temp {
+    fn default() -> Self {
+        {
+            Temp {
+                value: Some(Rc::new(RefCell::new((10 as u32)))),
+            }
+        }
+    }
+}
+pub fn read_6(value: Ptr<u32>) -> i32 {
+    return ((value.read()) as i32);
+}
+pub fn test_7() {
     let mut a: [u32; 4] = [10_u32, 20_u32, 30_u32, 40_u32];
     let mut i: i32 = 0;
     {
@@ -84,7 +113,7 @@ pub fn test_5() {
         (a[(3) as usize] as i32)
     );
 }
-pub fn test_6() {
+pub fn test_8() {
     let mut a: [i16; 4] = [10_i16, 20_i16, 30_i16, 40_i16];
     let mut i: i32 = 0;
     {
@@ -142,12 +171,79 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    ({ test_5() });
-    ({ test_6() });
+    ({ test_7() });
+    ({ test_8() });
+    {
+        let __tmp_14: Value<Temp>;
+        {
+            match (
+                { 5_u32 },
+                &({
+                    TempImpl::get(&{
+                        __tmp_14 = Rc::new(RefCell::new(<Temp>::default()));
+                        __tmp_14.as_pointer()
+                    })
+                }),
+            ) {
+                (__tmp_12, __tmp_13) => __tmp_13.with_mut(|__tmp_13| {
+                    (*__tmp_13) = (((*__tmp_13) as u32).wrapping_add((__tmp_12 as u32))) as u32;
+                }),
+            }
+        }
+    };
+    let mut temporary: u32 = {
+        let __tmp_17: Value<Temp>;
+        ({
+            match (
+                { 5_u32 },
+                &(elem!(
+                    ({
+                        TempImpl::data(&{
+                            __tmp_17 = Rc::new(RefCell::new(<Temp>::default()));
+                            __tmp_17.as_pointer()
+                        })
+                    }),
+                    0
+                )),
+            ) {
+                (__tmp_15, __tmp_16) => __tmp_16.with_mut(|__tmp_16| {
+                    (*__tmp_16) = (((*__tmp_16) as u32).wrapping_add((__tmp_15 as u32))) as u32;
+                    (*__tmp_16).clone()
+                }),
+            }
+        })
+    };
+    let mut read_result: i32 = {
+        let __tmp_18: Value<Temp>;
+        ({
+            read_6(
+                match (
+                    { 99_u32 },
+                    ({
+                        TempImpl::get(&{
+                            __tmp_18 = Rc::new(RefCell::new(<Temp>::default()));
+                            __tmp_18.as_pointer()
+                        })
+                    }),
+                ) {
+                    (__tmp_20, __tmp_19) => {
+                        __tmp_19.write(__tmp_20);
+                        __tmp_19
+                    }
+                },
+            )
+        })
+    };
+    printf!(
+        b"%d %u %u\n",
+        read_result,
+        temporary,
+        selections_5.with(|rc| *rc.borrow())
+    );
     let mut row: i32 = 0;
     let mut nested: u32 = ({
         match ({ 1_u32 }, {
-            let __tmp_13 = rows_0
+            let __tmp_22 = rows_0
                 .with(|v| v.decay())
                 .offset(
                     ({
@@ -158,19 +254,19 @@ fn main_0() -> i32 {
                 )
                 .decay()
                 .offset(0);
-            __tmp_13
+            __tmp_22
         }) {
-            (__tmp_12, __tmp_13) => __tmp_13.with_mut(|__tmp_13| {
-                (*__tmp_13) = (((*__tmp_13) as u32).wrapping_add((__tmp_12 as u32))) as u32;
-                (*__tmp_13).clone()
+            (__tmp_21, __tmp_22) => __tmp_22.with_mut(|__tmp_22| {
+                (*__tmp_22) = (((*__tmp_22) as u32).wrapping_add((__tmp_21 as u32))) as u32;
+                (*__tmp_22).clone()
             }),
         }
     });
     let mut global_result: u32 = ({
-        let __tmp_14 = ({ mutate_global_2() });
+        let __tmp_23 = ({ mutate_global_2() });
         {
             let rhs_0 =
-                ((global_1.with(|rc| *rc.borrow()) as u32).wrapping_add((__tmp_14 as u32))) as u32;
+                ((global_1.with(|rc| *rc.borrow()) as u32).wrapping_add((__tmp_23 as u32))) as u32;
             global_1.with(|rc| *rc.borrow_mut() = rhs_0);
             global_1.with(|rc| *rc.borrow())
         }
@@ -184,9 +280,9 @@ fn main_0() -> i32 {
                     { ({ mutate_global_2() }) },
                     &mut ((*holder_3.with(Value::clone).borrow_mut()).value),
                 ) {
-                    (__tmp_15, __tmp_16) => {
-                        (*__tmp_16) = (((*__tmp_16) as u32).wrapping_add((__tmp_15 as u32))) as u32;
-                        (*__tmp_16).clone()
+                    (__tmp_24, __tmp_25) => {
+                        (*__tmp_25) = (((*__tmp_25) as u32).wrapping_add((__tmp_24 as u32))) as u32;
+                        (*__tmp_25).clone()
                     }
                 }
             })
@@ -204,22 +300,22 @@ fn main_0() -> i32 {
     );
     let index: Value<u32> = Rc::new(RefCell::new(0_u32));
     let other: Value<u32> = Rc::new(RefCell::new(77_u32));
-    let mut slots: [Slot_7; 2] = [
-        Slot_7 {
+    let mut slots: [Slot_9; 2] = [
+        Slot_9 {
             value: index.as_pointer(),
         },
-        Slot_7 {
+        Slot_9 {
             value: other.as_pointer(),
         },
     ];
     let mut member: u32 = ({
         match ({ 1_u32 }, {
-            let __tmp_18 = (slots[(*index.borrow()) as usize].value).clone();
-            __tmp_18
+            let __tmp_27 = (slots[(*index.borrow()) as usize].value).clone();
+            __tmp_27
         }) {
-            (__tmp_17, __tmp_18) => __tmp_18.with_mut(|__tmp_18| {
-                (*__tmp_18) = (((*__tmp_18) as u32).wrapping_add((__tmp_17 as u32))) as u32;
-                (*__tmp_18).clone()
+            (__tmp_26, __tmp_27) => __tmp_27.with_mut(|__tmp_27| {
+                (*__tmp_27) = (((*__tmp_27) as u32).wrapping_add((__tmp_26 as u32))) as u32;
+                (*__tmp_27).clone()
             }),
         }
     });
@@ -227,36 +323,36 @@ fn main_0() -> i32 {
     (*index.borrow_mut()) = 0_u32;
     let __rhs = ({
         match ({ 1_u32 }, {
-            let __tmp_20 = (slots[(*index.borrow()) as usize].value).clone();
-            __tmp_20
+            let __tmp_29 = (slots[(*index.borrow()) as usize].value).clone();
+            __tmp_29
         }) {
-            (__tmp_19, __tmp_20) => __tmp_20.with_mut(|__tmp_20| {
-                (*__tmp_20) = __tmp_19;
-                (*__tmp_20).clone()
+            (__tmp_28, __tmp_29) => __tmp_29.with_mut(|__tmp_29| {
+                (*__tmp_29) = __tmp_28;
+                (*__tmp_29).clone()
             }),
         }
     });
     member = __rhs;
     printf!(b"%u %u %u\n", (*index.borrow()), (*other.borrow()), member);
-    let first: Value<Index_8> = Rc::new(RefCell::new(Index_8 { value: 0_u32 }));
-    let second: Value<Index_8> = Rc::new(RefCell::new(Index_8 { value: 77_u32 }));
-    let mut groups: [Group_9; 2] = [
-        Group_9 {
+    let first: Value<Index_10> = Rc::new(RefCell::new(Index_10 { value: 0_u32 }));
+    let second: Value<Index_10> = Rc::new(RefCell::new(Index_10 { value: 77_u32 }));
+    let mut groups: [Group_11; 2] = [
+        Group_11 {
             ref_: first.as_pointer(),
         },
-        Group_9 {
+        Group_11 {
             ref_: second.as_pointer(),
         },
     ];
     member = ({
         match ({ 1_u32 }, {
-            let __tmp_22 =
+            let __tmp_31 =
                 (field!(groups[({ (*first.borrow()).value }) as usize].ref_, value)).clone();
-            __tmp_22
+            __tmp_31
         }) {
-            (__tmp_21, __tmp_22) => __tmp_22.with_mut(|__tmp_22| {
-                (*__tmp_22) = (((*__tmp_22) as u32).wrapping_add((__tmp_21 as u32))) as u32;
-                (*__tmp_22).clone()
+            (__tmp_30, __tmp_31) => __tmp_31.with_mut(|__tmp_31| {
+                (*__tmp_31) = (((*__tmp_31) as u32).wrapping_add((__tmp_30 as u32))) as u32;
+                (*__tmp_31).clone()
             }),
         }
     });
@@ -274,9 +370,9 @@ fn main_0() -> i32 {
             { 1 },
             &((p.as_pointer()).offset((j.postfix_inc()) as isize)),
         ) {
-            (__tmp_23, __tmp_24) => __tmp_24.with_mut(|__tmp_24| {
-                (*__tmp_24) = (*__tmp_24).offset(-(__tmp_23 as isize));
-                (*__tmp_24).clone()
+            (__tmp_32, __tmp_33) => __tmp_33.with_mut(|__tmp_33| {
+                (*__tmp_33) = (*__tmp_33).offset(-(__tmp_32 as isize));
+                (*__tmp_33).clone()
             }),
         }
     });
@@ -302,8 +398,8 @@ fn main_0() -> i32 {
             { ({ (*mutate.borrow()).call() }).clone() },
             &mut (*x.borrow_mut()),
         ) {
-            (__tmp_25, __tmp_26) => {
-                (*__tmp_26) = (((*__tmp_26) as u32).wrapping_add((__tmp_25 as u32))) as u32;
+            (__tmp_34, __tmp_35) => {
+                (*__tmp_35) = (((*__tmp_35) as u32).wrapping_add((__tmp_34 as u32))) as u32;
             }
         }
     };
@@ -323,8 +419,8 @@ fn main_0() -> i32 {
             { ({ (*change.borrow()).call() }).clone() },
             &mut (*captured.borrow_mut()),
         ) {
-            (__tmp_27, __tmp_28) => {
-                (*__tmp_28) = (((*__tmp_28) as u32).wrapping_add((__tmp_27 as u32))) as u32;
+            (__tmp_36, __tmp_37) => {
+                (*__tmp_37) = (((*__tmp_37) as u32).wrapping_add((__tmp_36 as u32))) as u32;
             }
         }
     };
@@ -347,9 +443,9 @@ fn main_0() -> i32 {
                     },
                     &(outer),
                 ) {
-                    (__tmp_29, __tmp_30) => __tmp_30.with_mut(|__tmp_30| {
-                        (*__tmp_30) = (((*__tmp_30) as f64) + (__tmp_29 as f64)) as i16;
-                        (*__tmp_30).clone()
+                    (__tmp_38, __tmp_39) => __tmp_39.with_mut(|__tmp_39| {
+                        (*__tmp_39) = (((*__tmp_39) as f64) + (__tmp_38 as f64)) as i16;
+                        (*__tmp_39).clone()
                     }),
                 }
             });
@@ -361,9 +457,9 @@ fn main_0() -> i32 {
     let mut i: i32 = 0;
     let mut result: bool = ({
         match ({ 0.5_f64 }, &mut (flags[(i.postfix_inc()) as usize])) {
-            (__tmp_31, __tmp_32) => {
-                (*__tmp_32) = (((*__tmp_32) as u8 as f64) + (__tmp_31 as f64)) != 0.0;
-                (*__tmp_32).clone()
+            (__tmp_40, __tmp_41) => {
+                (*__tmp_41) = (((*__tmp_41) as u8 as f64) + (__tmp_40 as f64)) != 0.0;
+                (*__tmp_41).clone()
             }
         }
     });
@@ -388,9 +484,9 @@ fn main_0() -> i32 {
                     0
                 )),
             ) {
-                (__tmp_33, __tmp_34) => __tmp_34.with_mut(|__tmp_34| {
-                    (*__tmp_34) = (((*__tmp_34) as u32).wrapping_add((__tmp_33 as u32))) as u32;
-                    (*__tmp_34).clone()
+                (__tmp_42, __tmp_43) => __tmp_43.with_mut(|__tmp_43| {
+                    (*__tmp_43) = (((*__tmp_43) as u32).wrapping_add((__tmp_42 as u32))) as u32;
+                    (*__tmp_43).clone()
                 }),
             }
         }),
@@ -411,9 +507,9 @@ fn main_0() -> i32 {
                 (target).clone()
             }),
         ) {
-            (__tmp_35, __tmp_36) => __tmp_36.with_mut(|__tmp_36| {
-                (*__tmp_36) = (((*__tmp_36) as u32).wrapping_add((__tmp_35 as u32))) as u32;
-                (*__tmp_36).clone()
+            (__tmp_44, __tmp_45) => __tmp_45.with_mut(|__tmp_45| {
+                (*__tmp_45) = (((*__tmp_45) as u32).wrapping_add((__tmp_44 as u32))) as u32;
+                (*__tmp_45).clone()
             }),
         }
     });
@@ -422,26 +518,48 @@ fn main_0() -> i32 {
 }
 #[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
-pub struct Slot_7 {
+pub struct Slot_9 {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Ptr<u32>,
 }
 #[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
-pub struct Index_8 {
+pub struct Index_10 {
     #[offset(0)]
     pub value: u32,
 }
 #[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
-pub struct Group_9 {
+pub struct Group_11 {
     #[offset(0)]
     #[byte_size(8)]
-    pub ref_: Ptr<Index_8>,
+    pub ref_: Ptr<Index_10>,
+}
+pub trait TempImpl {
+    fn get(&self) -> Ptr<u32>;
+    fn data(&self) -> Ptr<u32>;
+    fn move_assign(&self, _a0: Ptr<Temp>) -> Ptr<Temp>;
+}
+impl TempImpl for Ptr<Temp> {
+    fn get(&self) -> Ptr<u32> {
+        (*selections_5.with(Value::clone).borrow_mut()).prefix_inc();
+        return (*self).with(|__s| __s.value.clone()).as_pointer();
+    }
+    fn data(&self) -> Ptr<u32> {
+        (*selections_5.with(Value::clone).borrow_mut()).prefix_inc();
+        return (*self).with(|__s| __s.value.clone()).as_pointer();
+    }
+    fn move_assign(&self, _a0: Ptr<Temp>) -> Ptr<Temp> {
+        field!((*self), value).with_mut(|__b0| {
+            (*__b0) = field!(_a0, value).with_mut(|__v: &mut Option<Value<u32>>| __v.take());
+        });
+        return (*self).clone();
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = rows_0.with(|_| ());
     let _ = global_1.with(|_| ());
     let _ = holder_3.with(|_| ());
+    let _ = selections_5.with(|_| ());
 }

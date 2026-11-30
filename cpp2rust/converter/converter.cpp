@@ -3038,6 +3038,7 @@ void Converter::ConvertAssignmentRef(clang::BinaryOperator *expr) {
   auto *lhs = expr->getLHS();
   auto *rhs = expr->getRHS();
   auto value = ConvertFreshRValue(rhs);
+  ScopedValue retain(retain_bound_temporaries_, true);
   std::string ptr;
   {
     PushExprKind push(*this, ExprKind::RValue);
@@ -5415,6 +5416,8 @@ void Converter::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
     auto left = NewTempName();
     auto rhs_value = ConvertFreshRValue(
         rhs, compound ? std::nullopt : std::optional(lhs->getType()));
+    // A returned reference or pointer can still depend on a temporary owner.
+    ScopedValue retain(retain_bound_temporaries_, true);
     auto lhs_value = ConvertLValue(lhs);
     auto read = std::format("(*{})", left);
     auto value =

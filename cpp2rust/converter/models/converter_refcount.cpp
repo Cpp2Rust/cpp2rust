@@ -2499,6 +2499,8 @@ void ConverterRefCount::ConvertAssignment(
     auto left = NewTempName();
     auto rhs_value = ConvertFreshRValue(
         rhs, compound ? std::nullopt : std::optional(lhs->getType()));
+    // A returned reference or pointer can still depend on a temporary owner.
+    ScopedValue retain(retain_bound_temporaries_, true);
     std::string lhs_value;
     auto *base = lhs->IgnoreParenImpCasts();
     while (auto *member = clang::dyn_cast<clang::MemberExpr>(base)) {
