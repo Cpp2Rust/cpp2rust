@@ -82,7 +82,9 @@ unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: PartialOrd>(a0: T1, a1: T1) -> 
 }
 
 unsafe fn f9<T1: SwappableUnsafe>(a0: *mut T1, a1: *mut T1) {
-    SwappableUnsafe::swap(&mut *(a0), a1)
+    let __a: *mut T1 = a0;
+    let __b: *mut T1 = a1;
+    SwappableUnsafe::swap(&mut *__a, __b)
 }
 
 unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: PartialEq + Clone>(a0: T1, a1: T1) -> T1 {
