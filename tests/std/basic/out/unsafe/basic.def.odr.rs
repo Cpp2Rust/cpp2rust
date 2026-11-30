@@ -41,7 +41,7 @@ pub static mut copyCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CopyAssignUnsafe, DestructorUnsafe)]
+#[derive(VaArg, FnPtrArg, CopyAssignUnsafe, DestructibleUnsafe)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -173,7 +173,9 @@ pub static mut global_12: std::cell::LazyCell<LifetimeTracked> =
         {
             let __static = LifetimeTracked::new();
             libcc2rs::register_static_destructor(|| {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut global_12)).destructor()
+                DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+                    &mut *&raw mut global_12,
+                ))
             });
             __static
         }
@@ -195,7 +197,9 @@ pub unsafe fn test_13() {
 pub unsafe fn test_14() {
     (unsafe { LifetimeTracked::reset() });
     let mut t: LifetimeTracked = LifetimeTracked::new();
-    let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe { (*__p).destructor() });
+    let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let r: *mut LifetimeTracked = &mut t;
     let mut f: FnPtr<fn()> = lambda_unsafe!(
         {
@@ -205,7 +209,9 @@ pub unsafe fn test_14() {
             (unsafe { LifetimeTracked::use_(&r) });
         }
     );
-    let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { (*__p).destroy() });
+    let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1)));
     (unsafe { f.call() });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1)));
@@ -309,7 +315,7 @@ pub unsafe fn test_19() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (1)));
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, DestructibleUnsafe, Default)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     pub a: LifetimeTracked,
     pub b: LifetimeTracked,
@@ -332,8 +338,8 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
 }
 impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     pub unsafe fn destructor(&mut self) {
-        LifetimeTracked::destructor(&mut self.b);
-        LifetimeTracked::destructor(&mut self.a);
+        DestructibleUnsafe::destroy(&raw mut self.b);
+        DestructibleUnsafe::destroy(&raw mut self.a);
     }
 }
 pub unsafe fn test_20() {
@@ -343,7 +349,9 @@ pub unsafe fn test_20() {
             a: LifetimeTracked::new(),
             b: LifetimeTracked::new(),
         };
-    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe { (*__p).destructor() });
+    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let __decomp_21: *mut p6_unevaluated_binding_needs_no_capture_HasTwoMembers = &mut p;
     let mut f: FnPtr<fn() -> usize> = FnPtr::<fn() -> usize>::new(|| -> usize {
         unsafe {
@@ -356,7 +364,7 @@ pub unsafe fn test_20() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0)));
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, DestructorUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, DestructibleUnsafe)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
     pub n: i32,
@@ -388,7 +396,7 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
 }
 impl p7_member_access_captures_this_HasMemberUsedInLambda {
     pub unsafe fn destructor(&mut self) {
-        LifetimeTracked::destructor(&mut self.x);
+        DestructibleUnsafe::destroy(&raw mut self.x);
     }
 }
 impl Default for p7_member_access_captures_this_HasMemberUsedInLambda {
@@ -405,7 +413,9 @@ pub unsafe fn test_22() {
     (unsafe { LifetimeTracked::reset() });
     let mut c: p7_member_access_captures_this_HasMemberUsedInLambda =
         <p7_member_access_captures_this_HasMemberUsedInLambda>::default();
-    let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe { (*__p).destructor() });
+    let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut f: FnPtr<fn() -> i32> =
         (unsafe { p7_member_access_captures_this_HasMemberUsedInLambda::makeLambda(&mut c) });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
@@ -417,7 +427,7 @@ pub unsafe fn test_22() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, DestructibleUnsafe, Default)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
 }
@@ -442,14 +452,16 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
 }
 impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub unsafe fn destructor(&mut self) {
-        LifetimeTracked::destructor(&mut self.x);
+        DestructibleUnsafe::destroy(&raw mut self.x);
     }
 }
 pub unsafe fn test_23() {
     (unsafe { LifetimeTracked::reset() });
     let mut c: p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda =
         <p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>::default();
-    let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe { (*__p).destructor() });
+    let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut f: FnPtr<fn() -> usize> =
         (unsafe { p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::sizer(&mut c) });
     assert!(((unsafe { f.call() }) == (::std::mem::size_of::<LifetimeTracked>())));

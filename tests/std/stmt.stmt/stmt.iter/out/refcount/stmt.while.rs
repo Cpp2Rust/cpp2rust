@@ -12,7 +12,7 @@ thread_local!(
 thread_local!(
     pub static dtorCount_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, new, value)]
 #[byte_size(4)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
@@ -35,8 +35,9 @@ pub fn test_2() {
             Rc::new(RefCell::new(
                 p2_condition_variable_created_each_iteration_ConvertsToBool::new({ remaining }),
             ));
-        let _dtor_condition =
-            std::mem::DropGuard::new(condition.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        });
         if !({
             p2_condition_variable_created_each_iteration_ConvertsToBoolImpl::to_bool(
                 &condition.as_pointer(),
@@ -60,7 +61,7 @@ thread_local!(
 thread_local!(
     pub static dtorCount_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, new, value)]
 #[byte_size(4)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
@@ -83,8 +84,9 @@ pub fn test_5() {
             Rc::new(RefCell::new(
                 p2_continue_destroys_condition_variable_ConvertsToBool::new({ remaining }),
             ));
-        let _dtor_condition =
-            std::mem::DropGuard::new(condition.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        });
         if !({
             p2_continue_destroys_condition_variable_ConvertsToBoolImpl::to_bool(
                 &condition.as_pointer(),

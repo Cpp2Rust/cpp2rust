@@ -11,7 +11,7 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CopyAssignUnsafe, DestructorUnsafe)]
+#[derive(VaArg, FnPtrArg, CopyAssignUnsafe, DestructibleUnsafe)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -69,8 +69,9 @@ pub unsafe fn test_6() {
     let mut choice: i32 = 9;
     {
         let mut guard: LifetimeTracked = LifetimeTracked::new();
-        let _dtor_guard =
-            std::mem::DropGuard::new(&raw mut guard, |__p| unsafe { (*__p).destructor() });
+        let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         let mut choice: i32 = 0;
         if (choice != 0) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
@@ -87,8 +88,9 @@ pub unsafe fn test_6() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (1)));
     {
         let mut guard: LifetimeTracked = LifetimeTracked::new();
-        let _dtor_guard =
-            std::mem::DropGuard::new(&raw mut guard, |__p| unsafe { (*__p).destructor() });
+        let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();

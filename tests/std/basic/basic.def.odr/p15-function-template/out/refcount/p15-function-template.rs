@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructor)]
+#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructible)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -67,7 +67,7 @@ impl Default for LifetimeTracked {
         { LifetimeTracked::new() }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
@@ -85,7 +85,9 @@ pub fn count_10() -> i32 {
 thread_local!(
     static t_5: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
-        libcc2rs::register_static_destructor(|| t_5.with(Value::clone).as_pointer().destructor());
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(t_5.with(Value::clone).as_pointer())
+        });
         __static
     };
 );
@@ -95,7 +97,9 @@ thread_local!(
 thread_local!(
     static t_8: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
-        libcc2rs::register_static_destructor(|| t_8.with(Value::clone).as_pointer().destructor());
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(t_8.with(Value::clone).as_pointer())
+        });
         __static
     };
 );
@@ -105,7 +109,9 @@ thread_local!(
 thread_local!(
     static t_11: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
-        libcc2rs::register_static_destructor(|| t_11.with(Value::clone).as_pointer().destructor());
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(t_11.with(Value::clone).as_pointer())
+        });
         __static
     };
 );
@@ -116,7 +122,7 @@ thread_local!(
     pub static check_13: Value<AssertsDtorCountAtExit> = {
         let __static = Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 4 }));
         libcc2rs::register_static_destructor(|| {
-            check_13.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(check_13.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -148,7 +154,9 @@ pub fn count_18() -> i32 {
 thread_local!(
     static t_19: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
-        libcc2rs::register_static_destructor(|| t_19.with(Value::clone).as_pointer().destructor());
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(t_19.with(Value::clone).as_pointer())
+        });
         __static
     };
 );

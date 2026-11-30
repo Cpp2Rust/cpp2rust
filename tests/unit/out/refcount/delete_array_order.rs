@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(16)]
 pub struct Element {
     #[offset(0)]
@@ -36,7 +36,7 @@ fn main_0() -> i32 {
     {
         let __p = a;
         for __i in (0..__p.len()).rev() {
-            __p.offset(__i as isize).destructor();
+            Destructible::destroy(__p.offset(__i as isize));
         }
         __p.delete();
     };

@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructor)]
+#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructible)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -71,7 +71,7 @@ thread_local!(
     pub static member_4: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
         libcc2rs::register_static_destructor(|| {
-            member_4.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(member_4.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -83,7 +83,7 @@ thread_local!(
     pub static member_5: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
         libcc2rs::register_static_destructor(|| {
-            member_5.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(member_5.with(Value::clone).as_pointer())
         });
         __static
     };

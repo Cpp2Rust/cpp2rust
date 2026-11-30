@@ -935,22 +935,17 @@ void ConverterRefCount::EmitScopedDestructor(const clang::VarDecl *decl) {
   if (!NeedsScopedDestructor(decl)) {
     return;
   }
-  auto destroy = AsLambdaClass(decl->getType())
-                     ? std::string("with(|__f| __f.destroy())")
-                     : std::format("{}()", kDestructorName);
   StrCat(token::kSemiColon,
          std::format("let _dtor_{0} = std::mem::DropGuard::new({0}.clone(), "
-                     "|__p| __p.as_pointer().{1})",
-                     GetNamedDeclAsString(decl), destroy));
+                     "|__p| Destructible::destroy(__p.as_pointer()))",
+                     GetNamedDeclAsString(decl)));
 }
 
 std::string
 ConverterRefCount::StaticDestructorCall(const clang::VarDecl *decl) {
-  auto destroy = AsLambdaClass(decl->getType())
-                     ? std::string("with(|__f| __f.destroy())")
-                     : std::format("{}()", kDestructorName);
-  return std::format("{}.with(Value::clone).as_pointer().{}",
-                     GetNamedDeclAsString(decl), destroy);
+  return std::format(
+      "Destructible::destroy({}.with(Value::clone).as_pointer())",
+      GetNamedDeclAsString(decl));
 }
 
 bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
@@ -2025,11 +2020,10 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
   StrCat(keyword::kLet, "__p", token::kAssign, ToString(expr->getArgument()),
          token::kSemiColon);
   if (expr->isArrayForm()) {
-    StrCat(std::format("for __i in (0..__p.len()).rev() {{ __p.offset(__i as "
-                       "isize).{}(); }}",
-                       kDestructorName));
+    StrCat("for __i in (0..__p.len()).rev() { "
+           "Destructible::destroy(__p.offset(__i as isize)); }");
   } else {
-    StrCat(std::format("__p.{}();", kDestructorName));
+    StrCat("Destructible::destroy(__p.clone());");
   }
   StrCat("__p.delete();");
   return false;
@@ -2309,7 +2303,7 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
 
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
       cxx && RecordNeedsDestruction(cxx)) {
-    attrs.emplace_back("Destructor");
+    attrs.emplace_back("Destructible");
   }
 
   if (RecordDerivesDefault(decl)) {
@@ -3643,19 +3637,8 @@ std::string
 ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
-    auto name = GetNamedDeclAsString(field);
-    if (field->getType()->isArrayType()) {
-      auto *elem =
-          field->getType()->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
-      assert(elem);
-      out += std::format(
-          "{{ let __p = array_field_ptr!(self, {0}); for __i in "
-          "0..__p.len() {{ {2}::{1}(&__p.offset(__i as isize)); }} }}\n",
-          name, kDestructorName, TraitName(elem));
-    } else {
-      out +=
-          std::format("field_ptr!(self, {0}).{1}();\n", name, kDestructorName);
-    }
+    out += std::format("Destructible::destroy(field_ptr!(self, {}));\n",
+                       GetNamedDeclAsString(field));
   }
   return out;
 }

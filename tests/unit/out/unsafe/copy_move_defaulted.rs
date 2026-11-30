@@ -12,7 +12,7 @@ pub struct Inner {
     pub x: i32,
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CppFromUnsafe, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, CppFromUnsafe, DestructibleUnsafe, Default)]
 #[cpp_from(i32, new, value)]
 pub struct Explicit {
     pub v: i32,
@@ -212,7 +212,9 @@ impl Copyable {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, DestructorUnsafe, Default)]
+#[derive(
+    FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, DestructibleUnsafe, Default,
+)]
 #[cpp_from(i32, new, value)]
 pub struct Holder {
     pub inner: Inner,
@@ -247,7 +249,7 @@ impl Holder {
 }
 impl Holder {
     pub unsafe fn destructor(&mut self) {
-        Explicit::destructor(&mut self.e);
+        DestructibleUnsafe::destroy(&raw mut self.e);
     }
 }
 pub unsafe fn same_0(a: *const Explicit, b: *const Explicit) -> bool {
@@ -263,26 +265,40 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Explicit = Explicit::new({ 1 });
-    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { (*__p).destructor() });
+    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut b: Explicit = a.clone();
-    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { (*__p).destructor() });
+    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut c: Explicit = a.clone();
-    let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe { (*__p).destructor() });
+    let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut d: Explicit = a.clone();
-    let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe { (*__p).destructor() });
+    let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     assert!(
         ((unsafe { same_0(&b, &a,) }) && (unsafe { same_0(&c, &a,) }))
             && (unsafe { same_0(&d, &a,) })
     );
     let mut e: Explicit = Explicit::new({ 2 });
-    let _dtor_e = std::mem::DropGuard::new(&raw mut e, |__p| unsafe { (*__p).destructor() });
+    let _dtor_e = std::mem::DropGuard::new(&raw mut e, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut f: Explicit = Explicit::new({ 3 });
-    let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe { (*__p).destructor() });
+    let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     e = (b).clone();
     f = (c).clone();
     assert!((unsafe { same_0(&e, &b,) }) && (unsafe { same_0(&f, &c,) }));
     let mut g: Explicit = Explicit::new({ 4 });
-    let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe { (*__p).destructor() });
+    let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     g = {
         e = (f).clone();
         (e).clone()
@@ -423,7 +439,9 @@ unsafe fn main_0() -> i32 {
     (unsafe { Copyable::move_assign(&mut c4, &mut c3) });
     assert!(((c4.data[(1_usize)]) == (2)) && (c3.data.is_empty()));
     let mut h1: Holder = Holder::new({ 4 });
-    let _dtor_h1 = std::mem::DropGuard::new(&raw mut h1, |__p| unsafe { (*__p).destructor() });
+    let _dtor_h1 = std::mem::DropGuard::new(&raw mut h1, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     {
         let _a0: *mut i32 = (Box::leak(Box::new(9)) as *mut i32);
         h1.p = if _a0.is_null() {
@@ -433,7 +451,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut h2: Holder = Holder::move_from({ &mut h1 });
-    let _dtor_h2 = std::mem::DropGuard::new(&raw mut h2, |__p| unsafe { (*__p).destructor() });
+    let _dtor_h2 = std::mem::DropGuard::new(&raw mut h2, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     assert!(
         ((((h2.inner.x) == (4)) && ((h2.e.v) == (4)))
             && ((*h2
@@ -448,7 +468,9 @@ unsafe fn main_0() -> i32 {
             .is_null())
     );
     let mut h3: Holder = Holder::new({ 1 });
-    let _dtor_h3 = std::mem::DropGuard::new(&raw mut h3, |__p| unsafe { (*__p).destructor() });
+    let _dtor_h3 = std::mem::DropGuard::new(&raw mut h3, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     (unsafe { Holder::move_assign(&mut h3, &mut h2) });
     assert!(
         ((((h3.inner.x) == (4)) && ((h3.e.arr[(1) as usize]) == (5)))

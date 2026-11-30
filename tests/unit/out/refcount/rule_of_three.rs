@@ -12,7 +12,7 @@ thread_local!(
 thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, CppFrom, CopyAssign, Destructor)]
+#[derive(Record, ByteRepr, VaArg, FnPtrArg, CppFrom, CopyAssign, Destructible)]
 #[cpp_from(i32, new, value)]
 #[byte_size(20)]
 pub struct Buffer {
@@ -100,14 +100,17 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         let a: Value<Buffer> = Rc::new(RefCell::new(Buffer::new({ 4 })));
-        let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_a =
+            std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let b: Value<Buffer> = Rc::new(RefCell::new(Buffer::copy_from({ a.as_pointer() })));
-        let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_b =
+            std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 2) && (copies_1.with(|rc| *rc.borrow()) == 1));
         array_elem!(b.as_pointer(), data, 0).write(100);
         assert!(((array_elem!(a.as_pointer(), data, 0).read()) == 0));
         let c: Value<Buffer> = Rc::new(RefCell::new(Buffer::new({ 2 })));
-        let _dtor_c = std::mem::DropGuard::new(c.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_c =
+            std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         ({ BufferImpl::copy_assign(&c.as_pointer(), a.as_pointer()) });
         assert!(
             ({
@@ -124,7 +127,8 @@ fn main_0() -> i32 {
         assert!((({ sum_2(a.as_pointer(),) }) == 6));
         assert!((({ sum_2(b.as_pointer(),) }) == 106));
         let d: Value<Buffer> = Rc::new(RefCell::new(Buffer::copy_from({ a.as_pointer() })));
-        let _dtor_d = std::mem::DropGuard::new(d.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_d =
+            std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 4) && (copies_1.with(|rc| *rc.borrow()) == 3));
         assert!(
             ({

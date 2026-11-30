@@ -12,13 +12,13 @@ thread_local!(
 thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
@@ -116,7 +116,8 @@ fn main_0() -> i32 {
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
         let s: Value<S> = Rc::new(RefCell::new(S { v: 12 }));
-        let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_s =
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         (*s.borrow_mut()) = ({ make_2(13) });
         assert!(
             ({
@@ -134,7 +135,7 @@ pub trait OuterImpl {
 }
 impl OuterImpl for Ptr<Outer> {
     fn destructor(&self) {
-        field_ptr!(self, inner).destructor();
+        Destructible::destroy(field_ptr!(self, inner));
     }
 }
 pub trait SImpl {

@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, DestructibleUnsafe, Default)]
 pub struct Tracker {
     pub tag: i32,
 }
@@ -25,7 +25,9 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
     {
         let __static = Tracker::new({ 1 });
         libcc2rs::register_static_destructor(|| {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).destructor()
+            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+                &mut *&raw mut global_0,
+            ))
         });
         __static
     }
@@ -38,15 +40,18 @@ pub unsafe fn exit_from_nested_call_1() {
         )
     });
     let mut automatic: Tracker = Tracker::new({ 3 });
-    let _dtor_automatic =
-        std::mem::DropGuard::new(&raw mut automatic, |__p| unsafe { (*__p).destructor() });
+    let _dtor_automatic = std::mem::DropGuard::new(&raw mut automatic, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     libcc2rs::cpp2rust_exit(0);
 }
 static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = Tracker::new({ 2 });
         libcc2rs::register_static_destructor(|| {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).destructor()
+            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+                &mut *&raw mut local_static_2,
+            ))
         });
         __static
     }
