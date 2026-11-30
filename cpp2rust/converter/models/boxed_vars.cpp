@@ -167,6 +167,13 @@ public:
     return true;
   }
 
+  bool VisitVarDecl(clang::VarDecl *decl) {
+    if (GetInPlaceInit(ctx_, decl)) {
+      AddressTaken(decl);
+    }
+    return true;
+  }
+
   bool VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     if (expr->getCastKind() == clang::CK_LValueToRValue) {
       AddValueUse(expr->getSubExpr());
