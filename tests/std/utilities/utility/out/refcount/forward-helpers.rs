@@ -31,6 +31,17 @@ pub struct p6_forward_like_Movable {
     #[offset(0)]
     pub value: i32,
 }
+impl CopyConstructible for p6_forward_like_Movable {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<p6_forward_like_Movable>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+    }
+}
+impl MoveConstructible for p6_forward_like_Movable {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<p6_forward_like_Movable>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        field!(other, value).write(0);
+    }
+}
 impl Clone for p6_forward_like_Movable {
     fn clone(&self) -> Self {
         let __src: Value<p6_forward_like_Movable> =
@@ -59,6 +70,16 @@ pub struct p6_forward_like_Holder {
     #[offset(0)]
     #[byte_size(4)]
     pub member: p6_forward_like_Movable,
+}
+impl MoveConstructible for p6_forward_like_Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<p6_forward_like_Holder>) {
+        field!((*this), member).write({
+            let __v: Value<p6_forward_like_Movable> =
+                Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
+            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, member) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
 }
 impl Default for p6_forward_like_Holder {
     fn default() -> Self {
@@ -104,6 +125,12 @@ pub fn test_3() {
 pub struct p9_move_Movable {
     #[offset(0)]
     pub value: i32,
+}
+impl MoveConstructible for p9_move_Movable {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<p9_move_Movable>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        field!(other, value).write(0);
+    }
 }
 pub fn test_4() {
     let mut number: i32 = 1;
@@ -161,6 +188,21 @@ pub struct p10_forward_in_template_A {
     pub copies: i32,
     #[offset(8)]
     pub moves: i32,
+}
+impl CopyConstructible for p10_forward_in_template_A {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<p10_forward_in_template_A>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        field!((*this), copies).write((other.with(|__s| __s.copies) + 1));
+        field!((*this), moves).write(0);
+    }
+}
+impl MoveConstructible for p10_forward_in_template_A {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<p10_forward_in_template_A>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        field!((*this), copies).write(0);
+        field!((*this), moves).write((other.with(|__s| __s.moves) + 1));
+        field!(other, value).write(0);
+    }
 }
 impl Clone for p10_forward_in_template_A {
     fn clone(&self) -> Self {
@@ -228,6 +270,17 @@ pub struct p11_move_if_noexcept_NoexceptMove {
     #[offset(0)]
     pub value: i32,
 }
+impl CopyConstructible for p11_move_if_noexcept_NoexceptMove {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<p11_move_if_noexcept_NoexceptMove>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+    }
+}
+impl MoveConstructible for p11_move_if_noexcept_NoexceptMove {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<p11_move_if_noexcept_NoexceptMove>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        field!(other, value).write(0);
+    }
+}
 impl Clone for p11_move_if_noexcept_NoexceptMove {
     fn clone(&self) -> Self {
         let __src: Value<p11_move_if_noexcept_NoexceptMove> =
@@ -257,6 +310,17 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
 pub struct p11_move_if_noexcept_ThrowingMove {
     #[offset(0)]
     pub value: i32,
+}
+impl CopyConstructible for p11_move_if_noexcept_ThrowingMove {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<p11_move_if_noexcept_ThrowingMove>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+    }
+}
+impl MoveConstructible for p11_move_if_noexcept_ThrowingMove {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<p11_move_if_noexcept_ThrowingMove>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        field!(other, value).write(0);
+    }
 }
 impl Clone for p11_move_if_noexcept_ThrowingMove {
     fn clone(&self) -> Self {
@@ -325,38 +389,12 @@ impl p10_forward_in_template_AImpl for Ptr<p10_forward_in_template_A> {
         field!((*self), moves).write(0);
     }
 }
-impl CopyConstructible for p10_forward_in_template_A {
-    fn copy_constructor(this: &Ptr<Self>, other: Ptr<p10_forward_in_template_A>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-        field!((*this), copies).write((other.with(|__s| __s.copies) + 1));
-        field!((*this), moves).write(0);
-    }
-}
-impl MoveConstructible for p10_forward_in_template_A {
-    fn move_constructor(this: &Ptr<Self>, other: Ptr<p10_forward_in_template_A>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-        field!((*this), copies).write(0);
-        field!((*this), moves).write((other.with(|__s| __s.moves) + 1));
-        field!(other, value).write(0);
-    }
-}
 pub trait p11_move_if_noexcept_NoexceptMoveImpl {
     fn construct(&self, value: i32);
 }
 impl p11_move_if_noexcept_NoexceptMoveImpl for Ptr<p11_move_if_noexcept_NoexceptMove> {
     fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
-    }
-}
-impl CopyConstructible for p11_move_if_noexcept_NoexceptMove {
-    fn copy_constructor(this: &Ptr<Self>, other: Ptr<p11_move_if_noexcept_NoexceptMove>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-    }
-}
-impl MoveConstructible for p11_move_if_noexcept_NoexceptMove {
-    fn move_constructor(this: &Ptr<Self>, other: Ptr<p11_move_if_noexcept_NoexceptMove>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-        field!(other, value).write(0);
     }
 }
 pub trait p11_move_if_noexcept_ThrowingMoveImpl {
@@ -367,27 +405,6 @@ impl p11_move_if_noexcept_ThrowingMoveImpl for Ptr<p11_move_if_noexcept_Throwing
         field!((*self), value).write(value);
     }
 }
-impl CopyConstructible for p11_move_if_noexcept_ThrowingMove {
-    fn copy_constructor(this: &Ptr<Self>, other: Ptr<p11_move_if_noexcept_ThrowingMove>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-    }
-}
-impl MoveConstructible for p11_move_if_noexcept_ThrowingMove {
-    fn move_constructor(this: &Ptr<Self>, other: Ptr<p11_move_if_noexcept_ThrowingMove>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-        field!(other, value).write(0);
-    }
-}
-impl MoveConstructible for p6_forward_like_Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<p6_forward_like_Holder>) {
-        field!((*this), member).write({
-            let __v: Value<p6_forward_like_Movable> =
-                Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, member) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-    }
-}
 pub trait p6_forward_like_MovableImpl {
     fn construct(&self, value: i32);
 }
@@ -396,29 +413,12 @@ impl p6_forward_like_MovableImpl for Ptr<p6_forward_like_Movable> {
         field!((*self), value).write(value);
     }
 }
-impl CopyConstructible for p6_forward_like_Movable {
-    fn copy_constructor(this: &Ptr<Self>, other: Ptr<p6_forward_like_Movable>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-    }
-}
-impl MoveConstructible for p6_forward_like_Movable {
-    fn move_constructor(this: &Ptr<Self>, other: Ptr<p6_forward_like_Movable>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-        field!(other, value).write(0);
-    }
-}
 pub trait p9_move_MovableImpl {
     fn construct(&self, value: i32);
 }
 impl p9_move_MovableImpl for Ptr<p9_move_Movable> {
     fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
-    }
-}
-impl MoveConstructible for p9_move_Movable {
-    fn move_constructor(this: &Ptr<Self>, other: Ptr<p9_move_Movable>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-        field!(other, value).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {}

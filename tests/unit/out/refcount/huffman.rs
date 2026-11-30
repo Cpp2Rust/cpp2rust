@@ -68,6 +68,36 @@ pub struct MinHeap {
     #[byte_size(8)]
     pub alloc: Option<Value<Box<[MinHeapNode]>>>,
 }
+impl MoveConstructible for MinHeap {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MinHeap>) {
+        field!((*this), size).write({ (*_a0.upgrade().deref()).size });
+        field!((*this), capacity).write({ (*_a0.upgrade().deref()).capacity });
+        field!((*this), arr).write(
+            field!(_a0, arr)
+                .with_mut(|__v: &mut Option<Value<Box<[Ptr<MinHeapNode>]>>>| __v.take()),
+        );
+        field!((*this), next).write({ (*_a0.upgrade().deref()).next });
+        field!((*this), alloc).write(
+            field!(_a0, alloc).with_mut(|__v: &mut Option<Value<Box<[MinHeapNode]>>>| __v.take()),
+        );
+    }
+}
+impl MoveAssignable for MinHeap {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MinHeap>) -> Ptr<MinHeap> {
+        field!((*this), size).write({ (*_a0.upgrade().deref()).size });
+        field!((*this), capacity).write({ (*_a0.upgrade().deref()).capacity });
+        field!((*this), arr).with_mut(|__b0| {
+            (*__b0) = field!(_a0, arr)
+                .with_mut(|__v: &mut Option<Value<Box<[Ptr<MinHeapNode>]>>>| __v.take());
+        });
+        field!((*this), next).write({ (*_a0.upgrade().deref()).next });
+        field!((*this), alloc).with_mut(|__b0| {
+            (*__b0) = field!(_a0, alloc)
+                .with_mut(|__v: &mut Option<Value<Box<[MinHeapNode]>>>| __v.take());
+        });
+        return (*this).clone();
+    }
+}
 pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {
     let mut minHeap: Option<Value<MinHeap>> = Some(Rc::new(RefCell::new(MinHeap {
         size: 0,
@@ -448,36 +478,6 @@ impl MinHeapImpl for Ptr<MinHeap> {
                 i.prefix_dec();
             }
         }
-    }
-}
-impl MoveAssignable for MinHeap {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MinHeap>) -> Ptr<MinHeap> {
-        field!((*this), size).write({ (*_a0.upgrade().deref()).size });
-        field!((*this), capacity).write({ (*_a0.upgrade().deref()).capacity });
-        field!((*this), arr).with_mut(|__b0| {
-            (*__b0) = field!(_a0, arr)
-                .with_mut(|__v: &mut Option<Value<Box<[Ptr<MinHeapNode>]>>>| __v.take());
-        });
-        field!((*this), next).write({ (*_a0.upgrade().deref()).next });
-        field!((*this), alloc).with_mut(|__b0| {
-            (*__b0) = field!(_a0, alloc)
-                .with_mut(|__v: &mut Option<Value<Box<[MinHeapNode]>>>| __v.take());
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for MinHeap {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MinHeap>) {
-        field!((*this), size).write({ (*_a0.upgrade().deref()).size });
-        field!((*this), capacity).write({ (*_a0.upgrade().deref()).capacity });
-        field!((*this), arr).write(
-            field!(_a0, arr)
-                .with_mut(|__v: &mut Option<Value<Box<[Ptr<MinHeapNode>]>>>| __v.take()),
-        );
-        field!((*this), next).write({ (*_a0.upgrade().deref()).next });
-        field!((*this), alloc).write(
-            field!(_a0, alloc).with_mut(|__v: &mut Option<Value<Box<[MinHeapNode]>>>| __v.take()),
-        );
     }
 }
 pub trait MinHeapNodeImpl {

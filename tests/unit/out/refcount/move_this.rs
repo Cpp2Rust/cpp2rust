@@ -23,6 +23,17 @@ pub struct Chain {
     #[offset(0)]
     pub v: i32,
 }
+impl CopyConstructible for Chain {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Chain>) {
+        field!((*this), v).write((o.with(|__s| __s.v) + 100));
+    }
+}
+impl MoveConstructible for Chain {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Chain>) {
+        field!((*this), v).write((o.with(|__s| __s.v) + 1));
+        field!(o, v).write(0);
+    }
+}
 impl Clone for Chain {
     fn clone(&self) -> Self {
         let __src: Value<Chain> = Rc::new(RefCell::new(Chain { v: self.v.clone() }));
@@ -139,17 +150,6 @@ impl ChainImpl for Ptr<Chain> {
     }
     fn self_(&self) -> Ptr<Chain> {
         return (*self).clone();
-    }
-}
-impl CopyConstructible for Chain {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Chain>) {
-        field!((*this), v).write((o.with(|__s| __s.v) + 100));
-    }
-}
-impl MoveConstructible for Chain {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Chain>) {
-        field!((*this), v).write((o.with(|__s| __s.v) + 1));
-        field!(o, v).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {}

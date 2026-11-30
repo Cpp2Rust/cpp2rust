@@ -67,6 +67,12 @@ pub struct MoveOnly {
     #[offset(0)]
     pub data_: i32,
 }
+impl MoveConstructible for MoveOnly {
+    fn move_constructor(this: &Ptr<Self>, x: Ptr<MoveOnly>) {
+        field!((*this), data_).write(x.with(|__s| __s.data_));
+        field!(x, data_).write(0);
+    }
+}
 pub fn make_move_only_2() -> MoveOnly {
     return {
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
@@ -141,12 +147,6 @@ impl MoveOnlyImpl for Ptr<MoveOnly> {
     }
     fn get(&self) -> i32 {
         return (*self).with(|__s| __s.data_);
-    }
-}
-impl MoveConstructible for MoveOnly {
-    fn move_constructor(this: &Ptr<Self>, x: Ptr<MoveOnly>) {
-        field!((*this), data_).write(x.with(|__s| __s.data_));
-        field!(x, data_).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -19,6 +19,11 @@ pub struct S {
     #[offset(0)]
     data_: i32,
 }
+impl MoveConstructible for S {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
+        field!((*this), data_).write({ (*_a0.upgrade().deref()).data_ });
+    }
+}
 impl CppLess for S {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_lt_1(__lhs.clone(), __rhs.clone())
@@ -60,11 +65,6 @@ pub trait SImpl {
 impl SImpl for Ptr<S> {
     fn construct(&self, mut data: i32) {
         field!((*self), data_).write(data);
-    }
-}
-impl MoveConstructible for S {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
-        field!((*this), data_).write({ (*_a0.upgrade().deref()).data_ });
     }
 }
 pub fn __cpp2rust_init_globals() {}

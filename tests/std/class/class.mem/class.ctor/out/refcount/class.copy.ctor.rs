@@ -13,6 +13,14 @@ pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     #[offset(0)]
     pub value: i32,
 }
+impl MoveConstructible for p11_defaulted_move_constructor_is_trivial_MoveOnly {
+    fn move_constructor(
+        this: &Ptr<Self>,
+        _a0: Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>,
+    ) {
+        field!((*this), value).write({ (*_a0.upgrade().deref()).value });
+    }
+}
 pub fn pass_0(
     object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {
@@ -74,14 +82,6 @@ impl p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl
 {
     fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
-    }
-}
-impl MoveConstructible for p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    fn move_constructor(
-        this: &Ptr<Self>,
-        _a0: Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>,
-    ) {
-        field!((*this), value).write({ (*_a0.upgrade().deref()).value });
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -27,6 +27,12 @@ pub struct Holder {
     #[byte_size(24)]
     pub vec_: Vec<i32>,
 }
+impl MoveConstructible for Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
+        field!((*this), ref_).write(({ (*_a0.upgrade().deref()).ref_.clone() }).clone());
+        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
+    }
+}
 pub fn pick_0(a: Ptr<Vec<i32>>, b: Ptr<Vec<i32>>, mut first: bool) -> Ptr<Vec<i32>> {
     return if first { (a).clone() } else { (b).clone() };
 }
@@ -142,11 +148,5 @@ fn main_0() -> i32 {
     );
     assert!((({ sum_1(v.as_pointer(),) }) == 7));
     return 0;
-}
-impl MoveConstructible for Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
-        field!((*this), ref_).write(({ (*_a0.upgrade().deref()).ref_.clone() }).clone());
-        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

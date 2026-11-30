@@ -34,6 +34,22 @@ pub struct Holder {
     #[offset(8)]
     pub n: i32,
 }
+impl MoveConstructible for Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
+        field!((*this), data)
+            .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+    }
+}
+impl MoveAssignable for Holder {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        field!((*this), data).with_mut(|__b0| {
+            (*__b0) = field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take());
+        });
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        return (*this).clone();
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -80,22 +96,6 @@ impl HolderImpl for Ptr<Holder> {
             let _p: Ptr<_> = (p).clone();
             field_ptr!((*self), data).write(_p.to_owned_opt())
         };
-    }
-}
-impl MoveAssignable for Holder {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*this), data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take());
-        });
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
-        field!((*this), data)
-            .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
     }
 }
 pub fn __cpp2rust_init_globals() {}

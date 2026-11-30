@@ -13,11 +13,37 @@ pub struct NoCopy {
     #[offset(0)]
     pub v: i32,
 }
+impl MoveConstructible for NoCopy {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<NoCopy>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+    }
+}
+impl MoveAssignable for NoCopy {
+    fn move_assign(this: &Ptr<Self>, o: Ptr<NoCopy>) -> Ptr<NoCopy> {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+        return (*this).clone();
+    }
+}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
 #[byte_size(4)]
 pub struct PrivateCopy {
     #[offset(0)]
     pub v: i32,
+}
+impl MoveConstructible for PrivateCopy {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<PrivateCopy>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+    }
+}
+impl MoveAssignable for PrivateCopy {
+    fn move_assign(this: &Ptr<Self>, o: Ptr<PrivateCopy>) -> Ptr<PrivateCopy> {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+        return (*this).clone();
+    }
 }
 impl Default for PrivateCopy {
     fn default() -> Self {
@@ -56,12 +82,42 @@ pub struct Container {
     #[offset(4)]
     pub tag: i32,
 }
+impl MoveConstructible for Container {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Container>) {
+        field!((*this), inner).write({
+            let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
+            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, inner) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
+    }
+}
+impl MoveAssignable for Container {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Container>) -> Ptr<Container> {
+        ({ MoveAssignable::move_assign(&field_ptr!((*this), inner), field_ptr!(_a0, inner)) });
+        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
+        return (*this).clone();
+    }
+}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Default)]
 #[byte_size(24)]
 pub struct VecHolder {
     #[offset(0)]
     #[byte_size(24)]
     pub items: Vec<NoCopy>,
+}
+impl MoveConstructible for VecHolder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<VecHolder>) {
+        field!((*this), items).write(field!(_a0, items).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for VecHolder {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<VecHolder>) -> Ptr<VecHolder> {
+        field!((*this), items).with_mut(|__b0| {
+            (*__b0) = field!(_a0, items).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
     field!(p, v).with_mut(|__v| __v.postfix_inc());
@@ -135,23 +191,6 @@ fn main_0() -> i32 {
     assert!((h2.items.len() == 0_usize));
     return 0;
 }
-impl MoveAssignable for Container {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Container>) -> Ptr<Container> {
-        ({ MoveAssignable::move_assign(&field_ptr!((*this), inner), field_ptr!(_a0, inner)) });
-        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Container {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Container>) {
-        field!((*this), inner).write({
-            let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, inner) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
-    }
-}
 pub trait ImmovableImpl {
     fn construct(&self);
 }
@@ -168,19 +207,6 @@ impl NoCopyImpl for Ptr<NoCopy> {
         field!((*self), v).write(v);
     }
 }
-impl MoveAssignable for NoCopy {
-    fn move_assign(this: &Ptr<Self>, o: Ptr<NoCopy>) -> Ptr<NoCopy> {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for NoCopy {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<NoCopy>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
-    }
-}
 pub trait PrivateCopyImpl {
     fn copy_assign(&self, _a0: Ptr<PrivateCopy>) -> Ptr<PrivateCopy> {
         unimplemented!()
@@ -190,32 +216,6 @@ pub trait PrivateCopyImpl {
 impl PrivateCopyImpl for Ptr<PrivateCopy> {
     fn construct(&self) {
         field!((*self), v).write(0);
-    }
-}
-impl MoveAssignable for PrivateCopy {
-    fn move_assign(this: &Ptr<Self>, o: Ptr<PrivateCopy>) -> Ptr<PrivateCopy> {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for PrivateCopy {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<PrivateCopy>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
-    }
-}
-impl MoveAssignable for VecHolder {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<VecHolder>) -> Ptr<VecHolder> {
-        field!((*this), items).with_mut(|__b0| {
-            (*__b0) = field!(_a0, items).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for VecHolder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<VecHolder>) {
-        field!((*this), items).write(field!(_a0, items).with_mut(std::mem::take));
     }
 }
 pub fn __cpp2rust_init_globals() {}

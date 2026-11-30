@@ -13,6 +13,22 @@ pub struct MoveOnly {
     #[offset(0)]
     pub v: i32,
 }
+impl MoveConstructible for MoveOnly {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<MoveOnly>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+    }
+}
+impl MoveAssignable for MoveOnly {
+    fn move_assign(this: &Ptr<Self>, o: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
+        if ((*this) == (o)) {
+            return (*this).clone();
+        }
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+        return (*this).clone();
+    }
+}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
 #[byte_size(4)]
 pub struct ConstMoveAssign {
@@ -166,22 +182,6 @@ pub trait MoveOnlyImpl {
 impl MoveOnlyImpl for Ptr<MoveOnly> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-}
-impl MoveAssignable for MoveOnly {
-    fn move_assign(this: &Ptr<Self>, o: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
-        if ((*this) == (o)) {
-            return (*this).clone();
-        }
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for MoveOnly {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<MoveOnly>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -18,6 +18,27 @@ pub struct S {
     #[array_len(2)]
     pub n: Box<[i32]>,
 }
+impl MoveConstructible for S {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
+        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
+        field!((*this), n).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).n[(__i) as usize]
+        })));
+    }
+}
+impl MoveAssignable for S {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<S>) -> Ptr<S> {
+        field!((*this), v).with_mut(|__b0| {
+            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
+        });
+        {
+            let mut __tmp_0 = { (array_field_ptr!((*this), n)).to_any() };
+            __tmp_0.memcpy(&(array_field_ptr!(_a0, n)).to_any(), 8_usize);
+            (__tmp_0).clone()
+        };
+        return (*this).clone();
+    }
+}
 impl Default for S {
     fn default() -> Self {
         { <S>::zero_init() }
@@ -39,6 +60,19 @@ pub struct T {
     #[offset(0)]
     #[byte_size(24)]
     pub v: Vec<i32>,
+}
+impl MoveConstructible for T {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<T>) {
+        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for T {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<T>) -> Ptr<T> {
+        field!((*this), v).with_mut(|__b0| {
+            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
 }
 pub fn sum_0(s: Ptr<S>) -> i32 {
     return ({
@@ -105,46 +139,12 @@ impl SImpl for Ptr<S> {
         field!((*self), n).write(Box::new([x, (x + 1)]));
     }
 }
-impl MoveAssignable for S {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<S>) -> Ptr<S> {
-        field!((*this), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*this), n)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, n)).to_any(), 8_usize);
-            (__tmp_0).clone()
-        };
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for S {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
-        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
-        field!((*this), n).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).n[(__i) as usize]
-        })));
-    }
-}
 pub trait TImpl {
     fn size(&self) -> i32;
 }
 impl TImpl for Ptr<T> {
     fn size(&self) -> i32 {
         return (((*(*self).upgrade().deref()).v.len()) as i32);
-    }
-}
-impl MoveAssignable for T {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<T>) -> Ptr<T> {
-        field!((*this), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for T {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<T>) {
-        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
     }
 }
 pub fn __cpp2rust_init_globals() {}

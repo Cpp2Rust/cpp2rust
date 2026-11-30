@@ -53,6 +53,18 @@ impl LifetimeTracked {
         });
     }
 }
+impl CopyConstructible for LifetimeTracked {
+    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
+        field!((*this), uses).write(0);
+        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for LifetimeTracked {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
+        field!((*this), uses).write(_a0.with(|__s| __s.uses));
+        return (*this).clone();
+    }
+}
 impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
         let __src: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked {
@@ -202,18 +214,6 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
             __v.prefix_inc();
         });
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyAssignable for LifetimeTracked {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*this), uses).write(_a0.with(|__s| __s.uses));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for LifetimeTracked {
-    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
-        field!((*this), uses).write(0);
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

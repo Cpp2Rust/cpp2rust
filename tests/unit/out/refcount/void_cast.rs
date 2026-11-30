@@ -24,6 +24,19 @@ pub struct NonTrivial {
     #[byte_size(24)]
     pub data: Vec<i32>,
 }
+impl MoveConstructible for NonTrivial {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<NonTrivial>) {
+        field!((*this), data).write(field!(_a0, data).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for NonTrivial {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<NonTrivial>) -> Ptr<NonTrivial> {
+        field!((*this), data).with_mut(|__b0| {
+            (*__b0) = field!(_a0, data).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
 thread_local!(
@@ -58,6 +71,20 @@ pub struct NonCopyable {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Option<Value<i32>>,
+}
+impl MoveConstructible for NonCopyable {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<NonCopyable>) {
+        field!((*this), value)
+            .write(field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+    }
+}
+impl MoveAssignable for NonCopyable {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<NonCopyable>) -> Ptr<NonCopyable> {
+        field!((*this), value).with_mut(|__b0| {
+            (*__b0) = field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+        });
+        return (*this).clone();
+    }
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
 pub fn main() {
@@ -117,33 +144,6 @@ fn main_0() -> i32 {
     ({ unused_noncopyable_param_5(g.as_pointer()) });
     assert!((({ (*g.borrow()).value.clone() }.as_pointer().read()) == 9));
     return 0;
-}
-impl MoveAssignable for NonCopyable {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<NonCopyable>) -> Ptr<NonCopyable> {
-        field!((*this), value).with_mut(|__b0| {
-            (*__b0) = field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for NonCopyable {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<NonCopyable>) {
-        field!((*this), value)
-            .write(field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
-    }
-}
-impl MoveAssignable for NonTrivial {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<NonTrivial>) -> Ptr<NonTrivial> {
-        field!((*this), data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, data).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for NonTrivial {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<NonTrivial>) {
-        field!((*this), data).write(field!(_a0, data).with_mut(std::mem::take));
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = side_effect_counter_3.with(|_| ());

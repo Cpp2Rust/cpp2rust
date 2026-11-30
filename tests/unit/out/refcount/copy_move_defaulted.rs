@@ -108,12 +108,47 @@ pub struct DefaultCopyUserMove {
     #[offset(0)]
     pub v: i32,
 }
+impl MoveConstructible for DefaultCopyUserMove {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<DefaultCopyUserMove>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+    }
+}
+impl MoveAssignable for DefaultCopyUserMove {
+    fn move_assign(this: &Ptr<Self>, o: Ptr<DefaultCopyUserMove>) -> Ptr<DefaultCopyUserMove> {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+        return (*this).clone();
+    }
+}
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct UserCopyDefaultMove {
     #[offset(0)]
     pub v: i32,
+}
+impl CopyConstructible for UserCopyDefaultMove {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<UserCopyDefaultMove>) {
+        field!((*this), v).write((o.with(|__s| __s.v) + 100));
+    }
+}
+impl MoveConstructible for UserCopyDefaultMove {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<UserCopyDefaultMove>) {
+        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
+    }
+}
+impl CopyAssignable for UserCopyDefaultMove {
+    fn copy_assign(this: &Ptr<Self>, o: Ptr<UserCopyDefaultMove>) -> Ptr<UserCopyDefaultMove> {
+        field!((*this), v).write((o.with(|__s| __s.v) + 100));
+        return (*this).clone();
+    }
+}
+impl MoveAssignable for UserCopyDefaultMove {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<UserCopyDefaultMove>) -> Ptr<UserCopyDefaultMove> {
+        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
+        return (*this).clone();
+    }
 }
 impl Clone for UserCopyDefaultMove {
     fn clone(&self) -> Self {
@@ -142,6 +177,33 @@ pub struct Buffer {
     #[array_len(2)]
     pub arr: Box<[i32]>,
 }
+impl MoveConstructible for Buffer {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Buffer>) {
+        field!((*this), data).write(field!(_a0, data).with_mut(std::mem::take));
+        field!((*this), rows).write(field!(_a0, rows).with_mut(std::mem::take));
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        field!((*this), arr).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).arr[(__i) as usize]
+        })));
+    }
+}
+impl MoveAssignable for Buffer {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Buffer>) -> Ptr<Buffer> {
+        field!((*this), data).with_mut(|__b0| {
+            (*__b0) = field!(_a0, data).with_mut(std::mem::take);
+        });
+        field!((*this), rows).with_mut(|__b0| {
+            (*__b0) = field!(_a0, rows).with_mut(std::mem::take);
+        });
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        {
+            let mut __tmp_0 = { (array_field_ptr!((*this), arr)).to_any() };
+            __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
+            (__tmp_0).clone()
+        };
+        return (*this).clone();
+    }
+}
 impl Default for Buffer {
     fn default() -> Self {
         { <Buffer>::zero_init() }
@@ -162,6 +224,34 @@ pub struct Owner {
     #[offset(40)]
     #[byte_size(8)]
     pub p: Option<Value<i32>>,
+}
+impl MoveConstructible for Owner {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Owner>) {
+        field!((*this), data).write(field!(_a0, data).with_mut(std::mem::take));
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        field!((*this), arr).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).arr[(__i) as usize]
+        })));
+        field!((*this), p)
+            .write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+    }
+}
+impl MoveAssignable for Owner {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Owner>) -> Ptr<Owner> {
+        field!((*this), data).with_mut(|__b0| {
+            (*__b0) = field!(_a0, data).with_mut(std::mem::take);
+        });
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        {
+            let mut __tmp_1 = { (array_field_ptr!((*this), arr)).to_any() };
+            __tmp_1.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
+            (__tmp_1).clone()
+        };
+        field!((*this), p).with_mut(|__b0| {
+            (*__b0) = field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+        });
+        return (*this).clone();
+    }
 }
 impl Default for Owner {
     fn default() -> Self {
@@ -192,6 +282,19 @@ pub struct Copyable {
     #[byte_size(24)]
     pub data: Vec<i32>,
 }
+impl MoveConstructible for Copyable {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Copyable>) {
+        field!((*this), data).write(field!(_a0, data).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Copyable {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Copyable>) -> Ptr<Copyable> {
+        field!((*this), data).with_mut(|__b0| {
+            (*__b0) = field!(_a0, data).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(32)]
@@ -205,6 +308,24 @@ pub struct Holder {
     #[offset(24)]
     #[byte_size(8)]
     pub p: Option<Value<i32>>,
+}
+impl MoveConstructible for Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
+        field!((*this), inner).write({ (*_a0.upgrade().deref()).inner });
+        field!((*this), e).write({ (*_a0.upgrade().deref()).e.clone() });
+        field!((*this), p)
+            .write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+    }
+}
+impl MoveAssignable for Holder {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        field!((*this), inner).write({ (*_a0.upgrade().deref()).inner });
+        field!((*this), e).write({ (*_a0.upgrade().deref()).e.clone() });
+        field!((*this), p).with_mut(|__b0| {
+            (*__b0) = field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+        });
+        return (*this).clone();
+    }
 }
 pub fn same_0(a: Ptr<Explicit>, b: Ptr<Explicit>) -> bool {
     return ((({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) })
@@ -555,65 +676,12 @@ impl BufferImpl for Ptr<Buffer> {
         };
     }
 }
-impl MoveAssignable for Buffer {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Buffer>) -> Ptr<Buffer> {
-        field!((*this), data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, data).with_mut(std::mem::take);
-        });
-        field!((*this), rows).with_mut(|__b0| {
-            (*__b0) = field!(_a0, rows).with_mut(std::mem::take);
-        });
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*this), arr)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
-            (__tmp_0).clone()
-        };
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Buffer {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Buffer>) {
-        field!((*this), data).write(field!(_a0, data).with_mut(std::mem::take));
-        field!((*this), rows).write(field!(_a0, rows).with_mut(std::mem::take));
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-        field!((*this), arr).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).arr[(__i) as usize]
-        })));
-    }
-}
-impl MoveAssignable for Copyable {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Copyable>) -> Ptr<Copyable> {
-        field!((*this), data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, data).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Copyable {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Copyable>) {
-        field!((*this), data).write(field!(_a0, data).with_mut(std::mem::take));
-    }
-}
 pub trait DefaultCopyUserMoveImpl {
     fn construct(&self, v: i32);
 }
 impl DefaultCopyUserMoveImpl for Ptr<DefaultCopyUserMove> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-}
-impl MoveAssignable for DefaultCopyUserMove {
-    fn move_assign(this: &Ptr<Self>, o: Ptr<DefaultCopyUserMove>) -> Ptr<DefaultCopyUserMove> {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for DefaultCopyUserMove {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<DefaultCopyUserMove>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
     }
 }
 pub trait ExplicitImpl {
@@ -646,80 +714,12 @@ impl HolderImpl for Ptr<Holder> {
         Destructible::destroy(field_ptr!(self, e));
     }
 }
-impl MoveAssignable for Holder {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*this), inner).write({ (*_a0.upgrade().deref()).inner });
-        field!((*this), e).write({ (*_a0.upgrade().deref()).e.clone() });
-        field!((*this), p).with_mut(|__b0| {
-            (*__b0) = field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
-        field!((*this), inner).write({ (*_a0.upgrade().deref()).inner });
-        field!((*this), e).write({ (*_a0.upgrade().deref()).e.clone() });
-        field!((*this), p)
-            .write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
-    }
-}
-impl MoveAssignable for Owner {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Owner>) -> Ptr<Owner> {
-        field!((*this), data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, data).with_mut(std::mem::take);
-        });
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-        {
-            let mut __tmp_1 = { (array_field_ptr!((*this), arr)).to_any() };
-            __tmp_1.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
-            (__tmp_1).clone()
-        };
-        field!((*this), p).with_mut(|__b0| {
-            (*__b0) = field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Owner {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Owner>) {
-        field!((*this), data).write(field!(_a0, data).with_mut(std::mem::take));
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-        field!((*this), arr).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).arr[(__i) as usize]
-        })));
-        field!((*this), p)
-            .write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
-    }
-}
 pub trait UserCopyDefaultMoveImpl {
     fn construct(&self, v: i32);
 }
 impl UserCopyDefaultMoveImpl for Ptr<UserCopyDefaultMove> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-}
-impl CopyAssignable for UserCopyDefaultMove {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<UserCopyDefaultMove>) -> Ptr<UserCopyDefaultMove> {
-        field!((*this), v).write((o.with(|__s| __s.v) + 100));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for UserCopyDefaultMove {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<UserCopyDefaultMove>) {
-        field!((*this), v).write((o.with(|__s| __s.v) + 100));
-    }
-}
-impl MoveAssignable for UserCopyDefaultMove {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<UserCopyDefaultMove>) -> Ptr<UserCopyDefaultMove> {
-        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for UserCopyDefaultMove {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<UserCopyDefaultMove>) {
-        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
     }
 }
 pub fn __cpp2rust_init_globals() {}

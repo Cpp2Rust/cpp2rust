@@ -23,6 +23,19 @@ pub struct MyContainer_int_ {
     #[byte_size(24)]
     vec_: Vec<i32>,
 }
+impl MoveConstructible for MyContainer_int_ {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_int_>) {
+        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for MyContainer_int_ {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_int_>) -> Ptr<MyContainer_int_> {
+        field!((*this), vec_).with_mut(|__b0| {
+            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -40,6 +53,19 @@ pub struct MyContainer_char_ {
     #[byte_size(24)]
     vec_: Vec<i8>,
 }
+impl MoveConstructible for MyContainer_char_ {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_char_>) {
+        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for MyContainer_char_ {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_char_>) -> Ptr<MyContainer_char_> {
+        field!((*this), vec_).with_mut(|__b0| {
+            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -56,6 +82,19 @@ pub struct MyContainer_float_ {
     #[offset(0)]
     #[byte_size(24)]
     vec_: Vec<f32>,
+}
+impl MoveConstructible for MyContainer_float_ {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_float_>) {
+        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for MyContainer_float_ {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_float_>) -> Ptr<MyContainer_float_> {
+        field!((*this), vec_).with_mut(|__b0| {
+            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
 }
 #[derive(
     Copy,
@@ -394,19 +433,6 @@ impl MyContainer_char_Impl for Ptr<MyContainer_char_> {
         };
     }
 }
-impl MoveAssignable for MyContainer_char_ {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_char_>) -> Ptr<MyContainer_char_> {
-        field!((*this), vec_).with_mut(|__b0| {
-            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for MyContainer_char_ {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_char_>) {
-        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
-    }
-}
 pub trait MyContainer_float_Impl {
     fn empty(&self) -> bool;
     fn size(&self) -> usize;
@@ -441,19 +467,6 @@ impl MyContainer_float_Impl for Ptr<MyContainer_float_> {
         };
     }
 }
-impl MoveAssignable for MyContainer_float_ {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_float_>) -> Ptr<MyContainer_float_> {
-        field!((*this), vec_).with_mut(|__b0| {
-            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for MyContainer_float_ {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_float_>) {
-        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
-    }
-}
 pub trait MyContainer_int_Impl {
     fn empty(&self) -> bool;
     fn size(&self) -> usize;
@@ -486,19 +499,6 @@ impl MyContainer_int_Impl for Ptr<MyContainer_int_> {
             let a0_clone = (item.read()).clone();
             field!((*self), vec_).with_mut(|__v: &mut Vec<i32>| __v.push(a0_clone))
         };
-    }
-}
-impl MoveAssignable for MyContainer_int_ {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_int_>) -> Ptr<MyContainer_int_> {
-        field!((*this), vec_).with_mut(|__b0| {
-            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for MyContainer_int_ {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_int_>) {
-        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
     }
 }
 pub trait Outer_int_Impl {

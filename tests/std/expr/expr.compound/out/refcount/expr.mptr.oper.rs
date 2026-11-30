@@ -142,6 +142,22 @@ thread_local!(
 )]
 #[byte_size(1)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
+impl CopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
+    fn copy_constructor(
+        this: &Ptr<Self>,
+        _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
+    ) {
+        (*copyCount_9.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl MoveConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
+    fn move_constructor(
+        this: &Ptr<Self>,
+        _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
+    ) {
+        (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
 impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     fn clone(&self) -> Self {
         let __src: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> = Rc::new(
@@ -171,6 +187,21 @@ pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     #[offset(0)]
     #[byte_size(1)]
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
+}
+impl MoveConstructible for p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
+    fn move_constructor(
+        this: &Ptr<Self>,
+        _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>,
+    ) {
+        field!((*this), member).write({
+            let __v: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> =
+                Rc::new(RefCell::new(
+                    <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init(),
+                ));
+            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, member) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
 }
 pub fn test_11() {
     let mut pm: isize =
@@ -213,37 +244,6 @@ fn main_0() -> i32 {
     ({ test_8() });
     ({ test_11() });
     return 0;
-}
-impl CopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
-    fn copy_constructor(
-        this: &Ptr<Self>,
-        _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
-    ) {
-        (*copyCount_9.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl MoveConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
-    fn move_constructor(
-        this: &Ptr<Self>,
-        _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
-    ) {
-        (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl MoveConstructible for p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
-    fn move_constructor(
-        this: &Ptr<Self>,
-        _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>,
-    ) {
-        field!((*this), member).write({
-            let __v: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> =
-                Rc::new(RefCell::new(
-                    <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init(),
-                ));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, member) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = sequence_1.with(|_| ());

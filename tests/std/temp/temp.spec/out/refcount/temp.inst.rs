@@ -36,6 +36,11 @@ pub struct p2_reference_does_not_instantiate_Holder {
     #[byte_size(4)]
     pub member: p2_reference_does_not_instantiate_Member,
 }
+impl MoveConstructible for p2_reference_does_not_instantiate_Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<p2_reference_does_not_instantiate_Holder>) {
+        field!((*this), member).write({ (*_a0.upgrade().deref()).member });
+    }
+}
 pub fn test_0() {
     let mut holder: p2_reference_does_not_instantiate_Holder =
         <p2_reference_does_not_instantiate_Holder>::default();
@@ -54,11 +59,6 @@ fn main_0() -> i32 {
 #[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg)]
 #[byte_size(1)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;
-impl MoveConstructible for p2_reference_does_not_instantiate_Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<p2_reference_does_not_instantiate_Holder>) {
-        field!((*this), member).write({ (*_a0.upgrade().deref()).member });
-    }
-}
 pub trait p2_reference_does_not_instantiate_MemberImpl {
     fn construct_1(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>);
 }

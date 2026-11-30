@@ -16,6 +16,30 @@ pub struct Tracked {
     #[offset(0)]
     pub v: i32,
 }
+impl CopyConstructible for Tracked {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl MoveConstructible for Tracked {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+    }
+}
+impl CopyAssignable for Tracked {
+    fn copy_assign(this: &Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+        return (*this).clone();
+    }
+}
+impl MoveAssignable for Tracked {
+    fn move_assign(this: &Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        return (*this).clone();
+    }
+}
 impl CppLess for Tracked {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_lt_1(__lhs.clone(), __rhs.clone())
@@ -59,6 +83,17 @@ pub struct MoveOnly {
     #[offset(0)]
     pub v: i32,
 }
+impl MoveConstructible for MoveOnly {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MoveOnly>) {
+        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
+    }
+}
+impl MoveAssignable for MoveOnly {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
+        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
+        return (*this).clone();
+    }
+}
 impl CppLess for MoveOnly {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_lt_3(__lhs.clone(), __rhs.clone())
@@ -89,6 +124,19 @@ pub struct Bag {
     #[offset(0)]
     #[byte_size(24)]
     pub items: Vec<Tracked>,
+}
+impl MoveConstructible for Bag {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Bag>) {
+        field!((*this), items).write(field!(_a0, items).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Bag {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Bag>) -> Ptr<Bag> {
+        field!((*this), items).with_mut(|__b0| {
+            (*__b0) = field!(_a0, items).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
 }
 impl CppLess for Bag {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
@@ -555,36 +603,12 @@ fn main_0() -> i32 {
     );
     return copies_0.with(|rc| *rc.borrow());
 }
-impl MoveAssignable for Bag {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Bag>) -> Ptr<Bag> {
-        field!((*this), items).with_mut(|__b0| {
-            (*__b0) = field!(_a0, items).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Bag {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Bag>) {
-        field!((*this), items).write(field!(_a0, items).with_mut(std::mem::take));
-    }
-}
 pub trait MoveOnlyImpl {
     fn construct(&self, v: i32);
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-}
-impl MoveAssignable for MoveOnly {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
-        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for MoveOnly {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MoveOnly>) {
-        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
     }
 }
 pub trait TrackedImpl {
@@ -597,30 +621,6 @@ impl TrackedImpl for Ptr<Tracked> {
     }
     fn construct_1(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-}
-impl CopyAssignable for Tracked {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for Tracked {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl MoveAssignable for Tracked {
-    fn move_assign(this: &Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Tracked {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
     }
 }
 pub fn __cpp2rust_init_globals() {

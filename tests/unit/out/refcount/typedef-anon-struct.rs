@@ -44,6 +44,19 @@ pub struct Outer {
     #[byte_size(24)]
     pub runs: Vec<Outer_RunInfo>,
 }
+impl MoveConstructible for Outer {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
+        field!((*this), runs).write(field!(_a0, runs).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Outer {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
+        field!((*this), runs).with_mut(|__b0| {
+            (*__b0) = field!(_a0, runs).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -61,18 +74,5 @@ fn main_0() -> i32 {
     assert!((o.runs[0_usize].block_idx == 1));
     assert!((o.runs[0_usize].num_extra_zero_runs == 2));
     return 0;
-}
-impl MoveAssignable for Outer {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*this), runs).with_mut(|__b0| {
-            (*__b0) = field!(_a0, runs).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Outer {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
-        field!((*this), runs).write(field!(_a0, runs).with_mut(std::mem::take));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

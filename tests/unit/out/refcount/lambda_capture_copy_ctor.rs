@@ -14,6 +14,18 @@ pub struct Counted {
     #[offset(4)]
     pub moves: i32,
 }
+impl CopyConstructible for Counted {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
+        field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
+        field!((*this), moves).write(o.with(|__s| __s.moves));
+    }
+}
+impl MoveConstructible for Counted {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
+        field!((*this), copies).write(o.with(|__s| __s.copies));
+        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
+    }
+}
 impl Clone for Counted {
     fn clone(&self) -> Self {
         let __src: Value<Counted> = Rc::new(RefCell::new(Counted {
@@ -51,6 +63,12 @@ thread_local!(
 )]
 #[byte_size(1)]
 pub struct Dropped {}
+impl CopyConstructible for Dropped {
+    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
+}
+impl MoveConstructible for Dropped {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
+}
 impl Clone for Dropped {
     fn clone(&self) -> Self {
         let __src: Value<Dropped> = Rc::new(RefCell::new(Dropped {}));
@@ -222,18 +240,6 @@ impl CountedImpl for Ptr<Counted> {
         field!((*self), moves).write(0);
     }
 }
-impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
-        field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
-        field!((*this), moves).write(o.with(|__s| __s.moves));
-    }
-}
-impl MoveConstructible for Counted {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
-        field!((*this), copies).write(o.with(|__s| __s.copies));
-        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
-    }
-}
 pub trait DroppedImpl {
     fn construct(&self);
     fn destructor(&self);
@@ -243,12 +249,6 @@ impl DroppedImpl for Ptr<Dropped> {
     fn destructor(&self) {
         (*drops_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
-}
-impl CopyConstructible for Dropped {
-    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
-}
-impl MoveConstructible for Dropped {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
 }
 pub fn __cpp2rust_init_globals() {
     let _ = drops_0.with(|_| ());

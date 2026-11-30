@@ -21,6 +21,24 @@ pub struct Elem {
     #[offset(0)]
     pub v: i32,
 }
+impl CopyConstructible for Elem {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Elem>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl MoveConstructible for Elem {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Elem>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for Elem {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Elem>) -> Ptr<Elem> {
+        field!((*this), v).write(_a0.with(|__s| __s.v));
+        return (*this).clone();
+    }
+}
 impl Clone for Elem {
     fn clone(&self) -> Self {
         let __src: Value<Elem> = Rc::new(RefCell::new(Elem { v: self.v.clone() }));
@@ -84,24 +102,6 @@ pub trait ElemImpl {
 impl ElemImpl for Ptr<Elem> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-}
-impl CopyAssignable for Elem {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Elem>) -> Ptr<Elem> {
-        field!((*this), v).write(_a0.with(|__s| __s.v));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for Elem {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Elem>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl MoveConstructible for Elem {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Elem>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

@@ -25,6 +25,21 @@ pub struct S {
     #[offset(24)]
     pub a: i32,
 }
+impl MoveConstructible for S {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
+        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
+        field!((*this), a).write({ (*_a0.upgrade().deref()).a });
+    }
+}
+impl MoveAssignable for S {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<S>) -> Ptr<S> {
+        field!((*this), v).with_mut(|__b0| {
+            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
+        });
+        field!((*this), a).write({ (*_a0.upgrade().deref()).a });
+        return (*this).clone();
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -43,20 +58,5 @@ fn main_0() -> i32 {
         (*s.borrow_mut()).a.postfix_inc();
     }
     return 0;
-}
-impl MoveAssignable for S {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<S>) -> Ptr<S> {
-        field!((*this), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        field!((*this), a).write({ (*_a0.upgrade().deref()).a });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for S {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
-        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
-        field!((*this), a).write({ (*_a0.upgrade().deref()).a });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

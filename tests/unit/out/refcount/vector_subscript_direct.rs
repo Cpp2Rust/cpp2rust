@@ -47,6 +47,23 @@ pub struct Holder {
     #[byte_size(24)]
     pub points: Vec<Point>,
 }
+impl MoveConstructible for Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
+        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
+        field!((*this), points).write(field!(_a0, points).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Holder {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        field!((*this), values).with_mut(|__b0| {
+            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
+        });
+        field!((*this), points).with_mut(|__b0| {
+            (*__b0) = field!(_a0, points).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 pub fn push_and_index_0(v: Ptr<Vec<i32>>) -> i32 {
     {
         let __a1 = 42;
@@ -153,23 +170,6 @@ fn main_0() -> i32 {
     (*a.borrow_mut())[1_usize] = ({ (*a.borrow())[0_usize] } + { (*a.borrow())[2_usize] });
     assert!(({ (*a.borrow())[1_usize] } == 10));
     return 0;
-}
-impl MoveAssignable for Holder {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*this), values).with_mut(|__b0| {
-            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
-        });
-        field!((*this), points).with_mut(|__b0| {
-            (*__b0) = field!(_a0, points).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
-        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
-        field!((*this), points).write(field!(_a0, points).with_mut(std::mem::take));
-    }
 }
 pub trait PointImpl {
     fn sum(&self) -> i32;

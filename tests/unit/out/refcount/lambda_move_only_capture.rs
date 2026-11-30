@@ -14,6 +14,12 @@ pub struct Owner {
     #[byte_size(8)]
     pub p: Ptr<i32>,
 }
+impl MoveConstructible for Owner {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Owner>) {
+        field!((*this), p).write(o.with(|__s| __s.p.clone()));
+        field!(o, p).write(Ptr::<i32>::null());
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -110,12 +116,6 @@ impl OwnerImpl for Ptr<Owner> {
                 return ({ (*self_.borrow()).p.clone() }.read());
             }
         );
-    }
-}
-impl MoveConstructible for Owner {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Owner>) {
-        field!((*this), p).write(o.with(|__s| __s.p.clone()));
-        field!(o, p).write(Ptr::<i32>::null());
     }
 }
 pub fn __cpp2rust_init_globals() {}

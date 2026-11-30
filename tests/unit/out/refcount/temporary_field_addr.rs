@@ -23,6 +23,19 @@ pub struct Inner {
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
+impl MoveConstructible for Inner {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Inner>) {
+        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Inner {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Inner>) -> Ptr<Inner> {
+        field!((*this), values).with_mut(|__b0| {
+            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, CopyAssignable,
 )]
@@ -38,6 +51,33 @@ pub struct Outer {
     #[byte_size(8)]
     #[array_len(8)]
     pub name: Box<[i8]>,
+}
+impl MoveConstructible for Outer {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
+        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
+        field!((*this), inner).write({
+            let __v: Value<Inner> = Rc::new(RefCell::new(<Inner>::zero_init()));
+            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, inner) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*this), name).write(Box::new(std::array::from_fn::<_, 8, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).name[(__i) as usize]
+        })));
+    }
+}
+impl MoveAssignable for Outer {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
+        field!((*this), values).with_mut(|__b0| {
+            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
+        });
+        ({ MoveAssignable::move_assign(&field_ptr!((*this), inner), field_ptr!(_a0, inner)) });
+        {
+            let mut __tmp_0 = { (array_field_ptr!((*this), name)).to_any() };
+            __tmp_0.memcpy(&(array_field_ptr!(_a0, name)).to_any(), 8_usize);
+            (__tmp_0).clone()
+        };
+        return (*this).clone();
+    }
 }
 impl Default for Outer {
     fn default() -> Self {
@@ -135,45 +175,5 @@ fn main_0() -> i32 {
         (*calls.borrow())
     );
     return 0;
-}
-impl MoveAssignable for Inner {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Inner>) -> Ptr<Inner> {
-        field!((*this), values).with_mut(|__b0| {
-            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Inner {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Inner>) {
-        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for Outer {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*this), values).with_mut(|__b0| {
-            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
-        });
-        ({ MoveAssignable::move_assign(&field_ptr!((*this), inner), field_ptr!(_a0, inner)) });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*this), name)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, name)).to_any(), 8_usize);
-            (__tmp_0).clone()
-        };
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Outer {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
-        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
-        field!((*this), inner).write({
-            let __v: Value<Inner> = Rc::new(RefCell::new(<Inner>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, inner) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        field!((*this), name).write(Box::new(std::array::from_fn::<_, 8, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).name[(__i) as usize]
-        })));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -108,6 +108,21 @@ pub struct Bag {
     #[byte_size(24)]
     pub items: Vec<i32>,
 }
+impl MoveConstructible for Bag {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Bag>) {
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        field!((*this), items).write(field!(_a0, items).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Bag {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Bag>) -> Ptr<Bag> {
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        field!((*this), items).with_mut(|__b0| {
+            (*__b0) = field!(_a0, items).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 pub fn adjacent_arrays_0() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
     let b: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([5, 6, 7, 8])));
@@ -560,20 +575,5 @@ fn main_0() -> i32 {
     ({ c_strings_8() });
     ({ bool_to_floating_10() });
     return 0;
-}
-impl MoveAssignable for Bag {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Bag>) -> Ptr<Bag> {
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-        field!((*this), items).with_mut(|__b0| {
-            (*__b0) = field!(_a0, items).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Bag {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Bag>) {
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-        field!((*this), items).write(field!(_a0, items).with_mut(std::mem::take));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

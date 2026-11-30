@@ -63,6 +63,12 @@ pub struct p10_move_constructor_A {
     #[offset(0)]
     pub value: i32,
 }
+impl MoveConstructible for p10_move_constructor_A {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<p10_move_constructor_A>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        field!(other, value).write(0);
+    }
+}
 pub fn test_2() {
     let source: Value<p10_move_constructor_A> = Rc::new(RefCell::new({
         let __v: Value<p10_move_constructor_A> =
@@ -113,12 +119,6 @@ pub trait p10_move_constructor_AImpl {
 impl p10_move_constructor_AImpl for Ptr<p10_move_constructor_A> {
     fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
-    }
-}
-impl MoveConstructible for p10_move_constructor_A {
-    fn move_constructor(this: &Ptr<Self>, other: Ptr<p10_move_constructor_A>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-        field!(other, value).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {}

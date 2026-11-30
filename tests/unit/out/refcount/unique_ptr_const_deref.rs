@@ -13,6 +13,20 @@ pub struct Holder {
     #[byte_size(8)]
     pub val: Option<Value<i32>>,
 }
+impl MoveConstructible for Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
+        field!((*this), val)
+            .write(field!(_a0, val).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+    }
+}
+impl MoveAssignable for Holder {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        field!((*this), val).with_mut(|__b0| {
+            (*__b0) = field!(_a0, val).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+        });
+        return (*this).clone();
+    }
+}
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
     return (h.with(|__s| __s.val.clone()).as_pointer().read());
 }
@@ -31,19 +45,5 @@ fn main_0() -> i32 {
     ({ write_val_1((h.as_pointer()), 42) });
     assert!((({ read_val_0((h.as_pointer()),) }) == 42));
     return 0;
-}
-impl MoveAssignable for Holder {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*this), val).with_mut(|__b0| {
-            (*__b0) = field!(_a0, val).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
-        field!((*this), val)
-            .write(field!(_a0, val).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

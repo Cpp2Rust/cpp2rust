@@ -31,6 +31,18 @@ impl HasConstexprCtor {
         copyCount_0.with(|rc| *rc.borrow_mut() = 0);
     }
 }
+impl CopyConstructible for HasConstexprCtor {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<HasConstexprCtor>) {
+        field!((*this), m).write(o.with(|__s| __s.m));
+        (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for HasConstexprCtor {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<HasConstexprCtor>) -> Ptr<HasConstexprCtor> {
+        field!((*this), m).write(_a0.with(|__s| __s.m));
+        return (*this).clone();
+    }
+}
 impl Clone for HasConstexprCtor {
     fn clone(&self) -> Self {
         let __src: Value<HasConstexprCtor> =
@@ -85,6 +97,18 @@ impl LifetimeTracked {
                 copyCount_2.with(|rc| *rc.borrow())
             }
         });
+    }
+}
+impl CopyConstructible for LifetimeTracked {
+    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
+        field!((*this), uses).write(0);
+        (*copyCount_2.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for LifetimeTracked {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
+        field!((*this), uses).write(_a0.with(|__s| __s.uses));
+        return (*this).clone();
     }
 }
 impl Clone for LifetimeTracked {
@@ -408,6 +432,26 @@ pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     #[offset(4)]
     pub scratch: i32,
 }
+impl CopyConstructible for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
+    fn copy_constructor(
+        this: &Ptr<Self>,
+        o: Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember>,
+    ) {
+        field!((*this), value).write(o.with(|__s| __s.value));
+        field!((*this), scratch).write(o.with(|__s| __s.scratch));
+        (*copies_18.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
+    fn copy_assign(
+        this: &Ptr<Self>,
+        _a0: Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember>,
+    ) -> Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember> {
+        field!((*this), value).write(_a0.with(|__s| __s.value));
+        field!((*this), scratch).write(_a0.with(|__s| __s.scratch));
+        return (*this).clone();
+    }
+}
 impl Clone for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     fn clone(&self) -> Self {
         let __src: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> = Rc::new(
@@ -475,6 +519,16 @@ pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     #[byte_size(4)]
     pub b: LifetimeTracked,
 }
+impl CopyAssignable for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
+    fn copy_assign(
+        this: &Ptr<Self>,
+        _a0: Ptr<p6_unevaluated_binding_needs_no_capture_HasTwoMembers>,
+    ) -> Ptr<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> {
+        ({ CopyAssignable::copy_assign(&field_ptr!((*this), a), field_ptr!(_a0, a)) });
+        ({ CopyAssignable::copy_assign(&field_ptr!((*this), b), field_ptr!(_a0, b)) });
+        return (*this).clone();
+    }
+}
 pub fn test_20() {
     ({ LifetimeTracked::reset() });
     let p: Value<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> = Rc::new(RefCell::new(
@@ -527,6 +581,16 @@ pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     #[offset(4)]
     pub n: i32,
 }
+impl CopyAssignable for p7_member_access_captures_this_HasMemberUsedInLambda {
+    fn copy_assign(
+        this: &Ptr<Self>,
+        _a0: Ptr<p7_member_access_captures_this_HasMemberUsedInLambda>,
+    ) -> Ptr<p7_member_access_captures_this_HasMemberUsedInLambda> {
+        ({ CopyAssignable::copy_assign(&field_ptr!((*this), x), field_ptr!(_a0, x)) });
+        field!((*this), n).write(_a0.with(|__s| __s.n));
+        return (*this).clone();
+    }
+}
 impl Default for p7_member_access_captures_this_HasMemberUsedInLambda {
     fn default() -> Self {
         {
@@ -573,6 +637,15 @@ pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     #[offset(0)]
     #[byte_size(4)]
     pub x: LifetimeTracked,
+}
+impl CopyAssignable for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
+    fn copy_assign(
+        this: &Ptr<Self>,
+        _a0: Ptr<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>,
+    ) -> Ptr<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda> {
+        ({ CopyAssignable::copy_assign(&field_ptr!((*this), x), field_ptr!(_a0, x)) });
+        return (*this).clone();
+    }
 }
 pub fn test_23() {
     ({ LifetimeTracked::reset() });
@@ -894,18 +967,6 @@ impl HasConstexprCtorImpl for Ptr<HasConstexprCtor> {
         field!((*self), m).write(v);
     }
 }
-impl CopyAssignable for HasConstexprCtor {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<HasConstexprCtor>) -> Ptr<HasConstexprCtor> {
-        field!((*this), m).write(_a0.with(|__s| __s.m));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for HasConstexprCtor {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<HasConstexprCtor>) {
-        field!((*this), m).write(o.with(|__s| __s.m));
-        (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 pub trait LifetimeTrackedImpl {
     fn construct(&self);
     fn destructor(&self);
@@ -926,18 +987,6 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
         (*useCount_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CopyAssignable for LifetimeTracked {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*this), uses).write(_a0.with(|__s| __s.uses));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for LifetimeTracked {
-    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
-        field!((*this), uses).write(0);
-        (*copyCount_2.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 pub trait p5_2_mutable_subobject_is_odr_used_HasMutableMemberImpl {
     fn construct(&self, v: i32);
 }
@@ -949,26 +998,6 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMemberImpl
         field!((*self), scratch).write(0);
     }
 }
-impl CopyAssignable for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-    fn copy_assign(
-        this: &Ptr<Self>,
-        _a0: Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember>,
-    ) -> Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember> {
-        field!((*this), value).write(_a0.with(|__s| __s.value));
-        field!((*this), scratch).write(_a0.with(|__s| __s.scratch));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-    fn copy_constructor(
-        this: &Ptr<Self>,
-        o: Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember>,
-    ) {
-        field!((*this), value).write(o.with(|__s| __s.value));
-        field!((*this), scratch).write(o.with(|__s| __s.scratch));
-        (*copies_18.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 pub trait p6_unevaluated_binding_needs_no_capture_HasTwoMembersImpl {
     fn destructor(&self);
 }
@@ -978,16 +1007,6 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembersImpl
     fn destructor(&self) {
         Destructible::destroy(field_ptr!(self, b));
         Destructible::destroy(field_ptr!(self, a));
-    }
-}
-impl CopyAssignable for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-    fn copy_assign(
-        this: &Ptr<Self>,
-        _a0: Ptr<p6_unevaluated_binding_needs_no_capture_HasTwoMembers>,
-    ) -> Ptr<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), a), field_ptr!(_a0, a)) });
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), b), field_ptr!(_a0, b)) });
-        return (*this).clone();
     }
 }
 pub trait p7_member_access_captures_this_HasMemberUsedInLambdaImpl {
@@ -1013,16 +1032,6 @@ impl p7_member_access_captures_this_HasMemberUsedInLambdaImpl
         Destructible::destroy(field_ptr!(self, x));
     }
 }
-impl CopyAssignable for p7_member_access_captures_this_HasMemberUsedInLambda {
-    fn copy_assign(
-        this: &Ptr<Self>,
-        _a0: Ptr<p7_member_access_captures_this_HasMemberUsedInLambda>,
-    ) -> Ptr<p7_member_access_captures_this_HasMemberUsedInLambda> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), x), field_ptr!(_a0, x)) });
-        field!((*this), n).write(_a0.with(|__s| __s.n));
-        return (*this).clone();
-    }
-}
 pub trait p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl {
     fn sizer(&self) -> FnPtr<fn() -> usize>;
     fn destructor(&self);
@@ -1039,15 +1048,6 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl
     }
     fn destructor(&self) {
         Destructible::destroy(field_ptr!(self, x));
-    }
-}
-impl CopyAssignable for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    fn copy_assign(
-        this: &Ptr<Self>,
-        _a0: Ptr<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>,
-    ) -> Ptr<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), x), field_ptr!(_a0, x)) });
-        return (*this).clone();
     }
 }
 pub trait p9_destructor_not_potentially_invoked_HasUndefinedDestructorImpl {

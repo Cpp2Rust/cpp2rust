@@ -23,6 +23,19 @@ pub struct Outer {
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
+impl MoveConstructible for Outer {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
+        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Outer {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
+        field!((*this), values).with_mut(|__b0| {
+            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 pub fn make_0() -> Outer {
     return Outer {
         values: Vec::from([1, 2, 3, 4]),
@@ -72,19 +85,6 @@ pub trait HImpl {
 impl HImpl for Ptr<H> {
     fn construct(&self, values: Ptr<Vec<i32>>) {
         field!((*self), last).write((index!(values, 3_usize).read()));
-    }
-}
-impl MoveAssignable for Outer {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*this), values).with_mut(|__b0| {
-            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Outer {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
-        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
     }
 }
 pub fn __cpp2rust_init_globals() {}

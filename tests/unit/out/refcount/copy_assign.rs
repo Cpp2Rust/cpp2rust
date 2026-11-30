@@ -26,6 +26,22 @@ pub struct Partial {
     #[offset(4)]
     pub keep: i32,
 }
+impl CopyConstructible for Partial {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Partial>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!((*this), keep).write(o.with(|__s| __s.keep));
+    }
+}
+impl CopyAssignable for Partial {
+    fn copy_assign(this: &Ptr<Self>, o: Ptr<Partial>) -> Ptr<Partial> {
+        if ((*this) == (o)) {
+            return (*this).clone();
+        }
+        field!((*this), v).write(o.with(|__s| __s.v));
+        (*assigns_0.with(Value::clone).borrow_mut()).prefix_inc();
+        return (*this).clone();
+    }
+}
 impl Clone for Partial {
     fn clone(&self) -> Self {
         let __src: Value<Partial> = Rc::new(RefCell::new(Partial {
@@ -84,6 +100,12 @@ pub struct RefQualified {
     #[offset(0)]
     pub mark: i32,
 }
+impl CopyAssignable for RefQualified {
+    fn copy_assign(this: &Ptr<Self>, o: Ptr<RefQualified>) -> Ptr<RefQualified> {
+        field!((*this), mark).write((o.with(|__s| __s.mark) + 1));
+        return (*this).clone();
+    }
+}
 impl Default for RefQualified {
     fn default() -> Self {
         {
@@ -115,6 +137,26 @@ pub struct Holder {
     #[byte_size(16)]
     #[array_len(2)]
     pub arr: Box<[Partial]>,
+}
+impl CopyAssignable for Holder {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        ({ CopyAssignable::copy_assign(&field_ptr!((*this), p), field_ptr!(_a0, p)) });
+        {
+            let mut __i0: usize = 0_usize;
+            'loop_: while (__i0 != 2_usize) {
+                'for_body: {
+                    ({
+                        CopyAssignable::copy_assign(
+                            &array_field_ptr!((*this), arr).offset((__i0) as isize),
+                            array_field_ptr!(_a0, arr).offset((__i0) as isize),
+                        )
+                    });
+                }
+                __i0.prefix_inc();
+            }
+        }
+        return (*this).clone();
+    }
 }
 impl Default for Holder {
     fn default() -> Self {
@@ -148,6 +190,18 @@ pub struct CopyCounted {
     #[offset(0)]
     pub v: i32,
 }
+impl CopyConstructible for CopyCounted {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<CopyCounted>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for CopyCounted {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<CopyCounted>) -> Ptr<CopyCounted> {
+        field!((*this), v).write(_a0.with(|__s| __s.v));
+        return (*this).clone();
+    }
+}
 impl Clone for CopyCounted {
     fn clone(&self) -> Self {
         let __src: Value<CopyCounted> = Rc::new(RefCell::new(CopyCounted { v: self.v.clone() }));
@@ -176,6 +230,17 @@ pub struct HasCopyCounted {
     #[byte_size(8)]
     #[array_len(2)]
     pub arr: Box<[CopyCounted]>,
+}
+impl CopyAssignable for HasCopyCounted {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<HasCopyCounted>) -> Ptr<HasCopyCounted> {
+        ({ CopyAssignable::copy_assign(&field_ptr!((*this), c), field_ptr!(_a0, c)) });
+        {
+            let mut __tmp_0 = { (array_field_ptr!((*this), arr)).to_any() };
+            __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
+            (__tmp_0).clone()
+        };
+        return (*this).clone();
+    }
 }
 impl Default for HasCopyCounted {
     fn default() -> Self {
@@ -400,49 +465,6 @@ impl CopyCountedImpl for Ptr<CopyCounted> {
         field!((*self), v).write(v);
     }
 }
-impl CopyAssignable for CopyCounted {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<CopyCounted>) -> Ptr<CopyCounted> {
-        field!((*this), v).write(_a0.with(|__s| __s.v));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for CopyCounted {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<CopyCounted>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyAssignable for HasCopyCounted {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<HasCopyCounted>) -> Ptr<HasCopyCounted> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), c), field_ptr!(_a0, c)) });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*this), arr)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
-            (__tmp_0).clone()
-        };
-        return (*this).clone();
-    }
-}
-impl CopyAssignable for Holder {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), p), field_ptr!(_a0, p)) });
-        {
-            let mut __i0: usize = 0_usize;
-            'loop_: while (__i0 != 2_usize) {
-                'for_body: {
-                    ({
-                        CopyAssignable::copy_assign(
-                            &array_field_ptr!((*this), arr).offset((__i0) as isize),
-                            array_field_ptr!(_a0, arr).offset((__i0) as isize),
-                        )
-                    });
-                }
-                __i0.prefix_inc();
-            }
-        }
-        return (*this).clone();
-    }
-}
 pub trait NonConstAssignImpl {
     fn construct(&self);
     fn operator_assign_2(&self, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign>;
@@ -470,34 +492,12 @@ impl PartialImpl for Ptr<Partial> {
         field!((*self), keep).write(keep);
     }
 }
-impl CopyAssignable for Partial {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<Partial>) -> Ptr<Partial> {
-        if ((*this) == (o)) {
-            return (*this).clone();
-        }
-        field!((*this), v).write(o.with(|__s| __s.v));
-        (*assigns_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for Partial {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Partial>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!((*this), keep).write(o.with(|__s| __s.keep));
-    }
-}
 pub trait RefQualifiedImpl {
     fn construct(&self);
 }
 impl RefQualifiedImpl for Ptr<RefQualified> {
     fn construct(&self) {
         field!((*self), mark).write(0);
-    }
-}
-impl CopyAssignable for RefQualified {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<RefQualified>) -> Ptr<RefQualified> {
-        field!((*this), mark).write((o.with(|__s| __s.mark) + 1));
-        return (*this).clone();
     }
 }
 pub fn __cpp2rust_init_globals() {

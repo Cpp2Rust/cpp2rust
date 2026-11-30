@@ -26,6 +26,18 @@ pub struct Counted {
     #[offset(0)]
     pub v: i32,
 }
+impl CopyConstructible for Counted {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for Counted {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Counted>) -> Ptr<Counted> {
+        field!((*this), v).write(_a0.with(|__s| __s.v));
+        return (*this).clone();
+    }
+}
 impl Clone for Counted {
     fn clone(&self) -> Self {
         let __src: Value<Counted> = Rc::new(RefCell::new(Counted { v: self.v.clone() }));
@@ -48,6 +60,12 @@ impl Clone for Counted {
 pub struct NonConst {
     #[offset(0)]
     pub mark: i32,
+}
+impl CopyAssignable for NonConst {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<NonConst>) -> Ptr<NonConst> {
+        field!((*this), mark).write(_a0.with(|__s| __s.mark));
+        return (*this).clone();
+    }
 }
 impl Clone for NonConst {
     fn clone(&self) -> Self {
@@ -87,6 +105,18 @@ pub struct Ignored {
     #[offset(0)]
     pub v: i32,
 }
+impl CopyConstructible for Ignored {
+    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<Ignored>) {
+        field!((*this), v).write(-1_i32);
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for Ignored {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Ignored>) -> Ptr<Ignored> {
+        field!((*this), v).write(_a0.with(|__s| __s.v));
+        return (*this).clone();
+    }
+}
 impl Clone for Ignored {
     fn clone(&self) -> Self {
         let __src: Value<Ignored> = Rc::new(RefCell::new(Ignored { v: self.v.clone() }));
@@ -115,6 +145,17 @@ pub struct Holder {
     #[byte_size(8)]
     #[array_len(2)]
     pub arr: Box<[Counted]>,
+}
+impl CopyAssignable for Holder {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        ({ CopyAssignable::copy_assign(&field_ptr!((*this), c), field_ptr!(_a0, c)) });
+        {
+            let mut __tmp_0 = { (array_field_ptr!((*this), arr)).to_any() };
+            __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
+            (__tmp_0).clone()
+        };
+        return (*this).clone();
+    }
 }
 impl Default for Holder {
     fn default() -> Self {
@@ -145,6 +186,16 @@ pub struct Box_int_ {
     #[offset(0)]
     pub val: i32,
 }
+impl CopyConstructible for Box_int_ {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Box_int_>) {
+        field!((*this), val).write(o.with(|__s| __s.val));
+    }
+}
+impl MoveConstructible for Box_int_ {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Box_int_>) {
+        field!((*this), val).write({ (*_a0.upgrade().deref()).val });
+    }
+}
 impl Clone for Box_int_ {
     fn clone(&self) -> Self {
         let __src: Value<Box_int_> = Rc::new(RefCell::new(Box_int_ {
@@ -173,6 +224,15 @@ pub struct Owner {
     #[byte_size(4)]
     pub box_: Box_int_,
 }
+impl MoveConstructible for Owner {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Owner>) {
+        field!((*this), box_).write({
+            let __v: Value<Box_int_> = Rc::new(RefCell::new(<Box_int_>::zero_init()));
+            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, box_) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
+}
 #[derive(
     Record,
     ByteRepr,
@@ -190,6 +250,18 @@ pub struct OutOfLine {
     #[offset(0)]
     pub v: i32,
 }
+impl CopyConstructible for OutOfLine {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<OutOfLine>) {
+        field!((*this), v).write((o.with(|__s| __s.v) + 100));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for OutOfLine {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<OutOfLine>) -> Ptr<OutOfLine> {
+        field!((*this), v).write(_a0.with(|__s| __s.v));
+        return (*this).clone();
+    }
+}
 impl Clone for OutOfLine {
     fn clone(&self) -> Self {
         let __src: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { v: self.v.clone() }));
@@ -205,6 +277,22 @@ impl Clone for OutOfLine {
 pub struct Tracked {
     #[offset(0)]
     pub copied_from: i32,
+}
+impl CopyConstructible for Tracked {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+        field!((*this), copied_from).write(0);
+        field!(o, copied_from).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+    }
+}
+impl CopyAssignable for Tracked {
+    fn copy_assign(this: &Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
+        field!(o, copied_from).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return (*this).clone();
+    }
 }
 impl Clone for Tracked {
     fn clone(&self) -> Self {
@@ -416,16 +504,6 @@ impl Box_int_Impl for Ptr<Box_int_> {
         field!((*self), val).write(v);
     }
 }
-impl CopyConstructible for Box_int_ {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Box_int_>) {
-        field!((*this), val).write(o.with(|__s| __s.val));
-    }
-}
-impl MoveConstructible for Box_int_ {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Box_int_>) {
-        field!((*this), val).write({ (*_a0.upgrade().deref()).val });
-    }
-}
 pub trait CountedImpl {
     fn construct(&self, v: i32);
 }
@@ -434,47 +512,12 @@ impl CountedImpl for Ptr<Counted> {
         field!((*self), v).write(v);
     }
 }
-impl CopyAssignable for Counted {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*this), v).write(_a0.with(|__s| __s.v));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyAssignable for Holder {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), c), field_ptr!(_a0, c)) });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*this), arr)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
-            (__tmp_0).clone()
-        };
-        return (*this).clone();
-    }
-}
 pub trait IgnoredImpl {
     fn construct(&self, v: i32);
 }
 impl IgnoredImpl for Ptr<Ignored> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-}
-impl CopyAssignable for Ignored {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Ignored>) -> Ptr<Ignored> {
-        field!((*this), v).write(_a0.with(|__s| __s.v));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for Ignored {
-    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<Ignored>) {
-        field!((*this), v).write(-1_i32);
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub trait NonConstImpl {
@@ -493,55 +536,12 @@ impl NonConstImpl for Ptr<NonConst> {
         field!((*self), mark).write((o.with(|__s| __s.mark) + 10));
     }
 }
-impl CopyAssignable for NonConst {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<NonConst>) -> Ptr<NonConst> {
-        field!((*this), mark).write(_a0.with(|__s| __s.mark));
-        return (*this).clone();
-    }
-}
 pub trait OutOfLineImpl {
     fn construct(&self, v: i32);
 }
 impl OutOfLineImpl for Ptr<OutOfLine> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-}
-impl CopyAssignable for OutOfLine {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<OutOfLine>) -> Ptr<OutOfLine> {
-        field!((*this), v).write(_a0.with(|__s| __s.v));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for OutOfLine {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<OutOfLine>) {
-        field!((*this), v).write((o.with(|__s| __s.v) + 100));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl MoveConstructible for Owner {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Owner>) {
-        field!((*this), box_).write({
-            let __v: Value<Box_int_> = Rc::new(RefCell::new(<Box_int_>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, box_) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-    }
-}
-impl CopyAssignable for Tracked {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
-        field!(o, copied_from).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for Tracked {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
-        field!((*this), copied_from).write(0);
-        field!(o, copied_from).with_mut(|__v| {
-            __v.prefix_inc();
-        });
     }
 }
 pub fn __cpp2rust_init_globals() {

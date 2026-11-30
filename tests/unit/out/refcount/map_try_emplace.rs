@@ -27,6 +27,19 @@ pub struct Item {
     #[offset(0)]
     pub value: i32,
 }
+impl CopyConstructible for Item {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Item>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl MoveConstructible for Item {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<Item>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
+        field!(other, value).write(-1_i32);
+    }
+}
 impl Clone for Item {
     fn clone(&self) -> Self {
         let __src: Value<Item> = Rc::new(RefCell::new(Item {
@@ -760,19 +773,6 @@ impl ItemImpl for Ptr<Item> {
     fn construct_1(&self, mut value: i32) {
         field!((*self), value).write(value);
         (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyConstructible for Item {
-    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Item>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-        (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl MoveConstructible for Item {
-    fn move_constructor(this: &Ptr<Self>, other: Ptr<Item>) {
-        field!((*this), value).write(other.with(|__s| __s.value));
-        (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
-        field!(other, value).write(-1_i32);
     }
 }
 pub trait RefItemImpl {

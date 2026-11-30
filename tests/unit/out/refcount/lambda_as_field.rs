@@ -121,6 +121,12 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     #[offset(4)]
     pub moves: i32,
 }
+impl MoveConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
+        field!((*this), f).write((*o.upgrade().deref()).f.move_from());
+        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
+    }
+}
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     fn default() -> Self {
         { <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init() }
@@ -319,12 +325,6 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__Impl
         let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
         field!((*self), f).write((*f.borrow()).copy_from());
         field!((*self), moves).write(0);
-    }
-}
-impl MoveConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
-        field!((*this), f).write((*o.upgrade().deref()).f.move_from());
-        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 pub fn __cpp2rust_init_globals() {

@@ -22,6 +22,22 @@ pub struct Movable {
     #[offset(4)]
     pub y: i32,
 }
+impl CopyConstructible for Movable {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Movable>) {
+        field!((*this), x).write(other.with(|__s| __s.x));
+        field!((*this), y).write(other.with(|__s| __s.y));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl MoveConstructible for Movable {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<Movable>) {
+        field!((*this), x).write(other.with(|__s| __s.x));
+        field!((*this), y).write(other.with(|__s| __s.y));
+        field!(other, x).write(0);
+        field!(other, y).write(0);
+        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
 impl Clone for Movable {
     fn clone(&self) -> Self {
         let __src: Value<Movable> = Rc::new(RefCell::new(Movable {
@@ -52,6 +68,23 @@ pub struct Holder {
     #[offset(24)]
     #[byte_size(24)]
     pub ys: Vec<i32>,
+}
+impl MoveConstructible for Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
+        field!((*this), xs).write(field!(_a0, xs).with_mut(std::mem::take));
+        field!((*this), ys).write(field!(_a0, ys).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Holder {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        field!((*this), xs).with_mut(|__b0| {
+            (*__b0) = field!(_a0, xs).with_mut(std::mem::take);
+        });
+        field!((*this), ys).with_mut(|__b0| {
+            (*__b0) = field!(_a0, ys).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -99,23 +132,6 @@ impl HolderImpl for Ptr<Holder> {
         };
     }
 }
-impl MoveAssignable for Holder {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*this), xs).with_mut(|__b0| {
-            (*__b0) = field!(_a0, xs).with_mut(std::mem::take);
-        });
-        field!((*this), ys).with_mut(|__b0| {
-            (*__b0) = field!(_a0, ys).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
-        field!((*this), xs).write(field!(_a0, xs).with_mut(std::mem::take));
-        field!((*this), ys).write(field!(_a0, ys).with_mut(std::mem::take));
-    }
-}
 pub trait MovableImpl {
     fn construct(&self, x: i32, y: i32);
 }
@@ -123,22 +139,6 @@ impl MovableImpl for Ptr<Movable> {
     fn construct(&self, mut x: i32, mut y: i32) {
         field!((*self), x).write(x);
         field!((*self), y).write(y);
-    }
-}
-impl CopyConstructible for Movable {
-    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Movable>) {
-        field!((*this), x).write(other.with(|__s| __s.x));
-        field!((*this), y).write(other.with(|__s| __s.y));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl MoveConstructible for Movable {
-    fn move_constructor(this: &Ptr<Self>, other: Ptr<Movable>) {
-        field!((*this), x).write(other.with(|__s| __s.x));
-        field!((*this), y).write(other.with(|__s| __s.y));
-        field!(other, x).write(0);
-        field!(other, y).write(0);
-        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

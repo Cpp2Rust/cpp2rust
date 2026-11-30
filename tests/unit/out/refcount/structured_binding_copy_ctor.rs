@@ -26,6 +26,20 @@ pub struct Counted {
     #[offset(4)]
     pub y: i32,
 }
+impl CopyConstructible for Counted {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Counted>) {
+        field!((*this), x).write((other.with(|__s| __s.x) * 2));
+        field!((*this), y).write((other.with(|__s| __s.y) * 2));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for Counted {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Counted>) -> Ptr<Counted> {
+        field!((*this), x).write(_a0.with(|__s| __s.x));
+        field!((*this), y).write(_a0.with(|__s| __s.y));
+        return (*this).clone();
+    }
+}
 impl Clone for Counted {
     fn clone(&self) -> Self {
         let __src: Value<Counted> = Rc::new(RefCell::new(Counted {
@@ -82,20 +96,6 @@ impl CountedImpl for Ptr<Counted> {
     fn construct(&self, mut x: i32, mut y: i32) {
         field!((*self), x).write(x);
         field!((*self), y).write(y);
-    }
-}
-impl CopyAssignable for Counted {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*this), x).write(_a0.with(|__s| __s.x));
-        field!((*this), y).write(_a0.with(|__s| __s.y));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Counted>) {
-        field!((*this), x).write((other.with(|__s| __s.x) * 2));
-        field!((*this), y).write((other.with(|__s| __s.y) * 2));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

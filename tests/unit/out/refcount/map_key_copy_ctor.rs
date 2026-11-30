@@ -32,6 +32,18 @@ pub struct Key {
     #[offset(0)]
     pub k: i32,
 }
+impl CopyConstructible for Key {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Key>) {
+        field!((*this), k).write(o.with(|__s| __s.k));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl MoveConstructible for Key {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Key>) {
+        field!((*this), k).write(o.with(|__s| __s.k));
+        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
 impl CppLess for Key {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         KeyImpl::operator_lt(__lhs, __rhs.clone())
@@ -304,18 +316,6 @@ impl KeyImpl for Ptr<Key> {
     }
     fn operator_lt(&self, o: Ptr<Key>) -> bool {
         return ({ (*self).with(|__s| __s.k) } < { o.with(|__s| __s.k) });
-    }
-}
-impl CopyConstructible for Key {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Key>) {
-        field!((*this), k).write(o.with(|__s| __s.k));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl MoveConstructible for Key {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Key>) {
-        field!((*this), k).write(o.with(|__s| __s.k));
-        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

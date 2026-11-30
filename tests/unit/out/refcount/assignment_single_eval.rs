@@ -2358,6 +2358,19 @@ pub struct Counts_59 {
     #[byte_size(24)]
     pub counts: Vec<u32>,
 }
+impl MoveConstructible for Counts_59 {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Counts_59>) {
+        field!((*this), counts).write(field!(_a0, counts).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Counts_59 {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Counts_59>) -> Ptr<Counts_59> {
+        field!((*this), counts).with_mut(|__b0| {
+            (*__b0) = field!(_a0, counts).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 #[derive(
     Copy,
     Clone,
@@ -2730,19 +2743,6 @@ impl Default for Owner_63 {
                 index: 0_i32,
             }
         }
-    }
-}
-impl MoveAssignable for Counts_59 {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Counts_59>) -> Ptr<Counts_59> {
-        field!((*this), counts).with_mut(|__b0| {
-            (*__b0) = field!(_a0, counts).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Counts_59 {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Counts_59>) {
-        field!((*this), counts).write(field!(_a0, counts).with_mut(std::mem::take));
     }
 }
 pub trait IndexedBindingImpl {

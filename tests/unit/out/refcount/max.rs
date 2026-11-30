@@ -37,6 +37,18 @@ pub struct Bag {
     #[offset(0)]
     pub n: i32,
 }
+impl CopyConstructible for Bag {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Bag>) {
+        field!((*this), n).write(o.with(|__s| __s.n));
+        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for Bag {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Bag>) -> Ptr<Bag> {
+        field!((*this), n).write(_a0.with(|__s| __s.n));
+        return (*this).clone();
+    }
+}
 impl CppLess for Bag {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_lt_4(__lhs.clone(), __rhs.clone())
@@ -221,18 +233,6 @@ pub trait BagImpl {
 impl BagImpl for Ptr<Bag> {
     fn construct(&self, mut n: i32) {
         field!((*self), n).write(n);
-    }
-}
-impl CopyAssignable for Bag {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Bag>) -> Ptr<Bag> {
-        field!((*this), n).write(_a0.with(|__s| __s.n));
-        return (*this).clone();
-    }
-}
-impl CopyConstructible for Bag {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Bag>) {
-        field!((*this), n).write(o.with(|__s| __s.n));
-        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

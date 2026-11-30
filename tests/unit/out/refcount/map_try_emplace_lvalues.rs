@@ -122,6 +122,20 @@ pub struct Owner {
     #[byte_size(8)]
     pub ptr: Option<Value<Temporary>>,
 }
+impl MoveConstructible for Owner {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Owner>) {
+        field!((*this), ptr)
+            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()));
+    }
+}
+impl MoveAssignable for Owner {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Owner>) -> Ptr<Owner> {
+        field!((*this), ptr).with_mut(|__b0| {
+            (*__b0) = field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take());
+        });
+        return (*this).clone();
+    }
+}
 impl Default for Owner {
     fn default() -> Self {
         {
@@ -2492,20 +2506,6 @@ impl OwnerImpl for Ptr<Owner> {
     }
     fn value(&self) -> Ptr<i32> {
         return field_ptr!((*self).with(|__s| __s.ptr.clone()).as_pointer(), n);
-    }
-}
-impl MoveAssignable for Owner {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Owner>) -> Ptr<Owner> {
-        field!((*this), ptr).with_mut(|__b0| {
-            (*__b0) = field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take());
-        });
-        return (*this).clone();
-    }
-}
-impl MoveConstructible for Owner {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Owner>) {
-        field!((*this), ptr)
-            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()));
     }
 }
 pub trait TemporaryImpl {
