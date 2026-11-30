@@ -184,6 +184,9 @@ impl NoCopyImpl for Ptr<NoCopy> {
     }
 }
 pub trait PrivateCopyImpl {
+    fn copy_from(&self, _a0: Ptr<PrivateCopy>) {
+        unimplemented!()
+    }
     fn copy_assign(&self, _a0: Ptr<PrivateCopy>) -> Ptr<PrivateCopy> {
         unimplemented!()
     }

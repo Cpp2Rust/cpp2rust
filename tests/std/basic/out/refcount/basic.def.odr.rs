@@ -963,6 +963,9 @@ impl p9_destructor_not_potentially_invoked_HasUndefinedDestructorImpl
 }
 pub trait p9_unused_copy_constructor_HasUndefinedCopyCtorImpl {
     fn construct(&self);
+    fn copy_from(&self, _a0: Ptr<p9_unused_copy_constructor_HasUndefinedCopyCtor>) {
+        unimplemented!()
+    }
 }
 impl p9_unused_copy_constructor_HasUndefinedCopyCtorImpl
     for Ptr<p9_unused_copy_constructor_HasUndefinedCopyCtor>

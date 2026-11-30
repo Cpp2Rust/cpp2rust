@@ -9,6 +9,13 @@ int main() {
   assert(s.get() == 4);
   assert(s.add(2) == 6);
 
+  M m(2);
+  M n(static_cast<M &&>(m));
+  assert(n.v == 2);
+  M c(n);
+  assert(c.v == 3);
+  assert(move_m(5) == 5);
+
   Derived derived(3);
   Base *base = &derived;
   assert(base->apply(5) == 15);
