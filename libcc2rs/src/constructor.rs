@@ -1,14 +1,11 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use std::collections::BTreeMap;
-
 use crate::fn_ptr::{FnPtr, FnSig};
 use crate::initialization::ZeroInitialization;
-use crate::rc::{Ptr, Value};
+use crate::rc::Ptr;
 use crate::reinterpret::ByteRepr;
 use crate::void::AnyPtr;
-use crate::{Map, UnsafeMap};
 
 pub trait MoveConstructible: Sized {
     fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>);
@@ -170,28 +167,28 @@ pub(crate) use impl_trivial_copy_move;
 // The library types whose move leaves the source empty.
 macro_rules! impl_move_by_take {
     ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> MoveConstructible for $ty
+        impl<$($param),*> $crate::MoveConstructible for $ty
         where
-            $ty: Default + ByteRepr,
+            $ty: Default + $crate::ByteRepr,
         {
-            fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
+            fn move_constructor(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) {
                 let value = src.with_mut(std::mem::take);
                 this.with_mut(|dst| *dst = value);
             }
         }
 
-        impl<$($param),*> MoveAssignable for $ty
+        impl<$($param),*> $crate::MoveAssignable for $ty
         where
-            $ty: Default + ByteRepr,
+            $ty: Default + $crate::ByteRepr,
         {
-            fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
+            fn move_assign(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) -> $crate::Ptr<Self> {
                 let value = src.with_mut(std::mem::take);
                 this.with_mut(|dst| *dst = value);
                 this.clone()
             }
         }
 
-        impl<$($param),*> MoveConstructibleUnsafe for $ty
+        impl<$($param),*> $crate::MoveConstructibleUnsafe for $ty
         where
             $ty: Default,
         {
@@ -200,7 +197,7 @@ macro_rules! impl_move_by_take {
             }
         }
 
-        impl<$($param),*> MoveAssignableUnsafe for $ty
+        impl<$($param),*> $crate::MoveAssignableUnsafe for $ty
         where
             $ty: Default,
         {
@@ -211,6 +208,7 @@ macro_rules! impl_move_by_take {
         }
     )*};
 }
+pub(crate) use impl_move_by_take;
 
 impl_trivial_copy_move!(
     (),
@@ -240,20 +238,6 @@ impl_trivial_copy_move!(
     <T> *mut T,
     <T> *const T,
     <A, B> (A, B),
-);
-
-impl_copy_by_clone!(
-    <T> Vec<T>,
-    <K, V> BTreeMap<K, V>,
-    <K, T> Map<K, T>,
-    <K, T> UnsafeMap<K, T>,
-);
-
-impl_move_by_take!(
-    <T> Vec<T>,
-    <K, V> BTreeMap<K, V>,
-    <K, T> Map<K, T>,
-    <K, T> UnsafeMap<K, T>,
 );
 
 impl<T: FnSig> MoveConstructible for FnPtr<T> {
@@ -358,41 +342,6 @@ impl<T: MoveAssignable + ByteRepr> MoveAssignable for Box<[T]> {
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for Box<[T]> {
     fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         assign_elems(this, &src, T::copy_assign)
-    }
-}
-
-// unique_ptr.
-impl<T> MoveConstructible for Option<Value<T>>
-where
-    Self: ByteRepr,
-{
-    fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
-        let value = src.with_mut(Option::take);
-        this.with_mut(|dst| *dst = value);
-    }
-}
-
-impl<T> MoveAssignable for Option<Value<T>>
-where
-    Self: ByteRepr,
-{
-    fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        let value = src.with_mut(Option::take);
-        this.with_mut(|dst| *dst = value);
-        this.clone()
-    }
-}
-
-impl<T: ?Sized> MoveConstructibleUnsafe for Option<Box<T>> {
-    unsafe fn move_constructor(&mut self, src: *mut Self) {
-        unsafe { std::ptr::write(self, (*src).take()) }
-    }
-}
-
-impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
-    unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
-        unsafe { *self = (*src).take() };
-        self
     }
 }
 

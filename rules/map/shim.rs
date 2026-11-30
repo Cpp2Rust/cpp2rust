@@ -604,3 +604,14 @@ impl<T> Iterator for UnsafeMapRange<T> {
         Some(self.cur.iter_post_inc())
     }
 }
+
+crate::constructor::impl_copy_by_clone!(
+    <K, V> BTreeMap<K, V>,
+    <K, T> Map<K, T>,
+    <K, T> UnsafeMap<K, T>,
+);
+crate::constructor::impl_move_by_take!(
+    <K, V> BTreeMap<K, V>,
+    <K, T> Map<K, T>,
+    <K, T> UnsafeMap<K, T>,
+);
