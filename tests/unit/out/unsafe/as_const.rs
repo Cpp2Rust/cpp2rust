@@ -10,18 +10,7 @@ pub type Overload = u32;
 pub const Overload_kMutableOverload: Overload = 1;
 pub const Overload_kConstOverload: Overload = 2;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    Default,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
 pub struct S {
     pub v: i32,
 }

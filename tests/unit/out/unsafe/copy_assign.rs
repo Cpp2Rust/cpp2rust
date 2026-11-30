@@ -52,17 +52,7 @@ impl Clone for Partial {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe)]
 pub struct NonConstAssign {
     pub mark: i32,
 }

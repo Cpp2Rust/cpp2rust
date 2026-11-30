@@ -88,38 +88,14 @@ impl Default for LifetimeTracked {
     }
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
 )]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
     pub expected: i32,
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(1)]
 pub struct X {}
 thread_local!(

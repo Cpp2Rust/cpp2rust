@@ -5560,11 +5560,19 @@ void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
     return;
   }
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-  for (const auto *trait : {&kCopyConstructible, &kMoveConstructible,
-                            &kCopyAssignable, &kMoveAssignable}) {
-    if (!cxx || llvm::none_of(cxx->methods(), [&](auto *method) {
-          return GetRecordTrait(method) == trait;
-        })) {
+  auto implements = [&](const RecordTrait *trait) {
+    return cxx && llvm::any_of(cxx->methods(), [&](auto *method) {
+             return GetRecordTrait(method) == trait;
+           });
+  };
+  const RecordTrait *traits[] = {&kCopyConstructible, &kMoveConstructible,
+                                 &kCopyAssignable, &kMoveAssignable};
+  if (llvm::none_of(traits, implements)) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(kCopyable));
+    return;
+  }
+  for (const auto *trait : traits) {
+    if (!implements(trait)) {
       attrs.emplace_back(GetCopyOrMoveTraitName(*trait));
     }
   }

@@ -6,19 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(16)]
 pub struct Handler {
     #[offset(0)]
@@ -33,20 +21,7 @@ pub fn double_it_0(mut x: i32) -> i32 {
 pub fn negate_1(mut x: i32) -> i32 {
     return -x;
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(1)]
 pub struct S {}
 impl S {

@@ -6,20 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -28,39 +15,13 @@ pub struct S {
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(16)]
 pub struct Derived {
     #[offset(8)]
     pub factor: i32,
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]

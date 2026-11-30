@@ -7,35 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    Default,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
 pub struct Inner {
     pub a: i32,
     pub name: [libc::c_char; 8],
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    Default,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
 pub struct Header {
     pub tag: i32,
     pub size: i16,

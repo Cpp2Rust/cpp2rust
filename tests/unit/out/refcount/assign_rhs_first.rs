@@ -15,19 +15,7 @@ pub fn advance_1() -> i32 {
     });
     return 10;
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]

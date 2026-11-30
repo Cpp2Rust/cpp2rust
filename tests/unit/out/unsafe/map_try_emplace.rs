@@ -70,17 +70,7 @@ pub unsafe fn argument_4(item: *mut Item) -> *mut Item {
     return item;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe)]
 pub struct RefItem {
     pub value: i32,
 }

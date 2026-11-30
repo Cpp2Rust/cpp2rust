@@ -77,18 +77,7 @@ pub unsafe fn from_switch_2(mut n: i32) -> i32 {
     panic!("ub: non-void function does not return a value")
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    Default,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
 pub struct wrapper {
     pub item: *mut i32,
 }

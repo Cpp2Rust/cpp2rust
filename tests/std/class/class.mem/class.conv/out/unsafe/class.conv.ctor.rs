@@ -13,17 +13,7 @@ impl p1_template_constructor_from_own_type_Probe {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
 )]
 #[cpp_from(i32, construct_2, value)]
 pub struct p1_template_constructor_from_own_type_Probe {

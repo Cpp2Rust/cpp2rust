@@ -119,6 +119,7 @@ inline constexpr RecordTrait kCopyAssignable{
     "CopyAssignable", "CopyAssignableUnsafe", "copy_assign"};
 inline constexpr RecordTrait kMoveAssignable{
     "MoveAssignable", "MoveAssignableUnsafe", "move_assign"};
+inline constexpr RecordTrait kCopyable{"Copyable", "CopyableUnsafe", nullptr};
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 

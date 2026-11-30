@@ -92,10 +92,7 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
+    CopyableUnsafe,
     Default,
 )]
 #[cpp_into(i32, to_i32)]

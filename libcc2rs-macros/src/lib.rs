@@ -185,6 +185,16 @@ pub fn derive_copy_constructible_unsafe(input: TokenStream) -> TokenStream {
     constructor::expand(input, "copy", false, true)
 }
 
+#[proc_macro_derive(Copyable)]
+pub fn derive_copyable(input: TokenStream) -> TokenStream {
+    constructor::expand_copyable(input, false)
+}
+
+#[proc_macro_derive(CopyableUnsafe)]
+pub fn derive_copyable_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand_copyable(input, true)
+}
+
 #[proc_macro_derive(CopyAssignable)]
 pub fn derive_copy_assignable(input: TokenStream) -> TokenStream {
     constructor::expand(input, "copy", true, false)

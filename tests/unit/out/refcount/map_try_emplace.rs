@@ -65,19 +65,7 @@ pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return (item).clone();
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
 #[byte_size(4)]
 pub struct RefItem {
     #[offset(0)]

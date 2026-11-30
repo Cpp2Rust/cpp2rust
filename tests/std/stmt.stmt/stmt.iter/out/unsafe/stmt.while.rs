@@ -16,10 +16,7 @@ pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
+    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -80,10 +77,7 @@ pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
+    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

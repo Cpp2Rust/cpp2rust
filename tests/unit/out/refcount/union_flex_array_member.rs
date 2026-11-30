@@ -6,17 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    ByteRepr,
-    Clone,
-    ZeroInitialization,
-)]
+#[derive(VaArg, FnPtrArg, Copyable, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]
@@ -39,19 +29,7 @@ impl Default for anon_0 {
         }
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(24)]
 pub struct node {
     #[offset(0)]

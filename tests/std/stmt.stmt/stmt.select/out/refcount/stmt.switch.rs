@@ -105,10 +105,7 @@ thread_local!(
     FnPtrArg,
     CppFrom,
     Destructible,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
+    Copyable,
     Default,
 )]
 #[cpp_into(i32, to_i32)]

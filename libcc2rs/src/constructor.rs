@@ -26,6 +26,14 @@ pub trait MoveAssignable: Sized {
     fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self>;
 }
 
+// std::copyable, without swappable.
+pub trait Copyable:
+    CopyConstructible + MoveConstructible + CopyAssignable + MoveAssignable
+{
+}
+
+impl<T: CopyConstructible + MoveConstructible + CopyAssignable + MoveAssignable> Copyable for T {}
+
 pub trait MoveConstructibleUnsafe {
     /// # Safety
     /// `src` must point to a live value.
@@ -48,6 +56,18 @@ pub trait MoveAssignableUnsafe {
     /// # Safety
     /// `src` must point to a live value.
     unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self;
+}
+
+// std::copyable, without swappable.
+pub trait CopyableUnsafe:
+    CopyConstructibleUnsafe + MoveConstructibleUnsafe + CopyAssignableUnsafe + MoveAssignableUnsafe
+{
+}
+
+impl<
+    T: CopyConstructibleUnsafe + MoveConstructibleUnsafe + CopyAssignableUnsafe + MoveAssignableUnsafe,
+> CopyableUnsafe for T
+{
 }
 
 macro_rules! impl_copy_by_clone {

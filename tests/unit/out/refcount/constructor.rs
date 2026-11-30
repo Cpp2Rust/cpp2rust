@@ -18,10 +18,7 @@ thread_local!(
     FnPtrArg,
     CppFrom,
     Destructible,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
+    Copyable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -30,20 +27,7 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable)]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(8)]
 pub struct Point {

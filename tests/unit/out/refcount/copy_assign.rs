@@ -53,19 +53,7 @@ impl Clone for Partial {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
 #[byte_size(4)]
 pub struct NonConstAssign {
     #[offset(0)]

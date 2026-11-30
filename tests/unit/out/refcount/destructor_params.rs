@@ -13,18 +13,7 @@ thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
 )]
 #[byte_size(4)]
 pub struct S {
@@ -40,20 +29,7 @@ pub fn with_default_3(s: S) -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(s));
     return { (*s.borrow()).v };
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]

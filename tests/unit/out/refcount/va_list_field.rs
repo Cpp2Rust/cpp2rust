@@ -39,10 +39,7 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     FnPtrArg,
     CppFrom,
     Destructible,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
+    Copyable,
     Default,
 )]
 #[cpp_from(Ptr<VaArg> , construct, mut_ptr)]
@@ -74,19 +71,7 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     };
     return total;
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(8)]
 pub struct Cursor_3 {
     #[offset(0)]

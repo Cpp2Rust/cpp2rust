@@ -21,10 +21,7 @@ thread_local!(
     FnPtrArg,
     CppFrom,
     Destructible,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
+    Copyable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -84,10 +81,7 @@ thread_local!(
     FnPtrArg,
     CppFrom,
     Destructible,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
+    Copyable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

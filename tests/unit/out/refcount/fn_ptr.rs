@@ -29,18 +29,7 @@ pub fn identity_hash_6(mut v: bool) -> usize {
     return (v as usize);
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable, Default,
 )]
 #[cpp_from(FnPtr<fn(bool ,) -> u64 > , construct, ptr)]
 #[byte_size(8)]

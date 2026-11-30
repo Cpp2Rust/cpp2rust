@@ -18,20 +18,7 @@ pub fn via_size_t_param_2(mut b: usize) -> u64 {
 pub fn via_size_t_return_3(mut b: u64) -> usize {
     return (b as usize);
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Default,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(8)]
 pub struct pair {
     #[offset(0)]

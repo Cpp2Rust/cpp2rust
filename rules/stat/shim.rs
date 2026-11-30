@@ -1,22 +1,10 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{
-    ByteRepr, CopyAssignable, CopyConstructible, MoveAssignable, MoveConstructible, Record,
-    ZeroInitialization,
-};
+use crate::{ByteRepr, Copyable, Record, ZeroInitialization};
 use std::mem::{offset_of, size_of};
 
-#[derive(
-    Clone,
-    Default,
-    Record,
-    ZeroInitialization,
-    CopyConstructible,
-    MoveConstructible,
-    CopyAssignable,
-    MoveAssignable,
-)]
+#[derive(Clone, Default, Record, ZeroInitialization, Copyable)]
 // The fields have the sizes of those of libc::stat only in x86-64 Linux.
 #[cfg_attr(
     all(target_os = "linux", target_arch = "x86_64"),
@@ -82,6 +70,4 @@ impl ByteRepr for Stat {
 
 impl ByteRepr for ::libc::stat {}
 
-crate::constructor::impl_trivial_copy_move!(
-    ::libc::stat,
-);
+crate::constructor::impl_trivial_copy_move!(::libc::stat,);
