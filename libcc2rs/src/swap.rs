@@ -9,9 +9,13 @@
 #![allow(private_bounds, clippy::missing_safety_doc)]
 
 use std::cell::RefCell;
+use std::mem::MaybeUninit;
 use std::rc::Rc;
 
-use crate::constructor::{MoveConstructible, MoveConstructibleUnsafe};
+use crate::capture::{Destructible, DestructibleUnsafe};
+use crate::constructor::{
+    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe,
+};
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reinterpret::ByteRepr;
@@ -119,5 +123,33 @@ impl<T: Clone> ConstructCopyUnsafe<T> for &&ConstructUnsafe<T> {
 impl<T> ConstructNoneUnsafe<T> for &ConstructUnsafe<T> {
     unsafe fn construct(self) -> T {
         not_movable()
+    }
+}
+
+pub fn swap_by_move<T>(this: &Ptr<T>, other: Ptr<T>)
+where
+    T: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization,
+{
+    let storage: Value<T> = Rc::new(RefCell::new(T::zero_init()));
+    let tmp = AsPointer::<T>::as_pointer(&storage);
+    T::move_constructor(&tmp, this.clone());
+    T::move_assign(this, other.clone());
+    T::move_assign(&other, tmp.clone());
+    T::destroy(&tmp);
+}
+
+/// # Safety
+/// `other` must point to a live value.
+pub unsafe fn swap_by_move_unsafe<T>(this: &mut T, other: *mut T)
+where
+    T: MoveConstructibleUnsafe + MoveAssignableUnsafe + DestructibleUnsafe,
+{
+    let this: *mut T = this;
+    let mut tmp = MaybeUninit::<T>::uninit();
+    unsafe {
+        MoveConstructibleUnsafe::move_constructor(&mut *tmp.as_mut_ptr(), this);
+        MoveAssignableUnsafe::move_assign(&mut *this, other);
+        MoveAssignableUnsafe::move_assign(&mut *other, tmp.as_mut_ptr());
+        DestructibleUnsafe::destroy(&mut *tmp.as_mut_ptr());
     }
 }

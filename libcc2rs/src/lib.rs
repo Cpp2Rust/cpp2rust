@@ -61,6 +61,7 @@ mod initialization;
 pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 
 mod swap;
+pub use swap::{swap_by_move, swap_by_move_unsafe};
 // Used by cpp_move! and cpp_move_unsafe!.
 #[doc(hidden)]
 pub mod __swap {

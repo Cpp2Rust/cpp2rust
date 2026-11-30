@@ -44,16 +44,7 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
         quote! {
             impl #impl_generics ::libcc2rs::SwappableUnsafe for #name #ty_generics #where_clause {
                 unsafe fn swap(&mut self, other: *mut Self) {
-                    let mut tmp = ::std::mem::MaybeUninit::<Self>::uninit();
-                    unsafe {
-                        ::libcc2rs::MoveConstructibleUnsafe::move_constructor(
-                            &mut *tmp.as_mut_ptr(),
-                            self,
-                        );
-                        ::libcc2rs::MoveAssignableUnsafe::move_assign(self, other);
-                        ::libcc2rs::MoveAssignableUnsafe::move_assign(&mut *other, tmp.as_mut_ptr());
-                        <Self as ::libcc2rs::DestructibleUnsafe>::destroy(&mut *tmp.as_mut_ptr());
-                    }
+                    unsafe { ::libcc2rs::swap_by_move_unsafe(self, other) }
                 }
             }
         }
@@ -61,14 +52,7 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
         quote! {
             impl #impl_generics ::libcc2rs::Swappable for #name #ty_generics #where_clause {
                 fn swap(this: &::libcc2rs::Ptr<Self>, other: ::libcc2rs::Ptr<Self>) {
-                    let tmp: ::libcc2rs::Value<Self> = ::std::rc::Rc::new(::std::cell::RefCell::new(
-                        <Self as ::libcc2rs::ZeroInitialization>::zero_init(),
-                    ));
-                    let tmp = ::libcc2rs::AsPointer::<Self>::as_pointer(&tmp);
-                    ::libcc2rs::MoveConstructible::move_constructor(&tmp, this.clone());
-                    ::libcc2rs::MoveAssignable::move_assign(this, other.clone());
-                    ::libcc2rs::MoveAssignable::move_assign(&other, tmp.clone());
-                    <Self as ::libcc2rs::Destructible>::destroy(&tmp);
+                    ::libcc2rs::swap_by_move(this, other)
                 }
             }
         }
