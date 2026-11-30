@@ -1265,11 +1265,11 @@ std::string Converter::GetCtorName(clang::CXXConstructorDecl *decl) {
         CanUseCopyOrMoveName(decl, name)) {
       return name;
     }
-    return std::format("new_{}", GetCtorIndex(decl));
+    return std::format("construct_{}", GetCtorIndex(decl));
   }
   return GetNumberOfConvertingCtors(decl->getParent()) != 1
-             ? std::format("new_{}", GetCtorIndex(decl))
-             : "new";
+             ? std::format("construct_{}", GetCtorIndex(decl))
+             : "construct";
 }
 
 bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
