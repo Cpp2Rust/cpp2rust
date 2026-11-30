@@ -13,7 +13,19 @@ thread_local!(
     pub static dtorCount_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -64,7 +76,19 @@ thread_local!(
     pub static dtorCount_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]

@@ -94,7 +94,20 @@ thread_local!(
         })
     }));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Item {
     #[offset(0)]

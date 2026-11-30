@@ -8,7 +8,13 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    Default,
 )]
 pub struct MyContainer_int_ {
     vec_: Vec<i32>,
@@ -36,10 +42,14 @@ impl MyContainer_int_ {
             self.vec_.push(a0_clone)
         };
     }
-    pub unsafe fn move_from(&mut self, _a0: *mut MyContainer_int_) {
+}
+impl MoveConstructibleUnsafe for MyContainer_int_ {
+    unsafe fn move_constructor(&mut self, _a0: *mut MyContainer_int_) {
         (&raw mut self.vec_).write(std::mem::take(&mut (*_a0).vec_));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut MyContainer_int_) -> *mut MyContainer_int_ {
+}
+impl MoveAssignableUnsafe for MyContainer_int_ {
+    unsafe fn move_assign(&mut self, _a0: *mut MyContainer_int_) -> *mut MyContainer_int_ {
         {
             self.vec_ = std::mem::take(&mut (*_a0).vec_);
         };
@@ -48,7 +58,13 @@ impl MyContainer_int_ {
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    Default,
 )]
 pub struct MyContainer_char_ {
     vec_: Vec<libc::c_char>,
@@ -76,10 +92,14 @@ impl MyContainer_char_ {
             self.vec_.push(a0_clone)
         };
     }
-    pub unsafe fn move_from(&mut self, _a0: *mut MyContainer_char_) {
+}
+impl MoveConstructibleUnsafe for MyContainer_char_ {
+    unsafe fn move_constructor(&mut self, _a0: *mut MyContainer_char_) {
         (&raw mut self.vec_).write(std::mem::take(&mut (*_a0).vec_));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut MyContainer_char_) -> *mut MyContainer_char_ {
+}
+impl MoveAssignableUnsafe for MyContainer_char_ {
+    unsafe fn move_assign(&mut self, _a0: *mut MyContainer_char_) -> *mut MyContainer_char_ {
         {
             self.vec_ = std::mem::take(&mut (*_a0).vec_);
         };
@@ -88,7 +108,13 @@ impl MyContainer_char_ {
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    Default,
 )]
 pub struct MyContainer_float_ {
     vec_: Vec<f32>,
@@ -116,10 +142,14 @@ impl MyContainer_float_ {
             self.vec_.push(a0_clone)
         };
     }
-    pub unsafe fn move_from(&mut self, _a0: *mut MyContainer_float_) {
+}
+impl MoveConstructibleUnsafe for MyContainer_float_ {
+    unsafe fn move_constructor(&mut self, _a0: *mut MyContainer_float_) {
         (&raw mut self.vec_).write(std::mem::take(&mut (*_a0).vec_));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut MyContainer_float_) -> *mut MyContainer_float_ {
+}
+impl MoveAssignableUnsafe for MyContainer_float_ {
+    unsafe fn move_assign(&mut self, _a0: *mut MyContainer_float_) -> *mut MyContainer_float_ {
         {
             self.vec_ = std::mem::take(&mut (*_a0).vec_);
         };
@@ -127,7 +157,18 @@ impl MyContainer_float_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Boxed_short_ {
     pub value: i16,
 }
@@ -140,7 +181,18 @@ impl Boxed_short_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Boxed_int_ {
     pub value: i32,
 }
@@ -153,7 +205,18 @@ impl Boxed_int_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Boxed_long_ {
     pub value: i64,
 }
@@ -166,7 +229,18 @@ impl Boxed_long_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Outer_int__Inner_int_ {
     pub t: i32,
     pub u: i32,
@@ -177,7 +251,18 @@ impl Outer_int__Inner_int_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Outer_int_ {
     pub v: i32,
 }
@@ -187,7 +272,18 @@ impl Outer_int_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Outer_long__Inner_int_ {
     pub t: i64,
     pub u: i32,
@@ -198,7 +294,18 @@ impl Outer_long__Inner_int_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Outer_long__Inner_char_ {
     pub t: i64,
     pub u: libc::c_char,
@@ -209,7 +316,18 @@ impl Outer_long__Inner_char_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Outer_long_ {
     pub v: i64,
 }
@@ -219,7 +337,18 @@ impl Outer_long_ {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Elem {
     pub i: i32,
 }

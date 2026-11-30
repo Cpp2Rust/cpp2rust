@@ -12,7 +12,9 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssignable, MoveAssignable, Default,
+)]
 #[byte_size(8)]
 pub struct Movable {
     #[offset(0)]
@@ -27,12 +29,20 @@ impl Clone for Movable {
             y: self.y.clone(),
         }));
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        MovableImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    CopyAssignable,
+    Default,
 )]
 #[byte_size(48)]
 pub struct Holder {
@@ -55,7 +65,7 @@ fn main_0() -> i32 {
     }));
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        MovableImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
+        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));
@@ -80,8 +90,6 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn extract(&self) -> Holder;
-    fn move_from(&self, _a0: Ptr<Holder>);
-    fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder>;
 }
 impl HolderImpl for Ptr<Holder> {
     fn extract(&self) -> Holder {
@@ -90,38 +98,44 @@ impl HolderImpl for Ptr<Holder> {
             ys: field!((*self), ys).with_mut(std::mem::take),
         };
     }
-    fn move_from(&self, _a0: Ptr<Holder>) {
-        field!((*self), xs).write(field!(_a0, xs).with_mut(std::mem::take));
-        field!((*self), ys).write(field!(_a0, ys).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*self), xs).with_mut(|__b0| {
+}
+impl MoveAssignable for Holder {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        field!((*this), xs).with_mut(|__b0| {
             (*__b0) = field!(_a0, xs).with_mut(std::mem::take);
         });
-        field!((*self), ys).with_mut(|__b0| {
+        field!((*this), ys).with_mut(|__b0| {
             (*__b0) = field!(_a0, ys).with_mut(std::mem::take);
         });
-        return (*self).clone();
+        return (*this).clone();
+    }
+}
+impl MoveConstructible for Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
+        field!((*this), xs).write(field!(_a0, xs).with_mut(std::mem::take));
+        field!((*this), ys).write(field!(_a0, ys).with_mut(std::mem::take));
     }
 }
 pub trait MovableImpl {
     fn construct(&self, x: i32, y: i32);
-    fn copy_from(&self, other: Ptr<Movable>);
-    fn move_from(&self, other: Ptr<Movable>);
 }
 impl MovableImpl for Ptr<Movable> {
     fn construct(&self, mut x: i32, mut y: i32) {
         field!((*self), x).write(x);
         field!((*self), y).write(y);
     }
-    fn copy_from(&self, other: Ptr<Movable>) {
-        field!((*self), x).write(other.with(|__s| __s.x));
-        field!((*self), y).write(other.with(|__s| __s.y));
+}
+impl CopyConstructible for Movable {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Movable>) {
+        field!((*this), x).write(other.with(|__s| __s.x));
+        field!((*this), y).write(other.with(|__s| __s.y));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    fn move_from(&self, other: Ptr<Movable>) {
-        field!((*self), x).write(other.with(|__s| __s.x));
-        field!((*self), y).write(other.with(|__s| __s.y));
+}
+impl MoveConstructible for Movable {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<Movable>) {
+        field!((*this), x).write(other.with(|__s| __s.x));
+        field!((*this), y).write(other.with(|__s| __s.y));
         field!(other, x).write(0);
         field!(other, y).write(0);
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();

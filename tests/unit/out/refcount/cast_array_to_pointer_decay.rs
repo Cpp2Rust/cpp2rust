@@ -16,7 +16,18 @@ pub fn strlen_1(mut s: Ptr<i8>) -> i32 {
     }
     return c;
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(12)]
 pub struct Row {
     #[offset(0)]

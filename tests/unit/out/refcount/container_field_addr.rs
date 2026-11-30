@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    CopyAssignable,
+    Default,
 )]
 #[byte_size(32)]
 pub struct S {
@@ -53,21 +61,19 @@ fn main_0() -> i32 {
     heap.delete();
     return 0;
 }
-pub trait SImpl {
-    fn move_from(&self, _a0: Ptr<S>);
-    fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S>;
-}
-impl SImpl for Ptr<S> {
-    fn move_from(&self, _a0: Ptr<S>) {
-        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
-        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S> {
-        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
-        field!((*self), v).with_mut(|__b0| {
+impl MoveAssignable for S {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<S>) -> Ptr<S> {
+        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
+        field!((*this), v).with_mut(|__b0| {
             (*__b0) = field!(_a0, v).with_mut(std::mem::take);
         });
-        return (*self).clone();
+        return (*this).clone();
+    }
+}
+impl MoveConstructible for S {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
+        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
+        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
     }
 }
 pub fn __cpp2rust_init_globals() {}

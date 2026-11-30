@@ -6,7 +6,19 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(1)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     #[offset(0)]
@@ -24,14 +36,38 @@ impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     #[offset(0)]
     #[byte_size(8)]
     pub f: FnPtr<fn()>,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     #[offset(0)]
@@ -54,7 +90,19 @@ impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     #[offset(0)]
@@ -63,7 +111,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     #[offset(4)]
     pub calls: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom)]
 #[cpp_from(FnPtr<fn(i32 ,) -> i32 > , construct, value)]
 #[byte_size(8)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
@@ -212,9 +260,7 @@ fn main_0() -> i32 {
         let __v: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
             <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
         ));
-        Moving__lambda_at_lambda_as_field_cpp_64_12__Impl::move_from(&__v.as_pointer(), {
-            m.as_pointer()
-        });
+        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!(({ (({ (*m2.borrow()).f.call(3,) }) == 6) }));
@@ -265,7 +311,6 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__Impl
 }
 pub trait Moving__lambda_at_lambda_as_field_cpp_64_12__Impl {
     fn construct(&self, f: FnPtr<fn(i32) -> i32>);
-    fn move_from(&self, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>);
 }
 impl Moving__lambda_at_lambda_as_field_cpp_64_12__Impl
     for Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>
@@ -275,9 +320,11 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__Impl
         field!((*self), f).write((*f.borrow()).copy_from());
         field!((*self), moves).write(0);
     }
-    fn move_from(&self, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
-        field!((*self), f).write((*o.upgrade().deref()).f.move_from());
-        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
+}
+impl MoveConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
+        field!((*this), f).write((*o.upgrade().deref()).f.move_from());
+        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 pub fn __cpp2rust_init_globals() {

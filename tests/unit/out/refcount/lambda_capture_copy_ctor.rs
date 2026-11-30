@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssignable, MoveAssignable)]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
@@ -21,7 +21,7 @@ impl Clone for Counted {
             moves: self.moves.clone(),
         }));
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CountedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -39,14 +39,23 @@ impl Default for Counted {
 thread_local!(
     pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, Destructible)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(1)]
 pub struct Dropped {}
 impl Clone for Dropped {
     fn clone(&self) -> Self {
         let __src: Value<Dropped> = Rc::new(RefCell::new(Dropped {}));
         let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-        DroppedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -75,7 +84,7 @@ fn main_0() -> i32 {
         {
             let c: Value<Counted> = Rc::new(RefCell::new({
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                CountedImpl::copy_from(&__v.as_pointer(), { c.as_pointer() });
+                CopyConstructible::copy_constructor(&__v.as_pointer(), { c.as_pointer() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
@@ -95,14 +104,14 @@ fn main_0() -> i32 {
                 {
                     let c: Value<Counted> = Rc::new(RefCell::new({
                         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                        CountedImpl::copy_from(&__v.as_pointer(), { c.as_pointer() });
+                        CopyConstructible::copy_constructor(&__v.as_pointer(), { c.as_pointer() });
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }));
                 },
                 || -> Counted {
                     return {
                         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                        CountedImpl::copy_from(&__v.as_pointer(), { c.as_pointer() });
+                        CopyConstructible::copy_constructor(&__v.as_pointer(), { c.as_pointer() });
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     };
                 }
@@ -124,7 +133,9 @@ fn main_0() -> i32 {
             let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(
                 std::array::from_fn::<_, 2, _>(|__i: usize| {
                     let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                    CountedImpl::copy_from(&__v.as_pointer(), { arr.decay().offset(__i) });
+                    CopyConstructible::copy_constructor(&__v.as_pointer(), {
+                        arr.decay().offset(__i)
+                    });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }),
             )));
@@ -204,36 +215,40 @@ fn main_0() -> i32 {
 }
 pub trait CountedImpl {
     fn construct(&self);
-    fn copy_from(&self, o: Ptr<Counted>);
-    fn move_from(&self, o: Ptr<Counted>);
 }
 impl CountedImpl for Ptr<Counted> {
     fn construct(&self) {
         field!((*self), copies).write(0);
         field!((*self), moves).write(0);
     }
-    fn copy_from(&self, o: Ptr<Counted>) {
-        field!((*self), copies).write((o.with(|__s| __s.copies) + 1));
-        field!((*self), moves).write(o.with(|__s| __s.moves));
+}
+impl CopyConstructible for Counted {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
+        field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
+        field!((*this), moves).write(o.with(|__s| __s.moves));
     }
-    fn move_from(&self, o: Ptr<Counted>) {
-        field!((*self), copies).write(o.with(|__s| __s.copies));
-        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
+}
+impl MoveConstructible for Counted {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
+        field!((*this), copies).write(o.with(|__s| __s.copies));
+        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 pub trait DroppedImpl {
     fn construct(&self);
-    fn copy_from(&self, _a0: Ptr<Dropped>);
-    fn move_from(&self, _a0: Ptr<Dropped>);
     fn destructor(&self);
 }
 impl DroppedImpl for Ptr<Dropped> {
     fn construct(&self) {}
-    fn copy_from(&self, _a0: Ptr<Dropped>) {}
-    fn move_from(&self, _a0: Ptr<Dropped>) {}
     fn destructor(&self) {
         (*drops_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
+}
+impl CopyConstructible for Dropped {
+    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
+}
+impl MoveConstructible for Dropped {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
 }
 pub fn __cpp2rust_init_globals() {
     let _ = drops_0.with(|_| ());

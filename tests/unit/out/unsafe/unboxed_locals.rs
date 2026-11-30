@@ -13,7 +13,18 @@ pub unsafe fn inc_1(r: *mut i32) {
     (*r).prefix_inc();
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -51,7 +62,17 @@ pub unsafe trait Shape {
     unsafe fn scale(&mut self, factor: i32) -> i32;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+)]
 pub struct Square {
     pub side: i32,
 }

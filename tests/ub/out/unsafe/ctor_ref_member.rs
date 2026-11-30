@@ -7,7 +7,19 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, ptr)]
 pub struct S {
     pub r: *const i32,

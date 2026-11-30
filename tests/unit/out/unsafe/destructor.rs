@@ -8,7 +8,18 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut global_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct S {}
 impl S {
     pub unsafe fn destructor(&mut self) {
@@ -16,7 +27,18 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Defaulted {
     pub s: S,
 }
@@ -26,7 +48,18 @@ impl Defaulted {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Middle {
     pub s: S,
 }
@@ -36,7 +69,18 @@ impl Middle {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Outer {
     pub m: Middle,
 }
@@ -46,7 +90,18 @@ impl Outer {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct ArrayMember {
     pub items: [S; 3],
 }
@@ -56,7 +111,18 @@ impl ArrayMember {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct EmptyBody {
     pub s: S,
 }
@@ -66,7 +132,18 @@ impl EmptyBody {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Templated_char_ {
     pub v: libc::c_char,
 }
@@ -78,7 +155,18 @@ impl Templated_char_ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Templated_int_ {
     pub v: i32,
 }
@@ -90,7 +178,18 @@ impl Templated_int_ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Copied {
     pub v: i32,
 }
@@ -103,7 +202,18 @@ pub static mut order_1: std::cell::LazyCell<[i32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 3] });
 pub static mut order_count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Tagged {
     pub tag: i32,
 }
@@ -115,7 +225,18 @@ impl Tagged {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Ordered {
     pub first: Tagged,
     pub dummy1: i32,

@@ -11,7 +11,14 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructibleUnsafe)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -32,10 +39,6 @@ impl LifetimeTracked {
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
-    pub unsafe fn copy_from(&mut self, _a0: *const LifetimeTracked) {
-        (&raw mut self.uses).write(0);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
-    }
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
@@ -43,7 +46,15 @@ impl LifetimeTracked {
         (*(&raw const self.uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
-    pub unsafe fn copy_assign(&mut self, _a0: *const LifetimeTracked) -> *mut LifetimeTracked {
+}
+impl CopyConstructibleUnsafe for LifetimeTracked {
+    unsafe fn copy_constructor(&mut self, _a0: *const LifetimeTracked) {
+        (&raw mut self.uses).write(0);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
+    }
+}
+impl CopyAssignableUnsafe for LifetimeTracked {
+    unsafe fn copy_assign(&mut self, _a0: *const LifetimeTracked) -> *mut LifetimeTracked {
         self.uses = (*_a0).uses;
         return &mut (*(self as *mut LifetimeTracked));
     }
@@ -52,7 +63,7 @@ impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-            LifetimeTracked::copy_from(&mut __v, self as *const LifetimeTracked);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const LifetimeTracked);
             __v
         }
     }
@@ -69,7 +80,18 @@ impl Default for LifetimeTracked {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }

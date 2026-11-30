@@ -11,7 +11,17 @@ pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct Tracked {
@@ -30,7 +40,7 @@ impl Clone for Tracked {
             moves: self.moves.clone(),
         }));
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -82,7 +92,18 @@ pub fn forward_pack_7(
     };
     return digits;
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[byte_size(24)]
 pub struct Pair {
     #[offset(0)]
@@ -166,38 +187,37 @@ fn main_0() -> i32 {
 }
 pub trait PairImpl {
     fn construct(&self, x: Ptr<Tracked>, y: Ptr<Tracked>);
-    fn move_from(&self, _a0: Ptr<Pair>);
 }
 impl PairImpl for Ptr<Pair> {
     fn construct(&self, x: Ptr<Tracked>, y: Ptr<Tracked>) {
         field!((*self), a).write({
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::copy_from(&__v.as_pointer(), { (x).clone() });
+            CopyConstructible::copy_constructor(&__v.as_pointer(), { (x).clone() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
         field!((*self), b).write({
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::move_from(&__v.as_pointer(), { (y).clone() });
+            MoveConstructible::move_constructor(&__v.as_pointer(), { (y).clone() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
     }
-    fn move_from(&self, _a0: Ptr<Pair>) {
-        field!((*self), a).write({
+}
+impl MoveConstructible for Pair {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Pair>) {
+        field!((*this), a).write({
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, a) });
+            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, a) });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
-        field!((*self), b).write({
+        field!((*this), b).write({
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, b) });
+            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, b) });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
     }
 }
 pub trait TrackedImpl {
     fn construct(&self, v: i32);
-    fn copy_from(&self, o: Ptr<Tracked>);
-    fn move_from(&self, o: Ptr<Tracked>);
 }
 impl TrackedImpl for Ptr<Tracked> {
     fn construct(&self, mut v: i32) {
@@ -205,15 +225,19 @@ impl TrackedImpl for Ptr<Tracked> {
         field!((*self), copies).write(0);
         field!((*self), moves).write(0);
     }
-    fn copy_from(&self, o: Ptr<Tracked>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!((*self), copies).write((o.with(|__s| __s.copies) + 1));
-        field!((*self), moves).write(o.with(|__s| __s.moves));
+}
+impl CopyConstructible for Tracked {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
+        field!((*this), moves).write(o.with(|__s| __s.moves));
     }
-    fn move_from(&self, o: Ptr<Tracked>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!((*self), copies).write(o.with(|__s| __s.copies));
-        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
+}
+impl MoveConstructible for Tracked {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!((*this), copies).write(o.with(|__s| __s.copies));
+        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
         field!(o, v).write(0);
     }
 }

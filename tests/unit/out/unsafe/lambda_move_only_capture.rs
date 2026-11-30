@@ -7,9 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, DestructibleUnsafe, Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct Owner {
     pub p: *mut i32,
@@ -17,10 +15,6 @@ pub struct Owner {
 impl Owner {
     pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.p).write((Box::leak(Box::new(v)) as *mut i32));
-    }
-    pub unsafe fn move_from(&mut self, o: *mut Owner) {
-        (&raw mut self.p).write((*o).p);
-        (*o).p = std::ptr::null_mut();
     }
     pub unsafe fn destructor(&mut self) {
         {
@@ -35,7 +29,9 @@ impl Owner {
             {
                 let self_: Owner = {
                     let mut __v: Owner = <Owner>::zero_init();
-                    Owner::move_from(&mut __v, { &mut (*(self as *mut Owner)) });
+                    MoveConstructibleUnsafe::move_constructor(&mut __v, {
+                        &mut (*(self as *mut Owner))
+                    });
                     __v
                 };
             },
@@ -43,6 +39,12 @@ impl Owner {
                 return (*self_.p);
             }
         );
+    }
+}
+impl MoveConstructibleUnsafe for Owner {
+    unsafe fn move_constructor(&mut self, o: *mut Owner) {
+        (&raw mut self.p).write((*o).p);
+        (*o).p = std::ptr::null_mut();
     }
 }
 pub fn main() {
@@ -64,7 +66,7 @@ unsafe fn main_0() -> i32 {
         {
             let h: Owner = {
                 let mut __v: Owner = <Owner>::zero_init();
-                Owner::move_from(&mut __v, { &mut o });
+                MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut o });
                 __v
             };
         },

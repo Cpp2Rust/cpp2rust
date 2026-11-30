@@ -10,7 +10,19 @@ thread_local!(
     pub static total_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -18,7 +30,20 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(8)]
 pub struct Point {

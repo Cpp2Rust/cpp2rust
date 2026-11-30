@@ -15,7 +15,17 @@ thread_local!(
 thread_local!(
     pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Key {
@@ -37,7 +47,7 @@ impl Clone for Key {
     fn clone(&self) -> Self {
         let __src: Value<Key> = Rc::new(RefCell::new(Key { k: self.k.clone() }));
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -286,24 +296,26 @@ fn main_0() -> i32 {
 }
 pub trait KeyImpl {
     fn construct(&self, k: i32);
-    fn copy_from(&self, o: Ptr<Key>);
-    fn move_from(&self, o: Ptr<Key>);
     fn operator_lt(&self, o: Ptr<Key>) -> bool;
 }
 impl KeyImpl for Ptr<Key> {
     fn construct(&self, mut k: i32) {
         field!((*self), k).write(k);
     }
-    fn copy_from(&self, o: Ptr<Key>) {
-        field!((*self), k).write(o.with(|__s| __s.k));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn move_from(&self, o: Ptr<Key>) {
-        field!((*self), k).write(o.with(|__s| __s.k));
-        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
     fn operator_lt(&self, o: Ptr<Key>) -> bool {
         return ({ (*self).with(|__s| __s.k) } < { o.with(|__s| __s.k) });
+    }
+}
+impl CopyConstructible for Key {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Key>) {
+        field!((*this), k).write(o.with(|__s| __s.k));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl MoveConstructible for Key {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Key>) {
+        field!((*this), k).write(o.with(|__s| __s.k));
+        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

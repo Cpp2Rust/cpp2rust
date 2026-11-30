@@ -13,7 +13,7 @@ thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, CopyAssign, Default,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, MoveAssignable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -25,7 +25,7 @@ impl Clone for Elem {
     fn clone(&self) -> Self {
         let __src: Value<Elem> = Rc::new(RefCell::new(Elem { v: self.v.clone() }));
         let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-        ElemImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -55,7 +55,7 @@ fn main_0() -> i32 {
         let mut __tmp_0 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
         (*v.borrow_mut()).insert(__tmp_0.index(), {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            ElemImpl::move_from(&__v.as_pointer(), { a.as_pointer() });
+            MoveConstructible::move_constructor(&__v.as_pointer(), { a.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
         (__tmp_0).clone()
@@ -80,25 +80,28 @@ fn main_0() -> i32 {
 }
 pub trait ElemImpl {
     fn construct(&self, v: i32);
-    fn copy_from(&self, o: Ptr<Elem>);
-    fn move_from(&self, o: Ptr<Elem>);
-    fn copy_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem>;
 }
 impl ElemImpl for Ptr<Elem> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
-    fn copy_from(&self, o: Ptr<Elem>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
+}
+impl CopyAssignable for Elem {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Elem>) -> Ptr<Elem> {
+        field!((*this), v).write(_a0.with(|__s| __s.v));
+        return (*this).clone();
+    }
+}
+impl CopyConstructible for Elem {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Elem>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    fn move_from(&self, o: Ptr<Elem>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
+}
+impl MoveConstructible for Elem {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Elem>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn copy_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem> {
-        field!((*self), v).write(_a0.with(|__s| __s.v));
-        return (*self).clone();
     }
 }
 pub fn __cpp2rust_init_globals() {

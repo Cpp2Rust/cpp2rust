@@ -7,7 +7,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+)]
 pub struct p2_reference_does_not_instantiate_Member {
     pub value: i32,
 }
@@ -25,12 +35,12 @@ impl Default for p2_reference_does_not_instantiate_Member {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
 }
-impl p2_reference_does_not_instantiate_Holder {
-    pub unsafe fn move_from(&mut self, _a0: *mut p2_reference_does_not_instantiate_Holder) {
+impl MoveConstructibleUnsafe for p2_reference_does_not_instantiate_Holder {
+    unsafe fn move_constructor(&mut self, _a0: *mut p2_reference_does_not_instantiate_Holder) {
         (&raw mut self.member).write((*_a0).member);
     }
 }

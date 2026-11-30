@@ -8,18 +8,26 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    Default,
 )]
 pub struct S {
     pub v: Vec<i32>,
     pub a: i32,
 }
-impl S {
-    pub unsafe fn move_from(&mut self, _a0: *mut S) {
+impl MoveConstructibleUnsafe for S {
+    unsafe fn move_constructor(&mut self, _a0: *mut S) {
         (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
         (&raw mut self.a).write((*_a0).a);
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
+}
+impl MoveAssignableUnsafe for S {
+    unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
         {
             self.v = std::mem::take(&mut (*_a0).v);
         };

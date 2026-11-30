@@ -7,7 +7,18 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
@@ -19,18 +30,26 @@ impl Point {
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    Default,
 )]
 pub struct Holder {
     pub values: Vec<i32>,
     pub points: Vec<Point>,
 }
-impl Holder {
-    pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
+impl MoveConstructibleUnsafe for Holder {
+    unsafe fn move_constructor(&mut self, _a0: *mut Holder) {
         (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
         (&raw mut self.points).write(std::mem::take(&mut (*_a0).points));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
+}
+impl MoveAssignableUnsafe for Holder {
+    unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
         {
             self.values = std::mem::take(&mut (*_a0).values);
         };

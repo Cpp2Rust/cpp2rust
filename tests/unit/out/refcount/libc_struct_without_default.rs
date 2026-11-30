@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, CopyAssignable,
+)]
 #[byte_size(32)]
 pub struct UserDefined {
     #[offset(0)]
@@ -27,7 +29,18 @@ impl Default for UserDefined {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(16)]
 pub struct FieldIsLibcType {
     #[offset(0)]
@@ -77,34 +90,38 @@ fn main_0() -> i32 {
     assert!(((filt.addr.sa_family as i32) == 2));
     return 0;
 }
-pub trait UserDefinedImpl {
-    fn move_from(&self, _a0: Ptr<UserDefined>);
-    fn move_assign(&self, _a0: Ptr<UserDefined>) -> Ptr<UserDefined>;
-}
-impl UserDefinedImpl for Ptr<UserDefined> {
-    fn move_from(&self, _a0: Ptr<UserDefined>) {
-        field!((*self), a).write(
-            (0..1)
-                .map(|__i| field_ref!(_a0, a).decay().offset(__i).read())
-                .collect(),
-        );
-        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<UserDefined>) -> Ptr<UserDefined> {
+impl MoveAssignable for UserDefined {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<UserDefined>) -> Ptr<UserDefined> {
         {
             for __i in 0..1 {
-                &field_ref!((*self), a)
-                    .as_pointer()
-                    .decay()
-                    .offset(__i)
-                    .write(field_ref!(_a0, a).decay().offset(__i).read());
+                MoveAssignable::move_assign(
+                    &field_ref!((*this), a).as_pointer().decay().offset(__i),
+                    field_ref!(_a0, a).decay().offset(__i),
+                );
             }
-            field_ref!((*self), a).as_pointer()
+            field_ref!((*this), a).as_pointer()
         };
-        field!((*self), v).with_mut(|__b0| {
+        field!((*this), v).with_mut(|__b0| {
             (*__b0) = field!(_a0, v).with_mut(std::mem::take);
         });
-        return (*self).clone();
+        return (*this).clone();
+    }
+}
+impl MoveConstructible for UserDefined {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<UserDefined>) {
+        field!((*this), a).write({
+            let __v: Value<Box<[i32]>> =
+                Rc::new(RefCell::new((0..1).map(|_| <i32>::zero_init()).collect()));
+            let __p: Ptr<i32> = __v.decay();
+            for __i in 0..1 {
+                MoveConstructible::move_constructor(
+                    &__p.offset(__i),
+                    field_ref!(_a0, a).decay().offset(__i),
+                );
+            }
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
     }
 }
 pub fn __cpp2rust_init_globals() {}

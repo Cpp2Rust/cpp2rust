@@ -12,7 +12,19 @@ thread_local!(
 thread_local!(
     pub static visits_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(4)]
 pub struct Item {
     #[offset(0)]
@@ -42,7 +54,18 @@ pub fn place_3(n: Ptr<i32>) -> Ptr<i32> {
 thread_local!(
     pub static temporary_calls_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(12)]
 pub struct Temporary {
     #[offset(0)]
@@ -63,7 +86,19 @@ impl Default for Temporary {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[byte_size(12)]
 pub struct Nested {
     #[offset(0)]
@@ -80,7 +115,7 @@ pub fn make_temporary_5() -> Temporary {
 pub fn make_nested_6() -> Nested {
     return <Nested>::default();
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
@@ -109,7 +144,19 @@ impl Default for Noncopy {
         { Noncopy { n: 5 } }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[cpp_from(i32, construct_1, ptr)]
 #[byte_size(8)]
 pub struct Held {
@@ -2434,8 +2481,6 @@ impl ItemImpl for Ptr<Item> {
 pub trait OwnerImpl {
     fn construct(&self);
     fn value(&self) -> Ptr<i32>;
-    fn move_from(&self, _a0: Ptr<Owner>);
-    fn move_assign(&self, _a0: Ptr<Owner>) -> Ptr<Owner>;
 }
 impl OwnerImpl for Ptr<Owner> {
     fn construct(&self) {
@@ -2448,15 +2493,19 @@ impl OwnerImpl for Ptr<Owner> {
     fn value(&self) -> Ptr<i32> {
         return field_ptr!((*self).with(|__s| __s.ptr.clone()).as_pointer(), n);
     }
-    fn move_from(&self, _a0: Ptr<Owner>) {
-        field!((*self), ptr)
-            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()));
-    }
-    fn move_assign(&self, _a0: Ptr<Owner>) -> Ptr<Owner> {
-        field!((*self), ptr).with_mut(|__b0| {
+}
+impl MoveAssignable for Owner {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Owner>) -> Ptr<Owner> {
+        field!((*this), ptr).with_mut(|__b0| {
             (*__b0) = field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take());
         });
-        return (*self).clone();
+        return (*this).clone();
+    }
+}
+impl MoveConstructible for Owner {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Owner>) {
+        field!((*this), ptr)
+            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()));
     }
 }
 pub trait TemporaryImpl {

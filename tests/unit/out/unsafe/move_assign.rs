@@ -7,9 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
     pub v: i32,
@@ -18,11 +16,15 @@ impl MoveOnly {
     pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
-    pub unsafe fn move_from(&mut self, o: *mut MoveOnly) {
+}
+impl MoveConstructibleUnsafe for MoveOnly {
+    unsafe fn move_constructor(&mut self, o: *mut MoveOnly) {
         (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
-    pub unsafe fn move_assign(&mut self, o: *mut MoveOnly) -> *mut MoveOnly {
+}
+impl MoveAssignableUnsafe for MoveOnly {
+    unsafe fn move_assign(&mut self, o: *mut MoveOnly) -> *mut MoveOnly {
         if ((self as *mut MoveOnly) == (o)) {
             return &mut (*(self as *mut MoveOnly));
         }
@@ -68,7 +70,7 @@ pub unsafe fn make_0(mut v: i32) -> MoveOnly {
     };
     return {
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::move_from(&mut __v, { &mut m });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
         __v
     };
 }
@@ -94,7 +96,7 @@ unsafe fn main_0() -> i32 {
         MoveOnly::construct(&mut __v, { 3 });
         __v
     };
-    (unsafe { MoveOnly::move_assign(&mut a, &mut b) });
+    (unsafe { MoveAssignableUnsafe::move_assign(&mut a, &mut b) });
     assert!(((a.v) == (2)));
     assert!(((b.v) == (0)));
     (unsafe {
@@ -103,12 +105,12 @@ unsafe fn main_0() -> i32 {
             MoveOnly::construct(&mut __v, { 3 });
             __v
         };
-        MoveOnly::move_assign(&mut b, &mut _o)
+        MoveAssignableUnsafe::move_assign(&mut b, &mut _o)
     });
     (unsafe {
-        MoveOnly::move_assign(
+        MoveAssignableUnsafe::move_assign(
             &mut c,
-            &mut (*(unsafe { MoveOnly::move_assign(&mut a, &mut b) })),
+            &mut (*(unsafe { MoveAssignableUnsafe::move_assign(&mut a, &mut b) })),
         )
     });
     assert!((((b.v) == (0)) && ((a.v) == (0))) && ((c.v) == (3)));
@@ -118,17 +120,17 @@ unsafe fn main_0() -> i32 {
             MoveOnly::construct(&mut __v, { 5 });
             __v
         };
-        MoveOnly::move_assign(&mut a, &mut _o)
+        MoveAssignableUnsafe::move_assign(&mut a, &mut _o)
     });
     assert!(((a.v) == (5)));
     (unsafe {
         let mut _o: MoveOnly = (unsafe { make_0(6) });
-        MoveOnly::move_assign(&mut a, &mut _o)
+        MoveAssignableUnsafe::move_assign(&mut a, &mut _o)
     });
     assert!(((a.v) == (6)));
     (unsafe {
         let _o: *mut MoveOnly = &mut a;
-        MoveOnly::move_assign(&mut a, _o)
+        MoveAssignableUnsafe::move_assign(&mut a, _o)
     });
     assert!(((a.v) == (6)));
     let mut vec_: Vec<MoveOnly> = Vec::new();
@@ -145,7 +147,7 @@ unsafe fn main_0() -> i32 {
         MoveOnly::construct(&mut __v, { 8 });
         __v
     };
-    (unsafe { MoveOnly::move_assign(&mut vec_[(0_usize)], &mut d) });
+    (unsafe { MoveAssignableUnsafe::move_assign(&mut vec_[(0_usize)], &mut d) });
     assert!(((vec_[(0_usize)].v) == (8)));
     assert!(((d.v) == (0)));
     let mut m: ConstMoveAssign = {

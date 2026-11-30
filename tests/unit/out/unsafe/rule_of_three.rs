@@ -14,8 +14,9 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    CopyAssignUnsafe,
     DestructibleUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -41,7 +42,9 @@ impl Buffer {
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
     }
-    pub unsafe fn copy_from(&mut self, o: *const Buffer) {
+}
+impl CopyConstructibleUnsafe for Buffer {
+    unsafe fn copy_constructor(&mut self, o: *const Buffer) {
         (&raw mut self.data).write([0_i32; 4]);
         (&raw mut self.size).write((*o).size);
         {
@@ -56,7 +59,9 @@ impl Buffer {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
     }
-    pub unsafe fn copy_assign(&mut self, o: *const Buffer) -> *mut Buffer {
+}
+impl CopyAssignableUnsafe for Buffer {
+    unsafe fn copy_assign(&mut self, o: *const Buffer) -> *mut Buffer {
         if (((self as *mut Buffer).cast_const()) == (o)) {
             return &mut (*(self as *mut Buffer));
         }
@@ -78,7 +83,7 @@ impl Clone for Buffer {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::copy_from(&mut __v, self as *const Buffer);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Buffer);
             __v
         }
     }
@@ -114,7 +119,7 @@ unsafe fn main_0() -> i32 {
         });
         let mut b: Buffer = {
             let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::copy_from(&mut __v, { &a });
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, { &a });
             __v
         };
         let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
@@ -134,7 +139,7 @@ unsafe fn main_0() -> i32 {
         let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });
-        (unsafe { Buffer::copy_assign(&mut c, &a) });
+        (unsafe { CopyAssignableUnsafe::copy_assign(&mut c, &a) });
         assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
@@ -142,14 +147,14 @@ unsafe fn main_0() -> i32 {
         );
         (unsafe {
             let _o: *const Buffer = &c;
-            Buffer::copy_assign(&mut c, _o)
+            CopyAssignableUnsafe::copy_assign(&mut c, _o)
         });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2)));
         assert!(((unsafe { sum_2(&a,) }) == (6)));
         assert!(((unsafe { sum_2(&b,) }) == (106)));
         let mut d: Buffer = {
             let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::copy_from(&mut __v, { &a });
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, { &a });
             __v
         };
         let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
@@ -160,7 +165,7 @@ unsafe fn main_0() -> i32 {
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (3))
         );
         assert!(((a.size) == (4)) && ((a.data[(3) as usize]) == (3)));
-        (unsafe { Buffer::copy_assign(&mut d, &b) });
+        (unsafe { CopyAssignableUnsafe::copy_assign(&mut d, &b) });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (4)));
         assert!(((b.data[(0) as usize]) == (100)) && ((d.data[(0) as usize]) == (100)));
     }

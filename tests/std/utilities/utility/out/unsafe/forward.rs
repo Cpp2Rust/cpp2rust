@@ -13,7 +13,18 @@ pub unsafe fn test_0() {
     assert!(((source) == (1)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct p9_move_trivially_copyable_Point {
     pub x: i32,
     pub y: i32,
@@ -42,7 +53,7 @@ pub unsafe fn test_1() {
     assert!(((element.x) == (5)) && ((element.y) == (6)));
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct p10_move_constructor_A {
     pub value: i32,
@@ -51,7 +62,9 @@ impl p10_move_constructor_A {
     pub unsafe fn construct(&mut self, mut value: i32) {
         (&raw mut self.value).write(value);
     }
-    pub unsafe fn move_from(&mut self, other: *mut p10_move_constructor_A) {
+}
+impl MoveConstructibleUnsafe for p10_move_constructor_A {
+    unsafe fn move_constructor(&mut self, other: *mut p10_move_constructor_A) {
         (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
@@ -64,7 +77,7 @@ pub unsafe fn test_2() {
     };
     let mut target: p10_move_constructor_A = {
         let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-        p10_move_constructor_A::move_from(&mut __v, { &mut source });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut source });
         __v
     };
     assert!(((target.value) == (1)));
@@ -78,7 +91,7 @@ pub unsafe fn test_2() {
     {
         let __a1 = {
             let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-            p10_move_constructor_A::move_from(&mut __v, { &mut element });
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut element });
             __v
         };
         values.push(__a1)

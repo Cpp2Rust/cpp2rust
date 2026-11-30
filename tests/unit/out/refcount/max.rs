@@ -20,7 +20,17 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return xs_1.with(|v| v.decay()).offset(i);
 }
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, CopyAssign, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    MoveConstructible,
+    MoveAssignable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Bag {
@@ -42,7 +52,7 @@ impl Clone for Bag {
     fn clone(&self) -> Self {
         let __src: Value<Bag> = Rc::new(RefCell::new(Bag { n: self.n.clone() }));
         let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-        BagImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -207,20 +217,22 @@ fn main_0() -> i32 {
 }
 pub trait BagImpl {
     fn construct(&self, n: i32);
-    fn copy_from(&self, o: Ptr<Bag>);
-    fn copy_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag>;
 }
 impl BagImpl for Ptr<Bag> {
     fn construct(&self, mut n: i32) {
         field!((*self), n).write(n);
     }
-    fn copy_from(&self, o: Ptr<Bag>) {
-        field!((*self), n).write(o.with(|__s| __s.n));
-        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+}
+impl CopyAssignable for Bag {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Bag>) -> Ptr<Bag> {
+        field!((*this), n).write(_a0.with(|__s| __s.n));
+        return (*this).clone();
     }
-    fn copy_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag> {
-        field!((*self), n).write(_a0.with(|__s| __s.n));
-        return (*self).clone();
+}
+impl CopyConstructible for Bag {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Bag>) {
+        field!((*this), n).write(o.with(|__s| __s.n));
+        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

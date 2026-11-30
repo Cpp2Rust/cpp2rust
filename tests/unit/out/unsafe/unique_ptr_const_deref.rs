@@ -7,15 +7,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Holder {
     pub val: Option<Box<i32>>,
 }
-impl Holder {
-    pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
+impl MoveConstructibleUnsafe for Holder {
+    unsafe fn move_constructor(&mut self, _a0: *mut Holder) {
         (&raw mut self.val).write((*_a0).val.take());
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
+}
+impl MoveAssignableUnsafe for Holder {
+    unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
         {
             self.val = (*_a0).val.take();
         };

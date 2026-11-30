@@ -9,7 +9,9 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, Default)]
+#[derive(
+    VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignableUnsafe, MoveAssignableUnsafe, Default,
+)]
 pub struct Movable {
     pub x: i32,
     pub y: i32,
@@ -19,12 +21,16 @@ impl Movable {
         (&raw mut self.x).write(x);
         (&raw mut self.y).write(y);
     }
-    pub unsafe fn copy_from(&mut self, other: *const Movable) {
+}
+impl CopyConstructibleUnsafe for Movable {
+    unsafe fn copy_constructor(&mut self, other: *const Movable) {
         (&raw mut self.x).write((*other).x);
         (&raw mut self.y).write((*other).y);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn move_from(&mut self, other: *mut Movable) {
+}
+impl MoveConstructibleUnsafe for Movable {
+    unsafe fn move_constructor(&mut self, other: *mut Movable) {
         (&raw mut self.x).write((*other).x);
         (&raw mut self.y).write((*other).y);
         (*other).x = 0;
@@ -36,14 +42,20 @@ impl Clone for Movable {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Movable = <Movable>::zero_init();
-            Movable::copy_from(&mut __v, self as *const Movable);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Movable);
             __v
         }
     }
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    Default,
 )]
 pub struct Holder {
     pub xs: Vec<i32>,
@@ -56,11 +68,15 @@ impl Holder {
             ys: std::mem::take(&mut self.ys),
         };
     }
-    pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
+}
+impl MoveConstructibleUnsafe for Holder {
+    unsafe fn move_constructor(&mut self, _a0: *mut Holder) {
         (&raw mut self.xs).write(std::mem::take(&mut (*_a0).xs));
         (&raw mut self.ys).write(std::mem::take(&mut (*_a0).ys));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
+}
+impl MoveAssignableUnsafe for Holder {
+    unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
         {
             self.xs = std::mem::take(&mut (*_a0).xs);
         };
@@ -84,7 +100,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut __decomp_2: Movable = {
         let mut __v: Movable = <Movable>::zero_init();
-        Movable::move_from(&mut __v, { &mut m });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));

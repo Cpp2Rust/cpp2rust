@@ -6,13 +6,26 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Data {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Default)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]
@@ -60,8 +73,6 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn set(&self, p: Ptr<Data>);
-    fn move_from(&self, _a0: Ptr<Holder>);
-    fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder>;
 }
 impl HolderImpl for Ptr<Holder> {
     fn set(&self, mut p: Ptr<Data>) {
@@ -70,17 +81,21 @@ impl HolderImpl for Ptr<Holder> {
             field_ptr!((*self), data).write(_p.to_owned_opt())
         };
     }
-    fn move_from(&self, _a0: Ptr<Holder>) {
-        field!((*self), data)
-            .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
-        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
-    }
-    fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*self), data).with_mut(|__b0| {
+}
+impl MoveAssignable for Holder {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        field!((*this), data).with_mut(|__b0| {
             (*__b0) = field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take());
         });
-        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
-        return (*self).clone();
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        return (*this).clone();
+    }
+}
+impl MoveConstructible for Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
+        field!((*this), data)
+            .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
     }
 }
 pub fn __cpp2rust_init_globals() {}

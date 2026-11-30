@@ -7,9 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct S {
     pub v: Vec<i32>,
@@ -20,11 +18,15 @@ impl S {
         (&raw mut self.v).write(vec![x; (x as usize)]);
         (&raw mut self.n).write([x, ((x) + (1))]);
     }
-    pub unsafe fn move_from(&mut self, _a0: *mut S) {
+}
+impl MoveConstructibleUnsafe for S {
+    unsafe fn move_constructor(&mut self, _a0: *mut S) {
         (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
         (&raw mut self.n).write(std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).n[(__i)]));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
+}
+impl MoveAssignableUnsafe for S {
+    unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
         {
             self.v = std::mem::take(&mut (*_a0).v);
         };
@@ -41,7 +43,13 @@ impl S {
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    Default,
 )]
 pub struct T {
     pub v: Vec<i32>,
@@ -50,10 +58,14 @@ impl T {
     pub unsafe fn size(&self) -> i32 {
         return ((self.v.len()) as i32);
     }
-    pub unsafe fn move_from(&mut self, _a0: *mut T) {
+}
+impl MoveConstructibleUnsafe for T {
+    unsafe fn move_constructor(&mut self, _a0: *mut T) {
         (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut T) -> *mut T {
+}
+impl MoveAssignableUnsafe for T {
+    unsafe fn move_assign(&mut self, _a0: *mut T) -> *mut T {
         {
             self.v = std::mem::take(&mut (*_a0).v);
         };
@@ -91,7 +103,7 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     };
     let mut b: S = {
         let mut __v: S = <S>::zero_init();
-        S::move_from(&mut __v, { &mut a });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut a });
         __v
     };
     assert!(a.v.is_empty());
@@ -100,16 +112,16 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
         S::construct(&mut __v, { 1 });
         __v
     };
-    (unsafe { S::move_assign(&mut c, &mut b) });
+    (unsafe { MoveAssignableUnsafe::move_assign(&mut c, &mut b) });
     assert!(b.v.is_empty());
     let mut t: T = T { v: Vec::from([1]) };
     let mut u: T = {
         let mut __v: T = <T>::zero_init();
-        T::move_from(&mut __v, { &mut t });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut t });
         __v
     };
     let mut w: T = <T>::default();
-    (unsafe { T::move_assign(&mut w, &mut u) });
+    (unsafe { MoveAssignableUnsafe::move_assign(&mut w, &mut u) });
     assert!(
         (((unsafe { T::size(&t,) }) == (0)) && ((unsafe { T::size(&u,) }) == (0)))
             && ((unsafe { T::size(&w,) }) == (1))

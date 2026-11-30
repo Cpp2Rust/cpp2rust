@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
@@ -22,9 +22,7 @@ pub fn pass_0(
         let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> = Rc::new(RefCell::new(
             <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init(),
         ));
-        p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl::move_from(&__v.as_pointer(), {
-            object.as_pointer()
-        });
+        MoveConstructible::move_constructor(&__v.as_pointer(), { object.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -70,7 +68,6 @@ fn main_0() -> i32 {
 }
 pub trait p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl {
     fn construct(&self, value: i32);
-    fn move_from(&self, _a0: Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>);
 }
 impl p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl
     for Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>
@@ -78,8 +75,13 @@ impl p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl
     fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
     }
-    fn move_from(&self, _a0: Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>) {
-        field!((*self), value).write({ (*_a0.upgrade().deref()).value });
+}
+impl MoveConstructible for p11_defaulted_move_constructor_is_trivial_MoveOnly {
+    fn move_constructor(
+        this: &Ptr<Self>,
+        _a0: Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>,
+    ) {
+        field!((*this), value).write({ (*_a0.upgrade().deref()).value });
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -7,30 +7,60 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Chunk {
     pub data: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Writer {
     pub output: *mut Vec<Chunk>,
     pub chunk: Chunk,
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    Default,
 )]
 pub struct JPEGData {
     pub com_data: Vec<Vec<u8>>,
     pub app_data: Vec<Vec<u8>>,
 }
-impl JPEGData {
-    pub unsafe fn move_from(&mut self, _a0: *mut JPEGData) {
+impl MoveConstructibleUnsafe for JPEGData {
+    unsafe fn move_constructor(&mut self, _a0: *mut JPEGData) {
         (&raw mut self.com_data).write(std::mem::take(&mut (*_a0).com_data));
         (&raw mut self.app_data).write(std::mem::take(&mut (*_a0).app_data));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut JPEGData) -> *mut JPEGData {
+}
+impl MoveAssignableUnsafe for JPEGData {
+    unsafe fn move_assign(&mut self, _a0: *mut JPEGData) -> *mut JPEGData {
         {
             self.com_data = std::mem::take(&mut (*_a0).com_data);
         };
@@ -106,7 +136,18 @@ pub unsafe fn self_ref_push_6(mut comps: *mut Vec<Chunk>) {
     };
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+)]
 #[cpp_from(i32, construct_1, value)]
 pub struct Pair {
     pub first: i32,
@@ -211,18 +252,26 @@ pub unsafe fn emplace_ref_self_read_13(values: *mut Vec<i64>) -> *mut i64 {
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    Default,
 )]
 pub struct Bytes {
     pub v: Vec<Vec<u8>>,
     pub b: [u8; 3],
 }
-impl Bytes {
-    pub unsafe fn move_from(&mut self, _a0: *mut Bytes) {
+impl MoveConstructibleUnsafe for Bytes {
+    unsafe fn move_constructor(&mut self, _a0: *mut Bytes) {
         (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
         (&raw mut self.b).write(std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).b[(__i)]));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Bytes) -> *mut Bytes {
+}
+impl MoveAssignableUnsafe for Bytes {
+    unsafe fn move_assign(&mut self, _a0: *mut Bytes) -> *mut Bytes {
         {
             self.v = std::mem::take(&mut (*_a0).v);
         };
@@ -251,7 +300,18 @@ pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     });
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Plain {
     pub a: i32,
     pub b: [f64; 2],
@@ -266,7 +326,18 @@ pub unsafe fn emplace_plain_15(mut v: *mut Vec<Plain>) {
 pub static mut all_counted_16: std::cell::LazyCell<*mut Vec<Counted>> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Counted {
     pub seen: usize,
 }

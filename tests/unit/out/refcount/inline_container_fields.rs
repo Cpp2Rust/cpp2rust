@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, CopyAssignable,
+)]
 #[byte_size(48)]
 pub struct Elem {
     #[offset(0)]
@@ -30,7 +32,9 @@ impl Default for Elem {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, CopyAssignable,
+)]
 #[byte_size(88)]
 pub struct State {
     #[offset(0)]
@@ -127,9 +131,7 @@ thread_local!(
 thread_local!(
     pub static move_assigns_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CopyAssign, MoveAssign,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(4)]
 pub struct Counted {
     #[offset(0)]
@@ -139,7 +141,7 @@ impl Clone for Counted {
     fn clone(&self) -> Self {
         let __src: Value<Counted> = Rc::new(RefCell::new(Counted { v: self.v.clone() }));
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CountedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -268,7 +270,7 @@ fn main_0() -> i32 {
     );
     let moved: Value<State> = Rc::new(RefCell::new({
         let __v: Value<State> = Rc::new(RefCell::new(<State>::zero_init()));
-        StateImpl::move_from(&__v.as_pointer(), { t.as_pointer() });
+        MoveConstructible::move_constructor(&__v.as_pointer(), { t.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!(
@@ -288,7 +290,7 @@ fn main_0() -> i32 {
             && ((elem!(field_ref!(t.as_pointer(), arr).decay(), 1_usize).read()) == 7)
     );
     let assigned: Value<State> = Rc::new(RefCell::new(<State>::default()));
-    ({ StateImpl::move_assign(&assigned.as_pointer(), moved.as_pointer()) });
+    ({ MoveAssignable::move_assign(&assigned.as_pointer(), moved.as_pointer()) });
     assert!(
         ({
             ((*assigned.borrow()).grid[(0) as usize][(0) as usize] == 100)
@@ -319,11 +321,16 @@ fn main_0() -> i32 {
             <Counted>::default()
         }))));
     (*ca.borrow_mut())[1_usize].v = 5;
-    let cb: Value<Box<[Counted]>> = Rc::new(RefCell::new(
-        (0..3)
-            .map(|__i| <Counted as MoveCtor>::move_ctor(ca.decay().offset(__i)))
-            .collect(),
-    ));
+    let cb: Value<Box<[Counted]>> = Rc::new(RefCell::new({
+        let __v: Value<Box<[Counted]>> = Rc::new(RefCell::new(
+            (0..3).map(|_| <Counted>::zero_init()).collect(),
+        ));
+        let __p: Ptr<Counted> = __v.decay();
+        for __i in 0..3 {
+            MoveConstructible::move_constructor(&__p.offset(__i), ca.decay().offset(__i));
+        }
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!(
         (((moves_3.with(|rc| *rc.borrow()) == 3) && (copies_2.with(|rc| *rc.borrow()) == 0))
             && ({ (*cb.borrow())[1_usize].v } == 5))
@@ -340,10 +347,10 @@ fn main_0() -> i32 {
     (*cc.borrow_mut())[2_usize].v = 8;
     {
         for __i in 0..3 {
-            &cb.as_pointer()
-                .decay()
-                .offset(__i)
-                .copy_assign(cc.decay().offset(__i));
+            CopyAssignable::copy_assign(
+                &cb.as_pointer().decay().offset(__i),
+                cc.decay().offset(__i),
+            );
         }
         cb.as_pointer()
     };
@@ -354,10 +361,10 @@ fn main_0() -> i32 {
     );
     {
         for __i in 0..3 {
-            &ca.as_pointer()
-                .decay()
-                .offset(__i)
-                .move_assign(cb.decay().offset(__i));
+            MoveAssignable::move_assign(
+                &ca.as_pointer().decay().offset(__i),
+                cb.decay().offset(__i),
+            );
         }
         ca.as_pointer()
     };
@@ -376,11 +383,16 @@ fn main_0() -> i32 {
         let __a1 = 1;
         elem!(va.decay(), 0_usize).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
     };
-    let vb: Value<Box<[Vec<i32>]>> = Rc::new(RefCell::new(
-        (0..2)
-            .map(|__i| <Vec<i32> as MoveCtor>::move_ctor(va.decay().offset(__i)))
-            .collect(),
-    ));
+    let vb: Value<Box<[Vec<i32>]>> = Rc::new(RefCell::new({
+        let __v: Value<Box<[Vec<i32>]>> = Rc::new(RefCell::new(
+            (0..2).map(|_| <Vec<i32>>::zero_init()).collect(),
+        ));
+        let __p: Ptr<Vec<i32>> = __v.decay();
+        for __i in 0..2 {
+            MoveConstructible::move_constructor(&__p.offset(__i), va.decay().offset(__i));
+        }
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!(
         ({
             ((*vb.decay().offset(0_usize).upgrade().deref()).len() == 1_usize)
@@ -392,10 +404,10 @@ fn main_0() -> i32 {
     )));
     {
         for __i in 0..2 {
-            &vc.as_pointer()
-                .decay()
-                .offset(__i)
-                .write(<Vec<i32> as MoveCtor>::move_ctor(vb.decay().offset(__i)));
+            MoveAssignable::move_assign(
+                &vc.as_pointer().decay().offset(__i),
+                vb.decay().offset(__i),
+            );
         }
         vc.as_pointer()
     };
@@ -407,103 +419,105 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-pub trait CountedImpl {
-    fn copy_from(&self, o: Ptr<Counted>);
-    fn move_from(&self, o: Ptr<Counted>);
-    fn copy_assign(&self, o: Ptr<Counted>) -> Ptr<Counted>;
-    fn move_assign(&self, o: Ptr<Counted>) -> Ptr<Counted>;
+impl CopyAssignable for Counted {
+    fn copy_assign(this: &Ptr<Self>, o: Ptr<Counted>) -> Ptr<Counted> {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
+        return (*this).clone();
+    }
 }
-impl CountedImpl for Ptr<Counted> {
-    fn copy_from(&self, o: Ptr<Counted>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
+impl CopyConstructible for Counted {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    fn move_from(&self, o: Ptr<Counted>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
+}
+impl MoveAssignable for Counted {
+    fn move_assign(this: &Ptr<Self>, o: Ptr<Counted>) -> Ptr<Counted> {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(-1_i32);
+        (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
+        return (*this).clone();
+    }
+}
+impl MoveConstructible for Counted {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    fn copy_assign(&self, o: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
-        return (*self).clone();
-    }
-    fn move_assign(&self, o: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(-1_i32);
-        (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
-        return (*self).clone();
-    }
 }
-pub trait ElemImpl {
-    fn move_from(&self, _a0: Ptr<Elem>);
-    fn move_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem>;
-}
-impl ElemImpl for Ptr<Elem> {
-    fn move_from(&self, _a0: Ptr<Elem>) {
-        field!((*self), id).write({ (*_a0.upgrade().deref()).id });
-        field!((*self), hist).write(Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).hist[(__i) as usize]
-        })));
-        field!((*self), coeffs).write(field!(_a0, coeffs).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem> {
-        field!((*self), id).write({ (*_a0.upgrade().deref()).id });
+impl MoveAssignable for Elem {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Elem>) -> Ptr<Elem> {
+        field!((*this), id).write({ (*_a0.upgrade().deref()).id });
         {
-            let mut __tmp_0 = { (array_field_ptr!((*self), hist)).to_any() };
+            let mut __tmp_0 = { (array_field_ptr!((*this), hist)).to_any() };
             __tmp_0.memcpy(&(array_field_ptr!(_a0, hist)).to_any(), 16_usize);
             (__tmp_0).clone()
         };
-        field!((*self), coeffs).with_mut(|__b0| {
+        field!((*this), coeffs).with_mut(|__b0| {
             (*__b0) = field!(_a0, coeffs).with_mut(std::mem::take);
         });
-        return (*self).clone();
+        return (*this).clone();
     }
 }
-pub trait StateImpl {
-    fn move_from(&self, _a0: Ptr<State>);
-    fn move_assign(&self, _a0: Ptr<State>) -> Ptr<State>;
-}
-impl StateImpl for Ptr<State> {
-    fn move_from(&self, _a0: Ptr<State>) {
-        field!((*self), count).write({ (*_a0.upgrade().deref()).count });
-        field!((*self), grid).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-            Box::<[_]>::from(std::array::from_fn::<_, 3, _>(|__i2: usize| {
-                (*_a0.upgrade().deref()).grid[(__i) as usize][(__i2) as usize]
-            }))
+impl MoveConstructible for Elem {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Elem>) {
+        field!((*this), id).write({ (*_a0.upgrade().deref()).id });
+        field!((*this), hist).write(Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).hist[(__i) as usize]
         })));
-        field!((*self), arr).write(
-            (0..3)
-                .map(|__i| field_ref!(_a0, arr).decay().offset(__i).read())
-                .collect(),
-        );
-        field!((*self), elems).write(field!(_a0, elems).with_mut(std::mem::take));
-        field!((*self), rows).write(field!(_a0, rows).with_mut(std::mem::take));
+        field!((*this), coeffs).write(field!(_a0, coeffs).with_mut(std::mem::take));
     }
-    fn move_assign(&self, _a0: Ptr<State>) -> Ptr<State> {
-        field!((*self), count).write({ (*_a0.upgrade().deref()).count });
+}
+impl MoveAssignable for State {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<State>) -> Ptr<State> {
+        field!((*this), count).write({ (*_a0.upgrade().deref()).count });
         {
-            let mut __tmp_1 = { (array_field_ptr!((*self), grid)).to_any() };
+            let mut __tmp_1 = { (array_field_ptr!((*this), grid)).to_any() };
             __tmp_1.memcpy(&(array_field_ptr!(_a0, grid)).to_any(), 24_usize);
             (__tmp_1).clone()
         };
         {
             for __i in 0..3 {
-                &field_ref!((*self), arr)
-                    .as_pointer()
-                    .decay()
-                    .offset(__i)
-                    .write(field_ref!(_a0, arr).decay().offset(__i).read());
+                MoveAssignable::move_assign(
+                    &field_ref!((*this), arr).as_pointer().decay().offset(__i),
+                    field_ref!(_a0, arr).decay().offset(__i),
+                );
             }
-            field_ref!((*self), arr).as_pointer()
+            field_ref!((*this), arr).as_pointer()
         };
-        field!((*self), elems).with_mut(|__b0| {
+        field!((*this), elems).with_mut(|__b0| {
             (*__b0) = field!(_a0, elems).with_mut(std::mem::take);
         });
-        field!((*self), rows).with_mut(|__b0| {
+        field!((*this), rows).with_mut(|__b0| {
             (*__b0) = field!(_a0, rows).with_mut(std::mem::take);
         });
-        return (*self).clone();
+        return (*this).clone();
+    }
+}
+impl MoveConstructible for State {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<State>) {
+        field!((*this), count).write({ (*_a0.upgrade().deref()).count });
+        field!((*this), grid).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            Box::<[_]>::from(std::array::from_fn::<_, 3, _>(|__i2: usize| {
+                (*_a0.upgrade().deref()).grid[(__i) as usize][(__i2) as usize]
+            }))
+        })));
+        field!((*this), arr).write({
+            let __v: Value<Box<[i32]>> =
+                Rc::new(RefCell::new((0..3).map(|_| <i32>::zero_init()).collect()));
+            let __p: Ptr<i32> = __v.decay();
+            for __i in 0..3 {
+                MoveConstructible::move_constructor(
+                    &__p.offset(__i),
+                    field_ref!(_a0, arr).decay().offset(__i),
+                );
+            }
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*this), elems).write(field!(_a0, elems).with_mut(std::mem::take));
+        field!((*this), rows).write(field!(_a0, rows).with_mut(std::mem::take));
     }
 }
 pub fn __cpp2rust_init_globals() {

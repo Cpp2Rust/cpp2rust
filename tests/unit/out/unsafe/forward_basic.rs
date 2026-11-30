@@ -10,7 +10,15 @@ pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct Tracked {
     pub v: i32,
@@ -23,12 +31,16 @@ impl Tracked {
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write(0);
     }
-    pub unsafe fn copy_from(&mut self, o: *const Tracked) {
+}
+impl CopyConstructibleUnsafe for Tracked {
+    unsafe fn copy_constructor(&mut self, o: *const Tracked) {
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((((*o).copies) + (1)));
         (&raw mut self.moves).write((*o).moves);
     }
-    pub unsafe fn move_from(&mut self, o: *mut Tracked) {
+}
+impl MoveConstructibleUnsafe for Tracked {
+    unsafe fn move_constructor(&mut self, o: *mut Tracked) {
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((*o).copies);
         (&raw mut self.moves).write((((*o).moves) + (1)));
@@ -39,7 +51,7 @@ impl Clone for Tracked {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::copy_from(&mut __v, self as *const Tracked);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Tracked);
             __v
         }
     }
@@ -54,7 +66,7 @@ impl Holder {
     pub unsafe fn construct_1(&mut self, x: *mut Tracked) {
         (&raw mut self.t).write({
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::copy_from(&mut __v, { x });
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, { x });
             __v
         });
     }
@@ -63,25 +75,33 @@ impl Holder {
     pub unsafe fn construct_2(&mut self, x: *mut Tracked) {
         (&raw mut self.t).write({
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::move_from(&mut __v, { x });
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { x });
             __v
         });
     }
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
 )]
 #[cpp_from(Tracked, construct_1, mut_ptr)]
 #[cpp_from_move(Tracked, construct_2, ptr)]
 pub struct Holder {
     pub t: Tracked,
 }
-impl Holder {
-    pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
+impl MoveConstructibleUnsafe for Holder {
+    unsafe fn move_constructor(&mut self, _a0: *mut Holder) {
         (&raw mut self.t).write({
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::move_from(&mut __v, { &mut (*_a0).t });
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*_a0).t });
             __v
         });
     }

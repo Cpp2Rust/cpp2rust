@@ -6,7 +6,20 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -15,7 +28,15 @@ pub struct Point {
     pub y: i32,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    CopyAssignable,
+    Default,
 )]
 #[byte_size(48)]
 pub struct Holder {
@@ -133,23 +154,21 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow())[1_usize] } == 10));
     return 0;
 }
-pub trait HolderImpl {
-    fn move_from(&self, _a0: Ptr<Holder>);
-    fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder>;
-}
-impl HolderImpl for Ptr<Holder> {
-    fn move_from(&self, _a0: Ptr<Holder>) {
-        field!((*self), values).write(field!(_a0, values).with_mut(std::mem::take));
-        field!((*self), points).write(field!(_a0, points).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*self), values).with_mut(|__b0| {
+impl MoveAssignable for Holder {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        field!((*this), values).with_mut(|__b0| {
             (*__b0) = field!(_a0, values).with_mut(std::mem::take);
         });
-        field!((*self), points).with_mut(|__b0| {
+        field!((*this), points).with_mut(|__b0| {
             (*__b0) = field!(_a0, points).with_mut(std::mem::take);
         });
-        return (*self).clone();
+        return (*this).clone();
+    }
+}
+impl MoveConstructible for Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
+        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
+        field!((*this), points).write(field!(_a0, points).with_mut(std::mem::take));
     }
 }
 pub trait PointImpl {

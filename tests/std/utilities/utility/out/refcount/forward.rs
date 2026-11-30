@@ -12,7 +12,20 @@ pub fn test_0() {
     assert!((target == 1));
     assert!((source == 1));
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct p9_move_trivially_copyable_Point {
     #[offset(0)]
@@ -43,7 +56,7 @@ pub fn test_1() {
     assert!((points[0_usize].x == 5) && (points[0_usize].y == 6));
     assert!((element.x == 5) && (element.y == 6));
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p10_move_constructor_A {
@@ -60,7 +73,7 @@ pub fn test_2() {
     let mut target: p10_move_constructor_A = {
         let __v: Value<p10_move_constructor_A> =
             Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-        p10_move_constructor_AImpl::move_from(&__v.as_pointer(), { source.as_pointer() });
+        MoveConstructible::move_constructor(&__v.as_pointer(), { source.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((target.value == 1));
@@ -76,7 +89,7 @@ pub fn test_2() {
         let __a1 = {
             let __v: Value<p10_move_constructor_A> =
                 Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-            p10_move_constructor_AImpl::move_from(&__v.as_pointer(), { element.as_pointer() });
+            MoveConstructible::move_constructor(&__v.as_pointer(), { element.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         values.push(__a1)
@@ -96,14 +109,15 @@ fn main_0() -> i32 {
 }
 pub trait p10_move_constructor_AImpl {
     fn construct(&self, value: i32);
-    fn move_from(&self, other: Ptr<p10_move_constructor_A>);
 }
 impl p10_move_constructor_AImpl for Ptr<p10_move_constructor_A> {
     fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
     }
-    fn move_from(&self, other: Ptr<p10_move_constructor_A>) {
-        field!((*self), value).write(other.with(|__s| __s.value));
+}
+impl MoveConstructible for p10_move_constructor_A {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<p10_move_constructor_A>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }

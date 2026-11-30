@@ -10,7 +10,15 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut made_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct Key {
     pub k: i32,
@@ -19,16 +27,20 @@ impl Key {
     pub unsafe fn construct(&mut self, mut k: i32) {
         (&raw mut self.k).write(k);
     }
-    pub unsafe fn copy_from(&mut self, o: *const Key) {
+    pub unsafe fn operator_lt(&self, o: *const Key) -> bool {
+        return ((self.k) < ((*o).k));
+    }
+}
+impl CopyConstructibleUnsafe for Key {
+    unsafe fn copy_constructor(&mut self, o: *const Key) {
         (&raw mut self.k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn move_from(&mut self, o: *mut Key) {
+}
+impl MoveConstructibleUnsafe for Key {
+    unsafe fn move_constructor(&mut self, o: *mut Key) {
         (&raw mut self.k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
-    }
-    pub unsafe fn operator_lt(&self, o: *const Key) -> bool {
-        return ((self.k) < ((*o).k));
     }
 }
 impl std::cmp::Ord for Key {
@@ -62,7 +74,7 @@ impl Clone for Key {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Key = <Key>::zero_init();
-            Key::copy_from(&mut __v, self as *const Key);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Key);
             __v
         }
     }

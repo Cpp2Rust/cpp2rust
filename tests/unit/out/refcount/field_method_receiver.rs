@@ -6,13 +6,28 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Counter {
     #[offset(0)]
     pub n: i32,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, CopyAssignable,
+)]
 #[byte_size(40)]
 pub struct S {
     #[offset(0)]
@@ -117,33 +132,35 @@ impl CounterImpl for Ptr<Counter> {
 }
 pub trait SImpl {
     fn bump(&self);
-    fn move_from(&self, _a0: Ptr<S>);
-    fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S>;
 }
 impl SImpl for Ptr<S> {
     fn bump(&self) {
         ({ CounterImpl::add(&field_ptr!((*self), c), (*self).with(|__s| __s.tag)) });
     }
-    fn move_from(&self, _a0: Ptr<S>) {
-        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
-        field!((*self), c).write({ (*_a0.upgrade().deref()).c });
-        field!((*self), arr).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).arr[(__i) as usize]
-        })));
-        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S> {
-        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
-        field!((*self), c).write({ (*_a0.upgrade().deref()).c });
+}
+impl MoveAssignable for S {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<S>) -> Ptr<S> {
+        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
+        field!((*this), c).write({ (*_a0.upgrade().deref()).c });
         {
-            let mut __tmp_0 = { (array_field_ptr!((*self), arr)).to_any() };
+            let mut __tmp_0 = { (array_field_ptr!((*this), arr)).to_any() };
             __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
             (__tmp_0).clone()
         };
-        field!((*self), v).with_mut(|__b0| {
+        field!((*this), v).with_mut(|__b0| {
             (*__b0) = field!(_a0, v).with_mut(std::mem::take);
         });
-        return (*self).clone();
+        return (*this).clone();
+    }
+}
+impl MoveConstructible for S {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
+        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
+        field!((*this), c).write({ (*_a0.upgrade().deref()).c });
+        field!((*this), arr).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).arr[(__i) as usize]
+        })));
+        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
     }
 }
 pub fn __cpp2rust_init_globals() {}

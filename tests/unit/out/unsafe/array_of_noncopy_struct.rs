@@ -7,17 +7,21 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyConstructibleUnsafe, CopyAssignableUnsafe,
+)]
 pub struct NonCopy {
     pub data: Vec<i32>,
     pub tag: i32,
 }
-impl NonCopy {
-    pub unsafe fn move_from(&mut self, _a0: *mut NonCopy) {
+impl MoveConstructibleUnsafe for NonCopy {
+    unsafe fn move_constructor(&mut self, _a0: *mut NonCopy) {
         (&raw mut self.data).write(std::mem::take(&mut (*_a0).data));
         (&raw mut self.tag).write((*_a0).tag);
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut NonCopy) -> *mut NonCopy {
+}
+impl MoveAssignableUnsafe for NonCopy {
+    unsafe fn move_assign(&mut self, _a0: *mut NonCopy) -> *mut NonCopy {
         {
             self.data = std::mem::take(&mut (*_a0).data);
         };

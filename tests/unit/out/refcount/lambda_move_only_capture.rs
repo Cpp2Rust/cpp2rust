@@ -6,9 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Destructible, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(8)]
 pub struct Owner {
@@ -32,7 +30,7 @@ fn main_0() -> i32 {
         {
             let h: Value<Owner> = Rc::new(RefCell::new({
                 let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-                OwnerImpl::move_from(&__v.as_pointer(), { o.as_pointer() });
+                MoveConstructible::move_constructor(&__v.as_pointer(), { o.as_pointer() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
@@ -89,17 +87,12 @@ fn main_0() -> i32 {
 }
 pub trait OwnerImpl {
     fn construct(&self, v: i32);
-    fn move_from(&self, o: Ptr<Owner>);
     fn destructor(&self);
     fn take(&self) -> FnPtr<fn() -> i32>;
 }
 impl OwnerImpl for Ptr<Owner> {
     fn construct(&self, mut v: i32) {
         field!((*self), p).write(Ptr::alloc(v));
-    }
-    fn move_from(&self, o: Ptr<Owner>) {
-        field!((*self), p).write(o.with(|__s| __s.p.clone()));
-        field!(o, p).write(Ptr::<i32>::null());
     }
     fn destructor(&self) {
         (*self).with(|__s| __s.p.clone()).delete();
@@ -109,7 +102,7 @@ impl OwnerImpl for Ptr<Owner> {
             {
                 let self_: Value<Owner> = Rc::new(RefCell::new({
                     let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-                    OwnerImpl::move_from(&__v.as_pointer(), { (*self).clone() });
+                    MoveConstructible::move_constructor(&__v.as_pointer(), { (*self).clone() });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
@@ -117,6 +110,12 @@ impl OwnerImpl for Ptr<Owner> {
                 return ({ (*self_.borrow()).p.clone() }.read());
             }
         );
+    }
+}
+impl MoveConstructible for Owner {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Owner>) {
+        field!((*this), p).write(o.with(|__s| __s.p.clone()));
+        field!(o, p).write(Ptr::<i32>::null());
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -7,13 +7,22 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    Default,
+)]
 pub struct Holder {
     pub ref_: *mut Vec<i32>,
     pub vec_: Vec<i32>,
 }
-impl Holder {
-    pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
+impl MoveConstructibleUnsafe for Holder {
+    unsafe fn move_constructor(&mut self, _a0: *mut Holder) {
         (&raw mut self.ref_).write((*_a0).ref_);
         (&raw mut self.vec_).write(std::mem::take(&mut (*_a0).vec_));
     }

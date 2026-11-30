@@ -6,7 +6,19 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Member {
     #[offset(0)]
@@ -17,7 +29,7 @@ impl Default for p2_reference_does_not_instantiate_Member {
         { p2_reference_does_not_instantiate_Member { value: 1 } }
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Holder {
     #[offset(0)]
@@ -42,14 +54,9 @@ fn main_0() -> i32 {
 #[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg)]
 #[byte_size(1)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;
-pub trait p2_reference_does_not_instantiate_HolderImpl {
-    fn move_from(&self, _a0: Ptr<p2_reference_does_not_instantiate_Holder>);
-}
-impl p2_reference_does_not_instantiate_HolderImpl
-    for Ptr<p2_reference_does_not_instantiate_Holder>
-{
-    fn move_from(&self, _a0: Ptr<p2_reference_does_not_instantiate_Holder>) {
-        field!((*self), member).write({ (*_a0.upgrade().deref()).member });
+impl MoveConstructible for p2_reference_does_not_instantiate_Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<p2_reference_does_not_instantiate_Holder>) {
+        field!((*this), member).write({ (*_a0.upgrade().deref()).member });
     }
 }
 pub trait p2_reference_does_not_instantiate_MemberImpl {
