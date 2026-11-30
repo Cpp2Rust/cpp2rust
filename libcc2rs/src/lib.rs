@@ -53,6 +53,9 @@ pub use cmp::*;
 mod conversion;
 pub use conversion::{CppFrom, CppFromUnsafe};
 
+mod initialization;
+pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
+
 mod swap;
 // Used by cpp_swap! and cpp_swap_unsafe!.
 #[doc(hidden)]
@@ -106,5 +109,6 @@ pub use format::*;
 pub use libcc2rs_macros::{
     ByteRepr, CopyAssign, CopyAssignUnsafe, CppFrom, CppFromUnsafe, Destructible,
     DestructibleUnsafe, FnPtrArg, MoveAssign, MoveAssignUnsafe, MoveCtor, MoveCtorUnsafe, Record,
-    VaArg, goto, goto_block, lambda, lambda_unsafe, switch,
+    VaArg, ZeroInitialization, ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe,
+    switch,
 };

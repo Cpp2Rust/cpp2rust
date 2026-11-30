@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -19,7 +19,7 @@ impl Default for Inner {
         { Inner { x: 3, y: 4 } }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(24)]
 pub struct S {
     #[offset(0)]
@@ -45,7 +45,7 @@ impl Default for S {
         }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(8)]
 pub struct Boxed_int_ {
     #[offset(0)]
@@ -53,14 +53,9 @@ pub struct Boxed_int_ {
     #[offset(4)]
     pub tag: i32,
 }
-impl Boxed_int_ {
-    pub fn new(mut x: i32, mut t: i32) -> Self {
-        Self { v: x, tag: t }
-    }
-}
 impl Default for Boxed_int_ {
     fn default() -> Self {
-        { Boxed_int_ { v: 0_i32, tag: 7 } }
+        { <Boxed_int_>::zero_init() }
     }
 }
 pub fn main() {
@@ -75,9 +70,22 @@ fn main_0() -> i32 {
     assert!((s.c.y == 4));
     assert!((s.d.x == 3));
     assert!((s.d.y == 4));
-    let mut boxed: Boxed_int_ = Boxed_int_::new({ 5 }, { 9 });
+    let mut boxed: Boxed_int_ = {
+        let __v: Value<Boxed_int_> = Rc::new(RefCell::new(<Boxed_int_>::zero_init()));
+        Boxed_int_Impl::construct(&__v.as_pointer(), { 5 }, { 9 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((boxed.v == 5));
     assert!((boxed.tag == 9));
     return 0;
+}
+pub trait Boxed_int_Impl {
+    fn construct(&self, x: i32, t: i32);
+}
+impl Boxed_int_Impl for Ptr<Boxed_int_> {
+    fn construct(&self, mut x: i32, mut t: i32) {
+        field!((*self), v).write(x);
+        field!((*self), tag).write(t);
+    }
 }
 pub fn __cpp2rust_init_globals() {}

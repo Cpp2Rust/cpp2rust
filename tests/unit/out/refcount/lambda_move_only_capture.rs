@@ -6,37 +6,35 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, CppFrom, Destructible, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Destructible, Default,
+)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
     pub p: Ptr<i32>,
 }
-impl Owner {
-    pub fn new(mut v: i32) -> Self {
-        Self { p: Ptr::alloc(v) }
-    }
-    pub fn move_from(o: Ptr<Owner>) -> Self {
-        let __this: Owner = Self {
-            p: o.with(|__s| __s.p.clone()),
-        };
-        field!(o, p).write(Ptr::<i32>::null());
-        __this
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let o: Value<Owner> = Rc::new(RefCell::new(Owner::new({ 5 })));
+    let o: Value<Owner> = Rc::new(RefCell::new({
+        let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
+        OwnerImpl::construct(&__v.as_pointer(), { 5 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let _dtor_o =
         std::mem::DropGuard::new(o.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let h: Value<Owner> = Rc::new(RefCell::new(Owner::move_from({ o.as_pointer() })));
+            let h: Value<Owner> = Rc::new(RefCell::new({
+                let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
+                OwnerImpl::move_from(&__v.as_pointer(), { o.as_pointer() });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }));
         },
         || -> i32 {
             return ({ (*h.borrow()).p.clone() }.read());
@@ -53,7 +51,11 @@ fn main_0() -> i32 {
     let total: Value<i32> = Rc::new(RefCell::new(0));
     let consume: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
         {
-            let h: Value<Owner> = Rc::new(RefCell::new(Owner::new({ 7 })));
+            let h: Value<Owner> = Rc::new(RefCell::new({
+                let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
+                OwnerImpl::construct(&__v.as_pointer(), { 7 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }));
             let total: Ptr<i32> = total.as_pointer();
         },
         || {
@@ -70,7 +72,11 @@ fn main_0() -> i32 {
     ({ (*consume.borrow()).call() });
     ({ (*consume.borrow()).call() });
     assert!(({ ((*total.borrow()) == 7) }));
-    let o2: Value<Owner> = Rc::new(RefCell::new(Owner::new({ 9 })));
+    let o2: Value<Owner> = Rc::new(RefCell::new({
+        let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
+        OwnerImpl::construct(&__v.as_pointer(), { 9 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let _dtor_o2 =
         std::mem::DropGuard::new(o2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let t: Value<FnPtr<fn() -> i32>> =
@@ -82,18 +88,30 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait OwnerImpl {
+    fn construct(&self, v: i32);
+    fn move_from(&self, o: Ptr<Owner>);
     fn destructor(&self);
     fn take(&self) -> FnPtr<fn() -> i32>;
 }
 impl OwnerImpl for Ptr<Owner> {
+    fn construct(&self, mut v: i32) {
+        field!((*self), p).write(Ptr::alloc(v));
+    }
+    fn move_from(&self, o: Ptr<Owner>) {
+        field!((*self), p).write(o.with(|__s| __s.p.clone()));
+        field!(o, p).write(Ptr::<i32>::null());
+    }
     fn destructor(&self) {
         (*self).with(|__s| __s.p.clone()).delete();
     }
     fn take(&self) -> FnPtr<fn() -> i32> {
         return lambda!(
             {
-                let self_: Value<Owner> =
-                    Rc::new(RefCell::new(Owner::move_from({ (*self).clone() })));
+                let self_: Value<Owner> = Rc::new(RefCell::new({
+                    let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
+                    OwnerImpl::move_from(&__v.as_pointer(), { (*self).clone() });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }));
             },
             || -> i32 {
                 return ({ (*self_.borrow()).p.clone() }.read());

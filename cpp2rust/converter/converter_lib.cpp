@@ -806,6 +806,14 @@ bool IsConvertibleImplicitMember(const clang::CXXMethodDecl *method) {
          IsConvertibleCopyAssignment(method);
 }
 
+bool IsConvertedConstructor(const clang::CXXConstructorDecl *decl) {
+  if (decl->isOutOfLine() ||
+      (decl->isImplicit() && !IsConvertibleImplicitMember(decl))) {
+    return false;
+  }
+  return !decl->isCopyOrMoveConstructor() || decl->hasBody();
+}
+
 bool IsDefaultedMoveConstructor(const clang::CXXConstructorDecl *ctor) {
   return ctor->isMoveConstructor() && !ctor->isUserProvided() &&
          IsUserDefinedDecl(ctor->getParent());

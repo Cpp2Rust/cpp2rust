@@ -9,25 +9,30 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    MoveCtorUnsafe,
+    CppFromUnsafe,
+    CopyAssignUnsafe,
+    Default,
+)]
+#[cpp_from(i32, construct, value)]
 pub struct Elem {
     pub v: i32,
 }
 impl Elem {
-    pub unsafe fn new(mut v: i32) -> Self {
-        let mut this = Self { v: v };
-        this
+    pub unsafe fn construct(&mut self, mut v: i32) {
+        (&raw mut self.v).write(v);
     }
-    pub unsafe fn copy_from(o: *const Elem) -> Self {
-        let mut this = Self { v: (*o).v };
+    pub unsafe fn copy_from(&mut self, o: *const Elem) {
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        this
     }
-    pub unsafe fn move_from(o: *mut Elem) -> Self {
-        let mut this = Self { v: (*o).v };
+    pub unsafe fn move_from(&mut self, o: *mut Elem) {
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
-        this
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Elem) -> *mut Elem {
         self.v = (*_a0).v;
@@ -36,7 +41,11 @@ impl Elem {
 }
 impl Clone for Elem {
     fn clone(&self) -> Self {
-        unsafe { Elem::copy_from(self as *const Elem) }
+        unsafe {
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::copy_from(&mut __v, self as *const Elem);
+            __v
+        }
     }
 }
 pub fn main() {
@@ -51,13 +60,25 @@ unsafe fn main_0() -> i32 {
         let len_0 = v.len();
         v.reserve_exact(4_usize - len_0 as usize);
     };
-    let mut a: Elem = Elem::new({ 1 });
-    let mut b: Elem = Elem::new({ 2 });
+    let mut a: Elem = {
+        let mut __v: Elem = <Elem>::zero_init();
+        Elem::construct(&mut __v, { 1 });
+        __v
+    };
+    let mut b: Elem = {
+        let mut __v: Elem = <Elem>::zero_init();
+        Elem::construct(&mut __v, { 2 });
+        __v
+    };
     {
         let pos = <UnsafeRandomAccessIterator<Elem>>::from(v.end())
             .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))
             as usize;
-        UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, Elem::move_from({ &mut a })))
+        UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, {
+            let mut __v: Elem = <Elem>::zero_init();
+            Elem::move_from(&mut __v, { &mut a });
+            __v
+        }))
     };
     {
         let pos = <UnsafeRandomAccessIterator<Elem>>::from(v.end())

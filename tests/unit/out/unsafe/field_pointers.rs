@@ -7,19 +7,21 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Inner {
     pub a: i32,
     pub name: [libc::c_char; 8],
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Header {
     pub tag: i32,
     pub size: i16,
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Outer {
     pub x: i32,
     pub inner: Inner,
@@ -41,16 +43,17 @@ impl Outer {
             self.v.push(__a1)
         };
     }
-    pub unsafe fn move_from(_a0: *mut Outer) -> Self {
-        let mut this = Self {
-            x: (*_a0).x,
-            inner: (*_a0).inner,
-            items: std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).items[(__i)]),
-            v: std::mem::take(&mut (*_a0).v),
-            cursor: (*_a0).cursor,
-            buf: std::array::from_fn::<_, 4, _>(|__i: usize| (*_a0).buf[(__i)]),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
+        (&raw mut self.x).write((*_a0).x);
+        (&raw mut self.inner).write((*_a0).inner);
+        (&raw mut self.items).write(std::array::from_fn::<_, 3, _>(|__i: usize| {
+            (*_a0).items[(__i)]
+        }));
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
+        (&raw mut self.cursor).write((*_a0).cursor);
+        (&raw mut self.buf).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
+            (*_a0).buf[(__i)]
+        }));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         self.x = (*_a0).x;

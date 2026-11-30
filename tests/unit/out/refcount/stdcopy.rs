@@ -6,17 +6,12 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Degrees {
     #[offset(0)]
     pub value: i32,
-}
-impl Degrees {
-    pub fn new(mut v: i32) -> Self {
-        Self { value: v }
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -54,8 +49,14 @@ fn main_0() -> i32 {
     assert!(
         ({ (*widened.borrow())[0_usize] } == 1_i64) && ({ (*widened.borrow())[2_usize] } == 3_i64)
     );
-    let constructed: Value<Vec<Degrees>> =
-        Rc::new(RefCell::new(vec![Degrees::new({ 0 },); 3_usize]));
+    let constructed: Value<Vec<Degrees>> = Rc::new(RefCell::new(vec![
+        {
+            let __v: Value<Degrees> = Rc::new(RefCell::new(<Degrees>::zero_init()));
+            DegreesImpl::construct(&__v.as_pointer(), { 0 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
+        3_usize
+    ]));
     {
         let mut __tmp_2 = { input.decay().offset((3) as isize) };
         let mut __first = input.decay();
@@ -90,5 +91,13 @@ fn main_0() -> i32 {
     };
     assert!(({ (*floating.borrow())[1_usize] } == 8_f64));
     return 0;
+}
+pub trait DegreesImpl {
+    fn construct(&self, v: i32);
+}
+impl DegreesImpl for Ptr<Degrees> {
+    fn construct(&self, mut v: i32) {
+        field!((*self), value).write(v);
+    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -7,28 +7,32 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
+#[cpp_from(i32, construct, value)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub amount: i32,
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub unsafe fn new(mut amount: i32) -> Self {
-        let mut this = Self {
-            amount: ((amount) + (1)),
-        };
+    pub unsafe fn construct(&mut self, mut amount: i32) {
+        (&raw mut self.amount).write(((amount) + (1)));
         amount += 10;
         assert!(((amount) == (14)));
-        assert!(((this.amount) == (5)));
-        this
+        assert!(((self.amount) == (5)));
     }
     pub unsafe fn add(&self, mut amount: i32) -> i32 {
         return ((self.amount) + (amount));
     }
 }
 pub unsafe fn test_0() {
-    let mut object: p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter =
-        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::new({ 4 });
+    let mut object: p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter = {
+        let mut __v: p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter =
+            <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>::zero_init();
+        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::construct(
+            &mut __v,
+            { 4 },
+        );
+        __v
+    };
     assert!(((object.amount) == (5)));
     assert!(
         ((unsafe {

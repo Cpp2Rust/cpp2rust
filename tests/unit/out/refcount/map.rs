@@ -12,7 +12,7 @@ pub fn foo_0(mut x: u32) {
 pub fn bar_1(x: Ptr<u32>) {
     x.write((x.read()).wrapping_add(1_u32));
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -20,17 +20,15 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-impl Point {
-    pub fn new_1() -> Self {
-        Self { x: 0, y: 0 }
-    }
-    pub fn new_2(mut x: i32, mut y: i32) -> Self {
-        Self { x: x, y: y }
-    }
-}
 impl Default for Point {
     fn default() -> Self {
-        { Point::new_1() }
+        {
+            {
+                let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+                PointImpl::construct_1(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn main() {
@@ -730,7 +728,11 @@ fn main_0() -> i32 {
         let (__it, __inserted) = Map::emplace(points.as_pointer(), &key1.as_pointer(), || {
             (
                 Rc::new(RefCell::new(key1.as_pointer().read())),
-                Rc::new(RefCell::new(Point::new_2({ 3 }, { 4 }))),
+                Rc::new(RefCell::new({
+                    let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+                    PointImpl::construct_2(&__v.as_pointer(), { 3 }, { 4 });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                })),
             )
         });
         (
@@ -773,7 +775,11 @@ fn main_0() -> i32 {
         let mut __tmp_53 = {
             (
                 Rc::new(RefCell::new(({ (*key8.borrow()) }))),
-                Rc::new(RefCell::new(Point::new_2({ 5 }, { 6 }))),
+                Rc::new(RefCell::new({
+                    let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+                    PointImpl::construct_2(&__v.as_pointer(), { 5 }, { 6 });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                })),
             )
         };
         let (__it, __inserted) =
@@ -916,5 +922,19 @@ fn main_0() -> i32 {
     );
     assert!(({ ((*pk1.borrow()) == 0) && ((*pk2.borrow()) == 0) }));
     return 0;
+}
+pub trait PointImpl {
+    fn construct_1(&self);
+    fn construct_2(&self, x: i32, y: i32);
+}
+impl PointImpl for Ptr<Point> {
+    fn construct_1(&self) {
+        field!((*self), x).write(0);
+        field!((*self), y).write(0);
+    }
+    fn construct_2(&self, mut x: i32, mut y: i32) {
+        field!((*self), x).write(x);
+        field!((*self), y).write(y);
+    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -11,7 +11,11 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     let n: Value<i32> = Rc::new(RefCell::new(n));
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*ap.borrow_mut()) = __args.decay();
-    let guard: Value<Guard_1> = Rc::new(RefCell::new(Guard_1::new({ ap.as_pointer() })));
+    let guard: Value<Guard_1> = Rc::new(RefCell::new({
+        let __v: Value<Guard_1> = Rc::new(RefCell::new(<Guard_1>::zero_init()));
+        Guard_1Impl::construct(&__v.as_pointer(), { ap.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let _dtor_guard =
         std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let mut total: i32 = 0;
@@ -26,8 +30,10 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     }
     return total;
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Destructible, Default)]
-#[cpp_from(Ptr<VaArg> , new, mut_ptr)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
+)]
+#[cpp_from(Ptr<VaArg> , construct, mut_ptr)]
 #[byte_size(16)]
 pub struct Guard_1 {
     #[offset(0)]
@@ -35,14 +41,6 @@ pub struct Guard_1 {
     pub ap: Ptr<Ptr<VaArg>>,
     #[offset(8)]
     pub active: bool,
-}
-impl Guard_1 {
-    pub fn new(val: Ptr<Ptr<VaArg>>) -> Self {
-        Self {
-            ap: (val).clone(),
-            active: true,
-        }
-    }
 }
 pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
@@ -64,7 +62,7 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     };
     return total;
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Cursor_3 {
     #[offset(0)]
@@ -81,9 +79,14 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait Guard_1Impl {
+    fn construct(&self, val: Ptr<Ptr<VaArg>>);
     fn destructor(&self);
 }
 impl Guard_1Impl for Ptr<Guard_1> {
+    fn construct(&self, val: Ptr<Ptr<VaArg>>) {
+        field!((*self), ap).write((val).clone());
+        field!((*self), active).write(true);
+    }
     fn destructor(&self) {
         if (*self).with(|__s| __s.active) {}
     }

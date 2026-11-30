@@ -477,6 +477,13 @@ impl<T> Default for Ptr<T> {
     }
 }
 
+impl<T> crate::ZeroInitialization for Ptr<T> {
+    #[inline]
+    fn zero_init() -> Self {
+        Ptr::null()
+    }
+}
+
 impl<T> Clone for Ptr<T> {
     #[inline]
     fn clone(&self) -> Self {

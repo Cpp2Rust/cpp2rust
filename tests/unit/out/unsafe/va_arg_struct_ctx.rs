@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct context {
     pub verbose: i32,
     pub last_error: i32,
@@ -24,7 +24,7 @@ pub unsafe fn set_error_0(
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg)]
+#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe)]
 pub union value {
     pub i: i32,
     pub l: i64,

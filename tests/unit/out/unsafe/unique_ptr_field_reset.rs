@@ -7,12 +7,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Data {
     pub v: i32,
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
 pub struct Holder {
     pub data: Option<Box<Data>>,
     pub n: i32,
@@ -28,12 +28,9 @@ impl Holder {
             }
         };
     }
-    pub unsafe fn move_from(_a0: *mut Holder) -> Self {
-        let mut this = Self {
-            data: (*_a0).data.take(),
-            n: (*_a0).n,
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Holder) {
+        (&raw mut self.data).write((*_a0).data.take());
+        (&raw mut self.n).write((*_a0).n);
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
         {

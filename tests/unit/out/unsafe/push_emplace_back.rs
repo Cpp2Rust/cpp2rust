@@ -7,29 +7,28 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Chunk {
     pub data: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Writer {
     pub output: *mut Vec<Chunk>,
     pub chunk: Chunk,
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct JPEGData {
     pub com_data: Vec<Vec<u8>>,
     pub app_data: Vec<Vec<u8>>,
 }
 impl JPEGData {
-    pub unsafe fn move_from(_a0: *mut JPEGData) -> Self {
-        let mut this = Self {
-            com_data: std::mem::take(&mut (*_a0).com_data),
-            app_data: std::mem::take(&mut (*_a0).app_data),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut JPEGData) {
+        (&raw mut self.com_data).write(std::mem::take(&mut (*_a0).com_data));
+        (&raw mut self.app_data).write(std::mem::take(&mut (*_a0).app_data));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut JPEGData) -> *mut JPEGData {
         {
@@ -107,57 +106,83 @@ pub unsafe fn self_ref_push_6(mut comps: *mut Vec<Chunk>) {
     };
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe)]
-#[cpp_from(i32, new_1, value)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
+#[cpp_from(i32, construct_1, value)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
 impl Pair {
-    pub unsafe fn new_2() -> Self {
-        let mut this = Self {
-            first: -1_i32,
-            second: -1_i32,
-        };
-        this
+    pub unsafe fn construct_2(&mut self) {
+        (&raw mut self.first).write(-1_i32);
+        (&raw mut self.second).write(-1_i32);
     }
-    pub unsafe fn new_1(mut a: i32) -> Self {
-        let mut this = Self {
-            first: a,
-            second: 0,
-        };
-        this
+    pub unsafe fn construct_1(&mut self, mut a: i32) {
+        (&raw mut self.first).write(a);
+        (&raw mut self.second).write(0);
     }
-    pub unsafe fn new_3(mut a: i32, mut b: i32) -> Self {
-        let mut this = Self {
-            first: a,
-            second: ((b) * (2)),
-        };
-        this
+    pub unsafe fn construct_3(&mut self, mut a: i32, mut b: i32) {
+        (&raw mut self.first).write(a);
+        (&raw mut self.second).write(((b) * (2)));
     }
 }
 impl Default for Pair {
     fn default() -> Self {
-        unsafe { Pair::new_2() }
+        unsafe {
+            {
+                let mut __v: Pair = <Pair>::zero_init();
+                Pair::construct_2(&mut __v);
+                __v
+            }
+        }
     }
 }
 pub unsafe fn emplace_ctor_args_7(mut pairs: *mut Vec<Pair>) {
-    (*pairs).push_mut(Pair::new_2());
-    (*pairs).push_mut(Pair::new_1({ 3 }));
-    (*pairs).push_mut(Pair::new_3({ 4 }, { 5 }));
+    (*pairs).push_mut({
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::construct_2(&mut __v);
+        __v
+    });
+    (*pairs).push_mut({
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::construct_1(&mut __v, { 3 });
+        __v
+    });
+    (*pairs).push_mut({
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::construct_3(&mut __v, { 4 }, { 5 });
+        __v
+    });
 }
 pub unsafe fn emplace_deque_8(mut queue: *mut Vec<Pair>) {
-    (*queue).push_mut(Pair::new_3({ 6 }, { 7 }));
-    (*queue).push_mut(Pair::new_2());
+    (*queue).push_mut({
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::construct_3(&mut __v, { 6 }, { 7 });
+        __v
+    });
+    (*queue).push_mut({
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::construct_2(&mut __v);
+        __v
+    });
 }
 pub unsafe fn emplace_scalar_9(mut values: *mut Vec<i64>, mut x: i32) {
     (*values).push_mut(0_i64);
     (*values).push_mut((x as i64));
 }
 pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut Vec<Pair>) {
-    let p: *mut Pair = (*pairs).push_mut(Pair::new_3({ 1 }, { 2 }));
+    let p: *mut Pair = (*pairs).push_mut({
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::construct_3(&mut __v, { 1 }, { 2 });
+        __v
+    });
     (*p).second = 3;
-    (*(*pairs).push_mut(Pair::new_1({ 4 }))).second += 1;
+    (*(*pairs).push_mut({
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::construct_1(&mut __v, { 4 });
+        __v
+    }))
+    .second += 1;
 }
 pub unsafe fn emplace_addr_11(values: *mut Vec<i32>) -> *mut i32 {
     return ((*values).push_mut(9));
@@ -165,33 +190,37 @@ pub unsafe fn emplace_addr_11(values: *mut Vec<i32>) -> *mut i32 {
 pub unsafe fn emplace_self_reads_12(mut values: *mut Vec<i64>, mut pairs: *mut Vec<Pair>) {
     (*values).push_mut((((*(values).cast_const()).len()) as i64));
     (*pairs).push_mut((&mut (*pairs))[(0_usize)]);
-    (*pairs).push_mut(Pair::new_3(
-        {
-            (*{
-                let __n = (*pairs).len() - 1;
-                &mut (&mut (*pairs))[__n]
-            })
-            .first
-        },
-        { (((*(pairs).cast_const()).len()) as i32) },
-    ));
+    (*pairs).push_mut({
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::construct_3(
+            &mut __v,
+            {
+                (*{
+                    let __n = (*pairs).len() - 1;
+                    &mut (&mut (*pairs))[__n]
+                })
+                .first
+            },
+            { (((*(pairs).cast_const()).len()) as i32) },
+        );
+        __v
+    });
 }
 pub unsafe fn emplace_ref_self_read_13(values: *mut Vec<i64>) -> *mut i64 {
     return (*values).push_mut((&mut (*values))[0]);
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Bytes {
     pub v: Vec<Vec<u8>>,
     pub b: [u8; 3],
 }
 impl Bytes {
-    pub unsafe fn move_from(_a0: *mut Bytes) -> Self {
-        let mut this = Self {
-            v: std::mem::take(&mut (*_a0).v),
-            b: std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).b[(__i)]),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Bytes) {
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
+        (&raw mut self.b).write(std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).b[(__i)]));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Bytes) -> *mut Bytes {
         {
@@ -222,7 +251,7 @@ pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     });
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Plain {
     pub a: i32,
     pub b: [f64; 2],
@@ -237,22 +266,24 @@ pub unsafe fn emplace_plain_15(mut v: *mut Vec<Plain>) {
 pub static mut all_counted_16: std::cell::LazyCell<*mut Vec<Counted>> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Counted {
     pub seen: usize,
 }
 impl Counted {
-    pub unsafe fn new(mut _a0: i32) -> Self {
-        let mut this = Self {
-            seen: (*(*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_16)).cast_const())
-                .len(),
-        };
-        this
+    pub unsafe fn construct(&mut self, mut _a0: i32) {
+        (&raw mut self.seen).write(
+            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_16)).cast_const()).len(),
+        );
     }
 }
 impl Counted {}
 pub unsafe fn emplace_counted_17(mut v: *mut Vec<Counted>) {
-    (*v).push_mut(Counted::new({ 1 }));
+    (*v).push_mut({
+        let mut __v: Counted = <Counted>::zero_init();
+        Counted::construct(&mut __v, { 1 });
+        __v
+    });
 }
 pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
     let mut p: *mut u8 = (*s).b.as_mut_ptr();
@@ -356,7 +387,11 @@ unsafe fn main_0() -> i32 {
     assert!(((more_pairs[(1_usize)].first) == (4)) && ((more_pairs[(1_usize)].second) == (1)));
     let mut self_values: Vec<i64> = Vec::from([7_i64]);
     let mut self_pairs: Vec<Pair> = Vec::new();
-    self_pairs.push_mut(Pair::new_3({ 1 }, { 2 }));
+    self_pairs.push_mut({
+        let mut __v: Pair = <Pair>::zero_init();
+        Pair::construct_3(&mut __v, { 1 }, { 2 });
+        __v
+    });
     (unsafe {
         emplace_self_reads_12(
             (&mut self_values as *mut Vec<i64>),

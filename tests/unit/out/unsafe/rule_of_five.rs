@@ -13,6 +13,7 @@ pub static mut moves_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(
     VaArg,
     FnPtrArg,
+    ZeroInitializationUnsafe,
     MoveCtorUnsafe,
     CppFromUnsafe,
     CopyAssignUnsafe,
@@ -20,60 +21,52 @@ pub static mut moves_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     DestructibleUnsafe,
     Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Buffer {
     pub data: [i32; 4],
     pub size: i32,
 }
 impl Buffer {
-    pub unsafe fn new(mut size: i32) -> Self {
-        let mut this = Self {
-            data: [0_i32; 4],
-            size: size,
-        };
+    pub unsafe fn construct(&mut self, mut size: i32) {
+        (&raw mut self.data).write([0_i32; 4]);
+        (&raw mut self.size).write(size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    this.data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
+                    self.data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
                 }
                 i.prefix_inc();
             }
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
-        this
     }
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
     }
-    pub unsafe fn copy_from(o: *const Buffer) -> Self {
-        let mut this = Self {
-            data: [0_i32; 4],
-            size: (*o).size,
-        };
+    pub unsafe fn copy_from(&mut self, o: *const Buffer) {
+        (&raw mut self.data).write([0_i32; 4]);
+        (&raw mut self.size).write((*o).size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    this.data[(i) as usize] = (*o).data[(i) as usize];
+                    self.data[(i) as usize] = (*o).data[(i) as usize];
                 }
                 i.prefix_inc();
             }
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
-        this
     }
-    pub unsafe fn move_from(o: *mut Buffer) -> Self {
-        let mut this = Self {
-            data: [0_i32; 4],
-            size: (*o).size,
-        };
+    pub unsafe fn move_from(&mut self, o: *mut Buffer) {
+        (&raw mut self.data).write([0_i32; 4]);
+        (&raw mut self.size).write((*o).size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    this.data[(i) as usize] = (*o).data[(i) as usize];
+                    self.data[(i) as usize] = (*o).data[(i) as usize];
                     (*o).data[(i) as usize] = -1_i32;
                 }
                 i.prefix_inc();
@@ -82,7 +75,6 @@ impl Buffer {
         (*o).size = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)).prefix_inc();
-        this
     }
     pub unsafe fn copy_assign(&mut self, o: *const Buffer) -> *mut Buffer {
         if (((self as *mut Buffer).cast_const()) == (o)) {
@@ -123,15 +115,27 @@ impl Buffer {
 }
 impl Clone for Buffer {
     fn clone(&self) -> Self {
-        unsafe { Buffer::copy_from(self as *const Buffer) }
+        unsafe {
+            let mut __v: Buffer = <Buffer>::zero_init();
+            Buffer::copy_from(&mut __v, self as *const Buffer);
+            __v
+        }
     }
 }
 pub unsafe fn make_3(mut size: i32) -> Buffer {
-    let mut b: Buffer = Buffer::new({ size });
+    let mut b: Buffer = {
+        let mut __v: Buffer = <Buffer>::zero_init();
+        Buffer::construct(&mut __v, { size });
+        __v
+    };
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
-    return Buffer::move_from({ &mut b });
+    return {
+        let mut __v: Buffer = <Buffer>::zero_init();
+        Buffer::move_from(&mut __v, { &mut b });
+        __v
+    };
 }
 pub fn main() {
     unsafe {
@@ -141,11 +145,19 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut a: Buffer = Buffer::new({ 4 });
+        let mut a: Buffer = {
+            let mut __v: Buffer = <Buffer>::zero_init();
+            Buffer::construct(&mut __v, { 4 });
+            __v
+        };
         let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });
-        let mut b: Buffer = Buffer::copy_from({ &a });
+        let mut b: Buffer = {
+            let mut __v: Buffer = <Buffer>::zero_init();
+            Buffer::copy_from(&mut __v, { &a });
+            __v
+        };
         let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });
@@ -156,7 +168,11 @@ unsafe fn main_0() -> i32 {
         );
         b.data[(0) as usize] = 100;
         assert!(((a.data[(0) as usize]) == (0)));
-        let mut c: Buffer = Buffer::move_from({ &mut a });
+        let mut c: Buffer = {
+            let mut __v: Buffer = <Buffer>::zero_init();
+            Buffer::move_from(&mut __v, { &mut a });
+            __v
+        };
         let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });

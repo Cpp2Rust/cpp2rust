@@ -13,24 +13,30 @@ pub unsafe fn bar_1(x: *mut u32) {
     (*x) = (*x).wrapping_add(1_u32);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn new_1() -> Self {
-        let mut this = Self { x: 0, y: 0 };
-        this
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.x).write(0);
+        (&raw mut self.y).write(0);
     }
-    pub unsafe fn new_2(mut x: i32, mut y: i32) -> Self {
-        let mut this = Self { x: x, y: y };
-        this
+    pub unsafe fn construct_2(&mut self, mut x: i32, mut y: i32) {
+        (&raw mut self.x).write(x);
+        (&raw mut self.y).write(y);
     }
 }
 impl Default for Point {
     fn default() -> Self {
-        unsafe { Point::new_1() }
+        unsafe {
+            {
+                let mut __v: Point = <Point>::zero_init();
+                Point::construct_1(&mut __v);
+                __v
+            }
+        }
     }
 }
 pub fn main() {
@@ -231,7 +237,11 @@ unsafe fn main_0() -> i32 {
     assert!(((m3.len()) == (4_usize)));
     let mut points: UnsafeMap<i32, (i32, Point)> = UnsafeMap::new();
     let mut point_new: (UnsafeBidirectionalIterator<(i32, Point)>, bool) =
-        points.try_emplace(key1, || Point::new_2({ 3 }, { 4 }));
+        points.try_emplace(key1, || {
+            let mut __v: Point = <Point>::zero_init();
+            Point::construct_2(&mut __v, { 3 }, { 4 });
+            __v
+        });
     assert!(((point_new.1) as bool));
     assert!(
         (((*points.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || <Point>::default())).x)
@@ -241,7 +251,11 @@ unsafe fn main_0() -> i32 {
         (((*points.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || <Point>::default())).y)
             == (4))
     );
-    points.emplace((key8, Point::new_2({ 5 }, { 6 })));
+    points.emplace((key8, {
+        let mut __v: Point = <Point>::zero_init();
+        Point::construct_2(&mut __v, { 5 }, { 6 });
+        __v
+    }));
     assert!(
         (((*points.subscript_move(&mut 8, |__k| cpp_move_unsafe!(__k), || <Point>::default())).x)
             == (5))

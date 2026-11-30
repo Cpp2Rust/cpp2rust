@@ -8,8 +8,8 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copyCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CppFromUnsafe, CopyAssignUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
+#[cpp_from(i32, construct, value)]
 pub struct HasConstexprCtor {
     pub m: i32,
 }
@@ -17,14 +17,12 @@ impl HasConstexprCtor {
     pub unsafe fn reset() {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) = 0;
     }
-    pub unsafe fn new(mut v: i32) -> Self {
-        let mut this = Self { m: v };
-        this
+    pub unsafe fn construct(&mut self, mut v: i32) {
+        (&raw mut self.m).write(v);
     }
-    pub unsafe fn copy_from(o: *const HasConstexprCtor) -> Self {
-        let mut this = Self { m: (*o).m };
+    pub unsafe fn copy_from(&mut self, o: *const HasConstexprCtor) {
+        (&raw mut self.m).write((*o).m);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)).prefix_inc();
-        this
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const HasConstexprCtor) -> *mut HasConstexprCtor {
         self.m = (*_a0).m;
@@ -33,7 +31,11 @@ impl HasConstexprCtor {
 }
 impl Clone for HasConstexprCtor {
     fn clone(&self) -> Self {
-        unsafe { HasConstexprCtor::copy_from(self as *const HasConstexprCtor) }
+        unsafe {
+            let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+            HasConstexprCtor::copy_from(&mut __v, self as *const HasConstexprCtor);
+            __v
+        }
     }
 }
 pub static mut ctorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -41,7 +43,7 @@ pub static mut copyCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CopyAssignUnsafe, DestructibleUnsafe)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructibleUnsafe)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -58,15 +60,13 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2))
         };
     }
-    pub unsafe fn new() -> Self {
-        let mut this = Self { uses: 0 };
+    pub unsafe fn construct(&mut self) {
+        (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)).prefix_inc();
-        this
     }
-    pub unsafe fn copy_from(_a0: *const LifetimeTracked) -> Self {
-        let mut this = Self { uses: 0 };
+    pub unsafe fn copy_from(&mut self, _a0: *const LifetimeTracked) {
+        (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)).prefix_inc();
-        this
     }
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_3)).prefix_inc();
@@ -82,20 +82,53 @@ impl LifetimeTracked {
 }
 impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
-        unsafe { LifetimeTracked::copy_from(self as *const LifetimeTracked) }
+        unsafe {
+            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+            LifetimeTracked::copy_from(&mut __v, self as *const LifetimeTracked);
+            __v
+        }
     }
 }
 impl Default for LifetimeTracked {
     fn default() -> Self {
-        unsafe { LifetimeTracked::new() }
+        unsafe {
+            {
+                let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+                LifetimeTracked::construct(&mut __v);
+                __v
+            }
+        }
     }
 }
 pub unsafe fn test_5() {
     (unsafe { HasConstexprCtor::reset() });
-    let arr: [HasConstexprCtor; 2] = [HasConstexprCtor::new({ 3 }), HasConstexprCtor::new({ 4 })];
+    let arr: [HasConstexprCtor; 2] = [
+        {
+            let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+            HasConstexprCtor::construct(&mut __v, { 3 });
+            __v
+        },
+        {
+            let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+            HasConstexprCtor::construct(&mut __v, { 4 });
+            __v
+        },
+    ];
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return [HasConstexprCtor::new({ 3 }), HasConstexprCtor::new({ 4 })][(1) as usize].m;
+            return [
+                {
+                    let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+                    HasConstexprCtor::construct(&mut __v, { 3 });
+                    __v
+                },
+                {
+                    let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+                    HasConstexprCtor::construct(&mut __v, { 4 });
+                    __v
+                },
+            ][(1) as usize]
+                .m;
         }
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
@@ -104,10 +137,19 @@ pub unsafe fn test_5() {
 }
 pub unsafe fn test_6() {
     (unsafe { HasConstexprCtor::reset() });
-    let k: HasConstexprCtor = HasConstexprCtor::new({ 5 });
+    let k: HasConstexprCtor = {
+        let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+        HasConstexprCtor::construct(&mut __v, { 5 });
+        __v
+    };
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
-            return HasConstexprCtor::new({ 5 }).m;
+            return {
+                let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+                HasConstexprCtor::construct(&mut __v, { 5 });
+                __v
+            }
+            .m;
         }
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)) == (0)));
@@ -116,14 +158,30 @@ pub unsafe fn test_6() {
 }
 pub unsafe fn test_7() {
     (unsafe { HasConstexprCtor::reset() });
-    let k1: HasConstexprCtor = HasConstexprCtor::new({ 7 });
-    let k2: HasConstexprCtor = HasConstexprCtor::new({ 9 });
+    let k1: HasConstexprCtor = {
+        let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+        HasConstexprCtor::construct(&mut __v, { 7 });
+        __v
+    };
+    let k2: HasConstexprCtor = {
+        let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+        HasConstexprCtor::construct(&mut __v, { 9 });
+        __v
+    };
     let mut f: FnPtr<fn(bool) -> i32> = FnPtr::<fn(bool) -> i32>::new(|mut b: bool| -> i32 {
         unsafe {
             return (if b {
-                HasConstexprCtor::new({ 7 })
+                {
+                    let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+                    HasConstexprCtor::construct(&mut __v, { 7 });
+                    __v
+                }
             } else {
-                HasConstexprCtor::new({ 9 })
+                {
+                    let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+                    HasConstexprCtor::construct(&mut __v, { 9 });
+                    __v
+                }
             })
             .m;
         }
@@ -136,12 +194,20 @@ pub unsafe fn test_7() {
 pub static mut left_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub unsafe fn test_9() {
     (unsafe { HasConstexprCtor::reset() });
-    let k: HasConstexprCtor = HasConstexprCtor::new({ 5 });
+    let k: HasConstexprCtor = {
+        let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+        HasConstexprCtor::construct(&mut __v, { 5 });
+        __v
+    };
     let mut f: FnPtr<fn() -> i32> = FnPtr::<fn() -> i32>::new(|| -> i32 {
         unsafe {
             return {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut left_8)).prefix_inc();
-                HasConstexprCtor::new({ 5 })
+                {
+                    let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+                    HasConstexprCtor::construct(&mut __v, { 5 });
+                    __v
+                }
             }
             .m;
         }
@@ -158,7 +224,7 @@ pub unsafe trait p4_1_pure_virtual_without_definition_HasPureVirtual {
     unsafe fn f(&mut self);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
 pub unsafe fn test_11() {
     let mut d: p4_1_pure_virtual_without_definition_OverridesPureVirtual =
@@ -171,7 +237,11 @@ pub unsafe fn test_11() {
 pub static mut global_12: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = LifetimeTracked::new();
+            let __static = {
+                let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+                LifetimeTracked::construct(&mut __v);
+                __v
+            };
             libcc2rs::register_static_destructor(|| {
                 DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
                     &mut *&raw mut global_12,
@@ -196,14 +266,22 @@ pub unsafe fn test_13() {
 }
 pub unsafe fn test_14() {
     (unsafe { LifetimeTracked::reset() });
-    let mut t: LifetimeTracked = LifetimeTracked::new();
+    let mut t: LifetimeTracked = {
+        let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+        LifetimeTracked::construct(&mut __v);
+        __v
+    };
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
     let r: *mut LifetimeTracked = &mut t;
     let mut f: FnPtr<fn()> = lambda_unsafe!(
         {
-            let r: LifetimeTracked = LifetimeTracked::copy_from({ r });
+            let r: LifetimeTracked = {
+                let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+                LifetimeTracked::copy_from(&mut __v, { r });
+                __v
+            };
         },
         || {
             (unsafe { LifetimeTracked::use_(&r) });
@@ -233,13 +311,25 @@ pub unsafe fn test_15() {
 }
 pub unsafe fn test_16() {
     (unsafe { HasConstexprCtor::reset() });
-    let k: HasConstexprCtor = HasConstexprCtor::new({ 5 });
+    let k: HasConstexprCtor = {
+        let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+        HasConstexprCtor::construct(&mut __v, { 5 });
+        __v
+    };
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
-            let k: HasConstexprCtor = HasConstexprCtor::copy_from({ &k });
+            let k: HasConstexprCtor = {
+                let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+                HasConstexprCtor::copy_from(&mut __v, { &k });
+                __v
+            };
         },
         || -> i32 {
-            let mut c: HasConstexprCtor = HasConstexprCtor::copy_from({ &k });
+            let mut c: HasConstexprCtor = {
+                let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
+                HasConstexprCtor::copy_from(&mut __v, { &k });
+                __v
+            };
             return c.m;
         }
     );
@@ -258,27 +348,24 @@ pub unsafe fn test_17() {
 }
 pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CppFromUnsafe, CopyAssignUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
+#[cpp_from(i32, construct, value)]
 pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     pub value: i32,
     pub scratch: i32,
 }
 impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-    pub unsafe fn new(mut v: i32) -> Self {
-        let mut this = Self {
-            value: v,
-            scratch: 0,
-        };
-        this
+    pub unsafe fn construct(&mut self, mut v: i32) {
+        (&raw mut self.value).write(v);
+        (&raw mut self.scratch).write(0);
     }
-    pub unsafe fn copy_from(o: *const p5_2_mutable_subobject_is_odr_used_HasMutableMember) -> Self {
-        let mut this = Self {
-            value: (*o).value,
-            scratch: (*o).scratch,
-        };
+    pub unsafe fn copy_from(
+        &mut self,
+        o: *const p5_2_mutable_subobject_is_odr_used_HasMutableMember,
+    ) {
+        (&raw mut self.value).write((*o).value);
+        (&raw mut self.scratch).write((*o).scratch);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)).prefix_inc();
-        this
     }
     pub unsafe fn copy_assign(
         &mut self,
@@ -292,19 +379,31 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
 impl Clone for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     fn clone(&self) -> Self {
         unsafe {
+            let mut __v: p5_2_mutable_subobject_is_odr_used_HasMutableMember =
+                <p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init();
             p5_2_mutable_subobject_is_odr_used_HasMutableMember::copy_from(
+                &mut __v,
                 self as *const p5_2_mutable_subobject_is_odr_used_HasMutableMember,
-            )
+            );
+            __v
         }
     }
 }
 pub unsafe fn test_19() {
-    let k: p5_2_mutable_subobject_is_odr_used_HasMutableMember =
-        p5_2_mutable_subobject_is_odr_used_HasMutableMember::new({ 5 });
+    let k: p5_2_mutable_subobject_is_odr_used_HasMutableMember = {
+        let mut __v: p5_2_mutable_subobject_is_odr_used_HasMutableMember =
+            <p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init();
+        p5_2_mutable_subobject_is_odr_used_HasMutableMember::construct(&mut __v, { 5 });
+        __v
+    };
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
-            let k: p5_2_mutable_subobject_is_odr_used_HasMutableMember =
-                p5_2_mutable_subobject_is_odr_used_HasMutableMember::copy_from({ &k });
+            let k: p5_2_mutable_subobject_is_odr_used_HasMutableMember = {
+                let mut __v: p5_2_mutable_subobject_is_odr_used_HasMutableMember =
+                    <p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init();
+                p5_2_mutable_subobject_is_odr_used_HasMutableMember::copy_from(&mut __v, { &k });
+                __v
+            };
         },
         || -> i32 {
             return k.value;
@@ -315,7 +414,9 @@ pub unsafe fn test_19() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)) == (1)));
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructibleUnsafe, Default,
+)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     pub a: LifetimeTracked,
     pub b: LifetimeTracked,
@@ -346,8 +447,16 @@ pub unsafe fn test_20() {
     (unsafe { LifetimeTracked::reset() });
     let mut p: p6_unevaluated_binding_needs_no_capture_HasTwoMembers =
         p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-            a: LifetimeTracked::new(),
-            b: LifetimeTracked::new(),
+            a: {
+                let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+                LifetimeTracked::construct(&mut __v);
+                __v
+            },
+            b: {
+                let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+                LifetimeTracked::construct(&mut __v);
+                __v
+            },
         };
     let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
@@ -364,7 +473,9 @@ pub unsafe fn test_20() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_4)) == (0)));
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, DestructibleUnsafe)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructibleUnsafe,
+)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
     pub n: i32,
@@ -427,7 +538,9 @@ pub unsafe fn test_22() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (0)));
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructibleUnsafe, Default,
+)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
 }
@@ -491,74 +604,97 @@ pub unsafe fn test_26() {
 }
 pub static mut t_ctors_27: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    pub unsafe fn new() -> Self {
-        let mut this = Self {};
+    pub unsafe fn construct(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut t_ctors_27)).prefix_inc();
-        this
     }
 }
 impl Default for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     fn default() -> Self {
-        unsafe { p9_destructor_not_potentially_invoked_HasUndefinedDestructor::new() }
+        unsafe {
+            {
+                let mut __v: p9_destructor_not_potentially_invoked_HasUndefinedDestructor =
+                    <p9_destructor_not_potentially_invoked_HasUndefinedDestructor>::zero_init();
+                p9_destructor_not_potentially_invoked_HasUndefinedDestructor::construct(&mut __v);
+                __v
+            }
+        }
     }
 }
 pub unsafe fn test_28() {
-    let mut p: *mut p9_destructor_not_potentially_invoked_HasUndefinedDestructor = (Box::leak(
-        Box::new(p9_destructor_not_potentially_invoked_HasUndefinedDestructor::new()),
-    )
-        as *mut p9_destructor_not_potentially_invoked_HasUndefinedDestructor);
+    let mut p: *mut p9_destructor_not_potentially_invoked_HasUndefinedDestructor =
+        (Box::leak(Box::new({
+            let mut __v: p9_destructor_not_potentially_invoked_HasUndefinedDestructor =
+                <p9_destructor_not_potentially_invoked_HasUndefinedDestructor>::zero_init();
+            p9_destructor_not_potentially_invoked_HasUndefinedDestructor::construct(&mut __v);
+            __v
+        })) as *mut p9_destructor_not_potentially_invoked_HasUndefinedDestructor);
     assert!(!((p).is_null()));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut t_ctors_27)) == (1)));
 }
 pub static mut ctor_calls_29: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(FnPtrArg)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe)]
 pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     pub value: i32,
 }
 impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    pub unsafe fn new() -> Self {
-        let mut this = Self { value: 3 };
+    pub unsafe fn construct(&mut self) {
+        (&raw mut self.value).write(3);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)).prefix_inc();
-        this
     }
 }
 impl Default for p9_unused_copy_constructor_HasUndefinedCopyCtor {
     fn default() -> Self {
-        unsafe { p9_unused_copy_constructor_HasUndefinedCopyCtor::new() }
+        unsafe {
+            {
+                let mut __v: p9_unused_copy_constructor_HasUndefinedCopyCtor =
+                    <p9_unused_copy_constructor_HasUndefinedCopyCtor>::zero_init();
+                p9_unused_copy_constructor_HasUndefinedCopyCtor::construct(&mut __v);
+                __v
+            }
+        }
     }
 }
 pub unsafe fn read_30(object: *const p9_unused_copy_constructor_HasUndefinedCopyCtor) -> i32 {
     return (*object).value;
 }
 pub unsafe fn test_31() {
-    let mut a: p9_unused_copy_constructor_HasUndefinedCopyCtor =
-        p9_unused_copy_constructor_HasUndefinedCopyCtor::new();
+    let mut a: p9_unused_copy_constructor_HasUndefinedCopyCtor = {
+        let mut __v: p9_unused_copy_constructor_HasUndefinedCopyCtor =
+            <p9_unused_copy_constructor_HasUndefinedCopyCtor>::zero_init();
+        p9_unused_copy_constructor_HasUndefinedCopyCtor::construct(&mut __v);
+        __v
+    };
     assert!(((unsafe { read_30(&a,) }) == (3)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)) == (1)));
 }
 pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    pub unsafe fn new() -> Self {
-        let mut this = Self {};
+    pub unsafe fn construct(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut m_ctors_32)).prefix_inc();
-        this
     }
 }
 impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     fn default() -> Self {
-        unsafe { p9_unused_implicit_assignment_HasUndefinedCopyAssignment::new() }
+        unsafe {
+            {
+                let mut __v: p9_unused_implicit_assignment_HasUndefinedCopyAssignment =
+                    <p9_unused_implicit_assignment_HasUndefinedCopyAssignment>::zero_init();
+                p9_unused_implicit_assignment_HasUndefinedCopyAssignment::construct(&mut __v);
+                __v
+            }
+        }
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     pub m: p9_unused_implicit_assignment_HasUndefinedCopyAssignment,
 }

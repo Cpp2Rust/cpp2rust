@@ -28,18 +28,13 @@ pub fn call_fn_5(mut f: FnPtr<fn(i32) -> usize>, mut v: i32) -> usize {
 pub fn identity_hash_6(mut v: bool) -> usize {
     return (v as usize);
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(FnPtr<fn(bool ,) -> u64 > , new, ptr)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
+#[cpp_from(FnPtr<fn(bool ,) -> u64 > , construct, ptr)]
 #[byte_size(8)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     #[offset(0)]
     #[byte_size(8)]
     pub h: FnPtr<fn(bool) -> u64>,
-}
-impl HashHolder_unsigned_long__ptr__bool__ {
-    pub fn new(h: Ptr<FnPtr<fn(bool) -> u64>>) -> Self {
-        Self { h: (h.read()) }
-    }
 }
 thread_local!(
     pub static total_7: Value<i32> = Rc::new(RefCell::new(0));
@@ -89,7 +84,15 @@ fn main_0() -> i32 {
         let __tmp_0: Value<FnPtr<fn(bool) -> u64>> = Rc::new(RefCell::new(
             (FnPtr::<fn(bool) -> usize>::new(identity_hash_6)).cast::<fn(bool) -> u64>(),
         ));
-        HashHolder_unsigned_long__ptr__bool__::new({ __tmp_0.as_pointer() })
+        {
+            let __v: Value<HashHolder_unsigned_long__ptr__bool__> = Rc::new(RefCell::new(
+                <HashHolder_unsigned_long__ptr__bool__>::zero_init(),
+            ));
+            HashHolder_unsigned_long__ptr__bool__Impl::construct(&__v.as_pointer(), {
+                __tmp_0.as_pointer()
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }
     };
     assert!((({ hh.h.call(true,) }) == 1_u64));
     let mut handler: FnPtr<fn(i32)> = FnPtr::<fn(i32)>::new(add_to_total_8);
@@ -122,6 +125,14 @@ fn main_0() -> i32 {
             == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
     );
     return 0;
+}
+pub trait HashHolder_unsigned_long__ptr__bool__Impl {
+    fn construct(&self, h: Ptr<FnPtr<fn(bool) -> u64>>);
+}
+impl HashHolder_unsigned_long__ptr__bool__Impl for Ptr<HashHolder_unsigned_long__ptr__bool__> {
+    fn construct(&self, h: Ptr<FnPtr<fn(bool) -> u64>>) {
+        field!((*self), h).write((h.read()));
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = total_7.with(|_| ());

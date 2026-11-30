@@ -6,13 +6,14 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(16)]
 pub struct shape_a {
     #[offset(0)]
     pub code: u16,
     #[offset(2)]
     #[byte_size(14)]
+    #[array_len(14)]
     pub pad: Box<[i8]>,
 }
 impl Default for shape_a {
@@ -25,7 +26,7 @@ impl Default for shape_a {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(16)]
 pub struct shape_b {
     #[offset(0)]
@@ -36,6 +37,7 @@ pub struct shape_b {
     pub hi: u32,
     #[offset(8)]
     #[byte_size(8)]
+    #[array_len(8)]
     pub fill: Box<[i8]>,
 }
 impl Default for shape_b {
@@ -50,11 +52,12 @@ impl Default for shape_b {
         }
     }
 }
-#[derive(VaArg, FnPtrArg, ByteRepr, Clone)]
+#[derive(VaArg, FnPtrArg, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(256)]
 pub struct anon_0 {
     #[offset(0)]
     #[byte_size(256)]
+    #[array_len(256)]
     __bytes: Box<[u8]>,
 }
 impl anon_0 {
@@ -75,7 +78,7 @@ impl Default for anon_0 {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(256)]
 pub struct Container {
     #[offset(0)]

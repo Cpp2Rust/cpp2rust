@@ -7,16 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Inner {
     pub values: Vec<i32>,
 }
 impl Inner {
-    pub unsafe fn move_from(_a0: *mut Inner) -> Self {
-        let mut this = Self {
-            values: std::mem::take(&mut (*_a0).values),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Inner) {
+        (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Inner) -> *mut Inner {
         {
@@ -26,18 +25,21 @@ impl Inner {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,
 }
 impl Outer {
-    pub unsafe fn move_from(_a0: *mut Outer) -> Self {
-        let mut this = Self {
-            values: std::mem::take(&mut (*_a0).values),
-            inner: Inner::move_from({ &mut (*_a0).inner }),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
+        (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
+        (&raw mut self.inner).write({
+            let mut __v: Inner = <Inner>::zero_init();
+            Inner::move_from(&mut __v, { &mut (*_a0).inner });
+            __v
+        });
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {

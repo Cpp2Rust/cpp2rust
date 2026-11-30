@@ -18,7 +18,7 @@ pub fn test_0() {
     }
     assert!((level == 5));
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(16)]
 pub struct p1_own_address_in_initializer_SelfLinked {
     #[offset(0)]
@@ -73,31 +73,27 @@ pub fn test_3() {
 pub type anon_4 = u32;
 pub const anon_4_limit: anon_4 = 13;
 pub const anon_4_above: anon_4 = 14;
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(8)]
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     #[offset(0)]
     #[byte_size(8)]
     pub name: Ptr<i8>,
 }
-impl p9_func_declared_before_function_body_RecordsConstructorName {
-    pub fn new() -> Self {
-        let __this: Value<p9_func_declared_before_function_body_RecordsConstructorName> =
-            Rc::new(RefCell::new(Self {
-                name: Ptr::<i8>::from_string_literal(b"RecordsConstructorName"),
-            }));
-        let this: Ptr<p9_func_declared_before_function_body_RecordsConstructorName> =
-            __this.as_pointer();
-        assert!(
-            (this.with(|__s| __s.name.clone())
-                == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
-        );
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
-    }
-}
 impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
     fn default() -> Self {
-        { p9_func_declared_before_function_body_RecordsConstructorName::new() }
+        {
+            {
+                let __v: Value<p9_func_declared_before_function_body_RecordsConstructorName> =
+                    Rc::new(RefCell::new(
+                        <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
+                    ));
+                p9_func_declared_before_function_body_RecordsConstructorNameImpl::construct(
+                    &__v.as_pointer(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn plain_function_5() -> Ptr<i8> {
@@ -122,8 +118,16 @@ pub fn test_6() {
         } == 0)
     );
     assert!((({ plain_function_5() }) == ({ plain_function_5() })));
-    let mut object: p9_func_declared_before_function_body_RecordsConstructorName =
-        p9_func_declared_before_function_body_RecordsConstructorName::new();
+    let mut object: p9_func_declared_before_function_body_RecordsConstructorName = {
+        let __v: Value<p9_func_declared_before_function_body_RecordsConstructorName> =
+            Rc::new(RefCell::new(
+                <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
+            ));
+        p9_func_declared_before_function_body_RecordsConstructorNameImpl::construct(
+            &__v.as_pointer(),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!(
         ({
             let mut __it1 = object.name.to_c_string_iterator();
@@ -195,5 +199,19 @@ fn main_0() -> i32 {
     ({ test_6() });
     ({ test_7() });
     return 0;
+}
+pub trait p9_func_declared_before_function_body_RecordsConstructorNameImpl {
+    fn construct(&self);
+}
+impl p9_func_declared_before_function_body_RecordsConstructorNameImpl
+    for Ptr<p9_func_declared_before_function_body_RecordsConstructorName>
+{
+    fn construct(&self) {
+        field!((*self), name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
+        assert!(
+            ((*self).with(|__s| __s.name.clone())
+                == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {}

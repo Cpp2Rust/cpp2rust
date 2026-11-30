@@ -6,13 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Data {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]
@@ -20,14 +20,6 @@ pub struct Holder {
     pub data: Option<Value<Data>>,
     #[offset(8)]
     pub n: i32,
-}
-impl Holder {
-    pub fn move_from(_a0: Ptr<Holder>) -> Self {
-        Self {
-            data: field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()),
-            n: { (*_a0.upgrade().deref()).n },
-        }
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -68,6 +60,7 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn set(&self, p: Ptr<Data>);
+    fn move_from(&self, _a0: Ptr<Holder>);
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder>;
 }
 impl HolderImpl for Ptr<Holder> {
@@ -76,6 +69,11 @@ impl HolderImpl for Ptr<Holder> {
             let _p: Ptr<_> = (p).clone();
             field_ptr!((*self), data).write(_p.to_owned_opt())
         };
+    }
+    fn move_from(&self, _a0: Ptr<Holder>) {
+        field!((*self), data)
+            .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
+        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
     }
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
         field!((*self), data).with_mut(|__b0| {

@@ -11,36 +11,35 @@ pub const E_A: E = 0;
 pub const E_B: E = 1;
 pub const E_C: E = 2;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,
 }
 #[repr(C, align(64))]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Wide {
     pub c: libc::c_char,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Grid {
     pub h: i32,
     pub row: [i32; 3],
     pub cells: [[i32; 3]; 2],
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Bag {
     pub n: i32,
     pub items: Vec<i32>,
 }
 impl Bag {
-    pub unsafe fn move_from(_a0: *mut Bag) -> Self {
-        let mut this = Self {
-            n: (*_a0).n,
-            items: std::mem::take(&mut (*_a0).items),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Bag) {
+        (&raw mut self.n).write((*_a0).n);
+        (&raw mut self.items).write(std::mem::take(&mut (*_a0).items));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Bag) -> *mut Bag {
         self.n = (*_a0).n;

@@ -7,36 +7,42 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct S {
     pub a: i32,
     pub b: bool,
 }
 impl S {
-    pub unsafe fn new() -> Self {
-        let mut this = Self { a: 11, b: true };
-        this
+    pub unsafe fn construct(&mut self) {
+        (&raw mut self.a).write(11);
+        (&raw mut self.b).write(true);
     }
 }
 impl Default for S {
     fn default() -> Self {
-        unsafe { S::new() }
+        unsafe {
+            {
+                let mut __v: S = <S>::zero_init();
+                S::construct(&mut __v);
+                __v
+            }
+        }
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Declared {
     pub v: i32,
 }
 impl Declared {}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Holder {
     pub items: [S; 2],
 }
 pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct FromStatic {
     pub v: i32,
 }
@@ -58,7 +64,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut d: *mut Declared = std::ptr::null_mut();
     assert!((d).is_null());
-    let mut s: S = S::new();
+    let mut s: S = {
+        let mut __v: S = <S>::zero_init();
+        S::construct(&mut __v);
+        __v
+    };
     assert!(((s.a) == (11)));
     assert!(((s.b as i32) == (true as i32)));
     let mut h: *mut Holder = Box::leak(

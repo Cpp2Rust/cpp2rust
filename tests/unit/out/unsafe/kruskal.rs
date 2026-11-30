@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Edge {
     pub u: i32,
     pub v: i32,
@@ -164,7 +164,7 @@ pub unsafe fn quicksort_1(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
     (unsafe { quicksort_1(arr, ((p) + (1)), end) });
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
 pub struct DisjointSet {
     pub rank: Option<Box<[i32]>>,
     pub parent: Option<Box<[i32]>>,
@@ -274,13 +274,10 @@ impl DisjointSet {
                 + (1));
         }
     }
-    pub unsafe fn move_from(_a0: *mut DisjointSet) -> Self {
-        let mut this = Self {
-            rank: (*_a0).rank.take(),
-            parent: (*_a0).parent.take(),
-            n: (*_a0).n,
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut DisjointSet) {
+        (&raw mut self.rank).write((*_a0).rank.take());
+        (&raw mut self.parent).write((*_a0).parent.take());
+        (&raw mut self.n).write((*_a0).n);
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut DisjointSet) -> *mut DisjointSet {
         {
@@ -294,20 +291,17 @@ impl DisjointSet {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
 pub struct Graph {
     pub edges: Option<Box<[Edge]>>,
     pub V: i32,
     pub E: i32,
 }
 impl Graph {
-    pub unsafe fn move_from(_a0: *mut Graph) -> Self {
-        let mut this = Self {
-            edges: (*_a0).edges.take(),
-            V: (*_a0).V,
-            E: (*_a0).E,
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Graph) {
+        (&raw mut self.edges).write((*_a0).edges.take());
+        (&raw mut self.V).write((*_a0).V);
+        (&raw mut self.E).write((*_a0).E);
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Graph) -> *mut Graph {
         {

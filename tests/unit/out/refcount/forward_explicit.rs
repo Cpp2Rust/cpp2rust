@@ -11,8 +11,8 @@ pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct Tracked {
     #[offset(0)]
@@ -22,31 +22,6 @@ pub struct Tracked {
     #[offset(8)]
     pub moves: i32,
 }
-impl Tracked {
-    pub fn new(mut v: i32) -> Self {
-        Self {
-            v: v,
-            copies: 0,
-            moves: 0,
-        }
-    }
-    pub fn copy_from(o: Ptr<Tracked>) -> Self {
-        Self {
-            v: o.with(|__s| __s.v),
-            copies: (o.with(|__s| __s.copies) + 1),
-            moves: o.with(|__s| __s.moves),
-        }
-    }
-    pub fn move_from(o: Ptr<Tracked>) -> Self {
-        let __this: Tracked = Self {
-            v: o.with(|__s| __s.v),
-            copies: o.with(|__s| __s.copies),
-            moves: (o.with(|__s| __s.moves) + 1),
-        };
-        field!(o, v).write(0);
-        __this
-    }
-}
 impl Clone for Tracked {
     fn clone(&self) -> Self {
         let __src: Value<Tracked> = Rc::new(RefCell::new(Tracked {
@@ -54,7 +29,9 @@ impl Clone for Tracked {
             copies: self.copies.clone(),
             moves: self.moves.clone(),
         }));
-        Tracked::copy_from(__src.as_pointer())
+        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
@@ -71,14 +48,22 @@ pub fn chosen_overload_3(_a0: Ptr<i32>) -> Overload {
 }
 pub fn copy_or_move_into_param_4(t: Tracked) -> Tracked {
     let t: Value<Tracked> = Rc::new(RefCell::new(t));
-    return Tracked::move_from({ t.as_pointer() });
+    return {
+        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::move_from(&__v.as_pointer(), { t.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Tracked> = Rc::new(RefCell::new(Tracked::new({ 5 })));
+    let a: Value<Tracked> = Rc::new(RefCell::new({
+        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct(&__v.as_pointer(), { 5 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!(
         ((({ chosen_overload_0(a.as_pointer(),) }) as i32) == (Overload_kLvalueOverload as i32))
     );
@@ -87,16 +72,34 @@ fn main_0() -> i32 {
         ((({ chosen_overload_1(a.as_pointer(),) }) as i32) == (Overload_kRvalueOverload as i32))
     );
     assert!(({ (*a.borrow()).v } == 5));
-    let b: Value<Tracked> = Rc::new(RefCell::new(Tracked::new({ 6 })));
-    let mut moved: Tracked =
-        ({ copy_or_move_into_param_4(Tracked::move_from({ b.as_pointer() })) });
+    let b: Value<Tracked> = Rc::new(RefCell::new({
+        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct(&__v.as_pointer(), { 6 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let mut moved: Tracked = ({
+        copy_or_move_into_param_4({
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::move_from(&__v.as_pointer(), { b.as_pointer() });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
+    });
     assert!((moved.v == 6));
     assert!((moved.copies == 0));
     assert!((moved.moves == 2));
     assert!(({ (*b.borrow()).v } == 0));
-    let c: Value<Tracked> = Rc::new(RefCell::new(Tracked::new({ 7 })));
-    let mut copied: Tracked =
-        ({ copy_or_move_into_param_4(Tracked::copy_from({ c.as_pointer() })) });
+    let c: Value<Tracked> = Rc::new(RefCell::new({
+        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct(&__v.as_pointer(), { 7 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let mut copied: Tracked = ({
+        copy_or_move_into_param_4({
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::copy_from(&__v.as_pointer(), { c.as_pointer() });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
+    });
     assert!((copied.v == 7));
     assert!((copied.copies == 1));
     assert!((copied.moves == 1));
@@ -113,5 +116,28 @@ fn main_0() -> i32 {
     );
     assert!(({ ((*i.borrow()) == 8) }));
     return 0;
+}
+pub trait TrackedImpl {
+    fn construct(&self, v: i32);
+    fn copy_from(&self, o: Ptr<Tracked>);
+    fn move_from(&self, o: Ptr<Tracked>);
+}
+impl TrackedImpl for Ptr<Tracked> {
+    fn construct(&self, mut v: i32) {
+        field!((*self), v).write(v);
+        field!((*self), copies).write(0);
+        field!((*self), moves).write(0);
+    }
+    fn copy_from(&self, o: Ptr<Tracked>) {
+        field!((*self), v).write(o.with(|__s| __s.v));
+        field!((*self), copies).write((o.with(|__s| __s.copies) + 1));
+        field!((*self), moves).write(o.with(|__s| __s.moves));
+    }
+    fn move_from(&self, o: Ptr<Tracked>) {
+        field!((*self), v).write(o.with(|__s| __s.v));
+        field!((*self), copies).write(o.with(|__s| __s.copies));
+        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
+        field!(o, v).write(0);
+    }
 }
 pub fn __cpp2rust_init_globals() {}

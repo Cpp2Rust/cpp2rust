@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct MinHeapNode {
     pub data: libc::c_char,
     pub freq: i32,
@@ -40,7 +40,7 @@ pub unsafe fn Swap_0(a: *mut MinHeapNode, b: *mut MinHeapNode) {
     };
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
 pub struct MinHeap {
     pub size: i32,
     pub capacity: i32,
@@ -234,15 +234,12 @@ impl MinHeap {
             }
         }
     }
-    pub unsafe fn move_from(_a0: *mut MinHeap) -> Self {
-        let mut this = Self {
-            size: (*_a0).size,
-            capacity: (*_a0).capacity,
-            arr: (*_a0).arr.take(),
-            next: (*_a0).next,
-            alloc: (*_a0).alloc.take(),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut MinHeap) {
+        (&raw mut self.size).write((*_a0).size);
+        (&raw mut self.capacity).write((*_a0).capacity);
+        (&raw mut self.arr).write((*_a0).arr.take());
+        (&raw mut self.next).write((*_a0).next);
+        (&raw mut self.alloc).write((*_a0).alloc.take());
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut MinHeap) -> *mut MinHeap {
         self.size = (*_a0).size;

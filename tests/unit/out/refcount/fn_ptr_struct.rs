@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(16)]
 pub struct Handler {
     #[offset(0)]
@@ -21,7 +21,7 @@ pub fn double_it_0(mut x: i32) -> i32 {
 pub fn negate_1(mut x: i32) -> i32 {
     return -x;
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(1)]
 pub struct S {}
 impl S {
@@ -35,31 +35,29 @@ impl S {
         return (x + 3);
     }
 }
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
     pub data_: i32,
 }
-impl MoveOnly {
-    pub fn new(mut data: i32) -> Self {
-        Self { data_: data }
-    }
-    pub fn move_from(x: Ptr<MoveOnly>) -> Self {
-        let __this: MoveOnly = Self {
-            data_: x.with(|__s| __s.data_),
-        };
-        field!(x, data_).write(0);
-        __this
-    }
-}
 pub fn make_move_only_2() -> MoveOnly {
-    return MoveOnly::new({ 4 });
+    return {
+        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+        MoveOnlyImpl::construct(&__v.as_pointer(), { 4 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn scale_move_only_3(x: MoveOnly) -> MoveOnly {
     let x: Value<MoveOnly> = Rc::new(RefCell::new(x));
-    return MoveOnly::new({ (({ MoveOnlyImpl::get(&x.as_pointer()) }) * 10) });
+    return {
+        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+        MoveOnlyImpl::construct(&__v.as_pointer(), {
+            (({ MoveOnlyImpl::get(&x.as_pointer()) }) * 10)
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -96,16 +94,31 @@ fn main_0() -> i32 {
     let mut sc: FnPtr<fn(MoveOnly) -> MoveOnly> =
         FnPtr::<fn(MoveOnly) -> MoveOnly>::new(scale_move_only_3);
     let n: Value<MoveOnly> = Rc::new(RefCell::new(
-        ({ sc.call(MoveOnly::move_from({ m.as_pointer() })) }),
+        ({
+            sc.call({
+                let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+                MoveOnlyImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })
+        }),
     ));
     assert!((({ MoveOnlyImpl::get(&n.as_pointer(),) }) == 40));
     assert!((({ MoveOnlyImpl::get(&m.as_pointer(),) }) == 0));
     return 0;
 }
 pub trait MoveOnlyImpl {
+    fn construct(&self, data: i32);
+    fn move_from(&self, x: Ptr<MoveOnly>);
     fn get(&self) -> i32;
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
+    fn construct(&self, mut data: i32) {
+        field!((*self), data_).write(data);
+    }
+    fn move_from(&self, x: Ptr<MoveOnly>) {
+        field!((*self), data_).write(x.with(|__s| __s.data_));
+        field!(x, data_).write(0);
+    }
     fn get(&self) -> i32 {
         return (*self).with(|__s| __s.data_);
     }

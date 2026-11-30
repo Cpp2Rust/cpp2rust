@@ -6,24 +6,22 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-impl S {}
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(16)]
 pub struct Derived {
     #[offset(8)]
     pub factor: i32,
 }
-impl Derived {}
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -39,12 +37,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new(S::new({ 1 })));
+    let s: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        SImpl::construct(&__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 1));
     ({ SImpl::set(&s.as_pointer(), 4) });
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 4));
     assert!((({ SImpl::add(&s.as_pointer(), 2,) }) == 6));
-    let derived: Value<Derived> = Rc::new(RefCell::new(Derived::new({ 3 })));
+    let derived: Value<Derived> = Rc::new(RefCell::new({
+        let __v: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
+        DerivedImpl::construct(&__v.as_pointer(), { 3 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
     assert!((({ (*base.upgrade().deref_mut()).apply(5,) }) == 15));
     let pair: Value<Pair> = Rc::new(RefCell::new(Pair {
@@ -54,16 +60,6 @@ fn main_0() -> i32 {
     assert!((({ pair_sum_1((pair.as_pointer()),) }) == 10));
     assert!((({ pair_diff_0((pair.as_pointer()),) }) == 4));
     return 0;
-}
-impl S {
-    pub fn new(mut x: i32) -> Self {
-        Self { v: x }
-    }
-}
-impl Derived {
-    pub fn new(mut factor: i32) -> Self {
-        Self { factor: factor }
-    }
 }
 impl S {}
 impl Derived {}
@@ -75,7 +71,20 @@ impl Base for Derived {
         return ({ self.factor } * x);
     }
 }
+pub trait DerivedImpl {
+    fn construct(&self, mut factor: i32) {
+        unimplemented!()
+    }
+}
+impl DerivedImpl for Ptr<Derived> {
+    fn construct(&self, mut factor: i32) {
+        field!((*self), factor).write(factor);
+    }
+}
 pub trait SImpl {
+    fn construct(&self, mut x: i32) {
+        unimplemented!()
+    }
     fn destructor(&self) {
         unimplemented!()
     }
@@ -90,6 +99,9 @@ pub trait SImpl {
 impl SImpl for Ptr<S> {
     fn get(&self) -> i32 {
         return (*self).with(|__s| __s.v);
+    }
+    fn construct(&self, mut x: i32) {
+        field!((*self), v).write(x);
     }
     fn destructor(&self) {}
     fn set(&self, mut x: i32) {

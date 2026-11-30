@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static default_constructions_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Key {
     #[offset(0)]
@@ -33,22 +33,21 @@ pub fn operator_lt_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
 pub fn operator_eq_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(4)]
 pub struct Mapped {
     #[offset(0)]
     pub value: i32,
 }
-impl Mapped {
-    pub fn new() -> Self {
-        let __this: Mapped = Self { value: 0 };
-        (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
-    }
-}
 impl Default for Mapped {
     fn default() -> Self {
-        { Mapped::new() }
+        {
+            {
+                let __v: Value<Mapped> = Rc::new(RefCell::new(<Mapped>::zero_init()));
+                MappedImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn main() {
@@ -428,6 +427,15 @@ fn main_0() -> i32 {
             != 0
     };
     return if ok { 0 } else { 1 };
+}
+pub trait MappedImpl {
+    fn construct(&self);
+}
+impl MappedImpl for Ptr<Mapped> {
+    fn construct(&self) {
+        field!((*self), value).write(0);
+        (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = default_constructions_0.with(|_| ());

@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct packed {
     #[offset(0)]
@@ -18,7 +18,7 @@ pub struct packed {
     #[offset(6)]
     pub d: i16,
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(12)]
 pub struct reordered {
     #[offset(0)]
@@ -28,7 +28,7 @@ pub struct reordered {
     #[offset(8)]
     pub c: i8,
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(16)]
 pub struct tail {
     #[offset(0)]
@@ -36,7 +36,7 @@ pub struct tail {
     #[offset(8)]
     pub b: f64,
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(24)]
 pub struct nested {
     #[offset(0)]
@@ -45,11 +45,12 @@ pub struct nested {
     #[offset(16)]
     pub c: i8,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(8)]
 pub struct array {
     #[offset(0)]
     #[byte_size(3)]
+    #[array_len(3)]
     pub name: Box<[i8]>,
     #[offset(4)]
     pub x: i32,

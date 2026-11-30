@@ -8,23 +8,20 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CopyAssignUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, Default)]
 pub struct Counted {
     pub x: i32,
     pub y: i32,
 }
 impl Counted {
-    pub unsafe fn new(mut x: i32, mut y: i32) -> Self {
-        let mut this = Self { x: x, y: y };
-        this
+    pub unsafe fn construct(&mut self, mut x: i32, mut y: i32) {
+        (&raw mut self.x).write(x);
+        (&raw mut self.y).write(y);
     }
-    pub unsafe fn copy_from(other: *const Counted) -> Self {
-        let mut this = Self {
-            x: (((*other).x) * (2)),
-            y: (((*other).y) * (2)),
-        };
+    pub unsafe fn copy_from(&mut self, other: *const Counted) {
+        (&raw mut self.x).write((((*other).x) * (2)));
+        (&raw mut self.y).write((((*other).y) * (2)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        this
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Counted) -> *mut Counted {
         self.x = (*_a0).x;
@@ -34,11 +31,19 @@ impl Counted {
 }
 impl Clone for Counted {
     fn clone(&self) -> Self {
-        unsafe { Counted::copy_from(self as *const Counted) }
+        unsafe {
+            let mut __v: Counted = <Counted>::zero_init();
+            Counted::copy_from(&mut __v, self as *const Counted);
+            __v
+        }
     }
 }
 pub unsafe fn make_counted_1() -> Counted {
-    return Counted::new({ 5 }, { 6 });
+    return {
+        let mut __v: Counted = <Counted>::zero_init();
+        Counted::construct(&mut __v, { 5 }, { 6 });
+        __v
+    };
 }
 pub fn main() {
     unsafe {
@@ -47,8 +52,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: Counted = Counted::new({ 1 }, { 2 });
-    let mut __decomp_2: Counted = Counted::copy_from({ &s });
+    let mut s: Counted = {
+        let mut __v: Counted = <Counted>::zero_init();
+        Counted::construct(&mut __v, { 1 }, { 2 });
+        __v
+    };
+    let mut __decomp_2: Counted = {
+        let mut __v: Counted = <Counted>::zero_init();
+        Counted::copy_from(&mut __v, { &s });
+        __v
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!(((__decomp_2.x) == (2)));
     assert!(((__decomp_2.y) == (4)));

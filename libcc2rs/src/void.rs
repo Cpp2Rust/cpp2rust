@@ -105,6 +105,13 @@ impl<T: ByteRepr + 'static> Ptr<T> {
     }
 }
 
+impl crate::ZeroInitialization for AnyPtr {
+    #[inline]
+    fn zero_init() -> Self {
+        AnyPtr::default()
+    }
+}
+
 impl Default for AnyPtr {
     fn default() -> Self {
         Ptr::<()>::null().to_any()

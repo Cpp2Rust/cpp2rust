@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Counter {
     pub n: i32,
 }
@@ -27,7 +27,9 @@ impl Counter {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct S {
     pub tag: i32,
     pub c: Counter,
@@ -41,14 +43,13 @@ impl S {
             Counter::add(&mut self.c, _k)
         });
     }
-    pub unsafe fn move_from(_a0: *mut S) -> Self {
-        let mut this = Self {
-            tag: (*_a0).tag,
-            c: (*_a0).c,
-            arr: std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).arr[(__i)]),
-            v: std::mem::take(&mut (*_a0).v),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut S) {
+        (&raw mut self.tag).write((*_a0).tag);
+        (&raw mut self.c).write((*_a0).c);
+        (&raw mut self.arr).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0).arr[(__i)]
+        }));
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
         self.tag = (*_a0).tag;

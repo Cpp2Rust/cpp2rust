@@ -6,13 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Counter {
     #[offset(0)]
     pub n: i32,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(40)]
 pub struct S {
     #[offset(0)]
@@ -22,22 +22,11 @@ pub struct S {
     pub c: Counter,
     #[offset(8)]
     #[byte_size(8)]
+    #[array_len(2)]
     pub arr: Box<[Counter]>,
     #[offset(16)]
     #[byte_size(24)]
     pub v: Vec<i32>,
-}
-impl S {
-    pub fn move_from(_a0: Ptr<S>) -> Self {
-        Self {
-            tag: { (*_a0.upgrade().deref()).tag },
-            c: { (*_a0.upgrade().deref()).c },
-            arr: Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-                (*_a0.upgrade().deref()).arr[(__i) as usize]
-            })),
-            v: field!(_a0, v).with_mut(std::mem::take),
-        }
-    }
 }
 impl Default for S {
     fn default() -> Self {
@@ -128,11 +117,20 @@ impl CounterImpl for Ptr<Counter> {
 }
 pub trait SImpl {
     fn bump(&self);
+    fn move_from(&self, _a0: Ptr<S>);
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S>;
 }
 impl SImpl for Ptr<S> {
     fn bump(&self) {
         ({ CounterImpl::add(&field_ptr!((*self), c), (*self).with(|__s| __s.tag)) });
+    }
+    fn move_from(&self, _a0: Ptr<S>) {
+        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
+        field!((*self), c).write({ (*_a0.upgrade().deref()).c });
+        field!((*self), arr).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).arr[(__i) as usize]
+        })));
+        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S> {
         field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });

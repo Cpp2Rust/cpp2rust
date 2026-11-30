@@ -6,31 +6,30 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-impl p1_template_constructor_from_own_type_Probe {
-    pub fn new_1(u: Ptr<p1_template_constructor_from_own_type_Probe>) -> Self {
-        Self {
-            value: (u.with(|__s| __s.value) + 1),
-        }
-    }
-}
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new_2, value)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
+#[cpp_from(i32, construct_2, value)]
 #[byte_size(4)]
 pub struct p1_template_constructor_from_own_type_Probe {
     #[offset(0)]
     pub value: i32,
 }
-impl p1_template_constructor_from_own_type_Probe {
-    pub fn new_2(mut v: i32) -> Self {
-        Self { value: v }
-    }
-}
 pub fn test_0() {
-    let probe: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
-        p1_template_constructor_from_own_type_Probe::new_2({ 22 }),
-    ));
-    let mut converted: p1_template_constructor_from_own_type_Probe =
-        p1_template_constructor_from_own_type_Probe::new_1({ probe.as_pointer() });
+    let probe: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new({
+        let __v: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
+            <p1_template_constructor_from_own_type_Probe>::zero_init(),
+        ));
+        p1_template_constructor_from_own_type_ProbeImpl::construct_2(&__v.as_pointer(), { 22 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let mut converted: p1_template_constructor_from_own_type_Probe = {
+        let __v: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
+            <p1_template_constructor_from_own_type_Probe>::zero_init(),
+        ));
+        p1_template_constructor_from_own_type_ProbeImpl::construct_1(&__v.as_pointer(), {
+            probe.as_pointer()
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((converted.value == 23));
 }
 pub fn main() {
@@ -40,5 +39,19 @@ pub fn main() {
 fn main_0() -> i32 {
     ({ test_0() });
     return 0;
+}
+pub trait p1_template_constructor_from_own_type_ProbeImpl {
+    fn construct_1(&self, u: Ptr<p1_template_constructor_from_own_type_Probe>);
+    fn construct_2(&self, v: i32);
+}
+impl p1_template_constructor_from_own_type_ProbeImpl
+    for Ptr<p1_template_constructor_from_own_type_Probe>
+{
+    fn construct_1(&self, u: Ptr<p1_template_constructor_from_own_type_Probe>) {
+        field!((*self), value).write((u.with(|__s| __s.value) + 1));
+    }
+    fn construct_2(&self, mut v: i32) {
+        field!((*self), value).write(v);
+    }
 }
 pub fn __cpp2rust_init_globals() {}

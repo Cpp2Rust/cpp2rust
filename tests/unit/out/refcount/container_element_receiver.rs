@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, Default)]
 #[byte_size(32)]
 pub struct Holder {
     #[offset(0)]
@@ -15,14 +15,6 @@ pub struct Holder {
     #[offset(8)]
     #[byte_size(24)]
     pub vec_: Vec<i32>,
-}
-impl Holder {
-    pub fn move_from(_a0: Ptr<Holder>) -> Self {
-        Self {
-            ref_: ({ (*_a0.upgrade().deref()).ref_.clone() }).clone(),
-            vec_: field!(_a0, vec_).with_mut(std::mem::take),
-        }
-    }
 }
 pub fn pick_0(a: Ptr<Vec<i32>>, b: Ptr<Vec<i32>>, mut first: bool) -> Ptr<Vec<i32>> {
     return if first { (a).clone() } else { (b).clone() };
@@ -139,5 +131,14 @@ fn main_0() -> i32 {
     );
     assert!((({ sum_1(v.as_pointer(),) }) == 7));
     return 0;
+}
+pub trait HolderImpl {
+    fn move_from(&self, _a0: Ptr<Holder>);
+}
+impl HolderImpl for Ptr<Holder> {
+    fn move_from(&self, _a0: Ptr<Holder>) {
+        field!((*self), ref_).write(({ (*_a0.upgrade().deref()).ref_.clone() }).clone());
+        field!((*self), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

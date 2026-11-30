@@ -7,18 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe)]
 pub struct UserDefined {
     pub a: [i32; 1],
     pub v: Vec<i32>,
 }
 impl UserDefined {
-    pub unsafe fn move_from(_a0: *mut UserDefined) -> Self {
-        let mut this = Self {
-            a: (*_a0).a.clone(),
-            v: std::mem::take(&mut (*_a0).v),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut UserDefined) {
+        (&raw mut self.a).write((*_a0).a.clone());
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut UserDefined) -> *mut UserDefined {
         {
@@ -43,7 +40,7 @@ impl Default for UserDefined {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,
 }

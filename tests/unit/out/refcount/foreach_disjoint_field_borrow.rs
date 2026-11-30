@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -14,14 +16,6 @@ pub struct S {
     pub v: Vec<i32>,
     #[offset(24)]
     pub a: i32,
-}
-impl S {
-    pub fn move_from(_a0: Ptr<S>) -> Self {
-        Self {
-            v: field!(_a0, v).with_mut(std::mem::take),
-            a: { (*_a0.upgrade().deref()).a },
-        }
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -43,9 +37,14 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait SImpl {
+    fn move_from(&self, _a0: Ptr<S>);
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S>;
 }
 impl SImpl for Ptr<S> {
+    fn move_from(&self, _a0: Ptr<S>) {
+        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
+        field!((*self), a).write({ (*_a0.upgrade().deref()).a });
+    }
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S> {
         field!((*self), v).with_mut(|__b0| {
             (*__b0) = field!(_a0, v).with_mut(std::mem::take);

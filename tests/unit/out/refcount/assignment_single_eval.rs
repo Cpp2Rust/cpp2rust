@@ -810,21 +810,21 @@ pub fn test_reference_members_9() {
         (*other.borrow())
     );
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Slot_6 {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Ptr<u32>,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Slot_8 {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Ptr<i16>,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Slot_10 {
     #[offset(0)]
@@ -889,7 +889,7 @@ pub fn test_pointer_elements_11() {
     };
     printf!(b"pointer increments %d %d\n", (*index.borrow()), value);
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Holder_12 {
     #[offset(0)]
@@ -923,7 +923,7 @@ pub fn test_reference_pointer_13() {
         (({ (result).clone() } == { (second.as_pointer()) }) as i32)
     );
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Node_14 {
     #[offset(0)]
@@ -1020,26 +1020,26 @@ pub fn test_reference_subfields_18() {
         ({ (*other.borrow()).value } as i32)
     );
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Index_16 {
     #[offset(0)]
     pub value: u32,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Slot_17 {
     #[offset(0)]
     #[byte_size(8)]
     pub ref_: Ptr<Index_16>,
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(2)]
 pub struct Index_19 {
     #[offset(0)]
     pub value: i16,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Slot_20 {
     #[offset(0)]
@@ -1081,13 +1081,13 @@ pub fn observe_global_23(mut assigned: i32) -> i32 {
 pub fn observe_24(mut assigned: i32, mut stored: Ptr<i32>) -> i32 {
     return ({ assigned } + { (stored.read()) });
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct GlobalRecord_Inner {
     #[offset(0)]
     pub value: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct GlobalRecord {
     #[offset(0)]
@@ -1328,13 +1328,13 @@ thread_local!(
 thread_local!(
     static flag_31: Value<bool> = Rc::new(RefCell::new(false));
 );
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Record_32 {
     #[offset(0)]
     pub value: i32,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Link_33 {
     #[offset(0)]
@@ -1345,7 +1345,7 @@ thread_local!(
     pub static selected_values_34: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::new([0_u32, 20_u32, 30_u32])));
 );
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(1)]
 pub struct IndexedBinding {}
 pub fn test_binding_35() {
@@ -1580,7 +1580,7 @@ thread_local!(
         Box::new([20_u32, 30_u32]),
     ])));
 );
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(12)]
 pub struct IndexedMember {
     #[offset(0)]
@@ -1941,7 +1941,7 @@ thread_local!(
         scoped_values_52.with(|v| v.decay()),
     ])));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct PointerSelector {
     #[offset(0)]
@@ -2142,21 +2142,16 @@ pub fn test_stable_containers_58() {
     });
     printf!(b"nonflat values %u %u\n", iterator_value, mapped_value);
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(24)]
 pub struct Counts_59 {
     #[offset(0)]
     #[byte_size(24)]
     pub counts: Vec<u32>,
 }
-impl Counts_59 {
-    pub fn move_from(_a0: Ptr<Counts_59>) -> Self {
-        Self {
-            counts: field!(_a0, counts).with_mut(std::mem::take),
-        }
-    }
-}
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Pair_60 {
     #[offset(0)]
@@ -2467,17 +2462,18 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Index_62 {
     #[offset(0)]
     pub value: i32,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(12)]
 pub struct Owner_63 {
     #[offset(0)]
     #[byte_size(8)]
+    #[array_len(2)]
     pub values: Box<[i32]>,
     #[offset(8)]
     pub index: i32,
@@ -2493,9 +2489,13 @@ impl Default for Owner_63 {
     }
 }
 pub trait Counts_59Impl {
+    fn move_from(&self, _a0: Ptr<Counts_59>);
     fn move_assign(&self, _a0: Ptr<Counts_59>) -> Ptr<Counts_59>;
 }
 impl Counts_59Impl for Ptr<Counts_59> {
+    fn move_from(&self, _a0: Ptr<Counts_59>) {
+        field!((*self), counts).write(field!(_a0, counts).with_mut(std::mem::take));
+    }
     fn move_assign(&self, _a0: Ptr<Counts_59>) -> Ptr<Counts_59> {
         field!((*self), counts).with_mut(|__b0| {
             (*__b0) = field!(_a0, counts).with_mut(std::mem::take);

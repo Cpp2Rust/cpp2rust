@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, CopyAssign, Destructible)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssign, Destructible)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -43,31 +43,30 @@ impl LifetimeTracked {
             }
         });
     }
-    pub fn new() -> Self {
-        let __this: LifetimeTracked = Self { uses: 0 };
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
-    }
-    pub fn copy_from(_a0: Ptr<LifetimeTracked>) -> Self {
-        let __this: LifetimeTracked = Self { uses: 0 };
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
-    }
 }
 impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
         let __src: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked {
             uses: self.uses.clone(),
         }));
-        LifetimeTracked::copy_from(__src.as_pointer())
+        let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 impl Default for LifetimeTracked {
     fn default() -> Self {
-        { LifetimeTracked::new() }
+        {
+            {
+                let __v: Value<LifetimeTracked> =
+                    Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+                LifetimeTrackedImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructible, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
@@ -84,7 +83,11 @@ pub fn count_10() -> i32 {
 }
 thread_local!(
     static t_5: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+            LifetimeTrackedImpl::construct(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(t_5.with(Value::clone).as_pointer())
         });
@@ -96,7 +99,11 @@ thread_local!(
 );
 thread_local!(
     static t_8: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+            LifetimeTrackedImpl::construct(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(t_8.with(Value::clone).as_pointer())
         });
@@ -108,7 +115,11 @@ thread_local!(
 );
 thread_local!(
     static t_11: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+            LifetimeTrackedImpl::construct(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(t_11.with(Value::clone).as_pointer())
         });
@@ -145,7 +156,7 @@ fn main_0() -> i32 {
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 4));
     return 0;
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(1)]
 pub struct S_14 {}
 pub fn count_18() -> i32 {
@@ -153,7 +164,11 @@ pub fn count_18() -> i32 {
 }
 thread_local!(
     static t_19: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new(LifetimeTracked::new()));
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+            LifetimeTrackedImpl::construct(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(t_19.with(Value::clone).as_pointer())
         });
@@ -172,7 +187,7 @@ pub fn b_count_long_17() -> i32 {
 pub fn b_count_local_15() -> i32 {
     return ({ count_18() });
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(1)]
 pub struct S_21 {}
 pub trait AssertsDtorCountAtExitImpl {
@@ -184,11 +199,21 @@ impl AssertsDtorCountAtExitImpl for Ptr<AssertsDtorCountAtExit> {
     }
 }
 pub trait LifetimeTrackedImpl {
+    fn construct(&self);
+    fn copy_from(&self, _a0: Ptr<LifetimeTracked>);
     fn destructor(&self);
     fn use_(&self);
     fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked>;
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
+    fn construct(&self) {
+        field!((*self), uses).write(0);
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    fn copy_from(&self, _a0: Ptr<LifetimeTracked>) {
+        field!((*self), uses).write(0);
+        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn destructor(&self) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }

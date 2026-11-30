@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -14,28 +14,29 @@ pub struct S {
     #[offset(4)]
     pub b: bool,
 }
-impl S {
-    pub fn new() -> Self {
-        Self { a: 11, b: true }
-    }
-}
 impl Default for S {
     fn default() -> Self {
-        { S::new() }
+        {
+            {
+                let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+                SImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Declared {
     #[offset(0)]
     pub v: i32,
 }
-impl Declared {}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]
     #[byte_size(16)]
+    #[array_len(2)]
     pub items: Box<[S]>,
 }
 impl Default for Holder {
@@ -50,7 +51,7 @@ impl Default for Holder {
 thread_local!(
     pub static kInit_0: Value<i32> = Rc::new(RefCell::new(3));
 );
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(4)]
 pub struct FromStatic {
     #[offset(0)]
@@ -72,7 +73,11 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut d: Ptr<Declared> = Ptr::<Declared>::null();
     assert!((d).is_null());
-    let mut s: S = S::new();
+    let mut s: S = {
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        SImpl::construct(&__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((s.a == 11));
     assert!(((s.b as i32) == (true as i32)));
     let mut h: Ptr<Holder> = Ptr::alloc_array(
@@ -90,6 +95,21 @@ fn main_0() -> i32 {
     assert!((elem!(fs, 1).with(|__s| __s.v) == 3));
     fs.delete();
     return 0;
+}
+pub trait DeclaredImpl {
+    fn construct(&self) {
+        unimplemented!()
+    }
+}
+impl DeclaredImpl for Ptr<Declared> {}
+pub trait SImpl {
+    fn construct(&self);
+}
+impl SImpl for Ptr<S> {
+    fn construct(&self) {
+        field!((*self), a).write(11);
+        field!((*self), b).write(true);
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = kInit_0.with(|_| ());

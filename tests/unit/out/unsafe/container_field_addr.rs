@@ -7,18 +7,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct S {
     pub tag: i32,
     pub v: Vec<i32>,
 }
 impl S {
-    pub unsafe fn move_from(_a0: *mut S) -> Self {
-        let mut this = Self {
-            tag: (*_a0).tag,
-            v: std::mem::take(&mut (*_a0).v),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut S) {
+        (&raw mut self.tag).write((*_a0).tag);
+        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
         self.tag = (*_a0).tag;

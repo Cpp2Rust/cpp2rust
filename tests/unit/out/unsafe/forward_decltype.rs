@@ -10,43 +10,38 @@ pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[cpp_from(i32, construct, value)]
 pub struct Tracked {
     pub v: i32,
     pub copies: i32,
     pub moves: i32,
 }
 impl Tracked {
-    pub unsafe fn new(mut v: i32) -> Self {
-        let mut this = Self {
-            v: v,
-            copies: 0,
-            moves: 0,
-        };
-        this
+    pub unsafe fn construct(&mut self, mut v: i32) {
+        (&raw mut self.v).write(v);
+        (&raw mut self.copies).write(0);
+        (&raw mut self.moves).write(0);
     }
-    pub unsafe fn copy_from(o: *const Tracked) -> Self {
-        let mut this = Self {
-            v: (*o).v,
-            copies: (((*o).copies) + (1)),
-            moves: (*o).moves,
-        };
-        this
+    pub unsafe fn copy_from(&mut self, o: *const Tracked) {
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((((*o).copies) + (1)));
+        (&raw mut self.moves).write((*o).moves);
     }
-    pub unsafe fn move_from(o: *mut Tracked) -> Self {
-        let mut this = Self {
-            v: (*o).v,
-            copies: (*o).copies,
-            moves: (((*o).moves) + (1)),
-        };
+    pub unsafe fn move_from(&mut self, o: *mut Tracked) {
+        (&raw mut self.v).write((*o).v);
+        (&raw mut self.copies).write((*o).copies);
+        (&raw mut self.moves).write((((*o).moves) + (1)));
         (*o).v = 0;
-        this
     }
 }
 impl Clone for Tracked {
     fn clone(&self) -> Self {
-        unsafe { Tracked::copy_from(self as *const Tracked) }
+        unsafe {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::copy_from(&mut __v, self as *const Tracked);
+            __v
+        }
     }
 }
 pub unsafe fn chosen_overload_0(_a0: *const Tracked) -> Overload {
@@ -78,34 +73,58 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Tracked = Tracked::new({ 3 });
+    let mut a: Tracked = {
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::construct(&mut __v, { 3 });
+        __v
+    };
     assert!(
         (((unsafe { forward_by_decltype_2(&mut a,) }) as i32) == (Overload_kLvalueOverload as i32))
     );
     assert!(((a.v) == (3)));
     assert!(
         (((unsafe {
-            let mut _x: Tracked = Tracked::new({ 4 });
+            let mut _x: Tracked = {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct(&mut __v, { 4 });
+                __v
+            };
             forward_by_decltype_3(&mut _x)
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let mut b: Tracked = Tracked::new({ 5 });
+    let mut b: Tracked = {
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::construct(&mut __v, { 5 });
+        __v
+    };
     assert!(
         (((unsafe { forward_abbreviated_4(&mut b,) }) as i32) == (Overload_kLvalueOverload as i32))
     );
     assert!(((b.v) == (5)));
     assert!(
         (((unsafe {
-            let mut _x: Tracked = Tracked::new({ 6 });
+            let mut _x: Tracked = {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct(&mut __v, { 6 });
+                __v
+            };
             forward_abbreviated_5(&mut _x)
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let mut c: Tracked = Tracked::new({ 7 });
+    let mut c: Tracked = {
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::construct(&mut __v, { 7 });
+        __v
+    };
     assert!(
         ((unsafe {
-            let mut _args_1: Tracked = Tracked::new({ 8 });
+            let mut _args_1: Tracked = {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct(&mut __v, { 8 });
+                __v
+            };
             forward_abbreviated_pack_6(&mut c, &mut _args_1)
         }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
     );

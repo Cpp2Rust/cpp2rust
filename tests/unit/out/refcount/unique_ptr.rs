@@ -6,21 +6,14 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
 #[byte_size(8)]
 pub struct SafePointer {
     #[offset(0)]
     #[byte_size(8)]
     pub ptr: Option<Value<i32>>,
 }
-impl SafePointer {
-    pub fn move_from(_a0: Ptr<SafePointer>) -> Self {
-        Self {
-            ptr: field!(_a0, ptr).with_mut(|__v: &mut Option<Value<i32>>| __v.take()),
-        }
-    }
-}
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -235,6 +228,7 @@ impl PairImpl for Ptr<Pair> {
 }
 pub trait SafePointerImpl {
     fn inc(&self);
+    fn move_from(&self, _a0: Ptr<SafePointer>);
     fn move_assign(&self, _a0: Ptr<SafePointer>) -> Ptr<SafePointer>;
 }
 impl SafePointerImpl for Ptr<SafePointer> {
@@ -245,6 +239,10 @@ impl SafePointerImpl for Ptr<SafePointer> {
             .with_mut(|__v| {
                 __v.prefix_inc();
             });
+    }
+    fn move_from(&self, _a0: Ptr<SafePointer>) {
+        field!((*self), ptr)
+            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
     fn move_assign(&self, _a0: Ptr<SafePointer>) -> Ptr<SafePointer> {
         field!((*self), ptr).with_mut(|__b0| {

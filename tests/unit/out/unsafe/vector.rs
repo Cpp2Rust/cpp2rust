@@ -7,24 +7,23 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct S {
     pub x: i32,
 }
 pub unsafe fn copy_0(mut copy_vector: Vec<i32>) {}
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+)]
 pub struct Foo {
     pub a: Vec<i32>,
     pub b: Vec<i32>,
 }
 impl Foo {
-    pub unsafe fn move_from(_a0: *mut Foo) -> Self {
-        let mut this = Self {
-            a: std::mem::take(&mut (*_a0).a),
-            b: std::mem::take(&mut (*_a0).b),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Foo) {
+        (&raw mut self.a).write(std::mem::take(&mut (*_a0).a));
+        (&raw mut self.b).write(std::mem::take(&mut (*_a0).b));
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Foo) -> *mut Foo {
         {

@@ -7,19 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn unused_param_0(mut x: i32) {}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(24)]
 pub struct NonTrivial {
     #[offset(0)]
     #[byte_size(24)]
     pub data: Vec<i32>,
-}
-impl NonTrivial {
-    pub fn move_from(_a0: Ptr<NonTrivial>) -> Self {
-        Self {
-            data: field!(_a0, data).with_mut(std::mem::take),
-        }
-    }
 }
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
@@ -30,25 +25,18 @@ pub fn bump_and_return_4() -> i32 {
     (*side_effect_counter_3.with(Value::clone).borrow_mut()).prefix_inc();
     return side_effect_counter_3.with(|rc| *rc.borrow());
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
     pub field: i32,
 }
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
 #[byte_size(8)]
 pub struct NonCopyable {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Option<Value<i32>>,
-}
-impl NonCopyable {
-    pub fn move_from(_a0: Ptr<NonCopyable>) -> Self {
-        Self {
-            value: field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()),
-        }
-    }
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
 pub fn main() {
@@ -110,9 +98,14 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait NonCopyableImpl {
+    fn move_from(&self, _a0: Ptr<NonCopyable>);
     fn move_assign(&self, _a0: Ptr<NonCopyable>) -> Ptr<NonCopyable>;
 }
 impl NonCopyableImpl for Ptr<NonCopyable> {
+    fn move_from(&self, _a0: Ptr<NonCopyable>) {
+        field!((*self), value)
+            .write(field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+    }
     fn move_assign(&self, _a0: Ptr<NonCopyable>) -> Ptr<NonCopyable> {
         field!((*self), value).with_mut(|__b0| {
             (*__b0) = field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
@@ -121,9 +114,13 @@ impl NonCopyableImpl for Ptr<NonCopyable> {
     }
 }
 pub trait NonTrivialImpl {
+    fn move_from(&self, _a0: Ptr<NonTrivial>);
     fn move_assign(&self, _a0: Ptr<NonTrivial>) -> Ptr<NonTrivial>;
 }
 impl NonTrivialImpl for Ptr<NonTrivial> {
+    fn move_from(&self, _a0: Ptr<NonTrivial>) {
+        field!((*self), data).write(field!(_a0, data).with_mut(std::mem::take));
+    }
     fn move_assign(&self, _a0: Ptr<NonTrivial>) -> Ptr<NonTrivial> {
         field!((*self), data).with_mut(|__b0| {
             (*__b0) = field!(_a0, data).with_mut(std::mem::take);

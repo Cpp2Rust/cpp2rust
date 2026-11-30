@@ -8,28 +8,32 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, MoveCtorUnsafe, CppFromUnsafe, CopyAssignUnsafe, MoveAssignUnsafe)]
-#[cpp_from(i32, new_1, value)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    MoveCtorUnsafe,
+    CppFromUnsafe,
+    CopyAssignUnsafe,
+    MoveAssignUnsafe,
+)]
+#[cpp_from(i32, construct_1, value)]
 pub struct Tracked {
     pub v: i32,
 }
 impl Tracked {
-    pub unsafe fn new_2() -> Self {
-        let mut this = Self { v: 0 };
-        this
+    pub unsafe fn construct_2(&mut self) {
+        (&raw mut self.v).write(0);
     }
-    pub unsafe fn new_1(mut v: i32) -> Self {
-        let mut this = Self { v: v };
-        this
+    pub unsafe fn construct_1(&mut self, mut v: i32) {
+        (&raw mut self.v).write(v);
     }
-    pub unsafe fn copy_from(o: *const Tracked) -> Self {
-        let mut this = Self { v: (*o).v };
+    pub unsafe fn copy_from(&mut self, o: *const Tracked) {
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        this
     }
-    pub unsafe fn move_from(o: *mut Tracked) -> Self {
-        let mut this = Self { v: (*o).v };
-        this
+    pub unsafe fn move_from(&mut self, o: *mut Tracked) {
+        (&raw mut self.v).write((*o).v);
     }
     pub unsafe fn copy_assign(&mut self, o: *const Tracked) -> *mut Tracked {
         self.v = (*o).v;
@@ -43,27 +47,51 @@ impl Tracked {
 }
 impl Clone for Tracked {
     fn clone(&self) -> Self {
-        unsafe { Tracked::copy_from(self as *const Tracked) }
+        unsafe {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::copy_from(&mut __v, self as *const Tracked);
+            __v
+        }
     }
 }
 impl Default for Tracked {
     fn default() -> Self {
-        unsafe { Tracked::new_2() }
+        unsafe {
+            {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct_2(&mut __v);
+                __v
+            }
+        }
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, CopyAssignUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    MoveCtorUnsafe,
+    CopyAssignUnsafe,
+    MoveAssignUnsafe,
+    Default,
+)]
 pub struct Pair {
     pub x: Tracked,
     pub y: Tracked,
 }
 impl Pair {
-    pub unsafe fn move_from(_a0: *mut Pair) -> Self {
-        let mut this = Self {
-            x: Tracked::move_from({ &mut (*_a0).x }),
-            y: Tracked::move_from({ &mut (*_a0).y }),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Pair) {
+        (&raw mut self.x).write({
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::move_from(&mut __v, { &mut (*_a0).x });
+            __v
+        });
+        (&raw mut self.y).write({
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::move_from(&mut __v, { &mut (*_a0).y });
+            __v
+        });
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Pair) -> *mut Pair {
         (unsafe {
@@ -89,22 +117,32 @@ impl Pair {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, CopyAssignUnsafe, MoveAssignUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    MoveCtorUnsafe,
+    CopyAssignUnsafe,
+    MoveAssignUnsafe,
+    Default,
+)]
 pub struct Arrays {
     pub a: [Tracked; 2],
     pub b: [Tracked; 2],
 }
 impl Arrays {
-    pub unsafe fn move_from(_a0: *mut Arrays) -> Self {
-        let mut this = Self {
-            a: std::array::from_fn::<_, 2, _>(|__i: usize| {
-                Tracked::move_from({ &mut (*_a0).a[(__i)] })
-            }),
-            b: std::array::from_fn::<_, 2, _>(|__i: usize| {
-                Tracked::move_from({ &mut (*_a0).b[(__i)] })
-            }),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Arrays) {
+        (&raw mut self.a).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::move_from(&mut __v, { &mut (*_a0).a[(__i)] });
+            __v
+        }));
+        (&raw mut self.b).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::move_from(&mut __v, { &mut (*_a0).b[(__i)] });
+            __v
+        }));
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const Arrays) -> *mut Arrays {
         {
@@ -166,20 +204,26 @@ pub static mut copy_only_copies_1: std::cell::LazyCell<i32> =
 pub static mut copy_only_dtors_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, CppFromUnsafe, CopyAssignUnsafe, DestructibleUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    CopyAssignUnsafe,
+    DestructibleUnsafe,
+    Default,
+)]
+#[cpp_from(i32, construct, value)]
 pub struct CopyOnly {
     pub v: i32,
 }
 impl CopyOnly {
-    pub unsafe fn new(mut v: i32) -> Self {
-        let mut this = Self { v: v };
-        this
+    pub unsafe fn construct(&mut self, mut v: i32) {
+        (&raw mut self.v).write(v);
     }
-    pub unsafe fn copy_from(o: *const CopyOnly) -> Self {
-        let mut this = Self { v: (*o).v };
+    pub unsafe fn copy_from(&mut self, o: *const CopyOnly) {
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)).prefix_inc();
-        this
     }
     pub unsafe fn destructor(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)).prefix_inc();
@@ -192,11 +236,17 @@ impl CopyOnly {
 }
 impl Clone for CopyOnly {
     fn clone(&self) -> Self {
-        unsafe { CopyOnly::copy_from(self as *const CopyOnly) }
+        unsafe {
+            let mut __v: CopyOnly = <CopyOnly>::zero_init();
+            CopyOnly::copy_from(&mut __v, self as *const CopyOnly);
+            __v
+        }
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, CopyAssignUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructibleUnsafe, Default,
+)]
 pub struct CopyOnlyPair {
     pub x: CopyOnly,
     pub y: CopyOnly,
@@ -227,6 +277,7 @@ pub static mut moved_dtors_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
 #[derive(
     VaArg,
     FnPtrArg,
+    ZeroInitializationUnsafe,
     MoveCtorUnsafe,
     CppFromUnsafe,
     CopyAssignUnsafe,
@@ -234,25 +285,22 @@ pub static mut moved_dtors_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     DestructibleUnsafe,
     Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Moved {
     pub v: i32,
 }
 impl Moved {
-    pub unsafe fn new(mut v: i32) -> Self {
-        let mut this = Self { v: v };
-        this
+    pub unsafe fn construct(&mut self, mut v: i32) {
+        (&raw mut self.v).write(v);
     }
-    pub unsafe fn copy_from(o: *const Moved) -> Self {
-        let mut this = Self { v: (*o).v };
+    pub unsafe fn copy_from(&mut self, o: *const Moved) {
+        (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        this
     }
-    pub unsafe fn move_from(o: *mut Moved) -> Self {
-        let mut this = Self { v: (*o).v };
+    pub unsafe fn move_from(&mut self, o: *mut Moved) {
+        (&raw mut self.v).write((*o).v);
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
-        this
     }
     pub unsafe fn copy_assign(&mut self, o: *const Moved) -> *mut Moved {
         self.v = (*o).v;
@@ -271,7 +319,11 @@ impl Moved {
 }
 impl Clone for Moved {
     fn clone(&self) -> Self {
-        unsafe { Moved::copy_from(self as *const Moved) }
+        unsafe {
+            let mut __v: Moved = <Moved>::zero_init();
+            Moved::copy_from(&mut __v, self as *const Moved);
+            __v
+        }
     }
 }
 #[repr(C)]
@@ -279,6 +331,7 @@ impl Clone for Moved {
     Clone,
     VaArg,
     FnPtrArg,
+    ZeroInitializationUnsafe,
     MoveCtorUnsafe,
     CopyAssignUnsafe,
     MoveAssignUnsafe,
@@ -290,12 +343,17 @@ pub struct MovedPair {
     pub y: Moved,
 }
 impl MovedPair {
-    pub unsafe fn move_from(_a0: *mut MovedPair) -> Self {
-        let mut this = Self {
-            x: Moved::move_from({ &mut (*_a0).x }),
-            y: Moved::move_from({ &mut (*_a0).y }),
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut MovedPair) {
+        (&raw mut self.x).write({
+            let mut __v: Moved = <Moved>::zero_init();
+            Moved::move_from(&mut __v, { &mut (*_a0).x });
+            __v
+        });
+        (&raw mut self.y).write({
+            let mut __v: Moved = <Moved>::zero_init();
+            Moved::move_from(&mut __v, { &mut (*_a0).y });
+            __v
+        });
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const MovedPair) -> *mut MovedPair {
         (unsafe {
@@ -340,14 +398,13 @@ pub unsafe fn swapped_once_6() -> bool {
     return ok;
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
 pub struct Owner {
     pub p: Option<Box<i32>>,
 }
 impl Owner {
-    pub unsafe fn move_from(_a0: *mut Owner) -> Self {
-        let mut this = Self { p: (*_a0).p.take() };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut Owner) {
+        (&raw mut self.p).write((*_a0).p.take());
     }
     pub unsafe fn move_assign(&mut self, _a0: *mut Owner) -> *mut Owner {
         {
@@ -363,21 +420,37 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Tracked = Tracked::new_1({ 1 });
-    let mut b: Tracked = Tracked::new_1({ 2 });
+    let mut a: Tracked = {
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::construct_1(&mut __v, { 1 });
+        __v
+    };
+    let mut b: Tracked = {
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::construct_1(&mut __v, { 2 });
+        __v
+    };
     cpp_swap_unsafe!(&mut a, &mut b);
     assert!(((a.v) == (2)) && ((b.v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut m1: UnsafeMap<i32, (i32, Tracked)> = UnsafeMap::new();
     (unsafe {
-        let mut _o: Tracked = Tracked::new_1({ 10 });
+        let mut _o: Tracked = {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_1(&mut __v, { 10 });
+            __v
+        };
         Tracked::move_assign(
             &mut (*m1.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || <Tracked>::default())),
             &mut _o,
         )
     });
     (unsafe {
-        let mut _o: Tracked = Tracked::new_1({ 20 });
+        let mut _o: Tracked = {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_1(&mut __v, { 20 });
+            __v
+        };
         Tracked::move_assign(
             &mut (*m1.subscript_move(&mut 2, |__k| cpp_move_unsafe!(__k), || <Tracked>::default())),
             &mut _o,
@@ -385,7 +458,11 @@ unsafe fn main_0() -> i32 {
     });
     let mut m2: UnsafeMap<i32, (i32, Tracked)> = UnsafeMap::new();
     (unsafe {
-        let mut _o: Tracked = Tracked::new_1({ 30 });
+        let mut _o: Tracked = {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_1(&mut __v, { 30 });
+            __v
+        };
         Tracked::move_assign(
             &mut (*m2.subscript_move(&mut 3, |__k| cpp_move_unsafe!(__k), || <Tracked>::default())),
             &mut _o,
@@ -434,9 +511,21 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut arr: [Tracked; 3] = [
-        Tracked::new_1({ 1 }),
-        Tracked::new_1({ 2 }),
-        Tracked::new_1({ 3 }),
+        {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_1(&mut __v, { 1 });
+            __v
+        },
+        {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_1(&mut __v, { 2 });
+            __v
+        },
+        {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_1(&mut __v, { 3 });
+            __v
+        },
     ];
     cpp_swap_unsafe!(&mut arr[(0) as usize], &mut arr[(2) as usize]);
     assert!(((arr[(0) as usize].v) == (3)) && ((arr[(2) as usize].v) == (1)));
@@ -444,24 +533,56 @@ unsafe fn main_0() -> i32 {
     assert!(((arr[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut vec_: Vec<Tracked> = Vec::new();
-    vec_.push_mut(Tracked::new_1({ 4 }));
-    vec_.push_mut(Tracked::new_1({ 5 }));
+    vec_.push_mut({
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::construct_1(&mut __v, { 4 });
+        __v
+    });
+    vec_.push_mut({
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::construct_1(&mut __v, { 5 });
+        __v
+    });
     cpp_swap_unsafe!(&mut vec_[(0_usize)], &mut vec_[(1_usize)]);
     assert!(((vec_[(0_usize)].v) == (5)) && ((vec_[(1_usize)].v) == (4)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut pairs: [Pair; 2] = [
         Pair {
-            x: Tracked::new_1({ 6 }),
-            y: Tracked::new_1({ 7 }),
+            x: {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct_1(&mut __v, { 6 });
+                __v
+            },
+            y: {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct_1(&mut __v, { 7 });
+                __v
+            },
         },
         Pair {
-            x: Tracked::new_1({ 8 }),
-            y: Tracked::new_1({ 9 }),
+            x: {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct_1(&mut __v, { 8 });
+                __v
+            },
+            y: {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct_1(&mut __v, { 9 });
+                __v
+            },
         },
     ];
     let mut p: Pair = Pair {
-        x: Tracked::new_1({ 10 }),
-        y: Tracked::new_1({ 11 }),
+        x: {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_1(&mut __v, { 10 });
+            __v
+        },
+        y: {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_1(&mut __v, { 11 });
+            __v
+        },
     };
     cpp_swap_unsafe!(&mut pairs[(0) as usize].x, &mut p.y);
     assert!(((pairs[(0) as usize].x.v) == (11)) && ((p.y.v) == (6)));
@@ -482,9 +603,21 @@ unsafe fn main_0() -> i32 {
     assert!(((arrays.a[(0) as usize].v) == (0)) && ((arrays.a[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut grid: Vec<Vec<Tracked>> = Vec::from_fn(2_usize, |_| Default::default());
-    grid[(0_usize)].push_mut(Tracked::new_1({ 1 }));
-    grid[(0_usize)].push_mut(Tracked::new_1({ 2 }));
-    grid[(1_usize)].push_mut(Tracked::new_1({ 3 }));
+    grid[(0_usize)].push_mut({
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::construct_1(&mut __v, { 1 });
+        __v
+    });
+    grid[(0_usize)].push_mut({
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::construct_1(&mut __v, { 2 });
+        __v
+    });
+    grid[(1_usize)].push_mut({
+        let mut __v: Tracked = <Tracked>::zero_init();
+        Tracked::construct_1(&mut __v, { 3 });
+        __v
+    });
     cpp_swap_unsafe!(
         &mut grid[(0_usize)][(1_usize)],
         &mut grid[(1_usize)][(0_usize)]
@@ -496,7 +629,11 @@ unsafe fn main_0() -> i32 {
     let mut maps: [UnsafeMap<i32, (i32, Tracked)>; 2] =
         std::array::from_fn::<_, 2, _>(|_| UnsafeMap::new());
     (unsafe {
-        let mut _o: Tracked = Tracked::new_1({ 1 });
+        let mut _o: Tracked = {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_1(&mut __v, { 1 });
+            __v
+        };
         Tracked::move_assign(
             &mut (*maps[(0) as usize].subscript_move(
                 &mut 1,
@@ -507,7 +644,11 @@ unsafe fn main_0() -> i32 {
         )
     });
     (unsafe {
-        let mut _o: Tracked = Tracked::new_1({ 2 });
+        let mut _o: Tracked = {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_1(&mut __v, { 2 });
+            __v
+        };
         Tracked::move_assign(
             &mut (*maps[(1) as usize].subscript_move(
                 &mut 2,
@@ -537,11 +678,19 @@ unsafe fn main_0() -> i32 {
             .v) == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut c1: CopyOnly = CopyOnly::new({ 1 });
+    let mut c1: CopyOnly = {
+        let mut __v: CopyOnly = <CopyOnly>::zero_init();
+        CopyOnly::construct(&mut __v, { 1 });
+        __v
+    };
     let _dtor_c1 = std::mem::DropGuard::new(&raw mut c1, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
-    let mut c2: CopyOnly = CopyOnly::new({ 2 });
+    let mut c2: CopyOnly = {
+        let mut __v: CopyOnly = <CopyOnly>::zero_init();
+        CopyOnly::construct(&mut __v, { 2 });
+        __v
+    };
     let _dtor_c2 = std::mem::DropGuard::new(&raw mut c2, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
@@ -552,8 +701,16 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (1))
     );
     let mut cp: CopyOnlyPair = CopyOnlyPair {
-        x: CopyOnly::new({ 3 }),
-        y: CopyOnly::new({ 4 }),
+        x: {
+            let mut __v: CopyOnly = <CopyOnly>::zero_init();
+            CopyOnly::construct(&mut __v, { 3 });
+            __v
+        },
+        y: {
+            let mut __v: CopyOnly = <CopyOnly>::zero_init();
+            CopyOnly::construct(&mut __v, { 4 });
+            __v
+        },
     };
     let _dtor_cp = std::mem::DropGuard::new(&raw mut cp, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
@@ -564,18 +721,37 @@ unsafe fn main_0() -> i32 {
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (6))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (2))
     );
-    let mut carr: [CopyOnly; 2] = [CopyOnly::new({ 5 }), CopyOnly::new({ 6 })];
+    let mut carr: [CopyOnly; 2] = [
+        {
+            let mut __v: CopyOnly = <CopyOnly>::zero_init();
+            CopyOnly::construct(&mut __v, { 5 });
+            __v
+        },
+        {
+            let mut __v: CopyOnly = <CopyOnly>::zero_init();
+            CopyOnly::construct(&mut __v, { 6 });
+            __v
+        },
+    ];
     cpp_swap_unsafe!(&mut carr[(0) as usize], &mut carr[(1) as usize]);
     assert!(((carr[(0) as usize].v) == (6)) && ((carr[(1) as usize].v) == (5)));
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (9))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (3))
     );
-    let mut mv1: Moved = Moved::new({ 1 });
+    let mut mv1: Moved = {
+        let mut __v: Moved = <Moved>::zero_init();
+        Moved::construct(&mut __v, { 1 });
+        __v
+    };
     let _dtor_mv1 = std::mem::DropGuard::new(&raw mut mv1, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
-    let mut mv2: Moved = Moved::new({ 2 });
+    let mut mv2: Moved = {
+        let mut __v: Moved = <Moved>::zero_init();
+        Moved::construct(&mut __v, { 2 });
+        __v
+    };
     let _dtor_mv2 = std::mem::DropGuard::new(&raw mut mv2, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
@@ -583,8 +759,16 @@ unsafe fn main_0() -> i32 {
     assert!(((mv1.v) == (2)) && ((mv2.v) == (1)));
     assert!((unsafe { swapped_once_6() }));
     let mut mp: MovedPair = MovedPair {
-        x: Moved::new({ 3 }),
-        y: Moved::new({ 4 }),
+        x: {
+            let mut __v: Moved = <Moved>::zero_init();
+            Moved::construct(&mut __v, { 3 });
+            __v
+        },
+        y: {
+            let mut __v: Moved = <Moved>::zero_init();
+            Moved::construct(&mut __v, { 4 });
+            __v
+        },
     };
     let _dtor_mp = std::mem::DropGuard::new(&raw mut mp, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
@@ -592,7 +776,18 @@ unsafe fn main_0() -> i32 {
     cpp_swap_unsafe!(&mut mp.x, &mut mp.y);
     assert!(((mp.x.v) == (4)) && ((mp.y.v) == (3)));
     assert!((unsafe { swapped_once_6() }));
-    let mut marr: [Moved; 2] = [Moved::new({ 5 }), Moved::new({ 6 })];
+    let mut marr: [Moved; 2] = [
+        {
+            let mut __v: Moved = <Moved>::zero_init();
+            Moved::construct(&mut __v, { 5 });
+            __v
+        },
+        {
+            let mut __v: Moved = <Moved>::zero_init();
+            Moved::construct(&mut __v, { 6 });
+            __v
+        },
+    ];
     cpp_swap_unsafe!(&mut marr[(0) as usize], &mut marr[(1) as usize]);
     assert!(((marr[(0) as usize].v) == (6)) && ((marr[(1) as usize].v) == (5)));
     assert!((unsafe { swapped_once_6() }));

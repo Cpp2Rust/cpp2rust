@@ -85,11 +85,28 @@ public:
 
   bool ConvertOutOfLineMethod(clang::CXXMethodDecl *decl) override;
 
-  void ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl) override;
+  const char *GetConstructorSelf() const override;
+
+  const char *GetConstructorWrite() const override;
+
+  std::string ConvertConstructorFieldWrite(const std::string &field_name,
+                                           const std::string &value) override;
+
+  std::string
+  GetConstructorPath(const clang::CXXConstructorDecl *ctor) const override;
+
+  std::string
+  CreatePlacementStorage(const std::string &record_name) const override;
+
+  const char *GetPlacementReceiver() const override;
+
+  const char *TakePlacementValue() const override;
 
   void ConvertCXXRecordMethods(clang::CXXRecordDecl *decl) override;
 
   void ConvertLateInstantiatedMethods(clang::CXXRecordDecl *decl) override;
+
+  void ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl) override;
 
   void ConvertMethodOnPtrTraitDecl(clang::CXXMethodDecl *method);
   void ConvertMethodOnPtr(clang::CXXMethodDecl *method);
@@ -611,10 +628,6 @@ private:
   // Whether expr is a field of an unboxed variable, or of a field of one,
   // which is stored in place, even if it is a reference.
   bool IsFieldOfUnboxedPlace(const clang::MemberExpr *expr) const;
-
-  // Set when a constructor's translation refers to `this`, which then needs
-  // the object being built to be in a Value.
-  bool ctor_uses_this_ = false;
 
   /// The kind of conversion that should be performed.
   enum class ConversionKind : uint8_t {

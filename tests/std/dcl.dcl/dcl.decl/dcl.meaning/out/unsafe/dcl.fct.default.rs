@@ -54,7 +54,7 @@ pub unsafe fn test_8() {
 pub static mut step_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub static mut step_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
@@ -105,27 +105,35 @@ pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return (((first) * (100)) + (second));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe)]
-#[cpp_from(i32, new, value)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
+#[cpp_from(i32, construct, value)]
 pub struct p9_evaluated_each_time_called_Widget {
     pub id: i32,
 }
 impl p9_evaluated_each_time_called_Widget {
-    pub unsafe fn new(mut id: i32) -> Self {
-        let mut this = Self { id: id };
-        this
+    pub unsafe fn construct(&mut self, mut id: i32) {
+        (&raw mut self.id).write(id);
     }
 }
 impl Default for p9_evaluated_each_time_called_Widget {
     fn default() -> Self {
-        unsafe { p9_evaluated_each_time_called_Widget::new({ (unsafe { count_default_13() }) }) }
+        unsafe {
+            {
+                let mut __v: p9_evaluated_each_time_called_Widget =
+                    <p9_evaluated_each_time_called_Widget>::zero_init();
+                p9_evaluated_each_time_called_Widget::construct(&mut __v, {
+                    (unsafe { count_default_13() })
+                });
+                __v
+            }
+        }
     }
 }
 static mut base_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub type anon_16 = u32;
 pub const anon_16_kBonus: anon_16 = 5;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct p9_evaluated_each_time_called_Account {
     pub balance: i32,
 }
@@ -158,12 +166,28 @@ pub unsafe fn test_17() {
     );
     assert!(((first) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (3)));
-    let mut a: p9_evaluated_each_time_called_Widget =
-        p9_evaluated_each_time_called_Widget::new({ (unsafe { count_default_13() }) });
-    let mut b: p9_evaluated_each_time_called_Widget =
-        p9_evaluated_each_time_called_Widget::new({ 40 });
-    let mut c: p9_evaluated_each_time_called_Widget =
-        p9_evaluated_each_time_called_Widget::new({ (unsafe { count_default_13() }) });
+    let mut a: p9_evaluated_each_time_called_Widget = {
+        let mut __v: p9_evaluated_each_time_called_Widget =
+            <p9_evaluated_each_time_called_Widget>::zero_init();
+        p9_evaluated_each_time_called_Widget::construct(&mut __v, {
+            (unsafe { count_default_13() })
+        });
+        __v
+    };
+    let mut b: p9_evaluated_each_time_called_Widget = {
+        let mut __v: p9_evaluated_each_time_called_Widget =
+            <p9_evaluated_each_time_called_Widget>::zero_init();
+        p9_evaluated_each_time_called_Widget::construct(&mut __v, { 40 });
+        __v
+    };
+    let mut c: p9_evaluated_each_time_called_Widget = {
+        let mut __v: p9_evaluated_each_time_called_Widget =
+            <p9_evaluated_each_time_called_Widget>::zero_init();
+        p9_evaluated_each_time_called_Widget::construct(&mut __v, {
+            (unsafe { count_default_13() })
+        });
+        __v
+    };
     assert!(((a.id) == (4)));
     assert!(((b.id) == (40)));
     assert!(((c.id) == (5)));
@@ -203,7 +227,7 @@ pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
     return ((a) + (b));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct p9_not_part_of_the_type_Scale {}
 impl p9_not_part_of_the_type_Scale {
     pub unsafe fn times(mut a: i32, mut b: i32) -> i32 {

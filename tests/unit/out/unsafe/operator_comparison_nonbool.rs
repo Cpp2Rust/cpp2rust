@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct X {
     pub v: i32,
 }
@@ -54,12 +54,12 @@ pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     return if ((a.v) >= (b.v)) { 7 } else { 0 };
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Result {
     pub r: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Custom {
     pub v: i32,
 }
@@ -71,7 +71,7 @@ impl Custom {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Mixed {
     pub v: i32,
 }
@@ -113,22 +113,21 @@ impl std::cmp::PartialEq for Mixed {
 }
 impl std::cmp::Eq for Mixed {}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_into(bool, to_bool)]
 pub struct MyBool {
     pub value: bool,
 }
 impl MyBool {
-    pub unsafe fn new(mut v: bool) -> Self {
-        let mut this = Self { value: v };
-        this
+    pub unsafe fn construct(&mut self, mut v: bool) {
+        (&raw mut self.value).write(v);
     }
     pub unsafe fn to_bool(&self) -> bool {
         return self.value;
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Boolish {
     pub v: i32,
 }
@@ -168,30 +167,42 @@ impl std::cmp::PartialEq for Boolish {
 }
 impl std::cmp::Eq for Boolish {}
 pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
-    return MyBool::new({ ((a.v) == (b.v)) });
+    return {
+        let mut __v: MyBool = <MyBool>::zero_init();
+        MyBool::construct(&mut __v, { ((a.v) == (b.v)) });
+        __v
+    };
 }
 pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
-    return MyBool::new({ ((a.v) < (b.v)) });
+    return {
+        let mut __v: MyBool = <MyBool>::zero_init();
+        MyBool::construct(&mut __v, { ((a.v) < (b.v)) });
+        __v
+    };
 }
 #[repr(C)]
-#[derive(FnPtrArg, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
 #[cpp_into(bool, to_bool)]
 pub struct RefBool {
     pub value: bool,
 }
 impl RefBool {
-    pub unsafe fn new(mut v: bool) -> Self {
-        let mut this = Self { value: v };
-        this
+    pub unsafe fn construct(&mut self, mut v: bool) {
+        (&raw mut self.value).write(v);
     }
     pub unsafe fn to_bool(&self) -> bool {
         return self.value;
     }
 }
-pub static mut ref_true_8: std::cell::LazyCell<RefBool> =
-    std::cell::LazyCell::new(|| unsafe { RefBool::new({ true }) });
+pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let mut __v: RefBool = <RefBool>::zero_init();
+        RefBool::construct(&mut __v, { true });
+        __v
+    }
+});
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct RefInt {
     pub v: i32,
 }

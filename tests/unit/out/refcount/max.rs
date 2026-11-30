@@ -20,24 +20,12 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return xs_1.with(|v| v.decay()).offset(i);
 }
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, CppFrom, CopyAssign, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, CopyAssign, Default)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Bag {
     #[offset(0)]
     pub n: i32,
-}
-impl Bag {
-    pub fn new(mut n: i32) -> Self {
-        Self { n: n }
-    }
-    pub fn copy_from(o: Ptr<Bag>) -> Self {
-        let __this: Bag = Self {
-            n: o.with(|__s| __s.n),
-        };
-        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-        __this
-    }
 }
 impl CppLess for Bag {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
@@ -53,14 +41,20 @@ impl CppEq for Bag {
 impl Clone for Bag {
     fn clone(&self) -> Self {
         let __src: Value<Bag> = Rc::new(RefCell::new(Bag { n: self.n.clone() }));
-        Bag::copy_from(__src.as_pointer())
+        let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+        BagImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }
 pub fn make_5(mut n: i32) -> Bag {
-    return Bag::new({ n });
+    return {
+        let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+        BagImpl::construct(&__v.as_pointer(), { n });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -212,9 +206,18 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait BagImpl {
+    fn construct(&self, n: i32);
+    fn copy_from(&self, o: Ptr<Bag>);
     fn copy_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag>;
 }
 impl BagImpl for Ptr<Bag> {
+    fn construct(&self, mut n: i32) {
+        field!((*self), n).write(n);
+    }
+    fn copy_from(&self, o: Ptr<Bag>) {
+        field!((*self), n).write(o.with(|__s| __s.n));
+        (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     fn copy_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag> {
         field!((*self), n).write(_a0.with(|__s| __s.n));
         return (*self).clone();

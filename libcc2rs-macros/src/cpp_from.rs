@@ -80,7 +80,7 @@ fn ctor_call(
         (Kind::MutPtr, true) if !is_move => quote!(src.cast_mut()),
         (Kind::Ptr | Kind::MutPtr, _) => quote!(src),
     };
-    quote!(#name::#method(#arg))
+    crate::initialization::construct(is_unsafe, name, method, arg)
 }
 
 fn method(is_unsafe: bool, signature: TokenStream2, body: TokenStream2) -> TokenStream2 {

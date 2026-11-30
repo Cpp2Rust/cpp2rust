@@ -8,18 +8,28 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
+#[cpp_from(i32, construct, value)]
 pub struct S {}
 impl S {
-    pub unsafe fn new(mut x: i32) -> Self {
-        let mut this = Self {};
+    pub unsafe fn construct(&mut self, mut x: i32) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) += x;
-        this
     }
 }
-pub static mut a_1: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe { S::new({ 1 }) });
-pub static mut b_2: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe { S::new({ 10 }) });
+pub static mut a_1: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let mut __v: S = <S>::zero_init();
+        S::construct(&mut __v, { 1 });
+        __v
+    }
+});
+pub static mut b_2: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let mut __v: S = <S>::zero_init();
+        S::construct(&mut __v, { 10 });
+        __v
+    }
+});
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

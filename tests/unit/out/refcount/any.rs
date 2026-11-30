@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -14,19 +14,17 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-impl Point {
-    pub fn new(mut x: i32, mut y: i32) -> Self {
-        Self { x: x, y: y }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Option<Rc<dyn std::any::Any>>> = Rc::new(RefCell::new(Some(Rc::new(
-        RefCell::new(Point::new({ 3 }, { 4 })),
-    ))));
+    let a: Value<Option<Rc<dyn std::any::Any>>> =
+        Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
+            let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+            PointImpl::construct(&__v.as_pointer(), { 3 }, { 4 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })))));
     assert!(({ (*a.borrow()).is_some() }));
     let mut p: Ptr<Point> = {
         let mut __tmp_0 = { (a.as_pointer()) };
@@ -61,7 +59,13 @@ fn main_0() -> i32 {
         .is_null()
     );
     let q: Ptr<Point> = {
-        let mut __tmp_2 = { Point::new({ 5 }, { 6 }) };
+        let mut __tmp_2 = {
+            {
+                let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+                PointImpl::construct(&__v.as_pointer(), { 5 }, { 6 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         let __value: Value<Point> = Rc::new(RefCell::new(__tmp_2));
         let __ptr = __value.as_pointer();
         (*a.borrow_mut()) = Some(__value);
@@ -137,5 +141,14 @@ fn main_0() -> i32 {
         .is_null()
     );
     return 0;
+}
+pub trait PointImpl {
+    fn construct(&self, x: i32, y: i32);
+}
+impl PointImpl for Ptr<Point> {
+    fn construct(&self, mut x: i32, mut y: i32) {
+        field!((*self), x).write(x);
+        field!((*self), y).write(y);
+    }
 }
 pub fn __cpp2rust_init_globals() {}

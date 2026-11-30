@@ -6,8 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, CppFrom, MoveAssign)]
-#[cpp_from(i32, new, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, MoveAssign)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -15,47 +15,22 @@ pub struct S {
     pub v: Vec<i32>,
     #[offset(24)]
     #[byte_size(8)]
+    #[array_len(2)]
     pub n: Box<[i32]>,
-}
-impl S {
-    pub fn new(mut x: i32) -> Self {
-        Self {
-            v: vec![x; (x as usize)],
-            n: Box::new([x, (x + 1)]),
-        }
-    }
-    pub fn move_from(_a0: Ptr<S>) -> Self {
-        Self {
-            v: field!(_a0, v).with_mut(std::mem::take),
-            n: Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-                (*_a0.upgrade().deref()).n[(__i) as usize]
-            })),
-        }
-    }
 }
 impl Default for S {
     fn default() -> Self {
-        {
-            S {
-                v: Default::default(),
-                n: (0..2).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
+        { <S>::zero_init() }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(24)]
 pub struct T {
     #[offset(0)]
     #[byte_size(24)]
     pub v: Vec<i32>,
-}
-impl T {
-    pub fn move_from(_a0: Ptr<T>) -> Self {
-        Self {
-            v: field!(_a0, v).with_mut(std::mem::take),
-        }
-    }
 }
 pub fn sum_0(s: Ptr<S>) -> i32 {
     return ({
@@ -67,7 +42,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new(S::new({ 2 })));
+    let s: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        SImpl::construct(&__v.as_pointer(), { 2 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!((({ sum_0(s.as_pointer(),) }) == 7));
     assert!((({ shuffle_1(3,) }) == 10));
     let t: Value<T> = Rc::new(RefCell::new(T {
@@ -77,14 +56,30 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn shuffle_1(mut x: i32) -> i32 {
-    let a: Value<S> = Rc::new(RefCell::new(S::new({ x })));
-    let b: Value<S> = Rc::new(RefCell::new(S::move_from({ a.as_pointer() })));
+    let a: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        SImpl::construct(&__v.as_pointer(), { x });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let b: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        SImpl::move_from(&__v.as_pointer(), { a.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!(({ (*a.borrow()).v.is_empty() }));
-    let c: Value<S> = Rc::new(RefCell::new(S::new({ 1 })));
+    let c: Value<S> = Rc::new(RefCell::new({
+        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        SImpl::construct(&__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     ({ SImpl::move_assign(&c.as_pointer(), b.as_pointer()) });
     assert!(({ (*b.borrow()).v.is_empty() }));
     let t: Value<T> = Rc::new(RefCell::new(T { v: Vec::from([1]) }));
-    let u: Value<T> = Rc::new(RefCell::new(T::move_from({ t.as_pointer() })));
+    let u: Value<T> = Rc::new(RefCell::new({
+        let __v: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
+        TImpl::move_from(&__v.as_pointer(), { t.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let w: Value<T> = Rc::new(RefCell::new(<T>::default()));
     ({ TImpl::move_assign(&w.as_pointer(), u.as_pointer()) });
     assert!(
@@ -94,9 +89,21 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     return ({ sum_0(c.as_pointer()) });
 }
 pub trait SImpl {
+    fn construct(&self, x: i32);
+    fn move_from(&self, _a0: Ptr<S>);
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S>;
 }
 impl SImpl for Ptr<S> {
+    fn construct(&self, mut x: i32) {
+        field!((*self), v).write(vec![x; (x as usize)]);
+        field!((*self), n).write(Box::new([x, (x + 1)]));
+    }
+    fn move_from(&self, _a0: Ptr<S>) {
+        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
+        field!((*self), n).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).n[(__i) as usize]
+        })));
+    }
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S> {
         field!((*self), v).with_mut(|__b0| {
             (*__b0) = field!(_a0, v).with_mut(std::mem::take);
@@ -111,11 +118,15 @@ impl SImpl for Ptr<S> {
 }
 pub trait TImpl {
     fn size(&self) -> i32;
+    fn move_from(&self, _a0: Ptr<T>);
     fn move_assign(&self, _a0: Ptr<T>) -> Ptr<T>;
 }
 impl TImpl for Ptr<T> {
     fn size(&self) -> i32 {
         return (((*(*self).upgrade().deref()).v.len()) as i32);
+    }
+    fn move_from(&self, _a0: Ptr<T>) {
+        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<T>) -> Ptr<T> {
         field!((*self), v).with_mut(|__b0| {

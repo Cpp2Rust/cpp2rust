@@ -12,7 +12,7 @@ thread_local!(
 thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructible, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -27,19 +27,11 @@ pub fn with_default_3(s: S) -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(s));
     return { (*s.borrow()).v };
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
     pub v: i32,
-}
-impl Holder {
-    pub fn new(s: S) -> Self {
-        let s: Value<S> = Rc::new(RefCell::new(s));
-        Self {
-            v: { (*s.borrow()).v },
-        }
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -64,7 +56,11 @@ fn main_0() -> i32 {
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 5));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        let h: Value<Holder> = Rc::new(RefCell::new(Holder::new({ S { v: 3 } })));
+        let h: Value<Holder> = Rc::new(RefCell::new({
+            let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+            HolderImpl::construct(&__v.as_pointer(), { S { v: 3 } });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 3)
         );
@@ -77,9 +73,14 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait HolderImpl {
+    fn construct(&self, s: S);
     fn add(&self, s: S) -> i32;
 }
 impl HolderImpl for Ptr<Holder> {
+    fn construct(&self, s: S) {
+        let s: Value<S> = Rc::new(RefCell::new(s));
+        field!((*self), v).write({ (*s.borrow()).v });
+    }
     fn add(&self, s: S) -> i32 {
         let s: Value<S> = Rc::new(RefCell::new(s));
         return ((*self).with(|__s| __s.v) + { (*s.borrow()).v });

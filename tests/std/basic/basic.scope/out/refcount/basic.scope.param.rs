@@ -6,32 +6,23 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     #[offset(0)]
     pub amount: i32,
 }
-impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub fn new(mut amount: i32) -> Self {
-        let __this: Value<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> =
-            Rc::new(RefCell::new(Self {
-                amount: (amount + 1),
-            }));
-        let this: Ptr<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> =
-            __this.as_pointer();
-        amount += 10;
-        assert!((amount == 14));
-        assert!((this.with(|__s| __s.amount) == 5));
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
-    }
-}
 pub fn test_0() {
     let object: Value<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> =
-        Rc::new(RefCell::new(
-            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::new({ 4 }),
-        ));
+        Rc::new(RefCell::new({
+            let __v: Value<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> = Rc::new(RefCell::new(<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>::zero_init()));
+            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl::construct(
+                &__v.as_pointer(),
+                { 4 },
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
     assert!(({ (*object.borrow()).amount } == 5));
     assert!(
         (({
@@ -88,11 +79,18 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl {
+    fn construct(&self, amount: i32);
     fn add(&self, amount: i32) -> i32;
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl
     for Ptr<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
 {
+    fn construct(&self, mut amount: i32) {
+        field!((*self), amount).write((amount + 1));
+        amount += 10;
+        assert!((amount == 14));
+        assert!(((*self).with(|__s| __s.amount) == 5));
+    }
     fn add(&self, mut amount: i32) -> i32 {
         return ((*self).with(|__s| __s.amount) + amount);
     }

@@ -7,13 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct GraphNode {
     pub dst: u32,
     pub next: *mut GraphNode,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Graph {
     pub V: u32,
     pub adj: *mut *mut GraphNode,
@@ -31,14 +31,13 @@ impl Graph {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Partial {
     pub p: *mut i32,
 }
 impl Partial {
-    pub unsafe fn new_1(mut q: *mut i32) -> Self {
-        let mut this = Self { p: q };
-        this
+    pub unsafe fn construct_1(&mut self, mut q: *mut i32) {
+        (&raw mut self.p).write(q);
     }
 }
 impl Default for Partial {
@@ -51,11 +50,11 @@ impl Default for Partial {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Declared {}
 impl Declared {}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct S {
     pub i: i32,
     pub d: *mut Declared,
@@ -72,7 +71,11 @@ unsafe fn main_0() -> i32 {
         adj: std::ptr::null_mut(),
     };
     let mut arr: [i32; 3] = [3, 1, 4];
-    let mut it: Partial = Partial::new_1({ arr.as_mut_ptr() });
+    let mut it: Partial = {
+        let mut __v: Partial = <Partial>::zero_init();
+        Partial::construct_1(&mut __v, { arr.as_mut_ptr() });
+        __v
+    };
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }

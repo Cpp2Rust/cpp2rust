@@ -7,15 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
+#[cpp_from(i32, construct, value)]
 pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub unsafe fn new(mut v: i32) -> Self {
-        let mut this = Self { value: v };
-        this
+    pub unsafe fn construct(&mut self, mut v: i32) {
+        (&raw mut self.value).write(v);
     }
 }
 pub fn main() {
@@ -51,7 +50,14 @@ unsafe fn main_0() -> i32 {
         __out
     };
     assert!(((widened[(0_usize)]) == (1_i64)) && ((widened[(2_usize)]) == (3_i64)));
-    let mut constructed: Vec<Degrees> = vec![Degrees::new({ 0 },); 3_usize];
+    let mut constructed: Vec<Degrees> = vec![
+        {
+            let mut __v: Degrees = <Degrees>::zero_init();
+            Degrees::construct(&mut __v, { 0 });
+            __v
+        };
+        3_usize
+    ];
     {
         let mut __tmp_2 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();

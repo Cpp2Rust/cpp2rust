@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct X {
     #[offset(0)]
@@ -40,19 +40,19 @@ pub fn operator_le_4(mut a: X, mut b: X) -> i32 {
 pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     return if (a.v >= b.v) { 7 } else { 0 };
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Result {
     #[offset(0)]
     pub r: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Custom {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Mixed {
     #[offset(0)]
@@ -68,19 +68,14 @@ impl CppEq for Mixed {
         ((MixedImpl::operator_eq(__lhs, __rhs.clone())) != 0)
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
 #[cpp_into(bool, to_bool)]
 #[byte_size(1)]
 pub struct MyBool {
     #[offset(0)]
     pub value: bool,
 }
-impl MyBool {
-    pub fn new(mut v: bool) -> Self {
-        Self { value: v }
-    }
-}
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct Boolish {
     #[offset(0)]
@@ -103,27 +98,34 @@ impl CppEq for Boolish {
     }
 }
 pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
-    return MyBool::new({ (a.v == b.v) });
+    return {
+        let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
+        MyBoolImpl::construct(&__v.as_pointer(), { (a.v == b.v) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
-    return MyBool::new({ (a.v < b.v) });
+    return {
+        let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
+        MyBoolImpl::construct(&__v.as_pointer(), { (a.v < b.v) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
-#[derive(Record, ByteRepr, FnPtrArg, CppFrom, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Default)]
 #[cpp_into(bool, to_bool)]
 #[byte_size(1)]
 pub struct RefBool {
     #[offset(0)]
     pub value: bool,
 }
-impl RefBool {
-    pub fn new(mut v: bool) -> Self {
-        Self { value: v }
-    }
-}
 thread_local!(
-    pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new(RefBool::new({ true })));
+    pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
+        let __v: Value<RefBool> = Rc::new(RefCell::new(<RefBool>::zero_init()));
+        RefBoolImpl::construct(&__v.as_pointer(), { true });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct RefInt {
     #[offset(0)]
@@ -281,17 +283,25 @@ impl MixedImpl for Ptr<Mixed> {
     }
 }
 pub trait MyBoolImpl {
+    fn construct(&self, v: bool);
     fn to_bool(&self) -> bool;
 }
 impl MyBoolImpl for Ptr<MyBool> {
+    fn construct(&self, mut v: bool) {
+        field!((*self), value).write(v);
+    }
     fn to_bool(&self) -> bool {
         return (*self).with(|__s| __s.value);
     }
 }
 pub trait RefBoolImpl {
+    fn construct(&self, v: bool);
     fn to_bool(&self) -> bool;
 }
 impl RefBoolImpl for Ptr<RefBool> {
+    fn construct(&self, mut v: bool) {
+        field!((*self), value).write(v);
+    }
     fn to_bool(&self) -> bool {
         return (*self).with(|__s| __s.value);
     }

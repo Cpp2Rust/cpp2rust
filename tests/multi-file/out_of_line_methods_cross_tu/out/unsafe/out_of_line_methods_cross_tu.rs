@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct S {
     pub v: i32,
 }
@@ -20,13 +20,13 @@ pub unsafe trait Base {
     unsafe fn apply(&mut self, x: i32) -> i32;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Derived {
     pub factor: i32,
 }
 impl Derived {}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -41,12 +41,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = S::new({ 1 });
+    let mut s: S = {
+        let mut __v: S = <S>::zero_init();
+        S::construct(&mut __v, { 1 });
+        __v
+    };
     assert!(((unsafe { S::get(&s,) }) == (1)));
     (unsafe { S::set(&mut s, 4) });
     assert!(((unsafe { S::get(&s,) }) == (4)));
     assert!(((unsafe { S::add(&mut s, 2,) }) == (6)));
-    let mut derived: Derived = Derived::new({ 3 });
+    let mut derived: Derived = {
+        let mut __v: Derived = <Derived>::zero_init();
+        Derived::construct(&mut __v, { 3 });
+        __v
+    };
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
     assert!(((unsafe { (*base).apply(5,) }) == (15)));
     let mut pair: Pair = Pair {
@@ -58,15 +66,13 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl S {
-    pub unsafe fn new(mut x: i32) -> Self {
-        let mut this = Self { v: x };
-        this
+    pub unsafe fn construct(&mut self, mut x: i32) {
+        (&raw mut self.v).write(x);
     }
 }
 impl Derived {
-    pub unsafe fn new(mut factor: i32) -> Self {
-        let mut this = Self { factor: factor };
-        this
+    pub unsafe fn construct(&mut self, mut factor: i32) {
+        (&raw mut self.factor).write(factor);
     }
 }
 impl S {}

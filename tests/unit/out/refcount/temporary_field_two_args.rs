@@ -6,21 +6,18 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(24)]
 pub struct Inner {
     #[offset(0)]
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
-impl Inner {
-    pub fn move_from(_a0: Ptr<Inner>) -> Self {
-        Self {
-            values: field!(_a0, values).with_mut(std::mem::take),
-        }
-    }
-}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(48)]
 pub struct Outer {
     #[offset(0)]
@@ -29,14 +26,6 @@ pub struct Outer {
     #[offset(24)]
     #[byte_size(24)]
     pub inner: Inner,
-}
-impl Outer {
-    pub fn move_from(_a0: Ptr<Outer>) -> Self {
-        Self {
-            values: field!(_a0, values).with_mut(std::mem::take),
-            inner: Inner::move_from({ field_ptr!(_a0, inner) }),
-        }
-    }
 }
 pub fn make_0() -> Outer {
     return Outer {
@@ -70,9 +59,13 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait InnerImpl {
+    fn move_from(&self, _a0: Ptr<Inner>);
     fn move_assign(&self, _a0: Ptr<Inner>) -> Ptr<Inner>;
 }
 impl InnerImpl for Ptr<Inner> {
+    fn move_from(&self, _a0: Ptr<Inner>) {
+        field!((*self), values).write(field!(_a0, values).with_mut(std::mem::take));
+    }
     fn move_assign(&self, _a0: Ptr<Inner>) -> Ptr<Inner> {
         field!((*self), values).with_mut(|__b0| {
             (*__b0) = field!(_a0, values).with_mut(std::mem::take);
@@ -81,9 +74,18 @@ impl InnerImpl for Ptr<Inner> {
     }
 }
 pub trait OuterImpl {
+    fn move_from(&self, _a0: Ptr<Outer>);
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer>;
 }
 impl OuterImpl for Ptr<Outer> {
+    fn move_from(&self, _a0: Ptr<Outer>) {
+        field!((*self), values).write(field!(_a0, values).with_mut(std::mem::take));
+        field!((*self), inner).write({
+            let __v: Value<Inner> = Rc::new(RefCell::new(<Inner>::zero_init()));
+            InnerImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, inner) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
         field!((*self), values).with_mut(|__b0| {
             (*__b0) = field!(_a0, values).with_mut(std::mem::take);

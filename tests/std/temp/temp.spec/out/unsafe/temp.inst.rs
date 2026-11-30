@@ -7,14 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe)]
 pub struct p2_reference_does_not_instantiate_Member {
     pub value: i32,
 }
 impl p2_reference_does_not_instantiate_Member {
-    pub unsafe fn new_1(_a0: *const p2_reference_does_not_instantiate_Wrapper_int_) -> Self {
-        let mut this = Self { value: 2 };
-        this
+    pub unsafe fn construct_1(
+        &mut self,
+        _a0: *const p2_reference_does_not_instantiate_Wrapper_int_,
+    ) {
+        (&raw mut self.value).write(2);
     }
 }
 impl Default for p2_reference_does_not_instantiate_Member {
@@ -23,16 +25,13 @@ impl Default for p2_reference_does_not_instantiate_Member {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, MoveCtorUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, Default)]
 pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
 }
 impl p2_reference_does_not_instantiate_Holder {
-    pub unsafe fn move_from(_a0: *mut p2_reference_does_not_instantiate_Holder) -> Self {
-        let mut this = Self {
-            member: (*_a0).member,
-        };
-        this
+    pub unsafe fn move_from(&mut self, _a0: *mut p2_reference_does_not_instantiate_Holder) {
+        (&raw mut self.member).write((*_a0).member);
     }
 }
 pub unsafe fn test_0() {

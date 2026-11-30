@@ -11,8 +11,8 @@ pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
-#[derive(Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct Tracked {
     #[offset(0)]
@@ -22,31 +22,6 @@ pub struct Tracked {
     #[offset(8)]
     pub moves: i32,
 }
-impl Tracked {
-    pub fn new(mut v: i32) -> Self {
-        Self {
-            v: v,
-            copies: 0,
-            moves: 0,
-        }
-    }
-    pub fn copy_from(o: Ptr<Tracked>) -> Self {
-        Self {
-            v: o.with(|__s| __s.v),
-            copies: (o.with(|__s| __s.copies) + 1),
-            moves: o.with(|__s| __s.moves),
-        }
-    }
-    pub fn move_from(o: Ptr<Tracked>) -> Self {
-        let __this: Tracked = Self {
-            v: o.with(|__s| __s.v),
-            copies: o.with(|__s| __s.copies),
-            moves: (o.with(|__s| __s.moves) + 1),
-        };
-        field!(o, v).write(0);
-        __this
-    }
-}
 impl Clone for Tracked {
     fn clone(&self) -> Self {
         let __src: Value<Tracked> = Rc::new(RefCell::new(Tracked {
@@ -54,7 +29,9 @@ impl Clone for Tracked {
             copies: self.copies.clone(),
             moves: self.moves.clone(),
         }));
-        Tracked::copy_from(__src.as_pointer())
+        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
@@ -105,15 +82,7 @@ pub fn forward_pack_7(
     };
     return digits;
 }
-impl Pair {
-    pub fn new(x: Ptr<Tracked>, y: Ptr<Tracked>) -> Self {
-        Self {
-            a: Tracked::copy_from({ (x).clone() }),
-            b: Tracked::move_from({ (y).clone() }),
-        }
-    }
-}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, Default)]
 #[byte_size(24)]
 pub struct Pair {
     #[offset(0)]
@@ -123,16 +92,14 @@ pub struct Pair {
     #[byte_size(12)]
     pub b: Tracked,
 }
-impl Pair {
-    pub fn move_from(_a0: Ptr<Pair>) -> Self {
-        Self {
-            a: Tracked::move_from({ field_ptr!(_a0, a) }),
-            b: Tracked::move_from({ field_ptr!(_a0, b) }),
-        }
-    }
-}
 pub fn forward_pack_into_ctor_8(args_0: Ptr<Tracked>, args_1: Ptr<Tracked>) -> Pair {
-    return Pair::new({ (args_0).clone() }, { (args_1).clone() });
+    return {
+        let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+        PairImpl::construct(&__v.as_pointer(), { (args_0).clone() }, {
+            (args_1).clone()
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -140,19 +107,31 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!((({ forward_pack_4() }) == 0));
-    let a: Value<Tracked> = Rc::new(RefCell::new(Tracked::new({ 1 })));
+    let a: Value<Tracked> = Rc::new(RefCell::new({
+        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct(&__v.as_pointer(), { 1 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!((({ forward_pack_5(a.as_pointer(),) }) == (Overload_kLvalueOverload as i32)));
     assert!(({ (*a.borrow()).v } == 1));
     assert!(
         (({
-            let _args: Value<Tracked> = Rc::new(RefCell::new(Tracked::new({ 2 })));
+            let _args: Value<Tracked> = Rc::new(RefCell::new({
+                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+                TrackedImpl::construct(&__v.as_pointer(), { 2 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }));
             forward_pack_6(_args.as_pointer())
         }) == (Overload_kRvalueOverload as i32))
     );
     let i: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
         (({
-            let _args_1: Value<Tracked> = Rc::new(RefCell::new(Tracked::new({ 4 })));
+            let _args_1: Value<Tracked> = Rc::new(RefCell::new({
+                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+                TrackedImpl::construct(&__v.as_pointer(), { 4 });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }));
             let _args_3: Value<i32> = Rc::new(RefCell::new(5));
             forward_pack_7(
                 a.as_pointer(),
@@ -164,9 +143,17 @@ fn main_0() -> i32 {
     );
     assert!(({ (*a.borrow()).v } == 1));
     assert!(({ ((*i.borrow()) == 3) }));
-    let lhs: Value<Tracked> = Rc::new(RefCell::new(Tracked::new({ 6 })));
+    let lhs: Value<Tracked> = Rc::new(RefCell::new({
+        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct(&__v.as_pointer(), { 6 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let mut p: Pair = ({
-        let _args_1: Value<Tracked> = Rc::new(RefCell::new(Tracked::new({ 7 })));
+        let _args_1: Value<Tracked> = Rc::new(RefCell::new({
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&__v.as_pointer(), { 7 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         forward_pack_into_ctor_8(lhs.as_pointer(), _args_1.as_pointer())
     });
     assert!((p.a.v == 6));
@@ -176,5 +163,58 @@ fn main_0() -> i32 {
     assert!((p.b.moves == 1));
     assert!(({ (*lhs.borrow()).v } == 6));
     return 0;
+}
+pub trait PairImpl {
+    fn construct(&self, x: Ptr<Tracked>, y: Ptr<Tracked>);
+    fn move_from(&self, _a0: Ptr<Pair>);
+}
+impl PairImpl for Ptr<Pair> {
+    fn construct(&self, x: Ptr<Tracked>, y: Ptr<Tracked>) {
+        field!((*self), a).write({
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::copy_from(&__v.as_pointer(), { (x).clone() });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), b).write({
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::move_from(&__v.as_pointer(), { (y).clone() });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
+    fn move_from(&self, _a0: Ptr<Pair>) {
+        field!((*self), a).write({
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, a) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), b).write({
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, b) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
+}
+pub trait TrackedImpl {
+    fn construct(&self, v: i32);
+    fn copy_from(&self, o: Ptr<Tracked>);
+    fn move_from(&self, o: Ptr<Tracked>);
+}
+impl TrackedImpl for Ptr<Tracked> {
+    fn construct(&self, mut v: i32) {
+        field!((*self), v).write(v);
+        field!((*self), copies).write(0);
+        field!((*self), moves).write(0);
+    }
+    fn copy_from(&self, o: Ptr<Tracked>) {
+        field!((*self), v).write(o.with(|__s| __s.v));
+        field!((*self), copies).write((o.with(|__s| __s.copies) + 1));
+        field!((*self), moves).write(o.with(|__s| __s.moves));
+    }
+    fn move_from(&self, o: Ptr<Tracked>) {
+        field!((*self), v).write(o.with(|__s| __s.v));
+        field!((*self), copies).write(o.with(|__s| __s.copies));
+        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
+        field!(o, v).write(0);
+    }
 }
 pub fn __cpp2rust_init_globals() {}
