@@ -129,7 +129,7 @@ pub struct Tag {
     pub code: i32,
 }
 #[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(Ptr< i8  >  , new, value)]
+#[cpp_from(Ptr< i8 > , new, value)]
 #[byte_size(4)]
 pub struct Name {
     #[offset(0)]

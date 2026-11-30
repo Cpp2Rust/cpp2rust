@@ -26,7 +26,7 @@ pub fn make_0() -> Outer {
     };
 }
 #[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(Vec<i32  >  , new, ptr)]
+#[cpp_from(Vec<i32 > , new, ptr)]
 #[byte_size(4)]
 pub struct H {
     #[offset(0)]

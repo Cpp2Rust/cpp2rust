@@ -161,7 +161,7 @@ pub fn test_strlen_5() {
             }
         } == 0)
     );
-    let big : Value<Box<[ i8  ]> > = Rc::new(RefCell::new(i8::array_from_literal(b"hi\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0") )) ;
+    let big : Value<Box<[ i8 ]> > = Rc::new(RefCell::new(i8::array_from_literal(b"hi\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0") )) ;
     assert!((big.decay().to_c_string_iterator().count() == 2_usize));
     (*big.borrow_mut())[(2) as usize] = (('x' as i32) as i8);
     (*big.borrow_mut())[(3) as usize] = (('\0' as i32) as i8);

@@ -731,18 +731,16 @@ public:
 protected:
 #define StrCat(...) _StrCat(__FUNCTION__, __LINE__, __VA_ARGS__)
 
-  inline bool is_empty(char c) { return false; }
-  inline bool is_empty(const char *s) { return s == nullptr || *s == '\0'; }
-  template <size_t N> inline bool is_empty(const char (&s)[N]) {
-    return s[0] == '\0';
-  }
-  template <typename T> inline bool is_empty(const T &s) { return s.empty(); }
-
+  // Appends the values, each followed by a space unless the code already ends
+  // with whitespace, e.g., if the value is empty or is code from a Buffer.
   template <typename... Ts>
   inline void _StrCat(const char *func, int line, const Ts &...vals) {
     log() << '[' << func << ':' << line << "] ";
     ((log() << vals << '\n', *rs_code_ += vals,
-      (is_empty(vals) ? void() : void(*rs_code_ += ' '))),
+      (rs_code_->empty() || rs_code_->ends_with(' ') ||
+               rs_code_->ends_with('\n')
+           ? void()
+           : void(*rs_code_ += ' '))),
      ...);
   }
 

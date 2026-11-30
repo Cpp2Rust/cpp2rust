@@ -291,7 +291,7 @@ fn main_0() -> i32 {
                                                                 as i32))
                                                             != 0
                                                     };
-                                                    let mut found : bool  = (*(*result.borrow()) .0.borrow())  == m .as_pointer() .with(|__m: &Map<i32  , (Value<i32  >, Value<i32  >)>| __m.find(&key .as_pointer() ))     ;
+                                                    let mut found : bool = (*(*result.borrow()) .0.borrow())  == m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) ;
                                                     ok = { ((ok as i32) & (found as i32)) != 0 };
                                                     ok = {
                                                         ((ok as i32)

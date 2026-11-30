@@ -341,7 +341,6 @@ bool ReadsMemory(const clang::Stmt *stmt);
 // Whether stmt materializes a temporary, which a value may point to.
 bool CreatesTemporary(const clang::Stmt *stmt);
 
-
 bool HasReceiver(clang::Expr *expr);
 
 std::optional<clang::QualType> GetParamType(clang::Expr *expr,
