@@ -1,10 +1,22 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{ByteRepr, CChar, In6Addr, InAddr, Ptr, Record, ZeroInitialization};
+use crate::{
+    ByteRepr, CChar, CopyAssignable, CopyConstructible, In6Addr, InAddr, MoveAssignable,
+    MoveConstructible, Ptr, Record, ZeroInitialization,
+};
 
 // The fields are at the offsets of the byte representation below.
-#[derive(Clone, Record, ByteRepr, ZeroInitialization)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(16)]
 pub struct Sockaddr {
     #[offset(0)]
@@ -15,7 +27,16 @@ pub struct Sockaddr {
     pub sa_data: Box<[i8]>,
 }
 
-#[derive(Clone, Record, ByteRepr, ZeroInitialization)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(16)]
 pub struct SockaddrIn {
     #[offset(0)]
@@ -30,7 +51,17 @@ pub struct SockaddrIn {
     pub sin_zero: Box<[u8]>,
 }
 
-#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization)]
+#[derive(
+    Clone,
+    Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(28)]
 pub struct SockaddrIn6 {
     #[offset(0)]
@@ -45,7 +76,16 @@ pub struct SockaddrIn6 {
     pub sin6_scope_id: u32,
 }
 
-#[derive(Clone, Record, ByteRepr, ZeroInitialization)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(110)]
 pub struct SockaddrUn {
     #[offset(0)]
@@ -56,7 +96,16 @@ pub struct SockaddrUn {
     pub sun_path: Box<[i8]>,
 }
 
-#[derive(Clone, Record, ByteRepr, ZeroInitialization)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(128)]
 pub struct SockaddrStorage {
     #[offset(0)]
@@ -397,3 +446,11 @@ pub fn setsockopt_refcount(fd: i32, level: i32, optname: i32, optval: crate::Any
         }
     }
 }
+
+crate::constructor::impl_trivial_copy_move!(
+    ::libc::sockaddr,
+    ::libc::sockaddr_in,
+    ::libc::sockaddr_in6,
+    ::libc::sockaddr_un,
+    ::libc::sockaddr_storage,
+);

@@ -1,10 +1,23 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{ByteRepr, Ptr, Record, ZeroInitialization};
+use crate::{
+    ByteRepr, CopyAssignable, CopyConstructible, MoveAssignable, MoveConstructible, Ptr, Record,
+    ZeroInitialization,
+};
 use std::mem::{offset_of, size_of};
 
-#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization)]
+#[derive(
+    Clone,
+    Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    CopyConstructible,
+    MoveConstructible,
+    CopyAssignable,
+    MoveAssignable,
+)]
 #[byte_size(size_of::<::libc::passwd>())]
 pub struct Passwd {
     #[offset(offset_of!(::libc::passwd, pw_name))]
@@ -51,3 +64,7 @@ impl Passwd {
 }
 
 impl ByteRepr for ::libc::passwd {}
+
+crate::constructor::impl_trivial_copy_move!(
+    ::libc::passwd,
+);
