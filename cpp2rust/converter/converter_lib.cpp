@@ -615,7 +615,7 @@ static bool IsTranslatedCopyOrMove(const clang::CXXMethodDecl *method) {
              : IsTranslatedMoveAssignment(method);
 }
 
-const CopyOrMoveTrait *GetCopyOrMoveTrait(const clang::CXXMethodDecl *method) {
+const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   method = method->getCanonicalDecl();
   const char *name = GetCopyOrMoveName(method);
   if (!name || method->isDeleted() || method->isVirtual() ||
@@ -633,12 +633,10 @@ const CopyOrMoveTrait *GetCopyOrMoveTrait(const clang::CXXMethodDecl *method) {
       param.getNonReferenceType().isConstQualified() != is_copy) {
     return nullptr;
   }
-  for (const auto &trait : kCopyOrMoveTraits) {
-    if (trait.is_copy == is_copy && trait.is_assign == !ctor) {
-      return &trait;
-    }
+  if (ctor) {
+    return is_copy ? &kCopyConstructible : &kMoveConstructible;
   }
-  return nullptr;
+  return is_copy ? &kCopyAssignable : &kMoveAssignable;
 }
 
 bool IsUserDefinedCopyConstructor(const clang::CXXConstructorDecl *ctor) {

@@ -846,7 +846,7 @@ void ConverterRefCount::EmitByteSizeAttr(const clang::RecordDecl *decl) {
 
 std::string
 ConverterRefCount::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
-  if (GetCopyOrMoveTrait(decl)) {
+  if (GetRecordTrait(decl)) {
     return "this: &Ptr<Self>";
   }
   return NeedsMutAccess(decl, decl->getThisType()->getPointeeType())
@@ -2374,7 +2374,7 @@ const char *ConverterRefCount::GetConversionTraitName() const {
 }
 
 const char *
-ConverterRefCount::GetCopyOrMoveTraitName(const CopyOrMoveTrait &trait) const {
+ConverterRefCount::GetCopyOrMoveTraitName(const RecordTrait &trait) const {
   return trait.name;
 }
 
@@ -3580,7 +3580,7 @@ bool ConverterRefCount::ShouldConvertMethod(const clang::CXXMethodDecl *decl) {
 // TODO: every trait on a Ptr should receive `this`.
 bool ConverterRefCount::ReceivesThis() const {
   auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(curr_function_);
-  return method && GetCopyOrMoveTrait(method);
+  return method && GetRecordTrait(method);
 }
 
 const char *ConverterRefCount::SelfName() const {
@@ -3627,7 +3627,7 @@ void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
 
 std::string
 ConverterRefCount::GetUFCSName(const clang::CXXMethodDecl *method) const {
-  if (auto *trait = GetCopyOrMoveTrait(method)) {
+  if (auto *trait = GetRecordTrait(method)) {
     return GetCopyOrMoveTraitName(*trait);
   }
   if (!IsMethodOnPtr(method)) {
@@ -3672,7 +3672,7 @@ bool ConverterRefCount::ConvertOutOfLineMethod(clang::CXXMethodDecl *decl) {
 
 void ConverterRefCount::ConvertMethodOnPtrTraitDecl(
     clang::CXXMethodDecl *method) {
-  if (GetCopyOrMoveTrait(method)) {
+  if (GetRecordTrait(method)) {
     return;
   }
   Buffer buf(*this);
@@ -3689,7 +3689,7 @@ void ConverterRefCount::ConvertMethodOnPtrTraitDecl(
 void ConverterRefCount::ConvertMethodOnPtr(clang::CXXMethodDecl *method) {
   if ((!method->isThisDeclarationADefinition() &&
        !clang::isa<clang::CXXConstructorDecl>(method)) ||
-      GetCopyOrMoveTrait(method)) {
+      GetRecordTrait(method)) {
     return;
   }
   Buffer buf(*this);
@@ -3793,7 +3793,7 @@ const char *ConverterRefCount::GetConstructorWrite() const {
 
 std::string ConverterRefCount::GetConstructorPath(
     const clang::CXXConstructorDecl *ctor) const {
-  if (auto *trait = GetCopyOrMoveTrait(ctor)) {
+  if (auto *trait = GetRecordTrait(ctor)) {
     return GetCopyOrMoveTraitName(*trait);
   }
   return TraitName(ctor->getParent());

@@ -1021,14 +1021,14 @@ void Converter::ConvertCopyOrMoveTraitImpls(
     const clang::CXXRecordDecl *decl,
     bool (*predicate)(clang::CXXMethodDecl *)) {
   ForEachMethod(decl, [&](clang::CXXMethodDecl *method) {
-    if (predicate(method) && GetCopyOrMoveTrait(method)) {
+    if (predicate(method) && GetRecordTrait(method)) {
       VisitCXXMethodDecl(method);
     }
   });
 }
 
 void Converter::ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
-                                           const CopyOrMoveTrait &trait) {
+                                           const RecordTrait &trait) {
   std::string body;
   {
     Buffer buf(*this);
@@ -1198,7 +1198,7 @@ bool Converter::VisitCXXMethodDecl(clang::CXXMethodDecl *decl) {
   }
   ScopedValue push_fn(curr_function_, decl);
 
-  if (auto *trait = GetCopyOrMoveTrait(decl)) {
+  if (auto *trait = GetRecordTrait(decl)) {
     ConvertCopyOrMoveTraitImpl(decl, *trait);
     return false;
   }
@@ -1225,7 +1225,7 @@ std::string Converter::GetMethodName(const clang::CXXMethodDecl *decl) {
   if (clang::isa<clang::CXXDestructorDecl>(decl)) {
     return kDestructorName;
   }
-  if (auto *trait = GetCopyOrMoveTrait(decl)) {
+  if (auto *trait = GetRecordTrait(decl)) {
     return trait->method;
   }
   if (const char *name = GetCopyOrMoveName(decl);
@@ -1264,7 +1264,7 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
     return VisitCXXConstructorDecl(ctor);
   }
 
-  if (method_target_ == MethodTarget::ValueImpl && !GetCopyOrMoveTrait(decl) &&
+  if (method_target_ == MethodTarget::ValueImpl && !GetRecordTrait(decl) &&
       (decl->isStatic() ||
        (!decl->isVirtual() && !decl->getParent()->isAbstract()))) {
     StrCat(AccessSpecifierAsString(decl->getAccess()));
@@ -1297,7 +1297,7 @@ std::string Converter::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
 }
 
 std::string Converter::GetCtorName(clang::CXXConstructorDecl *decl) {
-  if (auto *trait = GetCopyOrMoveTrait(decl)) {
+  if (auto *trait = GetRecordTrait(decl)) {
     return trait->method;
   }
   if (decl->isCopyOrMoveConstructor()) {
@@ -1318,7 +1318,7 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
   }
   ScopedValue push_fn(curr_function_, decl);
 
-  if (method_target_ == MethodTarget::ValueImpl && !GetCopyOrMoveTrait(decl)) {
+  if (method_target_ == MethodTarget::ValueImpl && !GetRecordTrait(decl)) {
     StrCat(AccessSpecifierAsString(decl->getAccess()));
   }
   StrCat(keyword_unsafe_, keyword::kFn, GetCtorName(decl));
@@ -2496,14 +2496,13 @@ void Converter::ConvertGenericCallExpr(clang::CallExpr *expr) {
 }
 
 std::string Converter::GetUFCSName(const clang::CXXMethodDecl *method) const {
-  if (auto *trait = GetCopyOrMoveTrait(method)) {
+  if (auto *trait = GetRecordTrait(method)) {
     return GetCopyOrMoveTraitName(*trait);
   }
   return GetRecordName(method->getParent());
 }
 
-const char *
-Converter::GetCopyOrMoveTraitName(const CopyOrMoveTrait &trait) const {
+const char *Converter::GetCopyOrMoveTraitName(const RecordTrait &trait) const {
   return trait.unsafe_name;
 }
 
@@ -4487,7 +4486,7 @@ const char *Converter::GetConstructorWrite() const {
 
 std::string
 Converter::GetConstructorPath(const clang::CXXConstructorDecl *ctor) const {
-  if (auto *trait = GetCopyOrMoveTrait(ctor)) {
+  if (auto *trait = GetRecordTrait(ctor)) {
     return GetCopyOrMoveTraitName(*trait);
   }
   return GetRecordName(ctor->getParent());
@@ -5291,7 +5290,7 @@ void Converter::ConvertCXXMethodDecls(
     bool (*predicate)(clang::CXXMethodDecl *)) {
   bool first = true;
   auto convert_method = [&](clang::CXXMethodDecl *method) {
-    if (predicate(method) && !GetCopyOrMoveTrait(method)) {
+    if (predicate(method) && !GetRecordTrait(method)) {
       if (first) {
         StrCat(signature, token::kOpenCurlyBracket);
         first = false;
@@ -5561,11 +5560,12 @@ void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
     return;
   }
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-  for (const auto &trait : kCopyOrMoveTraits) {
+  for (const auto *trait : {&kCopyConstructible, &kMoveConstructible,
+                            &kCopyAssignable, &kMoveAssignable}) {
     if (!cxx || llvm::none_of(cxx->methods(), [&](auto *method) {
-          return GetCopyOrMoveTrait(method) == &trait;
+          return GetRecordTrait(method) == trait;
         })) {
-      attrs.emplace_back(GetCopyOrMoveTraitName(trait));
+      attrs.emplace_back(GetCopyOrMoveTraitName(*trait));
     }
   }
 }

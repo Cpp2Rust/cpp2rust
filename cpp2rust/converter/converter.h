@@ -358,8 +358,7 @@ public:
 
   virtual const char *GetConversionTraitName() const;
 
-  virtual const char *
-  GetCopyOrMoveTraitName(const CopyOrMoveTrait &trait) const;
+  virtual const char *GetCopyOrMoveTraitName(const RecordTrait &trait) const;
 
   void AddCopyAndMoveDerives(const clang::RecordDecl *decl,
                              std::vector<const char *> &attrs);
@@ -890,7 +889,7 @@ protected:
                                    bool (*predicate)(clang::CXXMethodDecl *));
 
   void ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
-                                  const CopyOrMoveTrait &trait);
+                                  const RecordTrait &trait);
 
   void ConvertCXXMethodDecls(const clang::CXXRecordDecl *decl,
                              const std::string_view signature,

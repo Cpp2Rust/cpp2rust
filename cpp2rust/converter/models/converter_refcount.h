@@ -530,8 +530,7 @@ private:
 
   const char *GetConversionTraitName() const override;
 
-  const char *
-  GetCopyOrMoveTraitName(const CopyOrMoveTrait &trait) const override;
+  const char *GetCopyOrMoveTraitName(const RecordTrait &trait) const override;
 
   bool IsBoxedType(clang::QualType type);
   bool IsVecType(clang::QualType type);
