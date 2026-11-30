@@ -4432,9 +4432,9 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
   StrCat(token::kSemiColon, TakePlacementValue());
 }
 
-std::string Converter::GetConstructorSelf() const { return "&mut self"; }
+const char *Converter::GetConstructorSelf() const { return "&mut self"; }
 
-std::string Converter::GetConstructorWrite() const {
+const char *Converter::GetConstructorWrite() const {
   return "(self as *mut Self).write";
 }
 
@@ -4448,9 +4448,9 @@ Converter::CreatePlacementStorage(const std::string &record_name) const {
   return std::format("let mut __v: {0} = <{0}>::zero_init();", record_name);
 }
 
-std::string Converter::GetPlacementReceiver() const { return "&mut __v"; }
+const char *Converter::GetPlacementReceiver() const { return "&mut __v"; }
 
-std::string Converter::TakePlacementValue() const { return "__v"; }
+const char *Converter::TakePlacementValue() const { return "__v"; }
 
 bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   if (expr->isElidable()) {

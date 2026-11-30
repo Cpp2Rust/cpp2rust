@@ -3774,7 +3774,7 @@ ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
   return out;
 }
 
-std::string ConverterRefCount::GetConstructorSelf() const { return "&self"; }
+const char *ConverterRefCount::GetConstructorSelf() const { return "&self"; }
 
 std::string
 ConverterRefCount::ConvertConstructorFieldWrite(const std::string &field_name,
@@ -3782,7 +3782,7 @@ ConverterRefCount::ConvertConstructorFieldWrite(const std::string &field_name,
   return std::format("field!((*self), {}).write({});", field_name, value);
 }
 
-std::string ConverterRefCount::GetConstructorWrite() const {
+const char *ConverterRefCount::GetConstructorWrite() const {
   return "self.write";
 }
 
@@ -3798,11 +3798,11 @@ std::string ConverterRefCount::CreatePlacementStorage(
       record_name);
 }
 
-std::string ConverterRefCount::GetPlacementReceiver() const {
+const char *ConverterRefCount::GetPlacementReceiver() const {
   return "&__v.as_pointer()";
 }
 
-std::string ConverterRefCount::TakePlacementValue() const {
+const char *ConverterRefCount::TakePlacementValue() const {
   return "Rc::try_unwrap(__v).ok().unwrap().into_inner()";
 }
 

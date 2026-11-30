@@ -85,9 +85,9 @@ public:
 
   bool ConvertOutOfLineMethod(clang::CXXMethodDecl *decl) override;
 
-  std::string GetConstructorSelf() const override;
+  const char *GetConstructorSelf() const override;
 
-  std::string GetConstructorWrite() const override;
+  const char *GetConstructorWrite() const override;
 
   std::string ConvertConstructorFieldWrite(const std::string &field_name,
                                            const std::string &value) override;
@@ -98,9 +98,9 @@ public:
   std::string
   CreatePlacementStorage(const std::string &record_name) const override;
 
-  std::string GetPlacementReceiver() const override;
+  const char *GetPlacementReceiver() const override;
 
-  std::string TakePlacementValue() const override;
+  const char *TakePlacementValue() const override;
 
   void ConvertCXXRecordMethods(clang::CXXRecordDecl *decl) override;
 

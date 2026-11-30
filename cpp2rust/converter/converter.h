@@ -247,9 +247,9 @@ public:
   ConvertConstructorFieldWrite(const std::string &field_name,
                                const std::string &value);
 
-  virtual std::string GetConstructorSelf() const;
+  virtual const char *GetConstructorSelf() const;
 
-  virtual std::string GetConstructorWrite() const;
+  virtual const char *GetConstructorWrite() const;
 
   virtual std::string
   GetConstructorPath(const clang::CXXConstructorDecl *ctor) const;
@@ -257,9 +257,9 @@ public:
   virtual std::string
   CreatePlacementStorage(const std::string &record_name) const;
 
-  virtual std::string GetPlacementReceiver() const;
+  virtual const char *GetPlacementReceiver() const;
 
-  virtual std::string TakePlacementValue() const;
+  virtual const char *TakePlacementValue() const;
 
   virtual bool VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl);
 
