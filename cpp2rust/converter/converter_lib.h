@@ -109,20 +109,35 @@ struct RecordTrait {
   const char *name;
   const char *unsafe_name;
   const char *method;
+  const char *signature;
+  const char *unsafe_signature;
 };
 
 inline constexpr RecordTrait kCopyConstructible{
-    "CopyConstructible", "CopyConstructibleUnsafe", "copy_constructor"};
+    "CopyConstructible", "CopyConstructibleUnsafe", "copy_constructor",
+    "fn copy_constructor(_: &Ptr<Self>, _: Ptr<Self>)",
+    "unsafe fn copy_constructor(&mut self, _: *const Self)"};
 inline constexpr RecordTrait kMoveConstructible{
-    "MoveConstructible", "MoveConstructibleUnsafe", "move_constructor"};
+    "MoveConstructible", "MoveConstructibleUnsafe", "move_constructor",
+    "fn move_constructor(_: &Ptr<Self>, _: Ptr<Self>)",
+    "unsafe fn move_constructor(&mut self, _: *mut Self)"};
 inline constexpr RecordTrait kCopyAssignable{
-    "CopyAssignable", "CopyAssignableUnsafe", "copy_assign"};
+    "CopyAssignable", "CopyAssignableUnsafe", "copy_assign",
+    "fn copy_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>",
+    "unsafe fn copy_assign(&mut self, _: *const Self) -> *mut Self"};
 inline constexpr RecordTrait kMoveAssignable{
-    "MoveAssignable", "MoveAssignableUnsafe", "move_assign"};
-inline constexpr RecordTrait kSwappable{"Swappable", "SwappableUnsafe", "swap"};
-inline constexpr RecordTrait kDestructible{"Destructible", "DestructibleUnsafe",
-                                           "destroy"};
-inline constexpr RecordTrait kCopyable{"Copyable", "CopyableUnsafe", nullptr};
+    "MoveAssignable", "MoveAssignableUnsafe", "move_assign",
+    "fn move_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>",
+    "unsafe fn move_assign(&mut self, _: *mut Self) -> *mut Self"};
+inline constexpr RecordTrait kSwappable{
+    "Swappable", "SwappableUnsafe", "swap",
+    "fn swap(_: &Ptr<Self>, _: Ptr<Self>)",
+    "unsafe fn swap(&mut self, _: *mut Self)"};
+inline constexpr RecordTrait kDestructible{
+    "Destructible", "DestructibleUnsafe", "destroy",
+    "fn destroy(_: &Ptr<Self>)", "unsafe fn destroy(&mut self)"};
+inline constexpr RecordTrait kCopyable{"Copyable", "CopyableUnsafe", nullptr,
+                                       nullptr, nullptr};
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 
@@ -311,7 +326,8 @@ GetUserDefinedDestructor(const clang::CXXRecordDecl *decl);
 
 bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor);
 
-bool HasUserProvidedDestructor(const clang::CXXRecordDecl *decl);
+bool ImplementsRecordTrait(const clang::RecordDecl *decl,
+                           const RecordTrait &trait);
 
 bool TypeNeedsDestruction(clang::QualType type);
 

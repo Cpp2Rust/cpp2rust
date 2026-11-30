@@ -615,16 +615,26 @@ static bool IsTranslatedCopyOrMove(const clang::CXXMethodDecl *method) {
              : IsTranslatedMoveAssignment(method);
 }
 
+static bool IsUserWrittenMember(const clang::CXXMethodDecl *method) {
+  if (!method->isUserProvided() || !IsUserDefinedDecl(method)) {
+    return false;
+  }
+  auto *definition = method->getDefinition();
+  return !definition || !definition->isDefaulted();
+}
+
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   method = method->getCanonicalDecl();
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(method)) {
-    return IsConvertedDestructor(dtor) && !dtor->getParent()->isAbstract()
+    return (IsUserWrittenMember(dtor) || IsConvertedDestructor(dtor)) &&
+                   !dtor->getParent()->isAbstract()
                ? &kDestructible
                : nullptr;
   }
   const char *name = GetCopyOrMoveName(method);
   if (!name || method->isDeleted() || method->isVirtual() ||
-      !CanUseCopyOrMoveName(method, name) || !IsTranslatedCopyOrMove(method)) {
+      !CanUseCopyOrMoveName(method, name) ||
+      (!IsUserWrittenMember(method) && !IsTranslatedCopyOrMove(method))) {
     return nullptr;
   }
   auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
@@ -1816,13 +1826,12 @@ bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor) {
          IsUserDefinedDecl(parent) && HasFieldsNeedingDestruction(parent);
 }
 
-bool HasUserProvidedDestructor(const clang::CXXRecordDecl *decl) {
-  auto *dtor = decl->getDestructor();
-  if (!IsUserDefinedDecl(decl) || !dtor || !dtor->isUserProvided()) {
-    return false;
-  }
-  auto *definition = dtor->getDefinition();
-  return !definition || !definition->isDefaulted();
+bool ImplementsRecordTrait(const clang::RecordDecl *decl,
+                           const RecordTrait &trait) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  return cxx && llvm::any_of(cxx->methods(), [&](auto *method) {
+           return GetRecordTrait(method) == &trait;
+         });
 }
 
 bool TypeNeedsDestruction(clang::QualType type) {

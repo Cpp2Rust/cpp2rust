@@ -752,7 +752,16 @@ pub unsafe fn test_31() {
 pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
 )]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
@@ -909,6 +918,27 @@ unsafe impl p4_1_pure_virtual_without_definition_HasPureVirtual
 {
     unsafe fn f(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_10)).prefix_inc();
+    }
+}
+impl DestructibleUnsafe for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
+    unsafe fn destroy(&mut self) {
+        unreachable!(
+            "p9_destructor_not_potentially_invoked_HasUndefinedDestructor::destroy is never defined"
+        )
+    }
+}
+impl CopyConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor {
+    unsafe fn copy_constructor(&mut self, _: *const Self) {
+        unreachable!(
+            "p9_unused_copy_constructor_HasUndefinedCopyCtor::copy_constructor is never defined"
+        )
+    }
+}
+impl CopyAssignableUnsafe for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
+    unsafe fn copy_assign(&mut self, _: *const Self) -> *mut Self {
+        unreachable!(
+            "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
+        )
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

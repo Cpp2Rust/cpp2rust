@@ -782,7 +782,18 @@ thread_local!(
     pub static m_ctors_32: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
@@ -958,6 +969,27 @@ impl p4_1_pure_virtual_without_definition_HasPureVirtual
         (*derived_calls_10.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
+    fn destroy(_: &Ptr<Self>) {
+        unreachable!(
+            "p9_destructor_not_potentially_invoked_HasUndefinedDestructor::destroy is never defined"
+        )
+    }
+}
+impl CopyConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
+    fn copy_constructor(_: &Ptr<Self>, _: Ptr<Self>) {
+        unreachable!(
+            "p9_unused_copy_constructor_HasUndefinedCopyCtor::copy_constructor is never defined"
+        )
+    }
+}
+impl CopyAssignable for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
+    fn copy_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
+        unreachable!(
+            "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
+        )
+    }
+}
 pub trait HasConstexprCtorImpl {
     fn construct(&self, v: i32);
 }
@@ -1028,9 +1060,6 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl
 }
 pub trait p9_destructor_not_potentially_invoked_HasUndefinedDestructorImpl {
     fn construct(&self);
-    fn destructor(&self) {
-        unimplemented!()
-    }
 }
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructorImpl
     for Ptr<p9_destructor_not_potentially_invoked_HasUndefinedDestructor>
@@ -1052,12 +1081,6 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtorImpl
 }
 pub trait p9_unused_implicit_assignment_HasUndefinedCopyAssignmentImpl {
     fn construct(&self);
-    fn copy_assign(
-        &self,
-        _a0: Ptr<p9_unused_implicit_assignment_HasUndefinedCopyAssignment>,
-    ) -> Ptr<p9_unused_implicit_assignment_HasUndefinedCopyAssignment> {
-        unimplemented!()
-    }
 }
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignmentImpl
     for Ptr<p9_unused_implicit_assignment_HasUndefinedCopyAssignment>

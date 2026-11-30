@@ -205,4 +205,14 @@ unsafe fn main_0() -> i32 {
     assert!(((h2.items.len()) == (0_usize)));
     return 0;
 }
+impl CopyAssignableUnsafe for PrivateCopy {
+    unsafe fn copy_assign(&mut self, _: *const Self) -> *mut Self {
+        unreachable!("PrivateCopy::copy_assign is never defined")
+    }
+}
+impl CopyConstructibleUnsafe for PrivateCopy {
+    unsafe fn copy_constructor(&mut self, _: *const Self) {
+        unreachable!("PrivateCopy::copy_constructor is never defined")
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {}

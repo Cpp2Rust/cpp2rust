@@ -193,6 +193,16 @@ fn main_0() -> i32 {
     assert!((h2.items.len() == 0_usize));
     return 0;
 }
+impl CopyAssignable for PrivateCopy {
+    fn copy_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
+        unreachable!("PrivateCopy::copy_assign is never defined")
+    }
+}
+impl CopyConstructible for PrivateCopy {
+    fn copy_constructor(_: &Ptr<Self>, _: Ptr<Self>) {
+        unreachable!("PrivateCopy::copy_constructor is never defined")
+    }
+}
 pub trait ImmovableImpl {
     fn construct(&self);
 }
@@ -210,9 +220,6 @@ impl NoCopyImpl for Ptr<NoCopy> {
     }
 }
 pub trait PrivateCopyImpl {
-    fn copy_assign(&self, _a0: Ptr<PrivateCopy>) -> Ptr<PrivateCopy> {
-        unimplemented!()
-    }
     fn construct(&self);
 }
 impl PrivateCopyImpl for Ptr<PrivateCopy> {

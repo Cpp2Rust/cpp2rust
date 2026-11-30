@@ -29,7 +29,6 @@ pub fn expand_swappable(input: TokenStream, is_unsafe: bool) -> TokenStream {
     impl_swap(&input, is_unsafe).into()
 }
 
-// T tmp(std::move(a)); a = std::move(b); b = std::move(tmp); ~tmp
 fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
     let name = &input.ident;
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();

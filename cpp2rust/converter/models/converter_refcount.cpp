@@ -2357,9 +2357,7 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
     attrs.emplace_back("CppFrom");
   }
 
-  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      !cxx ||
-      (!HasUserProvidedDestructor(cxx) && !HasFieldsNeedingDestruction(cxx))) {
+  if (!ImplementsRecordTrait(decl, kDestructible)) {
     attrs.emplace_back("Destructible");
   }
 

@@ -34,6 +34,10 @@ std::unordered_set<std::string> Converter::globals_;
 std::vector<std::string> Converter::global_inits_;
 Converter::RecordIndex Converter::record_decls_;
 std::map<std::string, Converter::DeferredBlock> Converter::virtual_methods_;
+std::map<std::string, std::map<std::string, const RecordTrait *>>
+    Converter::declared_record_traits_;
+std::set<std::pair<std::string, std::string>>
+    Converter::converted_record_traits_;
 
 void Converter::EmitFilePreamble() {
   StrCat(R"(
@@ -59,6 +63,31 @@ void Converter::EmitDeferredBlock(const DeferredBlock &block,
 void Converter::EmitVirtualMethods(std::string &out) {
   for (const auto &[name, impl] : virtual_methods_) {
     EmitDeferredBlock(impl, out);
+  }
+}
+
+void Converter::EmitUndefinedRecordTraits(Model model, std::string &out) {
+  bool is_unsafe = model == Model::kUnsafe;
+  for (const auto &[record, traits] : declared_record_traits_) {
+    for (const auto &[name, trait] : traits) {
+      if (converted_record_traits_.contains({record, name})) {
+        continue;
+      }
+      out += std::format(
+          "impl {} for {} {{ {} {{ unreachable!(\"{}::{} is never defined\") "
+          "}} }}\n",
+          is_unsafe ? trait->unsafe_name : trait->name, record,
+          is_unsafe ? trait->unsafe_signature : trait->signature, record,
+          trait->method);
+    }
+  }
+}
+
+void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
+  for (auto *method : decl->methods()) {
+    if (auto *trait = GetRecordTrait(method)) {
+      declared_record_traits_[GetRecordName(decl)].emplace(trait->name, trait);
+    }
   }
 }
 
@@ -992,6 +1021,7 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
     ConvertCXXRecordMethods(cxx);
     ConvertVirtualMethods(cxx);
     AddOrdTrait(cxx);
+    DeclareRecordTraits(cxx);
   }
   AddCloneTrait(decl);
   AddDefaultTrait(decl);
@@ -1039,6 +1069,8 @@ void Converter::ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
   if (body.empty()) {
     return;
   }
+  converted_record_traits_.emplace(GetRecordName(method->getParent()),
+                                   trait.name);
   StrCat(keyword::kImpl, GetCopyOrMoveTraitName(trait), "for",
          GetRecordName(method->getParent()));
   PushBrace brace(*this);
@@ -5033,9 +5065,7 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
     struct_attrs.emplace_back("CppFromUnsafe");
   }
 
-  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      !cxx ||
-      (!HasUserProvidedDestructor(cxx) && !HasFieldsNeedingDestruction(cxx))) {
+  if (!ImplementsRecordTrait(decl, kDestructible)) {
     struct_attrs.emplace_back("DestructibleUnsafe");
   }
 
@@ -5552,11 +5582,8 @@ void Converter::AddCloneTrait(const clang::RecordDecl *decl) {
 
 void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
                                       std::vector<const char *> &attrs) {
-  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
   auto implements = [&](const RecordTrait *trait) {
-    return cxx && llvm::any_of(cxx->methods(), [&](auto *method) {
-             return GetRecordTrait(method) == trait;
-           });
+    return ImplementsRecordTrait(decl, *trait);
   };
   const RecordTrait *traits[] = {&kCopyConstructible, &kMoveConstructible,
                                  &kCopyAssignable, &kMoveAssignable};

@@ -110,9 +110,6 @@ pub trait SImpl {
     fn construct(&self, mut x: i32) {
         unimplemented!()
     }
-    fn destructor(&self) {
-        unimplemented!()
-    }
     fn get(&self) -> i32;
     fn set(&self, mut x: i32) {
         unimplemented!()

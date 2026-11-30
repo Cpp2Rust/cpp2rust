@@ -28,12 +28,10 @@ pub trait Swappable: Sized {
     fn swap(this: &Ptr<Self>, other: Ptr<Self>);
 }
 
-// std::movable.
 pub trait Movable: MoveConstructible + MoveAssignable + Swappable + Destructible {}
 
 impl<T: MoveConstructible + MoveAssignable + Swappable + Destructible> Movable for T {}
 
-// std::copyable.
 pub trait Copyable: CopyConstructible + CopyAssignable + Movable {}
 
 impl<T: CopyConstructible + CopyAssignable + Movable> Copyable for T {}
@@ -68,7 +66,6 @@ pub trait SwappableUnsafe {
     unsafe fn swap(&mut self, other: *mut Self);
 }
 
-// std::movable.
 pub trait MovableUnsafe:
     MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe + DestructibleUnsafe
 {
@@ -79,7 +76,6 @@ impl<T: MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe + Destr
 {
 }
 
-// std::copyable.
 pub trait CopyableUnsafe: CopyConstructibleUnsafe + CopyAssignableUnsafe + MovableUnsafe {}
 
 impl<T: CopyConstructibleUnsafe + CopyAssignableUnsafe + MovableUnsafe> CopyableUnsafe for T {}
@@ -353,7 +349,6 @@ impl<T: FnSig> CopyAssignableUnsafe for FnPtr<T> {
     }
 }
 
-// C arrays, element by element.
 fn construct_elems<T: ZeroInitialization + ByteRepr>(
     this: &Ptr<Box<[T]>>,
     src: &Ptr<Box<[T]>>,

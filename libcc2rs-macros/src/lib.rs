@@ -235,9 +235,6 @@ pub fn derive_move_assignable_unsafe(input: TokenStream) -> TokenStream {
     constructor::expand(input, "move", true, true)
 }
 
-// Implements libcc2rs::Destructible, or DestructibleUnsafe, for S with an
-// empty destructor.
-
 #[proc_macro_derive(Destructible)]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {
     destructor::expand(input, false)

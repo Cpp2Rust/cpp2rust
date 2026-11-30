@@ -13,6 +13,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <type_traits>
 #include <unordered_map>
@@ -108,6 +109,7 @@ public:
   static void EmitGlobalInits(Model model, std::string &out);
 
   static void EmitVirtualMethods(std::string &out);
+  static void EmitUndefinedRecordTraits(Model model, std::string &out);
 
   virtual bool VisitBuiltinType(clang::BuiltinType *type);
 
@@ -1270,6 +1272,11 @@ protected:
     std::string body;
   };
   static std::map<std::string, DeferredBlock> virtual_methods_;
+  static std::map<std::string, std::map<std::string, const RecordTrait *>>
+      declared_record_traits_;
+  static std::set<std::pair<std::string, std::string>> converted_record_traits_;
+
+  void DeclareRecordTraits(const clang::CXXRecordDecl *decl);
 
   static void EmitDeferredBlock(const DeferredBlock &block, std::string &out);
 
