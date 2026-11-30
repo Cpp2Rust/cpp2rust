@@ -37,8 +37,10 @@ ConverterRefCount::ConverterRefCount(std::string &rs_code,
 ConverterRefCount::ConverterRefCount(
     std::string &rs_code, clang::ASTContext &ctx,
     std::shared_ptr<const BoxedVars> boxed_vars)
-    : Converter(rs_code, ctx, "", ""), boxed_vars_(std::move(boxed_vars)),
-      conversion_kind_({ConversionKind::Unboxed}) {}
+    : Converter(rs_code, ctx, "", ""),
+      conversion_kind_({ConversionKind::Unboxed}) {
+  boxed_vars_ = std::move(boxed_vars);
+}
 
 void ConverterRefCount::EmitFilePreamble() {
   StrCat(R"(
@@ -977,22 +979,17 @@ void ConverterRefCount::EmitScopedDestructor(const clang::VarDecl *decl) {
   if (!NeedsScopedDestructor(decl)) {
     return;
   }
-  auto destroy = AsLambdaClass(decl->getType())
-                     ? std::string("with(|__f| __f.destroy())")
-                     : std::format("{}()", kDestructorName);
   StrCat(token::kSemiColon,
          std::format("let _dtor_{0} = std::mem::DropGuard::new({0}.clone(), "
-                     "|__p| __p.as_pointer().{1})",
-                     GetNamedDeclAsString(decl), destroy));
+                     "|__p| Destructible::destroy(__p.as_pointer()))",
+                     GetNamedDeclAsString(decl)));
 }
 
 std::string
 ConverterRefCount::StaticDestructorCall(const clang::VarDecl *decl) {
-  auto destroy = AsLambdaClass(decl->getType())
-                     ? std::string("with(|__f| __f.destroy())")
-                     : std::format("{}()", kDestructorName);
-  return std::format("{}.with(Value::clone).as_pointer().{}",
-                     GetNamedDeclAsString(decl), destroy);
+  return std::format(
+      "Destructible::destroy({}.with(Value::clone).as_pointer())",
+      GetNamedDeclAsString(decl));
 }
 
 bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
@@ -1013,24 +1010,30 @@ bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
   }
 
   bool is_prefix = expr->isPrefix();
-  auto str = ConvertLValue(sub_expr);
-  if (!pending_deref_.empty()) {
+  bool bind = false;
+  auto str = ConvertWrittenLValue(sub_expr, bind);
+
+  if (!pending_deref_.empty() && is_prefix && isLValue()) {
+    // The binding ends the borrows made to find the place.
     bool fresh = pending_deref_.is_fresh();
     auto ptr = pending_deref_.take();
+    auto name = NewTempName();
+    pending_deref_.set(std::format("{{ let {0} = {1}{2}; {0}.with_mut(|__v| "
+                                   "{{ __v.{3}(); }}); {0} }}",
+                                   name, ptr, fresh ? "" : ".clone()", method),
+                       /*fresh=*/true);
+    return true;
+  }
+
+  if (!pending_deref_.empty()) {
+    PushBrace brace(*this, bind);
+    auto place = TakeWrittenPlace(bind);
     if (!is_prefix) {
-      StrCat(ptr, ".with_mut(|__v| __v.", method, "())");
+      StrCat(place, ".with_mut(|__v| __v.", method, "())");
     } else if (isVoid()) {
-      StrCat(ptr, ".with_mut(|__v| { __v.", method, "(); })");
-    } else if (isLValue()) {
-      auto name = NewTempName();
-      pending_deref_.set(std::format("{{ let {0} = {1}{2}; {0}.with_mut(|__v| "
-                                     "{{ __v.{3}(); }}); {0} }}",
-                                     name, ptr, fresh ? "" : ".clone()",
-                                     method),
-                         /*fresh=*/true);
-      return true;
+      StrCat(place, ".with_mut(|__v| { __v.", method, "(); })");
     } else {
-      StrCat(ptr, ".with_mut(|__v| __v.", method, "().clone())");
+      StrCat(place, ".with_mut(|__v| __v.", method, "().clone())");
     }
   } else if (!isVoid() &&
              clang::isa<clang::MemberExpr>(sub_expr->IgnoreParens()) &&
@@ -1634,8 +1637,7 @@ void ConverterRefCount::ConvertBinaryOperator(clang::BinaryOperator *expr) {
   std::string_view opcode_as_string = expr->getOpcodeStr();
 
   if (auto *assign = llvm::dyn_cast<clang::CompoundAssignOperator>(expr);
-      assign && GetSafeTypeAsString(lhs_type) !=
-                    GetSafeTypeAsString(assign->getComputationResultType())) {
+      assign && IsComputedInOtherType(assign)) {
     EmitCompoundSetOrAssign(lhs, rhs, ConvertCompoundAssignValue(assign));
     return;
   }
@@ -1684,6 +1686,13 @@ void ConverterRefCount::ConvertBinaryOperator(clang::BinaryOperator *expr) {
   }
 
   Converter::ConvertBinaryOperator(expr);
+}
+
+void ConverterRefCount::ConvertAssignmentOnce(clang::BinaryOperator *expr) {
+  // The RefCells borrowed to reach the object are released at the end of the
+  // block.
+  PushBrace brace(*this);
+  Converter::ConvertAssignmentOnce(expr);
 }
 
 void ConverterRefCount::ConvertScalarInitList(clang::InitListExpr *expr) {
@@ -1833,6 +1842,7 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
     str = GetMappedAsString(expr);
     if (member->getType()->isReferenceType()) {
       str = std::format("{}.borrow().clone()", str);
+      borrows_ = true;
     }
   } else if (clang::isa<clang::FieldDecl>(member)) {
     // The pointer that the reference field holds, which is used in place in
@@ -1992,6 +2002,7 @@ std::string ConverterRefCount::ReadField(clang::MemberExpr *expr,
   // block.
   std::string ptr;
   std::string str;
+  bool outer_borrows = borrows_;
   // The read of a field of the result of a call is in the block of the
   // temporaries of the arguments of the call.
   FieldReadCall read{GetFieldReadCall(expr), ""};
@@ -2012,8 +2023,12 @@ std::string ConverterRefCount::ReadField(clang::MemberExpr *expr,
   }
   if (!ptr.empty()) {
     str = std::format("{}.with(|__s| {})", ptr, str);
-  } else if (read.temporary_bindings.empty()) {
-    str = std::format("{{ {} }}", str);
+  } else {
+    // The block ends the borrows made to read the field.
+    borrows_ = outer_borrows;
+    if (read.temporary_bindings.empty()) {
+      str = std::format("{{ {} }}", str);
+    }
   }
   if (read.temporary_bindings.empty()) {
     return str;
@@ -2067,11 +2082,10 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
   StrCat(keyword::kLet, "__p", token::kAssign, ToString(expr->getArgument()),
          token::kSemiColon);
   if (expr->isArrayForm()) {
-    StrCat(std::format("for __i in (0..__p.len()).rev() {{ __p.offset(__i as "
-                       "isize).{}(); }}",
-                       kDestructorName));
+    StrCat("for __i in (0..__p.len()).rev() { "
+           "Destructible::destroy(__p.offset(__i as isize)); }");
   } else {
-    StrCat(std::format("__p.{}();", kDestructorName));
+    StrCat("Destructible::destroy(__p.clone());");
   }
   StrCat("__p.delete();");
   return false;
@@ -2352,7 +2366,7 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
 
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
       cxx && RecordNeedsDestruction(cxx)) {
-    attrs.emplace_back("Destructor");
+    attrs.emplace_back("Destructible");
   }
 
   if (RecordDerivesDefault(decl)) {
@@ -2459,45 +2473,82 @@ void ConverterRefCount::EmitSetOrAssign(clang::Expr *lhs,
     MarkFresh();
     return;
   }
-  auto lhs_str = ConvertLValue(lhs);
+  bool bind = false;
+  auto lhs_str = ConvertWrittenLValue(lhs, bind);
   if (!pending_deref_.empty()) {
-    auto ptr = pending_deref_.take();
-    StrCat(ptr, ".write(", rhs, ')');
+    PushBrace brace(*this, bind);
+    StrCat(TakeWrittenPlace(bind), ".write(", rhs, ')');
   } else {
     StrCat(lhs_str, token::kAssign, rhs);
   }
   MarkFresh();
 }
 
+std::string ConverterRefCount::ConvertWrittenLValue(clang::Expr *lhs,
+                                                    bool &bind) {
+  bool outer_borrows = std::exchange(borrows_, false);
+  auto str = ConvertLValue(lhs);
+
+  bind = borrows_ && !pending_deref_.empty() && MayBorrowWrittenObject(lhs);
+  if (bind) {
+    borrows_ = false;
+  }
+  borrows_ |= outer_borrows;
+  return str;
+}
+
+std::string ConverterRefCount::TakeWrittenPlace(bool bind) {
+  bool fresh = pending_deref_.is_fresh();
+  auto place = pending_deref_.take();
+  if (!bind) {
+    return place;
+  }
+
+  StrCat(std::format("let __place = {}{};", fresh ? "" : "&", place));
+  return "__place";
+}
+
 bool ConverterRefCount::CanBraceAssignedValue(
     clang::Expr *lhs, clang::Expr *rhs, std::string_view assign_operator) {
   return (assign_operator == "=" || lhs->getType()->isArithmeticType()) &&
-         !lhs->HasSideEffects(ctx_) && !rhs->HasSideEffects(ctx_);
+         !MayHaveSideEffects(ctx_, lhs) && (!rhs || !MayChangePlace(rhs, lhs));
 }
 
 void ConverterRefCount::EmitCompoundSetOrAssign(clang::Expr *lhs,
                                                 clang::Expr *rhs,
                                                 std::string_view value) {
-  if (CanBraceAssignedValue(lhs, rhs, "=")) {
-    PushBrace brace(*this, isRValue());
+  bool braced = CanBraceAssignedValue(lhs, rhs, "=");
+  PushBrace brace(*this, !braced || isRValue());
+  if (braced) {
     EmitSetOrAssign(lhs, std::format("{{ {} }}", value));
-    return;
+  } else {
+    StrCat(keyword::kLet, "rhs_0", token::kAssign, value, token::kSemiColon);
+    EmitSetOrAssign(lhs, "rhs_0");
   }
-  PushBrace brace(*this);
-  StrCat(keyword::kLet, "rhs_0", token::kAssign, value, token::kSemiColon);
-  EmitSetOrAssign(lhs, "rhs_0");
+
+  if (isRValue()) {
+    StrCat(token::kSemiColon, ConvertFreshRValue(lhs));
+  }
 }
 
 void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
                                           std::string_view assign_operator) {
+  bool outer_borrows = std::exchange(borrows_, false);
   auto rhs_as_string = ConvertFreshRValue(rhs, lhs->getType());
+  bool rhs_borrows = std::exchange(borrows_, outer_borrows);
 
   PushBrace brace(*this, isRValue());
 
-  // C++ evaluates the assigned value first, which may modify what the place
-  // is computed from, like a pointer it is reached through.
-  if (MayCauseBorrowMutError(lhs, rhs) ||
-      (rhs->HasSideEffects(ctx_) && ReadsMemory(lhs))) {
+  // C++ evaluates the assigned value first. Its borrows, which last until the
+  // end of the statement, must end before the object is written if they may
+  // be of the Value it is in. It is computed before the place if it may change
+  // what the place is computed from, like a pointer it is reached through.
+  auto boxed = [this](const clang::VarDecl *var) {
+    return MayBePointedTo(var);
+  };
+
+  if ((rhs_borrows && MayAccessSameValue(ctx_, rhs, lhs, boxed)) ||
+      MayChangePlace(rhs, lhs)) {
     if (CanBraceAssignedValue(lhs, rhs, assign_operator)) {
       rhs_as_string = std::format("{{ {} }}", rhs_as_string);
     } else {
@@ -2505,6 +2556,8 @@ void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
              token::kSemiColon);
       rhs_as_string = "__rhs";
     }
+  } else {
+    borrows_ |= rhs_borrows;
   }
 
   if (assign_operator == "=") {
@@ -2512,25 +2565,32 @@ void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
   } else if (EmitGlobalValueAssign(lhs, assign_operator, rhs_as_string)) {
     MarkFresh();
   } else {
-    auto lhs_str = ConvertLValue(lhs);
+    bool bind = false;
+    auto lhs_str = ConvertWrittenLValue(lhs, bind);
     if (!pending_deref_.empty()) {
-      bool fresh = pending_deref_.is_fresh();
-      auto ptr = pending_deref_.take();
       auto op = assign_operator;
       op.remove_suffix(1); // remove '='
+
       PushBrace brace(*this);
       if (lhs->getType()->isPointerType()) {
+        // The binding ends the borrows made to find the place.
+        bool fresh = pending_deref_.is_fresh();
+        auto ptr = pending_deref_.take();
         StrCat(std::format("let _ptr = {}{};", ptr, fresh ? "" : ".clone()"));
         StrCat(std::format("_ptr.write(_ptr.read() {} {})", op, rhs_as_string));
       } else {
         // The place is accessed once, after the assigned value is computed,
-        // which may access it too.
-        if (rhs_as_string != "__rhs" && !rhs->isEvaluatable(ctx_)) {
+        // which may access it too, or what it is in, which with_mut borrows.
+        if (rhs_as_string != "__rhs" &&
+            (MayAccessSameValue(ctx_, rhs, lhs, boxed) ||
+             MayChangePlace(rhs, lhs))) {
           StrCat(keyword::kLet, "__rhs", token::kAssign, rhs_as_string,
                  token::kSemiColon);
           rhs_as_string = "__rhs";
         }
-        StrCat(std::format("{}.with_mut(|__v| *__v = *__v {} {})", ptr, op,
+
+        auto place = TakeWrittenPlace(bind);
+        StrCat(std::format("{}.with_mut(|__v| *__v = *__v {} {})", place, op,
                            rhs_as_string));
       }
     } else {
@@ -2618,9 +2678,11 @@ bool ConverterRefCount::ConvertCXXOperatorCallExpr(
     if ((isLValue() || isRValue()) && !is_inner_boxed &&
         (is_unboxed || IsElemOfBorrowedValue(expr))) {
       // The index is a size_t, i.e., a usize.
+      bool outer_borrows = borrows_;
       auto str = std::format("{}[{}]", ToString(base), ConvertRValue(idx));
       // A copied element is read in a block, which ends the borrow.
       if (!is_unboxed && isRValue() && TypeIsCopyable(expr->getType())) {
+        borrows_ = outer_borrows;
         EmitFresh(std::format("{{ {} }}", str));
       } else {
         StrCat(str);
@@ -2801,6 +2863,8 @@ void ConverterRefCount::ConvertArraySubscript(clang::Expr *base,
     }
     MarkFresh();
   } else if (auto *global = GetGlobalArrayRValue(SubscriptedArray(base))) {
+    // The element is read in a block, which ends the borrows of the indices.
+    ScopedValue scope(borrows_, borrows_);
     std::vector<clang::Expr *> idxs = {idx};
     for (auto *row = base->IgnoreImplicit();
          auto *sub = clang::dyn_cast<clang::ArraySubscriptExpr>(row);
@@ -3704,19 +3768,8 @@ std::string
 ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
-    auto name = GetNamedDeclAsString(field);
-    if (field->getType()->isArrayType()) {
-      auto *elem =
-          field->getType()->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
-      assert(elem);
-      out += std::format(
-          "{{ let __p = array_field_ptr!(self, {0}); for __i in "
-          "0..__p.len() {{ {2}::{1}(&__p.offset(__i as isize)); }} }}\n",
-          name, kDestructorName, TraitName(elem));
-    } else {
-      out +=
-          std::format("field_ptr!(self, {0}).{1}();\n", name, kDestructorName);
-    }
+    out += std::format("Destructible::destroy(field_ptr!(self, {}));\n",
+                       GetNamedDeclAsString(field));
   }
   return out;
 }

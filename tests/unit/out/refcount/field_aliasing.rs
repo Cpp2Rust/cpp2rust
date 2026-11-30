@@ -65,7 +65,7 @@ fn main_0() -> i32 {
     let mut ip: Ptr<In> = (field_ptr!(p, in_));
     field!(ip, x).write((p.with(|__s| __s.total) + 1));
     assert!(((q.with(|__s| __s.in_.x) == 4) && (q.with(|__s| __s.in_.y) == 2)));
-    array_elem!(p, arr, p.with(|__s| __s.n)).write({ p.with(|__s| __s.total) });
+    array_elem!(p, arr, p.with(|__s| __s.n)).write(p.with(|__s| __s.total));
     {
         field!(p, n).with_mut(|__v| *__v = *__v + 1)
     };
@@ -77,9 +77,9 @@ fn main_0() -> i32 {
     libcc2rs::free_refcount((p).to_any());
     let s: Value<Node> = <Value<Node>>::default();
     (*s.borrow_mut()).x = 1;
-    (*s.borrow_mut()).self_ = { (s.as_pointer()) };
-    field!({ (*s.borrow()).self_.clone() }, x).write({ ({ (*s.borrow()).x } + 1) });
-    assert!(({ ({ (*s.borrow()).x } == 2) }));
+    (*s.borrow_mut()).self_ = (s.as_pointer());
+    field!({ (*s.borrow()).self_.clone() }, x).write(({ (*s.borrow()).x } + 1));
+    assert!(({ (*s.borrow()).x } == 2));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

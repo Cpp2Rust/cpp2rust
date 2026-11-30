@@ -233,10 +233,7 @@ impl Secondary {
         return (((*(self as *const Secondary)).a) == ((*_a0).a));
     }
     pub unsafe fn operator_ne(&self, _a0: *const Secondary) -> bool {
-        return !(unsafe {
-            let _arg0: *const Secondary = _a0;
-            Secondary::operator_eq(&(*(self as *const Secondary)), _arg0)
-        });
+        return !(unsafe { Secondary::operator_eq(&(*(self as *const Secondary)), _a0) });
     }
     pub unsafe fn operator_cmp(&self, _a0: *const Secondary) -> std::cmp::Ordering {
         {
@@ -249,16 +246,12 @@ impl Secondary {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
     pub unsafe fn operator_lt(&self, _a0: *const Secondary) -> bool {
-        return (unsafe {
-            let _arg0: *const Secondary = _a0;
-            Secondary::operator_cmp(&(*(self as *const Secondary)), _arg0)
-        }) == std::cmp::Ordering::Less;
+        return (unsafe { Secondary::operator_cmp(&(*(self as *const Secondary)), _a0) })
+            == std::cmp::Ordering::Less;
     }
     pub unsafe fn operator_ge(&self, _a0: *const Secondary) -> bool {
-        return (unsafe {
-            let _arg0: *const Secondary = _a0;
-            Secondary::operator_cmp(&(*(self as *const Secondary)), _arg0)
-        }) != std::cmp::Ordering::Less;
+        return (unsafe { Secondary::operator_cmp(&(*(self as *const Secondary)), _a0) })
+            != std::cmp::Ordering::Less;
     }
 }
 impl std::cmp::Ord for Secondary {

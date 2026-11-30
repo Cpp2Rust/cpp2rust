@@ -100,7 +100,7 @@ pub fn check_name_1(mut family: i32) {
             }
         } == 0)
     );
-    assert!(({ (({ (*full.borrow()).ss_family } as i32) == family) }));
+    assert!((({ (*full.borrow()).ss_family } as i32) == family));
     let mut actual: libc::socklen_t = (if (family == libc::AF_INET) {
         16usize
     } else {
@@ -124,12 +124,10 @@ pub fn check_name_1(mut family: i32) {
                 let out: Value<Box<[u8]>> =
                     Rc::new(RefCell::new((0..136).map(|_| 0_u8).collect::<Box<[u8]>>()));
                 ({
-                    let _buf: Ptr<u8> = out.decay();
-                    let _size: u32 = (::std::mem::size_of::<[u8; 136]>() as u32);
                     check_buf_0(
                         fd,
-                        _buf,
-                        _size,
+                        out.decay(),
+                        (::std::mem::size_of::<[u8; 136]>() as u32),
                         capacities[(i) as usize],
                         (full.as_pointer()).to_any(),
                         actual,

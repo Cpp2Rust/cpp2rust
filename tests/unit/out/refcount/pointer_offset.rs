@@ -17,7 +17,7 @@ fn main_0() -> i32 {
         let mut ptr: Ptr<i32> = (arr.decay().offset(0));
         'loop_: while ((ptr.read()) != 0) {
             'for_body: {
-                out += { (ptr.read()) };
+                out += (ptr.read());
             }
             ptr.prefix_inc();
         }
@@ -26,7 +26,7 @@ fn main_0() -> i32 {
         let mut ptr: Ptr<i32> = (arr.decay().offset(1));
         'loop_: while ((ptr.read()) != 4) {
             'for_body: {
-                out += { (ptr.read()) };
+                out += (ptr.read());
             }
             ptr.postfix_inc();
         }
@@ -35,7 +35,7 @@ fn main_0() -> i32 {
         let mut ptr: Ptr<i32> = (arr.decay().offset(4));
         'loop_: while ((ptr.read()) != 1) {
             'for_body: {
-                out += { (ptr.read()) };
+                out += (ptr.read());
             }
             ptr.postfix_dec();
         }
@@ -44,7 +44,7 @@ fn main_0() -> i32 {
         let mut ptr: Ptr<i32> = (arr.decay().offset(3));
         'loop_: while ((ptr.read()) != 2) {
             'for_body: {
-                out += { (ptr.read()) };
+                out += (ptr.read());
             }
             ptr.prefix_dec();
         }
@@ -53,9 +53,9 @@ fn main_0() -> i32 {
         let mut ptr: Ptr<i32> = (arr.decay().offset(0));
         'loop_: while ((ptr.read()) != 0) {
             'for_body: {
-                out += { (ptr.read()) };
+                out += (ptr.read());
             }
-            ptr = { ptr.offset((1) as isize) };
+            ptr = ptr.offset((1) as isize);
         }
     }
     let mut ptr: Ptr<i32> = (arr.decay().offset(0));
@@ -63,7 +63,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < 5) {
             'for_body: {
-                out += { (elem!(ptr, i).read()) };
+                out += (elem!(ptr, i).read());
             }
             i.prefix_inc();
         }
@@ -72,7 +72,7 @@ fn main_0() -> i32 {
     let mut step: i64 = 2_i64;
     let mut offset: Ptr<i32> = arr.decay().offset((step) as isize);
     assert!(({ ({ (offset.read()) } == { (*arr.borrow())[(2) as usize] }) }));
-    offset = { offset.offset(-((step) as isize)) };
+    offset = offset.offset(-((step) as isize));
     assert!(({ (offset).clone() } == { (arr.decay().offset(0)) }));
     return 0;
 }

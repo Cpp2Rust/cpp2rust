@@ -15,7 +15,7 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     CopyAssignUnsafe,
-    DestructorUnsafe,
+    DestructibleUnsafe,
     Default,
 )]
 #[cpp_from(i32, new, value)]
@@ -109,13 +109,17 @@ unsafe fn main_0() -> i32 {
             Buffer::new(&mut __v, { 4 });
             __v
         };
-        let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { (*__p).destructor() });
+        let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         let mut b: Buffer = {
             let mut __v: Buffer = <Buffer>::zero_init();
             Buffer::copy_from(&mut __v, { &a });
             __v
         };
-        let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { (*__p).destructor() });
+        let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1))
@@ -127,7 +131,9 @@ unsafe fn main_0() -> i32 {
             Buffer::new(&mut __v, { 2 });
             __v
         };
-        let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe { (*__p).destructor() });
+        let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         (unsafe { Buffer::copy_assign(&mut c, &a) });
         assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
         assert!(
@@ -146,7 +152,9 @@ unsafe fn main_0() -> i32 {
             Buffer::copy_from(&mut __v, { &a });
             __v
         };
-        let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe { (*__p).destructor() });
+        let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (4))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (3))

@@ -35,7 +35,7 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ ChainImpl::add_4(&({ ChainImpl::add_4(&a.as_pointer(), 1) }), 1) });
-    assert!(({ ({ (*a.borrow()).v } == 3) }));
+    assert!(({ (*a.borrow()).v } == 3));
     let b0: Value<Chain> = Rc::new(RefCell::new({
         let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
         ChainImpl::new(&__v.as_pointer(), { 5 });
@@ -48,7 +48,7 @@ fn main_0() -> i32 {
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
-    assert!(({ (b.v == 8) && ({ (*b0.borrow()).v } == 0) }));
+    assert!((b.v == 8) && ({ (*b0.borrow()).v } == 0));
     let c: Value<Chain> = Rc::new(RefCell::new(
         ({
             ChainImpl::take(
@@ -61,9 +61,9 @@ fn main_0() -> i32 {
             )
         }),
     ));
-    assert!(({ ({ (*c.borrow()).v } == 11) }));
+    assert!(({ (*c.borrow()).v } == 11));
     let mut d: Chain = ({ ChainImpl::copy(&c.as_pointer()) });
-    assert!(({ (d.v == 111) && ({ (*c.borrow()).v } == 11) }));
+    assert!((d.v == 111) && ({ (*c.borrow()).v } == 11));
     let g: Value<Chain> = Rc::new(RefCell::new({
         let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
         ChainImpl::new(&__v.as_pointer(), { 20 });
@@ -86,7 +86,7 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut f: Chain = ({ ChainImpl::take(&e.as_pointer()) });
-    assert!(({ (f.v == 31) && ({ (*e.borrow()).v } == 0) }));
+    assert!((f.v == 31) && ({ (*e.borrow()).v } == 0));
     return 0;
 }
 pub trait ChainImpl {
@@ -112,15 +112,13 @@ impl ChainImpl for Ptr<Chain> {
     }
     fn add_4(&self, mut n: i32) -> Ptr<Chain> {
         {
-            let __rhs = n;
-            field!((*self), v).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), v).with_mut(|__v| *__v = *__v + n)
         };
         return (*self).clone();
     }
     fn add_5(&self, mut n: i32) -> Ptr<Chain> {
         {
-            let __rhs = n;
-            field!((*self), v).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), v).with_mut(|__v| *__v = *__v + n)
         };
         return (*self).clone();
     }

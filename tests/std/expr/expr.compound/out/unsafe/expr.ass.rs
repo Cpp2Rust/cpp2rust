@@ -30,7 +30,7 @@ pub unsafe fn test_1() {
     assert!(((b) == (42)));
     (*(match ({ 2 }, (&mut a as *mut i32)) {
         (__tmp_5, __tmp_4) => {
-            __tmp_4.write((((*__tmp_4) as i32) + (__tmp_5 as i32)) as i32);
+            __tmp_4.write((*__tmp_4) + __tmp_5);
             __tmp_4
         }
     })) *= 3;
@@ -45,7 +45,7 @@ pub unsafe fn test_1() {
     assert!(((c) == (3)));
     (*(match ({ 1 }, (&mut c as *mut i32)) {
         (__tmp_9, __tmp_8) => {
-            __tmp_8.write((((*__tmp_8) as i32) - (__tmp_9 as i32)) as i32);
+            __tmp_8.write((*__tmp_8) - __tmp_9);
             __tmp_8
         }
     })) += 10;
@@ -62,36 +62,30 @@ pub unsafe fn test_1() {
     assert!(((arr[(0) as usize]) == (7)));
     assert!(((arr[(1) as usize]) == (2)));
     let mut p: *mut i32 = arr.as_mut_ptr();
-    (match (
+    match (
         { 1 },
-        ((match ({ 1 }, (&mut p as *mut *mut i32)) {
+        &mut (*(match ({ 1 }, (&mut p as *mut *mut i32)) {
             (__tmp_13, __tmp_12) => {
                 __tmp_12.write((*__tmp_12).offset((__tmp_13 as isize)));
                 __tmp_12
             }
-        }) as *mut *mut i32),
+        })),
     ) {
-        (__tmp_15, __tmp_14) => {
-            __tmp_14.write((*__tmp_14).offset((__tmp_15 as isize)));
-            __tmp_14
+        (__tmp_14, __tmp_15) => {
+            (*__tmp_15) = (*__tmp_15).offset((__tmp_14 as isize));
         }
-    });
+    };
     assert!(((p) == (arr.as_mut_ptr().offset((2) as isize))));
     let mut q: *mut i32 = arr.as_mut_ptr();
     let mut calls: i32 = 0;
-    (match (
+    match (
         { 1 },
-        ((unsafe {
-            let _pp: *mut *mut i32 = (&mut q as *mut *mut i32);
-            let _calls: *mut i32 = &mut calls;
-            next_0(_pp, _calls)
-        }) as *mut *mut i32),
+        &mut (*(unsafe { next_0((&mut q as *mut *mut i32), &mut calls) })),
     ) {
-        (__tmp_17, __tmp_16) => {
-            __tmp_16.write((*__tmp_16).offset((__tmp_17 as isize)));
-            __tmp_16
+        (__tmp_16, __tmp_17) => {
+            (*__tmp_17) = (*__tmp_17).offset((__tmp_16 as isize));
         }
-    });
+    };
     assert!(((calls) == (1)));
     assert!(((q) == (arr.as_mut_ptr().offset((1) as isize))));
 }

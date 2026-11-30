@@ -64,7 +64,7 @@ pub fn test_2() {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((target.value == 1));
-    assert!(({ ({ (*source.borrow()).value } == 0) }));
+    assert!(({ (*source.borrow()).value } == 0));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
     let element: Value<p10_move_constructor_A> = Rc::new(RefCell::new({
         let __v: Value<p10_move_constructor_A> =
@@ -82,7 +82,7 @@ pub fn test_2() {
         values.push(__a1)
     };
     assert!((values[0_usize].value == 2));
-    assert!(({ ({ (*element.borrow()).value } == 0) }));
+    assert!(({ (*element.borrow()).value } == 0));
 }
 pub fn main() {
     __cpp2rust_init_globals();

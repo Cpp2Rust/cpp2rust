@@ -14,8 +14,9 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
         Guard_1::new(&mut __v, { &mut ap });
         __v
     };
-    let _dtor_guard =
-        std::mem::DropGuard::new(&raw mut guard, |__p| unsafe { (*__p).destructor() });
+    let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -30,7 +31,7 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructorUnsafe, Default,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default,
 )]
 #[cpp_from(*const VaArg , new, mut_ptr)]
 pub struct Guard_1 {

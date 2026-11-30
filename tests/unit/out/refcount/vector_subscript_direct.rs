@@ -53,18 +53,17 @@ pub fn main() {
 fn main_0() -> i32 {
     let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2, 3])));
     (*v.borrow_mut())[0_usize] = 10;
-    assert!(({ ({ (*v.borrow())[0_usize] } == 10) }));
+    assert!(({ (*v.borrow())[0_usize] } == 10));
     (*v.borrow_mut())[1_usize] += 5;
     (*v.borrow_mut())[2_usize].postfix_inc();
-    assert!(({ ({ (*v.borrow())[1_usize] } == 7) && ({ (*v.borrow())[2_usize] } == 4) }));
-    let __rhs = { (*v.borrow())[1_usize] };
-    (*v.borrow_mut())[0_usize] = __rhs;
-    assert!(({ ({ (*v.borrow())[0_usize] } == 7) }));
+    assert!(({ (*v.borrow())[1_usize] } == 7) && ({ (*v.borrow())[2_usize] } == 4));
+    (*v.borrow_mut())[0_usize] = { (*v.borrow())[1_usize] };
+    assert!(({ (*v.borrow())[0_usize] } == 7));
     (*v.borrow_mut())[1_usize] = 0;
-    assert!(({ ((elem!(v.decay(), ({ (*v.borrow())[1_usize] } as usize)).read()) == 7) }));
+    assert!(((elem!(v.decay(), ({ (*v.borrow())[1_usize] } as usize)).read()) == 7));
     let mut i: i32 = 0;
     elem!(v.decay(), (i.postfix_inc() as usize)).write(3);
-    assert!(({ (i == 1) && ({ (*v.borrow())[0_usize] } == 3) }));
+    assert!((i == 1) && ({ (*v.borrow())[0_usize] } == 3));
     assert!(
         ((elem!(
             v.decay(),
@@ -81,7 +80,7 @@ fn main_0() -> i32 {
     assert!(({ ((*v.borrow()).len() == 5_usize) && ({ (*v.borrow())[4_usize] } == 5) }));
     let mut p: Ptr<i32> = (v.decay().offset(2_usize));
     p.write(9);
-    assert!(({ ({ (*v.borrow())[2_usize] } == 9) }));
+    assert!(({ (*v.borrow())[2_usize] } == 9));
     assert!((({ sum_ref_1(v.as_pointer(),) }) == ((((3 + 0) + 9) + 42) + 5)));
     let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::default()));
     (*h.borrow_mut()).values.resize_with(2_usize, || 0_i32);
@@ -96,10 +95,8 @@ fn main_0() -> i32 {
         (({ PointImpl::sum(&field_ref!(h.as_pointer(), points).decay().offset(0_usize),) }) == 6)
     );
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    let __rhs = ((vec_elem!(hp, values, 1_usize).read()) + 1);
-    vec_elem!(hp, values, 0_usize).write(__rhs);
-    let __rhs = (vec_elem!(hp, values, 0_usize).read());
-    field!(vec_elem!(hp, points, 0_usize), x).write(__rhs);
+    vec_elem!(hp, values, 0_usize).write(((vec_elem!(hp, values, 1_usize).read()) + 1));
+    field!(vec_elem!(hp, points, 0_usize), x).write((vec_elem!(hp, values, 0_usize).read()));
     assert!(
         ((vec_elem!(h.as_pointer(), values, 0_usize).read()) == 7)
             && (vec_elem!(h.as_pointer(), points, 0_usize).with(|__s| __s.x) == 7)
@@ -121,10 +118,10 @@ fn main_0() -> i32 {
         ((index!(elem!(grid.decay(), 1_usize), 2_usize).read()) == 8)
             && ((index!(elem!(grid.decay(), 0_usize), 2_usize).read()) == 0)
     );
-    let __rhs = (index!(elem!(grid.decay(), 1_usize), 2_usize).read());
-    index!(elem!(grid.decay(), 0_usize), 1_usize).write(__rhs);
-    let __rhs = (index!(elem!(grid.decay(), 0_usize), 1_usize).read());
+    index!(elem!(grid.decay(), 0_usize), 1_usize)
+        .write((index!(elem!(grid.decay(), 1_usize), 2_usize).read()));
     {
+        let __rhs = (index!(elem!(grid.decay(), 0_usize), 1_usize).read());
         index!(elem!(grid.decay(), 1_usize), 0_usize).with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
@@ -132,9 +129,8 @@ fn main_0() -> i32 {
             && ((index!(elem!(grid.decay(), 1_usize), 0_usize).read()) == 8)
     );
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from([4, 5, 6])));
-    let __rhs = ({ (*a.borrow())[0_usize] } + { (*a.borrow())[2_usize] });
-    (*a.borrow_mut())[1_usize] = __rhs;
-    assert!(({ ({ (*a.borrow())[1_usize] } == 10) }));
+    (*a.borrow_mut())[1_usize] = ({ (*a.borrow())[0_usize] } + { (*a.borrow())[2_usize] });
+    assert!(({ (*a.borrow())[1_usize] } == 10));
     return 0;
 }
 pub trait HolderImpl {

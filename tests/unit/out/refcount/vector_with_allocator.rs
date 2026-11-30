@@ -56,8 +56,8 @@ pub fn fn_1(v: Ptr<Vec<i32>>, v3: Vec<i32>) {
                 == 20)
         })
     );
-    assert!(({ ({ (*v3.borrow())[0_usize] } == 7) }));
-    assert!(({ ({ (*v3.borrow())[1_usize] } == 13) }));
+    assert!(({ (*v3.borrow())[0_usize] } == 7));
+    assert!(({ (*v3.borrow())[1_usize] } == 13));
     {
         let __a1 = 20;
         v.with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
@@ -108,18 +108,18 @@ fn main_0() -> i32 {
         (__tmp_0).clone()
     };
     assert!(({ ((*v2.borrow()).len() == 2_usize) }));
-    assert!(({ ({ (*v2.borrow())[0_usize] } == 2) }));
-    assert!(({ ({ (*v2.borrow())[1_usize] } == 3) }));
+    assert!(({ (*v2.borrow())[0_usize] } == 2));
+    assert!(({ (*v2.borrow())[1_usize] } == 3));
     {
         let mut __tmp_1 = { <RandomAccessIterator<i32>>::from(v2.decay().begin()) };
         (*v2.borrow_mut()).insert(__tmp_1.index(), 100);
         (__tmp_1).clone()
     };
-    ({ copy_0((*v2.borrow()).clone()) });
+    ({ copy_0({ (*v2.borrow()).clone() }) });
     assert!(({ ((*v2.borrow()).len() == 3_usize) }));
-    assert!(({ ({ (*v2.borrow())[0_usize] } == 100) }));
-    assert!(({ ({ (*v2.borrow())[1_usize] } == 2) }));
-    assert!(({ ({ (*v2.borrow())[2_usize] } == 3) }));
+    assert!(({ (*v2.borrow())[0_usize] } == 100));
+    assert!(({ (*v2.borrow())[1_usize] } == 2));
+    assert!(({ (*v2.borrow())[2_usize] } == 3));
     let mut s2: usize = (*v2.borrow()).len();
     let v3: Value<Vec<i32>> = Rc::new(RefCell::new(vec![1; 100_usize]));
     assert!(({ ((*v3.borrow()).len() == 100_usize) }));
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < 100) {
             'for_body: {
-                assert!(({ ({ (*v3.borrow())[(i as usize)] } == 1) }));
+                assert!(({ (*v3.borrow())[(i as usize)] } == 1));
             }
             i.prefix_inc();
         }
@@ -138,7 +138,7 @@ fn main_0() -> i32 {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize) < s2) {
             'for_body: {
-                assert!(({ ({ (*v6.borrow())[(i as usize)] } == 2_f64) }));
+                assert!(({ (*v6.borrow())[(i as usize)] } == 2_f64));
             }
             i.prefix_inc();
         }
@@ -147,16 +147,16 @@ fn main_0() -> i32 {
     assert!(((p1.read()) == 2_f64));
     let mut p2: Ptr<i32> = v3.decay();
     assert!(((p2.read()) == 1));
-    assert!(({ ({ (*v3.borrow())[0_usize] } == 1) }));
-    assert!(({ ({ (*v3.borrow())[1_usize] } == 1) }));
+    assert!(({ (*v3.borrow())[0_usize] } == 1));
+    assert!(({ (*v3.borrow())[1_usize] } == 1));
     p2.write((99_f64 as i32));
     assert!(((p2.read()) == 99));
-    assert!(({ ({ (*v3.borrow())[0_usize] } == 99) }));
-    assert!(({ ({ (*v3.borrow())[1_usize] } == 1) }));
+    assert!(({ (*v3.borrow())[0_usize] } == 99));
+    assert!(({ (*v3.borrow())[1_usize] } == 1));
     p2.prefix_inc();
     p2.write(98);
-    assert!(({ ({ (*v3.borrow())[0_usize] } == 99) }));
-    assert!(({ ({ (*v3.borrow())[1_usize] } == 98) }));
+    assert!(({ (*v3.borrow())[0_usize] } == 99));
+    assert!(({ (*v3.borrow())[1_usize] } == 98));
     assert!(({ ((*v3.borrow()).capacity() == 100_usize) }));
     assert!(({ ((*v3.borrow()).len() == 100_usize) }));
     v3.with_mut(|__b0| {

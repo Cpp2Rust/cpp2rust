@@ -417,6 +417,18 @@ pub unsafe fn c_strings_8() {
     );
     assert!(((libc::strcmp((d.as_mut_ptr()).cast_const(), c"hello".as_ptr())) == (0)));
 }
+pub unsafe fn half_9(mut x: f64) -> f64 {
+    return ((x) / (2_f64));
+}
+pub unsafe fn bool_to_floating_10() {
+    let mut b: bool = true;
+    let mut d: f64 = (b as u8 as f64);
+    let mut f: f32 = (b as u8 as f32);
+    assert!(((d) == (1_f64)) && ((f) == (1_f32)));
+    assert!((((b as u8 as f64) + (unsafe { half_9((b as u8 as f64),) })) == (1.5_f64)));
+    b = (0.5_f64 != 0.0);
+    assert!(b);
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -444,6 +456,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { struct_fields_6() });
     (unsafe { heap_7() });
     (unsafe { c_strings_8() });
+    (unsafe { bool_to_floating_10() });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

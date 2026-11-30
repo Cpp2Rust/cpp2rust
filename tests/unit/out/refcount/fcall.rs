@@ -15,21 +15,8 @@ pub fn f3_1(mut x: f64, mut y: f64, mut z: f64) -> f64 {
 pub fn f1_2(mut x: f64, mut y: f64) -> f64 {
     let mut z1: f64 = ({ f2_0(x, y) });
     if (({ f2_0(z1, y) }) < 0_f64) {
-        let mut z2: f64 = -({
-            let _y: f64 = ({ f2_0(x, y) });
-            let _z: f64 = y;
-            f3_1(z1, _y, _z)
-        });
-        return ({
-            f2_0(
-                ({
-                    let _x: f64 = z2;
-                    let _y: f64 = ({ f3_1(z1, z2, x) });
-                    f2_0(_x, _y)
-                }),
-                y,
-            )
-        });
+        let mut z2: f64 = -({ f3_1(z1, ({ f2_0(x, y) }), y) });
+        return ({ f2_0(({ f2_0(z2, ({ f3_1(z1, z2, x) })) }), y) });
     }
     return ({ f2_0(z1, x) });
 }

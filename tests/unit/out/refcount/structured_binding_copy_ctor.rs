@@ -51,8 +51,8 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!(({ ({ (*__decomp_2.borrow()).x } == 2) }));
-    assert!(({ ({ (*__decomp_2.borrow()).y } == 4) }));
+    assert!(({ (*__decomp_2.borrow()).x } == 2));
+    assert!(({ (*__decomp_2.borrow()).y } == 4));
     let __decomp_3: Ptr<Counted> = s.as_pointer();
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
     assert!((__decomp_3.with(|__s| __s.x) == 1));
@@ -62,8 +62,8 @@ fn main_0() -> i32 {
     assert!((__decomp_4.with(|__s| __s.x) == 1));
     let __decomp_5: Value<Counted> = Rc::new(RefCell::new(({ make_counted_1() })));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
-    assert!(({ ({ (*__decomp_5.borrow()).x } == 5) }));
-    assert!(({ ({ (*__decomp_5.borrow()).y } == 6) }));
+    assert!(({ (*__decomp_5.borrow()).x } == 5));
+    assert!(({ (*__decomp_5.borrow()).y } == 6));
     return 0;
 }
 pub trait CountedImpl {
@@ -82,8 +82,8 @@ impl CountedImpl for Ptr<Counted> {
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*self), x).write({ _a0.with(|__s| __s.x) });
-        field!((*self), y).write({ _a0.with(|__s| __s.y) });
+        field!((*self), x).write(_a0.with(|__s| __s.x));
+        field!((*self), y).write(_a0.with(|__s| __s.y));
         return (*self).clone();
     }
 }

@@ -56,7 +56,7 @@ fn main_0() -> i32 {
     ({ (*bump_2.with(Value::clone).borrow()).call() });
     assert!(({ (({ (*bump_2.with(Value::clone).borrow()).call() }) == 2) }));
     assert!((counter_0.with(|rc| *rc.borrow()) == 2));
-    assert!(({ (({ apply_3((*inc_1.with(Value::clone).borrow()).copy_from(), 1,) }) == 2) }));
+    assert!((({ apply_3({ (*inc_1.with(Value::clone).borrow()).copy_from() }, 1,) }) == 2));
     let copy: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         (*inc_1.with(Value::clone).borrow()).copy_from(),
     ));

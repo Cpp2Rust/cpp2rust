@@ -364,12 +364,13 @@ fn main_0() -> i32 {
         (__tmp_13).clone()
     };
     (*in_.borrow_mut()).sin_family = 2_u16;
-    (*in_.borrow_mut()).sin_addr.s_addr = ((u32::to_be(2130706433_u32)) as ::libc::in_addr_t);
+    let __rhs = ((u32::to_be(2130706433_u32)) as ::libc::in_addr_t);
+    (*in_.borrow_mut()).sin_addr.s_addr = __rhs;
     ({
-        let _addr: Ptr<libcc2rs::Sockaddr> =
-            (in_.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>();
-        let _expected: libc::socklen_t = (16usize as libc::socklen_t);
-        check_name_0(_addr, _expected)
+        check_name_0(
+            (in_.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
+            (16usize as libc::socklen_t),
+        )
     });
     let in6: Value<libcc2rs::SockaddrIn6> = Rc::new(RefCell::new(Default::default()));
     let mut fd: i32 = {

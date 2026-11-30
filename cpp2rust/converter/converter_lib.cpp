@@ -2173,34 +2173,6 @@ bool ReferencesThis(const clang::Stmt *stmt) {
   });
 }
 
-bool MayCauseBorrowMutError(const clang::Expr *lhs, const clang::Expr *rhs) {
-  auto lhs_vars = GetAllVars(lhs);
-  auto rhs_vars = GetAllVars(rhs);
-
-  auto predicate = [lhs](auto *var) {
-    return IsPointerVar(var) &&
-           var->getType()
-                   ->getPointeeType()
-                   .getCanonicalType()
-                   .getUnqualifiedType() ==
-               lhs->getType().getCanonicalType().getUnqualifiedType();
-  };
-
-  if (std::ranges::any_of(rhs_vars, predicate) ||
-      (std::ranges::any_of(lhs_vars, predicate) && !rhs_vars.empty())) {
-    return true;
-  }
-
-  return ReferToCommonVar(lhs, rhs);
-}
-
-bool ArgsMayAlias(const clang::Expr *a, const clang::Expr *b) {
-  if (ReferencesThis(a) && ReferencesThis(b)) {
-    return true;
-  }
-  return MayCauseBorrowMutError(a, b) || MayCauseBorrowMutError(b, a);
-}
-
 std::vector<clang::Expr *>
 BuildUnifiedArgs(clang::Expr *expr, clang::Expr **args, unsigned num_args) {
   std::vector<clang::Expr *> all_args;

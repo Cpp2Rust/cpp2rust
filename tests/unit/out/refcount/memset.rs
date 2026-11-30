@@ -27,7 +27,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                sum += { (elem!(arr, i).read()) };
+                sum += (elem!(arr, i).read());
             }
             i.prefix_inc();
         }

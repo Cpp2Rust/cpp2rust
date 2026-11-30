@@ -86,11 +86,11 @@ fn main_0() -> i32 {
         NoCopyImpl::move_from(&__v.as_pointer(), { a.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    assert!(({ ({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0) }));
+    assert!(({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0));
     ({ NoCopyImpl::move_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0) }));
+    assert!(({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0));
     ({ bump_0((a.as_pointer())) });
-    assert!(({ ({ (*a.borrow()).v } == 2) }));
+    assert!(({ (*a.borrow()).v } == 2));
     let p: Value<PrivateCopy> = Rc::new(RefCell::new({
         let __v: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
         PrivateCopyImpl::new(&__v.as_pointer());
@@ -102,9 +102,9 @@ fn main_0() -> i32 {
         PrivateCopyImpl::move_from(&__v.as_pointer(), { p.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    assert!(({ ({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0) }));
+    assert!(({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0));
     ({ PrivateCopyImpl::move_assign(&p.as_pointer(), q.as_pointer()) });
-    assert!(({ ({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0) }));
+    assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
     let im: Value<Immovable> = Rc::new(RefCell::new({
         let __v: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
         ImmovableImpl::new(&__v.as_pointer());
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
         ContainerImpl::move_from(&__v.as_pointer(), { c.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
-    assert!(({ ((d.inner.v == 6) && (d.tag == 7)) && ({ (*c.borrow()).inner.v } == 0) }));
+    assert!(((d.inner.v == 6) && (d.tag == 7)) && ({ (*c.borrow()).inner.v } == 0));
     let h: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::default()));
     let mut h2: VecHolder = {
         let __v: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::zero_init()));
@@ -151,11 +151,8 @@ impl ContainerImpl for Ptr<Container> {
         field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
     }
     fn move_assign(&self, _a0: Ptr<Container>) -> Ptr<Container> {
-        ({
-            let _o: Ptr<NoCopy> = field_ptr!(_a0, inner);
-            NoCopyImpl::move_assign(&field_ptr!((*self), inner), _o)
-        });
-        field!((*self), tag).write({ { (*_a0.upgrade().deref()).tag } });
+        ({ NoCopyImpl::move_assign(&field_ptr!((*self), inner), field_ptr!(_a0, inner)) });
+        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
         return (*self).clone();
     }
 }
@@ -181,7 +178,7 @@ impl NoCopyImpl for Ptr<NoCopy> {
         field!(o, v).write(0);
     }
     fn move_assign(&self, o: Ptr<NoCopy>) -> Ptr<NoCopy> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
         return (*self).clone();
     }
@@ -203,7 +200,7 @@ impl PrivateCopyImpl for Ptr<PrivateCopy> {
         field!(o, v).write(0);
     }
     fn move_assign(&self, o: Ptr<PrivateCopy>) -> Ptr<PrivateCopy> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
         return (*self).clone();
     }

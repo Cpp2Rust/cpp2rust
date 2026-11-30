@@ -114,8 +114,7 @@ pub unsafe fn operator_eq_6(x: *const OutOfLine, y: *const OutOfLine) -> bool {
 pub unsafe fn operator_ne_7(x: *const OutOfLine, y: *const OutOfLine) -> bool {
     return !(unsafe {
         let _x: *const OutOfLine = x;
-        let _y: *const OutOfLine = y;
-        operator_eq_6(_x, _y)
+        operator_eq_6(_x, y)
     });
 }
 pub unsafe fn operator_eq_8(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {

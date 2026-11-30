@@ -109,8 +109,7 @@ impl SImpl for Ptr<S> {
     }
     fn add(&self, mut x: i32) -> i32 {
         {
-            let __rhs = x;
-            field!((*self), v).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), v).with_mut(|__v| *__v = *__v + x)
         };
         return (*self).with(|__s| __s.v);
     }

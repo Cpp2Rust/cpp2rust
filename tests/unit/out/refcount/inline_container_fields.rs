@@ -71,7 +71,7 @@ pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < n) {
             'for_body: {
-                s += { (elem!(p, i).read()) };
+                s += (elem!(p, i).read());
             }
             i.prefix_inc();
         }
@@ -87,7 +87,7 @@ pub fn fill_1(mut s: Ptr<State>) {
                     let mut j: i32 = 0;
                     'loop_: while (j < 3) {
                         'for_body: {
-                            index!(index!(field!(s, grid), i), j).write({ ((i * 3) + j) });
+                            index!(index!(field!(s, grid), i), j).write(((i * 3) + j));
                         }
                         j.prefix_inc();
                     }
@@ -102,10 +102,8 @@ pub fn fill_1(mut s: Ptr<State>) {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
             'for_body: {
-                let __rhs = i;
-                field!(vec_elem!(s, elems, (i as usize)), id).write(__rhs);
-                let __rhs = (10 * i);
-                index!(field!(vec_elem!(s, elems, (i as usize)), hist), i).write(__rhs);
+                field!(vec_elem!(s, elems, (i as usize)), id).write(i);
+                index!(field!(vec_elem!(s, elems, (i as usize)), hist), i).write((10 * i));
                 field!(vec_elem!(s, elems, (i as usize)), coeffs)
                     .with_mut(|__v: &mut Vec<i16>| __v.resize(4_usize, (i as i16)));
             }
@@ -176,8 +174,7 @@ fn main_0() -> i32 {
         'loop_: while (k < 4) {
             'for_body: {
                 {
-                    let __rhs = { k };
-                    elem!(h, k).with_mut(|__v| *__v = *__v + __rhs)
+                    elem!(h, k).with_mut(|__v| *__v = *__v + k)
                 };
             }
             k.prefix_inc();
@@ -240,10 +237,11 @@ fn main_0() -> i32 {
             == 7)
     );
     let mut p: Ptr<State> = (t.as_pointer());
-    let __rhs = ({ (*p.upgrade().deref()).grid[(1) as usize][(1) as usize] } + {
-        (elem!(field_ref!(p, arr).decay(), 1_usize).read())
+    index!(field!(vec_elem!(p, elems, 0_usize), hist), 3).write({
+        ({ (*p.upgrade().deref()).grid[(1) as usize][(1) as usize] } + {
+            (elem!(field_ref!(p, arr).decay(), 1_usize).read())
+        })
     });
-    index!(field!(vec_elem!(p, elems, 0_usize), hist), 3).write(__rhs);
     assert!(((index!(field!(vec_elem!(t.as_pointer(), elems, 0_usize), hist), 3).read()) == 11));
     {
         let a0_clone = (*vec_elem!(p, elems, 2_usize).upgrade().deref()).clone();
@@ -262,8 +260,8 @@ fn main_0() -> i32 {
         .coeffs
         .resize_with(2_usize, || 0_i16);
     vec_elem!(elems.decay().offset(1_usize), coeffs, 1_usize).write(4_i16);
-    let __rhs = (((vec_elem!(elems.decay().offset(1_usize), coeffs, 1_usize).read()) as i32) + 1);
-    array_elem!(elems.decay().offset(1_usize), hist, 2).write(__rhs);
+    array_elem!(elems.decay().offset(1_usize), hist, 2)
+        .write((((vec_elem!(elems.decay().offset(1_usize), coeffs, 1_usize).read()) as i32) + 1));
     assert!(
         ((array_elem!(elems.decay().offset(1_usize), hist, 2).read()) == 5)
             && ((array_elem!(first, hist, 2).read()) == 0)
@@ -327,20 +325,16 @@ fn main_0() -> i32 {
             .collect(),
     ));
     assert!(
-        ({
-            (((moves_3.with(|rc| *rc.borrow()) == 3) && (copies_2.with(|rc| *rc.borrow()) == 0))
-                && ({ (*cb.borrow())[1_usize].v } == 5))
-                && ({ (*ca.borrow())[1_usize].v } == -1_i32)
-        })
+        (((moves_3.with(|rc| *rc.borrow()) == 3) && (copies_2.with(|rc| *rc.borrow()) == 0))
+            && ({ (*cb.borrow())[1_usize].v } == 5))
+            && ({ (*ca.borrow())[1_usize].v } == -1_i32)
     );
     let cc: Value<Box<[Counted]>> = Rc::new(RefCell::new(
         (0..3).map(|__i| cb.decay().read_at(__i)).collect(),
     ));
     assert!(
-        ({
-            ((copies_2.with(|rc| *rc.borrow()) == 3) && ({ (*cc.borrow())[1_usize].v } == 5))
-                && ({ (*cb.borrow())[1_usize].v } == 5)
-        })
+        ((copies_2.with(|rc| *rc.borrow()) == 3) && ({ (*cc.borrow())[1_usize].v } == 5))
+            && ({ (*cb.borrow())[1_usize].v } == 5)
     );
     assert!((3 == 3_usize));
     (*cc.borrow_mut())[2_usize].v = 8;
@@ -354,11 +348,9 @@ fn main_0() -> i32 {
         cb.as_pointer()
     };
     assert!(
-        ({
-            ((copy_assigns_4.with(|rc| *rc.borrow()) == 3)
-                && (move_assigns_5.with(|rc| *rc.borrow()) == 0))
-                && ({ (*cb.borrow())[2_usize].v } == 8)
-        })
+        ((copy_assigns_4.with(|rc| *rc.borrow()) == 3)
+            && (move_assigns_5.with(|rc| *rc.borrow()) == 0))
+            && ({ (*cb.borrow())[2_usize].v } == 8)
     );
     {
         for __i in 0..3 {
@@ -370,10 +362,8 @@ fn main_0() -> i32 {
         ca.as_pointer()
     };
     assert!(
-        ({
-            ((move_assigns_5.with(|rc| *rc.borrow()) == 3) && ({ (*ca.borrow())[2_usize].v } == 8))
-                && ({ (*cb.borrow())[2_usize].v } == -1_i32)
-        })
+        ((move_assigns_5.with(|rc| *rc.borrow()) == 3) && ({ (*ca.borrow())[2_usize].v } == 8))
+            && ({ (*cb.borrow())[2_usize].v } == -1_i32)
     );
     assert!(
         ((moves_3.with(|rc| *rc.borrow()) == 3) && (copies_2.with(|rc| *rc.borrow()) == 3))
@@ -434,12 +424,12 @@ impl CountedImpl for Ptr<Counted> {
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, o: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
         return (*self).clone();
     }
     fn move_assign(&self, o: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
         return (*self).clone();
@@ -458,7 +448,7 @@ impl ElemImpl for Ptr<Elem> {
         field!((*self), coeffs).write(field!(_a0, coeffs).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem> {
-        field!((*self), id).write({ { (*_a0.upgrade().deref()).id } });
+        field!((*self), id).write({ (*_a0.upgrade().deref()).id });
         {
             let mut __tmp_0 = { (array_field_ptr!((*self), hist)).to_any() };
             __tmp_0.memcpy(&(array_field_ptr!(_a0, hist)).to_any(), 16_usize);
@@ -491,7 +481,7 @@ impl StateImpl for Ptr<State> {
         field!((*self), rows).write(field!(_a0, rows).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<State>) -> Ptr<State> {
-        field!((*self), count).write({ { (*_a0.upgrade().deref()).count } });
+        field!((*self), count).write({ (*_a0.upgrade().deref()).count });
         {
             let mut __tmp_1 = { (array_field_ptr!((*self), grid)).to_any() };
             __tmp_1.memcpy(&(array_field_ptr!(_a0, grid)).to_any(), 24_usize);

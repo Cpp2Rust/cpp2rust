@@ -45,8 +45,8 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     ({ SafePointerImpl::inc(&({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     let mut x3: Option<Value<i32>> = Some(Rc::new(RefCell::new(10)));
     let mut x4: Option<Value<i32>> = Some(Rc::new(RefCell::new(20)));
-    let __rhs = ((x3.as_pointer().read()) + (x4.as_pointer().read()));
-    x3.as_pointer().write(__rhs);
+    x3.as_pointer()
+        .write(((x3.as_pointer().read()) + (x4.as_pointer().read())));
     {
         x4 = x3.take();
     };
@@ -59,18 +59,19 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
         y: 5,
     })));
     ({ PairImpl::inc(&(pair.as_pointer()), 10) });
-    let __rhs = ({
-        ({
-            (({ (*safe_ptr.upgrade().deref()).as_pointer() })
-                .with(|__s| (__s).ptr.clone())
-                .as_pointer()
-                .read())
-        } + { pair.as_pointer().with(|__s| (__s).x) })
-    } + { pair.as_pointer().with(|__s| (__s).y) });
     ({ (*safe_ptr.upgrade().deref()).as_pointer() })
         .with(|__s| (__s).ptr.clone())
         .as_pointer()
-        .write(__rhs);
+        .write(
+            ({
+                ({
+                    (({ (*safe_ptr.upgrade().deref()).as_pointer() })
+                        .with(|__s| (__s).ptr.clone())
+                        .as_pointer()
+                        .read())
+                } + { pair.as_pointer().with(|__s| (__s).x) })
+            } + { pair.as_pointer().with(|__s| (__s).y) }),
+        );
 }
 pub fn Consume_1(mut safe_ptr: Option<Value<SafePointer>>) -> i32 {
     let mut x: Option<Value<SafePointer>> = safe_ptr.take();
@@ -200,7 +201,7 @@ fn main_0() -> i32 {
             ptr: x.take(),
         })))));
     ({ DoStuffWithSafePointer_0(safe_ptr.as_pointer()) });
-    assert!(({ (({ Consume_1((*safe_ptr.borrow_mut()).take(),) }) == 60) }));
+    assert!((({ Consume_1({ (*safe_ptr.borrow_mut()).take() },) }) == 60));
     let p: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt()));
     {
         let _p: Ptr<_> = Ptr::alloc(2);
@@ -218,12 +219,10 @@ pub trait PairImpl {
 impl PairImpl for Ptr<Pair> {
     fn inc(&self, mut k: i32) {
         {
-            let __rhs = k;
-            field!((*self), x).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), x).with_mut(|__v| *__v = *__v + k)
         };
         {
-            let __rhs = k;
-            field!((*self), y).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), y).with_mut(|__v| *__v = *__v + k)
         };
     }
 }

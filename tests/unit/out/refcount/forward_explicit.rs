@@ -67,11 +67,11 @@ fn main_0() -> i32 {
     assert!(
         ((({ chosen_overload_0(a.as_pointer(),) }) as i32) == (Overload_kLvalueOverload as i32))
     );
-    assert!(({ ({ (*a.borrow()).v } == 5) }));
+    assert!(({ (*a.borrow()).v } == 5));
     assert!(
         ((({ chosen_overload_1(a.as_pointer(),) }) as i32) == (Overload_kRvalueOverload as i32))
     );
-    assert!(({ ({ (*a.borrow()).v } == 5) }));
+    assert!(({ (*a.borrow()).v } == 5));
     let b: Value<Tracked> = Rc::new(RefCell::new({
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
         TrackedImpl::new(&__v.as_pointer(), { 6 });
@@ -87,7 +87,7 @@ fn main_0() -> i32 {
     assert!((moved.v == 6));
     assert!((moved.copies == 0));
     assert!((moved.moves == 2));
-    assert!(({ ({ (*b.borrow()).v } == 0) }));
+    assert!(({ (*b.borrow()).v } == 0));
     let c: Value<Tracked> = Rc::new(RefCell::new({
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
         TrackedImpl::new(&__v.as_pointer(), { 7 });
@@ -103,7 +103,7 @@ fn main_0() -> i32 {
     assert!((copied.v == 7));
     assert!((copied.copies == 1));
     assert!((copied.moves == 1));
-    assert!(({ ({ (*c.borrow()).v } == 7) }));
+    assert!(({ (*c.borrow()).v } == 7));
     let i: Value<i32> = Rc::new(RefCell::new(8));
     assert!(
         ((({ chosen_overload_2(i.as_pointer(),) }) as i32) == (Overload_kIntLvalueOverload as i32))

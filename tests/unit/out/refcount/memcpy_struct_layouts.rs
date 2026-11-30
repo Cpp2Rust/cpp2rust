@@ -104,12 +104,10 @@ fn main_0() -> i32 {
         (__tmp_1).clone()
     };
     assert!(
-        ({
-            (((({ (*p2.borrow())[(1) as usize].a } == 5)
-                && (({ (*p2.borrow())[(1) as usize].b } as i32) == 6))
-                && (({ (*p2.borrow())[(1) as usize].c } as i32) == 7))
-                && (({ (*p2.borrow())[(1) as usize].d } as i32) == 8))
-        })
+        (((({ (*p2.borrow())[(1) as usize].a } == 5)
+            && (({ (*p2.borrow())[(1) as usize].b } as i32) == 6))
+            && (({ (*p2.borrow())[(1) as usize].c } as i32) == 7))
+            && (({ (*p2.borrow())[(1) as usize].d } as i32) == 8))
     );
     let r: Value<Box<[reordered]>> = Rc::new(RefCell::new(Box::new([
         reordered {
@@ -142,11 +140,9 @@ fn main_0() -> i32 {
         (__tmp_3).clone()
     };
     assert!(
-        ({
-            (((({ (*r2.borrow())[(1) as usize].a } as i32) == 4)
-                && ({ (*r2.borrow())[(1) as usize].b } == 5))
-                && (({ (*r2.borrow())[(1) as usize].c } as i32) == 6))
-        })
+        (((({ (*r2.borrow())[(1) as usize].a } as i32) == 4)
+            && ({ (*r2.borrow())[(1) as usize].b } == 5))
+            && (({ (*r2.borrow())[(1) as usize].c } as i32) == 6))
     );
     let n: Value<Box<[nested]>> = Rc::new(RefCell::new(Box::new([
         nested {
@@ -183,11 +179,9 @@ fn main_0() -> i32 {
         (__tmp_5).clone()
     };
     assert!(
-        ({
-            (((({ (*n2.borrow())[(1) as usize].t.a } as i32) == 4)
-                && ({ (*n2.borrow())[(1) as usize].t.b } == 5.5_f64))
-                && (({ (*n2.borrow())[(1) as usize].c } as i32) == 6))
-        })
+        (((({ (*n2.borrow())[(1) as usize].t.a } as i32) == 4)
+            && ({ (*n2.borrow())[(1) as usize].t.b } == 5.5_f64))
+            && (({ (*n2.borrow())[(1) as usize].c } as i32) == 6))
     );
     let a: Value<Box<[array]>> = Rc::new(RefCell::new(Box::new([
         array {
@@ -219,11 +213,9 @@ fn main_0() -> i32 {
         (__tmp_7).clone()
     };
     assert!(
-        ({
-            (((((array_elem!(a2.decay().offset(1), name, 1).read()) as i32) == ('d' as i32))
-                && (((array_elem!(a2.decay().offset(1), name, 2).read()) as i32) == 0))
-                && ({ (*a2.borrow())[(1) as usize].x } == 2))
-        })
+        (((((array_elem!(a2.decay().offset(1), name, 1).read()) as i32) == ('d' as i32))
+            && (((array_elem!(a2.decay().offset(1), name, 2).read()) as i32) == 0))
+            && ({ (*a2.borrow())[(1) as usize].x } == 2))
     );
     return 0;
 }

@@ -53,14 +53,12 @@ pub fn forward_pack_4() -> i32 {
 }
 pub fn forward_pack_5(args: Ptr<Tracked>) -> i32 {
     let mut digits: i32 = 0;
-    let __rhs = ({ (digits * 10) } + { (({ chosen_overload_0((args).clone()) }) as i32) });
-    digits = __rhs;
+    digits = ({ (digits * 10) } + { (({ chosen_overload_0((args).clone()) }) as i32) });
     return digits;
 }
 pub fn forward_pack_6(args: Ptr<Tracked>) -> i32 {
     let mut digits: i32 = 0;
-    let __rhs = ({ (digits * 10) } + { (({ chosen_overload_1((args).clone()) }) as i32) });
-    digits = __rhs;
+    digits = ({ (digits * 10) } + { (({ chosen_overload_1((args).clone()) }) as i32) });
     return digits;
 }
 pub fn forward_pack_7(
@@ -71,19 +69,14 @@ pub fn forward_pack_7(
 ) -> i32 {
     let mut digits: i32 = 0;
     {
-        let __rhs = ({ (digits * 10) } + { (({ chosen_overload_0((args_0).clone()) }) as i32) });
-        digits = __rhs;
+        digits = ({ (digits * 10) } + { (({ chosen_overload_0((args_0).clone()) }) as i32) });
         {
-            let __rhs =
-                ({ (digits * 10) } + { (({ chosen_overload_1((args_1).clone()) }) as i32) });
-            digits = __rhs;
+            digits = ({ (digits * 10) } + { (({ chosen_overload_1((args_1).clone()) }) as i32) });
             {
-                let __rhs =
+                digits =
                     ({ (digits * 10) } + { (({ chosen_overload_2((args_2).clone()) }) as i32) });
-                digits = __rhs;
-                let __rhs =
-                    ({ (digits * 10) } + { (({ chosen_overload_3((args_3).clone()) }) as i32) });
-                digits = __rhs
+                digits =
+                    ({ (digits * 10) } + { (({ chosen_overload_3((args_3).clone()) }) as i32) })
             }
         }
     };
@@ -120,7 +113,7 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((({ forward_pack_5(a.as_pointer(),) }) == (Overload_kLvalueOverload as i32)));
-    assert!(({ ({ (*a.borrow()).v } == 1) }));
+    assert!(({ (*a.borrow()).v } == 1));
     assert!(
         (({
             let _args: Value<Tracked> = Rc::new(RefCell::new({
@@ -148,7 +141,7 @@ fn main_0() -> i32 {
             )
         }) == 1234)
     );
-    assert!(({ ({ (*a.borrow()).v } == 1) }));
+    assert!(({ (*a.borrow()).v } == 1));
     assert!(({ ((*i.borrow()) == 3) }));
     let lhs: Value<Tracked> = Rc::new(RefCell::new({
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
@@ -168,7 +161,7 @@ fn main_0() -> i32 {
     assert!((p.b.v == 7));
     assert!((p.b.copies == 0));
     assert!((p.b.moves == 1));
-    assert!(({ ({ (*lhs.borrow()).v } == 6) }));
+    assert!(({ (*lhs.borrow()).v } == 6));
     return 0;
 }
 pub trait PairImpl {

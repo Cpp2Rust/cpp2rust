@@ -12,7 +12,7 @@ pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < n) {
             'for_body: {
-                total += { (elem!(p, i).read()) };
+                total += (elem!(p, i).read());
             }
             i.prefix_inc();
         }
@@ -33,16 +33,12 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < 4) {
             'for_body: {
-                elem!(filled, i).write({ (i + 1) });
+                elem!(filled, i).write((i + 1));
             }
             i.prefix_inc();
         }
     }
-    if (({
-        let _p: Ptr<i32> = (filled).clone();
-        sum_0(_p, 4)
-    }) != 10)
-    {
+    if (({ sum_0((filled).clone(), 4) }) != 10) {
         return 1;
     }
     filled.delete();

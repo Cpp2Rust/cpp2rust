@@ -94,41 +94,13 @@ unsafe fn main_0() -> i32 {
         val: -2_i32,
         next: std::ptr::null_mut(),
     };
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n1;
-        Append_1(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n2;
-        Append_1(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n3;
-        Append_1(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n4;
-        Append_1(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n5;
-        Append_1(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n6;
-        Append_1(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n7;
-        Append_1(_head, _new_node)
-    });
+    (unsafe { Append_1(&mut (*head), &mut n1) });
+    (unsafe { Append_1(&mut (*head), &mut n2) });
+    (unsafe { Append_1(&mut (*head), &mut n3) });
+    (unsafe { Append_1(&mut (*head), &mut n4) });
+    (unsafe { Append_1(&mut (*head), &mut n5) });
+    (unsafe { Append_1(&mut (*head), &mut n6) });
+    (unsafe { Append_1(&mut (*head), &mut n7) });
     head = (unsafe { Delete_2(head, 5) });
     head = (unsafe { Delete_2(head, 0) });
     head = (unsafe { Delete_2(head, -2_i32) });

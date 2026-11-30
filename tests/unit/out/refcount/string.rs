@@ -36,11 +36,11 @@ fn main_0() -> i32 {
     }));
     assert!(({ (((*s1.borrow()).len() - 1) == 5_usize) }));
     assert!(({ (((*s1.borrow()).len() - 1) == ((*s1.borrow()).len() - 1)) }));
-    assert!(({ (({ (*s1.borrow())[0_usize] } as i32) == (('h' as i8) as i32)) }));
-    assert!(({ (({ (*s1.borrow())[1_usize] } as i32) == (('e' as i8) as i32)) }));
-    assert!(({ (({ (*s1.borrow())[2_usize] } as i32) == (('l' as i8) as i32)) }));
-    assert!(({ (({ (*s1.borrow())[3_usize] } as i32) == (('l' as i8) as i32)) }));
-    assert!(({ (({ (*s1.borrow())[4_usize] } as i32) == (('o' as i8) as i32)) }));
+    assert!((({ (*s1.borrow())[0_usize] } as i32) == (('h' as i8) as i32)));
+    assert!((({ (*s1.borrow())[1_usize] } as i32) == (('e' as i8) as i32)));
+    assert!((({ (*s1.borrow())[2_usize] } as i32) == (('l' as i8) as i32)));
+    assert!((({ (*s1.borrow())[3_usize] } as i32) == (('l' as i8) as i32)));
+    assert!((({ (*s1.borrow())[4_usize] } as i32) == (('o' as i8) as i32)));
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"hello")
@@ -78,10 +78,8 @@ fn main_0() -> i32 {
         'loop_: while ((i as usize) < ((*s2.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({
-                        (((elem!(p2, i).read()) as i32) == (('a' as i8) as i32))
-                            && (({ (*s2.borrow())[(i as usize)] } as i32) == (('a' as i8) as i32))
-                    })
+                    (((elem!(p2, i).read()) as i32) == (('a' as i8) as i32))
+                        && (({ (*s2.borrow())[(i as usize)] } as i32) == (('a' as i8) as i32))
                 );
             }
             i.prefix_inc();
@@ -91,17 +89,15 @@ fn main_0() -> i32 {
     assert!(({ (((*s2.borrow()).len() - 1) == ((*s2.borrow()).len() - 1)) }));
     (*s2.borrow_mut())[0_usize] = ('b' as i8);
     (*s2.borrow_mut())[1_usize] = ('c' as i8);
-    assert!(({ (({ (*s2.borrow())[0_usize] } as i32) == (('b' as i8) as i32)) }));
-    assert!(({ (({ (*s2.borrow())[1_usize] } as i32) == (('c' as i8) as i32)) }));
+    assert!((({ (*s2.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
+    assert!((({ (*s2.borrow())[1_usize] } as i32) == (('c' as i8) as i32)));
     {
         let mut i: u32 = 2_u32;
         'loop_: while ((i as usize) < ((*s2.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({
-                        (((elem!(p2, i).read()) as i32) == (('a' as i8) as i32))
-                            && (({ (*s2.borrow())[(i as usize)] } as i32) == (('a' as i8) as i32))
-                    })
+                    (((elem!(p2, i).read()) as i32) == (('a' as i8) as i32))
+                        && (({ (*s2.borrow())[(i as usize)] } as i32) == (('a' as i8) as i32))
                 );
             }
             i.prefix_inc();
@@ -121,10 +117,8 @@ fn main_0() -> i32 {
         'loop_: while ((i as usize) < ((*s3.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({
-                        ({ ((elem!(p3, i).read()) as i32) } == {
-                            ({ (*s3.borrow())[(i as usize)] } as i32)
-                        })
+                    ({ ((elem!(p3, i).read()) as i32) } == {
+                        ({ (*s3.borrow())[(i as usize)] } as i32)
                     })
                 );
             }
@@ -157,10 +151,8 @@ fn main_0() -> i32 {
         'loop_: while ((i as usize) < ((*s4.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({
-                        ({ ((elem!(p4, i).read()) as i32) } == {
-                            ({ (*s4.borrow())[(i as usize)] } as i32)
-                        })
+                    ({ ((elem!(p4, i).read()) as i32) } == {
+                        ({ (*s4.borrow())[(i as usize)] } as i32)
                     })
                 );
             }
@@ -182,10 +174,8 @@ fn main_0() -> i32 {
         'loop_: while ((i as usize) < ((*s5.borrow()).len() - 1)) {
             'for_body: {
                 assert!(
-                    ({
-                        ({ ((elem!(p5, i).read()) as i32) } == {
-                            ({ (*s5.borrow())[(i as usize)] } as i32)
-                        })
+                    ({ ((elem!(p5, i).read()) as i32) } == {
+                        ({ (*s5.borrow())[(i as usize)] } as i32)
                     })
                 );
             }
@@ -264,14 +254,14 @@ fn main_0() -> i32 {
         r
     }));
     assert!(({ (((*result.borrow()).len() - 1) == 8_usize) }));
-    assert!(({ (({ (*result.borrow())[0_usize] } as i32) == (('b' as i8) as i32)) }));
-    assert!(({ (({ (*result.borrow())[1_usize] } as i32) == (('a' as i8) as i32)) }));
-    assert!(({ (({ (*result.borrow())[2_usize] } as i32) == (('r' as i8) as i32)) }));
-    assert!(({ (({ (*result.borrow())[3_usize] } as i32) == 0) }));
-    assert!(({ (({ (*result.borrow())[4_usize] } as i32) == ((' ' as i8) as i32)) }));
-    assert!(({ (({ (*result.borrow())[5_usize] } as i32) == (('f' as i8) as i32)) }));
-    assert!(({ (({ (*result.borrow())[6_usize] } as i32) == (('o' as i8) as i32)) }));
-    assert!(({ (({ (*result.borrow())[7_usize] } as i32) == (('o' as i8) as i32)) }));
+    assert!((({ (*result.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
+    assert!((({ (*result.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
+    assert!((({ (*result.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
+    assert!((({ (*result.borrow())[3_usize] } as i32) == 0));
+    assert!((({ (*result.borrow())[4_usize] } as i32) == ((' ' as i8) as i32)));
+    assert!((({ (*result.borrow())[5_usize] } as i32) == (('f' as i8) as i32)));
+    assert!((({ (*result.borrow())[6_usize] } as i32) == (('o' as i8) as i32)));
+    assert!((({ (*result.borrow())[7_usize] } as i32) == (('o' as i8) as i32)));
     let mut substr_0: Vec<i8> = result.as_pointer().with(|__s: &Vec<i8>| {
         let mut __tmp1 =
             __s[5_usize..::std::cmp::min(5_usize + 3_usize, __s.len().saturating_sub(1))].to_vec();

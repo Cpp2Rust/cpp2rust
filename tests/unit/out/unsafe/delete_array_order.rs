@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
 pub struct Element {
     pub id: i64,
     pub value: i64,
@@ -52,7 +52,7 @@ unsafe fn main_0() -> i32 {
                 / ::std::mem::size_of::<Element>())
                 .rev()
             {
-                Element::destructor(&mut *__p.add(__i));
+                DestructibleUnsafe::destroy(__p.add(__i));
             }
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,

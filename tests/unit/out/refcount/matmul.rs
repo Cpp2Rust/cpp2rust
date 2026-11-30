@@ -113,15 +113,8 @@ fn main_0() -> i32 {
     let mut p: i32 = 10;
     let mut m1: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = ({ matalloc_0(n, p, 1) });
     let mut m2: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = ({ matalloc_0(p, n, 2) });
-    let mut m3: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = ({
-        let _m1: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = m1.take();
-        let _n1: i32 = n;
-        let _p1: i32 = p;
-        let _m2: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> = m2.take();
-        let _n2: i32 = p;
-        let _p2: i32 = n;
-        matmul_1(_m1, _n1, _p1, _m2, _n2, _p2)
-    });
+    let mut m3: Option<Value<Box<[Option<Value<Box<[i32]>>>]>>> =
+        ({ matmul_1(m1.take(), n, p, m2.take(), p, n) });
     assert!(
         ((({
             (*m3.decay().offset(0_usize).upgrade().deref())

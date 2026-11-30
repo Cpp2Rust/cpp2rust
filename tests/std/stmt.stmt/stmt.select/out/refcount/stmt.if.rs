@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssign, Destructor)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssign, Destructible)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -82,14 +82,14 @@ pub fn test_6() {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         let _dtor_guard =
-            std::mem::DropGuard::new(guard.clone(), |__p| __p.as_pointer().destructor());
+            std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let mut choice: i32 = 0;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
         } else {
             (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
             ({ LifetimeTrackedImpl::use_(&guard.as_pointer()) });
-            assert!(({ ({ (*guard.borrow()).uses } == 1) }));
+            assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 0));
             assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
         }
@@ -104,12 +104,12 @@ pub fn test_6() {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         let _dtor_guard =
-            std::mem::DropGuard::new(guard.clone(), |__p| __p.as_pointer().destructor());
+            std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
             ({ LifetimeTrackedImpl::use_(&guard.as_pointer()) });
-            assert!(({ ({ (*guard.borrow()).uses } == 1) }));
+            assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 4));
             assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
         }
@@ -224,7 +224,7 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*self), uses).write({ _a0.with(|__s| __s.uses) });
+        field!((*self), uses).write(_a0.with(|__s| __s.uses));
         return (*self).clone();
     }
 }

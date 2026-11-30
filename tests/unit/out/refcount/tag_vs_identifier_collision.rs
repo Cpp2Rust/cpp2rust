@@ -107,7 +107,7 @@ fn main_0() -> i32 {
     (*w.borrow_mut()).mode = widget_enum_MODE_ACTIVE;
     assert!((({ is_active_0((w.as_pointer()),) }) != 0));
     (*w.borrow_mut()).mode = widget_enum_MODE_DONE;
-    assert!(({ (({ (*w.borrow()).mode } as u32) == ((widget_enum_MODE_DONE as i32) as u32)) }));
+    assert!((({ (*w.borrow()).mode } as u32) == ((widget_enum_MODE_DONE as i32) as u32)));
     let mut p: point_struct = <point_struct>::default();
     p.x = 3;
     p.y = 4;
@@ -129,7 +129,7 @@ fn main_0() -> i32 {
     let mut o: Outer = <Outer>::default();
     o.field.tag_field = 33;
     assert!((o.field.tag_field == 33));
-    assert!(({ ({ (*w.borrow()).id } == 7) }));
+    assert!(({ (*w.borrow()).id } == 7));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

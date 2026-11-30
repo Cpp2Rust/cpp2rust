@@ -46,13 +46,14 @@ fn main_0() -> i32 {
     printf!(
         b"%d\n",
         ({
-            let _a: Ptr<Vec<i32>> = (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
-                __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
-            });
-            let _b: Ptr<Vec<i32>> = (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
-                __tmp_1 => field_ref!(field_ptr!(__tmp_1, inner), values).as_pointer(),
-            });
-            two_1(_a, _b)
+            two_1(
+                (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
+                    __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+                }),
+                (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
+                    __tmp_1 => field_ref!(field_ptr!(__tmp_1, inner), values).as_pointer(),
+                }),
+            )
         })
     );
     return 0;
@@ -89,10 +90,7 @@ impl OuterImpl for Ptr<Outer> {
         field!((*self), values).with_mut(|__b0| {
             (*__b0) = field!(_a0, values).with_mut(std::mem::take);
         });
-        ({
-            let _arg0: Ptr<Inner> = field_ptr!(_a0, inner);
-            InnerImpl::move_assign(&field_ptr!((*self), inner), _arg0)
-        });
+        ({ InnerImpl::move_assign(&field_ptr!((*self), inner), field_ptr!(_a0, inner)) });
         return (*self).clone();
     }
 }

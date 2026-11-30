@@ -6,13 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]
     pub tag: i32,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct HoldsTracker {
     #[offset(0)]
@@ -33,7 +33,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            global_0.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(global_0.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -52,10 +52,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            never_constructed_2
-                .with(Value::clone)
-                .as_pointer()
-                .destructor()
+            Destructible::destroy(never_constructed_2.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -71,7 +68,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            before_6.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(before_6.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -86,7 +83,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            after_7.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(after_7.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -101,7 +98,7 @@ thread_local!(
             },
         }));
         libcc2rs::register_static_destructor(|| {
-            holder_8.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(holder_8.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -121,7 +118,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            member_10.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(member_10.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -141,10 +138,7 @@ thread_local!(
             }
         )));
         libcc2rs::register_static_destructor(|| {
-            capturing_11
-                .with(Value::clone)
-                .as_pointer()
-                .with(|__f| __f.destroy())
+            Destructible::destroy(capturing_11.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -171,7 +165,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            during_init_5.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(during_init_5.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -184,7 +178,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            during_main_13.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(during_main_13.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -204,7 +198,7 @@ pub trait HoldsTrackerImpl {
 }
 impl HoldsTrackerImpl for Ptr<HoldsTracker> {
     fn destructor(&self) {
-        field_ptr!(self, member).destructor();
+        Destructible::destroy(field_ptr!(self, member));
     }
 }
 pub trait TrackerImpl {

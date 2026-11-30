@@ -29,7 +29,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut a: i32 = ({ sum_bytes_0(Ptr::<i8>::from_string_literal(b"\x01\0"), 2_u32) });
-    let mut b: i32 = ({ sum_bytes_0((*g_packet_1.with(Value::clone).borrow()).clone(), 2_u32) });
+    let mut b: i32 =
+        ({ sum_bytes_0({ (*g_packet_1.with(Value::clone).borrow()).clone() }, 2_u32) });
     assert!((a == b));
     assert!((a == 1));
     let mut high: i32 = ({ sum_bytes_0(Ptr::<i8>::from_string_literal(b"\xc2\0A"), 3_u32) });

@@ -88,41 +88,41 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         __do_while = false;
         let mut fb: *mut u8 = ((&mut (*(s)).x as *mut i32) as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8).offset((::std::mem::offset_of!(S, x)) as isize);
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<i32>(), ((16) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<i32>(), ((16) as u8)) });
         assert!(
             (((*(s)).x)
                 == (((72340172838076673_u64 as u64).wrapping_mul((((16) as u8) as u64))) as i32))
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), ((16) as u8))
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    ((16) as u8),
+                )
             }) != 0)
         );
         (*(s)).x =
             (((72340172838076673_u64 as u64).wrapping_mul(((((16) + (1)) as u8) as u64))) as i32);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((16) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((16) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((16) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((16) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((16) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<i32>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<i32>(), (((16) + (2)) as u8)) });
         assert!(
             (((*(s)).x)
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((16) + (2)) as u8) as u64)))
@@ -130,25 +130,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((16) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((16) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).x =
             (((72340172838076673_u64 as u64).wrapping_mul(((((16) + (3)) as u8) as u64))) as i32);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((16) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((16) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((16) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((16) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -160,10 +166,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
             ((::std::mem::offset_of!(S, in_) as usize)
                 .wrapping_add((::std::mem::offset_of!(In, a) as usize))) as isize,
         );
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<i16>(), ((32) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<i16>(), ((32) as u8)) });
         assert!(
             (((*(s)).in_.a as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul((((32) as u8) as u64))) as i16)
@@ -171,31 +174,34 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<i16>(), ((32) as u8))
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i16>(),
+                    ((32) as u8),
+                )
             }) != 0)
         );
         (*(s)).in_.a =
             (((72340172838076673_u64 as u64).wrapping_mul(((((32) + (1)) as u8) as u64))) as i16);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((32) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i16>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i16>(),
+                    (((32) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((32) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i16>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i16>(),
+                    (((32) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((32) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<i16>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<i16>(), (((32) + (2)) as u8)) });
         assert!(
             (((*(s)).in_.a as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul(((((32) + (2)) as u8) as u64)))
@@ -203,25 +209,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((32) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i16>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i16>(),
+                    (((32) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).in_.a =
             (((72340172838076673_u64 as u64).wrapping_mul(((((32) + (3)) as u8) as u64))) as i16);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((32) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i16>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i16>(),
+                    (((32) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((32) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i16>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i16>(),
+                    (((32) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -233,41 +245,41 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
             ((::std::mem::offset_of!(S, in_) as usize)
                 .wrapping_add((::std::mem::offset_of!(In, b) as usize))) as isize,
         );
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<i32>(), ((48) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<i32>(), ((48) as u8)) });
         assert!(
             (((*(s)).in_.b)
                 == (((72340172838076673_u64 as u64).wrapping_mul((((48) as u8) as u64))) as i32))
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), ((48) as u8))
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    ((48) as u8),
+                )
             }) != 0)
         );
         (*(s)).in_.b =
             (((72340172838076673_u64 as u64).wrapping_mul(((((48) + (1)) as u8) as u64))) as i32);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((48) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((48) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((48) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((48) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((48) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<i32>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<i32>(), (((48) + (2)) as u8)) });
         assert!(
             (((*(s)).in_.b)
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((48) + (2)) as u8) as u64)))
@@ -275,25 +287,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((48) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((48) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).in_.b =
             (((72340172838076673_u64 as u64).wrapping_mul(((((48) + (3)) as u8) as u64))) as i32);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((48) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((48) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((48) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((48) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -303,10 +321,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         let mut fb: *mut u8 = (&mut (*(s)).bytes[(0) as usize] as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8)
             .offset(((::std::mem::offset_of!(S, bytes) as usize).wrapping_add(0_usize)) as isize);
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<u8>(), ((64) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<u8>(), ((64) as u8)) });
         assert!(
             (((*(s)).bytes[(0) as usize] as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul((((64) as u8) as u64))) as u8)
@@ -314,31 +329,30 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), ((64) as u8))
+                all_bytes_1((sb).cast_const(), ::std::mem::size_of::<u8>(), ((64) as u8))
             }) != 0)
         );
         (*(s)).bytes[(0) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((64) + (1)) as u8) as u64))) as u8);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((64) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((64) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((64) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((64) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((64) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<u8>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<u8>(), (((64) + (2)) as u8)) });
         assert!(
             (((*(s)).bytes[(0) as usize] as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul(((((64) + (2)) as u8) as u64)))
@@ -346,25 +360,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((64) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((64) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).bytes[(0) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((64) + (3)) as u8) as u64))) as u8);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((64) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((64) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((64) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((64) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -374,10 +394,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         let mut fb: *mut u8 = (&mut (*(s)).bytes[(1) as usize] as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8)
             .offset(((::std::mem::offset_of!(S, bytes) as usize).wrapping_add(1_usize)) as isize);
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<u8>(), ((80) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<u8>(), ((80) as u8)) });
         assert!(
             (((*(s)).bytes[(1) as usize] as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul((((80) as u8) as u64))) as u8)
@@ -385,31 +402,30 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), ((80) as u8))
+                all_bytes_1((sb).cast_const(), ::std::mem::size_of::<u8>(), ((80) as u8))
             }) != 0)
         );
         (*(s)).bytes[(1) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((80) + (1)) as u8) as u64))) as u8);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((80) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((80) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((80) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((80) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((80) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<u8>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<u8>(), (((80) + (2)) as u8)) });
         assert!(
             (((*(s)).bytes[(1) as usize] as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul(((((80) + (2)) as u8) as u64)))
@@ -417,25 +433,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((80) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((80) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).bytes[(1) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((80) + (3)) as u8) as u64))) as u8);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((80) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((80) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((80) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((80) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -445,10 +467,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         let mut fb: *mut u8 = (&mut (*(s)).bytes[(2) as usize] as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8)
             .offset(((::std::mem::offset_of!(S, bytes) as usize).wrapping_add(2_usize)) as isize);
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<u8>(), ((96) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<u8>(), ((96) as u8)) });
         assert!(
             (((*(s)).bytes[(2) as usize] as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul((((96) as u8) as u64))) as u8)
@@ -456,31 +475,30 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), ((96) as u8))
+                all_bytes_1((sb).cast_const(), ::std::mem::size_of::<u8>(), ((96) as u8))
             }) != 0)
         );
         (*(s)).bytes[(2) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((96) + (1)) as u8) as u64))) as u8);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((96) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((96) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((96) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((96) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((96) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<u8>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<u8>(), (((96) + (2)) as u8)) });
         assert!(
             (((*(s)).bytes[(2) as usize] as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul(((((96) + (2)) as u8) as u64)))
@@ -488,25 +506,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((96) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((96) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).bytes[(2) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((96) + (3)) as u8) as u64))) as u8);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((96) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((96) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((96) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((96) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -516,10 +540,7 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         let mut fb: *mut u8 = (&mut (*(s)).bytes[(3) as usize] as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8)
             .offset(((::std::mem::offset_of!(S, bytes) as usize).wrapping_add(3_usize)) as isize);
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<u8>(), ((112) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<u8>(), ((112) as u8)) });
         assert!(
             (((*(s)).bytes[(3) as usize] as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul((((112) as u8) as u64))) as u8)
@@ -527,31 +548,34 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), ((112) as u8))
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    ((112) as u8),
+                )
             }) != 0)
         );
         (*(s)).bytes[(3) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((112) + (1)) as u8) as u64))) as u8);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((112) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((112) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((112) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((112) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((112) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<u8>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<u8>(), (((112) + (2)) as u8)) });
         assert!(
             (((*(s)).bytes[(3) as usize] as i32)
                 == ((((72340172838076673_u64 as u64).wrapping_mul(((((112) + (2)) as u8) as u64)))
@@ -559,25 +583,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((112) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((112) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).bytes[(3) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((112) + (3)) as u8) as u64))) as u8);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((112) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((112) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((112) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<u8>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<u8>(),
+                    (((112) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -590,41 +620,41 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
                 ((0_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
             )) as isize,
         );
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<i32>(), ((128) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<i32>(), ((128) as u8)) });
         assert!(
             (((*(s)).arr[(0) as usize])
                 == (((72340172838076673_u64 as u64).wrapping_mul((((128) as u8) as u64))) as i32))
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), ((128) as u8))
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    ((128) as u8),
+                )
             }) != 0)
         );
         (*(s)).arr[(0) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((128) + (1)) as u8) as u64))) as i32);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((128) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((128) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((128) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((128) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((128) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<i32>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<i32>(), (((128) + (2)) as u8)) });
         assert!(
             (((*(s)).arr[(0) as usize])
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((128) + (2)) as u8) as u64)))
@@ -632,25 +662,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((128) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((128) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).arr[(0) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((128) + (3)) as u8) as u64))) as i32);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((128) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((128) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((128) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((128) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -663,41 +699,41 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
                 ((1_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
             )) as isize,
         );
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<i32>(), ((144) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<i32>(), ((144) as u8)) });
         assert!(
             (((*(s)).arr[(1) as usize])
                 == (((72340172838076673_u64 as u64).wrapping_mul((((144) as u8) as u64))) as i32))
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), ((144) as u8))
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    ((144) as u8),
+                )
             }) != 0)
         );
         (*(s)).arr[(1) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((144) + (1)) as u8) as u64))) as i32);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((144) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((144) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((144) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((144) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((144) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<i32>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<i32>(), (((144) + (2)) as u8)) });
         assert!(
             (((*(s)).arr[(1) as usize])
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((144) + (2)) as u8) as u64)))
@@ -705,25 +741,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((144) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((144) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).arr[(1) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((144) + (3)) as u8) as u64))) as i32);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((144) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((144) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((144) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((144) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -736,41 +778,37 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
             )) as isize,
         );
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<i32>(), ((8) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<i32>(), ((8) as u8)) });
         assert!(
             (((*(s)).arr[(2) as usize])
                 == (((72340172838076673_u64 as u64).wrapping_mul((((8) as u8) as u64))) as i32))
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), ((8) as u8))
+                all_bytes_1((sb).cast_const(), ::std::mem::size_of::<i32>(), ((8) as u8))
             }) != 0)
         );
         (*(s)).arr[(2) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((8) + (1)) as u8) as u64))) as i32);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((8) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((8) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((8) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((8) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((8) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<i32>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<i32>(), (((8) + (2)) as u8)) });
         assert!(
             (((*(s)).arr[(2) as usize])
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((8) + (2)) as u8) as u64)))
@@ -778,25 +816,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((8) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((8) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).arr[(2) as usize] =
             (((72340172838076673_u64 as u64).wrapping_mul(((((8) + (3)) as u8) as u64))) as i32);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((8) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((8) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((8) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i32>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i32>(),
+                    (((8) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -805,41 +849,41 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         __do_while = false;
         let mut fb: *mut u8 = ((&mut (*(s)).tail as *mut i64) as *mut u8);
         let mut sb: *mut u8 = ((s) as *mut u8).offset((::std::mem::offset_of!(S, tail)) as isize);
-        (unsafe {
-            let _p: *mut u8 = fb;
-            set_bytes_0(_p, ::std::mem::size_of::<i64>(), ((24) as u8))
-        });
+        (unsafe { set_bytes_0(fb, ::std::mem::size_of::<i64>(), ((24) as u8)) });
         assert!(
             (((*(s)).tail)
                 == (((72340172838076673_u64 as u64).wrapping_mul((((24) as u8) as u64))) as i64))
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                all_bytes_1(_p, ::std::mem::size_of::<i64>(), ((24) as u8))
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i64>(),
+                    ((24) as u8),
+                )
             }) != 0)
         );
         (*(s)).tail =
             (((72340172838076673_u64 as u64).wrapping_mul(((((24) + (1)) as u8) as u64))) as i64);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((24) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i64>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i64>(),
+                    (((24) + (1)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((24) + (1)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i64>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i64>(),
+                    (((24) + (1)) as u8),
+                )
             }) != 0)
         );
-        (unsafe {
-            let _p: *mut u8 = sb;
-            let _v: u8 = (((24) + (2)) as u8);
-            set_bytes_0(_p, ::std::mem::size_of::<i64>(), _v)
-        });
+        (unsafe { set_bytes_0(sb, ::std::mem::size_of::<i64>(), (((24) + (2)) as u8)) });
         assert!(
             (((*(s)).tail)
                 == (((72340172838076673_u64 as u64).wrapping_mul(((((24) + (2)) as u8) as u64)))
@@ -847,25 +891,31 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((24) + (2)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i64>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i64>(),
+                    (((24) + (2)) as u8),
+                )
             }) != 0)
         );
         (*(s)).tail =
             (((72340172838076673_u64 as u64).wrapping_mul(((((24) + (3)) as u8) as u64))) as i64);
         assert!(
             ((unsafe {
-                let _p: *const u8 = (sb).cast_const();
-                let _v: u8 = (((24) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i64>(), _v)
+                all_bytes_1(
+                    (sb).cast_const(),
+                    ::std::mem::size_of::<i64>(),
+                    (((24) + (3)) as u8),
+                )
             }) != 0)
         );
         assert!(
             ((unsafe {
-                let _p: *const u8 = (fb).cast_const();
-                let _v: u8 = (((24) + (3)) as u8);
-                all_bytes_1(_p, ::std::mem::size_of::<i64>(), _v)
+                all_bytes_1(
+                    (fb).cast_const(),
+                    ::std::mem::size_of::<i64>(),
+                    (((24) + (3)) as u8),
+                )
             }) != 0)
         );
     }
@@ -1032,8 +1082,11 @@ unsafe fn main_0() -> i32 {
     (unsafe { check_struct_3(view) });
     assert!((((*raw_.offset((::std::mem::offset_of!(S, tail)) as isize)) as i32) == (27)));
     (unsafe {
-        let _p: *mut u8 = raw_.offset((::std::mem::offset_of!(S, arr)) as isize);
-        set_bytes_0(_p, ::std::mem::size_of::<i32>(), 119_u8)
+        set_bytes_0(
+            raw_.offset((::std::mem::offset_of!(S, arr)) as isize),
+            ::std::mem::size_of::<i32>(),
+            119_u8,
+        )
     });
     assert!(
         (((*view).arr[(0) as usize])

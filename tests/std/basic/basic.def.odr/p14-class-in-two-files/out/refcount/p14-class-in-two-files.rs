@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssign, Destructor)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssign, Destructible)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -66,7 +66,7 @@ impl Default for LifetimeTracked {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
@@ -76,7 +76,7 @@ thread_local!(
     pub static check_4: Value<AssertsDtorCountAtExit> = {
         let __static = Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 2 }));
         libcc2rs::register_static_destructor(|| {
-            check_4.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(check_4.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -89,7 +89,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            shared_5.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(shared_5.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -110,7 +110,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            local_6.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(local_6.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -124,7 +124,7 @@ fn main_0() -> i32 {
     ({ LifetimeTrackedImpl::use_(&({ HasInlineMembers::instance() })) });
     ({ b_use_7() });
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
-    assert!(({ ({ (*shared_5.with(Value::clone).borrow()).uses } == 2) }));
+    assert!(({ (*shared_5.with(Value::clone).borrow()).uses } == 2));
     assert!((({ HasInlineMembers::instance() }).with(|__s| __s.uses) == 2));
     assert!(((shared_5.with(|v| v.as_pointer())) == ({ b_shared_address_8() })));
     assert!((({ HasInlineMembers::instance() }) == ({ b_instance_address_9() })));
@@ -175,7 +175,7 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*self), uses).write({ _a0.with(|__s| __s.uses) });
+        field!((*self), uses).write(_a0.with(|__s| __s.uses));
         return (*self).clone();
     }
 }

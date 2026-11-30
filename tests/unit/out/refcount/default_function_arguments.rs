@@ -73,14 +73,7 @@ fn main_0() -> i32 {
     assert!((({ foo_0(1, 2,) }) == 3));
     let a: Value<i32> = Rc::new(RefCell::new(0));
     assert!(((({ baz_1((a.as_pointer()), Ptr::<i32>::null(),) }) as i32) == (false as i32)));
-    assert!(
-        ((({
-            let _a: Ptr<i32> = (a.as_pointer());
-            let _b: Ptr<i32> = (a.as_pointer());
-            baz_1(_a, _b)
-        }) as i32)
-            == (true as i32))
-    );
+    assert!(((({ baz_1((a.as_pointer()), (a.as_pointer()),) }) as i32) == (true as i32)));
     let mut b: Bar = {
         let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
         BarImpl::new(&__v.as_pointer(), { 1 });

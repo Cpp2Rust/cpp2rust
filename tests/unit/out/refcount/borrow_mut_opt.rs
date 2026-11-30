@@ -35,29 +35,28 @@ pub fn convert_with_rhs_1() {
     let x: Value<i32> = Rc::new(RefCell::new(0));
     (*x.borrow_mut()) = { ((*x.borrow()) + 1) };
     let mut y: i32 = 0;
-    y = { (y + 1) };
+    y = (y + 1);
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2])));
-    (*arr.borrow_mut())[(y) as usize] = { (y + 1) };
-    (*arr.borrow_mut())[(*x.borrow()) as usize] = { ((*x.borrow()) + 1) };
+    (*arr.borrow_mut())[(y) as usize] = (y + 1);
+    (*arr.borrow_mut())[(*x.borrow()) as usize] = ((*x.borrow()) + 1);
     (*arr.borrow_mut())[(*x.borrow()) as usize] = { ((*arr.borrow())[(y) as usize] + 1) };
     let z: Ptr<i32> = x.as_pointer();
-    (*x.borrow_mut()) += { (z.read()) };
-    y += { (z.read()) };
+    (*x.borrow_mut()) += (z.read());
+    y += (z.read());
     let mut p: Ptr<i32> = (x.as_pointer());
-    (*x.borrow_mut()) += { (p.read()) };
-    y += { (p.read()) };
+    (*x.borrow_mut()) += (p.read());
+    y += (p.read());
     p = (arr.decay().offset(0));
-    (*arr.borrow_mut())[(0) as usize] = { (p.read()) };
+    (*arr.borrow_mut())[(0) as usize] = (p.read());
     {
         let __rhs = { (*x.borrow()) };
         z.with_mut(|__v| *__v = *__v + __rhs)
     };
     {
-        let __rhs = { y };
-        z.with_mut(|__v| *__v = *__v + __rhs)
+        z.with_mut(|__v| *__v = *__v + y)
     };
     {
-        let __rhs = { (p.read()) };
+        let __rhs = (p.read());
         z.with_mut(|__v| *__v = *__v + __rhs)
     };
     {
@@ -69,7 +68,7 @@ pub fn convert_with_rhs_1() {
         p.with_mut(|__v| *__v = *__v + __rhs)
     };
     {
-        let __rhs = { ({ y } + { (z.read()) }) };
+        let __rhs = ({ y } + { (z.read()) });
         p.with_mut(|__v| *__v = *__v + __rhs)
     };
 }

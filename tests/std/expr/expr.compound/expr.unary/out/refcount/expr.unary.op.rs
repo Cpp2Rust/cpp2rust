@@ -37,7 +37,7 @@ pub struct p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMemb
     pub base: i32,
 }
 pub fn test_3() {
-    let mut function_pointer : FnPtr<fn(Ptr< p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember  > ,i32  ,) -> i32  >  = ( FnPtr::<fn(Ptr< p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember  > ,i32  ,) -> i32  >::new(<Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember> as p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMemberImpl>::add)  )  ;
+    let mut function_pointer : FnPtr<fn(Ptr< p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember > ,i32 ,) -> i32 > = ( FnPtr::<fn(Ptr< p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember > ,i32 ,) -> i32 >::new(<Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember> as p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMemberImpl>::add) ) ;
     let object: Value<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember> =
         Rc::new(RefCell::new(
             p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember { base: 3 },
@@ -68,8 +68,8 @@ pub fn test_4() {
     });
     assert!(({ (p).clone() } == { (field_ptr!(first.as_pointer(), value)) }));
     p.write(5);
-    assert!(({ ({ (*first.borrow()).value } == 5) }));
-    assert!(({ ({ (*second.borrow()).value } == 4) }));
+    assert!(({ (*first.borrow()).value } == 5));
+    assert!(({ (*second.borrow()).value } == 4));
     let mut q: Ptr<i32> = ({
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemberImpl::unqualified(
             &second.as_pointer(),
@@ -77,8 +77,8 @@ pub fn test_4() {
     });
     assert!(({ (q).clone() } == { (field_ptr!(second.as_pointer(), value)) }));
     q.write(6);
-    assert!(({ ({ (*first.borrow()).value } == 5) }));
-    assert!(({ ({ (*second.borrow()).value } == 6) }));
+    assert!(({ (*first.borrow()).value } == 5));
+    assert!(({ (*second.borrow()).value } == 6));
 }
 pub fn main() {
     __cpp2rust_init_globals();

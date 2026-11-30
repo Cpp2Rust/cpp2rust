@@ -185,7 +185,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
             'for_body: {
-                let __rhs = (({
+                largest = (({
                     let __tmp_13: Value<u64> = Rc::new(RefCell::new((largest as u64)));
                     (match (Rc::new(RefCell::new((({ size_of_2(i) }) as u64))).as_pointer(),) {
                         (__tmp_12,) => {
@@ -198,7 +198,6 @@ fn main_0() -> i32 {
                     }
                     .read())
                 }) as usize);
-                largest = __rhs;
             }
             i.prefix_inc();
         }
@@ -220,7 +219,7 @@ impl BagImpl for Ptr<Bag> {
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag> {
-        field!((*self), n).write({ _a0.with(|__s| __s.n) });
+        field!((*self), n).write(_a0.with(|__s| __s.n));
         return (*self).clone();
     }
 }

@@ -72,7 +72,7 @@ impl Default for Outer {
     }
 }
 pub fn set_0(mut p: Ptr<i32>, mut value: i32) {
-    p.write({ value });
+    p.write(value);
 }
 pub fn bump_1(mut o: Ptr<Outer>) -> i32 {
     field!(o, x).with_mut(|__v| __v.postfix_inc());
@@ -87,13 +87,10 @@ fn main_0() -> i32 {
     (*o.borrow_mut()).x = 1;
     let mut px: Ptr<i32> = (field_ptr!(o.as_pointer(), x));
     px.write(2);
-    assert!(({ ({ (*o.borrow()).x } == 2) }));
+    assert!(({ (*o.borrow()).x } == 2));
     let mut pa: Ptr<i32> = (field_ptr!(field_ptr!(o.as_pointer(), inner), a));
-    ({
-        let _p: Ptr<i32> = (pa).clone();
-        set_0(_p, 3)
-    });
-    assert!(({ ({ (*o.borrow()).inner.a } == 3) }));
+    ({ set_0((pa).clone(), 3) });
+    assert!(({ (*o.borrow()).inner.a } == 3));
     let mut pi: Ptr<i32> = (field_ptr!(
         array_field_ptr!(o.as_pointer(), items).offset((1) as isize),
         a
@@ -113,7 +110,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
             'for_body: {
-                elem!(name, i).write({ (((('a' as i8) as i32) + i) as i8) });
+                elem!(name, i).write((((('a' as i8) as i32) + i) as i8));
             }
             i.prefix_inc();
         }
@@ -129,29 +126,24 @@ fn main_0() -> i32 {
             (array_field_ptr!(field_ptr!(o.as_pointer(), inner), name).offset((3) as isize))
         })
     );
-    (*o.borrow_mut()).cursor = { (array_field_ptr!(o.as_pointer(), buf).offset((1) as isize)) };
+    (*o.borrow_mut()).cursor = (array_field_ptr!(o.as_pointer(), buf).offset((1) as isize));
     { (*o.borrow()).cursor.clone() }.write(5);
     {
         { (*o.borrow_mut()).cursor.postfix_inc() }.with_mut(|__v| *__v = *__v + 1)
     };
     assert!(
-        ({
-            ((array_elem!(o.as_pointer(), buf, 1).read()) == 6)
-                && ({ { (*o.borrow()).cursor.clone() } } == {
-                    (array_field_ptr!(o.as_pointer(), buf).offset((2) as isize))
-                })
-        })
+        ((array_elem!(o.as_pointer(), buf, 1).read()) == 6)
+            && ({ { (*o.borrow()).cursor.clone() } } == {
+                (array_field_ptr!(o.as_pointer(), buf).offset((2) as isize))
+            })
     );
     (*o.borrow_mut()).x = 0;
     let mut first: i32 = ({ OuterImpl::next(&o.as_pointer()) });
-    assert!(({ (first == 0) && ({ (*o.borrow()).x } == 1) }));
+    assert!((first == 0) && ({ (*o.borrow()).x } == 1));
     let __rhs = ({ (*o.borrow()).inner.a } + ({ bump_1((o.as_pointer())) }));
     (*o.borrow_mut()).x = __rhs;
-    assert!(({ ({ (*o.borrow()).x } == 4) }));
-    ({
-        let _k: i32 = { (*o.borrow()).inner.a };
-        OuterImpl::push(&o.as_pointer(), _k)
-    });
+    assert!(({ (*o.borrow()).x } == 4));
+    ({ OuterImpl::push(&o.as_pointer(), { (*o.borrow()).inner.a }) });
     assert!(
         ({
             ((*o.borrow()).v.len() == 1_usize)
@@ -254,8 +246,8 @@ impl OuterImpl for Ptr<Outer> {
         })));
     }
     fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*self), x).write({ { (*_a0.upgrade().deref()).x } });
-        field!((*self), inner).write({ { (*_a0.upgrade().deref()).inner.clone() } });
+        field!((*self), x).write({ (*_a0.upgrade().deref()).x });
+        field!((*self), inner).write({ (*_a0.upgrade().deref()).inner.clone() });
         {
             let mut __tmp_0 = { (array_field_ptr!((*self), items)).to_any() };
             __tmp_0.memcpy(&(array_field_ptr!(_a0, items)).to_any(), 36_usize);
@@ -264,7 +256,7 @@ impl OuterImpl for Ptr<Outer> {
         field!((*self), v).with_mut(|__b0| {
             (*__b0) = field!(_a0, v).with_mut(std::mem::take);
         });
-        field!((*self), cursor).write({ { (*_a0.upgrade().deref()).cursor.clone() } });
+        field!((*self), cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
         {
             let mut __tmp_1 = { (array_field_ptr!((*self), buf)).to_any() };
             __tmp_1.memcpy(&(array_field_ptr!(_a0, buf)).to_any(), 16_usize);

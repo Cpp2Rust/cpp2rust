@@ -20,40 +20,39 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 6_u32 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 4_u32 }));
     ({ SImpl::operator_add_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 10_u32) }));
+    assert!(({ (*a.borrow()).v } == 10_u32));
     ({ SImpl::operator_sub_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 6_u32) }));
+    assert!(({ (*a.borrow()).v } == 6_u32));
     ({ SImpl::operator_mul_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 24_u32) }));
+    assert!(({ (*a.borrow()).v } == 24_u32));
     ({ SImpl::operator_div_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 6_u32) }));
+    assert!(({ (*a.borrow()).v } == 6_u32));
     ({ SImpl::operator_rem_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 2_u32) }));
+    assert!(({ (*a.borrow()).v } == 2_u32));
     ({ SImpl::operator_bitor_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 6_u32) }));
+    assert!(({ (*a.borrow()).v } == 6_u32));
     ({ SImpl::operator_bitand_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 4_u32) }));
+    assert!(({ (*a.borrow()).v } == 4_u32));
     ({ SImpl::operator_bitxor_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 0_u32) }));
+    assert!(({ (*a.borrow()).v } == 0_u32));
     ({ SImpl::operator_assign_1(&a.as_pointer(), 3_u32) });
-    assert!(({ ({ (*a.borrow()).v } == 3_u32) }));
+    assert!(({ (*a.borrow()).v } == 3_u32));
     ({ SImpl::operator_shl_assign(&a.as_pointer(), 2) });
-    assert!(({ ({ (*a.borrow()).v } == 12_u32) }));
+    assert!(({ (*a.borrow()).v } == 12_u32));
     ({ SImpl::operator_shr_assign(&a.as_pointer(), 1) });
-    assert!(({ ({ (*a.borrow()).v } == 6_u32) }));
+    assert!(({ (*a.borrow()).v } == 6_u32));
     ({
-        let _o: Ptr<S> = b.as_pointer();
         SImpl::operator_add_assign(
             &({ SImpl::operator_add_assign(&a.as_pointer(), b.as_pointer()) }),
-            _o,
+            b.as_pointer(),
         )
     });
-    assert!(({ ({ (*a.borrow()).v } == 14_u32) }));
+    assert!(({ (*a.borrow()).v } == 14_u32));
     let mut c: S = S { v: 0_u32 };
     c = (*({ SImpl::operator_assign_1(&a.as_pointer(), 1_u32) })
         .upgrade()
         .deref());
-    assert!(({ ({ (*a.borrow()).v } == 1_u32) }));
+    assert!(({ (*a.borrow()).v } == 1_u32));
     assert!((c.v == 1_u32));
     return 0;
 }
@@ -97,36 +96,34 @@ impl SImpl for Ptr<S> {
     }
     fn operator_bitand_assign(&self, o: Ptr<S>) -> Ptr<S> {
         {
-            let __rhs = { o.with(|__s| __s.v) };
+            let __rhs = o.with(|__s| __s.v);
             field!((*self), v).with_mut(|__v| *__v = *__v & __rhs)
         };
         return (*self).clone();
     }
     fn operator_bitor_assign(&self, o: Ptr<S>) -> Ptr<S> {
         {
-            let __rhs = { o.with(|__s| __s.v) };
+            let __rhs = o.with(|__s| __s.v);
             field!((*self), v).with_mut(|__v| *__v = *__v | __rhs)
         };
         return (*self).clone();
     }
     fn operator_bitxor_assign(&self, o: Ptr<S>) -> Ptr<S> {
         {
-            let __rhs = { o.with(|__s| __s.v) };
+            let __rhs = o.with(|__s| __s.v);
             field!((*self), v).with_mut(|__v| *__v = *__v ^ __rhs)
         };
         return (*self).clone();
     }
     fn operator_shl_assign(&self, mut n: i32) -> Ptr<S> {
         {
-            let __rhs = n;
-            field!((*self), v).with_mut(|__v| *__v = *__v << __rhs)
+            field!((*self), v).with_mut(|__v| *__v = *__v << n)
         };
         return (*self).clone();
     }
     fn operator_shr_assign(&self, mut n: i32) -> Ptr<S> {
         {
-            let __rhs = n;
-            field!((*self), v).with_mut(|__v| *__v = *__v >> __rhs)
+            field!((*self), v).with_mut(|__v| *__v = *__v >> n)
         };
         return (*self).clone();
     }

@@ -48,27 +48,10 @@ fn main_0() -> i32 {
         data: Box::new([1, 2, 3]),
         inner: Inner { x: 9 },
     }));
-    assert!(
-        (({
-            let _s: Ptr<S> = s.as_pointer();
-            operator_deref_0(_s)
-        })
-        .with(|__s| (__s).x)
-            == 9)
-    );
-    field!(
-        ({
-            let _s: Ptr<S> = s.as_pointer();
-            operator_deref_0(_s)
-        }),
-        x
-    )
-    .write(10);
-    assert!(({ ({ (*s.borrow()).inner.x } == 10) }));
-    let mut p: Ptr<i32> = ({
-        let _s: Ptr<S> = s.as_pointer();
-        operator_addr_1(_s)
-    });
+    assert!((({ operator_deref_0(s.as_pointer(),) }).with(|__s| (__s).x) == 9));
+    field!(({ operator_deref_0(s.as_pointer(),) }), x).write(10);
+    assert!(({ (*s.borrow()).inner.x } == 10));
+    let mut p: Ptr<i32> = ({ operator_addr_1(s.as_pointer()) });
     assert!(((p.read()) == 1));
     p.write(5);
     assert!(((array_elem!(s.as_pointer(), data, 0).read()) == 5));

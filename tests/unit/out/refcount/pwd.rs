@@ -95,9 +95,9 @@ pub fn test_getpwuid_r_2() {
         } == 0)
     );
     assert!(({ ({ (*result.borrow()).clone() } == { (pw.as_pointer()) }) }));
-    assert!(({ ({ (*pw.borrow()).pw_uid } == nix::unistd::geteuid().as_raw()) }));
+    assert!(({ (*pw.borrow()).pw_uid } == nix::unistd::geteuid().as_raw()));
     assert!(
-        (({ { (*pw.borrow()).pw_name.clone() } })
+        ({ (*pw.borrow()).pw_name.clone() }
             .to_c_string_iterator()
             .count()
             > 0_usize)
@@ -115,7 +115,7 @@ pub fn test_getpwuid_r_2() {
     assert!((!((pw2).is_null())));
     assert!(
         ({
-            let mut __it1 = ({ { (*pw.borrow()).pw_name.clone() } }).to_c_string_iterator();
+            let mut __it1 = { (*pw.borrow()).pw_name.clone() }.to_c_string_iterator();
             let mut __it2 = pw2.with(|__s| __s.pw_name.clone()).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();

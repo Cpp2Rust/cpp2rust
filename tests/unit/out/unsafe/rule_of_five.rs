@@ -18,7 +18,7 @@ pub static mut moves_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     CppFromUnsafe,
     CopyAssignUnsafe,
     MoveAssignUnsafe,
-    DestructorUnsafe,
+    DestructibleUnsafe,
     Default,
 )]
 #[cpp_from(i32, new, value)]
@@ -128,7 +128,9 @@ pub unsafe fn make_3(mut size: i32) -> Buffer {
         Buffer::new(&mut __v, { size });
         __v
     };
-    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { (*__p).destructor() });
+    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     return {
         let mut __v: Buffer = <Buffer>::zero_init();
         Buffer::move_from(&mut __v, { &mut b });
@@ -148,13 +150,17 @@ unsafe fn main_0() -> i32 {
             Buffer::new(&mut __v, { 4 });
             __v
         };
-        let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { (*__p).destructor() });
+        let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         let mut b: Buffer = {
             let mut __v: Buffer = <Buffer>::zero_init();
             Buffer::copy_from(&mut __v, { &a });
             __v
         };
-        let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { (*__p).destructor() });
+        let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         assert!(
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1)))
@@ -167,7 +173,9 @@ unsafe fn main_0() -> i32 {
             Buffer::move_from(&mut __v, { &mut a });
             __v
         };
-        let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe { (*__p).destructor() });
+        let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (1))
@@ -175,7 +183,9 @@ unsafe fn main_0() -> i32 {
         assert!(((a.size) == (0)) && ((a.data[(0) as usize]) == (-1_i32)));
         assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
         let mut d: Buffer = (unsafe { make_3(2) });
-        let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe { (*__p).destructor() });
+        let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         assert!(
             ((d.size) == (2)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (2))
         );

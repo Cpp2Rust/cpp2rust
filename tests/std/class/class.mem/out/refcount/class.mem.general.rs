@@ -34,7 +34,7 @@ pub fn test_3() {
             p7_1_function_body_names_later_member_HasLaterMembersImpl::take(&object.as_pointer(), 3)
         }) == 38)
     );
-    assert!(({ ({ (*object.borrow()).stock } == 6) }));
+    assert!(({ (*object.borrow()).stock } == 6));
     assert!((stock_0.with(|rc| *rc.borrow()) == 100));
 }
 thread_local!(
@@ -94,8 +94,7 @@ impl p7_1_function_body_names_later_member_HasLaterMembersImpl
 {
     fn take(&self, mut amount: i32) -> i32 {
         {
-            let __rhs = amount;
-            field!((*self), stock).with_mut(|__v| *__v = *__v - __rhs)
+            field!((*self), stock).with_mut(|__v| *__v = *__v - amount)
         };
         return (((*self).with(|__s| __s.stock)
             + ({ p7_1_function_body_names_later_member_HasLaterMembersImpl::minimum(self) }))
@@ -113,8 +112,7 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStepImpl
 {
     fn advance(&self, mut amount: i32) -> i32 {
         {
-            let __rhs = amount;
-            field!((*self), total).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), total).with_mut(|__v| *__v = *__v + amount)
         };
         return (*self).with(|__s| __s.total);
     }

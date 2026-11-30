@@ -23,8 +23,8 @@ pub fn test_0() {
     let mut p: Ptr<p3_arrow_star_HasTwoInts> = (obj.as_pointer());
     assert!((((p).member::<i32>(pm).read()) == 4));
     (p).member::<i32>(pm).write(5);
-    assert!(({ ({ (*obj.borrow()).second } == 5) }));
-    assert!(({ ({ (*obj.borrow()).first } == 3) }));
+    assert!(({ (*obj.borrow()).second } == 5));
+    assert!(({ (*obj.borrow()).first } == 3));
     assert!((((p).member::<i32>(pm)) == ((p).member::<i32>(pm))));
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
@@ -49,13 +49,13 @@ thread_local!(
 );
 pub fn select_object_5() -> Ptr<p4_object_expression_sequenced_first_HasValue> {
     object_stamp_2.with(|rc| {
-        *rc.borrow_mut() = (*(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc())
+        *rc.borrow_mut() = { (*(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc()) }
     });
     return object_4.with(|v| v.as_pointer());
 }
 pub fn select_member_6() -> isize {
     member_stamp_3.with(|rc| {
-        *rc.borrow_mut() = (*(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc())
+        *rc.borrow_mut() = { (*(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc()) }
     });
     return (offset_of_field!(p4_object_expression_sequenced_first_HasValue, value) as isize);
 }
@@ -89,8 +89,8 @@ pub fn test_8() {
     assert!((((obj.as_pointer()).member::<i32>(pm)) == (field_ptr!(obj.as_pointer(), second))));
     let ref_: Ptr<i32> = (obj.as_pointer()).member::<i32>(pm);
     ref_.write(5);
-    assert!(({ ({ (*obj.borrow()).second } == 5) }));
-    assert!(({ ({ (*obj.borrow()).first } == 3) }));
+    assert!(({ (*obj.borrow()).second } == 5));
+    assert!(({ (*obj.borrow()).first } == 3));
 }
 thread_local!(
     pub static copyCount_9: Value<i32> = Rc::new(RefCell::new(0));

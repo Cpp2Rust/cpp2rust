@@ -65,7 +65,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(({ ({ (*s_0.with(Value::clone).borrow()).head } == 5) }));
+    assert!(({ (*s_0.with(Value::clone).borrow()).head } == 5));
     {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {

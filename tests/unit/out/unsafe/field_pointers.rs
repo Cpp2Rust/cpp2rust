@@ -101,10 +101,7 @@ unsafe fn main_0() -> i32 {
     (*px) = 2;
     assert!(((o.x) == (2)));
     let mut pa: *mut i32 = (&mut o.inner.a as *mut i32);
-    (unsafe {
-        let _p: *mut i32 = pa;
-        set_0(_p, 3)
-    });
+    (unsafe { set_0(pa, 3) });
     assert!(((o.inner.a) == (3)));
     let mut pi: *mut i32 = (&mut o.items[(1) as usize].a as *mut i32);
     (*pi) = 4;

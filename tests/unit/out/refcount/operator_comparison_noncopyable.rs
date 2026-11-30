@@ -49,24 +49,9 @@ fn main_0() -> i32 {
         SImpl::new(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    assert!(
-        ({
-            let _x: Ptr<S> = a.as_pointer();
-            operator_eq_0(_x, c.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _x: Ptr<S> = a.as_pointer();
-            operator_lt_1(_x, b.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _x: Ptr<S> = b.as_pointer();
-            operator_lt_1(_x, a.as_pointer())
-        })
-    );
+    assert!(({ operator_eq_0(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ operator_lt_1(a.as_pointer(), b.as_pointer(),) }));
+    assert!(!({ operator_lt_1(b.as_pointer(), a.as_pointer(),) }));
     return 0;
 }
 pub trait SImpl {

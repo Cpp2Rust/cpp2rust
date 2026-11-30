@@ -16,7 +16,8 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
         Guard_1Impl::new(&__v.as_pointer(), { ap.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_guard =
+        std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -30,7 +31,7 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     return total;
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructor, Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
 )]
 #[cpp_from(Ptr<VaArg> , new, mut_ptr)]
 #[byte_size(16)]

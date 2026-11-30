@@ -50,8 +50,7 @@ fn main_0() -> i32 {
         },
         |mut x: i32, mut y: i32| {
             {
-                let __rhs = (x * y);
-                total.with_mut(|__v| *__v = *__v + __rhs)
+                total.with_mut(|__v| *__v = *__v + (x * y))
             };
         },
         |mut x: u32, mut y: u32| {

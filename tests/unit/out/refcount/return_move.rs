@@ -45,11 +45,7 @@ pub fn call_once_4(mut n: Ptr<node>, mut m: Ptr<node>) -> Ptr<node> {
     return ({ pick_2(n, m) });
 }
 pub fn call_twice_5(mut n: Ptr<node>) -> Ptr<node> {
-    return ({
-        let _a: Ptr<node> = (n).clone();
-        let _b: Ptr<node> = (n).clone();
-        pick_2(_a, _b)
-    });
+    return ({ pick_2((n).clone(), (n).clone()) });
 }
 pub fn next_of_6(mut n: Ptr<node>) -> Ptr<node> {
     return n.with(|__s| __s.next.clone());
@@ -94,7 +90,7 @@ pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {
         if (n.with(|__s| __s.value) == 2) {
             return n;
         }
-        n = { n.with(|__s| __s.next.clone()) };
+        n = n.with(|__s| __s.next.clone());
     }
     return n;
 }
@@ -127,9 +123,7 @@ fn main_0() -> i32 {
     assert!((p.a == 4) && ({ (p.n).clone() } == { (a.as_pointer()) }));
     let q: Value<pair_t> = Rc::new(RefCell::new(({ ret_struct_param_10((p).clone()) })));
     assert!(
-        ({
-            ({ (*q.borrow()).a } == 4) && ({ { (*q.borrow()).n.clone() } } == { (a.as_pointer()) })
-        })
+        ({ (*q.borrow()).a } == 4) && ({ { (*q.borrow()).n.clone() } } == { (a.as_pointer()) })
     );
     let mut r: pair_t = ({ ret_struct_ref_11(q.as_pointer()) });
     assert!((r.a == 4) && ({ (r.n).clone() } == { (a.as_pointer()) }));

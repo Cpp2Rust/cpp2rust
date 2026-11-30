@@ -81,11 +81,10 @@ fn main_0() -> i32 {
                                 let mut i: usize = 0_usize;
                                 'loop_: while (i < length) {
                                     'for_body: {
-                                        let __rhs = initial[((i).wrapping_rem(
+                                        (*s.borrow_mut())[i] = initial[((i).wrapping_rem(
                                             (::std::mem::size_of::<[i8; 5]>() as usize),
                                         ))
                                             as usize];
-                                        (*s.borrow_mut())[i] = __rhs;
                                     }
                                     i.prefix_inc();
                                 }

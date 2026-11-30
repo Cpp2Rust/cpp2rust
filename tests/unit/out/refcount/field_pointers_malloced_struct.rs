@@ -57,11 +57,12 @@ fn main_0() -> i32 {
     });
     assert!((x == 8) && (s.with(|__s| __s.b) == 3));
     let mut y: i32 = 0;
-    let __rhs = ({
-        y = 99;
-        y
-    });
-    field!(s, c).write(__rhs);
+    field!(s, c).write(
+        ({
+            y = 99;
+            y
+        }),
+    );
     assert!((s.with(|__s| __s.c) == 99) && (y == 99));
     let __rhs = ({ bump_0((s).clone()) });
     {

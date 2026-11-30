@@ -55,9 +55,9 @@ fn main_0() -> i32 {
         });
         reorder(__order, |__i| __tmp_0.iter_at(__i));
     };
-    assert!(({ ({ { (*v.borrow())[0_usize] }.key } == 1) }));
-    assert!(({ ({ { (*v.borrow())[1_usize] }.key } == 2) }));
-    assert!(({ ({ { (*v.borrow())[2_usize] }.key } == 3) }));
+    assert!(({ { (*v.borrow())[0_usize] }.key } == 1));
+    assert!(({ { (*v.borrow())[1_usize] }.key } == 2));
+    assert!(({ { (*v.borrow())[2_usize] }.key } == 3));
     {
         let mut __tmp_1 = { v.decay().begin() };
         let __n = v.decay().end().iter_distance(&__tmp_1);
@@ -75,16 +75,10 @@ fn main_0() -> i32 {
         });
         reorder(__order, |__i| __tmp_1.iter_at(__i));
     };
-    assert!(({ ({ { (*v.borrow())[0_usize] }.key } == 3) }));
-    assert!(({ ({ { (*v.borrow())[1_usize] }.key } == 2) }));
-    assert!(({ ({ { (*v.borrow())[2_usize] }.key } == 1) }));
-    assert!(
-        ({
-            let _a: Ptr<Item> = v.decay().offset(2_usize);
-            let _b: Ptr<Item> = v.decay().offset(0_usize);
-            (Compare_0)(_a, _b)
-        })
-    );
+    assert!(({ { (*v.borrow())[0_usize] }.key } == 3));
+    assert!(({ { (*v.borrow())[1_usize] }.key } == 2));
+    assert!(({ { (*v.borrow())[2_usize] }.key } == 1));
+    assert!(({ (Compare_0)(v.decay().offset(2_usize), v.decay().offset(0_usize),) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

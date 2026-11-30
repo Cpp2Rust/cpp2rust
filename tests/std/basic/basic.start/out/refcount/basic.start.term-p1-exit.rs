@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]
@@ -20,7 +20,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            global_0.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(global_0.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -34,8 +34,9 @@ pub fn exit_from_nested_call_1() {
         TrackerImpl::new(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    let _dtor_automatic =
-        std::mem::DropGuard::new(automatic.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_automatic = std::mem::DropGuard::new(automatic.clone(), |__p| {
+        Destructible::destroy(__p.as_pointer())
+    });
     libcc2rs::cpp2rust_exit(0);
 }
 thread_local!(
@@ -46,7 +47,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            local_static_2.with(Value::clone).as_pointer().destructor()
+            Destructible::destroy(local_static_2.with(Value::clone).as_pointer())
         });
         __static
     };

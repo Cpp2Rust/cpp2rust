@@ -11,7 +11,7 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructorUnsafe)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructibleUnsafe)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -69,7 +69,7 @@ impl Default for LifetimeTracked {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
 pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }
@@ -95,7 +95,9 @@ static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut t_5)).destructor()
+            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+                &mut *&raw mut t_5,
+            ))
         });
         __static
     }
@@ -109,7 +111,9 @@ static mut t_8: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut t_8)).destructor()
+            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+                &mut *&raw mut t_8,
+            ))
         });
         __static
     }
@@ -123,7 +127,9 @@ static mut t_11: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut t_11)).destructor()
+            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+                &mut *&raw mut t_11,
+            ))
         });
         __static
     }
@@ -134,7 +140,9 @@ pub static mut check_13: std::cell::LazyCell<AssertsDtorCountAtExit> =
         {
             let __static = AssertsDtorCountAtExit { expected: 4 };
             libcc2rs::register_static_destructor(|| {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut check_13)).destructor()
+                DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+                    &mut *&raw mut check_13,
+                ))
             });
             __static
         }
@@ -173,7 +181,9 @@ static mut t_19: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut t_19)).destructor()
+            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+                &mut *&raw mut t_19,
+            ))
         });
         __static
     }

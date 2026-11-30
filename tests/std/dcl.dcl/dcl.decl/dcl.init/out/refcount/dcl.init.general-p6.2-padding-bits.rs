@@ -87,10 +87,10 @@ pub fn test_5() {
         )
     });
     ({
-        let _bytes: Ptr<u8> =
-            (static_padded_array_3.with(|v| v.as_pointer())).reinterpret_cast::<u8>();
-        let _size: u64 = (16usize as u64);
-        check_zero_bytes_4(_bytes, _size)
+        check_zero_bytes_4(
+            (static_padded_array_3.with(|v| v.as_pointer())).reinterpret_cast::<u8>(),
+            (16usize as u64),
+        )
     });
     let value_padded: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(RefCell::new(
         <p6_2_zero_initialized_padding_Padded>::default(),

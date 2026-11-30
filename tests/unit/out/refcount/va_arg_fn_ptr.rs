@@ -21,7 +21,7 @@ pub fn apply_unary_3(x: i32, __args: Box<[VaArg]>) -> i32 {
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*ap.borrow_mut()) = __args.decay();
     let mut fn_: FnPtr<fn(i32) -> i32> = (*ap.borrow_mut()).arg::<FnPtr<fn(i32) -> i32>>();
-    let mut result: i32 = ({ fn_.call((*x.borrow())) });
+    let mut result: i32 = ({ fn_.call({ (*x.borrow()) }) });
     return result;
 }
 pub fn apply_binary_4(mut a: i32, b: i32, __args: Box<[VaArg]>) -> i32 {
@@ -31,7 +31,7 @@ pub fn apply_binary_4(mut a: i32, b: i32, __args: Box<[VaArg]>) -> i32 {
     (*ap.borrow_mut()) = __args.decay();
     let mut fn_: FnPtr<fn(i32, i32) -> i32> =
         (*ap.borrow_mut()).arg::<FnPtr<fn(i32, i32) -> i32>>();
-    let mut result: i32 = ({ fn_.call(a, (*b.borrow())) });
+    let mut result: i32 = ({ fn_.call(a, { (*b.borrow()) }) });
     return result;
 }
 pub fn not_supported_5(mut ctx: AnyPtr, mut fn_: FnPtr<fn(i32) -> i32>, mut extra: AnyPtr) -> i32 {
@@ -70,9 +70,11 @@ fn main_0() -> i32 {
     let dummy: Value<i32> = Rc::new(RefCell::new(0));
     assert!(
         (({
-            let _ctx: AnyPtr = (dummy.as_pointer()).to_any();
-            let _extra: AnyPtr = (dummy.as_pointer()).to_any();
-            not_supported_5(_ctx, FnPtr::<fn(i32) -> i32>::new(square_0), _extra)
+            not_supported_5(
+                (dummy.as_pointer()).to_any(),
+                FnPtr::<fn(i32) -> i32>::new(square_0),
+                (dummy.as_pointer()).to_any(),
+            )
         }) == -3_i32)
     );
     let mut vu: FnPtr<fn(i32, Box<[VaArg]>) -> i32> =

@@ -9,31 +9,31 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static global_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(1)]
 pub struct S {}
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(1)]
 pub struct Defaulted {
     #[offset(0)]
     #[byte_size(1)]
     pub s: S,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(1)]
 pub struct Middle {
     #[offset(0)]
     #[byte_size(1)]
     pub s: S,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(1)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(1)]
     pub m: Middle,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible)]
 #[byte_size(3)]
 pub struct ArrayMember {
     #[offset(0)]
@@ -50,26 +50,26 @@ impl Default for ArrayMember {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(1)]
 pub struct EmptyBody {
     #[offset(0)]
     #[byte_size(1)]
     pub s: S,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(1)]
 pub struct Templated_char_ {
     #[offset(0)]
     pub v: i8,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct Templated_int_ {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct Copied {
     #[offset(0)]
@@ -82,13 +82,13 @@ thread_local!(
 thread_local!(
     pub static order_count_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct Tagged {
     #[offset(0)]
     pub tag: i32,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(20)]
 pub struct Ordered {
     #[offset(0)]
@@ -112,47 +112,57 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
-        let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_s =
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 1));
     {
         let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
-        let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_s =
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 2));
     {
         let d: Value<Defaulted> = Rc::new(RefCell::new(<Defaulted>::default()));
-        let _dtor_d = std::mem::DropGuard::new(d.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_d =
+            std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 3));
     {
         let o: Value<Outer> = Rc::new(RefCell::new(<Outer>::default()));
-        let _dtor_o = std::mem::DropGuard::new(o.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_o =
+            std::mem::DropGuard::new(o.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 4));
     {
         let am: Value<ArrayMember> = Rc::new(RefCell::new(<ArrayMember>::default()));
-        let _dtor_am = std::mem::DropGuard::new(am.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_am =
+            std::mem::DropGuard::new(am.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 7));
     {
         let e: Value<EmptyBody> = Rc::new(RefCell::new(<EmptyBody>::default()));
-        let _dtor_e = std::mem::DropGuard::new(e.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_e =
+            std::mem::DropGuard::new(e.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 8));
     {
         let tc: Value<Templated_char_> = Rc::new(RefCell::new(<Templated_char_>::default()));
-        let _dtor_tc = std::mem::DropGuard::new(tc.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_tc =
+            std::mem::DropGuard::new(tc.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let ti: Value<Templated_int_> = Rc::new(RefCell::new(<Templated_int_>::default()));
-        let _dtor_ti = std::mem::DropGuard::new(ti.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_ti =
+            std::mem::DropGuard::new(ti.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 13));
     {
         let a: Value<Copied> = Rc::new(RefCell::new(Copied { v: 5 }));
-        let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_a =
+            std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let b: Value<Copied> = Rc::new(RefCell::new((*a.borrow()).clone()));
-        let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| __p.as_pointer().destructor());
-        assert!(({ ({ (*b.borrow()).v } == 5) }));
+        let _dtor_b =
+            std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        assert!(({ (*b.borrow()).v } == 5));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 15));
     {
@@ -163,7 +173,8 @@ fn main_0() -> i32 {
             dummy2: 0,
             third: Tagged { tag: 3 },
         }));
-        let _dtor_o = std::mem::DropGuard::new(o.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_o =
+            std::mem::DropGuard::new(o.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((order_count_2.with(|rc| *rc.borrow()) == 3));
     assert!(
@@ -187,7 +198,8 @@ fn main_0() -> i32 {
     let mut before: i32 = global_0.with(|rc| *rc.borrow());
     {
         let cs: Value<S> = Rc::new(RefCell::new(<S>::default()));
-        let _dtor_cs = std::mem::DropGuard::new(cs.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_cs =
+            std::mem::DropGuard::new(cs.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == (before + 1)));
     return 0;
@@ -197,12 +209,7 @@ pub trait ArrayMemberImpl {
 }
 impl ArrayMemberImpl for Ptr<ArrayMember> {
     fn destructor(&self) {
-        {
-            let __p = array_field_ptr!(self, items);
-            for __i in 0..__p.len() {
-                SImpl::destructor(&__p.offset(__i as isize));
-            }
-        }
+        Destructible::destroy(field_ptr!(self, items));
     }
 }
 pub trait CopiedImpl {
@@ -218,7 +225,7 @@ pub trait DefaultedImpl {
 }
 impl DefaultedImpl for Ptr<Defaulted> {
     fn destructor(&self) {
-        field_ptr!(self, s).destructor();
+        Destructible::destroy(field_ptr!(self, s));
     }
 }
 pub trait EmptyBodyImpl {
@@ -226,7 +233,7 @@ pub trait EmptyBodyImpl {
 }
 impl EmptyBodyImpl for Ptr<EmptyBody> {
     fn destructor(&self) {
-        field_ptr!(self, s).destructor();
+        Destructible::destroy(field_ptr!(self, s));
     }
 }
 pub trait MiddleImpl {
@@ -234,7 +241,7 @@ pub trait MiddleImpl {
 }
 impl MiddleImpl for Ptr<Middle> {
     fn destructor(&self) {
-        field_ptr!(self, s).destructor();
+        Destructible::destroy(field_ptr!(self, s));
     }
 }
 pub trait OrderedImpl {
@@ -242,9 +249,9 @@ pub trait OrderedImpl {
 }
 impl OrderedImpl for Ptr<Ordered> {
     fn destructor(&self) {
-        field_ptr!(self, third).destructor();
-        field_ptr!(self, second).destructor();
-        field_ptr!(self, first).destructor();
+        Destructible::destroy(field_ptr!(self, third));
+        Destructible::destroy(field_ptr!(self, second));
+        Destructible::destroy(field_ptr!(self, first));
     }
 }
 pub trait OuterImpl {
@@ -252,7 +259,7 @@ pub trait OuterImpl {
 }
 impl OuterImpl for Ptr<Outer> {
     fn destructor(&self) {
-        field_ptr!(self, m).destructor();
+        Destructible::destroy(field_ptr!(self, m));
     }
 }
 pub trait SImpl {

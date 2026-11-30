@@ -30,7 +30,7 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
             }
         } == 0)
     );
-    assert!(({ (({ (*full.borrow()).ss_family } as i32) == 1) }));
+    assert!((({ (*full.borrow()).ss_family } as i32) == 1));
     assert!(({ (((*actual.borrow()) as usize) >= 2_usize) }));
     assert!(({ (((*actual.borrow()) as usize) < 128usize) }));
     if !(path).is_null() {

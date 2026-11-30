@@ -39,17 +39,18 @@ thread_local!(
         let __tmp_2: Value<i32>;
         let __tmp_3: Value<i32>;
         ({
+            let __rhs = {
+                __tmp_2 = Rc::new(RefCell::new(6));
+                __tmp_3 = Rc::new(RefCell::new(5));
+                (if CppLess::less(&__tmp_2.as_pointer(), &__tmp_3.as_pointer()) {
+                    __tmp_2.as_pointer()
+                } else {
+                    __tmp_3.as_pointer()
+                }
+                .read())
+            };
             {
-                let __rhs = {
-                    __tmp_2 = Rc::new(RefCell::new(6));
-                    __tmp_3 = Rc::new(RefCell::new(5));
-                    (if CppLess::less(&__tmp_2.as_pointer(), &__tmp_3.as_pointer()) {
-                        __tmp_2.as_pointer()
-                    } else {
-                        __tmp_3.as_pointer()
-                    }
-                    .read())
-                };
+                let __rhs = __rhs;
                 x_2.with(|rc| *rc.borrow_mut() = __rhs)
             };
             x_2.with(|rc| *rc.borrow())
@@ -61,17 +62,18 @@ thread_local!(
         let __tmp_4: Value<i32>;
         let __tmp_5: Value<i32>;
         ({
+            let __rhs = {
+                __tmp_4 = Rc::new(RefCell::new(1));
+                __tmp_5 = Rc::new(RefCell::new(2));
+                (if CppLess::less(&__tmp_4.as_pointer(), &__tmp_5.as_pointer()) {
+                    __tmp_5.as_pointer()
+                } else {
+                    __tmp_4.as_pointer()
+                }
+                .read())
+            };
             {
-                let __rhs = {
-                    __tmp_4 = Rc::new(RefCell::new(1));
-                    __tmp_5 = Rc::new(RefCell::new(2));
-                    (if CppLess::less(&__tmp_4.as_pointer(), &__tmp_5.as_pointer()) {
-                        __tmp_5.as_pointer()
-                    } else {
-                        __tmp_4.as_pointer()
-                    }
-                    .read())
-                };
+                let __rhs = __rhs;
                 y_3.with(|rc| *rc.borrow_mut() += __rhs)
             };
             y_3.with(|rc| *rc.borrow())
@@ -82,11 +84,12 @@ thread_local!(
     pub static call_assigned_6: Value<i32> = Rc::new(RefCell::new({
         let __tmp_6: Value<i32>;
         ({
+            let __rhs = ({
+                __tmp_6 = Rc::new(RefCell::new(5));
+                read_0(__tmp_6.as_pointer())
+            });
             {
-                let __rhs = ({
-                    __tmp_6 = Rc::new(RefCell::new(5));
-                    read_0(__tmp_6.as_pointer())
-                });
+                let __rhs = __rhs;
                 x_2.with(|rc| *rc.borrow_mut() = __rhs)
             };
             x_2.with(|rc| *rc.borrow())

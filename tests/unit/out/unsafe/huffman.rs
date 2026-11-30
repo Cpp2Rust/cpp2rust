@@ -279,16 +279,13 @@ pub unsafe fn Huffman_2(
 ) -> Option<Box<MinHeap>> {
     let mut minHeap: Option<Box<MinHeap>> = (unsafe { AllocMinHeap_1(size) });
     (unsafe {
-        let _data: *mut Option<Box<[libc::c_char]>> = data;
-        let _freq: *mut Option<Box<[i32]>> = freq;
-        let _n: i32 = size;
         MinHeap::Build(
             &mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
                 v as *const MinHeap as *mut MinHeap
             })),
-            _data,
-            _freq,
-            _n,
+            data,
+            freq,
+            size,
         )
     });
     'loop_: while (((*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
@@ -384,37 +381,17 @@ pub unsafe fn CollectCodes_4(
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((top as usize))) = 0;
-        (unsafe {
-            let _root: *mut MinHeapNode = (*root).left;
-            let _arr: *mut Option<Box<[i32]>> = arr;
-            let _top: i32 = ((top) + (1));
-            let _out: *mut Option<Box<[i32]>> = out;
-            let _next: *mut i32 = next;
-            CollectCodes_4(_root, _arr, _top, _out, _next)
-        });
+        (unsafe { CollectCodes_4((*root).left, arr, ((top) + (1)), out, next) });
     }
     if !(((*root).right).is_null()) {
         (*(*arr)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((top as usize))) = 1;
-        (unsafe {
-            let _root: *mut MinHeapNode = (*root).right;
-            let _arr: *mut Option<Box<[i32]>> = arr;
-            let _top: i32 = ((top) + (1));
-            let _out: *mut Option<Box<[i32]>> = out;
-            let _next: *mut i32 = next;
-            CollectCodes_4(_root, _arr, _top, _out, _next)
-        });
+        (unsafe { CollectCodes_4((*root).right, arr, ((top) + (1)), out, next) });
     }
     if (unsafe { MinHeapNode::IsLeaf(&(*(root).cast_const())) }) {
-        (unsafe {
-            let _arr: *mut Option<Box<[i32]>> = arr;
-            let _top: i32 = top;
-            let _out: *mut Option<Box<[i32]>> = out;
-            let _next: *mut i32 = next;
-            CollectCode_3(_arr, _top, _out, _next)
-        });
+        (unsafe { CollectCode_3(arr, top, out, next) });
     }
 }
 pub unsafe fn HuffmanCodes_5(
@@ -422,12 +399,7 @@ pub unsafe fn HuffmanCodes_5(
     freq: *mut Option<Box<[i32]>>,
     mut size: i32,
 ) -> Option<Box<[i32]>> {
-    let mut minHeap: Option<Box<MinHeap>> = (unsafe {
-        let _data: *mut Option<Box<[libc::c_char]>> = data;
-        let _freq: *mut Option<Box<[i32]>> = freq;
-        let _size: i32 = size;
-        Huffman_2(_data, _freq, _size)
-    });
+    let mut minHeap: Option<Box<MinHeap>> = (unsafe { Huffman_2(data, freq, size) });
     let mut root: *mut MinHeapNode = (unsafe {
         MinHeap::ExtractMin(
             &mut (*minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {

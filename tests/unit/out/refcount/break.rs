@@ -33,7 +33,7 @@ pub fn for_test_0(mut n: i32) -> i32 {
                         };
                     }
                 }
-                x = { (x + 1) };
+                x = (x + 1);
             }
             {
                 j = i;

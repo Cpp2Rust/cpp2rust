@@ -263,10 +263,10 @@ fn main_0() -> i32 {
                                                                 as i32))
                                                             != 0
                                                     };
-                                                    let mut found : bool  = (*(*result.borrow()) .0.borrow())  == m .as_pointer() .with(|__m: &Map<i32  , (Value<i32  >, Value<i32  >)>| __m.find(&key .as_pointer() ))     ;
+                                                    let mut found : bool = (*(*result.borrow()) .0.borrow())  == m .as_pointer() .with(|__m: &Map<i32 , (Value<i32 >, Value<i32 >)>| __m.find(&key .as_pointer() )) ;
                                                     ok = { ((ok as i32) & (found as i32)) != 0 };
-                                                    {
-                                                        let rhs_0 = ((ok as i32)
+                                                    ok = {
+                                                        ((ok as i32)
                                                             & (((*(*({
                                                                 (*(*result.borrow()).0.borrow())
                                                                     .iter_deref()
@@ -277,11 +277,10 @@ fn main_0() -> i32 {
                                                             .borrow())
                                                                 == (*key.borrow()))
                                                                 as i32))
-                                                            != 0;
-                                                        ok = rhs_0
+                                                            != 0
                                                     };
-                                                    {
-                                                        let rhs_0 = ((ok as i32)
+                                                    ok = {
+                                                        ((ok as i32)
                                                             & (((*(*({
                                                                 (*(*result.borrow()).0.borrow())
                                                                     .iter_deref()
@@ -297,17 +296,15 @@ fn main_0() -> i32 {
                                                                         + (!(post != 0) as i32))
                                                                 }))
                                                                 as i32))
-                                                            != 0;
-                                                        ok = rhs_0
+                                                            != 0
                                                     };
-                                                    {
-                                                        let rhs_0 = ((ok as i32)
+                                                    ok = {
+                                                        ((ok as i32)
                                                             & (((*m.borrow()).len()
                                                                 == ((size + (!(hit) as i32))
                                                                     as usize))
                                                                 as i32))
-                                                            != 0;
-                                                        ok = rhs_0
+                                                            != 0
                                                     };
                                                     rows.prefix_inc();
                                                 }
@@ -391,14 +388,13 @@ fn main_0() -> i32 {
                 && (moves_3.with(|rc| *rc.borrow()) == 0)) as i32))
             != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & (((!(*(*hit.borrow()).1.borrow()))
                 && (({ (*(*hit.borrow()).0.borrow()).iter_deref() })
                     .with(|__s| (*__s.1.borrow()).value)
                     == 10)) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
     let move_hit: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
@@ -469,14 +465,13 @@ fn main_0() -> i32 {
                 && (moves_3.with(|rc| *rc.borrow()) == 0)) as i32))
             != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & (((*(*copied.borrow()).1.borrow())
                 && (({ (*(*copied.borrow()).0.borrow()).iter_deref() })
                     .with(|__s| (*__s.1.borrow()).value)
                     == 20)) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
     (*key.borrow_mut()).prefix_inc();
     let moved: Value<(
@@ -510,15 +505,14 @@ fn main_0() -> i32 {
                 && (moves_3.with(|rc| *rc.borrow()) == 1)) as i32))
             != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & ((((*(*moved.borrow()).1.borrow())
                 && (({ (*(*moved.borrow()).0.borrow()).iter_deref() })
                     .with(|__s| (*__s.1.borrow()).value)
                     == 20))
                 && ({ (*source.borrow()).value } == -1_i32)) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
     let refs: Value<Map<i32, (Value<i32>, Value<RefItem>)>> = Rc::new(RefCell::new(Map::new()));
     (*key.borrow_mut()) = 0;
@@ -601,16 +595,15 @@ fn main_0() -> i32 {
                 && (*(*ref_new.borrow()).1.borrow())) as i32))
             != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & (((({ (*(*ref_hit.borrow()).0.borrow()).iter_deref() })
                 .with(|__s| (*__s.1.borrow()).value)
                 == 5)
                 && (({ (*(*ref_new.borrow()).0.borrow()).iter_deref() })
                     .with(|__s| (*__s.1.borrow()).value)
                     == 7)) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
     (*key.borrow_mut()) = 0;
     made_1.with(|rc| {
@@ -709,13 +702,12 @@ fn main_0() -> i32 {
                 && (*(*temporary_new.borrow()).1.borrow())) as i32))
             != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & ((({ (*(*temporary_new.borrow()).0.borrow()).iter_deref() })
                 .with(|__s| (*__s.1.borrow()).value)
                 == 40) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
     printf!(
         b"%d %d %d %d %d\n",
@@ -762,8 +754,7 @@ impl RefItemImpl for Ptr<RefItem> {
     fn new_2(&self, counter: Ptr<i32>, mut amount: i32) {
         field!((*self), value).write({
             {
-                let __rhs = { amount };
-                counter.with_mut(|__v| *__v = *__v + __rhs)
+                counter.with_mut(|__v| *__v = *__v + amount)
             };
             (counter.read())
         });

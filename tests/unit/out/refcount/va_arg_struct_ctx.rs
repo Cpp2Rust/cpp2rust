@@ -20,8 +20,7 @@ pub fn set_error_0(mut ctx: Ptr<context>, fmt: Ptr<i8>, __args: Box<[VaArg]>) {
     if (ctx.with(|__s| __s.verbose) != 0) {
         let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
         (*ap.borrow_mut()) = __args.decay();
-        let __rhs = (*ap.borrow_mut()).arg::<i32>();
-        field!(ctx, last_error).write(__rhs);
+        field!(ctx, last_error).write((*ap.borrow_mut()).arg::<i32>());
     }
 }
 #[derive(VaArg, FnPtrArg, ByteRepr, Clone, ZeroInitialization)]
@@ -73,7 +72,7 @@ fn main_0() -> i32 {
             Box::new([(42).into()]),
         )
     });
-    assert!(({ ({ (*ctx.borrow()).last_error } == 42) }));
+    assert!(({ (*ctx.borrow()).last_error } == 42));
     (*ctx.borrow_mut()).verbose = 0;
     ({
         set_error_0(
@@ -82,7 +81,7 @@ fn main_0() -> i32 {
             Box::new([(99).into()]),
         )
     });
-    assert!(({ ({ (*ctx.borrow()).last_error } == 42) }));
+    assert!(({ (*ctx.borrow()).last_error } == 42));
     let v: Value<value> = <Value<value>>::default();
     value::l(v.as_pointer()).write((1_i64 << 40));
     assert!(({ (({ pick_1(1, Box::new([((*v.borrow()).clone()).into(),])) }) == (1_i64 << 40)) }));

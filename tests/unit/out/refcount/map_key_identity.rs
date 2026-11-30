@@ -64,14 +64,10 @@ fn main_0() -> i32 {
         order: 2,
         identity: 7,
     }));
-    {
-        let rhs_0 = ((ok as i32)
-            & (({
-                let _a: Ptr<Key> = distinct_a.as_pointer();
-                operator_eq_2(_a, distinct_b.as_pointer())
-            }) as i32))
-            != 0;
-        ok = rhs_0
+    ok = {
+        ((ok as i32)
+            & (({ operator_eq_2(distinct_a.as_pointer(), distinct_b.as_pointer()) }) as i32))
+            != 0
     };
     let distinct: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
     let a: Ptr<Mapped> =
@@ -93,73 +89,61 @@ fn main_0() -> i32 {
             |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_b.as_pointer()),
         )));
     ok = { ((ok as i32) & ((default_constructions_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
-    {
-        let rhs_0 = ((ok as i32) & (((*distinct.borrow()).len() == 2_usize) as i32)) != 0;
-        ok = rhs_0
-    };
+    ok = { ((ok as i32) & (((*distinct.borrow()).len() == 2_usize) as i32)) != 0 };
     ok = { ((ok as i32) & (({ (a).clone() } != { (b).clone() }) as i32)) != 0 };
     ok = {
         ((ok as i32)
             & (((a.with(|__s| __s.value) == 11) && (b.with(|__s| __s.value) == 22)) as i32))
             != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & (((*a_it.borrow())
                 == distinct
                     .as_pointer()
                     .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
                         __m.find(&distinct_a.as_pointer())
                     })) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & (((*b_it.borrow())
                 == distinct
                     .as_pointer()
                     .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
                         __m.find(&distinct_b.as_pointer())
                     })) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & (((*b_it.borrow())
                 != distinct
                     .as_pointer()
                     .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()))
                 as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & (({
                 ((*({ (*a_it.borrow()).iter_deref() }).upgrade().deref())
                     .1
                     .as_pointer())
             } == { (a_value).clone() }) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & ((({ (*a_it.borrow()).iter_deref() }).with(|__s| (*__s.1.borrow()).value) == 11)
                 as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
-            & (({
-                let _a: Ptr<Key> = distinct_a.as_pointer();
-                operator_eq_2(_a, distinct_b.as_pointer())
-            }) as i32))
-            != 0;
-        ok = rhs_0
+    ok = {
+        ((ok as i32)
+            & (({ operator_eq_2(distinct_a.as_pointer(), distinct_b.as_pointer()) }) as i32))
+            != 0
     };
     let mut distinct_count: usize = 0_usize;
     'loop_: for entry in IterRange::new(
@@ -199,14 +183,10 @@ fn main_0() -> i32 {
         order: 3,
         identity: 9,
     }));
-    {
-        let rhs_0 = ((ok as i32)
-            & (!({
-                let _a: Ptr<Key> = equivalent_a.as_pointer();
-                operator_eq_2(_a, equivalent_b.as_pointer())
-            }) as i32))
-            != 0;
-        ok = rhs_0
+    ok = {
+        ((ok as i32)
+            & (!({ operator_eq_2(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
+            != 0
     };
     let equivalent: Value<Map<Key, (Value<Key>, Value<Mapped>)>> =
         Rc::new(RefCell::new(Map::new()));
@@ -234,61 +214,53 @@ fn main_0() -> i32 {
     let mut reused: bool =
         (default_constructions_0.with(|rc| *rc.borrow()) == (before_equivalent + 1));
     ok = { ((ok as i32) & (reused as i32)) != 0 };
-    {
-        let rhs_0 = ((ok as i32) & (((*equivalent.borrow()).len() == 1_usize) as i32)) != 0;
-        ok = rhs_0
-    };
+    ok = { ((ok as i32) & (((*equivalent.borrow()).len() == 1_usize) as i32)) != 0 };
     if reused {
-        {
-            let rhs_0 = ((ok as i32)
+        ok = {
+            ((ok as i32)
                 & (((*first_it.borrow())
                     != equivalent
                         .as_pointer()
                         .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()))
                     as i32))
-                != 0;
-            ok = rhs_0
+                != 0
         };
         ok = { ((ok as i32) & (({ (first).clone() } == { (second).clone() }) as i32)) != 0 };
-        {
-            let rhs_0 = ((ok as i32)
+        ok = {
+            ((ok as i32)
                 & (((*first_it.borrow())
                     == equivalent.as_pointer().with(
                         |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
                             __m.find(&equivalent_a.as_pointer())
                         },
                     )) as i32))
-                != 0;
-            ok = rhs_0
+                != 0
         };
-        {
-            let rhs_0 = ((ok as i32)
+        ok = {
+            ((ok as i32)
                 & (((*first_it.borrow())
                     == equivalent.as_pointer().with(
                         |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
                             __m.find(&equivalent_b.as_pointer())
                         },
                     )) as i32))
-                != 0;
-            ok = rhs_0
+                != 0
         };
-        {
-            let rhs_0 = ((ok as i32)
+        ok = {
+            ((ok as i32)
                 & (({
                     ((*({ (*first_it.borrow()).iter_deref() }).upgrade().deref())
                         .1
                         .as_pointer())
                 } == { (first_value).clone() }) as i32))
-                != 0;
-            ok = rhs_0
+                != 0
         };
-        {
-            let rhs_0 = ((ok as i32)
+        ok = {
+            ((ok as i32)
                 & (((({ (*first_it.borrow()).iter_deref() }).with(|__s| (*__s.1.borrow()).value)
                     == 31)
                     && (second.with(|__s| __s.value) == 31)) as i32))
-                != 0;
-            ok = rhs_0
+                != 0
         };
         let mut equivalent_count: usize = 0_usize;
         'loop_: for entry in IterRange::new(
@@ -311,14 +283,10 @@ fn main_0() -> i32 {
         }
         ok = { ((ok as i32) & ((equivalent_count == 1_usize) as i32)) != 0 };
     }
-    {
-        let rhs_0 = ((ok as i32)
-            & (!({
-                let _a: Ptr<Key> = equivalent_a.as_pointer();
-                operator_eq_2(_a, equivalent_b.as_pointer())
-            }) as i32))
-            != 0;
-        ok = rhs_0
+    ok = {
+        ((ok as i32)
+            & (!({ operator_eq_2(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
+            != 0
     };
     let later_key: Value<Key> = Rc::new(RefCell::new(Key {
         order: 4,
@@ -332,38 +300,32 @@ fn main_0() -> i32 {
             & ((default_constructions_0.with(|rc| *rc.borrow()) == (before_equivalent + 2)) as i32))
             != 0
     };
-    {
-        let rhs_0 = ((ok as i32) & (((*equivalent.borrow()).len() == 2_usize) as i32)) != 0;
-        ok = rhs_0
-    };
+    ok = { ((ok as i32) & (((*equivalent.borrow()).len() == 2_usize) as i32)) != 0 };
     if reused {
-        {
-            let rhs_0 = ((ok as i32)
+        ok = {
+            ((ok as i32)
                 & (((*first_it.borrow())
                     == equivalent.as_pointer().with(
                         |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
                             __m.find(&equivalent_a.as_pointer())
                         },
                     )) as i32))
-                != 0;
-            ok = rhs_0
+                != 0
         };
-        {
-            let rhs_0 = ((ok as i32)
+        ok = {
+            ((ok as i32)
                 & (({
                     ((*({ (*first_it.borrow()).iter_deref() }).upgrade().deref())
                         .1
                         .as_pointer())
                 } == { (first_value).clone() }) as i32))
-                != 0;
-            ok = rhs_0
+                != 0
         };
-        {
-            let rhs_0 = ((ok as i32)
+        ok = {
+            ((ok as i32)
                 & ((({ (*first_it.borrow()).iter_deref() }).with(|__s| (*__s.1.borrow()).value)
                     == 31) as i32))
-                != 0;
-            ok = rhs_0
+                != 0
         };
     }
     let matching_a: Value<Key> = Rc::new(RefCell::new(Key {
@@ -403,38 +365,32 @@ fn main_0() -> i32 {
             & ((default_constructions_0.with(|rc| *rc.borrow()) == (before_matching + 1)) as i32))
             != 0
     };
-    {
-        let rhs_0 = ((ok as i32) & (((*matching.borrow()).len() == 1_usize) as i32)) != 0;
-        ok = rhs_0
-    };
+    ok = { ((ok as i32) & (((*matching.borrow()).len() == 1_usize) as i32)) != 0 };
     ok = { ((ok as i32) & (({ (matched).clone() } == { (matched_again).clone() }) as i32)) != 0 };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & (((*matched_it.borrow())
                 == matching
                     .as_pointer()
                     .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
                         __m.find(&matching_b.as_pointer())
                     })) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & (({
                 ((*({ (*matched_it.borrow()).iter_deref() }).upgrade().deref())
                     .1
                     .as_pointer())
             } == { (matched_value).clone() }) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & ((({ (*matched_it.borrow()).iter_deref() }).with(|__s| (*__s.1.borrow()).value) == 51)
                 as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
     let other: Ptr<Mapped> =
         ({ (*matching.borrow_mut()).subscript(matching_c.as_pointer(), || <Mapped>::default()) });
@@ -444,37 +400,31 @@ fn main_0() -> i32 {
             & ((default_constructions_0.with(|rc| *rc.borrow()) == (before_matching + 2)) as i32))
             != 0
     };
-    {
-        let rhs_0 = ((ok as i32) & (((*matching.borrow()).len() == 2_usize) as i32)) != 0;
-        ok = rhs_0
-    };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = { ((ok as i32) & (((*matching.borrow()).len() == 2_usize) as i32)) != 0 };
+    ok = {
+        ((ok as i32)
             & (((*matched_it.borrow())
                 == matching
                     .as_pointer()
                     .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
                         __m.find(&matching_a.as_pointer())
                     })) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & (({
                 ((*({ (*matched_it.borrow()).iter_deref() }).upgrade().deref())
                     .1
                     .as_pointer())
             } == { (matched_value).clone() }) as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
-    {
-        let rhs_0 = ((ok as i32)
+    ok = {
+        ((ok as i32)
             & ((({ (*matched_it.borrow()).iter_deref() }).with(|__s| (*__s.1.borrow()).value) == 51)
                 as i32))
-            != 0;
-        ok = rhs_0
+            != 0
     };
     return if ok { 0 } else { 1 };
 }

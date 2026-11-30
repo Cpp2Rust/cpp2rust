@@ -38,21 +38,21 @@ fn main_0() -> i32 {
     }));
     let ref_: Ptr<S> = ({ SImpl::returns_this_reference(&s.as_pointer()) });
     field!(ref_, a_).with_mut(|__v| __v.postfix_inc());
-    assert!(({ ({ (*s.borrow()).a_ } == 2) }));
+    assert!(({ (*s.borrow()).a_ } == 2));
     let mut ptr: Ptr<S> = ({ SImpl::returns_this_pointer(&s.as_pointer()) });
     field!(ptr, a_).with_mut(|__v| __v.postfix_inc());
-    assert!(({ ({ (*s.borrow()).a_ } == 3) }));
+    assert!(({ (*s.borrow()).a_ } == 3));
     ({ SImpl::inc(&({ SImpl::inc(&({ SImpl::inc(&s.as_pointer()) })) })) });
-    assert!(({ ({ (*s.borrow()).a_ } == 6) }));
+    assert!(({ (*s.borrow()).a_ } == 6));
     ({ SImpl::set_from_this(&s.as_pointer()) });
-    assert!(({ ({ (*s.borrow()).a_ } == 7) }));
+    assert!(({ (*s.borrow()).a_ } == 7));
     assert!((({ SImpl::twice(&s.as_pointer(),) }) == 14));
     ({ SImpl::link(&s.as_pointer()) });
-    assert!(({ ({ { (*s.borrow()).self__.clone() } } == { (s.as_pointer()) }) }));
+    assert!(({ { (*s.borrow()).self__.clone() } } == { (s.as_pointer()) }));
     field!({ (*s.borrow()).self__.clone() }, a_).with_mut(|__v| __v.postfix_inc());
-    assert!(({ ({ (*s.borrow()).a_ } == 8) }));
+    assert!(({ (*s.borrow()).a_ } == 8));
     ({ SImpl::bump_me(&s.as_pointer()) });
-    assert!(({ ({ (*s.borrow()).a_ } == 9) }));
+    assert!(({ (*s.borrow()).a_ } == 9));
     let mut d: D = {
         let __v: Value<D> = Rc::new(RefCell::new(<D>::zero_init()));
         DImpl::new(&__v.as_pointer(), { 3 });
@@ -66,12 +66,7 @@ fn main_0() -> i32 {
         SImpl::new_1(&__v.as_pointer(), { 0 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    assert!(
-        ({
-            let _o: Ptr<S> = (s.as_pointer());
-            SImpl::is(&s.as_pointer(), _o)
-        })
-    );
+    assert!(({ SImpl::is(&s.as_pointer(), (s.as_pointer()),) }));
     assert!(!({ SImpl::is(&s.as_pointer(), (t.as_pointer()),) }));
     let mut p: Ptr<S> = Ptr::alloc({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
@@ -89,20 +84,14 @@ fn main_0() -> i32 {
     });
     ({ SImpl::destroy(&h) });
     ({ SImpl::reset(&s.as_pointer()) });
-    assert!(({ ({ (*s.borrow()).a_ } == 0) }));
-    assert!(({ ({ (*s.borrow()).self__.clone() }).is_null() }));
+    assert!(({ (*s.borrow()).a_ } == 0));
+    assert!(({ (*s.borrow()).self__.clone() }).is_null());
     assert!(
-        ((({
-            let _other: Ptr<S> = (s.as_pointer());
-            SImpl::copy_if_different(&s.as_pointer(), _other)
-        }) as i32)
+        ((({ SImpl::copy_if_different(&s.as_pointer(), (s.as_pointer()),) }) as i32)
             == (false as i32))
     );
     assert!(
-        ((({
-            let _other: Ptr<S> = (s.as_pointer());
-            SImpl::copy_if_different_const(&s.as_pointer(), _other)
-        }) as i32)
+        ((({ SImpl::copy_if_different_const(&s.as_pointer(), (s.as_pointer()),) }) as i32)
             == (false as i32))
     );
     let other: Value<S> = Rc::new(RefCell::new({
@@ -114,10 +103,8 @@ fn main_0() -> i32 {
         ((({ SImpl::copy_if_different(&s.as_pointer(), (other.as_pointer()),) }) as i32)
             == (true as i32))
     );
-    assert!(({ ({ (*s.borrow()).a_ } == { (*other.borrow()).a_ }) }));
-    assert!(
-        ({ ({ { (*s.borrow()).self__.clone() } } == { { (*other.borrow()).self__.clone() } }) })
-    );
+    assert!(({ (*s.borrow()).a_ } == { (*other.borrow()).a_ }));
+    assert!(({ { (*s.borrow()).self__.clone() } } == { { (*other.borrow()).self__.clone() } }));
     let mut u: S = {
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
         SImpl::new_2(&__v.as_pointer(), { 1 }, { (s.as_pointer()) });
@@ -199,7 +186,7 @@ impl SImpl for Ptr<S> {
         return (*self).clone();
     }
     fn set_from_this(&self) {
-        field!((*self), a_).write({ ((*self).with(|__s| __s.a_) + 1) });
+        field!((*self), a_).write(((*self).with(|__s| __s.a_) + 1));
     }
     fn get(&self) -> i32 {
         return (*self).with(|__s| __s.a_);
@@ -223,26 +210,27 @@ impl SImpl for Ptr<S> {
         (*self).delete();
     }
     fn reset(&self) {
-        (*self).write({
+        let __rhs = {
             let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
             SImpl::new_1(&__v.as_pointer(), { 0 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
+        };
+        (*self).write(__rhs);
     }
     fn copy_if_different_const(&self, mut other: Ptr<S>) -> bool {
         if ((*self) == other) {
             return false;
         }
-        field!((*self), a_).write({ other.with(|__s| __s.a_) });
-        field!((*self), self__).write({ other.with(|__s| __s.self__.clone()) });
+        field!((*self), a_).write(other.with(|__s| __s.a_));
+        field!((*self), self__).write(other.with(|__s| __s.self__.clone()));
         return true;
     }
     fn copy_if_different(&self, mut other: Ptr<S>) -> bool {
         if ((*self) == other) {
             return false;
         }
-        field!((*self), a_).write({ other.with(|__s| __s.a_) });
-        field!((*self), self__).write({ other.with(|__s| __s.self__.clone()) });
+        field!((*self), a_).write(other.with(|__s| __s.a_));
+        field!((*self), self__).write(other.with(|__s| __s.self__.clone()));
         return true;
     }
 }

@@ -14,7 +14,7 @@ fn main_0() -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let r: Ptr<i32> = x.as_pointer();
     let mut y: i32 = 10;
-    r.write({ y });
+    r.write(y);
     y += 1;
     assert!(({ ((*x.borrow()) == 10) }));
     return 0;

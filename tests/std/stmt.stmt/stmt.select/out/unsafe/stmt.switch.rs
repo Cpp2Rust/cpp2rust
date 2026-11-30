@@ -11,7 +11,7 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructorUnsafe)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructibleUnsafe)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -75,7 +75,7 @@ pub static mut other_case_runs_5: std::cell::LazyCell<i32> =
 pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructorUnsafe, Default,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default,
 )]
 #[cpp_into(i32, to_i32)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
@@ -93,8 +93,9 @@ pub unsafe fn test_7() {
     {
         let mut selector: p2_condition_variable_lives_for_whole_statement_ConvertsToInt =
             p2_condition_variable_lives_for_whole_statement_ConvertsToInt { value: 2 };
-        let _dtor_selector =
-            std::mem::DropGuard::new(&raw mut selector, |__p| unsafe { (*__p).destructor() });
+        let _dtor_selector = std::mem::DropGuard::new(&raw mut selector, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         'switch: {
             match {
                 (unsafe {
@@ -133,8 +134,9 @@ pub unsafe fn test_10() {
             LifetimeTracked::new(&mut __v);
             __v
         };
-        let _dtor_guard =
-            std::mem::DropGuard::new(&raw mut guard, |__p| unsafe { (*__p).destructor() });
+        let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         let mut selector: i32 = 2;
         'switch: {
             match { selector } {

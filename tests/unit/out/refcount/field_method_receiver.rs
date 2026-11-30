@@ -51,17 +51,16 @@ pub fn run_0(mut o: Ptr<S>) {
     assert!((({ CounterImpl::get(&field_ptr!(o, c),) }) == 3));
     assert!(({ ({ CounterImpl::self_(&field_ptr!(o, c),) }) } == { (field_ptr!(o, c)) }));
     ({
-        let _other: Ptr<Counter> = (array_field_ptr!(o, arr).offset((1) as isize));
-        CounterImpl::take(&array_field_ptr!(o, arr).offset((0) as isize), _other)
+        CounterImpl::take(
+            &array_field_ptr!(o, arr).offset((0) as isize),
+            (array_field_ptr!(o, arr).offset((1) as isize)),
+        )
     });
     assert!(
         (({ CounterImpl::get(&array_field_ptr!(o, arr).offset((0) as isize),) }) == 5)
             && (({ CounterImpl::get(&array_field_ptr!(o, arr).offset((1) as isize),) }) == 0)
     );
-    ({
-        let _other: Ptr<Counter> = (field_ptr!(o, c));
-        CounterImpl::take(&field_ptr!(o, c), _other)
-    });
+    ({ CounterImpl::take(&field_ptr!(o, c), (field_ptr!(o, c))) });
     assert!((({ CounterImpl::get(&field_ptr!(o, c),) }) == 0));
     ({ SImpl::bump(&o) });
     assert!((({ CounterImpl::get(&field_ptr!(o, c),) }) == 1));
@@ -102,8 +101,7 @@ impl CounterImpl for Ptr<Counter> {
     }
     fn add(&self, mut k: i32) {
         {
-            let __rhs = k;
-            field!((*self), n).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), n).with_mut(|__v| *__v = *__v + k)
         };
     }
     fn self_(&self) -> Ptr<Counter> {
@@ -111,7 +109,7 @@ impl CounterImpl for Ptr<Counter> {
     }
     fn take(&self, mut other: Ptr<Counter>) {
         {
-            let __rhs = { other.with(|__s| __s.n) };
+            let __rhs = other.with(|__s| __s.n);
             field!((*self), n).with_mut(|__v| *__v = *__v + __rhs)
         };
         field!(other, n).write(0);
@@ -124,10 +122,7 @@ pub trait SImpl {
 }
 impl SImpl for Ptr<S> {
     fn bump(&self) {
-        ({
-            let _k: i32 = (*self).with(|__s| __s.tag);
-            CounterImpl::add(&field_ptr!((*self), c), _k)
-        });
+        ({ CounterImpl::add(&field_ptr!((*self), c), (*self).with(|__s| __s.tag)) });
     }
     fn move_from(&self, _a0: Ptr<S>) {
         field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
@@ -138,8 +133,8 @@ impl SImpl for Ptr<S> {
         field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S> {
-        field!((*self), tag).write({ { (*_a0.upgrade().deref()).tag } });
-        field!((*self), c).write({ { (*_a0.upgrade().deref()).c } });
+        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
+        field!((*self), c).write({ (*_a0.upgrade().deref()).c });
         {
             let mut __tmp_0 = { (array_field_ptr!((*self), arr)).to_any() };
             __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);

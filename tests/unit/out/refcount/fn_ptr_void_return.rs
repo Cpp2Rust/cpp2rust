@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn negate_0(mut x: Ptr<i32>) {
-    x.write({ -(x.read()) });
+    x.write(-(x.read()));
 }
 pub fn zero_out_1(mut x: Ptr<i32>) {
     x.write(0);

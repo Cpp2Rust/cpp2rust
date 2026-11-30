@@ -32,11 +32,7 @@ pub fn apply_double_5(fn_: FnPtr<Generic>, mut x: f64) -> f64 {
 }
 pub fn apply_twice_6(fn_: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
     let fn_: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(fn_));
-    return ({
-        let _x: i32 = ({ (*fn_.borrow()).call(x) });
-        (*fn_.borrow()).call(_x)
-    })
-    .clone();
+    return ({ (*fn_.borrow()).call({ ({ (*fn_.borrow()).call(x) }) }) });
 }
 pub fn none_match_7(pred: FnPtr<fn(i32) -> bool>, mut a: i32, mut b: i32) -> bool {
     let pred: Value<FnPtr<fn(i32) -> bool>> = Rc::new(RefCell::new(pred));
@@ -64,7 +60,7 @@ fn main_0() -> i32 {
             return (x * (*factor.borrow()));
         }
     )));
-    assert!(({ (({ apply_twice_6((*scale.borrow()).copy_from(), 4,) }) == 36) }));
+    assert!((({ apply_twice_6({ (*scale.borrow()).copy_from() }, 4,) }) == 36));
     assert!(
         (({
             apply_int_0(
@@ -89,10 +85,8 @@ fn main_0() -> i32 {
             return (x * ((*factor.borrow()) as f64));
         }
     )));
-    assert!(({ (({ apply_int_1((*generic_scale.borrow()).copy_from(), 4,) }) == 12) }));
-    assert!(
-        ({ (({ apply_double_4((*generic_scale.borrow()).copy_from(), 1.5_f64,) }) == 4.5_f64) })
-    );
+    assert!((({ apply_int_1({ (*generic_scale.borrow()).copy_from() }, 4,) }) == 12));
+    assert!((({ apply_double_4({ (*generic_scale.borrow()).copy_from() }, 1.5_f64,) }) == 4.5_f64));
     assert!(
         (({
             apply_int_2(
@@ -115,8 +109,8 @@ fn main_0() -> i32 {
             return (x + ((*factor.borrow()) as f64));
         }
     )));
-    assert!(({ (({ apply_int_3((*offset.borrow()).copy_from(), 4,) }) == 7) }));
-    assert!(({ (({ apply_double_5((*offset.borrow()).copy_from(), 1.5_f64,) }) == 4.5_f64) }));
+    assert!((({ apply_int_3({ (*offset.borrow()).copy_from() }, 4,) }) == 7));
+    assert!((({ apply_double_5({ (*offset.borrow()).copy_from() }, 1.5_f64,) }) == 4.5_f64));
     let is_even: Value<FnPtr<fn(i32) -> bool>> = Rc::new(RefCell::new(
         FnPtr::<fn(i32) -> bool>::new(|mut x: i32| -> bool {
             {
@@ -124,8 +118,8 @@ fn main_0() -> i32 {
             }
         }),
     ));
-    assert!(({ ({ none_match_7((*is_even.borrow()).copy_from(), 1, 3,) }) }));
-    assert!(({ !({ none_match_7((*is_even.borrow()).copy_from(), 1, 4,) }) }));
+    assert!(({ none_match_7({ (*is_even.borrow()).copy_from() }, 1, 3,) }));
+    assert!(!({ none_match_7({ (*is_even.borrow()).copy_from() }, 1, 4,) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

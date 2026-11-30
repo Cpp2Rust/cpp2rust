@@ -52,18 +52,8 @@ fn main_0() -> i32 {
     assert!(({ operator_gt_3(5.5_f64, s.as_pointer(),) }));
     assert!(({ operator_le_4(5_i64, s.as_pointer(),) }));
     assert!(({ operator_ge_5(Ptr::<i8>::from_string_literal(b"7"), s.as_pointer(),) }));
-    assert!(
-        ({
-            let _a: Ptr<S> = s.as_pointer();
-            operator_lt_6(_a, 7)
-        })
-    );
-    assert!(
-        !({
-            let _a: Ptr<S> = s.as_pointer();
-            operator_lt_6(_a, 6)
-        })
-    );
+    assert!(({ operator_lt_6(s.as_pointer(), 7,) }));
+    assert!(!({ operator_lt_6(s.as_pointer(), 6,) }));
     return 0;
 }
 pub trait SImpl {

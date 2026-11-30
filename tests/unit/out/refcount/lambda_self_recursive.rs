@@ -23,19 +23,17 @@ fn main_0() -> i32 {
             }
             return (n
                 * ({
-                    let _self_: FnPtr<Generic> = (*self_.borrow()).copy_from();
                     (*self_.borrow())
                         .spec::<fn(FnPtr<Generic>, i32) -> i32>(0)
-                        .call(_self_, (n - 1))
+                        .call({ (*self_.borrow()).copy_from() }, (n - 1))
                 }));
         })));
     assert!(
         ({
             (({
-                let _self_: FnPtr<Generic> = (*fact.borrow()).copy_from();
                 (*fact.borrow())
                     .spec::<fn(FnPtr<Generic>, i32) -> i32>(0)
-                    .call(_self_, 5)
+                    .call({ (*fact.borrow()).copy_from() }, 5)
             }) == 120)
         })
     );
@@ -51,27 +49,22 @@ fn main_0() -> i32 {
                 return 1;
             }
             return (({
-                let _self_: Ptr<FnPtr<Generic>> = (self_).clone();
-                let _n: i32 = (n - 1);
                 (*self_.upgrade().deref())
                     .spec::<fn(Ptr<FnPtr<Generic>>, i32) -> i32>(0)
-                    .call(_self_, _n)
+                    .call((self_).clone(), (n - 1))
             }) + ({
-                let _self_: Ptr<FnPtr<Generic>> = (self_).clone();
-                let _n: i32 = (n - 2);
                 (*self_.upgrade().deref())
                     .spec::<fn(Ptr<FnPtr<Generic>>, i32) -> i32>(0)
-                    .call(_self_, _n)
+                    .call((self_).clone(), (n - 2))
             }));
         }
     )));
     assert!(
         ({
             (({
-                let _self_: Ptr<FnPtr<Generic>> = fib.as_pointer();
                 (*fib.borrow())
                     .spec::<fn(Ptr<FnPtr<Generic>>, i32) -> i32>(0)
-                    .call(_self_, 6)
+                    .call(fib.as_pointer(), 6)
             }) == 8)
         })
     );
@@ -88,19 +81,16 @@ fn main_0() -> i32 {
             }
             depth.with_mut(|__v| __v.postfix_inc());
             ({
-                let _self_: Ptr<FnPtr<Generic>> = (self_).clone();
-                let _n: i32 = (n - 1);
                 (*self_.upgrade().deref())
                     .spec::<fn(Ptr<FnPtr<Generic>>, i32)>(0)
-                    .call(_self_, _n)
+                    .call((self_).clone(), (n - 1))
             });
         }
     )));
     ({
-        let _self_: Ptr<FnPtr<Generic>> = count_down.as_pointer();
         (*count_down.borrow())
             .spec::<fn(Ptr<FnPtr<Generic>>, i32)>(0)
-            .call(_self_, 4)
+            .call(count_down.as_pointer(), 4)
     });
     assert!(({ ((*depth.borrow()) == 4) }));
     return 0;

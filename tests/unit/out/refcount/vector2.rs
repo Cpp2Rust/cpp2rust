@@ -55,8 +55,8 @@ pub fn fn_0(v: Ptr<Vec<i32>>, v3: Vec<i32>) {
     assert!((v2[0_usize] == 4));
     assert!((v2[1_usize] == 5));
     assert!((v2[2_usize] == 6));
-    assert!(({ ({ (*v3.borrow())[0_usize] } == 7) }));
-    assert!(({ ({ (*v3.borrow())[1_usize] } == 13) }));
+    assert!(({ (*v3.borrow())[0_usize] } == 7));
+    assert!(({ (*v3.borrow())[1_usize] } == 13));
     {
         let __a1 = 20;
         v.with_mut(|__v: &mut Vec<i32>| __v.push(__a1))

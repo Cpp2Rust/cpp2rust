@@ -27,6 +27,8 @@
 #include "logging.h"
 
 namespace cpp2rust {
+class BoxedVars;
+
 inline constexpr const char kDestructorName[] = "destructor";
 
 // Sets var to value while in scope.
@@ -287,6 +289,8 @@ public:
   virtual bool VisitGotoStmt(clang::GotoStmt *stmt);
 
   void ConvertCondition(clang::Expr *cond);
+  // Converts cond, the condition of an if, which ends its borrows.
+  void ConvertIfCondition(clang::Expr *cond);
 
   virtual bool VisitIfStmt(clang::IfStmt *stmt);
 
@@ -449,7 +453,10 @@ public:
   virtual void ConvertParamTyConstCast(clang::QualType param_type,
                                        clang::Expr *expr);
 
-  std::string ConvertScalarCast(std::string str, clang::QualType to);
+  // Casts str, an operand of type from, to the scalar type to, unless it has
+  // that type in Rust already.
+  std::string ConvertScalarCast(std::string str, clang::QualType from,
+                                clang::QualType to);
 
   virtual std::string ConvertPointeeCast(std::string str,
                                          const clang::Expr *from,
@@ -557,10 +564,67 @@ public:
   bool VisitCXXRewrittenBinaryOperator(clang::CXXRewrittenBinaryOperator *expr);
 
   void ConvertAssignmentRef(clang::BinaryOperator *expr);
+
+  // How the translation of an assignment evaluates its operands, so that, as
+  // in C++, the right one is evaluated before the left one, and the left one
+  // designates the same object each time it is evaluated.
+  enum class AssignmentOrder {
+    // As the translation of the operator does.
+    Usual,
+    // The right operand is evaluated first, into a variable, as the left one
+    // is read before it otherwise, when translated to `lhs = lhs op rhs`.
+    RhsFirst,
+    // The right operand, and then the left one, once, to a reference or
+    // pointer to the object.
+    Once,
+  };
+  AssignmentOrder GetAssignmentOrder(clang::BinaryOperator *expr);
+  void ConvertAssignmentRhsFirst(clang::CompoundAssignOperator *expr);
+  virtual void ConvertAssignmentOnce(clang::BinaryOperator *expr);
+
+  // Whether the arguments a and b of a call, or an argument and the receiver,
+  // may conflict if they are evaluated in the call instead of before it: as
+  // Rust borrows the variables that one of them names while the other one is
+  // evaluated.
+  virtual bool ArgsMayConflict(const clang::Expr *a, const clang::Expr *b) {
+    return ReferToCommonVar(a, b) || (ReferencesThis(a) && ReferencesThis(b));
+  }
+
+  // Whether a Rust reference to the object that expr designates can be made.
+  virtual bool CanBorrowPlace(const clang::Expr *expr) const { return true; }
+  // Whether pointers to var may be made.
+  virtual bool MayBePointedTo(const clang::VarDecl *var);
+  // Whether reading var to find an object keeps var borrowed while the object
+  // is written.
+  virtual bool IsBorrowedWhileWriting(const clang::VarDecl *var) const {
+    return false;
+  }
+  // Whether evaluating expr may write to the object that lhs designates, or
+  // to a value that evaluating lhs reads.
+  bool MayChangePlace(const clang::Expr *expr, const clang::Expr *lhs);
+  // Whether the values that lhs reads that may stay borrowed while the object
+  // it designates is written may be the object.
+  bool MayBorrowWrittenObject(const clang::Expr *lhs);
+
+  // Emits `lhs = value`, where value is the result of a compound assignment
+  // to lhs, and then the value of lhs, if used. rhs is the right operand of
+  // the compound assignment, or null if it has already been evaluated.
+  virtual void EmitCompoundSetOrAssign(clang::Expr *lhs, clang::Expr *rhs,
+                                       std::string_view value);
+
   virtual void ConvertBinaryOperator(clang::BinaryOperator *expr);
 
+  // Whether the compound assignment expr computes its result in another type
+  // than that of its left operand, and so is translated to
+  // `lhs = (lhs op rhs) as T`.
+  virtual bool IsComputedInOtherType(clang::CompoundAssignOperator *expr) {
+    return GetUnsafeTypeAsString(expr->getLHS()->getType()) !=
+           GetUnsafeTypeAsString(expr->getComputationResultType());
+  }
+
   // The value that the compound assignment expr assigns to its left operand.
-  // Optional operand strings refer to values that have already been evaluated.
+  // Optional operand strings refer to values that have already been evaluated;
+  // that of the right one is required for pointers.
   std::string ConvertCompoundAssignValue(clang::CompoundAssignOperator *expr,
                                          std::string_view lhs_value = {},
                                          std::string_view rhs_value = {});
@@ -689,18 +753,16 @@ public:
 protected:
 #define StrCat(...) _StrCat(__FUNCTION__, __LINE__, __VA_ARGS__)
 
-  inline bool is_empty(char c) { return false; }
-  inline bool is_empty(const char *s) { return s == nullptr || *s == '\0'; }
-  template <size_t N> inline bool is_empty(const char (&s)[N]) {
-    return s[0] == '\0';
-  }
-  template <typename T> inline bool is_empty(const T &s) { return s.empty(); }
-
+  // Appends the values, each followed by a space unless the code already ends
+  // with whitespace, e.g., if the value is empty or is code from a Buffer.
   template <typename... Ts>
   inline void _StrCat(const char *func, int line, const Ts &...vals) {
     log() << '[' << func << ':' << line << "] ";
     ((log() << vals << '\n', *rs_code_ += vals,
-      (is_empty(vals) ? void() : void(*rs_code_ += ' '))),
+      (rs_code_->empty() || rs_code_->ends_with(' ') ||
+               rs_code_->ends_with('\n')
+           ? void()
+           : void(*rs_code_ += ' '))),
      ...);
   }
 
@@ -922,7 +984,8 @@ protected:
 
   virtual void ConvertArrow(clang::Expr *expr);
 
-  virtual void ConvertCast(clang::QualType qual_type,
+  // Casts a value, of type from, if given, to qual_type.
+  virtual void ConvertCast(clang::QualType qual_type, clang::QualType from = {},
                            int line = __builtin_LINE());
 
   virtual bool ConvertCXXOperatorCallExpr(clang::CXXOperatorCallExpr *expr);
@@ -1069,6 +1132,9 @@ protected:
   std::string *rs_code_;
   clang::ASTContext &ctx_;
   std::unique_ptr<clang::MangleContext> mangle_context_;
+  // The variables that must be stored in a Value, as pointers to them are
+  // made. Computed on first use, if not given.
+  std::shared_ptr<const BoxedVars> boxed_vars_;
   clang::FunctionDecl *curr_function_ = nullptr;
   clang::Expr *return_value_ = nullptr;
   bool in_function_formals_ = false;

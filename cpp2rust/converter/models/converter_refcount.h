@@ -182,6 +182,26 @@ public:
   bool VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) override;
 
   void ConvertBinaryOperator(clang::BinaryOperator *expr) override;
+  void ConvertAssignmentOnce(clang::BinaryOperator *expr) override;
+  bool IsComputedInOtherType(clang::CompoundAssignOperator *expr) override {
+    return GetSafeTypeAsString(expr->getLHS()->getType()) !=
+           GetSafeTypeAsString(expr->getComputationResultType());
+  }
+  // Values are borrowed through their RefCell at run time, which EmitArgList
+  // ends before the call when needed.
+  bool ArgsMayConflict(const clang::Expr *a, const clang::Expr *b) override {
+    return false;
+  }
+  bool CanBorrowPlace(const clang::Expr *expr) const override {
+    return IsUnboxedPlace(expr);
+  }
+  bool MayBePointedTo(const clang::VarDecl *var) override {
+    return !IsUnboxedVar(var);
+  }
+  // Values are borrowed until the end of the statement that reads them.
+  bool IsBorrowedWhileWriting(const clang::VarDecl *var) const override {
+    return !IsUnboxedVar(var) && !IsGlobalVar(var);
+  }
 
   bool VisitStmtExpr(clang::StmtExpr *expr) override;
   bool VisitReturnStmt(clang::ReturnStmt *stmt) override;
@@ -465,18 +485,28 @@ private:
 
   void EmitSetOrAssign(clang::Expr *lhs, std::string_view rhs);
 
+  // Converts lhs, an lvalue that is written, like ConvertLValue. The borrows
+  // made to find the object last until the end of the statement. Sets bind if
+  // they may be of the object, so the place that pending_deref_ holds must be
+  // bound to a variable first, which ends them. The binding keeps alive the
+  // base that a fresh place borrows, and borrows a place that isn't fresh.
+  std::string ConvertWrittenLValue(clang::Expr *lhs, bool &bind);
+  // Takes the place that pending_deref_ holds, which is written. If bind is
+  // set, it is bound to a variable first, in a block that the caller opens.
+  std::string TakeWrittenPlace(bool bind);
+
   // Whether an assigned value can be wrapped in braces to release its borrows
   // before lhs is borrowed, as Rust 2024 drops the temporaries of a block's
   // tail expression at the end of the block. This requires the value to be
   // evaluated before lhs (or the order to be unobservable); otherwise it must
-  // be bound to a variable first.
+  // be bound to a variable first: if evaluating lhs has side effects, or
+  // evaluating rhs may change the place. rhs is null if it has already been
+  // evaluated.
   bool CanBraceAssignedValue(clang::Expr *lhs, clang::Expr *rhs,
                              std::string_view assign_operator);
 
-  // Emits `lhs = value`, where value is the result of the compound assignment
-  // `lhs op= rhs` and thus reads lhs.
   void EmitCompoundSetOrAssign(clang::Expr *lhs, clang::Expr *rhs,
-                               std::string_view value);
+                               std::string_view value) override;
 
   // If lhs is a direct reference to a global/static value (not a reference
   // type), emits `var.with(|rc| *rc.borrow_mut() <op> <rhs>)` and returns
@@ -598,7 +628,6 @@ private:
   // Whether expr is a field of an unboxed variable, or of a field of one,
   // which is stored in place, even if it is a reference.
   bool IsFieldOfUnboxedPlace(const clang::MemberExpr *expr) const;
-  std::shared_ptr<const BoxedVars> boxed_vars_;
 
   /// The kind of conversion that should be performed.
   enum class ConversionKind : uint8_t {

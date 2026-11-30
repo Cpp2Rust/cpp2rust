@@ -159,24 +159,9 @@ pub unsafe fn quicksort_1(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
     if ((start) >= (end)) {
         return;
     }
-    let mut p: i32 = (unsafe {
-        let _arr: *mut Option<Box<[Edge]>> = arr;
-        let _start: i32 = start;
-        let _end: i32 = end;
-        partition_0(_arr, _start, _end)
-    });
-    (unsafe {
-        let _arr: *mut Option<Box<[Edge]>> = arr;
-        let _start: i32 = start;
-        let _end: i32 = ((p) - (1));
-        quicksort_1(_arr, _start, _end)
-    });
-    (unsafe {
-        let _arr: *mut Option<Box<[Edge]>> = arr;
-        let _start: i32 = ((p) + (1));
-        let _end: i32 = end;
-        quicksort_1(_arr, _start, _end)
-    });
+    let mut p: i32 = (unsafe { partition_0(arr, start, end) });
+    (unsafe { quicksort_1(arr, start, ((p) - (1))) });
+    (unsafe { quicksort_1(arr, ((p) + (1)), end) });
 }
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]

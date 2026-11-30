@@ -15,7 +15,8 @@ pub fn logf_1(fmt: Ptr<i8>, __args: Box<[VaArg]>) -> i32 {
     let fmt: Value<Ptr<i8>> = Rc::new(RefCell::new(fmt));
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*ap.borrow_mut()) = __args.decay();
-    let mut result: i32 = ({ logf_impl_0((*fmt.borrow()).clone(), (*ap.borrow()).clone()) });
+    let mut result: i32 =
+        ({ logf_impl_0({ (*fmt.borrow()).clone() }, { (*ap.borrow()).clone() }) });
     return result;
 }
 pub fn lenf_2(fmt: Ptr<i8>, __args: Box<[VaArg]>) -> i32 {

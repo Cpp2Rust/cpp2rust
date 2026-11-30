@@ -25,6 +25,15 @@ pub struct Val {
 pub unsafe fn sum_1(mut a: Val, mut b: Val) -> i32 {
     return ((a.x) + (b.x));
 }
+pub static mut stored_2: std::cell::LazyCell<*mut i32> =
+    std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
+pub unsafe fn store_3(mut v: i32) {
+    (*(*std::cell::LazyCell::force_mut(&mut *&raw mut stored_2))) = ((v) + (1));
+}
+pub unsafe fn twice_4(a: *mut i32, mut b: i32) -> i32 {
+    (*a) = ((b) * (2));
+    return (*a);
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -58,6 +67,20 @@ unsafe fn main_0() -> i32 {
         sum_1(_a, _b)
     });
     assert!(((acc) == (40)));
+    let mut y: i32 = 1;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut stored_2)) = (&mut y as *mut i32);
+    (unsafe { store_3(y) });
+    assert!(((y) == (2)));
+    assert!(
+        ((unsafe {
+            let _a: *mut i32 = &mut y;
+            let _b: i32 = y;
+            twice_4(_a, _b)
+        }) == (4))
+            && ((y) == (4))
+    );
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const stored_2);
+}

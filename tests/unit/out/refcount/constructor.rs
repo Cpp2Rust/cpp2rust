@@ -10,7 +10,7 @@ thread_local!(
     pub static total_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructor, Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
 )]
 #[cpp_from(i32, new, value)]
 #[byte_size(4)]
@@ -49,8 +49,9 @@ fn main_0() -> i32 {
             SImpl::new(&__v.as_pointer(), { 3 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
-        let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| __p.as_pointer().destructor());
-        assert!(({ ({ (*s.borrow()).v } == 4) }));
+        let _dtor_s =
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        assert!(({ (*s.borrow()).v } == 4));
         assert!((total_0.with(|rc| *rc.borrow()) == 8));
     }
     assert!((total_0.with(|rc| *rc.borrow()) == 18));
@@ -119,11 +120,13 @@ impl SImpl for Ptr<S> {
     fn new(&self, mut init: i32) {
         field!((*self), v).write(init);
         ({ SImpl::mut_method(self) });
-        total_0.with(|rc| *rc.borrow_mut() += ({ SImpl::const_method(self) }));
+        let __rhs = ({ SImpl::const_method(self) });
+        total_0.with(|rc| *rc.borrow_mut() += __rhs);
     }
     fn destructor(&self) {
         ({ SImpl::mut_method(self) });
-        total_0.with(|rc| *rc.borrow_mut() += ({ SImpl::const_method(self) }));
+        let __rhs = ({ SImpl::const_method(self) });
+        total_0.with(|rc| *rc.borrow_mut() += __rhs);
     }
 }
 pub fn __cpp2rust_init_globals() {

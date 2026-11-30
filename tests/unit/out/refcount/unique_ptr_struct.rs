@@ -26,9 +26,9 @@ fn main_0() -> i32 {
     {
         field!(p.as_pointer(), x).with_mut(|__v| *__v = *__v + 10)
     };
-    let __rhs = (p.as_pointer().with(|__s| __s.x) + p.as_pointer().with(|__s| __s.y));
-    field!(p.as_pointer(), y).write(__rhs);
-    let mut s: i32 = ({ sum_0((*p.as_pointer().upgrade().deref())) });
+    field!(p.as_pointer(), y)
+        .write((p.as_pointer().with(|__s| __s.x) + p.as_pointer().with(|__s| __s.y)));
+    let mut s: i32 = ({ sum_0({ (*p.as_pointer().upgrade().deref()) }) });
     assert!((s == 30));
     return 0;
 }

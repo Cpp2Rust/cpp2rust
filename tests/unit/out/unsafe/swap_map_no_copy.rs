@@ -210,7 +210,7 @@ pub static mut copy_only_dtors_2: std::cell::LazyCell<i32> =
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     CopyAssignUnsafe,
-    DestructorUnsafe,
+    DestructibleUnsafe,
     Default,
 )]
 #[cpp_from(i32, new, value)]
@@ -245,7 +245,7 @@ impl Clone for CopyOnly {
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructorUnsafe, Default,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructibleUnsafe, Default,
 )]
 pub struct CopyOnlyPair {
     pub x: CopyOnly,
@@ -266,8 +266,8 @@ impl CopyOnlyPair {
 }
 impl CopyOnlyPair {
     pub unsafe fn destructor(&mut self) {
-        CopyOnly::destructor(&mut self.y);
-        CopyOnly::destructor(&mut self.x);
+        DestructibleUnsafe::destroy(&raw mut self.y);
+        DestructibleUnsafe::destroy(&raw mut self.x);
     }
 }
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -282,7 +282,7 @@ pub static mut moved_dtors_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     CppFromUnsafe,
     CopyAssignUnsafe,
     MoveAssignUnsafe,
-    DestructorUnsafe,
+    DestructibleUnsafe,
     Default,
 )]
 #[cpp_from(i32, new, value)]
@@ -335,7 +335,7 @@ impl Clone for Moved {
     MoveCtorUnsafe,
     CopyAssignUnsafe,
     MoveAssignUnsafe,
-    DestructorUnsafe,
+    DestructibleUnsafe,
     Default,
 )]
 pub struct MovedPair {
@@ -380,8 +380,8 @@ impl MovedPair {
 }
 impl MovedPair {
     pub unsafe fn destructor(&mut self) {
-        Moved::destructor(&mut self.y);
-        Moved::destructor(&mut self.x);
+        DestructibleUnsafe::destroy(&raw mut self.y);
+        DestructibleUnsafe::destroy(&raw mut self.x);
     }
 }
 pub unsafe fn swapped_once_6() -> bool {
@@ -683,13 +683,17 @@ unsafe fn main_0() -> i32 {
         CopyOnly::new(&mut __v, { 1 });
         __v
     };
-    let _dtor_c1 = std::mem::DropGuard::new(&raw mut c1, |__p| unsafe { (*__p).destructor() });
+    let _dtor_c1 = std::mem::DropGuard::new(&raw mut c1, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut c2: CopyOnly = {
         let mut __v: CopyOnly = <CopyOnly>::zero_init();
         CopyOnly::new(&mut __v, { 2 });
         __v
     };
-    let _dtor_c2 = std::mem::DropGuard::new(&raw mut c2, |__p| unsafe { (*__p).destructor() });
+    let _dtor_c2 = std::mem::DropGuard::new(&raw mut c2, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     cpp_swap_unsafe!(&mut c1, &mut c2);
     assert!(((c1.v) == (2)) && ((c2.v) == (1)));
     assert!(
@@ -708,7 +712,9 @@ unsafe fn main_0() -> i32 {
             __v
         },
     };
-    let _dtor_cp = std::mem::DropGuard::new(&raw mut cp, |__p| unsafe { (*__p).destructor() });
+    let _dtor_cp = std::mem::DropGuard::new(&raw mut cp, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     cpp_swap_unsafe!(&mut cp.x, &mut cp.y);
     assert!(((cp.x.v) == (4)) && ((cp.y.v) == (3)));
     assert!(
@@ -738,13 +744,17 @@ unsafe fn main_0() -> i32 {
         Moved::new(&mut __v, { 1 });
         __v
     };
-    let _dtor_mv1 = std::mem::DropGuard::new(&raw mut mv1, |__p| unsafe { (*__p).destructor() });
+    let _dtor_mv1 = std::mem::DropGuard::new(&raw mut mv1, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     let mut mv2: Moved = {
         let mut __v: Moved = <Moved>::zero_init();
         Moved::new(&mut __v, { 2 });
         __v
     };
-    let _dtor_mv2 = std::mem::DropGuard::new(&raw mut mv2, |__p| unsafe { (*__p).destructor() });
+    let _dtor_mv2 = std::mem::DropGuard::new(&raw mut mv2, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     cpp_swap_unsafe!(&mut mv1, &mut mv2);
     assert!(((mv1.v) == (2)) && ((mv2.v) == (1)));
     assert!((unsafe { swapped_once_6() }));
@@ -760,7 +770,9 @@ unsafe fn main_0() -> i32 {
             __v
         },
     };
-    let _dtor_mp = std::mem::DropGuard::new(&raw mut mp, |__p| unsafe { (*__p).destructor() });
+    let _dtor_mp = std::mem::DropGuard::new(&raw mut mp, |__p| unsafe {
+        DestructibleUnsafe::destroy(__p)
+    });
     cpp_swap_unsafe!(&mut mp.x, &mut mp.y);
     assert!(((mp.x.v) == (4)) && ((mp.y.v) == (3)));
     assert!((unsafe { swapped_once_6() }));

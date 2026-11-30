@@ -55,7 +55,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut f : FnPtr<fn(i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,) -> i32  >  = ( FnPtr::<fn(i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,i32  ,) -> i32  >::new(foo_0)  )  ;
+    let mut f : FnPtr<fn(i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,) -> i32 > = ( FnPtr::<fn(i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,i32 ,) -> i32 >::new(foo_0) ) ;
     assert!((({ f.call(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,) }) == 22));
     let mut w: FnPtr<
         fn(

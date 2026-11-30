@@ -48,13 +48,14 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let x1: Value<i32> = Rc::new(RefCell::new(0));
-    let x2: Value<i32> = Rc::new(RefCell::new(({ foo_0((*x1.borrow())) })));
+    let x2: Value<i32> = Rc::new(RefCell::new(({ foo_0({ (*x1.borrow()) }) })));
     let x3: Value<i32> = Rc::new(RefCell::new(
-        ((({ foo_0((*x2.borrow())) }) + ({ foo_0((*x1.borrow())) })) + 1),
+        ((({ foo_0({ (*x2.borrow()) }) }) + ({ foo_0({ (*x1.borrow()) }) })) + 1),
     ));
     (*x2.borrow_mut()) += 1;
-    (*x2.borrow_mut()) += ({ foo_0((*x1.borrow())) });
-    let __rhs = ((({ foo_0((*x2.borrow())) }) + ({ foo_0((*x3.borrow())) })) + 1);
+    let __rhs = ({ foo_0({ (*x1.borrow()) }) });
+    (*x2.borrow_mut()) += __rhs;
+    let __rhs = ((({ foo_0({ (*x2.borrow()) }) }) + ({ foo_0({ (*x3.borrow()) }) })) + 1);
     (*x3.borrow_mut()) += __rhs;
     let mut p1: Ptr<i32> = (x1.as_pointer());
     let mut p2: Ptr<i32> = ({ ptr_1((p1).clone()) });
@@ -68,10 +69,10 @@ fn main_0() -> i32 {
         r2.with_mut(|__v| *__v = *__v + __rhs)
     };
     {
-        let __rhs = { (r1.read()) };
+        let __rhs = (r1.read());
         r3.with_mut(|__v| *__v = *__v + __rhs)
     };
-    let mut x4: i32 = ((({ foo_0((*x3.borrow())) }) + (({ ptr_1((x3.as_pointer())) }).read()))
+    let mut x4: i32 = ((({ foo_0({ (*x3.borrow()) }) }) + (({ ptr_1((x3.as_pointer())) }).read()))
         + (({ bar_2(x2.as_pointer()) }).read()));
     let a: Value<X1> = Rc::new(RefCell::new(X1 { v: 0 }));
     let b: Value<X2> = Rc::new(RefCell::new(X2 { v: a.as_pointer() }));

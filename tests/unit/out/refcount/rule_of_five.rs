@@ -25,7 +25,7 @@ thread_local!(
     CppFrom,
     CopyAssign,
     MoveAssign,
-    Destructor,
+    Destructible,
 )]
 #[cpp_from(i32, new, value)]
 #[byte_size(20)]
@@ -59,7 +59,8 @@ pub fn make_3(mut size: i32) -> Buffer {
         BufferImpl::new(&__v.as_pointer(), { size });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| __p.as_pointer().destructor());
+    let _dtor_b =
+        std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     return {
         let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
         BufferImpl::move_from(&__v.as_pointer(), { b.as_pointer() });
@@ -77,13 +78,15 @@ fn main_0() -> i32 {
             BufferImpl::new(&__v.as_pointer(), { 4 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
-        let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_a =
+            std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let b: Value<Buffer> = Rc::new(RefCell::new({
             let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
             BufferImpl::copy_from(&__v.as_pointer(), { a.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
-        let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_b =
+            std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!(
             ((alive_0.with(|rc| *rc.borrow()) == 2) && (copies_1.with(|rc| *rc.borrow()) == 1))
                 && (moves_2.with(|rc| *rc.borrow()) == 0)
@@ -95,44 +98,33 @@ fn main_0() -> i32 {
             BufferImpl::move_from(&__v.as_pointer(), { a.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
-        let _dtor_c = std::mem::DropGuard::new(c.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_c =
+            std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 3) && (moves_2.with(|rc| *rc.borrow()) == 1));
         assert!(
-            ({
-                ({ (*a.borrow()).size } == 0)
-                    && ((array_elem!(a.as_pointer(), data, 0).read()) == -1_i32)
-            })
+            ({ (*a.borrow()).size } == 0)
+                && ((array_elem!(a.as_pointer(), data, 0).read()) == -1_i32)
         );
         assert!(
-            ({
-                ({ (*c.borrow()).size } == 4)
-                    && ((array_elem!(c.as_pointer(), data, 3).read()) == 3)
-            })
+            ({ (*c.borrow()).size } == 4) && ((array_elem!(c.as_pointer(), data, 3).read()) == 3)
         );
         let d: Value<Buffer> = Rc::new(RefCell::new(({ make_3(2) })));
-        let _dtor_d = std::mem::DropGuard::new(d.clone(), |__p| __p.as_pointer().destructor());
-        assert!(({ ({ (*d.borrow()).size } == 2) && (moves_2.with(|rc| *rc.borrow()) == 2) }));
+        let _dtor_d =
+            std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        assert!(({ (*d.borrow()).size } == 2) && (moves_2.with(|rc| *rc.borrow()) == 2));
         ({ BufferImpl::copy_assign(&d.as_pointer(), b.as_pointer()) });
         assert!(
-            ({
-                (({ (*d.borrow()).size } == 4)
-                    && ((array_elem!(d.as_pointer(), data, 0).read()) == 100))
-                    && (copies_1.with(|rc| *rc.borrow()) == 2)
-            })
+            (({ (*d.borrow()).size } == 4)
+                && ((array_elem!(d.as_pointer(), data, 0).read()) == 100))
+                && (copies_1.with(|rc| *rc.borrow()) == 2)
         );
         ({ BufferImpl::move_assign(&d.as_pointer(), c.as_pointer()) });
         assert!(
-            ({
-                (((array_elem!(d.as_pointer(), data, 0).read()) == 0)
-                    && ({ (*c.borrow()).size } == 0))
-                    && (moves_2.with(|rc| *rc.borrow()) == 3)
-            })
+            (((array_elem!(d.as_pointer(), data, 0).read()) == 0) && ({ (*c.borrow()).size } == 0))
+                && (moves_2.with(|rc| *rc.borrow()) == 3)
         );
-        ({
-            let _o: Ptr<Buffer> = d.as_pointer();
-            BufferImpl::move_assign(&d.as_pointer(), _o)
-        });
-        assert!(({ ({ (*d.borrow()).size } == 4) && (moves_2.with(|rc| *rc.borrow()) == 3) }));
+        ({ BufferImpl::move_assign(&d.as_pointer(), d.as_pointer()) });
+        assert!(({ (*d.borrow()).size } == 4) && (moves_2.with(|rc| *rc.borrow()) == 3));
     }
     assert!((alive_0.with(|rc| *rc.borrow()) == 0));
     return 0;
@@ -153,7 +145,7 @@ impl BufferImpl for Ptr<Buffer> {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!((*self), data, i).write({ if (i < size) { i } else { -1_i32 } });
+                    array_elem!((*self), data, i).write(if (i < size) { i } else { -1_i32 });
                 }
                 i.prefix_inc();
             }
@@ -170,7 +162,7 @@ impl BufferImpl for Ptr<Buffer> {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!((*self), data, i).write({ (array_elem!(o, data, i).read()) });
+                    array_elem!((*self), data, i).write((array_elem!(o, data, i).read()));
                 }
                 i.prefix_inc();
             }
@@ -185,7 +177,7 @@ impl BufferImpl for Ptr<Buffer> {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!((*self), data, i).write({ (array_elem!(o, data, i).read()) });
+                    array_elem!((*self), data, i).write((array_elem!(o, data, i).read()));
                     array_elem!(o, data, i).write(-1_i32);
                 }
                 i.prefix_inc();
@@ -199,12 +191,12 @@ impl BufferImpl for Ptr<Buffer> {
         if ((*self) == (o)) {
             return (*self).clone();
         }
-        field!((*self), size).write({ o.with(|__s| __s.size) });
+        field!((*self), size).write(o.with(|__s| __s.size));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!((*self), data, i).write({ (array_elem!(o, data, i).read()) });
+                    array_elem!((*self), data, i).write((array_elem!(o, data, i).read()));
                 }
                 i.prefix_inc();
             }
@@ -216,12 +208,12 @@ impl BufferImpl for Ptr<Buffer> {
         if ((*self) == (o)) {
             return (*self).clone();
         }
-        field!((*self), size).write({ o.with(|__s| __s.size) });
+        field!((*self), size).write(o.with(|__s| __s.size));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!((*self), data, i).write({ (array_elem!(o, data, i).read()) });
+                    array_elem!((*self), data, i).write((array_elem!(o, data, i).read()));
                     array_elem!(o, data, i).write(-1_i32);
                 }
                 i.prefix_inc();

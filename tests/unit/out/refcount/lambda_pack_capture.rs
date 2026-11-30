@@ -39,7 +39,11 @@ pub fn by_value_5(t_0: i32, t_1: i32, t_2: i32) -> i32 {
             let t_2: Value<i32> = Rc::new(RefCell::new((*t_2.borrow())));
         },
         || -> i32 {
-            return ({ sum_1((*t_0.borrow()), (*t_1.borrow()), (*t_2.borrow())) });
+            return ({
+                sum_1({ (*t_0.borrow()) }, { (*t_1.borrow()) }, {
+                    (*t_2.borrow())
+                })
+            });
         }
     )));
     {
@@ -76,7 +80,11 @@ pub fn by_ref_6(t_0: i32, t_1: i32, t_2: i32) -> i32 {
         }
     )));
     ({ (*f.borrow()).call() });
-    return ({ sum_1((*t_0.borrow()), (*t_1.borrow()), (*t_2.borrow())) });
+    return ({
+        sum_1({ (*t_0.borrow()) }, { (*t_1.borrow()) }, {
+            (*t_2.borrow())
+        })
+    });
 }
 pub fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
@@ -86,7 +94,11 @@ pub fn init_pack_7(mut t_0: i32, mut t_1: i32, mut t_2: i32) -> i32 {
             let xs_2: Value<i32> = Rc::new(RefCell::new((t_2 + 1)));
         },
         || -> i32 {
-            return ({ sum_1((*xs_0.borrow()), (*xs_1.borrow()), (*xs_2.borrow())) });
+            return ({
+                sum_1({ (*xs_0.borrow()) }, { (*xs_1.borrow()) }, {
+                    (*xs_2.borrow())
+                })
+            });
         }
     )));
     return ({ (*f.borrow()).call() }).clone();
@@ -101,7 +113,7 @@ pub fn implicit_8(t_0: i32, t_1: i32) -> i32 {
                 let t_1: Value<i32> = Rc::new(RefCell::new((*t_1.borrow())));
             },
             || -> i32 {
-                return ({ sum_2((*t_0.borrow()), (*t_1.borrow())) });
+                return ({ sum_2({ (*t_0.borrow()) }, { (*t_1.borrow()) }) });
             }
         )
         .call()

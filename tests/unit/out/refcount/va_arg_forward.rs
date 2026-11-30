@@ -25,7 +25,7 @@ pub fn outer_1(count: i32, __args: Box<[VaArg]>) -> i32 {
     let count: Value<i32> = Rc::new(RefCell::new(count));
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*ap.borrow_mut()) = __args.decay();
-    let mut result: i32 = ({ inner_0((*count.borrow()), (*ap.borrow()).clone()) });
+    let mut result: i32 = ({ inner_0({ (*count.borrow()) }, { (*ap.borrow()).clone() }) });
     return result;
 }
 pub fn main() {

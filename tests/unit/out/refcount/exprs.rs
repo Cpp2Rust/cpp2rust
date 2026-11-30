@@ -43,7 +43,7 @@ fn main_0() -> i32 {
     let mut x6: i32 = (({ (p1.read()) } + { x3 }) + 5);
     let r: Ptr<i32> = x1.as_pointer();
     r.write(5);
-    r.write({ ((p1.read()) + 5) });
+    r.write(((p1.read()) + 5));
     let mut x7: i32 = (r.read());
     let mut x8: i32 = (({ (r.read()) } + { (*x1.borrow()) }) + 5);
     let mut p2: Ptr<i32> = (r).clone();
@@ -59,7 +59,7 @@ fn main_0() -> i32 {
     field!(p3.with(|__s| __s.p.clone()), x).write(100);
     field!(({ YImpl::ptr(&y.as_pointer(),) }), x).write(1);
     field!(({ YImpl::ptr(&y.as_pointer(),) }), x).write(50);
-    assert!(({ ({ (*x.borrow()).x } == 100) }));
+    assert!(({ (*x.borrow()).x } == 100));
     return 0;
 }
 pub trait YImpl {

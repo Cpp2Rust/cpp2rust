@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
-    p.write({ v });
+    p.write(v);
 }
 pub fn inc_1(r: Ptr<i32>) {
     r.with_mut(|__v| {
@@ -36,7 +36,7 @@ pub fn sum_3(mut arr: Ptr<i32>, mut n: i32) -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < n) {
             'for_body: {
-                s += { (elem!(arr, i).read()) };
+                s += (elem!(arr, i).read());
             }
             i.prefix_inc();
         }
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
     (*captured.borrow_mut()) = 8;
     assert!(({ (({ (*get.borrow()).call() }) == 8) }));
     let mut arr: [i32; 4] = [1, 2, 3, 4];
-    arr[(0) as usize] = { (arr[(3) as usize] * 2) };
+    arr[(0) as usize] = (arr[(3) as usize] * 2);
     arr[(1) as usize].postfix_inc();
     assert!(((arr[(0) as usize] + arr[(1) as usize]) == 11));
     let elem: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0])));
@@ -139,8 +139,7 @@ fn main_0() -> i32 {
         let a0_clone = four.clone();
         vec_.push(a0_clone)
     };
-    let __rhs = (vec_[3_usize] + 1);
-    vec_[0_usize] = __rhs;
+    vec_[0_usize] = (vec_[3_usize] + 1);
     vec_[1_usize].postfix_inc();
     assert!(((vec_.len() == 4_usize) && (vec_[0_usize] == 5)) && (vec_[1_usize] == 2));
     let high: Value<i32> = Rc::new(RefCell::new(3));
@@ -158,10 +157,10 @@ fn main_0() -> i32 {
     assert!((({ total_2(by_ref.as_pointer(),) }) == 6));
     let elem_ptr: Value<Vec<i32>> = Rc::new(RefCell::new(vec![0; 2_usize]));
     ({ set_0((elem_ptr.decay().offset(1_usize)), 7) });
-    assert!(({ ({ (*elem_ptr.borrow())[1_usize] } == 7) }));
+    assert!(({ (*elem_ptr.borrow())[1_usize] } == 7));
     let data: Value<Vec<i32>> = Rc::new(RefCell::new(vec![0; 2_usize]));
     ({ set_0(data.decay(), 8) });
-    assert!(({ ({ (*data.borrow())[0_usize] } == 8) }));
+    assert!(({ (*data.borrow())[0_usize] } == 8));
     let square: Value<Square> = Rc::new(RefCell::new(<Square>::default()));
     let mut shape: PtrDyn<dyn Shape> = (square.as_pointer()).to_dyn::<dyn Shape>(|w| w);
     assert!((({ (*shape.upgrade().deref_mut()).scale(3,) }) == 6));

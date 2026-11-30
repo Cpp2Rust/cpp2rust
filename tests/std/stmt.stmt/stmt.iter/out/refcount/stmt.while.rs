@@ -13,7 +13,7 @@ thread_local!(
     pub static dtorCount_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructor, Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
 )]
 #[cpp_from(i32, new, value)]
 #[byte_size(4)]
@@ -37,8 +37,9 @@ pub fn test_2() {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
-        let _dtor_condition =
-            std::mem::DropGuard::new(condition.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        });
         if !({
             p2_condition_variable_created_each_iteration_ConvertsToBoolImpl::to_bool(
                 &condition.as_pointer(),
@@ -47,7 +48,7 @@ pub fn test_2() {
             break;
         }
         iterations.prefix_inc();
-        assert!(({ ({ (*condition.borrow()).value } == remaining) }));
+        assert!(({ (*condition.borrow()).value } == remaining));
         assert!((ctorCount_0.with(|rc| *rc.borrow()) == iterations));
         assert!((dtorCount_1.with(|rc| *rc.borrow()) == (iterations - 1)));
         remaining.prefix_dec();
@@ -63,7 +64,7 @@ thread_local!(
     pub static dtorCount_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructor, Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
 )]
 #[cpp_from(i32, new, value)]
 #[byte_size(4)]
@@ -88,8 +89,9 @@ pub fn test_5() {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
-        let _dtor_condition =
-            std::mem::DropGuard::new(condition.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
+            Destructible::destroy(__p.as_pointer())
+        });
         if !({
             p2_continue_destroys_condition_variable_ConvertsToBoolImpl::to_bool(
                 &condition.as_pointer(),

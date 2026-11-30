@@ -50,11 +50,7 @@ pub unsafe fn bump_decayed_8(a: *mut [i32; 3]) {
     (unsafe { bump_ptr_7((*a).as_mut_ptr()) });
 }
 pub unsafe fn fill_and_sum_9(a: *mut [i32; 3], mut v: i32, out: *mut i32) {
-    (unsafe {
-        let _a: *mut [i32; 3] = a;
-        let _v: i32 = v;
-        fill_3(_a, _v)
-    });
+    (unsafe { fill_3(a, v) });
     (*out) = (unsafe { sum_twice_4(a) });
 }
 pub unsafe fn pick_10(s: *const [libc::c_char; 5]) -> *const [libc::c_char; 5] {

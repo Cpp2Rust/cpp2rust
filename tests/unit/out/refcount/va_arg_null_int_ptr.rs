@@ -18,7 +18,7 @@ pub fn first_nonnull_0(count: i32, __args: Box<[VaArg]>) -> i32 {
             'for_body: {
                 let mut p: Ptr<i32> = (*ap.borrow_mut()).arg::<Ptr<i32>>();
                 if (!((p).is_null())) {
-                    result = { (p.read()) };
+                    result = (p.read());
                     break 'loop_;
                 }
             }

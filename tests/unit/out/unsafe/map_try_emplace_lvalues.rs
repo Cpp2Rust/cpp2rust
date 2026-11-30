@@ -344,7 +344,7 @@ unsafe fn main_0() -> i32 {
     let mut compound: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
         match ((match ({ 4 }, (&mut counter as *mut i32)) {
             (__tmp_17, __tmp_16) => {
-                __tmp_16.write((((*__tmp_16) as i32) + (__tmp_17 as i32)) as i32);
+                __tmp_16.write((*__tmp_16) + __tmp_17);
                 __tmp_16
             }
         } as *mut i32),)
@@ -490,7 +490,7 @@ unsafe fn main_0() -> i32 {
     let mut wrapped: (UnsafeBidirectionalIterator<(i32, u32)>, bool) =
         match ((match ({ 1_u32 }, (&mut n as *mut u32)) {
             (__tmp_35, __tmp_34) => {
-                __tmp_34.write((((*__tmp_34) as u32).wrapping_add((__tmp_35 as u32))) as u32);
+                __tmp_34.write((*__tmp_34).wrapping_add(__tmp_35));
                 __tmp_34
             }
         } as *mut u32),)
@@ -506,7 +506,7 @@ unsafe fn main_0() -> i32 {
         (&mut bytes[(index.postfix_inc()) as usize] as *mut u8),
     ) {
         (__tmp_38, __tmp_37) => {
-            __tmp_37.write((((*__tmp_37) as i32) + (__tmp_38 as i32)) as u8);
+            __tmp_37.write((((*__tmp_37) as i32) + __tmp_38) as u8);
             __tmp_37
         }
     } as *mut u8),)
@@ -629,7 +629,7 @@ unsafe fn main_0() -> i32 {
                 let mut r5: (UnsafeBidirectionalIterator<(i32, i32)>, bool) =
                     match ((match ({ 1 }, (&mut nested as *mut i32)) {
                         (__tmp_59, __tmp_58) => {
-                            __tmp_58.write((((*__tmp_58) as i32) + (__tmp_59 as i32)) as i32);
+                            __tmp_58.write((*__tmp_58) + __tmp_59);
                             __tmp_58
                         }
                     } as *mut i32),)
@@ -740,18 +740,14 @@ unsafe fn main_0() -> i32 {
                                 match ((if (choose != 0) {
                                     ((match ({ 1 }, (&mut e as *mut i32)) {
                                         (__tmp_70, __tmp_69) => {
-                                            __tmp_69.write(
-                                                (((*__tmp_69) as i32) + (__tmp_70 as i32)) as i32,
-                                            );
+                                            __tmp_69.write((*__tmp_69) + __tmp_70);
                                             __tmp_69
                                         }
                                     }) as *mut i32)
                                 } else {
                                     ((match ({ 2 }, (&mut f as *mut i32)) {
                                         (__tmp_72, __tmp_71) => {
-                                            __tmp_71.write(
-                                                (((*__tmp_71) as i32) + (__tmp_72 as i32)) as i32,
-                                            );
+                                            __tmp_71.write((*__tmp_71) + __tmp_72);
                                             __tmp_71
                                         }
                                     }) as *mut i32)

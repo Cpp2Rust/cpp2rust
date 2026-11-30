@@ -9,7 +9,7 @@ use std::rc::Rc;
 pub static mut destroyed_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructorUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
 pub struct S {
     pub v: i32,
 }
@@ -48,7 +48,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         let mut s: S = S { v: 1 };
-        let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe { (*__p).destructor() });
+        let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         assert!(((unsafe { by_value_2(s.clone(),) }) == (1)));
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))

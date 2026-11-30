@@ -10,7 +10,7 @@ pub static mut ctorCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructorUnsafe, Default,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default,
 )]
 #[cpp_from(i32, new, value)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
@@ -40,8 +40,9 @@ pub unsafe fn test_2() {
             });
             __v
         };
-        let _dtor_condition =
-            std::mem::DropGuard::new(&raw mut condition, |__p| unsafe { (*__p).destructor() });
+        let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         if !(unsafe {
             p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(&condition)
         }) {
@@ -63,7 +64,7 @@ pub static mut ctorCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructorUnsafe, Default,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default,
 )]
 #[cpp_from(i32, new, value)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
@@ -92,8 +93,9 @@ pub unsafe fn test_5() {
             p2_continue_destroys_condition_variable_ConvertsToBool::new(&mut __v, { remaining });
             __v
         };
-        let _dtor_condition =
-            std::mem::DropGuard::new(&raw mut condition, |__p| unsafe { (*__p).destructor() });
+        let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
+            DestructibleUnsafe::destroy(__p)
+        });
         if !(unsafe { p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(&condition) })
         {
             break;

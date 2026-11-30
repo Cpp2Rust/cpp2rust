@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible)]
 #[byte_size(1)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     #[offset(0)]
@@ -24,7 +24,7 @@ impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructor, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
 #[byte_size(8)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     #[offset(0)]
@@ -64,7 +64,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub calls: i32,
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom)]
-#[cpp_from(FnPtr<fn(i32  ,) -> i32  >  , new, value)]
+#[cpp_from(FnPtr<fn(i32 ,) -> i32 > , new, value)]
 #[byte_size(8)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     #[offset(0)]
@@ -117,7 +117,8 @@ fn main_0() -> i32 {
                     (*count_0.with(Value::clone).borrow_mut()).postfix_inc();
                 }),
             }));
-        let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_g =
+            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!((count_0.with(|rc| *rc.borrow()) == 0));
     }
     assert!((count_0.with(|rc| *rc.borrow()) == 1));
@@ -134,7 +135,7 @@ fn main_0() -> i32 {
     assert!(
         (({ Holder__lambda_at_lambda_as_field_cpp_39_12__Impl::call(&n.as_pointer(), 2,) }) == 3)
     );
-    assert!(({ ({ (*n.borrow()).calls } == 1) }));
+    assert!(({ (*n.borrow()).calls } == 1));
     let cleaned: Value<i32> = Rc::new(RefCell::new(0));
     {
         let g: Value<Guard__lambda_at_lambda_as_field_cpp_45_13__> =
@@ -148,7 +149,8 @@ fn main_0() -> i32 {
                     }
                 ),
             }));
-        let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| __p.as_pointer().destructor());
+        let _dtor_g =
+            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!(({ ((*cleaned.borrow()) == 0) }));
     }
     assert!(({ ((*cleaned.borrow()) == 1) }));
@@ -173,23 +175,25 @@ fn main_0() -> i32 {
     assert!(
         (({ Holder__lambda_at_lambda_as_field_cpp_51_12__Impl::call(&h.as_pointer(), 5,) }) == 15)
     );
-    assert!(({ ({ (*h.borrow()).calls } == 2) }));
+    assert!(({ (*h.borrow()).calls } == 2));
     let w: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         ({
-            wrap_1(lambda!(
-                {
-                    let factor: Value<i32> = Rc::new(RefCell::new((*factor.borrow())));
-                },
-                |mut x: i32| -> i32 {
-                    return (x * (*factor.borrow()));
-                }
-            ))
+            wrap_1({
+                lambda!(
+                    {
+                        let factor: Value<i32> = Rc::new(RefCell::new((*factor.borrow())));
+                    },
+                    |mut x: i32| -> i32 {
+                        return (x * (*factor.borrow()));
+                    }
+                )
+            })
         }),
     ));
     (*factor.borrow_mut()) = 7;
     assert!(({ (({ (*w.borrow()).call(2,) }) == 201) }));
     let ww: Value<FnPtr<fn(i32) -> i32>> =
-        Rc::new(RefCell::new(({ wrap_2((*w.borrow()).copy_from()) })));
+        Rc::new(RefCell::new(({ wrap_2({ (*w.borrow()).copy_from() }) })));
     assert!(({ (({ (*ww.borrow()).call(2,) }) == 202) }));
     let m: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new({
         let __v: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
@@ -214,7 +218,7 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!(({ (({ (*m2.borrow()).f.call(3,) }) == 6) }));
-    assert!(({ ({ (*m2.borrow()).moves } == 1) }));
+    assert!(({ (*m2.borrow()).moves } == 1));
     return 0;
 }
 pub trait Guard__lambda_at_lambda_as_field_cpp_34_13__Impl {

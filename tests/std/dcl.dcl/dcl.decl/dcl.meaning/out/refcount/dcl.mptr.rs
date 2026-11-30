@@ -38,7 +38,7 @@ pub fn test_0() {
     assert!((((obj.as_pointer()).member::<Box<[i32]>>(pm).read())[(2) as usize] == 4));
     index!((obj.as_pointer()).member::<Box<[i32]>>(pm), 1).write(7);
     assert!(((array_elem!(obj.as_pointer(), elements, 1).read()) == 7));
-    assert!(({ ({ (*obj.borrow()).before } == 1) }));
+    assert!(({ (*obj.borrow()).before } == 1));
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
@@ -57,13 +57,13 @@ pub fn test_1() {
         }));
     assert!((((obj.as_pointer()).member::<i32>(pm).read()) == 3));
     (obj.as_pointer()).member::<i32>(pm).write(5);
-    assert!(({ ({ (*obj.borrow()).first } == 5) }));
-    assert!(({ ({ (*obj.borrow()).second } == 4) }));
+    assert!(({ (*obj.borrow()).first } == 5));
+    assert!(({ (*obj.borrow()).second } == 4));
     pm = (offset_of_field!(p2_pointer_to_data_member_HasTwoInts, second) as isize);
     assert!((((obj.as_pointer()).member::<i32>(pm).read()) == 4));
     (obj.as_pointer()).member::<i32>(pm).write(6);
-    assert!(({ ({ (*obj.borrow()).first } == 5) }));
-    assert!(({ ({ (*obj.borrow()).second } == 6) }));
+    assert!(({ (*obj.borrow()).first } == 5));
+    assert!(({ (*obj.borrow()).second } == 6));
 }
 thread_local!(
     pub static pm_2: Value<isize> = Rc::new(RefCell::new(-1_isize));
@@ -150,12 +150,10 @@ pub fn test_4() {
         ) as isize),
     );
     assert!(
-        ({
-            (((obj.as_pointer())
-                .member::<i32>(({ (*holder.borrow()).selector }))
-                .read())
-                == 3)
-        })
+        (((obj.as_pointer())
+            .member::<i32>(({ (*holder.borrow()).selector }))
+            .read())
+            == 3)
     );
 }
 pub fn main() {

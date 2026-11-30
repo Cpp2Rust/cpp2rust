@@ -24,11 +24,7 @@ pub fn add_0(mut v: Ptr<Vec<i32>>, mut k: i32) {
     };
 }
 pub fn run_1(mut h: Ptr<S>) {
-    ({
-        let _v: Ptr<Vec<i32>> = (field_ref!(h, v).as_pointer());
-        let _k: i32 = h.with(|__s| __s.tag);
-        add_0(_v, _k)
-    });
+    ({ add_0((field_ref!(h, v).as_pointer()), h.with(|__s| __s.tag)) });
     let mut pv: Ptr<Vec<i32>> = (field_ref!(h, v).as_pointer());
     {
         let __a1 = (((*pv.upgrade().deref()).len()) as i32);
@@ -67,7 +63,7 @@ impl SImpl for Ptr<S> {
         field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S> {
-        field!((*self), tag).write({ { (*_a0.upgrade().deref()).tag } });
+        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
         field!((*self), v).with_mut(|__b0| {
             (*__b0) = field!(_a0, v).with_mut(std::mem::take);
         });

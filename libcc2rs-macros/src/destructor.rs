@@ -11,7 +11,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     if is_unsafe {
         quote! {
-            impl #impl_generics ::libcc2rs::DestructorUnsafe for #name #ty_generics #where_clause {
+            impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
                 unsafe fn destroy(p: *mut Self) {
                     unsafe { (*p).destructor() }
                 }
@@ -19,7 +19,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         }
     } else {
         quote! {
-            impl #impl_generics ::libcc2rs::Destructor for #name #ty_generics #where_clause {
+            impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
                 fn destroy(p: ::libcc2rs::Ptr<Self>) {
                     p.destructor()
                 }

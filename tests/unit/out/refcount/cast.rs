@@ -404,10 +404,10 @@ pub fn struct_fields_6() {
         <Ptr<i32>>::from_int(((ip as u64).wrapping_add((4_usize as u64))) as usize);
     assert!(((py.read()) == 2));
     py.write(20);
-    assert!(({ ({ (*pr.borrow()).y } == 20) }));
+    assert!(({ (*pr.borrow()).y } == 20));
     let mut pp: Ptr<Pair> = <Ptr<Pair>>::from_int(ip);
     field!(pp, x).write(10);
-    assert!(({ ({ (*pr.borrow()).x } == 10) }));
+    assert!(({ (*pr.borrow()).x } == 10));
     assert!((pp.with(|__s| __s.y) == 20));
     assert!(({ (pp).clone() } == { (pr.as_pointer()) }));
 }
@@ -476,6 +476,18 @@ pub fn c_strings_8() {
         } == 0)
     );
 }
+pub fn half_9(mut x: f64) -> f64 {
+    return (x / 2_f64);
+}
+pub fn bool_to_floating_10() {
+    let mut b: bool = true;
+    let mut d: f64 = (b as u8 as f64);
+    let mut f: f32 = (b as u8 as f32);
+    assert!((d == 1_f64) && (f == 1_f32));
+    assert!((((b as u8 as f64) + ({ half_9((b as u8 as f64),) })) == 1.5_f64));
+    b = (0.5_f64 != 0.0);
+    assert!(b);
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -501,6 +513,7 @@ fn main_0() -> i32 {
     ({ struct_fields_6() });
     ({ heap_7() });
     ({ c_strings_8() });
+    ({ bool_to_floating_10() });
     return 0;
 }
 pub trait BagImpl {
@@ -513,7 +526,7 @@ impl BagImpl for Ptr<Bag> {
         field!((*self), items).write(field!(_a0, items).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag> {
-        field!((*self), n).write({ { (*_a0.upgrade().deref()).n } });
+        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
         field!((*self), items).with_mut(|__b0| {
             (*__b0) = field!(_a0, items).with_mut(std::mem::take);
         });

@@ -30,26 +30,14 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-    assert!(
-        ({
-            ({
-                let _a: Ptr<S> = s.as_pointer();
-                operator_comma_0(_a, t.as_pointer())
-            })
-            .v
-        } == 34)
-    );
+    assert!(({ ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) }).v } == 34));
     assert!(
         ({
             ({
                 let _a: Value<S> = Rc::new(RefCell::new(
-                    ({
-                        let _a: Ptr<S> = s.as_pointer();
-                        operator_comma_0(_a, t.as_pointer())
-                    }),
+                    ({ operator_comma_0(s.as_pointer(), t.as_pointer()) }),
                 ));
-                let _b: Ptr<S> = s.as_pointer();
-                operator_comma_0(_a.as_pointer(), _b)
+                operator_comma_0(_a.as_pointer(), s.as_pointer())
             })
             .v
         } == 343)

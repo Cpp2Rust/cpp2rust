@@ -66,8 +66,8 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ MoveOnlyImpl::move_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 2) }));
-    assert!(({ ({ (*b.borrow()).v } == 0) }));
+    assert!(({ (*a.borrow()).v } == 2));
+    assert!(({ (*b.borrow()).v } == 0));
     ({
         let _o: Value<MoveOnly> = Rc::new(RefCell::new({
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
@@ -83,9 +83,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        ({
-            (({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3)
-        })
+        (({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3)
     );
     ({
         let _o: Value<MoveOnly> = Rc::new(RefCell::new({
@@ -95,17 +93,14 @@ fn main_0() -> i32 {
         }));
         MoveOnlyImpl::move_assign(&a.as_pointer(), _o.as_pointer())
     });
-    assert!(({ ({ (*a.borrow()).v } == 5) }));
+    assert!(({ (*a.borrow()).v } == 5));
     ({
         let _o: Value<MoveOnly> = Rc::new(RefCell::new(({ make_0(6) })));
         MoveOnlyImpl::move_assign(&a.as_pointer(), _o.as_pointer())
     });
-    assert!(({ ({ (*a.borrow()).v } == 6) }));
-    ({
-        let _o: Ptr<MoveOnly> = a.as_pointer();
-        MoveOnlyImpl::move_assign(&a.as_pointer(), _o)
-    });
-    assert!(({ ({ (*a.borrow()).v } == 6) }));
+    assert!(({ (*a.borrow()).v } == 6));
+    ({ MoveOnlyImpl::move_assign(&a.as_pointer(), a.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 6));
     let vec_: Value<Vec<MoveOnly>> = Rc::new(RefCell::new(Vec::new()));
     {
         let __a1 = {
@@ -121,8 +116,8 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ MoveOnlyImpl::move_assign(&vec_.decay().offset(0_usize), d.as_pointer()) });
-    assert!(({ ({ (*vec_.borrow())[0_usize].v } == 8) }));
-    assert!(({ ({ (*d.borrow()).v } == 0) }));
+    assert!(({ (*vec_.borrow())[0_usize].v } == 8));
+    assert!(({ (*d.borrow()).v } == 0));
     let m: Value<ConstMoveAssign> = Rc::new(RefCell::new({
         let __v: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
         ConstMoveAssignImpl::new(&__v.as_pointer());
@@ -145,8 +140,8 @@ fn main_0() -> i32 {
     }));
     ({ ConstMoveAssignImpl::operator_assign_2(&m1.as_pointer(), m.as_pointer()) });
     ({ ConstMoveAssignImpl::operator_assign_3(&m2.as_pointer(), cm.as_pointer()) });
-    assert!(({ ({ (*m1.borrow()).mark } == 1) }));
-    assert!(({ ({ (*m2.borrow()).mark } == 10) }));
+    assert!(({ (*m1.borrow()).mark } == 1));
+    assert!(({ (*m2.borrow()).mark } == 10));
     return 0;
 }
 pub trait ConstMoveAssignImpl {
@@ -159,11 +154,11 @@ impl ConstMoveAssignImpl for Ptr<ConstMoveAssign> {
         field!((*self), mark).write(0);
     }
     fn operator_assign_2(&self, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign> {
-        field!((*self), mark).write({ (o.with(|__s| __s.mark) + 1) });
+        field!((*self), mark).write((o.with(|__s| __s.mark) + 1));
         return (*self).clone();
     }
     fn operator_assign_3(&self, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign> {
-        field!((*self), mark).write({ (o.with(|__s| __s.mark) + 10) });
+        field!((*self), mark).write((o.with(|__s| __s.mark) + 10));
         return (*self).clone();
     }
 }
@@ -184,7 +179,7 @@ impl MoveOnlyImpl for Ptr<MoveOnly> {
         if ((*self) == (o)) {
             return (*self).clone();
         }
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
         return (*self).clone();
     }

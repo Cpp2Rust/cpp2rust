@@ -41,7 +41,7 @@ fn main_0() -> i32 {
     }
     'loop_: for x in IterRange::new(v1.decay().begin(), v1.decay().end()) {
         let x: Ptr<i32> = x.iter_deref();
-        sum += { (x.read()) };
+        sum += (x.read());
     }
     let v2: Value<Vec<Ptr<i32>>> = Rc::new(RefCell::new(Vec::new()));
     {
@@ -64,7 +64,7 @@ fn main_0() -> i32 {
     }
     'loop_: for p in IterRange::new(v2.decay().begin(), v2.decay().end()) {
         let mut p: Ptr<i32> = (p.iter_deref().read());
-        sum += { (p.read()) };
+        sum += (p.read());
     }
     'loop_: for p in IterRange::new(v2.decay().begin(), v2.decay().end()) {
         let mut p: Ptr<i32> = (p.iter_deref().read());
@@ -74,7 +74,7 @@ fn main_0() -> i32 {
     }
     'loop_: for p in IterRange::new(v2.decay().begin(), v2.decay().end()) {
         let mut p: Ptr<i32> = (p.iter_deref().read());
-        sum += { (p.read()) };
+        sum += (p.read());
     }
     assert!((sum == 168));
     return 0;

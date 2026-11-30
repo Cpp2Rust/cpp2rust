@@ -142,13 +142,11 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_0.iter_at(__i));
     };
     assert!(
-        ({
-            (((({ (*arr.borrow())[(0) as usize].v } == 1)
-                && ({ (*arr.borrow())[(1) as usize].v } == 1))
-                && ({ (*arr.borrow())[(2) as usize].v } == 3))
-                && ({ (*arr.borrow())[(3) as usize].v } == 4))
-                && ({ (*arr.borrow())[(4) as usize].v } == 5)
-        })
+        (((({ (*arr.borrow())[(0) as usize].v } == 1)
+            && ({ (*arr.borrow())[(1) as usize].v } == 1))
+            && ({ (*arr.borrow())[(2) as usize].v } == 3))
+            && ({ (*arr.borrow())[(3) as usize].v } == 4))
+            && ({ (*arr.borrow())[(4) as usize].v } == 5)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let vec_: Value<Vec<Tracked>> = Rc::new(RefCell::new(Vec::new()));
@@ -206,11 +204,9 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_5.iter_at(__i));
     };
     assert!(
-        ({
-            ((({ (*vec_.borrow())[0_usize].v } == 1) && ({ (*vec_.borrow())[1_usize].v } == 2))
-                && ({ (*vec_.borrow())[2_usize].v } == 7))
-                && ({ (*vec_.borrow())[3_usize].v } == 8)
-        })
+        ((({ (*vec_.borrow())[0_usize].v } == 1) && ({ (*vec_.borrow())[1_usize].v } == 2))
+            && ({ (*vec_.borrow())[2_usize].v } == 7))
+            && ({ (*vec_.borrow())[3_usize].v } == 8)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     {
@@ -230,7 +226,7 @@ fn main_0() -> i32 {
         });
         reorder(__order, |__i| __tmp_6.iter_at(__i));
     };
-    assert!(({ ({ (*vec_.borrow())[0_usize].v } == 8) && ({ (*vec_.borrow())[3_usize].v } == 1) }));
+    assert!(({ (*vec_.borrow())[0_usize].v } == 8) && ({ (*vec_.borrow())[3_usize].v } == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     {
         let mut __tmp_7 = { vec_.decay().begin() };
@@ -265,7 +261,7 @@ fn main_0() -> i32 {
         });
         reorder(__order, |__i| __tmp_7.iter_at(__i));
     };
-    assert!(({ ({ (*vec_.borrow())[0_usize].v } == 1) && ({ (*vec_.borrow())[3_usize].v } == 8) }));
+    assert!(({ (*vec_.borrow())[0_usize].v } == 1) && ({ (*vec_.borrow())[3_usize].v } == 8));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     {
         let mut __tmp_8 = { vec_.decay().begin().iter_add(1_isize) };
@@ -285,10 +281,8 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_8.iter_at(__i));
     };
     assert!(
-        ({
-            (({ (*vec_.borrow())[0_usize].v } == 1) && ({ (*vec_.borrow())[1_usize].v } == 8))
-                && ({ (*vec_.borrow())[3_usize].v } == 2)
-        })
+        (({ (*vec_.borrow())[0_usize].v } == 1) && ({ (*vec_.borrow())[1_usize].v } == 8))
+            && ({ (*vec_.borrow())[3_usize].v } == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(
@@ -515,10 +509,8 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_29.iter_at(__i));
     };
     assert!(
-        ({
-            (({ (*moves.borrow())[0_usize].v } == 1) && ({ (*moves.borrow())[1_usize].v } == 2))
-                && ({ (*moves.borrow())[2_usize].v } == 3)
-        })
+        (({ (*moves.borrow())[0_usize].v } == 1) && ({ (*moves.borrow())[1_usize].v } == 2))
+            && ({ (*moves.borrow())[2_usize].v } == 3)
     );
     {
         let mut __tmp_30 = { moves.decay().begin() };
@@ -554,10 +546,8 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_30.iter_at(__i));
     };
     assert!(
-        ({
-            (({ (*moves.borrow())[0_usize].v } == 3) && ({ (*moves.borrow())[1_usize].v } == 2))
-                && ({ (*moves.borrow())[2_usize].v } == 1)
-        })
+        (({ (*moves.borrow())[0_usize].v } == 3) && ({ (*moves.borrow())[1_usize].v } == 2))
+            && ({ (*moves.borrow())[2_usize].v } == 1)
     );
     return copies_0.with(|rc| *rc.borrow());
 }
@@ -589,7 +579,7 @@ impl MoveOnlyImpl for Ptr<MoveOnly> {
         field!((*self), v).write({ (*_a0.upgrade().deref()).v });
     }
     fn move_assign(&self, _a0: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
-        field!((*self), v).write({ { (*_a0.upgrade().deref()).v } });
+        field!((*self), v).write({ (*_a0.upgrade().deref()).v });
         return (*self).clone();
     }
 }
@@ -616,12 +606,12 @@ impl TrackedImpl for Ptr<Tracked> {
         field!((*self), v).write(o.with(|__s| __s.v));
     }
     fn copy_assign(&self, o: Ptr<Tracked>) -> Ptr<Tracked> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
         return (*self).clone();
     }
     fn move_assign(&self, o: Ptr<Tracked>) -> Ptr<Tracked> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         return (*self).clone();
     }
 }
