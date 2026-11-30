@@ -43,11 +43,11 @@ pub fn by_ref_5(b: Ptr<Bar>) -> i32 {
     return b.with(|__s| __s.v);
 }
 thread_local!(
-    pub static global_bar_6: Value<Bar> = {
-        let __static = Rc::new(RefCell::new(<Bar>::zero_init()));
-        BarImpl::construct(&__static.as_pointer(), { 9 });
-        __static
-    };
+    pub static global_bar_6: Value<Bar> = Rc::new(RefCell::new({
+        let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
+        BarImpl::construct(&__v.as_pointer(), { 9 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
 );
 pub fn by_global_ref_7(b: Ptr<Bar>) -> i32 {
     return b.with(|__s| __s.v);

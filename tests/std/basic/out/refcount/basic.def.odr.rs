@@ -237,8 +237,11 @@ pub fn test_11() {
 }
 thread_local!(
     pub static global_12: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTrackedImpl::construct(&__static.as_pointer());
+        let __static = Rc::new(RefCell::new({
+            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+            LifetimeTrackedImpl::construct(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(global_12.with(Value::clone).as_pointer())
         });

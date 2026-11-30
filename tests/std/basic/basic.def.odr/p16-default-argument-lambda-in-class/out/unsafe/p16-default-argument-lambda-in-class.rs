@@ -104,8 +104,11 @@ impl X {
 }
 static mut local_4: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __static = <LifetimeTracked>::zero_init();
-        LifetimeTracked::construct(&mut __static);
+        let __static = {
+            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
+            LifetimeTracked::construct(&mut __v);
+            __v
+        };
         libcc2rs::register_static_destructor(|| {
             DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
                 &mut *&raw mut local_4,

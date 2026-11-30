@@ -46,9 +46,9 @@ pub unsafe fn by_ref_5(b: *const Bar) -> i32 {
 }
 pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __static = <Bar>::zero_init();
-        Bar::construct(&mut __static, { 9 });
-        __static
+        let mut __v: Bar = <Bar>::zero_init();
+        Bar::construct(&mut __v, { 9 });
+        __v
     }
 });
 pub unsafe fn by_global_ref_7(b: *const Bar) -> i32 {
