@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::fn_ptr::{FnPtr, FnSig};
 use crate::initialization::ZeroInitialization;
 use crate::rc::Ptr;
@@ -28,9 +29,9 @@ pub trait Swappable: Sized {
 }
 
 // std::movable.
-pub trait Movable: MoveConstructible + MoveAssignable + Swappable {}
+pub trait Movable: MoveConstructible + MoveAssignable + Swappable + Destructible {}
 
-impl<T: MoveConstructible + MoveAssignable + Swappable> Movable for T {}
+impl<T: MoveConstructible + MoveAssignable + Swappable + Destructible> Movable for T {}
 
 // std::copyable.
 pub trait Copyable: CopyConstructible + CopyAssignable + Movable {}
@@ -68,9 +69,15 @@ pub trait SwappableUnsafe {
 }
 
 // std::movable.
-pub trait MovableUnsafe: MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe {}
+pub trait MovableUnsafe:
+    MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe + DestructibleUnsafe
+{
+}
 
-impl<T: MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe> MovableUnsafe for T {}
+impl<T: MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe + DestructibleUnsafe>
+    MovableUnsafe for T
+{
+}
 
 // std::copyable.
 pub trait CopyableUnsafe: CopyConstructibleUnsafe + CopyAssignableUnsafe + MovableUnsafe {}
