@@ -1,6 +1,7 @@
 // ADDITIONAL_COMPILE_FLAGS: -std=c++17
 #include <array>
 #include <cstdio>
+#include <cstdlib>
 #include <map>
 #include <string>
 #include <tuple>
@@ -361,6 +362,16 @@ void test_stable_containers() {
   std::printf("nonflat values %u %u\n", iterator_value, mapped_value);
 }
 
+// A library function can only write to the program's objects through its
+// arguments, so puts doesn't write to n, even though it isn't pure, like
+// strlen on macOS.
+void test_library_call() {
+  int n = 0;
+  int *p = &n;
+  n = (std::puts("library call") >= 0) + 1;
+  std::printf("library call %d\n", *p);
+}
+
 int main() {
   test_stable_containers();
   test_scoped_pointer_selectors();
@@ -440,6 +451,7 @@ int main() {
   std::printf("array reference %d %u %u\n", i, result, values[0]);
   test_borrows();
   test_binding();
+  test_library_call();
   test_alias_scopes(10);
   test_boxed_array<unsigned>();
   test_boxed_array<short>();

@@ -2164,6 +2164,20 @@ pub struct Pair_60 {
     #[offset(4)]
     pub f: i32,
 }
+pub fn test_library_call_61() {
+    let n: Value<i32> = Rc::new(RefCell::new(0));
+    let mut p: Ptr<i32> = (n.as_pointer());
+    (*n.borrow_mut()) = ((({
+        let mut __bytes = Ptr::<i8>::from_string_literal(b"library call").to_c_u8_bytes();
+        __bytes.push(b'\n');
+        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&__bytes)) == __bytes.len() {
+            true => 0,
+            false => -1,
+        }
+    } >= 0) as i32)
+        + 1);
+    printf!(b"library call %d\n", (p.read()));
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -2194,7 +2208,7 @@ fn main_0() -> i32 {
         (*a.borrow())[(0) as usize],
         (*a.borrow())[(1) as usize]
     );
-    let mut selector: Index_61 = Index_61 { value: 1 };
+    let mut selector: Index_62 = Index_62 { value: 1 };
     value = ({
         (*a.borrow_mut())[(selector.value) as usize] = 88;
         (*a.borrow())[(selector.value) as usize]
@@ -2269,7 +2283,7 @@ fn main_0() -> i32 {
         deref_value,
         (*a.borrow())[(1) as usize]
     );
-    let mut owner: Owner_62 = Owner_62 {
+    let mut owner: Owner_63 = Owner_63 {
         values: Box::new([0, 20]),
         index: 0,
     };
@@ -2295,7 +2309,7 @@ fn main_0() -> i32 {
         owner.values[(0) as usize],
         owner.values[(1) as usize]
     );
-    let alias_selector: Value<Index_61> = Rc::new(RefCell::new(Index_61 { value: 0 }));
+    let alias_selector: Value<Index_62> = Rc::new(RefCell::new(Index_62 { value: 0 }));
     let mut member_alias: Ptr<i32> = (field_ptr!(alias_selector.as_pointer(), value));
     value = ({
         match ({ 1 }, {
@@ -2388,6 +2402,7 @@ fn main_0() -> i32 {
     );
     ({ test_borrows_29() });
     ({ test_binding_35() });
+    ({ test_library_call_61() });
     ({ test_alias_scopes_40(10_i16) });
     ({ test_boxed_array_41() });
     ({ test_boxed_array_43() });
@@ -2454,23 +2469,23 @@ fn main_0() -> i32 {
 }
 #[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
-pub struct Index_61 {
+pub struct Index_62 {
     #[offset(0)]
     pub value: i32,
 }
 #[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
 #[byte_size(12)]
-pub struct Owner_62 {
+pub struct Owner_63 {
     #[offset(0)]
     #[byte_size(8)]
     pub values: Box<[i32]>,
     #[offset(8)]
     pub index: i32,
 }
-impl Default for Owner_62 {
+impl Default for Owner_63 {
     fn default() -> Self {
         {
-            Owner_62 {
+            Owner_63 {
                 values: (0..2).map(|_| 0_i32).collect::<Box<[i32]>>(),
                 index: 0_i32,
             }
