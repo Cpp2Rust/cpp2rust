@@ -31,6 +31,7 @@ pub struct Writer {
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(48)]
@@ -303,7 +304,15 @@ pub fn emplace_ref_self_read_13(values: Ptr<Vec<i64>>) -> Ptr<i64> {
     };
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, CopyAssignable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
 )]
 #[byte_size(32)]
 pub struct Bytes {

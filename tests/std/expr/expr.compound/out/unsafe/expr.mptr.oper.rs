@@ -95,7 +95,13 @@ pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignableUnsafe, MoveAssignableUnsafe, Default,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl CopyConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
@@ -136,6 +142,7 @@ impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {

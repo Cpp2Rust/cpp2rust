@@ -18,6 +18,7 @@ pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
     DestructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
 )]
 pub struct LifetimeTracked {
     pub uses: i32,

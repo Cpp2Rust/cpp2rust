@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(24)]
@@ -45,6 +46,7 @@ impl MoveAssignable for MyContainer_int_ {
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(24)]
@@ -75,6 +77,7 @@ impl MoveAssignable for MyContainer_char_ {
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(24)]

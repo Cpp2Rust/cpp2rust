@@ -16,6 +16,7 @@ use std::rc::{Rc, Weak};
     CopyConstructible,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(32)]

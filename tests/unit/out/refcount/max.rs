@@ -29,6 +29,7 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     CppFrom,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

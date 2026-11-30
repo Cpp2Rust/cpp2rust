@@ -36,6 +36,7 @@ pub struct Grid {
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Bag {

@@ -58,6 +58,7 @@ impl Default for ConstMove {
     CppFromUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -105,6 +106,7 @@ impl Clone for ThrowingMove {
     CppFromUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

@@ -13,7 +13,15 @@ pub struct Counter {
     pub n: i32,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, CopyAssignable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
 )]
 #[byte_size(40)]
 pub struct S {

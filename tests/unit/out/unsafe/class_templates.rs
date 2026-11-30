@@ -14,6 +14,7 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct MyContainer_int_ {
@@ -64,6 +65,7 @@ impl MoveAssignableUnsafe for MyContainer_int_ {
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct MyContainer_char_ {
@@ -114,6 +116,7 @@ impl MoveAssignableUnsafe for MyContainer_char_ {
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct MyContainer_float_ {

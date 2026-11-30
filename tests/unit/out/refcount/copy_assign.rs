@@ -17,6 +17,7 @@ thread_local!(
     FnPtrArg,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(8)]
@@ -82,6 +83,7 @@ impl Default for NonConstAssign {
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
 )]
 #[byte_size(4)]
 pub struct RefQualified {
@@ -115,6 +117,7 @@ impl Default for RefQualified {
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
 )]
 #[byte_size(24)]
 pub struct Holder {
@@ -170,6 +173,7 @@ thread_local!(
     CppFrom,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -208,6 +212,7 @@ impl Clone for CopyCounted {
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
 )]
 #[byte_size(12)]
 pub struct HasCopyCounted {

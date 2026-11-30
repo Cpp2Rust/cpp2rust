@@ -18,6 +18,7 @@ thread_local!(
     CppFrom,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -55,6 +56,7 @@ impl Clone for Counted {
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
 )]
 #[byte_size(4)]
 pub struct NonConst {
@@ -97,6 +99,7 @@ impl Default for NonConst {
     CppFrom,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -135,6 +138,7 @@ impl Clone for Ignored {
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
 )]
 #[byte_size(12)]
 pub struct Holder {
@@ -178,6 +182,7 @@ impl Default for Holder {
     CppFrom,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -216,6 +221,7 @@ impl Clone for Box_int_ {
     CopyConstructible,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(4)]
@@ -242,6 +248,7 @@ impl MoveConstructible for Owner {
     CppFrom,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -271,7 +278,14 @@ impl Clone for OutOfLine {
     }
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveConstructible, MoveAssignable,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[byte_size(4)]
 pub struct Tracked {

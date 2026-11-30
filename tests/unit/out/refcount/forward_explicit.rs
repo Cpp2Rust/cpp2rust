@@ -20,6 +20,7 @@ pub const Overload_kIntRvalueOverload: Overload = 4;
     CppFrom,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

@@ -10,7 +10,13 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, MoveAssignableUnsafe, Default,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct Elem {

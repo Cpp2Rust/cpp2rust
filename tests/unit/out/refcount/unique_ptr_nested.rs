@@ -14,7 +14,7 @@ pub struct Inner {
     #[offset(4)]
     pub y: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Swappable, Default)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]

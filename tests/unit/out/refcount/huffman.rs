@@ -40,7 +40,7 @@ pub fn Swap_0(a: Ptr<MinHeapNode>, b: Ptr<MinHeapNode>) {
         right: (t.right).clone(),
     });
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Swappable, Default)]
 #[byte_size(32)]
 pub struct MinHeap {
     #[offset(0)]

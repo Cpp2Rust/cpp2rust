@@ -18,6 +18,7 @@ pub const Overload_kRvalueOverload: Overload = 2;
     CppFrom,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -74,6 +75,7 @@ pub fn chosen_overload_1(_a0: Ptr<Tracked>) -> Overload {
     CopyConstructible,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(Tracked, construct_1, mut_ptr)]

@@ -25,6 +25,7 @@ impl Point {
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Holder {

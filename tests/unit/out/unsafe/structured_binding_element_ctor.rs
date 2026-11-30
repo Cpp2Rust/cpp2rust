@@ -16,6 +16,7 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     CppFromUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -58,6 +59,7 @@ impl Clone for Elem {
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Two {

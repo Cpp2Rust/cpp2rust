@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, SwappableUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct S {
     pub v: Vec<i32>,
@@ -49,6 +49,7 @@ impl MoveAssignableUnsafe for S {
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct T {

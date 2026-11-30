@@ -14,6 +14,7 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Outer {

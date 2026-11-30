@@ -21,6 +21,7 @@ pub struct Inner {
     DestructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -53,6 +54,7 @@ pub struct Implicit {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -78,7 +80,7 @@ impl MoveAssignableUnsafe for DefaultCopyUserMove {
     }
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, SwappableUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct UserCopyDefaultMove {
     pub v: i32,
@@ -120,7 +122,7 @@ impl Clone for UserCopyDefaultMove {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, SwappableUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct Buffer {
     pub data: Vec<i32>,
@@ -171,7 +173,7 @@ impl MoveAssignableUnsafe for Buffer {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, SwappableUnsafe, Default)]
 pub struct Owner {
     pub data: Vec<i32>,
     pub n: i32,
@@ -216,6 +218,7 @@ impl MoveAssignableUnsafe for Owner {
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Copyable {
@@ -235,7 +238,9 @@ impl MoveAssignableUnsafe for Copyable {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe, Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct Holder {
     pub inner: Inner,

@@ -14,6 +14,7 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     ZeroInitializationUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Counted {

@@ -14,6 +14,7 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Inner {
@@ -40,6 +41,7 @@ impl MoveAssignableUnsafe for Inner {
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Outer {

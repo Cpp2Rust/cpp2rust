@@ -35,7 +35,15 @@ pub struct Header {
     pub size: i16,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, CopyAssignable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
 )]
 #[byte_size(104)]
 pub struct Outer {

@@ -12,7 +12,7 @@ pub struct Data {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Swappable, Default)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]

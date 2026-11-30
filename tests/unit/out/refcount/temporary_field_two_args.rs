@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(24)]
@@ -45,6 +46,7 @@ impl MoveAssignable for Inner {
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(48)]

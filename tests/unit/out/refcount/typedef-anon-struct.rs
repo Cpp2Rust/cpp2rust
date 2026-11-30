@@ -23,6 +23,7 @@ pub struct Outer_RunInfo {
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(24)]

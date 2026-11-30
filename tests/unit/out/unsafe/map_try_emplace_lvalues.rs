@@ -86,7 +86,7 @@ pub unsafe fn make_nested_6() -> Nested {
     return <Nested>::default();
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, SwappableUnsafe)]
 pub struct Owner {
     pub ptr: Option<Box<Temporary>>,
 }

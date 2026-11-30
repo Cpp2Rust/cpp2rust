@@ -20,6 +20,7 @@ pub const Overload_kIntRvalueOverload: Overload = 4;
     CppFrom,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -117,6 +118,7 @@ pub fn forward_pack_7(
     CopyConstructible,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(24)]

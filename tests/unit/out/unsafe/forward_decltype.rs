@@ -17,6 +17,7 @@ pub const Overload_kRvalueOverload: Overload = 2;
     CppFromUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

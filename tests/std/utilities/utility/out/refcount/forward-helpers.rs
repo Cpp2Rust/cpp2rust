@@ -23,6 +23,7 @@ pub fn test_0() {
     CppFrom,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -64,6 +65,7 @@ impl Clone for p6_forward_like_Movable {
     CopyConstructible,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
 )]
 #[byte_size(4)]
 pub struct p6_forward_like_Holder {
@@ -177,7 +179,15 @@ pub fn test_4() {
     );
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, CopyAssignable, MoveAssignable,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(12)]
@@ -262,6 +272,7 @@ pub fn test_7() {
     CppFrom,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -303,6 +314,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     CppFrom,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

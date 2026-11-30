@@ -8,7 +8,13 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyConstructibleUnsafe, CopyAssignableUnsafe,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    SwappableUnsafe,
 )]
 pub struct NonCopy {
     pub data: Vec<i32>,

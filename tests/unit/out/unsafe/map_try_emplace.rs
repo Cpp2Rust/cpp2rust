@@ -18,6 +18,7 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     CppFromUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
 )]
 #[cpp_from(i32, construct_1, value)]
 pub struct Item {

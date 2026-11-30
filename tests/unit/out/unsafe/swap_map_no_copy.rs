@@ -8,7 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, SwappableUnsafe)]
 #[cpp_from(i32, construct_1, value)]
 pub struct Tracked {
     pub v: i32,
@@ -66,7 +66,15 @@ impl Default for Tracked {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyConstructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 pub struct Pair {
     pub x: Tracked,
     pub y: Tracked,
@@ -112,7 +120,15 @@ impl MoveAssignableUnsafe for Pair {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyConstructibleUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyConstructibleUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 pub struct Arrays {
     pub a: [Tracked; 2],
     pub b: [Tracked; 2],
@@ -202,6 +218,7 @@ pub static mut copy_only_dtors_2: std::cell::LazyCell<i32> =
     DestructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -248,6 +265,7 @@ impl Clone for CopyOnly {
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct CopyOnlyPair {
@@ -277,7 +295,15 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut move_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moved_dtors_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct Moved {
     pub v: i32,
@@ -335,6 +361,7 @@ impl Clone for Moved {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     CopyConstructibleUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct MovedPair {
@@ -401,7 +428,7 @@ pub unsafe fn swapped_once_6() -> bool {
     return ok;
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, SwappableUnsafe, Default)]
 pub struct Owner {
     pub p: Option<Box<i32>>,
 }
@@ -435,7 +462,7 @@ unsafe fn main_0() -> i32 {
         Tracked::construct_1(&mut __v, { 2 });
         __v
     };
-    cpp_swap_unsafe!(&mut a, &mut b);
+    SwappableUnsafe::swap(&mut *(&mut a), &mut b);
     assert!(((a.v) == (2)) && ((b.v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut m1: UnsafeMap<i32, (i32, Tracked)> = UnsafeMap::new();
@@ -474,9 +501,13 @@ unsafe fn main_0() -> i32 {
         )
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    cpp_swap_unsafe!(
-        &mut (*m1.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || <Tracked>::default())),
-        &mut (*m1.subscript_move(&mut 2, |__k| cpp_move_unsafe!(__k), || <Tracked>::default()))
+    SwappableUnsafe::swap(
+        &mut *(&mut (*m1.subscript_move(
+            &mut 1,
+            |__k| cpp_move_unsafe!(__k),
+            || <Tracked>::default(),
+        ))),
+        &mut (*m1.subscript_move(&mut 2, |__k| cpp_move_unsafe!(__k), || <Tracked>::default())),
     );
     assert!(
         (((*m1.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || <Tracked>::default())).v)
@@ -489,7 +520,7 @@ unsafe fn main_0() -> i32 {
             .v) == (10))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    cpp_swap_unsafe!(&mut m1, &mut m2);
+    SwappableUnsafe::swap(&mut *(&mut m1), &mut m2);
     assert!(
         ((m1.len()) == (1_usize))
             && (((*m1.subscript_move(
@@ -532,9 +563,9 @@ unsafe fn main_0() -> i32 {
             __v
         },
     ];
-    cpp_swap_unsafe!(&mut arr[(0) as usize], &mut arr[(2) as usize]);
+    SwappableUnsafe::swap(&mut *(&mut arr[(0) as usize]), &mut arr[(2) as usize]);
     assert!(((arr[(0) as usize].v) == (3)) && ((arr[(2) as usize].v) == (1)));
-    cpp_swap_unsafe!(&mut arr[(1) as usize], &mut arr[(1) as usize]);
+    SwappableUnsafe::swap(&mut *(&mut arr[(1) as usize]), &mut arr[(1) as usize]);
     assert!(((arr[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut vec_: Vec<Tracked> = Vec::new();
@@ -548,7 +579,7 @@ unsafe fn main_0() -> i32 {
         Tracked::construct_1(&mut __v, { 5 });
         __v
     });
-    cpp_swap_unsafe!(&mut vec_[(0_usize)], &mut vec_[(1_usize)]);
+    SwappableUnsafe::swap(&mut *(&mut vec_[(0_usize)]), &mut vec_[(1_usize)]);
     assert!(((vec_[(0_usize)].v) == (5)) && ((vec_[(1_usize)].v) == (4)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut pairs: [Pair; 2] = [
@@ -589,22 +620,31 @@ unsafe fn main_0() -> i32 {
             __v
         },
     };
-    cpp_swap_unsafe!(&mut pairs[(0) as usize].x, &mut p.y);
+    SwappableUnsafe::swap(&mut *(&mut pairs[(0) as usize].x), &mut p.y);
     assert!(((pairs[(0) as usize].x.v) == (11)) && ((p.y.v) == (6)));
-    cpp_swap_unsafe!(&mut pairs[(0) as usize], &mut pairs[(1) as usize]);
+    SwappableUnsafe::swap(&mut *(&mut pairs[(0) as usize]), &mut pairs[(1) as usize]);
     assert!(((pairs[(0) as usize].x.v) == (8)) && ((pairs[(1) as usize].x.v) == (11)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    cpp_swap_unsafe!(&mut p.x, &mut p.y);
+    SwappableUnsafe::swap(&mut *(&mut p.x), &mut p.y);
     assert!(((p.x.v) == (6)) && ((p.y.v) == (10)));
-    cpp_swap_unsafe!(&mut pairs[(0) as usize].x, &mut pairs[(1) as usize].y);
+    SwappableUnsafe::swap(
+        &mut *(&mut pairs[(0) as usize].x),
+        &mut pairs[(1) as usize].y,
+    );
     assert!(((pairs[(0) as usize].x.v) == (7)) && ((pairs[(1) as usize].y.v) == (8)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut arrays: Arrays = <Arrays>::default();
     arrays.a[(0) as usize].v = 1;
     arrays.b[(1) as usize].v = 2;
-    cpp_swap_unsafe!(&mut arrays.a[(0) as usize], &mut arrays.b[(1) as usize]);
+    SwappableUnsafe::swap(
+        &mut *(&mut arrays.a[(0) as usize]),
+        &mut arrays.b[(1) as usize],
+    );
     assert!(((arrays.a[(0) as usize].v) == (2)) && ((arrays.b[(1) as usize].v) == (1)));
-    cpp_swap_unsafe!(&mut arrays.a[(0) as usize], &mut arrays.a[(1) as usize]);
+    SwappableUnsafe::swap(
+        &mut *(&mut arrays.a[(0) as usize]),
+        &mut arrays.a[(1) as usize],
+    );
     assert!(((arrays.a[(0) as usize].v) == (0)) && ((arrays.a[(1) as usize].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut grid: Vec<Vec<Tracked>> = Vec::from_fn(2_usize, |_| Default::default());
@@ -623,12 +663,12 @@ unsafe fn main_0() -> i32 {
         Tracked::construct_1(&mut __v, { 3 });
         __v
     });
-    cpp_swap_unsafe!(
-        &mut grid[(0_usize)][(1_usize)],
-        &mut grid[(1_usize)][(0_usize)]
+    SwappableUnsafe::swap(
+        &mut *(&mut grid[(0_usize)][(1_usize)]),
+        &mut grid[(1_usize)][(0_usize)],
     );
     assert!(((grid[(0_usize)][(1_usize)].v) == (3)) && ((grid[(1_usize)][(0_usize)].v) == (2)));
-    cpp_swap_unsafe!(&mut grid[(0_usize)], &mut grid[(1_usize)]);
+    SwappableUnsafe::swap(&mut *(&mut grid[(0_usize)]), &mut grid[(1_usize)]);
     assert!(((grid[(0_usize)].len()) == (1_usize)) && ((grid[(0_usize)][(0_usize)].v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut maps: [UnsafeMap<i32, (i32, Tracked)>; 2] =
@@ -663,7 +703,7 @@ unsafe fn main_0() -> i32 {
             &mut _o,
         )
     });
-    cpp_swap_unsafe!(&mut maps[(0) as usize], &mut maps[(1) as usize]);
+    SwappableUnsafe::swap(&mut *(&mut maps[(0) as usize]), &mut maps[(1) as usize]);
     assert!(
         ((maps[(0) as usize].len()) == (1_usize))
             && (((*maps[(0) as usize].subscript_move(
@@ -699,7 +739,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_c2 = std::mem::DropGuard::new(&raw mut c2, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
-    cpp_swap_unsafe!(&mut c1, &mut c2);
+    SwappableUnsafe::swap(&mut *(&mut c1), &mut c2);
     assert!(((c1.v) == (2)) && ((c2.v) == (1)));
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (3))
@@ -720,7 +760,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_cp = std::mem::DropGuard::new(&raw mut cp, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
-    cpp_swap_unsafe!(&mut cp.x, &mut cp.y);
+    SwappableUnsafe::swap(&mut *(&mut cp.x), &mut cp.y);
     assert!(((cp.x.v) == (4)) && ((cp.y.v) == (3)));
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (6))
@@ -738,7 +778,7 @@ unsafe fn main_0() -> i32 {
             __v
         },
     ];
-    cpp_swap_unsafe!(&mut carr[(0) as usize], &mut carr[(1) as usize]);
+    SwappableUnsafe::swap(&mut *(&mut carr[(0) as usize]), &mut carr[(1) as usize]);
     assert!(((carr[(0) as usize].v) == (6)) && ((carr[(1) as usize].v) == (5)));
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (9))
@@ -760,7 +800,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_mv2 = std::mem::DropGuard::new(&raw mut mv2, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
-    cpp_swap_unsafe!(&mut mv1, &mut mv2);
+    SwappableUnsafe::swap(&mut *(&mut mv1), &mut mv2);
     assert!(((mv1.v) == (2)) && ((mv2.v) == (1)));
     assert!((unsafe { swapped_once_6() }));
     let mut mp: MovedPair = MovedPair {
@@ -778,7 +818,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_mp = std::mem::DropGuard::new(&raw mut mp, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
-    cpp_swap_unsafe!(&mut mp.x, &mut mp.y);
+    SwappableUnsafe::swap(&mut *(&mut mp.x), &mut mp.y);
     assert!(((mp.x.v) == (4)) && ((mp.y.v) == (3)));
     assert!((unsafe { swapped_once_6() }));
     let mut marr: [Moved; 2] = [
@@ -793,10 +833,10 @@ unsafe fn main_0() -> i32 {
             __v
         },
     ];
-    cpp_swap_unsafe!(&mut marr[(0) as usize], &mut marr[(1) as usize]);
+    SwappableUnsafe::swap(&mut *(&mut marr[(0) as usize]), &mut marr[(1) as usize]);
     assert!(((marr[(0) as usize].v) == (6)) && ((marr[(1) as usize].v) == (5)));
     assert!((unsafe { swapped_once_6() }));
-    cpp_swap_unsafe!(&mut mv1, &mut mv1);
+    SwappableUnsafe::swap(&mut *(&mut mv1), &mut mv1);
     assert!(((mv1.v) == (2)));
     assert!((unsafe { swapped_once_6() }));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -806,7 +846,7 @@ unsafe fn main_0() -> i32 {
     let mut o2: Owner = Owner {
         p: Some(Box::new(2)),
     };
-    cpp_swap_unsafe!(&mut o1, &mut o2);
+    SwappableUnsafe::swap(&mut *(&mut o1), &mut o2);
     assert!(
         ((*o1
             .p

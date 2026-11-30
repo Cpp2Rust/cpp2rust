@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     CppFrom,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

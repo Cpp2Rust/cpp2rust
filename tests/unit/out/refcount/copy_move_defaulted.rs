@@ -23,6 +23,7 @@ pub struct Inner {
     Destructible,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(16)]
@@ -76,6 +77,7 @@ impl Default for Implicit {
     FnPtrArg,
     CppFrom,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -97,7 +99,7 @@ impl MoveAssignable for DefaultCopyUserMove {
         return (*this).clone();
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Swappable, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct UserCopyDefaultMove {
@@ -136,7 +138,7 @@ impl Clone for UserCopyDefaultMove {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Swappable)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(64)]
 pub struct Buffer {
@@ -185,7 +187,7 @@ impl Default for Buffer {
         { <Buffer>::zero_init() }
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Swappable)]
 #[byte_size(48)]
 pub struct Owner {
     #[offset(0)]
@@ -250,6 +252,7 @@ impl Default for Owner {
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(24)]
@@ -271,7 +274,9 @@ impl MoveAssignable for Copyable {
         return (*this).clone();
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable, Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(32)]
 pub struct Holder {

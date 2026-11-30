@@ -20,6 +20,7 @@ pub struct Outer_RunInfo {
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Outer {

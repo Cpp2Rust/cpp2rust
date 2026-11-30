@@ -2151,6 +2151,7 @@ pub fn test_stable_containers_58() {
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(24)]

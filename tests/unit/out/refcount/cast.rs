@@ -61,6 +61,7 @@ impl Default for Grid {
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(32)]

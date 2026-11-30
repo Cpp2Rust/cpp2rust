@@ -13,7 +13,7 @@ pub struct Inner {
     pub y: i32,
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, SwappableUnsafe, Default)]
 pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }

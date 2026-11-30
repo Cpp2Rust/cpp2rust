@@ -22,6 +22,7 @@ pub fn copy_0(mut copy_vector: Vec<i32>) {}
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(48)]

@@ -1973,6 +1973,7 @@ pub unsafe fn test_stable_containers_58() {
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Counts_59 {

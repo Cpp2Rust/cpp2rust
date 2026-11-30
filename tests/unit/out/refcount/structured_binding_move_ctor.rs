@@ -13,7 +13,15 @@ thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssignable, MoveAssignable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Movable {
@@ -58,6 +66,7 @@ impl Clone for Movable {
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(48)]

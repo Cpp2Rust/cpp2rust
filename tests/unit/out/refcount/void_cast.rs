@@ -16,6 +16,7 @@ pub fn unused_param_0(mut x: i32) {}
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(24)]
@@ -52,7 +53,7 @@ pub struct Holder {
     #[offset(0)]
     pub field: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Swappable, Default)]
 #[byte_size(8)]
 pub struct NonCopyable {
     #[offset(0)]

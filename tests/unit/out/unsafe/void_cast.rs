@@ -15,6 +15,7 @@ pub unsafe fn unused_param_0(mut x: i32) {}
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct NonTrivial {
@@ -47,7 +48,7 @@ pub struct Holder {
     pub field: i32,
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, SwappableUnsafe, Default)]
 pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }

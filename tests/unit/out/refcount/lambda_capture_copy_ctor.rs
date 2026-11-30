@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssignable, MoveAssignable)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssignable, MoveAssignable, Swappable,
+)]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
@@ -60,6 +62,7 @@ thread_local!(
     Destructible,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
 )]
 #[byte_size(1)]
 pub struct Dropped {}

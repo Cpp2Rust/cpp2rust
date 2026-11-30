@@ -17,6 +17,7 @@ thread_local!(
     FnPtrArg,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(8)]

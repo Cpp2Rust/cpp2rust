@@ -23,6 +23,7 @@ pub struct Point {
     FnPtrArg,
     CopyConstructible,
     CopyAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(48)]

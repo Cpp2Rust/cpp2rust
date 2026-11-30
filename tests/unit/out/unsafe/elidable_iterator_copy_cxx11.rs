@@ -38,7 +38,7 @@ unsafe fn main_0() -> i32 {
         let __n = v.end().iter_distance(&__tmp_2);
         for __i in (1..__n).rev() {
             let __j = libc::rand() as isize % (__i + 1);
-            cpp_swap_unsafe!(__tmp_2.iter_at(__i), __tmp_2.iter_at(__j));
+            SwappableUnsafe::swap(&mut *__tmp_2.iter_at(__i), __tmp_2.iter_at(__j));
         }
     };
     {

@@ -22,6 +22,7 @@ thread_local!(
     Destructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(20)]

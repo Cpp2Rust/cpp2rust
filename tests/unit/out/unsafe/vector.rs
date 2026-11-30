@@ -20,6 +20,7 @@ pub unsafe fn copy_0(mut copy_vector: Vec<i32>) {}
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct Foo {

@@ -80,7 +80,7 @@ pub fn make_temporary_5() -> Temporary {
 pub fn make_nested_6() -> Nested {
     return <Nested>::default();
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Swappable)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]

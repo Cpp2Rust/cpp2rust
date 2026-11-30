@@ -22,6 +22,7 @@ pub unsafe fn test_0() {
     CppFromUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -65,6 +66,7 @@ impl Clone for p6_forward_like_Movable {
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
 )]
 pub struct p6_forward_like_Holder {
     pub member: p6_forward_like_Movable,
@@ -178,6 +180,7 @@ pub unsafe fn test_4() {
     CppFromUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct p10_forward_in_template_A {
@@ -259,6 +262,7 @@ pub unsafe fn test_7() {
     CppFromUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -302,6 +306,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     CppFromUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
