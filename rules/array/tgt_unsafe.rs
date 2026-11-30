@@ -39,16 +39,21 @@ fn f3<T1, const T2: usize>(a0: &mut [T1; T2]) -> *mut T1 {
     a0.as_mut_ptr()
 }
 
-unsafe fn f4<T1: MoveCtorUnsafe, const T2: usize>(a0: &mut [T1; T2]) -> [T1; T2] {
-    std::array::from_fn(|__i| T1::move_ctor(&mut a0[__i]))
+unsafe fn f4<T1: MoveConstructibleUnsafe, const T2: usize>(a0: &mut [T1; T2]) -> [T1; T2] {
+    let mut __v = std::mem::MaybeUninit::<[T1; T2]>::uninit();
+    let __p = __v.as_mut_ptr() as *mut T1;
+    for __i in 0..T2 {
+        (*__p.add(__i)).move_constructor(&mut a0[__i]);
+    }
+    __v.assume_init()
 }
 
-unsafe fn f5<'a, T1: MoveAssignUnsafe, const T2: usize>(
+unsafe fn f5<'a, T1: MoveAssignableUnsafe, const T2: usize>(
     a0: &'a mut [T1; T2],
     a1: &mut [T1; T2],
 ) -> &'a mut [T1; T2] {
     for __i in 0..T2 {
-        T1::move_assign(&mut a0[__i], &mut a1[__i]);
+        a0[__i].move_assign(&mut a1[__i]);
     }
     a0
 }
@@ -57,12 +62,12 @@ fn f6<T1: Clone, const T2: usize>(a0: [T1; T2]) -> [T1; T2] {
     a0.clone()
 }
 
-unsafe fn f7<'a, T1: CopyAssignUnsafe, const T2: usize>(
+unsafe fn f7<'a, T1: CopyAssignableUnsafe, const T2: usize>(
     a0: &'a mut [T1; T2],
     a1: &[T1; T2],
 ) -> &'a mut [T1; T2] {
     for __i in 0..T2 {
-        T1::copy_assign(&mut a0[__i], &a1[__i]);
+        a0[__i].copy_assign(&a1[__i]);
     }
     a0
 }

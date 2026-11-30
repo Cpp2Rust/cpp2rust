@@ -269,7 +269,6 @@ impl Clone for OutOfLine {
         }
     }
 }
-impl CopyConstructibleUnsafe for OutOfLine {}
 #[repr(C)]
 #[derive(
     VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveConstructibleUnsafe, MoveAssignableUnsafe,
