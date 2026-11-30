@@ -30,46 +30,43 @@ use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Decay, Ptr, Value};
 use crate::reinterpret::ByteRepr;
 
-// The C++ destructor of a type, in the refcount model, for the types that
-// have one. Records implement it with #[derive(Destructible)].
+// The C++ destructor of a type, in the refcount model.
 pub trait Destructible: Sized {
-    fn destroy(p: Ptr<Self>);
+    fn destroy(this: &Ptr<Self>);
 }
 
-// The C++ destructor of a type, in the unsafe model. Records implement it
-// with #[derive(DestructibleUnsafe)].
+// The C++ destructor of a type, in the unsafe model.
 pub trait DestructibleUnsafe: Sized {
     /// # Safety
-    /// `p` must point to a live value.
-    unsafe fn destroy(p: *mut Self);
+    /// `self` must be a live value.
+    unsafe fn destroy(&mut self);
 }
 
 impl<T: FnSig> Destructible for FnPtr<T> {
-    fn destroy(p: Ptr<Self>) {
-        p.with(|f| f.destroy())
+    fn destroy(this: &Ptr<Self>) {
+        this.with(|f| f.destroy())
     }
 }
 
 impl<T: FnSig> DestructibleUnsafe for FnPtr<T> {
-    unsafe fn destroy(p: *mut Self) {
-        unsafe { (*p).destroy() }
+    unsafe fn destroy(&mut self) {
+        FnPtr::destroy(self)
     }
 }
 
 impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
-    fn destroy(p: Ptr<Self>) {
-        let elems = p.decay();
+    fn destroy(this: &Ptr<Self>) {
+        let elems = this.decay();
         for i in (0..elems.len()).rev() {
-            T::destroy(elems.offset(i));
+            T::destroy(&elems.offset(i));
         }
     }
 }
 
 impl<T: DestructibleUnsafe, const N: usize> DestructibleUnsafe for [T; N] {
-    unsafe fn destroy(p: *mut Self) {
-        let p = p as *mut T;
-        for i in (0..N).rev() {
-            unsafe { T::destroy(p.add(i)) }
+    unsafe fn destroy(&mut self) {
+        for elem in self.iter_mut().rev() {
+            unsafe { DestructibleUnsafe::destroy(elem) }
         }
     }
 }
@@ -167,7 +164,7 @@ impl<T: Destructible> DestroyElems for &&Capture<'_, Value<Box<[T]>>> {
     fn destroy_capture(&self) {
         let p: Ptr<T> = self.0.decay();
         for i in (0..self.0.borrow().len()).rev() {
-            T::destroy(p.offset(i));
+            T::destroy(&p.offset(i));
         }
     }
 }
@@ -178,7 +175,7 @@ pub trait DestroyWithDtor {
 
 impl<T: Destructible> DestroyWithDtor for &Capture<'_, Value<T>> {
     fn destroy_capture(&self) {
-        T::destroy(AsPointer::<T>::as_pointer(self.0))
+        T::destroy(&AsPointer::<T>::as_pointer(self.0))
     }
 }
 
@@ -268,7 +265,7 @@ pub trait DestroyWithDtorUnsafe {
 
 impl<T: DestructibleUnsafe> DestroyWithDtorUnsafe for &CaptureUnsafe<T> {
     unsafe fn destroy_capture(&self) {
-        unsafe { T::destroy(self.0) }
+        unsafe { DestructibleUnsafe::destroy(&mut *self.0) }
     }
 }
 

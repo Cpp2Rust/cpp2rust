@@ -37,7 +37,6 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
         quote! {
             impl #impl_generics ::libcc2rs::SwappableUnsafe for #name #ty_generics #where_clause {
                 unsafe fn swap(&mut self, other: *mut Self) {
-                    use ::libcc2rs::__swap::{DestroyNoneUnsafe as _, DestroyWithDtorUnsafe as _};
                     let mut tmp = ::std::mem::MaybeUninit::<Self>::uninit();
                     unsafe {
                         ::libcc2rs::MoveConstructibleUnsafe::move_constructor(
@@ -46,7 +45,7 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
                         );
                         ::libcc2rs::MoveAssignableUnsafe::move_assign(self, other);
                         ::libcc2rs::MoveAssignableUnsafe::move_assign(&mut *other, tmp.as_mut_ptr());
-                        (&&::libcc2rs::__swap::DestroyUnsafe(tmp.as_mut_ptr())).destroy();
+                        <Self as ::libcc2rs::DestructibleUnsafe>::destroy(&mut *tmp.as_mut_ptr());
                     }
                 }
             }
@@ -55,7 +54,6 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
         quote! {
             impl #impl_generics ::libcc2rs::Swappable for #name #ty_generics #where_clause {
                 fn swap(this: &::libcc2rs::Ptr<Self>, other: ::libcc2rs::Ptr<Self>) {
-                    use ::libcc2rs::__swap::{DestroyNone as _, DestroyWithDtor as _};
                     let tmp: ::libcc2rs::Value<Self> = ::std::rc::Rc::new(::std::cell::RefCell::new(
                         <Self as ::libcc2rs::ZeroInitialization>::zero_init(),
                     ));
@@ -63,7 +61,7 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
                     ::libcc2rs::MoveConstructible::move_constructor(&tmp, this.clone());
                     ::libcc2rs::MoveAssignable::move_assign(this, other.clone());
                     ::libcc2rs::MoveAssignable::move_assign(&other, tmp.clone());
-                    (&&::libcc2rs::__swap::Destroy(&tmp)).destroy();
+                    <Self as ::libcc2rs::Destructible>::destroy(&tmp);
                 }
             }
         }

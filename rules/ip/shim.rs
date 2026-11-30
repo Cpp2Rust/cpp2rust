@@ -1,16 +1,16 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{ByteRepr, Copyable, Ptr, Record, ZeroInitialization};
+use crate::{ByteRepr, Copyable, Destructible, Ptr, Record, ZeroInitialization};
 
-#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, Copyable)]
+#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, Copyable, Destructible)]
 #[byte_size(4)]
 pub struct InAddr {
     #[offset(0)]
     pub s_addr: u32,
 }
 
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, Copyable)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, Copyable, Destructible)]
 #[byte_size(16)]
 pub struct In6Addr {
     #[offset(0)]

@@ -4,15 +4,13 @@
 // cpp_move!(p), or cpp_move_unsafe!(p), constructs a value from the one that
 // p points to as C++ does with T(std::move(*p)): with the move constructor
 // (MoveConstructible), or else with the copy constructor (Clone), as picked
-// by autoref specialization. Destroy destroys a temporary with its destructor,
-// if any (Destructible).
+// by autoref specialization.
 
 #![allow(private_bounds, clippy::missing_safety_doc)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::constructor::{MoveConstructible, MoveConstructibleUnsafe};
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
@@ -92,26 +90,6 @@ impl<T> ConstructNone<T> for &Construct<'_, T> {
     }
 }
 
-pub struct Destroy<'a, T>(pub &'a Ptr<T>);
-
-pub trait DestroyWithDtor {
-    fn destroy(self);
-}
-
-pub trait DestroyNone {
-    fn destroy(self);
-}
-
-impl<T: Destructible> DestroyWithDtor for &&Destroy<'_, T> {
-    fn destroy(self) {
-        T::destroy(self.0.clone())
-    }
-}
-
-impl<T> DestroyNone for &Destroy<'_, T> {
-    fn destroy(self) {}
-}
-
 pub struct ConstructUnsafe<T>(pub *mut T);
 
 pub trait ConstructMoveUnsafe<T> {
@@ -142,24 +120,4 @@ impl<T> ConstructNoneUnsafe<T> for &ConstructUnsafe<T> {
     unsafe fn construct(self) -> T {
         not_movable()
     }
-}
-
-pub struct DestroyUnsafe<T>(pub *mut T);
-
-pub trait DestroyWithDtorUnsafe {
-    unsafe fn destroy(self);
-}
-
-pub trait DestroyNoneUnsafe {
-    unsafe fn destroy(self);
-}
-
-impl<T: DestructibleUnsafe> DestroyWithDtorUnsafe for &&DestroyUnsafe<T> {
-    unsafe fn destroy(self) {
-        unsafe { T::destroy(self.0) }
-    }
-}
-
-impl<T> DestroyNoneUnsafe for &DestroyUnsafe<T> {
-    unsafe fn destroy(self) {}
 }

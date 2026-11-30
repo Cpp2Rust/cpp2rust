@@ -235,15 +235,8 @@ pub fn derive_move_assignable_unsafe(input: TokenStream) -> TokenStream {
     constructor::expand(input, "move", true, true)
 }
 
-//     #[derive(Destructible)]
-//     pub struct S { ... }
-//     impl SImpl for Ptr<S> {
-//         fn destructor(&self) { ... }
-//     }
-//
-// Implements libcc2rs::Destructible for S with its destructor, through which
-// the translation destroys every object of type S. DestructibleUnsafe is the
-// same for the unsafe model, whose destructor is a method of S.
+// Implements libcc2rs::Destructible, or DestructibleUnsafe, for S with an
+// empty destructor.
 
 #[proc_macro_derive(Destructible)]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {

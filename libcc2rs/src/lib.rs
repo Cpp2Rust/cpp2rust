@@ -61,7 +61,7 @@ mod initialization;
 pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 
 mod swap;
-// Used by cpp_move!, cpp_move_unsafe! and the Swappable derives.
+// Used by cpp_move! and cpp_move_unsafe!.
 #[doc(hidden)]
 pub mod __swap {
     pub use crate::swap::*;

@@ -2,12 +2,12 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ByteRepr, Copyable, Ptr, Record, Sockaddr, SockaddrIn, SockaddrIn6, SockaddrStorage,
-    ZeroInitialization,
+    ByteRepr, Copyable, Destructible, Ptr, Record, Sockaddr, SockaddrIn, SockaddrIn6,
+    SockaddrStorage, ZeroInitialization,
 };
 use std::mem::{offset_of, size_of};
 
-#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, Copyable)]
+#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, Copyable, Destructible)]
 #[byte_size(size_of::<::libc::ifaddrs>())]
 pub struct Ifaddrs {
     #[offset(offset_of!(::libc::ifaddrs, ifa_next))]
