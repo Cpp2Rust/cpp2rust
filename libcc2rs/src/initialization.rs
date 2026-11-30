@@ -19,35 +19,41 @@ pub trait ZeroInitializationUnsafe: Sized {
 }
 
 macro_rules! impl_zero_init {
-    ($($ty:ty => $value:expr),* $(,)?) => {$(
+    ($($ty:ty),* $(,)?) => {$(
         impl ZeroInitialization for $ty {
             #[inline]
             fn zero_init() -> Self {
-                $value
+                Default::default()
             }
         }
     )*};
 }
 
 impl_zero_init!(
-    () => (),
-    bool => false,
-    u8 => 0,
-    i8 => 0,
-    u16 => 0,
-    i16 => 0,
-    u32 => 0,
-    i32 => 0,
-    u64 => 0,
-    i64 => 0,
-    u128 => 0,
-    i128 => 0,
-    usize => 0,
-    isize => 0,
-    f32 => 0.0,
-    f64 => 0.0,
-    std::cmp::Ordering => std::cmp::Ordering::Equal,
+    (),
+    bool,
+    u8,
+    i8,
+    u16,
+    i16,
+    u32,
+    i32,
+    u64,
+    i64,
+    u128,
+    i128,
+    usize,
+    isize,
+    f32,
+    f64,
 );
+
+impl ZeroInitialization for std::cmp::Ordering {
+    #[inline]
+    fn zero_init() -> Self {
+        std::cmp::Ordering::Equal
+    }
+}
 
 impl<T> ZeroInitialization for Option<T> {
     #[inline]
