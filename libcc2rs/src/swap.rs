@@ -10,13 +10,13 @@
 // `(&&&Construct(..)).construct()`, `(&&&&&Assign(..)).assign()` and
 // `(&&Destroy(..)).destroy()`, and autoref specialization picks, among the
 // impls below, the one with the most `&`s whose bounds the type satisfies:
-//   - the temporary is made with the move constructor (MoveCtor), or else
-//     with the copy constructor (Clone);
-//   - a value is assigned with the move assignment operator (MoveAssign), or
-//     else with the copy assignment operator (CopyAssign), as C++ copies the
-//     types without one; the other types are assigned as a whole, by moving
-//     the value with the move constructor (MoveCtor), or else by copying it
-//     (Clone);
+//   - the temporary is made with the move constructor (MoveConstructible),
+//     or else with the copy constructor (Clone);
+//   - a value is assigned with the move assignment operator (MoveAssignable),
+//     or else with the copy assignment operator (CopyAssignable), as C++
+//     copies the types without one; the other types are assigned as a whole,
+//     by moving the value with the move constructor (MoveConstructible), or
+//     else by copying it (Clone);
 //   - the temporary is destroyed with the destructor, if any (Destructible).
 // The values are accessed one at a time, so they may be in the same
 // allocation, e.g., two fields of a struct.
@@ -31,10 +31,12 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use crate::capture::{
-    CopyAssign, CopyAssignUnsafe, Destructible, DestructibleUnsafe, MoveAssign, MoveAssignUnsafe,
-    MoveCtor, MoveCtorUnsafe,
+use crate::capture::{Destructible, DestructibleUnsafe};
+use crate::constructor::{
+    CopyAssignable, CopyAssignableUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
+    MoveConstructibleUnsafe,
 };
+use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reinterpret::ByteRepr;
 
@@ -108,14 +110,17 @@ macro_rules! cpp_move_unsafe {
 
 // Whether the type has none of the special members that the swap calls.
 macro_rules! trivial {
-    ($wrapper:ident, $ptr:ty, $none:ident, $($tr:ident: $bound:ident for $recv:ty),*) => {
+    ($wrapper:ident, $ptr:ty, $none:ident, $($tr:ident: $bty:ty: $bound:ident for $recv:ty),*) => {
         pub struct $wrapper<'a, T>(pub &'a $ptr);
         $(
             pub trait $tr {
                 fn trivial(self) -> bool;
             }
 
-            impl<T: $bound> $tr for $recv {
+            impl<T> $tr for $recv
+            where
+                $bty: $bound,
+            {
                 fn trivial(self) -> bool {
                     false
                 }
@@ -135,17 +140,17 @@ macro_rules! trivial {
 }
 
 trivial!(Trivial, Ptr<T>, HasNone,
-    HasMoveCtor: MoveCtor for &&&&&Trivial<'_, T>,
-    HasMoveAssign: MoveAssign for &&&&Trivial<'_, T>,
-    HasCopyAssign: CopyAssign for &&&Trivial<'_, T>,
-    HasDestructor: Destructible for &&Trivial<'_, T>
+    HasMoveCtor: T: MoveConstructible for &&&&&Trivial<'_, T>,
+    HasMoveAssign: T: MoveAssignable for &&&&Trivial<'_, T>,
+    HasCopyAssign: T: CopyAssignable for &&&Trivial<'_, T>,
+    HasDestructor: T: Destructible for &&Trivial<'_, T>
 );
 
 trivial!(TrivialUnsafe, *mut T, HasNoneUnsafe,
-    HasMoveCtorUnsafe: MoveCtorUnsafe for &&&&&TrivialUnsafe<'_, T>,
-    HasMoveAssignUnsafe: MoveAssignUnsafe for &&&&TrivialUnsafe<'_, T>,
-    HasCopyAssignUnsafe: CopyAssignUnsafe for &&&TrivialUnsafe<'_, T>,
-    HasDestructorUnsafe: DestructibleUnsafe for &&TrivialUnsafe<'_, T>
+    HasMoveCtorUnsafe: T: MoveConstructibleUnsafe for &&&&&TrivialUnsafe<'_, T>,
+    HasMoveAssignUnsafe: T: MoveAssignableUnsafe for &&&&TrivialUnsafe<'_, T>,
+    HasCopyAssignUnsafe: T: CopyAssignableUnsafe for &&&TrivialUnsafe<'_, T>,
+    HasDestructorUnsafe: T: DestructibleUnsafe for &&TrivialUnsafe<'_, T>
 );
 
 #[cold]
@@ -187,6 +192,20 @@ pub fn pointer<T>(value: &Value<T>) -> Ptr<T> {
     <Value<T> as AsPointer<T>>::as_pointer(value)
 }
 
+fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>) -> T {
+    let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
+    T::move_constructor(&pointer(&dst), src.clone());
+    Rc::try_unwrap(dst).ok().unwrap().into_inner()
+}
+
+unsafe fn move_constructed_unsafe<T: MoveConstructibleUnsafe>(src: *mut T) -> T {
+    let mut dst = std::mem::MaybeUninit::<T>::uninit();
+    unsafe {
+        (*dst.as_mut_ptr()).move_constructor(src);
+        dst.assume_init()
+    }
+}
+
 pub struct Construct<'a, T>(pub &'a Ptr<T>);
 
 pub trait ConstructMove<T> {
@@ -201,9 +220,9 @@ pub trait ConstructNone<T> {
     fn construct(self) -> T;
 }
 
-impl<T: MoveCtor> ConstructMove<T> for &&&Construct<'_, T> {
+impl<T: ZeroInitialization + MoveConstructible> ConstructMove<T> for &&&Construct<'_, T> {
     fn construct(self) -> T {
-        T::move_ctor(self.0.clone())
+        move_constructed(self.0)
     }
 }
 
@@ -242,21 +261,21 @@ pub trait AssignNone {
     fn assign(self);
 }
 
-impl<T: MoveAssign> AssignMove for &&&&&Assign<'_, T> {
+impl<T: MoveAssignable> AssignMove for &&&&&Assign<'_, T> {
     fn assign(self) {
-        T::move_assign(self.0, self.1.clone())
+        T::move_assign(self.0, self.1.clone());
     }
 }
 
-impl<T: CopyAssign> AssignCopy for &&&&Assign<'_, T> {
+impl<T: CopyAssignable> AssignCopy for &&&&Assign<'_, T> {
     fn assign(self) {
-        T::copy_assign(self.0, self.1.clone())
+        T::copy_assign(self.0, self.1.clone());
     }
 }
 
-impl<T: MoveCtor + ByteRepr> AssignMoveCtor for &&&Assign<'_, T> {
+impl<T: ZeroInitialization + MoveConstructible + ByteRepr> AssignMoveCtor for &&&Assign<'_, T> {
     fn assign(self) {
-        self.0.write(T::move_ctor(self.1.clone()))
+        self.0.write(move_constructed(self.1))
     }
 }
 
@@ -306,9 +325,9 @@ pub trait ConstructNoneUnsafe<T> {
     unsafe fn construct(self) -> T;
 }
 
-impl<T: MoveCtorUnsafe> ConstructMoveUnsafe<T> for &&&ConstructUnsafe<T> {
+impl<T: MoveConstructibleUnsafe> ConstructMoveUnsafe<T> for &&&ConstructUnsafe<T> {
     unsafe fn construct(self) -> T {
-        unsafe { T::move_ctor(self.0) }
+        unsafe { move_constructed_unsafe(self.0) }
     }
 }
 
@@ -346,21 +365,21 @@ pub trait AssignNoneUnsafe {
     unsafe fn assign(self);
 }
 
-impl<T: MoveAssignUnsafe> AssignMoveUnsafe for &&&&&AssignUnsafe<T> {
+impl<T: MoveAssignableUnsafe> AssignMoveUnsafe for &&&&&AssignUnsafe<T> {
     unsafe fn assign(self) {
-        unsafe { T::move_assign(self.0, self.1) }
+        unsafe { (*self.0).move_assign(self.1) };
     }
 }
 
-impl<T: CopyAssignUnsafe> AssignCopyUnsafe for &&&&AssignUnsafe<T> {
+impl<T: CopyAssignableUnsafe> AssignCopyUnsafe for &&&&AssignUnsafe<T> {
     unsafe fn assign(self) {
-        unsafe { T::copy_assign(self.0, self.1) }
+        unsafe { (*self.0).copy_assign(self.1) };
     }
 }
 
-impl<T: MoveCtorUnsafe> AssignMoveCtorUnsafe for &&&AssignUnsafe<T> {
+impl<T: MoveConstructibleUnsafe> AssignMoveCtorUnsafe for &&&AssignUnsafe<T> {
     unsafe fn assign(self) {
-        unsafe { *self.0 = T::move_ctor(self.1) }
+        unsafe { *self.0 = move_constructed_unsafe(self.1) }
     }
 }
 

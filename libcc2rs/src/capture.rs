@@ -7,7 +7,7 @@
 // specialization picks, among the impls below, the one with the most `&`s
 // whose bounds the capture's type satisfies:
 //   - a lambda (a FnPtr) is copied and moved with its own constructors;
-//   - a type with a C++ move constructor (MoveCtor) is moved with it;
+//   - a type with a C++ move constructor (MoveConstructible) is moved with it;
 //   - any other type is copied with Clone, also when it is moved, as C++
 //     copies the types without a move constructor;
 //   - a type that is not Clone is not copyable, and neither is the lambda,
@@ -20,119 +20,15 @@
 #![allow(private_bounds, clippy::missing_safety_doc)]
 
 use std::cell::RefCell;
-use std::collections::BTreeMap;
 use std::rc::Rc;
 
+use crate::constructor::{
+    CopyConstructible, CopyConstructibleUnsafe, MoveConstructible, MoveConstructibleUnsafe,
+};
 use crate::fn_ptr::{FnPtr, FnSig};
+use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Decay, Ptr, Value};
 use crate::reinterpret::ByteRepr;
-use crate::{Map, UnsafeMap};
-
-// The C++ move constructor of a type, in the refcount model, for the types
-// whose move isn't a copy. Records implement it with #[derive(MoveCtor)].
-pub trait MoveCtor: Sized {
-    fn move_ctor(src: Ptr<Self>) -> Self;
-}
-
-// The C++ move constructor of a type, in the unsafe model. Records implement
-// it with #[derive(MoveCtorUnsafe)].
-pub trait MoveCtorUnsafe: Sized {
-    /// # Safety
-    /// `src` must point to a live value.
-    unsafe fn move_ctor(src: *mut Self) -> Self;
-}
-
-// The C++ copy assignment operator of a type, in the refcount model, for the
-// types whose copy assignment isn't an assignment of a clone. Records
-// implement it with #[derive(CopyAssign)].
-pub trait CopyAssign: Sized {
-    fn copy_assign(dst: &Ptr<Self>, src: Ptr<Self>);
-}
-
-// The C++ copy assignment operator of a type, in the unsafe model. Records
-// implement it with #[derive(CopyAssignUnsafe)].
-pub trait CopyAssignUnsafe: Sized {
-    /// # Safety
-    /// `dst` and `src` must point to live values.
-    unsafe fn copy_assign(dst: *mut Self, src: *const Self);
-}
-
-// The C++ move assignment operator of a type, in the refcount model, for the
-// types whose move assignment isn't an assignment of a moved value. Records
-// implement it with #[derive(MoveAssign)].
-pub trait MoveAssign: Sized {
-    fn move_assign(dst: &Ptr<Self>, src: Ptr<Self>);
-}
-
-// The C++ move assignment operator of a type, in the unsafe model. Records
-// implement it with #[derive(MoveAssignUnsafe)].
-pub trait MoveAssignUnsafe: Sized {
-    /// # Safety
-    /// `dst` and `src` must point to live values.
-    unsafe fn move_assign(dst: *mut Self, src: *mut Self);
-}
-
-impl<T: FnSig> MoveCtor for FnPtr<T> {
-    fn move_ctor(src: Ptr<Self>) -> Self {
-        src.with(FnPtr::move_from)
-    }
-}
-
-impl<T: FnSig> MoveCtorUnsafe for FnPtr<T> {
-    unsafe fn move_ctor(src: *mut Self) -> Self {
-        unsafe { (*src).move_from() }
-    }
-}
-
-// The library types whose move leaves the source empty.
-macro_rules! impl_move_ctor_by_take {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> MoveCtor for $ty
-        where
-            Self: ByteRepr,
-        {
-            fn move_ctor(src: Ptr<Self>) -> Self {
-                src.with_mut(std::mem::take)
-            }
-        }
-
-        impl<$($param),*> MoveCtorUnsafe for $ty {
-            unsafe fn move_ctor(src: *mut Self) -> Self {
-                std::mem::take(unsafe { &mut *src })
-            }
-        }
-    )*};
-}
-
-impl_move_ctor_by_take!(
-    <T> Vec<T>,
-    <K, V> BTreeMap<K, V>,
-    <K, T> Map<K, T>,
-    <K, T> UnsafeMap<K, T>,
-);
-
-// unique_ptr.
-impl<T> MoveCtor for Option<Value<T>>
-where
-    Self: ByteRepr,
-{
-    fn move_ctor(src: Ptr<Self>) -> Self {
-        src.with_mut(Option::take)
-    }
-}
-
-impl<T: ?Sized> MoveCtorUnsafe for Option<Box<T>> {
-    unsafe fn move_ctor(src: *mut Self) -> Self {
-        unsafe { (*src).take() }
-    }
-}
-
-impl<T: MoveCtorUnsafe, const N: usize> MoveCtorUnsafe for [T; N] {
-    unsafe fn move_ctor(src: *mut Self) -> Self {
-        let src = src as *mut T;
-        std::array::from_fn(|i| unsafe { T::move_ctor(src.add(i)) })
-    }
-}
 
 // The C++ destructor of a type, in the refcount model, for the types that
 // have one. Records implement it with #[derive(Destructible)].
@@ -187,7 +83,12 @@ pub trait CopyLambda<T> {
 
 impl<S: FnSig> CopyLambda<Value<FnPtr<S>>> for &&Capture<'_, Value<FnPtr<S>>> {
     fn copy_capture(&self) -> Value<FnPtr<S>> {
-        Rc::new(RefCell::new(self.0.borrow().copy_from()))
+        let dst: Value<FnPtr<S>> = Rc::new(RefCell::new(FnPtr::zero_init()));
+        CopyConstructible::copy_constructor(
+            &AsPointer::<FnPtr<S>>::as_pointer(&dst),
+            AsPointer::<FnPtr<S>>::as_pointer(self.0),
+        );
+        dst
     }
 }
 
@@ -217,29 +118,18 @@ impl<T> CopyNone<T> for Capture<'_, T> {
     }
 }
 
-pub trait MoveElems<T> {
-    fn move_capture(&self) -> T;
-}
-
-impl<T: MoveCtor> MoveElems<Value<Box<[T]>>> for &&&Capture<'_, Value<Box<[T]>>> {
-    fn move_capture(&self) -> Value<Box<[T]>> {
-        let src: Ptr<T> = self.0.decay();
-        let len = self.0.borrow().len();
-        Rc::new(RefCell::new(
-            (0..len).map(|i| T::move_ctor(src.offset(i))).collect(),
-        ))
-    }
-}
-
 pub trait MoveWithCtor<T> {
     fn move_capture(&self) -> T;
 }
 
-impl<T: MoveCtor> MoveWithCtor<Value<T>> for &&Capture<'_, Value<T>> {
+impl<T: ZeroInitialization + MoveConstructible> MoveWithCtor<Value<T>> for &&Capture<'_, Value<T>> {
     fn move_capture(&self) -> Value<T> {
-        Rc::new(RefCell::new(T::move_ctor(AsPointer::<T>::as_pointer(
-            self.0,
-        ))))
+        let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
+        T::move_constructor(
+            &AsPointer::<T>::as_pointer(&dst),
+            AsPointer::<T>::as_pointer(self.0),
+        );
+        dst
     }
 }
 
@@ -310,7 +200,11 @@ pub trait CopyLambdaUnsafe<T> {
 
 impl<S: FnSig> CopyLambdaUnsafe<FnPtr<S>> for &&CaptureUnsafe<FnPtr<S>> {
     unsafe fn copy_capture(&self) -> FnPtr<S> {
-        unsafe { (*self.0).copy_from() }
+        let mut dst = std::mem::MaybeUninit::<FnPtr<S>>::uninit();
+        unsafe {
+            (*dst.as_mut_ptr()).copy_constructor(self.0);
+            dst.assume_init()
+        }
     }
 }
 
@@ -338,9 +232,13 @@ pub trait MoveWithCtorUnsafe<T> {
     unsafe fn move_capture(&self) -> T;
 }
 
-impl<T: MoveCtorUnsafe> MoveWithCtorUnsafe<T> for &&CaptureUnsafe<T> {
+impl<T: MoveConstructibleUnsafe> MoveWithCtorUnsafe<T> for &&CaptureUnsafe<T> {
     unsafe fn move_capture(&self) -> T {
-        unsafe { T::move_ctor(self.0) }
+        let mut dst = std::mem::MaybeUninit::<T>::uninit();
+        unsafe {
+            (*dst.as_mut_ptr()).move_constructor(self.0);
+            dst.assume_init()
+        }
     }
 }
 

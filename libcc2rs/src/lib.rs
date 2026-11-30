@@ -42,9 +42,12 @@ mod fn_ptr;
 pub use fn_ptr::{FnPtr, Generic};
 
 mod capture;
-pub use capture::{
-    CopyAssign, CopyAssignUnsafe, Destructible, DestructibleUnsafe, MoveAssign, MoveAssignUnsafe,
-    MoveCtor, MoveCtorUnsafe,
+pub use capture::{Destructible, DestructibleUnsafe};
+
+mod constructor;
+pub use constructor::{
+    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
+    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe,
 };
 
 mod cmp;
@@ -68,8 +71,8 @@ pub mod __capture {
     pub use crate::capture::{
         Capture, CaptureUnsafe, CopyClone, CopyCloneUnsafe, CopyLambda, CopyLambdaUnsafe, CopyNone,
         CopyNoneUnsafe, DestroyElems, DestroyNone, DestroyNoneUnsafe, DestroyWithDtor,
-        DestroyWithDtorUnsafe, MoveClone, MoveCloneUnsafe, MoveElems, MoveNone, MoveNoneUnsafe,
-        MoveWithCtor, MoveWithCtorUnsafe,
+        DestroyWithDtorUnsafe, MoveClone, MoveCloneUnsafe, MoveNone, MoveNoneUnsafe, MoveWithCtor,
+        MoveWithCtorUnsafe,
     };
 }
 
@@ -107,8 +110,8 @@ mod format;
 pub use format::*;
 
 pub use libcc2rs_macros::{
-    ByteRepr, CopyAssign, CopyAssignUnsafe, CppFrom, CppFromUnsafe, Destructible,
-    DestructibleUnsafe, FnPtrArg, MoveAssign, MoveAssignUnsafe, MoveCtor, MoveCtorUnsafe, Record,
-    VaArg, ZeroInitialization, ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe,
-    switch,
+    ByteRepr, CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
+    CppFrom, CppFromUnsafe, Destructible, DestructibleUnsafe, FnPtrArg, MoveAssignable,
+    MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record, VaArg,
+    ZeroInitialization, ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe, switch,
 };
