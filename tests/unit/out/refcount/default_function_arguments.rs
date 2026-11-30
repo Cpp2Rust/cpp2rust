@@ -43,11 +43,11 @@ pub fn by_ref_5(b: Ptr<Bar>) -> i32 {
     return b.with(|__s| __s.v);
 }
 thread_local!(
-    pub static global_bar_6: Value<Bar> = Rc::new(RefCell::new({
-        let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-        BarImpl::construct(&__v.as_pointer(), { 9 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    pub static global_bar_6: Value<Bar> = {
+        let __static = Rc::new(RefCell::new(<Bar>::zero_init()));
+        BarImpl::construct(&__static.as_pointer(), { 9 });
+        __static
+    };
 );
 pub fn by_global_ref_7(b: Ptr<Bar>) -> i32 {
     return b.with(|__s| __s.v);
@@ -74,12 +74,9 @@ fn main_0() -> i32 {
     let a: Value<i32> = Rc::new(RefCell::new(0));
     assert!(((({ baz_1((a.as_pointer()), Ptr::<i32>::null(),) }) as i32) == (false as i32)));
     assert!(((({ baz_1((a.as_pointer()), (a.as_pointer()),) }) as i32) == (true as i32)));
-    let mut b: Bar = {
-        let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-        BarImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((b.v == 1));
+    let b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
+    BarImpl::construct(&b.as_pointer(), { 1 });
+    assert!(({ (*b.borrow()).v } == 1));
     assert!(
         ({
             {
@@ -144,12 +141,9 @@ fn main_0() -> i32 {
             by_global_ref_7(_b.as_pointer())
         }) == 4)
     );
-    let mut h: Holder_int_ = {
-        let __v: Value<Holder_int_> = Rc::new(RefCell::new(<Holder_int_>::zero_init()));
-        Holder_int_Impl::construct(&__v.as_pointer(), { 4 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((h.v == 4));
+    let h: Value<Holder_int_> = Rc::new(RefCell::new(<Holder_int_>::zero_init()));
+    Holder_int_Impl::construct(&h.as_pointer(), { 4 });
+    assert!(({ (*h.borrow()).v } == 4));
     assert!((({ shifted_8(3, -1_i32,) }) == 2));
     assert!((({ shifted_8(3, 4,) }) == 7));
     assert!(

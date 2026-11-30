@@ -34,21 +34,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let b: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let c: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct(&a.as_pointer(), { 1 });
+    let b: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct(&b.as_pointer(), { 2 });
+    let c: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct(&c.as_pointer(), { 1 });
     assert!(({ operator_eq_0(a.as_pointer(), c.as_pointer(),) }));
     assert!(({ operator_lt_1(a.as_pointer(), b.as_pointer(),) }));
     assert!(!({ operator_lt_1(b.as_pointer(), a.as_pointer(),) }));

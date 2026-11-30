@@ -196,9 +196,9 @@ impl RefBool {
 }
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: RefBool = <RefBool>::zero_init();
-        RefBool::construct(&mut __v, { true });
-        __v
+        let mut __static = <RefBool>::zero_init();
+        RefBool::construct(&mut __static, { true });
+        __static
     }
 });
 #[repr(C)]

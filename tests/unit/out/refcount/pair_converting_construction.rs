@@ -258,12 +258,9 @@ fn main_0() -> i32 {
     ));
     assert!(({ (*(*from_moved_by_value_pair.borrow()).0.borrow()).value } == 14));
     assert!(({ (*(*from_moved_by_value_pair.borrow()).1.borrow()).value } == 15));
-    let mut defaulted: Fallback = {
-        let __v: Value<Fallback> = Rc::new(RefCell::new(<Fallback>::zero_init()));
-        FallbackImpl::construct(&__v.as_pointer(), { -1_i32 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((defaulted.value == -1_i32));
+    let defaulted: Value<Fallback> = Rc::new(RefCell::new(<Fallback>::zero_init()));
+    FallbackImpl::construct(&defaulted.as_pointer(), { -1_i32 });
+    assert!(({ (*defaulted.borrow()).value } == -1_i32));
     let from_defaulted_ctor: Value<(Value<Fallback>, Value<i64>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(<Fallback as CppFrom<i32>>::cpp_from(
             (*ints.borrow()).0.as_pointer(),
@@ -295,16 +292,10 @@ fn main_0() -> i32 {
     )));
     assert!(({ (*(*from_template_ctor.borrow()).0.borrow()).code } == 110));
     assert!(({ (*(*from_template_ctor.borrow()).1.borrow()).code } == 111));
-    let lvalue_source: Value<Celsius> = Rc::new(RefCell::new({
-        let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-        CelsiusImpl::construct(&__v.as_pointer(), { 16 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let moved_source: Value<Celsius> = Rc::new(RefCell::new({
-        let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-        CelsiusImpl::construct(&__v.as_pointer(), { 17 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let lvalue_source: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
+    CelsiusImpl::construct(&lvalue_source.as_pointer(), { 16 });
+    let moved_source: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
+    CelsiusImpl::construct(&moved_source.as_pointer(), { 17 });
     let forwarded_records: Value<(Value<Label>, Value<Owner>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Label> = Rc::new(RefCell::new(<Label>::zero_init()));

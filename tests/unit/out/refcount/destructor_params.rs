@@ -56,11 +56,8 @@ fn main_0() -> i32 {
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 5));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        let h: Value<Holder> = Rc::new(RefCell::new({
-            let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-            HolderImpl::construct(&__v.as_pointer(), { S { v: 3 } });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+        HolderImpl::construct(&h.as_pointer(), { S { v: 3 } });
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 3)
         );

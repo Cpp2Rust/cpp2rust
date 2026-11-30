@@ -80,11 +80,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let lvalue: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&__v.as_pointer(), { 7 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let lvalue: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&lvalue.as_pointer(), { 7 });
     assert!(
         ((({ forward_once_2(lvalue.as_pointer(),) }) as i32) == (Overload_kLvalueOverload as i32))
     );
@@ -100,11 +97,8 @@ fn main_0() -> i32 {
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let relayed: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&__v.as_pointer(), { 9 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let relayed: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&relayed.as_pointer(), { 9 });
     assert!(
         ((({ forward_twice_4(relayed.as_pointer(),) }) as i32)
             == (Overload_kLvalueOverload as i32))
@@ -121,11 +115,8 @@ fn main_0() -> i32 {
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let kept: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&__v.as_pointer(), { 11 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let kept: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&kept.as_pointer(), { 11 });
     let mut from_lvalue: Holder = ({ forward_into_ctor_6(kept.as_pointer()) });
     assert!((from_lvalue.t.v == 11));
     assert!((from_lvalue.t.copies == 1));

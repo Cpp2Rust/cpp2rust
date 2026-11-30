@@ -181,21 +181,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Partial = {
-        let mut __v: Partial = <Partial>::zero_init();
-        Partial::construct(&mut __v, { 1 }, { 100 });
-        __v
-    };
-    let mut b: Partial = {
-        let mut __v: Partial = <Partial>::zero_init();
-        Partial::construct(&mut __v, { 2 }, { 200 });
-        __v
-    };
-    let mut c: Partial = {
-        let mut __v: Partial = <Partial>::zero_init();
-        Partial::construct(&mut __v, { 3 }, { 300 });
-        __v
-    };
+    let mut a: Partial = <Partial>::zero_init();
+    Partial::construct(&mut a, { 1 }, { 100 });
+    let mut b: Partial = <Partial>::zero_init();
+    Partial::construct(&mut b, { 2 }, { 200 });
+    let mut c: Partial = <Partial>::zero_init();
+    Partial::construct(&mut c, { 3 }, { 300 });
     (unsafe { Partial::copy_assign(&mut a, &b) });
     assert!(((a.v) == (2)) && ((a.keep) == (100)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (1)));
@@ -248,40 +239,22 @@ unsafe fn main_0() -> i32 {
     assert!(((h.p.v) == (2)) && ((h.p.keep) == (40)));
     assert!(((h.arr[(1) as usize].v) == (2)) && ((h.arr[(1) as usize].keep) == (60)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (8)));
-    let mut n: NonConstAssign = {
-        let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
-        NonConstAssign::construct(&mut __v);
-        __v
-    };
-    let mut n1: NonConstAssign = {
-        let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
-        NonConstAssign::construct(&mut __v);
-        __v
-    };
-    let mut n2: NonConstAssign = {
-        let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
-        NonConstAssign::construct(&mut __v);
-        __v
-    };
-    let cn: NonConstAssign = {
-        let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
-        NonConstAssign::construct(&mut __v);
-        __v
-    };
+    let mut n: NonConstAssign = <NonConstAssign>::zero_init();
+    NonConstAssign::construct(&mut n);
+    let mut n1: NonConstAssign = <NonConstAssign>::zero_init();
+    NonConstAssign::construct(&mut n1);
+    let mut n2: NonConstAssign = <NonConstAssign>::zero_init();
+    NonConstAssign::construct(&mut n2);
+    let mut cn: NonConstAssign = <NonConstAssign>::zero_init();
+    NonConstAssign::construct(&mut cn);
     (unsafe { NonConstAssign::operator_assign_2(&mut n1, &mut n) });
     (unsafe { NonConstAssign::operator_assign_3(&mut n2, &cn) });
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
-    let mut r: RefQualified = {
-        let mut __v: RefQualified = <RefQualified>::zero_init();
-        RefQualified::construct(&mut __v);
-        __v
-    };
-    let mut r1: RefQualified = {
-        let mut __v: RefQualified = <RefQualified>::zero_init();
-        RefQualified::construct(&mut __v);
-        __v
-    };
+    let mut r: RefQualified = <RefQualified>::zero_init();
+    RefQualified::construct(&mut r);
+    let mut r1: RefQualified = <RefQualified>::zero_init();
+    RefQualified::construct(&mut r1);
     (unsafe { RefQualified::copy_assign(&mut r1, &r) });
     assert!(((r1.mark) == (1)));
     let mut h2: Holder = Holder {
@@ -307,16 +280,10 @@ unsafe fn main_0() -> i32 {
     assert!(((h2.p.v) == (2)) && ((h2.p.keep) == (70)));
     assert!(((h2.arr[(1) as usize].v) == (2)) && ((h2.arr[(1) as usize].keep) == (90)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (11)));
-    let mut cc1: CopyCounted = {
-        let mut __v: CopyCounted = <CopyCounted>::zero_init();
-        CopyCounted::construct(&mut __v, { 1 });
-        __v
-    };
-    let mut cc2: CopyCounted = {
-        let mut __v: CopyCounted = <CopyCounted>::zero_init();
-        CopyCounted::construct(&mut __v, { 2 });
-        __v
-    };
+    let mut cc1: CopyCounted = <CopyCounted>::zero_init();
+    CopyCounted::construct(&mut cc1, { 1 });
+    let mut cc2: CopyCounted = <CopyCounted>::zero_init();
+    CopyCounted::construct(&mut cc2, { 2 });
     (unsafe { CopyCounted::copy_assign(&mut cc1, &cc2) });
     assert!(((cc1.v) == (2)));
     let mut hc1: HasCopyCounted = HasCopyCounted {

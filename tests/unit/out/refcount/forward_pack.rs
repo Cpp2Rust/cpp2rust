@@ -107,11 +107,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!((({ forward_pack_4() }) == 0));
-    let a: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&a.as_pointer(), { 1 });
     assert!((({ forward_pack_5(a.as_pointer(),) }) == (Overload_kLvalueOverload as i32)));
     assert!(({ (*a.borrow()).v } == 1));
     assert!(
@@ -143,11 +140,8 @@ fn main_0() -> i32 {
     );
     assert!(({ (*a.borrow()).v } == 1));
     assert!(({ ((*i.borrow()) == 3) }));
-    let lhs: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&__v.as_pointer(), { 6 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let lhs: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&lhs.as_pointer(), { 6 });
     let mut p: Pair = ({
         let _args_1: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));

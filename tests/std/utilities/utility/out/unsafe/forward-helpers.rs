@@ -114,16 +114,10 @@ pub unsafe fn test_4() {
     assert!(
         ((moved_pointer) == (&mut target as *mut i32)) && ((pointer) == (&mut target as *mut i32))
     );
-    let mut source: p9_move_Movable = {
-        let mut __v: p9_move_Movable = <p9_move_Movable>::zero_init();
-        p9_move_Movable::construct(&mut __v, { 3 });
-        __v
-    };
-    let mut destination: p9_move_Movable = {
-        let mut __v: p9_move_Movable = <p9_move_Movable>::zero_init();
-        p9_move_Movable::move_from(&mut __v, { &mut source });
-        __v
-    };
+    let mut source: p9_move_Movable = <p9_move_Movable>::zero_init();
+    p9_move_Movable::construct(&mut source, { 3 });
+    let mut destination: p9_move_Movable = <p9_move_Movable>::zero_init();
+    p9_move_Movable::move_from(&mut destination, { &mut source });
     assert!(((destination.value) == (3)) && ((source.value) == (0)));
     let mut strings: Vec<Vec<libc::c_char>> = Vec::new();
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -203,11 +197,8 @@ pub unsafe fn make_6(source: *mut p10_forward_in_template_A) -> p10_forward_in_t
     };
 }
 pub unsafe fn test_7() {
-    let mut a: p10_forward_in_template_A = {
-        let mut __v: p10_forward_in_template_A = <p10_forward_in_template_A>::zero_init();
-        p10_forward_in_template_A::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut a: p10_forward_in_template_A = <p10_forward_in_template_A>::zero_init();
+    p10_forward_in_template_A::construct(&mut a, { 1 });
     let mut copied: p10_forward_in_template_A = (unsafe { make_5(&mut a) });
     assert!((((copied.value) == (1)) && ((copied.copies) == (1))) && ((copied.moves) == (0)));
     assert!(((a.value) == (1)));
@@ -278,31 +269,19 @@ impl Clone for p11_move_if_noexcept_ThrowingMove {
     }
 }
 pub unsafe fn test_8() {
-    let mut moved_from: p11_move_if_noexcept_NoexceptMove = {
-        let mut __v: p11_move_if_noexcept_NoexceptMove =
-            <p11_move_if_noexcept_NoexceptMove>::zero_init();
-        p11_move_if_noexcept_NoexceptMove::construct(&mut __v, { 1 });
-        __v
-    };
-    let mut moved: p11_move_if_noexcept_NoexceptMove = {
-        let mut __v: p11_move_if_noexcept_NoexceptMove =
-            <p11_move_if_noexcept_NoexceptMove>::zero_init();
-        p11_move_if_noexcept_NoexceptMove::move_from(&mut __v, { &mut moved_from });
-        __v
-    };
+    let mut moved_from: p11_move_if_noexcept_NoexceptMove =
+        <p11_move_if_noexcept_NoexceptMove>::zero_init();
+    p11_move_if_noexcept_NoexceptMove::construct(&mut moved_from, { 1 });
+    let mut moved: p11_move_if_noexcept_NoexceptMove =
+        <p11_move_if_noexcept_NoexceptMove>::zero_init();
+    p11_move_if_noexcept_NoexceptMove::move_from(&mut moved, { &mut moved_from });
     assert!(((moved.value) == (1)) && ((moved_from.value) == (0)));
-    let mut copied_from: p11_move_if_noexcept_ThrowingMove = {
-        let mut __v: p11_move_if_noexcept_ThrowingMove =
-            <p11_move_if_noexcept_ThrowingMove>::zero_init();
-        p11_move_if_noexcept_ThrowingMove::construct(&mut __v, { 2 });
-        __v
-    };
-    let mut copied: p11_move_if_noexcept_ThrowingMove = {
-        let mut __v: p11_move_if_noexcept_ThrowingMove =
-            <p11_move_if_noexcept_ThrowingMove>::zero_init();
-        p11_move_if_noexcept_ThrowingMove::copy_from(&mut __v, { &copied_from });
-        __v
-    };
+    let mut copied_from: p11_move_if_noexcept_ThrowingMove =
+        <p11_move_if_noexcept_ThrowingMove>::zero_init();
+    p11_move_if_noexcept_ThrowingMove::construct(&mut copied_from, { 2 });
+    let mut copied: p11_move_if_noexcept_ThrowingMove =
+        <p11_move_if_noexcept_ThrowingMove>::zero_init();
+    p11_move_if_noexcept_ThrowingMove::copy_from(&mut copied, { &copied_from });
     assert!(((copied.value) == (2)) && ((copied_from.value) == (2)));
 }
 pub fn main() {

@@ -24,15 +24,12 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     }
 }
 pub unsafe fn test_0() {
-    let mut object: p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter = {
-        let mut __v: p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter =
-            <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>::zero_init();
-        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::construct(
-            &mut __v,
-            { 4 },
-        );
-        __v
-    };
+    let mut object: p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter =
+        <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>::zero_init();
+    p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::construct(
+        &mut object,
+        { 4 },
+    );
     assert!(((object.amount) == (5)));
     assert!(
         ((unsafe {

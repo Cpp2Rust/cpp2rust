@@ -76,40 +76,25 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<NoCopy> = Rc::new(RefCell::new({
-        let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
-        NoCopyImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let b: Value<NoCopy> = Rc::new(RefCell::new({
-        let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
-        NoCopyImpl::move_from(&__v.as_pointer(), { a.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
+    NoCopyImpl::construct(&a.as_pointer(), { 1 });
+    let b: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
+    NoCopyImpl::move_from(&b.as_pointer(), { a.as_pointer() });
     assert!(({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0));
     ({ NoCopyImpl::move_assign(&a.as_pointer(), b.as_pointer()) });
     assert!(({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0));
     ({ bump_0((a.as_pointer())) });
     assert!(({ (*a.borrow()).v } == 2));
-    let p: Value<PrivateCopy> = Rc::new(RefCell::new({
-        let __v: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
-        PrivateCopyImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let p: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
+    PrivateCopyImpl::construct(&p.as_pointer());
     (*p.borrow_mut()).v = 3;
-    let q: Value<PrivateCopy> = Rc::new(RefCell::new({
-        let __v: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
-        PrivateCopyImpl::move_from(&__v.as_pointer(), { p.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let q: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
+    PrivateCopyImpl::move_from(&q.as_pointer(), { p.as_pointer() });
     assert!(({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0));
     ({ PrivateCopyImpl::move_assign(&p.as_pointer(), q.as_pointer()) });
     assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
-    let im: Value<Immovable> = Rc::new(RefCell::new({
-        let __v: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
-        ImmovableImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let im: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
+    ImmovableImpl::construct(&im.as_pointer());
     (*im.borrow_mut()).v = 4;
     ({ bump_ref_1(im.as_pointer()) });
     let mut pim: Ptr<Immovable> = (im.as_pointer());
@@ -122,19 +107,16 @@ fn main_0() -> i32 {
         },
         tag: 7,
     }));
-    let mut d: Container = {
-        let __v: Value<Container> = Rc::new(RefCell::new(<Container>::zero_init()));
-        ContainerImpl::move_from(&__v.as_pointer(), { c.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!(((d.inner.v == 6) && (d.tag == 7)) && ({ (*c.borrow()).inner.v } == 0));
+    let d: Value<Container> = Rc::new(RefCell::new(<Container>::zero_init()));
+    ContainerImpl::move_from(&d.as_pointer(), { c.as_pointer() });
+    assert!(
+        (({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
+            && ({ (*c.borrow()).inner.v } == 0)
+    );
     let h: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::default()));
-    let mut h2: VecHolder = {
-        let __v: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::zero_init()));
-        VecHolderImpl::move_from(&__v.as_pointer(), { h.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((h2.items.len() == 0_usize));
+    let h2: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::zero_init()));
+    VecHolderImpl::move_from(&h2.as_pointer(), { h.as_pointer() });
+    assert!(({ ((*h2.borrow()).items.len() == 0_usize) }));
     return 0;
 }
 pub trait ContainerImpl {

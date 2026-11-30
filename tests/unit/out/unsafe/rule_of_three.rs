@@ -104,19 +104,13 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut a: Buffer = {
-            let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::construct(&mut __v, { 4 });
-            __v
-        };
+        let mut a: Buffer = <Buffer>::zero_init();
+        Buffer::construct(&mut a, { 4 });
         let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });
-        let mut b: Buffer = {
-            let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::copy_from(&mut __v, { &a });
-            __v
-        };
+        let mut b: Buffer = <Buffer>::zero_init();
+        Buffer::copy_from(&mut b, { &a });
         let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });
@@ -126,11 +120,8 @@ unsafe fn main_0() -> i32 {
         );
         b.data[(0) as usize] = 100;
         assert!(((a.data[(0) as usize]) == (0)));
-        let mut c: Buffer = {
-            let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::construct(&mut __v, { 2 });
-            __v
-        };
+        let mut c: Buffer = <Buffer>::zero_init();
+        Buffer::construct(&mut c, { 2 });
         let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });
@@ -147,11 +138,8 @@ unsafe fn main_0() -> i32 {
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2)));
         assert!(((unsafe { sum_2(&a,) }) == (6)));
         assert!(((unsafe { sum_2(&b,) }) == (106)));
-        let mut d: Buffer = {
-            let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::copy_from(&mut __v, { &a });
-            __v
-        };
+        let mut d: Buffer = <Buffer>::zero_init();
+        Buffer::copy_from(&mut d, { &a });
         let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });

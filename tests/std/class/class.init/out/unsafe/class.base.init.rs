@@ -20,12 +20,9 @@ impl p13_3_member_reads_earlier_member_Pair {
     }
 }
 pub unsafe fn test_0() {
-    let mut pair: p13_3_member_reads_earlier_member_Pair = {
-        let mut __v: p13_3_member_reads_earlier_member_Pair =
-            <p13_3_member_reads_earlier_member_Pair>::zero_init();
-        p13_3_member_reads_earlier_member_Pair::construct(&mut __v, { 5 });
-        __v
-    };
+    let mut pair: p13_3_member_reads_earlier_member_Pair =
+        <p13_3_member_reads_earlier_member_Pair>::zero_init();
+    p13_3_member_reads_earlier_member_Pair::construct(&mut pair, { 5 });
     assert!(((pair.first) == (5)));
     assert!(((pair.second) == (6)));
 }

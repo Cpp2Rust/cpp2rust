@@ -119,11 +119,11 @@ pub struct RefBool {
     pub value: bool,
 }
 thread_local!(
-    pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
-        let __v: Value<RefBool> = Rc::new(RefCell::new(<RefBool>::zero_init()));
-        RefBoolImpl::construct(&__v.as_pointer(), { true });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    pub static ref_true_8: Value<RefBool> = {
+        let __static = Rc::new(RefCell::new(<RefBool>::zero_init()));
+        RefBoolImpl::construct(&__static.as_pointer(), { true });
+        __static
+    };
 );
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]

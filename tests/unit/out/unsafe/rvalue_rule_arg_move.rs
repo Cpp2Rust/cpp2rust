@@ -60,16 +60,10 @@ unsafe fn main_0() -> i32 {
         let len_0 = v.len();
         v.reserve_exact(4_usize - len_0 as usize);
     };
-    let mut a: Elem = {
-        let mut __v: Elem = <Elem>::zero_init();
-        Elem::construct(&mut __v, { 1 });
-        __v
-    };
-    let mut b: Elem = {
-        let mut __v: Elem = <Elem>::zero_init();
-        Elem::construct(&mut __v, { 2 });
-        __v
-    };
+    let mut a: Elem = <Elem>::zero_init();
+    Elem::construct(&mut a, { 1 });
+    let mut b: Elem = <Elem>::zero_init();
+    Elem::construct(&mut b, { 2 });
     {
         let pos = <UnsafeRandomAccessIterator<Elem>>::from(v.end())
             .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))

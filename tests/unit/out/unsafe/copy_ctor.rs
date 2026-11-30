@@ -231,11 +231,8 @@ pub unsafe fn by_value_2(mut c: Counted) -> i32 {
     return c.v;
 }
 pub unsafe fn make_3(mut v: i32) -> Counted {
-    let mut c: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::construct(&mut __v, { v });
-        __v
-    };
+    let mut c: Counted = <Counted>::zero_init();
+    Counted::construct(&mut c, { v });
     return {
         let mut __v: Counted = <Counted>::zero_init();
         Counted::copy_from(&mut __v, { &c });
@@ -249,26 +246,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::construct(&mut __v, { 1 });
-        __v
-    };
-    let mut b: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::copy_from(&mut __v, { &a });
-        __v
-    };
-    let mut c: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::copy_from(&mut __v, { &a });
-        __v
-    };
-    let mut d: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::copy_from(&mut __v, { &a });
-        __v
-    };
+    let mut a: Counted = <Counted>::zero_init();
+    Counted::construct(&mut a, { 1 });
+    let mut b: Counted = <Counted>::zero_init();
+    Counted::copy_from(&mut b, { &a });
+    let mut c: Counted = <Counted>::zero_init();
+    Counted::copy_from(&mut c, { &a });
+    let mut d: Counted = <Counted>::zero_init();
+    Counted::copy_from(&mut d, { &a });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (3)));
     assert!((((b.v) == (1)) && ((c.v) == (1))) && ((d.v) == (1)));
     assert!(
@@ -284,23 +269,14 @@ unsafe fn main_0() -> i32 {
     let mut e: Counted = (unsafe { make_3(5) });
     assert!(((e.v) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
-    let mut f: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::construct(&mut __v, { 6 });
-        __v
-    };
+    let mut f: Counted = <Counted>::zero_init();
+    Counted::construct(&mut f, { 6 });
     assert!(((f.v) == (6)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
-    let g: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::construct(&mut __v, { 7 });
-        __v
-    };
-    let mut h: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::copy_from(&mut __v, { &g });
-        __v
-    };
+    let mut g: Counted = <Counted>::zero_init();
+    Counted::construct(&mut g, { 7 });
+    let mut h: Counted = <Counted>::zero_init();
+    Counted::copy_from(&mut h, { &g });
     assert!(((h.v) == (7)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (6)));
     let mut hold: Holder = Holder {
@@ -335,16 +311,10 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((vec_[(0_usize)].v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (10)));
-    let mut i1: Ignored = {
-        let mut __v: Ignored = <Ignored>::zero_init();
-        Ignored::construct(&mut __v, { 1 });
-        __v
-    };
-    let mut i2: Ignored = {
-        let mut __v: Ignored = <Ignored>::zero_init();
-        Ignored::copy_from(&mut __v, { &i1 });
-        __v
-    };
+    let mut i1: Ignored = <Ignored>::zero_init();
+    Ignored::construct(&mut i1, { 1 });
+    let mut i2: Ignored = <Ignored>::zero_init();
+    Ignored::copy_from(&mut i2, { &i1 });
     assert!(((i1.v) == (1)) && ((i2.v) == (-1_i32)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (11)));
     let mut o: Owner = Owner {
@@ -354,60 +324,33 @@ unsafe fn main_0() -> i32 {
             __v
         },
     };
-    let mut o2: Owner = {
-        let mut __v: Owner = <Owner>::zero_init();
-        Owner::move_from(&mut __v, { &mut o });
-        __v
-    };
+    let mut o2: Owner = <Owner>::zero_init();
+    Owner::move_from(&mut o2, { &mut o });
     assert!(((o2.box_.val) == (3)));
-    let mut ol1: OutOfLine = {
-        let mut __v: OutOfLine = <OutOfLine>::zero_init();
-        OutOfLine::construct(&mut __v, { 5 });
-        __v
-    };
-    let mut ol2: OutOfLine = {
-        let mut __v: OutOfLine = <OutOfLine>::zero_init();
-        OutOfLine::copy_from(&mut __v, { &ol1 });
-        __v
-    };
+    let mut ol1: OutOfLine = <OutOfLine>::zero_init();
+    OutOfLine::construct(&mut ol1, { 5 });
+    let mut ol2: OutOfLine = <OutOfLine>::zero_init();
+    OutOfLine::copy_from(&mut ol2, { &ol1 });
     assert!(((ol2.v) == (105)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (12)));
-    let mut n: NonConst = {
-        let mut __v: NonConst = <NonConst>::zero_init();
-        NonConst::construct(&mut __v);
-        __v
-    };
-    let mut n1: NonConst = {
-        let mut __v: NonConst = <NonConst>::zero_init();
-        NonConst::construct_1(&mut __v, { &mut n });
-        __v
-    };
-    let cn: NonConst = {
-        let mut __v: NonConst = <NonConst>::zero_init();
-        NonConst::construct(&mut __v);
-        __v
-    };
-    let mut n2: NonConst = {
-        let mut __v: NonConst = <NonConst>::zero_init();
-        NonConst::construct_2(&mut __v, { &cn });
-        __v
-    };
+    let mut n: NonConst = <NonConst>::zero_init();
+    NonConst::construct(&mut n);
+    let mut n1: NonConst = <NonConst>::zero_init();
+    NonConst::construct_1(&mut n1, { &mut n });
+    let mut cn: NonConst = <NonConst>::zero_init();
+    NonConst::construct(&mut cn);
+    let mut n2: NonConst = <NonConst>::zero_init();
+    NonConst::construct_2(&mut n2, { &cn });
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
     let mut t1: Tracked = <Tracked>::default();
-    let mut t2: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::copy_from(&mut __v, { &t1 });
-        __v
-    };
+    let mut t2: Tracked = <Tracked>::zero_init();
+    Tracked::copy_from(&mut t2, { &t1 });
     (unsafe { Tracked::copy_assign(&mut t2, &t1) });
     assert!(((t1.copied_from) == (2)));
     let ct: Tracked = <Tracked>::default();
-    let mut t3: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::copy_from(&mut __v, { &ct });
-        __v
-    };
+    let mut t3: Tracked = <Tracked>::zero_init();
+    Tracked::copy_from(&mut t3, { &ct });
     (unsafe { touch_1((&ct as *const Tracked)) });
     assert!(((ct.copied_from) == (2)));
     return 0;

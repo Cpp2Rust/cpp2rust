@@ -102,11 +102,8 @@ unsafe fn main_0() -> i32 {
     assert!((((*__decomp_4).a.v) == (1)));
     (*__decomp_4).a.v = 50;
     assert!(((t.a.v) == (50)));
-    let mut __decomp_5: Two = {
-        let mut __v: Two = <Two>::zero_init();
-        Two::move_from(&mut __v, { &mut t });
-        __v
-    };
+    let mut __decomp_5: Two = <Two>::zero_init();
+    Two::move_from(&mut __decomp_5, { &mut t });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == ((base_moves) + (2))));
     assert!(((__decomp_5.a.v) == (1050)));
     assert!(((__decomp_5.b.v) == (1002)));

@@ -37,20 +37,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct(&s.as_pointer(), { 1 });
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 1));
     ({ SImpl::set(&s.as_pointer(), 4) });
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 4));
     assert!((({ SImpl::add(&s.as_pointer(), 2,) }) == 6));
-    let derived: Value<Derived> = Rc::new(RefCell::new({
-        let __v: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
-        DerivedImpl::construct(&__v.as_pointer(), { 3 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let derived: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
+    DerivedImpl::construct(&derived.as_pointer(), { 3 });
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
     assert!((({ (*base.upgrade().deref_mut()).apply(5,) }) == 15));
     let pair: Value<Pair> = Rc::new(RefCell::new(Pair {

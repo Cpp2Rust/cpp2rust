@@ -123,11 +123,8 @@ impl Clone for Buffer {
     }
 }
 pub unsafe fn make_3(mut size: i32) -> Buffer {
-    let mut b: Buffer = {
-        let mut __v: Buffer = <Buffer>::zero_init();
-        Buffer::construct(&mut __v, { size });
-        __v
-    };
+    let mut b: Buffer = <Buffer>::zero_init();
+    Buffer::construct(&mut b, { size });
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
@@ -145,19 +142,13 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut a: Buffer = {
-            let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::construct(&mut __v, { 4 });
-            __v
-        };
+        let mut a: Buffer = <Buffer>::zero_init();
+        Buffer::construct(&mut a, { 4 });
         let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });
-        let mut b: Buffer = {
-            let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::copy_from(&mut __v, { &a });
-            __v
-        };
+        let mut b: Buffer = <Buffer>::zero_init();
+        Buffer::copy_from(&mut b, { &a });
         let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });
@@ -168,11 +159,8 @@ unsafe fn main_0() -> i32 {
         );
         b.data[(0) as usize] = 100;
         assert!(((a.data[(0) as usize]) == (0)));
-        let mut c: Buffer = {
-            let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::move_from(&mut __v, { &mut a });
-            __v
-        };
+        let mut c: Buffer = <Buffer>::zero_init();
+        Buffer::move_from(&mut c, { &mut a });
         let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });

@@ -72,11 +72,8 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        let mut h: Holder = {
-            let mut __v: Holder = <Holder>::zero_init();
-            Holder::construct(&mut __v, { S { v: 3 } });
-            __v
-        };
+        let mut h: Holder = <Holder>::zero_init();
+        Holder::construct(&mut h, { S { v: 3 } });
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (3))

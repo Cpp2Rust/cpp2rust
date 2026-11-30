@@ -119,11 +119,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct_1(&mut __v, { 1 });
-        __v
-    };
+    let mut s: S = <S>::zero_init();
+    S::construct_1(&mut s, { 1 });
     let ref_: *mut S = (unsafe { S::returns_this_reference(&mut s) });
     (*ref_).a_.postfix_inc();
     assert!(((s.a_) == (2)));
@@ -141,19 +138,13 @@ unsafe fn main_0() -> i32 {
     assert!(((s.a_) == (8)));
     (unsafe { S::bump_me(&mut s) });
     assert!(((s.a_) == (9)));
-    let mut d: D = {
-        let mut __v: D = <D>::zero_init();
-        D::construct(&mut __v, { 3 });
-        __v
-    };
+    let mut d: D = <D>::zero_init();
+    D::construct(&mut d, { 3 });
     assert!(((d.a_) == (6)));
     let cr: *const S = (unsafe { S::cref(&s) });
     assert!((((*cr).a_) == (9)));
-    let mut t: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct_1(&mut __v, { 0 });
-        __v
-    };
+    let mut t: S = <S>::zero_init();
+    S::construct_1(&mut t, { 0 });
     assert!(
         (unsafe {
             let _o: *const S = (&mut s as *mut S).cast_const();
@@ -198,33 +189,21 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (false as i32))
     );
-    let mut other: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct_1(&mut __v, { 22 });
-        __v
-    };
+    let mut other: S = <S>::zero_init();
+    S::construct_1(&mut other, { 22 });
     assert!(
         (((unsafe { S::copy_if_different(&mut s, (&mut other as *mut S),) }) as i32)
             == (true as i32))
     );
     assert!(((s.a_) == (other.a_)));
     assert!(((s.self__) == (other.self__)));
-    let mut u: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct_2(&mut __v, { 1 }, { (&mut s as *mut S) });
-        __v
-    };
+    let mut u: S = <S>::zero_init();
+    S::construct_2(&mut u, { 1 }, { (&mut s as *mut S) });
     assert!(((u.self__) == (&mut s as *mut S)));
-    let s_const: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct_1(&mut __v, { 100 });
-        __v
-    };
-    let mut u1: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct_3(&mut __v, { 1 }, { (&s_const as *const S) });
-        __v
-    };
+    let mut s_const: S = <S>::zero_init();
+    S::construct_1(&mut s_const, { 100 });
+    let mut u1: S = <S>::zero_init();
+    S::construct_3(&mut u1, { 1 }, { (&s_const as *const S) });
     assert!((u1.self__).is_null());
     return 0;
 }

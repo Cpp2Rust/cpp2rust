@@ -82,11 +82,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut s: S = {
-            let mut __v: S = <S>::zero_init();
-            S::construct(&mut __v, { 3 });
-            __v
-        };
+        let mut s: S = <S>::zero_init();
+        S::construct(&mut s, { 3 });
         let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });
@@ -94,18 +91,12 @@ unsafe fn main_0() -> i32 {
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (8)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (18)));
-    let mut p: Point = {
-        let mut __v: Point = <Point>::zero_init();
-        Point::construct_3(&mut __v);
-        __v
-    };
+    let mut p: Point = <Point>::zero_init();
+    Point::construct_3(&mut p);
     assert!(((p.x) == (104)));
     assert!(((p.y) == (50)));
-    let mut q: Point = {
-        let mut __v: Point = <Point>::zero_init();
-        Point::construct_1(&mut __v, { 7 });
-        __v
-    };
+    let mut q: Point = <Point>::zero_init();
+    Point::construct_1(&mut q, { 7 });
     assert!(((q.x) == (7)));
     assert!(((q.y) == (80)));
     return 0;

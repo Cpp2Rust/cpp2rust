@@ -18,16 +18,16 @@ impl S {
 }
 pub static mut a_1: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { 1 });
-        __v
+        let mut __static = <S>::zero_init();
+        S::construct(&mut __static, { 1 });
+        __static
     }
 });
 pub static mut b_2: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { 10 });
-        __v
+        let mut __static = <S>::zero_init();
+        S::construct(&mut __static, { 10 });
+        __static
     }
 });
 pub fn main() {

@@ -71,11 +71,8 @@ impl Default for LifetimeTracked {
 pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
-                let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-                LifetimeTracked::construct(&mut __v);
-                __v
-            };
+            let mut __static = <LifetimeTracked>::zero_init();
+            LifetimeTracked::construct(&mut __static);
             libcc2rs::register_static_destructor(|| {
                 DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
                     &mut *&raw mut member_4,
@@ -90,11 +87,8 @@ pub struct HasStaticMember_int_ {}
 pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
         {
-            let __static = {
-                let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-                LifetimeTracked::construct(&mut __v);
-                __v
-            };
+            let mut __static = <LifetimeTracked>::zero_init();
+            LifetimeTracked::construct(&mut __static);
             libcc2rs::register_static_destructor(|| {
                 DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
                     &mut *&raw mut member_5,

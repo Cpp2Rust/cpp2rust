@@ -266,11 +266,8 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((elems[(1_usize)].hist[(2) as usize]) == (5)) && (((*first).hist[(2) as usize]) == (0))
     );
-    let mut moved: State = {
-        let mut __v: State = <State>::zero_init();
-        State::move_from(&mut __v, { &mut t });
-        __v
-    };
+    let mut moved: State = <State>::zero_init();
+    State::move_from(&mut moved, { &mut t });
     assert!(
         ((moved.grid[(0) as usize][(0) as usize]) == (100))
             && ((moved.grid[(1) as usize][(2) as usize]) == (5))

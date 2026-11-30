@@ -88,11 +88,8 @@ pub fn f_4(mut cond: bool, mut p: FnPtr<fn()>) {
 }
 thread_local!(
     static local_5: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let __static = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&__static.as_pointer());
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(local_5.with(Value::clone).as_pointer())
         });

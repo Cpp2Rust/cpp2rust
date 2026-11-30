@@ -77,11 +77,8 @@ pub struct AssertsDtorCountAtExit {
 pub struct X {}
 thread_local!(
     static local_4: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let __static = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&__static.as_pointer());
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(local_4.with(Value::clone).as_pointer())
         });

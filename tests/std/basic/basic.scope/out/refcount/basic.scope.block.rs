@@ -147,11 +147,8 @@ pub fn test_8() {
 }
 pub fn test_9() {
     ({ LifetimeTracked::reset() });
-    let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new({
-        let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTrackedImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+    LifetimeTrackedImpl::construct(&scoped.as_pointer());
     let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
         Destructible::destroy(__p.as_pointer())
     });
@@ -160,12 +157,9 @@ pub fn test_9() {
         let mut index: i32 = 0;
         'loop_: while (index < 3) {
             'for_body: {
-                let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new({
-                    let __v: Value<LifetimeTracked> =
-                        Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-                    LifetimeTrackedImpl::construct(&__v.as_pointer());
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }));
+                let scoped: Value<LifetimeTracked> =
+                    Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+                LifetimeTrackedImpl::construct(&scoped.as_pointer());
                 let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
                     Destructible::destroy(__p.as_pointer())
                 });
@@ -176,11 +170,8 @@ pub fn test_9() {
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 4));
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 3));
     if (ctorCount_0.with(|rc| *rc.borrow()) == 4) {
-        let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&scoped.as_pointer());
         let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
             Destructible::destroy(__p.as_pointer())
         });
@@ -189,11 +180,8 @@ pub fn test_9() {
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 4));
     if (ctorCount_0.with(|rc| *rc.borrow()) == 0) {
     } else {
-        let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&scoped.as_pointer());
         let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
             Destructible::destroy(__p.as_pointer())
         });
@@ -225,20 +213,14 @@ pub fn test_10() {
 }
 pub fn test_11() {
     ({ LifetimeTracked::reset() });
-    let tracked: Value<LifetimeTracked> = Rc::new(RefCell::new({
-        let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTrackedImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let tracked: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+    LifetimeTrackedImpl::construct(&tracked.as_pointer());
     let _dtor_tracked = std::mem::DropGuard::new(tracked.clone(), |__p| {
         Destructible::destroy(__p.as_pointer())
     });
     {
-        let tracked: Value<LifetimeTracked> = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let tracked: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&tracked.as_pointer());
         let _dtor_tracked = std::mem::DropGuard::new(tracked.clone(), |__p| {
             Destructible::destroy(__p.as_pointer())
         });

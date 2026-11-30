@@ -25,11 +25,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s1: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { 1 }, { 2 });
-        __v
-    };
+    let mut s1: S = <S>::zero_init();
+    S::construct(&mut s1, { 1 }, { 2 });
     let s2: *mut S = &mut s1;
     assert!((((*s2).a) == (1)));
     assert!((((*s2).b) == (2)));

@@ -22,11 +22,8 @@ impl Tracker {
 }
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
-            let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&mut __v, { 1 });
-            __v
-        };
+        let mut __static = <Tracker>::zero_init();
+        Tracker::construct(&mut __static, { 1 });
         libcc2rs::register_static_destructor(|| {
             DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
                 &mut *&raw mut global_0,
@@ -42,11 +39,8 @@ pub unsafe fn exit_from_nested_call_1() {
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).tag),
         )
     });
-    let mut automatic: Tracker = {
-        let mut __v: Tracker = <Tracker>::zero_init();
-        Tracker::construct(&mut __v, { 3 });
-        __v
-    };
+    let mut automatic: Tracker = <Tracker>::zero_init();
+    Tracker::construct(&mut automatic, { 3 });
     let _dtor_automatic = std::mem::DropGuard::new(&raw mut automatic, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
@@ -54,11 +48,8 @@ pub unsafe fn exit_from_nested_call_1() {
 }
 static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
-        let __static = {
-            let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&mut __v, { 2 });
-            __v
-        };
+        let mut __static = <Tracker>::zero_init();
+        Tracker::construct(&mut __static, { 2 });
         libcc2rs::register_static_destructor(|| {
             DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
                 &mut *&raw mut local_static_2,

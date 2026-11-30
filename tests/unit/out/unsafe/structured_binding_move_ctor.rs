@@ -77,16 +77,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut m: Movable = {
-        let mut __v: Movable = <Movable>::zero_init();
-        Movable::construct(&mut __v, { 3 }, { 4 });
-        __v
-    };
-    let mut __decomp_2: Movable = {
-        let mut __v: Movable = <Movable>::zero_init();
-        Movable::move_from(&mut __v, { &mut m });
-        __v
-    };
+    let mut m: Movable = <Movable>::zero_init();
+    Movable::construct(&mut m, { 3 }, { 4 });
+    let mut __decomp_2: Movable = <Movable>::zero_init();
+    Movable::move_from(&mut __decomp_2, { &mut m });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     assert!(((__decomp_2.x) == (3)));

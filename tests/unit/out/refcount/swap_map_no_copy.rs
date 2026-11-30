@@ -216,16 +216,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct_1(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let b: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct_1(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct_1(&a.as_pointer(), { 1 });
+    let b: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct_1(&b.as_pointer(), { 2 });
     cpp_swap!(a.as_pointer(), b.as_pointer());
     assert!(({ (*a.borrow()).v } == 2) && ({ (*b.borrow()).v } == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
@@ -655,18 +649,12 @@ fn main_0() -> i32 {
                 == 1)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let c1: Value<CopyOnly> = Rc::new(RefCell::new({
-        let __v: Value<CopyOnly> = Rc::new(RefCell::new(<CopyOnly>::zero_init()));
-        CopyOnlyImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let c1: Value<CopyOnly> = Rc::new(RefCell::new(<CopyOnly>::zero_init()));
+    CopyOnlyImpl::construct(&c1.as_pointer(), { 1 });
     let _dtor_c1 =
         std::mem::DropGuard::new(c1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    let c2: Value<CopyOnly> = Rc::new(RefCell::new({
-        let __v: Value<CopyOnly> = Rc::new(RefCell::new(<CopyOnly>::zero_init()));
-        CopyOnlyImpl::construct(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let c2: Value<CopyOnly> = Rc::new(RefCell::new(<CopyOnly>::zero_init()));
+    CopyOnlyImpl::construct(&c2.as_pointer(), { 2 });
     let _dtor_c2 =
         std::mem::DropGuard::new(c2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     cpp_swap!(c1.as_pointer(), c2.as_pointer());
@@ -718,18 +706,12 @@ fn main_0() -> i32 {
         (copy_only_copies_1.with(|rc| *rc.borrow()) == 9)
             && (copy_only_dtors_2.with(|rc| *rc.borrow()) == 3)
     );
-    let mv1: Value<Moved> = Rc::new(RefCell::new({
-        let __v: Value<Moved> = Rc::new(RefCell::new(<Moved>::zero_init()));
-        MovedImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let mv1: Value<Moved> = Rc::new(RefCell::new(<Moved>::zero_init()));
+    MovedImpl::construct(&mv1.as_pointer(), { 1 });
     let _dtor_mv1 =
         std::mem::DropGuard::new(mv1.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    let mv2: Value<Moved> = Rc::new(RefCell::new({
-        let __v: Value<Moved> = Rc::new(RefCell::new(<Moved>::zero_init()));
-        MovedImpl::construct(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let mv2: Value<Moved> = Rc::new(RefCell::new(<Moved>::zero_init()));
+    MovedImpl::construct(&mv2.as_pointer(), { 2 });
     let _dtor_mv2 =
         std::mem::DropGuard::new(mv2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     cpp_swap!(mv1.as_pointer(), mv2.as_pointer());

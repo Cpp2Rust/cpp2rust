@@ -266,11 +266,8 @@ fn main_0() -> i32 {
         ((array_elem!(elems.decay().offset(1_usize), hist, 2).read()) == 5)
             && ((array_elem!(first, hist, 2).read()) == 0)
     );
-    let moved: Value<State> = Rc::new(RefCell::new({
-        let __v: Value<State> = Rc::new(RefCell::new(<State>::zero_init()));
-        StateImpl::move_from(&__v.as_pointer(), { t.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let moved: Value<State> = Rc::new(RefCell::new(<State>::zero_init()));
+    StateImpl::move_from(&moved.as_pointer(), { t.as_pointer() });
     assert!(
         ({
             ((*moved.borrow()).grid[(0) as usize][(0) as usize] == 100)

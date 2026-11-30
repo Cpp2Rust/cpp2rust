@@ -50,18 +50,18 @@ impl Default for Ctor {
     }
 }
 thread_local!(
-    pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new({
-        let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_1(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    pub static default_ctor_7: Value<Ctor> = {
+        let __static = Rc::new(RefCell::new(<Ctor>::zero_init()));
+        CtorImpl::construct_1(&__static.as_pointer());
+        __static
+    };
 );
 thread_local!(
-    pub static arg_ctor_8: Value<Ctor> = Rc::new(RefCell::new({
-        let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_2(&__v.as_pointer(), { 7 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    pub static arg_ctor_8: Value<Ctor> = {
+        let __static = Rc::new(RefCell::new(<Ctor>::zero_init()));
+        CtorImpl::construct_2(&__static.as_pointer(), { 7 });
+        __static
+    };
 );
 thread_local!(
     pub static str_9: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -71,11 +71,11 @@ thread_local!(
     }));
 );
 thread_local!(
-    pub static inline_member_11: Value<Ctor> = Rc::new(RefCell::new({
-        let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_2(&__v.as_pointer(), { 5 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    pub static inline_member_11: Value<Ctor> = {
+        let __static = Rc::new(RefCell::new(<Ctor>::zero_init()));
+        CtorImpl::construct_2(&__static.as_pointer(), { 5 });
+        __static
+    };
 );
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(1)]
@@ -90,11 +90,11 @@ thread_local!(
     static once_13: Value<i32> = Rc::new(RefCell::new(({ next_0() })));
 );
 thread_local!(
-    static local_ctor_14: Value<Ctor> = Rc::new(RefCell::new({
-        let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_2(&__v.as_pointer(), { 3 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    static local_ctor_14: Value<Ctor> = {
+        let __static = Rc::new(RefCell::new(<Ctor>::zero_init()));
+        CtorImpl::construct_2(&__static.as_pointer(), { 3 });
+        __static
+    };
 );
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(4)]
@@ -119,11 +119,11 @@ impl Default for Singleton {
     }
 }
 thread_local!(
-    static s_15: Value<Singleton> = Rc::new(RefCell::new({
-        let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
-        SingletonImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    static s_15: Value<Singleton> = {
+        let __static = Rc::new(RefCell::new(<Singleton>::zero_init()));
+        SingletonImpl::construct(&__static.as_pointer());
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();

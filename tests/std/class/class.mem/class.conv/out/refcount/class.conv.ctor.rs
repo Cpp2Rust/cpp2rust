@@ -14,23 +14,17 @@ pub struct p1_template_constructor_from_own_type_Probe {
     pub value: i32,
 }
 pub fn test_0() {
-    let probe: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new({
-        let __v: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
-            <p1_template_constructor_from_own_type_Probe>::zero_init(),
-        ));
-        p1_template_constructor_from_own_type_ProbeImpl::construct_2(&__v.as_pointer(), { 22 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let mut converted: p1_template_constructor_from_own_type_Probe = {
-        let __v: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
-            <p1_template_constructor_from_own_type_Probe>::zero_init(),
-        ));
-        p1_template_constructor_from_own_type_ProbeImpl::construct_1(&__v.as_pointer(), {
-            probe.as_pointer()
-        });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((converted.value == 23));
+    let probe: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
+        <p1_template_constructor_from_own_type_Probe>::zero_init(),
+    ));
+    p1_template_constructor_from_own_type_ProbeImpl::construct_2(&probe.as_pointer(), { 22 });
+    let converted: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
+        <p1_template_constructor_from_own_type_Probe>::zero_init(),
+    ));
+    p1_template_constructor_from_own_type_ProbeImpl::construct_1(&converted.as_pointer(), {
+        probe.as_pointer()
+    });
+    assert!(({ (*converted.borrow()).value } == 23));
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -56,21 +56,12 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut ok: bool = true;
     let m: Value<Map<Key, (Value<Key>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let a: Value<Key> = Rc::new(RefCell::new({
-        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let b: Value<Key> = Rc::new(RefCell::new({
-        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::construct(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let c: Value<Key> = Rc::new(RefCell::new({
-        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::construct(&__v.as_pointer(), { 3 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+    KeyImpl::construct(&a.as_pointer(), { 1 });
+    let b: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+    KeyImpl::construct(&b.as_pointer(), { 2 });
+    let c: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+    KeyImpl::construct(&c.as_pointer(), { 3 });
     match (a.as_pointer(),) {
         (__tmp_0,) => ({ (*m.borrow_mut()).subscript(__tmp_0, || 0_i32) }),
     }

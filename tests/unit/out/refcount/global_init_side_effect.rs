@@ -14,18 +14,18 @@ thread_local!(
 #[byte_size(1)]
 pub struct S {}
 thread_local!(
-    pub static a_1: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    pub static a_1: Value<S> = {
+        let __static = Rc::new(RefCell::new(<S>::zero_init()));
+        SImpl::construct(&__static.as_pointer(), { 1 });
+        __static
+    };
 );
 thread_local!(
-    pub static b_2: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 10 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    pub static b_2: Value<S> = {
+        let __static = Rc::new(RefCell::new(<S>::zero_init()));
+        SImpl::construct(&__static.as_pointer(), { 10 });
+        __static
+    };
 );
 pub fn main() {
     __cpp2rust_init_globals();

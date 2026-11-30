@@ -19,15 +19,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut s: S = {
+    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
-        {
-            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            SImpl::construct(&__v.as_pointer(), { __tmp_0.as_pointer() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }
+        SImpl::construct(&s.as_pointer(), { __tmp_0.as_pointer() })
     };
-    assert!(((s.r.read()) == 5));
+    assert!((({ (*s.borrow()).r.clone() }.read()) == 5));
     return 0;
 }
 pub trait SImpl {

@@ -128,11 +128,8 @@ pub fn test_10() {
     ({ LifetimeTracked::reset() });
     let mut selector: i32 = 9;
     {
-        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&guard.as_pointer());
         let _dtor_guard =
             std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let mut selector: i32 = 2;

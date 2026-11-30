@@ -40,16 +40,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<Counted> = Rc::new(RefCell::new({
-        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CountedImpl::construct(&__v.as_pointer(), { 1 }, { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
-        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CountedImpl::copy_from(&__v.as_pointer(), { s.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let s: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+    CountedImpl::construct(&s.as_pointer(), { 1 }, { 2 });
+    let __decomp_2: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+    CountedImpl::copy_from(&__decomp_2.as_pointer(), { s.as_pointer() });
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
     assert!(({ (*__decomp_2.borrow()).x } == 2));
     assert!(({ (*__decomp_2.borrow()).y } == 4));

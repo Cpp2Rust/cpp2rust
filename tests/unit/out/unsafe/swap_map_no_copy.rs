@@ -420,16 +420,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, { 1 });
-        __v
-    };
-    let mut b: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, { 2 });
-        __v
-    };
+    let mut a: Tracked = <Tracked>::zero_init();
+    Tracked::construct_1(&mut a, { 1 });
+    let mut b: Tracked = <Tracked>::zero_init();
+    Tracked::construct_1(&mut b, { 2 });
     cpp_swap_unsafe!(&mut a, &mut b);
     assert!(((a.v) == (2)) && ((b.v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -678,19 +672,13 @@ unsafe fn main_0() -> i32 {
             .v) == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut c1: CopyOnly = {
-        let mut __v: CopyOnly = <CopyOnly>::zero_init();
-        CopyOnly::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut c1: CopyOnly = <CopyOnly>::zero_init();
+    CopyOnly::construct(&mut c1, { 1 });
     let _dtor_c1 = std::mem::DropGuard::new(&raw mut c1, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
-    let mut c2: CopyOnly = {
-        let mut __v: CopyOnly = <CopyOnly>::zero_init();
-        CopyOnly::construct(&mut __v, { 2 });
-        __v
-    };
+    let mut c2: CopyOnly = <CopyOnly>::zero_init();
+    CopyOnly::construct(&mut c2, { 2 });
     let _dtor_c2 = std::mem::DropGuard::new(&raw mut c2, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
@@ -739,19 +727,13 @@ unsafe fn main_0() -> i32 {
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)) == (9))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)) == (3))
     );
-    let mut mv1: Moved = {
-        let mut __v: Moved = <Moved>::zero_init();
-        Moved::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut mv1: Moved = <Moved>::zero_init();
+    Moved::construct(&mut mv1, { 1 });
     let _dtor_mv1 = std::mem::DropGuard::new(&raw mut mv1, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });
-    let mut mv2: Moved = {
-        let mut __v: Moved = <Moved>::zero_init();
-        Moved::construct(&mut __v, { 2 });
-        __v
-    };
+    let mut mv2: Moved = <Moved>::zero_init();
+    Moved::construct(&mut mv2, { 2 });
     let _dtor_mv2 = std::mem::DropGuard::new(&raw mut mv2, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)
     });

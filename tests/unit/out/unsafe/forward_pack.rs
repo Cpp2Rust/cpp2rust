@@ -141,11 +141,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(((unsafe { forward_pack_4() }) == (0)));
-    let mut a: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut a: Tracked = <Tracked>::zero_init();
+    Tracked::construct(&mut a, { 1 });
     assert!(((unsafe { forward_pack_5(&mut a,) }) == (Overload_kLvalueOverload as i32)));
     assert!(((a.v) == (1)));
     assert!(
@@ -172,11 +169,8 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((a.v) == (1)));
     assert!(((i) == (3)));
-    let mut lhs: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct(&mut __v, { 6 });
-        __v
-    };
+    let mut lhs: Tracked = <Tracked>::zero_init();
+    Tracked::construct(&mut lhs, { 6 });
     let mut p: Pair = (unsafe {
         let mut _args_1: Tracked = {
             let mut __v: Tracked = <Tracked>::zero_init();

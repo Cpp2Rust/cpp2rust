@@ -248,11 +248,8 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((from_moved_by_value_pair.0.value) == (14)));
     assert!(((from_moved_by_value_pair.1.value) == (15)));
-    let mut defaulted: Fallback = {
-        let mut __v: Fallback = <Fallback>::zero_init();
-        Fallback::construct(&mut __v, { -1_i32 });
-        __v
-    };
+    let mut defaulted: Fallback = <Fallback>::zero_init();
+    Fallback::construct(&mut defaulted, { -1_i32 });
     assert!(((defaulted.value) == (-1_i32)));
     let mut from_defaulted_ctor: (Fallback, i64) = (
         <Fallback as CppFromUnsafe<i32>>::cpp_from(&ints.0),
@@ -277,16 +274,10 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((from_template_ctor.0.code) == (110)));
     assert!(((from_template_ctor.1.code) == (111)));
-    let mut lvalue_source: Celsius = {
-        let mut __v: Celsius = <Celsius>::zero_init();
-        Celsius::construct(&mut __v, { 16 });
-        __v
-    };
-    let mut moved_source: Celsius = {
-        let mut __v: Celsius = <Celsius>::zero_init();
-        Celsius::construct(&mut __v, { 17 });
-        __v
-    };
+    let mut lvalue_source: Celsius = <Celsius>::zero_init();
+    Celsius::construct(&mut lvalue_source, { 16 });
+    let mut moved_source: Celsius = <Celsius>::zero_init();
+    Celsius::construct(&mut moved_source, { 17 });
     let mut forwarded_records: (Label, Owner) = (
         {
             let mut __v: Label = <Label>::zero_init();

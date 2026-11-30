@@ -11,11 +11,8 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     let n: Value<i32> = Rc::new(RefCell::new(n));
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*ap.borrow_mut()) = __args.decay();
-    let guard: Value<Guard_1> = Rc::new(RefCell::new({
-        let __v: Value<Guard_1> = Rc::new(RefCell::new(<Guard_1>::zero_init()));
-        Guard_1Impl::construct(&__v.as_pointer(), { ap.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let guard: Value<Guard_1> = Rc::new(RefCell::new(<Guard_1>::zero_init()));
+    Guard_1Impl::construct(&guard.as_pointer(), { ap.as_pointer() });
     let _dtor_guard =
         std::mem::DropGuard::new(guard.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let mut total: i32 = 0;

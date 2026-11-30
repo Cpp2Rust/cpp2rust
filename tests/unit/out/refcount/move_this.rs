@@ -29,26 +29,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Chain> = Rc::new(RefCell::new({
-        let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        ChainImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
+    ChainImpl::construct(&a.as_pointer(), { 1 });
     ({ ChainImpl::add_4(&({ ChainImpl::add_4(&a.as_pointer(), 1) }), 1) });
     assert!(({ (*a.borrow()).v } == 3));
-    let b0: Value<Chain> = Rc::new(RefCell::new({
-        let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        ChainImpl::construct(&__v.as_pointer(), { 5 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let mut b: Chain = {
-        let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        ChainImpl::move_from(&__v.as_pointer(), {
-            ({ ChainImpl::add_5(&({ ChainImpl::add_5(&b0.as_pointer(), 1) }), 1) })
-        });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((b.v == 8) && ({ (*b0.borrow()).v } == 0));
+    let b0: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
+    ChainImpl::construct(&b0.as_pointer(), { 5 });
+    let b: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
+    ChainImpl::move_from(&b.as_pointer(), {
+        ({ ChainImpl::add_5(&({ ChainImpl::add_5(&b0.as_pointer(), 1) }), 1) })
+    });
+    assert!(({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0));
     let c: Value<Chain> = Rc::new(RefCell::new(
         ({
             ChainImpl::take(
@@ -64,11 +55,8 @@ fn main_0() -> i32 {
     assert!(({ (*c.borrow()).v } == 11));
     let mut d: Chain = ({ ChainImpl::copy(&c.as_pointer()) });
     assert!((d.v == 111) && ({ (*c.borrow()).v } == 11));
-    let g: Value<Chain> = Rc::new(RefCell::new({
-        let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        ChainImpl::construct(&__v.as_pointer(), { 20 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let g: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
+    ChainImpl::construct(&g.as_pointer(), { 20 });
     assert!(
         (({
             consume_0({
@@ -80,11 +68,8 @@ fn main_0() -> i32 {
             })
         }) == 21)
     );
-    let e: Value<Chain> = Rc::new(RefCell::new({
-        let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        ChainImpl::construct(&__v.as_pointer(), { 30 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let e: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
+    ChainImpl::construct(&e.as_pointer(), { 30 });
     let mut f: Chain = ({ ChainImpl::take(&e.as_pointer()) });
     assert!((f.v == 31) && ({ (*e.borrow()).v } == 0));
     return 0;

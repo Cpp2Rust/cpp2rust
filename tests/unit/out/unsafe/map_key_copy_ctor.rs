@@ -84,21 +84,12 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut ok: bool = true;
     let mut m: UnsafeMap<Key, (Key, i32)> = UnsafeMap::new();
-    let mut a: Key = {
-        let mut __v: Key = <Key>::zero_init();
-        Key::construct(&mut __v, { 1 });
-        __v
-    };
-    let mut b: Key = {
-        let mut __v: Key = <Key>::zero_init();
-        Key::construct(&mut __v, { 2 });
-        __v
-    };
-    let mut c: Key = {
-        let mut __v: Key = <Key>::zero_init();
-        Key::construct(&mut __v, { 3 });
-        __v
-    };
+    let mut a: Key = <Key>::zero_init();
+    Key::construct(&mut a, { 1 });
+    let mut b: Key = <Key>::zero_init();
+    Key::construct(&mut b, { 2 });
+    let mut c: Key = <Key>::zero_init();
+    Key::construct(&mut c, { 3 });
     (*m.subscript(&a, || 0_i32)) = 10;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)) as i32))

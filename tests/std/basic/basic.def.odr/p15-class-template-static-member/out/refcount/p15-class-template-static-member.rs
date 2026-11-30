@@ -68,11 +68,8 @@ impl Default for LifetimeTracked {
 }
 thread_local!(
     pub static member_4: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let __static = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&__static.as_pointer());
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(member_4.with(Value::clone).as_pointer())
         });
@@ -84,11 +81,8 @@ thread_local!(
 pub struct HasStaticMember_int_ {}
 thread_local!(
     pub static member_5: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let __static = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&__static.as_pointer());
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(member_5.with(Value::clone).as_pointer())
         });

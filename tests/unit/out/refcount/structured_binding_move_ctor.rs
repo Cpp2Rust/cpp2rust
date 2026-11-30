@@ -48,16 +48,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let m: Value<Movable> = Rc::new(RefCell::new({
-        let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        MovableImpl::construct(&__v.as_pointer(), { 3 }, { 4 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
-        let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        MovableImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let m: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
+    MovableImpl::construct(&m.as_pointer(), { 3 }, { 4 });
+    let __decomp_2: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
+    MovableImpl::move_from(&__decomp_2.as_pointer(), { m.as_pointer() });
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     assert!(({ (*__decomp_2.borrow()).x } == 3));

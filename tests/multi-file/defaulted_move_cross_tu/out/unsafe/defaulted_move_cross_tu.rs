@@ -70,11 +70,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { 2 });
-        __v
-    };
+    let mut s: S = <S>::zero_init();
+    S::construct(&mut s, { 2 });
     assert!(((unsafe { sum_0(&s,) }) == (7)));
     assert!(((unsafe { shuffle_1(3,) }) == (10)));
     let mut t: T = T {
@@ -84,30 +81,18 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
-    let mut a: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { x });
-        __v
-    };
-    let mut b: S = {
-        let mut __v: S = <S>::zero_init();
-        S::move_from(&mut __v, { &mut a });
-        __v
-    };
+    let mut a: S = <S>::zero_init();
+    S::construct(&mut a, { x });
+    let mut b: S = <S>::zero_init();
+    S::move_from(&mut b, { &mut a });
     assert!(a.v.is_empty());
-    let mut c: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut c: S = <S>::zero_init();
+    S::construct(&mut c, { 1 });
     (unsafe { S::move_assign(&mut c, &mut b) });
     assert!(b.v.is_empty());
     let mut t: T = T { v: Vec::from([1]) };
-    let mut u: T = {
-        let mut __v: T = <T>::zero_init();
-        T::move_from(&mut __v, { &mut t });
-        __v
-    };
+    let mut u: T = <T>::zero_init();
+    T::move_from(&mut u, { &mut t });
     let mut w: T = <T>::default();
     (unsafe { T::move_assign(&mut w, &mut u) });
     assert!(

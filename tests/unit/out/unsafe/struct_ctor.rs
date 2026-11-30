@@ -78,22 +78,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut struct_with_ctor: StructWithCtor = {
-        let mut __v: StructWithCtor = <StructWithCtor>::zero_init();
-        StructWithCtor::construct(&mut __v, { 1 }, { 2 });
-        __v
-    };
+    let mut struct_with_ctor: StructWithCtor = <StructWithCtor>::zero_init();
+    StructWithCtor::construct(&mut struct_with_ctor, { 1 }, { 2 });
     let mut x: i32 = 3;
     assert!(
         (((*(unsafe { foo_0(&mut x,) })) == (3))
             && ((*(unsafe { StructWithCtor::x1(&struct_with_ctor,) })) == (2)))
             && ((*(unsafe { StructWithCtor::x2(&struct_with_ctor,) })) == (1))
     );
-    let mut p: Ptr_ = {
-        let mut __v: Ptr_ = <Ptr_>::zero_init();
-        Ptr_::construct(&mut __v);
-        __v
-    };
+    let mut p: Ptr_ = <Ptr_>::zero_init();
+    Ptr_::construct(&mut p);
     assert!(((p.v1.v) == (11)));
     assert!(((p.v2.v) == (22)));
     return 0;

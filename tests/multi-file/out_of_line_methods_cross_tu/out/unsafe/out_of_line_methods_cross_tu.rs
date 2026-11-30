@@ -41,20 +41,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut s: S = <S>::zero_init();
+    S::construct(&mut s, { 1 });
     assert!(((unsafe { S::get(&s,) }) == (1)));
     (unsafe { S::set(&mut s, 4) });
     assert!(((unsafe { S::get(&s,) }) == (4)));
     assert!(((unsafe { S::add(&mut s, 2,) }) == (6)));
-    let mut derived: Derived = {
-        let mut __v: Derived = <Derived>::zero_init();
-        Derived::construct(&mut __v, { 3 });
-        __v
-    };
+    let mut derived: Derived = <Derived>::zero_init();
+    Derived::construct(&mut derived, { 3 });
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
     assert!(((unsafe { (*base).apply(5,) }) == (15)));
     let mut pair: Pair = Pair {

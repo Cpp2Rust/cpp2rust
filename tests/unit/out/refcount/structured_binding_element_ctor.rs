@@ -80,11 +80,8 @@ fn main_0() -> i32 {
     assert!(({ (*__decomp_4.upgrade().deref()).a.v } == 1));
     field!(field!(__decomp_4, a), v).write(50);
     assert!(({ (*t.borrow()).a.v } == 50));
-    let __decomp_5: Value<Two> = Rc::new(RefCell::new({
-        let __v: Value<Two> = Rc::new(RefCell::new(<Two>::zero_init()));
-        TwoImpl::move_from(&__v.as_pointer(), { t.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let __decomp_5: Value<Two> = Rc::new(RefCell::new(<Two>::zero_init()));
+    TwoImpl::move_from(&__decomp_5.as_pointer(), { t.as_pointer() });
     assert!((moves_1.with(|rc| *rc.borrow()) == (base_moves + 2)));
     assert!(({ (*__decomp_5.borrow()).a.v } == 1050));
     assert!(({ (*__decomp_5.borrow()).b.v } == 1002));

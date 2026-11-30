@@ -129,11 +129,8 @@ pub unsafe fn test_10() {
     (unsafe { LifetimeTracked::reset() });
     let mut selector: i32 = 9;
     {
-        let mut guard: LifetimeTracked = {
-            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-            LifetimeTracked::construct(&mut __v);
-            __v
-        };
+        let mut guard: LifetimeTracked = <LifetimeTracked>::zero_init();
+        LifetimeTracked::construct(&mut guard);
         let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });

@@ -341,11 +341,8 @@ fn main_0() -> i32 {
             Rc::new(RefCell::new(__inserted)),
         )
     };
-    let source: Value<Item> = Rc::new(RefCell::new({
-        let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-        ItemImpl::construct_1(&__v.as_pointer(), { 20 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let source: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
+    ItemImpl::construct_1(&source.as_pointer(), { 20 });
     made_1.with(|rc| {
         *rc.borrow_mut() = {
             copies_2.with(|rc| {

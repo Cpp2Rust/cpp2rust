@@ -76,11 +76,8 @@ pub unsafe fn test_6() {
     (unsafe { LifetimeTracked::reset() });
     let mut choice: i32 = 9;
     {
-        let mut guard: LifetimeTracked = {
-            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-            LifetimeTracked::construct(&mut __v);
-            __v
-        };
+        let mut guard: LifetimeTracked = <LifetimeTracked>::zero_init();
+        LifetimeTracked::construct(&mut guard);
         let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });
@@ -99,11 +96,8 @@ pub unsafe fn test_6() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (1)));
     {
-        let mut guard: LifetimeTracked = {
-            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-            LifetimeTracked::construct(&mut __v);
-            __v
-        };
+        let mut guard: LifetimeTracked = <LifetimeTracked>::zero_init();
+        LifetimeTracked::construct(&mut guard);
         let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
             DestructibleUnsafe::destroy(__p)
         });

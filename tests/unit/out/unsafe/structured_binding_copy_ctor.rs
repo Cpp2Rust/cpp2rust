@@ -52,16 +52,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::construct(&mut __v, { 1 }, { 2 });
-        __v
-    };
-    let mut __decomp_2: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::copy_from(&mut __v, { &s });
-        __v
-    };
+    let mut s: Counted = <Counted>::zero_init();
+    Counted::construct(&mut s, { 1 }, { 2 });
+    let mut __decomp_2: Counted = <Counted>::zero_init();
+    Counted::copy_from(&mut __decomp_2, { &s });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!(((__decomp_2.x) == (2)));
     assert!(((__decomp_2.y) == (4)));

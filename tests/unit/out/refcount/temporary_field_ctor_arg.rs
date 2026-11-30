@@ -32,16 +32,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut h: H = {
-        let __v: Value<H> = Rc::new(RefCell::new(<H>::zero_init()));
-        HImpl::construct(&__v.as_pointer(), {
-            (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
-                __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
-            })
-        });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    printf!(b"%d\n", h.last);
+    let h: Value<H> = Rc::new(RefCell::new(<H>::zero_init()));
+    HImpl::construct(&h.as_pointer(), {
+        (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
+            __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+        })
+    });
+    printf!(b"%d\n", { (*h.borrow()).last });
     return 0;
 }
 pub trait HImpl {

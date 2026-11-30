@@ -34,11 +34,8 @@ impl Default for ConstMoveAssign {
     }
 }
 pub fn make_0(mut v: i32) -> MoveOnly {
-    let m: Value<MoveOnly> = Rc::new(RefCell::new({
-        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnlyImpl::construct(&__v.as_pointer(), { v });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let m: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+    MoveOnlyImpl::construct(&m.as_pointer(), { v });
     return {
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
         MoveOnlyImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
@@ -50,21 +47,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<MoveOnly> = Rc::new(RefCell::new({
-        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnlyImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let b: Value<MoveOnly> = Rc::new(RefCell::new({
-        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnlyImpl::construct(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let c: Value<MoveOnly> = Rc::new(RefCell::new({
-        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnlyImpl::construct(&__v.as_pointer(), { 3 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+    MoveOnlyImpl::construct(&a.as_pointer(), { 1 });
+    let b: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+    MoveOnlyImpl::construct(&b.as_pointer(), { 2 });
+    let c: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+    MoveOnlyImpl::construct(&c.as_pointer(), { 3 });
     ({ MoveOnlyImpl::move_assign(&a.as_pointer(), b.as_pointer()) });
     assert!(({ (*a.borrow()).v } == 2));
     assert!(({ (*b.borrow()).v } == 0));
@@ -110,34 +98,19 @@ fn main_0() -> i32 {
         };
         (*vec_.borrow_mut()).push(__a1)
     };
-    let d: Value<MoveOnly> = Rc::new(RefCell::new({
-        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnlyImpl::construct(&__v.as_pointer(), { 8 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let d: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+    MoveOnlyImpl::construct(&d.as_pointer(), { 8 });
     ({ MoveOnlyImpl::move_assign(&vec_.decay().offset(0_usize), d.as_pointer()) });
     assert!(({ (*vec_.borrow())[0_usize].v } == 8));
     assert!(({ (*d.borrow()).v } == 0));
-    let m: Value<ConstMoveAssign> = Rc::new(RefCell::new({
-        let __v: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-        ConstMoveAssignImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new({
-        let __v: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-        ConstMoveAssignImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let m2: Value<ConstMoveAssign> = Rc::new(RefCell::new({
-        let __v: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-        ConstMoveAssignImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let cm: Value<ConstMoveAssign> = Rc::new(RefCell::new({
-        let __v: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-        ConstMoveAssignImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let m: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
+    ConstMoveAssignImpl::construct(&m.as_pointer());
+    let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
+    ConstMoveAssignImpl::construct(&m1.as_pointer());
+    let m2: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
+    ConstMoveAssignImpl::construct(&m2.as_pointer());
+    let cm: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
+    ConstMoveAssignImpl::construct(&cm.as_pointer());
     ({ ConstMoveAssignImpl::operator_assign_2(&m1.as_pointer(), m.as_pointer()) });
     ({ ConstMoveAssignImpl::operator_assign_3(&m2.as_pointer(), cm.as_pointer()) });
     assert!(({ (*m1.borrow()).mark } == 1));

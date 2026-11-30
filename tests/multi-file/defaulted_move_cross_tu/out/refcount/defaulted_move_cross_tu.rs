@@ -42,11 +42,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct(&s.as_pointer(), { 2 });
     assert!((({ sum_0(s.as_pointer(),) }) == 7));
     assert!((({ shuffle_1(3,) }) == 10));
     let t: Value<T> = Rc::new(RefCell::new(T {
@@ -56,30 +53,18 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn shuffle_1(mut x: i32) -> i32 {
-    let a: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { x });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let b: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::move_from(&__v.as_pointer(), { a.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct(&a.as_pointer(), { x });
+    let b: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::move_from(&b.as_pointer(), { a.as_pointer() });
     assert!(({ (*a.borrow()).v.is_empty() }));
-    let c: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let c: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct(&c.as_pointer(), { 1 });
     ({ SImpl::move_assign(&c.as_pointer(), b.as_pointer()) });
     assert!(({ (*b.borrow()).v.is_empty() }));
     let t: Value<T> = Rc::new(RefCell::new(T { v: Vec::from([1]) }));
-    let u: Value<T> = Rc::new(RefCell::new({
-        let __v: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
-        TImpl::move_from(&__v.as_pointer(), { t.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let u: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
+    TImpl::move_from(&u.as_pointer(), { t.as_pointer() });
     let w: Value<T> = Rc::new(RefCell::new(<T>::default()));
     ({ TImpl::move_assign(&w.as_pointer(), u.as_pointer()) });
     assert!(

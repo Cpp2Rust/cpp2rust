@@ -84,17 +84,14 @@ unsafe fn main_0() -> i32 {
     assert!(((q) == (42_usize)));
     assert!(((m) == (42_usize)));
     assert!(((unsafe { call_fn_5(Some(ret_size_4), 3,) }) == (8_usize)));
-    let mut hh: HashHolder_unsigned_long__ptr__bool__ = {
+    let mut hh: HashHolder_unsigned_long__ptr__bool__ =
+        <HashHolder_unsigned_long__ptr__bool__>::zero_init();
+    {
         let mut __tmp_0: Option<unsafe fn(bool) -> u64> = std::mem::transmute::<
             Option<unsafe fn(bool) -> usize>,
             Option<unsafe fn(bool) -> u64>,
         >(Some(identity_hash_6));
-        {
-            let mut __v: HashHolder_unsigned_long__ptr__bool__ =
-                <HashHolder_unsigned_long__ptr__bool__>::zero_init();
-            HashHolder_unsigned_long__ptr__bool__::construct(&mut __v, { &mut __tmp_0 });
-            __v
-        }
+        HashHolder_unsigned_long__ptr__bool__::construct(&mut hh, { &mut __tmp_0 })
     };
     assert!(((unsafe { (hh.h).unwrap()(true,) }) == (1_u64)));
     let mut handler: Option<unsafe fn(i32)> = Some(add_to_total_8);

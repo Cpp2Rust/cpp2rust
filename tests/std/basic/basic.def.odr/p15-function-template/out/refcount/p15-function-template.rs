@@ -83,11 +83,8 @@ pub fn count_10() -> i32 {
 }
 thread_local!(
     static t_5: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let __static = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&__static.as_pointer());
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(t_5.with(Value::clone).as_pointer())
         });
@@ -99,11 +96,8 @@ thread_local!(
 );
 thread_local!(
     static t_8: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let __static = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&__static.as_pointer());
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(t_8.with(Value::clone).as_pointer())
         });
@@ -115,11 +109,8 @@ thread_local!(
 );
 thread_local!(
     static t_11: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let __static = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&__static.as_pointer());
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(t_11.with(Value::clone).as_pointer())
         });
@@ -164,11 +155,8 @@ pub fn count_18() -> i32 {
 }
 thread_local!(
     static t_19: Value<LifetimeTracked> = {
-        let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let __static = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&__static.as_pointer());
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(t_19.with(Value::clone).as_pointer())
         });

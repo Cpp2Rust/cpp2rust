@@ -52,20 +52,14 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { array_ref_0(&mut *(&raw mut a1).cast::<[u64; 3]>(),) }) == (3_u64)));
     assert!(((a1[(0) as usize]) == (2_usize)));
     let mut a2: [usize; 2] = [4_usize, 5_usize];
-    let mut pc: PtrCtor_unsigned_long_ = {
-        let mut __v: PtrCtor_unsigned_long_ = <PtrCtor_unsigned_long_>::zero_init();
-        PtrCtor_unsigned_long_::construct(&mut __v, {
-            ((a2.as_mut_ptr()).cast_const() as *const usize).cast::<u64>()
-        });
-        __v
-    };
+    let mut pc: PtrCtor_unsigned_long_ = <PtrCtor_unsigned_long_>::zero_init();
+    PtrCtor_unsigned_long_::construct(&mut pc, {
+        ((a2.as_mut_ptr()).cast_const() as *const usize).cast::<u64>()
+    });
     assert!(((pc.v) == (5_u64)));
     let mut v1: usize = 6_usize;
-    let mut rc: RefCtor_unsigned_long_ = {
-        let mut __v: RefCtor_unsigned_long_ = <RefCtor_unsigned_long_>::zero_init();
-        RefCtor_unsigned_long_::construct(&mut __v, { &*(&raw const v1).cast::<u64>() });
-        __v
-    };
+    let mut rc: RefCtor_unsigned_long_ = <RefCtor_unsigned_long_>::zero_init();
+    RefCtor_unsigned_long_::construct(&mut rc, { &*(&raw const v1).cast::<u64>() });
     assert!(((rc.v) == (7_u64)));
     assert!(((unsafe { neg_ll_1() }) == (-9000000_i32 as i64)));
     assert!((((unsafe { neg_char_2() }) as i32) == ((b'\x80' as libc::c_char) as i32)));

@@ -156,11 +156,8 @@ unsafe fn main_0() -> i32 {
             })
         }) == (3))
     );
-    let mut s: S_NoDefault_ = {
-        let mut __v: S_NoDefault_ = <S_NoDefault_>::zero_init();
-        S_NoDefault_::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut s: S_NoDefault_ = <S_NoDefault_>::zero_init();
+    S_NoDefault_::construct(&mut s, { 1 });
     assert!(
         ((unsafe {
             S_NoDefault_::get(&s, {

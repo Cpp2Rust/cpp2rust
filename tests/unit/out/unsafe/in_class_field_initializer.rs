@@ -68,11 +68,8 @@ unsafe fn main_0() -> i32 {
     assert!(((s.c.y) == (4)));
     assert!(((s.d.x) == (3)));
     assert!(((s.d.y) == (4)));
-    let mut boxed: Boxed_int_ = {
-        let mut __v: Boxed_int_ = <Boxed_int_>::zero_init();
-        Boxed_int_::construct(&mut __v, { 5 }, { 9 });
-        __v
-    };
+    let mut boxed: Boxed_int_ = <Boxed_int_>::zero_init();
+    Boxed_int_::construct(&mut boxed, { 5 }, { 9 });
     assert!(((boxed.v) == (5)));
     assert!(((boxed.tag) == (9)));
     return 0;
