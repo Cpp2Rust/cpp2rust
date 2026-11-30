@@ -195,6 +195,16 @@ pub fn derive_copyable_unsafe(input: TokenStream) -> TokenStream {
     constructor::expand_copyable(input, true)
 }
 
+#[proc_macro_derive(Movable)]
+pub fn derive_movable(input: TokenStream) -> TokenStream {
+    constructor::expand_movable(input, false)
+}
+
+#[proc_macro_derive(MovableUnsafe)]
+pub fn derive_movable_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand_movable(input, true)
+}
+
 #[proc_macro_derive(Swappable)]
 pub fn derive_swappable(input: TokenStream) -> TokenStream {
     constructor::expand_swappable(input, false)

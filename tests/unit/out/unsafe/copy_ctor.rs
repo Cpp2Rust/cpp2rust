@@ -14,9 +14,7 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -56,9 +54,7 @@ impl Clone for Counted {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
 )]
 pub struct NonConst {
     pub mark: i32,
@@ -107,9 +103,7 @@ impl Default for NonConst {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -150,9 +144,7 @@ impl Clone for Ignored {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 pub struct Holder {
@@ -248,9 +240,7 @@ impl MoveConstructibleUnsafe for Owner {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -284,15 +274,7 @@ impl Clone for OutOfLine {
     }
 }
 #[repr(C)]
-#[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MovableUnsafe)]
 pub struct Tracked {
     pub copied_from: i32,
 }

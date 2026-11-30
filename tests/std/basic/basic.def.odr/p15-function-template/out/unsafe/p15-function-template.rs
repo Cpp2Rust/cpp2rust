@@ -11,14 +11,7 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MovableUnsafe)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }

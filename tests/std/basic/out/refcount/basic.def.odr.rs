@@ -10,17 +10,7 @@ thread_local!(
     pub static copyCount_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -66,16 +56,7 @@ thread_local!(
 thread_local!(
     pub static useCount_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Movable)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -419,17 +400,7 @@ thread_local!(
     pub static copies_18: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(8)]
@@ -512,9 +483,7 @@ pub fn test_19() {
     VaArg,
     FnPtrArg,
     CopyConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    Movable,
     Default,
 )]
 #[byte_size(8)]
@@ -575,16 +544,7 @@ pub fn test_20() {
     assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CopyConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, Movable,
 )]
 #[byte_size(8)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
@@ -645,9 +605,7 @@ pub fn test_22() {
     VaArg,
     FnPtrArg,
     CopyConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    Movable,
     Default,
 )]
 #[byte_size(4)]
@@ -791,9 +749,7 @@ thread_local!(
     FnPtrArg,
     Destructible,
     CopyConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    Movable,
 )]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}

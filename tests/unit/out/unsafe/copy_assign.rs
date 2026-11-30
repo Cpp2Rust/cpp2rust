@@ -8,16 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut assigns_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-    Default,
-)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MovableUnsafe, Default)]
 pub struct Partial {
     pub v: i32,
     pub keep: i32,
@@ -93,9 +84,7 @@ impl Default for NonConstAssign {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
 )]
 pub struct RefQualified {
     pub mark: i32,
@@ -130,9 +119,7 @@ impl Default for RefQualified {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 pub struct Holder {
@@ -168,9 +155,7 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -211,9 +196,7 @@ impl Clone for CopyCounted {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 pub struct HasCopyCounted {

@@ -9,18 +9,7 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static assigns_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Movable, Default)]
 #[byte_size(8)]
 pub struct Partial {
     #[offset(0)]
@@ -85,9 +74,7 @@ impl Default for NonConstAssign {
     FnPtrArg,
     Destructible,
     CopyConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    Movable,
 )]
 #[byte_size(4)]
 pub struct RefQualified {
@@ -120,9 +107,7 @@ impl Default for RefQualified {
     FnPtrArg,
     Destructible,
     CopyConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    Movable,
 )]
 #[byte_size(24)]
 pub struct Holder {
@@ -170,17 +155,7 @@ thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -217,9 +192,7 @@ impl Clone for CopyCounted {
     FnPtrArg,
     Destructible,
     CopyConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    Movable,
 )]
 #[byte_size(12)]
 pub struct HasCopyCounted {

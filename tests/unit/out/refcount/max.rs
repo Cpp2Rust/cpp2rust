@@ -21,17 +21,7 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     return xs_1.with(|v| v.decay()).offset(i);
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]

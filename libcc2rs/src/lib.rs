@@ -113,7 +113,7 @@ pub use format::*;
 pub use libcc2rs_macros::{
     ByteRepr, CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
     Copyable, CopyableUnsafe, CppFrom, CppFromUnsafe, Destructible, DestructibleUnsafe, FnPtrArg,
-    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record,
-    Swappable, SwappableUnsafe, VaArg, ZeroInitialization, ZeroInitializationUnsafe, goto,
-    goto_block, lambda, lambda_unsafe, switch,
+    Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
+    MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe, VaArg, ZeroInitialization,
+    ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe, switch,
 };

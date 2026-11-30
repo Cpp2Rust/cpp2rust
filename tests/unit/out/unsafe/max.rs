@@ -23,9 +23,7 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

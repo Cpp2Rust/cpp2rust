@@ -236,18 +236,7 @@ thread_local!(
 thread_local!(
     pub static copy_only_dtors_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Movable, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct CopyOnly {
@@ -288,9 +277,7 @@ impl Clone for CopyOnly {
     VaArg,
     FnPtrArg,
     CopyConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    Movable,
     Default,
 )]
 #[byte_size(8)]

@@ -10,17 +10,7 @@ thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -49,16 +39,7 @@ impl Clone for Counted {
     }
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    CopyConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, CopyConstructible, Movable,
 )]
 #[byte_size(4)]
 pub struct NonConst {
@@ -93,17 +74,7 @@ impl Default for NonConst {
     }
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -140,9 +111,7 @@ impl Clone for Ignored {
     FnPtrArg,
     Destructible,
     CopyConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
+    Movable,
 )]
 #[byte_size(12)]
 pub struct Holder {
@@ -246,17 +215,7 @@ impl MoveConstructible for Owner {
     }
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -284,17 +243,7 @@ impl Clone for OutOfLine {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-#[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Movable)]
 #[byte_size(4)]
 pub struct Tracked {
     #[offset(0)]

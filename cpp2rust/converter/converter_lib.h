@@ -136,6 +136,8 @@ inline constexpr RecordTrait kSwappable{
 inline constexpr RecordTrait kDestructible{
     "Destructible", "DestructibleUnsafe", "destroy",
     "fn destroy(_: &Ptr<Self>)", "unsafe fn destroy(&mut self)"};
+inline constexpr RecordTrait kMovable{"Movable", "MovableUnsafe", nullptr,
+                                      nullptr, nullptr};
 inline constexpr RecordTrait kCopyable{"Copyable", "CopyableUnsafe", nullptr,
                                        nullptr, nullptr};
 

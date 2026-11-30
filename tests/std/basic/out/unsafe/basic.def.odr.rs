@@ -14,9 +14,7 @@ pub static mut copyCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -57,14 +55,7 @@ pub static mut copyCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MovableUnsafe)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -390,9 +381,7 @@ pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -470,9 +459,7 @@ pub unsafe fn test_19() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
@@ -532,14 +519,7 @@ pub unsafe fn test_20() {
 }
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyConstructibleUnsafe, MovableUnsafe,
 )]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
@@ -611,9 +591,7 @@ pub unsafe fn test_22() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
@@ -759,9 +737,7 @@ pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
 )]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {

@@ -24,6 +24,14 @@ pub fn expand_copyable(input: TokenStream, is_unsafe: bool) -> TokenStream {
     quote!(#(#impls)* #swap).into()
 }
 
+pub fn expand_movable(input: TokenStream, is_unsafe: bool) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+    let impls = [("move", false), ("move", true)]
+        .map(|(op, is_assign)| impl_trait(&input, op, is_assign, is_unsafe));
+    let swap = impl_swap(&input, is_unsafe);
+    quote!(#(#impls)* #swap).into()
+}
+
 pub fn expand_swappable(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     impl_swap(&input, is_unsafe).into()

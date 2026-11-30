@@ -214,16 +214,7 @@ pub static mut copy_only_copies_1: std::cell::LazyCell<i32> =
 pub static mut copy_only_dtors_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-    Default,
-)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, MovableUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct CopyOnly {
     pub v: i32,
@@ -267,9 +258,7 @@ impl Clone for CopyOnly {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CopyConstructibleUnsafe,
-    MoveConstructibleUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
+    MovableUnsafe,
     Default,
 )]
 pub struct CopyOnlyPair {
