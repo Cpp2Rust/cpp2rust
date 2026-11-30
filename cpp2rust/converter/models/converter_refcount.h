@@ -431,6 +431,10 @@ private:
 
   MethodsOnPtr &MethodsOnPtrFor(const clang::CXXRecordDecl *decl);
 
+  bool ReceivesThis() const;
+
+  const char *SelfName() const;
+
   std::string DestroyMembers(const clang::CXXRecordDecl *decl) override;
 
   void EmitScopedDestructor(const clang::VarDecl *decl) override;
@@ -526,17 +530,8 @@ private:
 
   const char *GetConversionTraitName() const override;
 
-  std::string ConvertPtrRead(clang::QualType type,
-                             const std::string &src) override;
-
-  std::string ConvertPtrWrite(const std::string &dst,
-                              const std::string &value) override;
-
-  std::string ConvertPointeeMethodCall(const char *method,
-                                       const std::string &dst,
-                                       const std::string &src) override;
-
-  const char *GetMoveCtorTraitName() const override;
+  const char *
+  GetCopyOrMoveTraitName(const CopyOrMoveTrait &trait) const override;
 
   bool IsBoxedType(clang::QualType type);
   bool IsVecType(clang::QualType type);

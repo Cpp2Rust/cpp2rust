@@ -105,6 +105,25 @@ const char *GetCopyOrMoveName(const clang::CXXMethodDecl *method);
 bool CanUseCopyOrMoveName(const clang::CXXMethodDecl *decl,
                           const std::string &name);
 
+struct CopyOrMoveTrait {
+  const char *name;
+  const char *unsafe_name;
+  const char *method;
+  bool is_copy;
+  bool is_assign;
+};
+
+inline constexpr CopyOrMoveTrait kCopyOrMoveTraits[] = {
+    {"CopyConstructible", "CopyConstructibleUnsafe", "copy_constructor", true,
+     false},
+    {"MoveConstructible", "MoveConstructibleUnsafe", "move_constructor", false,
+     false},
+    {"CopyAssignable", "CopyAssignableUnsafe", "copy_assign", true, true},
+    {"MoveAssignable", "MoveAssignableUnsafe", "move_assign", false, true},
+};
+
+const CopyOrMoveTrait *GetCopyOrMoveTrait(const clang::CXXMethodDecl *method);
+
 bool IsUserDefinedCopyConstructor(const clang::CXXConstructorDecl *ctor);
 
 bool IsConvertibleCopyOrMoveConstructor(const clang::CXXConstructorDecl *ctor);

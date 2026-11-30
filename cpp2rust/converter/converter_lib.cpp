@@ -602,6 +602,45 @@ bool CanUseCopyOrMoveName(const clang::CXXMethodDecl *decl,
   return is_unique_member && !HasMethodNamed(record, name);
 }
 
+static bool IsTranslatedCopyAssignment(const clang::CXXMethodDecl *method);
+
+static bool IsTranslatedMoveAssignment(const clang::CXXMethodDecl *method);
+
+static bool IsTranslatedCopyOrMove(const clang::CXXMethodDecl *method) {
+  if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method)) {
+    return IsConvertedConstructor(ctor) && ctor->hasBody();
+  }
+  return method->isCopyAssignmentOperator()
+             ? IsTranslatedCopyAssignment(method)
+             : IsTranslatedMoveAssignment(method);
+}
+
+const CopyOrMoveTrait *GetCopyOrMoveTrait(const clang::CXXMethodDecl *method) {
+  method = method->getCanonicalDecl();
+  const char *name = GetCopyOrMoveName(method);
+  if (!name || method->isDeleted() || method->isVirtual() ||
+      !CanUseCopyOrMoveName(method, name) || !IsTranslatedCopyOrMove(method)) {
+    return nullptr;
+  }
+  auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
+  if (!ctor && !method->getReturnType()->isLValueReferenceType()) {
+    return nullptr;
+  }
+  auto param = method->getParamDecl(0)->getType();
+  bool is_copy =
+      ctor ? ctor->isCopyConstructor() : method->isCopyAssignmentOperator();
+  if (!param->isReferenceType() ||
+      param.getNonReferenceType().isConstQualified() != is_copy) {
+    return nullptr;
+  }
+  for (const auto &trait : kCopyOrMoveTraits) {
+    if (trait.is_copy == is_copy && trait.is_assign == !ctor) {
+      return &trait;
+    }
+  }
+  return nullptr;
+}
+
 bool IsUserDefinedCopyConstructor(const clang::CXXConstructorDecl *ctor) {
   return ctor->isCopyConstructor() && ctor->isUserProvided() &&
          IsUserDefinedDecl(ctor);
@@ -730,7 +769,7 @@ static bool HasFieldWithMoveAssign(const clang::RecordDecl *decl) {
       return !record->hasTrivialMoveAssignment();
     }
     return llvm::any_of(record->methods(), [](auto *method) {
-      return IsConvertibleMoveAssignment(method);
+      return IsTranslatedMoveAssignment(method);
     });
   });
 }
@@ -742,11 +781,22 @@ static bool NeedsDefaultedMoveAssignment(const clang::CXXRecordDecl *decl) {
 
 bool IsConvertibleMoveAssignment(const clang::CXXMethodDecl *method) {
   auto *parent = method->getParent();
-  if (!method->isMoveAssignmentOperator() || method->isDeleted() ||
-      !method->hasBody() || !IsConvertibleImplicitMemberParent(parent)) {
+  if (!method->isMoveAssignmentOperator() || method->isUserProvided() ||
+      method->isDeleted() || !method->hasBody() ||
+      !IsConvertibleImplicitMemberParent(parent)) {
     return false;
   }
-  return method->isUserProvided() || NeedsDefaultedMoveAssignment(parent);
+  return NeedsDefaultedMoveAssignment(parent);
+}
+
+static bool IsTranslatedMoveAssignment(const clang::CXXMethodDecl *method) {
+  if (!method->isMoveAssignmentOperator() || method->isDeleted() ||
+      method->isVirtual()) {
+    return false;
+  }
+  return (method->isUserProvided() && IsUserDefinedDecl(method) &&
+          method->hasBody()) ||
+         IsConvertibleMoveAssignment(method);
 }
 
 static bool IsTranslatedCopyAssignment(const clang::CXXMethodDecl *method) {
@@ -770,7 +820,7 @@ bool HasCopyAssignOperator(const clang::RecordDecl *decl) {
 bool HasMoveAssignOperator(const clang::RecordDecl *decl) {
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
   return cxx && llvm::any_of(cxx->methods(), [](auto *method) {
-           return IsConvertibleMoveAssignment(method) && !method->isVirtual() &&
+           return IsTranslatedMoveAssignment(method) &&
                   CanUseCopyOrMoveName(method, "move_assign");
          });
 }

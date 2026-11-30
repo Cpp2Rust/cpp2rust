@@ -1007,18 +1007,48 @@ void Converter::ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl) {
 }
 
 void Converter::ConvertLateInstantiatedMethods(clang::CXXRecordDecl *decl) {
+  auto predicate = [](clang::CXXMethodDecl *method) {
+    return IsEmittableMethod(method) && method->hasBody() &&
+           !decl_ids_.contains(GetMethodID(method));
+  };
   ConvertCXXMethodDecls(
       decl, std::format("{} {}", keyword::kImpl, GetRecordName(decl)),
-      [](auto *method) {
-        return IsEmittableMethod(method) && method->hasBody() &&
-               !decl_ids_.contains(GetMethodID(method));
-      });
+      predicate);
+  ConvertCopyOrMoveTraitImpls(decl, predicate);
+}
+
+void Converter::ConvertCopyOrMoveTraitImpls(
+    const clang::CXXRecordDecl *decl,
+    bool (*predicate)(clang::CXXMethodDecl *)) {
+  ForEachMethod(decl, [&](clang::CXXMethodDecl *method) {
+    if (predicate(method) && GetCopyOrMoveTrait(method)) {
+      VisitCXXMethodDecl(method);
+    }
+  });
+}
+
+void Converter::ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
+                                           const CopyOrMoveTrait &trait) {
+  std::string body;
+  {
+    Buffer buf(*this);
+    ConvertCXXMethodDecl(method);
+    body = std::move(buf).str();
+  }
+  if (body.empty()) {
+    return;
+  }
+  StrCat(keyword::kImpl, GetCopyOrMoveTraitName(trait), "for",
+         GetRecordName(method->getParent()));
+  PushBrace brace(*this);
+  StrCat(body);
 }
 
 void Converter::ConvertCXXRecordMethods(clang::CXXRecordDecl *decl) {
   ConvertCXXMethodDecls(
       decl, std::format("{} {}", keyword::kImpl, GetRecordName(decl)),
       IsEmittableMethod);
+  ConvertCopyOrMoveTraitImpls(decl, IsEmittableMethod);
 
   if (GetUserDefinedDestructor(decl) || !HasFieldsNeedingDestruction(decl)) {
     return;
@@ -1168,6 +1198,10 @@ bool Converter::VisitCXXMethodDecl(clang::CXXMethodDecl *decl) {
   }
   ScopedValue push_fn(curr_function_, decl);
 
+  if (auto *trait = GetCopyOrMoveTrait(decl)) {
+    ConvertCopyOrMoveTraitImpl(decl, *trait);
+    return false;
+  }
   if (decl->isOutOfLine() && !decl->overridden_methods().empty()) {
     return ConvertOutOfLineVirtualMethod(decl);
   }
@@ -1190,6 +1224,9 @@ bool Converter::ConvertOutOfLineMethod(clang::CXXMethodDecl *decl) {
 std::string Converter::GetMethodName(const clang::CXXMethodDecl *decl) {
   if (clang::isa<clang::CXXDestructorDecl>(decl)) {
     return kDestructorName;
+  }
+  if (auto *trait = GetCopyOrMoveTrait(decl)) {
+    return trait->method;
   }
   if (const char *name = GetCopyOrMoveName(decl);
       name && CanUseCopyOrMoveName(decl, name)) {
@@ -1227,7 +1264,7 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
     return VisitCXXConstructorDecl(ctor);
   }
 
-  if (method_target_ == MethodTarget::ValueImpl &&
+  if (method_target_ == MethodTarget::ValueImpl && !GetCopyOrMoveTrait(decl) &&
       (decl->isStatic() ||
        (!decl->isVirtual() && !decl->getParent()->isAbstract()))) {
     StrCat(AccessSpecifierAsString(decl->getAccess()));
@@ -1260,6 +1297,9 @@ std::string Converter::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
 }
 
 std::string Converter::GetCtorName(clang::CXXConstructorDecl *decl) {
+  if (auto *trait = GetCopyOrMoveTrait(decl)) {
+    return trait->method;
+  }
   if (decl->isCopyOrMoveConstructor()) {
     if (const char *name = GetCopyOrMoveName(decl);
         CanUseCopyOrMoveName(decl, name)) {
@@ -1278,7 +1318,7 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
   }
   ScopedValue push_fn(curr_function_, decl);
 
-  if (method_target_ == MethodTarget::ValueImpl) {
+  if (method_target_ == MethodTarget::ValueImpl && !GetCopyOrMoveTrait(decl)) {
     StrCat(AccessSpecifierAsString(decl->getAccess()));
   }
   StrCat(keyword_unsafe_, keyword::kFn, GetCtorName(decl));
@@ -2456,7 +2496,15 @@ void Converter::ConvertGenericCallExpr(clang::CallExpr *expr) {
 }
 
 std::string Converter::GetUFCSName(const clang::CXXMethodDecl *method) const {
+  if (auto *trait = GetCopyOrMoveTrait(method)) {
+    return GetCopyOrMoveTraitName(*trait);
+  }
   return GetRecordName(method->getParent());
+}
+
+const char *
+Converter::GetCopyOrMoveTraitName(const CopyOrMoveTrait &trait) const {
+  return trait.unsafe_name;
 }
 
 void Converter::ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr) {
@@ -3904,8 +3952,7 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(member);
       method && IsMethodOnPtr(method) && !Mapper::Contains(ctx_, expr)) {
     SetUFCSReceiver(expr->getBase(), expr->isArrow(), method);
-    StrCat(GetRecordName(method->getParent()), token::kDoubleColon,
-           GetMethodName(method));
+    StrCat(GetUFCSName(method), token::kDoubleColon, GetMethodName(method));
     MarkFresh();
     return false;
   }
@@ -4440,6 +4487,9 @@ const char *Converter::GetConstructorWrite() const {
 
 std::string
 Converter::GetConstructorPath(const clang::CXXConstructorDecl *ctor) const {
+  if (auto *trait = GetCopyOrMoveTrait(ctor)) {
+    return GetCopyOrMoveTraitName(*trait);
+  }
   return GetRecordName(ctor->getParent());
 }
 
@@ -4964,7 +5014,10 @@ std::string Converter::GetRecordName(const clang::NamedDecl *decl) const {
 std::vector<const char *>
 Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   if (decl->isUnion()) {
-    return {"Copy", "Clone", "FnPtrArg", "VaArg", "ZeroInitializationUnsafe"};
+    std::vector<const char *> union_attrs = {
+        "Copy", "Clone", "FnPtrArg", "VaArg", "ZeroInitializationUnsafe"};
+    AddCopyAndMoveDerives(decl, union_attrs);
+    return union_attrs;
   }
 
   std::vector<const char *> struct_attrs;
@@ -4983,26 +5036,16 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   struct_attrs.emplace_back("FnPtrArg");
   struct_attrs.emplace_back("ZeroInitializationUnsafe");
 
-  if (HasMoveFromConstructor(decl)) {
-    struct_attrs.emplace_back("MoveCtorUnsafe");
-  }
-
   if (HasImplicitConversions(decl)) {
     struct_attrs.emplace_back("CppFromUnsafe");
-  }
-
-  if (HasCopyAssignOperator(decl)) {
-    struct_attrs.emplace_back("CopyAssignUnsafe");
-  }
-
-  if (HasMoveAssignOperator(decl)) {
-    struct_attrs.emplace_back("MoveAssignUnsafe");
   }
 
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
       cxx && RecordNeedsDestruction(cxx)) {
     struct_attrs.emplace_back("DestructibleUnsafe");
   }
+
+  AddCopyAndMoveDerives(decl, struct_attrs);
 
   if (RecordDerivesDefault(decl)) {
     struct_attrs.emplace_back("Default");
@@ -5248,7 +5291,7 @@ void Converter::ConvertCXXMethodDecls(
     bool (*predicate)(clang::CXXMethodDecl *)) {
   bool first = true;
   auto convert_method = [&](clang::CXXMethodDecl *method) {
-    if (predicate(method)) {
+    if (predicate(method) && !GetCopyOrMoveTrait(method)) {
       if (first) {
         StrCat(signature, token::kOpenCurlyBracket);
         first = false;
@@ -5510,6 +5553,21 @@ void Converter::AddCloneTrait(const clang::RecordDecl *decl) {
       GetCtorName(ctor), GetPlacementReceiver(), record_name,
       source.isConstQualified() ? "" : std::format(" as *mut {}", record_name),
       TakePlacementValue()));
+}
+
+void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
+                                      std::vector<const char *> &attrs) {
+  if (!decl->isUnion() && !RecordImplementsClone(decl)) {
+    return;
+  }
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  for (const auto &trait : kCopyOrMoveTraits) {
+    if (!cxx || llvm::none_of(cxx->methods(), [&](auto *method) {
+          return GetCopyOrMoveTrait(method) == &trait;
+        })) {
+      attrs.emplace_back(GetCopyOrMoveTraitName(trait));
+    }
+  }
 }
 
 bool Converter::RecordImplementsClone(const clang::RecordDecl *decl) {
@@ -6458,39 +6516,6 @@ std::string Converter::ConvertGenericCall(
     assert(call_args.empty() && "default takes no arguments");
     return GetUnboxedDefaultAsString(type);
   }
-  if (call.method == "move_ctor") {
-    assert(call_args.size() == 1 && "move_ctor takes one argument");
-    auto *record = type->getAsCXXRecordDecl();
-    if (record && (HasMoveFromConstructor(record) ||
-                   (!IsUserDefinedDecl(record) &&
-                    !record->hasTrivialMoveConstructor()))) {
-      return std::format("<{} as {}>::move_ctor({})",
-                         GetUnboxedTypeAsString(type), GetMoveCtorTraitName(),
-                         call_args[0]);
-    }
-    return ConvertPtrRead(type, call_args[0]);
-  }
-  if (call.method == "move_assign" || call.method == "copy_assign") {
-    assert(call_args.size() == 2 && "assignments take two arguments");
-    bool is_move = call.method == "move_assign";
-    auto *record = type->getAsCXXRecordDecl();
-    if (record && is_move && HasMoveAssignOperator(record)) {
-      return ConvertPointeeMethodCall("move_assign", call_args[0],
-                                      call_args[1]);
-    }
-    if (record && HasCopyAssignOperator(record)) {
-      return ConvertPointeeMethodCall("copy_assign", call_args[0],
-                                      call_args[1]);
-    }
-    if (is_move && record && !IsUserDefinedDecl(record) &&
-        !record->hasTrivialMoveAssignment()) {
-      return ConvertPtrWrite(call_args[0],
-                             std::format("<{} as {}>::move_ctor({})",
-                                         GetUnboxedTypeAsString(type),
-                                         GetMoveCtorTraitName(), call_args[1]));
-    }
-    return ConvertPtrWrite(call_args[0], ConvertPtrRead(type, call_args[1]));
-  }
   if (call.method == "cpp_from" || call.method == "cpp_from_move") {
     assert(call_args.size() == 1 && "cpp_from takes one argument");
     return ConvertConversion(
@@ -6529,27 +6554,6 @@ std::string Converter::ConvertConversion(clang::QualType to,
 const char *Converter::GetConversionTraitName() const {
   return "CppFromUnsafe";
 }
-
-std::string Converter::ConvertPtrRead(clang::QualType type,
-                                      const std::string &src) {
-  if (type->isScalarType()) {
-    return std::format("(*{})", src);
-  }
-  return std::format("(*{}).clone()", src);
-}
-
-std::string Converter::ConvertPtrWrite(const std::string &dst,
-                                       const std::string &value) {
-  return std::format("*{} = {}", dst, value);
-}
-
-std::string Converter::ConvertPointeeMethodCall(const char *method,
-                                                const std::string &dst,
-                                                const std::string &src) {
-  return std::format("(*{}).{}({})", dst, method, src);
-}
-
-const char *Converter::GetMoveCtorTraitName() const { return "MoveCtorUnsafe"; }
 
 std::string Converter::DerefPtrExpr(std::string_view ptr_expr,
                                     clang::QualType pointee_type) {
