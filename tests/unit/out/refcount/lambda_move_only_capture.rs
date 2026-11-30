@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Destructible, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
@@ -23,7 +23,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let o: Value<Owner> = Rc::new(RefCell::new({
         let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-        OwnerImpl::new(&__v.as_pointer(), { 5 });
+        OwnerImpl::construct(&__v.as_pointer(), { 5 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_o =
@@ -53,7 +53,7 @@ fn main_0() -> i32 {
         {
             let h: Value<Owner> = Rc::new(RefCell::new({
                 let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-                OwnerImpl::new(&__v.as_pointer(), { 7 });
+                OwnerImpl::construct(&__v.as_pointer(), { 7 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
             let total: Ptr<i32> = total.as_pointer();
@@ -74,7 +74,7 @@ fn main_0() -> i32 {
     assert!(({ ((*total.borrow()) == 7) }));
     let o2: Value<Owner> = Rc::new(RefCell::new({
         let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-        OwnerImpl::new(&__v.as_pointer(), { 9 });
+        OwnerImpl::construct(&__v.as_pointer(), { 9 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_o2 =
@@ -88,13 +88,13 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait OwnerImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn move_from(&self, o: Ptr<Owner>);
     fn destructor(&self);
     fn take(&self) -> FnPtr<fn() -> i32>;
 }
 impl OwnerImpl for Ptr<Owner> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), p).write(Ptr::alloc(v));
     }
     fn move_from(&self, o: Ptr<Owner>) {

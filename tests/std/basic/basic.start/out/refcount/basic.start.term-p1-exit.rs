@@ -16,7 +16,7 @@ thread_local!(
     pub static global_0: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::new(&__v.as_pointer(), { 1 });
+            TrackerImpl::construct(&__v.as_pointer(), { 1 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -31,7 +31,7 @@ pub fn exit_from_nested_call_1() {
     });
     let automatic: Value<Tracker> = Rc::new(RefCell::new({
         let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-        TrackerImpl::new(&__v.as_pointer(), { 3 });
+        TrackerImpl::construct(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_automatic = std::mem::DropGuard::new(automatic.clone(), |__p| {
@@ -43,7 +43,7 @@ thread_local!(
     static local_static_2: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::new(&__v.as_pointer(), { 2 });
+            TrackerImpl::construct(&__v.as_pointer(), { 2 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -62,11 +62,11 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait TrackerImpl {
-    fn new(&self, tag: i32);
+    fn construct(&self, tag: i32);
     fn destructor(&self);
 }
 impl TrackerImpl for Ptr<Tracker> {
-    fn new(&self, mut tag: i32) {
+    fn construct(&self, mut tag: i32) {
         field!((*self), tag).write(tag);
         printf!(b"construct %d\n", tag);
     }

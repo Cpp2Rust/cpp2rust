@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Degrees {
     #[offset(0)]
@@ -211,10 +211,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait DegreesImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
 }
 impl DegreesImpl for Ptr<Degrees> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), value).write(v);
     }
 }

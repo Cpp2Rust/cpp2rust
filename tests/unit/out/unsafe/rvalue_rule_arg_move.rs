@@ -18,12 +18,12 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     CopyAssignUnsafe,
     Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Elem {
     pub v: i32,
 }
 impl Elem {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const Elem) {
@@ -62,12 +62,12 @@ unsafe fn main_0() -> i32 {
     };
     let mut a: Elem = {
         let mut __v: Elem = <Elem>::zero_init();
-        Elem::new(&mut __v, { 1 });
+        Elem::construct(&mut __v, { 1 });
         __v
     };
     let mut b: Elem = {
         let mut __v: Elem = <Elem>::zero_init();
-        Elem::new(&mut __v, { 2 });
+        Elem::construct(&mut __v, { 2 });
         __v
     };
     {

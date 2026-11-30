@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(16)]
 pub struct p1_default_member_initializer_names_object_Holder {
     #[offset(0)]
@@ -26,13 +26,13 @@ pub fn test_0() {
         let __v: Value<p1_default_member_initializer_names_object_Holder> = Rc::new(RefCell::new(
             <p1_default_member_initializer_names_object_Holder>::zero_init(),
         ));
-        p1_default_member_initializer_names_object_HolderImpl::new(&__v.as_pointer(), { 4 });
+        p1_default_member_initializer_names_object_HolderImpl::construct(&__v.as_pointer(), { 4 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((holder.value == 4));
 }
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(16)]
 pub struct p1_mem_initializer_names_object_Holder {
     #[offset(0)]
@@ -46,7 +46,7 @@ pub fn test_1() {
         let __v: Value<p1_mem_initializer_names_object_Holder> = Rc::new(RefCell::new(
             <p1_mem_initializer_names_object_Holder>::zero_init(),
         ));
-        p1_mem_initializer_names_object_HolderImpl::new(&__v.as_pointer(), { 4 });
+        p1_mem_initializer_names_object_HolderImpl::construct(&__v.as_pointer(), { 4 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((holder.value == 5));
@@ -61,12 +61,12 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p1_default_member_initializer_names_object_HolderImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
 }
 impl p1_default_member_initializer_names_object_HolderImpl
     for Ptr<p1_default_member_initializer_names_object_Holder>
 {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), self_).write((*self).clone());
         field!((*self), value).write(value);
         assert!(((*self).with(|__s| __s.self_.clone()) == (*self)));
@@ -74,10 +74,10 @@ impl p1_default_member_initializer_names_object_HolderImpl
     }
 }
 pub trait p1_mem_initializer_names_object_HolderImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
 }
 impl p1_mem_initializer_names_object_HolderImpl for Ptr<p1_mem_initializer_names_object_Holder> {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), self_).write((*self).clone());
         field!((*self), value).write(value);
         assert!(((*self).with(|__s| __s.self_.clone()) == (*self)));

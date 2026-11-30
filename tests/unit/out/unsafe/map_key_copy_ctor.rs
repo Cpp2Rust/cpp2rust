@@ -11,12 +11,12 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut made_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Key {
     pub k: i32,
 }
 impl Key {
-    pub unsafe fn new(&mut self, mut k: i32) {
+    pub unsafe fn construct(&mut self, mut k: i32) {
         (&raw mut self.k).write(k);
     }
     pub unsafe fn copy_from(&mut self, o: *const Key) {
@@ -71,7 +71,7 @@ pub unsafe fn make_key_3(mut k: i32) -> Key {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
     return {
         let mut __v: Key = <Key>::zero_init();
-        Key::new(&mut __v, { k });
+        Key::construct(&mut __v, { k });
         __v
     };
 }
@@ -86,17 +86,17 @@ unsafe fn main_0() -> i32 {
     let mut m: UnsafeMap<Key, (Key, i32)> = UnsafeMap::new();
     let mut a: Key = {
         let mut __v: Key = <Key>::zero_init();
-        Key::new(&mut __v, { 1 });
+        Key::construct(&mut __v, { 1 });
         __v
     };
     let mut b: Key = {
         let mut __v: Key = <Key>::zero_init();
-        Key::new(&mut __v, { 2 });
+        Key::construct(&mut __v, { 2 });
         __v
     };
     let mut c: Key = {
         let mut __v: Key = <Key>::zero_init();
-        Key::new(&mut __v, { 3 });
+        Key::construct(&mut __v, { 3 });
         __v
     };
     (*m.subscript(&a, || 0_i32)) = 10;
@@ -149,7 +149,7 @@ unsafe fn main_0() -> i32 {
     (*m.subscript_move(
         &mut {
             let mut __v: Key = <Key>::zero_init();
-            Key::new(&mut __v, { 0 });
+            Key::construct(&mut __v, { 0 });
             __v
         },
         |__k| cpp_move_unsafe!(__k),

@@ -15,7 +15,7 @@ pub fn test_0() {
     assert!(({ ((*value.borrow()) == 2) }));
 }
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p6_forward_like_Movable {
     #[offset(0)]
@@ -47,7 +47,7 @@ impl Default for p6_forward_like_Holder {
                 member: {
                     let __v: Value<p6_forward_like_Movable> =
                         Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
-                    p6_forward_like_MovableImpl::new(&__v.as_pointer(), { 1 });
+                    p6_forward_like_MovableImpl::construct(&__v.as_pointer(), { 1 });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
             }
@@ -79,7 +79,7 @@ pub fn test_3() {
     assert!((moved.value == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p9_move_Movable {
     #[offset(0)]
@@ -98,7 +98,7 @@ pub fn test_4() {
     );
     let source: Value<p9_move_Movable> = Rc::new(RefCell::new({
         let __v: Value<p9_move_Movable> = Rc::new(RefCell::new(<p9_move_Movable>::zero_init()));
-        p9_move_MovableImpl::new(&__v.as_pointer(), { 3 });
+        p9_move_MovableImpl::construct(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut destination: p9_move_Movable = {
@@ -130,7 +130,7 @@ pub fn test_4() {
     );
 }
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct p10_forward_in_template_A {
     #[offset(0)]
@@ -179,7 +179,7 @@ pub fn test_7() {
     let a: Value<p10_forward_in_template_A> = Rc::new(RefCell::new({
         let __v: Value<p10_forward_in_template_A> =
             Rc::new(RefCell::new(<p10_forward_in_template_A>::zero_init()));
-        p10_forward_in_template_AImpl::new(&__v.as_pointer(), { 1 });
+        p10_forward_in_template_AImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut copied: p10_forward_in_template_A = ({ make_5(a.as_pointer()) });
@@ -190,7 +190,7 @@ pub fn test_7() {
     assert!(({ (*a.borrow()).value } == 0));
 }
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p11_move_if_noexcept_NoexceptMove {
     #[offset(0)]
@@ -210,7 +210,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p11_move_if_noexcept_ThrowingMove {
     #[offset(0)]
@@ -234,7 +234,7 @@ pub fn test_8() {
         let __v: Value<p11_move_if_noexcept_NoexceptMove> = Rc::new(RefCell::new(
             <p11_move_if_noexcept_NoexceptMove>::zero_init(),
         ));
-        p11_move_if_noexcept_NoexceptMoveImpl::new(&__v.as_pointer(), { 1 });
+        p11_move_if_noexcept_NoexceptMoveImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut moved: p11_move_if_noexcept_NoexceptMove = {
@@ -251,7 +251,7 @@ pub fn test_8() {
         let __v: Value<p11_move_if_noexcept_ThrowingMove> = Rc::new(RefCell::new(
             <p11_move_if_noexcept_ThrowingMove>::zero_init(),
         ));
-        p11_move_if_noexcept_ThrowingMoveImpl::new(&__v.as_pointer(), { 2 });
+        p11_move_if_noexcept_ThrowingMoveImpl::construct(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut copied: p11_move_if_noexcept_ThrowingMove = {
@@ -278,12 +278,12 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p10_forward_in_template_AImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
     fn copy_from(&self, other: Ptr<p10_forward_in_template_A>);
     fn move_from(&self, other: Ptr<p10_forward_in_template_A>);
 }
 impl p10_forward_in_template_AImpl for Ptr<p10_forward_in_template_A> {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
         field!((*self), copies).write(0);
         field!((*self), moves).write(0);
@@ -301,12 +301,12 @@ impl p10_forward_in_template_AImpl for Ptr<p10_forward_in_template_A> {
     }
 }
 pub trait p11_move_if_noexcept_NoexceptMoveImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
     fn copy_from(&self, other: Ptr<p11_move_if_noexcept_NoexceptMove>);
     fn move_from(&self, other: Ptr<p11_move_if_noexcept_NoexceptMove>);
 }
 impl p11_move_if_noexcept_NoexceptMoveImpl for Ptr<p11_move_if_noexcept_NoexceptMove> {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
     }
     fn copy_from(&self, other: Ptr<p11_move_if_noexcept_NoexceptMove>) {
@@ -318,12 +318,12 @@ impl p11_move_if_noexcept_NoexceptMoveImpl for Ptr<p11_move_if_noexcept_Noexcept
     }
 }
 pub trait p11_move_if_noexcept_ThrowingMoveImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
     fn copy_from(&self, other: Ptr<p11_move_if_noexcept_ThrowingMove>);
     fn move_from(&self, other: Ptr<p11_move_if_noexcept_ThrowingMove>);
 }
 impl p11_move_if_noexcept_ThrowingMoveImpl for Ptr<p11_move_if_noexcept_ThrowingMove> {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
     }
     fn copy_from(&self, other: Ptr<p11_move_if_noexcept_ThrowingMove>) {
@@ -348,12 +348,12 @@ impl p6_forward_like_HolderImpl for Ptr<p6_forward_like_Holder> {
     }
 }
 pub trait p6_forward_like_MovableImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
     fn copy_from(&self, other: Ptr<p6_forward_like_Movable>);
     fn move_from(&self, other: Ptr<p6_forward_like_Movable>);
 }
 impl p6_forward_like_MovableImpl for Ptr<p6_forward_like_Movable> {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
     }
     fn copy_from(&self, other: Ptr<p6_forward_like_Movable>) {
@@ -365,11 +365,11 @@ impl p6_forward_like_MovableImpl for Ptr<p6_forward_like_Movable> {
     }
 }
 pub trait p9_move_MovableImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
     fn move_from(&self, other: Ptr<p9_move_Movable>);
 }
 impl p9_move_MovableImpl for Ptr<p9_move_Movable> {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
     }
     fn move_from(&self, other: Ptr<p9_move_Movable>) {

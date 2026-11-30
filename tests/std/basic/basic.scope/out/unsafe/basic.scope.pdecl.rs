@@ -77,7 +77,7 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: *const libc::c_char,
 }
 impl p9_func_declared_before_function_body_RecordsConstructorName {
-    pub unsafe fn new(&mut self) {
+    pub unsafe fn construct(&mut self) {
         (&raw mut self.name).write(c"RecordsConstructorName".as_ptr());
         assert!(((self.name) == (c"RecordsConstructorName".as_ptr())));
     }
@@ -88,7 +88,7 @@ impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
             {
                 let mut __v: p9_func_declared_before_function_body_RecordsConstructorName =
                     <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init();
-                p9_func_declared_before_function_body_RecordsConstructorName::new(&mut __v);
+                p9_func_declared_before_function_body_RecordsConstructorName::construct(&mut __v);
                 __v
             }
         }
@@ -103,7 +103,7 @@ pub unsafe fn test_6() {
     let mut object: p9_func_declared_before_function_body_RecordsConstructorName = {
         let mut __v: p9_func_declared_before_function_body_RecordsConstructorName =
             <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init();
-        p9_func_declared_before_function_body_RecordsConstructorName::new(&mut __v);
+        p9_func_declared_before_function_body_RecordsConstructorName::construct(&mut __v);
         __v
     };
     assert!(((libc::strcmp(object.name, c"RecordsConstructorName".as_ptr())) == (0)));

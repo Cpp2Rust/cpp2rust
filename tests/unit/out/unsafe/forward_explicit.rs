@@ -13,14 +13,14 @@ pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Tracked {
     pub v: i32,
     pub copies: i32,
     pub moves: i32,
 }
 impl Tracked {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write(0);
@@ -74,7 +74,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Tracked = {
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new(&mut __v, { 5 });
+        Tracked::construct(&mut __v, { 5 });
         __v
     };
     assert!((((unsafe { chosen_overload_0(&a,) }) as i32) == (Overload_kLvalueOverload as i32)));
@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (5)));
     let mut b: Tracked = {
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new(&mut __v, { 6 });
+        Tracked::construct(&mut __v, { 6 });
         __v
     };
     let mut moved: Tracked = (unsafe {
@@ -101,7 +101,7 @@ unsafe fn main_0() -> i32 {
     assert!(((b.v) == (0)));
     let mut c: Tracked = {
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new(&mut __v, { 7 });
+        Tracked::construct(&mut __v, { 7 });
         __v
     };
     let mut copied: Tracked = (unsafe {

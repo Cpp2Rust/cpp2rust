@@ -32,7 +32,7 @@ pub struct Holder {
     pub v: i32,
 }
 impl Holder {
-    pub unsafe fn new(&mut self, mut s: S) {
+    pub unsafe fn construct(&mut self, mut s: S) {
         (&raw mut self.v).write(s.v);
     }
     pub unsafe fn add(&self, mut s: S) -> i32 {
@@ -74,7 +74,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut h: Holder = {
             let mut __v: Holder = <Holder>::zero_init();
-            Holder::new(&mut __v, { S { v: 3 } });
+            Holder::construct(&mut __v, { S { v: 3 } });
             __v
         };
         assert!(

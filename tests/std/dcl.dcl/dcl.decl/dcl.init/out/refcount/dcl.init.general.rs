@@ -366,7 +366,9 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
                     Rc::new(RefCell::new(
                         <p9_1_2_zero_then_default_initialized_LeavesMemberAlone>::zero_init(),
                     ));
-                p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl::new(&__v.as_pointer());
+                p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl::construct(
+                    &__v.as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -415,12 +417,12 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl {
-    fn new(&self);
+    fn construct(&self);
 }
 impl p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl
     for Ptr<p9_1_2_zero_then_default_initialized_LeavesMemberAlone>
 {
-    fn new(&self) {
+    fn construct(&self) {
         field!((*self), untouched).write(0_i32);
     }
 }

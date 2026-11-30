@@ -34,12 +34,12 @@ impl S {
 }
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
     pub data_: i32,
 }
 impl MoveOnly {
-    pub unsafe fn new(&mut self, mut data: i32) {
+    pub unsafe fn construct(&mut self, mut data: i32) {
         (&raw mut self.data_).write(data);
     }
     pub unsafe fn move_from(&mut self, x: *mut MoveOnly) {
@@ -53,14 +53,14 @@ impl MoveOnly {
 pub unsafe fn make_move_only_2() -> MoveOnly {
     return {
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::new(&mut __v, { 4 });
+        MoveOnly::construct(&mut __v, { 4 });
         __v
     };
 }
 pub unsafe fn scale_move_only_3(mut x: MoveOnly) -> MoveOnly {
     return {
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::new(&mut __v, { ((unsafe { MoveOnly::get(&x) }) * (10)) });
+        MoveOnly::construct(&mut __v, { ((unsafe { MoveOnly::get(&x) }) * (10)) });
         __v
     };
 }

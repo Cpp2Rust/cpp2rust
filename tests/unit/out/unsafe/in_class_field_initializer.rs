@@ -44,7 +44,7 @@ pub struct Boxed_int_ {
     pub tag: i32,
 }
 impl Boxed_int_ {
-    pub unsafe fn new(&mut self, mut x: i32, mut t: i32) {
+    pub unsafe fn construct(&mut self, mut x: i32, mut t: i32) {
         (&raw mut self.v).write(x);
         (&raw mut self.tag).write(t);
     }
@@ -70,7 +70,7 @@ unsafe fn main_0() -> i32 {
     assert!(((s.d.y) == (4)));
     let mut boxed: Boxed_int_ = {
         let mut __v: Boxed_int_ = <Boxed_int_>::zero_init();
-        Boxed_int_::new(&mut __v, { 5 }, { 9 });
+        Boxed_int_::construct(&mut __v, { 5 }, { 9 });
         __v
     };
     assert!(((boxed.v) == (5)));

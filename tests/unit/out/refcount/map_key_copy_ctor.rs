@@ -16,7 +16,7 @@ thread_local!(
     pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Key {
     #[offset(0)]
@@ -45,7 +45,7 @@ pub fn make_key_3(mut k: i32) -> Key {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
     return {
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::new(&__v.as_pointer(), { k });
+        KeyImpl::construct(&__v.as_pointer(), { k });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -58,17 +58,17 @@ fn main_0() -> i32 {
     let m: Value<Map<Key, (Value<Key>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let a: Value<Key> = Rc::new(RefCell::new({
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::new(&__v.as_pointer(), { 1 });
+        KeyImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let b: Value<Key> = Rc::new(RefCell::new({
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::new(&__v.as_pointer(), { 2 });
+        KeyImpl::construct(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let c: Value<Key> = Rc::new(RefCell::new({
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::new(&__v.as_pointer(), { 3 });
+        KeyImpl::construct(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     match (a.as_pointer(),) {
@@ -185,7 +185,7 @@ fn main_0() -> i32 {
     .as_pointer());
     match (Rc::new(RefCell::new({
         let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::new(&__v.as_pointer(), { 0 });
+        KeyImpl::construct(&__v.as_pointer(), { 0 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }))
     .as_pointer(),)
@@ -285,13 +285,13 @@ fn main_0() -> i32 {
     return if ok { 0 } else { 1 };
 }
 pub trait KeyImpl {
-    fn new(&self, k: i32);
+    fn construct(&self, k: i32);
     fn copy_from(&self, o: Ptr<Key>);
     fn move_from(&self, o: Ptr<Key>);
     fn operator_lt(&self, o: Ptr<Key>) -> bool;
 }
 impl KeyImpl for Ptr<Key> {
-    fn new(&self, mut k: i32) {
+    fn construct(&self, mut k: i32) {
         field!((*self), k).write(k);
     }
     fn copy_from(&self, o: Ptr<Key>) {

@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, MoveAssign)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -44,7 +44,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer(), { 2 });
+        SImpl::construct(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((({ sum_0(s.as_pointer(),) }) == 7));
@@ -58,7 +58,7 @@ fn main_0() -> i32 {
 pub fn shuffle_1(mut x: i32) -> i32 {
     let a: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer(), { x });
+        SImpl::construct(&__v.as_pointer(), { x });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let b: Value<S> = Rc::new(RefCell::new({
@@ -69,7 +69,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     assert!(({ (*a.borrow()).v.is_empty() }));
     let c: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer(), { 1 });
+        SImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ SImpl::move_assign(&c.as_pointer(), b.as_pointer()) });
@@ -89,12 +89,12 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     return ({ sum_0(c.as_pointer()) });
 }
 pub trait SImpl {
-    fn new(&self, x: i32);
+    fn construct(&self, x: i32);
     fn move_from(&self, _a0: Ptr<S>);
     fn move_assign(&self, _a0: Ptr<S>) -> Ptr<S>;
 }
 impl SImpl for Ptr<S> {
-    fn new(&self, mut x: i32) {
+    fn construct(&self, mut x: i32) {
         field!((*self), v).write(vec![x; (x as usize)]);
         field!((*self), n).write(Box::new([x, (x + 1)]));
     }

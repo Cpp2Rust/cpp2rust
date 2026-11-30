@@ -15,14 +15,14 @@ pub struct Inner {
 #[derive(
     Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Explicit {
     pub v: i32,
     pub inner: Inner,
     pub arr: [i32; 2],
 }
 impl Explicit {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
         (&raw mut self.inner).write(Inner { x: ((v) * (10)) });
         (&raw mut self.arr).write([v, ((v) + (1))]);
@@ -48,12 +48,12 @@ pub struct Implicit {
     MoveAssignUnsafe,
     Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct DefaultCopyUserMove {
     pub v: i32,
 }
 impl DefaultCopyUserMove {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn move_from(&mut self, o: *mut DefaultCopyUserMove) {
@@ -77,12 +77,12 @@ impl DefaultCopyUserMove {
     MoveAssignUnsafe,
     Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct UserCopyDefaultMove {
     pub v: i32,
 }
 impl UserCopyDefaultMove {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const UserCopyDefaultMove) {
@@ -119,7 +119,7 @@ impl Clone for UserCopyDefaultMove {
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Buffer {
     pub data: Vec<i32>,
     pub rows: Vec<Vec<i32>>,
@@ -127,7 +127,7 @@ pub struct Buffer {
     pub arr: [i32; 2],
 }
 impl Buffer {
-    pub unsafe fn new(&mut self, mut n: i32) {
+    pub unsafe fn construct(&mut self, mut n: i32) {
         (&raw mut self.data).write(vec![n; (n as usize)]);
         (&raw mut self.rows).write(Vec::new());
         (&raw mut self.n).write(n);
@@ -228,18 +228,18 @@ impl Copyable {
     DestructibleUnsafe,
     Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Holder {
     pub inner: Inner,
     pub e: Explicit,
     pub p: Option<Box<i32>>,
 }
 impl Holder {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.inner).write(Inner { x: v });
         (&raw mut self.e).write({
             let mut __v: Explicit = <Explicit>::zero_init();
-            Explicit::new(&mut __v, { v });
+            Explicit::construct(&mut __v, { v });
             __v
         });
         (&raw mut self.p).write(None);
@@ -277,7 +277,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Explicit = {
         let mut __v: Explicit = <Explicit>::zero_init();
-        Explicit::new(&mut __v, { 1 });
+        Explicit::construct(&mut __v, { 1 });
         __v
     };
     let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
@@ -301,7 +301,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut e: Explicit = {
         let mut __v: Explicit = <Explicit>::zero_init();
-        Explicit::new(&mut __v, { 2 });
+        Explicit::construct(&mut __v, { 2 });
         __v
     };
     let _dtor_e = std::mem::DropGuard::new(&raw mut e, |__p| unsafe {
@@ -309,7 +309,7 @@ unsafe fn main_0() -> i32 {
     });
     let mut f: Explicit = {
         let mut __v: Explicit = <Explicit>::zero_init();
-        Explicit::new(&mut __v, { 3 });
+        Explicit::construct(&mut __v, { 3 });
         __v
     };
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
@@ -320,7 +320,7 @@ unsafe fn main_0() -> i32 {
     assert!((unsafe { same_0(&e, &b,) }) && (unsafe { same_0(&f, &c,) }));
     let mut g: Explicit = {
         let mut __v: Explicit = <Explicit>::zero_init();
-        Explicit::new(&mut __v, { 4 });
+        Explicit::construct(&mut __v, { 4 });
         __v
     };
     let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
@@ -355,7 +355,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a1 = {
             let mut __v: Explicit = <Explicit>::zero_init();
-            Explicit::new(&mut __v, { 9 });
+            Explicit::construct(&mut __v, { 9 });
             __v
         };
         vec_.push(__a1)
@@ -363,7 +363,7 @@ unsafe fn main_0() -> i32 {
     assert!(((vec_[(0_usize)].v) == (1)) && ((vec_[(1_usize)].v) == (9)));
     let mut m: DefaultCopyUserMove = {
         let mut __v: DefaultCopyUserMove = <DefaultCopyUserMove>::zero_init();
-        DefaultCopyUserMove::new(&mut __v, { 7 });
+        DefaultCopyUserMove::construct(&mut __v, { 7 });
         __v
     };
     let mut m1: DefaultCopyUserMove = m;
@@ -375,12 +375,12 @@ unsafe fn main_0() -> i32 {
     assert!((((m1.v) == (7)) && ((m2.v) == (7))) && ((m.v) == (0)));
     let mut m3: DefaultCopyUserMove = {
         let mut __v: DefaultCopyUserMove = <DefaultCopyUserMove>::zero_init();
-        DefaultCopyUserMove::new(&mut __v, { 1 });
+        DefaultCopyUserMove::construct(&mut __v, { 1 });
         __v
     };
     let mut m4: DefaultCopyUserMove = {
         let mut __v: DefaultCopyUserMove = <DefaultCopyUserMove>::zero_init();
-        DefaultCopyUserMove::new(&mut __v, { 1 });
+        DefaultCopyUserMove::construct(&mut __v, { 1 });
         __v
     };
     m3 = m1;
@@ -388,7 +388,7 @@ unsafe fn main_0() -> i32 {
     assert!((((m3.v) == (7)) && ((m4.v) == (7))) && ((m1.v) == (0)));
     let mut u: UserCopyDefaultMove = {
         let mut __v: UserCopyDefaultMove = <UserCopyDefaultMove>::zero_init();
-        UserCopyDefaultMove::new(&mut __v, { 8 });
+        UserCopyDefaultMove::construct(&mut __v, { 8 });
         __v
     };
     let mut u1: UserCopyDefaultMove = {
@@ -404,12 +404,12 @@ unsafe fn main_0() -> i32 {
     assert!((((u1.v) == (108)) && ((u2.v) == (8))) && ((u.v) == (8)));
     let mut u3: UserCopyDefaultMove = {
         let mut __v: UserCopyDefaultMove = <UserCopyDefaultMove>::zero_init();
-        UserCopyDefaultMove::new(&mut __v, { 1 });
+        UserCopyDefaultMove::construct(&mut __v, { 1 });
         __v
     };
     let mut u4: UserCopyDefaultMove = {
         let mut __v: UserCopyDefaultMove = <UserCopyDefaultMove>::zero_init();
-        UserCopyDefaultMove::new(&mut __v, { 1 });
+        UserCopyDefaultMove::construct(&mut __v, { 1 });
         __v
     };
     (unsafe { UserCopyDefaultMove::copy_assign(&mut u3, &u2) });
@@ -417,7 +417,7 @@ unsafe fn main_0() -> i32 {
     assert!(((u3.v) == (108)) && ((u4.v) == (8)));
     let mut p: Buffer = {
         let mut __v: Buffer = <Buffer>::zero_init();
-        Buffer::new(&mut __v, { 3 });
+        Buffer::construct(&mut __v, { 3 });
         __v
     };
     let mut q: Buffer = {
@@ -431,7 +431,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut r: Buffer = {
         let mut __v: Buffer = <Buffer>::zero_init();
-        Buffer::new(&mut __v, { 1 });
+        Buffer::construct(&mut __v, { 1 });
         __v
     };
     (unsafe { Buffer::move_assign(&mut r, &mut q) });
@@ -537,7 +537,7 @@ unsafe fn main_0() -> i32 {
     assert!(((c4.data[(1_usize)]) == (2)) && (c3.data.is_empty()));
     let mut h1: Holder = {
         let mut __v: Holder = <Holder>::zero_init();
-        Holder::new(&mut __v, { 4 });
+        Holder::construct(&mut __v, { 4 });
         __v
     };
     let _dtor_h1 = std::mem::DropGuard::new(&raw mut h1, |__p| unsafe {
@@ -574,7 +574,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut h3: Holder = {
         let mut __v: Holder = <Holder>::zero_init();
-        Holder::new(&mut __v, { 1 });
+        Holder::construct(&mut __v, { 1 });
         __v
     };
     let _dtor_h3 = std::mem::DropGuard::new(&raw mut h3, |__p| unsafe {

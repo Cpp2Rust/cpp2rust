@@ -64,7 +64,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub calls: i32,
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom)]
-#[cpp_from(FnPtr<fn(i32 ,) -> i32 > , new, value)]
+#[cpp_from(FnPtr<fn(i32 ,) -> i32 > , construct, value)]
 #[byte_size(8)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     #[offset(0)]
@@ -199,7 +199,7 @@ fn main_0() -> i32 {
         let __v: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
             <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
         ));
-        Moving__lambda_at_lambda_as_field_cpp_64_12__Impl::new(&__v.as_pointer(), {
+        Moving__lambda_at_lambda_as_field_cpp_64_12__Impl::construct(&__v.as_pointer(), {
             FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
                 {
                     return (x * 2);
@@ -264,13 +264,13 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__Impl
     }
 }
 pub trait Moving__lambda_at_lambda_as_field_cpp_64_12__Impl {
-    fn new(&self, f: FnPtr<fn(i32) -> i32>);
+    fn construct(&self, f: FnPtr<fn(i32) -> i32>);
     fn move_from(&self, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>);
 }
 impl Moving__lambda_at_lambda_as_field_cpp_64_12__Impl
     for Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>
 {
-    fn new(&self, f: FnPtr<fn(i32) -> i32>) {
+    fn construct(&self, f: FnPtr<fn(i32) -> i32>) {
         let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
         field!((*self), f).write((*f.borrow()).copy_from());
         field!((*self), moves).write(0);

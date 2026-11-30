@@ -14,7 +14,7 @@ pub struct Partial {
     pub keep: i32,
 }
 impl Partial {
-    pub unsafe fn new(&mut self, mut v: i32, mut keep: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32, mut keep: i32) {
         (&raw mut self.v).write(v);
         (&raw mut self.keep).write(keep);
     }
@@ -46,7 +46,7 @@ pub struct NonConstAssign {
     pub mark: i32,
 }
 impl NonConstAssign {
-    pub unsafe fn new(&mut self) {
+    pub unsafe fn construct(&mut self) {
         (&raw mut self.mark).write(0);
     }
     pub unsafe fn operator_assign_2(&mut self, o: *mut NonConstAssign) -> *mut NonConstAssign {
@@ -63,7 +63,7 @@ impl Default for NonConstAssign {
         unsafe {
             {
                 let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
-                NonConstAssign::new(&mut __v);
+                NonConstAssign::construct(&mut __v);
                 __v
             }
         }
@@ -75,7 +75,7 @@ pub struct RefQualified {
     pub mark: i32,
 }
 impl RefQualified {
-    pub unsafe fn new(&mut self) {
+    pub unsafe fn construct(&mut self) {
         (&raw mut self.mark).write(0);
     }
     pub unsafe fn copy_assign(&mut self, o: *const RefQualified) -> *mut RefQualified {
@@ -88,7 +88,7 @@ impl Default for RefQualified {
         unsafe {
             {
                 let mut __v: RefQualified = <RefQualified>::zero_init();
-                RefQualified::new(&mut __v);
+                RefQualified::construct(&mut __v);
                 __v
             }
         }
@@ -124,12 +124,12 @@ impl Holder {
 pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct CopyCounted {
     pub v: i32,
 }
 impl CopyCounted {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const CopyCounted) {
@@ -183,17 +183,17 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Partial = {
         let mut __v: Partial = <Partial>::zero_init();
-        Partial::new(&mut __v, { 1 }, { 100 });
+        Partial::construct(&mut __v, { 1 }, { 100 });
         __v
     };
     let mut b: Partial = {
         let mut __v: Partial = <Partial>::zero_init();
-        Partial::new(&mut __v, { 2 }, { 200 });
+        Partial::construct(&mut __v, { 2 }, { 200 });
         __v
     };
     let mut c: Partial = {
         let mut __v: Partial = <Partial>::zero_init();
-        Partial::new(&mut __v, { 3 }, { 300 });
+        Partial::construct(&mut __v, { 3 }, { 300 });
         __v
     };
     (unsafe { Partial::copy_assign(&mut a, &b) });
@@ -210,7 +210,7 @@ unsafe fn main_0() -> i32 {
     (unsafe {
         let mut _o: Partial = {
             let mut __v: Partial = <Partial>::zero_init();
-            Partial::new(&mut __v, { 9 }, { 900 });
+            Partial::construct(&mut __v, { 9 }, { 900 });
             __v
         };
         Partial::copy_assign(&mut a, &mut _o)
@@ -227,18 +227,18 @@ unsafe fn main_0() -> i32 {
     let mut h: Holder = Holder {
         p: {
             let mut __v: Partial = <Partial>::zero_init();
-            Partial::new(&mut __v, { 4 }, { 40 });
+            Partial::construct(&mut __v, { 4 }, { 40 });
             __v
         },
         arr: [
             {
                 let mut __v: Partial = <Partial>::zero_init();
-                Partial::new(&mut __v, { 5 }, { 50 });
+                Partial::construct(&mut __v, { 5 }, { 50 });
                 __v
             },
             {
                 let mut __v: Partial = <Partial>::zero_init();
-                Partial::new(&mut __v, { 6 }, { 60 });
+                Partial::construct(&mut __v, { 6 }, { 60 });
                 __v
             },
         ],
@@ -250,22 +250,22 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (8)));
     let mut n: NonConstAssign = {
         let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
-        NonConstAssign::new(&mut __v);
+        NonConstAssign::construct(&mut __v);
         __v
     };
     let mut n1: NonConstAssign = {
         let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
-        NonConstAssign::new(&mut __v);
+        NonConstAssign::construct(&mut __v);
         __v
     };
     let mut n2: NonConstAssign = {
         let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
-        NonConstAssign::new(&mut __v);
+        NonConstAssign::construct(&mut __v);
         __v
     };
     let cn: NonConstAssign = {
         let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
-        NonConstAssign::new(&mut __v);
+        NonConstAssign::construct(&mut __v);
         __v
     };
     (unsafe { NonConstAssign::operator_assign_2(&mut n1, &mut n) });
@@ -274,12 +274,12 @@ unsafe fn main_0() -> i32 {
     assert!(((n2.mark) == (10)));
     let mut r: RefQualified = {
         let mut __v: RefQualified = <RefQualified>::zero_init();
-        RefQualified::new(&mut __v);
+        RefQualified::construct(&mut __v);
         __v
     };
     let mut r1: RefQualified = {
         let mut __v: RefQualified = <RefQualified>::zero_init();
-        RefQualified::new(&mut __v);
+        RefQualified::construct(&mut __v);
         __v
     };
     (unsafe { RefQualified::copy_assign(&mut r1, &r) });
@@ -287,18 +287,18 @@ unsafe fn main_0() -> i32 {
     let mut h2: Holder = Holder {
         p: {
             let mut __v: Partial = <Partial>::zero_init();
-            Partial::new(&mut __v, { 7 }, { 70 });
+            Partial::construct(&mut __v, { 7 }, { 70 });
             __v
         },
         arr: [
             {
                 let mut __v: Partial = <Partial>::zero_init();
-                Partial::new(&mut __v, { 8 }, { 80 });
+                Partial::construct(&mut __v, { 8 }, { 80 });
                 __v
             },
             {
                 let mut __v: Partial = <Partial>::zero_init();
-                Partial::new(&mut __v, { 9 }, { 90 });
+                Partial::construct(&mut __v, { 9 }, { 90 });
                 __v
             },
         ],
@@ -309,12 +309,12 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (11)));
     let mut cc1: CopyCounted = {
         let mut __v: CopyCounted = <CopyCounted>::zero_init();
-        CopyCounted::new(&mut __v, { 1 });
+        CopyCounted::construct(&mut __v, { 1 });
         __v
     };
     let mut cc2: CopyCounted = {
         let mut __v: CopyCounted = <CopyCounted>::zero_init();
-        CopyCounted::new(&mut __v, { 2 });
+        CopyCounted::construct(&mut __v, { 2 });
         __v
     };
     (unsafe { CopyCounted::copy_assign(&mut cc1, &cc2) });
@@ -322,18 +322,18 @@ unsafe fn main_0() -> i32 {
     let mut hc1: HasCopyCounted = HasCopyCounted {
         c: {
             let mut __v: CopyCounted = <CopyCounted>::zero_init();
-            CopyCounted::new(&mut __v, { 1 });
+            CopyCounted::construct(&mut __v, { 1 });
             __v
         },
         arr: [
             {
                 let mut __v: CopyCounted = <CopyCounted>::zero_init();
-                CopyCounted::new(&mut __v, { 2 });
+                CopyCounted::construct(&mut __v, { 2 });
                 __v
             },
             {
                 let mut __v: CopyCounted = <CopyCounted>::zero_init();
-                CopyCounted::new(&mut __v, { 3 });
+                CopyCounted::construct(&mut __v, { 3 });
                 __v
             },
         ],
@@ -341,18 +341,18 @@ unsafe fn main_0() -> i32 {
     let mut hc2: HasCopyCounted = HasCopyCounted {
         c: {
             let mut __v: CopyCounted = <CopyCounted>::zero_init();
-            CopyCounted::new(&mut __v, { 4 });
+            CopyCounted::construct(&mut __v, { 4 });
             __v
         },
         arr: [
             {
                 let mut __v: CopyCounted = <CopyCounted>::zero_init();
-                CopyCounted::new(&mut __v, { 5 });
+                CopyCounted::construct(&mut __v, { 5 });
                 __v
             },
             {
                 let mut __v: CopyCounted = <CopyCounted>::zero_init();
-                CopyCounted::new(&mut __v, { 6 });
+                CopyCounted::construct(&mut __v, { 6 });
                 __v
             },
         ],

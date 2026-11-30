@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom)]
-#[cpp_from(i32, new_1, value)]
+#[cpp_from(i32, construct_1, value)]
 #[byte_size(4)]
 pub struct A {
     #[offset(0)]
@@ -18,7 +18,7 @@ impl Default for A {
         {
             {
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                AImpl::new_2(&__v.as_pointer());
+                AImpl::construct_2(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -35,14 +35,14 @@ impl Default for B {
         {
             {
                 let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                BImpl::new(&__v.as_pointer());
+                BImpl::construct(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
     }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct NoDefault {
     #[offset(0)]
@@ -61,7 +61,7 @@ pub fn always_given_3(mut x: NoDefault) -> i32 {
     return x.v;
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct S_NoDefault_ {
     #[offset(0)]
@@ -76,7 +76,7 @@ fn main_0() -> i32 {
         (({
             used_0({
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                AImpl::new_2(&__v.as_pointer());
+                AImpl::construct_2(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 1)
@@ -85,7 +85,7 @@ fn main_0() -> i32 {
         (({
             used_0({
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                AImpl::new_1(&__v.as_pointer(), { 5 });
+                AImpl::construct_1(&__v.as_pointer(), { 5 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)
@@ -94,7 +94,7 @@ fn main_0() -> i32 {
         (({
             used_1({
                 let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                BImpl::new(&__v.as_pointer());
+                BImpl::construct(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 2)
@@ -104,7 +104,7 @@ fn main_0() -> i32 {
             scaled_2(
                 {
                     let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                    AImpl::new_1(&__v.as_pointer(), { 3 });
+                    AImpl::construct_1(&__v.as_pointer(), { 3 });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
                 (4usize as i32),
@@ -116,7 +116,7 @@ fn main_0() -> i32 {
             scaled_2(
                 {
                     let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                    AImpl::new_1(&__v.as_pointer(), { 3 });
+                    AImpl::construct_1(&__v.as_pointer(), { 3 });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
                 2,
@@ -127,21 +127,21 @@ fn main_0() -> i32 {
         (({
             always_given_3({
                 let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
-                NoDefaultImpl::new(&__v.as_pointer(), { 3 });
+                NoDefaultImpl::construct(&__v.as_pointer(), { 3 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 3)
     );
     let s: Value<S_NoDefault_> = Rc::new(RefCell::new({
         let __v: Value<S_NoDefault_> = Rc::new(RefCell::new(<S_NoDefault_>::zero_init()));
-        S_NoDefault_Impl::new(&__v.as_pointer(), { 1 });
+        S_NoDefault_Impl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!(
         (({
             S_NoDefault_Impl::get(&s.as_pointer(), {
                 let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
-                NoDefaultImpl::new(&__v.as_pointer(), { 4 });
+                NoDefaultImpl::construct(&__v.as_pointer(), { 4 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)
@@ -149,39 +149,39 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait AImpl {
-    fn new_2(&self);
-    fn new_1(&self, v: i32);
+    fn construct_2(&self);
+    fn construct_1(&self, v: i32);
 }
 impl AImpl for Ptr<A> {
-    fn new_2(&self) {
+    fn construct_2(&self) {
         field!((*self), v).write(1);
     }
-    fn new_1(&self, mut v: i32) {
+    fn construct_1(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
 }
 pub trait BImpl {
-    fn new(&self);
+    fn construct(&self);
 }
 impl BImpl for Ptr<B> {
-    fn new(&self) {
+    fn construct(&self) {
         field!((*self), v).write(2);
     }
 }
 pub trait NoDefaultImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
 }
 impl NoDefaultImpl for Ptr<NoDefault> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
 }
 pub trait S_NoDefault_Impl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn get(&self, t: NoDefault) -> i32;
 }
 impl S_NoDefault_Impl for Ptr<S_NoDefault_> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
     fn get(&self, mut t: NoDefault) -> i32 {

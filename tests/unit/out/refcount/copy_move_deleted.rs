@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, MoveAssign, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct NoCopy {
     #[offset(0)]
@@ -26,7 +26,7 @@ impl Default for PrivateCopy {
         {
             {
                 let __v: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
-                PrivateCopyImpl::new(&__v.as_pointer());
+                PrivateCopyImpl::construct(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -43,7 +43,7 @@ impl Default for Immovable {
         {
             {
                 let __v: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
-                ImmovableImpl::new(&__v.as_pointer());
+                ImmovableImpl::construct(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -78,7 +78,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<NoCopy> = Rc::new(RefCell::new({
         let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
-        NoCopyImpl::new(&__v.as_pointer(), { 1 });
+        NoCopyImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let b: Value<NoCopy> = Rc::new(RefCell::new({
@@ -93,7 +93,7 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 2));
     let p: Value<PrivateCopy> = Rc::new(RefCell::new({
         let __v: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
-        PrivateCopyImpl::new(&__v.as_pointer());
+        PrivateCopyImpl::construct(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     (*p.borrow_mut()).v = 3;
@@ -107,7 +107,7 @@ fn main_0() -> i32 {
     assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
     let im: Value<Immovable> = Rc::new(RefCell::new({
         let __v: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
-        ImmovableImpl::new(&__v.as_pointer());
+        ImmovableImpl::construct(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     (*im.borrow_mut()).v = 4;
@@ -117,7 +117,7 @@ fn main_0() -> i32 {
     let c: Value<Container> = Rc::new(RefCell::new(Container {
         inner: {
             let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
-            NoCopyImpl::new(&__v.as_pointer(), { 6 });
+            NoCopyImpl::construct(&__v.as_pointer(), { 6 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         tag: 7,
@@ -157,20 +157,20 @@ impl ContainerImpl for Ptr<Container> {
     }
 }
 pub trait ImmovableImpl {
-    fn new(&self);
+    fn construct(&self);
 }
 impl ImmovableImpl for Ptr<Immovable> {
-    fn new(&self) {
+    fn construct(&self) {
         field!((*self), v).write(0);
     }
 }
 pub trait NoCopyImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn move_from(&self, o: Ptr<NoCopy>);
     fn move_assign(&self, o: Ptr<NoCopy>) -> Ptr<NoCopy>;
 }
 impl NoCopyImpl for Ptr<NoCopy> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
     fn move_from(&self, o: Ptr<NoCopy>) {
@@ -187,12 +187,12 @@ pub trait PrivateCopyImpl {
     fn copy_assign(&self, _a0: Ptr<PrivateCopy>) -> Ptr<PrivateCopy> {
         unimplemented!()
     }
-    fn new(&self);
+    fn construct(&self);
     fn move_from(&self, o: Ptr<PrivateCopy>);
     fn move_assign(&self, o: Ptr<PrivateCopy>) -> Ptr<PrivateCopy>;
 }
 impl PrivateCopyImpl for Ptr<PrivateCopy> {
-    fn new(&self) {
+    fn construct(&self) {
         field!((*self), v).write(0);
     }
     fn move_from(&self, o: Ptr<PrivateCopy>) {

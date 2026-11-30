@@ -10,20 +10,20 @@ thread_local!(
     pub static total_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(1)]
 pub struct S {}
 thread_local!(
     pub static a_1: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer(), { 1 });
+        SImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 thread_local!(
     pub static b_2: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer(), { 10 });
+        SImpl::construct(&__v.as_pointer(), { 10 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -36,10 +36,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait SImpl {
-    fn new(&self, x: i32);
+    fn construct(&self, x: i32);
 }
 impl SImpl for Ptr<S> {
-    fn new(&self, mut x: i32) {
+    fn construct(&self, mut x: i32) {
         total_0.with(|rc| *rc.borrow_mut() += x);
     }
 }

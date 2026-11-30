@@ -27,7 +27,7 @@ thread_local!(
     MoveAssign,
     Destructible,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(20)]
 pub struct Buffer {
     #[offset(0)]
@@ -56,7 +56,7 @@ impl Default for Buffer {
 pub fn make_3(mut size: i32) -> Buffer {
     let b: Value<Buffer> = Rc::new(RefCell::new({
         let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        BufferImpl::new(&__v.as_pointer(), { size });
+        BufferImpl::construct(&__v.as_pointer(), { size });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_b =
@@ -75,7 +75,7 @@ fn main_0() -> i32 {
     {
         let a: Value<Buffer> = Rc::new(RefCell::new({
             let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-            BufferImpl::new(&__v.as_pointer(), { 4 });
+            BufferImpl::construct(&__v.as_pointer(), { 4 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         let _dtor_a =
@@ -130,7 +130,7 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait BufferImpl {
-    fn new(&self, size: i32);
+    fn construct(&self, size: i32);
     fn destructor(&self);
     fn copy_from(&self, o: Ptr<Buffer>);
     fn move_from(&self, o: Ptr<Buffer>);
@@ -138,7 +138,7 @@ pub trait BufferImpl {
     fn move_assign(&self, o: Ptr<Buffer>) -> Ptr<Buffer>;
 }
 impl BufferImpl for Ptr<Buffer> {
-    fn new(&self, mut size: i32) {
+    fn construct(&self, mut size: i32) {
         field!((*self), data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!((*self), size).write(size);
         {

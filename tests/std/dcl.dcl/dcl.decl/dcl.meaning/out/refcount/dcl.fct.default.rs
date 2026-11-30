@@ -106,7 +106,7 @@ pub fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return ((first * 100) + second);
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p9_evaluated_each_time_called_Widget {
     #[offset(0)]
@@ -119,7 +119,7 @@ impl Default for p9_evaluated_each_time_called_Widget {
                 let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
                     <p9_evaluated_each_time_called_Widget>::zero_init(),
                 ));
-                p9_evaluated_each_time_called_WidgetImpl::new(&__v.as_pointer(), {
+                p9_evaluated_each_time_called_WidgetImpl::construct(&__v.as_pointer(), {
                     ({ count_default_13() })
                 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -165,7 +165,7 @@ pub fn test_17() {
         let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
             <p9_evaluated_each_time_called_Widget>::zero_init(),
         ));
-        p9_evaluated_each_time_called_WidgetImpl::new(&__v.as_pointer(), {
+        p9_evaluated_each_time_called_WidgetImpl::construct(&__v.as_pointer(), {
             ({ count_default_13() })
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -174,14 +174,14 @@ pub fn test_17() {
         let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
             <p9_evaluated_each_time_called_Widget>::zero_init(),
         ));
-        p9_evaluated_each_time_called_WidgetImpl::new(&__v.as_pointer(), { 40 });
+        p9_evaluated_each_time_called_WidgetImpl::construct(&__v.as_pointer(), { 40 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     let mut c: p9_evaluated_each_time_called_Widget = {
         let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
             <p9_evaluated_each_time_called_Widget>::zero_init(),
         ));
-        p9_evaluated_each_time_called_WidgetImpl::new(&__v.as_pointer(), {
+        p9_evaluated_each_time_called_WidgetImpl::construct(&__v.as_pointer(), {
             ({ count_default_13() })
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -305,10 +305,10 @@ impl p9_evaluated_each_time_called_AccountImpl for Ptr<p9_evaluated_each_time_ca
     }
 }
 pub trait p9_evaluated_each_time_called_WidgetImpl {
-    fn new(&self, id: i32);
+    fn construct(&self, id: i32);
 }
 impl p9_evaluated_each_time_called_WidgetImpl for Ptr<p9_evaluated_each_time_called_Widget> {
-    fn new(&self, mut id: i32) {
+    fn construct(&self, mut id: i32) {
         field!((*self), id).write(id);
     }
 }

@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     #[offset(0)]
@@ -17,7 +17,7 @@ pub fn test_0() {
     let object: Value<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> =
         Rc::new(RefCell::new({
             let __v: Value<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> = Rc::new(RefCell::new(<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>::zero_init()));
-            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl::new(
+            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl::construct(
                 &__v.as_pointer(),
                 { 4 },
             );
@@ -79,13 +79,13 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl {
-    fn new(&self, amount: i32);
+    fn construct(&self, amount: i32);
     fn add(&self, amount: i32) -> i32;
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl
     for Ptr<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
 {
-    fn new(&self, mut amount: i32) {
+    fn construct(&self, mut amount: i32) {
         field!((*self), amount).write((amount + 1));
         amount += 10;
         assert!((amount == 14));

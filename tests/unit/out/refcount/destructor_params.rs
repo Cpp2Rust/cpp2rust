@@ -58,7 +58,7 @@ fn main_0() -> i32 {
     {
         let h: Value<Holder> = Rc::new(RefCell::new({
             let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-            HolderImpl::new(&__v.as_pointer(), { S { v: 3 } });
+            HolderImpl::construct(&__v.as_pointer(), { S { v: 3 } });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         assert!(
@@ -73,11 +73,11 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait HolderImpl {
-    fn new(&self, s: S);
+    fn construct(&self, s: S);
     fn add(&self, s: S) -> i32;
 }
 impl HolderImpl for Ptr<Holder> {
-    fn new(&self, s: S) {
+    fn construct(&self, s: S) {
         let s: Value<S> = Rc::new(RefCell::new(s));
         field!((*self), v).write({ (*s.borrow()).v });
     }

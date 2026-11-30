@@ -31,7 +31,7 @@ impl Clone for Counted {
 pub fn make_counted_1() -> Counted {
     return {
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CountedImpl::new(&__v.as_pointer(), { 5 }, { 6 });
+        CountedImpl::construct(&__v.as_pointer(), { 5 }, { 6 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -42,7 +42,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CountedImpl::new(&__v.as_pointer(), { 1 }, { 2 });
+        CountedImpl::construct(&__v.as_pointer(), { 1 }, { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
@@ -67,12 +67,12 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait CountedImpl {
-    fn new(&self, x: i32, y: i32);
+    fn construct(&self, x: i32, y: i32);
     fn copy_from(&self, other: Ptr<Counted>);
     fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted>;
 }
 impl CountedImpl for Ptr<Counted> {
-    fn new(&self, mut x: i32, mut y: i32) {
+    fn construct(&self, mut x: i32, mut y: i32) {
         field!((*self), x).write(x);
         field!((*self), y).write(y);
     }

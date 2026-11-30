@@ -31,12 +31,12 @@ pub unsafe fn make_0() -> Outer {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(Vec<i32 > , new, ptr)]
+#[cpp_from(Vec<i32 > , construct, ptr)]
 pub struct H {
     pub last: i32,
 }
 impl H {
-    pub unsafe fn new(&mut self, values: *const Vec<i32>) {
+    pub unsafe fn construct(&mut self, values: *const Vec<i32>) {
         (&raw mut self.last).write((&(*values))[(3_usize)]);
     }
 }
@@ -49,7 +49,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut h: H = {
         let mut __v: H = <H>::zero_init();
-        H::new(&mut __v, { &(unsafe { make_0() }).values });
+        H::construct(&mut __v, { &(unsafe { make_0() }).values });
         __v
     };
     (unsafe { libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last)) });

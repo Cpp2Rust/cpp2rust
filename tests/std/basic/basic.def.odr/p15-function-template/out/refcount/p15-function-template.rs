@@ -60,7 +60,7 @@ impl Default for LifetimeTracked {
             {
                 let __v: Value<LifetimeTracked> =
                     Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-                LifetimeTrackedImpl::new(&__v.as_pointer());
+                LifetimeTrackedImpl::construct(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -85,7 +85,7 @@ thread_local!(
     static t_5: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::new(&__v.as_pointer());
+            LifetimeTrackedImpl::construct(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -101,7 +101,7 @@ thread_local!(
     static t_8: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::new(&__v.as_pointer());
+            LifetimeTrackedImpl::construct(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -117,7 +117,7 @@ thread_local!(
     static t_11: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::new(&__v.as_pointer());
+            LifetimeTrackedImpl::construct(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -166,7 +166,7 @@ thread_local!(
     static t_19: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::new(&__v.as_pointer());
+            LifetimeTrackedImpl::construct(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -199,14 +199,14 @@ impl AssertsDtorCountAtExitImpl for Ptr<AssertsDtorCountAtExit> {
     }
 }
 pub trait LifetimeTrackedImpl {
-    fn new(&self);
+    fn construct(&self);
     fn copy_from(&self, _a0: Ptr<LifetimeTracked>);
     fn destructor(&self);
     fn use_(&self);
     fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked>;
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
-    fn new(&self) {
+    fn construct(&self) {
         field!((*self), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }

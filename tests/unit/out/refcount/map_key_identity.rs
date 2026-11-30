@@ -44,7 +44,7 @@ impl Default for Mapped {
         {
             {
                 let __v: Value<Mapped> = Rc::new(RefCell::new(<Mapped>::zero_init()));
-                MappedImpl::new(&__v.as_pointer());
+                MappedImpl::construct(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -429,10 +429,10 @@ fn main_0() -> i32 {
     return if ok { 0 } else { 1 };
 }
 pub trait MappedImpl {
-    fn new(&self);
+    fn construct(&self);
 }
 impl MappedImpl for Ptr<Mapped> {
-    fn new(&self) {
+    fn construct(&self) {
         field!((*self), value).write(0);
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }

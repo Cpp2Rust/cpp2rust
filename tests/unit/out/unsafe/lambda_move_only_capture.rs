@@ -10,12 +10,12 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, DestructibleUnsafe, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Owner {
     pub p: *mut i32,
 }
 impl Owner {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.p).write((Box::leak(Box::new(v)) as *mut i32));
     }
     pub unsafe fn move_from(&mut self, o: *mut Owner) {
@@ -54,7 +54,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut o: Owner = {
         let mut __v: Owner = <Owner>::zero_init();
-        Owner::new(&mut __v, { 5 });
+        Owner::construct(&mut __v, { 5 });
         __v
     };
     let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe {
@@ -87,7 +87,7 @@ unsafe fn main_0() -> i32 {
         {
             let h: Owner = {
                 let mut __v: Owner = <Owner>::zero_init();
-                Owner::new(&mut __v, { 7 });
+                Owner::construct(&mut __v, { 7 });
                 __v
             };
             let total: *mut i32 = &mut total;
@@ -105,7 +105,7 @@ unsafe fn main_0() -> i32 {
     assert!(((total) == (7)));
     let mut o2: Owner = {
         let mut __v: Owner = <Owner>::zero_init();
-        Owner::new(&mut __v, { 9 });
+        Owner::construct(&mut __v, { 9 });
         __v
     };
     let _dtor_o2 = std::mem::DropGuard::new(&raw mut o2, |__p| unsafe {

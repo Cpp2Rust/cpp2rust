@@ -43,7 +43,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = {
         let mut __v: S = <S>::zero_init();
-        S::new(&mut __v, { 1 });
+        S::construct(&mut __v, { 1 });
         __v
     };
     assert!(((unsafe { S::get(&s,) }) == (1)));
@@ -52,7 +52,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { S::add(&mut s, 2,) }) == (6)));
     let mut derived: Derived = {
         let mut __v: Derived = <Derived>::zero_init();
-        Derived::new(&mut __v, { 3 });
+        Derived::construct(&mut __v, { 3 });
         __v
     };
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
@@ -66,12 +66,12 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl S {
-    pub unsafe fn new(&mut self, mut x: i32) {
+    pub unsafe fn construct(&mut self, mut x: i32) {
         (&raw mut self.v).write(x);
     }
 }
 impl Derived {
-    pub unsafe fn new(&mut self, mut factor: i32) {
+    pub unsafe fn construct(&mut self, mut factor: i32) {
         (&raw mut self.factor).write(factor);
     }
 }

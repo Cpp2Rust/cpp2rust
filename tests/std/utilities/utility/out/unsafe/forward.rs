@@ -43,12 +43,12 @@ pub unsafe fn test_1() {
 }
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct p10_move_constructor_A {
     pub value: i32,
 }
 impl p10_move_constructor_A {
-    pub unsafe fn new(&mut self, mut value: i32) {
+    pub unsafe fn construct(&mut self, mut value: i32) {
         (&raw mut self.value).write(value);
     }
     pub unsafe fn move_from(&mut self, other: *mut p10_move_constructor_A) {
@@ -59,7 +59,7 @@ impl p10_move_constructor_A {
 pub unsafe fn test_2() {
     let mut source: p10_move_constructor_A = {
         let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-        p10_move_constructor_A::new(&mut __v, { 1 });
+        p10_move_constructor_A::construct(&mut __v, { 1 });
         __v
     };
     let mut target: p10_move_constructor_A = {
@@ -72,7 +72,7 @@ pub unsafe fn test_2() {
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
     let mut element: p10_move_constructor_A = {
         let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-        p10_move_constructor_A::new(&mut __v, { 2 });
+        p10_move_constructor_A::construct(&mut __v, { 2 });
         __v
     };
     {

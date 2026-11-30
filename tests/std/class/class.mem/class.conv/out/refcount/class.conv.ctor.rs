@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new_2, value)]
+#[cpp_from(i32, construct_2, value)]
 #[byte_size(4)]
 pub struct p1_template_constructor_from_own_type_Probe {
     #[offset(0)]
@@ -18,14 +18,14 @@ pub fn test_0() {
         let __v: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
             <p1_template_constructor_from_own_type_Probe>::zero_init(),
         ));
-        p1_template_constructor_from_own_type_ProbeImpl::new_2(&__v.as_pointer(), { 22 });
+        p1_template_constructor_from_own_type_ProbeImpl::construct_2(&__v.as_pointer(), { 22 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut converted: p1_template_constructor_from_own_type_Probe = {
         let __v: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
             <p1_template_constructor_from_own_type_Probe>::zero_init(),
         ));
-        p1_template_constructor_from_own_type_ProbeImpl::new_1(&__v.as_pointer(), {
+        p1_template_constructor_from_own_type_ProbeImpl::construct_1(&__v.as_pointer(), {
             probe.as_pointer()
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -41,16 +41,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p1_template_constructor_from_own_type_ProbeImpl {
-    fn new_1(&self, u: Ptr<p1_template_constructor_from_own_type_Probe>);
-    fn new_2(&self, v: i32);
+    fn construct_1(&self, u: Ptr<p1_template_constructor_from_own_type_Probe>);
+    fn construct_2(&self, v: i32);
 }
 impl p1_template_constructor_from_own_type_ProbeImpl
     for Ptr<p1_template_constructor_from_own_type_Probe>
 {
-    fn new_1(&self, u: Ptr<p1_template_constructor_from_own_type_Probe>) {
+    fn construct_1(&self, u: Ptr<p1_template_constructor_from_own_type_Probe>) {
         field!((*self), value).write((u.with(|__s| __s.value) + 1));
     }
-    fn new_2(&self, mut v: i32) {
+    fn construct_2(&self, mut v: i32) {
         field!((*self), value).write(v);
     }
 }

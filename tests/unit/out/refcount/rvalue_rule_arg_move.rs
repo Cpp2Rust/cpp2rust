@@ -15,7 +15,7 @@ thread_local!(
 #[derive(
     Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, CopyAssign, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]
@@ -43,12 +43,12 @@ fn main_0() -> i32 {
     });
     let a: Value<Elem> = Rc::new(RefCell::new({
         let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-        ElemImpl::new(&__v.as_pointer(), { 1 });
+        ElemImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut b: Elem = {
         let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-        ElemImpl::new(&__v.as_pointer(), { 2 });
+        ElemImpl::construct(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     {
@@ -79,13 +79,13 @@ fn main_0() -> i32 {
     return if ok { 0 } else { 1 };
 }
 pub trait ElemImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn copy_from(&self, o: Ptr<Elem>);
     fn move_from(&self, o: Ptr<Elem>);
     fn copy_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem>;
 }
 impl ElemImpl for Ptr<Elem> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
     fn copy_from(&self, o: Ptr<Elem>) {

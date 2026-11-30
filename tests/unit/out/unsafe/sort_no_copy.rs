@@ -17,15 +17,15 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     CopyAssignUnsafe,
     MoveAssignUnsafe,
 )]
-#[cpp_from(i32, new_1, value)]
+#[cpp_from(i32, construct_1, value)]
 pub struct Tracked {
     pub v: i32,
 }
 impl Tracked {
-    pub unsafe fn new_2(&mut self) {
+    pub unsafe fn construct_2(&mut self) {
         (&raw mut self.v).write(0);
     }
-    pub unsafe fn new_1(&mut self, mut v: i32) {
+    pub unsafe fn construct_1(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const Tracked) {
@@ -86,7 +86,7 @@ impl Default for Tracked {
         unsafe {
             {
                 let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::new_2(&mut __v);
+                Tracked::construct_2(&mut __v);
                 __v
             }
         }
@@ -102,12 +102,12 @@ pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
     pub v: i32,
 }
 impl MoveOnly {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn move_from(&mut self, _a0: *mut MoveOnly) {
@@ -206,27 +206,27 @@ unsafe fn main_0() -> i32 {
     let mut arr: [Tracked; 5] = [
         {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::new_1(&mut __v, { 3 });
+            Tracked::construct_1(&mut __v, { 3 });
             __v
         },
         {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::new_1(&mut __v, { 1 });
+            Tracked::construct_1(&mut __v, { 1 });
             __v
         },
         {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::new_1(&mut __v, { 4 });
+            Tracked::construct_1(&mut __v, { 4 });
             __v
         },
         {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::new_1(&mut __v, { 1 });
+            Tracked::construct_1(&mut __v, { 1 });
             __v
         },
         {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::new_1(&mut __v, { 5 });
+            Tracked::construct_1(&mut __v, { 5 });
             __v
         },
     ];
@@ -260,22 +260,22 @@ unsafe fn main_0() -> i32 {
     };
     vec_.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new_1(&mut __v, { 2 });
+        Tracked::construct_1(&mut __v, { 2 });
         __v
     });
     vec_.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new_1(&mut __v, { 7 });
+        Tracked::construct_1(&mut __v, { 7 });
         __v
     });
     vec_.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new_1(&mut __v, { 1 });
+        Tracked::construct_1(&mut __v, { 1 });
         __v
     });
     vec_.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new_1(&mut __v, { 8 });
+        Tracked::construct_1(&mut __v, { 8 });
         __v
     });
     {
@@ -398,17 +398,17 @@ unsafe fn main_0() -> i32 {
     let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| <Bag>::default());
     bags[(0) as usize].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new_1(&mut __v, { 1 });
+        Tracked::construct_1(&mut __v, { 1 });
         __v
     });
     bags[(0) as usize].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new_1(&mut __v, { 2 });
+        Tracked::construct_1(&mut __v, { 2 });
         __v
     });
     bags[(2) as usize].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new_1(&mut __v, { 3 });
+        Tracked::construct_1(&mut __v, { 3 });
         __v
     });
     {
@@ -435,17 +435,17 @@ unsafe fn main_0() -> i32 {
     let mut bag_vec: Vec<Bag> = Vec::from_fn(3_usize, |_| <Bag>::default());
     bag_vec[(1_usize)].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new_1(&mut __v, { 4 });
+        Tracked::construct_1(&mut __v, { 4 });
         __v
     });
     bag_vec[(1_usize)].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new_1(&mut __v, { 5 });
+        Tracked::construct_1(&mut __v, { 5 });
         __v
     });
     bag_vec[(2_usize)].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new_1(&mut __v, { 6 });
+        Tracked::construct_1(&mut __v, { 6 });
         __v
     });
     {
@@ -527,17 +527,17 @@ unsafe fn main_0() -> i32 {
     let mut moves: Vec<MoveOnly> = Vec::new();
     moves.push_mut({
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::new(&mut __v, { 3 });
+        MoveOnly::construct(&mut __v, { 3 });
         __v
     });
     moves.push_mut({
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::new(&mut __v, { 1 });
+        MoveOnly::construct(&mut __v, { 1 });
         __v
     });
     moves.push_mut({
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::new(&mut __v, { 2 });
+        MoveOnly::construct(&mut __v, { 2 });
         __v
     });
     {

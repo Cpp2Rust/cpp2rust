@@ -40,7 +40,7 @@ impl Default for NonConstAssign {
             {
                 let __v: Value<NonConstAssign> =
                     Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-                NonConstAssignImpl::new(&__v.as_pointer());
+                NonConstAssignImpl::construct(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -57,7 +57,7 @@ impl Default for RefQualified {
         {
             {
                 let __v: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
-                RefQualifiedImpl::new(&__v.as_pointer());
+                RefQualifiedImpl::construct(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -90,7 +90,7 @@ thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, CopyAssign, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct CopyCounted {
     #[offset(0)]
@@ -134,17 +134,17 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<Partial> = Rc::new(RefCell::new({
         let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-        PartialImpl::new(&__v.as_pointer(), { 1 }, { 100 });
+        PartialImpl::construct(&__v.as_pointer(), { 1 }, { 100 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let b: Value<Partial> = Rc::new(RefCell::new({
         let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-        PartialImpl::new(&__v.as_pointer(), { 2 }, { 200 });
+        PartialImpl::construct(&__v.as_pointer(), { 2 }, { 200 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let c: Value<Partial> = Rc::new(RefCell::new({
         let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-        PartialImpl::new(&__v.as_pointer(), { 3 }, { 300 });
+        PartialImpl::construct(&__v.as_pointer(), { 3 }, { 300 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ PartialImpl::copy_assign(&a.as_pointer(), b.as_pointer()) });
@@ -163,7 +163,7 @@ fn main_0() -> i32 {
     ({
         let _o: Value<Partial> = Rc::new(RefCell::new({
             let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-            PartialImpl::new(&__v.as_pointer(), { 9 }, { 900 });
+            PartialImpl::construct(&__v.as_pointer(), { 9 }, { 900 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         PartialImpl::copy_assign(&a.as_pointer(), _o.as_pointer())
@@ -180,18 +180,18 @@ fn main_0() -> i32 {
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
         p: {
             let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-            PartialImpl::new(&__v.as_pointer(), { 4 }, { 40 });
+            PartialImpl::construct(&__v.as_pointer(), { 4 }, { 40 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         arr: Box::new([
             {
                 let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-                PartialImpl::new(&__v.as_pointer(), { 5 }, { 50 });
+                PartialImpl::construct(&__v.as_pointer(), { 5 }, { 50 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             {
                 let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-                PartialImpl::new(&__v.as_pointer(), { 6 }, { 60 });
+                PartialImpl::construct(&__v.as_pointer(), { 6 }, { 60 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
         ]),
@@ -211,22 +211,22 @@ fn main_0() -> i32 {
     assert!((assigns_0.with(|rc| *rc.borrow()) == 8));
     let n: Value<NonConstAssign> = Rc::new(RefCell::new({
         let __v: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-        NonConstAssignImpl::new(&__v.as_pointer());
+        NonConstAssignImpl::construct(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let n1: Value<NonConstAssign> = Rc::new(RefCell::new({
         let __v: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-        NonConstAssignImpl::new(&__v.as_pointer());
+        NonConstAssignImpl::construct(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let n2: Value<NonConstAssign> = Rc::new(RefCell::new({
         let __v: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-        NonConstAssignImpl::new(&__v.as_pointer());
+        NonConstAssignImpl::construct(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let cn: Value<NonConstAssign> = Rc::new(RefCell::new({
         let __v: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-        NonConstAssignImpl::new(&__v.as_pointer());
+        NonConstAssignImpl::construct(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ NonConstAssignImpl::operator_assign_2(&n1.as_pointer(), n.as_pointer()) });
@@ -235,12 +235,12 @@ fn main_0() -> i32 {
     assert!(({ (*n2.borrow()).mark } == 10));
     let r: Value<RefQualified> = Rc::new(RefCell::new({
         let __v: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
-        RefQualifiedImpl::new(&__v.as_pointer());
+        RefQualifiedImpl::construct(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let r1: Value<RefQualified> = Rc::new(RefCell::new({
         let __v: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
-        RefQualifiedImpl::new(&__v.as_pointer());
+        RefQualifiedImpl::construct(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ RefQualifiedImpl::copy_assign(&r1.as_pointer(), r.as_pointer()) });
@@ -248,18 +248,18 @@ fn main_0() -> i32 {
     let h2: Value<Holder> = Rc::new(RefCell::new(Holder {
         p: {
             let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-            PartialImpl::new(&__v.as_pointer(), { 7 }, { 70 });
+            PartialImpl::construct(&__v.as_pointer(), { 7 }, { 70 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         arr: Box::new([
             {
                 let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-                PartialImpl::new(&__v.as_pointer(), { 8 }, { 80 });
+                PartialImpl::construct(&__v.as_pointer(), { 8 }, { 80 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             {
                 let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-                PartialImpl::new(&__v.as_pointer(), { 9 }, { 90 });
+                PartialImpl::construct(&__v.as_pointer(), { 9 }, { 90 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
         ]),
@@ -273,12 +273,12 @@ fn main_0() -> i32 {
     assert!((assigns_0.with(|rc| *rc.borrow()) == 11));
     let cc1: Value<CopyCounted> = Rc::new(RefCell::new({
         let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-        CopyCountedImpl::new(&__v.as_pointer(), { 1 });
+        CopyCountedImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let cc2: Value<CopyCounted> = Rc::new(RefCell::new({
         let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-        CopyCountedImpl::new(&__v.as_pointer(), { 2 });
+        CopyCountedImpl::construct(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ CopyCountedImpl::copy_assign(&cc1.as_pointer(), cc2.as_pointer()) });
@@ -286,18 +286,18 @@ fn main_0() -> i32 {
     let hc1: Value<HasCopyCounted> = Rc::new(RefCell::new(HasCopyCounted {
         c: {
             let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-            CopyCountedImpl::new(&__v.as_pointer(), { 1 });
+            CopyCountedImpl::construct(&__v.as_pointer(), { 1 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         arr: Box::new([
             {
                 let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-                CopyCountedImpl::new(&__v.as_pointer(), { 2 });
+                CopyCountedImpl::construct(&__v.as_pointer(), { 2 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             {
                 let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-                CopyCountedImpl::new(&__v.as_pointer(), { 3 });
+                CopyCountedImpl::construct(&__v.as_pointer(), { 3 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
         ]),
@@ -305,18 +305,18 @@ fn main_0() -> i32 {
     let hc2: Value<HasCopyCounted> = Rc::new(RefCell::new(HasCopyCounted {
         c: {
             let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-            CopyCountedImpl::new(&__v.as_pointer(), { 4 });
+            CopyCountedImpl::construct(&__v.as_pointer(), { 4 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         arr: Box::new([
             {
                 let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-                CopyCountedImpl::new(&__v.as_pointer(), { 5 });
+                CopyCountedImpl::construct(&__v.as_pointer(), { 5 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             {
                 let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-                CopyCountedImpl::new(&__v.as_pointer(), { 6 });
+                CopyCountedImpl::construct(&__v.as_pointer(), { 6 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
         ]),
@@ -331,12 +331,12 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait CopyCountedImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn copy_from(&self, o: Ptr<CopyCounted>);
     fn copy_assign(&self, _a0: Ptr<CopyCounted>) -> Ptr<CopyCounted>;
 }
 impl CopyCountedImpl for Ptr<CopyCounted> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
     fn copy_from(&self, o: Ptr<CopyCounted>) {
@@ -386,12 +386,12 @@ impl HolderImpl for Ptr<Holder> {
     }
 }
 pub trait NonConstAssignImpl {
-    fn new(&self);
+    fn construct(&self);
     fn operator_assign_2(&self, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign>;
     fn operator_assign_3(&self, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign>;
 }
 impl NonConstAssignImpl for Ptr<NonConstAssign> {
-    fn new(&self) {
+    fn construct(&self) {
         field!((*self), mark).write(0);
     }
     fn operator_assign_2(&self, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign> {
@@ -404,12 +404,12 @@ impl NonConstAssignImpl for Ptr<NonConstAssign> {
     }
 }
 pub trait PartialImpl {
-    fn new(&self, v: i32, keep: i32);
+    fn construct(&self, v: i32, keep: i32);
     fn copy_from(&self, o: Ptr<Partial>);
     fn copy_assign(&self, o: Ptr<Partial>) -> Ptr<Partial>;
 }
 impl PartialImpl for Ptr<Partial> {
-    fn new(&self, mut v: i32, mut keep: i32) {
+    fn construct(&self, mut v: i32, mut keep: i32) {
         field!((*self), v).write(v);
         field!((*self), keep).write(keep);
     }
@@ -427,11 +427,11 @@ impl PartialImpl for Ptr<Partial> {
     }
 }
 pub trait RefQualifiedImpl {
-    fn new(&self);
+    fn construct(&self);
     fn copy_assign(&self, o: Ptr<RefQualified>) -> Ptr<RefQualified>;
 }
 impl RefQualifiedImpl for Ptr<RefQualified> {
-    fn new(&self) {
+    fn construct(&self) {
         field!((*self), mark).write(0);
     }
     fn copy_assign(&self, o: Ptr<RefQualified>) -> Ptr<RefQualified> {

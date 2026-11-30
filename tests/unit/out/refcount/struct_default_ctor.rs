@@ -19,7 +19,7 @@ impl Default for S {
         {
             {
                 let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-                SImpl::new(&__v.as_pointer());
+                SImpl::construct(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -75,7 +75,7 @@ fn main_0() -> i32 {
     assert!((d).is_null());
     let mut s: S = {
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer());
+        SImpl::construct(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((s.a == 11));
@@ -97,16 +97,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait DeclaredImpl {
-    fn new(&self) {
+    fn construct(&self) {
         unimplemented!()
     }
 }
 impl DeclaredImpl for Ptr<Declared> {}
 pub trait SImpl {
-    fn new(&self);
+    fn construct(&self);
 }
 impl SImpl for Ptr<S> {
-    fn new(&self) {
+    fn construct(&self) {
         field!((*self), a).write(11);
         field!((*self), b).write(true);
     }

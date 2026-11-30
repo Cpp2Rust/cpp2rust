@@ -13,7 +13,7 @@ pub struct Inner {
     pub x: i32,
 }
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(16)]
 pub struct Explicit {
     #[offset(0)]
@@ -68,7 +68,7 @@ impl Default for Implicit {
     MoveAssign,
     Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct DefaultCopyUserMove {
     #[offset(0)]
@@ -86,7 +86,7 @@ pub struct DefaultCopyUserMove {
     MoveAssign,
     Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct UserCopyDefaultMove {
     #[offset(0)]
@@ -103,7 +103,7 @@ impl Clone for UserCopyDefaultMove {
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, MoveAssign)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(64)]
 pub struct Buffer {
     #[offset(0)]
@@ -172,7 +172,7 @@ pub struct Copyable {
     Destructible,
     Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(32)]
 pub struct Holder {
     #[offset(0)]
@@ -198,7 +198,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<Explicit> = Rc::new(RefCell::new({
         let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-        ExplicitImpl::new(&__v.as_pointer(), { 1 });
+        ExplicitImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_a =
@@ -219,14 +219,14 @@ fn main_0() -> i32 {
     );
     let e: Value<Explicit> = Rc::new(RefCell::new({
         let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-        ExplicitImpl::new(&__v.as_pointer(), { 2 });
+        ExplicitImpl::construct(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_e =
         std::mem::DropGuard::new(e.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     let f: Value<Explicit> = Rc::new(RefCell::new({
         let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-        ExplicitImpl::new(&__v.as_pointer(), { 3 });
+        ExplicitImpl::construct(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_f =
@@ -239,7 +239,7 @@ fn main_0() -> i32 {
     );
     let g: Value<Explicit> = Rc::new(RefCell::new({
         let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-        ExplicitImpl::new(&__v.as_pointer(), { 4 });
+        ExplicitImpl::construct(&__v.as_pointer(), { 4 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_g =
@@ -277,7 +277,7 @@ fn main_0() -> i32 {
     {
         let __a1 = {
             let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-            ExplicitImpl::new(&__v.as_pointer(), { 9 });
+            ExplicitImpl::construct(&__v.as_pointer(), { 9 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         vec_.push(__a1)
@@ -286,7 +286,7 @@ fn main_0() -> i32 {
     let m: Value<DefaultCopyUserMove> = Rc::new(RefCell::new({
         let __v: Value<DefaultCopyUserMove> =
             Rc::new(RefCell::new(<DefaultCopyUserMove>::zero_init()));
-        DefaultCopyUserMoveImpl::new(&__v.as_pointer(), { 7 });
+        DefaultCopyUserMoveImpl::construct(&__v.as_pointer(), { 7 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let m1: Value<DefaultCopyUserMove> = Rc::new(RefCell::new((*m.borrow())));
@@ -300,13 +300,13 @@ fn main_0() -> i32 {
     let mut m3: DefaultCopyUserMove = {
         let __v: Value<DefaultCopyUserMove> =
             Rc::new(RefCell::new(<DefaultCopyUserMove>::zero_init()));
-        DefaultCopyUserMoveImpl::new(&__v.as_pointer(), { 1 });
+        DefaultCopyUserMoveImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     let m4: Value<DefaultCopyUserMove> = Rc::new(RefCell::new({
         let __v: Value<DefaultCopyUserMove> =
             Rc::new(RefCell::new(<DefaultCopyUserMove>::zero_init()));
-        DefaultCopyUserMoveImpl::new(&__v.as_pointer(), { 1 });
+        DefaultCopyUserMoveImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     m3 = (*m1.borrow());
@@ -315,7 +315,7 @@ fn main_0() -> i32 {
     let u: Value<UserCopyDefaultMove> = Rc::new(RefCell::new({
         let __v: Value<UserCopyDefaultMove> =
             Rc::new(RefCell::new(<UserCopyDefaultMove>::zero_init()));
-        UserCopyDefaultMoveImpl::new(&__v.as_pointer(), { 8 });
+        UserCopyDefaultMoveImpl::construct(&__v.as_pointer(), { 8 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut u1: UserCopyDefaultMove = {
@@ -334,13 +334,13 @@ fn main_0() -> i32 {
     let u3: Value<UserCopyDefaultMove> = Rc::new(RefCell::new({
         let __v: Value<UserCopyDefaultMove> =
             Rc::new(RefCell::new(<UserCopyDefaultMove>::zero_init()));
-        UserCopyDefaultMoveImpl::new(&__v.as_pointer(), { 1 });
+        UserCopyDefaultMoveImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let u4: Value<UserCopyDefaultMove> = Rc::new(RefCell::new({
         let __v: Value<UserCopyDefaultMove> =
             Rc::new(RefCell::new(<UserCopyDefaultMove>::zero_init()));
-        UserCopyDefaultMoveImpl::new(&__v.as_pointer(), { 1 });
+        UserCopyDefaultMoveImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ UserCopyDefaultMoveImpl::copy_assign(&u3.as_pointer(), u2.as_pointer()) });
@@ -348,7 +348,7 @@ fn main_0() -> i32 {
     assert!(({ (*u3.borrow()).v } == 108) && ({ (*u4.borrow()).v } == 8));
     let p: Value<Buffer> = Rc::new(RefCell::new({
         let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        BufferImpl::new(&__v.as_pointer(), { 3 });
+        BufferImpl::construct(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let q: Value<Buffer> = Rc::new(RefCell::new({
@@ -365,7 +365,7 @@ fn main_0() -> i32 {
     );
     let r: Value<Buffer> = Rc::new(RefCell::new({
         let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        BufferImpl::new(&__v.as_pointer(), { 1 });
+        BufferImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     ({ BufferImpl::move_assign(&r.as_pointer(), q.as_pointer()) });
@@ -480,7 +480,7 @@ fn main_0() -> i32 {
     );
     let h1: Value<Holder> = Rc::new(RefCell::new({
         let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-        HolderImpl::new(&__v.as_pointer(), { 4 });
+        HolderImpl::construct(&__v.as_pointer(), { 4 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_h1 =
@@ -503,7 +503,7 @@ fn main_0() -> i32 {
     );
     let h3: Value<Holder> = Rc::new(RefCell::new({
         let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-        HolderImpl::new(&__v.as_pointer(), { 1 });
+        HolderImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let _dtor_h3 =
@@ -518,12 +518,12 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait BufferImpl {
-    fn new(&self, n: i32);
+    fn construct(&self, n: i32);
     fn move_from(&self, _a0: Ptr<Buffer>);
     fn move_assign(&self, _a0: Ptr<Buffer>) -> Ptr<Buffer>;
 }
 impl BufferImpl for Ptr<Buffer> {
-    fn new(&self, mut n: i32) {
+    fn construct(&self, mut n: i32) {
         field!((*self), data).write(vec![n; (n as usize)]);
         field!((*self), rows).write(Vec::new());
         field!((*self), n).write(n);
@@ -573,12 +573,12 @@ impl CopyableImpl for Ptr<Copyable> {
     }
 }
 pub trait DefaultCopyUserMoveImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn move_from(&self, o: Ptr<DefaultCopyUserMove>);
     fn move_assign(&self, o: Ptr<DefaultCopyUserMove>) -> Ptr<DefaultCopyUserMove>;
 }
 impl DefaultCopyUserMoveImpl for Ptr<DefaultCopyUserMove> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
     fn move_from(&self, o: Ptr<DefaultCopyUserMove>) {
@@ -592,11 +592,11 @@ impl DefaultCopyUserMoveImpl for Ptr<DefaultCopyUserMove> {
     }
 }
 pub trait ExplicitImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn destructor(&self);
 }
 impl ExplicitImpl for Ptr<Explicit> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
         field!((*self), inner).write(Inner { x: (v * 10) });
         field!((*self), arr).write(Box::new([v, (v + 1)]));
@@ -604,17 +604,17 @@ impl ExplicitImpl for Ptr<Explicit> {
     fn destructor(&self) {}
 }
 pub trait HolderImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn move_from(&self, _a0: Ptr<Holder>);
     fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder>;
     fn destructor(&self);
 }
 impl HolderImpl for Ptr<Holder> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), inner).write(Inner { x: v });
         field!((*self), e).write({
             let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-            ExplicitImpl::new(&__v.as_pointer(), { v });
+            ExplicitImpl::construct(&__v.as_pointer(), { v });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
         field!((*self), p).write(None);
@@ -668,14 +668,14 @@ impl OwnerImpl for Ptr<Owner> {
     }
 }
 pub trait UserCopyDefaultMoveImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn copy_from(&self, o: Ptr<UserCopyDefaultMove>);
     fn move_from(&self, _a0: Ptr<UserCopyDefaultMove>);
     fn copy_assign(&self, o: Ptr<UserCopyDefaultMove>) -> Ptr<UserCopyDefaultMove>;
     fn move_assign(&self, _a0: Ptr<UserCopyDefaultMove>) -> Ptr<UserCopyDefaultMove>;
 }
 impl UserCopyDefaultMoveImpl for Ptr<UserCopyDefaultMove> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
     fn copy_from(&self, o: Ptr<UserCopyDefaultMove>) {

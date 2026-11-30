@@ -13,7 +13,7 @@ pub struct S {
     pub b: bool,
 }
 impl S {
-    pub unsafe fn new(&mut self) {
+    pub unsafe fn construct(&mut self) {
         (&raw mut self.a).write(11);
         (&raw mut self.b).write(true);
     }
@@ -23,7 +23,7 @@ impl Default for S {
         unsafe {
             {
                 let mut __v: S = <S>::zero_init();
-                S::new(&mut __v);
+                S::construct(&mut __v);
                 __v
             }
         }
@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
     assert!((d).is_null());
     let mut s: S = {
         let mut __v: S = <S>::zero_init();
-        S::new(&mut __v);
+        S::construct(&mut __v);
         __v
     };
     assert!(((s.a) == (11)));

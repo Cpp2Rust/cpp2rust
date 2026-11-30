@@ -13,7 +13,7 @@ pub fn operator_lt_1(x: Ptr<S>, y: Ptr<S>) -> bool {
     return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -36,17 +36,17 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer(), { 1 });
+        SImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let b: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer(), { 2 });
+        SImpl::construct(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let c: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer(), { 1 });
+        SImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!(({ operator_eq_0(a.as_pointer(), c.as_pointer(),) }));
@@ -55,11 +55,11 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait SImpl {
-    fn new(&self, data: i32);
+    fn construct(&self, data: i32);
     fn move_from(&self, _a0: Ptr<S>);
 }
 impl SImpl for Ptr<S> {
-    fn new(&self, mut data: i32) {
+    fn construct(&self, mut data: i32) {
         field!((*self), data_).write(data);
     }
     fn move_from(&self, _a0: Ptr<S>) {

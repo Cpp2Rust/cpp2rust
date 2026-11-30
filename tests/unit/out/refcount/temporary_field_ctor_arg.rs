@@ -21,7 +21,7 @@ pub fn make_0() -> Outer {
     };
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(Vec<i32 > , new, ptr)]
+#[cpp_from(Vec<i32 > , construct, ptr)]
 #[byte_size(4)]
 pub struct H {
     #[offset(0)]
@@ -34,7 +34,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut h: H = {
         let __v: Value<H> = Rc::new(RefCell::new(<H>::zero_init()));
-        HImpl::new(&__v.as_pointer(), {
+        HImpl::construct(&__v.as_pointer(), {
             (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
                 __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
             })
@@ -45,10 +45,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait HImpl {
-    fn new(&self, values: Ptr<Vec<i32>>);
+    fn construct(&self, values: Ptr<Vec<i32>>);
 }
 impl HImpl for Ptr<H> {
-    fn new(&self, values: Ptr<Vec<i32>>) {
+    fn construct(&self, values: Ptr<Vec<i32>>) {
         field!((*self), last).write((index!(values, 3_usize).read()));
     }
 }

@@ -8,12 +8,12 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.value).write(v);
     }
 }
@@ -53,7 +53,7 @@ unsafe fn main_0() -> i32 {
     let mut constructed: Vec<Degrees> = vec![
         {
             let mut __v: Degrees = <Degrees>::zero_init();
-            Degrees::new(&mut __v, { 0 });
+            Degrees::construct(&mut __v, { 0 });
             __v
         };
         3_usize

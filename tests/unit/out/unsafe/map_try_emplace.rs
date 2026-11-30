@@ -12,15 +12,15 @@ pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe)]
-#[cpp_from(i32, new_1, value)]
+#[cpp_from(i32, construct_1, value)]
 pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub unsafe fn new_2(&mut self) {
+    pub unsafe fn construct_2(&mut self) {
         (&raw mut self.value).write(0);
     }
-    pub unsafe fn new_1(&mut self, mut value: i32) {
+    pub unsafe fn construct_1(&mut self, mut value: i32) {
         (&raw mut self.value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)).prefix_inc();
     }
@@ -48,7 +48,7 @@ impl Default for Item {
         unsafe {
             {
                 let mut __v: Item = <Item>::zero_init();
-                Item::new_2(&mut __v);
+                Item::construct_2(&mut __v);
                 __v
             }
         }
@@ -64,10 +64,10 @@ pub struct RefItem {
     pub value: i32,
 }
 impl RefItem {
-    pub unsafe fn new_1(&mut self) {
+    pub unsafe fn construct_1(&mut self) {
         (&raw mut self.value).write(0);
     }
-    pub unsafe fn new_2(&mut self, counter: *mut i32, mut amount: i32) {
+    pub unsafe fn construct_2(&mut self, counter: *mut i32, mut amount: i32) {
         (&raw mut self.value).write({
             (*counter) += amount;
             (*counter)
@@ -80,7 +80,7 @@ impl Default for RefItem {
         unsafe {
             {
                 let mut __v: RefItem = <RefItem>::zero_init();
-                RefItem::new_1(&mut __v);
+                RefItem::construct_1(&mut __v);
                 __v
             }
         }
@@ -252,12 +252,12 @@ unsafe fn main_0() -> i32 {
     let mut key: i32 = 0;
     items.try_emplace(key, || {
         let mut __v: Item = <Item>::zero_init();
-        Item::new_1(&mut __v, { 10 });
+        Item::construct_1(&mut __v, { 10 });
         __v
     });
     let mut source: Item = {
         let mut __v: Item = <Item>::zero_init();
-        Item::new_1(&mut __v, { 20 });
+        Item::construct_1(&mut __v, { 20 });
         __v
     };
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = {
@@ -341,7 +341,7 @@ unsafe fn main_0() -> i32 {
     let mut counter: i32 = 0;
     refs.try_emplace(key, || {
         let mut __v: RefItem = <RefItem>::zero_init();
-        RefItem::new_2(&mut __v, { &mut counter }, { 5 });
+        RefItem::construct_2(&mut __v, { &mut counter }, { 5 });
         __v
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = 0;
@@ -349,7 +349,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
             (__tmp_10,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = <RefItem>::zero_init();
-                RefItem::new_2(&mut __v, { __tmp_10 }, { 2 });
+                RefItem::construct_2(&mut __v, { __tmp_10 }, { 2 });
                 __v
             }),
         };
@@ -364,7 +364,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
             (__tmp_11,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = <RefItem>::zero_init();
-                RefItem::new_2(&mut __v, { __tmp_11 }, { 2 });
+                RefItem::construct_2(&mut __v, { __tmp_11 }, { 2 });
                 __v
             }),
         };
@@ -391,7 +391,7 @@ unsafe fn main_0() -> i32 {
         match (({
             __tmp_13 = {
                 let mut __v: Item = <Item>::zero_init();
-                Item::new_1(&mut __v, { 30 });
+                Item::construct_1(&mut __v, { 30 });
                 __v
             };
             &mut __tmp_13
@@ -418,7 +418,7 @@ unsafe fn main_0() -> i32 {
         match (({
             __tmp_15 = {
                 let mut __v: Item = <Item>::zero_init();
-                Item::new_1(&mut __v, { 40 });
+                Item::construct_1(&mut __v, { 40 });
                 __v
             };
             &mut __tmp_15

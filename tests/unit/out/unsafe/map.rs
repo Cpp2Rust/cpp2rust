@@ -19,11 +19,11 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn new_1(&mut self) {
+    pub unsafe fn construct_1(&mut self) {
         (&raw mut self.x).write(0);
         (&raw mut self.y).write(0);
     }
-    pub unsafe fn new_2(&mut self, mut x: i32, mut y: i32) {
+    pub unsafe fn construct_2(&mut self, mut x: i32, mut y: i32) {
         (&raw mut self.x).write(x);
         (&raw mut self.y).write(y);
     }
@@ -33,7 +33,7 @@ impl Default for Point {
         unsafe {
             {
                 let mut __v: Point = <Point>::zero_init();
-                Point::new_1(&mut __v);
+                Point::construct_1(&mut __v);
                 __v
             }
         }
@@ -239,7 +239,7 @@ unsafe fn main_0() -> i32 {
     let mut point_new: (UnsafeBidirectionalIterator<(i32, Point)>, bool) =
         points.try_emplace(key1, || {
             let mut __v: Point = <Point>::zero_init();
-            Point::new_2(&mut __v, { 3 }, { 4 });
+            Point::construct_2(&mut __v, { 3 }, { 4 });
             __v
         });
     assert!(((point_new.1) as bool));
@@ -253,7 +253,7 @@ unsafe fn main_0() -> i32 {
     );
     points.emplace((key8, {
         let mut __v: Point = <Point>::zero_init();
-        Point::new_2(&mut __v, { 5 }, { 6 });
+        Point::construct_2(&mut __v, { 5 }, { 6 });
         __v
     }));
     assert!(

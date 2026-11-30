@@ -53,12 +53,12 @@ impl p2_reference_does_not_instantiate_HolderImpl
     }
 }
 pub trait p2_reference_does_not_instantiate_MemberImpl {
-    fn new_1(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>);
+    fn construct_1(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>);
 }
 impl p2_reference_does_not_instantiate_MemberImpl
     for Ptr<p2_reference_does_not_instantiate_Member>
 {
-    fn new_1(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>) {
+    fn construct_1(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>) {
         field!((*self), value).write(2);
     }
 }

@@ -22,7 +22,7 @@ fn main_0() -> i32 {
     let a: Value<Option<Rc<dyn std::any::Any>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
             let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-            PointImpl::new(&__v.as_pointer(), { 3 }, { 4 });
+            PointImpl::construct(&__v.as_pointer(), { 3 }, { 4 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })))));
     assert!(({ (*a.borrow()).is_some() }));
@@ -62,7 +62,7 @@ fn main_0() -> i32 {
         let mut __tmp_2 = {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                PointImpl::new(&__v.as_pointer(), { 5 }, { 6 });
+                PointImpl::construct(&__v.as_pointer(), { 5 }, { 6 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -143,10 +143,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait PointImpl {
-    fn new(&self, x: i32, y: i32);
+    fn construct(&self, x: i32, y: i32);
 }
 impl PointImpl for Ptr<Point> {
-    fn new(&self, mut x: i32, mut y: i32) {
+    fn construct(&self, mut x: i32, mut y: i32) {
         field!((*self), x).write(x);
         field!((*self), y).write(y);
     }

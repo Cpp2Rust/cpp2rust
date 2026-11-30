@@ -13,7 +13,7 @@ thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]
@@ -41,12 +41,12 @@ pub fn make_two_2() -> Two {
     return Two {
         a: {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            ElemImpl::new(&__v.as_pointer(), { 1 });
+            ElemImpl::construct(&__v.as_pointer(), { 1 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         b: {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            ElemImpl::new(&__v.as_pointer(), { 2 });
+            ElemImpl::construct(&__v.as_pointer(), { 2 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     };
@@ -59,12 +59,12 @@ fn main_0() -> i32 {
     let t: Value<Two> = Rc::new(RefCell::new(Two {
         a: {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            ElemImpl::new(&__v.as_pointer(), { 1 });
+            ElemImpl::construct(&__v.as_pointer(), { 1 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         b: {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            ElemImpl::new(&__v.as_pointer(), { 2 });
+            ElemImpl::construct(&__v.as_pointer(), { 2 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     }));
@@ -98,12 +98,12 @@ fn main_0() -> i32 {
     let p: Value<(Value<Elem>, Value<Elem>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            ElemImpl::new(&__v.as_pointer(), { 7 });
+            ElemImpl::construct(&__v.as_pointer(), { 7 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            ElemImpl::new(&__v.as_pointer(), { 8 });
+            ElemImpl::construct(&__v.as_pointer(), { 8 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
@@ -120,12 +120,12 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait ElemImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn copy_from(&self, other: Ptr<Elem>);
     fn move_from(&self, other: Ptr<Elem>);
 }
 impl ElemImpl for Ptr<Elem> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
     fn copy_from(&self, other: Ptr<Elem>) {

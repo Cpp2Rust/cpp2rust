@@ -14,7 +14,7 @@ pub struct Counted {
     pub y: i32,
 }
 impl Counted {
-    pub unsafe fn new(&mut self, mut x: i32, mut y: i32) {
+    pub unsafe fn construct(&mut self, mut x: i32, mut y: i32) {
         (&raw mut self.x).write(x);
         (&raw mut self.y).write(y);
     }
@@ -41,7 +41,7 @@ impl Clone for Counted {
 pub unsafe fn make_counted_1() -> Counted {
     return {
         let mut __v: Counted = <Counted>::zero_init();
-        Counted::new(&mut __v, { 5 }, { 6 });
+        Counted::construct(&mut __v, { 5 }, { 6 });
         __v
     };
 }
@@ -54,7 +54,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: Counted = {
         let mut __v: Counted = <Counted>::zero_init();
-        Counted::new(&mut __v, { 1 }, { 2 });
+        Counted::construct(&mut __v, { 1 }, { 2 });
         __v
     };
     let mut __decomp_2: Counted = {

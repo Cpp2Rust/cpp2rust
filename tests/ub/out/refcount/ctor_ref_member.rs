@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(i32, new, ptr)]
+#[cpp_from(i32, construct, ptr)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -23,7 +23,7 @@ fn main_0() -> i32 {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
         {
             let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            SImpl::new(&__v.as_pointer(), { __tmp_0.as_pointer() });
+            SImpl::construct(&__v.as_pointer(), { __tmp_0.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     };
@@ -31,10 +31,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait SImpl {
-    fn new(&self, x: Ptr<i32>);
+    fn construct(&self, x: Ptr<i32>);
 }
 impl SImpl for Ptr<S> {
-    fn new(&self, x: Ptr<i32>) {
+    fn construct(&self, x: Ptr<i32>) {
         field!((*self), r).write((x).clone());
     }
 }

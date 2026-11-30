@@ -13,7 +13,7 @@ pub struct StructWithCtor {
     x2_: i32,
 }
 impl StructWithCtor {
-    pub unsafe fn new(&mut self, mut x1: i32, mut x2: i32) {
+    pub unsafe fn construct(&mut self, mut x1: i32, mut x2: i32) {
         (&raw mut self.x1_).write(x1);
         (&raw mut self.x2_).write(x2);
         self.x1_.prefix_inc();
@@ -31,12 +31,12 @@ pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Value_ {
     pub v: i32,
 }
 impl Value_ {
-    pub unsafe fn new(&mut self, mut u: i32) {
+    pub unsafe fn construct(&mut self, mut u: i32) {
         (&raw mut self.v).write(u);
     }
 }
@@ -47,15 +47,15 @@ pub struct Ptr_ {
     pub v2: Value_,
 }
 impl Ptr_ {
-    pub unsafe fn new(&mut self) {
+    pub unsafe fn construct(&mut self) {
         (&raw mut self.v1).write({
             let mut __v: Value_ = <Value_>::zero_init();
-            Value_::new(&mut __v, { 11 });
+            Value_::construct(&mut __v, { 11 });
             __v
         });
         (&raw mut self.v2).write({
             let mut __v: Value_ = <Value_>::zero_init();
-            Value_::new(&mut __v, { 22 });
+            Value_::construct(&mut __v, { 22 });
             __v
         });
     }
@@ -65,7 +65,7 @@ impl Default for Ptr_ {
         unsafe {
             {
                 let mut __v: Ptr_ = <Ptr_>::zero_init();
-                Ptr_::new(&mut __v);
+                Ptr_::construct(&mut __v);
                 __v
             }
         }
@@ -80,7 +80,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut struct_with_ctor: StructWithCtor = {
         let mut __v: StructWithCtor = <StructWithCtor>::zero_init();
-        StructWithCtor::new(&mut __v, { 1 }, { 2 });
+        StructWithCtor::construct(&mut __v, { 1 }, { 2 });
         __v
     };
     let mut x: i32 = 3;
@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut p: Ptr_ = {
         let mut __v: Ptr_ = <Ptr_>::zero_init();
-        Ptr_::new(&mut __v);
+        Ptr_::construct(&mut __v);
         __v
     };
     assert!(((p.v1.v) == (11)));

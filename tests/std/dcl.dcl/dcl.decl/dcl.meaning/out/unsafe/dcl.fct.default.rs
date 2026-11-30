@@ -106,12 +106,12 @@ pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct p9_evaluated_each_time_called_Widget {
     pub id: i32,
 }
 impl p9_evaluated_each_time_called_Widget {
-    pub unsafe fn new(&mut self, mut id: i32) {
+    pub unsafe fn construct(&mut self, mut id: i32) {
         (&raw mut self.id).write(id);
     }
 }
@@ -121,7 +121,7 @@ impl Default for p9_evaluated_each_time_called_Widget {
             {
                 let mut __v: p9_evaluated_each_time_called_Widget =
                     <p9_evaluated_each_time_called_Widget>::zero_init();
-                p9_evaluated_each_time_called_Widget::new(&mut __v, {
+                p9_evaluated_each_time_called_Widget::construct(&mut __v, {
                     (unsafe { count_default_13() })
                 });
                 __v
@@ -169,19 +169,23 @@ pub unsafe fn test_17() {
     let mut a: p9_evaluated_each_time_called_Widget = {
         let mut __v: p9_evaluated_each_time_called_Widget =
             <p9_evaluated_each_time_called_Widget>::zero_init();
-        p9_evaluated_each_time_called_Widget::new(&mut __v, { (unsafe { count_default_13() }) });
+        p9_evaluated_each_time_called_Widget::construct(&mut __v, {
+            (unsafe { count_default_13() })
+        });
         __v
     };
     let mut b: p9_evaluated_each_time_called_Widget = {
         let mut __v: p9_evaluated_each_time_called_Widget =
             <p9_evaluated_each_time_called_Widget>::zero_init();
-        p9_evaluated_each_time_called_Widget::new(&mut __v, { 40 });
+        p9_evaluated_each_time_called_Widget::construct(&mut __v, { 40 });
         __v
     };
     let mut c: p9_evaluated_each_time_called_Widget = {
         let mut __v: p9_evaluated_each_time_called_Widget =
             <p9_evaluated_each_time_called_Widget>::zero_init();
-        p9_evaluated_each_time_called_Widget::new(&mut __v, { (unsafe { count_default_13() }) });
+        p9_evaluated_each_time_called_Widget::construct(&mut __v, {
+            (unsafe { count_default_13() })
+        });
         __v
     };
     assert!(((a.id) == (4)));

@@ -11,7 +11,7 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(
     Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct S {
     pub v: i32,
 }
@@ -22,7 +22,7 @@ impl S {
     pub unsafe fn mut_method(&mut self) {
         self.v += 1;
     }
-    pub unsafe fn new(&mut self, mut init: i32) {
+    pub unsafe fn construct(&mut self, mut init: i32) {
         (&raw mut self.v).write(init);
         (unsafe { S::mut_method(self) });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
@@ -36,28 +36,28 @@ impl S {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
-#[cpp_from(i32, new_1, value)]
+#[cpp_from(i32, construct_1, value)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn new_2(&mut self, mut x: i32, mut y: i32) {
+    pub unsafe fn construct_2(&mut self, mut x: i32, mut y: i32) {
         (&raw mut self.x).write(x);
         (&raw mut self.y).write(y);
     }
-    pub unsafe fn new_1(&mut self, mut v: i32) {
+    pub unsafe fn construct_1(&mut self, mut v: i32) {
         (self as *mut Self).write({
             let mut __v: Point = <Point>::zero_init();
-            Point::new_2(&mut __v, { v }, { ((v) + (1)) });
+            Point::construct_2(&mut __v, { v }, { ((v) + (1)) });
             __v
         });
         self.y *= 10;
     }
-    pub unsafe fn new_3(&mut self) {
+    pub unsafe fn construct_3(&mut self) {
         (self as *mut Self).write({
             let mut __v: Point = <Point>::zero_init();
-            Point::new_1(&mut __v, { 4 });
+            Point::construct_1(&mut __v, { 4 });
             __v
         });
         self.x += 100;
@@ -68,7 +68,7 @@ impl Default for Point {
         unsafe {
             {
                 let mut __v: Point = <Point>::zero_init();
-                Point::new_3(&mut __v);
+                Point::construct_3(&mut __v);
                 __v
             }
         }
@@ -84,7 +84,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut s: S = {
             let mut __v: S = <S>::zero_init();
-            S::new(&mut __v, { 3 });
+            S::construct(&mut __v, { 3 });
             __v
         };
         let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
@@ -96,14 +96,14 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (18)));
     let mut p: Point = {
         let mut __v: Point = <Point>::zero_init();
-        Point::new_3(&mut __v);
+        Point::construct_3(&mut __v);
         __v
     };
     assert!(((p.x) == (104)));
     assert!(((p.y) == (50)));
     let mut q: Point = {
         let mut __v: Point = <Point>::zero_init();
-        Point::new_1(&mut __v, { 7 });
+        Point::construct_1(&mut __v, { 7 });
         __v
     };
     assert!(((q.x) == (7)));

@@ -21,7 +21,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let s1: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer(), { 1 }, { 2 });
+        SImpl::construct(&__v.as_pointer(), { 1 }, { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let s2: Ptr<S> = s1.as_pointer();
@@ -30,10 +30,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait SImpl {
-    fn new(&self, a: i32, b: i32);
+    fn construct(&self, a: i32, b: i32);
 }
 impl SImpl for Ptr<S> {
-    fn new(&self, mut a: i32, mut b: i32) {
+    fn construct(&self, mut a: i32, mut b: i32) {
         field!((*self), a).write(a);
         field!((*self), b).write(b);
     }

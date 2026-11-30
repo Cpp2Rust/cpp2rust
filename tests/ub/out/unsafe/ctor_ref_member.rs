@@ -8,12 +8,12 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, ptr)]
+#[cpp_from(i32, construct, ptr)]
 pub struct S {
     pub r: *const i32,
 }
 impl S {
-    pub unsafe fn new(&mut self, x: *const i32) {
+    pub unsafe fn construct(&mut self, x: *const i32) {
         (&raw mut self.r).write(x);
     }
 }
@@ -28,7 +28,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0: i32 = 5;
         {
             let mut __v: S = <S>::zero_init();
-            S::new(&mut __v, { &mut __tmp_0 });
+            S::construct(&mut __v, { &mut __tmp_0 });
             __v
         }
     };

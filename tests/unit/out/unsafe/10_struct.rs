@@ -36,7 +36,7 @@ pub struct Partial {
     pub p: *mut i32,
 }
 impl Partial {
-    pub unsafe fn new_1(&mut self, mut q: *mut i32) {
+    pub unsafe fn construct_1(&mut self, mut q: *mut i32) {
         (&raw mut self.p).write(q);
     }
 }
@@ -73,7 +73,7 @@ unsafe fn main_0() -> i32 {
     let mut arr: [i32; 3] = [3, 1, 4];
     let mut it: Partial = {
         let mut __v: Partial = <Partial>::zero_init();
-        Partial::new_1(&mut __v, { arr.as_mut_ptr() });
+        Partial::construct_1(&mut __v, { arr.as_mut_ptr() });
         __v
     };
     if ((it.p) != (arr.as_mut_ptr())) {

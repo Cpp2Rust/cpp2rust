@@ -10,13 +10,13 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct S {
     pub v: Vec<i32>,
     pub n: [i32; 2],
 }
 impl S {
-    pub unsafe fn new(&mut self, mut x: i32) {
+    pub unsafe fn construct(&mut self, mut x: i32) {
         (&raw mut self.v).write(vec![x; (x as usize)]);
         (&raw mut self.n).write([x, ((x) + (1))]);
     }
@@ -72,7 +72,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = {
         let mut __v: S = <S>::zero_init();
-        S::new(&mut __v, { 2 });
+        S::construct(&mut __v, { 2 });
         __v
     };
     assert!(((unsafe { sum_0(&s,) }) == (7)));
@@ -86,7 +86,7 @@ unsafe fn main_0() -> i32 {
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     let mut a: S = {
         let mut __v: S = <S>::zero_init();
-        S::new(&mut __v, { x });
+        S::construct(&mut __v, { x });
         __v
     };
     let mut b: S = {
@@ -97,7 +97,7 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     assert!(a.v.is_empty());
     let mut c: S = {
         let mut __v: S = <S>::zero_init();
-        S::new(&mut __v, { 1 });
+        S::construct(&mut __v, { 1 });
         __v
     };
     (unsafe { S::move_assign(&mut c, &mut b) });

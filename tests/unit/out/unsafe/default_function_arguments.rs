@@ -14,12 +14,12 @@ pub unsafe fn baz_1(mut a: *mut i32, mut b: *mut i32) -> bool {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Bar {
     pub v: i32,
 }
 impl Bar {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
 }
@@ -28,7 +28,7 @@ impl Default for Bar {
         unsafe {
             {
                 let mut __v: Bar = <Bar>::zero_init();
-                Bar::new(&mut __v, { 1 });
+                Bar::construct(&mut __v, { 1 });
                 __v
             }
         }
@@ -47,7 +47,7 @@ pub unsafe fn by_ref_5(b: *const Bar) -> i32 {
 pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Bar = <Bar>::zero_init();
-        Bar::new(&mut __v, { 9 });
+        Bar::construct(&mut __v, { 9 });
         __v
     }
 });
@@ -66,7 +66,7 @@ pub struct Holder_int_ {
     pub v: i32,
 }
 impl Holder_int_ {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
 }
@@ -94,14 +94,14 @@ unsafe fn main_0() -> i32 {
     );
     let mut b: Bar = {
         let mut __v: Bar = <Bar>::zero_init();
-        Bar::new(&mut __v, { 1 });
+        Bar::construct(&mut __v, { 1 });
         __v
     };
     assert!(((b.v) == (1)));
     assert!(
         (({
             let mut __v: Bar = <Bar>::zero_init();
-            Bar::new(&mut __v, { 2 });
+            Bar::construct(&mut __v, { 2 });
             __v
         }
         .v) == (2))
@@ -109,17 +109,17 @@ unsafe fn main_0() -> i32 {
     let mut arr: [Bar; 3] = [
         {
             let mut __v: Bar = <Bar>::zero_init();
-            Bar::new(&mut __v, { 1 });
+            Bar::construct(&mut __v, { 1 });
             __v
         },
         {
             let mut __v: Bar = <Bar>::zero_init();
-            Bar::new(&mut __v, { 1 });
+            Bar::construct(&mut __v, { 1 });
             __v
         },
         {
             let mut __v: Bar = <Bar>::zero_init();
-            Bar::new(&mut __v, { 1 });
+            Bar::construct(&mut __v, { 1 });
             __v
         },
     ];
@@ -133,7 +133,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             let mut _b: Bar = {
                 let mut __v: Bar = <Bar>::zero_init();
-                Bar::new(&mut __v, { 7 });
+                Bar::construct(&mut __v, { 7 });
                 __v
             };
             by_ref_5(&mut _b)
@@ -143,7 +143,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             let mut _b: Bar = {
                 let mut __v: Bar = <Bar>::zero_init();
-                Bar::new(&mut __v, { 3 });
+                Bar::construct(&mut __v, { 3 });
                 __v
             };
             by_ref_5(&mut _b)
@@ -158,7 +158,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             let mut _b: Bar = {
                 let mut __v: Bar = <Bar>::zero_init();
-                Bar::new(&mut __v, { 4 });
+                Bar::construct(&mut __v, { 4 });
                 __v
             };
             by_global_ref_7(&mut _b)
@@ -166,7 +166,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut h: Holder_int_ = {
         let mut __v: Holder_int_ = <Holder_int_>::zero_init();
-        Holder_int_::new(&mut __v, { 4 });
+        Holder_int_::construct(&mut __v, { 4 });
         __v
     };
     assert!(((h.v) == (4)));

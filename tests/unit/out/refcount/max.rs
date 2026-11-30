@@ -21,7 +21,7 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     return xs_1.with(|v| v.decay()).offset(i);
 }
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, CopyAssign, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Bag {
     #[offset(0)]
@@ -52,7 +52,7 @@ pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
 pub fn make_5(mut n: i32) -> Bag {
     return {
         let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-        BagImpl::new(&__v.as_pointer(), { n });
+        BagImpl::construct(&__v.as_pointer(), { n });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -206,12 +206,12 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait BagImpl {
-    fn new(&self, n: i32);
+    fn construct(&self, n: i32);
     fn copy_from(&self, o: Ptr<Bag>);
     fn copy_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag>;
 }
 impl BagImpl for Ptr<Bag> {
-    fn new(&self, mut n: i32) {
+    fn construct(&self, mut n: i32) {
         field!((*self), n).write(n);
     }
     fn copy_from(&self, o: Ptr<Bag>) {

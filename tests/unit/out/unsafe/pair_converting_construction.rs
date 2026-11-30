@@ -8,12 +8,12 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Celsius {
     pub degrees: i32,
 }
 impl Celsius {
-    pub unsafe fn new(&mut self, mut d: i32) {
+    pub unsafe fn construct(&mut self, mut d: i32) {
         (&raw mut self.degrees).write(d);
     }
 }
@@ -30,52 +30,52 @@ impl Meters {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(Celsius, new, ptr)]
+#[cpp_from(Celsius, construct, ptr)]
 pub struct Label {
     pub id: i32,
 }
 impl Label {
-    pub unsafe fn new(&mut self, c: *const Celsius) {
+    pub unsafe fn construct(&mut self, c: *const Celsius) {
         (&raw mut self.id).write((*c).degrees);
     }
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(Celsius, new_1, ptr)]
-#[cpp_from_move(Celsius, new_2, ptr)]
+#[cpp_from(Celsius, construct_1, ptr)]
+#[cpp_from_move(Celsius, construct_2, ptr)]
 pub struct Owner {
     pub taken: i32,
     pub copied: i32,
 }
 impl Owner {
-    pub unsafe fn new_1(&mut self, c: *const Celsius) {
+    pub unsafe fn construct_1(&mut self, c: *const Celsius) {
         (&raw mut self.taken).write(0);
         (&raw mut self.copied).write((*c).degrees);
     }
-    pub unsafe fn new_2(&mut self, c: *mut Celsius) {
+    pub unsafe fn construct_2(&mut self, c: *mut Celsius) {
         (&raw mut self.taken).write((*c).degrees);
         (&raw mut self.copied).write(0);
     }
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(Celsius, new, value)]
+#[cpp_from(Celsius, construct, value)]
 pub struct Holder {
     pub value: i32,
 }
 impl Holder {
-    pub unsafe fn new(&mut self, mut c: Celsius) {
+    pub unsafe fn construct(&mut self, mut c: Celsius) {
         (&raw mut self.value).write(c.degrees);
     }
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Fallback {
     pub value: i32,
 }
 impl Fallback {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.value).write(v);
     }
 }
@@ -84,7 +84,7 @@ impl Default for Fallback {
         unsafe {
             {
                 let mut __v: Fallback = <Fallback>::zero_init();
-                Fallback::new(&mut __v, { -1_i32 });
+                Fallback::construct(&mut __v, { -1_i32 });
                 __v
             }
         }
@@ -97,35 +97,35 @@ pub struct Counter {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(Counter, new, mut_ptr)]
+#[cpp_from(Counter, construct, mut_ptr)]
 pub struct Observer {
     pub seen: i32,
 }
 impl Observer {
-    pub unsafe fn new(&mut self, c: *mut Counter) {
+    pub unsafe fn construct(&mut self, c: *mut Counter) {
         (&raw mut self.seen).write((*c).hits);
         (*c).hits.postfix_inc();
     }
 }
 impl Tag {
-    pub unsafe fn new(&mut self, u: *const Celsius) {
+    pub unsafe fn construct(&mut self, u: *const Celsius) {
         (&raw mut self.code).write((((*u).degrees) + (100)));
     }
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(Celsius, new, ptr)]
+#[cpp_from(Celsius, construct, ptr)]
 pub struct Tag {
     pub code: i32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(*const libc::c_char , new, value)]
+#[cpp_from(*const libc::c_char , construct, value)]
 pub struct Name {
     pub len: i32,
 }
 impl Name {
-    pub unsafe fn new(&mut self, mut s: *const libc::c_char) {
+    pub unsafe fn construct(&mut self, mut s: *const libc::c_char) {
         (&raw mut self.len).write(0);
         'loop_: while ((*s.offset((self.len) as isize)) != 0) {
             self.len.prefix_inc();
@@ -145,12 +145,12 @@ unsafe fn main_0() -> i32 {
     let mut from_ints: (Celsius, Celsius) = (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::new(&mut __v, { 1 });
+            Celsius::construct(&mut __v, { 1 });
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::new(&mut __v, { 2 });
+            Celsius::construct(&mut __v, { 2 });
             __v
         },
     );
@@ -185,12 +185,12 @@ unsafe fn main_0() -> i32 {
     let mut celsius: (Celsius, Celsius) = (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::new(&mut __v, { 10 });
+            Celsius::construct(&mut __v, { 10 });
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::new(&mut __v, { 11 });
+            Celsius::construct(&mut __v, { 11 });
             __v
         },
     );
@@ -204,12 +204,12 @@ unsafe fn main_0() -> i32 {
     let mut from_moved_record_pair: (Label, Owner) = match ((&mut (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::new(&mut __v, { 12 });
+            Celsius::construct(&mut __v, { 12 });
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::new(&mut __v, { 13 });
+            Celsius::construct(&mut __v, { 13 });
             __v
         },
     ) as *mut (Celsius, Celsius)),)
@@ -231,12 +231,12 @@ unsafe fn main_0() -> i32 {
     let mut from_moved_by_value_pair: (Holder, Holder) = match ((&mut (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::new(&mut __v, { 14 });
+            Celsius::construct(&mut __v, { 14 });
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::new(&mut __v, { 15 });
+            Celsius::construct(&mut __v, { 15 });
             __v
         },
     ) as *mut (Celsius, Celsius)),)
@@ -250,7 +250,7 @@ unsafe fn main_0() -> i32 {
     assert!(((from_moved_by_value_pair.1.value) == (15)));
     let mut defaulted: Fallback = {
         let mut __v: Fallback = <Fallback>::zero_init();
-        Fallback::new(&mut __v, { -1_i32 });
+        Fallback::construct(&mut __v, { -1_i32 });
         __v
     };
     assert!(((defaulted.value) == (-1_i32)));
@@ -264,7 +264,7 @@ unsafe fn main_0() -> i32 {
     let mut forwarded_mutable_ref: (Observer, i32) = (
         {
             let mut __v: Observer = <Observer>::zero_init();
-            Observer::new(&mut __v, { &mut counter });
+            Observer::construct(&mut __v, { &mut counter });
             __v
         },
         0,
@@ -279,23 +279,23 @@ unsafe fn main_0() -> i32 {
     assert!(((from_template_ctor.1.code) == (111)));
     let mut lvalue_source: Celsius = {
         let mut __v: Celsius = <Celsius>::zero_init();
-        Celsius::new(&mut __v, { 16 });
+        Celsius::construct(&mut __v, { 16 });
         __v
     };
     let mut moved_source: Celsius = {
         let mut __v: Celsius = <Celsius>::zero_init();
-        Celsius::new(&mut __v, { 17 });
+        Celsius::construct(&mut __v, { 17 });
         __v
     };
     let mut forwarded_records: (Label, Owner) = (
         {
             let mut __v: Label = <Label>::zero_init();
-            Label::new(&mut __v, { &lvalue_source });
+            Label::construct(&mut __v, { &lvalue_source });
             __v
         },
         {
             let mut __v: Owner = <Owner>::zero_init();
-            Owner::new_2(&mut __v, { &mut moved_source });
+            Owner::construct_2(&mut __v, { &mut moved_source });
             __v
         },
     );
@@ -305,12 +305,12 @@ unsafe fn main_0() -> i32 {
     let mut from_string_literals: (Name, Name) = (
         {
             let mut __v: Name = <Name>::zero_init();
-            Name::new(&mut __v, { c"ab".as_ptr() });
+            Name::construct(&mut __v, { c"ab".as_ptr() });
             __v
         },
         {
             let mut __v: Name = <Name>::zero_init();
-            Name::new(&mut __v, { c"cde".as_ptr() });
+            Name::construct(&mut __v, { c"cde".as_ptr() });
             __v
         },
     );

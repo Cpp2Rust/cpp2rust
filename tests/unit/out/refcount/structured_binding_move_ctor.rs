@@ -50,7 +50,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let m: Value<Movable> = Rc::new(RefCell::new({
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        MovableImpl::new(&__v.as_pointer(), { 3 }, { 4 });
+        MovableImpl::construct(&__v.as_pointer(), { 3 }, { 4 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
@@ -105,12 +105,12 @@ impl HolderImpl for Ptr<Holder> {
     }
 }
 pub trait MovableImpl {
-    fn new(&self, x: i32, y: i32);
+    fn construct(&self, x: i32, y: i32);
     fn copy_from(&self, other: Ptr<Movable>);
     fn move_from(&self, other: Ptr<Movable>);
 }
 impl MovableImpl for Ptr<Movable> {
-    fn new(&self, mut x: i32, mut y: i32) {
+    fn construct(&self, mut x: i32, mut y: i32) {
         field!((*self), x).write(x);
         field!((*self), y).write(y);
     }

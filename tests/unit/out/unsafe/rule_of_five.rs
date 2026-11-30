@@ -21,13 +21,13 @@ pub static mut moves_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     DestructibleUnsafe,
     Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Buffer {
     pub data: [i32; 4],
     pub size: i32,
 }
 impl Buffer {
-    pub unsafe fn new(&mut self, mut size: i32) {
+    pub unsafe fn construct(&mut self, mut size: i32) {
         (&raw mut self.data).write([0_i32; 4]);
         (&raw mut self.size).write(size);
         {
@@ -125,7 +125,7 @@ impl Clone for Buffer {
 pub unsafe fn make_3(mut size: i32) -> Buffer {
     let mut b: Buffer = {
         let mut __v: Buffer = <Buffer>::zero_init();
-        Buffer::new(&mut __v, { size });
+        Buffer::construct(&mut __v, { size });
         __v
     };
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
@@ -147,7 +147,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut a: Buffer = {
             let mut __v: Buffer = <Buffer>::zero_init();
-            Buffer::new(&mut __v, { 4 });
+            Buffer::construct(&mut __v, { 4 });
             __v
         };
         let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {

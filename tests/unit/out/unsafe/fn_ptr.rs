@@ -33,12 +33,12 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(Option<unsafe fn(bool ,) -> u64 > , new, ptr)]
+#[cpp_from(Option<unsafe fn(bool ,) -> u64 > , construct, ptr)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: Option<unsafe fn(bool) -> u64>,
 }
 impl HashHolder_unsigned_long__ptr__bool__ {
-    pub unsafe fn new(&mut self, h: *const Option<unsafe fn(bool) -> u64>) {
+    pub unsafe fn construct(&mut self, h: *const Option<unsafe fn(bool) -> u64>) {
         (&raw mut self.h).write((*h));
     }
 }
@@ -92,7 +92,7 @@ unsafe fn main_0() -> i32 {
         {
             let mut __v: HashHolder_unsigned_long__ptr__bool__ =
                 <HashHolder_unsigned_long__ptr__bool__>::zero_init();
-            HashHolder_unsigned_long__ptr__bool__::new(&mut __v, { &mut __tmp_0 });
+            HashHolder_unsigned_long__ptr__bool__::construct(&mut __v, { &mut __tmp_0 });
             __v
         }
     };

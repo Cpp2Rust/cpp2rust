@@ -15,7 +15,7 @@ pub struct Movable {
     pub y: i32,
 }
 impl Movable {
-    pub unsafe fn new(&mut self, mut x: i32, mut y: i32) {
+    pub unsafe fn construct(&mut self, mut x: i32, mut y: i32) {
         (&raw mut self.x).write(x);
         (&raw mut self.y).write(y);
     }
@@ -79,7 +79,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut m: Movable = {
         let mut __v: Movable = <Movable>::zero_init();
-        Movable::new(&mut __v, { 3 }, { 4 });
+        Movable::construct(&mut __v, { 3 }, { 4 });
         __v
     };
     let mut __decomp_2: Movable = {

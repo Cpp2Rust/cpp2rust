@@ -15,7 +15,7 @@ thread_local!(
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     #[offset(0)]
@@ -31,7 +31,7 @@ pub fn test_2() {
                     Rc::new(RefCell::new(
                         <p2_condition_variable_created_each_iteration_ConvertsToBool>::zero_init(),
                     ));
-                p2_condition_variable_created_each_iteration_ConvertsToBoolImpl::new(
+                p2_condition_variable_created_each_iteration_ConvertsToBoolImpl::construct(
                     &__v.as_pointer(),
                     { remaining },
                 );
@@ -66,7 +66,7 @@ thread_local!(
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     #[offset(0)]
@@ -83,7 +83,7 @@ pub fn test_5() {
                     Rc::new(RefCell::new(
                         <p2_continue_destroys_condition_variable_ConvertsToBool>::zero_init(),
                     ));
-                p2_continue_destroys_condition_variable_ConvertsToBoolImpl::new(
+                p2_continue_destroys_condition_variable_ConvertsToBoolImpl::construct(
                     &__v.as_pointer(),
                     { remaining },
                 );
@@ -125,14 +125,14 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p2_condition_variable_created_each_iteration_ConvertsToBoolImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
     fn destructor(&self);
     fn to_bool(&self) -> bool;
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBoolImpl
     for Ptr<p2_condition_variable_created_each_iteration_ConvertsToBool>
 {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -144,14 +144,14 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBoolImpl
     }
 }
 pub trait p2_continue_destroys_condition_variable_ConvertsToBoolImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
     fn destructor(&self);
     fn to_bool(&self) -> bool;
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBoolImpl
     for Ptr<p2_continue_destroys_condition_variable_ConvertsToBool>
 {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
         (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }

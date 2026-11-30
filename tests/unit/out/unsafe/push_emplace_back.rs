@@ -107,21 +107,21 @@ pub unsafe fn self_ref_push_6(mut comps: *mut Vec<Chunk>) {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
-#[cpp_from(i32, new_1, value)]
+#[cpp_from(i32, construct_1, value)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
 impl Pair {
-    pub unsafe fn new_2(&mut self) {
+    pub unsafe fn construct_2(&mut self) {
         (&raw mut self.first).write(-1_i32);
         (&raw mut self.second).write(-1_i32);
     }
-    pub unsafe fn new_1(&mut self, mut a: i32) {
+    pub unsafe fn construct_1(&mut self, mut a: i32) {
         (&raw mut self.first).write(a);
         (&raw mut self.second).write(0);
     }
-    pub unsafe fn new_3(&mut self, mut a: i32, mut b: i32) {
+    pub unsafe fn construct_3(&mut self, mut a: i32, mut b: i32) {
         (&raw mut self.first).write(a);
         (&raw mut self.second).write(((b) * (2)));
     }
@@ -131,7 +131,7 @@ impl Default for Pair {
         unsafe {
             {
                 let mut __v: Pair = <Pair>::zero_init();
-                Pair::new_2(&mut __v);
+                Pair::construct_2(&mut __v);
                 __v
             }
         }
@@ -140,29 +140,29 @@ impl Default for Pair {
 pub unsafe fn emplace_ctor_args_7(mut pairs: *mut Vec<Pair>) {
     (*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::new_2(&mut __v);
+        Pair::construct_2(&mut __v);
         __v
     });
     (*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::new_1(&mut __v, { 3 });
+        Pair::construct_1(&mut __v, { 3 });
         __v
     });
     (*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::new_3(&mut __v, { 4 }, { 5 });
+        Pair::construct_3(&mut __v, { 4 }, { 5 });
         __v
     });
 }
 pub unsafe fn emplace_deque_8(mut queue: *mut Vec<Pair>) {
     (*queue).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::new_3(&mut __v, { 6 }, { 7 });
+        Pair::construct_3(&mut __v, { 6 }, { 7 });
         __v
     });
     (*queue).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::new_2(&mut __v);
+        Pair::construct_2(&mut __v);
         __v
     });
 }
@@ -173,13 +173,13 @@ pub unsafe fn emplace_scalar_9(mut values: *mut Vec<i64>, mut x: i32) {
 pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut Vec<Pair>) {
     let p: *mut Pair = (*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::new_3(&mut __v, { 1 }, { 2 });
+        Pair::construct_3(&mut __v, { 1 }, { 2 });
         __v
     });
     (*p).second = 3;
     (*(*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::new_1(&mut __v, { 4 });
+        Pair::construct_1(&mut __v, { 4 });
         __v
     }))
     .second += 1;
@@ -192,7 +192,7 @@ pub unsafe fn emplace_self_reads_12(mut values: *mut Vec<i64>, mut pairs: *mut V
     (*pairs).push_mut((&mut (*pairs))[(0_usize)]);
     (*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::new_3(
+        Pair::construct_3(
             &mut __v,
             {
                 (*{
@@ -271,7 +271,7 @@ pub struct Counted {
     pub seen: usize,
 }
 impl Counted {
-    pub unsafe fn new(&mut self, mut _a0: i32) {
+    pub unsafe fn construct(&mut self, mut _a0: i32) {
         (&raw mut self.seen).write(
             (*(*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_16)).cast_const()).len(),
         );
@@ -281,7 +281,7 @@ impl Counted {}
 pub unsafe fn emplace_counted_17(mut v: *mut Vec<Counted>) {
     (*v).push_mut({
         let mut __v: Counted = <Counted>::zero_init();
-        Counted::new(&mut __v, { 1 });
+        Counted::construct(&mut __v, { 1 });
         __v
     });
 }
@@ -389,7 +389,7 @@ unsafe fn main_0() -> i32 {
     let mut self_pairs: Vec<Pair> = Vec::new();
     self_pairs.push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::new_3(&mut __v, { 1 }, { 2 });
+        Pair::construct_3(&mut __v, { 1 }, { 2 });
         __v
     });
     (unsafe {

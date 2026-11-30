@@ -10,12 +10,12 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Elem {
     pub v: i32,
 }
 impl Elem {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, other: *const Elem) {
@@ -61,12 +61,12 @@ pub unsafe fn make_two_2() -> Two {
     return Two {
         a: {
             let mut __v: Elem = <Elem>::zero_init();
-            Elem::new(&mut __v, { 1 });
+            Elem::construct(&mut __v, { 1 });
             __v
         },
         b: {
             let mut __v: Elem = <Elem>::zero_init();
-            Elem::new(&mut __v, { 2 });
+            Elem::construct(&mut __v, { 2 });
             __v
         },
     };
@@ -81,12 +81,12 @@ unsafe fn main_0() -> i32 {
     let mut t: Two = Two {
         a: {
             let mut __v: Elem = <Elem>::zero_init();
-            Elem::new(&mut __v, { 1 });
+            Elem::construct(&mut __v, { 1 });
             __v
         },
         b: {
             let mut __v: Elem = <Elem>::zero_init();
-            Elem::new(&mut __v, { 2 });
+            Elem::construct(&mut __v, { 2 });
             __v
         },
     };
@@ -120,12 +120,12 @@ unsafe fn main_0() -> i32 {
     let mut p: (Elem, Elem) = (
         {
             let mut __v: Elem = <Elem>::zero_init();
-            Elem::new(&mut __v, { 7 });
+            Elem::construct(&mut __v, { 7 });
             __v
         },
         {
             let mut __v: Elem = <Elem>::zero_init();
-            Elem::new(&mut __v, { 8 });
+            Elem::construct(&mut __v, { 8 });
             __v
         },
     );

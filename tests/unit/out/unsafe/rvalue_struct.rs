@@ -13,7 +13,7 @@ pub struct S {
     pub b: i32,
 }
 impl S {
-    pub unsafe fn new(&mut self, mut a: i32, mut b: i32) {
+    pub unsafe fn construct(&mut self, mut a: i32, mut b: i32) {
         (&raw mut self.a).write(a);
         (&raw mut self.b).write(b);
     }
@@ -27,7 +27,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s1: S = {
         let mut __v: S = <S>::zero_init();
-        S::new(&mut __v, { 1 }, { 2 });
+        S::construct(&mut __v, { 1 }, { 2 });
         __v
     };
     let s2: *mut S = &mut s1;

@@ -44,7 +44,7 @@ pub fn test_1() {
     assert!((element.x == 5) && (element.y == 6));
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p10_move_constructor_A {
     #[offset(0)]
@@ -54,7 +54,7 @@ pub fn test_2() {
     let source: Value<p10_move_constructor_A> = Rc::new(RefCell::new({
         let __v: Value<p10_move_constructor_A> =
             Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-        p10_move_constructor_AImpl::new(&__v.as_pointer(), { 1 });
+        p10_move_constructor_AImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut target: p10_move_constructor_A = {
@@ -69,7 +69,7 @@ pub fn test_2() {
     let element: Value<p10_move_constructor_A> = Rc::new(RefCell::new({
         let __v: Value<p10_move_constructor_A> =
             Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-        p10_move_constructor_AImpl::new(&__v.as_pointer(), { 2 });
+        p10_move_constructor_AImpl::construct(&__v.as_pointer(), { 2 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     {
@@ -95,11 +95,11 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p10_move_constructor_AImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
     fn move_from(&self, other: Ptr<p10_move_constructor_A>);
 }
 impl p10_move_constructor_AImpl for Ptr<p10_move_constructor_A> {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
     }
     fn move_from(&self, other: Ptr<p10_move_constructor_A>) {

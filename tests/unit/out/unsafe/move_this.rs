@@ -8,12 +8,12 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Chain {
     pub v: i32,
 }
 impl Chain {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const Chain) {
@@ -70,14 +70,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Chain = {
         let mut __v: Chain = <Chain>::zero_init();
-        Chain::new(&mut __v, { 1 });
+        Chain::construct(&mut __v, { 1 });
         __v
     };
     (unsafe { Chain::add_4(&mut (*(unsafe { Chain::add_4(&mut a, 1) })), 1) });
     assert!(((a.v) == (3)));
     let mut b0: Chain = {
         let mut __v: Chain = <Chain>::zero_init();
-        Chain::new(&mut __v, { 5 });
+        Chain::construct(&mut __v, { 5 });
         __v
     };
     let mut b: Chain = {
@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
     let mut c: Chain = (unsafe {
         Chain::take(&mut {
             let mut __v: Chain = <Chain>::zero_init();
-            Chain::new(&mut __v, { 10 });
+            Chain::construct(&mut __v, { 10 });
             __v
         })
     });
@@ -100,7 +100,7 @@ unsafe fn main_0() -> i32 {
     assert!(((d.v) == (111)) && ((c.v) == (11)));
     let mut g: Chain = {
         let mut __v: Chain = <Chain>::zero_init();
-        Chain::new(&mut __v, { 20 });
+        Chain::construct(&mut __v, { 20 });
         __v
     };
     assert!(
@@ -114,7 +114,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut e: Chain = {
         let mut __v: Chain = <Chain>::zero_init();
-        Chain::new(&mut __v, { 30 });
+        Chain::construct(&mut __v, { 30 });
         __v
     };
     let mut f: Chain = (unsafe { Chain::take(&mut e) });

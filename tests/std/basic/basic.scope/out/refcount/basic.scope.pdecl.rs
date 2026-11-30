@@ -88,7 +88,7 @@ impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
                     Rc::new(RefCell::new(
                         <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
                     ));
-                p9_func_declared_before_function_body_RecordsConstructorNameImpl::new(
+                p9_func_declared_before_function_body_RecordsConstructorNameImpl::construct(
                     &__v.as_pointer(),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -123,7 +123,9 @@ pub fn test_6() {
             Rc::new(RefCell::new(
                 <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
             ));
-        p9_func_declared_before_function_body_RecordsConstructorNameImpl::new(&__v.as_pointer());
+        p9_func_declared_before_function_body_RecordsConstructorNameImpl::construct(
+            &__v.as_pointer(),
+        );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!(
@@ -199,12 +201,12 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p9_func_declared_before_function_body_RecordsConstructorNameImpl {
-    fn new(&self);
+    fn construct(&self);
 }
 impl p9_func_declared_before_function_body_RecordsConstructorNameImpl
     for Ptr<p9_func_declared_before_function_body_RecordsConstructorName>
 {
-    fn new(&self) {
+    fn construct(&self) {
         field!((*self), name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
         assert!(
             ((*self).with(|__s| __s.name.clone())

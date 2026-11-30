@@ -296,7 +296,7 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub untouched: i32,
 }
 impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    pub unsafe fn new(&mut self) {
+    pub unsafe fn construct(&mut self) {
         (&raw mut self.untouched).write(0_i32);
     }
 }
@@ -306,7 +306,7 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
             {
                 let mut __v: p9_1_2_zero_then_default_initialized_LeavesMemberAlone =
                     <p9_1_2_zero_then_default_initialized_LeavesMemberAlone>::zero_init();
-                p9_1_2_zero_then_default_initialized_LeavesMemberAlone::new(&mut __v);
+                p9_1_2_zero_then_default_initialized_LeavesMemberAlone::construct(&mut __v);
                 __v
             }
         }

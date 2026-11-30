@@ -12,7 +12,10 @@ pub struct p2_reference_does_not_instantiate_Member {
     pub value: i32,
 }
 impl p2_reference_does_not_instantiate_Member {
-    pub unsafe fn new_1(&mut self, _a0: *const p2_reference_does_not_instantiate_Wrapper_int_) {
+    pub unsafe fn construct_1(
+        &mut self,
+        _a0: *const p2_reference_does_not_instantiate_Wrapper_int_,
+    ) {
         (&raw mut self.value).write(2);
     }
 }

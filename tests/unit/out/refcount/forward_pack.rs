@@ -12,7 +12,7 @@ pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
 #[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct Tracked {
     #[offset(0)]
@@ -95,7 +95,7 @@ pub struct Pair {
 pub fn forward_pack_into_ctor_8(args_0: Ptr<Tracked>, args_1: Ptr<Tracked>) -> Pair {
     return {
         let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-        PairImpl::new(&__v.as_pointer(), { (args_0).clone() }, {
+        PairImpl::construct(&__v.as_pointer(), { (args_0).clone() }, {
             (args_1).clone()
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -109,7 +109,7 @@ fn main_0() -> i32 {
     assert!((({ forward_pack_4() }) == 0));
     let a: Value<Tracked> = Rc::new(RefCell::new({
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::new(&__v.as_pointer(), { 1 });
+        TrackedImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((({ forward_pack_5(a.as_pointer(),) }) == (Overload_kLvalueOverload as i32)));
@@ -118,7 +118,7 @@ fn main_0() -> i32 {
         (({
             let _args: Value<Tracked> = Rc::new(RefCell::new({
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::new(&__v.as_pointer(), { 2 });
+                TrackedImpl::construct(&__v.as_pointer(), { 2 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
             forward_pack_6(_args.as_pointer())
@@ -129,7 +129,7 @@ fn main_0() -> i32 {
         (({
             let _args_1: Value<Tracked> = Rc::new(RefCell::new({
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::new(&__v.as_pointer(), { 4 });
+                TrackedImpl::construct(&__v.as_pointer(), { 4 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
             let _args_3: Value<i32> = Rc::new(RefCell::new(5));
@@ -145,13 +145,13 @@ fn main_0() -> i32 {
     assert!(({ ((*i.borrow()) == 3) }));
     let lhs: Value<Tracked> = Rc::new(RefCell::new({
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::new(&__v.as_pointer(), { 6 });
+        TrackedImpl::construct(&__v.as_pointer(), { 6 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut p: Pair = ({
         let _args_1: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::new(&__v.as_pointer(), { 7 });
+            TrackedImpl::construct(&__v.as_pointer(), { 7 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         forward_pack_into_ctor_8(lhs.as_pointer(), _args_1.as_pointer())
@@ -165,11 +165,11 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait PairImpl {
-    fn new(&self, x: Ptr<Tracked>, y: Ptr<Tracked>);
+    fn construct(&self, x: Ptr<Tracked>, y: Ptr<Tracked>);
     fn move_from(&self, _a0: Ptr<Pair>);
 }
 impl PairImpl for Ptr<Pair> {
-    fn new(&self, x: Ptr<Tracked>, y: Ptr<Tracked>) {
+    fn construct(&self, x: Ptr<Tracked>, y: Ptr<Tracked>) {
         field!((*self), a).write({
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
             TrackedImpl::copy_from(&__v.as_pointer(), { (x).clone() });
@@ -195,12 +195,12 @@ impl PairImpl for Ptr<Pair> {
     }
 }
 pub trait TrackedImpl {
-    fn new(&self, v: i32);
+    fn construct(&self, v: i32);
     fn copy_from(&self, o: Ptr<Tracked>);
     fn move_from(&self, o: Ptr<Tracked>);
 }
 impl TrackedImpl for Ptr<Tracked> {
-    fn new(&self, mut v: i32) {
+    fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
         field!((*self), copies).write(0);
         field!((*self), moves).write(0);

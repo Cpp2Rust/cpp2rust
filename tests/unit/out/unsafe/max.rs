@@ -18,12 +18,12 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
 }
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Bag {
     pub n: i32,
 }
 impl Bag {
-    pub unsafe fn new(&mut self, mut n: i32) {
+    pub unsafe fn construct(&mut self, mut n: i32) {
         (&raw mut self.n).write(n);
     }
     pub unsafe fn copy_from(&mut self, o: *const Bag) {
@@ -77,7 +77,7 @@ pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
 pub unsafe fn make_5(mut n: i32) -> Bag {
     return {
         let mut __v: Bag = <Bag>::zero_init();
-        Bag::new(&mut __v, { n });
+        Bag::construct(&mut __v, { n });
         __v
     };
 }

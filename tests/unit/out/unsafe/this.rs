@@ -8,17 +8,17 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new_1, value)]
+#[cpp_from(i32, construct_1, value)]
 pub struct S {
     pub a_: i32,
     pub self__: *mut S,
 }
 impl S {
-    pub unsafe fn new_1(&mut self, mut a: i32) {
+    pub unsafe fn construct_1(&mut self, mut a: i32) {
         (&raw mut self.a_).write(a);
         (&raw mut self.self__).write(std::ptr::null_mut());
     }
-    pub unsafe fn new_2(&mut self, mut a: i32, mut other: *mut S) {
+    pub unsafe fn construct_2(&mut self, mut a: i32, mut other: *mut S) {
         (&raw mut self.a_).write(a);
         (&raw mut self.self__).write(std::ptr::null_mut());
         if ((self as *mut S) == (other)) {
@@ -27,7 +27,7 @@ impl S {
             self.self__ = other;
         }
     }
-    pub unsafe fn new_3(&mut self, mut a: i32, mut other: *const S) {
+    pub unsafe fn construct_3(&mut self, mut a: i32, mut other: *const S) {
         (&raw mut self.a_).write(a);
         (&raw mut self.self__).write(std::ptr::null_mut());
         if (((self as *mut S).cast_const()) == (other)) {
@@ -76,7 +76,7 @@ impl S {
     pub unsafe fn reset(&mut self) {
         (*(self as *mut S)) = {
             let mut __v: S = <S>::zero_init();
-            S::new_1(&mut __v, { 0 });
+            S::construct_1(&mut __v, { 0 });
             __v
         };
     }
@@ -102,12 +102,12 @@ pub unsafe fn bump_0(mut p: *mut S) {
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct D {
     pub a_: i32,
 }
 impl D {
-    pub unsafe fn new(&mut self, mut a: i32) {
+    pub unsafe fn construct(&mut self, mut a: i32) {
         (&raw mut self.a_).write(a);
         self.a_ *= 2;
     }
@@ -121,7 +121,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = {
         let mut __v: S = <S>::zero_init();
-        S::new_1(&mut __v, { 1 });
+        S::construct_1(&mut __v, { 1 });
         __v
     };
     let ref_: *mut S = (unsafe { S::returns_this_reference(&mut s) });
@@ -143,7 +143,7 @@ unsafe fn main_0() -> i32 {
     assert!(((s.a_) == (9)));
     let mut d: D = {
         let mut __v: D = <D>::zero_init();
-        D::new(&mut __v, { 3 });
+        D::construct(&mut __v, { 3 });
         __v
     };
     assert!(((d.a_) == (6)));
@@ -151,7 +151,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*cr).a_) == (9)));
     let mut t: S = {
         let mut __v: S = <S>::zero_init();
-        S::new_1(&mut __v, { 0 });
+        S::construct_1(&mut __v, { 0 });
         __v
     };
     assert!(
@@ -163,7 +163,7 @@ unsafe fn main_0() -> i32 {
     assert!(!(unsafe { S::is(&s, (&mut t as *mut S).cast_const(),) }));
     let mut p: *mut S = (Box::leak(Box::new({
         let mut __v: S = <S>::zero_init();
-        S::new_1(&mut __v, { 1 });
+        S::construct_1(&mut __v, { 1 });
         __v
     })) as *mut S);
     let mut q: *mut S = (unsafe { S::returns_this_pointer(&mut (*p)) });
@@ -177,7 +177,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut h: *mut S = (Box::leak(Box::new({
         let mut __v: S = <S>::zero_init();
-        S::new_1(&mut __v, { 5 });
+        S::construct_1(&mut __v, { 5 });
         __v
     })) as *mut S);
     (unsafe { S::destroy(&mut (*h)) });
@@ -200,7 +200,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut other: S = {
         let mut __v: S = <S>::zero_init();
-        S::new_1(&mut __v, { 22 });
+        S::construct_1(&mut __v, { 22 });
         __v
     };
     assert!(
@@ -211,18 +211,18 @@ unsafe fn main_0() -> i32 {
     assert!(((s.self__) == (other.self__)));
     let mut u: S = {
         let mut __v: S = <S>::zero_init();
-        S::new_2(&mut __v, { 1 }, { (&mut s as *mut S) });
+        S::construct_2(&mut __v, { 1 }, { (&mut s as *mut S) });
         __v
     };
     assert!(((u.self__) == (&mut s as *mut S)));
     let s_const: S = {
         let mut __v: S = <S>::zero_init();
-        S::new_1(&mut __v, { 100 });
+        S::construct_1(&mut __v, { 100 });
         __v
     };
     let mut u1: S = {
         let mut __v: S = <S>::zero_init();
-        S::new_3(&mut __v, { 1 }, { (&s_const as *const S) });
+        S::construct_3(&mut __v, { 1 }, { (&s_const as *const S) });
         __v
     };
     assert!((u1.self__).is_null());

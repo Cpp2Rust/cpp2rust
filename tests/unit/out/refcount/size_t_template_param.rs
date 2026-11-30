@@ -11,14 +11,14 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     return (elem!(a, (3_u64 as u64).wrapping_sub(1_u64)).read());
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(Ptr< u64 > , new, value)]
+#[cpp_from(Ptr< u64 > , construct, value)]
 #[byte_size(8)]
 pub struct PtrCtor_unsigned_long_ {
     #[offset(0)]
     pub v: u64,
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Default)]
-#[cpp_from(u64, new, ptr)]
+#[cpp_from(u64, construct, ptr)]
 #[byte_size(8)]
 pub struct RefCtor_unsigned_long_ {
     #[offset(0)]
@@ -45,7 +45,7 @@ fn main_0() -> i32 {
     let mut pc: PtrCtor_unsigned_long_ = {
         let __v: Value<PtrCtor_unsigned_long_> =
             Rc::new(RefCell::new(<PtrCtor_unsigned_long_>::zero_init()));
-        PtrCtor_unsigned_long_Impl::new(&__v.as_pointer(), {
+        PtrCtor_unsigned_long_Impl::construct(&__v.as_pointer(), {
             (a2.decay()).reinterpret_cast::<u64>()
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -55,7 +55,7 @@ fn main_0() -> i32 {
     let mut rc: RefCtor_unsigned_long_ = {
         let __v: Value<RefCtor_unsigned_long_> =
             Rc::new(RefCell::new(<RefCtor_unsigned_long_>::zero_init()));
-        RefCtor_unsigned_long_Impl::new(&__v.as_pointer(), {
+        RefCtor_unsigned_long_Impl::construct(&__v.as_pointer(), {
             (v1.as_pointer()).reinterpret_cast::<u64>()
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -67,18 +67,18 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait PtrCtor_unsigned_long_Impl {
-    fn new(&self, p: Ptr<u64>);
+    fn construct(&self, p: Ptr<u64>);
 }
 impl PtrCtor_unsigned_long_Impl for Ptr<PtrCtor_unsigned_long_> {
-    fn new(&self, mut p: Ptr<u64>) {
+    fn construct(&self, mut p: Ptr<u64>) {
         field!((*self), v).write((elem!(p, 1).read()));
     }
 }
 pub trait RefCtor_unsigned_long_Impl {
-    fn new(&self, x: Ptr<u64>);
+    fn construct(&self, x: Ptr<u64>);
 }
 impl RefCtor_unsigned_long_Impl for Ptr<RefCtor_unsigned_long_> {
-    fn new(&self, x: Ptr<u64>) {
+    fn construct(&self, x: Ptr<u64>) {
         field!((*self), v).write((x.read()).wrapping_add(1_u64));
     }
 }

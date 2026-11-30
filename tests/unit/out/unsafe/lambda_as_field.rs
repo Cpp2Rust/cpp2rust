@@ -77,13 +77,13 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
 }
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe)]
-#[cpp_from(FnPtr<fn(i32 ,) -> i32 > , new, value)]
+#[cpp_from(FnPtr<fn(i32 ,) -> i32 > , construct, value)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub moves: i32,
 }
 impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    pub unsafe fn new(&mut self, mut f: FnPtr<fn(i32) -> i32>) {
+    pub unsafe fn construct(&mut self, mut f: FnPtr<fn(i32) -> i32>) {
         (&raw mut self.f).write(f.copy_from());
         (&raw mut self.moves).write(0);
     }
@@ -202,7 +202,7 @@ unsafe fn main_0() -> i32 {
     let mut m: Moving__lambda_at_lambda_as_field_cpp_64_12__ = {
         let mut __v: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
             <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init();
-        Moving__lambda_at_lambda_as_field_cpp_64_12__::new(&mut __v, {
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::construct(&mut __v, {
             FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
                 unsafe {
                     return ((x) * (2));

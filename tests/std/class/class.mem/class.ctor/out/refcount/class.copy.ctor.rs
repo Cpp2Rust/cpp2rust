@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     #[offset(0)]
@@ -34,7 +34,9 @@ pub fn test_1() {
             let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> = Rc::new(
                 RefCell::new(<p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init()),
             );
-            p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl::new(&__v.as_pointer(), { 7 });
+            p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl::construct(&__v.as_pointer(), {
+                7
+            });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
     });
@@ -67,13 +69,13 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl {
-    fn new(&self, value: i32);
+    fn construct(&self, value: i32);
     fn move_from(&self, _a0: Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>);
 }
 impl p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl
     for Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>
 {
-    fn new(&self, mut value: i32) {
+    fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
     }
     fn move_from(&self, _a0: Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>) {

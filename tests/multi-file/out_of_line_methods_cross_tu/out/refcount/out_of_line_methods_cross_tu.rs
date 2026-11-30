@@ -39,7 +39,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::new(&__v.as_pointer(), { 1 });
+        SImpl::construct(&__v.as_pointer(), { 1 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 1));
@@ -48,7 +48,7 @@ fn main_0() -> i32 {
     assert!((({ SImpl::add(&s.as_pointer(), 2,) }) == 6));
     let derived: Value<Derived> = Rc::new(RefCell::new({
         let __v: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
-        DerivedImpl::new(&__v.as_pointer(), { 3 });
+        DerivedImpl::construct(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
@@ -72,17 +72,17 @@ impl Base for Derived {
     }
 }
 pub trait DerivedImpl {
-    fn new(&self, mut factor: i32) {
+    fn construct(&self, mut factor: i32) {
         unimplemented!()
     }
 }
 impl DerivedImpl for Ptr<Derived> {
-    fn new(&self, mut factor: i32) {
+    fn construct(&self, mut factor: i32) {
         field!((*self), factor).write(factor);
     }
 }
 pub trait SImpl {
-    fn new(&self, mut x: i32) {
+    fn construct(&self, mut x: i32) {
         unimplemented!()
     }
     fn destructor(&self) {
@@ -100,7 +100,7 @@ impl SImpl for Ptr<S> {
     fn get(&self) -> i32 {
         return (*self).with(|__s| __s.v);
     }
-    fn new(&self, mut x: i32) {
+    fn construct(&self, mut x: i32) {
         field!((*self), v).write(x);
     }
     fn destructor(&self) {}

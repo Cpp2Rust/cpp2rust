@@ -64,7 +64,7 @@ fn main_0() -> i32 {
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
     let mut it: Partial = {
         let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-        PartialImpl::new_1(&__v.as_pointer(), { arr.decay() });
+        PartialImpl::construct_1(&__v.as_pointer(), { arr.decay() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     if ({ (it.p).clone() } != { arr.decay() }) {
@@ -84,7 +84,7 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait DeclaredImpl {
-    fn new(&self, mut _a0: i32) {
+    fn construct(&self, mut _a0: i32) {
         unimplemented!()
     }
 }
@@ -105,7 +105,7 @@ impl GraphImpl for Ptr<Graph> {
     }
 }
 pub trait PartialImpl {
-    fn new_1(&self, q: Ptr<i32>);
+    fn construct_1(&self, q: Ptr<i32>);
     fn get(&self) -> Ptr<i32> {
         unimplemented!()
     }
@@ -117,7 +117,7 @@ pub trait PartialImpl {
     }
 }
 impl PartialImpl for Ptr<Partial> {
-    fn new_1(&self, mut q: Ptr<i32>) {
+    fn construct_1(&self, mut q: Ptr<i32>) {
         field!((*self), p).write((q).clone());
     }
 }

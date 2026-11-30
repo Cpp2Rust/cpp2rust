@@ -13,7 +13,7 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn new(&mut self, mut x: i32, mut y: i32) {
+    pub unsafe fn construct(&mut self, mut x: i32, mut y: i32) {
         (&raw mut self.x).write(x);
         (&raw mut self.y).write(y);
     }
@@ -27,7 +27,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
         let mut __v: Point = <Point>::zero_init();
-        Point::new(&mut __v, { 3 }, { 4 });
+        Point::construct(&mut __v, { 3 }, { 4 });
         __v
     }));
     assert!(a.is_some());
@@ -56,7 +56,7 @@ unsafe fn main_0() -> i32 {
     let q: *mut Point = {
         a = Some(Box::new({
             let mut __v: Point = <Point>::zero_init();
-            Point::new(&mut __v, { 5 }, { 6 });
+            Point::construct(&mut __v, { 5 }, { 6 });
             __v
         }));
         a.as_mut().unwrap().downcast_mut::<Point>().unwrap()

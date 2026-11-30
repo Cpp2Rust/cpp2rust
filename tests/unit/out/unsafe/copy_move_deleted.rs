@@ -10,12 +10,12 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct NoCopy {
     pub v: i32,
 }
 impl NoCopy {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn move_from(&mut self, o: *mut NoCopy) {
@@ -34,7 +34,7 @@ pub struct PrivateCopy {
     pub v: i32,
 }
 impl PrivateCopy {
-    pub unsafe fn new(&mut self) {
+    pub unsafe fn construct(&mut self) {
         (&raw mut self.v).write(0);
     }
     pub unsafe fn move_from(&mut self, o: *mut PrivateCopy) {
@@ -52,7 +52,7 @@ impl Default for PrivateCopy {
         unsafe {
             {
                 let mut __v: PrivateCopy = <PrivateCopy>::zero_init();
-                PrivateCopy::new(&mut __v);
+                PrivateCopy::construct(&mut __v);
                 __v
             }
         }
@@ -64,7 +64,7 @@ pub struct Immovable {
     pub v: i32,
 }
 impl Immovable {
-    pub unsafe fn new(&mut self) {
+    pub unsafe fn construct(&mut self) {
         (&raw mut self.v).write(0);
     }
 }
@@ -73,7 +73,7 @@ impl Default for Immovable {
         unsafe {
             {
                 let mut __v: Immovable = <Immovable>::zero_init();
-                Immovable::new(&mut __v);
+                Immovable::construct(&mut __v);
                 __v
             }
         }
@@ -134,7 +134,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: NoCopy = {
         let mut __v: NoCopy = <NoCopy>::zero_init();
-        NoCopy::new(&mut __v, { 1 });
+        NoCopy::construct(&mut __v, { 1 });
         __v
     };
     let mut b: NoCopy = {
@@ -149,7 +149,7 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (2)));
     let mut p: PrivateCopy = {
         let mut __v: PrivateCopy = <PrivateCopy>::zero_init();
-        PrivateCopy::new(&mut __v);
+        PrivateCopy::construct(&mut __v);
         __v
     };
     p.v = 3;
@@ -163,7 +163,7 @@ unsafe fn main_0() -> i32 {
     assert!(((p.v) == (3)) && ((q.v) == (0)));
     let mut im: Immovable = {
         let mut __v: Immovable = <Immovable>::zero_init();
-        Immovable::new(&mut __v);
+        Immovable::construct(&mut __v);
         __v
     };
     im.v = 4;
@@ -173,7 +173,7 @@ unsafe fn main_0() -> i32 {
     let mut c: Container = Container {
         inner: {
             let mut __v: NoCopy = <NoCopy>::zero_init();
-            NoCopy::new(&mut __v, { 6 });
+            NoCopy::construct(&mut __v, { 6 });
             __v
         },
         tag: 7,

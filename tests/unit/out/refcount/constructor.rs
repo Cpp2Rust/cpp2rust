@@ -12,14 +12,14 @@ thread_local!(
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Default,
 )]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom)]
-#[cpp_from(i32, new_1, value)]
+#[cpp_from(i32, construct_1, value)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -32,7 +32,7 @@ impl Default for Point {
         {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                PointImpl::new_3(&__v.as_pointer());
+                PointImpl::construct_3(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -46,7 +46,7 @@ fn main_0() -> i32 {
     {
         let s: Value<S> = Rc::new(RefCell::new({
             let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            SImpl::new(&__v.as_pointer(), { 3 });
+            SImpl::construct(&__v.as_pointer(), { 3 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         let _dtor_s =
@@ -57,14 +57,14 @@ fn main_0() -> i32 {
     assert!((total_0.with(|rc| *rc.borrow()) == 18));
     let mut p: Point = {
         let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-        PointImpl::new_3(&__v.as_pointer());
+        PointImpl::construct_3(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((p.x == 104));
     assert!((p.y == 50));
     let mut q: Point = {
         let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-        PointImpl::new_1(&__v.as_pointer(), { 7 });
+        PointImpl::construct_1(&__v.as_pointer(), { 7 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((q.x == 7));
@@ -72,29 +72,29 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait PointImpl {
-    fn new_2(&self, x: i32, y: i32);
-    fn new_1(&self, v: i32);
-    fn new_3(&self);
+    fn construct_2(&self, x: i32, y: i32);
+    fn construct_1(&self, v: i32);
+    fn construct_3(&self);
 }
 impl PointImpl for Ptr<Point> {
-    fn new_2(&self, mut x: i32, mut y: i32) {
+    fn construct_2(&self, mut x: i32, mut y: i32) {
         field!((*self), x).write(x);
         field!((*self), y).write(y);
     }
-    fn new_1(&self, mut v: i32) {
+    fn construct_1(&self, mut v: i32) {
         self.write({
             let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-            PointImpl::new_2(&__v.as_pointer(), { v }, { (v + 1) });
+            PointImpl::construct_2(&__v.as_pointer(), { v }, { (v + 1) });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
         {
             field!((*self), y).with_mut(|__v| *__v = *__v * 10)
         };
     }
-    fn new_3(&self) {
+    fn construct_3(&self) {
         self.write({
             let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-            PointImpl::new_1(&__v.as_pointer(), { 4 });
+            PointImpl::construct_1(&__v.as_pointer(), { 4 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
         {
@@ -105,7 +105,7 @@ impl PointImpl for Ptr<Point> {
 pub trait SImpl {
     fn const_method(&self) -> i32;
     fn mut_method(&self);
-    fn new(&self, init: i32);
+    fn construct(&self, init: i32);
     fn destructor(&self);
 }
 impl SImpl for Ptr<S> {
@@ -117,7 +117,7 @@ impl SImpl for Ptr<S> {
             field!((*self), v).with_mut(|__v| *__v = *__v + 1)
         };
     }
-    fn new(&self, mut init: i32) {
+    fn construct(&self, mut init: i32) {
         field!((*self), v).write(init);
         ({ SImpl::mut_method(self) });
         let __rhs = ({ SImpl::const_method(self) });

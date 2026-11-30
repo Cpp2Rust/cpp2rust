@@ -9,12 +9,12 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Counted {
     pub v: i32,
 }
 impl Counted {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const Counted) {
@@ -41,13 +41,13 @@ pub struct NonConst {
     pub mark: i32,
 }
 impl NonConst {
-    pub unsafe fn new(&mut self) {
+    pub unsafe fn construct(&mut self) {
         (&raw mut self.mark).write(0);
     }
-    pub unsafe fn new_1(&mut self, o: *mut NonConst) {
+    pub unsafe fn construct_1(&mut self, o: *mut NonConst) {
         (&raw mut self.mark).write((((*o).mark) + (1)));
     }
-    pub unsafe fn new_2(&mut self, o: *const NonConst) {
+    pub unsafe fn construct_2(&mut self, o: *const NonConst) {
         (&raw mut self.mark).write((((*o).mark) + (10)));
     }
     pub unsafe fn copy_assign(&mut self, _a0: *const NonConst) -> *mut NonConst {
@@ -59,7 +59,7 @@ impl Clone for NonConst {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: NonConst = <NonConst>::zero_init();
-            NonConst::new_1(&mut __v, self as *const NonConst as *mut NonConst);
+            NonConst::construct_1(&mut __v, self as *const NonConst as *mut NonConst);
             __v
         }
     }
@@ -69,7 +69,7 @@ impl Default for NonConst {
         unsafe {
             {
                 let mut __v: NonConst = <NonConst>::zero_init();
-                NonConst::new(&mut __v);
+                NonConst::construct(&mut __v);
                 __v
             }
         }
@@ -77,12 +77,12 @@ impl Default for NonConst {
 }
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Ignored {
     pub v: i32,
 }
 impl Ignored {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, _a0: *const Ignored) {
@@ -128,12 +128,12 @@ impl Holder {
 }
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Box_int_ {
     pub val: i32,
 }
 impl Box_int_ {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.val).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const Box_int_) {
@@ -168,12 +168,12 @@ impl Owner {
 }
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct OutOfLine {
     pub v: i32,
 }
 impl OutOfLine {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
     pub unsafe fn copy_from(&mut self, o: *const OutOfLine) {
@@ -233,7 +233,7 @@ pub unsafe fn by_value_2(mut c: Counted) -> i32 {
 pub unsafe fn make_3(mut v: i32) -> Counted {
     let mut c: Counted = {
         let mut __v: Counted = <Counted>::zero_init();
-        Counted::new(&mut __v, { v });
+        Counted::construct(&mut __v, { v });
         __v
     };
     return {
@@ -251,7 +251,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Counted = {
         let mut __v: Counted = <Counted>::zero_init();
-        Counted::new(&mut __v, { 1 });
+        Counted::construct(&mut __v, { 1 });
         __v
     };
     let mut b: Counted = {
@@ -286,14 +286,14 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
     let mut f: Counted = {
         let mut __v: Counted = <Counted>::zero_init();
-        Counted::new(&mut __v, { 6 });
+        Counted::construct(&mut __v, { 6 });
         __v
     };
     assert!(((f.v) == (6)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
     let g: Counted = {
         let mut __v: Counted = <Counted>::zero_init();
-        Counted::new(&mut __v, { 7 });
+        Counted::construct(&mut __v, { 7 });
         __v
     };
     let mut h: Counted = {
@@ -306,18 +306,18 @@ unsafe fn main_0() -> i32 {
     let mut hold: Holder = Holder {
         c: {
             let mut __v: Counted = <Counted>::zero_init();
-            Counted::new(&mut __v, { 8 });
+            Counted::construct(&mut __v, { 8 });
             __v
         },
         arr: [
             {
                 let mut __v: Counted = <Counted>::zero_init();
-                Counted::new(&mut __v, { 9 });
+                Counted::construct(&mut __v, { 9 });
                 __v
             },
             {
                 let mut __v: Counted = <Counted>::zero_init();
-                Counted::new(&mut __v, { 10 });
+                Counted::construct(&mut __v, { 10 });
                 __v
             },
         ],
@@ -337,7 +337,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (10)));
     let mut i1: Ignored = {
         let mut __v: Ignored = <Ignored>::zero_init();
-        Ignored::new(&mut __v, { 1 });
+        Ignored::construct(&mut __v, { 1 });
         __v
     };
     let mut i2: Ignored = {
@@ -350,7 +350,7 @@ unsafe fn main_0() -> i32 {
     let mut o: Owner = Owner {
         box_: {
             let mut __v: Box_int_ = <Box_int_>::zero_init();
-            Box_int_::new(&mut __v, { 3 });
+            Box_int_::construct(&mut __v, { 3 });
             __v
         },
     };
@@ -362,7 +362,7 @@ unsafe fn main_0() -> i32 {
     assert!(((o2.box_.val) == (3)));
     let mut ol1: OutOfLine = {
         let mut __v: OutOfLine = <OutOfLine>::zero_init();
-        OutOfLine::new(&mut __v, { 5 });
+        OutOfLine::construct(&mut __v, { 5 });
         __v
     };
     let mut ol2: OutOfLine = {
@@ -374,22 +374,22 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (12)));
     let mut n: NonConst = {
         let mut __v: NonConst = <NonConst>::zero_init();
-        NonConst::new(&mut __v);
+        NonConst::construct(&mut __v);
         __v
     };
     let mut n1: NonConst = {
         let mut __v: NonConst = <NonConst>::zero_init();
-        NonConst::new_1(&mut __v, { &mut n });
+        NonConst::construct_1(&mut __v, { &mut n });
         __v
     };
     let cn: NonConst = {
         let mut __v: NonConst = <NonConst>::zero_init();
-        NonConst::new(&mut __v);
+        NonConst::construct(&mut __v);
         __v
     };
     let mut n2: NonConst = {
         let mut __v: NonConst = <NonConst>::zero_init();
-        NonConst::new_2(&mut __v, { &cn });
+        NonConst::construct_2(&mut __v, { &cn });
         __v
     };
     assert!(((n1.mark) == (1)));

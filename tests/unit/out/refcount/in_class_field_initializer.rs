@@ -72,7 +72,7 @@ fn main_0() -> i32 {
     assert!((s.d.y == 4));
     let mut boxed: Boxed_int_ = {
         let __v: Value<Boxed_int_> = Rc::new(RefCell::new(<Boxed_int_>::zero_init()));
-        Boxed_int_Impl::new(&__v.as_pointer(), { 5 }, { 9 });
+        Boxed_int_Impl::construct(&__v.as_pointer(), { 5 }, { 9 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((boxed.v == 5));
@@ -80,10 +80,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait Boxed_int_Impl {
-    fn new(&self, x: i32, t: i32);
+    fn construct(&self, x: i32, t: i32);
 }
 impl Boxed_int_Impl for Ptr<Boxed_int_> {
-    fn new(&self, mut x: i32, mut t: i32) {
+    fn construct(&self, mut x: i32, mut t: i32) {
         field!((*self), v).write(x);
         field!((*self), tag).write(t);
     }

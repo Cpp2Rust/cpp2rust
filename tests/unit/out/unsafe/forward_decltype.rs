@@ -11,14 +11,14 @@ pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[repr(C)]
 #[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
-#[cpp_from(i32, new, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Tracked {
     pub v: i32,
     pub copies: i32,
     pub moves: i32,
 }
 impl Tracked {
-    pub unsafe fn new(&mut self, mut v: i32) {
+    pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write(0);
@@ -75,7 +75,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Tracked = {
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new(&mut __v, { 3 });
+        Tracked::construct(&mut __v, { 3 });
         __v
     };
     assert!(
@@ -86,7 +86,7 @@ unsafe fn main_0() -> i32 {
         (((unsafe {
             let mut _x: Tracked = {
                 let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::new(&mut __v, { 4 });
+                Tracked::construct(&mut __v, { 4 });
                 __v
             };
             forward_by_decltype_3(&mut _x)
@@ -95,7 +95,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut b: Tracked = {
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new(&mut __v, { 5 });
+        Tracked::construct(&mut __v, { 5 });
         __v
     };
     assert!(
@@ -106,7 +106,7 @@ unsafe fn main_0() -> i32 {
         (((unsafe {
             let mut _x: Tracked = {
                 let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::new(&mut __v, { 6 });
+                Tracked::construct(&mut __v, { 6 });
                 __v
             };
             forward_abbreviated_5(&mut _x)
@@ -115,14 +115,14 @@ unsafe fn main_0() -> i32 {
     );
     let mut c: Tracked = {
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::new(&mut __v, { 7 });
+        Tracked::construct(&mut __v, { 7 });
         __v
     };
     assert!(
         ((unsafe {
             let mut _args_1: Tracked = {
                 let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::new(&mut __v, { 8 });
+                Tracked::construct(&mut __v, { 8 });
                 __v
             };
             forward_abbreviated_pack_6(&mut c, &mut _args_1)

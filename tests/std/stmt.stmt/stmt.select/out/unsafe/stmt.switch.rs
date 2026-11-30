@@ -28,7 +28,7 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
         };
     }
-    pub unsafe fn new(&mut self) {
+    pub unsafe fn construct(&mut self) {
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
@@ -62,7 +62,7 @@ impl Default for LifetimeTracked {
         unsafe {
             {
                 let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-                LifetimeTracked::new(&mut __v);
+                LifetimeTracked::construct(&mut __v);
                 __v
             }
         }
@@ -131,7 +131,7 @@ pub unsafe fn test_10() {
     {
         let mut guard: LifetimeTracked = {
             let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-            LifetimeTracked::new(&mut __v);
+            LifetimeTracked::construct(&mut __v);
             __v
         };
         let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
