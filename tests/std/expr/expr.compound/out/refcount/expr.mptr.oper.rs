@@ -99,7 +99,15 @@ thread_local!(
     pub static moveCount_10: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssignable, MoveAssignable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
@@ -141,6 +149,7 @@ impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     CopyConstructible,
     CopyAssignable,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(1)]

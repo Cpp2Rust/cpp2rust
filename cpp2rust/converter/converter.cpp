@@ -5556,9 +5556,6 @@ void Converter::AddCloneTrait(const clang::RecordDecl *decl) {
 
 void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
                                       std::vector<const char *> &attrs) {
-  if (!decl->isUnion() && !RecordImplementsClone(decl)) {
-    return;
-  }
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
   auto implements = [&](const RecordTrait *trait) {
     return cxx && llvm::any_of(cxx->methods(), [&](auto *method) {
@@ -5567,15 +5564,21 @@ void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
   };
   const RecordTrait *traits[] = {&kCopyConstructible, &kMoveConstructible,
                                  &kCopyAssignable, &kMoveAssignable};
-  if (llvm::none_of(traits, implements)) {
-    attrs.emplace_back(GetCopyOrMoveTraitName(kCopyable));
+  if (decl->isUnion() || RecordImplementsClone(decl)) {
+    if (llvm::none_of(traits, implements)) {
+      attrs.emplace_back(GetCopyOrMoveTraitName(kCopyable));
+      return;
+    }
+    for (const auto *trait : traits) {
+      if (!implements(trait)) {
+        attrs.emplace_back(GetCopyOrMoveTraitName(*trait));
+      }
+    }
+  } else if (!implements(&kMoveConstructible) ||
+             !implements(&kMoveAssignable)) {
     return;
   }
-  for (const auto *trait : traits) {
-    if (!implements(trait)) {
-      attrs.emplace_back(GetCopyOrMoveTraitName(*trait));
-    }
-  }
+  attrs.emplace_back(GetCopyOrMoveTraitName(kSwappable));
 }
 
 bool Converter::RecordImplementsClone(const clang::RecordDecl *decl) {

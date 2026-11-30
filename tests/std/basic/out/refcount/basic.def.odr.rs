@@ -18,6 +18,7 @@ thread_local!(
     CppFrom,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -73,6 +74,7 @@ thread_local!(
     Destructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
 )]
 #[byte_size(4)]
 pub struct LifetimeTracked {
@@ -409,6 +411,7 @@ thread_local!(
     CppFrom,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -495,6 +498,7 @@ pub fn test_19() {
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(8)]
@@ -559,6 +563,7 @@ pub fn test_20() {
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
 )]
 #[byte_size(8)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
@@ -617,6 +622,7 @@ pub fn test_22() {
     CopyConstructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
     Default,
 )]
 #[byte_size(4)]

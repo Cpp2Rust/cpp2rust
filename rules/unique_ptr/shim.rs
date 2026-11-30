@@ -3,7 +3,7 @@
 
 use crate::{
     ByteRepr, MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe,
-    Ptr, Value,
+    Ptr, Swappable, SwappableUnsafe, Value,
 };
 
 pub trait CppArray<T> {}
@@ -39,5 +39,20 @@ impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
     unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
         unsafe { *self = (*src).take() };
         self
+    }
+}
+
+impl<T> Swappable for Option<Value<T>>
+where
+    Self: ByteRepr,
+{
+    fn swap(this: &Ptr<Self>, other: Ptr<Self>) {
+        this.swap_with(&other, |p| p.with_mut(Option::take));
+    }
+}
+
+impl<T: ?Sized> SwappableUnsafe for Option<Box<T>> {
+    unsafe fn swap(&mut self, other: *mut Self) {
+        unsafe { std::ptr::swap(self, other) }
     }
 }

@@ -23,13 +23,19 @@ pub trait MoveAssignable: Sized {
     fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self>;
 }
 
-// std::copyable, without swappable.
-pub trait Copyable:
-    CopyConstructible + MoveConstructible + CopyAssignable + MoveAssignable
-{
+pub trait Swappable: Sized {
+    fn swap(this: &Ptr<Self>, other: Ptr<Self>);
 }
 
-impl<T: CopyConstructible + MoveConstructible + CopyAssignable + MoveAssignable> Copyable for T {}
+// std::movable.
+pub trait Movable: MoveConstructible + MoveAssignable + Swappable {}
+
+impl<T: MoveConstructible + MoveAssignable + Swappable> Movable for T {}
+
+// std::copyable.
+pub trait Copyable: CopyConstructible + CopyAssignable + Movable {}
+
+impl<T: CopyConstructible + CopyAssignable + Movable> Copyable for T {}
 
 pub trait MoveConstructibleUnsafe {
     /// # Safety
@@ -55,17 +61,21 @@ pub trait MoveAssignableUnsafe {
     unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self;
 }
 
-// std::copyable, without swappable.
-pub trait CopyableUnsafe:
-    CopyConstructibleUnsafe + MoveConstructibleUnsafe + CopyAssignableUnsafe + MoveAssignableUnsafe
-{
+pub trait SwappableUnsafe {
+    /// # Safety
+    /// `other` must point to a live value.
+    unsafe fn swap(&mut self, other: *mut Self);
 }
 
-impl<
-    T: CopyConstructibleUnsafe + MoveConstructibleUnsafe + CopyAssignableUnsafe + MoveAssignableUnsafe,
-> CopyableUnsafe for T
-{
-}
+// std::movable.
+pub trait MovableUnsafe: MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe {}
+
+impl<T: MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe> MovableUnsafe for T {}
+
+// std::copyable.
+pub trait CopyableUnsafe: CopyConstructibleUnsafe + CopyAssignableUnsafe + MovableUnsafe {}
+
+impl<T: CopyConstructibleUnsafe + CopyAssignableUnsafe + MovableUnsafe> CopyableUnsafe for T {}
 
 macro_rules! impl_copy_by_clone {
     ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
@@ -149,6 +159,21 @@ macro_rules! impl_move_by_clone {
                 self
             }
         }
+
+        impl<$($param),*> $crate::Swappable for $ty
+        where
+            $ty: Clone + $crate::ByteRepr,
+        {
+            fn swap(this: &$crate::Ptr<Self>, other: $crate::Ptr<Self>) {
+                this.swap_with(&other, $crate::Ptr::read);
+            }
+        }
+
+        impl<$($param),*> $crate::SwappableUnsafe for $ty {
+            unsafe fn swap(&mut self, other: *mut Self) {
+                unsafe { std::ptr::swap(self, other) }
+            }
+        }
     )*};
 }
 pub(crate) use impl_move_by_clone;
@@ -204,6 +229,21 @@ macro_rules! impl_move_by_take {
             unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
                 unsafe { *self = std::mem::take(&mut *src) };
                 self
+            }
+        }
+
+        impl<$($param),*> $crate::Swappable for $ty
+        where
+            $ty: Default + $crate::ByteRepr,
+        {
+            fn swap(this: &$crate::Ptr<Self>, other: $crate::Ptr<Self>) {
+                this.swap_with(&other, |p| p.with_mut(std::mem::take));
+            }
+        }
+
+        impl<$($param),*> $crate::SwappableUnsafe for $ty {
+            unsafe fn swap(&mut self, other: *mut Self) {
+                unsafe { std::ptr::swap(self, other) }
             }
         }
     )*};
@@ -265,6 +305,18 @@ impl<T: FnSig> CopyAssignable for FnPtr<T> {
     fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         <Self as CopyConstructible>::copy_constructor(this, src);
         this.clone()
+    }
+}
+
+impl<T: FnSig> Swappable for FnPtr<T> {
+    fn swap(this: &Ptr<Self>, other: Ptr<Self>) {
+        this.swap_with(&other, |p| p.with(FnPtr::move_from));
+    }
+}
+
+impl<T: FnSig> SwappableUnsafe for FnPtr<T> {
+    unsafe fn swap(&mut self, other: *mut Self) {
+        unsafe { std::ptr::swap(self, other) }
     }
 }
 
@@ -342,6 +394,25 @@ impl<T: MoveAssignable + ByteRepr> MoveAssignable for Box<[T]> {
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for Box<[T]> {
     fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         assign_elems(this, &src, T::copy_assign)
+    }
+}
+
+impl<T: Swappable + ByteRepr> Swappable for Box<[T]> {
+    fn swap(this: &Ptr<Self>, other: Ptr<Self>) {
+        let len = other.with(|elems| elems.len());
+        let (dst, src) = (this.decay(), other.decay());
+        for i in 0..len {
+            T::swap(&dst.offset(i), src.offset(i));
+        }
+    }
+}
+
+impl<T: SwappableUnsafe, const N: usize> SwappableUnsafe for [T; N] {
+    unsafe fn swap(&mut self, other: *mut Self) {
+        let other = other as *mut T;
+        for (i, elem) in self.iter_mut().enumerate() {
+            unsafe { SwappableUnsafe::swap(elem, other.add(i)) }
+        }
     }
 }
 

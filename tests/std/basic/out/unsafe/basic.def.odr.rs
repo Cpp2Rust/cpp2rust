@@ -15,6 +15,7 @@ pub static mut copyCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     CppFromUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -62,6 +63,7 @@ pub static mut useCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
     DestructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
 )]
 pub struct LifetimeTracked {
     pub uses: i32,
@@ -378,6 +380,7 @@ pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     CppFromUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -458,6 +461,7 @@ pub unsafe fn test_19() {
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
@@ -525,6 +529,7 @@ pub unsafe fn test_20() {
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
 )]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
@@ -599,6 +604,7 @@ pub unsafe fn test_22() {
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {

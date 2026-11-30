@@ -27,6 +27,7 @@ thread_local!(
     Destructible,
     MoveConstructible,
     MoveAssignable,
+    Swappable,
 )]
 #[byte_size(4)]
 pub struct LifetimeTracked {

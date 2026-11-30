@@ -20,7 +20,54 @@ pub fn expand_copyable(input: TokenStream, is_unsafe: bool) -> TokenStream {
         ("move", true),
     ]
     .map(|(op, is_assign)| impl_trait(&input, op, is_assign, is_unsafe));
-    quote!(#(#impls)*).into()
+    let swap = impl_swap(&input, is_unsafe);
+    quote!(#(#impls)* #swap).into()
+}
+
+pub fn expand_swappable(input: TokenStream, is_unsafe: bool) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+    impl_swap(&input, is_unsafe).into()
+}
+
+// T tmp(std::move(a)); a = std::move(b); b = std::move(tmp); ~tmp
+fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    if is_unsafe {
+        quote! {
+            impl #impl_generics ::libcc2rs::SwappableUnsafe for #name #ty_generics #where_clause {
+                unsafe fn swap(&mut self, other: *mut Self) {
+                    use ::libcc2rs::__swap::{DestroyNoneUnsafe as _, DestroyWithDtorUnsafe as _};
+                    let mut tmp = ::std::mem::MaybeUninit::<Self>::uninit();
+                    unsafe {
+                        ::libcc2rs::MoveConstructibleUnsafe::move_constructor(
+                            &mut *tmp.as_mut_ptr(),
+                            self,
+                        );
+                        ::libcc2rs::MoveAssignableUnsafe::move_assign(self, other);
+                        ::libcc2rs::MoveAssignableUnsafe::move_assign(&mut *other, tmp.as_mut_ptr());
+                        (&&::libcc2rs::__swap::DestroyUnsafe(tmp.as_mut_ptr())).destroy();
+                    }
+                }
+            }
+        }
+    } else {
+        quote! {
+            impl #impl_generics ::libcc2rs::Swappable for #name #ty_generics #where_clause {
+                fn swap(this: &::libcc2rs::Ptr<Self>, other: ::libcc2rs::Ptr<Self>) {
+                    use ::libcc2rs::__swap::{DestroyNone as _, DestroyWithDtor as _};
+                    let tmp: ::libcc2rs::Value<Self> = ::std::rc::Rc::new(::std::cell::RefCell::new(
+                        <Self as ::libcc2rs::ZeroInitialization>::zero_init(),
+                    ));
+                    let tmp = ::libcc2rs::AsPointer::<Self>::as_pointer(&tmp);
+                    ::libcc2rs::MoveConstructible::move_constructor(&tmp, this.clone());
+                    ::libcc2rs::MoveAssignable::move_assign(this, other.clone());
+                    ::libcc2rs::MoveAssignable::move_assign(&other, tmp.clone());
+                    (&&::libcc2rs::__swap::Destroy(&tmp)).destroy();
+                }
+            }
+        }
+    }
 }
 
 fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -> TokenStream2 {

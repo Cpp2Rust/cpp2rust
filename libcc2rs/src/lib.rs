@@ -47,8 +47,8 @@ pub use capture::{Destructible, DestructibleUnsafe};
 mod constructor;
 pub use constructor::{
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Copyable,
-    CopyableUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
-    MoveConstructibleUnsafe,
+    CopyableUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe, Swappable, SwappableUnsafe,
 };
 
 mod cmp;
@@ -61,7 +61,7 @@ mod initialization;
 pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 
 mod swap;
-// Used by cpp_swap! and cpp_swap_unsafe!.
+// Used by cpp_move!, cpp_move_unsafe! and the Swappable derives.
 #[doc(hidden)]
 pub mod __swap {
     pub use crate::swap::*;
@@ -114,6 +114,6 @@ pub use libcc2rs_macros::{
     ByteRepr, CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
     Copyable, CopyableUnsafe, CppFrom, CppFromUnsafe, Destructible, DestructibleUnsafe, FnPtrArg,
     MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record,
-    VaArg, ZeroInitialization, ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe,
-    switch,
+    Swappable, SwappableUnsafe, VaArg, ZeroInitialization, ZeroInitializationUnsafe, goto,
+    goto_block, lambda, lambda_unsafe, switch,
 };
