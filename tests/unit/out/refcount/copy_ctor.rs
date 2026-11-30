@@ -264,7 +264,7 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 10));
     let i1: Value<Ignored> = Rc::new(RefCell::new(Ignored::new({ 1 })));
     let mut i2: Ignored = Ignored::copy_from({ i1.as_pointer() });
-    assert!(({ ({ (*i1.borrow()).v } == 1) && (i2.v == -1_i32) }));
+    assert!(({ (*i1.borrow()).v } == 1) && (i2.v == -1_i32));
     assert!((copies_0.with(|rc| *rc.borrow()) == 11));
     let o: Value<Owner> = Rc::new(RefCell::new(Owner {
         box_: Box_int_::new({ 3 }),
@@ -284,11 +284,11 @@ fn main_0() -> i32 {
     let t1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     let t2: Value<Tracked> = Rc::new(RefCell::new(Tracked::copy_from({ t1.as_pointer() })));
     ({ TrackedImpl::copy_assign(&t2.as_pointer(), t1.as_pointer()) });
-    assert!(({ ({ (*t1.borrow()).copied_from } == 2) }));
+    assert!(({ (*t1.borrow()).copied_from } == 2));
     let ct: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
     let mut t3: Tracked = Tracked::copy_from({ ct.as_pointer() });
     ({ touch_1((ct.as_pointer())) });
-    assert!(({ ({ (*ct.borrow()).copied_from } == 2) }));
+    assert!(({ (*ct.borrow()).copied_from } == 2));
     return 0;
 }
 pub trait CountedImpl {
@@ -296,7 +296,7 @@ pub trait CountedImpl {
 }
 impl CountedImpl for Ptr<Counted> {
     fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*self), v).write({ _a0.with(|__s| __s.v) });
+        field!((*self), v).write(_a0.with(|__s| __s.v));
         return (*self).clone();
     }
 }
@@ -305,10 +305,7 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn copy_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        ({
-            let _arg0: Ptr<Counted> = field_ptr!(_a0, c);
-            CountedImpl::copy_assign(&field_ptr!((*self), c), _arg0)
-        });
+        ({ CountedImpl::copy_assign(&field_ptr!((*self), c), field_ptr!(_a0, c)) });
         {
             let mut __tmp_0 = { (array_field_ptr!((*self), arr)).to_any() };
             __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
@@ -322,7 +319,7 @@ pub trait IgnoredImpl {
 }
 impl IgnoredImpl for Ptr<Ignored> {
     fn copy_assign(&self, _a0: Ptr<Ignored>) -> Ptr<Ignored> {
-        field!((*self), v).write({ _a0.with(|__s| __s.v) });
+        field!((*self), v).write(_a0.with(|__s| __s.v));
         return (*self).clone();
     }
 }
@@ -331,7 +328,7 @@ pub trait NonConstImpl {
 }
 impl NonConstImpl for Ptr<NonConst> {
     fn copy_assign(&self, _a0: Ptr<NonConst>) -> Ptr<NonConst> {
-        field!((*self), mark).write({ _a0.with(|__s| __s.mark) });
+        field!((*self), mark).write(_a0.with(|__s| __s.mark));
         return (*self).clone();
     }
 }
@@ -340,7 +337,7 @@ pub trait OutOfLineImpl {
 }
 impl OutOfLineImpl for Ptr<OutOfLine> {
     fn copy_assign(&self, _a0: Ptr<OutOfLine>) -> Ptr<OutOfLine> {
-        field!((*self), v).write({ _a0.with(|__s| __s.v) });
+        field!((*self), v).write(_a0.with(|__s| __s.v));
         return (*self).clone();
     }
 }

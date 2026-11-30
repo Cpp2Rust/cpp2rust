@@ -42,7 +42,7 @@ fn main_0() -> i32 {
         field_ptr!(hp, data).write(_p.to_owned_opt())
     };
     assert!(
-        (({ { (*h.borrow()).data.clone() } })
+        ({ (*h.borrow()).data.clone() }
             .as_pointer()
             .with(|__s| __s.v)
             == 3)
@@ -54,12 +54,12 @@ fn main_0() -> i32 {
             .with(|__s| __s.v)
             == 4)
     );
-    let __rhs = hp.with(|__s| __s.n);
     {
+        let __rhs = hp.with(|__s| __s.n);
         field!(hp.with(|__s| __s.data.clone()).as_pointer(), v).with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
-        (({ { (*h.borrow()).data.clone() } })
+        ({ (*h.borrow()).data.clone() }
             .as_pointer()
             .with(|__s| __s.v)
             == 5)
@@ -81,7 +81,7 @@ impl HolderImpl for Ptr<Holder> {
         field!((*self), data).with_mut(|__b0| {
             (*__b0) = field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take());
         });
-        field!((*self), n).write({ { (*_a0.upgrade().deref()).n } });
+        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
         return (*self).clone();
     }
 }

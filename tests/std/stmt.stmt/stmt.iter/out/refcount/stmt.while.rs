@@ -46,7 +46,7 @@ pub fn test_2() {
             break;
         }
         iterations.prefix_inc();
-        assert!(({ ({ (*condition.borrow()).value } == remaining) }));
+        assert!(({ (*condition.borrow()).value } == remaining));
         assert!((ctorCount_0.with(|rc| *rc.borrow()) == iterations));
         assert!((dtorCount_1.with(|rc| *rc.borrow()) == (iterations - 1)));
         remaining.prefix_dec();

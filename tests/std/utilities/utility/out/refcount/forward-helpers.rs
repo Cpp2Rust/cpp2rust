@@ -80,9 +80,9 @@ pub fn test_3() {
     let holder: Value<p6_forward_like_Holder> =
         Rc::new(RefCell::new(<p6_forward_like_Holder>::default()));
     let mut copied: p6_forward_like_Movable = ({ take_1(holder.as_pointer()) });
-    assert!(({ (copied.value == 1) && ({ (*holder.borrow()).member.value } == 1) }));
+    assert!((copied.value == 1) && ({ (*holder.borrow()).member.value } == 1));
     let mut moved: p6_forward_like_Movable = ({ take_2(holder.as_pointer()) });
-    assert!(({ (moved.value == 1) && ({ (*holder.borrow()).member.value } == 0) }));
+    assert!((moved.value == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
 #[derive(Record, ByteRepr, FnPtrArg, MoveCtor, CppFrom, Default)]
 #[cpp_from(i32, new, value)]
@@ -116,7 +116,7 @@ pub fn test_4() {
     );
     let source: Value<p9_move_Movable> = Rc::new(RefCell::new(p9_move_Movable::new({ 3 })));
     let mut destination: p9_move_Movable = p9_move_Movable::move_from({ source.as_pointer() });
-    assert!(({ (destination.value == 3) && ({ (*source.borrow()).value } == 0) }));
+    assert!((destination.value == 3) && ({ (*source.borrow()).value } == 0));
     let strings: Value<Vec<Vec<i8>>> = Rc::new(RefCell::new(Vec::new()));
     let mut text: Vec<i8> = {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"text").to_c_bytes();
@@ -208,10 +208,10 @@ pub fn test_7() {
         Rc::new(RefCell::new(p10_forward_in_template_A::new({ 1 })));
     let mut copied: p10_forward_in_template_A = ({ make_5(a.as_pointer()) });
     assert!(((copied.value == 1) && (copied.copies == 1)) && (copied.moves == 0));
-    assert!(({ ({ (*a.borrow()).value } == 1) }));
+    assert!(({ (*a.borrow()).value } == 1));
     let mut moved: p10_forward_in_template_A = ({ make_6(a.as_pointer()) });
     assert!(((moved.value == 1) && (moved.copies == 0)) && (moved.moves == 1));
-    assert!(({ ({ (*a.borrow()).value } == 0) }));
+    assert!(({ (*a.borrow()).value } == 0));
 }
 #[derive(Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
 #[cpp_from(i32, new, value)]
@@ -284,12 +284,12 @@ pub fn test_8() {
         Rc::new(RefCell::new(p11_move_if_noexcept_NoexceptMove::new({ 1 })));
     let mut moved: p11_move_if_noexcept_NoexceptMove =
         p11_move_if_noexcept_NoexceptMove::move_from({ moved_from.as_pointer() });
-    assert!(({ (moved.value == 1) && ({ (*moved_from.borrow()).value } == 0) }));
+    assert!((moved.value == 1) && ({ (*moved_from.borrow()).value } == 0));
     let copied_from: Value<p11_move_if_noexcept_ThrowingMove> =
         Rc::new(RefCell::new(p11_move_if_noexcept_ThrowingMove::new({ 2 })));
     let mut copied: p11_move_if_noexcept_ThrowingMove =
         p11_move_if_noexcept_ThrowingMove::copy_from({ copied_from.as_pointer() });
-    assert!(({ (copied.value == 2) && ({ (*copied_from.borrow()).value } == 2) }));
+    assert!((copied.value == 2) && ({ (*copied_from.borrow()).value } == 2));
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -36,21 +36,21 @@ fn main_0() -> i32 {
         let e1: Ptr<i32> = e1.iter_deref();
         'loop_: for e2 in IterRange::new(v.decay().begin(), v.decay().end()) {
             let e2: Ptr<i32> = e2.iter_deref();
-            square += { ({ (e1.read()) } * { (e2.read()) }) };
+            square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
     'loop_: for e1 in IterRange::new(v.decay().begin(), v.decay().end()) {
         let e1: Ptr<i32> = e1.iter_deref();
         'loop_: for e2 in IterRange::new(v.decay().begin(), v.decay().end()) {
             let e2: Ptr<i32> = e2.iter_deref();
-            square += { ({ (e1.read()) } * { (e2.read()) }) };
+            square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
     'loop_: for e1 in IterRange::new(v.decay().begin(), v.decay().end()) {
         let e1: Ptr<i32> = e1.iter_deref();
         'loop_: for e2 in IterRange::new(v.decay().begin(), v.decay().end()) {
             let e2: Ptr<i32> = e2.iter_deref();
-            square += { ({ (e1.read()) } * { (e2.read()) }) };
+            square += ({ (e1.read()) } * { (e2.read()) });
         }
     }
     let m: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
@@ -73,7 +73,7 @@ fn main_0() -> i32 {
         let row: Ptr<Vec<i32>> = row.iter_deref();
         'loop_: for col in IterRange::new(row.decay().begin(), row.decay().end()) {
             let col: Ptr<i32> = col.iter_deref();
-            square += { (col.read()) };
+            square += (col.read());
         }
     }
     assert!((square == 144));

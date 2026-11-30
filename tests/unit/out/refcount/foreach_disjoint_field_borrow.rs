@@ -50,7 +50,7 @@ impl SImpl for Ptr<S> {
         field!((*self), v).with_mut(|__b0| {
             (*__b0) = field!(_a0, v).with_mut(std::mem::take);
         });
-        field!((*self), a).write({ { (*_a0.upgrade().deref()).a } });
+        field!((*self), a).write({ (*_a0.upgrade().deref()).a });
         return (*self).clone();
     }
 }

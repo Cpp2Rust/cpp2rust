@@ -47,16 +47,14 @@ unsafe fn main_0() -> i32 {
             }
             return ((unsafe {
                 let _self_: *mut FnPtr<Generic> = self_;
-                let _n: i32 = ((n) - (1));
                 (*self_)
                     .spec::<fn(*mut FnPtr<Generic>, i32) -> i32>(0)
-                    .call(_self_, _n)
+                    .call(_self_, ((n) - (1)))
             }) + (unsafe {
                 let _self_: *mut FnPtr<Generic> = self_;
-                let _n: i32 = ((n) - (2));
                 (*self_)
                     .spec::<fn(*mut FnPtr<Generic>, i32) -> i32>(0)
-                    .call(_self_, _n)
+                    .call(_self_, ((n) - (2)))
             }));
         }
     );
@@ -81,10 +79,9 @@ unsafe fn main_0() -> i32 {
             (*depth).postfix_inc();
             (unsafe {
                 let _self_: *const FnPtr<Generic> = self_;
-                let _n: i32 = ((n) - (1));
                 (*self_)
                     .spec::<fn(*const FnPtr<Generic>, i32)>(0)
-                    .call(_self_, _n)
+                    .call(_self_, ((n) - (1)))
             });
         }
     );

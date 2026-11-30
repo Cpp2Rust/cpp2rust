@@ -59,7 +59,7 @@ impl NonCopyImpl for Ptr<NonCopy> {
         field!((*self), data).with_mut(|__b0| {
             (*__b0) = field!(_a0, data).with_mut(std::mem::take);
         });
-        field!((*self), tag).write({ { (*_a0.upgrade().deref()).tag } });
+        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
         return (*self).clone();
     }
 }

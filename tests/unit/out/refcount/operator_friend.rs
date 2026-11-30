@@ -96,11 +96,7 @@ pub fn operator_eq_6(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
     return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
 pub fn operator_ne_7(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
-    return !({
-        let _x: Ptr<OutOfLine> = (x).clone();
-        let _y: Ptr<OutOfLine> = (y).clone();
-        operator_eq_6(_x, _y)
-    });
+    return !({ operator_eq_6((x).clone(), (y).clone()) });
 }
 pub fn operator_eq_8(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
     return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
@@ -155,85 +151,29 @@ fn main_0() -> i32 {
     let d1: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { a: 1, b: 2 }));
     let d2: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { a: 1, b: 2 }));
     let d3: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { a: 1, b: 3 }));
-    assert!(
-        ({
-            let _arg0: Ptr<Defaulted> = d1.as_pointer();
-            operator_eq_0(_arg0, d2.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _arg0: Ptr<Defaulted> = d1.as_pointer();
-            operator_eq_0(_arg0, d3.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _arg0: Ptr<Defaulted> = d1.as_pointer();
-            operator_eq_0(_arg0, d3.as_pointer())
-        })
-    );
+    assert!(({ operator_eq_0(d1.as_pointer(), d2.as_pointer(),) }));
+    assert!(!({ operator_eq_0(d1.as_pointer(), d3.as_pointer(),) }));
+    assert!(!({ operator_eq_0(d1.as_pointer(), d3.as_pointer(),) }));
     let o1: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 1 }));
     let o2: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 2 }));
+    assert!(({ operator_cmp_1(o1.as_pointer(), o2.as_pointer(),) }) == std::cmp::Ordering::Less);
+    assert!(({ operator_cmp_1(o2.as_pointer(), o1.as_pointer(),) }) == std::cmp::Ordering::Greater);
+    assert!(({ operator_eq_2(o1.as_pointer(), o1.as_pointer(),) }));
     assert!(
-        ({
-            let _arg0: Ptr<DefaultedOrd> = o1.as_pointer();
-            operator_cmp_1(_arg0, o2.as_pointer())
-        }) == std::cmp::Ordering::Less
-    );
-    assert!(
-        ({
-            let _arg0: Ptr<DefaultedOrd> = o2.as_pointer();
-            operator_cmp_1(_arg0, o1.as_pointer())
-        }) == std::cmp::Ordering::Greater
-    );
-    assert!(
-        ({
-            let _arg0: Ptr<DefaultedOrd> = o1.as_pointer();
-            let _arg1: Ptr<DefaultedOrd> = o1.as_pointer();
-            operator_eq_2(_arg0, _arg1)
-        })
-    );
-    assert!(
-        ({
-            let _arg0: Ptr<DefaultedOrd> = o1.as_pointer();
-            operator_cmp_1(_arg0, o2.as_pointer())
-        }) == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
+        ({ operator_cmp_1(o1.as_pointer(), o2.as_pointer(),) })
+            == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
     );
     let i1: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));
     let i2: Value<Inline> = Rc::new(RefCell::new(Inline { a: 2 }));
     let i3: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));
-    assert!(
-        ({
-            let _x: Ptr<Inline> = i1.as_pointer();
-            operator_eq_3(_x, i3.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _x: Ptr<Inline> = i1.as_pointer();
-            operator_eq_3(_x, i2.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _x: Ptr<Inline> = i1.as_pointer();
-            operator_lt_4(_x, i2.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _x: Ptr<Inline> = i2.as_pointer();
-            operator_lt_4(_x, i1.as_pointer())
-        })
-    );
+    assert!(({ operator_eq_3(i1.as_pointer(), i3.as_pointer(),) }));
+    assert!(!({ operator_eq_3(i1.as_pointer(), i2.as_pointer(),) }));
+    assert!(({ operator_lt_4(i1.as_pointer(), i2.as_pointer(),) }));
+    assert!(!({ operator_lt_4(i2.as_pointer(), i1.as_pointer(),) }));
     assert!(
         ({
             let _x: Value<Inline> = Rc::new(RefCell::new(
-                ({
-                    let _x: Ptr<Inline> = i1.as_pointer();
-                    operator_add_5(_x, i2.as_pointer())
-                }),
+                ({ operator_add_5(i1.as_pointer(), i2.as_pointer()) }),
             ));
             let _y: Value<Inline> = Rc::new(RefCell::new(Inline { a: 3 }));
             operator_eq_3(_x.as_pointer(), _y.as_pointer())
@@ -242,80 +182,25 @@ fn main_0() -> i32 {
     let f1: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 4 }));
     let f2: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 4 }));
     let f3: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 5 }));
-    assert!(
-        ({
-            let _x: Ptr<OutOfLine> = f1.as_pointer();
-            operator_eq_6(_x, f2.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _x: Ptr<OutOfLine> = f1.as_pointer();
-            operator_ne_7(_x, f3.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _x: Ptr<OutOfLine> = f1.as_pointer();
-            operator_eq_6(_x, f3.as_pointer())
-        })
-    );
+    assert!(({ operator_eq_6(f1.as_pointer(), f2.as_pointer(),) }));
+    assert!(({ operator_ne_7(f1.as_pointer(), f3.as_pointer(),) }));
+    assert!(!({ operator_eq_6(f1.as_pointer(), f3.as_pointer(),) }));
     let t1: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 1 }));
     let t2: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 2 }));
     let t3: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 1 }));
-    assert!(
-        ({
-            let _x: Ptr<Tmpl_int_> = t1.as_pointer();
-            operator_eq_8(_x, t3.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _x: Ptr<Tmpl_int_> = t1.as_pointer();
-            operator_eq_8(_x, t2.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _x: Ptr<Tmpl_int_> = t1.as_pointer();
-            operator_lt_9(_x, t2.as_pointer())
-        })
-    );
+    assert!(({ operator_eq_8(t1.as_pointer(), t3.as_pointer(),) }));
+    assert!(!({ operator_eq_8(t1.as_pointer(), t2.as_pointer(),) }));
+    assert!(({ operator_lt_9(t1.as_pointer(), t2.as_pointer(),) }));
     let u1: Value<Tmpl_long_> = Rc::new(RefCell::new(Tmpl_long_ { v: 1_i64 }));
     let u2: Value<Tmpl_long_> = Rc::new(RefCell::new(Tmpl_long_ { v: 2_i64 }));
-    assert!(
-        ({
-            let _x: Ptr<Tmpl_int_> = t1.as_pointer();
-            operator_eq_10(_x, u1.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _x: Ptr<Tmpl_int_> = t1.as_pointer();
-            operator_eq_10(_x, u2.as_pointer())
-        })
-    );
+    assert!(({ operator_eq_10(t1.as_pointer(), u1.as_pointer(),) }));
+    assert!(!({ operator_eq_10(t1.as_pointer(), u2.as_pointer(),) }));
     let v1: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v2: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v3: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 8 }));
-    assert!(
-        ({
-            let _arg0: Ptr<TmplDefaulted_int_> = v1.as_pointer();
-            operator_eq_11(_arg0, v2.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _arg0: Ptr<TmplDefaulted_int_> = v1.as_pointer();
-            operator_eq_11(_arg0, v3.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _arg0: Ptr<TmplDefaulted_int_> = v1.as_pointer();
-            operator_eq_11(_arg0, v3.as_pointer())
-        })
-    );
+    assert!(({ operator_eq_11(v1.as_pointer(), v2.as_pointer(),) }));
+    assert!(!({ operator_eq_11(v1.as_pointer(), v3.as_pointer(),) }));
+    assert!(!({ operator_eq_11(v1.as_pointer(), v3.as_pointer(),) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

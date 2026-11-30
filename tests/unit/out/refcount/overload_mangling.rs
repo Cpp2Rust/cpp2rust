@@ -13,8 +13,7 @@ pub fn inc_0(mut p: Ptr<i32>) {
 }
 pub fn add_1(mut p: Ptr<i32>, mut n: i32) {
     {
-        let __rhs = { n };
-        p.with_mut(|__v| *__v = *__v + __rhs)
+        p.with_mut(|__v| *__v = *__v + n)
     };
 }
 pub fn twice_2(mut n: i32) -> i32 {
@@ -119,12 +118,7 @@ fn main_0() -> i32 {
     assert!((({ Access_S_Impl::get_1(&a.as_pointer(), (s.as_pointer()),) }) == 100));
     assert!((({ Access_S_Impl::get_2(&a.as_pointer(), (cs).clone(),) }) == 101));
     assert!((({ Access_S_Impl::ref_3(&a.as_pointer(), s.as_pointer(),) }) == 102));
-    assert!(
-        (({
-            let _r: Ptr<S> = (cr).clone();
-            Access_S_Impl::ref_4(&a.as_pointer(), _r)
-        }) == 103)
-    );
+    assert!((({ Access_S_Impl::ref_4(&a.as_pointer(), (cr).clone(),) }) == 103));
     let mut b: Box_ = Box_ { v: 4 };
     assert!((b.v == 4));
     return 0;
@@ -236,11 +230,7 @@ impl SImpl for Ptr<S> {
         mut q: Ptr<i32>,
         mut n: u64,
     ) -> i32 {
-        ({
-            let _arg0: Ptr<i32> = (q).clone();
-            let _arg1: i32 = (n as i32);
-            f.call(_arg0, _arg1)
-        });
+        ({ f.call((q).clone(), (n as i32)) });
         return ({ ({ (*self).with(|__s| __s.base) } + { (*(*p.upgrade().deref()).0.borrow()) }) }
             + { (q.read()) });
     }

@@ -84,11 +84,7 @@ impl S {
         mut q: *mut i32,
         mut n: u64,
     ) -> i32 {
-        (unsafe {
-            let _arg0: *mut i32 = q;
-            let _arg1: i32 = (n as i32);
-            (f).unwrap()(_arg0, _arg1)
-        });
+        (unsafe { (f).unwrap()(q, (n as i32)) });
         return (((self.base) + ((*p).0)) + (*q));
     }
     pub unsafe fn width_1_char(&self, mut x: i32) -> i32 {
@@ -165,12 +161,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { Access_S_::get_1(&mut a, (&mut s as *mut S),) }) == (100)));
     assert!(((unsafe { Access_S_::get_2(&mut a, cs,) }) == (101)));
     assert!(((unsafe { Access_S_::ref_3(&mut a, &mut s,) }) == (102)));
-    assert!(
-        ((unsafe {
-            let _r: *const S = cr;
-            Access_S_::ref_4(&mut a, _r)
-        }) == (103))
-    );
+    assert!(((unsafe { Access_S_::ref_4(&mut a, cr,) }) == (103)));
     let mut b: Box_ = Box_ { v: 4 };
     assert!(((b.v) == (4)));
     return 0;

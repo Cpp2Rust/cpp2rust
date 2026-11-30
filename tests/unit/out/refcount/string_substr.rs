@@ -176,7 +176,7 @@ fn main_0() -> i32 {
     printf!(
         b"field: %s %s\n",
         out.decay(),
-        ({ { (*text.borrow()).value.clone() }.decay() })
+        { (*text.borrow()).value.clone() }.decay()
     );
     let strings: Value<Vec<Vec<i8>>> = Rc::new(RefCell::new(Vec::from([
         {

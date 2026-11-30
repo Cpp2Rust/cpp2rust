@@ -165,40 +165,28 @@ fn main_0() -> i32 {
     assert!(((global_opt_1.with(|rc| *rc.borrow()) as u32) == ((Option_OPT_B as i32) as u32)));
     assert!(((global_tag_2.with(|rc| *rc.borrow()) as u32) == ((Tag_enum_TAG_TWO as i32) as u32)));
     assert!(
-        ({
-            (({ (*entries_3.with(Value::clone).borrow())[(0) as usize].color } as u32)
-                == ((Color_RED as i32) as u32))
-        })
+        (({ (*entries_3.with(Value::clone).borrow())[(0) as usize].color } as u32)
+            == ((Color_RED as i32) as u32))
     );
     assert!(
-        ({
-            (({ (*entries_3.with(Value::clone).borrow())[(0) as usize].opt } as u32)
-                == ((Option_OPT_NONE as i32) as u32))
-        })
+        (({ (*entries_3.with(Value::clone).borrow())[(0) as usize].opt } as u32)
+            == ((Option_OPT_NONE as i32) as u32))
     );
     assert!(
-        ({
-            (({ (*entries_3.with(Value::clone).borrow())[(1) as usize].color } as u32)
-                == ((Color_GREEN as i32) as u32))
-        })
+        (({ (*entries_3.with(Value::clone).borrow())[(1) as usize].color } as u32)
+            == ((Color_GREEN as i32) as u32))
     );
     assert!(
-        ({
-            (({ (*entries_3.with(Value::clone).borrow())[(1) as usize].opt } as u32)
-                == ((Option_OPT_A as i32) as u32))
-        })
+        (({ (*entries_3.with(Value::clone).borrow())[(1) as usize].opt } as u32)
+            == ((Option_OPT_A as i32) as u32))
     );
     assert!(
-        ({
-            (({ (*entries_3.with(Value::clone).borrow())[(2) as usize].color } as u32)
-                == ((Color_BLUE as i32) as u32))
-        })
+        (({ (*entries_3.with(Value::clone).borrow())[(2) as usize].color } as u32)
+            == ((Color_BLUE as i32) as u32))
     );
     assert!(
-        ({
-            (({ (*entries_3.with(Value::clone).borrow())[(2) as usize].opt } as u32)
-                == ((Option_OPT_C as i32) as u32))
-        })
+        (({ (*entries_3.with(Value::clone).borrow())[(2) as usize].opt } as u32)
+            == ((Option_OPT_C as i32) as u32))
     );
     let names: Value<Box<[Ptr<i8>]>> = Rc::new(RefCell::new(Box::new([
         Ptr::<i8>::from_string_literal(b"red"),
@@ -208,10 +196,8 @@ fn main_0() -> i32 {
     let mut idx: Color = Color_GREEN;
     assert!(({ (((elem!((*names.borrow())[(idx) as usize], 0).read()) as i32) == ('g' as i32)) }));
     assert!(
-        ({
-            (({ (*entries_3.with(Value::clone).borrow())[(idx) as usize].opt } as u32)
-                == ((Option_OPT_A as i32) as u32))
-        })
+        (({ (*entries_3.with(Value::clone).borrow())[(idx) as usize].opt } as u32)
+            == ((Option_OPT_A as i32) as u32))
     );
     assert!(
         ({

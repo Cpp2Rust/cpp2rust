@@ -76,14 +76,10 @@ fn main_0() -> i32 {
         value: 4,
     })));
     let mut ptr1: Ptr<node_t> = (tree.as_pointer());
-    let __rhs = ({ insert_1((ptr1).clone(), (n1.as_pointer())) });
-    ptr1 = __rhs;
-    let __rhs = ({ insert_1((ptr1).clone(), (n2.as_pointer())) });
-    ptr1 = __rhs;
-    let __rhs = ({ insert_1((ptr1).clone(), (n3.as_pointer())) });
-    ptr1 = __rhs;
-    let __rhs = ({ insert_1((ptr1).clone(), (n4.as_pointer())) });
-    ptr1 = __rhs;
+    ptr1 = ({ insert_1((ptr1).clone(), (n1.as_pointer())) });
+    ptr1 = ({ insert_1((ptr1).clone(), (n2.as_pointer())) });
+    ptr1 = ({ insert_1((ptr1).clone(), (n3.as_pointer())) });
+    ptr1 = ({ insert_1((ptr1).clone(), (n4.as_pointer())) });
     assert!(
         (((((({ find_0((ptr1).clone(), 0,) }).with(|__s| __s.value) == 0)
             && (({ find_0((ptr1).clone(), 1,) }).with(|__s| __s.value) == 1))

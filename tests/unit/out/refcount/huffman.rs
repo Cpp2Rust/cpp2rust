@@ -27,21 +27,17 @@ pub fn Swap_0(a: Ptr<MinHeapNode>, b: Ptr<MinHeapNode>) {
         left: a.with(|__s| __s.left.clone()),
         right: a.with(|__s| __s.right.clone()),
     };
-    a.write({
-        MinHeapNode {
-            data: b.with(|__s| __s.data),
-            freq: b.with(|__s| __s.freq),
-            left: b.with(|__s| __s.left.clone()),
-            right: b.with(|__s| __s.right.clone()),
-        }
+    a.write(MinHeapNode {
+        data: b.with(|__s| __s.data),
+        freq: b.with(|__s| __s.freq),
+        left: b.with(|__s| __s.left.clone()),
+        right: b.with(|__s| __s.right.clone()),
     });
-    b.write({
-        MinHeapNode {
-            data: t.data,
-            freq: t.freq,
-            left: (t.left).clone(),
-            right: (t.right).clone(),
-        }
+    b.write(MinHeapNode {
+        data: t.data,
+        freq: t.freq,
+        left: (t.left).clone(),
+        right: (t.right).clone(),
     });
 }
 #[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign, Default)]
@@ -98,10 +94,12 @@ pub fn Huffman_2(
 ) -> Option<Value<MinHeap>> {
     let mut minHeap: Option<Value<MinHeap>> = ({ AllocMinHeap_1(size) });
     ({
-        let _data: Ptr<Option<Value<Box<[i8]>>>> = (data).clone();
-        let _freq: Ptr<Option<Value<Box<[i32]>>>> = (freq).clone();
-        let _n: i32 = size;
-        MinHeapImpl::Build(&(minHeap.as_pointer()), _data, _freq, _n)
+        MinHeapImpl::Build(
+            &(minHeap.as_pointer()),
+            (data).clone(),
+            (freq).clone(),
+            size,
+        )
     });
     'loop_: while (minHeap.as_pointer().with(|__s| (__s).size) != 1) {
         let mut left: Ptr<MinHeapNode> = ({ MinHeapImpl::ExtractMin(&(minHeap.as_pointer())) });
@@ -135,20 +133,26 @@ pub fn CollectCode_3(
         let mut i: i32 = 0;
         'loop_: while (i < top) {
             'for_body: {
-                let __rhs = ((({
-                    (*out.upgrade().deref())
-                        .decay()
-                        .offset(((next.read()) as usize))
-                })
-                .read())
-                    * 10);
                 ({
                     (*out.upgrade().deref())
                         .decay()
                         .offset(((next.read()) as usize))
                 })
-                .write(__rhs);
-                let __rhs =
+                .write(
+                    ((({
+                        (*out.upgrade().deref())
+                            .decay()
+                            .offset(((next.read()) as usize))
+                    })
+                    .read())
+                        * 10),
+                );
+                ({
+                    (*out.upgrade().deref())
+                        .decay()
+                        .offset(((next.read()) as usize))
+                })
+                .write(
                     ({
                         (({
                             (*out.upgrade().deref())
@@ -156,13 +160,8 @@ pub fn CollectCode_3(
                                 .offset(((next.read()) as usize))
                         })
                         .read())
-                    } + { (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read()) });
-                ({
-                    (*out.upgrade().deref())
-                        .decay()
-                        .offset(((next.read()) as usize))
-                })
-                .write(__rhs);
+                    } + { (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read()) }),
+                );
             }
             i.prefix_inc();
         }
@@ -181,33 +180,29 @@ pub fn CollectCodes_4(
     if !((root.with(|__s| __s.left.clone())).is_null()) {
         ({ (*arr.upgrade().deref()).decay().offset((top as usize)) }).write(0);
         ({
-            let _root: Ptr<MinHeapNode> = root.with(|__s| __s.left.clone());
-            let _arr: Ptr<Option<Value<Box<[i32]>>>> = (arr).clone();
-            let _top: i32 = (top + 1);
-            let _out: Ptr<Option<Value<Box<[i32]>>>> = (out).clone();
-            let _next: Ptr<i32> = (next).clone();
-            CollectCodes_4(_root, _arr, _top, _out, _next)
+            CollectCodes_4(
+                root.with(|__s| __s.left.clone()),
+                (arr).clone(),
+                (top + 1),
+                (out).clone(),
+                (next).clone(),
+            )
         });
     }
     if !((root.with(|__s| __s.right.clone())).is_null()) {
         ({ (*arr.upgrade().deref()).decay().offset((top as usize)) }).write(1);
         ({
-            let _root: Ptr<MinHeapNode> = root.with(|__s| __s.right.clone());
-            let _arr: Ptr<Option<Value<Box<[i32]>>>> = (arr).clone();
-            let _top: i32 = (top + 1);
-            let _out: Ptr<Option<Value<Box<[i32]>>>> = (out).clone();
-            let _next: Ptr<i32> = (next).clone();
-            CollectCodes_4(_root, _arr, _top, _out, _next)
+            CollectCodes_4(
+                root.with(|__s| __s.right.clone()),
+                (arr).clone(),
+                (top + 1),
+                (out).clone(),
+                (next).clone(),
+            )
         });
     }
     if ({ MinHeapNodeImpl::IsLeaf(&root) }) {
-        ({
-            let _arr: Ptr<Option<Value<Box<[i32]>>>> = (arr).clone();
-            let _top: i32 = top;
-            let _out: Ptr<Option<Value<Box<[i32]>>>> = (out).clone();
-            let _next: Ptr<i32> = (next).clone();
-            CollectCode_3(_arr, _top, _out, _next)
-        });
+        ({ CollectCode_3((arr).clone(), top, (out).clone(), (next).clone()) });
     }
 }
 pub fn HuffmanCodes_5(
@@ -215,12 +210,7 @@ pub fn HuffmanCodes_5(
     freq: Ptr<Option<Value<Box<[i32]>>>>,
     mut size: i32,
 ) -> Option<Value<Box<[i32]>>> {
-    let mut minHeap: Option<Value<MinHeap>> = ({
-        let _data: Ptr<Option<Value<Box<[i8]>>>> = (data).clone();
-        let _freq: Ptr<Option<Value<Box<[i32]>>>> = (freq).clone();
-        let _size: i32 = size;
-        Huffman_2(_data, _freq, _size)
-    });
+    let mut minHeap: Option<Value<MinHeap>> = ({ Huffman_2((data).clone(), (freq).clone(), size) });
     let mut root: Ptr<MinHeapNode> = ({ MinHeapImpl::ExtractMin(&(minHeap.as_pointer())) });
     let arr: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
@@ -266,10 +256,8 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < size) {
             'for_body: {
-                let __rhs = arr1[(i) as usize];
-                ({ (*data.borrow()).decay().offset((i as usize)) }).write(__rhs);
-                let __rhs = arr2[(i) as usize];
-                ({ (*freq.borrow()).decay().offset((i as usize)) }).write(__rhs);
+                ({ (*data.borrow()).decay().offset((i as usize)) }).write(arr1[(i) as usize]);
+                ({ (*freq.borrow()).decay().offset((i as usize)) }).write(arr2[(i) as usize]);
             }
             i.prefix_inc();
         }
@@ -354,17 +342,18 @@ impl MinHeapImpl for Ptr<MinHeap> {
         }
         if (smallest != idx) {
             ({
-                let _a: Ptr<MinHeapNode> = ((*self)
-                    .with(|__s| __s.arr.clone())
-                    .decay()
-                    .offset((smallest as usize))
-                    .read());
-                let _b: Ptr<MinHeapNode> = ((*self)
-                    .with(|__s| __s.arr.clone())
-                    .decay()
-                    .offset((idx as usize))
-                    .read());
-                Swap_0(_a, _b)
+                Swap_0(
+                    ((*self)
+                        .with(|__s| __s.arr.clone())
+                        .decay()
+                        .offset((smallest as usize))
+                        .read()),
+                    ((*self)
+                        .with(|__s| __s.arr.clone())
+                        .decay()
+                        .offset((idx as usize))
+                        .read()),
+                )
             });
             ({ MinHeapImpl::Heapify(self, smallest) });
         }
@@ -378,16 +367,17 @@ impl MinHeapImpl for Ptr<MinHeap> {
         field!((*self), size).with_mut(|__v| {
             __v.prefix_dec();
         });
-        let __rhs = ((*self)
-            .with(|__s| __s.arr.clone())
-            .decay()
-            .offset(((*self).with(|__s| __s.size) as usize))
-            .read());
         (*self)
             .with(|__s| __s.arr.clone())
             .decay()
             .offset(0_usize)
-            .write(__rhs);
+            .write(
+                ((*self)
+                    .with(|__s| __s.arr.clone())
+                    .decay()
+                    .offset(((*self).with(|__s| __s.size) as usize))
+                    .read()),
+            );
         ({ MinHeapImpl::Heapify(self, 0) });
         return out;
     }
@@ -406,17 +396,18 @@ impl MinHeapImpl for Ptr<MinHeap> {
                 .with(|__s| __s.freq)
             })
         {
-            let __rhs = ((*self)
-                .with(|__s| __s.arr.clone())
-                .decay()
-                .offset((((i - 1) / 2) as usize))
-                .read());
             (*self)
                 .with(|__s| __s.arr.clone())
                 .decay()
                 .offset((i as usize))
-                .write(__rhs);
-            i = { ((i - 1) / 2) };
+                .write(
+                    ((*self)
+                        .with(|__s| __s.arr.clone())
+                        .decay()
+                        .offset((((i - 1) / 2) as usize))
+                        .read()),
+                );
+            i = ((i - 1) / 2);
         }
         (*self)
             .with(|__s| __s.arr.clone())
@@ -434,21 +425,18 @@ impl MinHeapImpl for Ptr<MinHeap> {
             let mut i: i32 = 0;
             'loop_: while (i < n) {
                 'for_body: {
+                    let __rhs = ({
+                        MinHeapImpl::Alloc(
+                            self,
+                            (({ (*data.upgrade().deref()).decay().offset((i as usize)) }).read()),
+                            (({ (*freq.upgrade().deref()).decay().offset((i as usize)) }).read()),
+                        )
+                    });
                     (*self)
                         .with(|__s| __s.arr.clone())
                         .decay()
                         .offset((field!((*self), size).with_mut(|__v| __v.postfix_inc()) as usize))
-                        .write(
-                            ({
-                                let _data: i8 =
-                                    (({ (*data.upgrade().deref()).decay().offset((i as usize)) })
-                                        .read());
-                                let _freq: i32 =
-                                    (({ (*freq.upgrade().deref()).decay().offset((i as usize)) })
-                                        .read());
-                                MinHeapImpl::Alloc(self, _data, _freq)
-                            }),
-                        );
+                        .write(__rhs);
                 }
                 i.prefix_inc();
             }
@@ -464,13 +452,13 @@ impl MinHeapImpl for Ptr<MinHeap> {
         }
     }
     fn move_assign(&self, _a0: Ptr<MinHeap>) -> Ptr<MinHeap> {
-        field!((*self), size).write({ { (*_a0.upgrade().deref()).size } });
-        field!((*self), capacity).write({ { (*_a0.upgrade().deref()).capacity } });
+        field!((*self), size).write({ (*_a0.upgrade().deref()).size });
+        field!((*self), capacity).write({ (*_a0.upgrade().deref()).capacity });
         field!((*self), arr).with_mut(|__b0| {
             (*__b0) = field!(_a0, arr)
                 .with_mut(|__v: &mut Option<Value<Box<[Ptr<MinHeapNode>]>>>| __v.take());
         });
-        field!((*self), next).write({ { (*_a0.upgrade().deref()).next } });
+        field!((*self), next).write({ (*_a0.upgrade().deref()).next });
         field!((*self), alloc).with_mut(|__b0| {
             (*__b0) = field!(_a0, alloc)
                 .with_mut(|__v: &mut Option<Value<Box<[MinHeapNode]>>>| __v.take());

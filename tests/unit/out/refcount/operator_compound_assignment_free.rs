@@ -34,36 +34,34 @@ pub fn operator_rem_assign_4(a: Ptr<S>, b: Ptr<S>) -> Ptr<S> {
 }
 pub fn operator_bitand_assign_5(a: Ptr<S>, b: Ptr<S>) -> Ptr<S> {
     {
-        let __rhs = { b.with(|__s| __s.v) };
+        let __rhs = b.with(|__s| __s.v);
         field!(a, v).with_mut(|__v| *__v = *__v & __rhs)
     };
     return (a).clone();
 }
 pub fn operator_bitor_assign_6(a: Ptr<S>, b: Ptr<S>) -> Ptr<S> {
     {
-        let __rhs = { b.with(|__s| __s.v) };
+        let __rhs = b.with(|__s| __s.v);
         field!(a, v).with_mut(|__v| *__v = *__v | __rhs)
     };
     return (a).clone();
 }
 pub fn operator_bitxor_assign_7(a: Ptr<S>, b: Ptr<S>) -> Ptr<S> {
     {
-        let __rhs = { b.with(|__s| __s.v) };
+        let __rhs = b.with(|__s| __s.v);
         field!(a, v).with_mut(|__v| *__v = *__v ^ __rhs)
     };
     return (a).clone();
 }
 pub fn operator_shl_assign_8(a: Ptr<S>, mut n: i32) -> Ptr<S> {
     {
-        let __rhs = n;
-        field!(a, v).with_mut(|__v| *__v = *__v << __rhs)
+        field!(a, v).with_mut(|__v| *__v = *__v << n)
     };
     return (a).clone();
 }
 pub fn operator_shr_assign_9(a: Ptr<S>, mut n: i32) -> Ptr<S> {
     {
-        let __rhs = n;
-        field!(a, v).with_mut(|__v| *__v = *__v >> __rhs)
+        field!(a, v).with_mut(|__v| *__v = *__v >> n)
     };
     return (a).clone();
 }
@@ -74,66 +72,34 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 6_u32 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 4_u32 }));
-    ({
-        let _a: Ptr<S> = a.as_pointer();
-        operator_add_assign_0(_a, b.as_pointer())
-    });
-    assert!(({ ({ (*a.borrow()).v } == 10_u32) }));
-    ({
-        let _a: Ptr<S> = a.as_pointer();
-        operator_sub_assign_1(_a, b.as_pointer())
-    });
-    assert!(({ ({ (*a.borrow()).v } == 6_u32) }));
-    ({
-        let _a: Ptr<S> = a.as_pointer();
-        operator_mul_assign_2(_a, b.as_pointer())
-    });
-    assert!(({ ({ (*a.borrow()).v } == 24_u32) }));
-    ({
-        let _a: Ptr<S> = a.as_pointer();
-        operator_div_assign_3(_a, b.as_pointer())
-    });
-    assert!(({ ({ (*a.borrow()).v } == 6_u32) }));
-    ({
-        let _a: Ptr<S> = a.as_pointer();
-        operator_rem_assign_4(_a, b.as_pointer())
-    });
-    assert!(({ ({ (*a.borrow()).v } == 2_u32) }));
-    ({
-        let _a: Ptr<S> = a.as_pointer();
-        operator_bitor_assign_6(_a, b.as_pointer())
-    });
-    assert!(({ ({ (*a.borrow()).v } == 6_u32) }));
-    ({
-        let _a: Ptr<S> = a.as_pointer();
-        operator_bitand_assign_5(_a, b.as_pointer())
-    });
-    assert!(({ ({ (*a.borrow()).v } == 4_u32) }));
-    ({
-        let _a: Ptr<S> = a.as_pointer();
-        operator_bitxor_assign_7(_a, b.as_pointer())
-    });
-    assert!(({ ({ (*a.borrow()).v } == 0_u32) }));
+    ({ operator_add_assign_0(a.as_pointer(), b.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 10_u32));
+    ({ operator_sub_assign_1(a.as_pointer(), b.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 6_u32));
+    ({ operator_mul_assign_2(a.as_pointer(), b.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 24_u32));
+    ({ operator_div_assign_3(a.as_pointer(), b.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 6_u32));
+    ({ operator_rem_assign_4(a.as_pointer(), b.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 2_u32));
+    ({ operator_bitor_assign_6(a.as_pointer(), b.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 6_u32));
+    ({ operator_bitand_assign_5(a.as_pointer(), b.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 4_u32));
+    ({ operator_bitxor_assign_7(a.as_pointer(), b.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 0_u32));
     (*a.borrow_mut()).v = 3_u32;
+    ({ operator_shl_assign_8(a.as_pointer(), 2) });
+    assert!(({ (*a.borrow()).v } == 12_u32));
+    ({ operator_shr_assign_9(a.as_pointer(), 1) });
+    assert!(({ (*a.borrow()).v } == 6_u32));
     ({
-        let _a: Ptr<S> = a.as_pointer();
-        operator_shl_assign_8(_a, 2)
+        operator_add_assign_0(
+            ({ operator_add_assign_0(a.as_pointer(), b.as_pointer()) }),
+            b.as_pointer(),
+        )
     });
-    assert!(({ ({ (*a.borrow()).v } == 12_u32) }));
-    ({
-        let _a: Ptr<S> = a.as_pointer();
-        operator_shr_assign_9(_a, 1)
-    });
-    assert!(({ ({ (*a.borrow()).v } == 6_u32) }));
-    ({
-        let _a: Ptr<S> = ({
-            let _a: Ptr<S> = a.as_pointer();
-            operator_add_assign_0(_a, b.as_pointer())
-        });
-        let _b: Ptr<S> = b.as_pointer();
-        operator_add_assign_0(_a, _b)
-    });
-    assert!(({ ({ (*a.borrow()).v } == 14_u32) }));
+    assert!(({ (*a.borrow()).v } == 14_u32));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -41,13 +41,12 @@ pub fn partition_0(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
         weight: ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) })
             .with(|__s| __s.weight),
     };
-    let __rhs = Edge {
+    ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) }).write(Edge {
         u: ({ (*arr.upgrade().deref()).decay().offset((start as usize)) }).with(|__s| __s.u),
         v: ({ (*arr.upgrade().deref()).decay().offset((start as usize)) }).with(|__s| __s.v),
         weight: ({ (*arr.upgrade().deref()).decay().offset((start as usize)) })
             .with(|__s| __s.weight),
-    };
-    ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) }).write(__rhs);
+    });
     ({ (*arr.upgrade().deref()).decay().offset((start as usize)) }).write(Edge {
         u: tmp.u,
         v: tmp.v,
@@ -75,13 +74,12 @@ pub fn partition_0(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
                 weight: ({ (*arr.upgrade().deref()).decay().offset((i as usize)) })
                     .with(|__s| __s.weight),
             };
-            let __rhs = Edge {
+            ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).write(Edge {
                 u: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.u),
                 v: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.v),
                 weight: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) })
                     .with(|__s| __s.weight),
-            };
-            ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).write(__rhs);
+            });
             ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).write(Edge {
                 u: tmp.u,
                 v: tmp.v,
@@ -97,24 +95,9 @@ pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
     if (start >= end) {
         return;
     }
-    let mut p: i32 = ({
-        let _arr: Ptr<Option<Value<Box<[Edge]>>>> = (arr).clone();
-        let _start: i32 = start;
-        let _end: i32 = end;
-        partition_0(_arr, _start, _end)
-    });
-    ({
-        let _arr: Ptr<Option<Value<Box<[Edge]>>>> = (arr).clone();
-        let _start: i32 = start;
-        let _end: i32 = (p - 1);
-        quicksort_1(_arr, _start, _end)
-    });
-    ({
-        let _arr: Ptr<Option<Value<Box<[Edge]>>>> = (arr).clone();
-        let _start: i32 = (p + 1);
-        let _end: i32 = end;
-        quicksort_1(_arr, _start, _end)
-    });
+    let mut p: i32 = ({ partition_0((arr).clone(), start, end) });
+    ({ quicksort_1((arr).clone(), start, (p - 1)) });
+    ({ quicksort_1((arr).clone(), (p + 1), end) });
 }
 #[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign, Default)]
 #[byte_size(24)]
@@ -158,11 +141,7 @@ impl Graph {
     }
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
-    ({
-        let _arr: Ptr<Option<Value<Box<[Edge]>>>> = field_ptr!(graph, edges);
-        let _end: i32 = (graph.with(|__s| __s.E) - 1);
-        quicksort_1(_arr, 0, _end)
-    });
+    ({ quicksort_1(field_ptr!(graph, edges), 0, (graph.with(|__s| __s.E) - 1)) });
     let set: Value<DisjointSet> = Rc::new(RefCell::new(DisjointSet {
         rank: Some(Rc::new(RefCell::new(
             (0..(graph.with(|__s| __s.V) as usize))
@@ -225,7 +204,7 @@ fn main_0() -> i32 {
         V: V,
         E: E,
     }));
-    ({ { (*graph.borrow()).edges.clone() } })
+    { (*graph.borrow()).edges.clone() }
         .decay()
         .offset(0_usize)
         .write(Edge {
@@ -233,7 +212,7 @@ fn main_0() -> i32 {
             v: 1,
             weight: 10_f64,
         });
-    ({ { (*graph.borrow()).edges.clone() } })
+    { (*graph.borrow()).edges.clone() }
         .decay()
         .offset(1_usize)
         .write(Edge {
@@ -241,7 +220,7 @@ fn main_0() -> i32 {
             v: 3,
             weight: 15_f64,
         });
-    ({ { (*graph.borrow()).edges.clone() } })
+    { (*graph.borrow()).edges.clone() }
         .decay()
         .offset(2_usize)
         .write(Edge {
@@ -249,7 +228,7 @@ fn main_0() -> i32 {
             v: 3,
             weight: 4_f64,
         });
-    ({ { (*graph.borrow()).edges.clone() } })
+    { (*graph.borrow()).edges.clone() }
         .decay()
         .offset(3_usize)
         .write(Edge {
@@ -257,7 +236,7 @@ fn main_0() -> i32 {
             v: 0,
             weight: 6_f64,
         });
-    ({ { (*graph.borrow()).edges.clone() } })
+    { (*graph.borrow()).edges.clone() }
         .decay()
         .offset(4_usize)
         .write(Edge {
@@ -281,12 +260,11 @@ impl DisjointSetImpl for Ptr<DisjointSet> {
             let mut i: i32 = 0;
             'loop_: while (i < (*self).with(|__s| __s.n)) {
                 'for_body: {
-                    let __rhs = i;
                     (*self)
                         .with(|__s| __s.parent.clone())
                         .decay()
                         .offset((i as usize))
-                        .write(__rhs);
+                        .write(i);
                     (*self)
                         .with(|__s| __s.rank.clone())
                         .decay()
@@ -306,12 +284,14 @@ impl DisjointSetImpl for Ptr<DisjointSet> {
             != x)
         {
             let __rhs = ({
-                let _x: i32 = ((*self)
-                    .with(|__s| __s.parent.clone())
-                    .decay()
-                    .offset((x as usize))
-                    .read());
-                DisjointSetImpl::find(self, _x)
+                DisjointSetImpl::find(
+                    self,
+                    ((*self)
+                        .with(|__s| __s.parent.clone())
+                        .decay()
+                        .offset((x as usize))
+                        .read()),
+                )
             });
             (*self)
                 .with(|__s| __s.parent.clone())
@@ -369,17 +349,18 @@ impl DisjointSetImpl for Ptr<DisjointSet> {
                 .decay()
                 .offset((yset as usize))
                 .write(xset);
-            let __rhs = (((*self)
-                .with(|__s| __s.rank.clone())
-                .decay()
-                .offset((xset as usize))
-                .read())
-                + 1);
             (*self)
                 .with(|__s| __s.rank.clone())
                 .decay()
                 .offset((xset as usize))
-                .write(__rhs);
+                .write(
+                    (((*self)
+                        .with(|__s| __s.rank.clone())
+                        .decay()
+                        .offset((xset as usize))
+                        .read())
+                        + 1),
+                );
         }
     }
     fn move_assign(&self, _a0: Ptr<DisjointSet>) -> Ptr<DisjointSet> {
@@ -390,7 +371,7 @@ impl DisjointSetImpl for Ptr<DisjointSet> {
             (*__b0) =
                 field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
         });
-        field!((*self), n).write({ { (*_a0.upgrade().deref()).n } });
+        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
         return (*self).clone();
     }
 }
@@ -403,8 +384,8 @@ impl GraphImpl for Ptr<Graph> {
             (*__b0) =
                 field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take());
         });
-        field!((*self), V).write({ { (*_a0.upgrade().deref()).V } });
-        field!((*self), E).write({ { (*_a0.upgrade().deref()).E } });
+        field!((*self), V).write({ (*_a0.upgrade().deref()).V });
+        field!((*self), E).write({ (*_a0.upgrade().deref()).E });
         return (*self).clone();
     }
 }

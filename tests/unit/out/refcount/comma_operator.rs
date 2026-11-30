@@ -86,7 +86,7 @@ fn main_0() -> i32 {
         (*p1.borrow())
     };
     p2.first = 10;
-    assert!(({ ({ (*p1.borrow()).first } == 1) }));
+    assert!(({ (*p1.borrow()).first } == 1));
     assert!((p2.first == 10));
     assert!(
         (({

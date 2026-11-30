@@ -53,10 +53,7 @@ pub unsafe fn Append_2(head: *mut Node, new_node: *mut Node) {
         curr = (*curr).next;
     }
     (unsafe { Node::SetNext(&mut (*curr), (new_node)) });
-    (unsafe {
-        let _p: *mut Node = curr;
-        Node::SetPrev(&mut (*new_node), _p)
-    });
+    (unsafe { Node::SetPrev(&mut (*new_node), curr) });
 }
 pub unsafe fn Delete_3(mut head: *mut Node, mut val: i32) -> *mut Node {
     let mut curr: *mut Node = head;
@@ -135,41 +132,13 @@ unsafe fn main_0() -> i32 {
         next: std::ptr::null_mut(),
         prev: std::ptr::null_mut(),
     };
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n1;
-        Append_2(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n2;
-        Append_2(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n3;
-        Append_2(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n4;
-        Append_2(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n5;
-        Append_2(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n6;
-        Append_2(_head, _new_node)
-    });
-    (unsafe {
-        let _head: *mut Node = &mut (*head);
-        let _new_node: *mut Node = &mut n7;
-        Append_2(_head, _new_node)
-    });
+    (unsafe { Append_2(&mut (*head), &mut n1) });
+    (unsafe { Append_2(&mut (*head), &mut n2) });
+    (unsafe { Append_2(&mut (*head), &mut n3) });
+    (unsafe { Append_2(&mut (*head), &mut n4) });
+    (unsafe { Append_2(&mut (*head), &mut n5) });
+    (unsafe { Append_2(&mut (*head), &mut n6) });
+    (unsafe { Append_2(&mut (*head), &mut n7) });
     head = (unsafe { Delete_3(head, 5) });
     head = (unsafe { Delete_3(head, 0) });
     head = (unsafe { Delete_3(head, -2_i32) });

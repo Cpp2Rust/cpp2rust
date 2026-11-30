@@ -150,7 +150,7 @@ fn main_0() -> i32 {
     let b: Value<Partial> = Rc::new(RefCell::new(Partial::new({ 2 }, { 200 })));
     let c: Value<Partial> = Rc::new(RefCell::new(Partial::new({ 3 }, { 300 })));
     ({ PartialImpl::copy_assign(&a.as_pointer(), b.as_pointer()) });
-    assert!(({ ({ (*a.borrow()).v } == 2) && ({ (*a.borrow()).keep } == 100) }));
+    assert!(({ (*a.borrow()).v } == 2) && ({ (*a.borrow()).keep } == 100));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 1));
     ({
         PartialImpl::copy_assign(
@@ -158,31 +158,22 @@ fn main_0() -> i32 {
             ({ PartialImpl::copy_assign(&a.as_pointer(), b.as_pointer()) }),
         )
     });
-    assert!(({ ({ (*c.borrow()).v } == 2) && ({ (*c.borrow()).keep } == 300) }));
+    assert!(({ (*c.borrow()).v } == 2) && ({ (*c.borrow()).keep } == 300));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
-    ({
-        let _o: Ptr<Partial> = a.as_pointer();
-        PartialImpl::copy_assign(&a.as_pointer(), _o)
-    });
+    ({ PartialImpl::copy_assign(&a.as_pointer(), a.as_pointer()) });
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
     ({
         let _o: Value<Partial> = Rc::new(RefCell::new(Partial::new({ 9 }, { 900 })));
         PartialImpl::copy_assign(&a.as_pointer(), _o.as_pointer())
     });
-    assert!(({ ({ (*a.borrow()).v } == 9) && ({ (*a.borrow()).keep } == 100) }));
+    assert!(({ (*a.borrow()).v } == 9) && ({ (*a.borrow()).keep } == 100));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 4));
     let ra: Ptr<Partial> = a.as_pointer();
-    ({
-        let _o: Ptr<Partial> = c.as_pointer();
-        PartialImpl::copy_assign(&ra, _o)
-    });
-    assert!(({ ({ (*a.borrow()).v } == 2) }));
+    ({ PartialImpl::copy_assign(&ra, c.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 2));
     let mut pa: Ptr<Partial> = (a.as_pointer());
-    ({
-        let _o: Ptr<Partial> = b.as_pointer();
-        PartialImpl::copy_assign(&pa, _o)
-    });
-    assert!(({ ({ (*a.borrow()).v } == 2) }));
+    ({ PartialImpl::copy_assign(&pa, b.as_pointer()) });
+    assert!(({ (*a.borrow()).v } == 2));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 6));
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
         p: Partial::new({ 4 }, { 40 }),
@@ -195,7 +186,7 @@ fn main_0() -> i32 {
             c.as_pointer(),
         )
     });
-    assert!(({ ({ (*h.borrow()).p.v } == 2) && ({ (*h.borrow()).p.keep } == 40) }));
+    assert!(({ (*h.borrow()).p.v } == 2) && ({ (*h.borrow()).p.keep } == 40));
     assert!(
         (array_elem!(h.as_pointer(), arr, 1).with(|__s| __s.v) == 2)
             && (array_elem!(h.as_pointer(), arr, 1).with(|__s| __s.keep) == 60)
@@ -207,18 +198,18 @@ fn main_0() -> i32 {
     let cn: Value<NonConstAssign> = Rc::new(RefCell::new(NonConstAssign::new()));
     ({ NonConstAssignImpl::operator_assign_2(&n1.as_pointer(), n.as_pointer()) });
     ({ NonConstAssignImpl::operator_assign_3(&n2.as_pointer(), cn.as_pointer()) });
-    assert!(({ ({ (*n1.borrow()).mark } == 1) }));
-    assert!(({ ({ (*n2.borrow()).mark } == 10) }));
+    assert!(({ (*n1.borrow()).mark } == 1));
+    assert!(({ (*n2.borrow()).mark } == 10));
     let r: Value<RefQualified> = Rc::new(RefCell::new(RefQualified::new()));
     let r1: Value<RefQualified> = Rc::new(RefCell::new(RefQualified::new()));
     ({ RefQualifiedImpl::copy_assign(&r1.as_pointer(), r.as_pointer()) });
-    assert!(({ ({ (*r1.borrow()).mark } == 1) }));
+    assert!(({ (*r1.borrow()).mark } == 1));
     let h2: Value<Holder> = Rc::new(RefCell::new(Holder {
         p: Partial::new({ 7 }, { 70 }),
         arr: Box::new([Partial::new({ 8 }, { 80 }), Partial::new({ 9 }, { 90 })]),
     }));
     ({ HolderImpl::copy_assign(&h2.as_pointer(), h.as_pointer()) });
-    assert!(({ ({ (*h2.borrow()).p.v } == 2) && ({ (*h2.borrow()).p.keep } == 70) }));
+    assert!(({ (*h2.borrow()).p.v } == 2) && ({ (*h2.borrow()).p.keep } == 70));
     assert!(
         (array_elem!(h2.as_pointer(), arr, 1).with(|__s| __s.v) == 2)
             && (array_elem!(h2.as_pointer(), arr, 1).with(|__s| __s.keep) == 90)
@@ -227,7 +218,7 @@ fn main_0() -> i32 {
     let cc1: Value<CopyCounted> = Rc::new(RefCell::new(CopyCounted::new({ 1 })));
     let cc2: Value<CopyCounted> = Rc::new(RefCell::new(CopyCounted::new({ 2 })));
     ({ CopyCountedImpl::copy_assign(&cc1.as_pointer(), cc2.as_pointer()) });
-    assert!(({ ({ (*cc1.borrow()).v } == 2) }));
+    assert!(({ (*cc1.borrow()).v } == 2));
     let hc1: Value<HasCopyCounted> = Rc::new(RefCell::new(HasCopyCounted {
         c: CopyCounted::new({ 1 }),
         arr: Box::new([CopyCounted::new({ 2 }), CopyCounted::new({ 3 })]),
@@ -238,11 +229,9 @@ fn main_0() -> i32 {
     }));
     ({ HasCopyCountedImpl::copy_assign(&hc1.as_pointer(), hc2.as_pointer()) });
     assert!(
-        ({
-            (({ (*hc1.borrow()).c.v } == 4)
-                && (array_elem!(hc1.as_pointer(), arr, 0).with(|__s| __s.v) == 5))
-                && (array_elem!(hc1.as_pointer(), arr, 1).with(|__s| __s.v) == 6)
-        })
+        (({ (*hc1.borrow()).c.v } == 4)
+            && (array_elem!(hc1.as_pointer(), arr, 0).with(|__s| __s.v) == 5))
+            && (array_elem!(hc1.as_pointer(), arr, 1).with(|__s| __s.v) == 6)
     );
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
     return 0;
@@ -252,7 +241,7 @@ pub trait CopyCountedImpl {
 }
 impl CopyCountedImpl for Ptr<CopyCounted> {
     fn copy_assign(&self, _a0: Ptr<CopyCounted>) -> Ptr<CopyCounted> {
-        field!((*self), v).write({ _a0.with(|__s| __s.v) });
+        field!((*self), v).write(_a0.with(|__s| __s.v));
         return (*self).clone();
     }
 }
@@ -261,10 +250,7 @@ pub trait HasCopyCountedImpl {
 }
 impl HasCopyCountedImpl for Ptr<HasCopyCounted> {
     fn copy_assign(&self, _a0: Ptr<HasCopyCounted>) -> Ptr<HasCopyCounted> {
-        ({
-            let _arg0: Ptr<CopyCounted> = field_ptr!(_a0, c);
-            CopyCountedImpl::copy_assign(&field_ptr!((*self), c), _arg0)
-        });
+        ({ CopyCountedImpl::copy_assign(&field_ptr!((*self), c), field_ptr!(_a0, c)) });
         {
             let mut __tmp_0 = { (array_field_ptr!((*self), arr)).to_any() };
             __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
@@ -278,19 +264,15 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn copy_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        ({
-            let _o: Ptr<Partial> = field_ptr!(_a0, p);
-            PartialImpl::copy_assign(&field_ptr!((*self), p), _o)
-        });
+        ({ PartialImpl::copy_assign(&field_ptr!((*self), p), field_ptr!(_a0, p)) });
         {
             let mut __i0: usize = 0_usize;
             'loop_: while (__i0 != 2_usize) {
                 'for_body: {
                     ({
-                        let _o: Ptr<Partial> = array_field_ptr!(_a0, arr).offset((__i0) as isize);
                         PartialImpl::copy_assign(
                             &array_field_ptr!((*self), arr).offset((__i0) as isize),
-                            _o,
+                            array_field_ptr!(_a0, arr).offset((__i0) as isize),
                         )
                     });
                 }
@@ -306,11 +288,11 @@ pub trait NonConstAssignImpl {
 }
 impl NonConstAssignImpl for Ptr<NonConstAssign> {
     fn operator_assign_2(&self, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign> {
-        field!((*self), mark).write({ (o.with(|__s| __s.mark) + 1) });
+        field!((*self), mark).write((o.with(|__s| __s.mark) + 1));
         return (*self).clone();
     }
     fn operator_assign_3(&self, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign> {
-        field!((*self), mark).write({ (o.with(|__s| __s.mark) + 10) });
+        field!((*self), mark).write((o.with(|__s| __s.mark) + 10));
         return (*self).clone();
     }
 }
@@ -322,7 +304,7 @@ impl PartialImpl for Ptr<Partial> {
         if ((*self) == (o)) {
             return (*self).clone();
         }
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         (*assigns_0.with(Value::clone).borrow_mut()).prefix_inc();
         return (*self).clone();
     }
@@ -332,7 +314,7 @@ pub trait RefQualifiedImpl {
 }
 impl RefQualifiedImpl for Ptr<RefQualified> {
     fn copy_assign(&self, o: Ptr<RefQualified>) -> Ptr<RefQualified> {
-        field!((*self), mark).write({ (o.with(|__s| __s.mark) + 1) });
+        field!((*self), mark).write((o.with(|__s| __s.mark) + 1));
         return (*self).clone();
     }
 }

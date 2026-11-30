@@ -98,7 +98,7 @@ pub fn test_7() {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
         } else {
             (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
-            assert!(({ ({ (*condition.borrow()).value } == 0) }));
+            assert!(({ (*condition.borrow()).value } == 0));
             assert!((dtorCount_6.with(|rc| *rc.borrow()) == 0));
         }
     }
@@ -118,7 +118,7 @@ pub fn test_7() {
             )
         }) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
-            assert!(({ ({ (*condition.borrow()).value } == 6) }));
+            assert!(({ (*condition.borrow()).value } == 6));
             assert!((dtorCount_6.with(|rc| *rc.borrow()) == 1));
         } else {
             (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
@@ -185,7 +185,7 @@ pub fn test_9() {
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 6));
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 5));
     ({ LifetimeTrackedImpl::use_(&scoped.as_pointer()) });
-    assert!(({ ({ (*scoped.borrow()).uses } == 1) }));
+    assert!(({ (*scoped.borrow()).uses } == 1));
 }
 pub fn test_10() {
     let depth: Value<i32> = Rc::new(RefCell::new(1));
@@ -220,13 +220,13 @@ pub fn test_11() {
         });
         assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
         ({ LifetimeTrackedImpl::use_(&tracked.as_pointer()) });
-        assert!(({ ({ (*tracked.borrow()).uses } == 1) }));
+        assert!(({ (*tracked.borrow()).uses } == 1));
         assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
     }
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
-    assert!(({ ({ (*tracked.borrow()).uses } == 0) }));
+    assert!(({ (*tracked.borrow()).uses } == 0));
     ({ LifetimeTrackedImpl::use_(&tracked.as_pointer()) });
-    assert!(({ ({ (*tracked.borrow()).uses } == 1) }));
+    assert!(({ (*tracked.borrow()).uses } == 1));
     assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
 }
 pub fn test_12() {
@@ -319,7 +319,7 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*self), uses).write({ _a0.with(|__s| __s.uses) });
+        field!((*self), uses).write(_a0.with(|__s| __s.uses));
         return (*self).clone();
     }
 }

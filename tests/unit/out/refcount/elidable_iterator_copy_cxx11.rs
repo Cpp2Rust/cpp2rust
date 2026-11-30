@@ -53,7 +53,7 @@ fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_4.iter_at(__x), &__tmp_4.iter_at(__y)));
         reorder(__order, |__i| __tmp_4.iter_at(__i));
     };
-    assert!(({ ({ (*v.borrow())[0_usize] } == 4) && ({ (*v.borrow())[1_usize] } == 7) }));
+    assert!(({ (*v.borrow())[0_usize] } == 4) && ({ (*v.borrow())[1_usize] } == 7));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

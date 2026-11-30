@@ -34,7 +34,7 @@ pub fn test_1() {
     {
         (match ({ 2 }, a.as_pointer()) {
             (__tmp_5, __tmp_4) => {
-                __tmp_4.with_mut(|__v| *__v = (((*__v) as i32) + (__tmp_5 as i32)) as i32);
+                __tmp_4.with_mut(|__v| *__v = (*__v) + __tmp_5);
                 __tmp_4
             }
         })
@@ -53,7 +53,7 @@ pub fn test_1() {
     {
         (match ({ 1 }, c.as_pointer()) {
             (__tmp_9, __tmp_8) => {
-                __tmp_8.with_mut(|__v| *__v = (((*__v) as i32) - (__tmp_9 as i32)) as i32);
+                __tmp_8.with_mut(|__v| *__v = (*__v) - __tmp_9);
                 __tmp_8
             }
         })
@@ -74,24 +74,30 @@ pub fn test_1() {
     assert!(({ ((*arr.borrow())[(1) as usize] == 2) }));
     let p: Value<Ptr<i32>> = Rc::new(RefCell::new(arr.decay()));
     {
-        let _ptr = (match ({ 1 }, p.as_pointer()) {
-            (__tmp_13, __tmp_12) => {
-                __tmp_12.with_mut(|__v| *__v = (*__v).offset((__tmp_13 as isize)));
-                __tmp_12
-            }
-        });
-        _ptr.write(_ptr.read() + 1)
+        match ({ 1 }, {
+            (match ({ 1 }, p.as_pointer()) {
+                (__tmp_13, __tmp_12) => {
+                    __tmp_12.with_mut(|__v| *__v = (*__v).offset((__tmp_13 as isize)));
+                    __tmp_12
+                }
+            })
+        }) {
+            (__tmp_14, __tmp_15) => __tmp_15.with_mut(|__tmp_15| {
+                (*__tmp_15) = (*__tmp_15).offset((__tmp_14 as isize));
+            }),
+        }
     };
     assert!(({ ({ (*p.borrow()).clone() } == { arr.decay().offset((2) as isize) }) }));
     let q: Value<Ptr<i32>> = Rc::new(RefCell::new(arr.decay()));
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     {
-        let _ptr = ({
-            let _pp: Ptr<Ptr<i32>> = (q.as_pointer());
-            let _calls: Ptr<i32> = calls.as_pointer();
-            next_0(_pp, _calls)
-        });
-        _ptr.write(_ptr.read() + 1)
+        match ({ 1 }, {
+            ({ next_0((q.as_pointer()), calls.as_pointer()) })
+        }) {
+            (__tmp_16, __tmp_17) => __tmp_17.with_mut(|__tmp_17| {
+                (*__tmp_17) = (*__tmp_17).offset((__tmp_16 as isize));
+            }),
+        }
     };
     assert!(({ ((*calls.borrow()) == 1) }));
     assert!(({ ({ (*q.borrow()).clone() } == { arr.decay().offset((1) as isize) }) }));

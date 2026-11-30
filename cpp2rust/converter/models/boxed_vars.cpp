@@ -580,4 +580,281 @@ std::unordered_set<const clang::DeclRefExpr *>
 FindMovableReads(clang::ASTContext &ctx, clang::Expr *expr) {
   return MovableReadsVisitor(ctx).Find(expr);
 }
+
+namespace {
+// The object that an lvalue designates: a field or element, along path, of a
+// variable, or of an object reached through a pointer, a reference or a call,
+// if var is null. Elements are null in path. Without a type, it is any object,
+// e.g., one that a call accesses. A field of an object reached through a
+// pointer starts the path.
+struct Place {
+  const clang::VarDecl *var = nullptr;
+  llvm::SmallVector<const clang::ValueDecl *, 4> path;
+  clang::QualType type;
+};
+
+// The expression that ref is translated to, like that of a structured
+// binding, or null if it's translated to its variable.
+const clang::Expr *GetAliasedExpr(clang::ASTContext &ctx,
+                                  const clang::DeclRefExpr *ref) {
+  if (auto *binding = clang::dyn_cast<clang::BindingDecl>(ref->getDecl())) {
+    return binding->getBinding();
+  }
+  auto *var = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
+  return var && IsAliasOfInit(ctx, var) ? var->getInit() : nullptr;
+}
+
+Place GetPlace(clang::ASTContext &ctx, const clang::Expr *expr) {
+  Place place{.type = expr->getType()};
+  for (expr = IgnoreNoOpCasts(expr->IgnoreParens());;
+       expr = IgnoreNoOpCasts(expr->IgnoreParens())) {
+    // std::move and the like only compute a place.
+    if (auto *arg = IgnoreTransparentStdCall(ctx, expr); arg != expr) {
+      expr = arg;
+      continue;
+    }
+
+    if (auto *ref = clang::dyn_cast<clang::DeclRefExpr>(expr)) {
+      if (auto *aliased = GetAliasedExpr(ctx, ref)) {
+        expr = aliased;
+        continue;
+      }
+      auto *var = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
+      if (var && !var->getType()->isReferenceType()) {
+        place.var = var;
+      }
+      break;
+    }
+
+    // References are accessed through pointers.
+    auto *member = clang::dyn_cast<clang::MemberExpr>(expr);
+    if (member && member->getMemberDecl()->getType()->isReferenceType()) {
+      break;
+    }
+
+    auto *object = GetEnclosingObject(expr);
+    if (!object) {
+      if (member) {
+        place.path.push_back(member->getMemberDecl());
+      }
+      break;
+    }
+    place.path.push_back(member ? member->getMemberDecl() : nullptr);
+    expr = object;
+  }
+  std::ranges::reverse(place.path);
+  return place;
+}
+
+// By the strict aliasing rule, a scalar is accessed only through its type, the
+// signed or unsigned variant of it, or a character type.
+bool TypesMayAlias(clang::ASTContext &ctx, clang::QualType a,
+                   clang::QualType b) {
+  if (a.isNull() || b.isNull()) {
+    return true;
+  }
+  auto normalize = [&](clang::QualType type) {
+    type = type.getCanonicalType().getUnqualifiedType();
+    if (auto *enum_type = type->getAs<clang::EnumType>();
+        enum_type && !enum_type->getDecl()->getIntegerType().isNull()) {
+      type = enum_type->getDecl()->getIntegerType().getCanonicalType();
+    }
+    return type->isSignedIntegerType() ? ctx.getCorrespondingUnsignedType(type)
+                                       : type;
+  };
+
+  a = normalize(a);
+  b = normalize(b);
+  return !a->isScalarType() || !b->isScalarType() || a->isCharType() ||
+         b->isCharType() || (a->isPointerType() && b->isPointerType()) ||
+         a == b;
+}
+
+bool PlacesMayAlias(
+    clang::ASTContext &ctx, const Place &a, const Place &b,
+    llvm::function_ref<bool(const clang::VarDecl *)> pointed_to) {
+  if (a.var && b.var) {
+    if (a.var != b.var) {
+      return false;
+    }
+    for (auto [x, y] : llvm::zip(a.path, b.path)) {
+      if (x && y && x != y) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // An object reached through a pointer isn't a variable that no pointer is
+  // made to, nor a scalar variable, if it's a field or in one.
+  auto is_field = [](const Place &place) {
+    return llvm::any_of(place.path, [](const clang::ValueDecl *decl) {
+      return decl && clang::isa<clang::FieldDecl>(decl);
+    });
+  };
+  auto scalar_var = [](const Place &place) {
+    return place.var && place.path.empty() &&
+           place.var->getType()->isScalarType();
+  };
+  if ((a.var && !pointed_to(a.var)) || (b.var && !pointed_to(b.var)) ||
+      (scalar_var(a) && is_field(b)) || (scalar_var(b) && is_field(a))) {
+    return false;
+  }
+  return TypesMayAlias(ctx, a.type, b.type);
+}
+
+// Whether call only computes a place in its arguments, without accessing it,
+// like std::vector::operator[], which is translated to a Rust subscript.
+bool ComputesPlace(clang::ASTContext &ctx, const clang::CallExpr *call) {
+  if (IsTransparentStdCall(ctx, call)) {
+    return true;
+  }
+  if (auto *rule = RuleRegistry::GetExprRule(ctx, call)) {
+    return RuleRegistry::GetReferencedArg(ctx, call) &&
+           rule->refExprEffect().empty();
+  }
+  auto *op = clang::dyn_cast<clang::CXXOperatorCallExpr>(call);
+  auto *callee = call->getCalleeDecl();
+  return op && callee && !IsUserDefinedDecl(callee) &&
+         (op->getOperator() == clang::OO_Subscript ||
+          op->getOperator() == clang::OO_Star ||
+          op->getOperator() == clang::OO_Arrow);
+}
+
+bool CallMayHaveSideEffects(clang::ASTContext &ctx,
+                            const clang::CallExpr *call) {
+  auto *callee = call->getDirectCallee();
+  if ((callee && (callee->hasAttr<clang::PureAttr>() ||
+                  callee->hasAttr<clang::ConstAttr>())) ||
+      ComputesPlace(ctx, call)) {
+    return false;
+  }
+
+  // Library const methods don't modify objects.
+  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(callee);
+  return !method || !method->isConst() || !RuleRegistry::GetExprRule(ctx, call);
+}
+
+// Adds the objects that evaluating stmt reads, or writes, to places.
+// Increments and compound assignments do both. Calls that don't just compute
+// a place may read any object.
+void AddAccesses(clang::ASTContext &ctx, const clang::Stmt *stmt, bool writes,
+                 llvm::SmallVectorImpl<Place> &places) {
+  if (!stmt || clang::isa<clang::UnaryExprOrTypeTraitExpr>(stmt)) {
+    return;
+  }
+
+  auto *binary = clang::dyn_cast<clang::BinaryOperator>(stmt);
+  auto *unary = clang::dyn_cast<clang::UnaryOperator>(stmt);
+  auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(stmt);
+  if (auto *call = clang::dyn_cast<clang::CallExpr>(stmt)) {
+    if (writes ? CallMayHaveSideEffects(ctx, call)
+               : !ComputesPlace(ctx, call)) {
+      places.emplace_back();
+    }
+  } else if (unary && unary->isIncrementDecrementOp()) {
+    places.push_back(GetPlace(ctx, unary->getSubExpr()));
+  } else if (binary && (writes ? binary->isAssignmentOp()
+                               : binary->isCompoundAssignmentOp())) {
+    places.push_back(GetPlace(ctx, binary->getLHS()));
+  } else if (!writes) {
+    auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(stmt);
+    if (cast && cast->getCastKind() == clang::CK_LValueToRValue) {
+      places.push_back(GetPlace(ctx, cast->getSubExpr()));
+    } else if (construct &&
+               construct->getConstructor()->isCopyOrMoveConstructor()) {
+      // A copy or move constructor reads the object it copies.
+      places.push_back(GetPlace(ctx, construct->getArg(0)));
+    }
+  } else if (clang::isa<clang::CXXDeleteExpr, clang::CXXThrowExpr,
+                        clang::StmtExpr>(stmt)) {
+    places.emplace_back();
+  } else if (auto *new_expr = clang::dyn_cast<clang::CXXNewExpr>(stmt);
+             new_expr && new_expr->getOperatorNew() &&
+             IsUserDefinedDecl(new_expr->getOperatorNew())) {
+    // A user-defined operator new may access any object. A library one only
+    // allocates the object, which its constructor, a child, initializes.
+    places.emplace_back();
+  } else if (auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(stmt);
+             construct && !construct->getConstructor()->isTrivial() &&
+             IsUserDefinedDecl(construct->getConstructor())) {
+    places.emplace_back();
+  }
+
+  if (auto *ref = clang::dyn_cast<clang::DeclRefExpr>(stmt)) {
+    AddAccesses(ctx, GetAliasedExpr(ctx, ref), writes, places);
+  }
+  for (auto *child : stmt->children()) {
+    AddAccesses(ctx, child, writes, places);
+  }
+}
+
+bool AnyMayAlias(clang::ASTContext &ctx, llvm::ArrayRef<Place> a,
+                 llvm::ArrayRef<Place> b,
+                 llvm::function_ref<bool(const clang::VarDecl *)> pointed_to) {
+  return llvm::any_of(a, [&](const Place &x) {
+    return llvm::any_of(b, [&](const Place &y) {
+      return PlacesMayAlias(ctx, x, y, pointed_to);
+    });
+  });
+}
+} // namespace
+
+bool MayHaveSideEffects(clang::ASTContext &ctx, const clang::Expr *expr) {
+  llvm::SmallVector<Place> writes;
+  AddAccesses(ctx, expr, /*writes=*/true, writes);
+  return !writes.empty();
+}
+
+bool WriteMayMovePlace(
+    clang::ASTContext &ctx, const clang::Expr *lhs,
+    llvm::function_ref<bool(const clang::VarDecl *)> pointed_to,
+    llvm::function_ref<bool(const clang::VarDecl *)> read) {
+  llvm::SmallVector<Place> reads;
+  AddAccesses(ctx, lhs, /*writes=*/false, reads);
+
+  if (read) {
+    llvm::erase_if(reads, [&](const Place &place) {
+      return !place.var || !read(place.var);
+    });
+  }
+
+  return AnyMayAlias(ctx, GetPlace(ctx, lhs), reads, pointed_to);
+}
+
+bool MayWriteToPlace(
+    clang::ASTContext &ctx, const clang::Expr *expr, const clang::Expr *lhs,
+    llvm::function_ref<bool(const clang::VarDecl *)> pointed_to) {
+  llvm::SmallVector<Place> accessed{GetPlace(ctx, lhs)};
+  AddAccesses(ctx, lhs, /*writes=*/false, accessed);
+
+  llvm::SmallVector<Place> writes;
+  AddAccesses(ctx, expr, /*writes=*/true, writes);
+  return AnyMayAlias(ctx, accessed, writes, pointed_to);
+}
+
+bool MayAccessSameValue(
+    clang::ASTContext &ctx, const clang::Expr *expr, const clang::Expr *lhs,
+    llvm::function_ref<bool(const clang::VarDecl *)> boxed) {
+  auto place = GetPlace(ctx, lhs);
+  if (place.var && !boxed(place.var)) {
+    return false;
+  }
+
+  // An lvalue is read as a whole, like the right operand of a copy
+  // assignment.
+  llvm::SmallVector<Place> accesses;
+  if (expr->isGLValue()) {
+    accesses.push_back(GetPlace(ctx, expr));
+  }
+  AddAccesses(ctx, expr, /*writes=*/false, accesses);
+  AddAccesses(ctx, expr, /*writes=*/true, accesses);
+
+  // An object reached through a pointer, or accessed by a call, may be in
+  // any Value.
+  return llvm::any_of(accesses, [&](const Place &access) {
+    return !access.var ||
+           (boxed(access.var) && (!place.var || access.var == place.var));
+  });
+}
 } // namespace cpp2rust

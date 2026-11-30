@@ -11,13 +11,13 @@ pub fn identity_0(mut x: i32) -> i32 {
 }
 pub fn swap_by_ptr_1(mut a: Ptr<i32>, mut b: Ptr<i32>) {
     let mut tmp: i32 = (a.read());
-    a.write({ (b.read()) });
-    b.write({ tmp });
+    a.write((b.read()));
+    b.write(tmp);
 }
 pub fn swap_by_ref_2(a: Ptr<i32>, b: Ptr<i32>) {
     let mut tmp: i32 = (a.read());
-    a.write({ (b.read()) });
-    b.write({ tmp });
+    a.write((b.read()));
+    b.write(tmp);
 }
 pub fn main() {
     __cpp2rust_init_globals();

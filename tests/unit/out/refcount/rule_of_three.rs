@@ -33,7 +33,7 @@ impl Buffer {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write({ if (i < size) { i } else { -1_i32 } });
+                    array_elem!(this, data, i).write(if (i < size) { i } else { -1_i32 });
                 }
                 i.prefix_inc();
             }
@@ -51,7 +51,7 @@ impl Buffer {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write({ (array_elem!(o, data, i).read()) });
+                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                 }
                 i.prefix_inc();
             }
@@ -113,16 +113,10 @@ fn main_0() -> i32 {
             std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         ({ BufferImpl::copy_assign(&c.as_pointer(), a.as_pointer()) });
         assert!(
-            ({
-                ({ (*c.borrow()).size } == 4)
-                    && ((array_elem!(c.as_pointer(), data, 3).read()) == 3)
-            })
+            ({ (*c.borrow()).size } == 4) && ((array_elem!(c.as_pointer(), data, 3).read()) == 3)
         );
         assert!((alive_0.with(|rc| *rc.borrow()) == 3) && (copies_1.with(|rc| *rc.borrow()) == 2));
-        ({
-            let _o: Ptr<Buffer> = c.as_pointer();
-            BufferImpl::copy_assign(&c.as_pointer(), _o)
-        });
+        ({ BufferImpl::copy_assign(&c.as_pointer(), c.as_pointer()) });
         assert!((copies_1.with(|rc| *rc.borrow()) == 2));
         assert!((({ sum_2(a.as_pointer(),) }) == 6));
         assert!((({ sum_2(b.as_pointer(),) }) == 106));
@@ -131,10 +125,7 @@ fn main_0() -> i32 {
             std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 4) && (copies_1.with(|rc| *rc.borrow()) == 3));
         assert!(
-            ({
-                ({ (*a.borrow()).size } == 4)
-                    && ((array_elem!(a.as_pointer(), data, 3).read()) == 3)
-            })
+            ({ (*a.borrow()).size } == 4) && ((array_elem!(a.as_pointer(), data, 3).read()) == 3)
         );
         ({ BufferImpl::copy_assign(&d.as_pointer(), b.as_pointer()) });
         assert!((copies_1.with(|rc| *rc.borrow()) == 4));
@@ -158,12 +149,12 @@ impl BufferImpl for Ptr<Buffer> {
         if ((*self) == (o)) {
             return (*self).clone();
         }
-        field!((*self), size).write({ o.with(|__s| __s.size) });
+        field!((*self), size).write(o.with(|__s| __s.size));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!((*self), data, i).write({ (array_elem!(o, data, i).read()) });
+                    array_elem!((*self), data, i).write((array_elem!(o, data, i).read()));
                 }
                 i.prefix_inc();
             }

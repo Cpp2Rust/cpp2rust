@@ -418,7 +418,7 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    ({ check_from_0(receiver, sender, (addr.as_pointer()), (*len.borrow())) });
+    ({ check_from_0(receiver, sender, (addr.as_pointer()), { (*len.borrow()) }) });
     (*received.borrow_mut()) = 0_i8;
     assert!(
         ({

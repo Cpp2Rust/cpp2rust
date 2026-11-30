@@ -63,8 +63,7 @@ pub unsafe fn operator_eq_0(x: *const S, y: *const S) -> bool {
 pub unsafe fn operator_ne_1(x: *const S, y: *const S) -> bool {
     return !(unsafe {
         let _x: *const S = x;
-        let _y: *const S = y;
-        operator_eq_0(_x, _y)
+        operator_eq_0(_x, y)
     });
 }
 pub unsafe fn operator_lt_2(x: *const S, y: *const S) -> bool {
@@ -73,15 +72,13 @@ pub unsafe fn operator_lt_2(x: *const S, y: *const S) -> bool {
 pub unsafe fn compare_3(x: *const S, y: *const S) -> i32 {
     if (unsafe {
         let _x: *const S = x;
-        let _y: *const S = y;
-        operator_lt_2(_x, _y)
+        operator_lt_2(_x, y)
     }) {
         return -1_i32;
     }
     if (unsafe {
         let _x: *const S = y;
-        let _y: *const S = x;
-        operator_lt_2(_x, _y)
+        operator_lt_2(_x, x)
     }) {
         return 1;
     }

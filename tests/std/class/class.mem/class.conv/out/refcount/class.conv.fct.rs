@@ -21,7 +21,7 @@ pub fn test_0() {
     let mut converted: i64 =
         ({ p2_non_const_conversion_function_GaugeImpl::to_i64(&gauge.as_pointer()) });
     assert!((converted == 21_i64));
-    assert!(({ ({ (*gauge.borrow()).value } == 21_i64) }));
+    assert!(({ (*gauge.borrow()).value } == 21_i64));
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -40,17 +40,8 @@ fn main_0() -> i32 {
     out += ({ foo_0(0) });
     out += ({ foo_1((x.as_pointer())) });
     out += ({ bar_4(x.as_pointer()) });
-    out += ({
-        let _x: Ptr<i32> = (x.as_pointer());
-        let _y: Ptr<i32> = (x.as_pointer());
-        let _z: Ptr<i32> = x.as_pointer();
-        foo_3(_x, _y, _z)
-    });
-    out += ({
-        let _x: Ptr<i32> = (x.as_pointer());
-        let _y: Ptr<i32> = (x.as_pointer());
-        foo_2(_x, _y)
-    });
+    out += ({ foo_3((x.as_pointer()), (x.as_pointer()), x.as_pointer()) });
+    out += ({ foo_2((x.as_pointer()), (x.as_pointer())) });
     let mut bar: i32 = 5;
     out += ((bar + ({ foo_0(0) })) + ({ foo_1((x.as_pointer())) }));
     let foo1: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));

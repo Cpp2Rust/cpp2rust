@@ -21,7 +21,7 @@ pub fn mixed_args_0(count: i32, __args: Box<[VaArg]>) -> i32 {
                     total += (*ap.borrow_mut()).arg::<i32>();
                 } else {
                     let mut ptr: Ptr<i32> = (*ap.borrow_mut()).arg::<Ptr<i32>>();
-                    total += { (ptr.read()) };
+                    total += (ptr.read());
                 }
             }
             i.postfix_inc();

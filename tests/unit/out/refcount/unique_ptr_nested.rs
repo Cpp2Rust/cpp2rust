@@ -51,8 +51,7 @@ fn main_0() -> i32 {
             .with(|__s| __s.y));
     let mut a: Option<Value<i32>> = Some(Rc::new(RefCell::new(100)));
     let mut b: Option<Value<i32>> = Some(Rc::new(RefCell::new(0)));
-    let __rhs = (a.as_pointer().read());
-    b.as_pointer().write(__rhs);
+    b.as_pointer().write((a.as_pointer().read()));
     assert!(((sum + (b.as_pointer().read())) == 135));
     return 0;
 }

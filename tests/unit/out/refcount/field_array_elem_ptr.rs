@@ -46,7 +46,7 @@ pub fn sum_0(mut p: Ptr<i32>, mut n: i32) -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < n) {
             'for_body: {
-                s += { (elem!(p, i).read()) };
+                s += (elem!(p, i).read());
             }
             i.prefix_inc();
         }
@@ -110,9 +110,11 @@ fn main_0() -> i32 {
     let mut d: Ptr<i32> = array_field_ptr!(sp, coords).offset((3) as isize);
     d.write(41);
     assert!(((array_elem!(s.as_pointer(), coords, 3).read()) == 41));
-    field!(array_elem!(sp, points, 1), y).write({
-        ({ (array_elem!(sp, coords, 0).read()) } + { array_elem!(sp, points, 0).with(|__s| __s.x) })
-    });
+    field!(array_elem!(sp, points, 1), y).write(
+        ({ (array_elem!(sp, coords, 0).read()) } + {
+            array_elem!(sp, points, 0).with(|__s| __s.x)
+        }),
+    );
     assert!((array_elem!(s.as_pointer(), points, 1).with(|__s| __s.y) == 11));
     let mut q: Ptr<Point> = array_field_ptr!(sp, points);
     field!(elem!(q, 2), x).write(8);

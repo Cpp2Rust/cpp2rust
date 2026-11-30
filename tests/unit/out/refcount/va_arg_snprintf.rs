@@ -12,7 +12,7 @@ pub fn extract_first_0(mut buf: Ptr<i8>, mut size: i32, fmt: Ptr<i8>, __args: Bo
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*ap.borrow_mut()) = __args.decay();
     let mut n: i32 = (*ap.borrow_mut()).arg::<i32>();
-    elem!(buf, 0).write({ (n as i8) });
+    elem!(buf, 0).write((n as i8));
     return n;
 }
 pub fn main() {

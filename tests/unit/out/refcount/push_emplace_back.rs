@@ -413,7 +413,7 @@ fn main_0() -> i32 {
     (*w.borrow_mut()).output = (chunks.as_pointer());
     ({ nested_push_move_3((w.as_pointer())) });
     assert!(({ ((*chunks.borrow()).len() == 1_usize) }));
-    assert!(({ ({ { (*chunks.borrow())[0_usize] }.data } == 42) }));
+    assert!(({ { (*chunks.borrow())[0_usize] }.data } == 42));
     ({ emplace_local_from_field_4((jpg.as_pointer()), false) });
     assert!(({ ((*jpg.borrow()).app_data.len() == 1_usize) }));
     assert!(
@@ -438,30 +438,24 @@ fn main_0() -> i32 {
     (*w.borrow_mut()).output = (chunks.as_pointer());
     ({ nested_emplace_move_5((w.as_pointer())) });
     assert!(({ ((*chunks.borrow()).len() == 2_usize) }));
-    assert!(({ ({ { (*chunks.borrow())[1_usize] }.data } == 99) }));
+    assert!(({ { (*chunks.borrow())[1_usize] }.data } == 99));
     ({ self_ref_push_6((chunks.as_pointer())) });
     assert!(({ ((*chunks.borrow()).len() == 3_usize) }));
-    assert!(({ ({ { (*chunks.borrow())[2_usize] }.data } == 42) }));
+    assert!(({ { (*chunks.borrow())[2_usize] }.data } == 42));
     let pairs: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
     ({ emplace_ctor_args_7((pairs.as_pointer())) });
     assert!(({ ((*pairs.borrow()).len() == 3_usize) }));
     assert!(
-        ({
-            ({ { (*pairs.borrow())[0_usize] }.first } == -1_i32)
-                && ({ { (*pairs.borrow())[0_usize] }.second } == -1_i32)
-        })
+        ({ { (*pairs.borrow())[0_usize] }.first } == -1_i32)
+            && ({ { (*pairs.borrow())[0_usize] }.second } == -1_i32)
     );
     assert!(
-        ({
-            ({ { (*pairs.borrow())[1_usize] }.first } == 3)
-                && ({ { (*pairs.borrow())[1_usize] }.second } == 0)
-        })
+        ({ { (*pairs.borrow())[1_usize] }.first } == 3)
+            && ({ { (*pairs.borrow())[1_usize] }.second } == 0)
     );
     assert!(
-        ({
-            ({ { (*pairs.borrow())[2_usize] }.first } == 4)
-                && ({ { (*pairs.borrow())[2_usize] }.second } == 10)
-        })
+        ({ { (*pairs.borrow())[2_usize] }.first } == 4)
+            && ({ { (*pairs.borrow())[2_usize] }.second } == 10)
     );
     let queue: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
     ({ emplace_deque_8((queue.as_pointer())) });
@@ -487,8 +481,8 @@ fn main_0() -> i32 {
     let values: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::new()));
     ({ emplace_scalar_9((values.as_pointer()), 7) });
     assert!(({ ((*values.borrow()).len() == 2_usize) }));
-    assert!(({ ({ (*values.borrow())[0_usize] } == 0_i64) }));
-    assert!(({ ({ (*values.borrow())[1_usize] } == 7_i64) }));
+    assert!(({ (*values.borrow())[0_usize] } == 0_i64));
+    assert!(({ (*values.borrow())[1_usize] } == 7_i64));
     let ints: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
     {
         (*ints.borrow_mut()).push(0);
@@ -522,16 +516,12 @@ fn main_0() -> i32 {
     let more_pairs: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
     ({ emplace_ref_through_ptr_10((more_pairs.as_pointer())) });
     assert!(
-        ({
-            ({ { (*more_pairs.borrow())[0_usize] }.first } == 1)
-                && ({ { (*more_pairs.borrow())[0_usize] }.second } == 3)
-        })
+        ({ { (*more_pairs.borrow())[0_usize] }.first } == 1)
+            && ({ { (*more_pairs.borrow())[0_usize] }.second } == 3)
     );
     assert!(
-        ({
-            ({ { (*more_pairs.borrow())[1_usize] }.first } == 4)
-                && ({ { (*more_pairs.borrow())[1_usize] }.second } == 1)
-        })
+        ({ { (*more_pairs.borrow())[1_usize] }.first } == 4)
+            && ({ { (*more_pairs.borrow())[1_usize] }.second } == 1)
     );
     let self_values: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::from([7_i64])));
     let self_pairs: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
@@ -551,16 +541,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        ({
-            ({ { (*self_pairs.borrow())[1_usize] }.first } == 1)
-                && ({ { (*self_pairs.borrow())[1_usize] }.second } == 4)
-        })
+        ({ { (*self_pairs.borrow())[1_usize] }.first } == 1)
+            && ({ { (*self_pairs.borrow())[1_usize] }.second } == 4)
     );
     assert!(
-        ({
-            ({ { (*self_pairs.borrow())[2_usize] }.first } == 1)
-                && ({ { (*self_pairs.borrow())[2_usize] }.second } == 4)
-        })
+        ({ { (*self_pairs.borrow())[2_usize] }.first } == 1)
+            && ({ { (*self_pairs.borrow())[2_usize] }.second } == 4)
     );
     let rows: Value<Vec<Vec<u8>>> =
         Rc::new(RefCell::new(Vec::from([Vec::from([1_u8, 2_u8, 3_u8])])));
@@ -586,20 +572,16 @@ fn main_0() -> i32 {
     let plains: Value<Vec<Plain>> = Rc::new(RefCell::new(Vec::new()));
     ({ emplace_plain_15((plains.as_pointer())) });
     assert!(
-        ({
-            ({ (*plains.borrow())[0_usize].a } == 1)
-                && ((array_elem!(plains.decay().offset(0_usize), b, 1).read()) == 3_f64)
-        })
+        ({ (*plains.borrow())[0_usize].a } == 1)
+            && ((array_elem!(plains.decay().offset(0_usize), b, 1).read()) == 3_f64)
     );
     let counted: Value<Vec<Counted>> = Rc::new(RefCell::new(Vec::new()));
     all_counted_16.with(|rc| *rc.borrow_mut() = (counted.as_pointer()));
     ({ emplace_counted_17((counted.as_pointer())) });
     ({ emplace_counted_17((counted.as_pointer())) });
     assert!(
-        ({
-            ({ { (*counted.borrow())[0_usize] }.seen } == 0_usize)
-                && ({ { (*counted.borrow())[1_usize] }.seen } == 1_usize)
-        })
+        ({ { (*counted.borrow())[0_usize] }.seen } == 0_usize)
+            && ({ { (*counted.borrow())[1_usize] }.seen } == 1_usize)
     );
     return 0;
 }

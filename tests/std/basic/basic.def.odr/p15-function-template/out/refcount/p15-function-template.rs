@@ -199,7 +199,7 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*self), uses).write({ _a0.with(|__s| __s.uses) });
+        field!((*self), uses).write(_a0.with(|__s| __s.uses));
         return (*self).clone();
     }
 }

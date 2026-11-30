@@ -102,7 +102,7 @@ pub fn test_7() {
             } {
                 __v if __v == 2 => {
                     (*matching_case_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
-                    assert!(({ ({ (*selector.borrow()).value } == 2) }));
+                    assert!(({ (*selector.borrow()).value } == 2));
                     assert!((dtorCount_6.with(|rc| *rc.borrow()) == 0));
                     break 'switch;
                 }
@@ -136,7 +136,7 @@ pub fn test_10() {
                 __v if __v == 2 => {
                     (*matching_case_runs_8.with(Value::clone).borrow_mut()).prefix_inc();
                     ({ LifetimeTrackedImpl::use_(&guard.as_pointer()) });
-                    assert!(({ ({ (*guard.borrow()).uses } == 1) }));
+                    assert!(({ (*guard.borrow()).uses } == 1));
                     assert!((selector == 2));
                     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
                     break 'switch;
@@ -216,7 +216,7 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*self), uses).write({ _a0.with(|__s| __s.uses) });
+        field!((*self), uses).write(_a0.with(|__s| __s.uses));
         return (*self).clone();
     }
 }

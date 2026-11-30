@@ -23,6 +23,7 @@
 #include "converter/converter_lib.h"
 #include "converter/lex.h"
 #include "converter/mapper.h"
+#include "converter/models/boxed_vars.h"
 #include "converter/printer.h"
 #include "converter/rules/registry.h"
 
@@ -1498,6 +1499,11 @@ void Converter::ConvertCondition(clang::Expr *cond) {
   Convert(NormalizeToBool(cond, ctx_));
 }
 
+void Converter::ConvertIfCondition(clang::Expr *cond) {
+  ScopedValue scope(borrows_, borrows_);
+  ConvertCondition(cond);
+}
+
 bool Converter::VisitIfStmt(clang::IfStmt *stmt) {
   if (stmt->isConsteval()) {
     ConvertBody(constant_evaluated_ != stmt->isNegatedConsteval()
@@ -1696,7 +1702,8 @@ bool Converter::Convert(clang::Expr *expr,
       StrCat(ConvertPointeeCast(ToString(expr), expr, to));
       return false;
     }
-    if (NeedsImplicitScalarCast(ctx_, expr->IgnoreImplicit()->getType(), to)) {
+    auto from = expr->IgnoreImplicit()->getType();
+    if (NeedsImplicitScalarCast(ctx_, from, to)) {
       std::string str;
       {
         Buffer buf(*this);
@@ -1706,7 +1713,7 @@ bool Converter::Convert(clang::Expr *expr,
         }
         str = std::move(buf).str();
       }
-      StrCat(ConvertScalarCast(std::move(str), to));
+      StrCat(ConvertScalarCast(std::move(str), from, to));
       return false;
     }
   }
@@ -1777,12 +1784,17 @@ bool Converter::VisitMaterializeTemporaryExpr(
   return false;
 }
 
-std::string Converter::ConvertScalarCast(std::string str, clang::QualType to) {
+std::string Converter::ConvertScalarCast(std::string str, clang::QualType from,
+                                         clang::QualType to) {
+  if (GetUnsafeTypeAsString(from) == GetUnsafeTypeAsString(to)) {
+    return str;
+  }
+
   Buffer buf(*this);
   {
     PushParen paren(*this);
     StrCat(str);
-    ConvertCast(to);
+    ConvertCast(to, from);
   }
   MarkFresh();
   return std::move(buf).str();
@@ -2250,9 +2262,9 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
     if (ca.kind != Kind::Hoisted) {
       continue;
     }
-    bool aliases = receiver && ArgsMayAlias(ca.expr, receiver);
+    bool aliases = receiver && ArgsMayConflict(ca.expr, receiver);
     for (const auto &other : info.args) {
-      if (&other != &ca && ArgsMayAlias(ca.expr, other.expr)) {
+      if (&other != &ca && ArgsMayConflict(ca.expr, other.expr)) {
         aliases = true;
         break;
       }
@@ -2342,12 +2354,30 @@ void Converter::EmitArgList(const CallInfo &info) {
     case Kind::Materialized:
       StrCat(ca.ref_temp_name);
       break;
-    case Kind::Inline:
-      ConvertParamTy(ca.param_type, ca.expr);
+    case Kind::Inline: {
+      // The borrows that the argument keeps last until the end of the
+      // statement, and so during the evaluation of the next arguments and the
+      // call. If they may write what is borrowed, a block ends them.
+      bool outer_borrows = std::exchange(borrows_, false);
+      std::string arg;
+      {
+        Buffer buf(*this);
+        ConvertParamTy(ca.param_type, ca.expr);
+        arg = std::move(buf).str();
+      }
+      if (borrows_ && MayHaveSideEffects(ctx_, info.expr)) {
+        StrCat(std::format("{{ {} }}", MakeFresh(std::move(arg))));
+        borrows_ = outer_borrows;
+      } else {
+        StrCat(arg);
+        borrows_ |= outer_borrows;
+      }
+
       if (info.is_libc_passthrough) {
         StrCat(std::format("as {}", Mapper::GetParamType(*this, info.expr, i)));
       }
       break;
+    }
     }
 
     StrCat(token::kComma);
@@ -2858,7 +2888,7 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
                                    Mapper::Contains(ctx_, sub_expr));
         Convert(sub_expr);
       }
-      ConvertCast(type);
+      ConvertCast(type, sub_expr->getType());
     }
     MarkFresh();
   }
@@ -2963,7 +2993,7 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
               unary_oper->getSubExpr())) {
         ConvertCast(sub_expr->getType());
       }
-      ConvertCast(type);
+      ConvertCast(type, sub_expr->getType());
     }
     return false;
   default:
@@ -3000,6 +3030,21 @@ bool Converter::VisitBinaryOperator(clang::BinaryOperator *expr) {
                 /*fresh=*/true);
     return false;
   }
+
+  if (expr->isAssignmentOp()) {
+    switch (GetAssignmentOrder(expr)) {
+    case AssignmentOrder::Usual:
+      break;
+    case AssignmentOrder::RhsFirst:
+      ConvertAssignmentRhsFirst(
+          clang::cast<clang::CompoundAssignOperator>(expr));
+      return false;
+    case AssignmentOrder::Once:
+      ConvertAssignmentOnce(expr);
+      return false;
+    }
+  }
+
   if (expr->getOpcode() == clang::BO_Cmp) {
     EmitFresh(std::format("std::cmp::Ord::cmp(&({}), &({}))",
                           ConvertRValue(expr->getLHS()),
@@ -3036,11 +3081,6 @@ void Converter::ConvertAssignmentRef(clang::BinaryOperator *expr) {
   if (auto *compound = clang::dyn_cast<clang::CompoundAssignOperator>(expr)) {
     assignment =
         AssignPtrExpr(left, lhs->getType(), [&](std::string_view read) {
-          if (lhs->getType()->isPointerType()) {
-            return std::format(
-                "({}).offset({}({} as isize))", read,
-                expr->getOpcode() == clang::BO_SubAssign ? "-" : "", right);
-          }
           return ConvertCompoundAssignValue(compound, read, right);
         });
   }
@@ -3050,6 +3090,136 @@ void Converter::ConvertAssignmentRef(clang::BinaryOperator *expr) {
       std::format("match ({{ {0} }}, {1}) {{ ({2}, {3}) => {{ {4}; {3} }} }}",
                   value, ptr, right, left, assignment));
   MarkFresh();
+}
+
+Converter::AssignmentOrder
+Converter::GetAssignmentOrder(clang::BinaryOperator *expr) {
+  auto *lhs = expr->getLHS();
+  auto *compound = clang::dyn_cast<clang::CompoundAssignOperator>(expr);
+  // Translated to `lhs = lhs op rhs`, which reads lhs before rhs.
+  bool reads_lhs_first =
+      compound && (IsUnsignedArithOp(expr) || lhs->getType()->isPointerType() ||
+                   IsComputedInOtherType(compound));
+
+  // The left operand is evaluated again to read it, or for its value after
+  // the assignment. Only the latter happens after the object is written, and
+  // may then designate another object.
+  auto pointed_to = [this](const clang::VarDecl *var) {
+    return MayBePointedTo(var);
+  };
+
+  bool evaluated_again = reads_lhs_first || !isVoid();
+  if ((evaluated_again && MayHaveSideEffects(ctx_, lhs)) ||
+      (!isVoid() && WriteMayMovePlace(ctx_, lhs, pointed_to))) {
+    return AssignmentOrder::Once;
+  }
+
+  if (reads_lhs_first && MayChangePlace(expr->getRHS(), lhs)) {
+    return AssignmentOrder::RhsFirst;
+  }
+  return AssignmentOrder::Usual;
+}
+
+void Converter::ConvertAssignmentRhsFirst(clang::CompoundAssignOperator *expr) {
+  auto *lhs = expr->getLHS();
+
+  PushBrace brace(*this);
+  auto right = NewTempName();
+  StrCat(keyword::kLet, right, token::kAssign,
+         ConvertFreshRValue(expr->getRHS()), token::kSemiColon);
+
+  // The value of lhs, if used, is read in the same block.
+  auto value = ConvertCompoundAssignValue(expr, {}, right);
+  {
+    PushExprKind push(*this, ExprKind::Void);
+    EmitCompoundSetOrAssign(lhs, /*rhs=*/nullptr, value);
+  }
+  if (!isVoid()) {
+    StrCat(token::kSemiColon, ConvertFreshRValue(lhs));
+  }
+}
+
+void Converter::ConvertAssignmentOnce(clang::BinaryOperator *expr) {
+  auto *lhs = expr->getLHS();
+  auto *rhs = expr->getRHS();
+  auto *compound = clang::dyn_cast<clang::CompoundAssignOperator>(expr);
+  auto value = compound ? ConvertFreshRValue(rhs)
+                        : ConvertFreshRValue(rhs, lhs->getType());
+
+  bool borrow = CanBorrowPlace(lhs);
+  std::string place;
+  if (borrow) {
+    place = std::format("&mut ({})", ConvertLValue(lhs));
+  } else {
+    // A pointer stored in a place is borrowed, unless the borrows made to find
+    // the place may be of the object. A pointer moved out of a block ends them.
+    ScopedValue scope(borrows_, false);
+    auto ptr = ConvertPointer(lhs);
+    if (isFresh() || (borrows_ && MayBorrowWrittenObject(lhs))) {
+      place = std::format("{{ {} }}", MakeFresh(std::move(ptr)));
+    } else {
+      place = std::format("&({})", ptr);
+    }
+  }
+
+  auto right = NewTempName();
+  auto left = NewTempName();
+  auto object = std::format("(*{})", left);
+  auto body = std::format(
+      "{} = {};", object,
+      compound ? ConvertCompoundAssignValue(compound, object, right) : right);
+  if (!isVoid() && TypeIsCopyable(lhs->getType())) {
+    body += object;
+  } else if (!isVoid()) {
+    body += std::format("{}.clone()", object);
+  }
+
+  if (borrow) {
+    StrCat(std::format("match ({{ {} }}, {}) {{ ({}, {}) => {{ {} }} }}", value,
+                       place, right, left, body));
+  } else {
+    StrCat(std::format(
+        "match ({{ {} }}, {}) {{ ({}, {}) => {}.with_mut(|{}| {{ {} }}) }}",
+        value, place, right, left, left, left, body));
+  }
+
+  MarkFresh();
+}
+
+bool Converter::MayBePointedTo(const clang::VarDecl *var) {
+  if (!boxed_vars_) {
+    boxed_vars_ = std::make_shared<BoxedVars>(ctx_);
+  }
+  return boxed_vars_->contains(var);
+}
+
+bool Converter::MayChangePlace(const clang::Expr *expr,
+                               const clang::Expr *lhs) {
+  auto pointed_to = [this](const clang::VarDecl *var) {
+    return MayBePointedTo(var);
+  };
+  return MayWriteToPlace(ctx_, expr, lhs, pointed_to);
+}
+
+bool Converter::MayBorrowWrittenObject(const clang::Expr *lhs) {
+  auto pointed_to = [this](const clang::VarDecl *var) {
+    return MayBePointedTo(var);
+  };
+  auto borrowed = [this](const clang::VarDecl *var) {
+    return IsBorrowedWhileWriting(var);
+  };
+
+  return WriteMayMovePlace(ctx_, lhs, pointed_to, borrowed);
+}
+
+void Converter::EmitCompoundSetOrAssign(clang::Expr *lhs,
+                                        [[maybe_unused]] clang::Expr *rhs,
+                                        std::string_view value) {
+  PushBrace brace(*this, !isVoid());
+  StrCat(ConvertLValue(lhs), token::kAssign, value);
+  if (!isVoid()) {
+    StrCat(token::kSemiColon, ConvertRValue(lhs));
+  }
 }
 
 void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
@@ -3062,50 +3232,53 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
 
   if (auto *cmpd_assign_op =
           llvm::dyn_cast<clang::CompoundAssignOperator>(expr);
-      expr->isCompoundAssignmentOp() &&
-      GetUnsafeTypeAsString(lhs_type) !=
-          GetUnsafeTypeAsString(cmpd_assign_op->getComputationResultType())) {
-    StrCat(ConvertLValue(lhs), token::kAssign,
-           ConvertCompoundAssignValue(cmpd_assign_op));
+      cmpd_assign_op && IsComputedInOtherType(cmpd_assign_op)) {
+    EmitCompoundSetOrAssign(lhs, rhs,
+                            ConvertCompoundAssignValue(cmpd_assign_op));
   } else if (expr->isCommaOp()) {
-    PushBrace brace(*this);
+    std::string effect;
     {
       PushExprKind push(*this, ExprKind::Void);
-      Convert(lhs);
+      effect = ToString(lhs);
     }
 
-    StrCat(token::kSemiColon);
+    // A block evaluates to a value, so the object that the right operand
+    // designates is reached through a new pointer to it.
+    if (isLValue() && !isRValue()) {
+      EmitPointee(
+          std::format("({{ {}; {} }})", effect, MakeFresh(ConvertPointer(rhs))),
+          rhs->getType(), /*fresh=*/true);
+      return;
+    }
+
+    PushBrace brace(*this);
+    StrCat(effect, token::kSemiColon);
     if (isRValue()) {
       StrCat(ConvertFreshRValue(rhs));
+    } else if (isAddrOf()) {
+      StrCat(MakeFresh(ToString(rhs)));
     } else {
       Convert(rhs);
     }
   } else if (IsUnsignedArithOp(expr)) {
-    if (expr->isCompoundAssignmentOp()) {
-      Convert(lhs);
-      StrCat(token::kAssign);
+    bool compound = expr->isCompoundAssignmentOp();
+    PushBrace brace(*this, compound && !isVoid());
+    if (compound) {
+      StrCat(ConvertLValue(lhs), token::kAssign);
     }
     {
       PushParen paren(*this);
       ConvertUnsignedArithOperand(lhs, type);
     }
     ConvertUnsignedArithBinaryOperator(expr, rhs);
-    if (!expr->isCompoundAssignmentOp()) {
+    if (!compound) {
       MarkFresh();
+    } else if (!isVoid()) {
+      StrCat(token::kSemiColon, ConvertRValue(lhs));
     }
   } else if (expr->isAssignmentOp()) {
     if (expr->isCompoundAssignmentOp() && lhs_type->isPointerType() &&
         rhs_type->isIntegralOrEnumerationType()) {
-      if (lhs->HasSideEffects(ctx_)) {
-        auto ptr = std::format("({})", ConvertFreshPointer(expr));
-        if (isVoid()) {
-          StrCat(ptr);
-        } else {
-          EmitDeref(std::move(ptr), lhs_type);
-        }
-        return;
-      }
-
       PushBrace brace(*this, !isVoid());
       Convert(lhs);
       StrCat(token::kAssign);
@@ -3173,13 +3346,28 @@ Converter::ConvertCompoundAssignValue(clang::CompoundAssignOperator *expr,
                                       std::string_view rhs_value) {
   auto *lhs = expr->getLHS();
   auto computation_result_type = expr->getComputationResultType();
+  if (lhs->getType()->isPointerType()) {
+    return std::format(
+        "({}).offset({}({} as isize))",
+        lhs_value.empty() ? ConvertRValue(lhs) : std::string(lhs_value),
+        expr->getOpcode() == clang::BO_SubAssign ? "-" : "", rhs_value);
+  }
+
+  // The left operand is converted to the type of the computation, and its
+  // result back, unless they are the same.
+  bool cast = GetUnsafeTypeAsString(lhs->getType()) !=
+              GetUnsafeTypeAsString(computation_result_type);
+  // The value is assigned, so it needs no parentheses unless it is cast.
+  bool is_bool = lhs->getType()->isBooleanType();
   Buffer buf(*this);
   {
-    PushParen outer(*this);
+    PushParen outer(*this, cast || is_bool);
     {
-      PushParen inner(*this);
+      PushParen inner(*this, cast);
       StrCat(lhs_value.empty() ? ConvertRValue(lhs) : lhs_value);
-      ConvertCast(computation_result_type);
+      if (cast) {
+        ConvertCast(computation_result_type, lhs->getType());
+      }
     }
     if (IsUnsignedArithOp(expr)) {
       ConvertUnsignedArithBinaryOperator(expr, expr->getRHS(), rhs_value);
@@ -3190,14 +3378,16 @@ Converter::ConvertCompoundAssignValue(clang::CompoundAssignOperator *expr,
       if (rhs_value.empty()) {
         Convert(expr->getRHS(), computation_result_type);
       } else {
-        StrCat(
-            ConvertScalarCast(std::string(rhs_value), computation_result_type));
+        StrCat(ConvertScalarCast(std::string(rhs_value),
+                                 expr->getRHS()->getType(),
+                                 computation_result_type));
       }
     }
   }
-  if (lhs->getType()->isBooleanType()) {
-    StrCat(token::kDiff, token::kZero);
-  } else {
+  if (is_bool) {
+    StrCat(token::kDiff,
+           computation_result_type->isFloatingType() ? "0.0" : "0");
+  } else if (cast) {
     ConvertCast(lhs->getType());
   }
   return std::move(buf).str();
@@ -3225,6 +3415,11 @@ void Converter::ConvertGenericBinaryOperator(clang::BinaryOperator *expr) {
 bool Converter::IsReferenceType(const clang::Expr *expr) const {
   const auto *e =
       IgnoreTransparentStdCall(ctx_, expr->IgnoreCasts())->IgnoreCasts();
+  if (const auto *comma =
+          clang::dyn_cast<clang::BinaryOperator>(e->IgnoreParens());
+      comma && comma->isCommaOp()) {
+    return IsReferenceType(comma->getRHS());
+  }
   if (const auto *call = clang::dyn_cast<clang::CallExpr>(e)) {
     return !clang::isa<clang::CXXOperatorCallExpr>(call) &&
            GetReturnTypeOfFunction(call)->isReferenceType();
@@ -3385,7 +3580,7 @@ bool Converter::ConvertLValueConditional(clang::ConditionalOperator *expr) {
       StrCat(ConvertPointerReceiver(arg, type, {}));
     };
     StrCat(keyword::kIf);
-    ConvertCondition(expr->getCond());
+    ConvertIfCondition(expr->getCond());
     branch(expr->getTrueExpr());
     StrCat(keyword::kElse);
     branch(expr->getFalseExpr());
@@ -3422,7 +3617,7 @@ bool Converter::VisitConditionalOperator(clang::ConditionalOperator *expr) {
     }
   };
   StrCat(keyword::kIf);
-  ConvertCondition(expr->getCond());
+  ConvertIfCondition(expr->getCond());
   branch(expr->getTrueExpr());
   StrCat(keyword::kElse);
   branch(expr->getFalseExpr());
@@ -5387,7 +5582,7 @@ void Converter::ConvertUnsignedArithBinaryOperator(clang::BinaryOperator *op,
   if (value.empty()) {
     ConvertUnsignedArithOperand(expr, type);
   } else {
-    StrCat(ConvertScalarCast(std::string(value), type));
+    StrCat(ConvertScalarCast(std::string(value), expr->getType(), type));
   }
   if (is_pointer_plus_integer_op) {
     StrCat("as usize");
@@ -5525,8 +5720,13 @@ void Converter::ConvertDeref(clang::Expr *expr) {
 
 void Converter::ConvertArrow(clang::Expr *expr) { ConvertDeref(expr); }
 
-void Converter::ConvertCast(clang::QualType qual_type, int line) {
+void Converter::ConvertCast(clang::QualType qual_type, clang::QualType from,
+                            int line) {
   log() << "[ConvertCast] Called from line " << line << '\n';
+  // Rust only casts bools to integers.
+  if (!from.isNull() && from->isBooleanType() && qual_type->isFloatingType()) {
+    StrCat(keyword::kAs, "u8");
+  }
   StrCat(keyword::kAs, GetUnsafeTypeAsString(qual_type));
 }
 

@@ -57,14 +57,14 @@ fn main_0() -> i32 {
     assert!((b == 40));
     assert!(((vec_elem!((hp), v, 1_usize).read()) == 60));
     ({
-        write_through_0(
+        write_through_0({
             ({
                 if 0_usize >= (*p.upgrade().deref()).len() {
                     panic!("out of bounds access")
                 }
                 p.decay().offset((0_usize) as isize)
-            }),
-        )
+            })
+        })
     });
     assert!(((index!(p, 0_usize).read()) == 42));
     return 0;

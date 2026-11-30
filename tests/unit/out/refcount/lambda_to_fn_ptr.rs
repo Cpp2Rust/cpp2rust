@@ -59,7 +59,7 @@ fn main_0() -> i32 {
     )));
     let mut named: FnPtr<fn(i32) -> i32> = (*twice.borrow()).clone();
     assert!((({ named.call(5,) }) == 10));
-    assert!(({ (({ apply_0(5, (*twice.borrow()).clone(),) }) == 10) }));
+    assert!((({ apply_0(5, { (*twice.borrow()).clone() },) }) == 10));
     named = (fresh).clone();
     assert!((({ named.call(3,) }) == -3_i32));
     let mut p: FnPtr<fn(i32) -> i32> = FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {

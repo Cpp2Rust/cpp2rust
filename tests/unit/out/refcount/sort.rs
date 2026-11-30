@@ -64,10 +64,8 @@ fn main_0() -> i32 {
         'loop_: while ((i as usize) < ((*v.borrow()).len()).wrapping_sub(1_usize)) {
             'for_body: {
                 assert!(
-                    ({
-                        ({ (*v.borrow())[(i as usize)] } < {
-                            (*v.borrow())[(((i).wrapping_add(1_u32)) as usize)]
-                        })
+                    ({ (*v.borrow())[(i as usize)] } < {
+                        (*v.borrow())[(((i).wrapping_add(1_u32)) as usize)]
                     })
                 );
             }

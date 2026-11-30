@@ -41,12 +41,12 @@ pub fn test_1() {
             next: (node.as_pointer()),
             value: 7,
         };
-        assert!(({ ({ { (*node.borrow()).next.clone() } } == { (node.as_pointer()) }) }));
-        assert!(({ ({ { (*node.borrow()).next.clone() } } != { (outer).clone() }) }));
-        assert!(({ ({ (*node.borrow()).next.clone() }.with(|__s| __s.value) == 7) }));
+        assert!(({ { (*node.borrow()).next.clone() } } == { (node.as_pointer()) }));
+        assert!(({ { (*node.borrow()).next.clone() } } != { (outer).clone() }));
+        assert!(({ (*node.borrow()).next.clone() }.with(|__s| __s.value) == 7));
     }
-    assert!(({ ({ (*node.borrow()).next.clone() }).is_null() }));
-    assert!(({ ({ (*node.borrow()).value } == 3) }));
+    assert!(({ (*node.borrow()).next.clone() }).is_null());
+    assert!(({ (*node.borrow()).value } == 3));
 }
 pub fn test_2() {
     let length: Value<i32> = Rc::new(RefCell::new(2));

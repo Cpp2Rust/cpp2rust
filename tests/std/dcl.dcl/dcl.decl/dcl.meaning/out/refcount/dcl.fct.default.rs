@@ -237,11 +237,11 @@ pub fn test_20() {
         });
         reorder(__order, |__i| __tmp_0.iter_at(__i));
     };
-    assert!(({ ({ (*values.borrow())[0_usize] } == 5) }));
-    assert!(({ ({ (*values.borrow())[1_usize] } == 4) }));
-    assert!(({ ({ (*values.borrow())[2_usize] } == 3) }));
-    assert!(({ ({ (*values.borrow())[3_usize] } == 1) }));
-    assert!(({ ({ (*values.borrow())[4_usize] } == -1_i32) }));
+    assert!(({ (*values.borrow())[0_usize] } == 5));
+    assert!(({ (*values.borrow())[1_usize] } == 4));
+    assert!(({ (*values.borrow())[2_usize] } == 3));
+    assert!(({ (*values.borrow())[3_usize] } == 1));
+    assert!(({ (*values.borrow())[4_usize] } == -1_i32));
     assert!(
         ({
             let _a: Value<i32> = Rc::new(RefCell::new(1));
@@ -275,8 +275,7 @@ pub trait p9_evaluated_each_time_called_AccountImpl {
 impl p9_evaluated_each_time_called_AccountImpl for Ptr<p9_evaluated_each_time_called_Account> {
     fn deposit(&self, mut amount: i32) -> i32 {
         {
-            let __rhs = amount;
-            field!((*self), balance).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), balance).with_mut(|__v| *__v = *__v + amount)
         };
         return (*self).with(|__s| __s.balance);
     }
@@ -289,8 +288,7 @@ impl p9_static_member_hides_namespace_variable_HasStaticStepImpl
 {
     fn advance(&self, mut amount: i32) -> i32 {
         {
-            let __rhs = amount;
-            field!((*self), total).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), total).with_mut(|__v| *__v = *__v + amount)
         };
         return (*self).with(|__s| __s.total);
     }

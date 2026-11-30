@@ -161,7 +161,7 @@ fn main_0() -> i32 {
         let b: Value<Copied> = Rc::new(RefCell::new((*a.borrow()).clone()));
         let _dtor_b =
             std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-        assert!(({ ({ (*b.borrow()).v } == 5) }));
+        assert!(({ (*b.borrow()).v } == 5));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 15));
     {

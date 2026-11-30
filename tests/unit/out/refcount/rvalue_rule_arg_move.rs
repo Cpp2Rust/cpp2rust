@@ -86,7 +86,7 @@ pub trait ElemImpl {
 }
 impl ElemImpl for Ptr<Elem> {
     fn copy_assign(&self, _a0: Ptr<Elem>) -> Ptr<Elem> {
-        field!((*self), v).write({ _a0.with(|__s| __s.v) });
+        field!((*self), v).write(_a0.with(|__s| __s.v));
         return (*self).clone();
     }
 }

@@ -44,7 +44,7 @@ fn main_0() -> i32 {
     )));
     let _dtor_f =
         std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    assert!(({ ({ (*o.borrow()).p.clone() }).is_null() }));
+    assert!(({ (*o.borrow()).p.clone() }).is_null());
     assert!(({ (({ (*f.borrow()).call() }) == 5) }));
     let g: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     let _dtor_g =
@@ -58,7 +58,7 @@ fn main_0() -> i32 {
         },
         || {
             {
-                let __rhs = { ({ (*h.borrow()).p.clone() }.read()) };
+                let __rhs = ({ (*h.borrow()).p.clone() }.read());
                 total.with_mut(|__v| *__v = *__v + __rhs)
             };
             { (*h.borrow()).p.clone() }.write(0);
@@ -77,7 +77,7 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(({ OwnerImpl::take(&o2.as_pointer()) })));
     let _dtor_t =
         std::mem::DropGuard::new(t.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    assert!(({ ({ (*o2.borrow()).p.clone() }).is_null() }));
+    assert!(({ (*o2.borrow()).p.clone() }).is_null());
     assert!(({ (({ (*t.borrow()).call() }) == 9) }));
     return 0;
 }

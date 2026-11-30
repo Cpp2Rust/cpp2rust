@@ -28,44 +28,12 @@ pub fn main() {
 fn main_0() -> i32 {
     let t: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let f: Value<S> = Rc::new(RefCell::new(S { v: 0 }));
-    assert!(
-        ({
-            let _a: Ptr<S> = f.as_pointer();
-            operator_not_0(_a)
-        })
-    );
-    assert!(
-        !({
-            let _a: Ptr<S> = t.as_pointer();
-            operator_not_0(_a)
-        })
-    );
-    assert!(
-        ({
-            let _a: Ptr<S> = t.as_pointer();
-            let _b: Ptr<S> = t.as_pointer();
-            operator_and_1(_a, _b)
-        })
-    );
-    assert!(
-        !({
-            let _a: Ptr<S> = t.as_pointer();
-            operator_and_1(_a, f.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _a: Ptr<S> = t.as_pointer();
-            operator_or_2(_a, f.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _a: Ptr<S> = f.as_pointer();
-            let _b: Ptr<S> = f.as_pointer();
-            operator_or_2(_a, _b)
-        })
-    );
+    assert!(({ operator_not_0(f.as_pointer(),) }));
+    assert!(!({ operator_not_0(t.as_pointer(),) }));
+    assert!(({ operator_and_1(t.as_pointer(), t.as_pointer(),) }));
+    assert!(!({ operator_and_1(t.as_pointer(), f.as_pointer(),) }));
+    assert!(({ operator_or_2(t.as_pointer(), f.as_pointer(),) }));
+    assert!(!({ operator_or_2(f.as_pointer(), f.as_pointer(),) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

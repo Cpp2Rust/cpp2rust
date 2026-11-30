@@ -94,7 +94,7 @@ pub fn via_pointer_3(mut w: Ptr<wrapper>, mut fail: i32) -> i32 {
                 ret = -1_i32;
                 goto!('out);
             }
-            ret = { (item.read()) };
+            ret = (item.read());
         }
         'out: {
             return ret;

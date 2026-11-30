@@ -145,48 +145,13 @@ fn main_0() -> i32 {
     let mut a: X = X { v: 1 };
     let mut b: X = X { v: 2 };
     let mut c: X = X { v: 1 };
-    assert!(
-        (({
-            let _a: X = a;
-            operator_eq_1(_a, c)
-        }) == 2)
-    );
-    assert!(
-        (({
-            let _a: X = a;
-            operator_eq_1(_a, b)
-        }) == 0)
-    );
-    assert!(
-        (({
-            let _a: X = a;
-            operator_ne_2(_a, b)
-        }) == 3)
-    );
-    assert!(
-        (({
-            let _a: X = a;
-            operator_lt_0(_a, b)
-        }) == 4)
-    );
-    assert!(
-        (({
-            let _a: X = b;
-            operator_gt_3(_a, a)
-        }) == 5)
-    );
-    assert!(
-        (({
-            let _a: X = a;
-            operator_le_4(_a, c)
-        }) == 6)
-    );
-    assert!(
-        (({
-            let _a: X = a;
-            operator_ge_5(_a, c)
-        }) == 7)
-    );
+    assert!((({ operator_eq_1(a, c,) }) == 2));
+    assert!((({ operator_eq_1(a, b,) }) == 0));
+    assert!((({ operator_ne_2(a, b,) }) == 3));
+    assert!((({ operator_lt_0(a, b,) }) == 4));
+    assert!((({ operator_gt_3(b, a,) }) == 5));
+    assert!((({ operator_le_4(a, c,) }) == 6));
+    assert!((({ operator_ge_5(a, c,) }) == 7));
     let xs: Value<Box<[X]>> = Rc::new(RefCell::new(Box::new([X { v: 3 }, X { v: 1 }, X { v: 2 }])));
     {
         let mut __tmp_0 = { xs.decay() };
@@ -196,10 +161,8 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_0.iter_at(__i));
     };
     assert!(
-        ({
-            (({ (*xs.borrow())[(0) as usize].v } == 1) && ({ (*xs.borrow())[(1) as usize].v } == 2))
-                && ({ (*xs.borrow())[(2) as usize].v } == 3)
-        })
+        (({ (*xs.borrow())[(0) as usize].v } == 1) && ({ (*xs.borrow())[(1) as usize].v } == 2))
+            && ({ (*xs.borrow())[(2) as usize].v } == 3)
     );
     let p: Value<Custom> = Rc::new(RefCell::new(Custom { v: 5 }));
     let q: Value<Custom> = Rc::new(RefCell::new(Custom { v: 2 }));
@@ -222,49 +185,25 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_1.iter_at(__i));
     };
     assert!(
-        ({
-            (({ (*ms.borrow())[(0) as usize].v } == 4) && ({ (*ms.borrow())[(1) as usize].v } == 5))
-                && ({ (*ms.borrow())[(2) as usize].v } == 6)
-        })
+        (({ (*ms.borrow())[(0) as usize].v } == 4) && ({ (*ms.borrow())[(1) as usize].v } == 5))
+            && ({ (*ms.borrow())[(2) as usize].v } == 6)
     );
-    assert!(
-        (({
-            let _o: Ptr<Mixed> = ms.decay().offset(1);
-            MixedImpl::operator_lt(&ms.decay().offset(0), _o)
-        }) == 8)
-    );
+    assert!((({ MixedImpl::operator_lt(&ms.decay().offset(0), ms.decay().offset(1),) }) == 8));
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     assert!(
         ({
             MyBoolImpl::to_bool(
-                &Rc::new(RefCell::new(
-                    ({
-                        let _a: Boolish = b1;
-                        operator_eq_7(_a, Boolish { v: 1 })
-                    }),
-                ))
-                .as_pointer(),
+                &Rc::new(RefCell::new(({ operator_eq_7(b1, Boolish { v: 1 }) }))).as_pointer(),
             )
         })
     );
     assert!(
         !({
-            MyBoolImpl::to_bool(
-                &Rc::new(RefCell::new(
-                    ({
-                        let _a: Boolish = b2;
-                        operator_lt_6(_a, b1)
-                    }),
-                ))
-                .as_pointer(),
-            )
+            MyBoolImpl::to_bool(&Rc::new(RefCell::new(({ operator_lt_6(b2, b1) }))).as_pointer())
         })
     );
-    let mut lt: MyBool = ({
-        let _a: Boolish = b1;
-        operator_lt_6(_a, b2)
-    });
+    let mut lt: MyBool = ({ operator_lt_6(b1, b2) });
     assert!(lt.value);
     let bs: Value<Box<[Boolish]>> = Rc::new(RefCell::new(Box::new([
         Boolish { v: 3 },
@@ -279,10 +218,8 @@ fn main_0() -> i32 {
         reorder(__order, |__i| __tmp_2.iter_at(__i));
     };
     assert!(
-        ({
-            (({ (*bs.borrow())[(0) as usize].v } == 1) && ({ (*bs.borrow())[(1) as usize].v } == 2))
-                && ({ (*bs.borrow())[(2) as usize].v } == 3)
-        })
+        (({ (*bs.borrow())[(0) as usize].v } == 1) && ({ (*bs.borrow())[(1) as usize].v } == 2))
+            && ({ (*bs.borrow())[(2) as usize].v } == 3)
     );
     let ri1: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 1 }));
     let ri2: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 2 }));

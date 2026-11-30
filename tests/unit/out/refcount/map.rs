@@ -7,10 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn foo_0(mut x: u32) {
-    x = { (x).wrapping_add(1_u32) };
+    x = (x).wrapping_add(1_u32);
 }
 pub fn bar_1(x: Ptr<u32>) {
-    x.write({ (x.read()).wrapping_add(1_u32) });
+    x.write((x.read()).wrapping_add(1_u32));
 }
 #[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
 #[byte_size(8)]
@@ -531,11 +531,10 @@ fn main_0() -> i32 {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize) < (*indexes.borrow()).len()) {
             'for_body: {
-                let __rhs = ((i).wrapping_rem(2_u32) != 0);
                 match (indexes.decay().offset((i as usize)),) {
                     (__tmp_41,) => ({ (*m2.borrow_mut()).subscript(__tmp_41, || false) }),
                 }
-                .write(__rhs);
+                .write(((i).wrapping_rem(2_u32) != 0));
             }
             i.prefix_inc();
         }

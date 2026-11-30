@@ -142,41 +142,44 @@ fn main_0() -> i32 {
     py3 = Ptr::<Pair>::null();
     let mut ptr2pair: Ptr<Pair> = (py3).clone();
     ({
-        let _x1: i32 = (*x1.borrow());
-        let _x2: Ptr<i32> = x1.as_pointer();
-        let _x3: Ptr<i32> = (x1.as_pointer());
-        let _p2: Ptr<Pair> = y1.as_pointer();
-        let _p3: Ptr<Pair> = (y1.as_pointer());
-        foo_1(_x1, _x2, _x3, _p2, _p3)
+        foo_1(
+            { (*x1.borrow()) },
+            x1.as_pointer(),
+            (x1.as_pointer()),
+            y1.as_pointer(),
+            (y1.as_pointer()),
+        )
     });
     ({
-        let _x1: i32 = (rx1.read());
-        let _x2: Ptr<i32> = (rx1).clone();
-        let _x3: Ptr<i32> = (rx1).clone();
-        let _p2: Ptr<Pair> = (ry1).clone();
-        let _p3: Ptr<Pair> = (ry1).clone();
-        foo_1(_x1, _x2, _x3, _p2, _p3)
+        foo_1(
+            (rx1.read()),
+            (rx1).clone(),
+            (rx1).clone(),
+            (ry1).clone(),
+            (ry1).clone(),
+        )
     });
     ({
-        let _x1: i32 = ((*px1.borrow()).read());
-        let _x2: Ptr<i32> = (*px1.borrow()).clone();
-        let _x3: Ptr<i32> = (*px1.borrow()).clone();
-        let _p2: Ptr<Pair> = (*py1.borrow()).clone();
-        let _p3: Ptr<Pair> = (*py1.borrow()).clone();
-        foo_1(_x1, _x2, _x3, _p2, _p3)
+        foo_1(
+            { ((*px1.borrow()).read()) },
+            { (*px1.borrow()).clone() },
+            { (*px1.borrow()).clone() },
+            { (*py1.borrow()).clone() },
+            { (*py1.borrow()).clone() },
+        )
     });
     let cr1: Ptr<i32> = c1.as_pointer();
     let mut cp1: Ptr<i32> = (c1.as_pointer());
     (*x1.borrow_mut()) = (*c1.borrow());
     (*x1.borrow_mut()) = 1;
-    (*x1.borrow_mut()) = { (cr1.read()) };
-    (*x1.borrow_mut()) = { (cp1.read()) };
+    (*x1.borrow_mut()) = (cr1.read());
+    (*x1.borrow_mut()) = (cp1.read());
     rx1.write({ (*c1.borrow()) });
-    rx2.write({ (cr1.read()) });
-    rx3.write({ (cp1.read()) });
+    rx2.write((cr1.read()));
+    rx3.write((cp1.read()));
     (*px1.borrow()).write({ (*c1.borrow()) });
-    px2.write({ (cr1.read()) });
-    px3.write({ (cp1.read()) });
+    px2.write((cr1.read()));
+    px3.write((cp1.read()));
     (*px1.borrow_mut()) = (c1.as_pointer());
     px2 = (cr1).clone();
     px3 = (cp1).clone();
@@ -208,7 +211,7 @@ fn main_0() -> i32 {
         pair: Ptr::<Pair>::null(),
         ap: Box::new([Ptr::<i32>::null(), Ptr::<i32>::null()]),
     };
-    (*y1.borrow_mut()).x = { new_y.x };
+    (*y1.borrow_mut()).x = new_y.x;
     let mut i: u32 = 1_u32;
     array_elem!(y1.as_pointer(), a, i).write(-1_i32);
     (*x1.borrow_mut()).postfix_inc();
@@ -226,8 +229,10 @@ fn main_0() -> i32 {
     ({ PairImpl::method(&{ (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone())) });
     let mut x: X1 = <X1>::default();
     let mut y: X1 = <X1>::default();
-    (*x1.borrow_mut()) = (({ zero_0() }) + { (*y1.borrow()).x });
-    (*y1.borrow_mut()).x = (({ zero_0() }) + 5);
+    let __rhs = (({ zero_0() }) + { (*y1.borrow()).x });
+    (*x1.borrow_mut()) = __rhs;
+    let __rhs = (({ zero_0() }) + 5);
+    (*y1.borrow_mut()).x = __rhs;
     let mut ptr2ptr_1: Ptr<Ptr<i32>> = (px1.as_pointer());
     let mut ptr2ptr_2: Ptr<Ptr<Pair>> = (py1.as_pointer());
     return 0;

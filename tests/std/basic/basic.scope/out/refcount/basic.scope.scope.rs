@@ -164,7 +164,7 @@ pub fn test_10() {
     );
     anon_9::member_ratio(field_ptr!(object.as_pointer(), anon_9)).write(0.5_f64);
     assert!(((anon_9::member_ratio(field_ptr!(object.as_pointer(), anon_9)).read()) == 0.5_f64));
-    assert!(({ ({ (*object.borrow()).tag } == 1) }));
+    assert!(({ (*object.borrow()).tag } == 1));
     let anon_11: Value<anon_11> = Rc::new(RefCell::new(<anon_11>::default()));
     anon_11::block_count(anon_11.as_pointer()).write(9);
     assert!(((anon_11::block_count(anon_11.as_pointer()).read()) == 9));
@@ -223,13 +223,13 @@ pub fn test_12() {
             )
         }) == 1)
     );
-    assert!(({ ({ (*object.borrow()).plain_calls } == 1) }));
-    assert!(({ ({ (*object.borrow()).const_calls } == 0) }));
+    assert!(({ (*object.borrow()).plain_calls } == 1));
+    assert!(({ (*object.borrow()).const_calls } == 0));
     assert!(
         (({ p3_2_const_qualified_member_is_distinct_HasConstOverloadImpl::get_2(&view,) }) == 2)
     );
-    assert!(({ ({ (*object.borrow()).plain_calls } == 1) }));
-    assert!(({ ({ (*object.borrow()).const_calls } == 1) }));
+    assert!(({ (*object.borrow()).plain_calls } == 1));
+    assert!(({ (*object.borrow()).const_calls } == 1));
 }
 thread_local!(
     pub static explicit_calls_13: Value<i32> = Rc::new(RefCell::new(0));
@@ -260,14 +260,14 @@ pub fn test_15() {
     ));
     assert!(
         (({
-            <Ptr<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload> as p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl>::pick_1 ( object .as_pointer()  , 1  , )
+            <Ptr<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload> as p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl>::pick_1 ( object .as_pointer()   , 1   , )
         }) == 11)
     );
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_14.with(|rc| *rc.borrow()) == 0));
     assert!(
         (({
-            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl :: pick_2 ( &Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload  >::default() )).as_pointer() , 2  , )
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl :: pick_2 ( &Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload  >::default() )).as_pointer() , 2   , )
         }) == 112)
     );
     assert!((explicit_calls_13.with(|rc| *rc.borrow()) == 1));
@@ -345,18 +345,18 @@ pub fn test_19() {
         object.as_pointer();
     assert!(
         (({
-            p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverloadImpl :: get_1_int ( &object .as_pointer()  , 10  , )
+            p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverloadImpl :: get_1_int ( &object .as_pointer()  , 10   , )
         }) == 11)
     );
-    assert!(({ ({ (*object.borrow()).plain_calls } == 1) }));
-    assert!(({ ({ (*object.borrow()).const_calls } == 0) }));
+    assert!(({ (*object.borrow()).plain_calls } == 1));
+    assert!(({ (*object.borrow()).const_calls } == 0));
     assert!(
         (({
-            p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverloadImpl :: get_2_int ( &view  , 10  , )
+            p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverloadImpl :: get_2_int ( &view  , 10   , )
         }) == 12)
     );
-    assert!(({ ({ (*object.borrow()).plain_calls } == 1) }));
-    assert!(({ ({ (*object.borrow()).const_calls } == 1) }));
+    assert!(({ (*object.borrow()).plain_calls } == 1));
+    assert!(({ (*object.borrow()).const_calls } == 1));
 }
 thread_local!(
     pub static lvalue_calls_20: Value<i32> = Rc::new(RefCell::new(0));
@@ -371,21 +371,21 @@ pub fn test_22() {
     let object : Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads  >::default() )) ;
     assert!(
         (({
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloadsImpl :: get_1_int ( &object .as_pointer()  , 10  , )
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloadsImpl :: get_1_int ( &object .as_pointer()  , 10   , )
         }) == 13)
     );
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 0));
     assert!(
         (({
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloadsImpl :: get_2_int ( &Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads  >::default() )).as_pointer() , 10  , )
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloadsImpl :: get_2_int ( &Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads  >::default() )).as_pointer() , 10   , )
         }) == 14)
     );
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 1));
     assert!(
         (({
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloadsImpl :: get_2_int ( &object .as_pointer()  , 10  , )
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloadsImpl :: get_2_int ( &object .as_pointer()  , 10   , )
         }) == 14)
     );
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
@@ -510,7 +510,7 @@ pub fn describe_44(mut pointer: Ptr<i32>) -> i32 {
 }
 pub fn test_45() {
     let amount: Value<i32> = Rc::new(RefCell::new(3));
-    assert!(({ (({ describe_43((*amount.borrow()),) }) == 13) }));
+    assert!((({ describe_43({ (*amount.borrow()) },) }) == 13));
     assert!((value_calls_41.with(|rc| *rc.borrow()) == 1));
     assert!((pointer_calls_42.with(|rc| *rc.borrow()) == 0));
     assert!((({ describe_44((amount.as_pointer()),) }) == 23));
@@ -533,7 +533,7 @@ pub fn describe_49(mut pointer: Ptr<i32>) -> i32 {
 }
 pub fn test_50() {
     let amount: Value<i32> = Rc::new(RefCell::new(3));
-    assert!(({ (({ describe_48((*amount.borrow()),) }) == 13) }));
+    assert!((({ describe_48({ (*amount.borrow()) },) }) == 13));
     assert!((value_calls_46.with(|rc| *rc.borrow()) == 1));
     assert!((pointer_calls_47.with(|rc| *rc.borrow()) == 0));
     assert!((({ describe_49((amount.as_pointer()),) }) == 23));

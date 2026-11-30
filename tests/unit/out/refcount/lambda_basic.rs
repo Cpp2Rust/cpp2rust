@@ -76,7 +76,7 @@ fn main_0() -> i32 {
             {
                 let x: Value<i32> = Rc::new(RefCell::new(x));
                 let mut p: Ptr<i32> = (x.as_pointer());
-                p.write({ ((p.read()) * 2) });
+                p.write(((p.read()) * 2));
                 return (*x.borrow());
             }
         }),

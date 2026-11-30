@@ -14,7 +14,7 @@ pub fn test_1() {
     let o: Value<std::cmp::Ordering> = Rc::new(RefCell::new(std::cmp::Ord::cmp(&(1), &(2))));
     let mut a: i32 = ((({ (*o.borrow()) }) == std::cmp::Ordering::Less) as i32);
     assert!((a == 1));
-    assert!(({ (({ less_than_zero_0((*o.borrow()),) }) == 1) }));
+    assert!((({ less_than_zero_0({ (*o.borrow()) },) }) == 1));
     assert!((((({ (*o.borrow()) }) == std::cmp::Ordering::Less) as i32) == 1));
     let mut d: i64 = ((({ (*o.borrow()) }) == std::cmp::Ordering::Greater) as i64);
     assert!((d == 0_i64));

@@ -79,10 +79,10 @@ fn main_0() -> i32 {
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new(Movable::move_from({ m.as_pointer() })));
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    assert!(({ ({ (*__decomp_2.borrow()).x } == 3) }));
-    assert!(({ ({ (*__decomp_2.borrow()).y } == 4) }));
-    assert!(({ ({ (*m.borrow()).x } == 0) }));
-    assert!(({ ({ (*m.borrow()).y } == 0) }));
+    assert!(({ (*__decomp_2.borrow()).x } == 3));
+    assert!(({ (*__decomp_2.borrow()).y } == 4));
+    assert!(({ (*m.borrow()).x } == 0));
+    assert!(({ (*m.borrow()).y } == 0));
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
         xs: Vec::from([1, 2, 3]),
         ys: Vec::from([4, 5]),

@@ -49,11 +49,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    if ((unsafe {
-        let _p: *mut i32 = filled;
-        sum_0(_p, 4)
-    }) != (10))
-    {
+    if ((unsafe { sum_0(filled, 4) }) != (10)) {
         return 1;
     }
     {

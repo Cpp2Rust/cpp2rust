@@ -79,18 +79,18 @@ fn main_0() -> i32 {
         (__tmp_0).clone()
     };
     assert!(({ ((*v2.borrow()).len() == 2_usize) }));
-    assert!(({ ({ (*v2.borrow())[0_usize] } == 2) }));
-    assert!(({ ({ (*v2.borrow())[1_usize] } == 3) }));
+    assert!(({ (*v2.borrow())[0_usize] } == 2));
+    assert!(({ (*v2.borrow())[1_usize] } == 3));
     {
         let mut __tmp_1 = { <RandomAccessIterator<i32>>::from(v2.decay().begin()) };
         (*v2.borrow_mut()).insert(__tmp_1.index(), 100);
         (__tmp_1).clone()
     };
-    ({ copy_0((*v2.borrow()).clone()) });
+    ({ copy_0({ (*v2.borrow()).clone() }) });
     assert!(({ ((*v2.borrow()).len() == 3_usize) }));
-    assert!(({ ({ (*v2.borrow())[0_usize] } == 100) }));
-    assert!(({ ({ (*v2.borrow())[1_usize] } == 2) }));
-    assert!(({ ({ (*v2.borrow())[2_usize] } == 3) }));
+    assert!(({ (*v2.borrow())[0_usize] } == 100));
+    assert!(({ (*v2.borrow())[1_usize] } == 2));
+    assert!(({ (*v2.borrow())[2_usize] } == 3));
     let mut x: i32 = 7;
     {
         let mut __tmp_2 =
@@ -99,9 +99,9 @@ fn main_0() -> i32 {
         (__tmp_2).clone()
     };
     assert!(({ ((*v2.borrow()).len() == 4_usize) }));
-    assert!(({ ({ (*v2.borrow())[0_usize] } == 100) }));
-    assert!(({ ({ (*v2.borrow())[1_usize] } == 7) }));
-    assert!(({ ({ (*v2.borrow())[2_usize] } == 2) }));
+    assert!(({ (*v2.borrow())[0_usize] } == 100));
+    assert!(({ (*v2.borrow())[1_usize] } == 7));
+    assert!(({ (*v2.borrow())[2_usize] } == 2));
     {
         let mut __tmp_3 = { <RandomAccessIterator<i32>>::from(v2.decay().end()) };
         let __off = __tmp_3.index();
@@ -109,8 +109,8 @@ fn main_0() -> i32 {
         (__tmp_3).clone()
     };
     assert!(({ ((*v2.borrow()).len() == 6_usize) }));
-    assert!(({ ({ (*v2.borrow())[4_usize] } == 9) }));
-    assert!(({ ({ (*v2.borrow())[5_usize] } == 9) }));
+    assert!(({ (*v2.borrow())[4_usize] } == 9));
+    assert!(({ (*v2.borrow())[5_usize] } == 9));
     {
         let mut __tmp_4 =
             { <RandomAccessIterator<i32>>::from(v2.decay().begin().iter_add(2_isize)) };
@@ -119,12 +119,12 @@ fn main_0() -> i32 {
         (__tmp_4).clone()
     };
     assert!(({ ((*v2.borrow()).len() == 9_usize) }));
-    assert!(({ ({ (*v2.borrow())[1_usize] } == 7) }));
-    assert!(({ ({ (*v2.borrow())[2_usize] } == 11) }));
-    assert!(({ ({ (*v2.borrow())[3_usize] } == 12) }));
-    assert!(({ ({ (*v2.borrow())[4_usize] } == 13) }));
-    assert!(({ ({ (*v2.borrow())[5_usize] } == 2) }));
-    assert!(({ ({ (*v2.borrow())[8_usize] } == 9) }));
+    assert!(({ (*v2.borrow())[1_usize] } == 7));
+    assert!(({ (*v2.borrow())[2_usize] } == 11));
+    assert!(({ (*v2.borrow())[3_usize] } == 12));
+    assert!(({ (*v2.borrow())[4_usize] } == 13));
+    assert!(({ (*v2.borrow())[5_usize] } == 2));
+    assert!(({ (*v2.borrow())[8_usize] } == 9));
     let src: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([21, 22])));
     {
         let mut __tmp_5 = { <RandomAccessIterator<i32>>::from(v2.decay().begin()) };
@@ -143,9 +143,9 @@ fn main_0() -> i32 {
         (__tmp_5).clone()
     };
     assert!(({ ((*v2.borrow()).len() == 11_usize) }));
-    assert!(({ ({ (*v2.borrow())[0_usize] } == 21) }));
-    assert!(({ ({ (*v2.borrow())[1_usize] } == 22) }));
-    assert!(({ ({ (*v2.borrow())[2_usize] } == 100) }));
+    assert!(({ (*v2.borrow())[0_usize] } == 21));
+    assert!(({ (*v2.borrow())[1_usize] } == 22));
+    assert!(({ (*v2.borrow())[2_usize] } == 100));
     {
         let mut __tmp_8 = { <RandomAccessIterator<i32>>::from(v2.decay().begin()) };
         v2.as_pointer()
@@ -176,9 +176,9 @@ fn main_0() -> i32 {
     (*v2.borrow_mut()).pop();
     (*v2.borrow_mut()).pop();
     assert!(({ ((*v2.borrow()).len() == 3_usize) }));
-    assert!(({ ({ (*v2.borrow())[0_usize] } == 100) }));
-    assert!(({ ({ (*v2.borrow())[1_usize] } == 2) }));
-    assert!(({ ({ (*v2.borrow())[2_usize] } == 3) }));
+    assert!(({ (*v2.borrow())[0_usize] } == 100));
+    assert!(({ (*v2.borrow())[1_usize] } == 2));
+    assert!(({ (*v2.borrow())[2_usize] } == 3));
     let mut s2: usize = (*v2.borrow()).len();
     let v3: Value<Vec<i32>> = Rc::new(RefCell::new(vec![1; 100_usize]));
     assert!(({ ((*v3.borrow()).len() == 100_usize) }));
@@ -186,7 +186,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < 100) {
             'for_body: {
-                assert!(({ ({ (*v3.borrow())[(i as usize)] } == 1) }));
+                assert!(({ (*v3.borrow())[(i as usize)] } == 1));
             }
             i.prefix_inc();
         }
@@ -219,7 +219,7 @@ fn main_0() -> i32 {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize) < s2) {
             'for_body: {
-                assert!(({ ({ (*v6.borrow())[(i as usize)] } == 2_f64) }));
+                assert!(({ (*v6.borrow())[(i as usize)] } == 2_f64));
             }
             i.prefix_inc();
         }
@@ -250,16 +250,16 @@ fn main_0() -> i32 {
     assert!(((p1.read()) == 2_f64));
     let mut p2: Ptr<i32> = v3.decay();
     assert!(((p2.read()) == 1));
-    assert!(({ ({ (*v3.borrow())[0_usize] } == 1) }));
-    assert!(({ ({ (*v3.borrow())[1_usize] } == 1) }));
+    assert!(({ (*v3.borrow())[0_usize] } == 1));
+    assert!(({ (*v3.borrow())[1_usize] } == 1));
     p2.write((99_f64 as i32));
     assert!(((p2.read()) == 99));
-    assert!(({ ({ (*v3.borrow())[0_usize] } == 99) }));
-    assert!(({ ({ (*v3.borrow())[1_usize] } == 1) }));
+    assert!(({ (*v3.borrow())[0_usize] } == 99));
+    assert!(({ (*v3.borrow())[1_usize] } == 1));
     p2.prefix_inc();
     p2.write(98);
-    assert!(({ ({ (*v3.borrow())[0_usize] } == 99) }));
-    assert!(({ ({ (*v3.borrow())[1_usize] } == 98) }));
+    assert!(({ (*v3.borrow())[0_usize] } == 99));
+    assert!(({ (*v3.borrow())[1_usize] } == 98));
     assert!(({ ((*v3.borrow()).capacity() == 100_usize) }));
     assert!(({ ((*v3.borrow()).len() == 100_usize) }));
     v3.with_mut(|__b0| {
@@ -471,7 +471,7 @@ fn main_0() -> i32 {
         v9.push(__a1)
     };
     field!(((v9[0_usize].read()).read()), x).write(2);
-    assert!(({ ({ (*a.borrow()).x } == 2) }));
+    assert!(({ (*a.borrow()).x } == 2));
     let v10: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2, 3])));
     let v11: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([4])));
     v10.as_pointer()
@@ -589,7 +589,7 @@ fn main_0() -> i32 {
     {
         last.with_mut(|__v| *__v = *__v + 1)
     };
-    assert!(({ ({ (*v15.borrow())[0_usize] } == 2) && ({ (*v15.borrow())[2_usize] } == 3) }));
+    assert!(({ (*v15.borrow())[0_usize] } == 2) && ({ (*v15.borrow())[2_usize] } == 3));
     let v16: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2, 3, 4, 5, 6, 7, 8])));
     let mut after_v16: Vec<i32> = Vec::from([0]);
     let inserted: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
@@ -611,10 +611,8 @@ fn main_0() -> i32 {
         ({ (*inserted_copy.borrow()).iter_deref() }).with_mut(|__v| *__v = *__v + 1)
     };
     assert!(
-        ({
-            (({ (*v16.borrow())[0_usize] } == 10) && ({ (*v16.borrow())[2_usize] } == 8))
-                && (after_v16[0_usize] == 0)
-        })
+        (({ (*v16.borrow())[0_usize] } == 10) && ({ (*v16.borrow())[2_usize] } == 8))
+            && (after_v16[0_usize] == 0)
     );
     return 0;
 }

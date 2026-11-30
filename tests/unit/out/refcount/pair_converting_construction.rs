@@ -162,8 +162,8 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(Celsius::new({ 1 }))),
         Rc::new(RefCell::new(Celsius::new({ 2 }))),
     )));
-    assert!(({ ({ (*(*from_ints.borrow()).0.borrow()).degrees } == 1) }));
-    assert!(({ ({ (*(*from_ints.borrow()).1.borrow()).degrees } == 2) }));
+    assert!(({ (*(*from_ints.borrow()).0.borrow()).degrees } == 1));
+    assert!(({ (*(*from_ints.borrow()).1.borrow()).degrees } == 2));
     let m: Value<Meters> = Rc::new(RefCell::new(Meters { value: 7 }));
     let from_operators: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(({ MetersImpl::to_i32(&m.as_pointer()) }))),
@@ -204,7 +204,7 @@ fn main_0() -> i32 {
             (((*ints.borrow()).1.as_pointer().read()) as i64),
         )),
     )));
-    assert!(({ ({ (*(*from_copied_pair.borrow()).0.borrow()).degrees } == 5) }));
+    assert!(({ (*(*from_copied_pair.borrow()).0.borrow()).degrees } == 5));
     assert!(({ ((*(*from_copied_pair.borrow()).1.borrow()) == 6_i64) }));
     let meters: Value<(Value<Meters>, Value<Meters>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((Meters { value: 8 }))),
@@ -232,9 +232,9 @@ fn main_0() -> i32 {
             (*celsius.borrow()).1.as_pointer(),
         ))),
     )));
-    assert!(({ ({ (*(*from_record_pair.borrow()).0.borrow()).id } == 10) }));
-    assert!(({ ({ (*(*from_record_pair.borrow()).1.borrow()).copied } == 11) }));
-    assert!(({ ({ (*(*from_record_pair.borrow()).1.borrow()).taken } == 0) }));
+    assert!(({ (*(*from_record_pair.borrow()).0.borrow()).id } == 10));
+    assert!(({ (*(*from_record_pair.borrow()).1.borrow()).copied } == 11));
+    assert!(({ (*(*from_record_pair.borrow()).1.borrow()).taken } == 0));
     let from_moved_record_pair: Value<(Value<Label>, Value<Owner>)> = Rc::new(RefCell::new(
         match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(Celsius::new({ 12 }))),
@@ -252,9 +252,9 @@ fn main_0() -> i32 {
             ),
         },
     ));
-    assert!(({ ({ (*(*from_moved_record_pair.borrow()).0.borrow()).id } == 12) }));
-    assert!(({ ({ (*(*from_moved_record_pair.borrow()).1.borrow()).taken } == 13) }));
-    assert!(({ ({ (*(*from_moved_record_pair.borrow()).1.borrow()).copied } == 0) }));
+    assert!(({ (*(*from_moved_record_pair.borrow()).0.borrow()).id } == 12));
+    assert!(({ (*(*from_moved_record_pair.borrow()).1.borrow()).taken } == 13));
+    assert!(({ (*(*from_moved_record_pair.borrow()).1.borrow()).copied } == 0));
     let from_by_value_pair: Value<(Value<Holder>, Value<Holder>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(<Holder as CppFrom<Celsius>>::cpp_from(
             (*celsius.borrow()).0.as_pointer(),
@@ -263,8 +263,8 @@ fn main_0() -> i32 {
             (*celsius.borrow()).1.as_pointer(),
         ))),
     )));
-    assert!(({ ({ (*(*from_by_value_pair.borrow()).0.borrow()).value } == 10) }));
-    assert!(({ ({ (*(*from_by_value_pair.borrow()).1.borrow()).value } == 11) }));
+    assert!(({ (*(*from_by_value_pair.borrow()).0.borrow()).value } == 10));
+    assert!(({ (*(*from_by_value_pair.borrow()).1.borrow()).value } == 11));
     let from_moved_by_value_pair: Value<(Value<Holder>, Value<Holder>)> = Rc::new(RefCell::new(
         match (Rc::new(RefCell::new((
             Rc::new(RefCell::new(Celsius::new({ 14 }))),
@@ -282,8 +282,8 @@ fn main_0() -> i32 {
             ),
         },
     ));
-    assert!(({ ({ (*(*from_moved_by_value_pair.borrow()).0.borrow()).value } == 14) }));
-    assert!(({ ({ (*(*from_moved_by_value_pair.borrow()).1.borrow()).value } == 15) }));
+    assert!(({ (*(*from_moved_by_value_pair.borrow()).0.borrow()).value } == 14));
+    assert!(({ (*(*from_moved_by_value_pair.borrow()).1.borrow()).value } == 15));
     let mut defaulted: Fallback = Fallback::new({ -1_i32 });
     assert!((defaulted.value == -1_i32));
     let from_defaulted_ctor: Value<(Value<Fallback>, Value<i64>)> = Rc::new(RefCell::new((
@@ -294,15 +294,15 @@ fn main_0() -> i32 {
             (((*ints.borrow()).1.as_pointer().read()) as i64),
         )),
     )));
-    assert!(({ ({ (*(*from_defaulted_ctor.borrow()).0.borrow()).value } == 5) }));
+    assert!(({ (*(*from_defaulted_ctor.borrow()).0.borrow()).value } == 5));
     assert!(({ ((*(*from_defaulted_ctor.borrow()).1.borrow()) == 6_i64) }));
     let counter: Value<Counter> = Rc::new(RefCell::new(Counter { hits: 3 }));
     let forwarded_mutable_ref: Value<(Value<Observer>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(Observer::new({ counter.as_pointer() }))),
         Rc::new(RefCell::new(0)),
     )));
-    assert!(({ ({ (*(*forwarded_mutable_ref.borrow()).0.borrow()).seen } == 3) }));
-    assert!(({ ({ (*counter.borrow()).hits } == 4) }));
+    assert!(({ (*(*forwarded_mutable_ref.borrow()).0.borrow()).seen } == 3));
+    assert!(({ (*counter.borrow()).hits } == 4));
     let from_template_ctor: Value<(Value<Tag>, Value<Tag>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(<Tag as CppFrom<Celsius>>::cpp_from(
             (*celsius.borrow()).0.as_pointer(),
@@ -311,17 +311,17 @@ fn main_0() -> i32 {
             (*celsius.borrow()).1.as_pointer(),
         ))),
     )));
-    assert!(({ ({ (*(*from_template_ctor.borrow()).0.borrow()).code } == 110) }));
-    assert!(({ ({ (*(*from_template_ctor.borrow()).1.borrow()).code } == 111) }));
+    assert!(({ (*(*from_template_ctor.borrow()).0.borrow()).code } == 110));
+    assert!(({ (*(*from_template_ctor.borrow()).1.borrow()).code } == 111));
     let lvalue_source: Value<Celsius> = Rc::new(RefCell::new(Celsius::new({ 16 })));
     let moved_source: Value<Celsius> = Rc::new(RefCell::new(Celsius::new({ 17 })));
     let forwarded_records: Value<(Value<Label>, Value<Owner>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(Label::new({ lvalue_source.as_pointer() }))),
         Rc::new(RefCell::new(Owner::new_2({ moved_source.as_pointer() }))),
     )));
-    assert!(({ ({ (*(*forwarded_records.borrow()).0.borrow()).id } == 16) }));
-    assert!(({ ({ (*(*forwarded_records.borrow()).1.borrow()).taken } == 17) }));
-    assert!(({ ({ (*(*forwarded_records.borrow()).1.borrow()).copied } == 0) }));
+    assert!(({ (*(*forwarded_records.borrow()).0.borrow()).id } == 16));
+    assert!(({ (*(*forwarded_records.borrow()).1.borrow()).taken } == 17));
+    assert!(({ (*(*forwarded_records.borrow()).1.borrow()).copied } == 0));
     let from_string_literals: Value<(Value<Name>, Value<Name>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(Name::new({
             Ptr::<i8>::from_string_literal(b"ab")
@@ -330,8 +330,8 @@ fn main_0() -> i32 {
             Ptr::<i8>::from_string_literal(b"cde")
         }))),
     )));
-    assert!(({ ({ (*(*from_string_literals.borrow()).0.borrow()).len } == 2) }));
-    assert!(({ ({ (*(*from_string_literals.borrow()).1.borrow()).len } == 3) }));
+    assert!(({ (*(*from_string_literals.borrow()).0.borrow()).len } == 2));
+    assert!(({ (*(*from_string_literals.borrow()).1.borrow()).len } == 3));
     return 0;
 }
 pub trait MetersImpl {

@@ -52,11 +52,7 @@ pub fn bump_decayed_8(a: Ptr<i32>) {
     ({ bump_ptr_7((a).clone()) });
 }
 pub fn fill_and_sum_9(a: Ptr<i32>, mut v: i32, out: Ptr<i32>) {
-    ({
-        let _a: Ptr<i32> = (a).clone();
-        let _v: i32 = v;
-        fill_3(_a, _v)
-    });
+    ({ fill_3((a).clone(), v) });
     let __rhs = ({ sum_twice_4((a).clone()) });
     out.write(__rhs);
 }
@@ -80,12 +76,10 @@ pub fn sum_points_11(p: Ptr<Point>) -> i32 {
 }
 pub fn shift_points_12(p: Ptr<Point>, mut d: i32) {
     {
-        let __rhs = d;
-        field!(elem!(p, 0), x).with_mut(|__v| *__v = *__v + __rhs)
+        field!(elem!(p, 0), x).with_mut(|__v| *__v = *__v + d)
     };
     {
-        let __rhs = d;
-        field!(elem!(p, 1), y).with_mut(|__v| *__v = *__v + __rhs)
+        field!(elem!(p, 1), y).with_mut(|__v| *__v = *__v + d)
     };
 }
 pub fn total_len_13(names: Ptr<Ptr<i8>>) -> i32 {
@@ -133,8 +127,8 @@ fn main_0() -> i32 {
     ])));
     assert!((({ sum_points_11(pts.decay(),) }) == 10));
     ({ shift_points_12(pts.decay(), 10) });
-    assert!(({ ({ (*pts.borrow())[(0) as usize].x } == 11) }));
-    assert!(({ ({ (*pts.borrow())[(1) as usize].y } == 14) }));
+    assert!(({ (*pts.borrow())[(0) as usize].x } == 11));
+    assert!(({ (*pts.borrow())[(1) as usize].y } == 14));
     assert!((({ sum_points_11(pts.decay(),) }) == 30));
     assert!((({ sum_decayed_6(arr.decay(),) }) == ({ sum_2(arr.decay(),) })));
     ({ bump_decayed_8(arr.decay()) });
@@ -168,9 +162,9 @@ fn main_0() -> i32 {
     (*rows.borrow_mut())[(0) as usize][(1) as usize] =
         { (*rows.borrow())[(0) as usize][(2) as usize] };
     elem!(q.offset((1) as isize).decay(), 0)
-        .write({ (elem!(q.offset((0) as isize).decay(), 1).read()) });
+        .write((elem!(q.offset((0) as isize).decay(), 1).read()));
     {
-        let __rhs = { (elem!(q.offset((0) as isize).decay(), 2).read()) };
+        let __rhs = (elem!(q.offset((0) as isize).decay(), 2).read());
         elem!(q.offset((1) as isize).decay(), 1).with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(

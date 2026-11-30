@@ -42,11 +42,10 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
             .collect::<Box<[_]>>(),
     )));
     if (N == 1) {
-        let __rhs = Complex {
+        y.decay().offset(0_usize).write(Complex {
             re: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.re),
             img: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.img),
-        };
-        y.decay().offset(0_usize).write(__rhs);
+        });
         return y.take();
     }
     let mut w: Option<Value<Box<[Complex]>>> = Some(Rc::new(RefCell::new(
@@ -85,14 +84,13 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
         let mut i: i32 = 0;
         'loop_: while (i < (N / 2)) {
             'for_body: {
-                let __rhs = Complex {
+                ({ (*A0.borrow()).decay().offset((i as usize)) }).write(Complex {
                     re: ({ (*a.upgrade().deref()).decay().offset(((i * 2) as usize)) })
                         .with(|__s| __s.re),
                     img: ({ (*a.upgrade().deref()).decay().offset(((i * 2) as usize)) })
                         .with(|__s| __s.img),
-                };
-                ({ (*A0.borrow()).decay().offset((i as usize)) }).write(__rhs);
-                let __rhs = Complex {
+                });
+                ({ (*A1.borrow()).decay().offset((i as usize)) }).write(Complex {
                     re: ({
                         (*a.upgrade().deref())
                             .decay()
@@ -105,8 +103,7 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
                             .offset((((i * 2) + 1) as usize))
                     })
                     .with(|__s| __s.img),
-                };
-                ({ (*A1.borrow()).decay().offset((i as usize)) }).write(__rhs);
+                });
             }
             i.postfix_inc();
         }
@@ -118,32 +115,33 @@ pub fn fft_3(a: Ptr<Option<Value<Box<[Complex]>>>>, mut N: i32) -> Option<Value<
         'loop_: while (k < (N / 2)) {
             'for_body: {
                 let mut yk: Complex = ({
-                    let _z1: Complex = (*y0.decay().offset((k as usize)).upgrade().deref());
-                    let _z2: Complex = ({
-                        let _z1: Complex = (*w.decay().offset((k as usize)).upgrade().deref());
-                        let _z2: Complex = (*y1.decay().offset((k as usize)).upgrade().deref());
-                        Product_0(_z1, _z2)
-                    });
-                    Sum_1(_z1, _z2)
+                    Sum_1(
+                        { (*y0.decay().offset((k as usize)).upgrade().deref()) },
+                        ({
+                            Product_0({ (*w.decay().offset((k as usize)).upgrade().deref()) }, {
+                                (*y1.decay().offset((k as usize)).upgrade().deref())
+                            })
+                        }),
+                    )
                 });
                 y.decay().offset((k as usize)).write(Complex {
                     re: yk.re,
                     img: yk.img,
                 });
                 let mut yk_n2: Complex = ({
-                    let _z1: Complex = (*y0.decay().offset((k as usize)).upgrade().deref());
-                    let _z2: Complex = ({
-                        Neg_2(
-                            ({
-                                let _z1: Complex =
-                                    (*w.decay().offset((k as usize)).upgrade().deref());
-                                let _z2: Complex =
-                                    (*y1.decay().offset((k as usize)).upgrade().deref());
-                                Product_0(_z1, _z2)
-                            }),
-                        )
-                    });
-                    Sum_1(_z1, _z2)
+                    Sum_1(
+                        { (*y0.decay().offset((k as usize)).upgrade().deref()) },
+                        ({
+                            Neg_2(
+                                ({
+                                    Product_0(
+                                        { (*w.decay().offset((k as usize)).upgrade().deref()) },
+                                        { (*y1.decay().offset((k as usize)).upgrade().deref()) },
+                                    )
+                                }),
+                            )
+                        }),
+                    )
                 });
                 y.decay().offset(((k + (N / 2)) as usize)).write(Complex {
                     re: yk_n2.re,
@@ -171,11 +169,10 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                let __rhs = Complex {
+                ({ (*a.borrow()).decay().offset((i as usize)) }).write(Complex {
                     re: ((i as f64) + 1_f64),
                     img: 0_f64,
-                };
-                ({ (*a.borrow()).decay().offset((i as usize)) }).write(__rhs);
+                });
             }
             i.postfix_inc();
         }
@@ -191,10 +188,13 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                let __rhs = ((b.decay().offset((i as usize)).with(|__s| __s.re).round()) as i32);
-                reals.decay().offset((i as usize)).write(__rhs);
-                let __rhs = ((b.decay().offset((i as usize)).with(|__s| __s.img).round()) as i32);
-                imgs.decay().offset((i as usize)).write(__rhs);
+                reals
+                    .decay()
+                    .offset((i as usize))
+                    .write(((b.decay().offset((i as usize)).with(|__s| __s.re).round()) as i32));
+                imgs.decay()
+                    .offset((i as usize))
+                    .write(((b.decay().offset((i as usize)).with(|__s| __s.img).round()) as i32));
             }
             i.prefix_inc();
         }

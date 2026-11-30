@@ -36,7 +36,7 @@ fn main_0() -> i32 {
         let mut p1: Ptr<i32> = (array).clone();
         'loop_: while ((p1.read()) >= 0) {
             'for_body: {
-                out += { (p1.read()) };
+                out += (p1.read());
             }
             p1.prefix_inc();
         }

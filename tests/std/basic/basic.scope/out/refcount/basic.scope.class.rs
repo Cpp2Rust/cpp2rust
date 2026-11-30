@@ -29,7 +29,7 @@ pub fn test_1() {
             p1_member_hides_namespace_variable_HasBalanceImpl::deposit(&object.as_pointer(), 3)
         }) == 10)
     );
-    assert!(({ ({ (*object.borrow()).balance } == 10) }));
+    assert!(({ (*object.borrow()).balance } == 10));
     assert!((balance_0.with(|rc| *rc.borrow()) == 50));
     assert!(
         (({
@@ -39,7 +39,7 @@ pub fn test_1() {
             )
         }) == 54)
     );
-    assert!(({ ({ (*object.borrow()).balance } == 10) }));
+    assert!(({ (*object.borrow()).balance } == 10));
     assert!((balance_0.with(|rc| *rc.borrow()) == 54));
 }
 thread_local!(
@@ -97,8 +97,7 @@ impl p1_member_hides_namespace_variable_HasBalanceImpl
 {
     fn deposit(&self, mut amount: i32) -> i32 {
         {
-            let __rhs = amount;
-            field!((*self), balance).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), balance).with_mut(|__v| *__v = *__v + amount)
         };
         return (*self).with(|__s| __s.balance);
     }
@@ -115,8 +114,7 @@ impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotalImpl
 {
     fn add(&self, mut amount: i32) -> i32 {
         {
-            let __rhs = amount;
-            field!((*self), held).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), held).with_mut(|__v| *__v = *__v + amount)
         };
         total_4.with(|rc| *rc.borrow_mut() += initial_3.with(|rc| *rc.borrow()));
         return (*self).with(|__s| __s.held);

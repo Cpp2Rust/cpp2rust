@@ -32,7 +32,7 @@ pub fn test_0() {
         Rc::new(RefCell::new(
             p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::new({ 4 }),
         ));
-    assert!(({ ({ (*object.borrow()).amount } == 5) }));
+    assert!(({ (*object.borrow()).amount } == 5));
     assert!(
         (({
             p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl::add(
@@ -41,7 +41,7 @@ pub fn test_0() {
             )
         }) == 25)
     );
-    assert!(({ ({ (*object.borrow()).amount } == 5) }));
+    assert!(({ (*object.borrow()).amount } == 5));
 }
 thread_local!(
     pub static rate_1: Value<i32> = Rc::new(RefCell::new(3));
@@ -68,8 +68,7 @@ pub fn test_5() {
         |mut amount: i32| -> i32 {
             amount *= 2;
             {
-                let __rhs = amount;
-                total.with_mut(|__v| *__v = *__v + __rhs)
+                total.with_mut(|__v| *__v = *__v + amount)
             };
             return amount;
         }

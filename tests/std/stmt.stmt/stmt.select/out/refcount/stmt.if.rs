@@ -86,7 +86,7 @@ pub fn test_6() {
         } else {
             (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
             ({ LifetimeTrackedImpl::use_(&guard.as_pointer()) });
-            assert!(({ ({ (*guard.borrow()).uses } == 1) }));
+            assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 0));
             assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
         }
@@ -102,7 +102,7 @@ pub fn test_6() {
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
             ({ LifetimeTrackedImpl::use_(&guard.as_pointer()) });
-            assert!(({ ({ (*guard.borrow()).uses } == 1) }));
+            assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 4));
             assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
         }
@@ -207,7 +207,7 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*self), uses).write({ _a0.with(|__s| __s.uses) });
+        field!((*self), uses).write(_a0.with(|__s| __s.uses));
         return (*self).clone();
     }
 }

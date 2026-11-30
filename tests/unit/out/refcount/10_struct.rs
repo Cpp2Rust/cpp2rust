@@ -90,16 +90,14 @@ pub trait GraphImpl {
 }
 impl GraphImpl for Ptr<Graph> {
     fn push(&self, mut src: u32, mut dst: u32) {
-        let __rhs = Ptr::alloc(GraphNode {
+        elem!((*self).with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
             dst: dst,
             next: (elem!((*self).with(|__s| __s.adj.clone()), src).read()),
-        });
-        elem!((*self).with(|__s| __s.adj.clone()), src).write(__rhs);
-        let __rhs = Ptr::alloc(GraphNode {
+        }));
+        elem!((*self).with(|__s| __s.adj.clone()), dst).write(Ptr::alloc(GraphNode {
             dst: src,
             next: (elem!((*self).with(|__s| __s.adj.clone()), dst).read()),
-        });
-        elem!((*self).with(|__s| __s.adj.clone()), dst).write(__rhs);
+        }));
     }
 }
 pub trait PartialImpl {

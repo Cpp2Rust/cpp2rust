@@ -38,8 +38,7 @@ fn main_0() -> i32 {
     let i4: Value<i32> = Rc::new(RefCell::new(2));
     let mut ref_3: Ptr<i32> = i3.as_pointer();
     let mut ref_4: Ptr<i32> = i4.as_pointer();
-    let __rhs = (ref_4.read());
-    ref_3.write(__rhs);
+    ref_3.write((ref_4.read()));
     write!(
         libcc2rs::cout(),
         "{:} {:}\n",

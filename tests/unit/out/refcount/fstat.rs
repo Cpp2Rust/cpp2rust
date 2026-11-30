@@ -64,7 +64,7 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    assert!(({ ({ (*st.borrow()).st_size } == (5 as ::libc::off_t)) }));
+    assert!(({ (*st.borrow()).st_size } == (5 as ::libc::off_t)));
     assert!((FdRegistry::close(fd) == 0));
     assert!(
         (match path.with_c_bytes(|__path| nix::unistd::unlink(__path)) {

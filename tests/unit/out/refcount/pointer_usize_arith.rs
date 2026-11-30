@@ -54,7 +54,7 @@ fn main_0() -> i32 {
         let mut it: Ptr<i32> = (p).clone();
         'loop_: while ({ (it).clone() } != { (end).clone() }) {
             'for_body: {
-                sum += { (it.read()) };
+                sum += (it.read());
             }
             it.prefix_inc();
         }

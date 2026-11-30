@@ -54,7 +54,7 @@ fn main_0() -> i32 {
     } else {
         1
     };
-    r += ({ sink_0((*it0.borrow()).clone()) });
+    r += ({ sink_0({ (*it0.borrow()).clone() }) });
     r += if (*end.borrow()) == (*end.borrow()) {
         0
     } else {

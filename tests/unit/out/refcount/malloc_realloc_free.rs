@@ -27,7 +27,7 @@ fn main_0() -> i32 {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    elem!(arr, i).write({ (i * 10) });
+                    elem!(arr, i).write((i * 10));
                 }
                 i.postfix_inc();
             }
@@ -41,12 +41,11 @@ fn main_0() -> i32 {
         .reinterpret_cast::<i32>();
         elem!(grow, 0).write(1);
         elem!(grow, 1).write(2);
-        let __rhs = libcc2rs::realloc_refcount(
+        grow = libcc2rs::realloc_refcount(
             (grow).to_any(),
             (4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)),
         )
         .reinterpret_cast::<i32>();
-        grow = __rhs;
         elem!(grow, 2).write(3);
         elem!(grow, 3).write(4);
         assert!(((elem!(grow, 0).read()) == 1));
@@ -89,7 +88,7 @@ fn main_0() -> i32 {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    elem!(arr, i).write({ (i * 10) });
+                    elem!(arr, i).write((i * 10));
                 }
                 i.postfix_inc();
             }
@@ -102,14 +101,13 @@ fn main_0() -> i32 {
                 .reinterpret_cast::<i32>();
         elem!(grow, 0).write(1);
         elem!(grow, 1).write(2);
-        let __rhs = ({
+        grow = ({
             prealloc.call(
                 (grow).to_any(),
                 (4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)),
             )
         })
         .reinterpret_cast::<i32>();
-        grow = __rhs;
         elem!(grow, 2).write(3);
         elem!(grow, 3).write(4);
         assert!(((elem!(grow, 0).read()) == 1));

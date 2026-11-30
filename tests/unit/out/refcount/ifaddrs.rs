@@ -90,7 +90,7 @@ fn main_0() -> i32 {
                 );
             }
         }
-        ifa = { ifa.with(|__s| __s.ifa_next.clone()) };
+        ifa = ifa.with(|__s| __s.ifa_next.clone());
     }
     assert!((found_loopback != 0));
     {

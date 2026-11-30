@@ -189,16 +189,10 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (9)) && ((a.keep) == (100)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (4)));
     let ra: *mut Partial = &mut a;
-    (unsafe {
-        let _o: *const Partial = &c;
-        Partial::copy_assign(&mut (*ra), _o)
-    });
+    (unsafe { Partial::copy_assign(&mut (*ra), &c) });
     assert!(((a.v) == (2)));
     let mut pa: *mut Partial = (&mut a as *mut Partial);
-    (unsafe {
-        let _o: *const Partial = &b;
-        Partial::copy_assign(&mut (*pa), _o)
-    });
+    (unsafe { Partial::copy_assign(&mut (*pa), &b) });
     assert!(((a.v) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (6)));
     let mut h: Holder = Holder {

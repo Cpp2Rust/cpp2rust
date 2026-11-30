@@ -82,87 +82,22 @@ fn main_0() -> i32 {
     let mut x: V = V { v: 1 };
     let mut y: V = V { v: 2 };
     let mut z: V = V { v: 1 };
-    assert!(
-        ({
-            let _a: V = x;
-            operator_eq_9(_a, z)
-        })
-    );
-    assert!(
-        ({
-            let _a: V = x;
-            operator_ne_10(_a, y)
-        })
-    );
-    assert!(
-        ({
-            let _a: V = x;
-            operator_lt_8(_a, y)
-        })
-    );
-    assert!(
-        ({
-            let _a: V = y;
-            operator_gt_11(_a, x)
-        })
-    );
-    assert!(
-        !({
-            let _a: V = y;
-            operator_lt_8(_a, x)
-        })
-    );
+    assert!(({ operator_eq_9(x, z,) }));
+    assert!(({ operator_ne_10(x, y,) }));
+    assert!(({ operator_lt_8(x, y,) }));
+    assert!(({ operator_gt_11(y, x,) }));
+    assert!(!({ operator_lt_8(y, x,) }));
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     let c: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
-    assert!(
-        ({
-            let _a: Ptr<S> = a.as_pointer();
-            operator_eq_1(_a, c.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _a: Ptr<S> = a.as_pointer();
-            operator_ne_2(_a, b.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _a: Ptr<S> = a.as_pointer();
-            operator_lt_0(_a, b.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _a: Ptr<S> = b.as_pointer();
-            operator_gt_3(_a, a.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _a: Ptr<S> = a.as_pointer();
-            operator_le_4(_a, c.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _a: Ptr<S> = a.as_pointer();
-            operator_ge_5(_a, c.as_pointer())
-        })
-    );
-    assert!(
-        !({
-            let _a: Ptr<S> = b.as_pointer();
-            operator_lt_0(_a, a.as_pointer())
-        })
-    );
-    assert!(
-        ({
-            let _a: Ptr<S> = a.as_pointer();
-            operator_lt_6(_a, 5)
-        })
-    );
+    assert!(({ operator_eq_1(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ operator_ne_2(a.as_pointer(), b.as_pointer(),) }));
+    assert!(({ operator_lt_0(a.as_pointer(), b.as_pointer(),) }));
+    assert!(({ operator_gt_3(b.as_pointer(), a.as_pointer(),) }));
+    assert!(({ operator_le_4(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ operator_ge_5(a.as_pointer(), c.as_pointer(),) }));
+    assert!(!({ operator_lt_0(b.as_pointer(), a.as_pointer(),) }));
+    assert!(({ operator_lt_6(a.as_pointer(), 5,) }));
     assert!(({ operator_lt_7(0, a.as_pointer(),) }));
     return 0;
 }

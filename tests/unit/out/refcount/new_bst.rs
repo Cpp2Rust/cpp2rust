@@ -68,14 +68,10 @@ fn main_0() -> i32 {
         right: Ptr::<node_t>::null(),
         value: 0,
     });
-    let __rhs = ({ insert_1((root).clone(), 1) });
-    root = __rhs;
-    let __rhs = ({ insert_1((root).clone(), 2) });
-    root = __rhs;
-    let __rhs = ({ insert_1((root).clone(), 3) });
-    root = __rhs;
-    let __rhs = ({ insert_1((root).clone(), 4) });
-    root = __rhs;
+    root = ({ insert_1((root).clone(), 1) });
+    root = ({ insert_1((root).clone(), 2) });
+    root = ({ insert_1((root).clone(), 3) });
+    root = ({ insert_1((root).clone(), 4) });
     let mut out: bool = (((((({ find_0((root).clone(), 0) }).with(|__s| __s.value) == 0)
         && (({ find_0((root).clone(), 1) }).with(|__s| __s.value) == 1))
         && (({ find_0((root).clone(), 2) }).with(|__s| __s.value) == 2))

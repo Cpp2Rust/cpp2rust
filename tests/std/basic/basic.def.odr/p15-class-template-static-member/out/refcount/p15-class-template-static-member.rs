@@ -99,8 +99,8 @@ fn main_0() -> i32 {
     ({ LifetimeTrackedImpl::use_(&member_4.with(|v| v.as_pointer())) });
     ({ b_use_int_6() });
     ({ b_use_long_7() });
-    assert!(({ ({ (*member_4.with(Value::clone).borrow()).uses } == 2) }));
-    assert!(({ ({ (*member_5.with(Value::clone).borrow()).uses } == 1) }));
+    assert!(({ (*member_4.with(Value::clone).borrow()).uses } == 2));
+    assert!(({ (*member_5.with(Value::clone).borrow()).uses } == 1));
     assert!(((member_4.with(|v| v.as_pointer())) == ({ b_int_address_8() })));
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
     assert!((copyCount_1.with(|rc| *rc.borrow()) == 0));
@@ -131,7 +131,7 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*self), uses).write({ _a0.with(|__s| __s.uses) });
+        field!((*self), uses).write(_a0.with(|__s| __s.uses));
         return (*self).clone();
     }
 }

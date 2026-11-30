@@ -45,13 +45,17 @@ pub struct Tally {
 pub fn RandomRoute_0(route: Ptr<Route>) -> i32 {
     if ((route.with(|__s| __s.path.first) % 2) != 0) {
         return ({
-            let _new_first: i32 = ({ PairImpl::SetSecond(&field_ptr!(route, path), 10) });
-            PairImpl::SetFirst(&field_ptr!(route, path), _new_first)
+            PairImpl::SetFirst(
+                &field_ptr!(route, path),
+                ({ PairImpl::SetSecond(&field_ptr!(route, path), 10) }),
+            )
         });
     } else {
         return ({
-            let _new_second: i32 = ({ PairImpl::SetFirst(&field_ptr!(route, path), -10_i32) });
-            PairImpl::SetSecond(&field_ptr!(route, path), _new_second)
+            PairImpl::SetSecond(
+                &field_ptr!(route, path),
+                ({ PairImpl::SetFirst(&field_ptr!(route, path), -10_i32) }),
+            )
         });
     }
     panic!("ub: non-void function does not return a value")
@@ -95,16 +99,16 @@ fn main_0() -> i32 {
     assert!((({ CounterImpl::Get(&pc,) }) == 3));
     assert!(({ CounterImpl::operator_eq(&c1.as_pointer(), c2.as_pointer(),) }));
     assert!(({ CounterImpl::operator_eq(&c2.as_pointer(), c1.as_pointer(),) }));
-    assert!(({ ({ (*c1.borrow()).calls } == 3) }));
-    assert!(({ ({ (*c2.borrow()).calls } == 2) }));
+    assert!(({ (*c1.borrow()).calls } == 3));
+    assert!(({ (*c2.borrow()).calls } == 2));
     let t: Value<Tally> = Rc::new(RefCell::new(Tally { calls: 0 }));
     let ct: Value<Tally> = Rc::new(RefCell::new(Tally { calls: 0 }));
     let rt: Ptr<Tally> = t.as_pointer();
     assert!((({ TallyImpl::SameNameBetweenConstAndNonConst_1(&t.as_pointer(),) }) == 1));
     assert!((({ TallyImpl::SameNameBetweenConstAndNonConst_2(&ct.as_pointer(),) }) == 2));
     assert!((({ TallyImpl::SameNameBetweenConstAndNonConst_2(&rt,) }) == 2));
-    assert!(({ ({ (*t.borrow()).calls } == 11) }));
-    assert!(({ ({ (*ct.borrow()).calls } == 10) }));
+    assert!(({ (*t.borrow()).calls } == 11));
+    assert!(({ (*ct.borrow()).calls } == 10));
     return 0;
 }
 pub trait CounterImpl {
@@ -144,22 +148,16 @@ impl PairImpl for Ptr<Pair> {
     fn Set(&self, field: Ptr<i32>, mut new_val: i32) -> i32 {
         ({ PairImpl::NOP(self) });
         let mut old_val: i32 = (field.read());
-        field.write({ new_val });
+        field.write(new_val);
         return old_val;
     }
     fn SetFirst(&self, mut new_first: i32) -> i32 {
         return (({ PairImpl::GetFirst(self) })
-            + ({
-                let _field: Ptr<i32> = field_ptr!((*self), first);
-                PairImpl::Set(self, _field, new_first)
-            }));
+            + ({ PairImpl::Set(self, field_ptr!((*self), first), new_first) }));
     }
     fn SetSecond(&self, mut new_second: i32) -> i32 {
         return (({ PairImpl::GetSecond(self) })
-            + ({
-                let _field: Ptr<i32> = field_ptr!((*self), second);
-                PairImpl::Set(self, _field, new_second)
-            }));
+            + ({ PairImpl::Set(self, field_ptr!((*self), second), new_second) }));
     }
 }
 pub trait RouteImpl {

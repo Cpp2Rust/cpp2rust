@@ -239,6 +239,19 @@ static void c_strings() {
   assert(strcmp(d, "hello") == 0);
 }
 
+// Rust only casts bools to integers.
+static double half(double x) { return x / 2; }
+
+static void bool_to_floating() {
+  bool b = true;
+  double d = b;
+  float f = b;
+  assert(d == 1 && f == 1);
+  assert((double)b + half(b) == 1.5);
+  b = 0.5;
+  assert(b);
+}
+
 int main() {
   size_t size = 1;
   assert(size == 1);
@@ -263,5 +276,6 @@ int main() {
   struct_fields();
   heap();
   c_strings();
+  bool_to_floating();
   return 0;
 }

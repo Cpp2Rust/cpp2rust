@@ -18,6 +18,14 @@ struct Val {
 
 static int sum(Val a, Val b) { return a.x + b.x; }
 
+// The callee writes a variable that an argument reads.
+static int *stored;
+static void store(int v) { *stored = v + 1; }
+static int twice(int &a, int b) {
+  a = b * 2;
+  return a;
+}
+
 int main() {
   int x1 = 1;
   const int x2 = 2;
@@ -29,5 +37,10 @@ int main() {
   acc += sum(static_cast<Val &&>(v), v);
   acc += sum((const Val &)v, v);
   assert(acc == 40);
+  int y = 1;
+  stored = &y;
+  store(y);
+  assert(y == 2);
+  assert(twice(y, y) == 4 && y == 4);
   return 0;
 }

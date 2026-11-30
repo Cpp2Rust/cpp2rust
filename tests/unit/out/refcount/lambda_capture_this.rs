@@ -21,9 +21,9 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { n: 0, step: 2 }));
     ({ SImpl::bump(&s.as_pointer(), 3) });
-    assert!(({ ({ (*s.borrow()).n } == 6) }));
+    assert!(({ (*s.borrow()).n } == 6));
     ({ SImpl::bump_via_method(&s.as_pointer(), 4) });
-    assert!(({ ({ (*s.borrow()).n } == 10) }));
+    assert!(({ (*s.borrow()).n } == 10));
     assert!((({ SImpl::read_scaled(&s.as_pointer(),) }) == 20));
     return 0;
 }
@@ -37,8 +37,7 @@ pub trait SImpl {
 impl SImpl for Ptr<S> {
     fn add(&self, mut k: i32) {
         {
-            let __rhs = k;
-            field!((*self), n).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), n).with_mut(|__v| *__v = *__v + k)
         };
     }
     fn scaled(&self) -> i32 {
@@ -51,8 +50,7 @@ impl SImpl for Ptr<S> {
             },
             |mut k: i32| {
                 {
-                    let __rhs = k;
-                    field!((*this_.borrow()), n).with_mut(|__v| *__v = *__v + __rhs)
+                    field!((*this_.borrow()), n).with_mut(|__v| *__v = *__v + k)
                 };
             }
         )));

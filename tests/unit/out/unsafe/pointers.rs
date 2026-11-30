@@ -32,11 +32,7 @@ pub unsafe fn Update_0(mut t: *mut Test) -> *mut Test {
     (unsafe { Test::update(&mut (*t), x, y) });
     x = (*t).x;
     y = (*t).x;
-    (unsafe {
-        let _x: i32 = x;
-        let _y: i32 = y;
-        Test::update(&mut (*t), _x, _y)
-    });
+    (unsafe { Test::update(&mut (*t), x, y) });
     return t;
 }
 pub fn main() {

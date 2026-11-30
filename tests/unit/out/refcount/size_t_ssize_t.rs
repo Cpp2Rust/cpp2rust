@@ -43,12 +43,12 @@ fn main_0() -> i32 {
             .wrapping_mul(2_usize) as usize)
             .wrapping_sub(10_usize))
     );
-    sz = { (sz).wrapping_add(1_usize) };
+    sz = (sz).wrapping_add(1_usize);
     assert!((sz == 21_usize));
     let mut fr: usize = ({
         add_sizes_0(
             ((::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)) as usize),
-            ((*ul.borrow()) as usize),
+            { ((*ul.borrow()) as usize) },
         )
     });
     assert!(
@@ -100,7 +100,7 @@ fn main_0() -> i32 {
         let mut i: usize = 0_usize;
         'loop_: while (i < count) {
             'for_body: {
-                data[(i) as usize] = { (((i).wrapping_mul(2_usize)) as i32) };
+                data[(i) as usize] = (((i).wrapping_mul(2_usize)) as i32);
             }
             i.postfix_inc();
         }

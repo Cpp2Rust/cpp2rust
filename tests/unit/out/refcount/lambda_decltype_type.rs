@@ -132,11 +132,12 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__Impl
         let mut i: i32 = (*self).with(|__s| __s.size);
         'loop_: while (i > 0)
             && ({
-                let _b: i32 = (array_elem!((*self), items, (i - 1)).read());
-                (*(*self).upgrade().deref()).cmp.call(v, _b)
+                (*(*self).upgrade().deref())
+                    .cmp
+                    .call(v, (array_elem!((*self), items, (i - 1)).read()))
             })
         {
-            array_elem!((*self), items, i).write({ (array_elem!((*self), items, (i - 1)).read()) });
+            array_elem!((*self), items, i).write((array_elem!((*self), items, (i - 1)).read()));
             i.postfix_dec();
         }
         array_elem!((*self), items, i).write(v);
@@ -153,11 +154,12 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__Impl
         let mut i: i32 = (*self).with(|__s| __s.size);
         'loop_: while (i > 0)
             && ({
-                let _b: i32 = (array_elem!((*self), items, (i - 1)).read());
-                (*(*self).upgrade().deref()).cmp.call(v, _b)
+                (*(*self).upgrade().deref())
+                    .cmp
+                    .call(v, (array_elem!((*self), items, (i - 1)).read()))
             })
         {
-            array_elem!((*self), items, i).write({ (array_elem!((*self), items, (i - 1)).read()) });
+            array_elem!((*self), items, i).write((array_elem!((*self), items, (i - 1)).read()));
             i.postfix_dec();
         }
         array_elem!((*self), items, i).write(v);

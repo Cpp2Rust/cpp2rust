@@ -48,8 +48,7 @@ fn main_0() -> i32 {
         },
         |mut x: i32| -> i32 {
             {
-                let __rhs = x;
-                c.with_mut(|__v| *__v = *__v + __rhs)
+                c.with_mut(|__v| *__v = *__v + x)
             };
             return (((*a.borrow()) + (*b.borrow())) + (c.read()));
         }

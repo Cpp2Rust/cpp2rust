@@ -91,11 +91,7 @@ fn main_0() -> i32 {
         __tmp_0.memset((0) as u8, 128usize);
         (__tmp_0).clone()
     };
-    ({
-        let _out: AnyPtr = (field_ptr!(c.as_pointer(), view)).to_any();
-        let _cap: usize = 128usize;
-        fill_1(_out, _cap)
-    });
+    ({ fill_1((field_ptr!(c.as_pointer(), view)).to_any(), 128usize) });
     assert!(((anon_0::h(field_ptr!(c.as_pointer(), view)).with(|__s| __s.code) as i32) == 2));
     assert!(
         (((elem!(

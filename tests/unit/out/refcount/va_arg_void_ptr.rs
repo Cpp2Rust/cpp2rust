@@ -27,13 +27,11 @@ pub fn registry_update_0(mut r: Ptr<registry>, field: field, __args: Box<[VaArg]
     'switch: {
         match { ((*field.borrow()) as u32) } {
             __v if __v == ((field_FIELD_SLOT as i32) as u32) => {
-                let __rhs = (*ap.borrow_mut()).arg::<AnyPtr>();
-                field!(r, slot).write(__rhs);
+                field!(r, slot).write((*ap.borrow_mut()).arg::<AnyPtr>());
                 break 'switch;
             }
             __v if __v == ((field_FIELD_LEVEL as i32) as u32) => {
-                let __rhs = (*ap.borrow_mut()).arg::<i64>();
-                field!(r, level).write(__rhs);
+                field!(r, level).write((*ap.borrow_mut()).arg::<i64>());
                 break 'switch;
             }
             _ => {
@@ -72,16 +70,14 @@ fn main_0() -> i32 {
             )
         }) == 0)
     );
-    assert!(({ ({ { (*r.borrow()).slot.clone() } } == { (payload.as_pointer()).to_any() }) }));
+    assert!(({ { (*r.borrow()).slot.clone() } } == { (payload.as_pointer()).to_any() }));
     assert!(
-        ({
-            (({ (*r.borrow()).slot.clone() }
-                .reinterpret_cast::<i32>()
-                .read())
-                == 7)
-        })
+        (({ (*r.borrow()).slot.clone() }
+            .reinterpret_cast::<i32>()
+            .read())
+            == 7)
     );
-    assert!(({ ({ (*r.borrow()).level } == 5_i64) }));
+    assert!(({ (*r.borrow()).level } == 5_i64));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

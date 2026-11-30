@@ -21,7 +21,8 @@ impl S {
         let __this: Value<S> = Rc::new(RefCell::new(Self { v: init }));
         let this: Ptr<S> = __this.as_pointer();
         ({ SImpl::mut_method(&this) });
-        total_0.with(|rc| *rc.borrow_mut() += ({ SImpl::const_method(&this) }));
+        let __rhs = ({ SImpl::const_method(&this) });
+        total_0.with(|rc| *rc.borrow_mut() += __rhs);
         Rc::try_unwrap(__this).ok().unwrap().into_inner()
     }
 }
@@ -69,7 +70,7 @@ fn main_0() -> i32 {
         let s: Value<S> = Rc::new(RefCell::new(S::new({ 3 })));
         let _dtor_s =
             std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-        assert!(({ ({ (*s.borrow()).v } == 4) }));
+        assert!(({ (*s.borrow()).v } == 4));
         assert!((total_0.with(|rc| *rc.borrow()) == 8));
     }
     assert!((total_0.with(|rc| *rc.borrow()) == 18));
@@ -97,7 +98,8 @@ impl SImpl for Ptr<S> {
     }
     fn destructor(&self) {
         ({ SImpl::mut_method(self) });
-        total_0.with(|rc| *rc.borrow_mut() += ({ SImpl::const_method(self) }));
+        let __rhs = ({ SImpl::const_method(self) });
+        total_0.with(|rc| *rc.borrow_mut() += __rhs);
     }
 }
 pub fn __cpp2rust_init_globals() {

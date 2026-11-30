@@ -18,7 +18,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < (*N.borrow())) {
             'for_body: {
-                arr1[(i) as usize] = { (i + arr2[(i) as usize]) };
+                arr1[(i) as usize] = (i + arr2[(i) as usize]);
             }
             i.prefix_inc();
         }

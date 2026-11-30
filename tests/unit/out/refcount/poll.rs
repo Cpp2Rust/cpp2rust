@@ -100,8 +100,8 @@ fn main_0() -> i32 {
             })
         } == 1)
     );
-    assert!(({ ((({ (*pfd.borrow())[(0) as usize].revents } as i32) & 1) != 0) }));
-    assert!(({ (({ (*pfd.borrow())[(1) as usize].revents } as i32) == 0) }));
+    assert!(((({ (*pfd.borrow())[(0) as usize].revents } as i32) & 1) != 0));
+    assert!((({ (*pfd.borrow())[(1) as usize].revents } as i32) == 0));
     let ch: Value<i8> = Rc::new(RefCell::new(0_i8));
     assert!(
         ({

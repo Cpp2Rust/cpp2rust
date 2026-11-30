@@ -1,8 +1,5 @@
-// panic: refcount
-
-// Valid C++: both temporaries live until two() returns. The refcount
-// translation binds each argument to a variable before the call, and that
-// drops its temporary.
+// Both temporaries live until two() returns, so the arguments are evaluated in
+// the call.
 
 #include <cstdio>
 #include <vector>

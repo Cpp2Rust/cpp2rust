@@ -263,7 +263,7 @@ fn main_0() -> i32 {
     let a: Value<Tracked> = Rc::new(RefCell::new(Tracked::new_1({ 1 })));
     let b: Value<Tracked> = Rc::new(RefCell::new(Tracked::new_1({ 2 })));
     cpp_swap!(a.as_pointer(), b.as_pointer());
-    assert!(({ ({ (*a.borrow()).v } == 2) && ({ (*b.borrow()).v } == 1) }));
+    assert!(({ (*a.borrow()).v } == 2) && ({ (*b.borrow()).v } == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let m1: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
     ({
@@ -426,12 +426,10 @@ fn main_0() -> i32 {
     ])));
     cpp_swap!(arr.decay().offset(0), arr.decay().offset(2));
     assert!(
-        ({
-            ({ (*arr.borrow())[(0) as usize].v } == 3) && ({ (*arr.borrow())[(2) as usize].v } == 1)
-        })
+        ({ (*arr.borrow())[(0) as usize].v } == 3) && ({ (*arr.borrow())[(2) as usize].v } == 1)
     );
     cpp_swap!(arr.decay().offset(1), arr.decay().offset(1));
-    assert!(({ ({ (*arr.borrow())[(1) as usize].v } == 2) }));
+    assert!(({ (*arr.borrow())[(1) as usize].v } == 2));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let vec_: Value<Vec<Tracked>> = Rc::new(RefCell::new(Vec::new()));
     {
@@ -443,7 +441,7 @@ fn main_0() -> i32 {
         (*vec_.borrow_mut()).push(__tmp_11);
     };
     cpp_swap!(vec_.decay().offset(0_usize), vec_.decay().offset(1_usize));
-    assert!(({ ({ (*vec_.borrow())[0_usize].v } == 5) && ({ (*vec_.borrow())[1_usize].v } == 4) }));
+    assert!(({ (*vec_.borrow())[0_usize].v } == 5) && ({ (*vec_.borrow())[1_usize].v } == 4));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let pairs: Value<Box<[Pair]>> = Rc::new(RefCell::new(Box::new([
         Pair {
@@ -463,26 +461,22 @@ fn main_0() -> i32 {
         field_ptr!(pairs.decay().offset(0), x),
         field_ptr!(p.as_pointer(), y)
     );
-    assert!(({ ({ (*pairs.borrow())[(0) as usize].x.v } == 11) && ({ (*p.borrow()).y.v } == 6) }));
+    assert!(({ (*pairs.borrow())[(0) as usize].x.v } == 11) && ({ (*p.borrow()).y.v } == 6));
     cpp_swap!(pairs.decay().offset(0), pairs.decay().offset(1));
     assert!(
-        ({
-            ({ (*pairs.borrow())[(0) as usize].x.v } == 8)
-                && ({ (*pairs.borrow())[(1) as usize].x.v } == 11)
-        })
+        ({ (*pairs.borrow())[(0) as usize].x.v } == 8)
+            && ({ (*pairs.borrow())[(1) as usize].x.v } == 11)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     cpp_swap!(field_ptr!(p.as_pointer(), x), field_ptr!(p.as_pointer(), y));
-    assert!(({ ({ (*p.borrow()).x.v } == 6) && ({ (*p.borrow()).y.v } == 10) }));
+    assert!(({ (*p.borrow()).x.v } == 6) && ({ (*p.borrow()).y.v } == 10));
     cpp_swap!(
         field_ptr!(pairs.decay().offset(0), x),
         field_ptr!(pairs.decay().offset(1), y)
     );
     assert!(
-        ({
-            ({ (*pairs.borrow())[(0) as usize].x.v } == 7)
-                && ({ (*pairs.borrow())[(1) as usize].y.v } == 8)
-        })
+        ({ (*pairs.borrow())[(0) as usize].x.v } == 7)
+            && ({ (*pairs.borrow())[(1) as usize].y.v } == 8)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let arrays: Value<Arrays> = Rc::new(RefCell::new(<Arrays>::default()));
@@ -618,7 +612,7 @@ fn main_0() -> i32 {
     let _dtor_c2 =
         std::mem::DropGuard::new(c2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     cpp_swap!(c1.as_pointer(), c2.as_pointer());
-    assert!(({ ({ (*c1.borrow()).v } == 2) && ({ (*c2.borrow()).v } == 1) }));
+    assert!(({ (*c1.borrow()).v } == 2) && ({ (*c2.borrow()).v } == 1));
     assert!(
         (copy_only_copies_1.with(|rc| *rc.borrow()) == 3)
             && (copy_only_dtors_2.with(|rc| *rc.borrow()) == 1)
@@ -633,7 +627,7 @@ fn main_0() -> i32 {
         field_ptr!(cp.as_pointer(), x),
         field_ptr!(cp.as_pointer(), y)
     );
-    assert!(({ ({ (*cp.borrow()).x.v } == 4) && ({ (*cp.borrow()).y.v } == 3) }));
+    assert!(({ (*cp.borrow()).x.v } == 4) && ({ (*cp.borrow()).y.v } == 3));
     assert!(
         (copy_only_copies_1.with(|rc| *rc.borrow()) == 6)
             && (copy_only_dtors_2.with(|rc| *rc.borrow()) == 2)
@@ -644,10 +638,7 @@ fn main_0() -> i32 {
     ])));
     cpp_swap!(carr.decay().offset(0), carr.decay().offset(1));
     assert!(
-        ({
-            ({ (*carr.borrow())[(0) as usize].v } == 6)
-                && ({ (*carr.borrow())[(1) as usize].v } == 5)
-        })
+        ({ (*carr.borrow())[(0) as usize].v } == 6) && ({ (*carr.borrow())[(1) as usize].v } == 5)
     );
     assert!(
         (copy_only_copies_1.with(|rc| *rc.borrow()) == 9)
@@ -660,7 +651,7 @@ fn main_0() -> i32 {
     let _dtor_mv2 =
         std::mem::DropGuard::new(mv2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     cpp_swap!(mv1.as_pointer(), mv2.as_pointer());
-    assert!(({ ({ (*mv1.borrow()).v } == 2) && ({ (*mv2.borrow()).v } == 1) }));
+    assert!(({ (*mv1.borrow()).v } == 2) && ({ (*mv2.borrow()).v } == 1));
     assert!(({ swapped_once_6() }));
     let mp: Value<MovedPair> = Rc::new(RefCell::new(MovedPair {
         x: Moved::new({ 3 }),
@@ -672,7 +663,7 @@ fn main_0() -> i32 {
         field_ptr!(mp.as_pointer(), x),
         field_ptr!(mp.as_pointer(), y)
     );
-    assert!(({ ({ (*mp.borrow()).x.v } == 4) && ({ (*mp.borrow()).y.v } == 3) }));
+    assert!(({ (*mp.borrow()).x.v } == 4) && ({ (*mp.borrow()).y.v } == 3));
     assert!(({ swapped_once_6() }));
     let marr: Value<Box<[Moved]>> = Rc::new(RefCell::new(Box::new([
         Moved::new({ 5 }),
@@ -680,14 +671,11 @@ fn main_0() -> i32 {
     ])));
     cpp_swap!(marr.decay().offset(0), marr.decay().offset(1));
     assert!(
-        ({
-            ({ (*marr.borrow())[(0) as usize].v } == 6)
-                && ({ (*marr.borrow())[(1) as usize].v } == 5)
-        })
+        ({ (*marr.borrow())[(0) as usize].v } == 6) && ({ (*marr.borrow())[(1) as usize].v } == 5)
     );
     assert!(({ swapped_once_6() }));
     cpp_swap!(mv1.as_pointer(), mv1.as_pointer());
-    assert!(({ ({ (*mv1.borrow()).v } == 2) }));
+    assert!(({ (*mv1.borrow()).v } == 2));
     assert!(({ swapped_once_6() }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let o1: Value<Owner> = Rc::new(RefCell::new(Owner {
@@ -698,8 +686,8 @@ fn main_0() -> i32 {
     }));
     cpp_swap!(o1.as_pointer(), o2.as_pointer());
     assert!(
-        ((({ { (*o1.borrow()).p.clone() } }).as_pointer().read()) == 2)
-            && ((({ { (*o2.borrow()).p.clone() } }).as_pointer().read()) == 1)
+        (({ (*o1.borrow()).p.clone() }.as_pointer().read()) == 2)
+            && (({ (*o2.borrow()).p.clone() }.as_pointer().read()) == 1)
     );
     return copies_0.with(|rc| *rc.borrow());
 }
@@ -714,10 +702,9 @@ impl ArraysImpl for Ptr<Arrays> {
             'loop_: while (__i0 != 2_usize) {
                 'for_body: {
                     ({
-                        let _o: Ptr<Tracked> = array_field_ptr!(_a0, a).offset((__i0) as isize);
                         TrackedImpl::copy_assign(
                             &array_field_ptr!((*self), a).offset((__i0) as isize),
-                            _o,
+                            array_field_ptr!(_a0, a).offset((__i0) as isize),
                         )
                     });
                 }
@@ -729,10 +716,9 @@ impl ArraysImpl for Ptr<Arrays> {
             'loop_: while (__i0 != 2_usize) {
                 'for_body: {
                     ({
-                        let _o: Ptr<Tracked> = array_field_ptr!(_a0, b).offset((__i0) as isize);
                         TrackedImpl::copy_assign(
                             &array_field_ptr!((*self), b).offset((__i0) as isize),
-                            _o,
+                            array_field_ptr!(_a0, b).offset((__i0) as isize),
                         )
                     });
                 }
@@ -747,10 +733,9 @@ impl ArraysImpl for Ptr<Arrays> {
             'loop_: while (__i0 != 2_usize) {
                 'for_body: {
                     ({
-                        let _o: Ptr<Tracked> = array_field_ptr!(_a0, a).offset((__i0) as isize);
                         TrackedImpl::move_assign(
                             &array_field_ptr!((*self), a).offset((__i0) as isize),
-                            _o,
+                            array_field_ptr!(_a0, a).offset((__i0) as isize),
                         )
                     });
                 }
@@ -762,10 +747,9 @@ impl ArraysImpl for Ptr<Arrays> {
             'loop_: while (__i0 != 2_usize) {
                 'for_body: {
                     ({
-                        let _o: Ptr<Tracked> = array_field_ptr!(_a0, b).offset((__i0) as isize);
                         TrackedImpl::move_assign(
                             &array_field_ptr!((*self), b).offset((__i0) as isize),
-                            _o,
+                            array_field_ptr!(_a0, b).offset((__i0) as isize),
                         )
                     });
                 }
@@ -784,7 +768,7 @@ impl CopyOnlyImpl for Ptr<CopyOnly> {
         (*copy_only_dtors_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     fn copy_assign(&self, o: Ptr<CopyOnly>) -> Ptr<CopyOnly> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         (*copy_only_copies_1.with(Value::clone).borrow_mut()).prefix_inc();
         return (*self).clone();
     }
@@ -795,14 +779,8 @@ pub trait CopyOnlyPairImpl {
 }
 impl CopyOnlyPairImpl for Ptr<CopyOnlyPair> {
     fn copy_assign(&self, _a0: Ptr<CopyOnlyPair>) -> Ptr<CopyOnlyPair> {
-        ({
-            let _o: Ptr<CopyOnly> = field_ptr!(_a0, x);
-            CopyOnlyImpl::copy_assign(&field_ptr!((*self), x), _o)
-        });
-        ({
-            let _o: Ptr<CopyOnly> = field_ptr!(_a0, y);
-            CopyOnlyImpl::copy_assign(&field_ptr!((*self), y), _o)
-        });
+        ({ CopyOnlyImpl::copy_assign(&field_ptr!((*self), x), field_ptr!(_a0, x)) });
+        ({ CopyOnlyImpl::copy_assign(&field_ptr!((*self), y), field_ptr!(_a0, y)) });
         return (*self).clone();
     }
     fn destructor(&self) {
@@ -817,12 +795,12 @@ pub trait MovedImpl {
 }
 impl MovedImpl for Ptr<Moved> {
     fn copy_assign(&self, o: Ptr<Moved>) -> Ptr<Moved> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
         return (*self).clone();
     }
     fn move_assign(&self, o: Ptr<Moved>) -> Ptr<Moved> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*move_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
         return (*self).clone();
@@ -838,25 +816,13 @@ pub trait MovedPairImpl {
 }
 impl MovedPairImpl for Ptr<MovedPair> {
     fn copy_assign(&self, _a0: Ptr<MovedPair>) -> Ptr<MovedPair> {
-        ({
-            let _o: Ptr<Moved> = field_ptr!(_a0, x);
-            MovedImpl::copy_assign(&field_ptr!((*self), x), _o)
-        });
-        ({
-            let _o: Ptr<Moved> = field_ptr!(_a0, y);
-            MovedImpl::copy_assign(&field_ptr!((*self), y), _o)
-        });
+        ({ MovedImpl::copy_assign(&field_ptr!((*self), x), field_ptr!(_a0, x)) });
+        ({ MovedImpl::copy_assign(&field_ptr!((*self), y), field_ptr!(_a0, y)) });
         return (*self).clone();
     }
     fn move_assign(&self, _a0: Ptr<MovedPair>) -> Ptr<MovedPair> {
-        ({
-            let _o: Ptr<Moved> = field_ptr!(_a0, x);
-            MovedImpl::move_assign(&field_ptr!((*self), x), _o)
-        });
-        ({
-            let _o: Ptr<Moved> = field_ptr!(_a0, y);
-            MovedImpl::move_assign(&field_ptr!((*self), y), _o)
-        });
+        ({ MovedImpl::move_assign(&field_ptr!((*self), x), field_ptr!(_a0, x)) });
+        ({ MovedImpl::move_assign(&field_ptr!((*self), y), field_ptr!(_a0, y)) });
         return (*self).clone();
     }
     fn destructor(&self) {
@@ -881,25 +847,13 @@ pub trait PairImpl {
 }
 impl PairImpl for Ptr<Pair> {
     fn copy_assign(&self, _a0: Ptr<Pair>) -> Ptr<Pair> {
-        ({
-            let _o: Ptr<Tracked> = field_ptr!(_a0, x);
-            TrackedImpl::copy_assign(&field_ptr!((*self), x), _o)
-        });
-        ({
-            let _o: Ptr<Tracked> = field_ptr!(_a0, y);
-            TrackedImpl::copy_assign(&field_ptr!((*self), y), _o)
-        });
+        ({ TrackedImpl::copy_assign(&field_ptr!((*self), x), field_ptr!(_a0, x)) });
+        ({ TrackedImpl::copy_assign(&field_ptr!((*self), y), field_ptr!(_a0, y)) });
         return (*self).clone();
     }
     fn move_assign(&self, _a0: Ptr<Pair>) -> Ptr<Pair> {
-        ({
-            let _o: Ptr<Tracked> = field_ptr!(_a0, x);
-            TrackedImpl::move_assign(&field_ptr!((*self), x), _o)
-        });
-        ({
-            let _o: Ptr<Tracked> = field_ptr!(_a0, y);
-            TrackedImpl::move_assign(&field_ptr!((*self), y), _o)
-        });
+        ({ TrackedImpl::move_assign(&field_ptr!((*self), x), field_ptr!(_a0, x)) });
+        ({ TrackedImpl::move_assign(&field_ptr!((*self), y), field_ptr!(_a0, y)) });
         return (*self).clone();
     }
 }
@@ -909,12 +863,12 @@ pub trait TrackedImpl {
 }
 impl TrackedImpl for Ptr<Tracked> {
     fn copy_assign(&self, o: Ptr<Tracked>) -> Ptr<Tracked> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
         return (*self).clone();
     }
     fn move_assign(&self, o: Ptr<Tracked>) -> Ptr<Tracked> {
-        field!((*self), v).write({ o.with(|__s| __s.v) });
+        field!((*self), v).write(o.with(|__s| __s.v));
         return (*self).clone();
     }
 }

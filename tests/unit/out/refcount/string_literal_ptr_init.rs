@@ -41,71 +41,61 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!(
-        ({
-            (((elem!(
-                {
-                    (*table_1.with(Value::clone).borrow())[(0) as usize]
-                        .name
-                        .clone()
-                },
-                0
-            )
-            .read()) as i32)
-                == ('f' as i32))
-        })
-    );
-    assert!(
-        ({
-            (((elem!(
-                {
-                    (*table_1.with(Value::clone).borrow())[(0) as usize]
-                        .name
-                        .clone()
-                },
-                4
-            )
-            .read()) as i32)
-                == ('t' as i32))
-        })
-    );
-    assert!(
-        ({
-            (({
+        (((elem!(
+            {
                 (*table_1.with(Value::clone).borrow())[(0) as usize]
+                    .name
+                    .clone()
+            },
+            0
+        )
+        .read()) as i32)
+            == ('f' as i32))
+    );
+    assert!(
+        (((elem!(
+            {
+                (*table_1.with(Value::clone).borrow())[(0) as usize]
+                    .name
+                    .clone()
+            },
+            4
+        )
+        .read()) as i32)
+            == ('t' as i32))
+    );
+    assert!(
+        (({
+            (*table_1.with(Value::clone).borrow())[(0) as usize]
+                .probe
+                .clone()
+        })
+        .is_null())
+    );
+    assert!(({ (*table_1.with(Value::clone).borrow())[(0) as usize].mask } == 16));
+    assert!(
+        (((elem!(
+            {
+                (*table_1.with(Value::clone).borrow())[(1) as usize]
+                    .name
+                    .clone()
+            },
+            0
+        )
+        .read()) as i32)
+            == ('s' as i32))
+    );
+    assert!(
+        (({
+            {
+                (*table_1.with(Value::clone).borrow())[(1) as usize]
                     .probe
                     .clone()
-            })
-            .is_null())
-        })
+            }
+            .call()
+        }) == 1)
     );
-    assert!(({ ({ (*table_1.with(Value::clone).borrow())[(0) as usize].mask } == 16) }));
-    assert!(
-        ({
-            (((elem!(
-                {
-                    (*table_1.with(Value::clone).borrow())[(1) as usize]
-                        .name
-                        .clone()
-                },
-                0
-            )
-            .read()) as i32)
-                == ('s' as i32))
-        })
-    );
-    assert!(
-        ({
-            (({
-                {
-                    (*table_1.with(Value::clone).borrow())[(1) as usize]
-                        .probe
-                        .clone()
-                }
-                .call()
-            }) == 1)
-        })
-    );
-    assert!(({ ({ (*table_1.with(Value::clone).borrow())[(1) as usize].mask } == 32) }));
+    assert!(({ (*table_1.with(Value::clone).borrow())[(1) as usize].mask } == 32));
     let mut tail: Ptr<i8> = (Ptr::<i8>::from_string_literal(b"ab.cd").offset(2));
     assert!((((elem!(tail, 0).read()) as i32) == ('.' as i32)));
     assert!((((elem!(tail, 1).read()) as i32) == ('c' as i32)));

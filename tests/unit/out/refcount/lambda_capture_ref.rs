@@ -62,7 +62,7 @@ fn main_0() -> i32 {
         },
         |mut i: usize, mut j: usize| {
             let mut t: u16 = (elem!(arr, j).read());
-            elem!(arr, j).write({ (elem!(arr, i).read()) });
+            elem!(arr, j).write((elem!(arr, i).read()));
             elem!(arr, i).write(t);
         }
     )));
@@ -76,8 +76,7 @@ fn main_0() -> i32 {
         },
         |mut x: i32| {
             {
-                let __rhs = { x };
-                t.with_mut(|__v| *__v = *__v + __rhs)
+                t.with_mut(|__v| *__v = *__v + x)
             };
         }
     )));
@@ -89,11 +88,11 @@ fn main_0() -> i32 {
             let y: Ptr<i32> = field_ptr!(s.as_pointer(), y);
         },
         |mut v: i32| {
-            y.write({ v });
+            y.write(v);
         }
     )));
     ({ (*set_y.borrow()).call(9) });
-    assert!(({ ({ (*s.borrow()).y } == 9) }));
+    assert!(({ (*s.borrow()).y } == 9));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

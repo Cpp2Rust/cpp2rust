@@ -118,8 +118,8 @@ thread_local!(
     ])));
 );
 pub fn check_local_static_5() {
-    assert!(({ ({ (*local_outer_6.with(Value::clone).borrow()).p1.clone() }).is_null() }));
-    assert!(({ ({ (*local_outer_6.with(Value::clone).borrow()).fn_.clone() }).is_null() }));
+    assert!(({ (*local_outer_6.with(Value::clone).borrow()).p1.clone() }).is_null());
+    assert!(({ (*local_outer_6.with(Value::clone).borrow()).fn_.clone() }).is_null());
     assert!(({ (*local_fn_7.with(Value::clone).borrow()).is_null() }));
     assert!(({ (*local_p_8.with(Value::clone).borrow()).is_null() }));
 }
@@ -139,11 +139,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!(({ (*static_fn_0.with(Value::clone).borrow()).is_null() }));
-    assert!(({ ({ (*static_outer_1.with(Value::clone).borrow()).p1.clone() }).is_null() }));
-    assert!(({ ({ (*static_outer_1.with(Value::clone).borrow()).p2.clone() }).is_null() }));
-    assert!(({ ({ (*static_outer_1.with(Value::clone).borrow()).cp.clone() }).is_null() }));
-    assert!(({ ({ (*static_outer_1.with(Value::clone).borrow()).pp.clone() }).is_null() }));
-    assert!(({ ({ (*static_outer_1.with(Value::clone).borrow()).fn_.clone() }).is_null() }));
+    assert!(({ (*static_outer_1.with(Value::clone).borrow()).p1.clone() }).is_null());
+    assert!(({ (*static_outer_1.with(Value::clone).borrow()).p2.clone() }).is_null());
+    assert!(({ (*static_outer_1.with(Value::clone).borrow()).cp.clone() }).is_null());
+    assert!(({ (*static_outer_1.with(Value::clone).borrow()).pp.clone() }).is_null());
+    assert!(({ (*static_outer_1.with(Value::clone).borrow()).fn_.clone() }).is_null());
     {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
@@ -157,14 +157,12 @@ fn main_0() -> i32 {
     }
     assert!(
         ({
-            ({
-                (*static_outer_1.with(Value::clone).borrow())
-                    .inner
-                    .name
-                    .clone()
-            })
-            .is_null()
+            (*static_outer_1.with(Value::clone).borrow())
+                .inner
+                .name
+                .clone()
         })
+        .is_null()
     );
     {
         let mut i: i32 = 0;
@@ -172,55 +170,47 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!(
                     ({
-                        ({
-                            (*static_inner_array_2.with(Value::clone).borrow())[(i) as usize]
-                                .name
-                                .clone()
-                        })
-                        .is_null()
+                        (*static_inner_array_2.with(Value::clone).borrow())[(i) as usize]
+                            .name
+                            .clone()
                     })
+                    .is_null()
                 );
             }
             i.prefix_inc();
         }
     }
-    assert!(({ ({ (*static_foo_3.with(Value::clone).borrow()).s2.clone() }).is_null() }));
-    assert!(({ ({ (*static_foo_3.with(Value::clone).borrow()).fn1.clone() }).is_null() }));
-    assert!(({ ({ (*static_foo_3.with(Value::clone).borrow()).fn2.clone() }).is_null() }));
-    assert!(({ ({ (*static_foo_3.with(Value::clone).borrow()).n } == 42) }));
+    assert!(({ (*static_foo_3.with(Value::clone).borrow()).s2.clone() }).is_null());
+    assert!(({ (*static_foo_3.with(Value::clone).borrow()).fn1.clone() }).is_null());
+    assert!(({ (*static_foo_3.with(Value::clone).borrow()).fn2.clone() }).is_null());
+    assert!(({ (*static_foo_3.with(Value::clone).borrow()).n } == 42));
     {
         let mut i: i32 = 0;
         'loop_: while (i < 2) {
             'for_body: {
                 assert!(
                     ({
-                        ({
-                            (*static_foo_array_4.with(Value::clone).borrow())[(i) as usize]
-                                .s2
-                                .clone()
-                        })
-                        .is_null()
+                        (*static_foo_array_4.with(Value::clone).borrow())[(i) as usize]
+                            .s2
+                            .clone()
                     })
+                    .is_null()
                 );
                 assert!(
                     ({
-                        ({
-                            (*static_foo_array_4.with(Value::clone).borrow())[(i) as usize]
-                                .fn1
-                                .clone()
-                        })
-                        .is_null()
+                        (*static_foo_array_4.with(Value::clone).borrow())[(i) as usize]
+                            .fn1
+                            .clone()
                     })
+                    .is_null()
                 );
                 assert!(
                     ({
-                        ({
-                            (*static_foo_array_4.with(Value::clone).borrow())[(i) as usize]
-                                .fn2
-                                .clone()
-                        })
-                        .is_null()
+                        (*static_foo_array_4.with(Value::clone).borrow())[(i) as usize]
+                            .fn2
+                            .clone()
                     })
+                    .is_null()
                 );
             }
             i.prefix_inc();

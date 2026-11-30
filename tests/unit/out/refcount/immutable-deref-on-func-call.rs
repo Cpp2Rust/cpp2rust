@@ -24,10 +24,7 @@ fn main_0() -> i32 {
     );
     field!(elem!(arr, 0), value).write(1);
     field!(elem!(arr, 1), value).write(2);
-    ({
-        let _other: Ptr<Item> = (arr.offset((1) as isize));
-        ItemImpl::foo(&arr.offset((0) as isize), _other)
-    });
+    ({ ItemImpl::foo(&arr.offset((0) as isize), (arr.offset((1) as isize))) });
     let mut result: i32 =
         (elem!(arr, 0).with(|__s| __s.value) + elem!(arr, 1).with(|__s| __s.value));
     arr.delete();

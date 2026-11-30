@@ -158,12 +158,7 @@ fn main_0() -> i32 {
         ({ CmpImpl::operator_cmp(&c3.as_pointer(), c4.as_pointer(),) })
             == std::cmp::Ordering::Greater
     );
-    assert!(
-        ({
-            let _arg0: Ptr<Cmp> = c1.as_pointer();
-            CmpImpl::operator_eq(&c1.as_pointer(), _arg0)
-        })
-    );
+    assert!(({ CmpImpl::operator_eq(&c1.as_pointer(), c1.as_pointer(),) }));
     assert!(
         ({ CmpImpl::operator_cmp(&c1.as_pointer(), c2.as_pointer(),) })
             == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
@@ -174,12 +169,7 @@ fn main_0() -> i32 {
         ({ BothImpl::operator_cmp(&b1.as_pointer(), b2.as_pointer(),) })
             == std::cmp::Ordering::Less
     );
-    assert!(
-        ({
-            let _arg0: Ptr<Both> = b2.as_pointer();
-            BothImpl::operator_eq(&b2.as_pointer(), _arg0)
-        })
-    );
+    assert!(({ BothImpl::operator_eq(&b2.as_pointer(), b2.as_pointer(),) }));
     let o1: Value<OrdOnly> = Rc::new(RefCell::new(OrdOnly { a: 1 }));
     let o2: Value<OrdOnly> = Rc::new(RefCell::new(OrdOnly { a: 2 }));
     assert!(
@@ -341,10 +331,7 @@ impl OuterImpl for Ptr<Outer> {
     fn operator_cmp(&self, _a0: Ptr<Outer>) -> std::cmp::Ordering {
         {
             let cmp: Value<std::cmp::Ordering> = Rc::new(RefCell::new(
-                ({
-                    let _arg0: Ptr<Inner> = field_ptr!(_a0, i);
-                    InnerImpl::operator_cmp(&field_ptr!((*self), i), _arg0)
-                }),
+                ({ InnerImpl::operator_cmp(&field_ptr!((*self), i), field_ptr!(_a0, i)) }),
             ));
             if !(({ (*cmp.borrow()) }) == std::cmp::Ordering::Equal) {
                 return (*cmp.borrow_mut());
@@ -362,10 +349,8 @@ impl OuterImpl for Ptr<Outer> {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     fn operator_eq(&self, _a0: Ptr<Outer>) -> bool {
-        return ({
-            let _arg0: Ptr<Inner> = field_ptr!(_a0, i);
-            InnerImpl::operator_eq(&field_ptr!((*self), i), _arg0)
-        }) && ({ (*self).with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
+        return ({ InnerImpl::operator_eq(&field_ptr!((*self), i), field_ptr!(_a0, i)) })
+            && ({ (*self).with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
     }
 }
 pub trait PtrMemberImpl {
@@ -401,10 +386,7 @@ impl SecondaryImpl for Ptr<Secondary> {
         return ({ (*self).with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
     }
     fn operator_ne(&self, _a0: Ptr<Secondary>) -> bool {
-        return !({
-            let _arg0: Ptr<Secondary> = (_a0).clone();
-            SecondaryImpl::operator_eq(&(*self), _arg0)
-        });
+        return !({ SecondaryImpl::operator_eq(&(*self), (_a0).clone()) });
     }
     fn operator_cmp(&self, _a0: Ptr<Secondary>) -> std::cmp::Ordering {
         {
@@ -419,16 +401,12 @@ impl SecondaryImpl for Ptr<Secondary> {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     fn operator_lt(&self, _a0: Ptr<Secondary>) -> bool {
-        return ({
-            let _arg0: Ptr<Secondary> = (_a0).clone();
-            SecondaryImpl::operator_cmp(&(*self), _arg0)
-        }) == std::cmp::Ordering::Less;
+        return ({ SecondaryImpl::operator_cmp(&(*self), (_a0).clone()) })
+            == std::cmp::Ordering::Less;
     }
     fn operator_ge(&self, _a0: Ptr<Secondary>) -> bool {
-        return ({
-            let _arg0: Ptr<Secondary> = (_a0).clone();
-            SecondaryImpl::operator_cmp(&(*self), _arg0)
-        }) != std::cmp::Ordering::Less;
+        return ({ SecondaryImpl::operator_cmp(&(*self), (_a0).clone()) })
+            != std::cmp::Ordering::Less;
     }
 }
 pub fn __cpp2rust_init_globals() {}

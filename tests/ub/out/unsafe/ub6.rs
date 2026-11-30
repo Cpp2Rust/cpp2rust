@@ -17,11 +17,7 @@ pub unsafe fn mkPair_0(x1: *mut i32, x2: *mut i32) -> Pair {
 }
 pub unsafe fn fill_1(arr: *mut Option<Box<[*mut i32]>>, n1: *mut i32) {
     let mut n2: i32 = (*n1);
-    let mut pair: Pair = (unsafe {
-        let _x1: *mut i32 = n1;
-        let _x2: *mut i32 = &mut n2;
-        mkPair_0(_x1, _x2)
-    });
+    let mut pair: Pair = (unsafe { mkPair_0(n1, &mut n2) });
     (*(*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)

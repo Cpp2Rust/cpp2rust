@@ -160,10 +160,7 @@ impl OuterImpl for Ptr<Outer> {
         field!((*self), values).with_mut(|__b0| {
             (*__b0) = field!(_a0, values).with_mut(std::mem::take);
         });
-        ({
-            let _arg0: Ptr<Inner> = field_ptr!(_a0, inner);
-            InnerImpl::move_assign(&field_ptr!((*self), inner), _arg0)
-        });
+        ({ InnerImpl::move_assign(&field_ptr!((*self), inner), field_ptr!(_a0, inner)) });
         {
             let mut __tmp_0 = { (array_field_ptr!((*self), name)).to_any() };
             __tmp_0.memcpy(&(array_field_ptr!(_a0, name)).to_any(), 8_usize);
