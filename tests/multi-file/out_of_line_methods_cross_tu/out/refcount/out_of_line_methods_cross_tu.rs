@@ -12,6 +12,12 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Default)]
+#[byte_size(4)]
+pub struct M {
+    #[offset(0)]
+    pub v: i32,
+}
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
@@ -68,6 +74,24 @@ fn main_0() -> i32 {
     ({ SImpl::set(&s.as_pointer(), 4) });
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 4));
     assert!((({ SImpl::add(&s.as_pointer(), 2,) }) == 6));
+    let m: Value<M> = Rc::new(RefCell::new({
+        let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
+        MImpl::construct(&__v.as_pointer(), { 2 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let n: Value<M> = Rc::new(RefCell::new({
+        let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
+        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    assert!(({ (*n.borrow()).v } == 2));
+    let mut c: M = {
+        let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
+        CopyConstructible::copy_constructor(&__v.as_pointer(), { n.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
+    assert!((c.v == 3));
+    assert!((({ move_m_1(5,) }) == 5));
     let derived: Value<Derived> = Rc::new(RefCell::new({
         let __v: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
         DerivedImpl::construct(&__v.as_pointer(), { 3 });
@@ -79,16 +103,40 @@ fn main_0() -> i32 {
         first: 7,
         second: 3,
     }));
-    assert!((({ pair_sum_1((pair.as_pointer()),) }) == 10));
+    assert!((({ pair_sum_2((pair.as_pointer()),) }) == 10));
     assert!((({ pair_diff_0((pair.as_pointer()),) }) == 4));
     return 0;
+}
+impl MoveConstructible for M {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<M>) {
+        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
+    }
+}
+impl CopyConstructible for M {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<M>) {
+        field!((*this), v).write((o.with(|__s| __s.v) + 1));
+    }
 }
 impl S {}
 impl Destructible for S {
     fn destroy(this: &Ptr<Self>) {}
 }
+impl M {}
+pub fn move_m_1(mut x: i32) -> i32 {
+    let m: Value<M> = Rc::new(RefCell::new({
+        let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
+        MImpl::construct(&__v.as_pointer(), { x });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let mut n: M = {
+        let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
+        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
+    return n.v;
+}
 impl Derived {}
-pub fn pair_sum_1(mut p: Ptr<Pair>) -> i32 {
+pub fn pair_sum_2(mut p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
 }
 impl Base for Derived {
@@ -104,6 +152,16 @@ pub trait DerivedImpl {
 impl DerivedImpl for Ptr<Derived> {
     fn construct(&self, mut factor: i32) {
         field!((*self), factor).write(factor);
+    }
+}
+pub trait MImpl {
+    fn construct(&self, mut x: i32) {
+        unimplemented!()
+    }
+}
+impl MImpl for Ptr<M> {
+    fn construct(&self, mut x: i32) {
+        field!((*self), v).write(x);
     }
 }
 pub trait SImpl {

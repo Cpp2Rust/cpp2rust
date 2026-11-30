@@ -16,6 +16,12 @@ impl S {
         return self.v;
     }
 }
+#[repr(C)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+pub struct M {
+    pub v: i32,
+}
+impl M {}
 pub unsafe trait Base {
     unsafe fn apply(&mut self, x: i32) -> i32;
 }
@@ -68,6 +74,24 @@ unsafe fn main_0() -> i32 {
     (unsafe { S::set(&mut s, 4) });
     assert!(((unsafe { S::get(&s,) }) == (4)));
     assert!(((unsafe { S::add(&mut s, 2,) }) == (6)));
+    let mut m: M = {
+        let mut __v: M = <M>::zero_init();
+        M::construct(&mut __v, { 2 });
+        __v
+    };
+    let mut n: M = {
+        let mut __v: M = <M>::zero_init();
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
+        __v
+    };
+    assert!(((n.v) == (2)));
+    let mut c: M = {
+        let mut __v: M = <M>::zero_init();
+        CopyConstructibleUnsafe::copy_constructor(&mut __v, { &n });
+        __v
+    };
+    assert!(((c.v) == (3)));
+    assert!(((unsafe { move_m_1(5,) }) == (5)));
     let mut derived: Derived = {
         let mut __v: Derived = <Derived>::zero_init();
         Derived::construct(&mut __v, { 3 });
@@ -79,13 +103,28 @@ unsafe fn main_0() -> i32 {
         first: 7,
         second: 3,
     };
-    assert!(((unsafe { pair_sum_1((&mut pair as *mut Pair).cast_const(),) }) == (10)));
+    assert!(((unsafe { pair_sum_2((&mut pair as *mut Pair).cast_const(),) }) == (10)));
     assert!(((unsafe { pair_diff_0((&mut pair as *mut Pair).cast_const(),) }) == (4)));
     return 0;
 }
 impl S {
     pub unsafe fn construct(&mut self, mut x: i32) {
         (&raw mut self.v).write(x);
+    }
+}
+impl M {
+    pub unsafe fn construct(&mut self, mut x: i32) {
+        (&raw mut self.v).write(x);
+    }
+}
+impl MoveConstructibleUnsafe for M {
+    unsafe fn move_constructor(&mut self, _a0: *mut M) {
+        (&raw mut self.v).write((*_a0).v);
+    }
+}
+impl CopyConstructibleUnsafe for M {
+    unsafe fn copy_constructor(&mut self, o: *const M) {
+        (&raw mut self.v).write((((*o).v) + (1)));
     }
 }
 impl Derived {
@@ -108,8 +147,22 @@ impl S {
         return self.v;
     }
 }
+impl M {}
+pub unsafe fn move_m_1(mut x: i32) -> i32 {
+    let mut m: M = {
+        let mut __v: M = <M>::zero_init();
+        M::construct(&mut __v, { x });
+        __v
+    };
+    let mut n: M = {
+        let mut __v: M = <M>::zero_init();
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
+        __v
+    };
+    return n.v;
+}
 impl Derived {}
-pub unsafe fn pair_sum_1(mut p: *const Pair) -> i32 {
+pub unsafe fn pair_sum_2(mut p: *const Pair) -> i32 {
     return (((*p).first) + ((*p).second));
 }
 unsafe impl Base for Derived {

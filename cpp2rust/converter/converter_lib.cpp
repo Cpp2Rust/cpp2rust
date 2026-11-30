@@ -694,11 +694,12 @@ static bool NeedsDefaultedMoveConstructor(const clang::CXXRecordDecl *decl) {
 
 bool IsConvertibleMoveConstructor(const clang::CXXConstructorDecl *ctor) {
   auto *parent = ctor->getParent();
-  if (!ctor->isMoveConstructor() || ctor->isDeleted() || !ctor->hasBody() ||
+  if (!ctor->isMoveConstructor() || ctor->isDeleted() ||
       !IsConvertibleImplicitMemberParent(parent)) {
     return false;
   }
-  return ctor->isUserProvided() || NeedsDefaultedMoveConstructor(parent);
+  return ctor->isUserProvided() ||
+         (ctor->hasBody() && NeedsDefaultedMoveConstructor(parent));
 }
 
 bool MovesRuleArg(clang::Expr *expr, unsigned arg_idx, clang::Expr *arg,
@@ -874,7 +875,8 @@ bool IsConvertedConstructor(const clang::CXXConstructorDecl *decl) {
       (decl->isImplicit() && !IsConvertibleImplicitMember(decl))) {
     return false;
   }
-  return !decl->isCopyOrMoveConstructor() || decl->hasBody();
+  return !decl->isCopyOrMoveConstructor() || decl->isUserProvided() ||
+         decl->hasBody();
 }
 
 bool IsDefaultedMoveConstructor(const clang::CXXConstructorDecl *ctor) {
@@ -2003,7 +2005,7 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
     return method->hasBody();
   }
   if (IsConvertibleImplicitMember(method)) {
-    return method->hasBody();
+    return method->hasBody() || method->isUserProvided();
   }
   // Compiler-generated members are covered by derived traits
   if (method->isImplicit()) {
