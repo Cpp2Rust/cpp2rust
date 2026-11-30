@@ -120,6 +120,8 @@ inline constexpr RecordTrait kCopyAssignable{
 inline constexpr RecordTrait kMoveAssignable{
     "MoveAssignable", "MoveAssignableUnsafe", "move_assign"};
 inline constexpr RecordTrait kSwappable{"Swappable", "SwappableUnsafe", "swap"};
+inline constexpr RecordTrait kDestructible{"Destructible", "DestructibleUnsafe",
+                                           "destroy"};
 inline constexpr RecordTrait kCopyable{"Copyable", "CopyableUnsafe", nullptr};
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
@@ -306,6 +308,10 @@ bool IsSameTypeComparison(const clang::FunctionDecl *fn,
 
 clang::CXXDestructorDecl *
 GetUserDefinedDestructor(const clang::CXXRecordDecl *decl);
+
+bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor);
+
+bool HasUserProvidedDestructor(const clang::CXXRecordDecl *decl);
 
 bool TypeNeedsDestruction(clang::QualType type);
 

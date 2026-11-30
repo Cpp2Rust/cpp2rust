@@ -753,8 +753,8 @@ bool Converter::VarTypeNeedsDestructor(clang::QualType type) const {
 }
 
 std::string Converter::StaticDestructorCall(const clang::VarDecl *decl) {
-  return std::format("DestructibleUnsafe::destroy(&raw mut "
-                     "*std::cell::LazyCell::force_mut(&mut *&raw mut {}))",
+  return std::format("DestructibleUnsafe::destroy("
+                     "std::cell::LazyCell::force_mut(&mut *&raw mut {}))",
                      GetNamedDeclAsString(decl));
 }
 
@@ -762,10 +762,11 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
   if (!NeedsScopedDestructor(decl)) {
     return;
   }
-  StrCat(token::kSemiColon,
-         std::format("let _dtor_{0} = std::mem::DropGuard::new(&raw mut {0}, "
-                     "|__p| unsafe {{ DestructibleUnsafe::destroy(__p) }})",
-                     GetNamedDeclAsString(decl)));
+  StrCat(
+      token::kSemiColon,
+      std::format("let _dtor_{0} = std::mem::DropGuard::new(&raw mut {0}, "
+                  "|__p| unsafe {{ DestructibleUnsafe::destroy(&mut *__p) }})",
+                  GetNamedDeclAsString(decl)));
 }
 
 bool Converter::RecordDerivesDefault(const clang::RecordDecl *decl) {
@@ -1049,24 +1050,13 @@ void Converter::ConvertCXXRecordMethods(clang::CXXRecordDecl *decl) {
       decl, std::format("{} {}", keyword::kImpl, GetRecordName(decl)),
       IsEmittableMethod);
   ConvertCopyOrMoveTraitImpls(decl, IsEmittableMethod);
-
-  if (GetUserDefinedDestructor(decl) || !HasFieldsNeedingDestruction(decl)) {
-    return;
-  }
-  StrCat(keyword::kImpl, GetRecordName(decl));
-  PushBrace impl_brace(*this);
-  StrCat(keyword::kPub, keyword_unsafe_, keyword::kFn, kDestructorName,
-         "(&mut self)");
-  PushBrace fn_brace(*this);
-  StrCat(DestroyMembers(decl));
 }
 
 std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
     auto name = GetNamedDeclAsString(field);
-    out +=
-        std::format("DestructibleUnsafe::destroy(&raw mut self.{});\n", name);
+    out += std::format("DestructibleUnsafe::destroy(&mut self.{});\n", name);
   }
   return out;
 }
@@ -1222,11 +1212,11 @@ bool Converter::ConvertOutOfLineMethod(clang::CXXMethodDecl *decl) {
 }
 
 std::string Converter::GetMethodName(const clang::CXXMethodDecl *decl) {
-  if (clang::isa<clang::CXXDestructorDecl>(decl)) {
-    return kDestructorName;
-  }
   if (auto *trait = GetRecordTrait(decl)) {
     return trait->method;
+  }
+  if (clang::isa<clang::CXXDestructorDecl>(decl)) {
+    return kDestructorName;
   }
   if (const char *name = GetCopyOrMoveName(decl);
       name && CanUseCopyOrMoveName(decl, name)) {
@@ -4415,10 +4405,10 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
     StrCat(
         std::format("for __i in (0..libcc2rs::malloc_usable_size(__p as *mut "
                     "::libc::c_void) / ::std::mem::size_of::<{0}>()).rev() {{ "
-                    "DestructibleUnsafe::destroy(__p.add(__i)); }}",
+                    "DestructibleUnsafe::destroy(&mut *__p.add(__i)); }}",
                     record_name));
   } else {
-    StrCat("DestructibleUnsafe::destroy(__p)", token::kSemiColon);
+    StrCat("DestructibleUnsafe::destroy(&mut *__p)", token::kSemiColon);
   }
   EmitDeallocation(expr, "__p");
   return false;
@@ -5013,8 +5003,12 @@ std::string Converter::GetRecordName(const clang::NamedDecl *decl) const {
 std::vector<const char *>
 Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   if (decl->isUnion()) {
-    std::vector<const char *> union_attrs = {
-        "Copy", "Clone", "FnPtrArg", "VaArg", "ZeroInitializationUnsafe"};
+    std::vector<const char *> union_attrs = {"Copy",
+                                             "Clone",
+                                             "FnPtrArg",
+                                             "VaArg",
+                                             "ZeroInitializationUnsafe",
+                                             "DestructibleUnsafe"};
     AddCopyAndMoveDerives(decl, union_attrs);
     return union_attrs;
   }
@@ -5040,7 +5034,8 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   }
 
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      cxx && RecordNeedsDestruction(cxx)) {
+      !cxx ||
+      (!HasUserProvidedDestructor(cxx) && !HasFieldsNeedingDestruction(cxx))) {
     struct_attrs.emplace_back("DestructibleUnsafe");
   }
 
@@ -5323,7 +5318,8 @@ void Converter::ConvertVirtualMethods(clang::CXXRecordDecl *decl) {
   bool any = false;
   Buffer buf(*this);
   for (auto *method : decl->methods()) {
-    if (!method->isImplicit() && method->isVirtual()) {
+    if (!method->isImplicit() && method->isVirtual() &&
+        !GetRecordTrait(method)) {
       any = true;
       VisitCXXMethodDecl(method);
     }

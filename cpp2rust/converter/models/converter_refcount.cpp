@@ -984,14 +984,14 @@ void ConverterRefCount::EmitScopedDestructor(const clang::VarDecl *decl) {
   }
   StrCat(token::kSemiColon,
          std::format("let _dtor_{0} = std::mem::DropGuard::new({0}.clone(), "
-                     "|__p| Destructible::destroy(__p.as_pointer()))",
+                     "|__p| Destructible::destroy(&__p.as_pointer()))",
                      GetNamedDeclAsString(decl)));
 }
 
 std::string
 ConverterRefCount::StaticDestructorCall(const clang::VarDecl *decl) {
   return std::format(
-      "Destructible::destroy({}.with(Value::clone).as_pointer())",
+      "Destructible::destroy(&{}.with(Value::clone).as_pointer())",
       GetNamedDeclAsString(decl));
 }
 
@@ -2085,9 +2085,9 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
          token::kSemiColon);
   if (expr->isArrayForm()) {
     StrCat("for __i in (0..__p.len()).rev() { "
-           "Destructible::destroy(__p.offset(__i as isize)); }");
+           "Destructible::destroy(&__p.offset(__i as isize)); }");
   } else {
-    StrCat("Destructible::destroy(__p.clone());");
+    StrCat("Destructible::destroy(&__p);");
   }
   StrCat("__p.delete();");
   return false;
@@ -2328,7 +2328,8 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
   std::vector<const char *> attrs;
 
   if (decl->isUnion()) {
-    std::vector<const char *> union_attrs = {"VaArg", "FnPtrArg"};
+    std::vector<const char *> union_attrs = {"VaArg", "FnPtrArg",
+                                             "Destructible"};
     AddCopyAndMoveDerives(decl, union_attrs);
     return union_attrs;
   }
@@ -2357,7 +2358,8 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
   }
 
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      cxx && RecordNeedsDestruction(cxx)) {
+      !cxx ||
+      (!HasUserProvidedDestructor(cxx) && !HasFieldsNeedingDestruction(cxx))) {
     attrs.emplace_back("Destructible");
   }
 
@@ -3757,20 +3759,13 @@ void ConverterRefCount::ConvertCXXRecordMethods(clang::CXXRecordDecl *decl) {
     }
   });
   ConvertCopyOrMoveTraitImpls(decl, IsEmittableMethod);
-
-  if (!GetUserDefinedDestructor(decl) && HasFieldsNeedingDestruction(decl)) {
-    MethodsOnPtrFor(decl).trait.body +=
-        std::format("fn {}(&self);\n", kDestructorName);
-    MethodsOnPtrFor(decl).impl.body += std::format(
-        "fn {}(&self) {{ {} }}\n", kDestructorName, DestroyMembers(decl));
-  }
 }
 
 std::string
 ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
-    out += std::format("Destructible::destroy(field_ptr!(self, {}));\n",
+    out += std::format("Destructible::destroy(&field_ptr!(this, {}));\n",
                        GetNamedDeclAsString(field));
   }
   return out;
