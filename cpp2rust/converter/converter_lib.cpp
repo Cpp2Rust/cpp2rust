@@ -1071,7 +1071,11 @@ bool IsReturnSlotCall(const clang::Expr *expr) {
 }
 
 const clang::Expr *GetPlacementInitializer(const clang::Expr *init) {
-  if (auto *call = IgnorePlacementWrappers(init); IsReturnSlotCall(call)) {
+  auto *call = IgnorePlacementWrappers(init);
+  if (auto *bind = clang::dyn_cast<clang::CXXBindTemporaryExpr>(call)) {
+    call = bind->getSubExpr();
+  }
+  if (IsReturnSlotCall(call)) {
     return call;
   }
   return GetInPlaceConstruct(init);
