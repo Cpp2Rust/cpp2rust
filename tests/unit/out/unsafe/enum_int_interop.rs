@@ -27,6 +27,7 @@ pub const Tag_TAG_TWO: Tag = 2;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

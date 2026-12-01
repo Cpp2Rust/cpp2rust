@@ -15,6 +15,7 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -36,6 +37,7 @@ impl Degrees {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

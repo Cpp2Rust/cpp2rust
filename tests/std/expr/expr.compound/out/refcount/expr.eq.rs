@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -40,6 +41,7 @@ pub fn test_0() {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -58,7 +60,9 @@ pub fn test_1() {
     assert!((null_pm != first_pm));
     assert!(!(null_pm == first_pm));
 }
-#[derive(VaArg, FnPtrArg, Destructible, Copyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg, FnPtrArg, Destructible, TriviallyCopyable, Copyable, ByteRepr, Clone, ZeroInitialization,
+)]
 #[byte_size(4)]
 pub struct p4_5_members_of_same_union_HasTwoIntMembers {
     #[offset(0)]
@@ -96,6 +100,7 @@ pub fn test_2() {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

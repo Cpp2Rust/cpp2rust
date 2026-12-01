@@ -10,7 +10,9 @@ pub type Width_enum = u32;
 pub const Width_enum_W_64: Width_enum = 0;
 pub const Width_enum_W_32: Width_enum = 1;
 pub const Width_enum_W_16: Width_enum = 2;
-#[derive(VaArg, FnPtrArg, Destructible, Copyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg, FnPtrArg, Destructible, TriviallyCopyable, Copyable, ByteRepr, Clone, ZeroInitialization,
+)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]
@@ -40,7 +42,16 @@ impl Default for anon_0 {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct Sink {

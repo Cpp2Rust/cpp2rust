@@ -11,7 +11,14 @@ pub unsafe fn pick_0(mut x: i32) -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    CopyableUnsafe,
 )]
 pub struct S {
     pub j: i32,

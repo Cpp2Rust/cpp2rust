@@ -3,11 +3,13 @@
 
 use crate::{
     ByteRepr, Copyable, Destructible, Ptr, Record, Sockaddr, SockaddrIn, SockaddrIn6,
-    SockaddrStorage, ZeroInitialization,
+    SockaddrStorage, TriviallyCopyable, ZeroInitialization,
 };
 use std::mem::{offset_of, size_of};
 
-#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, Copyable, Destructible)]
+#[derive(
+    Clone, Default, Record, ByteRepr, ZeroInitialization, Copyable, Destructible, TriviallyCopyable,
+)]
 #[byte_size(size_of::<::libc::ifaddrs>())]
 pub struct Ifaddrs {
     #[offset(offset_of!(::libc::ifaddrs, ifa_next))]

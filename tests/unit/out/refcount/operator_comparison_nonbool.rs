@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -60,6 +61,7 @@ pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -77,6 +79,7 @@ pub struct Result {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -94,6 +97,7 @@ pub struct Custom {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -122,6 +126,7 @@ impl CppEq for Mixed {
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -140,6 +145,7 @@ pub struct MyBool {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -201,6 +207,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

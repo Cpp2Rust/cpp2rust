@@ -11,7 +11,9 @@ use crate::reinterpret::{ByteRepr, with_scratch};
 
 // The element types of C strings: `char` and `signed char` map to `i8`,
 // `unsigned char` to `u8`.
-pub trait CChar: Copy + Default + PartialEq + ByteRepr + 'static {
+pub trait CChar:
+    Copy + Default + PartialEq + ByteRepr + crate::TriviallyCopyable + 'static
+{
     fn to_byte(self) -> u8;
     fn from_byte(b: u8) -> Self;
     // Calls `f` with `buf` viewed as a slice of `Self`; changes are copied back.

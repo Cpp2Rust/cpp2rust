@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -24,7 +25,16 @@ pub struct Chunk {
     pub data: i32,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct Writer {
@@ -143,6 +153,7 @@ pub fn self_ref_push_6(mut comps: Ptr<Vec<Chunk>>) {
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
 )]
 #[cpp_from(i32, construct_1, value)]
@@ -365,7 +376,17 @@ pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
         v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_14));
     };
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
+)]
 #[byte_size(24)]
 pub struct Plain {
     #[offset(0)]
@@ -407,6 +428,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

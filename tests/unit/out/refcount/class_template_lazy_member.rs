@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -32,6 +33,7 @@ pub struct Point {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -49,6 +51,7 @@ pub struct Box_int_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -67,6 +70,7 @@ pub struct Box_Point_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -84,6 +88,7 @@ pub struct Deduced_int_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

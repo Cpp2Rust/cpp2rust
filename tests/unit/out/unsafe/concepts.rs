@@ -19,6 +19,7 @@ const _: () = assert!(
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

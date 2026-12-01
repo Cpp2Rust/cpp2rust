@@ -20,6 +20,7 @@ pub unsafe fn first_0() -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -41,6 +42,7 @@ pub unsafe fn second_2() -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

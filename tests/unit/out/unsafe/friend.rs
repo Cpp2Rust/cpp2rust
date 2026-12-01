@@ -26,6 +26,7 @@ pub unsafe fn scaled_3(v: *const V, mut k: f64) -> f64 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -49,6 +50,7 @@ pub unsafe fn get_4(w: *const W_int_) -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -66,6 +68,7 @@ pub unsafe fn get_5(w: *const W_long_) -> i64 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -80,6 +83,7 @@ pub struct W_long_ {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

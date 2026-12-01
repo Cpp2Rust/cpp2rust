@@ -980,6 +980,14 @@ bool HasDefaultedCopyConstructor(const clang::RecordDecl *decl) {
   return HasCallableCopyConstructor(cxx);
 }
 
+bool IsTriviallyCopyable(const clang::RecordDecl *decl) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  if (!cxx) {
+    return true;
+  }
+  return cxx->isTriviallyCopyable();
+}
+
 bool RecordHasOnlyReferenceFields(const clang::RecordDecl *decl) {
   for (auto *field : decl->fields()) {
     if (!field->getType()->isReferenceType()) {

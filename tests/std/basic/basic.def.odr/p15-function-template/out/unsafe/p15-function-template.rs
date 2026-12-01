@@ -168,6 +168,7 @@ unsafe fn main_0() -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -206,6 +207,7 @@ pub unsafe fn b_count_local_15() -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

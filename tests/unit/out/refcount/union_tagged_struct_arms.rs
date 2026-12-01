@@ -11,7 +11,16 @@ pub const Choice_enum_C_LIST: Choice_enum = 1;
 pub const Choice_enum_C_LETTERS: Choice_enum = 2;
 pub const Choice_enum_C_INTEGERS: Choice_enum = 3;
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
+    Default,
 )]
 #[byte_size(24)]
 pub struct anon_1 {
@@ -32,6 +41,7 @@ pub struct anon_1 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -55,6 +65,7 @@ pub struct anon_2 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -71,7 +82,9 @@ pub struct anon_3 {
     #[offset(32)]
     pub width: i32,
 }
-#[derive(VaArg, FnPtrArg, Destructible, Copyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg, FnPtrArg, Destructible, TriviallyCopyable, Copyable, ByteRepr, Clone, ZeroInitialization,
+)]
 #[byte_size(40)]
 pub struct anon_0 {
     #[offset(0)]
@@ -98,7 +111,16 @@ impl Default for anon_0 {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
+    Default,
 )]
 #[byte_size(48)]
 pub struct Branch {

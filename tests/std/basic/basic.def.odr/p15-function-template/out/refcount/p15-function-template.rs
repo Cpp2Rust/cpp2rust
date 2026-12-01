@@ -182,6 +182,7 @@ fn main_0() -> i32 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -224,6 +225,7 @@ pub fn b_count_local_15() -> i32 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

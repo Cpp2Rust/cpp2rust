@@ -6,7 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
+)]
 #[byte_size(16)]
 pub struct p2_pointer_to_array_member_HasIntArray {
     #[offset(0)]
@@ -49,6 +59,7 @@ pub fn test_0() {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -88,6 +99,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -128,6 +140,7 @@ pub fn test_3() {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -139,7 +152,16 @@ pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
     pub second: i32,
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
 )]
 #[byte_size(8)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {

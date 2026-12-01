@@ -14,6 +14,7 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -26,7 +27,14 @@ pub unsafe fn sum_inner_0(mut i: *mut Inner) -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+    Copy,
+    Clone,
+    FnPtrArg,
+    VaArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    CopyableUnsafe,
 )]
 pub union anon_1 {
     pub inner: Inner,
@@ -45,6 +53,7 @@ impl Default for anon_1 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

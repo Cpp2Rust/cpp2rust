@@ -29,7 +29,14 @@ pub static mut depends_on_call_6: std::cell::LazyCell<i32> = std::cell::LazyCell
 });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    CopyableUnsafe,
 )]
 pub struct Ctor {
     pub v: i32,
@@ -90,6 +97,7 @@ pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -111,7 +119,14 @@ static mut local_ctor_14: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|
 });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    CopyableUnsafe,
 )]
 pub struct Singleton {
     pub hits: i32,

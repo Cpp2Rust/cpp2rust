@@ -23,6 +23,7 @@ pub fn inc_1(r: Ptr<i32>) {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

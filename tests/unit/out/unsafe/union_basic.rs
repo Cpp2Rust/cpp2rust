@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+    Copy,
+    Clone,
+    FnPtrArg,
+    VaArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    CopyableUnsafe,
 )]
 pub union basic {
     pub i: i32,
@@ -21,7 +28,14 @@ impl Default for basic {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+    Copy,
+    Clone,
+    FnPtrArg,
+    VaArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    CopyableUnsafe,
 )]
 pub union empty {
     __empty: u8,
@@ -33,7 +47,14 @@ impl Default for empty {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+    Copy,
+    Clone,
+    FnPtrArg,
+    VaArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    CopyableUnsafe,
 )]
 pub union underscores {
     pub __: i32,
@@ -98,7 +119,14 @@ unsafe fn main_0() -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+    Copy,
+    Clone,
+    FnPtrArg,
+    VaArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    CopyableUnsafe,
 )]
 pub union anon_0 {
     pub ai: i32,

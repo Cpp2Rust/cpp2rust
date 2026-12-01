@@ -16,6 +16,7 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

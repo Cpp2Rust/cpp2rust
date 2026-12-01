@@ -3,9 +3,9 @@
 
 use std::collections::BTreeSet;
 
-use crate::{Copyable, Destructible};
+use crate::{Copyable, Destructible, TriviallyCopyable};
 
-#[derive(Clone, Default, Copyable, Destructible)]
+#[derive(Clone, Default, Copyable, Destructible, TriviallyCopyable)]
 pub struct CFdSet {
     fds: BTreeSet<i32>,
 }

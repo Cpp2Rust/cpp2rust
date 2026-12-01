@@ -15,6 +15,7 @@ use std::rc::Rc;
 use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::constructor::{
     MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe,
+    TriviallyCopyable, TriviallyCopyableUnsafe,
 };
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
@@ -82,7 +83,7 @@ impl<T: ZeroInitialization + MoveConstructible> ConstructMove<T> for &&&Construc
     }
 }
 
-impl<T: Clone + ByteRepr> ConstructCopy<T> for &&Construct<'_, T> {
+impl<T: TriviallyCopyable + ByteRepr> ConstructCopy<T> for &&Construct<'_, T> {
     fn construct(self) -> T {
         self.0.read()
     }
@@ -114,9 +115,9 @@ impl<T: MoveConstructibleUnsafe> ConstructMoveUnsafe<T> for &&&ConstructUnsafe<T
     }
 }
 
-impl<T: Clone> ConstructCopyUnsafe<T> for &&ConstructUnsafe<T> {
+impl<T: TriviallyCopyableUnsafe> ConstructCopyUnsafe<T> for &&ConstructUnsafe<T> {
     unsafe fn construct(self) -> T {
-        unsafe { (*self.0).clone() }
+        unsafe { T::trivial_copy(self.0) }
     }
 }
 

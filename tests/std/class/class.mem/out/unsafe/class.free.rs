@@ -15,6 +15,7 @@ pub static mut allocations_0: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -58,6 +59,7 @@ pub static mut deallocations_2: std::cell::LazyCell<i32> =
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

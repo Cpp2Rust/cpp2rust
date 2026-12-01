@@ -41,6 +41,7 @@ pub struct HoldsTracker {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -140,6 +141,7 @@ pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

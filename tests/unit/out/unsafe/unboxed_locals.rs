@@ -20,6 +20,7 @@ pub unsafe fn inc_1(r: *mut i32) {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

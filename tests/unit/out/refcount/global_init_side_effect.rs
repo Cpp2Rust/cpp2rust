@@ -19,6 +19,7 @@ thread_local!(
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

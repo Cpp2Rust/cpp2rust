@@ -115,32 +115,62 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         } else {
             quote!()
         };
-        // Copying is cloning, and so is moving, which can be done by value.
-        let by_value = if is_move {
-            quote! {
-                const BY_VALUE: bool = true;
-                fn moved_value(src: &mut Self) -> Self {
-                    src.clone()
-                }
-            }
-        } else {
-            quote! {
-                const BY_VALUE: bool = true;
-                fn copied_value(src: &Self) -> Self {
-                    src.clone()
-                }
-            }
-        };
         quote! {
             impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
                 fn #method(this: &::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
-                    this.write(src.read());
+                    this.write(src.with(Self::clone));
                     #tail
                 }
-                #by_value
             }
         }
     }
+}
+
+pub fn expand_trivially_copyable(input: TokenStream, is_unsafe: bool) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    let suffix = if is_unsafe { "Unsafe" } else { "" };
+    let copy = format_ident!("TriviallyCopyConstructible{}", suffix);
+    let mov = format_ident!("TriviallyMoveConstructible{}", suffix);
+    let markers = [
+        "TriviallyCopyAssignable",
+        "TriviallyMoveAssignable",
+        "TriviallyDestructible",
+    ]
+    .map(|marker| format_ident!("{}{}", marker, suffix));
+    let constructors = if is_unsafe {
+        quote! {
+            impl #impl_generics ::libcc2rs::#copy for #name #ty_generics #where_clause {
+                unsafe fn trivial_copy(src: *const Self) -> Self {
+                    unsafe { (*src).clone() }
+                }
+            }
+            impl #impl_generics ::libcc2rs::#mov for #name #ty_generics #where_clause {
+                unsafe fn trivial_move(src: *mut Self) -> Self {
+                    unsafe { (*src).clone() }
+                }
+            }
+        }
+    } else {
+        quote! {
+            impl #impl_generics ::libcc2rs::#copy for #name #ty_generics #where_clause {
+                fn trivial_copy(src: &Self) -> Self {
+                    src.clone()
+                }
+            }
+            impl #impl_generics ::libcc2rs::#mov for #name #ty_generics #where_clause {
+                fn trivial_move(src: &mut Self) -> Self {
+                    src.clone()
+                }
+            }
+        }
+    };
+    quote! {
+        #constructors
+        #(impl #impl_generics ::libcc2rs::#markers for #name #ty_generics #where_clause {})*
+    }
+    .into()
 }
 
 // The C++ defaulted copy and move members of a struct that its memberwise
@@ -190,7 +220,6 @@ fn impl_memberwise(
             .to_compile_error();
     };
     let members: Vec<_> = data.fields.members().collect();
-    let types: Vec<_> = data.fields.iter().map(|field| &field.ty).collect();
     let name = &input.ident;
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     let is_move = op == "move";
@@ -230,56 +259,19 @@ fn impl_memberwise(
             }
         };
     }
-    // When no field depends on its address, all fields are moved or copied by
-    // value, which borrows each object once. Otherwise, the fields that do are
-    // moved or copied in place, through pointers to them, and the others by
-    // value. BY_VALUE is a constant, and so the branches are folded.
-    let (value_fn, src_ref, with) = if is_move {
-        (
-            format_ident!("moved_value"),
-            quote!(&mut),
-            format_ident!("with_mut"),
-        )
-    } else {
-        (
-            format_ident!("copied_value"),
-            quote!(&),
-            format_ident!("with"),
-        )
-    };
-    let value = quote!(Self { #(#members: <#types as #tr>::#value_fn(#src_ref __src.#members),)* });
     let (ret, tail) = if is_assign {
         (quote!(-> ::libcc2rs::Ptr<Self>), quote!(this.clone()))
     } else {
         (quote!(), quote!())
     };
-    let body = quote! {
-        if <Self as #tr>::BY_VALUE {
-            let __value = src.#with(|__src| #value);
-            this.write(__value);
-        } else {
-            #(if <#types as #tr>::BY_VALUE {
-                let __value = src.#with(|__src| <#types as #tr>::#value_fn(#src_ref __src.#members));
-                this.with_mut(|__dst| __dst.#members = __value);
-            } else {
-                #tr::#method(
-                    &::libcc2rs::field_ptr!(this, #members),
-                    ::libcc2rs::field_ptr!(src, #members),
-                );
-            })*
-        }
-        #tail
-    };
     quote! {
         impl #impl_generics #tr for #name #ty_generics #where_clause {
             fn #method(this: &::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
-                #body
-            }
-
-            const BY_VALUE: bool = true #(&& <#types as #tr>::BY_VALUE)*;
-
-            fn #value_fn(__src: #src_ref Self) -> Self {
-                #value
+                #(#tr::#method(
+                    &::libcc2rs::field_ptr!(this, #members),
+                    ::libcc2rs::field_ptr!(src, #members),
+                );)*
+                #tail
             }
         }
     }

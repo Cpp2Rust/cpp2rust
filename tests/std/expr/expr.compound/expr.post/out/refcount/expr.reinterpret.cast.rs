@@ -25,6 +25,7 @@ pub fn test_0() {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -44,6 +45,7 @@ pub struct p10_null_converts_to_null_HasTwoInts {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -66,6 +68,7 @@ pub fn test_1() {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -85,6 +88,7 @@ pub struct p10_2_data_member_round_trip_HasTwoInts {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

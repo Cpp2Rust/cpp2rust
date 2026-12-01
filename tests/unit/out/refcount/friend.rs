@@ -27,6 +27,7 @@ pub fn scaled_3(v: Ptr<V>, mut k: f64) -> f64 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -52,6 +53,7 @@ pub fn get_4(w: Ptr<W_int_>) -> i32 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -72,6 +74,7 @@ pub fn get_5(w: Ptr<W_long_>) -> i64 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -89,6 +92,7 @@ pub struct W_long_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

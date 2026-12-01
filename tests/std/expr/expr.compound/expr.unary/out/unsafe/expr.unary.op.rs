@@ -16,6 +16,7 @@ pub static mut calls_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -44,6 +45,7 @@ pub unsafe fn test_2() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -79,6 +81,7 @@ pub unsafe fn test_3() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

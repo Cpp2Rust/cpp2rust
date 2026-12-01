@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -35,6 +36,7 @@ impl Static {
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

@@ -37,6 +37,7 @@ pub unsafe fn make_0() -> Outer {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

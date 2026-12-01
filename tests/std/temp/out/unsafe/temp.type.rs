@@ -14,6 +14,7 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -30,6 +31,7 @@ pub static mut count_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -44,6 +46,7 @@ pub static mut count_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -58,6 +61,7 @@ pub static mut count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

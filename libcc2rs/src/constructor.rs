@@ -1,65 +1,42 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::capture::{Destructible, DestructibleUnsafe};
+use crate::capture::{
+    Destructible, DestructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
+};
 use crate::fn_ptr::{FnPtr, FnSig};
 use crate::initialization::ZeroInitialization;
 use crate::rc::Ptr;
 use crate::reinterpret::ByteRepr;
 use crate::void::AnyPtr;
 
-// The copy and move traits of the refcount model can also be done on values,
-// without the objects in place, when they don't depend on the addresses of
-// the objects, e.g., they don't run user-written constructors or operators,
-// which see `this`. BY_VALUE says so, and then moved_value and copied_value
-// give the value that the operation writes. Memberwise derives use them to
-// move and copy all fields at once.
-
 pub trait MoveConstructible: Sized {
     fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>);
-
-    const BY_VALUE: bool = false;
-
-    /// The value that move_constructor writes, which leaves `src` moved-from.
-    /// Only called when BY_VALUE.
-    fn moved_value(_src: &mut Self) -> Self {
-        unreachable!()
-    }
 }
 
-pub trait CopyConstructible: Sized {
+pub trait TriviallyMoveConstructible: MoveConstructible {
+    fn trivial_move(src: &mut Self) -> Self;
+}
+
+pub trait CopyConstructible: MoveConstructible {
     fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>);
-
-    const BY_VALUE: bool = false;
-
-    /// The value that copy_constructor writes. Only called when BY_VALUE.
-    fn copied_value(_src: &Self) -> Self {
-        unreachable!()
-    }
 }
 
-pub trait CopyAssignable: Sized {
+pub trait TriviallyCopyConstructible: CopyConstructible {
+    fn trivial_copy(src: &Self) -> Self;
+}
+
+pub trait CopyAssignable: MoveAssignable {
     fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self>;
-
-    const BY_VALUE: bool = false;
-
-    /// The value that copy_assign writes. Only called when BY_VALUE.
-    fn copied_value(_src: &Self) -> Self {
-        unreachable!()
-    }
 }
+
+pub trait TriviallyCopyAssignable: CopyAssignable {}
 
 pub trait MoveAssignable: Sized {
     fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self>;
-
-    const BY_VALUE: bool = false;
-
-    /// The value that move_assign writes, which leaves `src` moved-from. Only
-    /// called when BY_VALUE.
-    fn moved_value(_src: &mut Self) -> Self {
-        unreachable!()
-    }
 }
+
+pub trait TriviallyMoveAssignable: MoveAssignable {}
 
 pub trait Swappable: Sized {
     fn swap(this: &Ptr<Self>, other: Ptr<Self>);
@@ -73,29 +50,64 @@ pub trait Copyable: CopyConstructible + CopyAssignable + Movable {}
 
 impl<T: CopyConstructible + CopyAssignable + Movable> Copyable for T {}
 
+pub trait TriviallyCopyable:
+    TriviallyCopyConstructible
+    + TriviallyMoveConstructible
+    + TriviallyCopyAssignable
+    + TriviallyMoveAssignable
+    + TriviallyDestructible
+{
+}
+
+impl<
+    T: TriviallyCopyConstructible
+        + TriviallyMoveConstructible
+        + TriviallyCopyAssignable
+        + TriviallyMoveAssignable
+        + TriviallyDestructible,
+> TriviallyCopyable for T
+{
+}
+
 pub trait MoveConstructibleUnsafe {
     /// # Safety
     /// `src` must point to a live value.
     unsafe fn move_constructor(&mut self, src: *mut Self);
 }
 
-pub trait CopyConstructibleUnsafe {
+pub trait CopyConstructibleUnsafe: MoveConstructibleUnsafe {
     /// # Safety
     /// `src` must point to a live value.
     unsafe fn copy_constructor(&mut self, src: *const Self);
 }
 
-pub trait CopyAssignableUnsafe {
+pub trait TriviallyMoveConstructibleUnsafe: MoveConstructibleUnsafe {
+    /// # Safety
+    /// `src` must point to a live value.
+    unsafe fn trivial_move(src: *mut Self) -> Self;
+}
+
+pub trait TriviallyCopyConstructibleUnsafe: CopyConstructibleUnsafe {
+    /// # Safety
+    /// `src` must point to a live value.
+    unsafe fn trivial_copy(src: *const Self) -> Self;
+}
+
+pub trait CopyAssignableUnsafe: MoveAssignableUnsafe {
     /// # Safety
     /// `src` must point to a live value.
     unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self;
 }
+
+pub trait TriviallyCopyAssignableUnsafe: CopyAssignableUnsafe {}
 
 pub trait MoveAssignableUnsafe {
     /// # Safety
     /// `src` must point to a live value.
     unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self;
 }
+
+pub trait TriviallyMoveAssignableUnsafe: MoveAssignableUnsafe {}
 
 pub trait SwappableUnsafe {
     /// # Safety
@@ -117,6 +129,25 @@ pub trait CopyableUnsafe: CopyConstructibleUnsafe + CopyAssignableUnsafe + Movab
 
 impl<T: CopyConstructibleUnsafe + CopyAssignableUnsafe + MovableUnsafe> CopyableUnsafe for T {}
 
+pub trait TriviallyCopyableUnsafe:
+    TriviallyCopyConstructibleUnsafe
+    + TriviallyMoveConstructibleUnsafe
+    + TriviallyCopyAssignableUnsafe
+    + TriviallyMoveAssignableUnsafe
+    + TriviallyDestructibleUnsafe
+{
+}
+
+impl<
+    T: TriviallyCopyConstructibleUnsafe
+        + TriviallyMoveConstructibleUnsafe
+        + TriviallyCopyAssignableUnsafe
+        + TriviallyMoveAssignableUnsafe
+        + TriviallyDestructibleUnsafe,
+> TriviallyCopyableUnsafe for T
+{
+}
+
 macro_rules! impl_copy_by_clone {
     ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
         impl<$($param),*> $crate::CopyConstructible for $ty
@@ -124,13 +155,7 @@ macro_rules! impl_copy_by_clone {
             $ty: Clone + $crate::ByteRepr,
         {
             fn copy_constructor(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) {
-                this.write(src.read());
-            }
-
-            const BY_VALUE: bool = true;
-
-            fn copied_value(src: &Self) -> Self {
-                src.clone()
+                this.write(src.with(Self::clone));
             }
         }
 
@@ -139,14 +164,8 @@ macro_rules! impl_copy_by_clone {
             $ty: Clone + $crate::ByteRepr,
         {
             fn copy_assign(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) -> $crate::Ptr<Self> {
-                this.write(src.read());
+                this.write(src.with(Self::clone));
                 this.clone()
-            }
-
-            const BY_VALUE: bool = true;
-
-            fn copied_value(src: &Self) -> Self {
-                src.clone()
             }
         }
 
@@ -179,13 +198,7 @@ macro_rules! impl_move_by_clone {
             $ty: Clone + $crate::ByteRepr,
         {
             fn move_constructor(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) {
-                this.write(src.read());
-            }
-
-            const BY_VALUE: bool = true;
-
-            fn moved_value(src: &mut Self) -> Self {
-                src.clone()
+                this.write(src.with(Self::clone));
             }
         }
 
@@ -194,14 +207,8 @@ macro_rules! impl_move_by_clone {
             $ty: Clone + $crate::ByteRepr,
         {
             fn move_assign(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) -> $crate::Ptr<Self> {
-                this.write(src.read());
+                this.write(src.with(Self::clone));
                 this.clone()
-            }
-
-            const BY_VALUE: bool = true;
-
-            fn moved_value(src: &mut Self) -> Self {
-                src.clone()
             }
         }
 
@@ -229,7 +236,7 @@ macro_rules! impl_move_by_clone {
             $ty: Clone + $crate::ByteRepr,
         {
             fn swap(this: &$crate::Ptr<Self>, other: $crate::Ptr<Self>) {
-                this.swap_with(&other, $crate::Ptr::read);
+                this.swap_with(&other, |p| p.with(Self::clone));
             }
         }
 
@@ -242,10 +249,88 @@ macro_rules! impl_move_by_clone {
 }
 pub(crate) use impl_move_by_clone;
 
+macro_rules! impl_trivially_copyable_by_clone {
+    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param),*> $crate::constructor::TriviallyCopyConstructible for $ty
+        where
+            $ty: Clone + $crate::ByteRepr,
+        {
+            fn trivial_copy(src: &Self) -> Self {
+                src.clone()
+            }
+        }
+
+        impl<$($param),*> $crate::constructor::TriviallyMoveConstructible for $ty
+        where
+            $ty: Clone + $crate::ByteRepr,
+        {
+            fn trivial_move(src: &mut Self) -> Self {
+                src.clone()
+            }
+        }
+
+        impl<$($param),*> $crate::constructor::TriviallyCopyConstructibleUnsafe for $ty
+        where
+            $ty: Clone,
+        {
+            unsafe fn trivial_copy(src: *const Self) -> Self {
+                unsafe { (*src).clone() }
+            }
+        }
+
+        impl<$($param),*> $crate::constructor::TriviallyMoveConstructibleUnsafe for $ty
+        where
+            $ty: Clone,
+        {
+            unsafe fn trivial_move(src: *mut Self) -> Self {
+                unsafe { (*src).clone() }
+            }
+        }
+
+        impl<$($param),*> $crate::constructor::TriviallyCopyAssignable for $ty
+        where
+            $ty: Clone + $crate::ByteRepr,
+        {
+        }
+
+        impl<$($param),*> $crate::constructor::TriviallyMoveAssignable for $ty
+        where
+            $ty: Clone + $crate::ByteRepr,
+        {
+        }
+
+        impl<$($param),*> $crate::constructor::TriviallyCopyAssignableUnsafe for $ty
+        where
+            $ty: Clone,
+        {
+        }
+
+        impl<$($param),*> $crate::constructor::TriviallyMoveAssignableUnsafe for $ty
+        where
+            $ty: Clone,
+        {
+        }
+
+        impl<$($param),*> $crate::Destructible for $ty {
+            fn destroy(_this: &$crate::Ptr<Self>) {}
+        }
+
+        impl<$($param),*> $crate::DestructibleUnsafe for $ty {
+            unsafe fn destroy(&mut self) {}
+        }
+
+        impl<$($param),*> $crate::capture::TriviallyDestructible for $ty {}
+
+        impl<$($param),*> $crate::capture::TriviallyDestructibleUnsafe for $ty {}
+    )*};
+}
+pub(crate) use impl_trivially_copyable_by_clone;
+
 macro_rules! impl_trivial_copy_move {
     ($(<$($param:ident),*> $ty:ty),* $(,)?) => {
         $crate::constructor::impl_copy_by_clone!($(<$($param),*> $ty),*);
         $crate::constructor::impl_move_by_clone!($(<$($param),*> $ty),*);
+        $crate::constructor::impl_trivially_copyable_by_clone!($(<$($param),*> $ty),*);
     };
     ($($ty:ty),* $(,)?) => {
         $crate::constructor::impl_trivial_copy_move!($(<> $ty),*);
@@ -264,12 +349,6 @@ macro_rules! impl_move_by_take {
                 let value = src.with_mut(std::mem::take);
                 this.with_mut(|dst| *dst = value);
             }
-
-            const BY_VALUE: bool = true;
-
-            fn moved_value(src: &mut Self) -> Self {
-                std::mem::take(src)
-            }
         }
 
         impl<$($param),*> $crate::MoveAssignable for $ty
@@ -280,12 +359,6 @@ macro_rules! impl_move_by_take {
                 let value = src.with_mut(std::mem::take);
                 this.with_mut(|dst| *dst = value);
                 this.clone()
-            }
-
-            const BY_VALUE: bool = true;
-
-            fn moved_value(src: &mut Self) -> Self {
-                std::mem::take(src)
             }
         }
 
@@ -349,22 +422,109 @@ impl_trivial_copy_move!(
     std::rc::Rc<dyn std::any::Any>,
 );
 
-impl_trivial_copy_move!(
-    <T> Ptr<T>,
-    <T> *mut T,
-    <T> *const T,
-    <A, B> (A, B),
-);
+impl_trivial_copy_move!(<T> Ptr<T>, <T> *mut T, <T> *const T);
+
+impl_copy_by_clone!(<A, B> (A, B));
+impl_move_by_clone!(<A, B> (A, B));
+
+impl<A: TriviallyCopyConstructible, B: TriviallyCopyConstructible> TriviallyCopyConstructible
+    for (A, B)
+where
+    Self: Clone + ByteRepr,
+{
+    fn trivial_copy(src: &Self) -> Self {
+        (A::trivial_copy(&src.0), B::trivial_copy(&src.1))
+    }
+}
+
+impl<A: TriviallyMoveConstructible, B: TriviallyMoveConstructible> TriviallyMoveConstructible
+    for (A, B)
+where
+    Self: Clone + ByteRepr,
+{
+    fn trivial_move(src: &mut Self) -> Self {
+        (A::trivial_move(&mut src.0), B::trivial_move(&mut src.1))
+    }
+}
+
+impl<A: TriviallyCopyConstructibleUnsafe, B: TriviallyCopyConstructibleUnsafe>
+    TriviallyCopyConstructibleUnsafe for (A, B)
+where
+    Self: Clone,
+{
+    unsafe fn trivial_copy(src: *const Self) -> Self {
+        unsafe {
+            (
+                A::trivial_copy(&raw const (*src).0),
+                B::trivial_copy(&raw const (*src).1),
+            )
+        }
+    }
+}
+
+impl<A: TriviallyMoveConstructibleUnsafe, B: TriviallyMoveConstructibleUnsafe>
+    TriviallyMoveConstructibleUnsafe for (A, B)
+where
+    Self: Clone,
+{
+    unsafe fn trivial_move(src: *mut Self) -> Self {
+        unsafe {
+            (
+                A::trivial_move(&raw mut (*src).0),
+                B::trivial_move(&raw mut (*src).1),
+            )
+        }
+    }
+}
+
+impl<A: TriviallyCopyAssignable, B: TriviallyCopyAssignable> TriviallyCopyAssignable for (A, B) where
+    Self: Clone + ByteRepr
+{
+}
+
+impl<A: TriviallyMoveAssignable, B: TriviallyMoveAssignable> TriviallyMoveAssignable for (A, B) where
+    Self: Clone + ByteRepr
+{
+}
+
+impl<A: TriviallyCopyAssignableUnsafe, B: TriviallyCopyAssignableUnsafe>
+    TriviallyCopyAssignableUnsafe for (A, B)
+where
+    Self: Clone,
+{
+}
+
+impl<A: TriviallyMoveAssignableUnsafe, B: TriviallyMoveAssignableUnsafe>
+    TriviallyMoveAssignableUnsafe for (A, B)
+where
+    Self: Clone,
+{
+}
+
+impl<A: TriviallyDestructible, B: TriviallyDestructible> Destructible for (A, B) {
+    fn destroy(_this: &Ptr<Self>) {}
+}
+
+impl<A: TriviallyDestructible, B: TriviallyDestructible> TriviallyDestructible for (A, B) {}
+
+impl<A: TriviallyDestructibleUnsafe, B: TriviallyDestructibleUnsafe> DestructibleUnsafe for (A, B) {
+    unsafe fn destroy(&mut self) {}
+}
+
+impl<A: TriviallyDestructibleUnsafe, B: TriviallyDestructibleUnsafe> TriviallyDestructibleUnsafe
+    for (A, B)
+{
+}
 
 impl<T: FnSig> MoveConstructible for FnPtr<T> {
     fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
         let value = src.with(FnPtr::move_from);
         this.with_mut(|dst| *dst = value);
     }
+}
 
-    const BY_VALUE: bool = true;
-
-    fn moved_value(src: &mut Self) -> Self {
+impl<T: FnSig> TriviallyMoveConstructible for FnPtr<T> {
+    fn trivial_move(src: &mut Self) -> Self {
         src.move_from()
     }
 }
@@ -374,10 +534,10 @@ impl<T: FnSig> CopyConstructible for FnPtr<T> {
         let value = src.with(FnPtr::copy_from);
         this.with_mut(|dst| *dst = value);
     }
+}
 
-    const BY_VALUE: bool = true;
-
-    fn copied_value(src: &Self) -> Self {
+impl<T: FnSig> TriviallyCopyConstructible for FnPtr<T> {
+    fn trivial_copy(src: &Self) -> Self {
         src.copy_from()
     }
 }
@@ -387,26 +547,18 @@ impl<T: FnSig> MoveAssignable for FnPtr<T> {
         <Self as MoveConstructible>::move_constructor(this, src);
         this.clone()
     }
-
-    const BY_VALUE: bool = true;
-
-    fn moved_value(src: &mut Self) -> Self {
-        src.move_from()
-    }
 }
+
+impl<T: FnSig> TriviallyMoveAssignable for FnPtr<T> {}
 
 impl<T: FnSig> CopyAssignable for FnPtr<T> {
     fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         <Self as CopyConstructible>::copy_constructor(this, src);
         this.clone()
     }
-
-    const BY_VALUE: bool = true;
-
-    fn copied_value(src: &Self) -> Self {
-        src.copy_from()
-    }
 }
+
+impl<T: FnSig> TriviallyCopyAssignable for FnPtr<T> {}
 
 impl<T: FnSig> Swappable for FnPtr<T> {
     fn swap(this: &Ptr<Self>, other: Ptr<Self>) {
@@ -432,6 +584,18 @@ impl<T: FnSig> CopyConstructibleUnsafe for FnPtr<T> {
     }
 }
 
+impl<T: FnSig> TriviallyMoveConstructibleUnsafe for FnPtr<T> {
+    unsafe fn trivial_move(src: *mut Self) -> Self {
+        unsafe { (*src).move_from() }
+    }
+}
+
+impl<T: FnSig> TriviallyCopyConstructibleUnsafe for FnPtr<T> {
+    unsafe fn trivial_copy(src: *const Self) -> Self {
+        unsafe { (*src).copy_from() }
+    }
+}
+
 impl<T: FnSig> MoveAssignableUnsafe for FnPtr<T> {
     unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
         unsafe { *self = (*src).move_from() };
@@ -445,6 +609,10 @@ impl<T: FnSig> CopyAssignableUnsafe for FnPtr<T> {
         self
     }
 }
+
+impl<T: FnSig> TriviallyMoveAssignableUnsafe for FnPtr<T> {}
+
+impl<T: FnSig> TriviallyCopyAssignableUnsafe for FnPtr<T> {}
 
 fn construct_elems<T: ZeroInitialization + ByteRepr>(
     this: &Ptr<Box<[T]>>,
@@ -476,11 +644,13 @@ impl<T: MoveConstructible + ZeroInitialization + ByteRepr> MoveConstructible for
     fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
         construct_elems(this, &src, T::move_constructor);
     }
+}
 
-    const BY_VALUE: bool = T::BY_VALUE;
-
-    fn moved_value(src: &mut Self) -> Self {
-        src.iter_mut().map(T::moved_value).collect()
+impl<T: TriviallyMoveConstructible + ZeroInitialization + ByteRepr> TriviallyMoveConstructible
+    for Box<[T]>
+{
+    fn trivial_move(src: &mut Self) -> Self {
+        src.iter_mut().map(T::trivial_move).collect()
     }
 }
 
@@ -488,11 +658,13 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyConstructible for
     fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
         construct_elems(this, &src, T::copy_constructor);
     }
+}
 
-    const BY_VALUE: bool = T::BY_VALUE;
-
-    fn copied_value(src: &Self) -> Self {
-        src.iter().map(T::copied_value).collect()
+impl<T: TriviallyCopyConstructible + ZeroInitialization + ByteRepr> TriviallyCopyConstructible
+    for Box<[T]>
+{
+    fn trivial_copy(src: &Self) -> Self {
+        src.iter().map(T::trivial_copy).collect()
     }
 }
 
@@ -500,25 +672,17 @@ impl<T: MoveAssignable + ByteRepr> MoveAssignable for Box<[T]> {
     fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         assign_elems(this, &src, T::move_assign)
     }
-
-    const BY_VALUE: bool = T::BY_VALUE;
-
-    fn moved_value(src: &mut Self) -> Self {
-        src.iter_mut().map(T::moved_value).collect()
-    }
 }
+
+impl<T: TriviallyMoveAssignable + ByteRepr> TriviallyMoveAssignable for Box<[T]> {}
 
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for Box<[T]> {
     fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         assign_elems(this, &src, T::copy_assign)
     }
-
-    const BY_VALUE: bool = T::BY_VALUE;
-
-    fn copied_value(src: &Self) -> Self {
-        src.iter().map(T::copied_value).collect()
-    }
 }
+
+impl<T: TriviallyCopyAssignable + ByteRepr> TriviallyCopyAssignable for Box<[T]> {}
 
 impl<T: Swappable + ByteRepr> Swappable for Box<[T]> {
     fn swap(this: &Ptr<Self>, other: Ptr<Self>) {
@@ -557,6 +721,24 @@ impl<T: CopyConstructibleUnsafe, const N: usize> CopyConstructibleUnsafe for [T;
     }
 }
 
+impl<T: TriviallyMoveConstructibleUnsafe, const N: usize> TriviallyMoveConstructibleUnsafe
+    for [T; N]
+{
+    unsafe fn trivial_move(src: *mut Self) -> Self {
+        let src = src as *mut T;
+        std::array::from_fn(|i| unsafe { T::trivial_move(src.add(i)) })
+    }
+}
+
+impl<T: TriviallyCopyConstructibleUnsafe, const N: usize> TriviallyCopyConstructibleUnsafe
+    for [T; N]
+{
+    unsafe fn trivial_copy(src: *const Self) -> Self {
+        let src = src as *const T;
+        std::array::from_fn(|i| unsafe { T::trivial_copy(src.add(i)) })
+    }
+}
+
 impl<T: MoveAssignableUnsafe, const N: usize> MoveAssignableUnsafe for [T; N] {
     unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
         let src = src as *mut T;
@@ -576,3 +758,7 @@ impl<T: CopyAssignableUnsafe, const N: usize> CopyAssignableUnsafe for [T; N] {
         self
     }
 }
+
+impl<T: TriviallyMoveAssignableUnsafe, const N: usize> TriviallyMoveAssignableUnsafe for [T; N] {}
+
+impl<T: TriviallyCopyAssignableUnsafe, const N: usize> TriviallyCopyAssignableUnsafe for [T; N] {}

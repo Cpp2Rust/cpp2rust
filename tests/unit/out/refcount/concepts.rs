@@ -20,6 +20,7 @@ const _: () = assert!(
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

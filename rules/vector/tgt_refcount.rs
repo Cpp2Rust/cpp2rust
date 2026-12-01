@@ -110,7 +110,7 @@ fn f99<T1>(a0: &Vec<T1>) -> &T1 {
     &a0[__n]
 }
 
-fn f101<T1: Clone + ByteRepr, T2, T3: CppInputIterator<T1>>(
+fn f101<T1: TriviallyCopyable + ByteRepr, T2, T3: CppInputIterator<T1>>(
     a0: Ptr<Vec<T1>>,
     a1: RandomAccessIterator<T1>,
     a2: T3,

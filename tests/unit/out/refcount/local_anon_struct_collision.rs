@@ -21,6 +21,7 @@ pub fn first_0() -> i32 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -46,6 +47,7 @@ pub fn second_2() -> i32 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

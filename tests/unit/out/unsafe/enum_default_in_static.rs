@@ -18,6 +18,7 @@ pub const Mode_MODE_TWO: Mode = 2;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

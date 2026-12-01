@@ -29,7 +29,9 @@ pub fn test_11() {
     assert!((ceiling_10.with(|rc| *rc.borrow()) == 40));
     assert!(((ceiling_10.with(|v| v.as_pointer())) == ({ ceiling_address_in_b_12() })));
 }
-#[derive(VaArg, FnPtrArg, Destructible, Copyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg, FnPtrArg, Destructible, TriviallyCopyable, Copyable, ByteRepr, Clone, ZeroInitialization,
+)]
 #[byte_size(4)]
 pub struct anon_13 {
     #[offset(0)]
@@ -68,7 +70,16 @@ pub fn bump_18() -> i32 {
     return (*(*counter_17.with(Value::clone).borrow_mut()).prefix_inc());
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
 )]
 #[byte_size(4)]
 pub struct Record_19 {
@@ -114,6 +125,7 @@ pub fn test_29() {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -137,6 +149,7 @@ pub fn test_33() {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -208,7 +221,16 @@ pub fn test_55() {
     assert!((({ key_in_b_56() }) == 400));
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
 )]
 #[byte_size(4)]
 pub struct Entry_52 {
@@ -221,7 +243,16 @@ impl Default for Entry_52 {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
 )]
 #[byte_size(8)]
 pub struct Entry_54 {
@@ -294,7 +325,9 @@ thread_local!(
 pub fn ceiling_address_in_b_12() -> Ptr<i32> {
     return (ceiling_10.with(|v| v.as_pointer()));
 }
-#[derive(VaArg, FnPtrArg, Destructible, Copyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg, FnPtrArg, Destructible, TriviallyCopyable, Copyable, ByteRepr, Clone, ZeroInitialization,
+)]
 #[byte_size(4)]
 pub struct anon_62 {
     #[offset(0)]
@@ -333,7 +366,16 @@ pub fn bump_64() -> i32 {
     return (*(*counter_63.with(Value::clone).borrow_mut()).prefix_inc());
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
 )]
 #[byte_size(16)]
 pub struct Record_65 {
@@ -387,6 +429,7 @@ pub fn raise_30(mut by: i32) -> i32 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -432,7 +475,16 @@ pub fn key_in_b_56() -> i32 {
     return (entry.key as i32);
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
 )]
 #[byte_size(8)]
 pub struct Entry_71 {

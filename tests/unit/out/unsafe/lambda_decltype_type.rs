@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    CopyableUnsafe,
+)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub items: [i32; 4],
     pub size: i32,
@@ -45,7 +53,15 @@ impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    CopyableUnsafe,
+)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub items: [i32; 4],
     pub size: i32,

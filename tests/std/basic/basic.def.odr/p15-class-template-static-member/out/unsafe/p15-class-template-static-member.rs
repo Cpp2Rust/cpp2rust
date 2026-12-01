@@ -91,6 +91,7 @@ pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -117,6 +118,7 @@ pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

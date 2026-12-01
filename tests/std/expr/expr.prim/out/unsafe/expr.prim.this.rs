@@ -15,6 +15,7 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
 )]
 #[cpp_from(i32, construct, value)]
@@ -51,6 +52,7 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

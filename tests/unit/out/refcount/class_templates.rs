@@ -78,6 +78,7 @@ pub struct MyContainer_float_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -100,6 +101,7 @@ impl Boxed_short_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -122,6 +124,7 @@ impl Boxed_int_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -144,6 +147,7 @@ impl Boxed_long_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -163,6 +167,7 @@ pub struct Outer_int__Inner_int_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -180,6 +185,7 @@ pub struct Outer_int_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -199,6 +205,7 @@ pub struct Outer_long__Inner_int_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -218,6 +225,7 @@ pub struct Outer_long__Inner_char_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -235,6 +243,7 @@ pub struct Outer_long_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

@@ -30,6 +30,7 @@ pub fn bar_4(x: Ptr<i32>) -> i32 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

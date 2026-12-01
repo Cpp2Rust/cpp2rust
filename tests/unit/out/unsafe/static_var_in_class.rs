@@ -15,6 +15,7 @@ static mut inner_const_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -35,6 +36,7 @@ pub const anon_3_kValue: anon_3 = 3;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

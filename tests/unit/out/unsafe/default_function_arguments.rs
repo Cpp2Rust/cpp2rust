@@ -21,6 +21,7 @@ pub unsafe fn baz_1(mut a: *mut i32, mut b: *mut i32) -> bool {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
 )]
 #[cpp_from(i32, construct, value)]
@@ -77,6 +78,7 @@ pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

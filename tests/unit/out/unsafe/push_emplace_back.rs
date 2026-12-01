@@ -14,6 +14,7 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -28,6 +29,7 @@ pub struct Chunk {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -127,6 +129,7 @@ pub unsafe fn self_ref_push_6(mut comps: *mut Vec<Chunk>) {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
 )]
 #[cpp_from(i32, construct_1, value)]
@@ -270,6 +273,7 @@ pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -294,6 +298,7 @@ pub static mut all_counted_16: std::cell::LazyCell<*mut Vec<Counted>> =
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

@@ -21,6 +21,7 @@ pub const anon_1_SECOND_B: anon_1 = 1;
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -44,6 +45,7 @@ pub const anon_2_FIELD_B: anon_2 = 1;
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

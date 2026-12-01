@@ -18,6 +18,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -37,6 +38,7 @@ pub const anon_3_kValue: anon_3 = 3;
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

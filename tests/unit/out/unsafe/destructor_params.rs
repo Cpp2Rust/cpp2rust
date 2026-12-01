@@ -34,6 +34,7 @@ pub unsafe fn with_default_3(mut s: S) -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

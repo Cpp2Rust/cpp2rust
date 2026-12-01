@@ -9,7 +9,7 @@ fn t1<T1, T2>() -> Map<T1, (Value<T1>, Value<T2>)> {
     Map::new()
 }
 
-fn f1<T1: CppLess + Clone + ByteRepr + 'static, T2: Default + 'static>(
+fn f1<T1: CppLess + TriviallyCopyable + ByteRepr + 'static, T2: Default + 'static>(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<T1>,
 ) -> Ptr<T2> {
@@ -116,7 +116,7 @@ fn f68<T1: CppLess + 'static, T2: 'static>(
     Map::emplace(a0, &init.0.as_pointer(), || init).0
 }
 
-fn f73<T1: CppLess + Clone + ByteRepr + 'static, T2: 'static>(
+fn f73<T1: CppLess + TriviallyCopyable + ByteRepr + 'static, T2: 'static>(
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
     init: T2,

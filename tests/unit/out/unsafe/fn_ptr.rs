@@ -40,6 +40,7 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

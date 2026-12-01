@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -40,6 +41,7 @@ pub fn bump_0(mut p: Ptr<S>) {
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

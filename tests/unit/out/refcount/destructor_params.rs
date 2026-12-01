@@ -42,6 +42,7 @@ pub fn with_default_3(s: S) -> i32 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

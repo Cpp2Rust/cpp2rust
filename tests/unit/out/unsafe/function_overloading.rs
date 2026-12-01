@@ -29,6 +29,7 @@ pub unsafe fn bar_4(x: *mut i32) -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

@@ -111,6 +111,7 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

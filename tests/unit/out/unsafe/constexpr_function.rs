@@ -29,6 +29,7 @@ pub unsafe fn half_3(mut x: f64) -> f64 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -64,6 +65,7 @@ pub unsafe fn imm_7(mut b: bool) -> bool {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

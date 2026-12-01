@@ -16,6 +16,7 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -36,6 +37,7 @@ pub struct S {
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

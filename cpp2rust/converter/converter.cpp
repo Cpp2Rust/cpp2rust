@@ -5676,6 +5676,9 @@ void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
   const RecordTrait *copy[] = {&kCopyConstructible, &kCopyAssignable};
   const RecordTrait *move[] = {&kMoveConstructible, &kMoveAssignable};
   bool copies = decl->isUnion() || RecordImplementsClone(decl);
+  if (copies && IsTriviallyCopyable(decl)) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(kTriviallyCopyable));
+  }
   bool writes_move = llvm::any_of(move, implements);
   if (copies && !writes_move && llvm::none_of(copy, implements)) {
     attrs.emplace_back(GetCopyOrMoveTraitName(kCopyable));

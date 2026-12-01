@@ -30,6 +30,7 @@ pub fn half_3(mut x: f64) -> f64 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -64,6 +65,7 @@ pub fn imm_7(mut b: bool) -> bool {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

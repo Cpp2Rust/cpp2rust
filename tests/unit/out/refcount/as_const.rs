@@ -18,6 +18,7 @@ pub const Overload_kConstOverload: Overload = 2;
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

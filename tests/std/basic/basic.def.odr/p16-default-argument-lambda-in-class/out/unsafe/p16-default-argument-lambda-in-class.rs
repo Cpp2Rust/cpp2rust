@@ -87,6 +87,7 @@ impl DestructibleUnsafe for AssertsDtorCountAtExit {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

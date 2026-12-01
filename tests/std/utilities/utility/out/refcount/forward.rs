@@ -21,6 +21,7 @@ pub fn test_0() {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

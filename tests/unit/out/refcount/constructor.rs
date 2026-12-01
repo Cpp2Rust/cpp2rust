@@ -35,6 +35,7 @@ impl Destructible for S {
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
 )]
 #[cpp_from(i32, construct_1, value)]

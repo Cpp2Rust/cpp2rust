@@ -47,6 +47,7 @@ pub struct Derived {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

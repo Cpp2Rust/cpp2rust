@@ -24,6 +24,7 @@ pub unsafe fn strlen_1(mut s: *mut libc::c_char) -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]

@@ -98,6 +98,7 @@ impl Destructible for AssertsDtorCountAtExit {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

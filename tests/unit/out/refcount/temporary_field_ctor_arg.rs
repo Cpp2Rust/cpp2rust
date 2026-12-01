@@ -42,6 +42,7 @@ pub fn make_0() -> Outer {
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

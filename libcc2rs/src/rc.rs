@@ -1236,16 +1236,16 @@ impl<T: CChar> Ptr<T> {
     }
 }
 
-impl<T: Clone + ByteRepr> Ptr<T> {
+impl<T: crate::TriviallyCopyable + ByteRepr> Ptr<T> {
     #[inline(always)]
     pub fn read(&self) -> T {
-        self.with(|v| v.clone())
+        self.with(T::trivial_copy)
     }
 
     // Like `self.offset(idx).read()`, without the intermediate pointer.
     #[inline(always)]
     pub fn read_at(&self, idx: impl TryInto<isize>) -> T {
-        self.with_at(idx, |v| v.clone())
+        self.with_at(idx, T::trivial_copy)
     }
 }
 

@@ -20,6 +20,7 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -39,6 +40,7 @@ pub struct PtrCtor_unsigned_long_ {
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

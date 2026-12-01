@@ -66,7 +66,16 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     return total;
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    TriviallyCopyable,
+    Copyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Cursor_3 {

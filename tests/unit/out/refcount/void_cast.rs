@@ -46,6 +46,7 @@ pub fn bump_and_return_4() -> i32 {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

@@ -68,6 +68,7 @@ pub fn pick_10(s: Ptr<i8>) -> Ptr<i8> {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]

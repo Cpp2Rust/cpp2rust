@@ -24,7 +24,7 @@ pub trait CppFromUnsafe<S>: Sized {
     }
 }
 
-impl<T: Clone + ByteRepr> CppFrom<T> for T {
+impl<T: crate::TriviallyCopyable + ByteRepr> CppFrom<T> for T {
     fn cpp_from(src: Ptr<T>) -> T {
         src.read()
     }

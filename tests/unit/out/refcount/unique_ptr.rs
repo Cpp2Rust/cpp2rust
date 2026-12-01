@@ -25,6 +25,7 @@ pub struct SafePointer {
     VaArg,
     FnPtrArg,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
