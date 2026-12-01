@@ -79,24 +79,22 @@ pub fn greater_2(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Memberwise,
+    Swappable,
+    Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
     pub v: i32,
-}
-impl MoveConstructible for MoveOnly {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MoveOnly>) {
-        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
-    }
-}
-impl MoveAssignable for MoveOnly {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
-        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
-        return (*this).clone();
-    }
 }
 impl CppLess for MoveOnly {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
@@ -120,29 +118,18 @@ pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(24)]
 pub struct Bag {
     #[offset(0)]
     #[byte_size(24)]
     pub items: Vec<Tracked>,
-}
-impl MoveConstructible for Bag {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Bag>) {
-        field!((*this), items).write(field!(_a0, items).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for Bag {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Bag>) -> Ptr<Bag> {
-        field!((*this), items).with_mut(|__b0| {
-            (*__b0) = field!(_a0, items).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 impl CppLess for Bag {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {

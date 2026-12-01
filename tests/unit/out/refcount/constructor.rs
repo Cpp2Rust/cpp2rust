@@ -62,31 +62,22 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let s: Value<S> = Rc::new(RefCell::new({
-            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            SImpl::construct(&__v.as_pointer(), { 3 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        SImpl::construct(&s.as_pointer(), { 3 });
         let _dtor_s =
             std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         assert!(({ (*s.borrow()).v } == 4));
         assert!((total_0.with(|rc| *rc.borrow()) == 8));
     }
     assert!((total_0.with(|rc| *rc.borrow()) == 18));
-    let mut p: Point = {
-        let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-        PointImpl::construct_3(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((p.x == 104));
-    assert!((p.y == 50));
-    let mut q: Point = {
-        let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-        PointImpl::construct_1(&__v.as_pointer(), { 7 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((q.x == 7));
-    assert!((q.y == 80));
+    let p: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+    PointImpl::construct_3(&p.as_pointer());
+    assert!(({ (*p.borrow()).x } == 104));
+    assert!(({ (*p.borrow()).y } == 50));
+    let q: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+    PointImpl::construct_1(&q.as_pointer(), { 7 });
+    assert!(({ (*q.borrow()).x } == 7));
+    assert!(({ (*q.borrow()).y } == 80));
     return 0;
 }
 pub trait PointImpl {
@@ -100,21 +91,13 @@ impl PointImpl for Ptr<Point> {
         field!((*self), y).write(y);
     }
     fn construct_1(&self, mut v: i32) {
-        self.write({
-            let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-            PointImpl::construct_2(&__v.as_pointer(), { v }, { (v + 1) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
+        PointImpl::construct_2(self, { v }, { (v + 1) });
         {
             field!((*self), y).with_mut(|__v| *__v = *__v * 10)
         };
     }
     fn construct_3(&self) {
-        self.write({
-            let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-            PointImpl::construct_1(&__v.as_pointer(), { 4 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
+        PointImpl::construct_1(self, { 4 });
         {
             field!((*self), x).with_mut(|__v| *__v = *__v + 100)
         };

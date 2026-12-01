@@ -42,11 +42,13 @@ impl Counter {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct S {
     pub tag: i32,
     pub c: Counter,
@@ -59,34 +61,6 @@ impl S {
             let _k: i32 = self.tag;
             Counter::add(&mut self.c, _k)
         });
-    }
-}
-impl MoveConstructibleUnsafe for S {
-    unsafe fn move_constructor(&mut self, _a0: *mut S) {
-        (&raw mut self.tag).write((*_a0).tag);
-        (&raw mut self.c).write((*_a0).c);
-        (&raw mut self.arr).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
-            (*_a0).arr[(__i)]
-        }));
-        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
-    }
-}
-impl MoveAssignableUnsafe for S {
-    unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
-        self.tag = (*_a0).tag;
-        self.c = (*_a0).c;
-        {
-            let mut __tmp_0 = { ((&mut self.arr as *mut [Counter; 2]) as *mut ::libc::c_void) };
-            let mut __tmp_1 = { ((&mut (*_a0).arr as *mut [Counter; 2]) as *const ::libc::c_void) };
-            if 8_usize != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, 8_usize)
-            }
-            __tmp_0
-        };
-        {
-            self.v = std::mem::take(&mut (*_a0).v);
-        };
-        return &mut (*(self as *mut S));
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {

@@ -176,34 +176,25 @@ pub fn test_17() {
     assert!((({ combine_14((*first.prefix_inc()), ({ count_default_13() }),) }) == 103));
     assert!((first == 1));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 3));
-    let mut a: p9_evaluated_each_time_called_Widget = {
-        let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
-            <p9_evaluated_each_time_called_Widget>::zero_init(),
-        ));
-        p9_evaluated_each_time_called_WidgetImpl::construct(&__v.as_pointer(), {
-            ({ count_default_13() })
-        });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    let mut b: p9_evaluated_each_time_called_Widget = {
-        let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
-            <p9_evaluated_each_time_called_Widget>::zero_init(),
-        ));
-        p9_evaluated_each_time_called_WidgetImpl::construct(&__v.as_pointer(), { 40 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    let mut c: p9_evaluated_each_time_called_Widget = {
-        let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
-            <p9_evaluated_each_time_called_Widget>::zero_init(),
-        ));
-        p9_evaluated_each_time_called_WidgetImpl::construct(&__v.as_pointer(), {
-            ({ count_default_13() })
-        });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((a.id == 4));
-    assert!((b.id == 40));
-    assert!((c.id == 5));
+    let a: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
+        <p9_evaluated_each_time_called_Widget>::zero_init(),
+    ));
+    p9_evaluated_each_time_called_WidgetImpl::construct(&a.as_pointer(), {
+        ({ count_default_13() })
+    });
+    let b: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
+        <p9_evaluated_each_time_called_Widget>::zero_init(),
+    ));
+    p9_evaluated_each_time_called_WidgetImpl::construct(&b.as_pointer(), { 40 });
+    let c: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
+        <p9_evaluated_each_time_called_Widget>::zero_init(),
+    ));
+    p9_evaluated_each_time_called_WidgetImpl::construct(&c.as_pointer(), {
+        ({ count_default_13() })
+    });
+    assert!(({ (*a.borrow()).id } == 4));
+    assert!(({ (*b.borrow()).id } == 40));
+    assert!(({ (*c.borrow()).id } == 5));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 5));
     let account: Value<p9_evaluated_each_time_called_Account> = Rc::new(RefCell::new(
         <p9_evaluated_each_time_called_Account>::default(),

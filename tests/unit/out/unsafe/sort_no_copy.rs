@@ -102,8 +102,15 @@ pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe, Default,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
     pub v: i32,
@@ -111,17 +118,6 @@ pub struct MoveOnly {
 impl MoveOnly {
     pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
-    }
-}
-impl MoveConstructibleUnsafe for MoveOnly {
-    unsafe fn move_constructor(&mut self, _a0: *mut MoveOnly) {
-        (&raw mut self.v).write((*_a0).v);
-    }
-}
-impl MoveAssignableUnsafe for MoveOnly {
-    unsafe fn move_assign(&mut self, _a0: *mut MoveOnly) -> *mut MoveOnly {
-        self.v = (*_a0).v;
-        return &mut (*(self as *mut MoveOnly));
     }
 }
 impl std::cmp::Ord for MoveOnly {
@@ -161,26 +157,15 @@ pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Bag {
     pub items: Vec<Tracked>,
-}
-impl MoveConstructibleUnsafe for Bag {
-    unsafe fn move_constructor(&mut self, _a0: *mut Bag) {
-        (&raw mut self.items).write(std::mem::take(&mut (*_a0).items));
-    }
-}
-impl MoveAssignableUnsafe for Bag {
-    unsafe fn move_assign(&mut self, _a0: *mut Bag) -> *mut Bag {
-        {
-            self.items = std::mem::take(&mut (*_a0).items);
-        };
-        return &mut (*(self as *mut Bag));
-    }
 }
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {

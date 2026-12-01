@@ -110,11 +110,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut c: Counted = {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::construct(&mut __v);
-        __v
-    };
+    let mut c: Counted = <Counted>::zero_init();
+    Counted::construct(&mut c);
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
             let c: Counted = {

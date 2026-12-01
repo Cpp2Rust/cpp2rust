@@ -53,10 +53,12 @@ pub struct Header {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(104)]
 pub struct Outer {
     #[offset(0)]
@@ -78,41 +80,6 @@ pub struct Outer {
     #[byte_size(16)]
     #[array_len(4)]
     pub buf: Box<[i32]>,
-}
-impl MoveConstructible for Outer {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
-        field!((*this), x).write({ (*_a0.upgrade().deref()).x });
-        field!((*this), inner).write({ (*_a0.upgrade().deref()).inner.clone() });
-        field!((*this), items).write(Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
-            ((*_a0.upgrade().deref()).items[(__i) as usize]).clone()
-        })));
-        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
-        field!((*this), cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
-        field!((*this), buf).write(Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).buf[(__i) as usize]
-        })));
-    }
-}
-impl MoveAssignable for Outer {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*this), x).write({ (*_a0.upgrade().deref()).x });
-        field!((*this), inner).write({ (*_a0.upgrade().deref()).inner.clone() });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*this), items)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, items)).to_any(), 36_usize);
-            (__tmp_0).clone()
-        };
-        field!((*this), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        field!((*this), cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
-        {
-            let mut __tmp_1 = { (array_field_ptr!((*this), buf)).to_any() };
-            __tmp_1.memcpy(&(array_field_ptr!(_a0, buf)).to_any(), 16_usize);
-            (__tmp_1).clone()
-        };
-        return (*this).clone();
-    }
 }
 impl Default for Outer {
     fn default() -> Self {
@@ -210,14 +177,14 @@ fn main_0() -> i32 {
     assert!((({ OuterImpl::sum(&o.as_pointer(),) }) == 7));
     let y: Value<i32> = Rc::new(RefCell::new(0));
     {
-        let mut __tmp_2 = {
+        let mut __tmp_0 = {
             (field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((2) as isize),
                 a
             ))
             .to_any()
         };
-        __tmp_2.memcpy(
+        __tmp_0.memcpy(
             &(field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((1) as isize),
                 a
@@ -225,11 +192,11 @@ fn main_0() -> i32 {
             .to_any(),
             ::std::mem::size_of::<i32>(),
         );
-        (__tmp_2).clone()
+        (__tmp_0).clone()
     };
     {
-        let mut __tmp_3 = { (y.as_pointer()).to_any() };
-        __tmp_3.memcpy(
+        let mut __tmp_1 = { (y.as_pointer()).to_any() };
+        __tmp_1.memcpy(
             &(field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((2) as isize),
                 a
@@ -237,7 +204,7 @@ fn main_0() -> i32 {
             .to_any(),
             ::std::mem::size_of::<i32>(),
         );
-        (__tmp_3).clone()
+        (__tmp_1).clone()
     };
     assert!(({ ((*y.borrow()) == 4) }));
     let bytes: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([0_u8; 8])));

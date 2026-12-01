@@ -21,8 +21,18 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     return xs_1.with(|v| v.decay()).offset(i);
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Memberwise,
+    Movable,
+    Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Bag {
@@ -33,12 +43,6 @@ impl CopyConstructible for Bag {
     fn copy_constructor(this: &Ptr<Self>, o: Ptr<Bag>) {
         field!((*this), n).write(o.with(|__s| __s.n));
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyAssignable for Bag {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Bag>) -> Ptr<Bag> {
-        field!((*this), n).write(_a0.with(|__s| __s.n));
-        return (*this).clone();
     }
 }
 impl CppLess for Bag {

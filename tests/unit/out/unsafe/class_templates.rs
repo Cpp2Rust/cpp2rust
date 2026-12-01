@@ -13,11 +13,13 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct MyContainer_int_ {
     vec_: Vec<i32>,
 }
@@ -45,19 +47,6 @@ impl MyContainer_int_ {
         };
     }
 }
-impl MoveConstructibleUnsafe for MyContainer_int_ {
-    unsafe fn move_constructor(&mut self, _a0: *mut MyContainer_int_) {
-        (&raw mut self.vec_).write(std::mem::take(&mut (*_a0).vec_));
-    }
-}
-impl MoveAssignableUnsafe for MyContainer_int_ {
-    unsafe fn move_assign(&mut self, _a0: *mut MyContainer_int_) -> *mut MyContainer_int_ {
-        {
-            self.vec_ = std::mem::take(&mut (*_a0).vec_);
-        };
-        return &mut (*(self as *mut MyContainer_int_));
-    }
-}
 #[repr(C)]
 #[derive(
     Clone,
@@ -65,11 +54,13 @@ impl MoveAssignableUnsafe for MyContainer_int_ {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct MyContainer_char_ {
     vec_: Vec<libc::c_char>,
 }
@@ -97,19 +88,6 @@ impl MyContainer_char_ {
         };
     }
 }
-impl MoveConstructibleUnsafe for MyContainer_char_ {
-    unsafe fn move_constructor(&mut self, _a0: *mut MyContainer_char_) {
-        (&raw mut self.vec_).write(std::mem::take(&mut (*_a0).vec_));
-    }
-}
-impl MoveAssignableUnsafe for MyContainer_char_ {
-    unsafe fn move_assign(&mut self, _a0: *mut MyContainer_char_) -> *mut MyContainer_char_ {
-        {
-            self.vec_ = std::mem::take(&mut (*_a0).vec_);
-        };
-        return &mut (*(self as *mut MyContainer_char_));
-    }
-}
 #[repr(C)]
 #[derive(
     Clone,
@@ -117,11 +95,13 @@ impl MoveAssignableUnsafe for MyContainer_char_ {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct MyContainer_float_ {
     vec_: Vec<f32>,
 }
@@ -147,19 +127,6 @@ impl MyContainer_float_ {
             let a0_clone = (*item).clone();
             self.vec_.push(a0_clone)
         };
-    }
-}
-impl MoveConstructibleUnsafe for MyContainer_float_ {
-    unsafe fn move_constructor(&mut self, _a0: *mut MyContainer_float_) {
-        (&raw mut self.vec_).write(std::mem::take(&mut (*_a0).vec_));
-    }
-}
-impl MoveAssignableUnsafe for MyContainer_float_ {
-    unsafe fn move_assign(&mut self, _a0: *mut MyContainer_float_) -> *mut MyContainer_float_ {
-        {
-            self.vec_ = std::mem::take(&mut (*_a0).vec_);
-        };
-        return &mut (*(self as *mut MyContainer_float_));
     }
 }
 #[repr(C)]

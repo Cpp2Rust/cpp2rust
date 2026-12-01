@@ -24,19 +24,17 @@ impl Destructible for S {
         last_1.with(|rc| *rc.borrow_mut() = (*this).with(|__s| __s.v));
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(4)]
+    #[destroy]
     pub inner: S,
     #[offset(4)]
     pub w: i32,
-}
-impl Destructible for Outer {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, inner));
-    }
 }
 pub fn make_2(mut v: i32) -> S {
     return S { v: v };

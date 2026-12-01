@@ -117,12 +117,13 @@ pub fn forward_pack_7(
     VaArg,
     FnPtrArg,
     Destructible,
-    CopyConstructible,
+    Memberwise,
     CopyAssignable,
     MoveAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(copy_constructor, move_constructor)]
 #[byte_size(24)]
 pub struct Pair {
     #[offset(0)]
@@ -131,20 +132,6 @@ pub struct Pair {
     #[offset(12)]
     #[byte_size(12)]
     pub b: Tracked,
-}
-impl MoveConstructible for Pair {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Pair>) {
-        field!((*this), a).write({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, a) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        field!((*this), b).write({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, b) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-    }
 }
 pub fn forward_pack_into_ctor_8(args_0: Ptr<Tracked>, args_1: Ptr<Tracked>) -> Pair {
     return {
@@ -161,11 +148,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!((({ forward_pack_4() }) == 0));
-    let a: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&a.as_pointer(), { 1 });
     assert!((({ forward_pack_5(a.as_pointer(),) }) == (Overload_kLvalueOverload as i32)));
     assert!(({ (*a.borrow()).v } == 1));
     assert!(
@@ -197,11 +181,8 @@ fn main_0() -> i32 {
     );
     assert!(({ (*a.borrow()).v } == 1));
     assert!(({ ((*i.borrow()) == 3) }));
-    let lhs: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&__v.as_pointer(), { 6 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let lhs: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&lhs.as_pointer(), { 6 });
     let mut p: Pair = ({
         let _args_1: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
@@ -223,16 +204,8 @@ pub trait PairImpl {
 }
 impl PairImpl for Ptr<Pair> {
     fn construct(&self, x: Ptr<Tracked>, y: Ptr<Tracked>) {
-        field!((*self), a).write({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            CopyConstructible::copy_constructor(&__v.as_pointer(), { (x).clone() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        field!((*self), b).write({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { (y).clone() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
+        CopyConstructible::copy_constructor(&field_ptr!(self, a), { (x).clone() });
+        MoveConstructible::move_constructor(&field_ptr!(self, b), { (y).clone() });
     }
 }
 pub trait TrackedImpl {

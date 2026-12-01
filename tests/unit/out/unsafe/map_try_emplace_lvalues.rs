@@ -88,6 +88,11 @@ impl Default for Temporary {
 pub struct Nested {
     pub inner: Temporary,
 }
+impl Nested {
+    pub unsafe fn construct_1(&mut self) {
+        Temporary::construct(&mut self.inner);
+    }
+}
 pub unsafe fn make_temporary_5() -> Temporary {
     return {
         let mut __v: Temporary = <Temporary>::zero_init();
@@ -96,10 +101,17 @@ pub unsafe fn make_temporary_5() -> Temporary {
     };
 }
 pub unsafe fn make_nested_6() -> Nested {
-    return <Nested>::default();
+    return {
+        let mut __v: Nested = <Nested>::zero_init();
+        Nested::construct_1(&mut __v);
+        __v
+    };
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
+)]
+#[memberwise(move_constructor, move_assign)]
 pub struct Owner {
     pub ptr: Option<Box<Temporary>>,
 }
@@ -116,19 +128,6 @@ impl Owner {
             v as *const Temporary as *mut Temporary
         }))
         .n;
-    }
-}
-impl MoveConstructibleUnsafe for Owner {
-    unsafe fn move_constructor(&mut self, _a0: *mut Owner) {
-        (&raw mut self.ptr).write((*_a0).ptr.take());
-    }
-}
-impl MoveAssignableUnsafe for Owner {
-    unsafe fn move_assign(&mut self, _a0: *mut Owner) -> *mut Owner {
-        {
-            self.ptr = (*_a0).ptr.take();
-        };
-        return &mut (*(self as *mut Owner));
     }
 }
 impl Default for Owner {
@@ -1070,7 +1069,11 @@ unsafe fn main_0() -> i32 {
                 let mut nested: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = {
                     let mut __tmp_88: Option<Box<Nested>>;
                     match ((&mut (*&mut (*(*{
-                        __tmp_88 = Some(Box::new(<Nested>::default()));
+                        __tmp_88 = Some(Box::new({
+                            let mut __v: Nested = <Nested>::zero_init();
+                            Nested::construct_1(&mut __v);
+                            __v
+                        }));
                         &mut __tmp_88
                     })
                     .as_deref()

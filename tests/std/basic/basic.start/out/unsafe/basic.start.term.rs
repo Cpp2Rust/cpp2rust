@@ -26,14 +26,12 @@ impl DestructibleUnsafe for Tracker {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe, Default,
+)]
 pub struct HoldsTracker {
+    #[destroy]
     pub member: Tracker,
-}
-impl DestructibleUnsafe for HoldsTracker {
-    unsafe fn destroy(&mut self) {
-        DestructibleUnsafe::destroy(&mut self.member);
-    }
 }
 #[repr(C)]
 #[derive(

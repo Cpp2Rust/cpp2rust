@@ -14,29 +14,18 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(24)]
 pub struct Inner {
     #[offset(0)]
     #[byte_size(24)]
     pub values: Vec<i32>,
-}
-impl MoveConstructible for Inner {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Inner>) {
-        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for Inner {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Inner>) -> Ptr<Inner> {
-        field!((*this), values).with_mut(|__b0| {
-            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 #[derive(
     Clone,
@@ -46,10 +35,12 @@ impl MoveAssignable for Inner {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(56)]
 pub struct Outer {
     #[offset(0)]
@@ -62,33 +53,6 @@ pub struct Outer {
     #[byte_size(8)]
     #[array_len(8)]
     pub name: Box<[i8]>,
-}
-impl MoveConstructible for Outer {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
-        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
-        field!((*this), inner).write({
-            let __v: Value<Inner> = Rc::new(RefCell::new(<Inner>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, inner) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        field!((*this), name).write(Box::new(std::array::from_fn::<_, 8, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).name[(__i) as usize]
-        })));
-    }
-}
-impl MoveAssignable for Outer {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*this), values).with_mut(|__b0| {
-            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
-        });
-        ({ MoveAssignable::move_assign(&field_ptr!((*this), inner), field_ptr!(_a0, inner)) });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*this), name)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, name)).to_any(), 8_usize);
-            (__tmp_0).clone()
-        };
-        return (*this).clone();
-    }
 }
 impl Default for Outer {
     fn default() -> Self {
@@ -130,34 +94,34 @@ fn main_0() -> i32 {
     let mut member: i32 = ({
         sum_1(
             (match Rc::new(RefCell::new(({ make_0(calls.as_pointer()) }))).as_pointer() {
-                __tmp_1 => field_ref!(__tmp_1, values).as_pointer(),
+                __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
             }),
         )
     });
     let mut nested: i32 = ({
         sum_1(
             (match Rc::new(RefCell::new(({ make_0(calls.as_pointer()) }))).as_pointer() {
-                __tmp_2 => field_ref!(field_ptr!(__tmp_2, inner), values).as_pointer(),
+                __tmp_1 => field_ref!(field_ptr!(__tmp_1, inner), values).as_pointer(),
             }),
         )
     });
     let mut element: i32 = (match (
         (match Rc::new(RefCell::new(({ make_0(calls.as_pointer()) }))).as_pointer() {
-            __tmp_4 => field_ref!(__tmp_4, values).as_pointer(),
+            __tmp_3 => field_ref!(__tmp_3, values).as_pointer(),
         }),
         { (((*calls.borrow()) - 2) as usize) },
     ) {
-        (__tmp_3, mut __tmp_5) => {
-            if __tmp_5 >= (*__tmp_3.upgrade().deref()).len() {
+        (__tmp_2, mut __tmp_4) => {
+            if __tmp_4 >= (*__tmp_2.upgrade().deref()).len() {
                 panic!("out of bounds access")
             }
-            __tmp_3.decay().offset((__tmp_5) as isize)
+            __tmp_2.decay().offset((__tmp_4) as isize)
         }
     }
     .read());
     let mut length: usize =
         (match Rc::new(RefCell::new(({ make_0(calls.as_pointer()) }))).as_pointer() {
-            __tmp_6 => array_field_ptr!(__tmp_6, name),
+            __tmp_5 => array_field_ptr!(__tmp_5, name),
         })
         .to_c_string_iterator()
         .count();
@@ -172,7 +136,7 @@ fn main_0() -> i32 {
             }))
             .as_pointer()
             {
-                __tmp_7 => field_ref!(field_ptr!(__tmp_7, inner), values).as_pointer(),
+                __tmp_6 => field_ref!(field_ptr!(__tmp_6, inner), values).as_pointer(),
             }),
         )
     });

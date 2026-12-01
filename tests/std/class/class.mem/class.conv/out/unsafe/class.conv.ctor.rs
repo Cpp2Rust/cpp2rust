@@ -33,18 +33,12 @@ impl p1_template_constructor_from_own_type_Probe {
     }
 }
 pub unsafe fn test_0() {
-    let mut probe: p1_template_constructor_from_own_type_Probe = {
-        let mut __v: p1_template_constructor_from_own_type_Probe =
-            <p1_template_constructor_from_own_type_Probe>::zero_init();
-        p1_template_constructor_from_own_type_Probe::construct_2(&mut __v, { 22 });
-        __v
-    };
-    let mut converted: p1_template_constructor_from_own_type_Probe = {
-        let mut __v: p1_template_constructor_from_own_type_Probe =
-            <p1_template_constructor_from_own_type_Probe>::zero_init();
-        p1_template_constructor_from_own_type_Probe::construct_1(&mut __v, { &mut probe });
-        __v
-    };
+    let mut probe: p1_template_constructor_from_own_type_Probe =
+        <p1_template_constructor_from_own_type_Probe>::zero_init();
+    p1_template_constructor_from_own_type_Probe::construct_2(&mut probe, { 22 });
+    let mut converted: p1_template_constructor_from_own_type_Probe =
+        <p1_template_constructor_from_own_type_Probe>::zero_init();
+    p1_template_constructor_from_own_type_Probe::construct_1(&mut converted, { &mut probe });
     assert!(((converted.value) == (23)));
 }
 pub fn main() {

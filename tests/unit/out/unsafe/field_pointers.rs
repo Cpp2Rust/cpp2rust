@@ -43,11 +43,13 @@ pub struct Header {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Outer {
     pub x: i32,
     pub inner: Inner,
@@ -68,47 +70,6 @@ impl Outer {
             let __a1 = ((k) + (self.x));
             self.v.push(__a1)
         };
-    }
-}
-impl MoveConstructibleUnsafe for Outer {
-    unsafe fn move_constructor(&mut self, _a0: *mut Outer) {
-        (&raw mut self.x).write((*_a0).x);
-        (&raw mut self.inner).write((*_a0).inner);
-        (&raw mut self.items).write(std::array::from_fn::<_, 3, _>(|__i: usize| {
-            (*_a0).items[(__i)]
-        }));
-        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
-        (&raw mut self.cursor).write((*_a0).cursor);
-        (&raw mut self.buf).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
-            (*_a0).buf[(__i)]
-        }));
-    }
-}
-impl MoveAssignableUnsafe for Outer {
-    unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
-        self.x = (*_a0).x;
-        self.inner = (*_a0).inner;
-        {
-            let mut __tmp_0 = { ((&mut self.items as *mut [Inner; 3]) as *mut ::libc::c_void) };
-            let mut __tmp_1 = { ((&mut (*_a0).items as *mut [Inner; 3]) as *const ::libc::c_void) };
-            if 36_usize != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, 36_usize)
-            }
-            __tmp_0
-        };
-        {
-            self.v = std::mem::take(&mut (*_a0).v);
-        };
-        self.cursor = (*_a0).cursor;
-        {
-            let mut __tmp_2 = { ((&mut self.buf as *mut [i32; 4]) as *mut ::libc::c_void) };
-            let mut __tmp_3 = { ((&mut (*_a0).buf as *mut [i32; 4]) as *const ::libc::c_void) };
-            if 16_usize != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, 16_usize)
-            }
-            __tmp_2
-        };
-        return &mut (*(self as *mut Outer));
     }
 }
 pub unsafe fn set_0(mut p: *mut i32, mut value: i32) {
@@ -171,20 +132,20 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { Outer::sum(&o,) }) == (7)));
     let mut y: i32 = 0;
     {
-        let mut __tmp_4 = { ((&mut o.items[(2) as usize].a as *mut i32) as *mut ::libc::c_void) };
-        let mut __tmp_5 = { ((&mut o.items[(1) as usize].a as *mut i32) as *const ::libc::c_void) };
+        let mut __tmp_0 = { ((&mut o.items[(2) as usize].a as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_1 = { ((&mut o.items[(1) as usize].a as *mut i32) as *const ::libc::c_void) };
         if ::std::mem::size_of::<i32>() != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_5, __tmp_4, ::std::mem::size_of::<i32>())
+            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, ::std::mem::size_of::<i32>())
         }
-        __tmp_4
+        __tmp_0
     };
     {
-        let mut __tmp_6 = { ((&mut y as *mut i32) as *mut ::libc::c_void) };
-        let mut __tmp_7 = { ((&mut o.items[(2) as usize].a as *mut i32) as *const ::libc::c_void) };
+        let mut __tmp_2 = { ((&mut y as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_3 = { ((&mut o.items[(2) as usize].a as *mut i32) as *const ::libc::c_void) };
         if ::std::mem::size_of::<i32>() != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_7, __tmp_6, ::std::mem::size_of::<i32>())
+            ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, ::std::mem::size_of::<i32>())
         }
-        __tmp_6
+        __tmp_2
     };
     assert!(((y) == (4)));
     let mut bytes: [u8; 8] = [0_u8; 8];

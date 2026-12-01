@@ -42,11 +42,8 @@ pub unsafe fn exit_from_nested_call_1() {
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).tag),
         )
     });
-    let mut automatic: Tracker = {
-        let mut __v: Tracker = <Tracker>::zero_init();
-        Tracker::construct(&mut __v, { 3 });
-        __v
-    };
+    let mut automatic: Tracker = <Tracker>::zero_init();
+    Tracker::construct(&mut automatic, { 3 });
     let _dtor_automatic = std::mem::DropGuard::new(&raw mut automatic, |__p| unsafe {
         DestructibleUnsafe::destroy(&mut *__p)
     });

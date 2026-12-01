@@ -42,31 +42,16 @@ pub struct Writer {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct JPEGData {
     pub com_data: Vec<Vec<u8>>,
     pub app_data: Vec<Vec<u8>>,
-}
-impl MoveConstructibleUnsafe for JPEGData {
-    unsafe fn move_constructor(&mut self, _a0: *mut JPEGData) {
-        (&raw mut self.com_data).write(std::mem::take(&mut (*_a0).com_data));
-        (&raw mut self.app_data).write(std::mem::take(&mut (*_a0).app_data));
-    }
-}
-impl MoveAssignableUnsafe for JPEGData {
-    unsafe fn move_assign(&mut self, _a0: *mut JPEGData) -> *mut JPEGData {
-        {
-            self.com_data = std::mem::take(&mut (*_a0).com_data);
-        };
-        {
-            self.app_data = std::mem::take(&mut (*_a0).app_data);
-        };
-        return &mut (*(self as *mut JPEGData));
-    }
 }
 pub unsafe fn push_param_0(mut dest: *mut Vec<Vec<u8>>) {
     {
@@ -253,44 +238,24 @@ pub unsafe fn emplace_ref_self_read_13(values: *mut Vec<i64>) -> *mut i64 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Bytes {
     pub v: Vec<Vec<u8>>,
     pub b: [u8; 3],
 }
-impl MoveConstructibleUnsafe for Bytes {
-    unsafe fn move_constructor(&mut self, _a0: *mut Bytes) {
-        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
-        (&raw mut self.b).write(std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).b[(__i)]));
-    }
-}
-impl MoveAssignableUnsafe for Bytes {
-    unsafe fn move_assign(&mut self, _a0: *mut Bytes) -> *mut Bytes {
-        {
-            self.v = std::mem::take(&mut (*_a0).v);
-        };
-        {
-            let mut __tmp_2 = { ((&mut self.b as *mut [u8; 3]) as *mut ::libc::c_void) };
-            let mut __tmp_3 = { ((&mut (*_a0).b as *mut [u8; 3]) as *const ::libc::c_void) };
-            if 3_usize != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, 3_usize)
-            }
-            __tmp_2
-        };
-        return &mut (*(self as *mut Bytes));
-    }
-}
 pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     let mut p: *mut u8 = (&mut (*v))[(0_usize)].as_mut_ptr();
     (*v).push_mut({
-        let mut __tmp_4 = { p.offset((3) as isize) };
+        let mut __tmp_2 = { p.offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = p;
-        while __it != __tmp_4 {
+        while __it != __tmp_2 {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -354,10 +319,10 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
     let mut p: *mut u8 = (*s).b.as_mut_ptr();
     let mut v: *mut Vec<Vec<u8>> = (&mut (*s).v as *mut Vec<Vec<u8>>);
     (*v).push_mut({
-        let mut __tmp_5 = { p.offset((3) as isize) };
+        let mut __tmp_3 = { p.offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = p;
-        while __it != __tmp_5 {
+        while __it != __tmp_3 {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }

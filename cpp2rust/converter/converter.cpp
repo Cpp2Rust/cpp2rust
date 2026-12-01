@@ -85,7 +85,8 @@ void Converter::EmitUndefinedRecordTraits(Model model, std::string &out) {
 
 void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
   for (auto *method : decl->methods()) {
-    if (auto *trait = GetRecordTrait(method)) {
+    if (auto *trait = GetRecordTrait(method);
+        trait && !IsDerivedCopyOrMove(method)) {
       declared_record_traits_[GetRecordName(decl)].emplace(trait->name, trait);
     }
   }
@@ -702,6 +703,14 @@ void Converter::ConvertVarDecl(clang::VarDecl *decl) {
     return;
   }
 
+  if (auto *construct = GetInPlaceVarConstruct(decl)) {
+    auto name = GetNamedDeclAsString(decl);
+    StrCat(CreatePlacementStorage(
+        GetRecordName(construct->getConstructor()->getParent()), name));
+    ConstructInPlace(decl->getInit(), construct, GetPlacementReceiver(name));
+    return;
+  }
+
   if (!ConvertVarDeclSkipInit(decl)) {
     // Skip global variables declared extern
     return;
@@ -1052,7 +1061,8 @@ void Converter::ConvertCopyOrMoveTraitImpls(
     const clang::CXXRecordDecl *decl,
     bool (*predicate)(clang::CXXMethodDecl *)) {
   ForEachMethod(decl, [&](clang::CXXMethodDecl *method) {
-    if (predicate(method) && GetRecordTrait(method)) {
+    if (predicate(method) && GetRecordTrait(method) &&
+        !IsDerivedCopyOrMove(method)) {
       VisitCXXMethodDecl(method);
     }
   });
@@ -1099,6 +1109,13 @@ void Converter::EmitDerives(const clang::RecordDecl *decl) {
     StrCat(attr, ',');
   }
   StrCat(")]");
+  if (auto methods = GetDerivedCopyOrMoves(decl); !methods.empty()) {
+    StrCat("#[memberwise(");
+    for (auto *method : methods) {
+      StrCat(method, ',');
+    }
+    StrCat(")]");
+  }
 }
 
 void Converter::EmitConversionAttrs(clang::CXXRecordDecl *decl) {
@@ -1373,6 +1390,11 @@ void Converter::ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl) {
 
 void Converter::EmitConstructorInit(clang::CXXConstructorDecl *decl) {
   if (decl->isDelegatingConstructor()) {
+    auto *init = (*decl->init_begin())->getInit();
+    if (auto *construct = GetInPlaceConstruct(init)) {
+      ConstructInPlace(init, construct, GetDelegatingReceiver());
+      return;
+    }
     StrCat(GetConstructorWrite());
     {
       PushParen paren(*this);
@@ -1400,12 +1422,16 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
       }
     }
 
+    auto *init = ctor_initializer ? ctor_initializer->getInit()
+                                  : field->getInClassInitializer();
+    if (auto *construct = init ? GetInPlaceConstruct(init) : nullptr) {
+      ConstructInPlace(init, construct, GetFieldPlacementReceiver(field_name));
+      continue;
+    }
     std::string value;
     {
       Buffer buf(*this);
-      ConvertFieldInit(field, ctor_initializer
-                                  ? ctor_initializer->getInit()
-                                  : field->getInClassInitializer());
+      ConvertFieldInit(field, init);
       value = std::move(buf).str();
     }
     StrCat(ConvertConstructorFieldWrite(field_name, value));
@@ -1419,6 +1445,9 @@ Converter::ConvertConstructorFieldWrite(const std::string &field_name,
 }
 
 bool Converter::VisitFieldDecl(clang::FieldDecl *decl) {
+  if (IsDestroyedByDerive(decl)) {
+    StrCat("#[destroy]");
+  }
   auto access_spec = AccessSpecifierAsString(decl->getAccess());
   auto field_name = GetNamedDeclAsString(decl);
   StrCat(access_spec, std::move(field_name), token::kColon);
@@ -4407,6 +4436,16 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     if (!curr_init_type_.empty() && curr_init_type_.back()->isPointerType()) {
       StrCat(".as_mut_ptr()");
     }
+  } else if (auto *construct = expr->getInitializer()
+                                   ? GetInPlaceConstruct(expr->getInitializer())
+                                   : nullptr) {
+    PushBrace block(*this);
+    StrCat(
+        std::format("let __p: *mut {0} = Box::leak(Box::new(<{0}>::"
+                    "zero_init()));",
+                    GetRecordName(construct->getConstructor()->getParent())));
+    ConstructInPlace(expr->getInitializer(), construct, "&mut *__p");
+    StrCat("__p");
   } else {
     auto initializer_as_string =
         expr->getInitializer() ? ToString(expr->getInitializer())
@@ -4478,12 +4517,17 @@ void Converter::ConvertArrayCXXConstructExpr(clang::CXXConstructExpr *expr) {
 void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
   HoistMaterializedTempBindings hoist_temps(*this, /*as_block=*/true);
   auto ctor = expr->getConstructor();
-  PushBrace block(*this);
-  StrCat(CreatePlacementStorage(GetRecordName(ctor->getParent())));
+  bool in_place = in_place_.expr == expr;
+  std::optional<PushBrace> block;
+  if (!in_place) {
+    block.emplace(*this);
+    StrCat(CreatePlacementStorage(GetRecordName(ctor->getParent())));
+  }
   StrCat(GetConstructorPath(ctor), token::kDoubleColon, GetCtorName(ctor));
   {
     PushParen paren(*this);
-    StrCat(GetPlacementReceiver(), token::kComma);
+    StrCat(in_place ? in_place_.receiver : GetPlacementReceiver(),
+           token::kComma);
     for (unsigned i = 0; i < ctor->getNumParams(); ++i) {
       assert(i < expr->getNumArgs());
       clang::Expr *arg = expr->getArg(i);
@@ -4497,7 +4541,34 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
       StrCat(token::kComma);
     }
   }
-  StrCat(token::kSemiColon, TakePlacementValue());
+  if (!in_place) {
+    StrCat(token::kSemiColon, TakePlacementValue());
+  }
+}
+
+void Converter::ConstructInPlace(clang::Expr *init,
+                                 const clang::CXXConstructExpr *construct,
+                                 std::string receiver) {
+  std::string declarations;
+  ScopedValue scope(full_expression_temporaries_, &declarations);
+  ScopedValue in_place(in_place_, {construct, std::move(receiver)});
+  auto start = rs_code_->size();
+  Convert(init);
+  if (!declarations.empty()) {
+    rs_code_->insert(start, "{ " + declarations);
+    StrCat('}');
+  }
+  StrCat(token::kSemiColon);
+}
+
+const clang::CXXConstructExpr *
+Converter::GetInPlaceVarConstruct(clang::VarDecl *decl) {
+  if (!decl->isLocalVarDecl() || decl->isStaticLocal() || IsGlobalVar(decl) ||
+      !decl->hasInit() || clang::isa<clang::DecompositionDecl>(decl) ||
+      !CanConstructVarInPlace(decl)) {
+    return nullptr;
+  }
+  return GetInPlaceConstruct(decl->getInit());
 }
 
 const char *Converter::GetConstructorSelf() const { return "&mut self"; }
@@ -4514,12 +4585,25 @@ Converter::GetConstructorPath(const clang::CXXConstructorDecl *ctor) const {
   return GetRecordName(ctor->getParent());
 }
 
-std::string
-Converter::CreatePlacementStorage(const std::string &record_name) const {
-  return std::format("let mut __v: {0} = <{0}>::zero_init();", record_name);
+std::string Converter::CreatePlacementStorage(const std::string &record_name,
+                                              std::string_view name) const {
+  return std::format("let mut {1}: {0} = <{0}>::zero_init();", record_name,
+                     name);
 }
 
-const char *Converter::GetPlacementReceiver() const { return "&mut __v"; }
+std::string Converter::GetPlacementReceiver(std::string_view name) const {
+  return std::format("&mut {}", name);
+}
+
+std::string Converter::GetFieldPlacementReceiver(std::string_view field) const {
+  return std::format("&mut self.{}", field);
+}
+
+const char *Converter::GetDelegatingReceiver() const { return "&mut *self"; }
+
+bool Converter::CanConstructVarInPlace(const clang::VarDecl *decl) const {
+  return true;
+}
 
 const char *Converter::TakePlacementValue() const { return "__v"; }
 
@@ -4559,7 +4643,8 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   }
 
   if (ctor->isDefaultConstructor() &&
-      !(ctor->isUserProvided() && IsUserDefinedDecl(ctor))) {
+      !(ctor->isUserProvided() && IsUserDefinedDecl(ctor)) &&
+      !IsConvertibleDefaultConstructor(ctor)) {
     EmitFresh(GetDefaultAsString(expr->getType()));
     return false;
   }
@@ -5585,6 +5670,9 @@ void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
   auto implements = [&](const RecordTrait *trait) {
     return ImplementsRecordTrait(decl, *trait);
   };
+  if (!GetDerivedCopyOrMoves(decl).empty()) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(kMemberwise));
+  }
   const RecordTrait *copy[] = {&kCopyConstructible, &kCopyAssignable};
   const RecordTrait *move[] = {&kMoveConstructible, &kMoveAssignable};
   bool copies = decl->isUnion() || RecordImplementsClone(decl);

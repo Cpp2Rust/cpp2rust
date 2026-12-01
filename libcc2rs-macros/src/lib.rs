@@ -245,12 +245,40 @@ pub fn derive_move_assignable_unsafe(input: TokenStream) -> TokenStream {
     constructor::expand(input, "move", true, true)
 }
 
-#[proc_macro_derive(Destructible)]
+//     #[derive(Memberwise)]
+//     #[memberwise(move_constructor, move_assign)]
+//     pub struct S { ... }
+//
+// Implements the C++ defaulted copy and move members of S that are named by the
+// memberwise attribute (copy_constructor, move_constructor, copy_assign,
+// move_assign), which do the operation on each field, in declaration order.
+
+#[proc_macro_derive(Memberwise, attributes(memberwise))]
+pub fn derive_memberwise(input: TokenStream) -> TokenStream {
+    constructor::expand_memberwise(input, false)
+}
+
+#[proc_macro_derive(MemberwiseUnsafe, attributes(memberwise))]
+pub fn derive_memberwise_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand_memberwise(input, true)
+}
+
+//     #[derive(Destructible)]
+//     pub struct S {
+//         #[destroy]
+//         pub x: X,
+//         ...
+//     }
+//
+// Implements the C++ implicit destructor of S, which destroys the fields with a
+// destroy attribute, in reverse declaration order.
+
+#[proc_macro_derive(Destructible, attributes(destroy))]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {
     destructor::expand(input, false)
 }
 
-#[proc_macro_derive(DestructibleUnsafe)]
+#[proc_macro_derive(DestructibleUnsafe, attributes(destroy))]
 pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
 }

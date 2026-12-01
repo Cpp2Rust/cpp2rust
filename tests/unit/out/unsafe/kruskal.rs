@@ -173,7 +173,15 @@ pub unsafe fn quicksort_1(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
     (unsafe { quicksort_1(arr, ((p) + (1)), end) });
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
+#[memberwise(move_constructor, move_assign)]
 pub struct DisjointSet {
     pub rank: Option<Box<[i32]>>,
     pub parent: Option<Box<[i32]>>,
@@ -284,48 +292,20 @@ impl DisjointSet {
         }
     }
 }
-impl MoveConstructibleUnsafe for DisjointSet {
-    unsafe fn move_constructor(&mut self, _a0: *mut DisjointSet) {
-        (&raw mut self.rank).write((*_a0).rank.take());
-        (&raw mut self.parent).write((*_a0).parent.take());
-        (&raw mut self.n).write((*_a0).n);
-    }
-}
-impl MoveAssignableUnsafe for DisjointSet {
-    unsafe fn move_assign(&mut self, _a0: *mut DisjointSet) -> *mut DisjointSet {
-        {
-            self.rank = (*_a0).rank.take();
-        };
-        {
-            self.parent = (*_a0).parent.take();
-        };
-        self.n = (*_a0).n;
-        return &mut (*(self as *mut DisjointSet));
-    }
-}
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
+#[memberwise(move_constructor, move_assign)]
 pub struct Graph {
     pub edges: Option<Box<[Edge]>>,
     pub V: i32,
     pub E: i32,
-}
-impl MoveConstructibleUnsafe for Graph {
-    unsafe fn move_constructor(&mut self, _a0: *mut Graph) {
-        (&raw mut self.edges).write((*_a0).edges.take());
-        (&raw mut self.V).write((*_a0).V);
-        (&raw mut self.E).write((*_a0).E);
-    }
-}
-impl MoveAssignableUnsafe for Graph {
-    unsafe fn move_assign(&mut self, _a0: *mut Graph) -> *mut Graph {
-        {
-            self.edges = (*_a0).edges.take();
-        };
-        self.V = (*_a0).V;
-        self.E = (*_a0).E;
-        return &mut (*(self as *mut Graph));
-    }
 }
 pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
     (unsafe {

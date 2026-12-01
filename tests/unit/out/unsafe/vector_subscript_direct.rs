@@ -33,31 +33,16 @@ impl Point {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Holder {
     pub values: Vec<i32>,
     pub points: Vec<Point>,
-}
-impl MoveConstructibleUnsafe for Holder {
-    unsafe fn move_constructor(&mut self, _a0: *mut Holder) {
-        (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
-        (&raw mut self.points).write(std::mem::take(&mut (*_a0).points));
-    }
-}
-impl MoveAssignableUnsafe for Holder {
-    unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
-        {
-            self.values = std::mem::take(&mut (*_a0).values);
-        };
-        {
-            self.points = std::mem::take(&mut (*_a0).points);
-        };
-        return &mut (*(self as *mut Holder));
-    }
 }
 pub unsafe fn push_and_index_0(v: *mut Vec<i32>) -> i32 {
     {

@@ -140,12 +140,29 @@ inline constexpr RecordTrait kMovable{"Movable", "MovableUnsafe", nullptr,
                                       nullptr, nullptr};
 inline constexpr RecordTrait kCopyable{"Copyable", "CopyableUnsafe", nullptr,
                                        nullptr, nullptr};
+inline constexpr RecordTrait kMemberwise{"Memberwise", "MemberwiseUnsafe",
+                                         nullptr, nullptr, nullptr};
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
+
+// Whether method is a C++ defaulted copy or move member that is translated as
+// a memberwise derive of its trait, rather than from its body.
+bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method);
+
+// The trait methods of the members of decl that IsDerivedCopyOrMove.
+std::vector<const char *> GetDerivedCopyOrMoves(const clang::RecordDecl *decl);
 
 bool IsUserDefinedCopyConstructor(const clang::CXXConstructorDecl *ctor);
 
 bool IsConvertibleCopyOrMoveConstructor(const clang::CXXConstructorDecl *ctor);
+
+// Whether ctor, a copy constructor, is translated: it is user-written, or it is
+// defaulted and copies a field with a translated copy constructor.
+bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor);
+
+// Whether ctor is a defaulted default constructor that is translated, as it
+// default-initializes a field with a translated constructor, in place.
+bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor);
 
 bool IsDefaultedMoveConstructor(const clang::CXXConstructorDecl *ctor);
 
@@ -195,6 +212,11 @@ bool RecordHasOnlyReferenceFields(const clang::RecordDecl *decl);
 bool HasDefaultedCopyAssignment(const clang::RecordDecl *decl);
 
 bool IsRValueConvertingConstructor(const clang::CXXConstructorDecl *ctor);
+
+// The call of a translated constructor that init, the initializer of an
+// object, is. The constructor can construct the object in its storage, as it
+// is translated to a function that receives the storage.
+const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init);
 
 bool IsPassThroughConstructor(const clang::CXXConstructorDecl *ctor);
 
@@ -327,6 +349,10 @@ clang::CXXDestructorDecl *
 GetUserDefinedDestructor(const clang::CXXRecordDecl *decl);
 
 bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor);
+
+// Whether field is destroyed by the Destructible derive of its record, which is
+// the C++ implicit destructor.
+bool IsDestroyedByDerive(const clang::FieldDecl *field);
 
 bool ImplementsRecordTrait(const clang::RecordDecl *decl,
                            const RecordTrait &trait);

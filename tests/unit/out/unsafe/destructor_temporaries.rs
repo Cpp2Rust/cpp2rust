@@ -25,15 +25,13 @@ impl DestructibleUnsafe for S {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe, Default,
+)]
 pub struct Outer {
+    #[destroy]
     pub inner: S,
     pub w: i32,
-}
-impl DestructibleUnsafe for Outer {
-    unsafe fn destroy(&mut self) {
-        DestructibleUnsafe::destroy(&mut self.inner);
-    }
 }
 pub unsafe fn make_2(mut v: i32) -> S {
     return S { v: v };

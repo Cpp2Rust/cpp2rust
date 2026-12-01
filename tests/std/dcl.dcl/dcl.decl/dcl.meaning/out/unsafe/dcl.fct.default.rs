@@ -179,28 +179,15 @@ pub unsafe fn test_17() {
     );
     assert!(((first) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (3)));
-    let mut a: p9_evaluated_each_time_called_Widget = {
-        let mut __v: p9_evaluated_each_time_called_Widget =
-            <p9_evaluated_each_time_called_Widget>::zero_init();
-        p9_evaluated_each_time_called_Widget::construct(&mut __v, {
-            (unsafe { count_default_13() })
-        });
-        __v
-    };
-    let mut b: p9_evaluated_each_time_called_Widget = {
-        let mut __v: p9_evaluated_each_time_called_Widget =
-            <p9_evaluated_each_time_called_Widget>::zero_init();
-        p9_evaluated_each_time_called_Widget::construct(&mut __v, { 40 });
-        __v
-    };
-    let mut c: p9_evaluated_each_time_called_Widget = {
-        let mut __v: p9_evaluated_each_time_called_Widget =
-            <p9_evaluated_each_time_called_Widget>::zero_init();
-        p9_evaluated_each_time_called_Widget::construct(&mut __v, {
-            (unsafe { count_default_13() })
-        });
-        __v
-    };
+    let mut a: p9_evaluated_each_time_called_Widget =
+        <p9_evaluated_each_time_called_Widget>::zero_init();
+    p9_evaluated_each_time_called_Widget::construct(&mut a, { (unsafe { count_default_13() }) });
+    let mut b: p9_evaluated_each_time_called_Widget =
+        <p9_evaluated_each_time_called_Widget>::zero_init();
+    p9_evaluated_each_time_called_Widget::construct(&mut b, { 40 });
+    let mut c: p9_evaluated_each_time_called_Widget =
+        <p9_evaluated_each_time_called_Widget>::zero_init();
+    p9_evaluated_each_time_called_Widget::construct(&mut c, { (unsafe { count_default_13() }) });
     assert!(((a.id) == (4)));
     assert!(((b.id) == (40)));
     assert!(((c.id) == (5)));

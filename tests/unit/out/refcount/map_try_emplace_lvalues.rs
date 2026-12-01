@@ -82,28 +82,19 @@ pub fn make_temporary_5() -> Temporary {
     };
 }
 pub fn make_nested_6() -> Nested {
-    return <Nested>::default();
+    return {
+        let __v: Value<Nested> = Rc::new(RefCell::new(<Nested>::zero_init()));
+        NestedImpl::construct_1(&__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
     pub ptr: Option<Value<Temporary>>,
-}
-impl MoveConstructible for Owner {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Owner>) {
-        field!((*this), ptr)
-            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()));
-    }
-}
-impl MoveAssignable for Owner {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Owner>) -> Ptr<Owner> {
-        field!((*this), ptr).with_mut(|__b0| {
-            (*__b0) = field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take());
-        });
-        return (*this).clone();
-    }
 }
 impl Default for Owner {
     fn default() -> Self {
@@ -1826,7 +1817,12 @@ fn main_0() -> i32 {
                     match (field_ptr!(
                         field_ptr!(
                             (*{
-                                __tmp_96 = Some(Rc::new(RefCell::new(<Nested>::default())));
+                                __tmp_96 = Some(Rc::new(RefCell::new({
+                                    let __v: Value<Nested> =
+                                        Rc::new(RefCell::new(<Nested>::zero_init()));
+                                    NestedImpl::construct_1(&__v.as_pointer());
+                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                })));
                                 &mut __tmp_96
                             })
                             .as_pointer(),
@@ -2449,6 +2445,14 @@ impl ItemImpl for Ptr<Item> {
             (counter.read())
         });
         (*made_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+pub trait NestedImpl {
+    fn construct_1(&self);
+}
+impl NestedImpl for Ptr<Nested> {
+    fn construct_1(&self) {
+        TemporaryImpl::construct(&field_ptr!(self, inner));
     }
 }
 pub trait OwnerImpl {

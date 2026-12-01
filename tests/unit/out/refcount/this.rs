@@ -54,11 +54,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct_1(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct_1(&s.as_pointer(), { 1 });
     let ref_: Ptr<S> = ({ SImpl::returns_this_reference(&s.as_pointer()) });
     field!(ref_, a_).with_mut(|__v| __v.postfix_inc());
     assert!(({ (*s.borrow()).a_ } == 2));
@@ -76,35 +73,29 @@ fn main_0() -> i32 {
     assert!(({ (*s.borrow()).a_ } == 8));
     ({ SImpl::bump_me(&s.as_pointer()) });
     assert!(({ (*s.borrow()).a_ } == 9));
-    let mut d: D = {
-        let __v: Value<D> = Rc::new(RefCell::new(<D>::zero_init()));
-        DImpl::construct(&__v.as_pointer(), { 3 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((d.a_ == 6));
+    let d: Value<D> = Rc::new(RefCell::new(<D>::zero_init()));
+    DImpl::construct(&d.as_pointer(), { 3 });
+    assert!(({ (*d.borrow()).a_ } == 6));
     let cr: Ptr<S> = ({ SImpl::cref(&s.as_pointer()) });
     assert!((cr.with(|__s| __s.a_) == 9));
-    let t: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct_1(&__v.as_pointer(), { 0 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let t: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct_1(&t.as_pointer(), { 0 });
     assert!(({ SImpl::is(&s.as_pointer(), (s.as_pointer()),) }));
     assert!(!({ SImpl::is(&s.as_pointer(), (t.as_pointer()),) }));
-    let mut p: Ptr<S> = Ptr::alloc({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct_1(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    });
+    let mut p: Ptr<S> = {
+        let __p = Ptr::alloc(<S>::zero_init());
+        SImpl::construct_1(&__p, { 1 });
+        __p
+    };
     let mut q: Ptr<S> = ({ SImpl::returns_this_pointer(&p) });
     field!(q, a_).with_mut(|__v| __v.postfix_inc());
     assert!((p.with(|__s| __s.a_) == 2));
     p.delete();
-    let mut h: Ptr<S> = Ptr::alloc({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct_1(&__v.as_pointer(), { 5 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    });
+    let mut h: Ptr<S> = {
+        let __p = Ptr::alloc(<S>::zero_init());
+        SImpl::construct_1(&__p, { 5 });
+        __p
+    };
     ({ SImpl::destroy(&h) });
     ({ SImpl::reset(&s.as_pointer()) });
     assert!(({ (*s.borrow()).a_ } == 0));
@@ -117,34 +108,25 @@ fn main_0() -> i32 {
         ((({ SImpl::copy_if_different_const(&s.as_pointer(), (s.as_pointer()),) }) as i32)
             == (false as i32))
     );
-    let other: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct_1(&__v.as_pointer(), { 22 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let other: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct_1(&other.as_pointer(), { 22 });
     assert!(
         ((({ SImpl::copy_if_different(&s.as_pointer(), (other.as_pointer()),) }) as i32)
             == (true as i32))
     );
     assert!(({ (*s.borrow()).a_ } == { (*other.borrow()).a_ }));
     assert!(({ { (*s.borrow()).self__.clone() } } == { { (*other.borrow()).self__.clone() } }));
-    let mut u: S = {
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct_2(&__v.as_pointer(), { 1 }, { (s.as_pointer()) });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!(({ (u.self__).clone() } == { (s.as_pointer()) }));
+    let u: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct_2(&u.as_pointer(), { 1 }, { (s.as_pointer()) });
+    assert!(({ { (*u.borrow()).self__.clone() } } == { (s.as_pointer()) }));
     let s_const: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
         SImpl::construct_1(&__v.as_pointer(), { 100 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    let mut u1: S = {
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct_3(&__v.as_pointer(), { 1 }, { (s_const.as_pointer()) });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((u1.self__).is_null());
+    let u1: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct_3(&u1.as_pointer(), { 1 }, { (s_const.as_pointer()) });
+    assert!(({ (*u1.borrow()).self__.clone() }).is_null());
     return 0;
 }
 pub trait DImpl {

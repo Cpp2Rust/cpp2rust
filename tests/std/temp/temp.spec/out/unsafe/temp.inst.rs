@@ -27,14 +27,10 @@ impl Default for p2_reference_does_not_instantiate_Member {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, Default)]
+#[memberwise(move_constructor)]
 pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
-}
-impl MoveConstructibleUnsafe for p2_reference_does_not_instantiate_Holder {
-    unsafe fn move_constructor(&mut self, _a0: *mut p2_reference_does_not_instantiate_Holder) {
-        (&raw mut self.member).write((*_a0).member);
-    }
 }
 pub unsafe fn test_0() {
     let mut holder: p2_reference_does_not_instantiate_Holder =

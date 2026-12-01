@@ -2060,6 +2060,15 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
           array_size_as_string, default_alloc_type_as_string,
           alloc_type_as_string));
     }
+  } else if (auto *construct = expr->getInitializer()
+                                   ? GetInPlaceConstruct(expr->getInitializer())
+                                   : nullptr) {
+    PushBrace block(*this);
+    StrCat(
+        std::format("let __p = Ptr::alloc(<{}>::zero_init());",
+                    GetRecordName(construct->getConstructor()->getParent())));
+    ConstructInPlace(expr->getInitializer(), construct, "&__p");
+    StrCat("__p");
   } else {
     StrCat("Ptr::alloc(");
     if (expr->getInitializer() == nullptr) {
@@ -2172,7 +2181,8 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   }
 
   if (ctor->isDefaultConstructor() &&
-      !(ctor->isUserProvided() && IsUserDefinedDecl(ctor))) {
+      !(ctor->isUserProvided() && IsUserDefinedDecl(ctor)) &&
+      !IsConvertibleDefaultConstructor(ctor)) {
     EmitFresh(GetDefaultAsString(expr->getType()));
     return false;
   }
@@ -3792,15 +3802,32 @@ std::string ConverterRefCount::GetConstructorPath(
   return TraitName(ctor->getParent());
 }
 
-std::string ConverterRefCount::CreatePlacementStorage(
-    const std::string &record_name) const {
+std::string
+ConverterRefCount::CreatePlacementStorage(const std::string &record_name,
+                                          std::string_view name) const {
   return std::format(
-      "let __v: Value<{0}> = Rc::new(RefCell::new(<{0}>::zero_init()));",
-      record_name);
+      "let {1}: Value<{0}> = Rc::new(RefCell::new(<{0}>::zero_init()));",
+      record_name, name);
 }
 
-const char *ConverterRefCount::GetPlacementReceiver() const {
-  return "&__v.as_pointer()";
+std::string
+ConverterRefCount::GetPlacementReceiver(std::string_view name) const {
+  return std::format("&{}.as_pointer()", name);
+}
+
+std::string
+ConverterRefCount::GetFieldPlacementReceiver(std::string_view field) const {
+  return std::format("&field_ptr!({}, {})", SelfName(), field);
+}
+
+const char *ConverterRefCount::GetDelegatingReceiver() const {
+  return SelfName();
+}
+
+// An unboxed variable has no storage to construct in.
+bool ConverterRefCount::CanConstructVarInPlace(
+    const clang::VarDecl *decl) const {
+  return !IsUnboxedVar(decl);
 }
 
 const char *ConverterRefCount::TakePlacementValue() const {

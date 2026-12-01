@@ -203,24 +203,18 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { w.call(2,) }) == (201)));
     let mut ww: FnPtr<fn(i32) -> i32> = (unsafe { wrap_2(w.copy_from()) });
     assert!(((unsafe { ww.call(2,) }) == (202)));
-    let mut m: Moving__lambda_at_lambda_as_field_cpp_64_12__ = {
-        let mut __v: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
-            <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init();
-        Moving__lambda_at_lambda_as_field_cpp_64_12__::construct(&mut __v, {
-            FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
-                unsafe {
-                    return ((x) * (2));
-                }
-            })
-        });
-        __v
-    };
-    let mut m2: Moving__lambda_at_lambda_as_field_cpp_64_12__ = {
-        let mut __v: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
-            <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
-        __v
-    };
+    let mut m: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
+        <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init();
+    Moving__lambda_at_lambda_as_field_cpp_64_12__::construct(&mut m, {
+        FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
+            unsafe {
+                return ((x) * (2));
+            }
+        })
+    });
+    let mut m2: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
+        <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init();
+    MoveConstructibleUnsafe::move_constructor(&mut m2, { &mut m });
     assert!(((unsafe { m2.f.call(3,) }) == (6)));
     assert!(((m2.moves) == (1)));
     return 0;

@@ -14,10 +14,12 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(32)]
 pub struct UserDefined {
     #[offset(0)]
@@ -27,40 +29,6 @@ pub struct UserDefined {
     #[offset(8)]
     #[byte_size(24)]
     pub v: Vec<i32>,
-}
-impl MoveConstructible for UserDefined {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<UserDefined>) {
-        field!((*this), a).write({
-            let __v: Value<Box<[i32]>> =
-                Rc::new(RefCell::new((0..1).map(|_| <i32>::zero_init()).collect()));
-            let __p: Ptr<i32> = __v.decay();
-            for __i in 0..1 {
-                MoveConstructible::move_constructor(
-                    &__p.offset(__i),
-                    field_ref!(_a0, a).decay().offset(__i),
-                );
-            }
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for UserDefined {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<UserDefined>) -> Ptr<UserDefined> {
-        {
-            for __i in 0..1 {
-                MoveAssignable::move_assign(
-                    &field_ref!((*this), a).as_pointer().decay().offset(__i),
-                    field_ref!(_a0, a).decay().offset(__i),
-                );
-            }
-            field_ref!((*this), a).as_pointer()
-        };
-        field!((*this), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 impl Default for UserDefined {
     fn default() -> Self {

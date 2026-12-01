@@ -68,24 +68,15 @@ impl MoveConstructibleUnsafe for p10_move_constructor_A {
     }
 }
 pub unsafe fn test_2() {
-    let mut source: p10_move_constructor_A = {
-        let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-        p10_move_constructor_A::construct(&mut __v, { 1 });
-        __v
-    };
-    let mut target: p10_move_constructor_A = {
-        let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut source });
-        __v
-    };
+    let mut source: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
+    p10_move_constructor_A::construct(&mut source, { 1 });
+    let mut target: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
+    MoveConstructibleUnsafe::move_constructor(&mut target, { &mut source });
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
-    let mut element: p10_move_constructor_A = {
-        let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-        p10_move_constructor_A::construct(&mut __v, { 2 });
-        __v
-    };
+    let mut element: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
+    p10_move_constructor_A::construct(&mut element, { 2 });
     {
         let __a1 = {
             let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();

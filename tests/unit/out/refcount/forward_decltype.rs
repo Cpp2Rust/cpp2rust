@@ -87,11 +87,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&__v.as_pointer(), { 3 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&a.as_pointer(), { 3 });
     assert!(
         ((({ forward_by_decltype_2(a.as_pointer(),) }) as i32)
             == (Overload_kLvalueOverload as i32))
@@ -108,11 +105,8 @@ fn main_0() -> i32 {
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let b: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&__v.as_pointer(), { 5 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let b: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&b.as_pointer(), { 5 });
     assert!(
         ((({ forward_abbreviated_4(b.as_pointer(),) }) as i32)
             == (Overload_kLvalueOverload as i32))
@@ -129,11 +123,8 @@ fn main_0() -> i32 {
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let c: Value<Tracked> = Rc::new(RefCell::new({
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&__v.as_pointer(), { 7 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let c: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&c.as_pointer(), { 7 });
     assert!(
         (({
             let _args_1: Value<Tracked> = Rc::new(RefCell::new({

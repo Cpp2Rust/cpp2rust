@@ -14,11 +14,13 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -26,21 +28,6 @@ pub struct S {
     pub v: Vec<i32>,
     #[offset(24)]
     pub a: i32,
-}
-impl MoveConstructible for S {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
-        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
-        field!((*this), a).write({ (*_a0.upgrade().deref()).a });
-    }
-}
-impl MoveAssignable for S {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<S>) -> Ptr<S> {
-        field!((*this), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        field!((*this), a).write({ (*_a0.upgrade().deref()).a });
-        return (*this).clone();
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();

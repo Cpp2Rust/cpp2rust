@@ -68,27 +68,18 @@ impl MoveConstructible for p10_move_constructor_A {
     }
 }
 pub fn test_2() {
-    let source: Value<p10_move_constructor_A> = Rc::new(RefCell::new({
-        let __v: Value<p10_move_constructor_A> =
-            Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-        p10_move_constructor_AImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let mut target: p10_move_constructor_A = {
-        let __v: Value<p10_move_constructor_A> =
-            Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { source.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((target.value == 1));
+    let source: Value<p10_move_constructor_A> =
+        Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
+    p10_move_constructor_AImpl::construct(&source.as_pointer(), { 1 });
+    let target: Value<p10_move_constructor_A> =
+        Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
+    MoveConstructible::move_constructor(&target.as_pointer(), { source.as_pointer() });
+    assert!(({ (*target.borrow()).value } == 1));
     assert!(({ (*source.borrow()).value } == 0));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
-    let element: Value<p10_move_constructor_A> = Rc::new(RefCell::new({
-        let __v: Value<p10_move_constructor_A> =
-            Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-        p10_move_constructor_AImpl::construct(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let element: Value<p10_move_constructor_A> =
+        Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
+    p10_move_constructor_AImpl::construct(&element.as_pointer(), { 2 });
     {
         let __a1 = {
             let __v: Value<p10_move_constructor_A> =

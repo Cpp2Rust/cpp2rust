@@ -256,10 +256,25 @@ public:
   virtual std::string
   GetConstructorPath(const clang::CXXConstructorDecl *ctor) const;
 
+  // A variable named name that holds zero-initialized storage for a record,
+  // in which a constructor constructs the record.
   virtual std::string
-  CreatePlacementStorage(const std::string &record_name) const;
+  CreatePlacementStorage(const std::string &record_name,
+                         std::string_view name = "__v") const;
 
-  virtual const char *GetPlacementReceiver() const;
+  // The receiver of a constructor that constructs the record in the storage of
+  // the variable named name.
+  virtual std::string GetPlacementReceiver(std::string_view name = "__v") const;
+
+  // The receiver of a constructor that constructs field of the record that
+  // the converted constructor constructs.
+  virtual std::string GetFieldPlacementReceiver(std::string_view field) const;
+
+  // The receiver of the constructor that a delegating constructor calls.
+  virtual const char *GetDelegatingReceiver() const;
+
+  // Whether the variable can be constructed in place by its initializer.
+  virtual bool CanConstructVarInPlace(const clang::VarDecl *decl) const;
 
   virtual const char *TakePlacementValue() const;
 
@@ -1205,6 +1220,24 @@ protected:
   }
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
+
+  // A construction that constructs its object in place, in the storage that
+  // receiver gives to the constructor.
+  struct InPlaceConstruct {
+    const clang::CXXConstructExpr *expr = nullptr;
+    std::string receiver;
+  };
+  InPlaceConstruct in_place_;
+
+  // Converts init, which constructs an object by construct, to a statement that
+  // constructs the object in the storage that receiver gives.
+  void ConstructInPlace(clang::Expr *init,
+                        const clang::CXXConstructExpr *construct,
+                        std::string receiver);
+
+  // The construction of decl by its initializer, if it can be done in the
+  // storage of decl.
+  const clang::CXXConstructExpr *GetInPlaceVarConstruct(clang::VarDecl *decl);
   bool retain_bound_temporaries_ = false;
   class HoistMaterializedTempBindings {
     Converter &c;

@@ -28,31 +28,16 @@ pub unsafe fn copy_0(mut copy_vector: Vec<i32>) {}
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Foo {
     pub a: Vec<i32>,
     pub b: Vec<i32>,
-}
-impl MoveConstructibleUnsafe for Foo {
-    unsafe fn move_constructor(&mut self, _a0: *mut Foo) {
-        (&raw mut self.a).write(std::mem::take(&mut (*_a0).a));
-        (&raw mut self.b).write(std::mem::take(&mut (*_a0).b));
-    }
-}
-impl MoveAssignableUnsafe for Foo {
-    unsafe fn move_assign(&mut self, _a0: *mut Foo) -> *mut Foo {
-        {
-            self.a = std::mem::take(&mut (*_a0).a);
-        };
-        {
-            self.b = std::mem::take(&mut (*_a0).b);
-        };
-        return &mut (*(self as *mut Foo));
-    }
 }
 pub unsafe fn exchange_1(x: *mut Vec<i32>, y: *mut Vec<i32>) {
     std::mem::swap(&mut (*x), &mut (*y));

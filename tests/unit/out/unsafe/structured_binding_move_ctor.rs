@@ -61,11 +61,13 @@ impl Clone for Movable {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Holder {
     pub xs: Vec<i32>,
     pub ys: Vec<i32>,
@@ -78,23 +80,6 @@ impl Holder {
         };
     }
 }
-impl MoveConstructibleUnsafe for Holder {
-    unsafe fn move_constructor(&mut self, _a0: *mut Holder) {
-        (&raw mut self.xs).write(std::mem::take(&mut (*_a0).xs));
-        (&raw mut self.ys).write(std::mem::take(&mut (*_a0).ys));
-    }
-}
-impl MoveAssignableUnsafe for Holder {
-    unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
-        {
-            self.xs = std::mem::take(&mut (*_a0).xs);
-        };
-        {
-            self.ys = std::mem::take(&mut (*_a0).ys);
-        };
-        return &mut (*(self as *mut Holder));
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -102,11 +87,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut m: Movable = {
-        let mut __v: Movable = <Movable>::zero_init();
-        Movable::construct(&mut __v, { 3 }, { 4 });
-        __v
-    };
+    let mut m: Movable = <Movable>::zero_init();
+    Movable::construct(&mut m, { 3 }, { 4 });
     let mut __decomp_2: Movable = {
         let mut __v: Movable = <Movable>::zero_init();
         MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });

@@ -82,25 +82,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Chain = {
-        let mut __v: Chain = <Chain>::zero_init();
-        Chain::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut a: Chain = <Chain>::zero_init();
+    Chain::construct(&mut a, { 1 });
     (unsafe { Chain::add_4(&mut (*(unsafe { Chain::add_4(&mut a, 1) })), 1) });
     assert!(((a.v) == (3)));
-    let mut b0: Chain = {
-        let mut __v: Chain = <Chain>::zero_init();
-        Chain::construct(&mut __v, { 5 });
-        __v
-    };
-    let mut b: Chain = {
-        let mut __v: Chain = <Chain>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, {
-            (unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&mut b0, 1) })), 1) })
-        });
-        __v
-    };
+    let mut b0: Chain = <Chain>::zero_init();
+    Chain::construct(&mut b0, { 5 });
+    let mut b: Chain = <Chain>::zero_init();
+    MoveConstructibleUnsafe::move_constructor(&mut b, {
+        (unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&mut b0, 1) })), 1) })
+    });
     assert!(((b.v) == (8)) && ((b0.v) == (0)));
     let mut c: Chain = (unsafe {
         Chain::take(&mut {
@@ -112,11 +103,8 @@ unsafe fn main_0() -> i32 {
     assert!(((c.v) == (11)));
     let mut d: Chain = (unsafe { Chain::copy(&c) });
     assert!(((d.v) == (111)) && ((c.v) == (11)));
-    let mut g: Chain = {
-        let mut __v: Chain = <Chain>::zero_init();
-        Chain::construct(&mut __v, { 20 });
-        __v
-    };
+    let mut g: Chain = <Chain>::zero_init();
+    Chain::construct(&mut g, { 20 });
     assert!(
         ((unsafe {
             consume_0({
@@ -128,11 +116,8 @@ unsafe fn main_0() -> i32 {
             })
         }) == (21))
     );
-    let mut e: Chain = {
-        let mut __v: Chain = <Chain>::zero_init();
-        Chain::construct(&mut __v, { 30 });
-        __v
-    };
+    let mut e: Chain = <Chain>::zero_init();
+    Chain::construct(&mut e, { 30 });
     let mut f: Chain = (unsafe { Chain::take(&mut e) });
     assert!(((f.v) == (31)) && ((e.v) == (0)));
     return 0;

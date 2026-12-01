@@ -14,26 +14,15 @@ pub unsafe fn unused_param_0(mut x: i32) {}
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct NonTrivial {
     pub data: Vec<i32>,
-}
-impl MoveConstructibleUnsafe for NonTrivial {
-    unsafe fn move_constructor(&mut self, _a0: *mut NonTrivial) {
-        (&raw mut self.data).write(std::mem::take(&mut (*_a0).data));
-    }
-}
-impl MoveAssignableUnsafe for NonTrivial {
-    unsafe fn move_assign(&mut self, _a0: *mut NonTrivial) -> *mut NonTrivial {
-        {
-            self.data = std::mem::take(&mut (*_a0).data);
-        };
-        return &mut (*(self as *mut NonTrivial));
-    }
 }
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}
 pub unsafe fn unused_ptr_param_2(mut p: *const NonTrivial) {}
@@ -58,22 +47,17 @@ pub struct Holder {
     pub field: i32,
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
+#[memberwise(move_constructor, move_assign)]
 pub struct NonCopyable {
     pub value: Option<Box<i32>>,
-}
-impl MoveConstructibleUnsafe for NonCopyable {
-    unsafe fn move_constructor(&mut self, _a0: *mut NonCopyable) {
-        (&raw mut self.value).write((*_a0).value.take());
-    }
-}
-impl MoveAssignableUnsafe for NonCopyable {
-    unsafe fn move_assign(&mut self, _a0: *mut NonCopyable) -> *mut NonCopyable {
-        {
-            self.value = (*_a0).value.take();
-        };
-        return &mut (*(self as *mut NonCopyable));
-    }
 }
 pub unsafe fn unused_noncopyable_param_5(x: *const NonCopyable) {}
 pub fn main() {

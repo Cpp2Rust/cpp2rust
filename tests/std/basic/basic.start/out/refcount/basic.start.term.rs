@@ -17,17 +17,15 @@ impl Destructible for Tracker {
         printf!(b"destroy %d\n", (*this).with(|__s| __s.tag));
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(4)]
 pub struct HoldsTracker {
     #[offset(0)]
     #[byte_size(4)]
+    #[destroy]
     pub member: Tracker,
-}
-impl Destructible for HoldsTracker {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, member));
-    }
 }
 #[derive(
     Copy,

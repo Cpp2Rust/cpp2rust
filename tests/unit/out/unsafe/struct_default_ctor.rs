@@ -86,11 +86,8 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut d: *mut Declared = std::ptr::null_mut();
     assert!((d).is_null());
-    let mut s: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v);
-        __v
-    };
+    let mut s: S = <S>::zero_init();
+    S::construct(&mut s);
     assert!(((s.a) == (11)));
     assert!(((s.b as i32) == (true as i32)));
     let mut h: *mut Holder = Box::leak(

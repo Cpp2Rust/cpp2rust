@@ -270,11 +270,8 @@ unsafe fn main_0() -> i32 {
         Item::construct_1(&mut __v, { 10 });
         __v
     });
-    let mut source: Item = {
-        let mut __v: Item = <Item>::zero_init();
-        Item::construct_1(&mut __v, { 20 });
-        __v
-    };
+    let mut source: Item = <Item>::zero_init();
+    Item::construct_1(&mut source, { 20 });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) = {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) = 0;

@@ -87,11 +87,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct(&mut __v, { 3 });
-        __v
-    };
+    let mut a: Tracked = <Tracked>::zero_init();
+    Tracked::construct(&mut a, { 3 });
     assert!(
         (((unsafe { forward_by_decltype_2(&mut a,) }) as i32) == (Overload_kLvalueOverload as i32))
     );
@@ -107,11 +104,8 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let mut b: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct(&mut __v, { 5 });
-        __v
-    };
+    let mut b: Tracked = <Tracked>::zero_init();
+    Tracked::construct(&mut b, { 5 });
     assert!(
         (((unsafe { forward_abbreviated_4(&mut b,) }) as i32) == (Overload_kLvalueOverload as i32))
     );
@@ -127,11 +121,8 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let mut c: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct(&mut __v, { 7 });
-        __v
-    };
+    let mut c: Tracked = <Tracked>::zero_init();
+    Tracked::construct(&mut c, { 7 });
     assert!(
         ((unsafe {
             let mut _args_1: Tracked = {

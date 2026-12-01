@@ -88,13 +88,10 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut d: Ptr<Declared> = Ptr::<Declared>::null();
     assert!((d).is_null());
-    let mut s: S = {
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((s.a == 11));
-    assert!(((s.b as i32) == (true as i32)));
+    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct(&s.as_pointer());
+    assert!(({ (*s.borrow()).a } == 11));
+    assert!((({ (*s.borrow()).b } as i32) == (true as i32)));
     let mut h: Ptr<Holder> = Ptr::alloc_array(
         (0..1_usize)
             .map(|_| <Holder>::default())

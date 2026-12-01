@@ -34,14 +34,11 @@ pub unsafe fn test_2() {
     let mut remaining: i32 = 2;
     let mut iterations: i32 = 0;
     'loop_: loop {
-        let mut condition: p2_condition_variable_created_each_iteration_ConvertsToBool = {
-            let mut __v: p2_condition_variable_created_each_iteration_ConvertsToBool =
-                <p2_condition_variable_created_each_iteration_ConvertsToBool>::zero_init();
-            p2_condition_variable_created_each_iteration_ConvertsToBool::construct(&mut __v, {
-                remaining
-            });
-            __v
-        };
+        let mut condition: p2_condition_variable_created_each_iteration_ConvertsToBool =
+            <p2_condition_variable_created_each_iteration_ConvertsToBool>::zero_init();
+        p2_condition_variable_created_each_iteration_ConvertsToBool::construct(&mut condition, {
+            remaining
+        });
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
@@ -91,14 +88,11 @@ pub unsafe fn test_5() {
     let mut continued: i32 = 0;
     let mut completed: i32 = 0;
     'loop_: loop {
-        let mut condition: p2_continue_destroys_condition_variable_ConvertsToBool = {
-            let mut __v: p2_continue_destroys_condition_variable_ConvertsToBool =
-                <p2_continue_destroys_condition_variable_ConvertsToBool>::zero_init();
-            p2_continue_destroys_condition_variable_ConvertsToBool::construct(&mut __v, {
-                remaining
-            });
-            __v
-        };
+        let mut condition: p2_continue_destroys_condition_variable_ConvertsToBool =
+            <p2_continue_destroys_condition_variable_ConvertsToBool>::zero_init();
+        p2_continue_destroys_condition_variable_ConvertsToBool::construct(&mut condition, {
+            remaining
+        });
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });

@@ -14,29 +14,18 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(24)]
 pub struct Inner {
     #[offset(0)]
     #[byte_size(24)]
     pub values: Vec<i32>,
-}
-impl MoveConstructible for Inner {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Inner>) {
-        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for Inner {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Inner>) -> Ptr<Inner> {
-        field!((*this), values).with_mut(|__b0| {
-            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 #[derive(
     Clone,
@@ -46,11 +35,13 @@ impl MoveAssignable for Inner {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(48)]
 pub struct Outer {
     #[offset(0)]
@@ -59,25 +50,6 @@ pub struct Outer {
     #[offset(24)]
     #[byte_size(24)]
     pub inner: Inner,
-}
-impl MoveConstructible for Outer {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
-        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
-        field!((*this), inner).write({
-            let __v: Value<Inner> = Rc::new(RefCell::new(<Inner>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, inner) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-    }
-}
-impl MoveAssignable for Outer {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*this), values).with_mut(|__b0| {
-            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
-        });
-        ({ MoveAssignable::move_assign(&field_ptr!((*this), inner), field_ptr!(_a0, inner)) });
-        return (*this).clone();
-    }
 }
 pub fn make_0() -> Outer {
     return Outer {

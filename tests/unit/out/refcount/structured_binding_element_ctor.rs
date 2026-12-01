@@ -60,12 +60,13 @@ impl Clone for Elem {
     VaArg,
     FnPtrArg,
     Destructible,
-    CopyConstructible,
+    Memberwise,
     CopyAssignable,
     MoveAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(copy_constructor, move_constructor)]
 #[byte_size(8)]
 pub struct Two {
     #[offset(0)]
@@ -74,20 +75,6 @@ pub struct Two {
     #[offset(4)]
     #[byte_size(4)]
     pub b: Elem,
-}
-impl MoveConstructible for Two {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Two>) {
-        field!((*this), a).write({
-            let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, a) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        field!((*this), b).write({
-            let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, b) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-    }
 }
 pub fn make_two_2() -> Two {
     return Two {
@@ -122,7 +109,11 @@ fn main_0() -> i32 {
     }));
     let mut base_copies: i32 = copies_0.with(|rc| *rc.borrow());
     let mut base_moves: i32 = moves_1.with(|rc| *rc.borrow());
-    let __decomp_3: Value<Two> = Rc::new(RefCell::new((*t.borrow()).clone()));
+    let __decomp_3: Value<Two> = Rc::new(RefCell::new({
+        let __v: Value<Two> = Rc::new(RefCell::new(<Two>::zero_init()));
+        CopyConstructible::copy_constructor(&__v.as_pointer(), { t.as_pointer() });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!((copies_0.with(|rc| *rc.borrow()) == (base_copies + 2)));
     assert!((moves_1.with(|rc| *rc.borrow()) == base_moves));
     assert!(({ (*__decomp_3.borrow()).a.v } == 101));

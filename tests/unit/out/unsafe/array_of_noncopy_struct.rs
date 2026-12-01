@@ -13,28 +13,15 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct NonCopy {
     pub data: Vec<i32>,
     pub tag: i32,
-}
-impl MoveConstructibleUnsafe for NonCopy {
-    unsafe fn move_constructor(&mut self, _a0: *mut NonCopy) {
-        (&raw mut self.data).write(std::mem::take(&mut (*_a0).data));
-        (&raw mut self.tag).write((*_a0).tag);
-    }
-}
-impl MoveAssignableUnsafe for NonCopy {
-    unsafe fn move_assign(&mut self, _a0: *mut NonCopy) -> *mut NonCopy {
-        {
-            self.data = std::mem::take(&mut (*_a0).data);
-        };
-        self.tag = (*_a0).tag;
-        return &mut (*(self as *mut NonCopy));
-    }
 }
 impl Default for NonCopy {
     fn default() -> Self {

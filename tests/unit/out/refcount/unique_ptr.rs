@@ -6,26 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
+)]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(8)]
 pub struct SafePointer {
     #[offset(0)]
     #[byte_size(8)]
     pub ptr: Option<Value<i32>>,
-}
-impl MoveConstructible for SafePointer {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<SafePointer>) {
-        field!((*this), ptr)
-            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
-    }
-}
-impl MoveAssignable for SafePointer {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<SafePointer>) -> Ptr<SafePointer> {
-        field!((*this), ptr).with_mut(|__b0| {
-            (*__b0) = field!(_a0, ptr).with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-        });
-        return (*this).clone();
-    }
 }
 #[derive(
     Copy,

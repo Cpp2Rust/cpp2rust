@@ -66,11 +66,13 @@ impl Clone for Movable {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(48)]
 pub struct Holder {
     #[offset(0)]
@@ -80,33 +82,13 @@ pub struct Holder {
     #[byte_size(24)]
     pub ys: Vec<i32>,
 }
-impl MoveConstructible for Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
-        field!((*this), xs).write(field!(_a0, xs).with_mut(std::mem::take));
-        field!((*this), ys).write(field!(_a0, ys).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for Holder {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*this), xs).with_mut(|__b0| {
-            (*__b0) = field!(_a0, xs).with_mut(std::mem::take);
-        });
-        field!((*this), ys).with_mut(|__b0| {
-            (*__b0) = field!(_a0, ys).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let m: Value<Movable> = Rc::new(RefCell::new({
-        let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        MovableImpl::construct(&__v.as_pointer(), { 3 }, { 4 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let m: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
+    MovableImpl::construct(&m.as_pointer(), { 3 }, { 4 });
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
         MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });

@@ -109,11 +109,8 @@ unsafe fn main_0() -> i32 {
         adj: std::ptr::null_mut(),
     };
     let mut arr: [i32; 3] = [3, 1, 4];
-    let mut it: Partial = {
-        let mut __v: Partial = <Partial>::zero_init();
-        Partial::construct_1(&mut __v, { arr.as_mut_ptr() });
-        __v
-    };
+    let mut it: Partial = <Partial>::zero_init();
+    Partial::construct_1(&mut it, { arr.as_mut_ptr() });
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }

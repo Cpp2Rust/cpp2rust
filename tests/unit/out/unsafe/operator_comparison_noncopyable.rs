@@ -13,7 +13,10 @@ pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
     return (((*x).data_) < ((*y).data_));
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, MemberwiseUnsafe, Default,
+)]
+#[memberwise(move_constructor)]
 #[cpp_from(i32, construct, value)]
 pub struct S {
     data_: i32,
@@ -21,11 +24,6 @@ pub struct S {
 impl S {
     pub unsafe fn construct(&mut self, mut data: i32) {
         (&raw mut self.data_).write(data);
-    }
-}
-impl MoveConstructibleUnsafe for S {
-    unsafe fn move_constructor(&mut self, _a0: *mut S) {
-        (&raw mut self.data_).write((*_a0).data_);
     }
 }
 impl std::cmp::Ord for S {
@@ -59,21 +57,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { 1 });
-        __v
-    };
-    let mut b: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { 2 });
-        __v
-    };
-    let mut c: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut a: S = <S>::zero_init();
+    S::construct(&mut a, { 1 });
+    let mut b: S = <S>::zero_init();
+    S::construct(&mut b, { 2 });
+    let mut c: S = <S>::zero_init();
+    S::construct(&mut c, { 1 });
     assert!(
         (unsafe {
             let _x: *const S = &a;

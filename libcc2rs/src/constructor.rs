@@ -8,20 +8,57 @@ use crate::rc::Ptr;
 use crate::reinterpret::ByteRepr;
 use crate::void::AnyPtr;
 
+// The copy and move traits of the refcount model can also be done on values,
+// without the objects in place, when they don't depend on the addresses of
+// the objects, e.g., they don't run user-written constructors or operators,
+// which see `this`. BY_VALUE says so, and then moved_value and copied_value
+// give the value that the operation writes. Memberwise derives use them to
+// move and copy all fields at once.
+
 pub trait MoveConstructible: Sized {
     fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>);
+
+    const BY_VALUE: bool = false;
+
+    /// The value that move_constructor writes, which leaves `src` moved-from.
+    /// Only called when BY_VALUE.
+    fn moved_value(_src: &mut Self) -> Self {
+        unreachable!()
+    }
 }
 
 pub trait CopyConstructible: Sized {
     fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>);
+
+    const BY_VALUE: bool = false;
+
+    /// The value that copy_constructor writes. Only called when BY_VALUE.
+    fn copied_value(_src: &Self) -> Self {
+        unreachable!()
+    }
 }
 
 pub trait CopyAssignable: Sized {
     fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self>;
+
+    const BY_VALUE: bool = false;
+
+    /// The value that copy_assign writes. Only called when BY_VALUE.
+    fn copied_value(_src: &Self) -> Self {
+        unreachable!()
+    }
 }
 
 pub trait MoveAssignable: Sized {
     fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self>;
+
+    const BY_VALUE: bool = false;
+
+    /// The value that move_assign writes, which leaves `src` moved-from. Only
+    /// called when BY_VALUE.
+    fn moved_value(_src: &mut Self) -> Self {
+        unreachable!()
+    }
 }
 
 pub trait Swappable: Sized {
@@ -89,6 +126,12 @@ macro_rules! impl_copy_by_clone {
             fn copy_constructor(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) {
                 this.write(src.read());
             }
+
+            const BY_VALUE: bool = true;
+
+            fn copied_value(src: &Self) -> Self {
+                src.clone()
+            }
         }
 
         impl<$($param),*> $crate::CopyAssignable for $ty
@@ -98,6 +141,12 @@ macro_rules! impl_copy_by_clone {
             fn copy_assign(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) -> $crate::Ptr<Self> {
                 this.write(src.read());
                 this.clone()
+            }
+
+            const BY_VALUE: bool = true;
+
+            fn copied_value(src: &Self) -> Self {
+                src.clone()
             }
         }
 
@@ -132,6 +181,12 @@ macro_rules! impl_move_by_clone {
             fn move_constructor(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) {
                 this.write(src.read());
             }
+
+            const BY_VALUE: bool = true;
+
+            fn moved_value(src: &mut Self) -> Self {
+                src.clone()
+            }
         }
 
         impl<$($param),*> $crate::MoveAssignable for $ty
@@ -141,6 +196,12 @@ macro_rules! impl_move_by_clone {
             fn move_assign(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) -> $crate::Ptr<Self> {
                 this.write(src.read());
                 this.clone()
+            }
+
+            const BY_VALUE: bool = true;
+
+            fn moved_value(src: &mut Self) -> Self {
+                src.clone()
             }
         }
 
@@ -203,6 +264,12 @@ macro_rules! impl_move_by_take {
                 let value = src.with_mut(std::mem::take);
                 this.with_mut(|dst| *dst = value);
             }
+
+            const BY_VALUE: bool = true;
+
+            fn moved_value(src: &mut Self) -> Self {
+                std::mem::take(src)
+            }
         }
 
         impl<$($param),*> $crate::MoveAssignable for $ty
@@ -213,6 +280,12 @@ macro_rules! impl_move_by_take {
                 let value = src.with_mut(std::mem::take);
                 this.with_mut(|dst| *dst = value);
                 this.clone()
+            }
+
+            const BY_VALUE: bool = true;
+
+            fn moved_value(src: &mut Self) -> Self {
+                std::mem::take(src)
             }
         }
 
@@ -288,12 +361,24 @@ impl<T: FnSig> MoveConstructible for FnPtr<T> {
         let value = src.with(FnPtr::move_from);
         this.with_mut(|dst| *dst = value);
     }
+
+    const BY_VALUE: bool = true;
+
+    fn moved_value(src: &mut Self) -> Self {
+        src.move_from()
+    }
 }
 
 impl<T: FnSig> CopyConstructible for FnPtr<T> {
     fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
         let value = src.with(FnPtr::copy_from);
         this.with_mut(|dst| *dst = value);
+    }
+
+    const BY_VALUE: bool = true;
+
+    fn copied_value(src: &Self) -> Self {
+        src.copy_from()
     }
 }
 
@@ -302,12 +387,24 @@ impl<T: FnSig> MoveAssignable for FnPtr<T> {
         <Self as MoveConstructible>::move_constructor(this, src);
         this.clone()
     }
+
+    const BY_VALUE: bool = true;
+
+    fn moved_value(src: &mut Self) -> Self {
+        src.move_from()
+    }
 }
 
 impl<T: FnSig> CopyAssignable for FnPtr<T> {
     fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         <Self as CopyConstructible>::copy_constructor(this, src);
         this.clone()
+    }
+
+    const BY_VALUE: bool = true;
+
+    fn copied_value(src: &Self) -> Self {
+        src.copy_from()
     }
 }
 
@@ -379,11 +476,23 @@ impl<T: MoveConstructible + ZeroInitialization + ByteRepr> MoveConstructible for
     fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
         construct_elems(this, &src, T::move_constructor);
     }
+
+    const BY_VALUE: bool = T::BY_VALUE;
+
+    fn moved_value(src: &mut Self) -> Self {
+        src.iter_mut().map(T::moved_value).collect()
+    }
 }
 
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyConstructible for Box<[T]> {
     fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
         construct_elems(this, &src, T::copy_constructor);
+    }
+
+    const BY_VALUE: bool = T::BY_VALUE;
+
+    fn copied_value(src: &Self) -> Self {
+        src.iter().map(T::copied_value).collect()
     }
 }
 
@@ -391,11 +500,23 @@ impl<T: MoveAssignable + ByteRepr> MoveAssignable for Box<[T]> {
     fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         assign_elems(this, &src, T::move_assign)
     }
+
+    const BY_VALUE: bool = T::BY_VALUE;
+
+    fn moved_value(src: &mut Self) -> Self {
+        src.iter_mut().map(T::moved_value).collect()
+    }
 }
 
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for Box<[T]> {
     fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         assign_elems(this, &src, T::copy_assign)
+    }
+
+    const BY_VALUE: bool = T::BY_VALUE;
+
+    fn copied_value(src: &Self) -> Self {
+        src.iter().map(T::copied_value).collect()
     }
 }
 

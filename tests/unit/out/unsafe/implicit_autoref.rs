@@ -13,26 +13,15 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Holder {
     pub v: Vec<i32>,
-}
-impl MoveConstructibleUnsafe for Holder {
-    unsafe fn move_constructor(&mut self, _a0: *mut Holder) {
-        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
-    }
-}
-impl MoveAssignableUnsafe for Holder {
-    unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
-        {
-            self.v = std::mem::take(&mut (*_a0).v);
-        };
-        return &mut (*(self as *mut Holder));
-    }
 }
 pub unsafe fn write_through_0(mut p: *mut i32) {
     (*p) = 42;

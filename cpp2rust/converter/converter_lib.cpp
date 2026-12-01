@@ -626,8 +626,7 @@ static bool IsUserWrittenMember(const clang::CXXMethodDecl *method) {
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   method = method->getCanonicalDecl();
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(method)) {
-    return (IsUserWrittenMember(dtor) || IsConvertedDestructor(dtor)) &&
-                   !dtor->getParent()->isAbstract()
+    return IsConvertedDestructor(dtor) && !dtor->getParent()->isAbstract()
                ? &kDestructible
                : nullptr;
   }
@@ -654,13 +653,29 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   return is_copy ? &kCopyAssignable : &kMoveAssignable;
 }
 
+bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method) {
+  return !method->isUserProvided() && GetRecordTrait(method);
+}
+
+std::vector<const char *> GetDerivedCopyOrMoves(const clang::RecordDecl *decl) {
+  std::vector<const char *> methods;
+  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
+    for (auto *method : cxx->methods()) {
+      if (IsDerivedCopyOrMove(method)) {
+        methods.push_back(GetRecordTrait(method)->method);
+      }
+    }
+  }
+  return methods;
+}
+
 bool IsUserDefinedCopyConstructor(const clang::CXXConstructorDecl *ctor) {
   return ctor->isCopyConstructor() && ctor->isUserProvided() &&
          IsUserDefinedDecl(ctor);
 }
 
 bool IsConvertibleCopyOrMoveConstructor(const clang::CXXConstructorDecl *ctor) {
-  return IsUserDefinedCopyConstructor(ctor) ||
+  return IsConvertibleCopyConstructor(ctor) ||
          IsConvertibleMoveConstructor(ctor);
 }
 
@@ -668,6 +683,54 @@ static bool
 IsConvertibleImplicitMemberParent(const clang::CXXRecordDecl *decl) {
   return IsUserDefinedDecl(decl) && !decl->isAbstract() &&
          decl->getNumBases() == 0;
+}
+
+// Whether copying a field of decl runs a translated copy constructor, which
+// receives the field in place.
+static bool HasFieldWithCopyConstructor(const clang::RecordDecl *decl) {
+  return llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
+    auto *record =
+        field->getType()->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
+    return record && IsUserDefinedDecl(record) &&
+           llvm::any_of(record->ctors(), [](auto *ctor) {
+             return IsConvertibleCopyConstructor(ctor);
+           });
+  });
+}
+
+bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor) {
+  if (!ctor->isCopyConstructor() || ctor->isDeleted()) {
+    return false;
+  }
+  return IsUserDefinedCopyConstructor(ctor) ||
+         (!ctor->isUserProvided() &&
+          IsConvertibleImplicitMemberParent(ctor->getParent()) &&
+          HasFieldWithCopyConstructor(ctor->getParent()));
+}
+
+// Whether default-initializing a field of decl runs a translated constructor,
+// which receives the field in place.
+static bool HasFieldWithDefaultConstructor(const clang::CXXRecordDecl *decl) {
+  return llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
+    if (auto *init = field->getInClassInitializer()) {
+      return GetInPlaceConstruct(init) != nullptr;
+    }
+    auto *record = field->getType()->getAsCXXRecordDecl();
+    if (!record || !record->hasDefinition() || !IsUserDefinedDecl(record) ||
+        record->isLambda()) {
+      return false;
+    }
+    return record->hasUserProvidedDefaultConstructor() ||
+           (IsConvertibleImplicitMemberParent(record) &&
+            HasFieldWithDefaultConstructor(record));
+  });
+}
+
+bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor) {
+  return ctor->isDefaultConstructor() && !ctor->isUserProvided() &&
+         !ctor->isDeleted() &&
+         IsConvertibleImplicitMemberParent(ctor->getParent()) &&
+         HasFieldWithDefaultConstructor(ctor->getParent());
 }
 
 // Whether moving a field of decl isn't a copy: the field is a record with a
@@ -698,8 +761,7 @@ bool IsConvertibleMoveConstructor(const clang::CXXConstructorDecl *ctor) {
       !IsConvertibleImplicitMemberParent(parent)) {
     return false;
   }
-  return ctor->isUserProvided() ||
-         (ctor->hasBody() && NeedsDefaultedMoveConstructor(parent));
+  return ctor->isUserProvided() || NeedsDefaultedMoveConstructor(parent);
 }
 
 bool MovesRuleArg(clang::Expr *expr, unsigned arg_idx, clang::Expr *arg,
@@ -796,8 +858,7 @@ static bool NeedsDefaultedMoveAssignment(const clang::CXXRecordDecl *decl) {
 bool IsConvertibleMoveAssignment(const clang::CXXMethodDecl *method) {
   auto *parent = method->getParent();
   if (!method->isMoveAssignmentOperator() || method->isUserProvided() ||
-      method->isDeleted() || !method->hasBody() ||
-      !IsConvertibleImplicitMemberParent(parent)) {
+      method->isDeleted() || !IsConvertibleImplicitMemberParent(parent)) {
     return false;
   }
   return NeedsDefaultedMoveAssignment(parent);
@@ -864,7 +925,9 @@ bool IsConvertibleCopyAssignment(const clang::CXXMethodDecl *method) {
 
 bool IsConvertibleImplicitMember(const clang::CXXMethodDecl *method) {
   if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method)) {
-    return IsConvertibleMoveConstructor(ctor);
+    return IsConvertibleMoveConstructor(ctor) ||
+           (!ctor->isUserProvided() && (IsConvertibleCopyConstructor(ctor) ||
+                                        IsConvertibleDefaultConstructor(ctor)));
   }
   return IsConvertibleMoveAssignment(method) ||
          IsConvertibleCopyAssignment(method);
@@ -973,6 +1036,39 @@ bool IsPassThroughConstructor(const clang::CXXConstructorDecl *ctor) {
   return !IsConvertibleCopyOrMoveConstructor(ctor) &&
          (ctor->isCopyOrMoveConstructor() ||
           IsRValueConvertingConstructor(ctor));
+}
+
+const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
+  while (true) {
+    init = init->IgnoreParens();
+    if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(init)) {
+      init = cleanups->getSubExpr();
+    } else if (auto *default_init =
+                   clang::dyn_cast<clang::CXXDefaultInitExpr>(init)) {
+      init = default_init->getExpr();
+    } else if (auto *cast = clang::dyn_cast<clang::CXXFunctionalCastExpr>(init);
+               cast && cast->getCastKind() == clang::CK_ConstructorConversion) {
+      init = cast->getSubExpr();
+    } else {
+      break;
+    }
+  }
+  auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(init);
+  if (!construct || construct->isElidable() ||
+      construct->getType()->isArrayType()) {
+    return nullptr;
+  }
+  auto *ctor = construct->getConstructor();
+  auto *parent = ctor->getParent();
+  if (parent->isLambda() || !IsUserDefinedDecl(parent)) {
+    return nullptr;
+  }
+  if (ctor->isCopyOrMoveConstructor()) {
+    return IsConvertibleCopyOrMoveConstructor(ctor) ? construct : nullptr;
+  }
+  return ctor->isUserProvided() || IsConvertibleDefaultConstructor(ctor)
+             ? construct
+             : nullptr;
 }
 
 bool IsConvertibleCXXRecordDecl(const clang::CXXRecordDecl *decl) {
@@ -1399,11 +1495,7 @@ std::string GetNamedDeclAsString(const clang::NamedDecl *decl) {
       llvm::report_fatal_error("Unexpected unnamed construct");
     }
 
-    const auto *fn =
-        llvm::dyn_cast<clang::FunctionDecl>(pdecl->getDeclContext());
-    const auto *ctor = llvm::dyn_cast_or_null<clang::CXXConstructorDecl>(fn);
-    if (pdecl->isExplicitObjectParameter() ||
-        (ctor && ctor->isCopyConstructor() && ctor->isDefaulted())) {
+    if (pdecl->isExplicitObjectParameter()) {
       name = "self";
     } else {
       name = std::format("_a{}", pdecl->getFunctionScopeIndex());
@@ -1811,21 +1903,21 @@ GetUserDefinedDestructor(const clang::CXXRecordDecl *decl) {
       !decl->hasUserDeclaredDestructor()) {
     return nullptr;
   }
+  // The destructor may be defined in another translation unit, and so may be
+  // defaulted there.
   auto *dtor = decl->getDestructor();
-  if (!dtor || dtor->isImplicit() || !dtor->getDefinition() ||
-      dtor->getDefinition()->isDefaulted()) {
-    return nullptr;
-  }
-  return dtor;
+  return dtor && dtor->isUserProvided() ? dtor : nullptr;
 }
 
 bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor) {
-  auto *parent = dtor->getParent();
-  if (auto *user = GetUserDefinedDestructor(parent)) {
-    return user->getCanonicalDecl() == dtor->getCanonicalDecl();
-  }
-  return !dtor->isUserProvided() && !dtor->isDeleted() && dtor->hasBody() &&
-         IsUserDefinedDecl(parent) && HasFieldsNeedingDestruction(parent);
+  auto *user = GetUserDefinedDestructor(dtor->getParent());
+  return user && user->getCanonicalDecl() == dtor->getCanonicalDecl();
+}
+
+bool IsDestroyedByDerive(const clang::FieldDecl *field) {
+  auto *record = clang::dyn_cast<clang::CXXRecordDecl>(field->getParent());
+  return record && !record->isUnion() && !GetUserDefinedDestructor(record) &&
+         TypeNeedsDestruction(field->getType());
 }
 
 bool ImplementsRecordTrait(const clang::RecordDecl *decl,
@@ -1928,6 +2020,13 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
     }
   };
   for (auto ctor : decl->ctors()) {
+    // The field initializers of the default constructor are translated.
+    if (ctor->isDefaultConstructor() && !ctor->doesThisDeclarationHaveABody() &&
+        IsConvertibleDefaultConstructor(ctor)) {
+      define(ctor, [&] {
+        sema.DefineImplicitDefaultConstructor(decl->getLocation(), ctor);
+      });
+    }
     if (ctor->isCopyConstructor() && ctor->isImplicit() &&
         !ctor->doesThisDeclarationHaveABody() && !ctor->isDeleted()) {
       define(ctor, [&] {
@@ -1936,23 +2035,16 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
     }
     if (ctor->isMoveConstructor() && !ctor->isUserProvided() &&
         !ctor->doesThisDeclarationHaveABody() && !ctor->isDeleted() &&
-        NeedsDefaultedMoveConstructor(decl)) {
+        NeedsDefaultedMoveConstructor(decl) && !IsDerivedCopyOrMove(ctor)) {
       define(ctor, [&] {
         sema.DefineImplicitMoveConstructor(decl->getLocation(), ctor);
       });
     }
   }
-  if (auto *dtor = decl->getDestructor();
-      dtor && !dtor->isUserProvided() &&
-      !dtor->doesThisDeclarationHaveABody() && !dtor->isDeleted() &&
-      HasFieldsNeedingDestruction(decl)) {
-    define(dtor,
-           [&] { sema.DefineImplicitDestructor(decl->getLocation(), dtor); });
-  }
   for (auto *method : decl->methods()) {
     if (method->isMoveAssignmentOperator() && !method->isUserProvided() &&
         !method->doesThisDeclarationHaveABody() && !method->isDeleted() &&
-        NeedsDefaultedMoveAssignment(decl)) {
+        NeedsDefaultedMoveAssignment(decl) && !IsDerivedCopyOrMove(method)) {
       define(method, [&] {
         sema.DefineImplicitMoveAssignment(decl->getLocation(), method);
       });
@@ -2007,12 +2099,16 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
   if (IsConvertibleImplicitMember(method)) {
     return method->hasBody() || method->isUserProvided();
   }
-  // Compiler-generated members are covered by derived traits
+  // Compiler-generated members are covered by derived traits, but
+  // constructors defaulted out of line are translated from their definitions,
+  // as other translation units can't know that they are defaulted.
   if (method->isImplicit()) {
     return false;
   }
   if (auto *definition = method->getDefinition();
-      definition && definition->isDefaulted()) {
+      definition && definition->isDefaulted() &&
+      !(method->isUserProvided() &&
+        clang::isa<clang::CXXConstructorDecl>(method))) {
     return false;
   }
   return method->isThisDeclarationADefinition() ||

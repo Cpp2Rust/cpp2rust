@@ -28,26 +28,15 @@ pub struct Outer_RunInfo {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
-}
-impl MoveConstructibleUnsafe for Outer {
-    unsafe fn move_constructor(&mut self, _a0: *mut Outer) {
-        (&raw mut self.runs).write(std::mem::take(&mut (*_a0).runs));
-    }
-}
-impl MoveAssignableUnsafe for Outer {
-    unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
-        {
-            self.runs = std::mem::take(&mut (*_a0).runs);
-        };
-        return &mut (*(self as *mut Outer));
-    }
 }
 pub fn main() {
     unsafe {

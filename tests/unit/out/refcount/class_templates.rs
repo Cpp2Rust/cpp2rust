@@ -14,30 +14,19 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(24)]
 pub struct MyContainer_int_ {
     #[offset(0)]
     #[byte_size(24)]
     vec_: Vec<i32>,
 }
-impl MoveConstructible for MyContainer_int_ {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_int_>) {
-        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for MyContainer_int_ {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_int_>) -> Ptr<MyContainer_int_> {
-        field!((*this), vec_).with_mut(|__b0| {
-            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -46,30 +35,19 @@ impl MoveAssignable for MyContainer_int_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(24)]
 pub struct MyContainer_char_ {
     #[offset(0)]
     #[byte_size(24)]
     vec_: Vec<i8>,
 }
-impl MoveConstructible for MyContainer_char_ {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_char_>) {
-        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for MyContainer_char_ {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_char_>) -> Ptr<MyContainer_char_> {
-        field!((*this), vec_).with_mut(|__b0| {
-            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -78,29 +56,18 @@ impl MoveAssignable for MyContainer_char_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(24)]
 pub struct MyContainer_float_ {
     #[offset(0)]
     #[byte_size(24)]
     vec_: Vec<f32>,
-}
-impl MoveConstructible for MyContainer_float_ {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_float_>) {
-        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for MyContainer_float_ {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_float_>) -> Ptr<MyContainer_float_> {
-        field!((*this), vec_).with_mut(|__b0| {
-            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 #[derive(
     Copy,

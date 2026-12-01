@@ -58,29 +58,16 @@ impl Clone for Elem {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
-    CopyConstructibleUnsafe,
+    MemberwiseUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(copy_constructor, move_constructor)]
 pub struct Two {
     pub a: Elem,
     pub b: Elem,
-}
-impl MoveConstructibleUnsafe for Two {
-    unsafe fn move_constructor(&mut self, _a0: *mut Two) {
-        (&raw mut self.a).write({
-            let mut __v: Elem = <Elem>::zero_init();
-            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*_a0).a });
-            __v
-        });
-        (&raw mut self.b).write({
-            let mut __v: Elem = <Elem>::zero_init();
-            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*_a0).b });
-            __v
-        });
-    }
 }
 pub unsafe fn make_two_2() -> Two {
     return Two {
@@ -117,7 +104,11 @@ unsafe fn main_0() -> i32 {
     };
     let mut base_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     let mut base_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
-    let mut __decomp_3: Two = t.clone();
+    let mut __decomp_3: Two = {
+        let mut __v: Two = <Two>::zero_init();
+        CopyConstructibleUnsafe::copy_constructor(&mut __v, { &t });
+        __v
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((base_copies) + (2))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (base_moves)));
     assert!(((__decomp_3.a.v) == (101)));

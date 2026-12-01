@@ -110,11 +110,8 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (true as i32))
     );
-    let mut b: Bar = {
-        let mut __v: Bar = <Bar>::zero_init();
-        Bar::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut b: Bar = <Bar>::zero_init();
+    Bar::construct(&mut b, { 1 });
     assert!(((b.v) == (1)));
     assert!(
         (({
@@ -182,11 +179,8 @@ unsafe fn main_0() -> i32 {
             by_global_ref_7(&mut _b)
         }) == (4))
     );
-    let mut h: Holder_int_ = {
-        let mut __v: Holder_int_ = <Holder_int_>::zero_init();
-        Holder_int_::construct(&mut __v, { 4 });
-        __v
-    };
+    let mut h: Holder_int_ = <Holder_int_>::zero_init();
+    Holder_int_::construct(&mut h, { 4 });
     assert!(((h.v) == (4)));
     assert!(((unsafe { shifted_8(3, -1_i32,) }) == (2)));
     assert!(((unsafe { shifted_8(3, 4,) }) == (7)));

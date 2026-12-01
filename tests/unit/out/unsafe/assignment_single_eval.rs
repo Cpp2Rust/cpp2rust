@@ -2116,26 +2116,15 @@ pub unsafe fn test_stable_containers_58() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Counts_59 {
     pub counts: Vec<u32>,
-}
-impl MoveConstructibleUnsafe for Counts_59 {
-    unsafe fn move_constructor(&mut self, _a0: *mut Counts_59) {
-        (&raw mut self.counts).write(std::mem::take(&mut (*_a0).counts));
-    }
-}
-impl MoveAssignableUnsafe for Counts_59 {
-    unsafe fn move_assign(&mut self, _a0: *mut Counts_59) -> *mut Counts_59 {
-        {
-            self.counts = std::mem::take(&mut (*_a0).counts);
-        };
-        return &mut (*(self as *mut Counts_59));
-    }
 }
 #[repr(C)]
 #[derive(

@@ -111,12 +111,9 @@ pub unsafe fn plain_function_5() -> *const libc::c_char {
 pub unsafe fn test_6() {
     assert!(((libc::strcmp((unsafe { plain_function_5() }), c"plain_function".as_ptr())) == (0)));
     assert!(((unsafe { plain_function_5() }) == (unsafe { plain_function_5() })));
-    let mut object: p9_func_declared_before_function_body_RecordsConstructorName = {
-        let mut __v: p9_func_declared_before_function_body_RecordsConstructorName =
-            <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init();
-        p9_func_declared_before_function_body_RecordsConstructorName::construct(&mut __v);
-        __v
-    };
+    let mut object: p9_func_declared_before_function_body_RecordsConstructorName =
+        <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init();
+    p9_func_declared_before_function_body_RecordsConstructorName::construct(&mut object);
     assert!(((libc::strcmp(object.name, c"RecordsConstructorName".as_ptr())) == (0)));
     let mut enclosing: *const libc::c_char = c"test".as_ptr();
     let mut lambda: FnPtr<fn() -> *const libc::c_char> =

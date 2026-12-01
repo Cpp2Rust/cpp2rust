@@ -30,11 +30,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let o: Value<Owner> = Rc::new(RefCell::new({
-        let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-        OwnerImpl::construct(&__v.as_pointer(), { 5 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let o: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
+    OwnerImpl::construct(&o.as_pointer(), { 5 });
     let _dtor_o =
         std::mem::DropGuard::new(o.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
@@ -81,11 +78,8 @@ fn main_0() -> i32 {
     ({ (*consume.borrow()).call() });
     ({ (*consume.borrow()).call() });
     assert!(({ ((*total.borrow()) == 7) }));
-    let o2: Value<Owner> = Rc::new(RefCell::new({
-        let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-        OwnerImpl::construct(&__v.as_pointer(), { 9 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let o2: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
+    OwnerImpl::construct(&o2.as_pointer(), { 9 });
     let _dtor_o2 =
         std::mem::DropGuard::new(o2.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let t: Value<FnPtr<fn() -> i32>> =

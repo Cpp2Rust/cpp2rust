@@ -14,10 +14,12 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(48)]
 pub struct Elem {
     #[offset(0)]
@@ -29,29 +31,6 @@ pub struct Elem {
     #[offset(24)]
     #[byte_size(24)]
     pub coeffs: Vec<i16>,
-}
-impl MoveConstructible for Elem {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Elem>) {
-        field!((*this), id).write({ (*_a0.upgrade().deref()).id });
-        field!((*this), hist).write(Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).hist[(__i) as usize]
-        })));
-        field!((*this), coeffs).write(field!(_a0, coeffs).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for Elem {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Elem>) -> Ptr<Elem> {
-        field!((*this), id).write({ (*_a0.upgrade().deref()).id });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*this), hist)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, hist)).to_any(), 16_usize);
-            (__tmp_0).clone()
-        };
-        field!((*this), coeffs).with_mut(|__b0| {
-            (*__b0) = field!(_a0, coeffs).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 impl Default for Elem {
     fn default() -> Self {
@@ -72,10 +51,12 @@ impl Default for Elem {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(88)]
 pub struct State {
     #[offset(0)]
@@ -94,56 +75,6 @@ pub struct State {
     #[offset(64)]
     #[byte_size(24)]
     pub rows: Vec<Vec<i32>>,
-}
-impl MoveConstructible for State {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<State>) {
-        field!((*this), count).write({ (*_a0.upgrade().deref()).count });
-        field!((*this), grid).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-            Box::<[_]>::from(std::array::from_fn::<_, 3, _>(|__i2: usize| {
-                (*_a0.upgrade().deref()).grid[(__i) as usize][(__i2) as usize]
-            }))
-        })));
-        field!((*this), arr).write({
-            let __v: Value<Box<[i32]>> =
-                Rc::new(RefCell::new((0..3).map(|_| <i32>::zero_init()).collect()));
-            let __p: Ptr<i32> = __v.decay();
-            for __i in 0..3 {
-                MoveConstructible::move_constructor(
-                    &__p.offset(__i),
-                    field_ref!(_a0, arr).decay().offset(__i),
-                );
-            }
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        field!((*this), elems).write(field!(_a0, elems).with_mut(std::mem::take));
-        field!((*this), rows).write(field!(_a0, rows).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for State {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<State>) -> Ptr<State> {
-        field!((*this), count).write({ (*_a0.upgrade().deref()).count });
-        {
-            let mut __tmp_1 = { (array_field_ptr!((*this), grid)).to_any() };
-            __tmp_1.memcpy(&(array_field_ptr!(_a0, grid)).to_any(), 24_usize);
-            (__tmp_1).clone()
-        };
-        {
-            for __i in 0..3 {
-                MoveAssignable::move_assign(
-                    &field_ref!((*this), arr).as_pointer().decay().offset(__i),
-                    field_ref!(_a0, arr).decay().offset(__i),
-                );
-            }
-            field_ref!((*this), arr).as_pointer()
-        };
-        field!((*this), elems).with_mut(|__b0| {
-            (*__b0) = field!(_a0, elems).with_mut(std::mem::take);
-        });
-        field!((*this), rows).with_mut(|__b0| {
-            (*__b0) = field!(_a0, rows).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 impl Default for State {
     fn default() -> Self {
@@ -387,11 +318,8 @@ fn main_0() -> i32 {
         ((array_elem!(elems.decay().offset(1_usize), hist, 2).read()) == 5)
             && ((array_elem!(first, hist, 2).read()) == 0)
     );
-    let moved: Value<State> = Rc::new(RefCell::new({
-        let __v: Value<State> = Rc::new(RefCell::new(<State>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { t.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let moved: Value<State> = Rc::new(RefCell::new(<State>::zero_init()));
+    MoveConstructible::move_constructor(&moved.as_pointer(), { t.as_pointer() });
     assert!(
         ({
             ((*moved.borrow()).grid[(0) as usize][(0) as usize] == 100)

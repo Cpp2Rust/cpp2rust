@@ -13,41 +13,17 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Elem {
     pub id: i32,
     pub hist: [i32; 4],
     pub coeffs: Vec<i16>,
-}
-impl MoveConstructibleUnsafe for Elem {
-    unsafe fn move_constructor(&mut self, _a0: *mut Elem) {
-        (&raw mut self.id).write((*_a0).id);
-        (&raw mut self.hist).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
-            (*_a0).hist[(__i)]
-        }));
-        (&raw mut self.coeffs).write(std::mem::take(&mut (*_a0).coeffs));
-    }
-}
-impl MoveAssignableUnsafe for Elem {
-    unsafe fn move_assign(&mut self, _a0: *mut Elem) -> *mut Elem {
-        self.id = (*_a0).id;
-        {
-            let mut __tmp_0 = { ((&mut self.hist as *mut [i32; 4]) as *mut ::libc::c_void) };
-            let mut __tmp_1 = { ((&mut (*_a0).hist as *mut [i32; 4]) as *const ::libc::c_void) };
-            if 16_usize != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, 16_usize)
-            }
-            __tmp_0
-        };
-        {
-            self.coeffs = std::mem::take(&mut (*_a0).coeffs);
-        };
-        return &mut (*(self as *mut Elem));
-    }
 }
 #[repr(C)]
 #[derive(
@@ -56,53 +32,18 @@ impl MoveAssignableUnsafe for Elem {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct State {
     pub count: i32,
     pub grid: [[i32; 3]; 2],
     pub arr: [i32; 3],
     pub elems: Vec<Elem>,
     pub rows: Vec<Vec<i32>>,
-}
-impl MoveConstructibleUnsafe for State {
-    unsafe fn move_constructor(&mut self, _a0: *mut State) {
-        (&raw mut self.count).write((*_a0).count);
-        (&raw mut self.grid).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
-            std::array::from_fn::<_, 3, _>(|__i2: usize| (*_a0).grid[(__i)][(__i2)])
-        }));
-        (&raw mut self.arr).write((*_a0).arr.clone());
-        (&raw mut self.elems).write(std::mem::take(&mut (*_a0).elems));
-        (&raw mut self.rows).write(std::mem::take(&mut (*_a0).rows));
-    }
-}
-impl MoveAssignableUnsafe for State {
-    unsafe fn move_assign(&mut self, _a0: *mut State) -> *mut State {
-        self.count = (*_a0).count;
-        {
-            let mut __tmp_2 = { ((&mut self.grid as *mut [[i32; 3]; 2]) as *mut ::libc::c_void) };
-            let mut __tmp_3 =
-                { ((&mut (*_a0).grid as *mut [[i32; 3]; 2]) as *const ::libc::c_void) };
-            if 24_usize != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, 24_usize)
-            }
-            __tmp_2
-        };
-        {
-            for __i in 0..3 {
-                self.arr[__i].move_assign(&mut (&mut (*_a0)).arr[__i]);
-            }
-        };
-        {
-            self.elems = std::mem::take(&mut (*_a0).elems);
-        };
-        {
-            self.rows = std::mem::take(&mut (*_a0).rows);
-        };
-        return &mut (*(self as *mut State));
-    }
 }
 impl Default for State {
     fn default() -> Self {
@@ -291,11 +232,8 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((elems[(1_usize)].hist[(2) as usize]) == (5)) && (((*first).hist[(2) as usize]) == (0))
     );
-    let mut moved: State = {
-        let mut __v: State = <State>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut t });
-        __v
-    };
+    let mut moved: State = <State>::zero_init();
+    MoveConstructibleUnsafe::move_constructor(&mut moved, { &mut t });
     assert!(
         ((moved.grid[(0) as usize][(0) as usize]) == (100))
             && ((moved.grid[(1) as usize][(2) as usize]) == (5))

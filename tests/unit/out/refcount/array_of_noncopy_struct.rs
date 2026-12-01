@@ -14,10 +14,12 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(32)]
 pub struct NonCopy {
     #[offset(0)]
@@ -25,21 +27,6 @@ pub struct NonCopy {
     pub data: Vec<i32>,
     #[offset(24)]
     pub tag: i32,
-}
-impl MoveConstructible for NonCopy {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<NonCopy>) {
-        field!((*this), data).write(field!(_a0, data).with_mut(std::mem::take));
-        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
-    }
-}
-impl MoveAssignable for NonCopy {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<NonCopy>) -> Ptr<NonCopy> {
-        field!((*this), data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, data).with_mut(std::mem::take);
-        });
-        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
-        return (*this).clone();
-    }
 }
 impl Default for NonCopy {
     fn default() -> Self {

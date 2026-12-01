@@ -14,12 +14,14 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor)]
 #[byte_size(32)]
 pub struct Holder {
     #[offset(0)]
@@ -28,12 +30,6 @@ pub struct Holder {
     #[offset(8)]
     #[byte_size(24)]
     pub vec_: Vec<i32>,
-}
-impl MoveConstructible for Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
-        field!((*this), ref_).write(({ (*_a0.upgrade().deref()).ref_.clone() }).clone());
-        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
-    }
 }
 pub fn pick_0(a: Ptr<Vec<i32>>, b: Ptr<Vec<i32>>, mut first: bool) -> Ptr<Vec<i32>> {
     return if first { (a).clone() } else { (b).clone() };

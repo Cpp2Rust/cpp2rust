@@ -23,7 +23,10 @@ pub struct Data {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
+)]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]
@@ -31,22 +34,6 @@ pub struct Holder {
     pub data: Option<Value<Data>>,
     #[offset(8)]
     pub n: i32,
-}
-impl MoveConstructible for Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
-        field!((*this), data)
-            .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-    }
-}
-impl MoveAssignable for Holder {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*this), data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take());
-        });
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-        return (*this).clone();
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();

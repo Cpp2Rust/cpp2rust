@@ -7,7 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, MemberwiseUnsafe, Default,
+)]
+#[memberwise(move_constructor)]
 #[cpp_from(i32, construct, value)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
@@ -15,14 +18,6 @@ pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
 impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub unsafe fn construct(&mut self, mut value: i32) {
         (&raw mut self.value).write(value);
-    }
-}
-impl MoveConstructibleUnsafe for p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    unsafe fn move_constructor(
-        &mut self,
-        _a0: *mut p11_defaulted_move_constructor_is_trivial_MoveOnly,
-    ) {
-        (&raw mut self.value).write((*_a0).value);
     }
 }
 pub unsafe fn pass_0(

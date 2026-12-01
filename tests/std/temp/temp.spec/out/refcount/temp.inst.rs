@@ -19,17 +19,13 @@ impl Default for p2_reference_does_not_instantiate_Member {
         { p2_reference_does_not_instantiate_Member { value: 1 } }
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Default)]
+#[memberwise(move_constructor)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Holder {
     #[offset(0)]
     #[byte_size(4)]
     pub member: p2_reference_does_not_instantiate_Member,
-}
-impl MoveConstructible for p2_reference_does_not_instantiate_Holder {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<p2_reference_does_not_instantiate_Holder>) {
-        field!((*this), member).write({ (*_a0.upgrade().deref()).member });
-    }
 }
 pub fn test_0() {
     let mut holder: p2_reference_does_not_instantiate_Holder =

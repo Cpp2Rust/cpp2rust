@@ -124,11 +124,8 @@ impl Default for Buffer {
     }
 }
 pub fn make_3(mut size: i32) -> Buffer {
-    let b: Value<Buffer> = Rc::new(RefCell::new({
-        let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        BufferImpl::construct(&__v.as_pointer(), { size });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let b: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
+    BufferImpl::construct(&b.as_pointer(), { size });
     let _dtor_b =
         std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     return {
@@ -143,18 +140,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let a: Value<Buffer> = Rc::new(RefCell::new({
-            let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-            BufferImpl::construct(&__v.as_pointer(), { 4 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let a: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
+        BufferImpl::construct(&a.as_pointer(), { 4 });
         let _dtor_a =
             std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-        let b: Value<Buffer> = Rc::new(RefCell::new({
-            let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-            CopyConstructible::copy_constructor(&__v.as_pointer(), { a.as_pointer() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let b: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
+        CopyConstructible::copy_constructor(&b.as_pointer(), { a.as_pointer() });
         let _dtor_b =
             std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         assert!(
@@ -163,11 +154,8 @@ fn main_0() -> i32 {
         );
         array_elem!(b.as_pointer(), data, 0).write(100);
         assert!(((array_elem!(a.as_pointer(), data, 0).read()) == 0));
-        let c: Value<Buffer> = Rc::new(RefCell::new({
-            let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { a.as_pointer() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let c: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
+        MoveConstructible::move_constructor(&c.as_pointer(), { a.as_pointer() });
         let _dtor_c =
             std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 3) && (moves_2.with(|rc| *rc.borrow()) == 1));

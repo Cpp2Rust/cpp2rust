@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -65,38 +65,25 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct(&s.as_pointer(), { 1 });
+    let _dtor_s =
+        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 1));
     ({ SImpl::set(&s.as_pointer(), 4) });
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 4));
     assert!((({ SImpl::add(&s.as_pointer(), 2,) }) == 6));
-    let m: Value<M> = Rc::new(RefCell::new({
-        let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-        MImpl::construct(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let n: Value<M> = Rc::new(RefCell::new({
-        let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let m: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
+    MImpl::construct(&m.as_pointer(), { 2 });
+    let n: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
+    MoveConstructible::move_constructor(&n.as_pointer(), { m.as_pointer() });
     assert!(({ (*n.borrow()).v } == 2));
-    let mut c: M = {
-        let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), { n.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((c.v == 3));
+    let c: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
+    CopyConstructible::copy_constructor(&c.as_pointer(), { n.as_pointer() });
+    assert!(({ (*c.borrow()).v } == 3));
     assert!((({ move_m_1(5,) }) == 5));
-    let derived: Value<Derived> = Rc::new(RefCell::new({
-        let __v: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
-        DerivedImpl::construct(&__v.as_pointer(), { 3 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let derived: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
+    DerivedImpl::construct(&derived.as_pointer(), { 3 });
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
     assert!((({ (*base.upgrade().deref_mut()).apply(5,) }) == 15));
     let pair: Value<Pair> = Rc::new(RefCell::new(Pair {
@@ -123,17 +110,11 @@ impl Destructible for S {
 }
 impl M {}
 pub fn move_m_1(mut x: i32) -> i32 {
-    let m: Value<M> = Rc::new(RefCell::new({
-        let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-        MImpl::construct(&__v.as_pointer(), { x });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let mut n: M = {
-        let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    return n.v;
+    let m: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
+    MImpl::construct(&m.as_pointer(), { x });
+    let n: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
+    MoveConstructible::move_constructor(&n.as_pointer(), { m.as_pointer() });
+    return { (*n.borrow()).v };
 }
 impl Derived {}
 pub fn pair_sum_2(mut p: Ptr<Pair>) -> i32 {

@@ -25,26 +25,15 @@ pub struct Inner {
     #[offset(4)]
     pub y: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
+)]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(8)]
     pub inner: Option<Value<Inner>>,
-}
-impl MoveConstructible for Outer {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
-        field!((*this), inner)
-            .write(field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take()));
-    }
-}
-impl MoveAssignable for Outer {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*this), inner).with_mut(|__b0| {
-            (*__b0) = field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take());
-        });
-        return (*this).clone();
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();

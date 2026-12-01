@@ -13,32 +13,15 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct UserDefined {
     pub a: [i32; 1],
     pub v: Vec<i32>,
-}
-impl MoveConstructibleUnsafe for UserDefined {
-    unsafe fn move_constructor(&mut self, _a0: *mut UserDefined) {
-        (&raw mut self.a).write((*_a0).a.clone());
-        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
-    }
-}
-impl MoveAssignableUnsafe for UserDefined {
-    unsafe fn move_assign(&mut self, _a0: *mut UserDefined) -> *mut UserDefined {
-        {
-            for __i in 0..1 {
-                self.a[__i].move_assign(&mut (&mut (*_a0)).a[__i]);
-            }
-        };
-        {
-            self.v = std::mem::take(&mut (*_a0).v);
-        };
-        return &mut (*(self as *mut UserDefined));
-    }
 }
 impl Default for UserDefined {
     fn default() -> Self {

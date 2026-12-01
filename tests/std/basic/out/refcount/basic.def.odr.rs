@@ -10,8 +10,18 @@ thread_local!(
     pub static copyCount_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Memberwise,
+    Movable,
+    Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct HasConstexprCtor {
@@ -27,12 +37,6 @@ impl CopyConstructible for HasConstexprCtor {
     fn copy_constructor(this: &Ptr<Self>, o: Ptr<HasConstexprCtor>) {
         field!((*this), m).write(o.with(|__s| __s.m));
         (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyAssignable for HasConstexprCtor {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<HasConstexprCtor>) -> Ptr<HasConstexprCtor> {
-        field!((*this), m).write(_a0.with(|__s| __s.m));
-        return (*this).clone();
     }
 }
 impl Clone for HasConstexprCtor {
@@ -56,7 +60,8 @@ thread_local!(
 thread_local!(
     pub static useCount_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Movable)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, Movable)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -91,12 +96,6 @@ impl CopyConstructible for LifetimeTracked {
 impl Destructible for LifetimeTracked {
     fn destroy(this: &Ptr<Self>) {
         (*dtorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyAssignable for LifetimeTracked {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*this), uses).write(_a0.with(|__s| __s.uses));
-        return (*this).clone();
     }
 }
 impl Clone for LifetimeTracked {
@@ -163,21 +162,20 @@ pub fn test_5() {
 }
 pub fn test_6() {
     ({ HasConstexprCtor::reset() });
-    let mut k: HasConstexprCtor = {
-        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
-        HasConstexprCtorImpl::construct(&__v.as_pointer(), { 5 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    let k: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+    HasConstexprCtorImpl::construct(&k.as_pointer(), { 5 });
     let f: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
                 return {
-                    let __v: Value<HasConstexprCtor> =
-                        Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
-                    HasConstexprCtorImpl::construct(&__v.as_pointer(), { 5 });
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }
-                .m;
+                    {
+                        let __v: Value<HasConstexprCtor> =
+                            Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+                        HasConstexprCtorImpl::construct(&__v.as_pointer(), { 5 });
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }
+                    .m
+                };
             }
         })));
     assert!((copyCount_0.with(|rc| *rc.borrow()) == 0));
@@ -186,16 +184,10 @@ pub fn test_6() {
 }
 pub fn test_7() {
     ({ HasConstexprCtor::reset() });
-    let mut k1: HasConstexprCtor = {
-        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
-        HasConstexprCtorImpl::construct(&__v.as_pointer(), { 7 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    let mut k2: HasConstexprCtor = {
-        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
-        HasConstexprCtorImpl::construct(&__v.as_pointer(), { 9 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    let k1: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+    HasConstexprCtorImpl::construct(&k1.as_pointer(), { 7 });
+    let k2: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+    HasConstexprCtorImpl::construct(&k2.as_pointer(), { 9 });
     let f: Value<FnPtr<fn(bool) -> i32>> = Rc::new(RefCell::new(FnPtr::<fn(bool) -> i32>::new(
         |mut b: bool| -> i32 {
             {
@@ -230,11 +222,8 @@ thread_local!(
 );
 pub fn test_9() {
     ({ HasConstexprCtor::reset() });
-    let k: Value<HasConstexprCtor> = Rc::new(RefCell::new({
-        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
-        HasConstexprCtorImpl::construct(&__v.as_pointer(), { 5 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let k: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+    HasConstexprCtorImpl::construct(&k.as_pointer(), { 5 });
     let f: Value<FnPtr<fn() -> i32>> =
         Rc::new(RefCell::new(FnPtr::<fn() -> i32>::new(|| -> i32 {
             {
@@ -314,11 +303,8 @@ pub fn test_13() {
 }
 pub fn test_14() {
     ({ LifetimeTracked::reset() });
-    let t: Value<LifetimeTracked> = Rc::new(RefCell::new({
-        let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTrackedImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let t: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+    LifetimeTrackedImpl::construct(&t.as_pointer());
     let _dtor_t =
         std::mem::DropGuard::new(t.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let r: Ptr<LifetimeTracked> = t.as_pointer();
@@ -358,11 +344,8 @@ pub fn test_15() {
 }
 pub fn test_16() {
     ({ HasConstexprCtor::reset() });
-    let k: Value<HasConstexprCtor> = Rc::new(RefCell::new({
-        let __v: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
-        HasConstexprCtorImpl::construct(&__v.as_pointer(), { 5 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let k: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+    HasConstexprCtorImpl::construct(&k.as_pointer(), { 5 });
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let k: Value<HasConstexprCtor> = Rc::new(RefCell::new({
@@ -373,13 +356,9 @@ pub fn test_16() {
             }));
         },
         || -> i32 {
-            let mut c: HasConstexprCtor = {
-                let __v: Value<HasConstexprCtor> =
-                    Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
-                CopyConstructible::copy_constructor(&__v.as_pointer(), { k.as_pointer() });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            };
-            return c.m;
+            let c: Value<HasConstexprCtor> = Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
+            CopyConstructible::copy_constructor(&c.as_pointer(), { k.as_pointer() });
+            return { (*c.borrow()).m };
         }
     )));
     assert!((copyCount_0.with(|rc| *rc.borrow()) == 1));
@@ -400,8 +379,18 @@ thread_local!(
     pub static copies_18: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Memberwise,
+    Movable,
+    Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(8)]
 pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
@@ -420,16 +409,6 @@ impl CopyConstructible for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
         (*copies_18.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CopyAssignable for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-    fn copy_assign(
-        this: &Ptr<Self>,
-        _a0: Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember>,
-    ) -> Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember> {
-        field!((*this), value).write(_a0.with(|__s| __s.value));
-        field!((*this), scratch).write(_a0.with(|__s| __s.scratch));
-        return (*this).clone();
-    }
-}
 impl Clone for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     fn clone(&self) -> Self {
         let __src: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> = Rc::new(
@@ -446,15 +425,10 @@ impl Clone for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     }
 }
 pub fn test_19() {
-    let k: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> = Rc::new(RefCell::new({
-        let __v: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> = Rc::new(
-            RefCell::new(<p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init()),
-        );
-        p5_2_mutable_subobject_is_odr_used_HasMutableMemberImpl::construct(&__v.as_pointer(), {
-            5
-        });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let k: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> = Rc::new(RefCell::new(
+        <p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init(),
+    ));
+    p5_2_mutable_subobject_is_odr_used_HasMutableMemberImpl::construct(&k.as_pointer(), { 5 });
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let k: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> =
@@ -482,34 +456,22 @@ pub fn test_19() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CopyConstructible,
+    Destructible,
+    Memberwise,
     Movable,
     Default,
 )]
+#[memberwise(copy_constructor, copy_assign)]
 #[byte_size(8)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     #[offset(0)]
     #[byte_size(4)]
+    #[destroy]
     pub a: LifetimeTracked,
     #[offset(4)]
     #[byte_size(4)]
+    #[destroy]
     pub b: LifetimeTracked,
-}
-impl Destructible for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, b));
-        Destructible::destroy(&field_ptr!(this, a));
-    }
-}
-impl CopyAssignable for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-    fn copy_assign(
-        this: &Ptr<Self>,
-        _a0: Ptr<p6_unevaluated_binding_needs_no_capture_HasTwoMembers>,
-    ) -> Ptr<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), a), field_ptr!(_a0, a)) });
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), b), field_ptr!(_a0, b)) });
-        return (*this).clone();
-    }
 }
 pub fn test_20() {
     ({ LifetimeTracked::reset() });
@@ -544,30 +506,17 @@ pub fn test_20() {
     assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyConstructible, Movable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Memberwise, Movable,
 )]
+#[memberwise(copy_constructor, copy_assign)]
 #[byte_size(8)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     #[offset(0)]
     #[byte_size(4)]
+    #[destroy]
     pub x: LifetimeTracked,
     #[offset(4)]
     pub n: i32,
-}
-impl Destructible for p7_member_access_captures_this_HasMemberUsedInLambda {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, x));
-    }
-}
-impl CopyAssignable for p7_member_access_captures_this_HasMemberUsedInLambda {
-    fn copy_assign(
-        this: &Ptr<Self>,
-        _a0: Ptr<p7_member_access_captures_this_HasMemberUsedInLambda>,
-    ) -> Ptr<p7_member_access_captures_this_HasMemberUsedInLambda> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), x), field_ptr!(_a0, x)) });
-        field!((*this), n).write(_a0.with(|__s| __s.n));
-        return (*this).clone();
-    }
 }
 impl Default for p7_member_access_captures_this_HasMemberUsedInLambda {
     fn default() -> Self {
@@ -582,8 +531,9 @@ impl Default for p7_member_access_captures_this_HasMemberUsedInLambda {
 pub fn test_22() {
     ({ LifetimeTracked::reset() });
     let c: Value<p7_member_access_captures_this_HasMemberUsedInLambda> = Rc::new(RefCell::new(
-        <p7_member_access_captures_this_HasMemberUsedInLambda>::default(),
+        <p7_member_access_captures_this_HasMemberUsedInLambda>::zero_init(),
     ));
+    p7_member_access_captures_this_HasMemberUsedInLambdaImpl::construct_1(&c.as_pointer());
     let _dtor_c =
         std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(
@@ -604,35 +554,25 @@ pub fn test_22() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CopyConstructible,
+    Destructible,
+    Memberwise,
     Movable,
     Default,
 )]
+#[memberwise(copy_constructor, copy_assign)]
 #[byte_size(4)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     #[offset(0)]
     #[byte_size(4)]
+    #[destroy]
     pub x: LifetimeTracked,
-}
-impl Destructible for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, x));
-    }
-}
-impl CopyAssignable for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    fn copy_assign(
-        this: &Ptr<Self>,
-        _a0: Ptr<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>,
-    ) -> Ptr<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), x), field_ptr!(_a0, x)) });
-        return (*this).clone();
-    }
 }
 pub fn test_23() {
     ({ LifetimeTracked::reset() });
     let c: Value<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda> = Rc::new(
-        RefCell::new(<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>::default()),
+        RefCell::new(<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>::zero_init()),
     );
+    p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl::construct_1(&c.as_pointer());
     let _dtor_c =
         std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     let f: Value<FnPtr<fn() -> usize>> = Rc::new(RefCell::new(
@@ -667,7 +607,7 @@ pub fn test_26() {
 thread_local!(
     pub static t_ctors_27: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
 #[byte_size(1)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl Default for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
@@ -687,16 +627,12 @@ impl Default for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     }
 }
 pub fn test_28() {
-    let mut p: Ptr<p9_destructor_not_potentially_invoked_HasUndefinedDestructor> = Ptr::alloc({
-        let __v: Value<p9_destructor_not_potentially_invoked_HasUndefinedDestructor> =
-            Rc::new(RefCell::new(
-                <p9_destructor_not_potentially_invoked_HasUndefinedDestructor>::zero_init(),
-            ));
-        p9_destructor_not_potentially_invoked_HasUndefinedDestructorImpl::construct(
-            &__v.as_pointer(),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    });
+    let mut p: Ptr<p9_destructor_not_potentially_invoked_HasUndefinedDestructor> = {
+        let __p =
+            Ptr::alloc(<p9_destructor_not_potentially_invoked_HasUndefinedDestructor>::zero_init());
+        p9_destructor_not_potentially_invoked_HasUndefinedDestructorImpl::construct(&__p);
+        __p
+    };
     assert!(!((p).is_null()));
     assert!((t_ctors_27.with(|rc| *rc.borrow()) == 1));
 }
@@ -726,13 +662,10 @@ pub fn read_30(object: Ptr<p9_unused_copy_constructor_HasUndefinedCopyCtor>) -> 
     return object.with(|__s| __s.value);
 }
 pub fn test_31() {
-    let a: Value<p9_unused_copy_constructor_HasUndefinedCopyCtor> = Rc::new(RefCell::new({
-        let __v: Value<p9_unused_copy_constructor_HasUndefinedCopyCtor> = Rc::new(RefCell::new(
-            <p9_unused_copy_constructor_HasUndefinedCopyCtor>::zero_init(),
-        ));
-        p9_unused_copy_constructor_HasUndefinedCopyCtorImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<p9_unused_copy_constructor_HasUndefinedCopyCtor> = Rc::new(RefCell::new(
+        <p9_unused_copy_constructor_HasUndefinedCopyCtor>::zero_init(),
+    ));
+    p9_unused_copy_constructor_HasUndefinedCopyCtorImpl::construct(&a.as_pointer());
     assert!((({ read_30(a.as_pointer(),) }) == 3));
     assert!((ctor_calls_29.with(|rc| *rc.borrow()) == 1));
 }
@@ -788,10 +721,20 @@ pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     pub m: p9_unused_implicit_assignment_HasUndefinedCopyAssignment,
 }
 pub fn test_33() {
-    let mut a: p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment =
-        <p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment>::default();
-    let mut b: p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment =
-        <p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment>::default();
+    let a: Value<p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment> =
+        Rc::new(RefCell::new(
+            <p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment>::zero_init(),
+        ));
+    p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignmentImpl::construct_1(
+        &a.as_pointer(),
+    );
+    let b: Value<p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment> =
+        Rc::new(RefCell::new(
+            <p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment>::zero_init(),
+        ));
+    p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignmentImpl::construct_1(
+        &b.as_pointer(),
+    );
     assert!((m_ctors_32.with(|rc| *rc.borrow()) == 2));
 }
 thread_local!(
@@ -981,8 +924,20 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMemberImpl
         field!((*self), scratch).write(0);
     }
 }
+pub trait p6_unevaluated_binding_needs_no_capture_HasTwoMembersImpl {
+    fn construct_1(&self);
+}
+impl p6_unevaluated_binding_needs_no_capture_HasTwoMembersImpl
+    for Ptr<p6_unevaluated_binding_needs_no_capture_HasTwoMembers>
+{
+    fn construct_1(&self) {
+        LifetimeTrackedImpl::construct(&field_ptr!(self, a));
+        LifetimeTrackedImpl::construct(&field_ptr!(self, b));
+    }
+}
 pub trait p7_member_access_captures_this_HasMemberUsedInLambdaImpl {
     fn makeLambda(&self) -> FnPtr<fn() -> i32>;
+    fn construct_1(&self);
 }
 impl p7_member_access_captures_this_HasMemberUsedInLambdaImpl
     for Ptr<p7_member_access_captures_this_HasMemberUsedInLambda>
@@ -999,9 +954,14 @@ impl p7_member_access_captures_this_HasMemberUsedInLambdaImpl
             }
         );
     }
+    fn construct_1(&self) {
+        LifetimeTrackedImpl::construct(&field_ptr!(self, x));
+        field!((*self), n).write(1);
+    }
 }
 pub trait p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl {
     fn sizer(&self) -> FnPtr<fn() -> usize>;
+    fn construct_1(&self);
 }
 impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl
     for Ptr<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>
@@ -1012,6 +972,9 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl
                 return 4usize;
             }
         });
+    }
+    fn construct_1(&self) {
+        LifetimeTrackedImpl::construct(&field_ptr!(self, x));
     }
 }
 pub trait p9_destructor_not_potentially_invoked_HasUndefinedDestructorImpl {
@@ -1033,6 +996,18 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtorImpl
     fn construct(&self) {
         field!((*self), value).write(3);
         (*ctor_calls_29.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+pub trait p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignmentImpl {
+    fn construct_1(&self);
+}
+impl p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignmentImpl
+    for Ptr<p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment>
+{
+    fn construct_1(&self) {
+        p9_unused_implicit_assignment_HasUndefinedCopyAssignmentImpl::construct(&field_ptr!(
+            self, m
+        ));
     }
 }
 pub trait p9_unused_implicit_assignment_HasUndefinedCopyAssignmentImpl {

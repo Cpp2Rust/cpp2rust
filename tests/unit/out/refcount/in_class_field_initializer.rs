@@ -76,13 +76,10 @@ fn main_0() -> i32 {
     assert!((s.c.y == 4));
     assert!((s.d.x == 3));
     assert!((s.d.y == 4));
-    let mut boxed: Boxed_int_ = {
-        let __v: Value<Boxed_int_> = Rc::new(RefCell::new(<Boxed_int_>::zero_init()));
-        Boxed_int_Impl::construct(&__v.as_pointer(), { 5 }, { 9 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((boxed.v == 5));
-    assert!((boxed.tag == 9));
+    let boxed: Value<Boxed_int_> = Rc::new(RefCell::new(<Boxed_int_>::zero_init()));
+    Boxed_int_Impl::construct(&boxed.as_pointer(), { 5 }, { 9 });
+    assert!(({ (*boxed.borrow()).v } == 5));
+    assert!(({ (*boxed.borrow()).tag } == 9));
     return 0;
 }
 pub trait Boxed_int_Impl {

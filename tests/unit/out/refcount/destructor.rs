@@ -17,54 +17,44 @@ impl Destructible for S {
         (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(1)]
 pub struct Defaulted {
     #[offset(0)]
     #[byte_size(1)]
+    #[destroy]
     pub s: S,
 }
-impl Destructible for Defaulted {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, s));
-    }
-}
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(1)]
 pub struct Middle {
     #[offset(0)]
     #[byte_size(1)]
+    #[destroy]
     pub s: S,
 }
-impl Destructible for Middle {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, s));
-    }
-}
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(1)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(1)]
+    #[destroy]
     pub m: Middle,
 }
-impl Destructible for Outer {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, m));
-    }
-}
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
 #[byte_size(3)]
 pub struct ArrayMember {
     #[offset(0)]
     #[byte_size(3)]
     #[array_len(3)]
+    #[destroy]
     pub items: Box<[S]>,
-}
-impl Destructible for ArrayMember {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, items));
-    }
 }
 impl Default for ArrayMember {
     fn default() -> Self {
@@ -150,29 +140,27 @@ impl Destructible for Tagged {
             (*this).with(|__s| __s.tag);
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(20)]
 pub struct Ordered {
     #[offset(0)]
     #[byte_size(4)]
+    #[destroy]
     pub first: Tagged,
     #[offset(4)]
     pub dummy1: i32,
     #[offset(8)]
     #[byte_size(4)]
+    #[destroy]
     pub second: Tagged,
     #[offset(12)]
     pub dummy2: i32,
     #[offset(16)]
     #[byte_size(4)]
+    #[destroy]
     pub third: Tagged,
-}
-impl Destructible for Ordered {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, third));
-        Destructible::destroy(&field_ptr!(this, second));
-        Destructible::destroy(&field_ptr!(this, first));
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();

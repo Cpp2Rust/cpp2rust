@@ -14,29 +14,18 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(24)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
     pub values: Vec<i32>,
-}
-impl MoveConstructible for Outer {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
-        field!((*this), values).write(field!(_a0, values).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for Outer {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*this), values).with_mut(|__b0| {
-            (*__b0) = field!(_a0, values).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 pub fn make_0() -> Outer {
     return Outer {
@@ -67,16 +56,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut h: H = {
-        let __v: Value<H> = Rc::new(RefCell::new(<H>::zero_init()));
-        HImpl::construct(&__v.as_pointer(), {
-            (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
-                __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
-            })
-        });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    printf!(b"%d\n", h.last);
+    let h: Value<H> = Rc::new(RefCell::new(<H>::zero_init()));
+    HImpl::construct(&h.as_pointer(), {
+        (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
+            __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+        })
+    });
+    printf!(b"%d\n", { (*h.borrow()).last });
     return 0;
 }
 pub trait HImpl {

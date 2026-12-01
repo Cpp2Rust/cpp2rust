@@ -75,24 +75,19 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let struct_with_ctor: Value<StructWithCtor> = Rc::new(RefCell::new({
-        let __v: Value<StructWithCtor> = Rc::new(RefCell::new(<StructWithCtor>::zero_init()));
-        StructWithCtorImpl::construct(&__v.as_pointer(), { 1 }, { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let struct_with_ctor: Value<StructWithCtor> =
+        Rc::new(RefCell::new(<StructWithCtor>::zero_init()));
+    StructWithCtorImpl::construct(&struct_with_ctor.as_pointer(), { 1 }, { 2 });
     let x: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
         (((({ foo_0(x.as_pointer(),) }).read()) == 3)
             && ((({ StructWithCtorImpl::x1(&struct_with_ctor.as_pointer(),) }).read()) == 2))
             && ((({ StructWithCtorImpl::x2(&struct_with_ctor.as_pointer(),) }).read()) == 1)
     );
-    let mut p: Ptr_ = {
-        let __v: Value<Ptr_> = Rc::new(RefCell::new(<Ptr_>::zero_init()));
-        Ptr_Impl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    assert!((p.v1.v == 11));
-    assert!((p.v2.v == 22));
+    let p: Value<Ptr_> = Rc::new(RefCell::new(<Ptr_>::zero_init()));
+    Ptr_Impl::construct(&p.as_pointer());
+    assert!(({ (*p.borrow()).v1.v } == 11));
+    assert!(({ (*p.borrow()).v2.v } == 22));
     return 0;
 }
 pub trait Ptr_Impl {
@@ -100,16 +95,8 @@ pub trait Ptr_Impl {
 }
 impl Ptr_Impl for Ptr<Ptr_> {
     fn construct(&self) {
-        field!((*self), v1).write({
-            let __v: Value<Value_> = Rc::new(RefCell::new(<Value_>::zero_init()));
-            Value_Impl::construct(&__v.as_pointer(), { 11 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        field!((*self), v2).write({
-            let __v: Value<Value_> = Rc::new(RefCell::new(<Value_>::zero_init()));
-            Value_Impl::construct(&__v.as_pointer(), { 22 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
+        Value_Impl::construct(&field_ptr!(self, v1), { 11 });
+        Value_Impl::construct(&field_ptr!(self, v2), { 22 });
     }
 }
 pub trait StructWithCtorImpl {

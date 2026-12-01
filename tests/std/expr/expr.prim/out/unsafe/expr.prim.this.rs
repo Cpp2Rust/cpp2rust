@@ -37,12 +37,9 @@ impl Default for p1_default_member_initializer_names_object_Holder {
     }
 }
 pub unsafe fn test_0() {
-    let mut holder: p1_default_member_initializer_names_object_Holder = {
-        let mut __v: p1_default_member_initializer_names_object_Holder =
-            <p1_default_member_initializer_names_object_Holder>::zero_init();
-        p1_default_member_initializer_names_object_Holder::construct(&mut __v, { 4 });
-        __v
-    };
+    let mut holder: p1_default_member_initializer_names_object_Holder =
+        <p1_default_member_initializer_names_object_Holder>::zero_init();
+    p1_default_member_initializer_names_object_Holder::construct(&mut holder, { 4 });
     assert!(((holder.value) == (4)));
 }
 #[repr(C)]
@@ -72,12 +69,9 @@ impl p1_mem_initializer_names_object_Holder {
     }
 }
 pub unsafe fn test_1() {
-    let mut holder: p1_mem_initializer_names_object_Holder = {
-        let mut __v: p1_mem_initializer_names_object_Holder =
-            <p1_mem_initializer_names_object_Holder>::zero_init();
-        p1_mem_initializer_names_object_Holder::construct(&mut __v, { 4 });
-        __v
-    };
+    let mut holder: p1_mem_initializer_names_object_Holder =
+        <p1_mem_initializer_names_object_Holder>::zero_init();
+    p1_mem_initializer_names_object_Holder::construct(&mut holder, { 4 });
     assert!(((holder.value) == (5)));
 }
 pub fn main() {

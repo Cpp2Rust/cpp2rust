@@ -31,10 +31,12 @@ pub struct Counter {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(40)]
 pub struct S {
     #[offset(0)]
@@ -49,31 +51,6 @@ pub struct S {
     #[offset(16)]
     #[byte_size(24)]
     pub v: Vec<i32>,
-}
-impl MoveConstructible for S {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
-        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
-        field!((*this), c).write({ (*_a0.upgrade().deref()).c });
-        field!((*this), arr).write(Box::new(std::array::from_fn::<_, 2, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).arr[(__i) as usize]
-        })));
-        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for S {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<S>) -> Ptr<S> {
-        field!((*this), tag).write({ (*_a0.upgrade().deref()).tag });
-        field!((*this), c).write({ (*_a0.upgrade().deref()).c });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*this), arr)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
-            (__tmp_0).clone()
-        };
-        field!((*this), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 impl Default for S {
     fn default() -> Self {

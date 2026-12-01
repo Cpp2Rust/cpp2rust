@@ -110,7 +110,10 @@ pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
     ({ quicksort_1((arr).clone(), start, (p - 1)) });
     ({ quicksort_1((arr).clone(), (p + 1), end) });
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
+)]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(24)]
 pub struct DisjointSet {
     #[offset(0)]
@@ -122,29 +125,10 @@ pub struct DisjointSet {
     #[offset(16)]
     pub n: i32,
 }
-impl MoveConstructible for DisjointSet {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<DisjointSet>) {
-        field!((*this), rank)
-            .write(field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
-        field!((*this), parent)
-            .write(field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-    }
-}
-impl MoveAssignable for DisjointSet {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<DisjointSet>) -> Ptr<DisjointSet> {
-        field!((*this), rank).with_mut(|__b0| {
-            (*__b0) = field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
-        });
-        field!((*this), parent).with_mut(|__b0| {
-            (*__b0) =
-                field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
-        });
-        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
-        return (*this).clone();
-    }
-}
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
+)]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(16)]
 pub struct Graph {
     #[offset(0)]
@@ -154,25 +138,6 @@ pub struct Graph {
     pub V: i32,
     #[offset(12)]
     pub E: i32,
-}
-impl MoveConstructible for Graph {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Graph>) {
-        field!((*this), edges)
-            .write(field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take()));
-        field!((*this), V).write({ (*_a0.upgrade().deref()).V });
-        field!((*this), E).write({ (*_a0.upgrade().deref()).E });
-    }
-}
-impl MoveAssignable for Graph {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Graph>) -> Ptr<Graph> {
-        field!((*this), edges).with_mut(|__b0| {
-            (*__b0) =
-                field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take());
-        });
-        field!((*this), V).write({ (*_a0.upgrade().deref()).V });
-        field!((*this), E).write({ (*_a0.upgrade().deref()).E });
-        return (*this).clone();
-    }
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
     ({ quicksort_1(field_ptr!(graph, edges), 0, (graph.with(|__s| __s.E) - 1)) });

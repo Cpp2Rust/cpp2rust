@@ -16,6 +16,12 @@ where
         let value = src.with_mut(Option::take);
         this.with_mut(|dst| *dst = value);
     }
+
+    const BY_VALUE: bool = true;
+
+    fn moved_value(src: &mut Self) -> Self {
+        src.take()
+    }
 }
 
 impl<T> MoveAssignable for Option<Value<T>>
@@ -26,6 +32,12 @@ where
         let value = src.with_mut(Option::take);
         this.with_mut(|dst| *dst = value);
         this.clone()
+    }
+
+    const BY_VALUE: bool = true;
+
+    fn moved_value(src: &mut Self) -> Self {
+        src.take()
     }
 }
 

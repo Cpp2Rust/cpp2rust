@@ -213,26 +213,20 @@ fn main_0() -> i32 {
     let ww: Value<FnPtr<fn(i32) -> i32>> =
         Rc::new(RefCell::new(({ wrap_2({ (*w.borrow()).copy_from() }) })));
     assert!(({ (({ (*ww.borrow()).call(2,) }) == 202) }));
-    let m: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new({
-        let __v: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
-            <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
-        ));
-        Moving__lambda_at_lambda_as_field_cpp_64_12__Impl::construct(&__v.as_pointer(), {
-            FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
-                {
-                    return (x * 2);
-                }
-            })
-        });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let m2: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new({
-        let __v: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
-            <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
-        ));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let m: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
+        <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
+    ));
+    Moving__lambda_at_lambda_as_field_cpp_64_12__Impl::construct(&m.as_pointer(), {
+        FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
+            {
+                return (x * 2);
+            }
+        })
+    });
+    let m2: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
+        <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
+    ));
+    MoveConstructible::move_constructor(&m2.as_pointer(), { m.as_pointer() });
     assert!(({ (({ (*m2.borrow()).f.call(3,) }) == 6) }));
     assert!(({ (*m2.borrow()).moves } == 1));
     return 0;

@@ -169,11 +169,8 @@ fn main_0() -> i32 {
             })
         }) == 3)
     );
-    let s: Value<S_NoDefault_> = Rc::new(RefCell::new({
-        let __v: Value<S_NoDefault_> = Rc::new(RefCell::new(<S_NoDefault_>::zero_init()));
-        S_NoDefault_Impl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let s: Value<S_NoDefault_> = Rc::new(RefCell::new(<S_NoDefault_>::zero_init()));
+    S_NoDefault_Impl::construct(&s.as_pointer(), { 1 });
     assert!(
         (({
             S_NoDefault_Impl::get(&s.as_pointer(), {

@@ -56,11 +56,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut o: Owner = {
-        let mut __v: Owner = <Owner>::zero_init();
-        Owner::construct(&mut __v, { 5 });
-        __v
-    };
+    let mut o: Owner = <Owner>::zero_init();
+    Owner::construct(&mut o, { 5 });
     let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe {
         DestructibleUnsafe::destroy(&mut *__p)
     });
@@ -107,11 +104,8 @@ unsafe fn main_0() -> i32 {
     (unsafe { consume.call() });
     (unsafe { consume.call() });
     assert!(((total) == (7)));
-    let mut o2: Owner = {
-        let mut __v: Owner = <Owner>::zero_init();
-        Owner::construct(&mut __v, { 9 });
-        __v
-    };
+    let mut o2: Owner = <Owner>::zero_init();
+    Owner::construct(&mut o2, { 9 });
     let _dtor_o2 = std::mem::DropGuard::new(&raw mut o2, |__p| unsafe {
         DestructibleUnsafe::destroy(&mut *__p)
     });

@@ -99,16 +99,9 @@ impl Default for RefQualified {
     }
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    CopyConstructible,
-    Movable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Memberwise, Movable,
 )]
+#[memberwise(copy_constructor, copy_assign)]
 #[byte_size(24)]
 pub struct Holder {
     #[offset(0)]
@@ -118,26 +111,6 @@ pub struct Holder {
     #[byte_size(16)]
     #[array_len(2)]
     pub arr: Box<[Partial]>,
-}
-impl CopyAssignable for Holder {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), p), field_ptr!(_a0, p)) });
-        {
-            let mut __i0: usize = 0_usize;
-            'loop_: while (__i0 != 2_usize) {
-                'for_body: {
-                    ({
-                        CopyAssignable::copy_assign(
-                            &array_field_ptr!((*this), arr).offset((__i0) as isize),
-                            array_field_ptr!(_a0, arr).offset((__i0) as isize),
-                        )
-                    });
-                }
-                __i0.prefix_inc();
-            }
-        }
-        return (*this).clone();
-    }
 }
 impl Default for Holder {
     fn default() -> Self {
@@ -155,8 +128,18 @@ thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Movable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Memberwise,
+    Movable,
+    Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct CopyCounted {
@@ -169,12 +152,6 @@ impl CopyConstructible for CopyCounted {
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CopyAssignable for CopyCounted {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<CopyCounted>) -> Ptr<CopyCounted> {
-        field!((*this), v).write(_a0.with(|__s| __s.v));
-        return (*this).clone();
-    }
-}
 impl Clone for CopyCounted {
     fn clone(&self) -> Self {
         let __src: Value<CopyCounted> = Rc::new(RefCell::new(CopyCounted { v: self.v.clone() }));
@@ -184,16 +161,9 @@ impl Clone for CopyCounted {
     }
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    CopyConstructible,
-    Movable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Memberwise, Movable,
 )]
+#[memberwise(copy_constructor, copy_assign)]
 #[byte_size(12)]
 pub struct HasCopyCounted {
     #[offset(0)]
@@ -203,17 +173,6 @@ pub struct HasCopyCounted {
     #[byte_size(8)]
     #[array_len(2)]
     pub arr: Box<[CopyCounted]>,
-}
-impl CopyAssignable for HasCopyCounted {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<HasCopyCounted>) -> Ptr<HasCopyCounted> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), c), field_ptr!(_a0, c)) });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*this), arr)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, arr)).to_any(), 8_usize);
-            (__tmp_0).clone()
-        };
-        return (*this).clone();
-    }
 }
 impl Default for HasCopyCounted {
     fn default() -> Self {
@@ -232,21 +191,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Partial> = Rc::new(RefCell::new({
-        let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-        PartialImpl::construct(&__v.as_pointer(), { 1 }, { 100 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let b: Value<Partial> = Rc::new(RefCell::new({
-        let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-        PartialImpl::construct(&__v.as_pointer(), { 2 }, { 200 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let c: Value<Partial> = Rc::new(RefCell::new({
-        let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-        PartialImpl::construct(&__v.as_pointer(), { 3 }, { 300 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let a: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
+    PartialImpl::construct(&a.as_pointer(), { 1 }, { 100 });
+    let b: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
+    PartialImpl::construct(&b.as_pointer(), { 2 }, { 200 });
+    let c: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
+    PartialImpl::construct(&c.as_pointer(), { 3 }, { 300 });
     ({ CopyAssignable::copy_assign(&a.as_pointer(), b.as_pointer()) });
     assert!(({ (*a.borrow()).v } == 2) && ({ (*a.borrow()).keep } == 100));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 1));
@@ -309,40 +259,22 @@ fn main_0() -> i32 {
             && (array_elem!(h.as_pointer(), arr, 1).with(|__s| __s.keep) == 60)
     );
     assert!((assigns_0.with(|rc| *rc.borrow()) == 8));
-    let n: Value<NonConstAssign> = Rc::new(RefCell::new({
-        let __v: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-        NonConstAssignImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let n1: Value<NonConstAssign> = Rc::new(RefCell::new({
-        let __v: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-        NonConstAssignImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let n2: Value<NonConstAssign> = Rc::new(RefCell::new({
-        let __v: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-        NonConstAssignImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let cn: Value<NonConstAssign> = Rc::new(RefCell::new({
-        let __v: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-        NonConstAssignImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let n: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
+    NonConstAssignImpl::construct(&n.as_pointer());
+    let n1: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
+    NonConstAssignImpl::construct(&n1.as_pointer());
+    let n2: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
+    NonConstAssignImpl::construct(&n2.as_pointer());
+    let cn: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
+    NonConstAssignImpl::construct(&cn.as_pointer());
     ({ NonConstAssignImpl::operator_assign_2(&n1.as_pointer(), n.as_pointer()) });
     ({ NonConstAssignImpl::operator_assign_3(&n2.as_pointer(), cn.as_pointer()) });
     assert!(({ (*n1.borrow()).mark } == 1));
     assert!(({ (*n2.borrow()).mark } == 10));
-    let r: Value<RefQualified> = Rc::new(RefCell::new({
-        let __v: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
-        RefQualifiedImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let r1: Value<RefQualified> = Rc::new(RefCell::new({
-        let __v: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
-        RefQualifiedImpl::construct(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let r: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
+    RefQualifiedImpl::construct(&r.as_pointer());
+    let r1: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
+    RefQualifiedImpl::construct(&r1.as_pointer());
     ({ CopyAssignable::copy_assign(&r1.as_pointer(), r.as_pointer()) });
     assert!(({ (*r1.borrow()).mark } == 1));
     let h2: Value<Holder> = Rc::new(RefCell::new(Holder {
@@ -371,16 +303,10 @@ fn main_0() -> i32 {
             && (array_elem!(h2.as_pointer(), arr, 1).with(|__s| __s.keep) == 90)
     );
     assert!((assigns_0.with(|rc| *rc.borrow()) == 11));
-    let cc1: Value<CopyCounted> = Rc::new(RefCell::new({
-        let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-        CopyCountedImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let cc2: Value<CopyCounted> = Rc::new(RefCell::new({
-        let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-        CopyCountedImpl::construct(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let cc1: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
+    CopyCountedImpl::construct(&cc1.as_pointer(), { 1 });
+    let cc2: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
+    CopyCountedImpl::construct(&cc2.as_pointer(), { 2 });
     ({ CopyAssignable::copy_assign(&cc1.as_pointer(), cc2.as_pointer()) });
     assert!(({ (*cc1.borrow()).v } == 2));
     let hc1: Value<HasCopyCounted> = Rc::new(RefCell::new(HasCopyCounted {

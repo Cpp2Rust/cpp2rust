@@ -66,20 +66,12 @@ pub unsafe fn chosen_overload_1(_a0: *mut Tracked) -> Overload {
 }
 impl Holder {
     pub unsafe fn construct_1(&mut self, x: *mut Tracked) {
-        (&raw mut self.t).write({
-            let mut __v: Tracked = <Tracked>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, { x });
-            __v
-        });
+        CopyConstructibleUnsafe::copy_constructor(&mut self.t, { x });
     }
 }
 impl Holder {
     pub unsafe fn construct_2(&mut self, x: *mut Tracked) {
-        (&raw mut self.t).write({
-            let mut __v: Tracked = <Tracked>::zero_init();
-            MoveConstructibleUnsafe::move_constructor(&mut __v, { x });
-            __v
-        });
+        MoveConstructibleUnsafe::move_constructor(&mut self.t, { x });
     }
 }
 #[repr(C)]
@@ -90,25 +82,17 @@ impl Holder {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    CopyConstructibleUnsafe,
+    MemberwiseUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(copy_constructor, move_constructor)]
 #[cpp_from(Tracked, construct_1, mut_ptr)]
 #[cpp_from_move(Tracked, construct_2, ptr)]
 pub struct Holder {
     pub t: Tracked,
-}
-impl MoveConstructibleUnsafe for Holder {
-    unsafe fn move_constructor(&mut self, _a0: *mut Holder) {
-        (&raw mut self.t).write({
-            let mut __v: Tracked = <Tracked>::zero_init();
-            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*_a0).t });
-            __v
-        });
-    }
 }
 pub unsafe fn forward_once_2(x: *mut Tracked) -> Overload {
     return (unsafe { chosen_overload_0(x) });
@@ -143,11 +127,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut lvalue: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct(&mut __v, { 7 });
-        __v
-    };
+    let mut lvalue: Tracked = <Tracked>::zero_init();
+    Tracked::construct(&mut lvalue, { 7 });
     assert!(
         (((unsafe { forward_once_2(&mut lvalue,) }) as i32) == (Overload_kLvalueOverload as i32))
     );
@@ -163,11 +144,8 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let mut relayed: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct(&mut __v, { 9 });
-        __v
-    };
+    let mut relayed: Tracked = <Tracked>::zero_init();
+    Tracked::construct(&mut relayed, { 9 });
     assert!(
         (((unsafe { forward_twice_4(&mut relayed,) }) as i32) == (Overload_kLvalueOverload as i32))
     );
@@ -183,11 +161,8 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let mut kept: Tracked = {
-        let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct(&mut __v, { 11 });
-        __v
-    };
+    let mut kept: Tracked = <Tracked>::zero_init();
+    Tracked::construct(&mut kept, { 11 });
     let mut from_lvalue: Holder = (unsafe { forward_into_ctor_6(&mut kept) });
     assert!(((from_lvalue.t.v) == (11)));
     assert!(((from_lvalue.t.copies) == (1)));

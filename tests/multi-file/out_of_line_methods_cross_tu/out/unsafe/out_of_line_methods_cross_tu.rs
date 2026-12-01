@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
 pub struct S {
     pub v: i32,
 }
@@ -65,38 +65,26 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = {
-        let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, { 1 });
-        __v
-    };
+    let mut s: S = <S>::zero_init();
+    S::construct(&mut s, { 1 });
+    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
+        DestructibleUnsafe::destroy(&mut *__p)
+    });
     assert!(((unsafe { S::get(&s,) }) == (1)));
     (unsafe { S::set(&mut s, 4) });
     assert!(((unsafe { S::get(&s,) }) == (4)));
     assert!(((unsafe { S::add(&mut s, 2,) }) == (6)));
-    let mut m: M = {
-        let mut __v: M = <M>::zero_init();
-        M::construct(&mut __v, { 2 });
-        __v
-    };
-    let mut n: M = {
-        let mut __v: M = <M>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
-        __v
-    };
+    let mut m: M = <M>::zero_init();
+    M::construct(&mut m, { 2 });
+    let mut n: M = <M>::zero_init();
+    MoveConstructibleUnsafe::move_constructor(&mut n, { &mut m });
     assert!(((n.v) == (2)));
-    let mut c: M = {
-        let mut __v: M = <M>::zero_init();
-        CopyConstructibleUnsafe::copy_constructor(&mut __v, { &n });
-        __v
-    };
+    let mut c: M = <M>::zero_init();
+    CopyConstructibleUnsafe::copy_constructor(&mut c, { &n });
     assert!(((c.v) == (3)));
     assert!(((unsafe { move_m_1(5,) }) == (5)));
-    let mut derived: Derived = {
-        let mut __v: Derived = <Derived>::zero_init();
-        Derived::construct(&mut __v, { 3 });
-        __v
-    };
+    let mut derived: Derived = <Derived>::zero_init();
+    Derived::construct(&mut derived, { 3 });
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
     assert!(((unsafe { (*base).apply(5,) }) == (15)));
     let mut pair: Pair = Pair {
@@ -149,16 +137,10 @@ impl S {
 }
 impl M {}
 pub unsafe fn move_m_1(mut x: i32) -> i32 {
-    let mut m: M = {
-        let mut __v: M = <M>::zero_init();
-        M::construct(&mut __v, { x });
-        __v
-    };
-    let mut n: M = {
-        let mut __v: M = <M>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
-        __v
-    };
+    let mut m: M = <M>::zero_init();
+    M::construct(&mut m, { x });
+    let mut n: M = <M>::zero_init();
+    MoveConstructibleUnsafe::move_constructor(&mut n, { &mut m });
     return n.v;
 }
 impl Derived {}

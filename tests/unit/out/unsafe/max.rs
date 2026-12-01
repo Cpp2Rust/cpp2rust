@@ -23,9 +23,11 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     MovableUnsafe,
     Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
 pub struct Bag {
     pub n: i32,
@@ -39,12 +41,6 @@ impl CopyConstructibleUnsafe for Bag {
     unsafe fn copy_constructor(&mut self, o: *const Bag) {
         (&raw mut self.n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
-    }
-}
-impl CopyAssignableUnsafe for Bag {
-    unsafe fn copy_assign(&mut self, _a0: *const Bag) -> *mut Bag {
-        self.n = (*_a0).n;
-        return &mut (*(self as *mut Bag));
     }
 }
 impl std::cmp::Ord for Bag {

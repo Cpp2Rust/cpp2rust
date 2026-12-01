@@ -11,7 +11,8 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MovableUnsafe)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MemberwiseUnsafe, MovableUnsafe)]
+#[memberwise(copy_assign)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -48,12 +49,6 @@ impl DestructibleUnsafe for LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
-impl CopyAssignableUnsafe for LifetimeTracked {
-    unsafe fn copy_assign(&mut self, _a0: *const LifetimeTracked) -> *mut LifetimeTracked {
-        self.uses = (*_a0).uses;
-        return &mut (*(self as *mut LifetimeTracked));
-    }
-}
 impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
         unsafe {
@@ -82,11 +77,8 @@ pub unsafe fn test_6() {
     (unsafe { LifetimeTracked::reset() });
     let mut choice: i32 = 9;
     {
-        let mut guard: LifetimeTracked = {
-            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-            LifetimeTracked::construct(&mut __v);
-            __v
-        };
+        let mut guard: LifetimeTracked = <LifetimeTracked>::zero_init();
+        LifetimeTracked::construct(&mut guard);
         let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
@@ -105,11 +97,8 @@ pub unsafe fn test_6() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (1)));
     {
-        let mut guard: LifetimeTracked = {
-            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-            LifetimeTracked::construct(&mut __v);
-            __v
-        };
+        let mut guard: LifetimeTracked = <LifetimeTracked>::zero_init();
+        LifetimeTracked::construct(&mut guard);
         let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });

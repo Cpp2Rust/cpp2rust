@@ -34,11 +34,8 @@ pub fn exit_from_nested_call_1() {
     printf!(b"local static %d\n", {
         (*local_static_2.with(Value::clone).borrow()).tag
     });
-    let automatic: Value<Tracker> = Rc::new(RefCell::new({
-        let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-        TrackerImpl::construct(&__v.as_pointer(), { 3 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let automatic: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
+    TrackerImpl::construct(&automatic.as_pointer(), { 3 });
     let _dtor_automatic = std::mem::DropGuard::new(automatic.clone(), |__p| {
         Destructible::destroy(&__p.as_pointer())
     });

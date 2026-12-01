@@ -16,44 +16,36 @@ impl DestructibleUnsafe for S {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe, Default,
+)]
 pub struct Defaulted {
+    #[destroy]
     pub s: S,
 }
-impl DestructibleUnsafe for Defaulted {
-    unsafe fn destroy(&mut self) {
-        DestructibleUnsafe::destroy(&mut self.s);
-    }
-}
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe, Default,
+)]
 pub struct Middle {
+    #[destroy]
     pub s: S,
 }
-impl DestructibleUnsafe for Middle {
-    unsafe fn destroy(&mut self) {
-        DestructibleUnsafe::destroy(&mut self.s);
-    }
-}
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe, Default,
+)]
 pub struct Outer {
+    #[destroy]
     pub m: Middle,
 }
-impl DestructibleUnsafe for Outer {
-    unsafe fn destroy(&mut self) {
-        DestructibleUnsafe::destroy(&mut self.m);
-    }
-}
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe, Default,
+)]
 pub struct ArrayMember {
+    #[destroy]
     pub items: [S; 3],
-}
-impl DestructibleUnsafe for ArrayMember {
-    unsafe fn destroy(&mut self) {
-        DestructibleUnsafe::destroy(&mut self.items);
-    }
 }
 #[repr(C)]
 #[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
@@ -115,20 +107,18 @@ impl DestructibleUnsafe for Tagged {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe, Default,
+)]
 pub struct Ordered {
+    #[destroy]
     pub first: Tagged,
     pub dummy1: i32,
+    #[destroy]
     pub second: Tagged,
     pub dummy2: i32,
+    #[destroy]
     pub third: Tagged,
-}
-impl DestructibleUnsafe for Ordered {
-    unsafe fn destroy(&mut self) {
-        DestructibleUnsafe::destroy(&mut self.third);
-        DestructibleUnsafe::destroy(&mut self.second);
-        DestructibleUnsafe::destroy(&mut self.first);
-    }
 }
 pub fn main() {
     unsafe {

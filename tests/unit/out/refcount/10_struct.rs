@@ -79,12 +79,9 @@ fn main_0() -> i32 {
         adj: Ptr::<Ptr<GraphNode>>::null(),
     };
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
-    let mut it: Partial = {
-        let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-        PartialImpl::construct_1(&__v.as_pointer(), { arr.decay() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    if ({ (it.p).clone() } != { arr.decay() }) {
+    let it: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
+    PartialImpl::construct_1(&it.as_pointer(), { arr.decay() });
+    if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
     }
     let mut def: Partial = <Partial>::default();

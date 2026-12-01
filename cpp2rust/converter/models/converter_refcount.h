@@ -96,9 +96,17 @@ public:
   GetConstructorPath(const clang::CXXConstructorDecl *ctor) const override;
 
   std::string
-  CreatePlacementStorage(const std::string &record_name) const override;
+  CreatePlacementStorage(const std::string &record_name,
+                         std::string_view name = "__v") const override;
 
-  const char *GetPlacementReceiver() const override;
+  std::string
+  GetPlacementReceiver(std::string_view name = "__v") const override;
+
+  std::string GetFieldPlacementReceiver(std::string_view field) const override;
+
+  const char *GetDelegatingReceiver() const override;
+
+  bool CanConstructVarInPlace(const clang::VarDecl *decl) const override;
 
   const char *TakePlacementValue() const override;
 

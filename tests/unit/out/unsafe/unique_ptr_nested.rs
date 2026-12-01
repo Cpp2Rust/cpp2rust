@@ -22,22 +22,17 @@ pub struct Inner {
     pub y: i32,
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
+#[memberwise(move_constructor, move_assign)]
 pub struct Outer {
     pub inner: Option<Box<Inner>>,
-}
-impl MoveConstructibleUnsafe for Outer {
-    unsafe fn move_constructor(&mut self, _a0: *mut Outer) {
-        (&raw mut self.inner).write((*_a0).inner.take());
-    }
-}
-impl MoveAssignableUnsafe for Outer {
-    unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
-        {
-            self.inner = (*_a0).inner.take();
-        };
-        return &mut (*(self as *mut Outer));
-    }
 }
 pub fn main() {
     unsafe {

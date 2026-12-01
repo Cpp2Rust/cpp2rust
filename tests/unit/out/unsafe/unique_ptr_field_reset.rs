@@ -21,7 +21,15 @@ pub struct Data {
     pub v: i32,
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
+#[memberwise(move_constructor, move_assign)]
 pub struct Holder {
     pub data: Option<Box<Data>>,
     pub n: i32,
@@ -36,21 +44,6 @@ impl Holder {
                 Some(Box::from_raw(_a0))
             }
         };
-    }
-}
-impl MoveConstructibleUnsafe for Holder {
-    unsafe fn move_constructor(&mut self, _a0: *mut Holder) {
-        (&raw mut self.data).write((*_a0).data.take());
-        (&raw mut self.n).write((*_a0).n);
-    }
-}
-impl MoveAssignableUnsafe for Holder {
-    unsafe fn move_assign(&mut self, _a0: *mut Holder) -> *mut Holder {
-        {
-            self.data = (*_a0).data.take();
-        };
-        self.n = (*_a0).n;
-        return &mut (*(self as *mut Holder));
     }
 }
 pub fn main() {

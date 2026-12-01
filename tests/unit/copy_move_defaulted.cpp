@@ -86,6 +86,79 @@ static bool same(const Explicit &a, const Explicit &b) {
          a.arr[1] == b.arr[1];
 }
 
+// Defaulted assignments run those of the fields in place, which see `this`.
+struct SeesThis {
+  SeesThis *self = nullptr;
+  SeesThis &operator=(const SeesThis &) {
+    self = this;
+    return *this;
+  }
+  SeesThis &operator=(SeesThis &&) {
+    self = this;
+    return *this;
+  }
+};
+
+struct HasSeesThis {
+  SeesThis s;
+  std::vector<int> v;
+};
+
+// A field of a class template whose move members are only used by the
+// defaulted move members of the struct.
+template <typename T> struct Counted {
+  T v{};
+  int moves = 0;
+  Counted() = default;
+  Counted(Counted &&o) : v(o.v), moves(o.moves + 1) {}
+  Counted &operator=(Counted &&o) {
+    v = o.v;
+    moves = o.moves + 1;
+    return *this;
+  }
+};
+
+struct HasCounted {
+  Counted<int> c;
+  std::vector<int> w;
+};
+
+// Constructors that store `this` see the object at its final address, as
+// objects are constructed in place.
+struct CtorSeesThis {
+  CtorSeesThis *self;
+  int id = 0;
+  CtorSeesThis() : self(this) {}
+  CtorSeesThis(int id) : CtorSeesThis() { this->id = id; }
+  CtorSeesThis(const CtorSeesThis &) : self(this) {}
+  CtorSeesThis(CtorSeesThis &&) : self(this) {}
+  CtorSeesThis &operator=(const CtorSeesThis &) { return *this; }
+  CtorSeesThis &operator=(CtorSeesThis &&) { return *this; }
+};
+
+// Defaulted members, which run those of CtorSeesThis in place.
+struct HasCtorSeesThis {
+  CtorSeesThis x;
+  std::vector<int> v;
+};
+
+struct InitsCtorSeesThis {
+  CtorSeesThis x;
+  CtorSeesThis y{2};
+  InitsCtorSeesThis() : x(1) {}
+};
+
+// Constructors defaulted out of line, which are translated from their
+// definitions.
+struct OutOfLineDefaulted {
+  CtorSeesThis x;
+  int v = 1;
+  OutOfLineDefaulted();
+  OutOfLineDefaulted(const OutOfLineDefaulted &);
+};
+OutOfLineDefaulted::OutOfLineDefaulted() = default;
+OutOfLineDefaulted::OutOfLineDefaulted(const OutOfLineDefaulted &) = default;
+
 int main() {
   Explicit a(1);
   Explicit b = a;
@@ -176,5 +249,45 @@ int main() {
   h3 = std::move(h2);
   assert(h3.inner.x == 4 && h3.e.arr[1] == 5 && *h3.p == 9 &&
          h2.p.get() == nullptr);
+  HasSeesThis t1, t2, t3;
+  t2 = std::move(t1);
+  assert(t2.s.self == &t2.s);
+  t3 = t2;
+  assert(t3.s.self == &t3.s);
+  HasCounted k1;
+  HasCounted k2(std::move(k1));
+  assert(k2.c.moves == 1);
+  HasCounted k3;
+  k3 = std::move(k2);
+  assert(k3.c.moves == 2);
+  {
+    CtorSeesThis d;
+    assert(d.self == &d);
+    CtorSeesThis e(d);
+    assert(e.self == &e);
+    CtorSeesThis f(3);
+    assert(f.self == &f && f.id == 3);
+    HasCtorSeesThis h1;
+    assert(h1.x.self == &h1.x);
+    HasCtorSeesThis h2(h1);
+    assert(h2.x.self == &h2.x);
+    HasCtorSeesThis h3(std::move(h1));
+    assert(h3.x.self == &h3.x);
+    h2 = std::move(h3);
+    assert(h2.x.self == &h2.x);
+    h2 = h1;
+    assert(h2.x.self == &h2.x);
+    InitsCtorSeesThis i;
+    assert(i.x.self == &i.x && i.x.id == 1);
+    assert(i.y.self == &i.y && i.y.id == 2);
+    CtorSeesThis *p = new CtorSeesThis(4);
+    assert(p->self == p && p->id == 4);
+    delete p;
+    OutOfLineDefaulted o1;
+    assert(o1.v == 1 && o1.x.self == &o1.x);
+    o1.v = 2;
+    OutOfLineDefaulted o2(o1);
+    assert(o2.v == 2 && o2.x.self == &o2.x);
+  }
   return 0;
 }

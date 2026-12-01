@@ -13,29 +13,16 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct S {
     pub v: Vec<i32>,
     pub a: i32,
-}
-impl MoveConstructibleUnsafe for S {
-    unsafe fn move_constructor(&mut self, _a0: *mut S) {
-        (&raw mut self.v).write(std::mem::take(&mut (*_a0).v));
-        (&raw mut self.a).write((*_a0).a);
-    }
-}
-impl MoveAssignableUnsafe for S {
-    unsafe fn move_assign(&mut self, _a0: *mut S) -> *mut S {
-        {
-            self.v = std::mem::take(&mut (*_a0).v);
-        };
-        self.a = (*_a0).a;
-        return &mut (*(self as *mut S));
-    }
 }
 pub fn main() {
     unsafe {

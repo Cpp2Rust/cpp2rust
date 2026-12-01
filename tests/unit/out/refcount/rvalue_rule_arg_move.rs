@@ -20,10 +20,12 @@ thread_local!(
     FnPtrArg,
     CppFrom,
     Destructible,
+    Memberwise,
     MoveAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Elem {
@@ -40,12 +42,6 @@ impl MoveConstructible for Elem {
     fn move_constructor(this: &Ptr<Self>, o: Ptr<Elem>) {
         field!((*this), v).write(o.with(|__s| __s.v));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyAssignable for Elem {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Elem>) -> Ptr<Elem> {
-        field!((*this), v).write(_a0.with(|__s| __s.v));
-        return (*this).clone();
     }
 }
 impl Clone for Elem {
@@ -68,16 +64,10 @@ fn main_0() -> i32 {
             (*__b0).reserve_exact(4_usize - len_0 as usize);
         }
     });
-    let a: Value<Elem> = Rc::new(RefCell::new({
-        let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-        ElemImpl::construct(&__v.as_pointer(), { 1 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
-    let mut b: Elem = {
-        let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-        ElemImpl::construct(&__v.as_pointer(), { 2 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    let a: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
+    ElemImpl::construct(&a.as_pointer(), { 1 });
+    let b: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
+    ElemImpl::construct(&b.as_pointer(), { 2 });
     {
         let mut __tmp_0 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
         (*v.borrow_mut()).insert(__tmp_0.index(), {
@@ -89,7 +79,8 @@ fn main_0() -> i32 {
     };
     {
         let mut __tmp_1 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
-        (*v.borrow_mut()).insert(__tmp_1.index(), (b).clone());
+        let mut __tmp_2 = { (*b.borrow()).clone() };
+        (*v.borrow_mut()).insert(__tmp_1.index(), __tmp_2);
         (__tmp_1).clone()
     };
     let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)

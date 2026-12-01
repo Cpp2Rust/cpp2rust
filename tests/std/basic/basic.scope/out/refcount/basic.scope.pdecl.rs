@@ -120,19 +120,15 @@ pub fn test_6() {
         } == 0)
     );
     assert!((({ plain_function_5() }) == ({ plain_function_5() })));
-    let mut object: p9_func_declared_before_function_body_RecordsConstructorName = {
-        let __v: Value<p9_func_declared_before_function_body_RecordsConstructorName> =
-            Rc::new(RefCell::new(
-                <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
-            ));
-        p9_func_declared_before_function_body_RecordsConstructorNameImpl::construct(
-            &__v.as_pointer(),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    let object: Value<p9_func_declared_before_function_body_RecordsConstructorName> = Rc::new(
+        RefCell::new(<p9_func_declared_before_function_body_RecordsConstructorName>::zero_init()),
+    );
+    p9_func_declared_before_function_body_RecordsConstructorNameImpl::construct(
+        &object.as_pointer(),
+    );
     assert!(
         ({
-            let mut __it1 = object.name.to_c_string_iterator();
+            let mut __it1 = { (*object.borrow()).name.clone() }.to_c_string_iterator();
             let mut __it2 =
                 Ptr::<i8>::from_string_literal(b"RecordsConstructorName").to_c_string_iterator();
             loop {

@@ -62,29 +62,16 @@ pub struct Grid {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Bag {
     pub n: i32,
     pub items: Vec<i32>,
-}
-impl MoveConstructibleUnsafe for Bag {
-    unsafe fn move_constructor(&mut self, _a0: *mut Bag) {
-        (&raw mut self.n).write((*_a0).n);
-        (&raw mut self.items).write(std::mem::take(&mut (*_a0).items));
-    }
-}
-impl MoveAssignableUnsafe for Bag {
-    unsafe fn move_assign(&mut self, _a0: *mut Bag) -> *mut Bag {
-        self.n = (*_a0).n;
-        {
-            self.items = std::mem::take(&mut (*_a0).items);
-        };
-        return &mut (*(self as *mut Bag));
-    }
 }
 pub unsafe fn adjacent_arrays_0() {
     let mut a: [i32; 4] = [1, 2, 3, 4];

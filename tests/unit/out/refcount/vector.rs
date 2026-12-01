@@ -32,11 +32,13 @@ pub fn copy_0(mut copy_vector: Vec<i32>) {}
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(48)]
 pub struct Foo {
     #[offset(0)]
@@ -45,23 +47,6 @@ pub struct Foo {
     #[offset(24)]
     #[byte_size(24)]
     pub b: Vec<i32>,
-}
-impl MoveConstructible for Foo {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Foo>) {
-        field!((*this), a).write(field!(_a0, a).with_mut(std::mem::take));
-        field!((*this), b).write(field!(_a0, b).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for Foo {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Foo>) -> Ptr<Foo> {
-        field!((*this), a).with_mut(|__b0| {
-            (*__b0) = field!(_a0, a).with_mut(std::mem::take);
-        });
-        field!((*this), b).with_mut(|__b0| {
-            (*__b0) = field!(_a0, b).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 pub fn exchange_1(x: Ptr<Vec<i32>>, y: Ptr<Vec<i32>>) {
     x.swap_with(&(y).clone(), |__v| __v.with_mut(std::mem::take));

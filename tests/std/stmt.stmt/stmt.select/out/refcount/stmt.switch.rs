@@ -18,7 +18,8 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Movable)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, Movable)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -53,12 +54,6 @@ impl CopyConstructible for LifetimeTracked {
 impl Destructible for LifetimeTracked {
     fn destroy(this: &Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyAssignable for LifetimeTracked {
-    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*this), uses).write(_a0.with(|__s| __s.uses));
-        return (*this).clone();
     }
 }
 impl Clone for LifetimeTracked {
@@ -150,11 +145,8 @@ pub fn test_10() {
     ({ LifetimeTracked::reset() });
     let mut selector: i32 = 9;
     {
-        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
+        LifetimeTrackedImpl::construct(&guard.as_pointer());
         let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| {
             Destructible::destroy(&__p.as_pointer())
         });

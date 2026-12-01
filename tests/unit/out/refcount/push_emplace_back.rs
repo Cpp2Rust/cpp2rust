@@ -43,11 +43,13 @@ pub struct Writer {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(48)]
 pub struct JPEGData {
     #[offset(0)]
@@ -56,23 +58,6 @@ pub struct JPEGData {
     #[offset(24)]
     #[byte_size(24)]
     pub app_data: Vec<Vec<u8>>,
-}
-impl MoveConstructible for JPEGData {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<JPEGData>) {
-        field!((*this), com_data).write(field!(_a0, com_data).with_mut(std::mem::take));
-        field!((*this), app_data).write(field!(_a0, app_data).with_mut(std::mem::take));
-    }
-}
-impl MoveAssignable for JPEGData {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<JPEGData>) -> Ptr<JPEGData> {
-        field!((*this), com_data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, com_data).with_mut(std::mem::take);
-        });
-        field!((*this), app_data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, app_data).with_mut(std::mem::take);
-        });
-        return (*this).clone();
-    }
 }
 pub fn push_param_0(mut dest: Ptr<Vec<Vec<u8>>>) {
     {
@@ -336,10 +321,12 @@ pub fn emplace_ref_self_read_13(values: Ptr<Vec<i64>>) -> Ptr<i64> {
     VaArg,
     FnPtrArg,
     Destructible,
+    Memberwise,
     CopyConstructible,
     CopyAssignable,
     Swappable,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(32)]
 pub struct Bytes {
     #[offset(0)]
@@ -349,27 +336,6 @@ pub struct Bytes {
     #[byte_size(3)]
     #[array_len(3)]
     pub b: Box<[u8]>,
-}
-impl MoveConstructible for Bytes {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Bytes>) {
-        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
-        field!((*this), b).write(Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).b[(__i) as usize]
-        })));
-    }
-}
-impl MoveAssignable for Bytes {
-    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Bytes>) -> Ptr<Bytes> {
-        field!((*this), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        {
-            let mut __tmp_13 = { (array_field_ptr!((*this), b)).to_any() };
-            __tmp_13.memcpy(&(array_field_ptr!(_a0, b)).to_any(), 3_usize);
-            (__tmp_13).clone()
-        };
-        return (*this).clone();
-    }
 }
 impl Default for Bytes {
     fn default() -> Self {
@@ -384,19 +350,19 @@ impl Default for Bytes {
 pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new((v).decay().offset(0_usize).decay()));
     {
-        let mut __tmp_15 = {
+        let mut __tmp_14 = {
             {
-                let mut __tmp_14 = { (*p.borrow()).offset((3) as isize) };
+                let mut __tmp_13 = { (*p.borrow()).offset((3) as isize) };
                 let mut __v = Vec::new();
                 let mut __it = ({ (*p.borrow()).clone() });
-                while __it != __tmp_14 {
+                while __it != __tmp_13 {
                     __v.push((__it.iter_deref().read()));
                     __it.iter_inc();
                 }
                 __v
             }
         };
-        v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_15));
+        v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_14));
     };
 }
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
@@ -452,33 +418,33 @@ pub struct Counted {
 impl Counted {}
 pub fn emplace_counted_17(mut v: Ptr<Vec<Counted>>) {
     {
-        let mut __tmp_16 = {
+        let mut __tmp_15 = {
             {
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
                 CountedImpl::construct(&__v.as_pointer(), { 1 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        v.with_mut(|__v: &mut Vec<Counted>| __v.push(__tmp_16));
+        v.with_mut(|__v: &mut Vec<Counted>| __v.push(__tmp_15));
     };
 }
 pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(array_field_ptr!(s, b)));
     let mut v: Ptr<Vec<Vec<u8>>> = (field_ref!(s, v).as_pointer());
     {
-        let mut __tmp_18 = {
+        let mut __tmp_17 = {
             {
-                let mut __tmp_17 = { (*p.borrow()).offset((3) as isize) };
+                let mut __tmp_16 = { (*p.borrow()).offset((3) as isize) };
                 let mut __v = Vec::new();
                 let mut __it = ({ (*p.borrow()).clone() });
-                while __it != __tmp_17 {
+                while __it != __tmp_16 {
                     __v.push((__it.iter_deref().read()));
                     __it.iter_inc();
                 }
                 __v
             }
         };
-        v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_18));
+        v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_17));
     };
 }
 pub fn main() {
@@ -635,14 +601,14 @@ fn main_0() -> i32 {
     let self_values: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::from([7_i64])));
     let self_pairs: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut __tmp_19 = {
+        let mut __tmp_18 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
                 PairImpl::construct_3(&__v.as_pointer(), { 1 }, { 2 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*self_pairs.borrow_mut()).push(__tmp_19);
+        (*self_pairs.borrow_mut()).push(__tmp_18);
     };
     ({ emplace_self_reads_12((self_values.as_pointer()), (self_pairs.as_pointer())) });
     {

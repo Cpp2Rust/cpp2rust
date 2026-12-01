@@ -168,55 +168,37 @@ impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
-    CopyConstructibleUnsafe,
+    MemberwiseUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(copy_constructor, move_constructor)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
-}
-impl MoveConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
-    unsafe fn move_constructor(
-        &mut self,
-        _a0: *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted,
-    ) {
-        (&raw mut self.member).write({
-            let mut __v: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
-                <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
-            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*_a0).member });
-            __v
-        });
-    }
 }
 pub unsafe fn test_11() {
     let mut pm: isize =
         (::std::mem::offset_of!(p6_data_member_of_rvalue_is_xvalue_HoldsCounted, member) as isize);
     let mut holder: p6_data_member_of_rvalue_is_xvalue_HoldsCounted =
         <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default();
-    let mut from_lvalue: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves = {
-        let mut __v: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
-            <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
-        CopyConstructibleUnsafe::copy_constructor(&mut __v, {
-            &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                .wrapping_byte_offset(pm)
-                .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
-        });
-        __v
-    };
+    let mut from_lvalue: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
+        <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
+    CopyConstructibleUnsafe::copy_constructor(&mut from_lvalue, {
+        &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
+            .wrapping_byte_offset(pm)
+            .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
+    });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (0)));
-    let mut from_xvalue: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves = {
-        let mut __v: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
-            <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, {
-            &mut (*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                .wrapping_byte_offset(pm)
-                .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
-        });
-        __v
-    };
+    let mut from_xvalue: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
+        <p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init();
+    MoveConstructibleUnsafe::move_constructor(&mut from_xvalue, {
+        &mut (*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
+            .wrapping_byte_offset(pm)
+            .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
+    });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (1)));
 }

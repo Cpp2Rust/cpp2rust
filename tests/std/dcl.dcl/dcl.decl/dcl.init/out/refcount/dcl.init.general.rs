@@ -434,12 +434,20 @@ pub fn test_22() {
     assert!((heap.with(|__s| __s.zeroed) == 0));
     assert!((heap.with(|__s| __s.five) == 5));
     heap.delete();
-    let mut holder: p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone =
-        <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default();
-    assert!((holder.number == 0));
-    assert!((holder.member.untouched == 0));
-    let mut heap_holder: Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> =
-        Ptr::alloc(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::default());
+    let holder: Value<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> = Rc::new(
+        RefCell::new(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::zero_init()),
+    );
+    p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAloneImpl::construct_1(
+        &holder.as_pointer(),
+    );
+    assert!(({ (*holder.borrow()).number } == 0));
+    assert!(({ (*holder.borrow()).member.untouched } == 0));
+    let mut heap_holder: Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> = {
+        let __p =
+            Ptr::alloc(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::zero_init());
+        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAloneImpl::construct_1(&__p);
+        __p
+    };
     assert!((heap_holder.with(|__s| __s.number) == 0));
     assert!((heap_holder.with(|__s| __s.member.untouched) == 0));
     heap_holder.delete();
@@ -456,6 +464,19 @@ fn main_0() -> i32 {
     ({ test_21() });
     ({ test_22() });
     return 0;
+}
+pub trait p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAloneImpl {
+    fn construct_1(&self);
+}
+impl p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAloneImpl
+    for Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>
+{
+    fn construct_1(&self) {
+        field!((*self), number).write(0_i32);
+        p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl::construct(&field_ptr!(
+            self, member
+        ));
+    }
 }
 pub trait p9_1_2_zero_then_default_initialized_LeavesMemberAloneImpl {
     fn construct(&self);

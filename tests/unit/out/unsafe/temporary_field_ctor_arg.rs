@@ -13,26 +13,15 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 pub struct Outer {
     pub values: Vec<i32>,
-}
-impl MoveConstructibleUnsafe for Outer {
-    unsafe fn move_constructor(&mut self, _a0: *mut Outer) {
-        (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
-    }
-}
-impl MoveAssignableUnsafe for Outer {
-    unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
-        {
-            self.values = std::mem::take(&mut (*_a0).values);
-        };
-        return &mut (*(self as *mut Outer));
-    }
 }
 pub unsafe fn make_0() -> Outer {
     return Outer {
@@ -67,11 +56,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut h: H = {
-        let mut __v: H = <H>::zero_init();
-        H::construct(&mut __v, { &(unsafe { make_0() }).values });
-        __v
-    };
+    let mut h: H = <H>::zero_init();
+    H::construct(&mut h, { &(unsafe { make_0() }).values });
     (unsafe { libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last)) });
     return 0;
 }
