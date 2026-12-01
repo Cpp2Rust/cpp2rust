@@ -110,6 +110,10 @@ public:
 
   const char *TakePlacementValue() const override;
 
+  const char *GetReturnSlotReceiver() const override;
+
+  std::string GetReturnSlotArg(std::string_view receiver) const override;
+
   void ConvertCXXRecordMethods(clang::CXXRecordDecl *decl) override;
 
   void ConvertLateInstantiatedMethods(clang::CXXRecordDecl *decl) override;

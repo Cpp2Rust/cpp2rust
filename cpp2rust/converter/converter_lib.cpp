@@ -713,7 +713,7 @@ bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor) {
 static bool HasFieldWithDefaultConstructor(const clang::CXXRecordDecl *decl) {
   return llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
     if (auto *init = field->getInClassInitializer()) {
-      return GetInPlaceConstruct(init) != nullptr;
+      return GetPlacementInitializer(init) != nullptr;
     }
     auto *record = field->getType()->getAsCXXRecordDecl();
     if (!record || !record->hasDefinition() || !IsUserDefinedDecl(record) ||
@@ -1038,7 +1038,7 @@ bool IsPassThroughConstructor(const clang::CXXConstructorDecl *ctor) {
           IsRValueConvertingConstructor(ctor));
 }
 
-const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
+static const clang::Expr *IgnorePlacementWrappers(const clang::Expr *init) {
   while (true) {
     init = init->IgnoreParens();
     if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(init)) {
@@ -1050,9 +1050,35 @@ const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
                cast && cast->getCastKind() == clang::CK_ConstructorConversion) {
       init = cast->getSubExpr();
     } else {
-      break;
+      return init;
     }
   }
+}
+
+bool UsesReturnSlot(clang::QualType type) {
+  auto *record = type->getAsCXXRecordDecl();
+  return record && record->hasDefinition() && IsUserDefinedDecl(record) &&
+         !record->isLambda() && !record->isTriviallyCopyable();
+}
+
+bool IsReturnSlotCall(const clang::Expr *expr) {
+  auto *call = clang::dyn_cast<clang::CallExpr>(expr);
+  if (!call || !call->isPRValue() || !UsesReturnSlot(call->getType())) {
+    return false;
+  }
+  auto *callee = call->getDirectCallee();
+  return !callee || IsUserDefinedDecl(callee);
+}
+
+const clang::Expr *GetPlacementInitializer(const clang::Expr *init) {
+  if (auto *call = IgnorePlacementWrappers(init); IsReturnSlotCall(call)) {
+    return call;
+  }
+  return GetInPlaceConstruct(init);
+}
+
+const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
+  init = IgnorePlacementWrappers(init);
   auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(init);
   if (!construct || construct->isElidable() ||
       construct->getType()->isArrayType()) {

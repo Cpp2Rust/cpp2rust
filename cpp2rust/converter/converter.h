@@ -278,6 +278,12 @@ public:
 
   virtual const char *TakePlacementValue() const;
 
+  virtual const char *GetReturnSlotReceiver() const;
+
+  virtual std::string GetReturnSlotArg(std::string_view receiver) const;
+
+  std::string GetReturnSlotParam(clang::QualType type);
+
   virtual bool VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl);
 
   virtual bool VisitFieldDecl(clang::FieldDecl *decl);
@@ -1224,7 +1230,7 @@ protected:
   // A construction that constructs its object in place, in the storage that
   // receiver gives to the constructor.
   struct InPlaceConstruct {
-    const clang::CXXConstructExpr *expr = nullptr;
+    const clang::Expr *expr = nullptr;
     std::string receiver;
   };
   InPlaceConstruct in_place_;
@@ -1239,13 +1245,12 @@ protected:
 
   // Converts init, which constructs an object by construct, to a statement that
   // constructs the object in the storage that receiver gives.
-  void ConstructInPlace(clang::Expr *init,
-                        const clang::CXXConstructExpr *construct,
+  void ConstructInPlace(clang::Expr *init, const clang::Expr *construct,
                         std::string receiver);
 
   // The construction of decl by its initializer, if it can be done in the
   // storage of decl.
-  const clang::CXXConstructExpr *GetInPlaceVarConstruct(clang::VarDecl *decl);
+  const clang::Expr *GetInPlaceVarConstruct(clang::VarDecl *decl);
   bool retain_bound_temporaries_ = false;
   class HoistMaterializedTempBindings {
     Converter &c;

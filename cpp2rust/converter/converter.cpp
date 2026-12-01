@@ -385,6 +385,12 @@ bool Converter::VisitReferenceType(clang::ReferenceType *type) {
 std::string
 Converter::ConvertFunctionPointerType(const clang::FunctionProtoType *proto) {
   std::string result = "fn(";
+  auto return_type = proto->getReturnType();
+  bool return_slot = UsesReturnSlot(return_type);
+  if (return_slot) {
+    result += ToString(ctx_.getPointerType(return_type.getUnqualifiedType()));
+    result += ',';
+  }
   for (auto p_ty : proto->param_types()) {
     result += ToString(p_ty);
     result += ',';
@@ -393,8 +399,8 @@ Converter::ConvertFunctionPointerType(const clang::FunctionProtoType *proto) {
     result += "Box<[VaArg]>,";
   }
   result += ')';
-  if (!proto->getReturnType()->isVoidType()) {
-    result += std::format(" -> {}", ToString(proto->getReturnType()));
+  if (!return_type->isVoidType() && !return_slot) {
+    result += std::format(" -> {}", ToString(return_type));
   }
   return result;
 }
@@ -706,7 +712,7 @@ void Converter::ConvertVarDecl(clang::VarDecl *decl) {
   if (auto *construct = GetInPlaceVarConstruct(decl)) {
     auto name = GetNamedDeclAsString(decl);
     StrCat(CreatePlacementStorage(
-        GetRecordName(construct->getConstructor()->getParent()), name));
+        GetRecordName(construct->getType()->getAsCXXRecordDecl()), name));
     ConstructInPlace(decl->getInit(), construct, GetPlacementReceiver(name));
     return;
   }
@@ -1424,7 +1430,7 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
 
     auto *init = ctor_initializer ? ctor_initializer->getInit()
                                   : field->getInClassInitializer();
-    if (auto *construct = init ? GetInPlaceConstruct(init) : nullptr) {
+    if (auto *construct = init ? GetPlacementInitializer(init) : nullptr) {
       ConstructInPlace(init, construct, GetFieldPlacementReceiver(field_name));
       continue;
     }
@@ -1593,6 +1599,21 @@ bool Converter::VisitDeclStmt(clang::DeclStmt *stmt) {
 bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
   ScopedValue return_value(return_value_, stmt->getRetValue());
   auto return_type = curr_function_->getReturnType();
+  if (auto *value = stmt->getRetValue(); value && UsesReturnSlot(return_type)) {
+    if (auto *construct = GetPlacementInitializer(value)) {
+      ConstructInPlace(value, construct, GetReturnSlotReceiver());
+    } else {
+      HoistMaterializedTempBindings hoist_temps(*this);
+      StrCat("this.write");
+      {
+        PushParen paren(*this);
+        ConvertVarInit(return_type, value);
+      }
+      StrCat(token::kSemiColon);
+    }
+    StrCat(keyword::kReturn, token::kSemiColon);
+    return false;
+  }
   if (!return_type->isVoidType()) {
     HoistMaterializedTempBindings hoist_temps(*this);
     StrCat(keyword::kReturn);
@@ -2133,6 +2154,18 @@ void Converter::ConvertVAArgCall(clang::CallExpr *expr) {
 }
 
 bool Converter::VisitCallExpr(clang::CallExpr *expr) {
+  if (IsReturnSlotCall(expr) && in_place_.expr != expr) {
+    PushBrace block(*this);
+    StrCat(CreatePlacementStorage(
+        GetRecordName(expr->getType()->getAsCXXRecordDecl())));
+    {
+      ScopedValue in_place(in_place_, {expr, GetPlacementReceiver()});
+      Convert(expr);
+    }
+    StrCat(token::kSemiColon, TakePlacementValue());
+    MarkFresh();
+    return false;
+  }
   if (ConvertSpecialCall(expr)) {
     return false;
   }
@@ -2481,6 +2514,11 @@ void Converter::EmitArgList(const CallInfo &info) {
 
   if (!ufcs_receiver_.empty()) {
     StrCat(std::exchange(ufcs_receiver_, std::string()), token::kComma);
+  }
+
+  if (IsReturnSlotCall(info.expr)) {
+    assert(in_place_.expr == info.expr);
+    StrCat(GetReturnSlotArg(in_place_.receiver), token::kComma);
   }
 
   for (unsigned i = 0; i < info.args.size(); i++) {
@@ -4460,14 +4498,15 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     if (!curr_init_type_.empty() && curr_init_type_.back()->isPointerType()) {
       StrCat(".as_mut_ptr()");
     }
-  } else if (auto *construct = expr->getInitializer()
-                                   ? GetInPlaceConstruct(expr->getInitializer())
-                                   : nullptr) {
+  } else if (auto *construct =
+                 expr->getInitializer()
+                     ? GetPlacementInitializer(expr->getInitializer())
+                     : nullptr) {
     PushBrace block(*this);
     StrCat(
         std::format("let __p: *mut {0} = Box::leak(Box::new(<{0}>::"
                     "zero_init()));",
-                    GetRecordName(construct->getConstructor()->getParent())));
+                    GetRecordName(construct->getType()->getAsCXXRecordDecl())));
     ConstructInPlace(expr->getInitializer(), construct, "&mut *__p");
     StrCat("__p");
   } else if (pointee) {
@@ -4579,21 +4618,20 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
 }
 
 void Converter::ConstructInPlace(clang::Expr *init,
-                                 const clang::CXXConstructExpr *construct,
+                                 const clang::Expr *construct,
                                  std::string receiver) {
   ScopedValue in_place(in_place_, {construct, std::move(receiver)});
   ConvertFullExpression([&] { Convert(init); });
   StrCat(token::kSemiColon);
 }
 
-const clang::CXXConstructExpr *
-Converter::GetInPlaceVarConstruct(clang::VarDecl *decl) {
+const clang::Expr *Converter::GetInPlaceVarConstruct(clang::VarDecl *decl) {
   if (!decl->isLocalVarDecl() || decl->isStaticLocal() || IsGlobalVar(decl) ||
       !decl->hasInit() || clang::isa<clang::DecompositionDecl>(decl) ||
       !CanConstructVarInPlace(decl)) {
     return nullptr;
   }
-  return GetInPlaceConstruct(decl->getInit());
+  return GetPlacementInitializer(decl->getInit());
 }
 
 const char *Converter::GetConstructorSelf() const { return "&mut self"; }
@@ -4631,6 +4669,17 @@ bool Converter::CanConstructVarInPlace(const clang::VarDecl *decl) const {
 }
 
 const char *Converter::TakePlacementValue() const { return "__v"; }
+
+const char *Converter::GetReturnSlotReceiver() const { return "&mut *this"; }
+
+std::string Converter::GetReturnSlotArg(std::string_view receiver) const {
+  return std::string(receiver);
+}
+
+std::string Converter::GetReturnSlotParam(clang::QualType type) {
+  return std::format("this: {},",
+                     ToString(ctx_.getPointerType(type.getUnqualifiedType())));
+}
 
 bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   if (expr->isElidable()) {
@@ -4840,6 +4889,9 @@ void Converter::ConvertLambdaCapture(const clang::FieldDecl *field,
 void Converter::ConvertLambdaClosure(const clang::CXXRecordDecl *decl,
                                      clang::CXXMethodDecl *call_operator) {
   StrCat('|');
+  if (UsesReturnSlot(call_operator->getReturnType())) {
+    StrCat(GetReturnSlotParam(call_operator->getReturnType()));
+  }
   ConvertParamList(call_operator->parameters(), call_operator->isVariadic());
   StrCat('|');
   ConvertFunctionReturnType(call_operator);
@@ -5374,6 +5426,9 @@ void Converter::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
 }
 
 void Converter::ConvertFunctionParameters(clang::FunctionDecl *decl) {
+  if (UsesReturnSlot(decl->getReturnType())) {
+    StrCat(GetReturnSlotParam(decl->getReturnType()));
+  }
   ConvertParamList(DefinitionParameters(decl), decl->isVariadic());
 }
 
@@ -5391,7 +5446,7 @@ void Converter::ConvertParamList(llvm::ArrayRef<clang::ParmVarDecl *> params,
 
 void Converter::ConvertFunctionReturnType(clang::FunctionDecl *decl) {
   auto return_type = decl->getReturnType();
-  if (!return_type->isVoidType()) {
+  if (!return_type->isVoidType() && !UsesReturnSlot(return_type)) {
     StrCat(token::kArrow);
     Convert(return_type);
   }
