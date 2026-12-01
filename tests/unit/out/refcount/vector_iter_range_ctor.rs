@@ -16,6 +16,7 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -35,6 +36,7 @@ pub struct Degrees {
     FnPtrArg,
     CppFrom,
     Destructible,
+    TriviallyCopyable,
     Copyable,
     Default,
 )]
