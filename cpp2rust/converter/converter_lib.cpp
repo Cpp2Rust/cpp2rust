@@ -1840,11 +1840,7 @@ GetUserDefinedDestructor(const clang::CXXRecordDecl *decl) {
     return nullptr;
   }
   auto *dtor = decl->getDestructor();
-  if (!dtor || dtor->isImplicit() || !dtor->getDefinition() ||
-      dtor->getDefinition()->isDefaulted()) {
-    return nullptr;
-  }
-  return dtor;
+  return dtor && dtor->isUserProvided() ? dtor : nullptr;
 }
 
 bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor) {
