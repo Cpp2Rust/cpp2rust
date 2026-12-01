@@ -2,7 +2,6 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::rc::Ptr;
-use crate::reinterpret::ByteRepr;
 
 pub trait CppFrom<S>: Sized {
     fn cpp_from(src: Ptr<S>) -> Self;
@@ -24,9 +23,9 @@ pub trait CppFromUnsafe<S>: Sized {
     }
 }
 
-impl<T: crate::TriviallyCopyable + ByteRepr> CppFrom<T> for T {
+impl<T: crate::ZeroInitialization + crate::CopyConstructible> CppFrom<T> for T {
     fn cpp_from(src: Ptr<T>) -> T {
-        src.read()
+        crate::copy_constructed(src)
     }
 }
 

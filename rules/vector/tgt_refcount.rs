@@ -110,7 +110,7 @@ fn f99<T1>(a0: &Vec<T1>) -> &T1 {
     &a0[__n]
 }
 
-fn f101<T1: TriviallyCopyable + ByteRepr, T2, T3: CppInputIterator<T1>>(
+fn f101<T1: ZeroInitialization + CopyConstructible + ByteRepr, T2, T3: CppInputIterator<T1>>(
     a0: Ptr<Vec<T1>>,
     a1: RandomAccessIterator<T1>,
     a2: T3,
@@ -120,7 +120,7 @@ fn f101<T1: TriviallyCopyable + ByteRepr, T2, T3: CppInputIterator<T1>>(
     let mut temp_vec: Vec<T1> = Vec::new();
     let mut __it = a2;
     while __it != a3 {
-        temp_vec.push(__it.iter_deref().read());
+        temp_vec.push(copy_constructed(__it.iter_deref()));
         __it.iter_inc();
     }
     a0.with_mut(|v: &mut Vec<T1>| {

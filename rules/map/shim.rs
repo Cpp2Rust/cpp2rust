@@ -8,8 +8,9 @@ use std::ops::Bound;
 use std::rc::{Rc, Weak};
 
 use crate::{
-    AsPointer, BidirectionalIterator, ByteRepr, CppIterator, CppLess, Ptr,
-    TriviallyCopyable, UnsafeBidirectionalIterator, UnsafeCppIterator, Value, cpp_cmp,
+    AsPointer, BidirectionalIterator, ByteRepr, CopyConstructible, CppIterator, CppLess, Ptr,
+    UnsafeBidirectionalIterator, UnsafeCppIterator, Value, ZeroInitialization, copy_constructed,
+    cpp_cmp,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
@@ -235,11 +236,11 @@ impl<K: CppLess + 'static, V: 'static> Map<K, Entry<K, V>> {
     // inserted.
     pub fn subscript(&mut self, key: Ptr<K>, new_value: impl FnOnce() -> V) -> Ptr<V>
     where
-        K: TriviallyCopyable + ByteRepr,
+        K: ZeroInitialization + CopyConstructible,
     {
         match self.search(&key) {
             Ok(node) => Self::mapped(&node),
-            Err(prev) => self.insert_after(prev, key.read(), new_value()),
+            Err(prev) => self.insert_after(prev, copy_constructed(key), new_value()),
         }
     }
 

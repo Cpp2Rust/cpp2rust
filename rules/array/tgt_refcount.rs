@@ -51,8 +51,10 @@ fn f5<T1: MoveAssignable + ByteRepr, const T2: usize>(
     a0
 }
 
-fn f6<T1: TriviallyCopyable + ByteRepr, const T2: usize>(a0: Ptr<T1>) -> Box<[T1]> {
-    (0..T2).map(|__i| a0.read_at(__i)).collect()
+fn f6<T1: ZeroInitialization + CopyConstructible, const T2: usize>(a0: Ptr<T1>) -> Box<[T1]> {
+    (0..T2)
+        .map(|__i| copy_constructed(a0.offset(__i)))
+        .collect()
 }
 
 fn f7<T1: CopyAssignable + ByteRepr, const T2: usize>(

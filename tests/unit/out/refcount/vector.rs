@@ -152,7 +152,7 @@ fn main_0() -> i32 {
         let mut temp_vec: Vec<i32> = Vec::new();
         let mut __it = (__tmp_6).clone();
         while __it != __tmp_7 {
-            temp_vec.push(__it.iter_deref().read());
+            temp_vec.push(copy_constructed(__it.iter_deref()));
             __it.iter_inc();
         }
         v2.as_pointer().with_mut(|v: &mut Vec<i32>| {

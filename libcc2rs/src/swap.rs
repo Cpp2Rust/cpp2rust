@@ -14,12 +14,11 @@ use std::rc::Rc;
 
 use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::constructor::{
-    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe,
-    TriviallyCopyable, TriviallyCopyableUnsafe,
+    CopyConstructible, CopyConstructibleUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe,
 };
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
-use crate::reinterpret::ByteRepr;
 
 #[macro_export]
 macro_rules! cpp_move {
@@ -55,6 +54,20 @@ fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>) -> 
     Rc::try_unwrap(dst).ok().unwrap().into_inner()
 }
 
+pub fn copy_constructed<T: ZeroInitialization + CopyConstructible>(src: Ptr<T>) -> T {
+    let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
+    T::copy_constructor(&pointer(&dst), src);
+    Rc::try_unwrap(dst).ok().unwrap().into_inner()
+}
+
+unsafe fn copy_constructed_unsafe<T: CopyConstructibleUnsafe>(src: *const T) -> T {
+    let mut dst = std::mem::MaybeUninit::<T>::uninit();
+    unsafe {
+        (*dst.as_mut_ptr()).copy_constructor(src);
+        dst.assume_init()
+    }
+}
+
 unsafe fn move_constructed_unsafe<T: MoveConstructibleUnsafe>(src: *mut T) -> T {
     let mut dst = std::mem::MaybeUninit::<T>::uninit();
     unsafe {
@@ -83,9 +96,9 @@ impl<T: ZeroInitialization + MoveConstructible> ConstructMove<T> for &&&Construc
     }
 }
 
-impl<T: TriviallyCopyable + ByteRepr> ConstructCopy<T> for &&Construct<'_, T> {
+impl<T: ZeroInitialization + CopyConstructible> ConstructCopy<T> for &&Construct<'_, T> {
     fn construct(self) -> T {
-        self.0.read()
+        copy_constructed(self.0.clone())
     }
 }
 
@@ -115,9 +128,9 @@ impl<T: MoveConstructibleUnsafe> ConstructMoveUnsafe<T> for &&&ConstructUnsafe<T
     }
 }
 
-impl<T: TriviallyCopyableUnsafe> ConstructCopyUnsafe<T> for &&ConstructUnsafe<T> {
+impl<T: CopyConstructibleUnsafe> ConstructCopyUnsafe<T> for &&ConstructUnsafe<T> {
     unsafe fn construct(self) -> T {
-        unsafe { T::trivial_copy(self.0) }
+        unsafe { copy_constructed_unsafe(self.0) }
     }
 }
 
