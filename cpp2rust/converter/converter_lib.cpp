@@ -2130,8 +2130,9 @@ bool IsMethodOnPtr(const clang::CXXMethodDecl *method) {
       method->getParent()->isLambda()) {
     return false;
   }
+  // Members defaulted out of line are translated from their definitions.
   if (auto *definition = method->getDefinition();
-      definition && definition->isDefaulted() &&
+      definition && definition->isDefaulted() && !method->isUserProvided() &&
       !IsComparisonOperator(method)) {
     return false;
   }

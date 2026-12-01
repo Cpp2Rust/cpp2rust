@@ -1,4 +1,5 @@
 #include <cassert>
+#include <vector>
 
 static int assigns = 0;
 
@@ -58,6 +59,15 @@ struct HasCopyCounted {
   CopyCounted arr[2];
 };
 
+// The assignment operator of a field called with the member call syntax.
+struct ExplicitOperatorCall {
+  std::vector<int> w;
+  ExplicitOperatorCall &operator=(const ExplicitOperatorCall &o) {
+    w.operator=(o.w);
+    return *this;
+  }
+};
+
 int main() {
   Partial a(1, 100), b(2, 200), c(3, 300);
   a = b;
@@ -115,5 +125,9 @@ int main() {
   hc1 = hc2;
   assert(hc1.c.v == 4 && hc1.arr[0].v == 5 && hc1.arr[1].v == 6);
   assert(copies == 0);
+  ExplicitOperatorCall e1, e2;
+  e1.w.push_back(5);
+  e2 = e1;
+  assert(e2.w.size() == 1 && e2.w[0] == 5 && e1.w.size() == 1);
   return 0;
 }

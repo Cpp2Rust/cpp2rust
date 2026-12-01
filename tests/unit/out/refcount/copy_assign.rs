@@ -186,6 +186,35 @@ impl Default for HasCopyCounted {
         }
     }
 }
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    Movable,
+    Default,
+)]
+#[byte_size(24)]
+pub struct ExplicitOperatorCall {
+    #[offset(0)]
+    #[byte_size(24)]
+    pub w: Vec<i32>,
+}
+impl CopyAssignable for ExplicitOperatorCall {
+    fn copy_assign(this: &Ptr<Self>, o: Ptr<ExplicitOperatorCall>) -> Ptr<ExplicitOperatorCall> {
+        {
+            let mut __tmp_0 = { o.with(|__s| __s.w.clone()) };
+            field!((*this), w).with_mut(|__b0| {
+                (*__b0) = __tmp_0;
+            })
+        };
+        return (*this).clone();
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -354,6 +383,20 @@ fn main_0() -> i32 {
             && (array_elem!(hc1.as_pointer(), arr, 1).with(|__s| __s.v) == 6)
     );
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
+    let e1: Value<ExplicitOperatorCall> = Rc::new(RefCell::new(<ExplicitOperatorCall>::default()));
+    let e2: Value<ExplicitOperatorCall> = Rc::new(RefCell::new(<ExplicitOperatorCall>::default()));
+    {
+        let __a1 = 5;
+        (*e1.borrow_mut()).w.push(__a1)
+    };
+    ({ CopyAssignable::copy_assign(&e2.as_pointer(), e1.as_pointer()) });
+    assert!(
+        ({
+            (((*e2.borrow()).w.len() == 1_usize)
+                && ((vec_elem!(e2.as_pointer(), w, 0_usize).read()) == 5))
+                && ((*e1.borrow()).w.len() == 1_usize)
+        })
+    );
     return 0;
 }
 pub trait CopyCountedImpl {

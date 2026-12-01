@@ -180,6 +180,28 @@ pub struct HasCopyCounted {
     pub c: CopyCounted,
     pub arr: [CopyCounted; 2],
 }
+#[repr(C)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    MovableUnsafe,
+    Default,
+)]
+pub struct ExplicitOperatorCall {
+    pub w: Vec<i32>,
+}
+impl CopyAssignableUnsafe for ExplicitOperatorCall {
+    unsafe fn copy_assign(&mut self, o: *const ExplicitOperatorCall) -> *mut ExplicitOperatorCall {
+        {
+            self.w = (*o).w.clone();
+        };
+        return &mut (*(self as *mut ExplicitOperatorCall));
+    }
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -341,6 +363,16 @@ unsafe fn main_0() -> i32 {
             && ((hc1.arr[(1) as usize].v) == (6))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
+    let mut e1: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
+    let mut e2: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
+    {
+        let __a1 = 5;
+        e1.w.push(__a1)
+    };
+    (unsafe { CopyAssignableUnsafe::copy_assign(&mut e2, &e1) });
+    assert!(
+        (((e2.w.len()) == (1_usize)) && ((e2.w[(0_usize)]) == (5))) && ((e1.w.len()) == (1_usize))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

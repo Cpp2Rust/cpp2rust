@@ -454,6 +454,50 @@ impl Default for OutOfLineDefaulted {
     }
 }
 impl OutOfLineDefaulted {}
+#[repr(C)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
+pub struct OutOfLineAssign {
+    pub s: SeesThis,
+    pub v: i32,
+    pub w: Vec<i32>,
+}
+impl Default for OutOfLineAssign {
+    fn default() -> Self {
+        unsafe {
+            OutOfLineAssign {
+                s: <SeesThis>::default(),
+                v: 1,
+                w: Default::default(),
+            }
+        }
+    }
+}
+impl CopyAssignableUnsafe for OutOfLineAssign {
+    unsafe fn copy_assign(&mut self, _a0: *const OutOfLineAssign) -> *mut OutOfLineAssign {
+        (unsafe {
+            let _arg0: *const SeesThis = &(*_a0).s;
+            CopyAssignableUnsafe::copy_assign(&mut self.s, _arg0)
+        });
+        self.v = (*_a0).v;
+        {
+            self.w = (*_a0).w.clone();
+        };
+        return &mut (*(self as *mut OutOfLineAssign));
+    }
+}
+impl MoveAssignableUnsafe for OutOfLineAssign {
+    unsafe fn move_assign(&mut self, _a0: *mut OutOfLineAssign) -> *mut OutOfLineAssign {
+        (unsafe {
+            let _arg0: *mut SeesThis = &mut (*_a0).s;
+            MoveAssignableUnsafe::move_assign(&mut self.s, _arg0)
+        });
+        self.v = (*_a0).v;
+        {
+            self.w = std::mem::take(&mut (*_a0).w);
+        };
+        return &mut (*(self as *mut OutOfLineAssign));
+    }
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -777,6 +821,25 @@ unsafe fn main_0() -> i32 {
         let mut o2: OutOfLineDefaulted = <OutOfLineDefaulted>::zero_init();
         CopyConstructibleUnsafe::copy_constructor(&mut o2, { &o1 });
         assert!(((o2.v) == (2)) && ((o2.x.self_) == (&mut o2.x as *mut CtorSeesThis)));
+        let mut a1: OutOfLineAssign = <OutOfLineAssign>::default();
+        let mut a2: OutOfLineAssign = <OutOfLineAssign>::default();
+        let mut a3: OutOfLineAssign = <OutOfLineAssign>::default();
+        a1.v = 3;
+        {
+            let __a1 = 4;
+            a1.w.push(__a1)
+        };
+        (unsafe { CopyAssignableUnsafe::copy_assign(&mut a2, &a1) });
+        assert!((((a2.v) == (3)) && ((a2.w.len()) == (1_usize))) && ((a1.w.len()) == (1_usize)));
+        assert!(((a2.s.self_) == (&mut a2.s as *mut SeesThis)));
+        (unsafe { MoveAssignableUnsafe::move_assign(&mut a3, &mut a2) });
+        assert!(
+            (((a3.v) == (3)) && ((a3.w.len()) == (1_usize)))
+                && ((a3.s.self_) == (&mut a3.s as *mut SeesThis))
+        );
+        let r: *mut OutOfLineAssign =
+            &mut (*(unsafe { CopyAssignableUnsafe::copy_assign(&mut a1, &a3) }));
+        assert!(((r) == (&mut a1 as *mut OutOfLineAssign)));
     }
     return 0;
 }

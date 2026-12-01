@@ -485,6 +485,52 @@ impl Default for OutOfLineDefaulted {
     }
 }
 impl OutOfLineDefaulted {}
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
+#[byte_size(40)]
+pub struct OutOfLineAssign {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub s: SeesThis,
+    #[offset(8)]
+    pub v: i32,
+    #[offset(16)]
+    #[byte_size(24)]
+    pub w: Vec<i32>,
+}
+impl Default for OutOfLineAssign {
+    fn default() -> Self {
+        {
+            OutOfLineAssign {
+                s: <SeesThis>::default(),
+                v: 1,
+                w: Default::default(),
+            }
+        }
+    }
+}
+impl CopyAssignable for OutOfLineAssign {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<OutOfLineAssign>) -> Ptr<OutOfLineAssign> {
+        ({ CopyAssignable::copy_assign(&field_ptr!((*this), s), field_ptr!(_a0, s)) });
+        field!((*this), v).write(_a0.with(|__s| __s.v));
+        {
+            let mut __tmp_0 = { _a0.with(|__s| __s.w.clone()) };
+            field!((*this), w).with_mut(|__b0| {
+                (*__b0) = __tmp_0;
+            })
+        };
+        return (*this).clone();
+    }
+}
+impl MoveAssignable for OutOfLineAssign {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<OutOfLineAssign>) -> Ptr<OutOfLineAssign> {
+        ({ MoveAssignable::move_assign(&field_ptr!((*this), s), field_ptr!(_a0, s)) });
+        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
+        field!((*this), w).with_mut(|__b0| {
+            (*__b0) = field!(_a0, w).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -643,7 +689,7 @@ fn main_0() -> i32 {
         (*bufs.borrow_mut()).push(__a1)
     };
     {
-        let mut __tmp_0 = {
+        let mut __tmp_1 = {
             {
                 let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
                 MoveConstructible::move_constructor(&__v.as_pointer(), {
@@ -652,7 +698,7 @@ fn main_0() -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*bufs.borrow_mut()).push(__tmp_0);
+        (*bufs.borrow_mut()).push(__tmp_1);
     };
     assert!(
         ({
@@ -820,6 +866,34 @@ fn main_0() -> i32 {
             ({ (*o2.borrow()).v } == 2)
                 && ({ { (*o2.borrow()).x.self_.clone() } } == { (field_ptr!(o2.as_pointer(), x)) })
         );
+        let a1: Value<OutOfLineAssign> = Rc::new(RefCell::new(<OutOfLineAssign>::default()));
+        let a2: Value<OutOfLineAssign> = Rc::new(RefCell::new(<OutOfLineAssign>::default()));
+        let a3: Value<OutOfLineAssign> = Rc::new(RefCell::new(<OutOfLineAssign>::default()));
+        (*a1.borrow_mut()).v = 3;
+        {
+            let __a1 = 4;
+            (*a1.borrow_mut()).w.push(__a1)
+        };
+        ({ CopyAssignable::copy_assign(&a2.as_pointer(), a1.as_pointer()) });
+        assert!(
+            ({
+                (({ (*a2.borrow()).v } == 3) && ((*a2.borrow()).w.len() == 1_usize))
+                    && ((*a1.borrow()).w.len() == 1_usize)
+            })
+        );
+        assert!(({ { (*a2.borrow()).s.self_.clone() } } == { (field_ptr!(a2.as_pointer(), s)) }));
+        ({ MoveAssignable::move_assign(&a3.as_pointer(), a2.as_pointer()) });
+        assert!(
+            ({
+                (({ (*a3.borrow()).v } == 3) && ((*a3.borrow()).w.len() == 1_usize))
+                    && ({ { (*a3.borrow()).s.self_.clone() } } == {
+                        (field_ptr!(a3.as_pointer(), s))
+                    })
+            })
+        );
+        let r: Ptr<OutOfLineAssign> =
+            ({ CopyAssignable::copy_assign(&a1.as_pointer(), a3.as_pointer()) });
+        assert!(({ (r).clone() } == { (a1.as_pointer()) }));
     }
     return 0;
 }

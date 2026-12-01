@@ -6436,6 +6436,11 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   }
 
   // The arguments borrowed through pointers are borrowed for the whole call.
+  // The borrows made while converting the rule wrap its statements too, which
+  // weren't put in a block if they were to be in the block of the lets.
+  if (let_block && !mut_borrows_.empty()) {
+    result = '{' + result + '}';
+  }
   for (auto &[place, name] : std::ranges::reverse_view(mut_borrows_)) {
     result = std::format("{}.with_mut(|{}| {})", place, name, result);
   }
