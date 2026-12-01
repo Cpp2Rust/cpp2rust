@@ -711,19 +711,25 @@ bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor) {
 // Whether default-initializing a field of decl runs a translated constructor,
 // which receives the field in place.
 static bool HasFieldWithDefaultConstructor(const clang::CXXRecordDecl *decl) {
-  return llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
+  for (const auto *field : decl->fields()) {
     if (auto *init = field->getInClassInitializer()) {
-      return GetPlacementInitializer(init) != nullptr;
+      if (GetPlacementInitializer(init)) {
+        return true;
+      }
+      continue;
     }
     auto *record = field->getType()->getAsCXXRecordDecl();
     if (!record || !record->hasDefinition() || !IsUserDefinedDecl(record) ||
         record->isLambda()) {
-      return false;
+      continue;
     }
-    return record->hasUserProvidedDefaultConstructor() ||
-           (IsConvertibleImplicitMemberParent(record) &&
-            HasFieldWithDefaultConstructor(record));
-  });
+    if (record->hasUserProvidedDefaultConstructor() ||
+        (IsConvertibleImplicitMemberParent(record) &&
+         HasFieldWithDefaultConstructor(record))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor) {
@@ -972,6 +978,14 @@ bool HasDefaultedCopyConstructor(const clang::RecordDecl *decl) {
     }
   }
   return HasCallableCopyConstructor(cxx);
+}
+
+bool IsTriviallyCopyable(const clang::RecordDecl *decl) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  if (!cxx) {
+    return true;
+  }
+  return cxx->isTriviallyCopyable();
 }
 
 bool RecordHasOnlyReferenceFields(const clang::RecordDecl *decl) {

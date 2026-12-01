@@ -11,16 +11,7 @@ pub const E_A: E = 0;
 pub const E_B: E = 1;
 pub const E_C: E = 2;
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Copyable,
-    Default,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(8)]
 pub struct Pair {
@@ -30,16 +21,7 @@ pub struct Pair {
     pub y: i32,
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Copyable,
-    Default,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(64)]
 #[byte_align(64)]
@@ -47,7 +29,7 @@ pub struct Wide {
     #[offset(0)]
     pub c: i8,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(40)]
 pub struct Grid {
     #[offset(0)]

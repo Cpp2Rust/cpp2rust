@@ -74,9 +74,7 @@ pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return (item).clone();
 }
-#[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct RefItem {
     #[offset(0)]
@@ -136,7 +134,9 @@ thread_local!(
                     &global_key_7.with(|v| v.as_pointer()),
                     || {
                         (
-                            Rc::new(RefCell::new(global_key_7.with(|v| v.as_pointer()).read())),
+                            Rc::new(RefCell::new(copy_constructed(
+                                global_key_7.with(|v| v.as_pointer()).clone(),
+                            ))),
                             Rc::new(RefCell::new((__tmp_0.read()))),
                         )
                     },
@@ -233,7 +233,7 @@ fn main_0() -> i32 {
                                                                             m.as_pointer(),
                                                                             &key.as_pointer(),
                                                                             || {
-                                                                                (Rc::new(RefCell::new(key .as_pointer() .read())), Rc::new(RefCell::new((__tmp_2.read()) )))
+                                                                                (Rc::new(RefCell::new(copy_constructed(key .as_pointer() .clone()))), Rc::new(RefCell::new((__tmp_2.read()) )))
                                                                             },
                                                                         );
                                                                     (
@@ -259,7 +259,7 @@ fn main_0() -> i32 {
                                                                             m.as_pointer(),
                                                                             &key.as_pointer(),
                                                                             || {
-                                                                                (Rc::new(RefCell::new(key .as_pointer() .read())), Rc::new(RefCell::new((__tmp_4.read()) )))
+                                                                                (Rc::new(RefCell::new(copy_constructed(key .as_pointer() .clone()))), Rc::new(RefCell::new((__tmp_4.read()) )))
                                                                             },
                                                                         );
                                                                     (
@@ -354,7 +354,7 @@ fn main_0() -> i32 {
     {
         let (__it, __inserted) = Map::emplace(items.as_pointer(), &key.as_pointer(), || {
             (
-                Rc::new(RefCell::new(key.as_pointer().read())),
+                Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                 Rc::new(RefCell::new({
                     let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
                     ItemImpl::construct_1(&__v.as_pointer(), { 10 });
@@ -389,7 +389,7 @@ fn main_0() -> i32 {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
-                            Rc::new(RefCell::new(key.as_pointer().read())),
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
                                 CopyConstructible::copy_constructor(&__v.as_pointer(), {
@@ -430,7 +430,7 @@ fn main_0() -> i32 {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
-                            Rc::new(RefCell::new(key.as_pointer().read())),
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
                                 MoveConstructible::move_constructor(&__v.as_pointer(), {
@@ -470,7 +470,7 @@ fn main_0() -> i32 {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
-                            Rc::new(RefCell::new(key.as_pointer().read())),
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
                                 CopyConstructible::copy_constructor(&__v.as_pointer(), {
@@ -512,7 +512,7 @@ fn main_0() -> i32 {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
-                            Rc::new(RefCell::new(key.as_pointer().read())),
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
                                 MoveConstructible::move_constructor(&__v.as_pointer(), {
@@ -551,7 +551,7 @@ fn main_0() -> i32 {
     {
         let (__it, __inserted) = Map::emplace(refs.as_pointer(), &key.as_pointer(), || {
             (
-                Rc::new(RefCell::new(key.as_pointer().read())),
+                Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                 Rc::new(RefCell::new({
                     let __v: Value<RefItem> = Rc::new(RefCell::new(<RefItem>::zero_init()));
                     RefItemImpl::construct_2(&__v.as_pointer(), { counter.as_pointer() }, { 5 });
@@ -573,7 +573,7 @@ fn main_0() -> i32 {
             (__tmp_10,) => {
                 let (__it, __inserted) = Map::emplace(refs.as_pointer(), &key.as_pointer(), || {
                     (
-                        Rc::new(RefCell::new(key.as_pointer().read())),
+                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                         Rc::new(RefCell::new({
                             let __v: Value<RefItem> = Rc::new(RefCell::new(<RefItem>::zero_init()));
                             RefItemImpl::construct_2(&__v.as_pointer(), { (__tmp_10).clone() }, {
@@ -606,7 +606,7 @@ fn main_0() -> i32 {
             (__tmp_11,) => {
                 let (__it, __inserted) = Map::emplace(refs.as_pointer(), &key.as_pointer(), || {
                     (
-                        Rc::new(RefCell::new(key.as_pointer().read())),
+                        Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                         Rc::new(RefCell::new({
                             let __v: Value<RefItem> = Rc::new(RefCell::new(<RefItem>::zero_init()));
                             RefItemImpl::construct_2(&__v.as_pointer(), { (__tmp_11).clone() }, {
@@ -670,7 +670,7 @@ fn main_0() -> i32 {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
-                            Rc::new(RefCell::new(key.as_pointer().read())),
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
                                 MoveConstructible::move_constructor(&__v.as_pointer(), {
@@ -716,7 +716,7 @@ fn main_0() -> i32 {
                 let (__it, __inserted) =
                     Map::emplace(items.as_pointer(), &key.as_pointer(), || {
                         (
-                            Rc::new(RefCell::new(key.as_pointer().read())),
+                            Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
                                 MoveConstructible::move_constructor(&__v.as_pointer(), {

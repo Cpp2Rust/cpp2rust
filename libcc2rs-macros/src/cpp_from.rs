@@ -76,7 +76,7 @@ fn ctor_call(
     let method = &conversion.method;
     let arg = match (conversion.kind, is_unsafe) {
         (Kind::Value, true) => quote!((*src).clone()),
-        (Kind::Value, false) => quote!(src.read()),
+        (Kind::Value, false) => quote!(::libcc2rs::copy_constructed(src)),
         (Kind::MutPtr, true) if !is_move => quote!(src.cast_mut()),
         (Kind::Ptr | Kind::MutPtr, _) => quote!(src),
     };

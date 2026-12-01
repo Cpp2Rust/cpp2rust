@@ -26,16 +26,7 @@ impl Destructible for S {
     }
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    Copyable,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
 )]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(8)]

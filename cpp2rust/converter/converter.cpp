@@ -84,11 +84,20 @@ void Converter::EmitUndefinedRecordTraits(Model model, std::string &out) {
 }
 
 void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
+  auto &traits = declared_record_traits_[GetRecordName(decl)];
   for (auto *method : decl->methods()) {
     if (auto *trait = GetRecordTrait(method);
         trait && !IsDerivedCopyOrMove(method)) {
-      declared_record_traits_[GetRecordName(decl)].emplace(trait->name, trait);
+      traits.emplace(trait->name, trait);
     }
+  }
+  if (traits.contains(kCopyConstructible.name) &&
+      !decl->hasUserDeclaredMoveConstructor()) {
+    traits.emplace(kMoveConstructible.name, &kMoveConstructible);
+  }
+  if (traits.contains(kCopyAssignable.name) &&
+      !decl->hasUserDeclaredMoveAssignment()) {
+    traits.emplace(kMoveAssignable.name, &kMoveAssignable);
   }
 }
 
@@ -5197,12 +5206,11 @@ std::string Converter::GetRecordName(const clang::NamedDecl *decl) const {
 std::vector<const char *>
 Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   if (decl->isUnion()) {
-    std::vector<const char *> union_attrs = {"Copy",
-                                             "Clone",
-                                             "FnPtrArg",
-                                             "VaArg",
-                                             "ZeroInitializationUnsafe",
-                                             "DestructibleUnsafe"};
+    std::vector<const char *> union_attrs = {
+        "Copy", "Clone", "FnPtrArg", "VaArg", "ZeroInitializationUnsafe"};
+    if (!RecordDerivesTriviallyCopyable(decl)) {
+      union_attrs.emplace_back("DestructibleUnsafe");
+    }
     AddCopyAndMoveDerives(decl, union_attrs);
     return union_attrs;
   }
@@ -5227,7 +5235,8 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
     struct_attrs.emplace_back("CppFromUnsafe");
   }
 
-  if (!ImplementsRecordTrait(decl, kDestructible)) {
+  if (!ImplementsRecordTrait(decl, kDestructible) &&
+      !RecordDerivesTriviallyCopyable(decl)) {
     struct_attrs.emplace_back("DestructibleUnsafe");
   }
 
@@ -5758,40 +5767,60 @@ void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
   auto implements = [&](const RecordTrait *trait) {
     return ImplementsRecordTrait(decl, *trait);
   };
+  auto derive = [&](const RecordTrait &trait,
+                    std::initializer_list<const RecordTrait *> provided) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(trait));
+    for (const auto *provided_trait : provided) {
+      converted_record_traits_.emplace(GetRecordName(decl),
+                                       provided_trait->name);
+    }
+  };
   if (!GetDerivedCopyOrMoves(decl).empty()) {
     attrs.emplace_back(GetCopyOrMoveTraitName(kMemberwise));
   }
   const RecordTrait *copy[] = {&kCopyConstructible, &kCopyAssignable};
   const RecordTrait *move[] = {&kMoveConstructible, &kMoveAssignable};
+  if (RecordDerivesTriviallyCopyable(decl)) {
+    derive(kTriviallyCopyable,
+           {&kCopyConstructible, &kCopyAssignable, &kMoveConstructible,
+            &kMoveAssignable, &kSwappable, &kDestructible});
+    return;
+  }
   bool copies = decl->isUnion() || RecordImplementsClone(decl);
   bool writes_move = llvm::any_of(move, implements);
   if (copies && !writes_move && llvm::none_of(copy, implements)) {
-    attrs.emplace_back(GetCopyOrMoveTraitName(kCopyable));
+    derive(kCopyable, {&kCopyConstructible, &kCopyAssignable,
+                       &kMoveConstructible, &kMoveAssignable, &kSwappable});
     return;
   }
   if (copies) {
     for (const auto *trait : copy) {
       if (!implements(trait)) {
-        attrs.emplace_back(GetCopyOrMoveTraitName(*trait));
+        derive(*trait, {trait});
       }
     }
   }
   if (!writes_move) {
     if (copies) {
-      attrs.emplace_back(GetCopyOrMoveTraitName(kMovable));
+      derive(kMovable, {&kMoveConstructible, &kMoveAssignable, &kSwappable});
     }
     return;
   }
   if (copies) {
     for (const auto *trait : move) {
       if (!implements(trait)) {
-        attrs.emplace_back(GetCopyOrMoveTraitName(*trait));
+        derive(*trait, {trait});
       }
     }
   }
   if (copies || llvm::all_of(move, implements)) {
-    attrs.emplace_back(GetCopyOrMoveTraitName(kSwappable));
+    derive(kSwappable, {&kSwappable});
   }
+}
+
+bool Converter::RecordDerivesTriviallyCopyable(const clang::RecordDecl *decl) {
+  return (decl->isUnion() || RecordImplementsClone(decl)) &&
+         IsTriviallyCopyable(decl);
 }
 
 bool Converter::RecordImplementsClone(const clang::RecordDecl *decl) {

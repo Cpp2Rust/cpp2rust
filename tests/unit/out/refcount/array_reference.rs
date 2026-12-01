@@ -60,16 +60,7 @@ pub fn pick_10(s: Ptr<i8>) -> Ptr<i8> {
     return (s).clone();
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Copyable,
-    Default,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(8)]
 pub struct Point {

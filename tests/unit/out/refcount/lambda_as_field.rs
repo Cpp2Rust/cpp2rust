@@ -41,7 +41,7 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
         ({ (*(*this).upgrade().deref()).f.call() });
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     #[offset(0)]
@@ -65,7 +65,7 @@ impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {

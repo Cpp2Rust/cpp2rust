@@ -54,9 +54,7 @@ thread_local!(
 thread_local!(
     pub static step_10: Value<i32> = Rc::new(RefCell::new(4));
 );
-#[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     #[offset(0)]
@@ -108,16 +106,7 @@ pub fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return ((first * 100) + second);
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    Copyable,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -145,9 +134,7 @@ thread_local!(
 );
 pub type anon_16 = u32;
 pub const anon_16_kBonus: anon_16 = 5;
-#[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p9_evaluated_each_time_called_Account {
     #[offset(0)]
@@ -228,16 +215,7 @@ pub fn add_18(mut a: i32, mut b: i32) -> i32 {
     return (a + b);
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Copyable,
-    Default,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(1)]
 pub struct p9_not_part_of_the_type_Scale {}

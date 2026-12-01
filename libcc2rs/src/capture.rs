@@ -42,17 +42,25 @@ pub trait DestructibleUnsafe: Sized {
     unsafe fn destroy(&mut self);
 }
 
+pub trait TriviallyDestructible: Destructible {}
+
+pub trait TriviallyDestructibleUnsafe: DestructibleUnsafe {}
+
 impl<T: FnSig> Destructible for FnPtr<T> {
     fn destroy(this: &Ptr<Self>) {
         this.with(|f| f.destroy())
     }
 }
 
+impl<T: FnSig> TriviallyDestructible for FnPtr<T> {}
+
 impl<T: FnSig> DestructibleUnsafe for FnPtr<T> {
     unsafe fn destroy(&mut self) {
         FnPtr::destroy(self)
     }
 }
+
+impl<T: FnSig> TriviallyDestructibleUnsafe for FnPtr<T> {}
 
 impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
     fn destroy(this: &Ptr<Self>) {
@@ -63,6 +71,8 @@ impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
     }
 }
 
+impl<T: TriviallyDestructible + ByteRepr> TriviallyDestructible for Box<[T]> {}
+
 impl<T: DestructibleUnsafe, const N: usize> DestructibleUnsafe for [T; N] {
     unsafe fn destroy(&mut self) {
         for elem in self.iter_mut().rev() {
@@ -70,6 +80,8 @@ impl<T: DestructibleUnsafe, const N: usize> DestructibleUnsafe for [T; N] {
         }
     }
 }
+
+impl<T: TriviallyDestructibleUnsafe, const N: usize> TriviallyDestructibleUnsafe for [T; N] {}
 
 // A capture of lambda!, which holds a Value or a Ptr.
 pub struct Capture<'a, T>(pub &'a T);

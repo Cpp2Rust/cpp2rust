@@ -14,8 +14,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(i32, construct_1, value)]
@@ -39,8 +38,7 @@ pub fn bump_0(mut p: Ptr<S>) {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

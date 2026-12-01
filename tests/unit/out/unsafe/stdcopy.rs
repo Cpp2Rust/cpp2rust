@@ -14,8 +14,7 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

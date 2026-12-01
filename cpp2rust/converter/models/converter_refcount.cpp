@@ -632,13 +632,21 @@ bool ConverterRefCount::VisitOffsetOfExpr(clang::OffsetOfExpr *expr) {
 }
 
 // The operands of comparison operators are pointers to the values (&Ptr).
-std::string ConverterRefCount::GetComparisonArg(const clang::ParmVarDecl *param,
-                                                const clang::CXXRecordDecl *,
-                                                std::string_view value) {
+std::string
+ConverterRefCount::GetComparisonArg(const clang::ParmVarDecl *param,
+                                    const clang::CXXRecordDecl *decl,
+                                    std::string_view value) {
   if (param->getType()->isReferenceType()) {
     return std::format("{}.clone()", value);
   }
-  return std::format("{}.read()", value);
+  if (IsTriviallyCopyable(decl)) {
+    return std::format("{}.read()", value);
+  }
+  return std::format("{{ {} {}::{}({}, {}.clone()); {} }}",
+                     CreatePlacementStorage(GetRecordName(decl)),
+                     GetCopyOrMoveTraitName(kCopyConstructible),
+                     kCopyConstructible.method, GetPlacementReceiver(), value,
+                     TakePlacementValue());
 }
 
 std::string ConverterRefCount::GetComparisonResultReceiver(
@@ -2343,8 +2351,10 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
   std::vector<const char *> attrs;
 
   if (decl->isUnion()) {
-    std::vector<const char *> union_attrs = {"VaArg", "FnPtrArg",
-                                             "Destructible"};
+    std::vector<const char *> union_attrs = {"VaArg", "FnPtrArg"};
+    if (!RecordDerivesTriviallyCopyable(decl)) {
+      union_attrs.emplace_back("Destructible");
+    }
     AddCopyAndMoveDerives(decl, union_attrs);
     return union_attrs;
   }
@@ -2372,7 +2382,8 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
     attrs.emplace_back("CppFrom");
   }
 
-  if (!ImplementsRecordTrait(decl, kDestructible)) {
+  if (!ImplementsRecordTrait(decl, kDestructible) &&
+      !RecordDerivesTriviallyCopyable(decl)) {
     attrs.emplace_back("Destructible");
   }
 

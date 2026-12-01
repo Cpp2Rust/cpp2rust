@@ -15,9 +15,7 @@ pub fn bar_1(x: Ptr<u32>) {
 pub fn inc_2(x: Ptr<i32>) {
     x.with_mut(|__v| __v.postfix_inc());
 }
-#[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -678,7 +676,7 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         let (__it, __inserted) = Map::emplace(m3.as_pointer(), &key1.as_pointer(), || {
             (
-                Rc::new(RefCell::new(key1.as_pointer().read())),
+                Rc::new(RefCell::new(copy_constructed(key1.as_pointer().clone()))),
                 Rc::new(RefCell::new(9)),
             )
         });
@@ -705,7 +703,7 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         let (__it, __inserted) = Map::emplace(m3.as_pointer(), &key8.as_pointer(), || {
             (
-                Rc::new(RefCell::new(key8.as_pointer().read())),
+                Rc::new(RefCell::new(copy_constructed(key8.as_pointer().clone()))),
                 Rc::new(RefCell::new(9)),
             )
         });
@@ -732,7 +730,7 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         let (__it, __inserted) = Map::emplace(points.as_pointer(), &key1.as_pointer(), || {
             (
-                Rc::new(RefCell::new(key1.as_pointer().read())),
+                Rc::new(RefCell::new(copy_constructed(key1.as_pointer().clone()))),
                 Rc::new(RefCell::new({
                     let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
                     PointImpl::construct_2(&__v.as_pointer(), { 3 }, { 4 });

@@ -42,13 +42,19 @@ mod fn_ptr;
 pub use fn_ptr::{FnPtr, Generic};
 
 mod capture;
-pub use capture::{Destructible, DestructibleUnsafe};
+pub use capture::{
+    Destructible, DestructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
+};
 
 mod constructor;
 pub use constructor::{
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Copyable,
     CopyableUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
     MoveConstructible, MoveConstructibleUnsafe, Swappable, SwappableUnsafe,
+    TriviallyCopyAssignable, TriviallyCopyAssignableUnsafe, TriviallyCopyConstructible,
+    TriviallyCopyConstructibleUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
+    TriviallyMoveAssignable, TriviallyMoveAssignableUnsafe, TriviallyMoveConstructible,
+    TriviallyMoveConstructibleUnsafe,
 };
 
 mod cmp;
@@ -61,7 +67,7 @@ mod initialization;
 pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 
 mod swap;
-pub use swap::{swap_by_move, swap_by_move_unsafe};
+pub use swap::{copy_constructed, swap_by_move, swap_by_move_unsafe};
 // Used by cpp_move! and cpp_move_unsafe!.
 #[doc(hidden)]
 pub mod __swap {
@@ -115,6 +121,7 @@ pub use libcc2rs_macros::{
     ByteRepr, CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
     Copyable, CopyableUnsafe, CppFrom, CppFromUnsafe, Destructible, DestructibleUnsafe, FnPtrArg,
     Memberwise, MemberwiseUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
-    MoveConstructible, MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe, VaArg,
-    ZeroInitialization, ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe, switch,
+    MoveConstructible, MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe,
+    TriviallyCopyable, TriviallyCopyableUnsafe, VaArg, ZeroInitialization,
+    ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe, switch,
 };

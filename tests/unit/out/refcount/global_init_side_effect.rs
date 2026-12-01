@@ -18,8 +18,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

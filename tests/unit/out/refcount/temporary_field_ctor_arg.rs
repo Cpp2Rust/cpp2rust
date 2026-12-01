@@ -42,8 +42,7 @@ pub fn make_0(this: Ptr<Outer>) {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(Vec<i32 > , construct, ptr)]

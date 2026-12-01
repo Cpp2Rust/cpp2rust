@@ -16,9 +16,7 @@ pub unsafe fn inc_2(x: *mut i32) {
     (*x).postfix_inc();
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct Point {
     pub x: i32,
     pub y: i32,

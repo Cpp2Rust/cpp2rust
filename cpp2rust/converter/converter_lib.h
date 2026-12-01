@@ -140,6 +140,8 @@ inline constexpr RecordTrait kMovable{"Movable", "MovableUnsafe", nullptr,
                                       nullptr, nullptr};
 inline constexpr RecordTrait kCopyable{"Copyable", "CopyableUnsafe", nullptr,
                                        nullptr, nullptr};
+inline constexpr RecordTrait kTriviallyCopyable{
+    "TriviallyCopyable", "TriviallyCopyableUnsafe", nullptr, nullptr, nullptr};
 inline constexpr RecordTrait kMemberwise{"Memberwise", "MemberwiseUnsafe",
                                          nullptr, nullptr, nullptr};
 
@@ -206,6 +208,8 @@ GetUserDefinedCopyConstructor(const clang::RecordDecl *decl);
 bool HasCallableCopyConstructor(const clang::RecordDecl *decl);
 
 bool HasDefaultedCopyConstructor(const clang::RecordDecl *decl);
+
+bool IsTriviallyCopyable(const clang::RecordDecl *decl);
 
 bool RecordHasOnlyReferenceFields(const clang::RecordDecl *decl);
 

@@ -964,6 +964,8 @@ protected:
 
   virtual bool RecordImplementsClone(const clang::RecordDecl *decl);
 
+  bool RecordDerivesTriviallyCopyable(const clang::RecordDecl *decl);
+
   virtual void AddDefaultTrait(const clang::RecordDecl *decl);
 
   virtual void AddDefaultTraitForUnion(const clang::RecordDecl *decl);
