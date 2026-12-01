@@ -84,11 +84,20 @@ void Converter::EmitUndefinedRecordTraits(Model model, std::string &out) {
 }
 
 void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
+  auto &traits = declared_record_traits_[GetRecordName(decl)];
   for (auto *method : decl->methods()) {
     if (auto *trait = GetRecordTrait(method);
         trait && !IsDerivedCopyOrMove(method)) {
-      declared_record_traits_[GetRecordName(decl)].emplace(trait->name, trait);
+      traits.emplace(trait->name, trait);
     }
+  }
+  if (traits.contains(kCopyConstructible.name) &&
+      !decl->hasUserDeclaredMoveConstructor()) {
+    traits.emplace(kMoveConstructible.name, &kMoveConstructible);
+  }
+  if (traits.contains(kCopyAssignable.name) &&
+      !decl->hasUserDeclaredMoveAssignment()) {
+    traits.emplace(kMoveAssignable.name, &kMoveAssignable);
   }
 }
 
@@ -5670,6 +5679,14 @@ void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
   auto implements = [&](const RecordTrait *trait) {
     return ImplementsRecordTrait(decl, *trait);
   };
+  auto derive = [&](const RecordTrait &trait,
+                    std::initializer_list<const RecordTrait *> provided) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(trait));
+    for (const auto *provided_trait : provided) {
+      converted_record_traits_.emplace(GetRecordName(decl),
+                                       provided_trait->name);
+    }
+  };
   if (!GetDerivedCopyOrMoves(decl).empty()) {
     attrs.emplace_back(GetCopyOrMoveTraitName(kMemberwise));
   }
@@ -5681,31 +5698,32 @@ void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
   }
   bool writes_move = llvm::any_of(move, implements);
   if (copies && !writes_move && llvm::none_of(copy, implements)) {
-    attrs.emplace_back(GetCopyOrMoveTraitName(kCopyable));
+    derive(kCopyable, {&kCopyConstructible, &kCopyAssignable,
+                       &kMoveConstructible, &kMoveAssignable, &kSwappable});
     return;
   }
   if (copies) {
     for (const auto *trait : copy) {
       if (!implements(trait)) {
-        attrs.emplace_back(GetCopyOrMoveTraitName(*trait));
+        derive(*trait, {trait});
       }
     }
   }
   if (!writes_move) {
     if (copies) {
-      attrs.emplace_back(GetCopyOrMoveTraitName(kMovable));
+      derive(kMovable, {&kMoveConstructible, &kMoveAssignable, &kSwappable});
     }
     return;
   }
   if (copies) {
     for (const auto *trait : move) {
       if (!implements(trait)) {
-        attrs.emplace_back(GetCopyOrMoveTraitName(*trait));
+        derive(*trait, {trait});
       }
     }
   }
   if (copies || llvm::all_of(move, implements)) {
-    attrs.emplace_back(GetCopyOrMoveTraitName(kSwappable));
+    derive(kSwappable, {&kSwappable});
   }
 }
 
