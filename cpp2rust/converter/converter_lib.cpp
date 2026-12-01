@@ -1700,8 +1700,7 @@ clang::CXXConstructExpr *GetInPlaceInit(const clang::VarDecl *decl) {
     init = cast->getSubExpr()->IgnoreImplicit();
   }
   auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(init);
-  if (!construct || construct->isElidable() ||
-      !ConstructsInPlace(construct->getConstructor())) {
+  if (!construct || !ConstructsInPlace(construct->getConstructor())) {
     return nullptr;
   }
   return construct;
