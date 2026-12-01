@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+)]
 pub struct Counted {
     pub copies: i32,
     pub moves: i32,
@@ -17,11 +25,15 @@ impl Counted {
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write(0);
     }
-    pub unsafe fn copy_from(&mut self, o: *const Counted) {
+}
+impl CopyConstructibleUnsafe for Counted {
+    unsafe fn copy_constructor(&mut self, o: *const Counted) {
         (&raw mut self.copies).write((((*o).copies) + (1)));
         (&raw mut self.moves).write((*o).moves);
     }
-    pub unsafe fn move_from(&mut self, o: *mut Counted) {
+}
+impl MoveConstructibleUnsafe for Counted {
+    unsafe fn move_constructor(&mut self, o: *mut Counted) {
         (&raw mut self.copies).write((*o).copies);
         (&raw mut self.moves).write((((*o).moves) + (1)));
     }
@@ -30,7 +42,7 @@ impl Clone for Counted {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Counted = <Counted>::zero_init();
-            Counted::copy_from(&mut __v, self as *const Counted);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Counted);
             __v
         }
     }
@@ -48,13 +60,26 @@ impl Default for Counted {
 }
 pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, DestructibleUnsafe)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+)]
 pub struct Dropped {}
 impl Dropped {
     pub unsafe fn construct(&mut self) {}
-    pub unsafe fn copy_from(&mut self, _a0: *const Dropped) {}
-    pub unsafe fn move_from(&mut self, _a0: *mut Dropped) {}
-    pub unsafe fn destructor(&mut self) {
+}
+impl CopyConstructibleUnsafe for Dropped {
+    unsafe fn copy_constructor(&mut self, _a0: *const Dropped) {}
+}
+impl MoveConstructibleUnsafe for Dropped {
+    unsafe fn move_constructor(&mut self, _a0: *mut Dropped) {}
+}
+impl DestructibleUnsafe for Dropped {
+    unsafe fn destroy(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)).postfix_inc();
     }
 }
@@ -62,7 +87,7 @@ impl Clone for Dropped {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Dropped = <Dropped>::zero_init();
-            Dropped::copy_from(&mut __v, self as *const Dropped);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Dropped);
             __v
         }
     }
@@ -91,7 +116,7 @@ unsafe fn main_0() -> i32 {
         {
             let c: Counted = {
                 let mut __v: Counted = <Counted>::zero_init();
-                Counted::copy_from(&mut __v, { &c });
+                CopyConstructibleUnsafe::copy_constructor(&mut __v, { &c });
                 __v
             };
         },
@@ -110,14 +135,14 @@ unsafe fn main_0() -> i32 {
             {
                 let c: Counted = {
                     let mut __v: Counted = <Counted>::zero_init();
-                    Counted::copy_from(&mut __v, { &c });
+                    CopyConstructibleUnsafe::copy_constructor(&mut __v, { &c });
                     __v
                 };
             },
             || -> Counted {
                 return {
                     let mut __v: Counted = <Counted>::zero_init();
-                    Counted::copy_from(&mut __v, { &c });
+                    CopyConstructibleUnsafe::copy_constructor(&mut __v, { &c });
                     __v
                 };
             }
@@ -135,7 +160,7 @@ unsafe fn main_0() -> i32 {
         {
             let arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|__i: usize| {
                 let mut __v: Counted = <Counted>::zero_init();
-                Counted::copy_from(&mut __v, { &arr[(__i)] });
+                CopyConstructibleUnsafe::copy_constructor(&mut __v, { &arr[(__i)] });
                 __v
             });
         },
@@ -160,11 +185,11 @@ unsafe fn main_0() -> i32 {
             || {}
         );
         let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         let mut m2: FnPtr<fn()> = m.move_from();
         let _dtor_m2 = std::mem::DropGuard::new(&raw mut m2, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (2)));
@@ -180,11 +205,11 @@ unsafe fn main_0() -> i32 {
             || {}
         );
         let _dtor_k = std::mem::DropGuard::new(&raw mut k, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         let mut k2: FnPtr<fn()> = k.copy_from();
         let _dtor_k2 = std::mem::DropGuard::new(&raw mut k2, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (4)));
@@ -200,7 +225,7 @@ unsafe fn main_0() -> i32 {
             || {}
         );
         let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         let mut outer: FnPtr<fn()> = lambda_unsafe!(
             {
@@ -209,7 +234,7 @@ unsafe fn main_0() -> i32 {
             || {}
         );
         let _dtor_outer = std::mem::DropGuard::new(&raw mut outer, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (6)));

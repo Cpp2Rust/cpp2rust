@@ -98,7 +98,9 @@ public:
   std::string
   CreatePlacementStorage(const std::string &record_name) const override;
 
-  const char *GetPlacementReceiver() const override;
+  std::string GetPlacementReceiver(std::string_view storage) const override;
+
+  std::string ZeroInitStorage(clang::CXXConstructExpr *expr) override;
 
   const char *TakePlacementValue() const override;
 
@@ -431,6 +433,10 @@ private:
 
   MethodsOnPtr &MethodsOnPtrFor(const clang::CXXRecordDecl *decl);
 
+  bool ReceivesThis() const;
+
+  const char *SelfName() const;
+
   std::string DestroyMembers(const clang::CXXRecordDecl *decl) override;
 
   void EmitScopedDestructor(const clang::VarDecl *decl) override;
@@ -526,17 +532,7 @@ private:
 
   const char *GetConversionTraitName() const override;
 
-  std::string ConvertPtrRead(clang::QualType type,
-                             const std::string &src) override;
-
-  std::string ConvertPtrWrite(const std::string &dst,
-                              const std::string &value) override;
-
-  std::string ConvertPointeeMethodCall(const char *method,
-                                       const std::string &dst,
-                                       const std::string &src) override;
-
-  const char *GetMoveCtorTraitName() const override;
+  const char *GetCopyOrMoveTraitName(const RecordTrait &trait) const override;
 
   bool IsBoxedType(clang::QualType type);
   bool IsVecType(clang::QualType type);

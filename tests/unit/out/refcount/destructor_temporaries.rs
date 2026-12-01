@@ -12,13 +12,19 @@ thread_local!(
 thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
+impl Destructible for S {
+    fn destroy(this: &Ptr<Self>) {
+        (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
+        last_1.with(|rc| *rc.borrow_mut() = (*this).with(|__s| __s.v));
+    }
+}
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
@@ -26,6 +32,11 @@ pub struct Outer {
     pub inner: S,
     #[offset(4)]
     pub w: i32,
+}
+impl Destructible for Outer {
+    fn destroy(this: &Ptr<Self>) {
+        Destructible::destroy(&field_ptr!(this, inner));
+    }
 }
 pub fn make_2(mut v: i32) -> S {
     return S { v: v };
@@ -116,7 +127,7 @@ fn main_0() -> i32 {
     {
         let s: Value<S> = Rc::new(RefCell::new(S { v: 12 }));
         let _dtor_s =
-            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         let __rhs = ({ make_2(13) });
         (*s.borrow_mut()) = __rhs;
         assert!(
@@ -127,23 +138,10 @@ fn main_0() -> i32 {
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 2) && (last_1.with(|rc| *rc.borrow()) == 13));
     return 0;
 }
-pub trait OuterImpl {
-    fn destructor(&self);
-}
-impl OuterImpl for Ptr<Outer> {
-    fn destructor(&self) {
-        Destructible::destroy(field_ptr!(self, inner));
-    }
-}
 pub trait SImpl {
-    fn destructor(&self);
     fn get(&self) -> i32;
 }
 impl SImpl for Ptr<S> {
-    fn destructor(&self) {
-        (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
-        last_1.with(|rc| *rc.borrow_mut() = (*self).with(|__s| __s.v));
-    }
     fn get(&self) -> i32 {
         return (*self).with(|__s| __s.v);
     }

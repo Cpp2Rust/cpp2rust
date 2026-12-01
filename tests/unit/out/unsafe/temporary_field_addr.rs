@@ -8,16 +8,26 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
 pub struct Inner {
     pub values: Vec<i32>,
 }
-impl Inner {
-    pub unsafe fn move_from(&mut self, _a0: *mut Inner) {
+impl MoveConstructibleUnsafe for Inner {
+    unsafe fn move_constructor(&mut self, _a0: *mut Inner) {
         (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Inner) -> *mut Inner {
+}
+impl MoveAssignableUnsafe for Inner {
+    unsafe fn move_assign(&mut self, _a0: *mut Inner) -> *mut Inner {
         {
             self.values = std::mem::take(&mut (*_a0).values);
         };
@@ -26,32 +36,42 @@ impl Inner {
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
 pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,
     pub name: [libc::c_char; 8],
 }
-impl Outer {
-    pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
+impl MoveConstructibleUnsafe for Outer {
+    unsafe fn move_constructor(&mut self, _a0: *mut Outer) {
         (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
         (&raw mut self.inner).write({
             let mut __v: Inner = <Inner>::zero_init();
-            Inner::move_from(&mut __v, { &mut (*_a0).inner });
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*_a0).inner });
             __v
         });
         (&raw mut self.name).write(std::array::from_fn::<_, 8, _>(|__i: usize| {
             (*_a0).name[(__i)]
         }));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
+}
+impl MoveAssignableUnsafe for Outer {
+    unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {
             self.values = std::mem::take(&mut (*_a0).values);
         };
         (unsafe {
             let _arg0: *mut Inner = &mut (*_a0).inner;
-            Inner::move_assign(&mut self.inner, _arg0)
+            MoveAssignableUnsafe::move_assign(&mut self.inner, _arg0)
         });
         {
             let mut __tmp_0 =

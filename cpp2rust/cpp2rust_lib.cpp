@@ -33,6 +33,7 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
       filename.ends_with(".c") ? CLANG_C_COMPILER : CLANG_CXX_COMPILER);
   Converter::EmitOpaqueRecords(model, rs_code);
   Converter::EmitVirtualMethods(rs_code);
+  Converter::EmitUndefinedRecordTraits(model, rs_code);
   if (model == Model::kRefCount) {
     ConverterRefCount::EmitMethodsOnPtr(rs_code);
   }
@@ -78,6 +79,7 @@ std::string TranspileDir(std::string_view build_dir, Model model,
   Tool.run(&factory);
   Converter::EmitOpaqueRecords(model, rs_code);
   Converter::EmitVirtualMethods(rs_code);
+  Converter::EmitUndefinedRecordTraits(model, rs_code);
   if (model == Model::kRefCount) {
     ConverterRefCount::EmitMethodsOnPtr(rs_code);
   }

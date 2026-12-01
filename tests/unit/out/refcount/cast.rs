@@ -10,7 +10,18 @@ pub type E = u32;
 pub const E_A: E = 0;
 pub const E_B: E = 1;
 pub const E_C: E = 2;
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -18,14 +29,25 @@ pub struct Pair {
     #[offset(4)]
     pub y: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(64)]
 #[byte_align(64)]
 pub struct Wide {
     #[offset(0)]
     pub c: i8,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
 #[byte_size(40)]
 pub struct Grid {
     #[offset(0)]
@@ -53,7 +75,17 @@ impl Default for Grid {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+    Default,
 )]
 #[byte_size(32)]
 pub struct Bag {
@@ -62,6 +94,21 @@ pub struct Bag {
     #[offset(8)]
     #[byte_size(24)]
     pub items: Vec<i32>,
+}
+impl MoveConstructible for Bag {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Bag>) {
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        field!((*this), items).write(field!(_a0, items).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Bag {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Bag>) -> Ptr<Bag> {
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        field!((*this), items).with_mut(|__b0| {
+            (*__b0) = field!(_a0, items).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
 }
 pub fn adjacent_arrays_0() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
@@ -515,22 +562,5 @@ fn main_0() -> i32 {
     ({ c_strings_8() });
     ({ bool_to_floating_10() });
     return 0;
-}
-pub trait BagImpl {
-    fn move_from(&self, _a0: Ptr<Bag>);
-    fn move_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag>;
-}
-impl BagImpl for Ptr<Bag> {
-    fn move_from(&self, _a0: Ptr<Bag>) {
-        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
-        field!((*self), items).write(field!(_a0, items).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<Bag>) -> Ptr<Bag> {
-        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
-        field!((*self), items).with_mut(|__b0| {
-            (*__b0) = field!(_a0, items).with_mut(std::mem::take);
-        });
-        return (*self).clone();
-    }
 }
 pub fn __cpp2rust_init_globals() {}

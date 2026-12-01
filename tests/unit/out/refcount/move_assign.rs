@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, MoveAssign, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -15,7 +15,23 @@ pub struct MoveOnly {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
+impl MoveConstructible for MoveOnly {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<MoveOnly>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+    }
+}
+impl MoveAssignable for MoveOnly {
+    fn move_assign(this: &Ptr<Self>, o: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
+        if ((*this) == (o)) {
+            return (*this).clone();
+        }
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+        return (*this).clone();
+    }
+}
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
 #[byte_size(4)]
 pub struct ConstMoveAssign {
     #[offset(0)]
@@ -38,7 +54,7 @@ pub fn make_0(mut v: i32) -> MoveOnly {
     MoveOnlyImpl::construct(&m.as_pointer(), { v });
     return {
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnlyImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
+        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -53,7 +69,7 @@ fn main_0() -> i32 {
     MoveOnlyImpl::construct(&b.as_pointer(), { 2 });
     let c: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
     MoveOnlyImpl::construct(&c.as_pointer(), { 3 });
-    ({ MoveOnlyImpl::move_assign(&a.as_pointer(), b.as_pointer()) });
+    ({ MoveAssignable::move_assign(&a.as_pointer(), b.as_pointer()) });
     assert!(({ (*a.borrow()).v } == 2));
     assert!(({ (*b.borrow()).v } == 0));
     ({
@@ -62,12 +78,12 @@ fn main_0() -> i32 {
             MoveOnlyImpl::construct(&__v.as_pointer(), { 3 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
-        MoveOnlyImpl::move_assign(&b.as_pointer(), _o.as_pointer())
+        MoveAssignable::move_assign(&b.as_pointer(), _o.as_pointer())
     });
     ({
-        MoveOnlyImpl::move_assign(
+        MoveAssignable::move_assign(
             &c.as_pointer(),
-            ({ MoveOnlyImpl::move_assign(&a.as_pointer(), b.as_pointer()) }),
+            ({ MoveAssignable::move_assign(&a.as_pointer(), b.as_pointer()) }),
         )
     });
     assert!(
@@ -79,15 +95,15 @@ fn main_0() -> i32 {
             MoveOnlyImpl::construct(&__v.as_pointer(), { 5 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
-        MoveOnlyImpl::move_assign(&a.as_pointer(), _o.as_pointer())
+        MoveAssignable::move_assign(&a.as_pointer(), _o.as_pointer())
     });
     assert!(({ (*a.borrow()).v } == 5));
     ({
         let _o: Value<MoveOnly> = Rc::new(RefCell::new(({ make_0(6) })));
-        MoveOnlyImpl::move_assign(&a.as_pointer(), _o.as_pointer())
+        MoveAssignable::move_assign(&a.as_pointer(), _o.as_pointer())
     });
     assert!(({ (*a.borrow()).v } == 6));
-    ({ MoveOnlyImpl::move_assign(&a.as_pointer(), a.as_pointer()) });
+    ({ MoveAssignable::move_assign(&a.as_pointer(), a.as_pointer()) });
     assert!(({ (*a.borrow()).v } == 6));
     let vec_: Value<Vec<MoveOnly>> = Rc::new(RefCell::new(Vec::new()));
     {
@@ -100,7 +116,7 @@ fn main_0() -> i32 {
     };
     let d: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
     MoveOnlyImpl::construct(&d.as_pointer(), { 8 });
-    ({ MoveOnlyImpl::move_assign(&vec_.decay().offset(0_usize), d.as_pointer()) });
+    ({ MoveAssignable::move_assign(&vec_.decay().offset(0_usize), d.as_pointer()) });
     assert!(({ (*vec_.borrow())[0_usize].v } == 8));
     assert!(({ (*d.borrow()).v } == 0));
     let m: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
@@ -137,24 +153,10 @@ impl ConstMoveAssignImpl for Ptr<ConstMoveAssign> {
 }
 pub trait MoveOnlyImpl {
     fn construct(&self, v: i32);
-    fn move_from(&self, o: Ptr<MoveOnly>);
-    fn move_assign(&self, o: Ptr<MoveOnly>) -> Ptr<MoveOnly>;
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-    fn move_from(&self, o: Ptr<MoveOnly>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
-    }
-    fn move_assign(&self, o: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
-        if ((*self) == (o)) {
-            return (*self).clone();
-        }
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
-        return (*self).clone();
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -21,7 +21,18 @@ pub fn scaled_2(mut x: i32) -> i32 {
 pub fn half_3(mut x: f64) -> f64 {
     return (x / 2_f64);
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Flag {
     #[offset(0)]
@@ -44,7 +55,18 @@ const _: () = assert!(true, "in_constant_context()");
 pub fn imm_7(mut b: bool) -> bool {
     return b;
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct P {
     #[offset(0)]

@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
 pub struct Tracker {
     pub tag: i32,
 }
@@ -16,25 +16,36 @@ impl Tracker {
         (&raw mut self.tag).write(tag);
         (unsafe { libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag)) });
     }
-    pub unsafe fn destructor(&mut self) {
-        (unsafe { libc::printf(c"destroy %d\n".as_ptr() as *const libc::c_char, (self.tag)) });
-    }
     pub unsafe fn touch(&self) {
         (unsafe { libc::printf(c"touch %d\n".as_ptr() as *const libc::c_char, (self.tag)) });
     }
 }
-#[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
-pub struct HoldsTracker {
-    pub member: Tracker,
-}
-impl HoldsTracker {
-    pub unsafe fn destructor(&mut self) {
-        DestructibleUnsafe::destroy(&raw mut self.member);
+impl DestructibleUnsafe for Tracker {
+    unsafe fn destroy(&mut self) {
+        (unsafe { libc::printf(c"destroy %d\n".as_ptr() as *const libc::c_char, (self.tag)) });
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+pub struct HoldsTracker {
+    pub member: Tracker,
+}
+impl DestructibleUnsafe for HoldsTracker {
+    unsafe fn destroy(&mut self) {
+        DestructibleUnsafe::destroy(&mut self.member);
+    }
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct TriviallyDestructible {
     pub value: i32,
 }
@@ -46,9 +57,7 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
-                &mut *&raw mut global_0,
-            ))
+            DestructibleUnsafe::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_0))
         });
         __static
     }
@@ -70,7 +79,7 @@ static mut never_constructed_2: std::cell::LazyCell<Tracker> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+                DestructibleUnsafe::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut never_constructed_2,
                 ))
             });
@@ -88,9 +97,7 @@ pub static mut before_6: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
-                &mut *&raw mut before_6,
-            ))
+            DestructibleUnsafe::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut before_6))
         });
         __static
     }
@@ -105,9 +112,7 @@ pub static mut after_7: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
-                &mut *&raw mut after_7,
-            ))
+            DestructibleUnsafe::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut after_7))
         });
         __static
     }
@@ -122,9 +127,7 @@ pub static mut holder_8: std::cell::LazyCell<HoldsTracker> = std::cell::LazyCell
             },
         };
         libcc2rs::register_static_destructor(|| {
-            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
-                &mut *&raw mut holder_8,
-            ))
+            DestructibleUnsafe::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut holder_8))
         });
         __static
     }
@@ -132,7 +135,16 @@ pub static mut holder_8: std::cell::LazyCell<HoldsTracker> = std::cell::LazyCell
 pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
     std::cell::LazyCell::new(|| unsafe { TriviallyDestructible { value: 6 } });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
 pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
@@ -142,9 +154,7 @@ pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::ne
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
-                &mut *&raw mut member_10,
-            ))
+            DestructibleUnsafe::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut member_10))
         });
         __static
     }
@@ -165,7 +175,7 @@ pub static mut capturing_11: std::cell::LazyCell<FnPtr<fn() -> i32>> =
                 }
             );
             libcc2rs::register_static_destructor(|| {
-                DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+                DestructibleUnsafe::destroy(std::cell::LazyCell::force_mut(
                     &mut *&raw mut capturing_11,
                 ))
             });
@@ -201,7 +211,7 @@ static mut during_init_5: std::cell::LazyCell<Tracker> = std::cell::LazyCell::ne
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+            DestructibleUnsafe::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut during_init_5,
             ))
         });
@@ -216,7 +226,7 @@ static mut during_main_13: std::cell::LazyCell<Tracker> = std::cell::LazyCell::n
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            DestructibleUnsafe::destroy(&raw mut *std::cell::LazyCell::force_mut(
+            DestructibleUnsafe::destroy(std::cell::LazyCell::force_mut(
                 &mut *&raw mut during_main_13,
             ))
         });

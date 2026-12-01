@@ -12,7 +12,18 @@ pub fn test_0() {
     assert!((target == 1));
     assert!((source == 1));
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct p9_move_trivially_copyable_Point {
     #[offset(0)]
@@ -43,12 +54,18 @@ pub fn test_1() {
     assert!((points[0_usize].x == 5) && (points[0_usize].y == 6));
     assert!((element.x == 5) && (element.y == 6));
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p10_move_constructor_A {
     #[offset(0)]
     pub value: i32,
+}
+impl MoveConstructible for p10_move_constructor_A {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<p10_move_constructor_A>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        field!(other, value).write(0);
+    }
 }
 pub fn test_2() {
     let source: Value<p10_move_constructor_A> =
@@ -56,7 +73,7 @@ pub fn test_2() {
     p10_move_constructor_AImpl::construct(&source.as_pointer(), { 1 });
     let target: Value<p10_move_constructor_A> =
         Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-    p10_move_constructor_AImpl::move_from(&target.as_pointer(), { source.as_pointer() });
+    MoveConstructible::move_constructor(&target.as_pointer(), { source.as_pointer() });
     assert!(({ (*target.borrow()).value } == 1));
     assert!(({ (*source.borrow()).value } == 0));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
@@ -67,7 +84,7 @@ pub fn test_2() {
         let __a1 = {
             let __v: Value<p10_move_constructor_A> =
                 Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-            p10_move_constructor_AImpl::move_from(&__v.as_pointer(), { element.as_pointer() });
+            MoveConstructible::move_constructor(&__v.as_pointer(), { element.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         values.push(__a1)
@@ -87,15 +104,10 @@ fn main_0() -> i32 {
 }
 pub trait p10_move_constructor_AImpl {
     fn construct(&self, value: i32);
-    fn move_from(&self, other: Ptr<p10_move_constructor_A>);
 }
 impl p10_move_constructor_AImpl for Ptr<p10_move_constructor_A> {
     fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
-    }
-    fn move_from(&self, other: Ptr<p10_move_constructor_A>) {
-        field!((*self), value).write(other.with(|__s| __s.value));
-        field!(other, value).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {}

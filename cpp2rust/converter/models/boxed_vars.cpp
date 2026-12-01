@@ -168,7 +168,7 @@ public:
   }
 
   bool VisitVarDecl(clang::VarDecl *decl) {
-    if (GetInPlaceInit(ctx_, decl)) {
+    if (GetInPlaceInit(decl)) {
       AddressTaken(decl);
     }
     return true;

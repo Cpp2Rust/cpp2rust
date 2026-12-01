@@ -43,7 +43,7 @@ fn main_0() -> i32 {
         for __i in (1..__n).rev() {
             let __j =
                 (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-            cpp_swap!(__tmp_3.iter_at(__i), __tmp_3.iter_at(__j));
+            Swappable::swap(&__tmp_3.iter_at(__i), __tmp_3.iter_at(__j));
         }
     };
     {

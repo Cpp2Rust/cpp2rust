@@ -6,13 +6,26 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Chunk {
     #[offset(0)]
     pub data: i32,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(16)]
 pub struct Writer {
     #[offset(0)]
@@ -23,7 +36,17 @@ pub struct Writer {
     pub chunk: Chunk,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+    Default,
 )]
 #[byte_size(48)]
 pub struct JPEGData {
@@ -33,6 +56,23 @@ pub struct JPEGData {
     #[offset(24)]
     #[byte_size(24)]
     pub app_data: Vec<Vec<u8>>,
+}
+impl MoveConstructible for JPEGData {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<JPEGData>) {
+        field!((*this), com_data).write(field!(_a0, com_data).with_mut(std::mem::take));
+        field!((*this), app_data).write(field!(_a0, app_data).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for JPEGData {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<JPEGData>) -> Ptr<JPEGData> {
+        field!((*this), com_data).with_mut(|__b0| {
+            (*__b0) = field!(_a0, com_data).with_mut(std::mem::take);
+        });
+        field!((*this), app_data).with_mut(|__b0| {
+            (*__b0) = field!(_a0, app_data).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
 }
 pub fn push_param_0(mut dest: Ptr<Vec<Vec<u8>>>) {
     {
@@ -108,7 +148,18 @@ pub fn self_ref_push_6(mut comps: Ptr<Vec<Chunk>>) {
         comps.with_mut(|__v: &mut Vec<Chunk>| __v.push(a0_clone))
     };
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Copyable,
+)]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(8)]
 pub struct Pair {
@@ -277,7 +328,18 @@ pub fn emplace_ref_self_read_13(values: Ptr<Vec<i64>>) -> Ptr<i64> {
         })
     };
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+)]
 #[byte_size(32)]
 pub struct Bytes {
     #[offset(0)]
@@ -287,6 +349,27 @@ pub struct Bytes {
     #[byte_size(3)]
     #[array_len(3)]
     pub b: Box<[u8]>,
+}
+impl MoveConstructible for Bytes {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Bytes>) {
+        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
+        field!((*this), b).write(Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).b[(__i) as usize]
+        })));
+    }
+}
+impl MoveAssignable for Bytes {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Bytes>) -> Ptr<Bytes> {
+        field!((*this), v).with_mut(|__b0| {
+            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
+        });
+        {
+            let mut __tmp_13 = { (array_field_ptr!((*this), b)).to_any() };
+            __tmp_13.memcpy(&(array_field_ptr!(_a0, b)).to_any(), 3_usize);
+            (__tmp_13).clone()
+        };
+        return (*this).clone();
+    }
 }
 impl Default for Bytes {
     fn default() -> Self {
@@ -316,7 +399,7 @@ pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
         v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_15));
     };
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
 #[byte_size(24)]
 pub struct Plain {
     #[offset(0)]
@@ -349,7 +432,18 @@ thread_local!(
     pub static all_counted_16: Value<Ptr<Vec<Counted>>> =
         Rc::new(RefCell::new(Ptr::<Vec<Counted>>::null()));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
@@ -606,29 +700,6 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-pub trait BytesImpl {
-    fn move_from(&self, _a0: Ptr<Bytes>);
-    fn move_assign(&self, _a0: Ptr<Bytes>) -> Ptr<Bytes>;
-}
-impl BytesImpl for Ptr<Bytes> {
-    fn move_from(&self, _a0: Ptr<Bytes>) {
-        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
-        field!((*self), b).write(Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).b[(__i) as usize]
-        })));
-    }
-    fn move_assign(&self, _a0: Ptr<Bytes>) -> Ptr<Bytes> {
-        field!((*self), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        {
-            let mut __tmp_13 = { (array_field_ptr!((*self), b)).to_any() };
-            __tmp_13.memcpy(&(array_field_ptr!(_a0, b)).to_any(), 3_usize);
-            (__tmp_13).clone()
-        };
-        return (*self).clone();
-    }
-}
 pub trait CountedImpl {
     fn construct(&self, _a0: i32);
 }
@@ -640,25 +711,6 @@ impl CountedImpl for Ptr<Counted> {
                 .deref())
             .len(),
         );
-    }
-}
-pub trait JPEGDataImpl {
-    fn move_from(&self, _a0: Ptr<JPEGData>);
-    fn move_assign(&self, _a0: Ptr<JPEGData>) -> Ptr<JPEGData>;
-}
-impl JPEGDataImpl for Ptr<JPEGData> {
-    fn move_from(&self, _a0: Ptr<JPEGData>) {
-        field!((*self), com_data).write(field!(_a0, com_data).with_mut(std::mem::take));
-        field!((*self), app_data).write(field!(_a0, app_data).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<JPEGData>) -> Ptr<JPEGData> {
-        field!((*self), com_data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, com_data).with_mut(std::mem::take);
-        });
-        field!((*self), app_data).with_mut(|__b0| {
-            (*__b0) = field!(_a0, app_data).with_mut(std::mem::take);
-        });
-        return (*self).clone();
     }
 }
 pub trait PairImpl {

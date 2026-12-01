@@ -6,7 +6,18 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(16)]
 pub struct Edge {
     #[offset(0)]
@@ -99,7 +110,7 @@ pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
     ({ quicksort_1((arr).clone(), start, (p - 1)) });
     ({ quicksort_1((arr).clone(), (p + 1), end) });
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Default)]
 #[byte_size(24)]
 pub struct DisjointSet {
     #[offset(0)]
@@ -111,7 +122,29 @@ pub struct DisjointSet {
     #[offset(16)]
     pub n: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
+impl MoveConstructible for DisjointSet {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<DisjointSet>) {
+        field!((*this), rank)
+            .write(field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
+        field!((*this), parent)
+            .write(field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+    }
+}
+impl MoveAssignable for DisjointSet {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<DisjointSet>) -> Ptr<DisjointSet> {
+        field!((*this), rank).with_mut(|__b0| {
+            (*__b0) = field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
+        });
+        field!((*this), parent).with_mut(|__b0| {
+            (*__b0) =
+                field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
+        });
+        field!((*this), n).write({ (*_a0.upgrade().deref()).n });
+        return (*this).clone();
+    }
+}
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Default)]
 #[byte_size(16)]
 pub struct Graph {
     #[offset(0)]
@@ -121,6 +154,25 @@ pub struct Graph {
     pub V: i32,
     #[offset(12)]
     pub E: i32,
+}
+impl MoveConstructible for Graph {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Graph>) {
+        field!((*this), edges)
+            .write(field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take()));
+        field!((*this), V).write({ (*_a0.upgrade().deref()).V });
+        field!((*this), E).write({ (*_a0.upgrade().deref()).E });
+    }
+}
+impl MoveAssignable for Graph {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Graph>) -> Ptr<Graph> {
+        field!((*this), edges).with_mut(|__b0| {
+            (*__b0) =
+                field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take());
+        });
+        field!((*this), V).write({ (*_a0.upgrade().deref()).V });
+        field!((*this), E).write({ (*_a0.upgrade().deref()).E });
+        return (*this).clone();
+    }
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
     ({ quicksort_1(field_ptr!(graph, edges), 0, (graph.with(|__s| __s.E) - 1)) });
@@ -234,8 +286,6 @@ pub trait DisjointSetImpl {
     fn makeSet(&self);
     fn find(&self, x: i32) -> i32;
     fn merge(&self, x: i32, y: i32);
-    fn move_from(&self, _a0: Ptr<DisjointSet>);
-    fn move_assign(&self, _a0: Ptr<DisjointSet>) -> Ptr<DisjointSet>;
 }
 impl DisjointSetImpl for Ptr<DisjointSet> {
     fn makeSet(&self) {
@@ -345,45 +395,6 @@ impl DisjointSetImpl for Ptr<DisjointSet> {
                         + 1),
                 );
         }
-    }
-    fn move_from(&self, _a0: Ptr<DisjointSet>) {
-        field!((*self), rank)
-            .write(field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
-        field!((*self), parent)
-            .write(field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
-        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
-    }
-    fn move_assign(&self, _a0: Ptr<DisjointSet>) -> Ptr<DisjointSet> {
-        field!((*self), rank).with_mut(|__b0| {
-            (*__b0) = field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
-        });
-        field!((*self), parent).with_mut(|__b0| {
-            (*__b0) =
-                field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
-        });
-        field!((*self), n).write({ (*_a0.upgrade().deref()).n });
-        return (*self).clone();
-    }
-}
-pub trait GraphImpl {
-    fn move_from(&self, _a0: Ptr<Graph>);
-    fn move_assign(&self, _a0: Ptr<Graph>) -> Ptr<Graph>;
-}
-impl GraphImpl for Ptr<Graph> {
-    fn move_from(&self, _a0: Ptr<Graph>) {
-        field!((*self), edges)
-            .write(field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take()));
-        field!((*self), V).write({ (*_a0.upgrade().deref()).V });
-        field!((*self), E).write({ (*_a0.upgrade().deref()).E });
-    }
-    fn move_assign(&self, _a0: Ptr<Graph>) -> Ptr<Graph> {
-        field!((*self), edges).with_mut(|__b0| {
-            (*__b0) =
-                field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take());
-        });
-        field!((*self), V).write({ (*_a0.upgrade().deref()).V });
-        field!((*self), E).write({ (*_a0.upgrade().deref()).E });
-        return (*self).clone();
     }
 }
 pub fn __cpp2rust_init_globals() {}

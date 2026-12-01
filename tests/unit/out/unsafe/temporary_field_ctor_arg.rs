@@ -8,16 +8,26 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
 pub struct Outer {
     pub values: Vec<i32>,
 }
-impl Outer {
-    pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
+impl MoveConstructibleUnsafe for Outer {
+    unsafe fn move_constructor(&mut self, _a0: *mut Outer) {
         (&raw mut self.values).write(std::mem::take(&mut (*_a0).values));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
+}
+impl MoveAssignableUnsafe for Outer {
+    unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {
             self.values = std::mem::take(&mut (*_a0).values);
         };
@@ -30,7 +40,17 @@ pub unsafe fn make_0() -> Outer {
     };
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 #[cpp_from(Vec<i32 > , construct, ptr)]
 pub struct H {
     pub last: i32,

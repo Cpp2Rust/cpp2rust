@@ -76,8 +76,8 @@ fn f8<T1: CppInputIterator<T2>, T2: CppLess>(a0: T1, a1: T1) -> T1 {
     __best
 }
 
-fn f9<T1: Clone + ByteRepr>(a0: Ptr<T1>, a1: Ptr<T1>) {
-    cpp_swap!(a0, a1)
+fn f9<T1: Swappable>(a0: Ptr<T1>, a1: Ptr<T1>) {
+    Swappable::swap(&a0, a1)
 }
 
 fn f10<T1: CppInputIterator<T2>, T2: CppEq + Clone + ByteRepr>(a0: T1, a1: T1) -> T1 {
@@ -147,11 +147,11 @@ fn f17<T1: CppLess>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
     if CppLess::less(&a0, &a1) { a1 } else { a0 }
 }
 
-fn f18<T1: CppRandomAccessIterator<T2>, T2: Clone + ByteRepr>(a0: T1, a1: T1) {
+fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
     let __n = a1.iter_distance(&a0);
     let __random = std::hash::RandomState::new();
     for __i in (1..__n).rev() {
         let __j = (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-        cpp_swap!(a0.iter_at(__i), a0.iter_at(__j));
+        Swappable::swap(&a0.iter_at(__i), a0.iter_at(__j));
     }
 }

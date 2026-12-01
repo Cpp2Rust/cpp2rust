@@ -13,6 +13,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <type_traits>
 #include <unordered_map>
@@ -108,6 +109,7 @@ public:
   static void EmitGlobalInits(Model model, std::string &out);
 
   static void EmitVirtualMethods(std::string &out);
+  static void EmitUndefinedRecordTraits(Model model, std::string &out);
 
   virtual bool VisitBuiltinType(clang::BuiltinType *type);
 
@@ -257,7 +259,7 @@ public:
   virtual std::string
   CreatePlacementStorage(const std::string &record_name) const;
 
-  virtual const char *GetPlacementReceiver() const;
+  virtual std::string GetPlacementReceiver(std::string_view storage) const;
 
   virtual const char *TakePlacementValue() const;
 
@@ -358,17 +360,10 @@ public:
 
   virtual const char *GetConversionTraitName() const;
 
-  virtual std::string ConvertPtrRead(clang::QualType type,
-                                     const std::string &src);
+  virtual const char *GetCopyOrMoveTraitName(const RecordTrait &trait) const;
 
-  virtual std::string ConvertPtrWrite(const std::string &dst,
-                                      const std::string &value);
-
-  virtual std::string ConvertPointeeMethodCall(const char *method,
-                                               const std::string &dst,
-                                               const std::string &src);
-
-  virtual const char *GetMoveCtorTraitName() const;
+  void AddCopyAndMoveDerives(const clang::RecordDecl *decl,
+                             std::vector<const char *> &attrs);
 
   virtual std::string DerefPtrExpr(std::string_view ptr_expr,
                                    clang::QualType pointee_type);
@@ -687,6 +682,11 @@ public:
 
   void ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr);
 
+  void ConvertCXXConstructExprInto(clang::CXXConstructExpr *expr,
+                                   std::string_view storage);
+
+  virtual std::string ZeroInitStorage(clang::CXXConstructExpr *expr);
+
   virtual void ConvertArrayCXXConstructExpr(clang::CXXConstructExpr *expr);
 
   virtual bool
@@ -891,6 +891,12 @@ protected:
   virtual void ConvertFunctionMain(const clang::FunctionDecl *decl);
 
   virtual void ConvertAbstractClass(clang::CXXRecordDecl *decl);
+
+  void ConvertCopyOrMoveTraitImpls(const clang::CXXRecordDecl *decl,
+                                   bool (*predicate)(clang::CXXMethodDecl *));
+
+  void ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
+                                  const RecordTrait &trait);
 
   void ConvertCXXMethodDecls(const clang::CXXRecordDecl *decl,
                              const std::string_view signature,
@@ -1204,6 +1210,7 @@ protected:
   }
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
+  const clang::VarDecl *pending_constructor_storage_ = nullptr;
   bool retain_bound_temporaries_ = false;
   class HoistMaterializedTempBindings {
     Converter &c;
@@ -1271,6 +1278,11 @@ protected:
     std::string body;
   };
   static std::map<std::string, DeferredBlock> virtual_methods_;
+  static std::map<std::string, std::map<std::string, const RecordTrait *>>
+      declared_record_traits_;
+  static std::set<std::pair<std::string, std::string>> converted_record_traits_;
+
+  void DeclareRecordTraits(const clang::CXXRecordDecl *decl);
 
   static void EmitDeferredBlock(const DeferredBlock &block, std::string &out);
 

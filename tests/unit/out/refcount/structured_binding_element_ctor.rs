@@ -12,22 +12,60 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]
     pub v: i32,
 }
+impl CopyConstructible for Elem {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Elem>) {
+        field!((*this), v).write((other.with(|__s| __s.v) + 100));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl MoveConstructible for Elem {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<Elem>) {
+        field!((*this), v).write((other.with(|__s| __s.v) + 1000));
+        field!(other, v).write(-1_i32);
+        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
 impl Clone for Elem {
     fn clone(&self) -> Self {
         let __src: Value<Elem> = Rc::new(RefCell::new(Elem { v: self.v.clone() }));
         let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-        ElemImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Two {
     #[offset(0)]
@@ -36,6 +74,20 @@ pub struct Two {
     #[offset(4)]
     #[byte_size(4)]
     pub b: Elem,
+}
+impl MoveConstructible for Two {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Two>) {
+        field!((*this), a).write({
+            let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
+            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, a) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*this), b).write({
+            let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
+            MoveConstructible::move_constructor(&__v.as_pointer(), { field_ptr!(_a0, b) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
 }
 pub fn make_two_2() -> Two {
     return Two {
@@ -81,7 +133,7 @@ fn main_0() -> i32 {
     field!(field!(__decomp_4, a), v).write(50);
     assert!(({ (*t.borrow()).a.v } == 50));
     let __decomp_5: Value<Two> = Rc::new(RefCell::new(<Two>::zero_init()));
-    TwoImpl::move_from(&__decomp_5.as_pointer(), { t.as_pointer() });
+    MoveConstructible::move_constructor(&__decomp_5.as_pointer(), { t.as_pointer() });
     assert!((moves_1.with(|rc| *rc.borrow()) == (base_moves + 2)));
     assert!(({ (*__decomp_5.borrow()).a.v } == 1050));
     assert!(({ (*__decomp_5.borrow()).b.v } == 1002));
@@ -118,38 +170,10 @@ fn main_0() -> i32 {
 }
 pub trait ElemImpl {
     fn construct(&self, v: i32);
-    fn copy_from(&self, other: Ptr<Elem>);
-    fn move_from(&self, other: Ptr<Elem>);
 }
 impl ElemImpl for Ptr<Elem> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-    fn copy_from(&self, other: Ptr<Elem>) {
-        field!((*self), v).write((other.with(|__s| __s.v) + 100));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn move_from(&self, other: Ptr<Elem>) {
-        field!((*self), v).write((other.with(|__s| __s.v) + 1000));
-        field!(other, v).write(-1_i32);
-        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-pub trait TwoImpl {
-    fn move_from(&self, _a0: Ptr<Two>);
-}
-impl TwoImpl for Ptr<Two> {
-    fn move_from(&self, _a0: Ptr<Two>) {
-        field!((*self), a).write({
-            let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            ElemImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, a) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
-        field!((*self), b).write({
-            let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            ElemImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, b) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
     }
 }
 pub fn __cpp2rust_init_globals() {

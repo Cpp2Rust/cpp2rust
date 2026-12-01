@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(VaArg, FnPtrArg, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Destructible, Copyable, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct basic {
     #[offset(0)]
@@ -29,7 +29,7 @@ impl Default for basic {
         }
     }
 }
-#[derive(VaArg, FnPtrArg, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Destructible, Copyable, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(1)]
 pub struct empty {
     #[offset(0)]
@@ -45,7 +45,7 @@ impl Default for empty {
         }
     }
 }
-#[derive(VaArg, FnPtrArg, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Destructible, Copyable, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct underscores {
     #[offset(0)]
@@ -123,7 +123,7 @@ fn main_0() -> i32 {
     assert!(((__ + ___) == 3));
     return 0;
 }
-#[derive(VaArg, FnPtrArg, ByteRepr, Clone, ZeroInitialization)]
+#[derive(VaArg, FnPtrArg, Destructible, Copyable, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(4)]
 pub struct anon_0 {
     #[offset(0)]

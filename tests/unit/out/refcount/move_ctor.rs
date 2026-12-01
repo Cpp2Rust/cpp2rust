@@ -6,14 +6,20 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
+impl MoveConstructible for MoveOnly {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<MoveOnly>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!(o, v).write(0);
+    }
+}
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
 #[byte_size(4)]
 pub struct ConstMove {
     #[offset(0)]
@@ -30,7 +36,19 @@ impl Default for ConstMove {
         }
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct ThrowingMove {
@@ -41,6 +59,21 @@ pub struct ThrowingMove {
     #[offset(8)]
     pub moves: i32,
 }
+impl CopyConstructible for ThrowingMove {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<ThrowingMove>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
+        field!((*this), moves).write(o.with(|__s| __s.moves));
+    }
+}
+impl MoveConstructible for ThrowingMove {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<ThrowingMove>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!((*this), copies).write(o.with(|__s| __s.copies));
+        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
+        field!(o, v).write(0);
+    }
+}
 impl Clone for ThrowingMove {
     fn clone(&self) -> Self {
         let __src: Value<ThrowingMove> = Rc::new(RefCell::new(ThrowingMove {
@@ -49,11 +82,23 @@ impl Clone for ThrowingMove {
             moves: self.moves.clone(),
         }));
         let __v: Value<ThrowingMove> = Rc::new(RefCell::new(<ThrowingMove>::zero_init()));
-        ThrowingMoveImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct NoexceptMove {
@@ -64,6 +109,21 @@ pub struct NoexceptMove {
     #[offset(8)]
     pub moves: i32,
 }
+impl CopyConstructible for NoexceptMove {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<NoexceptMove>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
+        field!((*this), moves).write(o.with(|__s| __s.moves));
+    }
+}
+impl MoveConstructible for NoexceptMove {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<NoexceptMove>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!((*this), copies).write(o.with(|__s| __s.copies));
+        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
+        field!(o, v).write(0);
+    }
+}
 impl Clone for NoexceptMove {
     fn clone(&self) -> Self {
         let __src: Value<NoexceptMove> = Rc::new(RefCell::new(NoexceptMove {
@@ -72,7 +132,7 @@ impl Clone for NoexceptMove {
             moves: self.moves.clone(),
         }));
         let __v: Value<NoexceptMove> = Rc::new(RefCell::new(<NoexceptMove>::zero_init()));
-        NoexceptMoveImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -84,7 +144,7 @@ pub fn make_1(mut v: i32) -> MoveOnly {
     MoveOnlyImpl::construct(&m.as_pointer(), { v });
     return {
         let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnlyImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
+        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -96,15 +156,15 @@ fn main_0() -> i32 {
     let a: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
     MoveOnlyImpl::construct(&a.as_pointer(), { 1 });
     let b: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-    MoveOnlyImpl::move_from(&b.as_pointer(), { a.as_pointer() });
+    MoveConstructible::move_constructor(&b.as_pointer(), { a.as_pointer() });
     assert!(({ (*b.borrow()).v } == 1));
     assert!(({ (*a.borrow()).v } == 0));
     let c: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-    MoveOnlyImpl::move_from(&c.as_pointer(), { b.as_pointer() });
+    MoveConstructible::move_constructor(&c.as_pointer(), { b.as_pointer() });
     assert!(({ (*c.borrow()).v } == 1));
     assert!(({ (*b.borrow()).v } == 0));
     let d: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-    MoveOnlyImpl::move_from(&d.as_pointer(), { c.as_pointer() });
+    MoveConstructible::move_constructor(&d.as_pointer(), { c.as_pointer() });
     assert!(({ (*d.borrow()).v } == 1));
     assert!(({ (*c.borrow()).v } == 0));
     let e: Value<MoveOnly> = Rc::new(RefCell::new(({ make_1(5) })));
@@ -122,7 +182,7 @@ fn main_0() -> i32 {
         (({
             by_value_0({
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveOnlyImpl::move_from(&__v.as_pointer(), { e.as_pointer() });
+                MoveConstructible::move_constructor(&__v.as_pointer(), { e.as_pointer() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)
@@ -142,7 +202,7 @@ fn main_0() -> i32 {
     {
         let __a1 = {
             let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            MoveOnlyImpl::move_from(&__v.as_pointer(), { f.as_pointer() });
+            MoveConstructible::move_constructor(&__v.as_pointer(), { f.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         vec_.push(__a1)
@@ -162,7 +222,7 @@ fn main_0() -> i32 {
     let t: Value<ThrowingMove> = Rc::new(RefCell::new(<ThrowingMove>::zero_init()));
     ThrowingMoveImpl::construct(&t.as_pointer(), { 1 });
     let t1: Value<ThrowingMove> = Rc::new(RefCell::new(<ThrowingMove>::zero_init()));
-    ThrowingMoveImpl::copy_from(&t1.as_pointer(), { t.as_pointer() });
+    CopyConstructible::copy_constructor(&t1.as_pointer(), { t.as_pointer() });
     assert!(({ (*t1.borrow()).v } == 1));
     assert!(({ (*t1.borrow()).copies } == 1));
     assert!(({ (*t1.borrow()).moves } == 0));
@@ -170,7 +230,7 @@ fn main_0() -> i32 {
     let n: Value<NoexceptMove> = Rc::new(RefCell::new(<NoexceptMove>::zero_init()));
     NoexceptMoveImpl::construct(&n.as_pointer(), { 2 });
     let n1: Value<NoexceptMove> = Rc::new(RefCell::new(<NoexceptMove>::zero_init()));
-    NoexceptMoveImpl::move_from(&n1.as_pointer(), { n.as_pointer() });
+    MoveConstructible::move_constructor(&n1.as_pointer(), { n.as_pointer() });
     assert!(({ (*n1.borrow()).v } == 2));
     assert!(({ (*n1.borrow()).copies } == 0));
     assert!(({ (*n1.borrow()).moves } == 1));
@@ -178,7 +238,7 @@ fn main_0() -> i32 {
     let g: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
     MoveOnlyImpl::construct(&g.as_pointer(), { 3 });
     let g1: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-    MoveOnlyImpl::move_from(&g1.as_pointer(), { g.as_pointer() });
+    MoveConstructible::move_constructor(&g1.as_pointer(), { g.as_pointer() });
     assert!(({ (*g1.borrow()).v } == 3));
     assert!(({ (*g.borrow()).v } == 0));
     return 0;
@@ -201,21 +261,14 @@ impl ConstMoveImpl for Ptr<ConstMove> {
 }
 pub trait MoveOnlyImpl {
     fn construct(&self, v: i32);
-    fn move_from(&self, o: Ptr<MoveOnly>);
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
     }
-    fn move_from(&self, o: Ptr<MoveOnly>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!(o, v).write(0);
-    }
 }
 pub trait NoexceptMoveImpl {
     fn construct(&self, v: i32);
-    fn copy_from(&self, o: Ptr<NoexceptMove>);
-    fn move_from(&self, o: Ptr<NoexceptMove>);
 }
 impl NoexceptMoveImpl for Ptr<NoexceptMove> {
     fn construct(&self, mut v: i32) {
@@ -223,39 +276,15 @@ impl NoexceptMoveImpl for Ptr<NoexceptMove> {
         field!((*self), copies).write(0);
         field!((*self), moves).write(0);
     }
-    fn copy_from(&self, o: Ptr<NoexceptMove>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!((*self), copies).write((o.with(|__s| __s.copies) + 1));
-        field!((*self), moves).write(o.with(|__s| __s.moves));
-    }
-    fn move_from(&self, o: Ptr<NoexceptMove>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!((*self), copies).write(o.with(|__s| __s.copies));
-        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
-        field!(o, v).write(0);
-    }
 }
 pub trait ThrowingMoveImpl {
     fn construct(&self, v: i32);
-    fn copy_from(&self, o: Ptr<ThrowingMove>);
-    fn move_from(&self, o: Ptr<ThrowingMove>);
 }
 impl ThrowingMoveImpl for Ptr<ThrowingMove> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
         field!((*self), copies).write(0);
         field!((*self), moves).write(0);
-    }
-    fn copy_from(&self, o: Ptr<ThrowingMove>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!((*self), copies).write((o.with(|__s| __s.copies) + 1));
-        field!((*self), moves).write(o.with(|__s| __s.moves));
-    }
-    fn move_from(&self, o: Ptr<ThrowingMove>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!((*self), copies).write(o.with(|__s| __s.copies));
-        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
-        field!(o, v).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {}

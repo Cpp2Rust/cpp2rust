@@ -12,7 +12,17 @@ pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct Tracked {
     pub v: i32,
@@ -25,12 +35,16 @@ impl Tracked {
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write(0);
     }
-    pub unsafe fn copy_from(&mut self, o: *const Tracked) {
+}
+impl CopyConstructibleUnsafe for Tracked {
+    unsafe fn copy_constructor(&mut self, o: *const Tracked) {
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((((*o).copies) + (1)));
         (&raw mut self.moves).write((*o).moves);
     }
-    pub unsafe fn move_from(&mut self, o: *mut Tracked) {
+}
+impl MoveConstructibleUnsafe for Tracked {
+    unsafe fn move_constructor(&mut self, o: *mut Tracked) {
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((*o).copies);
         (&raw mut self.moves).write((((*o).moves) + (1)));
@@ -41,7 +55,7 @@ impl Clone for Tracked {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::copy_from(&mut __v, self as *const Tracked);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Tracked);
             __v
         }
     }
@@ -61,7 +75,7 @@ pub unsafe fn chosen_overload_3(_a0: *mut i32) -> Overload {
 pub unsafe fn copy_or_move_into_param_4(mut t: Tracked) -> Tracked {
     return {
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::move_from(&mut __v, { &mut t });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut t });
         __v
     };
 }
@@ -85,7 +99,7 @@ unsafe fn main_0() -> i32 {
     let mut moved: Tracked = (unsafe {
         copy_or_move_into_param_4({
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::move_from(&mut __v, { &mut b });
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut b });
             __v
         })
     });
@@ -98,7 +112,7 @@ unsafe fn main_0() -> i32 {
     let mut copied: Tracked = (unsafe {
         copy_or_move_into_param_4({
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::copy_from(&mut __v, { &c });
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, { &c });
             __v
         })
     });

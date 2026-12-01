@@ -13,6 +13,17 @@ public:
   int v;
 };
 
+class M {
+public:
+  M(int x);
+  M(M &&);
+  M(const M &);
+
+  int v;
+};
+
+int move_m(int x);
+
 class Base {
 public:
   virtual ~Base() {}

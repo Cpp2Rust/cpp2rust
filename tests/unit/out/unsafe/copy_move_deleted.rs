@@ -8,7 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe, Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct NoCopy {
@@ -18,18 +18,22 @@ impl NoCopy {
     pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
-    pub unsafe fn move_from(&mut self, o: *mut NoCopy) {
+}
+impl MoveConstructibleUnsafe for NoCopy {
+    unsafe fn move_constructor(&mut self, o: *mut NoCopy) {
         (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
-    pub unsafe fn move_assign(&mut self, o: *mut NoCopy) -> *mut NoCopy {
+}
+impl MoveAssignableUnsafe for NoCopy {
+    unsafe fn move_assign(&mut self, o: *mut NoCopy) -> *mut NoCopy {
         self.v = (*o).v;
         (*o).v = 0;
         return &mut (*(self as *mut NoCopy));
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe)]
 pub struct PrivateCopy {
     pub v: i32,
 }
@@ -37,11 +41,15 @@ impl PrivateCopy {
     pub unsafe fn construct(&mut self) {
         (&raw mut self.v).write(0);
     }
-    pub unsafe fn move_from(&mut self, o: *mut PrivateCopy) {
+}
+impl MoveConstructibleUnsafe for PrivateCopy {
+    unsafe fn move_constructor(&mut self, o: *mut PrivateCopy) {
         (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
-    pub unsafe fn move_assign(&mut self, o: *mut PrivateCopy) -> *mut PrivateCopy {
+}
+impl MoveAssignableUnsafe for PrivateCopy {
+    unsafe fn move_assign(&mut self, o: *mut PrivateCopy) -> *mut PrivateCopy {
         self.v = (*o).v;
         (*o).v = 0;
         return &mut (*(self as *mut PrivateCopy));
@@ -59,7 +67,7 @@ impl Default for PrivateCopy {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
 pub struct Immovable {
     pub v: i32,
 }
@@ -80,39 +88,43 @@ impl Default for Immovable {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
 pub struct Container {
     pub inner: NoCopy,
     pub tag: i32,
 }
-impl Container {
-    pub unsafe fn move_from(&mut self, _a0: *mut Container) {
+impl MoveConstructibleUnsafe for Container {
+    unsafe fn move_constructor(&mut self, _a0: *mut Container) {
         (&raw mut self.inner).write({
             let mut __v: NoCopy = <NoCopy>::zero_init();
-            NoCopy::move_from(&mut __v, { &mut (*_a0).inner });
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*_a0).inner });
             __v
         });
         (&raw mut self.tag).write((*_a0).tag);
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Container) -> *mut Container {
+}
+impl MoveAssignableUnsafe for Container {
+    unsafe fn move_assign(&mut self, _a0: *mut Container) -> *mut Container {
         (unsafe {
             let _o: *mut NoCopy = &mut (*_a0).inner;
-            NoCopy::move_assign(&mut self.inner, _o)
+            MoveAssignableUnsafe::move_assign(&mut self.inner, _o)
         });
         self.tag = (*_a0).tag;
         return &mut (*(self as *mut Container));
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
 pub struct VecHolder {
     pub items: Vec<NoCopy>,
 }
-impl VecHolder {
-    pub unsafe fn move_from(&mut self, _a0: *mut VecHolder) {
+impl MoveConstructibleUnsafe for VecHolder {
+    unsafe fn move_constructor(&mut self, _a0: *mut VecHolder) {
         (&raw mut self.items).write(std::mem::take(&mut (*_a0).items));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut VecHolder) -> *mut VecHolder {
+}
+impl MoveAssignableUnsafe for VecHolder {
+    unsafe fn move_assign(&mut self, _a0: *mut VecHolder) -> *mut VecHolder {
         {
             self.items = std::mem::take(&mut (*_a0).items);
         };
@@ -135,9 +147,9 @@ unsafe fn main_0() -> i32 {
     let mut a: NoCopy = <NoCopy>::zero_init();
     NoCopy::construct(&mut a, { 1 });
     let mut b: NoCopy = <NoCopy>::zero_init();
-    NoCopy::move_from(&mut b, { &mut a });
+    MoveConstructibleUnsafe::move_constructor(&mut b, { &mut a });
     assert!(((b.v) == (1)) && ((a.v) == (0)));
-    (unsafe { NoCopy::move_assign(&mut a, &mut b) });
+    (unsafe { MoveAssignableUnsafe::move_assign(&mut a, &mut b) });
     assert!(((a.v) == (1)) && ((b.v) == (0)));
     (unsafe { bump_0((&mut a as *mut NoCopy)) });
     assert!(((a.v) == (2)));
@@ -145,9 +157,9 @@ unsafe fn main_0() -> i32 {
     PrivateCopy::construct(&mut p);
     p.v = 3;
     let mut q: PrivateCopy = <PrivateCopy>::zero_init();
-    PrivateCopy::move_from(&mut q, { &mut p });
+    MoveConstructibleUnsafe::move_constructor(&mut q, { &mut p });
     assert!(((q.v) == (3)) && ((p.v) == (0)));
-    (unsafe { PrivateCopy::move_assign(&mut p, &mut q) });
+    (unsafe { MoveAssignableUnsafe::move_assign(&mut p, &mut q) });
     assert!(((p.v) == (3)) && ((q.v) == (0)));
     let mut im: Immovable = <Immovable>::zero_init();
     Immovable::construct(&mut im);
@@ -164,12 +176,22 @@ unsafe fn main_0() -> i32 {
         tag: 7,
     };
     let mut d: Container = <Container>::zero_init();
-    Container::move_from(&mut d, { &mut c });
+    MoveConstructibleUnsafe::move_constructor(&mut d, { &mut c });
     assert!((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0)));
     let mut h: VecHolder = <VecHolder>::default();
     let mut h2: VecHolder = <VecHolder>::zero_init();
-    VecHolder::move_from(&mut h2, { &mut h });
+    MoveConstructibleUnsafe::move_constructor(&mut h2, { &mut h });
     assert!(((h2.items.len()) == (0_usize)));
     return 0;
+}
+impl CopyAssignableUnsafe for PrivateCopy {
+    unsafe fn copy_assign(&mut self, _: *const Self) -> *mut Self {
+        unreachable!("PrivateCopy::copy_assign is never defined")
+    }
+}
+impl CopyConstructibleUnsafe for PrivateCopy {
+    unsafe fn copy_constructor(&mut self, _: *const Self) {
+        unreachable!("PrivateCopy::copy_constructor is never defined")
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

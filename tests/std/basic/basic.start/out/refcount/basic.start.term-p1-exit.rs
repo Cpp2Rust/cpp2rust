@@ -6,11 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]
     pub tag: i32,
+}
+impl Destructible for Tracker {
+    fn destroy(this: &Ptr<Self>) {
+        printf!(b"destroy %d\n", (*this).with(|__s| __s.tag));
+    }
 }
 thread_local!(
     pub static global_0: Value<Tracker> = {
@@ -20,7 +25,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_0.with(Value::clone).as_pointer())
+            Destructible::destroy(&global_0.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -32,7 +37,7 @@ pub fn exit_from_nested_call_1() {
     let automatic: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
     TrackerImpl::construct(&automatic.as_pointer(), { 3 });
     let _dtor_automatic = std::mem::DropGuard::new(automatic.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(&__p.as_pointer())
     });
     libcc2rs::cpp2rust_exit(0);
 }
@@ -44,7 +49,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(local_static_2.with(Value::clone).as_pointer())
+            Destructible::destroy(&local_static_2.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -60,15 +65,11 @@ fn main_0() -> i32 {
 }
 pub trait TrackerImpl {
     fn construct(&self, tag: i32);
-    fn destructor(&self);
 }
 impl TrackerImpl for Ptr<Tracker> {
     fn construct(&self, mut tag: i32) {
         field!((*self), tag).write(tag);
         printf!(b"construct %d\n", tag);
-    }
-    fn destructor(&self) {
-        printf!(b"destroy %d\n", (*self).with(|__s| __s.tag));
     }
 }
 pub fn __cpp2rust_init_globals() {

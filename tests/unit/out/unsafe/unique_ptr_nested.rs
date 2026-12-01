@@ -7,21 +7,32 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Inner {
     pub x: i32,
     pub y: i32,
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, Default)]
 pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }
-impl Outer {
-    pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
+impl MoveConstructibleUnsafe for Outer {
+    unsafe fn move_constructor(&mut self, _a0: *mut Outer) {
         (&raw mut self.inner).write((*_a0).inner.take());
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
+}
+impl MoveAssignableUnsafe for Outer {
+    unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {
             self.inner = (*_a0).inner.take();
         };

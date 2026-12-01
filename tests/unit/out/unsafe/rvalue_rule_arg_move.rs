@@ -13,9 +13,10 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MoveCtorUnsafe,
     CppFromUnsafe,
-    CopyAssignUnsafe,
+    DestructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -26,15 +27,21 @@ impl Elem {
     pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
-    pub unsafe fn copy_from(&mut self, o: *const Elem) {
+}
+impl CopyConstructibleUnsafe for Elem {
+    unsafe fn copy_constructor(&mut self, o: *const Elem) {
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn move_from(&mut self, o: *mut Elem) {
+}
+impl MoveConstructibleUnsafe for Elem {
+    unsafe fn move_constructor(&mut self, o: *mut Elem) {
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
-    pub unsafe fn copy_assign(&mut self, _a0: *const Elem) -> *mut Elem {
+}
+impl CopyAssignableUnsafe for Elem {
+    unsafe fn copy_assign(&mut self, _a0: *const Elem) -> *mut Elem {
         self.v = (*_a0).v;
         return &mut (*(self as *mut Elem));
     }
@@ -43,7 +50,7 @@ impl Clone for Elem {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Elem = <Elem>::zero_init();
-            Elem::copy_from(&mut __v, self as *const Elem);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Elem);
             __v
         }
     }
@@ -70,7 +77,7 @@ unsafe fn main_0() -> i32 {
             as usize;
         UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, {
             let mut __v: Elem = <Elem>::zero_init();
-            Elem::move_from(&mut __v, { &mut a });
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut a });
             __v
         }))
     };

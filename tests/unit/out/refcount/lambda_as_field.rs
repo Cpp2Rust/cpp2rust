@@ -6,12 +6,17 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
 #[byte_size(1)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     #[offset(0)]
     #[byte_size(1)]
     pub f: FnPtr<fn()>,
+}
+impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
+    fn destroy(this: &Ptr<Self>) {
+        ({ (*(*this).upgrade().deref()).f.call() });
+    }
 }
 impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     fn default() -> Self {
@@ -24,14 +29,19 @@ impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(8)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     #[offset(0)]
     #[byte_size(8)]
     pub f: FnPtr<fn()>,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
+    fn destroy(this: &Ptr<Self>) {
+        ({ (*(*this).upgrade().deref()).f.call() });
+    }
+}
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     #[offset(0)]
@@ -54,7 +64,9 @@ impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(8)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     #[offset(0)]
@@ -63,7 +75,7 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     #[offset(4)]
     pub calls: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible)]
 #[cpp_from(FnPtr<fn(i32 ,) -> i32 > , construct, value)]
 #[byte_size(8)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
@@ -72,6 +84,12 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     #[offset(4)]
     pub moves: i32,
+}
+impl MoveConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
+        field!((*this), f).write((*o.upgrade().deref()).f.move_from());
+        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
+    }
 }
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     fn default() -> Self {
@@ -118,7 +136,7 @@ fn main_0() -> i32 {
                 }),
             }));
         let _dtor_g =
-            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         assert!((count_0.with(|rc| *rc.borrow()) == 0));
     }
     assert!((count_0.with(|rc| *rc.borrow()) == 1));
@@ -150,7 +168,7 @@ fn main_0() -> i32 {
                 ),
             }));
         let _dtor_g =
-            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         assert!(({ ((*cleaned.borrow()) == 0) }));
     }
     assert!(({ ((*cleaned.borrow()) == 1) }));
@@ -208,32 +226,10 @@ fn main_0() -> i32 {
     let m2: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
         <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
     ));
-    Moving__lambda_at_lambda_as_field_cpp_64_12__Impl::move_from(&m2.as_pointer(), {
-        m.as_pointer()
-    });
+    MoveConstructible::move_constructor(&m2.as_pointer(), { m.as_pointer() });
     assert!(({ (({ (*m2.borrow()).f.call(3,) }) == 6) }));
     assert!(({ (*m2.borrow()).moves } == 1));
     return 0;
-}
-pub trait Guard__lambda_at_lambda_as_field_cpp_34_13__Impl {
-    fn destructor(&self);
-}
-impl Guard__lambda_at_lambda_as_field_cpp_34_13__Impl
-    for Ptr<Guard__lambda_at_lambda_as_field_cpp_34_13__>
-{
-    fn destructor(&self) {
-        ({ (*(*self).upgrade().deref()).f.call() });
-    }
-}
-pub trait Guard__lambda_at_lambda_as_field_cpp_45_13__Impl {
-    fn destructor(&self);
-}
-impl Guard__lambda_at_lambda_as_field_cpp_45_13__Impl
-    for Ptr<Guard__lambda_at_lambda_as_field_cpp_45_13__>
-{
-    fn destructor(&self) {
-        ({ (*(*self).upgrade().deref()).f.call() });
-    }
 }
 pub trait Holder__lambda_at_lambda_as_field_cpp_39_12__Impl {
     fn call(&self, x: i32) -> i32;
@@ -259,7 +255,6 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__Impl
 }
 pub trait Moving__lambda_at_lambda_as_field_cpp_64_12__Impl {
     fn construct(&self, f: FnPtr<fn(i32) -> i32>);
-    fn move_from(&self, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>);
 }
 impl Moving__lambda_at_lambda_as_field_cpp_64_12__Impl
     for Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>
@@ -268,10 +263,6 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__Impl
         let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
         field!((*self), f).write((*f.borrow()).copy_from());
         field!((*self), moves).write(0);
-    }
-    fn move_from(&self, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
-        field!((*self), f).write((*o.upgrade().deref()).f.move_from());
-        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 pub fn __cpp2rust_init_globals() {

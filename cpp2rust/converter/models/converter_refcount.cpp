@@ -766,7 +766,7 @@ void ConverterRefCount::AddCloneTrait(const clang::RecordDecl *decl) {
     StrCat(CreatePlacementStorage(record_name));
     StrCat(std::format("{}::{}({}, __src.as_pointer());",
                        GetConstructorPath(ctor), GetCtorName(ctor),
-                       GetPlacementReceiver()));
+                       GetPlacementReceiver("__v")));
     StrCat(TakePlacementValue());
   } else {
     for (auto ctor : cxx->ctors()) {
@@ -777,7 +777,7 @@ void ConverterRefCount::AddCloneTrait(const clang::RecordDecl *decl) {
         StrCat(CreatePlacementStorage(record_name));
         StrCat(std::format("{}::{}({}, __src.as_pointer());",
                            GetConstructorPath(ctor), GetCtorName(ctor),
-                           GetPlacementReceiver()));
+                           GetPlacementReceiver("__v")));
         StrCat(TakePlacementValue());
         break;
       }
@@ -846,6 +846,9 @@ void ConverterRefCount::EmitByteSizeAttr(const clang::RecordDecl *decl) {
 
 std::string
 ConverterRefCount::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
+  if (GetRecordTrait(decl)) {
+    return "this: &Ptr<Self>";
+  }
   return NeedsMutAccess(decl, decl->getThisType()->getPointeeType())
              ? "&mut self"
              : "&self";
@@ -981,14 +984,14 @@ void ConverterRefCount::EmitScopedDestructor(const clang::VarDecl *decl) {
   }
   StrCat(token::kSemiColon,
          std::format("let _dtor_{0} = std::mem::DropGuard::new({0}.clone(), "
-                     "|__p| Destructible::destroy(__p.as_pointer()))",
+                     "|__p| Destructible::destroy(&__p.as_pointer()))",
                      GetNamedDeclAsString(decl)));
 }
 
 std::string
 ConverterRefCount::StaticDestructorCall(const clang::VarDecl *decl) {
   return std::format(
-      "Destructible::destroy({}.with(Value::clone).as_pointer())",
+      "Destructible::destroy(&{}.with(Value::clone).as_pointer())",
       GetNamedDeclAsString(decl));
 }
 
@@ -1806,8 +1809,7 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
       method && !known) {
     if (IsMethodOnPtr(method)) {
       SetUFCSReceiver(expr->getBase(), expr->isArrow(), method);
-      StrCat(TraitName(method->getParent()), token::kDoubleColon,
-             GetMethodName(method));
+      StrCat(GetUFCSName(method), token::kDoubleColon, GetMethodName(method));
       MarkFresh();
       return false;
     }
@@ -2083,9 +2085,9 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
          token::kSemiColon);
   if (expr->isArrayForm()) {
     StrCat("for __i in (0..__p.len()).rev() { "
-           "Destructible::destroy(__p.offset(__i as isize)); }");
+           "Destructible::destroy(&__p.offset(__i as isize)); }");
   } else {
-    StrCat("Destructible::destroy(__p.clone());");
+    StrCat("Destructible::destroy(&__p);");
   }
   StrCat("__p.delete();");
   return false;
@@ -2326,7 +2328,10 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
   std::vector<const char *> attrs;
 
   if (decl->isUnion()) {
-    return {"VaArg", "FnPtrArg"};
+    std::vector<const char *> union_attrs = {"VaArg", "FnPtrArg",
+                                             "Destructible"};
+    AddCopyAndMoveDerives(decl, union_attrs);
+    return union_attrs;
   }
 
   if (RecordDerivesCopyTrait(decl)) {
@@ -2348,26 +2353,15 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
   }
   attrs.emplace_back("FnPtrArg");
 
-  if (HasMoveFromConstructor(decl)) {
-    attrs.emplace_back("MoveCtor");
-  }
-
   if (HasImplicitConversions(decl)) {
     attrs.emplace_back("CppFrom");
   }
 
-  if (HasCopyAssignOperator(decl)) {
-    attrs.emplace_back("CopyAssign");
-  }
-
-  if (HasMoveAssignOperator(decl)) {
-    attrs.emplace_back("MoveAssign");
-  }
-
-  if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      cxx && RecordNeedsDestruction(cxx)) {
+  if (!ImplementsRecordTrait(decl, kDestructible)) {
     attrs.emplace_back("Destructible");
   }
+
+  AddCopyAndMoveDerives(decl, attrs);
 
   if (RecordDerivesDefault(decl)) {
     attrs.emplace_back("Default");
@@ -2379,23 +2373,9 @@ const char *ConverterRefCount::GetConversionTraitName() const {
   return "CppFrom";
 }
 
-std::string ConverterRefCount::ConvertPtrRead(clang::QualType,
-                                              const std::string &src) {
-  return std::format("{}.read()", src);
-}
-
-std::string ConverterRefCount::ConvertPtrWrite(const std::string &dst,
-                                               const std::string &value) {
-  return std::format("{}.write({})", dst, value);
-}
-
-std::string ConverterRefCount::ConvertPointeeMethodCall(
-    const char *method, const std::string &dst, const std::string &src) {
-  return std::format("{}.{}({})", dst, method, src);
-}
-
-const char *ConverterRefCount::GetMoveCtorTraitName() const {
-  return "MoveCtor";
+const char *
+ConverterRefCount::GetCopyOrMoveTraitName(const RecordTrait &trait) const {
+  return trait.name;
 }
 
 bool ConverterRefCount::TypeDerivesDefault(clang::QualType qual_type) {
@@ -3592,9 +3572,19 @@ std::string ConverterRefCount::ConvertPointeeType(clang::QualType ptr_type) {
 
 bool ConverterRefCount::ShouldConvertMethod(const clang::CXXMethodDecl *decl) {
   if (clang::isa<clang::CXXDestructorDecl>(decl)) {
-    return IsMethodOnPtr(decl);
+    return GetRecordTrait(decl) != nullptr;
   }
   return Converter::ShouldConvertMethod(decl);
+}
+
+// TODO: every trait on a Ptr should receive `this`.
+bool ConverterRefCount::ReceivesThis() const {
+  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(curr_function_);
+  return method && GetRecordTrait(method);
+}
+
+const char *ConverterRefCount::SelfName() const {
+  return ReceivesThis() ? "this" : keyword::kSelfValue;
 }
 
 bool ConverterRefCount::ThisIsRustPtr() const {
@@ -3614,7 +3604,7 @@ void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
   if (clang::isa<clang::CXXThisExpr>(base->IgnoreParenImpCasts()) &&
       !AsLambdaOperatorCall(curr_function_)) {
     if (ThisIsRustPtr()) {
-      ufcs_receiver_ = keyword::kSelfValue;
+      ufcs_receiver_ = SelfName();
     } else {
       ufcs_receiver_ = token::kRef + ConvertPointer(base);
     }
@@ -3637,6 +3627,9 @@ void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
 
 std::string
 ConverterRefCount::GetUFCSName(const clang::CXXMethodDecl *method) const {
+  if (auto *trait = GetRecordTrait(method)) {
+    return GetCopyOrMoveTraitName(*trait);
+  }
   if (!IsMethodOnPtr(method)) {
     return GetRecordName(method->getParent());
   }
@@ -3679,6 +3672,9 @@ bool ConverterRefCount::ConvertOutOfLineMethod(clang::CXXMethodDecl *decl) {
 
 void ConverterRefCount::ConvertMethodOnPtrTraitDecl(
     clang::CXXMethodDecl *method) {
+  if (GetRecordTrait(method)) {
+    return;
+  }
   Buffer buf(*this);
   {
     ScopedValue push_fn(curr_function_, method);
@@ -3691,8 +3687,9 @@ void ConverterRefCount::ConvertMethodOnPtrTraitDecl(
 }
 
 void ConverterRefCount::ConvertMethodOnPtr(clang::CXXMethodDecl *method) {
-  if (!method->isThisDeclarationADefinition() &&
-      !clang::isa<clang::CXXConstructorDecl>(method)) {
+  if ((!method->isThisDeclarationADefinition() &&
+       !clang::isa<clang::CXXConstructorDecl>(method)) ||
+      GetRecordTrait(method)) {
     return;
   }
   Buffer buf(*this);
@@ -3731,6 +3728,10 @@ void ConverterRefCount::ConvertLateInstantiatedMethods(
       ConvertMethodOnPtr(method);
     }
   });
+  ConvertCopyOrMoveTraitImpls(decl, [](clang::CXXMethodDecl *method) {
+    return IsEmittableMethod(method) && method->hasBody() &&
+           !decl_ids_.contains(GetMethodID(method));
+  });
 }
 
 void ConverterRefCount::ConvertCXXRecordMethods(clang::CXXRecordDecl *decl) {
@@ -3755,39 +3756,39 @@ void ConverterRefCount::ConvertCXXRecordMethods(clang::CXXRecordDecl *decl) {
       ConvertMethodOnPtr(method);
     }
   });
-
-  if (!GetUserDefinedDestructor(decl) && HasFieldsNeedingDestruction(decl)) {
-    MethodsOnPtrFor(decl).trait.body +=
-        std::format("fn {}(&self);\n", kDestructorName);
-    MethodsOnPtrFor(decl).impl.body += std::format(
-        "fn {}(&self) {{ {} }}\n", kDestructorName, DestroyMembers(decl));
-  }
+  ConvertCopyOrMoveTraitImpls(decl, IsEmittableMethod);
 }
 
 std::string
 ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
-    out += std::format("Destructible::destroy(field_ptr!(self, {}));\n",
+    out += std::format("Destructible::destroy(&field_ptr!(this, {}));\n",
                        GetNamedDeclAsString(field));
   }
   return out;
 }
 
-const char *ConverterRefCount::GetConstructorSelf() const { return "&self"; }
+const char *ConverterRefCount::GetConstructorSelf() const {
+  return ReceivesThis() ? "this: &Ptr<Self>" : "&self";
+}
 
 std::string
 ConverterRefCount::ConvertConstructorFieldWrite(const std::string &field_name,
                                                 const std::string &value) {
-  return std::format("field!((*self), {}).write({});", field_name, value);
+  return std::format("field!((*{}), {}).write({});", SelfName(), field_name,
+                     value);
 }
 
 const char *ConverterRefCount::GetConstructorWrite() const {
-  return "self.write";
+  return ReceivesThis() ? "this.write" : "self.write";
 }
 
 std::string ConverterRefCount::GetConstructorPath(
     const clang::CXXConstructorDecl *ctor) const {
+  if (auto *trait = GetRecordTrait(ctor)) {
+    return GetCopyOrMoveTraitName(*trait);
+  }
   return TraitName(ctor->getParent());
 }
 
@@ -3798,8 +3799,13 @@ std::string ConverterRefCount::CreatePlacementStorage(
       record_name);
 }
 
-const char *ConverterRefCount::GetPlacementReceiver() const {
-  return "&__v.as_pointer()";
+std::string
+ConverterRefCount::GetPlacementReceiver(std::string_view storage) const {
+  return std::format("&{}.as_pointer()", storage);
+}
+
+std::string ConverterRefCount::ZeroInitStorage(clang::CXXConstructExpr *expr) {
+  return BoxValue(Converter::ZeroInitStorage(expr));
 }
 
 const char *ConverterRefCount::TakePlacementValue() const {
@@ -3819,7 +3825,7 @@ bool ConverterRefCount::VisitCXXThisExpr(
     }
     return false;
   }
-  StrCat("(*", keyword::kSelfValue, ')');
+  StrCat("(*", SelfName(), ')');
   MarkNotFresh();
   return false;
 }

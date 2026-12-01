@@ -12,11 +12,17 @@ thread_local!(
 thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
+}
+impl Destructible for S {
+    fn destroy(this: &Ptr<Self>) {
+        (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
+        last_1.with(|rc| *rc.borrow_mut() = (*this).with(|__s| __s.v));
+    }
 }
 pub fn by_value_2(s: S) -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(s));
@@ -27,7 +33,18 @@ pub fn with_default_3(s: S) -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(s));
     return { (*s.borrow()).v };
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
@@ -41,7 +58,7 @@ fn main_0() -> i32 {
     {
         let s: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
         let _dtor_s =
-            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         assert!((({ by_value_2({ (*s.borrow()).clone() },) }) == 1));
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 1)
@@ -81,15 +98,6 @@ impl HolderImpl for Ptr<Holder> {
     fn add(&self, s: S) -> i32 {
         let s: Value<S> = Rc::new(RefCell::new(s));
         return ((*self).with(|__s| __s.v) + { (*s.borrow()).v });
-    }
-}
-pub trait SImpl {
-    fn destructor(&self);
-}
-impl SImpl for Ptr<S> {
-    fn destructor(&self) {
-        (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
-        last_1.with(|rc| *rc.borrow_mut() = (*self).with(|__s| __s.v));
     }
 }
 pub fn __cpp2rust_init_globals() {

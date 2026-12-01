@@ -258,9 +258,7 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
                 )).copy_capture(),)* }
             },
             quote! {
-                use ::libcc2rs::__capture::{
-                    MoveClone as _, MoveElems as _, MoveNone as _, MoveWithCtor as _,
-                };
+                use ::libcc2rs::__capture::{MoveClone as _, MoveNone as _, MoveWithCtor as _};
                 __Lambda { #(#names: (&&&&::libcc2rs::__capture::Capture(
                     &self.#names
                 )).move_capture(),)* }

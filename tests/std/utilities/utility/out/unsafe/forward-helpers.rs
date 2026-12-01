@@ -15,7 +15,17 @@ pub unsafe fn test_0() {
     assert!(((value) == (2)));
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct p6_forward_like_Movable {
     pub value: i32,
@@ -24,10 +34,14 @@ impl p6_forward_like_Movable {
     pub unsafe fn construct(&mut self, mut value: i32) {
         (&raw mut self.value).write(value);
     }
-    pub unsafe fn copy_from(&mut self, other: *const p6_forward_like_Movable) {
+}
+impl CopyConstructibleUnsafe for p6_forward_like_Movable {
+    unsafe fn copy_constructor(&mut self, other: *const p6_forward_like_Movable) {
         (&raw mut self.value).write((*other).value);
     }
-    pub unsafe fn move_from(&mut self, other: *mut p6_forward_like_Movable) {
+}
+impl MoveConstructibleUnsafe for p6_forward_like_Movable {
+    unsafe fn move_constructor(&mut self, other: *mut p6_forward_like_Movable) {
         (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
@@ -36,21 +50,34 @@ impl Clone for p6_forward_like_Movable {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
-            p6_forward_like_Movable::copy_from(&mut __v, self as *const p6_forward_like_Movable);
+            CopyConstructibleUnsafe::copy_constructor(
+                &mut __v,
+                self as *const p6_forward_like_Movable,
+            );
             __v
         }
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+)]
 pub struct p6_forward_like_Holder {
     pub member: p6_forward_like_Movable,
 }
-impl p6_forward_like_Holder {
-    pub unsafe fn move_from(&mut self, _a0: *mut p6_forward_like_Holder) {
+impl MoveConstructibleUnsafe for p6_forward_like_Holder {
+    unsafe fn move_constructor(&mut self, _a0: *mut p6_forward_like_Holder) {
         (&raw mut self.member).write({
             let mut __v: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
-            p6_forward_like_Movable::move_from(&mut __v, { &mut (*_a0).member });
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*_a0).member });
             __v
         });
     }
@@ -71,14 +98,14 @@ impl Default for p6_forward_like_Holder {
 pub unsafe fn take_1(self_: *mut p6_forward_like_Holder) -> p6_forward_like_Movable {
     return {
         let mut __v: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
-        p6_forward_like_Movable::copy_from(&mut __v, { &(*self_).member });
+        CopyConstructibleUnsafe::copy_constructor(&mut __v, { &(*self_).member });
         __v
     };
 }
 pub unsafe fn take_2(self_: *mut p6_forward_like_Holder) -> p6_forward_like_Movable {
     return {
         let mut __v: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
-        p6_forward_like_Movable::move_from(&mut __v, { &mut (*self_).member });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*self_).member });
         __v
     };
 }
@@ -90,7 +117,7 @@ pub unsafe fn test_3() {
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct p9_move_Movable {
     pub value: i32,
@@ -99,7 +126,9 @@ impl p9_move_Movable {
     pub unsafe fn construct(&mut self, mut value: i32) {
         (&raw mut self.value).write(value);
     }
-    pub unsafe fn move_from(&mut self, other: *mut p9_move_Movable) {
+}
+impl MoveConstructibleUnsafe for p9_move_Movable {
+    unsafe fn move_constructor(&mut self, other: *mut p9_move_Movable) {
         (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
@@ -117,7 +146,7 @@ pub unsafe fn test_4() {
     let mut source: p9_move_Movable = <p9_move_Movable>::zero_init();
     p9_move_Movable::construct(&mut source, { 3 });
     let mut destination: p9_move_Movable = <p9_move_Movable>::zero_init();
-    p9_move_Movable::move_from(&mut destination, { &mut source });
+    MoveConstructibleUnsafe::move_constructor(&mut destination, { &mut source });
     assert!(((destination.value) == (3)) && ((source.value) == (0)));
     let mut strings: Vec<Vec<libc::c_char>> = Vec::new();
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -140,7 +169,16 @@ pub unsafe fn test_4() {
     );
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct p10_forward_in_template_A {
     pub value: i32,
@@ -153,12 +191,16 @@ impl p10_forward_in_template_A {
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write(0);
     }
-    pub unsafe fn copy_from(&mut self, other: *const p10_forward_in_template_A) {
+}
+impl CopyConstructibleUnsafe for p10_forward_in_template_A {
+    unsafe fn copy_constructor(&mut self, other: *const p10_forward_in_template_A) {
         (&raw mut self.value).write((*other).value);
         (&raw mut self.copies).write((((*other).copies) + (1)));
         (&raw mut self.moves).write(0);
     }
-    pub unsafe fn move_from(&mut self, other: *mut p10_forward_in_template_A) {
+}
+impl MoveConstructibleUnsafe for p10_forward_in_template_A {
+    unsafe fn move_constructor(&mut self, other: *mut p10_forward_in_template_A) {
         (&raw mut self.value).write((*other).value);
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write((((*other).moves) + (1)));
@@ -169,7 +211,7 @@ impl Clone for p10_forward_in_template_A {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: p10_forward_in_template_A = <p10_forward_in_template_A>::zero_init();
-            p10_forward_in_template_A::copy_from(
+            CopyConstructibleUnsafe::copy_constructor(
                 &mut __v,
                 self as *const p10_forward_in_template_A,
             );
@@ -185,14 +227,14 @@ impl Default for p10_forward_in_template_A {
 pub unsafe fn make_5(source: *mut p10_forward_in_template_A) -> p10_forward_in_template_A {
     return {
         let mut __v: p10_forward_in_template_A = <p10_forward_in_template_A>::zero_init();
-        p10_forward_in_template_A::copy_from(&mut __v, { source });
+        CopyConstructibleUnsafe::copy_constructor(&mut __v, { source });
         __v
     };
 }
 pub unsafe fn make_6(source: *mut p10_forward_in_template_A) -> p10_forward_in_template_A {
     return {
         let mut __v: p10_forward_in_template_A = <p10_forward_in_template_A>::zero_init();
-        p10_forward_in_template_A::move_from(&mut __v, { source });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { source });
         __v
     };
 }
@@ -207,7 +249,17 @@ pub unsafe fn test_7() {
     assert!(((a.value) == (0)));
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct p11_move_if_noexcept_NoexceptMove {
     pub value: i32,
@@ -216,10 +268,14 @@ impl p11_move_if_noexcept_NoexceptMove {
     pub unsafe fn construct(&mut self, mut value: i32) {
         (&raw mut self.value).write(value);
     }
-    pub unsafe fn copy_from(&mut self, other: *const p11_move_if_noexcept_NoexceptMove) {
+}
+impl CopyConstructibleUnsafe for p11_move_if_noexcept_NoexceptMove {
+    unsafe fn copy_constructor(&mut self, other: *const p11_move_if_noexcept_NoexceptMove) {
         (&raw mut self.value).write((*other).value);
     }
-    pub unsafe fn move_from(&mut self, other: *mut p11_move_if_noexcept_NoexceptMove) {
+}
+impl MoveConstructibleUnsafe for p11_move_if_noexcept_NoexceptMove {
+    unsafe fn move_constructor(&mut self, other: *mut p11_move_if_noexcept_NoexceptMove) {
         (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
@@ -229,7 +285,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
         unsafe {
             let mut __v: p11_move_if_noexcept_NoexceptMove =
                 <p11_move_if_noexcept_NoexceptMove>::zero_init();
-            p11_move_if_noexcept_NoexceptMove::copy_from(
+            CopyConstructibleUnsafe::copy_constructor(
                 &mut __v,
                 self as *const p11_move_if_noexcept_NoexceptMove,
             );
@@ -238,7 +294,17 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     }
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct p11_move_if_noexcept_ThrowingMove {
     pub value: i32,
@@ -247,10 +313,14 @@ impl p11_move_if_noexcept_ThrowingMove {
     pub unsafe fn construct(&mut self, mut value: i32) {
         (&raw mut self.value).write(value);
     }
-    pub unsafe fn copy_from(&mut self, other: *const p11_move_if_noexcept_ThrowingMove) {
+}
+impl CopyConstructibleUnsafe for p11_move_if_noexcept_ThrowingMove {
+    unsafe fn copy_constructor(&mut self, other: *const p11_move_if_noexcept_ThrowingMove) {
         (&raw mut self.value).write((*other).value);
     }
-    pub unsafe fn move_from(&mut self, other: *mut p11_move_if_noexcept_ThrowingMove) {
+}
+impl MoveConstructibleUnsafe for p11_move_if_noexcept_ThrowingMove {
+    unsafe fn move_constructor(&mut self, other: *mut p11_move_if_noexcept_ThrowingMove) {
         (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
@@ -260,7 +330,7 @@ impl Clone for p11_move_if_noexcept_ThrowingMove {
         unsafe {
             let mut __v: p11_move_if_noexcept_ThrowingMove =
                 <p11_move_if_noexcept_ThrowingMove>::zero_init();
-            p11_move_if_noexcept_ThrowingMove::copy_from(
+            CopyConstructibleUnsafe::copy_constructor(
                 &mut __v,
                 self as *const p11_move_if_noexcept_ThrowingMove,
             );
@@ -274,14 +344,14 @@ pub unsafe fn test_8() {
     p11_move_if_noexcept_NoexceptMove::construct(&mut moved_from, { 1 });
     let mut moved: p11_move_if_noexcept_NoexceptMove =
         <p11_move_if_noexcept_NoexceptMove>::zero_init();
-    p11_move_if_noexcept_NoexceptMove::move_from(&mut moved, { &mut moved_from });
+    MoveConstructibleUnsafe::move_constructor(&mut moved, { &mut moved_from });
     assert!(((moved.value) == (1)) && ((moved_from.value) == (0)));
     let mut copied_from: p11_move_if_noexcept_ThrowingMove =
         <p11_move_if_noexcept_ThrowingMove>::zero_init();
     p11_move_if_noexcept_ThrowingMove::construct(&mut copied_from, { 2 });
     let mut copied: p11_move_if_noexcept_ThrowingMove =
         <p11_move_if_noexcept_ThrowingMove>::zero_init();
-    p11_move_if_noexcept_ThrowingMove::copy_from(&mut copied, { &copied_from });
+    CopyConstructibleUnsafe::copy_constructor(&mut copied, { &copied_from });
     assert!(((copied.value) == (2)) && ((copied_from.value) == (2)));
 }
 pub fn main() {

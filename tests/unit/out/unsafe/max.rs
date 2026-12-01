@@ -17,7 +17,15 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))[(i) as usize];
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyAssignUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    MovableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct Bag {
     pub n: i32,
@@ -26,11 +34,15 @@ impl Bag {
     pub unsafe fn construct(&mut self, mut n: i32) {
         (&raw mut self.n).write(n);
     }
-    pub unsafe fn copy_from(&mut self, o: *const Bag) {
+}
+impl CopyConstructibleUnsafe for Bag {
+    unsafe fn copy_constructor(&mut self, o: *const Bag) {
         (&raw mut self.n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
-    pub unsafe fn copy_assign(&mut self, _a0: *const Bag) -> *mut Bag {
+}
+impl CopyAssignableUnsafe for Bag {
+    unsafe fn copy_assign(&mut self, _a0: *const Bag) -> *mut Bag {
         self.n = (*_a0).n;
         return &mut (*(self as *mut Bag));
     }
@@ -66,7 +78,7 @@ impl Clone for Bag {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Bag = <Bag>::zero_init();
-            Bag::copy_from(&mut __v, self as *const Bag);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Bag);
             __v
         }
     }

@@ -14,3 +14,6 @@ impl<T: 'static> FnPtrArg for Vec<T> {
         record_from_repr(r)
     }
 }
+
+crate::constructor::impl_copy_by_clone!(<T> Vec<T>);
+crate::constructor::impl_move_by_take!(<T> Vec<T>);

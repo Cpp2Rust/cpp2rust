@@ -6,13 +6,22 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(16)]
 pub struct Element {
     #[offset(0)]
     pub id: i64,
     #[offset(8)]
     pub value: i64,
+}
+impl Destructible for Element {
+    fn destroy(this: &Ptr<Self>) {
+        printf!(
+            b"%ld:%ld ",
+            (*this).with(|__s| __s.id),
+            (*this).with(|__s| __s.value)
+        );
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -36,23 +45,11 @@ fn main_0() -> i32 {
     {
         let __p = a;
         for __i in (0..__p.len()).rev() {
-            Destructible::destroy(__p.offset(__i as isize));
+            Destructible::destroy(&__p.offset(__i as isize));
         }
         __p.delete();
     };
     printf!(b"\n");
     return 0;
-}
-pub trait ElementImpl {
-    fn destructor(&self);
-}
-impl ElementImpl for Ptr<Element> {
-    fn destructor(&self) {
-        printf!(
-            b"%ld:%ld ",
-            (*self).with(|__s| __s.id),
-            (*self).with(|__s| __s.value)
-        );
-    }
 }
 pub fn __cpp2rust_init_globals() {}
