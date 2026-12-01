@@ -6,18 +6,41 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Chain {
     #[offset(0)]
     pub v: i32,
 }
+impl CopyConstructible for Chain {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Chain>) {
+        field!((*this), v).write((o.with(|__s| __s.v) + 100));
+    }
+}
+impl MoveConstructible for Chain {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Chain>) {
+        field!((*this), v).write((o.with(|__s| __s.v) + 1));
+        field!(o, v).write(0);
+    }
+}
 impl Clone for Chain {
     fn clone(&self) -> Self {
         let __src: Value<Chain> = Rc::new(RefCell::new(Chain { v: self.v.clone() }));
         let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        ChainImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -43,7 +66,7 @@ fn main_0() -> i32 {
     }));
     let mut b: Chain = {
         let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        ChainImpl::move_from(&__v.as_pointer(), {
+        MoveConstructible::move_constructor(&__v.as_pointer(), {
             ({ ChainImpl::add_5(&({ ChainImpl::add_5(&b0.as_pointer(), 1) }), 1) })
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -73,7 +96,7 @@ fn main_0() -> i32 {
         (({
             consume_0({
                 let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-                ChainImpl::move_from(&__v.as_pointer(), {
+                MoveConstructible::move_constructor(&__v.as_pointer(), {
                     ({ ChainImpl::self_(&g.as_pointer()) })
                 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -91,8 +114,6 @@ fn main_0() -> i32 {
 }
 pub trait ChainImpl {
     fn construct(&self, v: i32);
-    fn copy_from(&self, o: Ptr<Chain>);
-    fn move_from(&self, o: Ptr<Chain>);
     fn add_4(&self, n: i32) -> Ptr<Chain>;
     fn add_5(&self, n: i32) -> Ptr<Chain>;
     fn take(&self) -> Chain;
@@ -102,13 +123,6 @@ pub trait ChainImpl {
 impl ChainImpl for Ptr<Chain> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-    fn copy_from(&self, o: Ptr<Chain>) {
-        field!((*self), v).write((o.with(|__s| __s.v) + 100));
-    }
-    fn move_from(&self, o: Ptr<Chain>) {
-        field!((*self), v).write((o.with(|__s| __s.v) + 1));
-        field!(o, v).write(0);
     }
     fn add_4(&self, mut n: i32) -> Ptr<Chain> {
         {
@@ -125,14 +139,14 @@ impl ChainImpl for Ptr<Chain> {
     fn take(&self) -> Chain {
         return {
             let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-            ChainImpl::move_from(&__v.as_pointer(), { (*self).clone() });
+            MoveConstructible::move_constructor(&__v.as_pointer(), { (*self).clone() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     }
     fn copy(&self) -> Chain {
         return {
             let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-            ChainImpl::copy_from(&__v.as_pointer(), { (*self).clone() });
+            CopyConstructible::copy_constructor(&__v.as_pointer(), { (*self).clone() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     }

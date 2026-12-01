@@ -7,7 +7,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct Chain {
     pub v: i32,
@@ -15,13 +25,6 @@ pub struct Chain {
 impl Chain {
     pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
-    }
-    pub unsafe fn copy_from(&mut self, o: *const Chain) {
-        (&raw mut self.v).write((((*o).v) + (100)));
-    }
-    pub unsafe fn move_from(&mut self, o: *mut Chain) {
-        (&raw mut self.v).write((((*o).v) + (1)));
-        (*o).v = 0;
     }
     pub unsafe fn add_4(&mut self, mut n: i32) -> *mut Chain {
         self.v += n;
@@ -34,14 +37,14 @@ impl Chain {
     pub unsafe fn take(&mut self) -> Chain {
         return {
             let mut __v: Chain = <Chain>::zero_init();
-            Chain::move_from(&mut __v, { &mut (*(self as *mut Chain)) });
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*(self as *mut Chain)) });
             __v
         };
     }
     pub unsafe fn copy(&self) -> Chain {
         return {
             let mut __v: Chain = <Chain>::zero_init();
-            Chain::copy_from(&mut __v, { &(*(self as *const Chain)) });
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, { &(*(self as *const Chain)) });
             __v
         };
     }
@@ -49,11 +52,22 @@ impl Chain {
         return &mut (*(self as *mut Chain));
     }
 }
+impl CopyConstructibleUnsafe for Chain {
+    unsafe fn copy_constructor(&mut self, o: *const Chain) {
+        (&raw mut self.v).write((((*o).v) + (100)));
+    }
+}
+impl MoveConstructibleUnsafe for Chain {
+    unsafe fn move_constructor(&mut self, o: *mut Chain) {
+        (&raw mut self.v).write((((*o).v) + (1)));
+        (*o).v = 0;
+    }
+}
 impl Clone for Chain {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Chain = <Chain>::zero_init();
-            Chain::copy_from(&mut __v, self as *const Chain);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Chain);
             __v
         }
     }
@@ -82,7 +96,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut b: Chain = {
         let mut __v: Chain = <Chain>::zero_init();
-        Chain::move_from(&mut __v, {
+        MoveConstructibleUnsafe::move_constructor(&mut __v, {
             (unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&mut b0, 1) })), 1) })
         });
         __v
@@ -107,7 +121,9 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             consume_0({
                 let mut __v: Chain = <Chain>::zero_init();
-                Chain::move_from(&mut __v, { (unsafe { Chain::self_(&mut g) }) });
+                MoveConstructibleUnsafe::move_constructor(&mut __v, {
+                    (unsafe { Chain::self_(&mut g) })
+                });
                 __v
             })
         }) == (21))

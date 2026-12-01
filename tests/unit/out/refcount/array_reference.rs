@@ -59,7 +59,18 @@ pub fn fill_and_sum_9(a: Ptr<i32>, mut v: i32, out: Ptr<i32>) {
 pub fn pick_10(s: Ptr<i8>) -> Ptr<i8> {
     return (s).clone();
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]

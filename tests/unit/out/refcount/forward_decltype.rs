@@ -9,7 +9,19 @@ use std::rc::{Rc, Weak};
 pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct Tracked {
@@ -20,6 +32,21 @@ pub struct Tracked {
     #[offset(8)]
     pub moves: i32,
 }
+impl CopyConstructible for Tracked {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
+        field!((*this), moves).write(o.with(|__s| __s.moves));
+    }
+}
+impl MoveConstructible for Tracked {
+    fn move_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+        field!((*this), v).write(o.with(|__s| __s.v));
+        field!((*this), copies).write(o.with(|__s| __s.copies));
+        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
+        field!(o, v).write(0);
+    }
+}
 impl Clone for Tracked {
     fn clone(&self) -> Self {
         let __src: Value<Tracked> = Rc::new(RefCell::new(Tracked {
@@ -28,7 +55,7 @@ impl Clone for Tracked {
             moves: self.moves.clone(),
         }));
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -122,25 +149,12 @@ fn main_0() -> i32 {
 }
 pub trait TrackedImpl {
     fn construct(&self, v: i32);
-    fn copy_from(&self, o: Ptr<Tracked>);
-    fn move_from(&self, o: Ptr<Tracked>);
 }
 impl TrackedImpl for Ptr<Tracked> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
         field!((*self), copies).write(0);
         field!((*self), moves).write(0);
-    }
-    fn copy_from(&self, o: Ptr<Tracked>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!((*self), copies).write((o.with(|__s| __s.copies) + 1));
-        field!((*self), moves).write(o.with(|__s| __s.moves));
-    }
-    fn move_from(&self, o: Ptr<Tracked>) {
-        field!((*self), v).write(o.with(|__s| __s.v));
-        field!((*self), copies).write(o.with(|__s| __s.copies));
-        field!((*self), moves).write((o.with(|__s| __s.moves) + 1));
-        field!(o, v).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {}

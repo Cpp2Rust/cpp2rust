@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(16)]
 pub struct Handler {
     #[offset(0)]
@@ -21,7 +23,18 @@ pub fn double_it_0(mut x: i32) -> i32 {
 pub fn negate_1(mut x: i32) -> i32 {
     return -x;
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(1)]
 pub struct S {}
 impl S {
@@ -35,12 +48,18 @@ impl S {
         return (x + 3);
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
     pub data_: i32,
+}
+impl MoveConstructible for MoveOnly {
+    fn move_constructor(this: &Ptr<Self>, x: Ptr<MoveOnly>) {
+        field!((*this), data_).write(x.with(|__s| __s.data_));
+        field!(x, data_).write(0);
+    }
 }
 pub fn make_move_only_2() -> MoveOnly {
     return {
@@ -97,7 +116,7 @@ fn main_0() -> i32 {
         ({
             sc.call({
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveOnlyImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
+                MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }),
@@ -108,16 +127,11 @@ fn main_0() -> i32 {
 }
 pub trait MoveOnlyImpl {
     fn construct(&self, data: i32);
-    fn move_from(&self, x: Ptr<MoveOnly>);
     fn get(&self) -> i32;
 }
 impl MoveOnlyImpl for Ptr<MoveOnly> {
     fn construct(&self, mut data: i32) {
         field!((*self), data_).write(data);
-    }
-    fn move_from(&self, x: Ptr<MoveOnly>) {
-        field!((*self), data_).write(x.with(|__s| __s.data_));
-        field!(x, data_).write(0);
     }
     fn get(&self) -> i32 {
         return (*self).with(|__s| __s.data_);

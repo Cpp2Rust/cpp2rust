@@ -7,13 +7,36 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+    Default,
 )]
 #[byte_size(24)]
 pub struct Holder {
     #[offset(0)]
     #[byte_size(24)]
     pub v: Vec<i32>,
+}
+impl MoveConstructible for Holder {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Holder>) {
+        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Holder {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Holder>) -> Ptr<Holder> {
+        field!((*this), v).with_mut(|__b0| {
+            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
 }
 pub fn write_through_0(mut p: Ptr<i32>) {
     p.write(42);
@@ -63,20 +86,5 @@ fn main_0() -> i32 {
     });
     assert!(((index!(p, 0_usize).read()) == 42));
     return 0;
-}
-pub trait HolderImpl {
-    fn move_from(&self, _a0: Ptr<Holder>);
-    fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder>;
-}
-impl HolderImpl for Ptr<Holder> {
-    fn move_from(&self, _a0: Ptr<Holder>) {
-        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<Holder>) -> Ptr<Holder> {
-        field!((*self), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        return (*self).clone();
-    }
 }
 pub fn __cpp2rust_init_globals() {}

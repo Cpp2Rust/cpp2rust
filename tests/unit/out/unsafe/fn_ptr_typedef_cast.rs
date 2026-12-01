@@ -19,7 +19,16 @@ pub unsafe fn via_size_t_return_3(mut b: u64) -> usize {
     return (b as usize);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct pair {
     pub a: i32,
     pub b: i32,

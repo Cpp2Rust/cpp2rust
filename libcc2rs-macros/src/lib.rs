@@ -3,15 +3,14 @@
 
 use proc_macro::TokenStream;
 
-mod assign;
 mod byte_repr;
+mod constructor;
 mod cpp_from;
 mod destructor;
 mod fn_ptr_arg;
 mod goto;
 mod initialization;
 mod lambda;
-mod move_ctor;
 mod record;
 mod state_machine;
 mod switch;
@@ -176,67 +175,75 @@ pub fn derive_zero_initialization_unsafe(input: TokenStream) -> TokenStream {
     initialization::expand_unsafe(input)
 }
 
-//     #[derive(MoveCtor)]
-//     pub struct S { ... }
-//     impl S {
-//         pub fn move_from(o: Ptr<S>) -> Self { ... }
-//     }
-//
-// Implements libcc2rs::MoveCtor for S with its move constructor, move_from,
-// such that lambda! moves the captures of type S with it. MoveCtorUnsafe is
-// the same for the unsafe model, whose move_from takes a *mut S.
-
-#[proc_macro_derive(MoveCtor)]
-pub fn derive_move_ctor(input: TokenStream) -> TokenStream {
-    move_ctor::expand(input, false)
+#[proc_macro_derive(CopyConstructible)]
+pub fn derive_copy_constructible(input: TokenStream) -> TokenStream {
+    constructor::expand(input, "copy", false, false)
 }
 
-#[proc_macro_derive(MoveCtorUnsafe)]
-pub fn derive_move_ctor_unsafe(input: TokenStream) -> TokenStream {
-    move_ctor::expand(input, true)
+#[proc_macro_derive(CopyConstructibleUnsafe)]
+pub fn derive_copy_constructible_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand(input, "copy", false, true)
 }
 
-//     #[derive(CopyAssign, MoveAssign)]
-//     pub struct S { ... }
-//     impl SImpl for Ptr<S> {
-//         fn copy_assign(&self, o: Ptr<S>) -> Ptr<S> { ... }
-//         fn move_assign(&self, o: Ptr<S>) -> Ptr<S> { ... }
-//     }
-//
-// Implements libcc2rs::CopyAssign and MoveAssign for S with its copy and move
-// assignment operators, such that std::swap assigns the values of type S
-// with them, as C++ does. CopyAssignUnsafe and MoveAssignUnsafe are the same
-// for the unsafe model, whose copy_assign and move_assign are methods of S.
-
-#[proc_macro_derive(CopyAssign)]
-pub fn derive_copy_assign(input: TokenStream) -> TokenStream {
-    assign::expand(input, "copy", false)
+#[proc_macro_derive(Copyable)]
+pub fn derive_copyable(input: TokenStream) -> TokenStream {
+    constructor::expand_copyable(input, false)
 }
 
-#[proc_macro_derive(CopyAssignUnsafe)]
-pub fn derive_copy_assign_unsafe(input: TokenStream) -> TokenStream {
-    assign::expand(input, "copy", true)
+#[proc_macro_derive(CopyableUnsafe)]
+pub fn derive_copyable_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand_copyable(input, true)
 }
 
-#[proc_macro_derive(MoveAssign)]
-pub fn derive_move_assign(input: TokenStream) -> TokenStream {
-    assign::expand(input, "move", false)
+#[proc_macro_derive(Movable)]
+pub fn derive_movable(input: TokenStream) -> TokenStream {
+    constructor::expand_movable(input, false)
 }
 
-#[proc_macro_derive(MoveAssignUnsafe)]
-pub fn derive_move_assign_unsafe(input: TokenStream) -> TokenStream {
-    assign::expand(input, "move", true)
+#[proc_macro_derive(MovableUnsafe)]
+pub fn derive_movable_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand_movable(input, true)
 }
 
-//     #[derive(Destructible)]
-//     pub struct S { ... }
-//     impl SImpl for Ptr<S> {
-//         fn destructor(&self) { ... }
-//     }
-//
-// Implements libcc2rs::Destructible for S with its destructor, through which
-// the translation destroys every object of type S. DestructibleUnsafe is the
-// same for the unsafe model, whose destructor is a method of S.
+#[proc_macro_derive(Swappable)]
+pub fn derive_swappable(input: TokenStream) -> TokenStream {
+    constructor::expand_swappable(input, false)
+}
+
+#[proc_macro_derive(SwappableUnsafe)]
+pub fn derive_swappable_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand_swappable(input, true)
+}
+
+#[proc_macro_derive(CopyAssignable)]
+pub fn derive_copy_assignable(input: TokenStream) -> TokenStream {
+    constructor::expand(input, "copy", true, false)
+}
+
+#[proc_macro_derive(CopyAssignableUnsafe)]
+pub fn derive_copy_assignable_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand(input, "copy", true, true)
+}
+
+#[proc_macro_derive(MoveConstructible)]
+pub fn derive_move_constructible(input: TokenStream) -> TokenStream {
+    constructor::expand(input, "move", false, false)
+}
+
+#[proc_macro_derive(MoveConstructibleUnsafe)]
+pub fn derive_move_constructible_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand(input, "move", false, true)
+}
+
+#[proc_macro_derive(MoveAssignable)]
+pub fn derive_move_assignable(input: TokenStream) -> TokenStream {
+    constructor::expand(input, "move", true, false)
+}
+
+#[proc_macro_derive(MoveAssignableUnsafe)]
+pub fn derive_move_assignable_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand(input, "move", true, true)
+}
 
 #[proc_macro_derive(Destructible)]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {

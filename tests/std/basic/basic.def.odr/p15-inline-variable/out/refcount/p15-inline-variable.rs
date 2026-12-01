@@ -18,7 +18,7 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssign, Destructible)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Movable)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -44,13 +44,30 @@ impl LifetimeTracked {
         });
     }
 }
+impl CopyConstructible for LifetimeTracked {
+    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
+        field!((*this), uses).write(0);
+        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl Destructible for LifetimeTracked {
+    fn destroy(this: &Ptr<Self>) {
+        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for LifetimeTracked {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
+        field!((*this), uses).write(_a0.with(|__s| __s.uses));
+        return (*this).clone();
+    }
+}
 impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
         let __src: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked {
             uses: self.uses.clone(),
         }));
         let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTrackedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -66,17 +83,22 @@ impl Default for LifetimeTracked {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
     pub expected: i32,
 }
+impl Destructible for AssertsDtorCountAtExit {
+    fn destroy(this: &Ptr<Self>) {
+        assert!((dtorCount_2.with(|rc| *rc.borrow()) == (*this).with(|__s| __s.expected)));
+    }
+}
 thread_local!(
     pub static check_4: Value<AssertsDtorCountAtExit> = {
         let __static = Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 1 }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(check_4.with(Value::clone).as_pointer())
+            Destructible::destroy(&check_4.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -89,7 +111,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(shared_5.with(Value::clone).as_pointer())
+            Destructible::destroy(&shared_5.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -114,42 +136,20 @@ pub fn b_use_6() {
 pub fn b_address_7() -> Ptr<LifetimeTracked> {
     return (shared_5.with(|v| v.as_pointer()));
 }
-pub trait AssertsDtorCountAtExitImpl {
-    fn destructor(&self);
-}
-impl AssertsDtorCountAtExitImpl for Ptr<AssertsDtorCountAtExit> {
-    fn destructor(&self) {
-        assert!((dtorCount_2.with(|rc| *rc.borrow()) == (*self).with(|__s| __s.expected)));
-    }
-}
 pub trait LifetimeTrackedImpl {
     fn construct(&self);
-    fn copy_from(&self, _a0: Ptr<LifetimeTracked>);
-    fn destructor(&self);
     fn use_(&self);
-    fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked>;
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
     fn construct(&self) {
         field!((*self), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    fn copy_from(&self, _a0: Ptr<LifetimeTracked>) {
-        field!((*self), uses).write(0);
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn destructor(&self) {
-        (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
-    }
     fn use_(&self) {
         field!((*self), uses).with_mut(|__v| {
             __v.prefix_inc();
         });
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn copy_assign(&self, _a0: Ptr<LifetimeTracked>) -> Ptr<LifetimeTracked> {
-        field!((*self), uses).write(_a0.with(|__s| __s.uses));
-        return (*self).clone();
     }
 }
 pub fn __cpp2rust_init_globals() {

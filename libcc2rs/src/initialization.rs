@@ -69,6 +69,20 @@ impl<T> ZeroInitialization for Vec<T> {
     }
 }
 
+impl<T> ZeroInitialization for Box<[T]> {
+    #[inline]
+    fn zero_init() -> Self {
+        Box::new([])
+    }
+}
+
+impl<K, V> ZeroInitialization for std::collections::BTreeMap<K, V> {
+    #[inline]
+    fn zero_init() -> Self {
+        std::collections::BTreeMap::new()
+    }
+}
+
 impl<T: ZeroInitialization> ZeroInitialization for Rc<RefCell<T>> {
     #[inline]
     fn zero_init() -> Self {

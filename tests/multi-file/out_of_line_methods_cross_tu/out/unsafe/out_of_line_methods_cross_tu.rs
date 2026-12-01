@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
 pub struct S {
     pub v: i32,
 }
@@ -17,7 +17,7 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, Default)]
 pub struct M {
     pub v: i32,
 }
@@ -26,13 +26,31 @@ pub unsafe trait Base {
     unsafe fn apply(&mut self, x: i32) -> i32;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Derived {
     pub factor: i32,
 }
 impl Derived {}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -63,13 +81,13 @@ unsafe fn main_0() -> i32 {
     };
     let mut n: M = {
         let mut __v: M = <M>::zero_init();
-        M::move_from(&mut __v, { &mut m });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
         __v
     };
     assert!(((n.v) == (2)));
     let mut c: M = {
         let mut __v: M = <M>::zero_init();
-        M::copy_from(&mut __v, { &n });
+        CopyConstructibleUnsafe::copy_constructor(&mut __v, { &n });
         __v
     };
     assert!(((c.v) == (3)));
@@ -98,10 +116,14 @@ impl M {
     pub unsafe fn construct(&mut self, mut x: i32) {
         (&raw mut self.v).write(x);
     }
-    pub unsafe fn move_from(&mut self, _a0: *mut M) {
+}
+impl MoveConstructibleUnsafe for M {
+    unsafe fn move_constructor(&mut self, _a0: *mut M) {
         (&raw mut self.v).write((*_a0).v);
     }
-    pub unsafe fn copy_from(&mut self, o: *const M) {
+}
+impl CopyConstructibleUnsafe for M {
+    unsafe fn copy_constructor(&mut self, o: *const M) {
         (&raw mut self.v).write((((*o).v) + (1)));
     }
 }
@@ -111,8 +133,8 @@ impl Derived {
     }
 }
 impl S {}
-impl S {
-    pub unsafe fn destructor(&mut self) {}
+impl DestructibleUnsafe for S {
+    unsafe fn destroy(&mut self) {}
 }
 impl S {
     pub unsafe fn set(&mut self, mut x: i32) {
@@ -126,8 +148,6 @@ impl S {
     }
 }
 impl M {}
-impl M {}
-impl M {}
 pub unsafe fn move_m_1(mut x: i32) -> i32 {
     let mut m: M = {
         let mut __v: M = <M>::zero_init();
@@ -136,7 +156,7 @@ pub unsafe fn move_m_1(mut x: i32) -> i32 {
     };
     let mut n: M = {
         let mut __v: M = <M>::zero_init();
-        M::move_from(&mut __v, { &mut m });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
         __v
     };
     return n.v;

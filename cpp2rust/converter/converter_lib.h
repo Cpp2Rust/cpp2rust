@@ -105,6 +105,44 @@ const char *GetCopyOrMoveName(const clang::CXXMethodDecl *method);
 bool CanUseCopyOrMoveName(const clang::CXXMethodDecl *decl,
                           const std::string &name);
 
+struct RecordTrait {
+  const char *name;
+  const char *unsafe_name;
+  const char *method;
+  const char *signature;
+  const char *unsafe_signature;
+};
+
+inline constexpr RecordTrait kCopyConstructible{
+    "CopyConstructible", "CopyConstructibleUnsafe", "copy_constructor",
+    "fn copy_constructor(_: &Ptr<Self>, _: Ptr<Self>)",
+    "unsafe fn copy_constructor(&mut self, _: *const Self)"};
+inline constexpr RecordTrait kMoveConstructible{
+    "MoveConstructible", "MoveConstructibleUnsafe", "move_constructor",
+    "fn move_constructor(_: &Ptr<Self>, _: Ptr<Self>)",
+    "unsafe fn move_constructor(&mut self, _: *mut Self)"};
+inline constexpr RecordTrait kCopyAssignable{
+    "CopyAssignable", "CopyAssignableUnsafe", "copy_assign",
+    "fn copy_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>",
+    "unsafe fn copy_assign(&mut self, _: *const Self) -> *mut Self"};
+inline constexpr RecordTrait kMoveAssignable{
+    "MoveAssignable", "MoveAssignableUnsafe", "move_assign",
+    "fn move_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>",
+    "unsafe fn move_assign(&mut self, _: *mut Self) -> *mut Self"};
+inline constexpr RecordTrait kSwappable{
+    "Swappable", "SwappableUnsafe", "swap",
+    "fn swap(_: &Ptr<Self>, _: Ptr<Self>)",
+    "unsafe fn swap(&mut self, _: *mut Self)"};
+inline constexpr RecordTrait kDestructible{
+    "Destructible", "DestructibleUnsafe", "destroy",
+    "fn destroy(_: &Ptr<Self>)", "unsafe fn destroy(&mut self)"};
+inline constexpr RecordTrait kMovable{"Movable", "MovableUnsafe", nullptr,
+                                      nullptr, nullptr};
+inline constexpr RecordTrait kCopyable{"Copyable", "CopyableUnsafe", nullptr,
+                                       nullptr, nullptr};
+
+const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
+
 bool IsUserDefinedCopyConstructor(const clang::CXXConstructorDecl *ctor);
 
 bool IsConvertibleCopyOrMoveConstructor(const clang::CXXConstructorDecl *ctor);
@@ -287,6 +325,11 @@ bool IsSameTypeComparison(const clang::FunctionDecl *fn,
 
 clang::CXXDestructorDecl *
 GetUserDefinedDestructor(const clang::CXXRecordDecl *decl);
+
+bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor);
+
+bool ImplementsRecordTrait(const clang::RecordDecl *decl,
+                           const RecordTrait &trait);
 
 bool TypeNeedsDestruction(clang::QualType type);
 

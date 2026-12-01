@@ -6,7 +6,18 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -14,7 +25,17 @@ pub struct S {
 }
 pub fn copy_0(mut copy_vector: Vec<i32>) {}
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+    Default,
 )]
 #[byte_size(48)]
 pub struct Foo {
@@ -24,6 +45,23 @@ pub struct Foo {
     #[offset(24)]
     #[byte_size(24)]
     pub b: Vec<i32>,
+}
+impl MoveConstructible for Foo {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Foo>) {
+        field!((*this), a).write(field!(_a0, a).with_mut(std::mem::take));
+        field!((*this), b).write(field!(_a0, b).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for Foo {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Foo>) -> Ptr<Foo> {
+        field!((*this), a).with_mut(|__b0| {
+            (*__b0) = field!(_a0, a).with_mut(std::mem::take);
+        });
+        field!((*this), b).with_mut(|__b0| {
+            (*__b0) = field!(_a0, b).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
 }
 pub fn exchange_1(x: Ptr<Vec<i32>>, y: Ptr<Vec<i32>>) {
     x.swap_with(&(y).clone(), |__v| __v.with_mut(std::mem::take));
@@ -609,24 +647,5 @@ fn main_0() -> i32 {
             && (after_v16[0_usize] == 0)
     );
     return 0;
-}
-pub trait FooImpl {
-    fn move_from(&self, _a0: Ptr<Foo>);
-    fn move_assign(&self, _a0: Ptr<Foo>) -> Ptr<Foo>;
-}
-impl FooImpl for Ptr<Foo> {
-    fn move_from(&self, _a0: Ptr<Foo>) {
-        field!((*self), a).write(field!(_a0, a).with_mut(std::mem::take));
-        field!((*self), b).write(field!(_a0, b).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<Foo>) -> Ptr<Foo> {
-        field!((*self), a).with_mut(|__b0| {
-            (*__b0) = field!(_a0, a).with_mut(std::mem::take);
-        });
-        field!((*self), b).with_mut(|__b0| {
-            (*__b0) = field!(_a0, b).with_mut(std::mem::take);
-        });
-        return (*self).clone();
-    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -9,7 +9,7 @@ use std::rc::Rc;
 pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct S {
@@ -28,14 +28,25 @@ impl S {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
             (unsafe { S::const_method(self) });
     }
-    pub unsafe fn destructor(&mut self) {
+}
+impl DestructibleUnsafe for S {
+    unsafe fn destroy(&mut self) {
         (unsafe { S::mut_method(self) });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
             (unsafe { S::const_method(self) });
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+)]
 #[cpp_from(i32, construct_1, value)]
 pub struct Point {
     pub x: i32,
@@ -88,7 +99,7 @@ unsafe fn main_0() -> i32 {
             __v
         };
         let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         assert!(((s.v) == (4)));
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (8)));

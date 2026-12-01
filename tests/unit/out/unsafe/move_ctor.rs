@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
 #[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
     pub v: i32,
@@ -16,13 +16,15 @@ impl MoveOnly {
     pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
-    pub unsafe fn move_from(&mut self, o: *mut MoveOnly) {
+}
+impl MoveConstructibleUnsafe for MoveOnly {
+    unsafe fn move_constructor(&mut self, o: *mut MoveOnly) {
         (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
 pub struct ConstMove {
     pub mark: i32,
 }
@@ -49,7 +51,17 @@ impl Default for ConstMove {
     }
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct ThrowingMove {
     pub v: i32,
@@ -62,12 +74,16 @@ impl ThrowingMove {
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write(0);
     }
-    pub unsafe fn copy_from(&mut self, o: *const ThrowingMove) {
+}
+impl CopyConstructibleUnsafe for ThrowingMove {
+    unsafe fn copy_constructor(&mut self, o: *const ThrowingMove) {
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((((*o).copies) + (1)));
         (&raw mut self.moves).write((*o).moves);
     }
-    pub unsafe fn move_from(&mut self, o: *mut ThrowingMove) {
+}
+impl MoveConstructibleUnsafe for ThrowingMove {
+    unsafe fn move_constructor(&mut self, o: *mut ThrowingMove) {
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((*o).copies);
         (&raw mut self.moves).write((((*o).moves) + (1)));
@@ -78,13 +94,23 @@ impl Clone for ThrowingMove {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: ThrowingMove = <ThrowingMove>::zero_init();
-            ThrowingMove::copy_from(&mut __v, self as *const ThrowingMove);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const ThrowingMove);
             __v
         }
     }
 }
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyAssignableUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct NoexceptMove {
     pub v: i32,
@@ -97,12 +123,16 @@ impl NoexceptMove {
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write(0);
     }
-    pub unsafe fn copy_from(&mut self, o: *const NoexceptMove) {
+}
+impl CopyConstructibleUnsafe for NoexceptMove {
+    unsafe fn copy_constructor(&mut self, o: *const NoexceptMove) {
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((((*o).copies) + (1)));
         (&raw mut self.moves).write((*o).moves);
     }
-    pub unsafe fn move_from(&mut self, o: *mut NoexceptMove) {
+}
+impl MoveConstructibleUnsafe for NoexceptMove {
+    unsafe fn move_constructor(&mut self, o: *mut NoexceptMove) {
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((*o).copies);
         (&raw mut self.moves).write((((*o).moves) + (1)));
@@ -113,7 +143,7 @@ impl Clone for NoexceptMove {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: NoexceptMove = <NoexceptMove>::zero_init();
-            NoexceptMove::copy_from(&mut __v, self as *const NoexceptMove);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const NoexceptMove);
             __v
         }
     }
@@ -129,7 +159,7 @@ pub unsafe fn make_1(mut v: i32) -> MoveOnly {
     };
     return {
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::move_from(&mut __v, { &mut m });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
         __v
     };
 }
@@ -147,21 +177,21 @@ unsafe fn main_0() -> i32 {
     };
     let mut b: MoveOnly = {
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::move_from(&mut __v, { &mut a });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut a });
         __v
     };
     assert!(((b.v) == (1)));
     assert!(((a.v) == (0)));
     let mut c: MoveOnly = {
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::move_from(&mut __v, { &mut b });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut b });
         __v
     };
     assert!(((c.v) == (1)));
     assert!(((b.v) == (0)));
     let mut d: MoveOnly = {
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::move_from(&mut __v, { &mut c });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut c });
         __v
     };
     assert!(((d.v) == (1)));
@@ -181,7 +211,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             by_value_0({
                 let mut __v: MoveOnly = <MoveOnly>::zero_init();
-                MoveOnly::move_from(&mut __v, { &mut e });
+                MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut e });
                 __v
             })
         }) == (5))
@@ -204,7 +234,7 @@ unsafe fn main_0() -> i32 {
     {
         let __a1 = {
             let mut __v: MoveOnly = <MoveOnly>::zero_init();
-            MoveOnly::move_from(&mut __v, { &mut f });
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut f });
             __v
         };
         vec_.push(__a1)
@@ -240,7 +270,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut t1: ThrowingMove = {
         let mut __v: ThrowingMove = <ThrowingMove>::zero_init();
-        ThrowingMove::copy_from(&mut __v, { &t });
+        CopyConstructibleUnsafe::copy_constructor(&mut __v, { &t });
         __v
     };
     assert!(((t1.v) == (1)));
@@ -254,7 +284,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut n1: NoexceptMove = {
         let mut __v: NoexceptMove = <NoexceptMove>::zero_init();
-        NoexceptMove::move_from(&mut __v, { &mut n });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut n });
         __v
     };
     assert!(((n1.v) == (2)));
@@ -268,7 +298,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut g1: MoveOnly = {
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::move_from(&mut __v, { &mut g });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut g });
         __v
     };
     assert!(((g1.v) == (3)));

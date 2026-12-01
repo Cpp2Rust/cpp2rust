@@ -8,7 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, Default)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MovableUnsafe, Default)]
 pub struct Counted {
     pub x: i32,
     pub y: i32,
@@ -18,12 +18,16 @@ impl Counted {
         (&raw mut self.x).write(x);
         (&raw mut self.y).write(y);
     }
-    pub unsafe fn copy_from(&mut self, other: *const Counted) {
+}
+impl CopyConstructibleUnsafe for Counted {
+    unsafe fn copy_constructor(&mut self, other: *const Counted) {
         (&raw mut self.x).write((((*other).x) * (2)));
         (&raw mut self.y).write((((*other).y) * (2)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn copy_assign(&mut self, _a0: *const Counted) -> *mut Counted {
+}
+impl CopyAssignableUnsafe for Counted {
+    unsafe fn copy_assign(&mut self, _a0: *const Counted) -> *mut Counted {
         self.x = (*_a0).x;
         self.y = (*_a0).y;
         return &mut (*(self as *mut Counted));
@@ -33,7 +37,7 @@ impl Clone for Counted {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Counted = <Counted>::zero_init();
-            Counted::copy_from(&mut __v, self as *const Counted);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Counted);
             __v
         }
     }
@@ -59,7 +63,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut __decomp_2: Counted = {
         let mut __v: Counted = <Counted>::zero_init();
-        Counted::copy_from(&mut __v, { &s });
+        CopyConstructibleUnsafe::copy_constructor(&mut __v, { &s });
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));

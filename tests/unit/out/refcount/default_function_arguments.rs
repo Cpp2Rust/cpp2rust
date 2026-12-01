@@ -12,7 +12,18 @@ pub fn foo_0(mut a: i32, mut b: i32) -> i32 {
 pub fn baz_1(mut a: Ptr<i32>, mut b: Ptr<i32>) -> bool {
     return ({ a } == { b });
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Copyable,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Bar {
@@ -58,7 +69,18 @@ pub fn shifted_8(mut x: i32, mut y: i32) -> i32 {
 pub fn first_9(r: Ptr<i32>) -> i32 {
     return (elem!(r, 0).read());
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Holder_int_ {
     #[offset(0)]

@@ -7,23 +7,42 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, Default)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Outer_RunInfo {
     pub block_idx: i32,
     pub num_extra_zero_runs: i32,
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
 pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
 }
-impl Outer {
-    pub unsafe fn move_from(&mut self, _a0: *mut Outer) {
+impl MoveConstructibleUnsafe for Outer {
+    unsafe fn move_constructor(&mut self, _a0: *mut Outer) {
         (&raw mut self.runs).write(std::mem::take(&mut (*_a0).runs));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
+}
+impl MoveAssignableUnsafe for Outer {
+    unsafe fn move_assign(&mut self, _a0: *mut Outer) -> *mut Outer {
         {
             self.runs = std::mem::take(&mut (*_a0).runs);
         };

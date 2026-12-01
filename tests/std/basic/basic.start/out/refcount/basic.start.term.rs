@@ -6,20 +6,41 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]
     pub tag: i32,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Default)]
+impl Destructible for Tracker {
+    fn destroy(this: &Ptr<Self>) {
+        printf!(b"destroy %d\n", (*this).with(|__s| __s.tag));
+    }
+}
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct HoldsTracker {
     #[offset(0)]
     #[byte_size(4)]
     pub member: Tracker,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+impl Destructible for HoldsTracker {
+    fn destroy(this: &Ptr<Self>) {
+        Destructible::destroy(&field_ptr!(this, member));
+    }
+}
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct TriviallyDestructible {
     #[offset(0)]
@@ -33,7 +54,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_0.with(Value::clone).as_pointer())
+            Destructible::destroy(&global_0.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -52,7 +73,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(never_constructed_2.with(Value::clone).as_pointer())
+            Destructible::destroy(&never_constructed_2.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -68,7 +89,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(before_6.with(Value::clone).as_pointer())
+            Destructible::destroy(&before_6.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -83,7 +104,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(after_7.with(Value::clone).as_pointer())
+            Destructible::destroy(&after_7.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -98,7 +119,7 @@ thread_local!(
             },
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(holder_8.with(Value::clone).as_pointer())
+            Destructible::destroy(&holder_8.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -107,7 +128,18 @@ thread_local!(
     pub static trivial_9: Value<TriviallyDestructible> =
         Rc::new(RefCell::new(TriviallyDestructible { value: 6 }));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(1)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
 thread_local!(
@@ -118,7 +150,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(member_10.with(Value::clone).as_pointer())
+            Destructible::destroy(&member_10.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -138,7 +170,7 @@ thread_local!(
             }
         )));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(capturing_11.with(Value::clone).as_pointer())
+            Destructible::destroy(&capturing_11.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -165,7 +197,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(during_init_5.with(Value::clone).as_pointer())
+            Destructible::destroy(&during_init_5.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -178,7 +210,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(during_main_13.with(Value::clone).as_pointer())
+            Destructible::destroy(&during_main_13.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -193,26 +225,14 @@ fn main_0() -> i32 {
     printf!(b"return from main\n");
     return 0;
 }
-pub trait HoldsTrackerImpl {
-    fn destructor(&self);
-}
-impl HoldsTrackerImpl for Ptr<HoldsTracker> {
-    fn destructor(&self) {
-        Destructible::destroy(field_ptr!(self, member));
-    }
-}
 pub trait TrackerImpl {
     fn construct(&self, tag: i32);
-    fn destructor(&self);
     fn touch(&self);
 }
 impl TrackerImpl for Ptr<Tracker> {
     fn construct(&self, mut tag: i32) {
         field!((*self), tag).write(tag);
         printf!(b"construct %d\n", tag);
-    }
-    fn destructor(&self) {
-        printf!(b"destroy %d\n", (*self).with(|__s| __s.tag));
     }
     fn touch(&self) {
         printf!(b"touch %d\n", (*self).with(|__s| __s.tag));

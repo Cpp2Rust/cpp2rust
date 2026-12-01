@@ -7,7 +7,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+    Default,
 )]
 #[byte_size(24)]
 pub struct MyContainer_int_ {
@@ -15,8 +25,31 @@ pub struct MyContainer_int_ {
     #[byte_size(24)]
     vec_: Vec<i32>,
 }
+impl MoveConstructible for MyContainer_int_ {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_int_>) {
+        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for MyContainer_int_ {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_int_>) -> Ptr<MyContainer_int_> {
+        field!((*this), vec_).with_mut(|__b0| {
+            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+    Default,
 )]
 #[byte_size(24)]
 pub struct MyContainer_char_ {
@@ -24,8 +57,31 @@ pub struct MyContainer_char_ {
     #[byte_size(24)]
     vec_: Vec<i8>,
 }
+impl MoveConstructible for MyContainer_char_ {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_char_>) {
+        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for MyContainer_char_ {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_char_>) -> Ptr<MyContainer_char_> {
+        field!((*this), vec_).with_mut(|__b0| {
+            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+    Default,
 )]
 #[byte_size(24)]
 pub struct MyContainer_float_ {
@@ -33,7 +89,31 @@ pub struct MyContainer_float_ {
     #[byte_size(24)]
     vec_: Vec<f32>,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+impl MoveConstructible for MyContainer_float_ {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<MyContainer_float_>) {
+        field!((*this), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
+    }
+}
+impl MoveAssignable for MyContainer_float_ {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<MyContainer_float_>) -> Ptr<MyContainer_float_> {
+        field!((*this), vec_).with_mut(|__b0| {
+            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
+        });
+        return (*this).clone();
+    }
+}
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(2)]
 pub struct Boxed_short_ {
     #[offset(0)]
@@ -44,7 +124,18 @@ impl Boxed_short_ {
         return (((v as i32) + (v as i32)) as i16);
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Boxed_int_ {
     #[offset(0)]
@@ -55,7 +146,18 @@ impl Boxed_int_ {
         return (v + v);
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Boxed_long_ {
     #[offset(0)]
@@ -66,7 +168,18 @@ impl Boxed_long_ {
         return (v + v);
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Outer_int__Inner_int_ {
     #[offset(0)]
@@ -74,13 +187,35 @@ pub struct Outer_int__Inner_int_ {
     #[offset(4)]
     pub u: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Outer_int_ {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(16)]
 pub struct Outer_long__Inner_int_ {
     #[offset(0)]
@@ -88,7 +223,18 @@ pub struct Outer_long__Inner_int_ {
     #[offset(8)]
     pub u: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(16)]
 pub struct Outer_long__Inner_char_ {
     #[offset(0)]
@@ -96,13 +242,35 @@ pub struct Outer_long__Inner_char_ {
     #[offset(8)]
     pub u: i8,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Outer_long_ {
     #[offset(0)]
     pub v: i64,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]
@@ -228,8 +396,6 @@ pub trait MyContainer_char_Impl {
     fn back_4(&self) -> Ptr<i8>;
     fn pop_back(&self);
     fn push_back(&self, item: Ptr<i8>);
-    fn move_from(&self, _a0: Ptr<MyContainer_char_>);
-    fn move_assign(&self, _a0: Ptr<MyContainer_char_>) -> Ptr<MyContainer_char_>;
 }
 impl MyContainer_char_Impl for Ptr<MyContainer_char_> {
     fn empty(&self) -> bool {
@@ -254,15 +420,6 @@ impl MyContainer_char_Impl for Ptr<MyContainer_char_> {
             field!((*self), vec_).with_mut(|__v: &mut Vec<i8>| __v.push(a0_clone))
         };
     }
-    fn move_from(&self, _a0: Ptr<MyContainer_char_>) {
-        field!((*self), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<MyContainer_char_>) -> Ptr<MyContainer_char_> {
-        field!((*self), vec_).with_mut(|__b0| {
-            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
-        });
-        return (*self).clone();
-    }
 }
 pub trait MyContainer_float_Impl {
     fn empty(&self) -> bool;
@@ -273,8 +430,6 @@ pub trait MyContainer_float_Impl {
     fn back_4(&self) -> Ptr<f32>;
     fn pop_back(&self);
     fn push_back(&self, item: Ptr<f32>);
-    fn move_from(&self, _a0: Ptr<MyContainer_float_>);
-    fn move_assign(&self, _a0: Ptr<MyContainer_float_>) -> Ptr<MyContainer_float_>;
 }
 impl MyContainer_float_Impl for Ptr<MyContainer_float_> {
     fn empty(&self) -> bool {
@@ -299,15 +454,6 @@ impl MyContainer_float_Impl for Ptr<MyContainer_float_> {
             field!((*self), vec_).with_mut(|__v: &mut Vec<f32>| __v.push(a0_clone))
         };
     }
-    fn move_from(&self, _a0: Ptr<MyContainer_float_>) {
-        field!((*self), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<MyContainer_float_>) -> Ptr<MyContainer_float_> {
-        field!((*self), vec_).with_mut(|__b0| {
-            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
-        });
-        return (*self).clone();
-    }
 }
 pub trait MyContainer_int_Impl {
     fn empty(&self) -> bool;
@@ -318,8 +464,6 @@ pub trait MyContainer_int_Impl {
     fn back_4(&self) -> Ptr<i32>;
     fn pop_back(&self);
     fn push_back(&self, item: Ptr<i32>);
-    fn move_from(&self, _a0: Ptr<MyContainer_int_>);
-    fn move_assign(&self, _a0: Ptr<MyContainer_int_>) -> Ptr<MyContainer_int_>;
 }
 impl MyContainer_int_Impl for Ptr<MyContainer_int_> {
     fn empty(&self) -> bool {
@@ -343,15 +487,6 @@ impl MyContainer_int_Impl for Ptr<MyContainer_int_> {
             let a0_clone = (item.read()).clone();
             field!((*self), vec_).with_mut(|__v: &mut Vec<i32>| __v.push(a0_clone))
         };
-    }
-    fn move_from(&self, _a0: Ptr<MyContainer_int_>) {
-        field!((*self), vec_).write(field!(_a0, vec_).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<MyContainer_int_>) -> Ptr<MyContainer_int_> {
-        field!((*self), vec_).with_mut(|__b0| {
-            (*__b0) = field!(_a0, vec_).with_mut(std::mem::take);
-        });
-        return (*self).clone();
     }
 }
 pub trait Outer_int_Impl {

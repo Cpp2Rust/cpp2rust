@@ -12,17 +12,13 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
-                unsafe fn destroy(p: *mut Self) {
-                    unsafe { (*p).destructor() }
-                }
+                unsafe fn destroy(&mut self) {}
             }
         }
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
-                fn destroy(p: ::libcc2rs::Ptr<Self>) {
-                    p.destructor()
-                }
+                fn destroy(_: &::libcc2rs::Ptr<Self>) {}
             }
         }
     }

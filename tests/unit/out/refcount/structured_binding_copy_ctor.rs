@@ -9,13 +9,27 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CopyAssign, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Movable, Default)]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
     pub x: i32,
     #[offset(4)]
     pub y: i32,
+}
+impl CopyConstructible for Counted {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Counted>) {
+        field!((*this), x).write((other.with(|__s| __s.x) * 2));
+        field!((*this), y).write((other.with(|__s| __s.y) * 2));
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl CopyAssignable for Counted {
+    fn copy_assign(this: &Ptr<Self>, _a0: Ptr<Counted>) -> Ptr<Counted> {
+        field!((*this), x).write(_a0.with(|__s| __s.x));
+        field!((*this), y).write(_a0.with(|__s| __s.y));
+        return (*this).clone();
+    }
 }
 impl Clone for Counted {
     fn clone(&self) -> Self {
@@ -24,7 +38,7 @@ impl Clone for Counted {
             y: self.y.clone(),
         }));
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CountedImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -47,7 +61,7 @@ fn main_0() -> i32 {
     }));
     let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CountedImpl::copy_from(&__v.as_pointer(), { s.as_pointer() });
+        CopyConstructible::copy_constructor(&__v.as_pointer(), { s.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
@@ -68,23 +82,11 @@ fn main_0() -> i32 {
 }
 pub trait CountedImpl {
     fn construct(&self, x: i32, y: i32);
-    fn copy_from(&self, other: Ptr<Counted>);
-    fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted>;
 }
 impl CountedImpl for Ptr<Counted> {
     fn construct(&self, mut x: i32, mut y: i32) {
         field!((*self), x).write(x);
         field!((*self), y).write(y);
-    }
-    fn copy_from(&self, other: Ptr<Counted>) {
-        field!((*self), x).write((other.with(|__s| __s.x) * 2));
-        field!((*self), y).write((other.with(|__s| __s.y) * 2));
-        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn copy_assign(&self, _a0: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*self), x).write(_a0.with(|__s| __s.x));
-        field!((*self), y).write(_a0.with(|__s| __s.y));
-        return (*self).clone();
     }
 }
 pub fn __cpp2rust_init_globals() {

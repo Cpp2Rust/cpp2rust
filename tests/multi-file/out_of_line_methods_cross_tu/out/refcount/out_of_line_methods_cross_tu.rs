@@ -6,13 +6,13 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Default)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]
@@ -21,13 +21,35 @@ pub struct M {
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(16)]
 pub struct Derived {
     #[offset(8)]
     pub factor: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -59,13 +81,13 @@ fn main_0() -> i32 {
     }));
     let n: Value<M> = Rc::new(RefCell::new({
         let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-        MImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
+        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!(({ (*n.borrow()).v } == 2));
     let mut c: M = {
         let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-        MImpl::copy_from(&__v.as_pointer(), { n.as_pointer() });
+        CopyConstructible::copy_constructor(&__v.as_pointer(), { n.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((c.v == 3));
@@ -85,9 +107,20 @@ fn main_0() -> i32 {
     assert!((({ pair_diff_0((pair.as_pointer()),) }) == 4));
     return 0;
 }
+impl MoveConstructible for M {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<M>) {
+        field!((*this), v).write({ (*_a0.upgrade().deref()).v });
+    }
+}
+impl CopyConstructible for M {
+    fn copy_constructor(this: &Ptr<Self>, o: Ptr<M>) {
+        field!((*this), v).write((o.with(|__s| __s.v) + 1));
+    }
+}
 impl S {}
-impl M {}
-impl M {}
+impl Destructible for S {
+    fn destroy(this: &Ptr<Self>) {}
+}
 impl M {}
 pub fn move_m_1(mut x: i32) -> i32 {
     let m: Value<M> = Rc::new(RefCell::new({
@@ -97,7 +130,7 @@ pub fn move_m_1(mut x: i32) -> i32 {
     }));
     let mut n: M = {
         let __v: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-        MImpl::move_from(&__v.as_pointer(), { m.as_pointer() });
+        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     return n.v;
@@ -125,29 +158,14 @@ pub trait MImpl {
     fn construct(&self, mut x: i32) {
         unimplemented!()
     }
-    fn move_from(&self, _a0: Ptr<M>) {
-        unimplemented!()
-    }
-    fn copy_from(&self, _a0: Ptr<M>) {
-        unimplemented!()
-    }
 }
 impl MImpl for Ptr<M> {
     fn construct(&self, mut x: i32) {
         field!((*self), v).write(x);
     }
-    fn move_from(&self, _a0: Ptr<M>) {
-        field!((*self), v).write({ (*_a0.upgrade().deref()).v });
-    }
-    fn copy_from(&self, o: Ptr<M>) {
-        field!((*self), v).write((o.with(|__s| __s.v) + 1));
-    }
 }
 pub trait SImpl {
     fn construct(&self, mut x: i32) {
-        unimplemented!()
-    }
-    fn destructor(&self) {
         unimplemented!()
     }
     fn get(&self) -> i32;
@@ -165,7 +183,6 @@ impl SImpl for Ptr<S> {
     fn construct(&self, mut x: i32) {
         field!((*self), v).write(x);
     }
-    fn destructor(&self) {}
     fn set(&self, mut x: i32) {
         field!((*self), v).write(x);
     }

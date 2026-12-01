@@ -12,12 +12,17 @@ pub fn operator_eq_0(x: Ptr<S>, y: Ptr<S>) -> bool {
 pub fn operator_lt_1(x: Ptr<S>, y: Ptr<S>) -> bool {
     return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     data_: i32,
+}
+impl MoveConstructible for S {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<S>) {
+        field!((*this), data_).write({ (*_a0.upgrade().deref()).data_ });
+    }
 }
 impl CppLess for S {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
@@ -56,14 +61,10 @@ fn main_0() -> i32 {
 }
 pub trait SImpl {
     fn construct(&self, data: i32);
-    fn move_from(&self, _a0: Ptr<S>);
 }
 impl SImpl for Ptr<S> {
     fn construct(&self, mut data: i32) {
         field!((*self), data_).write(data);
-    }
-    fn move_from(&self, _a0: Ptr<S>) {
-        field!((*self), data_).write({ (*_a0.upgrade().deref()).data_ });
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -9,13 +9,7 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    MoveCtorUnsafe,
-    CppFromUnsafe,
-    CopyAssignUnsafe,
-    MoveAssignUnsafe,
+    VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe,
 )]
 #[cpp_from(i32, construct_1, value)]
 pub struct Tracked {
@@ -28,19 +22,27 @@ impl Tracked {
     pub unsafe fn construct_1(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
-    pub unsafe fn copy_from(&mut self, o: *const Tracked) {
+}
+impl CopyConstructibleUnsafe for Tracked {
+    unsafe fn copy_constructor(&mut self, o: *const Tracked) {
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn move_from(&mut self, o: *mut Tracked) {
+}
+impl MoveConstructibleUnsafe for Tracked {
+    unsafe fn move_constructor(&mut self, o: *mut Tracked) {
         (&raw mut self.v).write((*o).v);
     }
-    pub unsafe fn copy_assign(&mut self, o: *const Tracked) -> *mut Tracked {
+}
+impl CopyAssignableUnsafe for Tracked {
+    unsafe fn copy_assign(&mut self, o: *const Tracked) -> *mut Tracked {
         self.v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
         return &mut (*(self as *mut Tracked));
     }
-    pub unsafe fn move_assign(&mut self, o: *mut Tracked) -> *mut Tracked {
+}
+impl MoveAssignableUnsafe for Tracked {
+    unsafe fn move_assign(&mut self, o: *mut Tracked) -> *mut Tracked {
         self.v = (*o).v;
         return &mut (*(self as *mut Tracked));
     }
@@ -76,7 +78,7 @@ impl Clone for Tracked {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::copy_from(&mut __v, self as *const Tracked);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Tracked);
             __v
         }
     }
@@ -100,7 +102,7 @@ pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CppFromUnsafe, MoveAssignUnsafe, Default,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe, Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
@@ -110,10 +112,14 @@ impl MoveOnly {
     pub unsafe fn construct(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
     }
-    pub unsafe fn move_from(&mut self, _a0: *mut MoveOnly) {
+}
+impl MoveConstructibleUnsafe for MoveOnly {
+    unsafe fn move_constructor(&mut self, _a0: *mut MoveOnly) {
         (&raw mut self.v).write((*_a0).v);
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut MoveOnly) -> *mut MoveOnly {
+}
+impl MoveAssignableUnsafe for MoveOnly {
+    unsafe fn move_assign(&mut self, _a0: *mut MoveOnly) -> *mut MoveOnly {
         self.v = (*_a0).v;
         return &mut (*(self as *mut MoveOnly));
     }
@@ -150,16 +156,26 @@ pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
 pub struct Bag {
     pub items: Vec<Tracked>,
 }
-impl Bag {
-    pub unsafe fn move_from(&mut self, _a0: *mut Bag) {
+impl MoveConstructibleUnsafe for Bag {
+    unsafe fn move_constructor(&mut self, _a0: *mut Bag) {
         (&raw mut self.items).write(std::mem::take(&mut (*_a0).items));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Bag) -> *mut Bag {
+}
+impl MoveAssignableUnsafe for Bag {
+    unsafe fn move_assign(&mut self, _a0: *mut Bag) -> *mut Bag {
         {
             self.items = std::mem::take(&mut (*_a0).items);
         };

@@ -6,7 +6,18 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -14,12 +25,26 @@ pub struct Inner {
     #[offset(4)]
     pub y: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Default)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(8)]
     pub inner: Option<Value<Inner>>,
+}
+impl MoveConstructible for Outer {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
+        field!((*this), inner)
+            .write(field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take()));
+    }
+}
+impl MoveAssignable for Outer {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
+        field!((*this), inner).with_mut(|__b0| {
+            (*__b0) = field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take());
+        });
+        return (*this).clone();
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -47,21 +72,5 @@ fn main_0() -> i32 {
     b.as_pointer().write((a.as_pointer().read()));
     assert!(((sum + (b.as_pointer().read())) == 135));
     return 0;
-}
-pub trait OuterImpl {
-    fn move_from(&self, _a0: Ptr<Outer>);
-    fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer>;
-}
-impl OuterImpl for Ptr<Outer> {
-    fn move_from(&self, _a0: Ptr<Outer>) {
-        field!((*self), inner)
-            .write(field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take()));
-    }
-    fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*self), inner).with_mut(|__b0| {
-            (*__b0) = field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take());
-        });
-        return (*self).clone();
-    }
 }
 pub fn __cpp2rust_init_globals() {}

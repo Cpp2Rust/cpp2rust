@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
 #[byte_size(12)]
 pub struct Inner {
     #[offset(0)]
@@ -26,7 +26,18 @@ impl Default for Inner {
         }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Header {
     #[offset(0)]
@@ -34,7 +45,18 @@ pub struct Header {
     #[offset(4)]
     pub size: i16,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+)]
 #[byte_size(104)]
 pub struct Outer {
     #[offset(0)]
@@ -56,6 +78,41 @@ pub struct Outer {
     #[byte_size(16)]
     #[array_len(4)]
     pub buf: Box<[i32]>,
+}
+impl MoveConstructible for Outer {
+    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Outer>) {
+        field!((*this), x).write({ (*_a0.upgrade().deref()).x });
+        field!((*this), inner).write({ (*_a0.upgrade().deref()).inner.clone() });
+        field!((*this), items).write(Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
+            ((*_a0.upgrade().deref()).items[(__i) as usize]).clone()
+        })));
+        field!((*this), v).write(field!(_a0, v).with_mut(std::mem::take));
+        field!((*this), cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
+        field!((*this), buf).write(Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).buf[(__i) as usize]
+        })));
+    }
+}
+impl MoveAssignable for Outer {
+    fn move_assign(this: &Ptr<Self>, _a0: Ptr<Outer>) -> Ptr<Outer> {
+        field!((*this), x).write({ (*_a0.upgrade().deref()).x });
+        field!((*this), inner).write({ (*_a0.upgrade().deref()).inner.clone() });
+        {
+            let mut __tmp_0 = { (array_field_ptr!((*this), items)).to_any() };
+            __tmp_0.memcpy(&(array_field_ptr!(_a0, items)).to_any(), 36_usize);
+            (__tmp_0).clone()
+        };
+        field!((*this), v).with_mut(|__b0| {
+            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
+        });
+        field!((*this), cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
+        {
+            let mut __tmp_1 = { (array_field_ptr!((*this), buf)).to_any() };
+            __tmp_1.memcpy(&(array_field_ptr!(_a0, buf)).to_any(), 16_usize);
+            (__tmp_1).clone()
+        };
+        return (*this).clone();
+    }
 }
 impl Default for Outer {
     fn default() -> Self {
@@ -212,8 +269,6 @@ pub trait OuterImpl {
     fn next(&self) -> i32;
     fn sum(&self) -> i32;
     fn push(&self, k: i32);
-    fn move_from(&self, _a0: Ptr<Outer>);
-    fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer>;
 }
 impl OuterImpl for Ptr<Outer> {
     fn next(&self) -> i32 {
@@ -232,37 +287,6 @@ impl OuterImpl for Ptr<Outer> {
             let __a1 = (k + (*self).with(|__s| __s.x));
             field!((*self), v).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
         };
-    }
-    fn move_from(&self, _a0: Ptr<Outer>) {
-        field!((*self), x).write({ (*_a0.upgrade().deref()).x });
-        field!((*self), inner).write({ (*_a0.upgrade().deref()).inner.clone() });
-        field!((*self), items).write(Box::new(std::array::from_fn::<_, 3, _>(|__i: usize| {
-            ((*_a0.upgrade().deref()).items[(__i) as usize]).clone()
-        })));
-        field!((*self), v).write(field!(_a0, v).with_mut(std::mem::take));
-        field!((*self), cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
-        field!((*self), buf).write(Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
-            (*_a0.upgrade().deref()).buf[(__i) as usize]
-        })));
-    }
-    fn move_assign(&self, _a0: Ptr<Outer>) -> Ptr<Outer> {
-        field!((*self), x).write({ (*_a0.upgrade().deref()).x });
-        field!((*self), inner).write({ (*_a0.upgrade().deref()).inner.clone() });
-        {
-            let mut __tmp_0 = { (array_field_ptr!((*self), items)).to_any() };
-            __tmp_0.memcpy(&(array_field_ptr!(_a0, items)).to_any(), 36_usize);
-            (__tmp_0).clone()
-        };
-        field!((*self), v).with_mut(|__b0| {
-            (*__b0) = field!(_a0, v).with_mut(std::mem::take);
-        });
-        field!((*self), cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
-        {
-            let mut __tmp_1 = { (array_field_ptr!((*self), buf)).to_any() };
-            __tmp_1.memcpy(&(array_field_ptr!(_a0, buf)).to_any(), 16_usize);
-            (__tmp_1).clone()
-        };
-        return (*self).clone();
     }
 }
 pub fn __cpp2rust_init_globals() {}

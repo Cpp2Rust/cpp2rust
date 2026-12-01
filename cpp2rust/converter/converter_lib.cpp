@@ -602,6 +602,58 @@ bool CanUseCopyOrMoveName(const clang::CXXMethodDecl *decl,
   return is_unique_member && !HasMethodNamed(record, name);
 }
 
+static bool IsTranslatedCopyAssignment(const clang::CXXMethodDecl *method);
+
+static bool IsTranslatedMoveAssignment(const clang::CXXMethodDecl *method);
+
+static bool IsTranslatedCopyOrMove(const clang::CXXMethodDecl *method) {
+  if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method)) {
+    return IsConvertibleCopyOrMoveConstructor(ctor);
+  }
+  return method->isCopyAssignmentOperator()
+             ? IsTranslatedCopyAssignment(method)
+             : IsTranslatedMoveAssignment(method);
+}
+
+static bool IsUserWrittenMember(const clang::CXXMethodDecl *method) {
+  if (!method->isUserProvided() || !IsUserDefinedDecl(method)) {
+    return false;
+  }
+  auto *definition = method->getDefinition();
+  return !definition || !definition->isDefaulted();
+}
+
+const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
+  method = method->getCanonicalDecl();
+  if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(method)) {
+    return (IsUserWrittenMember(dtor) || IsConvertedDestructor(dtor)) &&
+                   !dtor->getParent()->isAbstract()
+               ? &kDestructible
+               : nullptr;
+  }
+  const char *name = GetCopyOrMoveName(method);
+  if (!name || method->isDeleted() || method->isVirtual() ||
+      !CanUseCopyOrMoveName(method, name) ||
+      (!IsUserWrittenMember(method) && !IsTranslatedCopyOrMove(method))) {
+    return nullptr;
+  }
+  auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
+  if (!ctor && !method->getReturnType()->isLValueReferenceType()) {
+    return nullptr;
+  }
+  auto param = method->getParamDecl(0)->getType();
+  bool is_copy =
+      ctor ? ctor->isCopyConstructor() : method->isCopyAssignmentOperator();
+  if (!param->isReferenceType() ||
+      param.getNonReferenceType().isConstQualified() != is_copy) {
+    return nullptr;
+  }
+  if (ctor) {
+    return is_copy ? &kCopyConstructible : &kMoveConstructible;
+  }
+  return is_copy ? &kCopyAssignable : &kMoveAssignable;
+}
+
 bool IsUserDefinedCopyConstructor(const clang::CXXConstructorDecl *ctor) {
   return ctor->isCopyConstructor() && ctor->isUserProvided() &&
          IsUserDefinedDecl(ctor);
@@ -731,7 +783,7 @@ static bool HasFieldWithMoveAssign(const clang::RecordDecl *decl) {
       return !record->hasTrivialMoveAssignment();
     }
     return llvm::any_of(record->methods(), [](auto *method) {
-      return IsConvertibleMoveAssignment(method);
+      return IsTranslatedMoveAssignment(method);
     });
   });
 }
@@ -743,11 +795,22 @@ static bool NeedsDefaultedMoveAssignment(const clang::CXXRecordDecl *decl) {
 
 bool IsConvertibleMoveAssignment(const clang::CXXMethodDecl *method) {
   auto *parent = method->getParent();
-  if (!method->isMoveAssignmentOperator() || method->isDeleted() ||
-      !method->hasBody() || !IsConvertibleImplicitMemberParent(parent)) {
+  if (!method->isMoveAssignmentOperator() || method->isUserProvided() ||
+      method->isDeleted() || !method->hasBody() ||
+      !IsConvertibleImplicitMemberParent(parent)) {
     return false;
   }
-  return method->isUserProvided() || NeedsDefaultedMoveAssignment(parent);
+  return NeedsDefaultedMoveAssignment(parent);
+}
+
+static bool IsTranslatedMoveAssignment(const clang::CXXMethodDecl *method) {
+  if (!method->isMoveAssignmentOperator() || method->isDeleted() ||
+      method->isVirtual()) {
+    return false;
+  }
+  return (method->isUserProvided() && IsUserDefinedDecl(method) &&
+          method->hasBody()) ||
+         IsConvertibleMoveAssignment(method);
 }
 
 static bool IsTranslatedCopyAssignment(const clang::CXXMethodDecl *method) {
@@ -771,7 +834,7 @@ bool HasCopyAssignOperator(const clang::RecordDecl *decl) {
 bool HasMoveAssignOperator(const clang::RecordDecl *decl) {
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
   return cxx && llvm::any_of(cxx->methods(), [](auto *method) {
-           return IsConvertibleMoveAssignment(method) && !method->isVirtual() &&
+           return IsTranslatedMoveAssignment(method) &&
                   CanUseCopyOrMoveName(method, "move_assign");
          });
 }
@@ -918,8 +981,8 @@ bool IsConvertibleCXXRecordDecl(const clang::CXXRecordDecl *decl) {
 }
 
 bool IsConvertibleCXXMethodDecl(const clang::CXXMethodDecl *decl) {
-  if (llvm::isa<clang::CXXDestructorDecl>(decl)) {
-    return GetUserDefinedDestructor(decl->getParent()) != nullptr;
+  if (auto *dtor = llvm::dyn_cast<clang::CXXDestructorDecl>(decl)) {
+    return IsConvertedDestructor(dtor);
   }
   return !decl->isImplicit() || IsComparisonOperator(decl) ||
          IsConvertibleImplicitMember(decl);
@@ -1756,6 +1819,23 @@ GetUserDefinedDestructor(const clang::CXXRecordDecl *decl) {
   return dtor;
 }
 
+bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor) {
+  auto *parent = dtor->getParent();
+  if (auto *user = GetUserDefinedDestructor(parent)) {
+    return user->getCanonicalDecl() == dtor->getCanonicalDecl();
+  }
+  return !dtor->isUserProvided() && !dtor->isDeleted() && dtor->hasBody() &&
+         IsUserDefinedDecl(parent) && HasFieldsNeedingDestruction(parent);
+}
+
+bool ImplementsRecordTrait(const clang::RecordDecl *decl,
+                           const RecordTrait &trait) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  return cxx && llvm::any_of(cxx->methods(), [&](auto *method) {
+           return GetRecordTrait(method) == &trait;
+         });
+}
+
 bool TypeNeedsDestruction(clang::QualType type) {
   if (type->isArrayType()) {
     type = clang::QualType(type->getBaseElementTypeUnsafe(), 0);
@@ -1862,6 +1942,13 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
       });
     }
   }
+  if (auto *dtor = decl->getDestructor();
+      dtor && !dtor->isUserProvided() &&
+      !dtor->doesThisDeclarationHaveABody() && !dtor->isDeleted() &&
+      HasFieldsNeedingDestruction(decl)) {
+    define(dtor,
+           [&] { sema.DefineImplicitDestructor(decl->getLocation(), dtor); });
+  }
   for (auto *method : decl->methods()) {
     if (method->isMoveAssignmentOperator() && !method->isUserProvided() &&
         !method->doesThisDeclarationHaveABody() && !method->isDeleted() &&
@@ -1906,8 +1993,8 @@ bool IsEmittableMethod(clang::CXXMethodDecl *method) {
   if (method->isDeleted()) {
     return false;
   }
-  if (clang::isa<clang::CXXDestructorDecl>(method)) {
-    return GetUserDefinedDestructor(method->getParent()) &&
+  if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(method)) {
+    return IsConvertedDestructor(dtor) &&
            method->isThisDeclarationADefinition();
   }
   // Virtual methods go into the base trait impl

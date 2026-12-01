@@ -11,7 +11,7 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyAssignUnsafe, DestructibleUnsafe)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MovableUnsafe)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -32,18 +32,24 @@ impl LifetimeTracked {
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
-    pub unsafe fn copy_from(&mut self, _a0: *const LifetimeTracked) {
-        (&raw mut self.uses).write(0);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
-    }
-    pub unsafe fn destructor(&mut self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
-    }
     pub unsafe fn use_(&self) {
         (*(&raw const self.uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
-    pub unsafe fn copy_assign(&mut self, _a0: *const LifetimeTracked) -> *mut LifetimeTracked {
+}
+impl CopyConstructibleUnsafe for LifetimeTracked {
+    unsafe fn copy_constructor(&mut self, _a0: *const LifetimeTracked) {
+        (&raw mut self.uses).write(0);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
+    }
+}
+impl DestructibleUnsafe for LifetimeTracked {
+    unsafe fn destroy(&mut self) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
+    }
+}
+impl CopyAssignableUnsafe for LifetimeTracked {
+    unsafe fn copy_assign(&mut self, _a0: *const LifetimeTracked) -> *mut LifetimeTracked {
         self.uses = (*_a0).uses;
         return &mut (*(self as *mut LifetimeTracked));
     }
@@ -52,7 +58,7 @@ impl Clone for LifetimeTracked {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-            LifetimeTracked::copy_from(&mut __v, self as *const LifetimeTracked);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const LifetimeTracked);
             __v
         }
     }
@@ -82,7 +88,7 @@ pub unsafe fn test_6() {
             __v
         };
         let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         let mut choice: i32 = 0;
         if (choice != 0) {
@@ -105,7 +111,7 @@ pub unsafe fn test_6() {
             __v
         };
         let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
-            DestructibleUnsafe::destroy(__p)
+            DestructibleUnsafe::destroy(&mut *__p)
         });
         let mut choice: i32 = 4;
         if (choice != 0) {

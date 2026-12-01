@@ -1,16 +1,16 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{ByteRepr, Ptr, Record, ZeroInitialization};
+use crate::{ByteRepr, Copyable, Destructible, Ptr, Record, ZeroInitialization};
 
-#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization)]
+#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, Copyable, Destructible)]
 #[byte_size(4)]
 pub struct InAddr {
     #[offset(0)]
     pub s_addr: u32,
 }
 
-#[derive(Clone, Record, ByteRepr, ZeroInitialization)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, Copyable, Destructible)]
 #[byte_size(16)]
 pub struct In6Addr {
     #[offset(0)]
@@ -35,3 +35,5 @@ impl Default for In6Addr {
 
 impl ByteRepr for ::libc::in_addr {}
 impl ByteRepr for ::libc::in6_addr {}
+
+crate::constructor::impl_trivial_copy_move!(::libc::in_addr, ::libc::in6_addr,);

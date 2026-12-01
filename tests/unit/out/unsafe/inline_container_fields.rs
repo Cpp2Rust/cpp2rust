@@ -8,22 +8,32 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
 pub struct Elem {
     pub id: i32,
     pub hist: [i32; 4],
     pub coeffs: Vec<i16>,
 }
-impl Elem {
-    pub unsafe fn move_from(&mut self, _a0: *mut Elem) {
+impl MoveConstructibleUnsafe for Elem {
+    unsafe fn move_constructor(&mut self, _a0: *mut Elem) {
         (&raw mut self.id).write((*_a0).id);
         (&raw mut self.hist).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
             (*_a0).hist[(__i)]
         }));
         (&raw mut self.coeffs).write(std::mem::take(&mut (*_a0).coeffs));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut Elem) -> *mut Elem {
+}
+impl MoveAssignableUnsafe for Elem {
+    unsafe fn move_assign(&mut self, _a0: *mut Elem) -> *mut Elem {
         self.id = (*_a0).id;
         {
             let mut __tmp_0 = { ((&mut self.hist as *mut [i32; 4]) as *mut ::libc::c_void) };
@@ -40,7 +50,16 @@ impl Elem {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, MoveAssignUnsafe)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyConstructibleUnsafe,
+    CopyAssignableUnsafe,
+    SwappableUnsafe,
+)]
 pub struct State {
     pub count: i32,
     pub grid: [[i32; 3]; 2],
@@ -48,8 +67,8 @@ pub struct State {
     pub elems: Vec<Elem>,
     pub rows: Vec<Vec<i32>>,
 }
-impl State {
-    pub unsafe fn move_from(&mut self, _a0: *mut State) {
+impl MoveConstructibleUnsafe for State {
+    unsafe fn move_constructor(&mut self, _a0: *mut State) {
         (&raw mut self.count).write((*_a0).count);
         (&raw mut self.grid).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
             std::array::from_fn::<_, 3, _>(|__i2: usize| (*_a0).grid[(__i)][(__i2)])
@@ -58,7 +77,9 @@ impl State {
         (&raw mut self.elems).write(std::mem::take(&mut (*_a0).elems));
         (&raw mut self.rows).write(std::mem::take(&mut (*_a0).rows));
     }
-    pub unsafe fn move_assign(&mut self, _a0: *mut State) -> *mut State {
+}
+impl MoveAssignableUnsafe for State {
+    unsafe fn move_assign(&mut self, _a0: *mut State) -> *mut State {
         self.count = (*_a0).count;
         {
             let mut __tmp_2 = { ((&mut self.grid as *mut [[i32; 3]; 2]) as *mut ::libc::c_void) };
@@ -71,7 +92,7 @@ impl State {
         };
         {
             for __i in 0..3 {
-                *&mut self.arr[__i] = (*&mut (&mut (*_a0)).arr[__i]);
+                self.arr[__i].move_assign(&mut (&mut (*_a0)).arr[__i]);
             }
         };
         {
@@ -152,28 +173,32 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    VaArg, FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe, CopyAssignUnsafe, MoveAssignUnsafe,
-)]
+#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe)]
 pub struct Counted {
     pub v: i32,
 }
-impl Counted {
-    pub unsafe fn copy_from(&mut self, o: *const Counted) {
+impl CopyConstructibleUnsafe for Counted {
+    unsafe fn copy_constructor(&mut self, o: *const Counted) {
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
-    pub unsafe fn move_from(&mut self, o: *mut Counted) {
+}
+impl MoveConstructibleUnsafe for Counted {
+    unsafe fn move_constructor(&mut self, o: *mut Counted) {
         (&raw mut self.v).write((*o).v);
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
     }
-    pub unsafe fn copy_assign(&mut self, o: *const Counted) -> *mut Counted {
+}
+impl CopyAssignableUnsafe for Counted {
+    unsafe fn copy_assign(&mut self, o: *const Counted) -> *mut Counted {
         self.v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)).prefix_inc();
         return &mut (*(self as *mut Counted));
     }
-    pub unsafe fn move_assign(&mut self, o: *mut Counted) -> *mut Counted {
+}
+impl MoveAssignableUnsafe for Counted {
+    unsafe fn move_assign(&mut self, o: *mut Counted) -> *mut Counted {
         self.v = (*o).v;
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)).prefix_inc();
@@ -184,7 +209,7 @@ impl Clone for Counted {
     fn clone(&self) -> Self {
         unsafe {
             let mut __v: Counted = <Counted>::zero_init();
-            Counted::copy_from(&mut __v, self as *const Counted);
+            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Counted);
             __v
         }
     }
@@ -268,7 +293,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut moved: State = {
         let mut __v: State = <State>::zero_init();
-        State::move_from(&mut __v, { &mut t });
+        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut t });
         __v
     };
     assert!(
@@ -278,7 +303,7 @@ unsafe fn main_0() -> i32 {
     assert!((((moved.elems.len()) == (4_usize)) && (t.elems.is_empty())) && (t.rows.is_empty()));
     assert!(((moved.arr[(1_usize)]) == (7)) && ((t.arr[(1_usize)]) == (7)));
     let mut assigned: State = <State>::default();
-    (unsafe { State::move_assign(&mut assigned, &mut moved) });
+    (unsafe { MoveAssignableUnsafe::move_assign(&mut assigned, &mut moved) });
     assert!(
         ((assigned.grid[(0) as usize][(0) as usize]) == (100))
             && ((assigned.grid[(1) as usize][(1) as usize]) == (4))
@@ -289,8 +314,14 @@ unsafe fn main_0() -> i32 {
     assert!(((assigned.arr[(1_usize)]) == (7)) && ((moved.arr[(1_usize)]) == (7)));
     let mut ca: [Counted; 3] = std::array::from_fn::<_, 3, _>(|_| <Counted>::default());
     ca[(1_usize)].v = 5;
-    let mut cb: [Counted; 3] =
-        std::array::from_fn(|__i| <Counted as MoveCtorUnsafe>::move_ctor(&mut ca[__i]));
+    let mut cb: [Counted; 3] = {
+        let mut __v = std::mem::MaybeUninit::<[Counted; 3]>::uninit();
+        let __p = __v.as_mut_ptr() as *mut Counted;
+        for __i in 0..3 {
+            (*__p.add(__i)).move_constructor(&mut ca[__i]);
+        }
+        __v.assume_init()
+    };
     assert!(
         ((((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (3))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (0)))
@@ -307,7 +338,7 @@ unsafe fn main_0() -> i32 {
     cc[(2_usize)].v = 8;
     {
         for __i in 0..3 {
-            (*&mut cb[__i]).copy_assign(&cc[__i]);
+            cb[__i].copy_assign(&cc[__i]);
         }
     };
     assert!(
@@ -317,7 +348,7 @@ unsafe fn main_0() -> i32 {
     );
     {
         for __i in 0..3 {
-            (*&mut ca[__i]).move_assign(&mut cb[__i]);
+            ca[__i].move_assign(&mut cb[__i]);
         }
     };
     assert!(
@@ -335,13 +366,19 @@ unsafe fn main_0() -> i32 {
         let __a1 = 1;
         va[(0_usize)].push(__a1)
     };
-    let mut vb: [Vec<i32>; 2] =
-        std::array::from_fn(|__i| <Vec<i32> as MoveCtorUnsafe>::move_ctor(&mut va[__i]));
+    let mut vb: [Vec<i32>; 2] = {
+        let mut __v = std::mem::MaybeUninit::<[Vec<i32>; 2]>::uninit();
+        let __p = __v.as_mut_ptr() as *mut Vec<i32>;
+        for __i in 0..2 {
+            (*__p.add(__i)).move_constructor(&mut va[__i]);
+        }
+        __v.assume_init()
+    };
     assert!(((vb[(0_usize)].len()) == (1_usize)) && (va[(0_usize)].is_empty()));
     let mut vc: [Vec<i32>; 2] = std::array::from_fn::<_, 2, _>(|_| Default::default());
     {
         for __i in 0..2 {
-            *&mut vc[__i] = <Vec<i32> as MoveCtorUnsafe>::move_ctor(&mut vb[__i]);
+            vc[__i].move_assign(&mut vb[__i]);
         }
     };
     assert!(((vc[(0_usize)].len()) == (1_usize)) && (vb[(0_usize)].is_empty()));

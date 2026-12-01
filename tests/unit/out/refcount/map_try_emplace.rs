@@ -18,12 +18,36 @@ thread_local!(
 thread_local!(
     pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, CppFrom)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    CopyAssignable,
+    MoveAssignable,
+    Swappable,
+)]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(4)]
 pub struct Item {
     #[offset(0)]
     pub value: i32,
+}
+impl CopyConstructible for Item {
+    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Item>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
+impl MoveConstructible for Item {
+    fn move_constructor(this: &Ptr<Self>, other: Ptr<Item>) {
+        field!((*this), value).write(other.with(|__s| __s.value));
+        (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
+        field!(other, value).write(-1_i32);
+    }
 }
 impl Clone for Item {
     fn clone(&self) -> Self {
@@ -31,7 +55,7 @@ impl Clone for Item {
             value: self.value.clone(),
         }));
         let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-        ItemImpl::copy_from(&__v.as_pointer(), __src.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
@@ -50,7 +74,9 @@ pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return (item).clone();
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
+#[derive(
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
+)]
 #[byte_size(4)]
 pub struct RefItem {
     #[offset(0)]
@@ -369,7 +395,9 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(key.as_pointer().read())),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ItemImpl::copy_from(&__v.as_pointer(), { (__tmp_6).clone() });
+                                CopyConstructible::copy_constructor(&__v.as_pointer(), {
+                                    (__tmp_6).clone()
+                                });
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
@@ -408,7 +436,9 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(key.as_pointer().read())),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ItemImpl::move_from(&__v.as_pointer(), { (__tmp_7).clone() });
+                                MoveConstructible::move_constructor(&__v.as_pointer(), {
+                                    (__tmp_7).clone()
+                                });
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
@@ -446,7 +476,9 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(key.as_pointer().read())),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ItemImpl::copy_from(&__v.as_pointer(), { (__tmp_8).clone() });
+                                CopyConstructible::copy_constructor(&__v.as_pointer(), {
+                                    (__tmp_8).clone()
+                                });
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
@@ -486,7 +518,9 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(key.as_pointer().read())),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ItemImpl::move_from(&__v.as_pointer(), { (__tmp_9).clone() });
+                                MoveConstructible::move_constructor(&__v.as_pointer(), {
+                                    (__tmp_9).clone()
+                                });
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
@@ -642,7 +676,9 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(key.as_pointer().read())),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ItemImpl::move_from(&__v.as_pointer(), { (__tmp_12).clone() });
+                                MoveConstructible::move_constructor(&__v.as_pointer(), {
+                                    (__tmp_12).clone()
+                                });
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
@@ -686,7 +722,9 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(key.as_pointer().read())),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ItemImpl::move_from(&__v.as_pointer(), { (__tmp_14).clone() });
+                                MoveConstructible::move_constructor(&__v.as_pointer(), {
+                                    (__tmp_14).clone()
+                                });
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
@@ -726,8 +764,6 @@ fn main_0() -> i32 {
 pub trait ItemImpl {
     fn construct_2(&self);
     fn construct_1(&self, value: i32);
-    fn copy_from(&self, other: Ptr<Item>);
-    fn move_from(&self, other: Ptr<Item>);
 }
 impl ItemImpl for Ptr<Item> {
     fn construct_2(&self) {
@@ -736,15 +772,6 @@ impl ItemImpl for Ptr<Item> {
     fn construct_1(&self, mut value: i32) {
         field!((*self), value).write(value);
         (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn copy_from(&self, other: Ptr<Item>) {
-        field!((*self), value).write(other.with(|__s| __s.value));
-        (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn move_from(&self, other: Ptr<Item>) {
-        field!((*self), value).write(other.with(|__s| __s.value));
-        (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
-        field!(other, value).write(-1_i32);
     }
 }
 pub trait RefItemImpl {
