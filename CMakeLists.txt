@@ -37,6 +37,12 @@ include(AddClang)
 if (NOT CMAKE_CXX_COMPILER MATCHES "clang" AND NOT DEFINED ENV{CODEQL_EXTRACTOR_CPP_ROOT})
   set(CMAKE_CXX_COMPILER "${CLANG_CMAKE_DIR}/../../../bin/clang++")
 endif()
+if (CMAKE_CXX_COMPILER MATCHES "clang")
+  # libstdc++ 15 asks for loops to be unrolled (#pragma GCC unroll in
+  # std::find_if), which Clang warns about when it can't, depending on its
+  # version and on inlining.
+  set(CMAKE_CXX_FLAGS "-Wno-pass-failed ${CMAKE_CXX_FLAGS}")
+endif()
 # Exported for the testsuite, which builds the original programs with it
 set(CPP2RUST_CXX_COMPILER "${CMAKE_CXX_COMPILER}" CACHE INTERNAL "")
 

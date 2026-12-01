@@ -41,11 +41,25 @@ impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
 pub unsafe fn test_0() {
     let mut m: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
     let mut n: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
-    (*m.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || 0_i32)) = 2;
+    {
+        let mut __tmp_0: i32;
+        (*{
+            __tmp_0 = 1;
+            &raw mut (*m.subscript_move(&mut __tmp_0, |__k| cpp_move_unsafe!(__k), || 0_i32))
+        }) = 2
+    };
     {
         n = std::mem::take(&mut m);
     };
-    assert!(((*n.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || 0_i32)) == (2)));
+    {
+        let mut __tmp_1: i32;
+        assert!(
+            ((*{
+                __tmp_1 = 1;
+                &raw mut (*n.subscript_move(&mut __tmp_1, |__k| cpp_move_unsafe!(__k), || 0_i32))
+            }) == (2))
+        )
+    };
     assert!(((n.len()) == (1_usize)));
 }
 #[repr(C)]
@@ -63,8 +77,22 @@ pub unsafe fn test_0() {
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub unsafe fn test_1() {
     let mut m: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
-    (*m.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || 0_i32)) = 2;
-    assert!(((*m.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || 0_i32)) == (2)));
+    {
+        let mut __tmp_2: i32;
+        (*{
+            __tmp_2 = 1;
+            &raw mut (*m.subscript_move(&mut __tmp_2, |__k| cpp_move_unsafe!(__k), || 0_i32))
+        }) = 2
+    };
+    {
+        let mut __tmp_3: i32;
+        assert!(
+            ((*{
+                __tmp_3 = 1;
+                &raw mut (*m.subscript_move(&mut __tmp_3, |__k| cpp_move_unsafe!(__k), || 0_i32))
+            }) == (2))
+        )
+    };
     assert!(((m.len()) == (1_usize)));
 }
 pub fn main() {

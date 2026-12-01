@@ -2144,8 +2144,9 @@ bool IsMethodOnPtr(const clang::CXXMethodDecl *method) {
       method->getParent()->isLambda()) {
     return false;
   }
+  // Members defaulted out of line are translated from their definitions.
   if (auto *definition = method->getDefinition();
-      definition && definition->isDefaulted() &&
+      definition && definition->isDefaulted() && !method->isUserProvided() &&
       !IsComparisonOperator(method)) {
     return false;
   }
@@ -2529,7 +2530,12 @@ bool NeedsImplicitScalarCast(clang::ASTContext &ctx, clang::QualType from,
 
 clang::QualType GetExprPointee(clang::ASTContext &ctx, const clang::Expr *from,
                                clang::QualType to) {
-  auto type = from->IgnoreImplicit()->getType().getNonReferenceType();
+  // A call like std::move(x) is translated as x, whose type is written with
+  // the typedefs that the type of the call loses.
+  auto type = IgnoreTransparentStdCall(ctx, from)
+                  ->IgnoreImplicit()
+                  ->getType()
+                  .getNonReferenceType();
   if (to->isReferenceType()) {
     return type;
   }
@@ -2621,11 +2627,17 @@ GetRefBindingTempType(clang::ASTContext &ctx, const clang::CallExpr *call,
                       unsigned i) {
   auto *decl = call->getCalleeDecl();
   auto *fn = decl ? decl->getAsFunction() : nullptr;
-  if (!fn || i >= call->getNumArgs() || i >= fn->getNumParams()) {
+  if (!fn || i >= fn->getNumParams()) {
+    return std::nullopt;
+  }
+  // The object of a call to a member operator is its first argument.
+  unsigned arg = i + (clang::isa<clang::CXXOperatorCallExpr>(call) &&
+                      clang::isa<clang::CXXMethodDecl>(fn));
+  if (arg >= call->getNumArgs()) {
     return std::nullopt;
   }
   auto param_type = fn->getParamDecl(i)->getType();
-  if (!NeedsRefBindingTemp(ctx, call->getArg(i), param_type)) {
+  if (!NeedsRefBindingTemp(ctx, call->getArg(arg), param_type)) {
     return std::nullopt;
   }
   return param_type;

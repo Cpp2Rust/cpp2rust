@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     CppFrom,
     Destructible,
-    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -36,7 +35,6 @@ pub struct Degrees {
     FnPtrArg,
     CppFrom,
     Destructible,
-    TriviallyCopyable,
     Copyable,
     Default,
 )]
@@ -190,7 +188,10 @@ fn main_0() -> i32 {
         let mut temp_vec: Vec<(Value<i32>, Value<i32>)> = Vec::new();
         let mut __it = (__tmp_11).clone();
         while __it != __tmp_12 {
-            temp_vec.push(copy_constructed(__it.iter_deref()));
+            temp_vec.push(<(Value<i32>, Value<i32>) as CppFrom<(
+                Value<i32>,
+                Value<i32>,
+            )>>::cpp_from(__it.iter_deref()));
             __it.iter_inc();
         }
         v6.as_pointer()

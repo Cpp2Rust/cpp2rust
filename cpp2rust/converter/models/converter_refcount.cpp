@@ -2047,6 +2047,7 @@ std::string ConverterRefCount::ReadField(clang::MemberExpr *expr,
 }
 
 bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
+  auto pointee = std::exchange(new_pointee_, std::nullopt);
   if (expr->isArray()) {
     if (auto *init = llvm::dyn_cast_or_null<clang::InitListExpr>(
             expr->getInitializer())) {
@@ -2081,6 +2082,9 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     StrCat("Ptr::alloc(");
     if (expr->getInitializer() == nullptr) {
       StrCat("Default::default()");
+    } else if (pointee) {
+      StrCat(ConvertScalarCast(ToString(expr->getInitializer()),
+                               expr->getAllocatedType(), *pointee));
     } else {
       Convert(expr->getInitializer());
     }

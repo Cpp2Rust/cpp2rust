@@ -71,15 +71,36 @@ unsafe fn main_0() -> i32 {
     assert!(((h.vec_[(0_usize)]) == (7)));
     let mut m: UnsafeMap<i32, (i32, Vec<i32>)> = UnsafeMap::new();
     {
-        let __a1 = 8;
-        (*m.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || Default::default())).push(__a1)
+        let mut __tmp_0: i32;
+        {
+            let __a1 = 8;
+            (*{
+                __tmp_0 = 1;
+                &raw mut (*m.subscript_move(
+                    &mut __tmp_0,
+                    |__k| cpp_move_unsafe!(__k),
+                    || Default::default(),
+                ))
+            })
+            .push(__a1)
+        }
     };
-    assert!(
-        ((*(*m.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || Default::default()))
+    {
+        let mut __tmp_1: i32;
+        assert!(
+            ((*(*{
+                __tmp_1 = 1;
+                &raw mut (*m.subscript_move(
+                    &mut __tmp_1,
+                    |__k| cpp_move_unsafe!(__k),
+                    || Default::default(),
+                ))
+            })
             .begin()
             .iter_deref())
-            == (8))
-    );
+                == (8))
+        )
+    };
     let c: *const Vec<i32> = &v;
     assert!((((&(*c))[2_usize]) == (3)));
     assert!(((unsafe { sum_1(&v,) }) == (7)));

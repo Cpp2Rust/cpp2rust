@@ -186,7 +186,7 @@ fn f99<T1>(a0: &Vec<T1>) -> &T1 {
     &a0[__n]
 }
 
-unsafe fn f101<T1: Clone, T2, T3: UnsafeCppInputIterator<T1>>(
+unsafe fn f101<T1: CppFromUnsafe<T4>, T2, T3: UnsafeCppInputIterator<T4>, T4>(
     a0: &mut Vec<T1>,
     a1: UnsafeRandomAccessIterator<T1>,
     a2: T3,
@@ -196,7 +196,7 @@ unsafe fn f101<T1: Clone, T2, T3: UnsafeCppInputIterator<T1>>(
     let mut __tmp = Vec::new();
     let mut __it = a2;
     while __it != a3 {
-        __tmp.push((*__it.iter_deref()).clone());
+        __tmp.push(T1::cpp_from(__it.iter_deref()));
         __it.iter_inc();
     }
     a0.splice(__off..__off, __tmp);

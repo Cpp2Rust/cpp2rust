@@ -23,7 +23,13 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut m: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
-    (*m.subscript_move(&mut 0, |__k| cpp_move_unsafe!(__k), || 0_i32)) = 1;
+    {
+        let mut __tmp_0: i32;
+        (*{
+            __tmp_0 = 0;
+            &raw mut (*m.subscript_move(&mut __tmp_0, |__k| cpp_move_unsafe!(__k), || 0_i32))
+        }) = 1
+    };
     let mut end: UnsafeBidirectionalIterator<(i32, i32)> = m.end();
     let mut it0: UnsafeBidirectionalIterator<(i32, i32)> = m.find(&0);
     let mut const_it: UnsafeBidirectionalIterator<(i32, i32)> =

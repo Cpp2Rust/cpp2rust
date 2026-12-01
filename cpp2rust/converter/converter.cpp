@@ -1823,10 +1823,20 @@ bool Converter::Convert(clang::Expr *expr,
   if (expr && implicit_convert_to) {
     auto to = *implicit_convert_to;
     if (NeedsImplicitPointeeCast(ctx_, expr, to)) {
+      // A new object is allocated of the pointee type instead, as a pointer
+      // to an object of another type may not own it.
+      if (auto *alloc =
+              clang::dyn_cast<clang::CXXNewExpr>(expr->IgnoreParenImpCasts());
+          alloc && !alloc->isArray() && to->isPointerType() &&
+          alloc->getAllocatedType()->isScalarType()) {
+        ScopedValue pointee(new_pointee_, std::optional(to->getPointeeType()));
+        return Convert(expr);
+      }
       StrCat(ConvertPointeeCast(ToString(expr), expr, to));
       return false;
     }
-    auto from = expr->IgnoreImplicit()->getType();
+    auto from =
+        IgnoreTransparentStdCall(ctx_, expr)->IgnoreImplicit()->getType();
     if (NeedsImplicitScalarCast(ctx_, from, to)) {
       std::string str;
       {
@@ -1851,15 +1861,19 @@ bool Converter::Convert(clang::Expr *expr,
 }
 
 bool Converter::VisitExprWithCleanups(clang::ExprWithCleanups *expr) {
+  ConvertFullExpression([&] { Convert(expr->getSubExpr()); });
+  return false;
+}
+
+void Converter::ConvertFullExpression(llvm::function_ref<void()> convert) {
   std::string declarations;
   ScopedValue scope(full_expression_temporaries_, &declarations);
   auto start = rs_code_->size();
-  Convert(expr->getSubExpr());
+  convert();
   if (!declarations.empty()) {
     rs_code_->insert(start, "{ " + declarations);
     StrCat('}');
   }
-  return false;
 }
 
 bool Converter::VisitMaterializeTemporaryExpr(
@@ -2221,6 +2235,15 @@ void Converter::EmitCallResult(clang::CallExpr *expr, std::string str,
   }
   if (deref && DeferTemporaries(expr, temps)) {
     StrCat(str);
+  } else if (deref && temps && !temps->temporary_bindings.empty() &&
+             Mapper::IsRefExpr(ctx_, expr) && full_expression_temporaries_) {
+    // The temporaries live through the full expression, and so the place is
+    // reached through a pointer to it, as a place in their block is not one.
+    StrCat(std::format(
+        "(*{})",
+        temps->Wrap(std::format(
+            "&raw {} {}", expr->getType().isConstQualified() ? "const" : "mut",
+            str))));
   } else {
     StrCat(temps ? temps->Wrap(std::move(str)) : str);
   }
@@ -4424,6 +4447,7 @@ bool Converter::VisitGNUNullExpr(clang::GNUNullExpr *expr) {
 }
 
 bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
+  auto pointee = std::exchange(new_pointee_, std::nullopt);
   if (expr->isArray()) {
     if (auto *init = llvm::dyn_cast_or_null<clang::InitListExpr>(
             expr->getInitializer())) {
@@ -4455,6 +4479,14 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
                     GetRecordName(construct->getConstructor()->getParent())));
     ConstructInPlace(expr->getInitializer(), construct, "&mut *__p");
     StrCat("__p");
+  } else if (pointee) {
+    StrCat(
+        std::format("(Box::leak(Box::new({})) as {})",
+                    expr->getInitializer()
+                        ? ConvertScalarCast(ToString(expr->getInitializer()),
+                                            expr->getAllocatedType(), *pointee)
+                        : GetDefaultAsString(*pointee),
+                    ToString(ctx_.getPointerType(*pointee))));
   } else {
     auto initializer_as_string =
         expr->getInitializer() ? ToString(expr->getInitializer())
@@ -4558,15 +4590,8 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
 void Converter::ConstructInPlace(clang::Expr *init,
                                  const clang::CXXConstructExpr *construct,
                                  std::string receiver) {
-  std::string declarations;
-  ScopedValue scope(full_expression_temporaries_, &declarations);
   ScopedValue in_place(in_place_, {construct, std::move(receiver)});
-  auto start = rs_code_->size();
-  Convert(init);
-  if (!declarations.empty()) {
-    rs_code_->insert(start, "{ " + declarations);
-    StrCat('}');
-  }
+  ConvertFullExpression([&] { Convert(init); });
   StrCat(token::kSemiColon);
 }
 
@@ -5180,6 +5205,14 @@ std::string Converter::GetUnsafeTypeAsString(clang::QualType qual_type) const {
 }
 
 void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
+  // The temporaries of the initializer of a reference end after the
+  // reference is made to the object, which outlives them.
+  if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(expr);
+      cleanups && qual_type->isReferenceType()) {
+    ConvertFullExpression(
+        [&] { ConvertVarInit(qual_type, cleanups->getSubExpr()); });
+    return;
+  }
   if (qual_type->isFunctionReferenceType()) {
     PushExprKind push(*this, ExprKind::AddrOf);
     ScopedPush init_type(curr_init_type_, qual_type);
@@ -6070,12 +6103,15 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   if (ph_ctx.needs_materialization()) {
     auto materialized = ph_ctx.materialize_ctx->GetOrMaterialize(
         static_cast<unsigned>(ph_ctx.materialize_idx),
-        [this, arg](clang::QualType type) {
+        [this, expr, arg](clang::QualType type) {
           // Call arguments live through the full expression, not as statics
-          // alongside the global whose initializer evaluates the call.
-          return MaterializeTemp(
-              NewTempName(), type, arg,
-              in_const_initializer_ ? full_expression_temporaries_ : nullptr);
+          // alongside the global whose initializer evaluates the call, and
+          // so does a place that the call returns, which may be one of them.
+          return MaterializeTemp(NewTempName(), type, arg,
+                                 in_const_initializer_ ||
+                                         Mapper::IsRefExpr(ctx_, expr)
+                                     ? full_expression_temporaries_
+                                     : nullptr);
         });
     // The temporary is initialized in a statement, which ends its borrows.
     if (!materialized.empty()) {
@@ -6117,6 +6153,15 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   if (ph_ctx.needs_ptr_wrap()) {
     if (clang::isa<clang::MaterializeTemporaryExpr>(arg)) {
       return ConvertTemporaryPointer(arg, ph_ctx.implicit_convert_to);
+    }
+    // A reference parameter binds to an object of the same C++ type, whose
+    // Rust type may differ, e.g., size_t and unsigned long.
+    if (auto param_type = GetParamType(expr, ph_ctx.arg_idx);
+        param_type && (*param_type)->isReferenceType() &&
+        NeedsImplicitPointeeCast(ctx_, arg, *param_type)) {
+      auto ptr = ConvertFreshObject(arg);
+      PushExprKind push(*this, ExprKind::AddrOf);
+      return ConvertPointeeCast(std::move(ptr), arg, *param_type);
     }
     return ConvertFreshObject(arg);
   }
@@ -6356,15 +6401,27 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
         .init_arg = tgt_ir->usesInit() && i >= tgt_ir->params.size(),
     };
 
-    // The temporaries of a value, e.g., borrows, end with its block.
+    // The temporaries of a value, e.g., borrows, end with its block. The
+    // value is of the type of the variable, which may differ in Rust from the
+    // one of the translated argument, e.g., size_t and unsigned long for
+    // std::move(x).
     if (by_value) {
-      values.push_back(std::format("{{ {} }}", ConvertFreshRValue(arg)));
+      values.push_back(
+          std::format("{{ {} }}", ConvertFreshRValue(arg, var_type)));
     } else {
-      PushExprKind push(*this, ExprKind::Object);
-      ScopedValue retain(retain_bound_temporaries_,
-                         retain_bound_temporaries_ || tgt_ir->usesInit());
-      values.push_back(ConvertPointerReceiver(
-          arg, ToString(ctx_.getPointerType(type)), convert_to));
+      std::string ptr;
+      {
+        PushExprKind push(*this, ExprKind::Object);
+        ScopedValue retain(retain_bound_temporaries_,
+                           retain_bound_temporaries_ || tgt_ir->usesInit());
+        ptr = ConvertPointerReceiver(arg, ToString(ctx_.getPointerType(type)),
+                                     convert_to);
+      }
+      if (NeedsImplicitPointeeCast(ctx_, arg, var_type)) {
+        PushExprKind push(*this, ExprKind::AddrOf);
+        ptr = ConvertPointeeCast(std::move(ptr), arg, var_type);
+      }
+      values.push_back(std::move(ptr));
     }
 
     names.push_back((by_value ? "mut " : "") + GetNamedDeclAsString(var));
@@ -6457,6 +6514,11 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   }
 
   // The arguments borrowed through pointers are borrowed for the whole call.
+  // The borrows made while converting the rule wrap its statements too, which
+  // weren't put in a block if they were to be in the block of the lets.
+  if (let_block && !mut_borrows_.empty()) {
+    result = '{' + result + '}';
+  }
   for (auto &[place, name] : std::ranges::reverse_view(mut_borrows_)) {
     result = std::format("{}.with_mut(|{}| {})", place, name, result);
   }
@@ -6778,7 +6840,7 @@ void Converter::ConvertInit(clang::QualType type, clang::Expr *init) {
     ConvertConstructedValue(type, ctor);
     return;
   }
-  Convert(init);
+  Convert(init, type);
 }
 
 std::string Converter::AccessLValueObject(clang::MemberExpr *member) {

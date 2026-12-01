@@ -131,13 +131,17 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
     match (Rc::new(RefCell::new(({ make_key_3(4) }))).as_pointer(),) {
         (__tmp_3,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_3, |__k| cpp_move!(__k), || 0_i32) })
+            ({
+                (*m.borrow_mut()).subscript_move((__tmp_3).clone(), |__k| cpp_move!(__k), || 0_i32)
+            })
         }
     }
     .write(40);
     match (Rc::new(RefCell::new(({ make_key_3(4) }))).as_pointer(),) {
         (__tmp_4,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_4, |__k| cpp_move!(__k), || 0_i32) })
+            ({
+                (*m.borrow_mut()).subscript_move((__tmp_4).clone(), |__k| cpp_move!(__k), || 0_i32)
+            })
         }
     }
     .write(41);
@@ -206,7 +210,9 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_9,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_9, |__k| cpp_move!(__k), || 0_i32) })
+            ({
+                (*m.borrow_mut()).subscript_move((__tmp_9).clone(), |__k| cpp_move!(__k), || 0_i32)
+            })
         }
     }
     .write(0);

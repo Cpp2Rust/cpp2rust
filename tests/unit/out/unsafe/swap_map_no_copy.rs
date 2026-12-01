@@ -284,88 +284,164 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (2)) && ((b.v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut m1: UnsafeMap<i32, (i32, Tracked)> = UnsafeMap::new();
-    (unsafe {
-        let mut _o: Tracked = {
-            let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct_1(&mut __v, { 10 });
-            __v
-        };
-        MoveAssignableUnsafe::move_assign(
-            &mut (*m1.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || <Tracked>::default())),
-            &mut _o,
-        )
-    });
-    (unsafe {
-        let mut _o: Tracked = {
-            let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct_1(&mut __v, { 20 });
-            __v
-        };
-        MoveAssignableUnsafe::move_assign(
-            &mut (*m1.subscript_move(&mut 2, |__k| cpp_move_unsafe!(__k), || <Tracked>::default())),
-            &mut _o,
-        )
-    });
+    {
+        let mut __tmp_0: i32;
+        (unsafe {
+            let mut _o: Tracked = {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct_1(&mut __v, { 10 });
+                __v
+            };
+            MoveAssignableUnsafe::move_assign(
+                &mut (*{
+                    __tmp_0 = 1;
+                    &raw mut (*m1.subscript_move(
+                        &mut __tmp_0,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                }),
+                &mut _o,
+            )
+        })
+    };
+    {
+        let mut __tmp_1: i32;
+        (unsafe {
+            let mut _o: Tracked = {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct_1(&mut __v, { 20 });
+                __v
+            };
+            MoveAssignableUnsafe::move_assign(
+                &mut (*{
+                    __tmp_1 = 2;
+                    &raw mut (*m1.subscript_move(
+                        &mut __tmp_1,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                }),
+                &mut _o,
+            )
+        })
+    };
     let mut m2: UnsafeMap<i32, (i32, Tracked)> = UnsafeMap::new();
-    (unsafe {
-        let mut _o: Tracked = {
-            let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct_1(&mut __v, { 30 });
-            __v
-        };
-        MoveAssignableUnsafe::move_assign(
-            &mut (*m2.subscript_move(&mut 3, |__k| cpp_move_unsafe!(__k), || <Tracked>::default())),
-            &mut _o,
-        )
-    });
+    {
+        let mut __tmp_2: i32;
+        (unsafe {
+            let mut _o: Tracked = {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct_1(&mut __v, { 30 });
+                __v
+            };
+            MoveAssignableUnsafe::move_assign(
+                &mut (*{
+                    __tmp_2 = 3;
+                    &raw mut (*m2.subscript_move(
+                        &mut __tmp_2,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                }),
+                &mut _o,
+            )
+        })
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
-        let __a: *mut _ =
-            &mut (*m1.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || <Tracked>::default()));
-        let __b: *mut _ =
-            &mut (*m1.subscript_move(&mut 2, |__k| cpp_move_unsafe!(__k), || <Tracked>::default()));
-        SwappableUnsafe::swap(&mut *__a, __b)
+        let mut __tmp_3: i32;
+        let mut __tmp_4: i32;
+        {
+            let __a: *mut _ = {
+                __tmp_3 = 1;
+                &mut (*m1.subscript_move(
+                    &mut __tmp_3,
+                    |__k| cpp_move_unsafe!(__k),
+                    || <Tracked>::default(),
+                ))
+            };
+            let __b: *mut _ = {
+                __tmp_4 = 2;
+                &mut (*m1.subscript_move(
+                    &mut __tmp_4,
+                    |__k| cpp_move_unsafe!(__k),
+                    || <Tracked>::default(),
+                ))
+            };
+            SwappableUnsafe::swap(&mut *__a, __b)
+        }
     };
-    assert!(
-        (((*m1.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || <Tracked>::default())).v)
-            == (20))
-            && (((*m1.subscript_move(
-                &mut 2,
-                |__k| cpp_move_unsafe!(__k),
-                || <Tracked>::default()
-            ))
-            .v) == (10))
-    );
+    {
+        let mut __tmp_5: i32;
+        let mut __tmp_6: i32;
+        assert!(
+            (({
+                __tmp_5 = 1;
+                (*m1.subscript_move(
+                    &mut __tmp_5,
+                    |__k| cpp_move_unsafe!(__k),
+                    || <Tracked>::default(),
+                ))
+                .v
+            }) == (20))
+                && (({
+                    __tmp_6 = 2;
+                    (*m1.subscript_move(
+                        &mut __tmp_6,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                    .v
+                }) == (10))
+        )
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     {
         let __a: *mut _ = &mut m1;
         let __b: *mut _ = &mut m2;
         SwappableUnsafe::swap(&mut *__a, __b)
     };
-    assert!(
-        ((m1.len()) == (1_usize))
-            && (((*m1.subscript_move(
-                &mut 3,
-                |__k| cpp_move_unsafe!(__k),
-                || <Tracked>::default()
-            ))
-            .v) == (30))
-    );
-    assert!(
-        (((m2.len()) == (2_usize))
-            && (((*m2.subscript_move(
-                &mut 1,
-                |__k| cpp_move_unsafe!(__k),
-                || <Tracked>::default()
-            ))
-            .v) == (20)))
-            && (((*m2.subscript_move(
-                &mut 2,
-                |__k| cpp_move_unsafe!(__k),
-                || <Tracked>::default()
-            ))
-            .v) == (10))
-    );
+    {
+        let mut __tmp_7: i32;
+        assert!(
+            ((m1.len()) == (1_usize))
+                && (({
+                    __tmp_7 = 3;
+                    (*m1.subscript_move(
+                        &mut __tmp_7,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                    .v
+                }) == (30))
+        )
+    };
+    {
+        let mut __tmp_8: i32;
+        let mut __tmp_9: i32;
+        assert!(
+            (((m2.len()) == (2_usize))
+                && (({
+                    __tmp_8 = 1;
+                    (*m2.subscript_move(
+                        &mut __tmp_8,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                    .v
+                }) == (20)))
+                && (({
+                    __tmp_9 = 2;
+                    (*m2.subscript_move(
+                        &mut __tmp_9,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                    .v
+                }) == (10))
+        )
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut arr: [Tracked; 3] = [
         {
@@ -526,59 +602,83 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut maps: [UnsafeMap<i32, (i32, Tracked)>; 2] =
         std::array::from_fn::<_, 2, _>(|_| UnsafeMap::new());
-    (unsafe {
-        let mut _o: Tracked = {
-            let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct_1(&mut __v, { 1 });
-            __v
-        };
-        MoveAssignableUnsafe::move_assign(
-            &mut (*maps[(0) as usize].subscript_move(
-                &mut 1,
-                |__k| cpp_move_unsafe!(__k),
-                || <Tracked>::default(),
-            )),
-            &mut _o,
-        )
-    });
-    (unsafe {
-        let mut _o: Tracked = {
-            let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct_1(&mut __v, { 2 });
-            __v
-        };
-        MoveAssignableUnsafe::move_assign(
-            &mut (*maps[(1) as usize].subscript_move(
-                &mut 2,
-                |__k| cpp_move_unsafe!(__k),
-                || <Tracked>::default(),
-            )),
-            &mut _o,
-        )
-    });
+    {
+        let mut __tmp_10: i32;
+        (unsafe {
+            let mut _o: Tracked = {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct_1(&mut __v, { 1 });
+                __v
+            };
+            MoveAssignableUnsafe::move_assign(
+                &mut (*{
+                    __tmp_10 = 1;
+                    &raw mut (*maps[(0) as usize].subscript_move(
+                        &mut __tmp_10,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                }),
+                &mut _o,
+            )
+        })
+    };
+    {
+        let mut __tmp_11: i32;
+        (unsafe {
+            let mut _o: Tracked = {
+                let mut __v: Tracked = <Tracked>::zero_init();
+                Tracked::construct_1(&mut __v, { 2 });
+                __v
+            };
+            MoveAssignableUnsafe::move_assign(
+                &mut (*{
+                    __tmp_11 = 2;
+                    &raw mut (*maps[(1) as usize].subscript_move(
+                        &mut __tmp_11,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                }),
+                &mut _o,
+            )
+        })
+    };
     {
         let __a: *mut _ = &mut maps[(0) as usize];
         let __b: *mut _ = &mut maps[(1) as usize];
         SwappableUnsafe::swap(&mut *__a, __b)
     };
-    assert!(
-        ((maps[(0) as usize].len()) == (1_usize))
-            && (((*maps[(0) as usize].subscript_move(
-                &mut 2,
-                |__k| cpp_move_unsafe!(__k),
-                || <Tracked>::default()
-            ))
-            .v) == (2))
-    );
-    assert!(
-        ((maps[(1) as usize].len()) == (1_usize))
-            && (((*maps[(1) as usize].subscript_move(
-                &mut 1,
-                |__k| cpp_move_unsafe!(__k),
-                || <Tracked>::default()
-            ))
-            .v) == (1))
-    );
+    {
+        let mut __tmp_12: i32;
+        assert!(
+            ((maps[(0) as usize].len()) == (1_usize))
+                && (({
+                    __tmp_12 = 2;
+                    (*maps[(0) as usize].subscript_move(
+                        &mut __tmp_12,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                    .v
+                }) == (2))
+        )
+    };
+    {
+        let mut __tmp_13: i32;
+        assert!(
+            ((maps[(1) as usize].len()) == (1_usize))
+                && (({
+                    __tmp_13 = 1;
+                    (*maps[(1) as usize].subscript_move(
+                        &mut __tmp_13,
+                        |__k| cpp_move_unsafe!(__k),
+                        || <Tracked>::default(),
+                    ))
+                    .v
+                }) == (1))
+        )
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut c1: CopyOnly = <CopyOnly>::zero_init();
     CopyOnly::construct(&mut c1, { 1 });

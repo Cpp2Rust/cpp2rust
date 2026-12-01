@@ -450,8 +450,8 @@ bool NeedsImplicitPointeeCast(clang::ASTContext &ctx, const clang::Expr *from,
 bool NeedsRefBindingTemp(clang::ASTContext &ctx, const clang::Expr *arg,
                          clang::QualType param_type);
 
-// The type of the reference parameter that argument i of call is bound to
-// through a temporary, if it is.
+// The type of parameter i of the callee of call, a reference, if its argument
+// is bound to it through a temporary.
 std::optional<clang::QualType>
 GetRefBindingTempType(clang::ASTContext &ctx, const clang::CallExpr *call,
                       unsigned i);

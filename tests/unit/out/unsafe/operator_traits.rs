@@ -14,7 +14,6 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -61,7 +60,6 @@ impl std::cmp::Eq for Lt {}
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -87,7 +85,6 @@ impl std::cmp::Eq for Eq {}
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -126,7 +123,6 @@ impl std::cmp::Eq for Cmp {}
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -171,7 +167,6 @@ pub unsafe fn operator_eq_1(a: *const Free, b: *const Free) -> bool {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -290,12 +285,30 @@ unsafe fn main_0() -> i32 {
         .v) == (2))
     );
     let mut m: UnsafeMap<Lt, (Lt, i32)> = UnsafeMap::new();
-    (*m.subscript_move((&mut Lt { v: 2 }), |__k| cpp_move_unsafe!(__k), || 0_i32)) = 20;
-    (*m.subscript_move((&mut Lt { v: 1 }), |__k| cpp_move_unsafe!(__k), || 0_i32)) = 10;
+    {
+        let mut __tmp_11: Lt;
+        (*{
+            __tmp_11 = Lt { v: 2 };
+            &raw mut (*m.subscript_move((&mut __tmp_11), |__k| cpp_move_unsafe!(__k), || 0_i32))
+        }) = 20
+    };
+    {
+        let mut __tmp_12: Lt;
+        (*{
+            __tmp_12 = Lt { v: 1 };
+            &raw mut (*m.subscript_move((&mut __tmp_12), |__k| cpp_move_unsafe!(__k), || 0_i32))
+        }) = 10
+    };
     assert!((((*m.begin().iter_deref()).1) == (10)));
-    assert!(
-        ((*m.subscript_move((&mut Lt { v: 2 }), |__k| cpp_move_unsafe!(__k), || 0_i32)) == (20))
-    );
+    {
+        let mut __tmp_13: Lt;
+        assert!(
+            ((*{
+                __tmp_13 = Lt { v: 2 };
+                &raw mut (*m.subscript_move((&mut __tmp_13), |__k| cpp_move_unsafe!(__k), || 0_i32))
+            }) == (20))
+        )
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

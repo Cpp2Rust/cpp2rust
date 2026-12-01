@@ -159,6 +159,17 @@ struct OutOfLineDefaulted {
 OutOfLineDefaulted::OutOfLineDefaulted() = default;
 OutOfLineDefaulted::OutOfLineDefaulted(const OutOfLineDefaulted &) = default;
 
+// Assignment operators defaulted out of line.
+struct OutOfLineAssign {
+  SeesThis s;
+  int v = 1;
+  std::vector<int> w;
+  OutOfLineAssign &operator=(const OutOfLineAssign &);
+  OutOfLineAssign &operator=(OutOfLineAssign &&);
+};
+OutOfLineAssign &OutOfLineAssign::operator=(const OutOfLineAssign &) = default;
+OutOfLineAssign &OutOfLineAssign::operator=(OutOfLineAssign &&) = default;
+
 int main() {
   Explicit a(1);
   Explicit b = a;
@@ -288,6 +299,16 @@ int main() {
     o1.v = 2;
     OutOfLineDefaulted o2(o1);
     assert(o2.v == 2 && o2.x.self == &o2.x);
+    OutOfLineAssign a1, a2, a3;
+    a1.v = 3;
+    a1.w.push_back(4);
+    a2 = a1;
+    assert(a2.v == 3 && a2.w.size() == 1 && a1.w.size() == 1);
+    assert(a2.s.self == &a2.s);
+    a3 = std::move(a2);
+    assert(a3.v == 3 && a3.w.size() == 1 && a3.s.self == &a3.s);
+    OutOfLineAssign &r = (a1 = a3);
+    assert(&r == &a1);
   }
   return 0;
 }

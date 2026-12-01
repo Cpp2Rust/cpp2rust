@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -37,7 +36,6 @@ impl Degrees {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -138,15 +136,33 @@ unsafe fn main_0() -> i32 {
     assert!(((v5.len()) == (5_usize)));
     assert!(((v5[(0_usize)] as i32) == (10)) && ((v5[(4_usize)] as i32) == (50)));
     let mut m: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();
-    (*m.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || 0_i32)) = 10;
-    (*m.subscript_move(&mut 2, |__k| cpp_move_unsafe!(__k), || 0_i32)) = 20;
-    (*m.subscript_move(&mut 3, |__k| cpp_move_unsafe!(__k), || 0_i32)) = 30;
+    {
+        let mut __tmp_6: i32;
+        (*{
+            __tmp_6 = 1;
+            &raw mut (*m.subscript_move(&mut __tmp_6, |__k| cpp_move_unsafe!(__k), || 0_i32))
+        }) = 10
+    };
+    {
+        let mut __tmp_7: i32;
+        (*{
+            __tmp_7 = 2;
+            &raw mut (*m.subscript_move(&mut __tmp_7, |__k| cpp_move_unsafe!(__k), || 0_i32))
+        }) = 20
+    };
+    {
+        let mut __tmp_8: i32;
+        (*{
+            __tmp_8 = 3;
+            &raw mut (*m.subscript_move(&mut __tmp_8, |__k| cpp_move_unsafe!(__k), || 0_i32))
+        }) = 30
+    };
     let mut v6: Vec<(i32, i32)> = {
-        let mut __tmp_6 = { m.begin() };
-        let mut __tmp_7 = { m.end() };
+        let mut __tmp_9 = { m.begin() };
+        let mut __tmp_10 = { m.end() };
         let mut __v = Vec::new();
-        let mut __it = (__tmp_6).clone();
-        while __it != __tmp_7 {
+        let mut __it = (__tmp_9).clone();
+        while __it != __tmp_10 {
             __v.push(<(i32, i32) as CppFromUnsafe<(i32, i32)>>::cpp_from(
                 __it.iter_deref(),
             ));
@@ -158,16 +174,18 @@ unsafe fn main_0() -> i32 {
     assert!(((v6[(0_usize)].0) == (1)) && ((v6[(0_usize)].1) == (10)));
     assert!(((v6[(2_usize)].0) == (3)) && ((v6[(2_usize)].1) == (30)));
     {
-        let mut __tmp_8 =
+        let mut __tmp_11 =
             { <UnsafeRandomAccessIterator<(i32, i32)>>::from(v6.begin().iter_add(1_isize)) };
-        let mut __tmp_9 = { m.begin() };
-        let mut __tmp_10 = { m.end() };
+        let mut __tmp_12 = { m.begin() };
+        let mut __tmp_13 = { m.end() };
         let __off =
-            __tmp_8.iter_distance(&UnsafeRandomAccessIterator::Vec(v6.as_mut_ptr())) as usize;
+            __tmp_11.iter_distance(&UnsafeRandomAccessIterator::Vec(v6.as_mut_ptr())) as usize;
         let mut __tmp = Vec::new();
-        let mut __it = (__tmp_9).clone();
-        while __it != __tmp_10 {
-            __tmp.push((*__it.iter_deref()).clone());
+        let mut __it = (__tmp_12).clone();
+        while __it != __tmp_13 {
+            __tmp.push(<(i32, i32) as CppFromUnsafe<(i32, i32)>>::cpp_from(
+                __it.iter_deref(),
+            ));
             __it.iter_inc();
         }
         v6.splice(__off..__off, __tmp);
@@ -179,10 +197,10 @@ unsafe fn main_0() -> i32 {
     );
     let mut ints: [i32; 3] = [4, 5, 6];
     let mut v7: Vec<Degrees> = {
-        let mut __tmp_11 = { ints.as_mut_ptr().offset((3) as isize) };
+        let mut __tmp_14 = { ints.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = ints.as_mut_ptr();
-        while __it != __tmp_11 {
+        while __it != __tmp_14 {
             __v.push(<Degrees as CppFromUnsafe<i32>>::cpp_from(__it.iter_deref()));
             __it.iter_inc();
         }
@@ -191,10 +209,10 @@ unsafe fn main_0() -> i32 {
     assert!(((v7[(1_usize)].value) == (5)));
     let mut readings: [Reading; 2] = [Reading { raw_: 4 }, Reading { raw_: 5 }];
     let mut v8: Vec<i64> = {
-        let mut __tmp_12 = { readings.as_mut_ptr().offset((2) as isize) };
+        let mut __tmp_15 = { readings.as_mut_ptr().offset((2) as isize) };
         let mut __v = Vec::new();
         let mut __it = readings.as_mut_ptr();
-        while __it != __tmp_12 {
+        while __it != __tmp_15 {
             __v.push(<i64 as CppFromUnsafe<Reading>>::cpp_from(__it.iter_deref()));
             __it.iter_inc();
         }

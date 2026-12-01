@@ -1,9 +1,11 @@
 #include <assert.h>
 #include <map>
+#include <utility>
 #include <vector>
 
 void foo(unsigned x) { x = x + 1; }
 void bar(unsigned &x) { x = x + 1; }
+void inc(int &x) { x++; }
 
 struct Point {
   int x;
@@ -167,5 +169,20 @@ int main() {
   ptr_counts[&pk2] += 1;
   assert(ptr_counts[&pk2] == 6);
   assert(pk1 == 0 && pk2 == 0);
+  {
+    // The keys are temporaries, which the places in the map outlive.
+    std::map<long, int> t;
+    t[1] = 5;
+    t[2] += 3;
+    t[3]++;
+    int &r = t[1];
+    r = 6;
+    int *p = &t[2];
+    *p = 4;
+    inc(t[3]);
+    std::swap(t[1], t[2]);
+    int x = t[1] + t[2];
+    assert(x == 10 && t[1] == 4 && t[2] == 6 && t[3] == 2);
+  }
   return 0;
 }

@@ -13,6 +13,12 @@ struct Foo {
   std::vector<int> b;
 };
 
+// Implicitly constructed from int.
+struct Wrapped {
+  int v;
+  Wrapped(int v) : v(v) {}
+};
+
 static void exchange(std::vector<int> &x, std::vector<int> &y) { x.swap(y); }
 
 int main() {
@@ -209,5 +215,24 @@ int main() {
   auto inserted_copy = v16.insert(v16.begin(), nine);
   *inserted_copy += 1;
   assert(v16[0] == 10 && v16[2] == 8 && after_v16[0] == 0);
+  {
+    // Ranges whose elements are converted to the elements of the vector.
+    int ints[3] = {1, 2, 3};
+    std::vector<long> longs = {10, 20};
+    auto pos = longs.insert(longs.begin() + 1, ints, ints + 3);
+    assert(longs.size() == 5 && *pos == 1 && longs[3] == 3 && longs[4] == 20);
+    std::vector<int> more = {4, 5};
+    longs.insert(longs.end(), more.begin(), more.end());
+    assert(longs.size() == 7 && longs[6] == 5);
+    std::vector<double> doubles;
+    doubles.insert(doubles.begin(), ints, ints + 2);
+    assert(doubles.size() == 2 && doubles[1] == 2.0);
+    std::vector<Wrapped> wrapped;
+    wrapped.insert(wrapped.begin(), ints, ints + 3);
+    assert(wrapped.size() == 3 && wrapped[2].v == 3);
+    std::vector<int> same = {7};
+    same.insert(same.begin(), more.begin(), more.end());
+    assert(same.size() == 3 && same[0] == 4 && same[2] == 7);
+  }
   return 0;
 }
