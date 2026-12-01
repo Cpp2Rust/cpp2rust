@@ -8,28 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Level0_Level1_1_Level2_1_Level3_1 {
     pub x1: i32,
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Level0_Level1_1_Level2_1_Level3_2 {
     pub x1: i32,
@@ -37,42 +23,21 @@ pub struct Level0_Level1_1_Level2_1_Level3_2 {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Level0_Level1_1_Level2_1 {
     pub x1: i32,
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Level0_Level1_1 {
     pub x1: i32,
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Level0_Level1_2 {
     pub x1: i32,
@@ -80,14 +45,7 @@ pub struct Level0_Level1_2 {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Level0 {}
 pub fn main() {

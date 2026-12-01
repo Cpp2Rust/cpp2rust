@@ -31,28 +31,14 @@ pub unsafe fn wrap_10(mut v: i64) -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Local_5 {
     pub x: i32,
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Local_7 {
     pub x: i64,
@@ -63,14 +49,7 @@ pub unsafe fn other_11() -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Local_1 {
     pub x: i64,
@@ -93,14 +72,7 @@ unsafe fn main_0() -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Local_3 {
     pub x: i32,

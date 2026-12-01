@@ -36,8 +36,7 @@ pub unsafe fn make_0() -> Outer {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 #[cpp_from(Vec<i32 > , construct, ptr)]

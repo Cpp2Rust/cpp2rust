@@ -85,14 +85,7 @@ pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
     });
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct HasStaticMember_int_ {}
 pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
@@ -111,14 +104,7 @@ pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
     });
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct HasStaticMember_long_ {}
 pub fn main() {

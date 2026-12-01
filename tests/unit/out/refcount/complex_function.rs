@@ -16,16 +16,7 @@ pub fn bar_2(x: Ptr<i32>) -> Ptr<i32> {
     return (x).clone();
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Copyable,
-    Default,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(4)]
 pub struct X1 {
@@ -33,7 +24,7 @@ pub struct X1 {
     pub v: i32,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(8)]
 pub struct X2 {
@@ -42,7 +33,7 @@ pub struct X2 {
     pub v: Ptr<X1>,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(8)]
 pub struct X3 {
@@ -51,7 +42,7 @@ pub struct X3 {
     pub v: Ptr<X2>,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(8)]
 pub struct X4 {

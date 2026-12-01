@@ -384,7 +384,9 @@ fn main_0() -> i32 {
             && ({ (*ca.borrow())[1_usize].v } == -1_i32)
     );
     let cc: Value<Box<[Counted]>> = Rc::new(RefCell::new(
-        (0..3).map(|__i| cb.decay().read_at(__i)).collect(),
+        (0..3)
+            .map(|__i| copy_constructed(cb.decay().offset(__i)))
+            .collect(),
     ));
     assert!(
         ((copies_2.with(|rc| *rc.borrow()) == 3) && ({ (*cc.borrow())[1_usize].v } == 5))

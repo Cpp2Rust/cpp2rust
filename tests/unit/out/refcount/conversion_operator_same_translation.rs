@@ -15,8 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_into(i8, to_i8)]
@@ -35,8 +34,7 @@ pub struct S {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_into(i64, to_i64_1)]

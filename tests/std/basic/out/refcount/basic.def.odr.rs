@@ -882,6 +882,13 @@ impl CopyConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
         )
     }
 }
+impl MoveConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
+    fn move_constructor(_: &Ptr<Self>, _: Ptr<Self>) {
+        unreachable!(
+            "p9_unused_copy_constructor_HasUndefinedCopyCtor::move_constructor is never defined"
+        )
+    }
+}
 impl CopyAssignable for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     fn copy_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
         unreachable!(

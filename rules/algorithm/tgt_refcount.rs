@@ -80,7 +80,10 @@ fn f9<T1: Swappable>(a0: Ptr<T1>, a1: Ptr<T1>) {
     Swappable::swap(&a0, a1)
 }
 
-fn f10<T1: CppInputIterator<T2>, T2: CppEq + Clone + ByteRepr>(a0: T1, a1: T1) -> T1 {
+fn f10<T1: CppInputIterator<T2>, T2: CppEq + TriviallyCopyable + ByteRepr>(
+    a0: T1,
+    a1: T1,
+) -> T1 {
     if a0 == a1 {
         a1
     } else {
@@ -119,7 +122,7 @@ fn f13<T1: CppInputIterator<i8>>(a0: T1, a1: T1, a2: &mut ::std::fs::File) -> ::
     __out.try_clone().unwrap()
 }
 
-fn f14<T1: Clone + ByteRepr, T2>(a0: Ptr<T1>, a1: Ptr<T1>, a2: T2)
+fn f14<T1: TriviallyCopyable + ByteRepr, T2>(a0: Ptr<T1>, a1: Ptr<T1>, a2: T2)
 where
     T2: Callable2<T1, T1, bool>,
 {

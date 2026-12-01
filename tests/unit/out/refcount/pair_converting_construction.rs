@@ -15,8 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -34,8 +33,7 @@ pub struct Celsius {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_into(i32, to_i32)]
@@ -53,8 +51,7 @@ pub struct Meters {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(Celsius, construct, ptr)]
@@ -72,8 +69,7 @@ pub struct Label {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(Celsius, construct_1, ptr)]
@@ -94,8 +90,7 @@ pub struct Owner {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(Celsius, construct, value)]
@@ -105,16 +100,7 @@ pub struct Holder {
     pub value: i32,
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    Copyable,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -134,16 +120,7 @@ impl Default for Fallback {
     }
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Copyable,
-    Default,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(4)]
 pub struct Counter {
@@ -159,8 +136,7 @@ pub struct Counter {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(Counter, construct, mut_ptr)]
@@ -178,8 +154,7 @@ pub struct Observer {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(Celsius, construct, ptr)]
@@ -197,8 +172,7 @@ pub struct Tag {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    Copyable,
+    TriviallyCopyable,
     Default,
 )]
 #[cpp_from(Ptr< i8 > , construct, value)]

@@ -34,16 +34,7 @@ thread_local!(
     static x_7: Value<i32> = Rc::new(RefCell::new(3));
 );
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Copyable,
-    Default,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(1)]
 pub struct S_8 {}

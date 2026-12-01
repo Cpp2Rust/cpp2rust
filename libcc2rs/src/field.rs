@@ -764,9 +764,9 @@ pub trait Place: Clone {
     #[inline]
     fn read(&self) -> Self::Target
     where
-        Self::Target: Clone,
+        Self::Target: crate::TriviallyCopyable,
     {
-        self.with(Clone::clone)
+        self.with(<Self::Target as crate::TriviallyCopyConstructible>::trivial_copy)
     }
 
     #[inline]
@@ -883,7 +883,7 @@ impl<T: ByteRepr> Place for ElemPlace<'_, T> {
     #[inline]
     fn read(&self) -> T
     where
-        T: Clone,
+        T: crate::TriviallyCopyable,
     {
         self.base.read_at(self.idx)
     }
@@ -1270,11 +1270,14 @@ impl<T: 'static> Ptr<T> {
 
 #[cfg(test)]
 mod tests {
-    use crate::{AsPointer, ByteRepr, Decay, Place, Ptr, Record, Value};
+    use crate::{
+        AsPointer, ByteRepr, Decay, Place, Ptr, Record, TriviallyCopyable, Value,
+        ZeroInitialization,
+    };
     use std::cell::RefCell;
     use std::rc::Rc;
 
-    #[derive(Clone, Default, Record, ByteRepr)]
+    #[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, TriviallyCopyable)]
     #[byte_size(8)]
     struct Inner {
         #[offset(0)]

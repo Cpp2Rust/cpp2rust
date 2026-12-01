@@ -48,7 +48,9 @@ pub fn size_t_in_rules_3() {
     assert!(({ ((*dst.borrow())[(2) as usize] == 3_usize) }));
     let ar: Value<Box<[u64]>> = Rc::new(RefCell::new(Box::<[u64]>::from([1_u64, 2_u64, 3_u64])));
     let ar2: Value<Box<[u64]>> = Rc::new(RefCell::new(
-        (0..3).map(|__i| ar.decay().read_at(__i)).collect(),
+        (0..3)
+            .map(|__i| copy_constructed(ar.decay().offset(__i)))
+            .collect(),
     ));
     {
         for __i in 0..3 {

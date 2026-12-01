@@ -14,8 +14,7 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 #[cpp_into(i64, to_i64, mut_ptr)]

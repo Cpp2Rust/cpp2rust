@@ -846,6 +846,13 @@ impl CopyConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor
         )
     }
 }
+impl MoveConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor {
+    unsafe fn move_constructor(&mut self, _: *mut Self) {
+        unreachable!(
+            "p9_unused_copy_constructor_HasUndefinedCopyCtor::move_constructor is never defined"
+        )
+    }
+}
 impl CopyAssignableUnsafe for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     unsafe fn copy_assign(&mut self, _: *const Self) -> *mut Self {
         unreachable!(
