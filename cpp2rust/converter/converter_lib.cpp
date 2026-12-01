@@ -2516,7 +2516,12 @@ bool NeedsImplicitScalarCast(clang::ASTContext &ctx, clang::QualType from,
 
 clang::QualType GetExprPointee(clang::ASTContext &ctx, const clang::Expr *from,
                                clang::QualType to) {
-  auto type = from->IgnoreImplicit()->getType().getNonReferenceType();
+  // A call like std::move(x) is translated as x, whose type is written with
+  // the typedefs that the type of the call loses.
+  auto type = IgnoreTransparentStdCall(ctx, from)
+                  ->IgnoreImplicit()
+                  ->getType()
+                  .getNonReferenceType();
   if (to->isReferenceType()) {
     return type;
   }

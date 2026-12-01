@@ -1229,6 +1229,10 @@ protected:
   };
   InPlaceConstruct in_place_;
 
+  // The type to allocate the object of the next new expression of, which
+  // converts the pointer to it to a pointer to that type.
+  std::optional<clang::QualType> new_pointee_;
+
   // Converts init, which constructs an object by construct, to a statement that
   // constructs the object in the storage that receiver gives.
   void ConstructInPlace(clang::Expr *init,
