@@ -1233,6 +1233,10 @@ protected:
   // converts the pointer to it to a pointer to that type.
   std::optional<clang::QualType> new_pointee_;
 
+  // Converts a full expression with convert, in a block that declares the
+  // temporaries that live through it, if there are any.
+  void ConvertFullExpression(llvm::function_ref<void()> convert);
+
   // Converts init, which constructs an object by construct, to a statement that
   // constructs the object in the storage that receiver gives.
   void ConstructInPlace(clang::Expr *init,

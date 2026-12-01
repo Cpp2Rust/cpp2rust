@@ -12,6 +12,9 @@ pub fn foo_0(mut x: u32) {
 pub fn bar_1(x: Ptr<u32>) {
     x.write((x.read()).wrapping_add(1_u32));
 }
+pub fn inc_2(x: Ptr<i32>) {
+    x.with_mut(|__v| __v.postfix_inc());
+}
 #[derive(
     Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable,
 )]
@@ -923,6 +926,114 @@ fn main_0() -> i32 {
             == 6)
     );
     assert!(({ ((*pk1.borrow()) == 0) && ((*pk2.borrow()) == 0) }));
+    {
+        let t: Value<Map<i64, (Value<i64>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
+        match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
+            (__tmp_59,) => {
+                ({ (*t.borrow_mut()).subscript_move(__tmp_59, |__k| cpp_move!(__k), || 0_i32) })
+            }
+        }
+        .write(5);
+        {
+            match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
+                (__tmp_60,) => {
+                    ({ (*t.borrow_mut()).subscript_move(__tmp_60, |__k| cpp_move!(__k), || 0_i32) })
+                }
+            }
+            .with_mut(|__v| *__v = *__v + 3)
+        };
+        match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
+            (__tmp_61,) => {
+                ({ (*t.borrow_mut()).subscript_move(__tmp_61, |__k| cpp_move!(__k), || 0_i32) })
+            }
+        }
+        .with_mut(|__v| __v.postfix_inc());
+        let r: Ptr<i32> = match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
+            (__tmp_62,) => {
+                ({ (*t.borrow_mut()).subscript_move(__tmp_62, |__k| cpp_move!(__k), || 0_i32) })
+            }
+        };
+        r.write(6);
+        let mut p: Ptr<i32> = (match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
+            (__tmp_63,) => {
+                ({ (*t.borrow_mut()).subscript_move(__tmp_63, |__k| cpp_move!(__k), || 0_i32) })
+            }
+        });
+        p.write(4);
+        ({
+            inc_2(match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
+                (__tmp_64,) => {
+                    ({ (*t.borrow_mut()).subscript_move(__tmp_64, |__k| cpp_move!(__k), || 0_i32) })
+                }
+            })
+        });
+        Swappable::swap(
+            &match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
+                (__tmp_65,) => {
+                    ({ (*t.borrow_mut()).subscript_move(__tmp_65, |__k| cpp_move!(__k), || 0_i32) })
+                }
+            },
+            match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
+                (__tmp_66,) => {
+                    ({ (*t.borrow_mut()).subscript_move(__tmp_66, |__k| cpp_move!(__k), || 0_i32) })
+                }
+            },
+        );
+        let mut x: i32 = ((match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
+            (__tmp_67,) => {
+                ({ (*t.borrow_mut()).subscript_move(__tmp_67, |__k| cpp_move!(__k), || 0_i32) })
+            }
+        }
+        .read())
+            + (match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
+                (__tmp_68,) => {
+                    ({ (*t.borrow_mut()).subscript_move(__tmp_68, |__k| cpp_move!(__k), || 0_i32) })
+                }
+            }
+            .read()));
+        assert!(
+            (((x == 10)
+                && ((match (Rc::new(RefCell::new(1_i64)).as_pointer(),) {
+                    (__tmp_69,) => {
+                        ({
+                            (*t.borrow_mut()).subscript_move(
+                                __tmp_69,
+                                |__k| cpp_move!(__k),
+                                || 0_i32,
+                            )
+                        })
+                    }
+                }
+                .read())
+                    == 4))
+                && ((match (Rc::new(RefCell::new(2_i64)).as_pointer(),) {
+                    (__tmp_70,) => {
+                        ({
+                            (*t.borrow_mut()).subscript_move(
+                                __tmp_70,
+                                |__k| cpp_move!(__k),
+                                || 0_i32,
+                            )
+                        })
+                    }
+                }
+                .read())
+                    == 6))
+                && ((match (Rc::new(RefCell::new(3_i64)).as_pointer(),) {
+                    (__tmp_71,) => {
+                        ({
+                            (*t.borrow_mut()).subscript_move(
+                                __tmp_71,
+                                |__k| cpp_move!(__k),
+                                || 0_i32,
+                            )
+                        })
+                    }
+                }
+                .read())
+                    == 2)
+        );
+    }
     return 0;
 }
 pub trait PointImpl {

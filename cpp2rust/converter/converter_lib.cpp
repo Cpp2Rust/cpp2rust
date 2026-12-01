@@ -2613,11 +2613,17 @@ GetRefBindingTempType(clang::ASTContext &ctx, const clang::CallExpr *call,
                       unsigned i) {
   auto *decl = call->getCalleeDecl();
   auto *fn = decl ? decl->getAsFunction() : nullptr;
-  if (!fn || i >= call->getNumArgs() || i >= fn->getNumParams()) {
+  if (!fn || i >= fn->getNumParams()) {
+    return std::nullopt;
+  }
+  // The object of a call to a member operator is its first argument.
+  unsigned arg = i + (clang::isa<clang::CXXOperatorCallExpr>(call) &&
+                      clang::isa<clang::CXXMethodDecl>(fn));
+  if (arg >= call->getNumArgs()) {
     return std::nullopt;
   }
   auto param_type = fn->getParamDecl(i)->getType();
-  if (!NeedsRefBindingTemp(ctx, call->getArg(i), param_type)) {
+  if (!NeedsRefBindingTemp(ctx, call->getArg(arg), param_type)) {
     return std::nullopt;
   }
   return param_type;

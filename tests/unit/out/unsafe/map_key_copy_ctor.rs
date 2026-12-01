@@ -121,16 +121,12 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2)) as i32))
         != 0;
-    (*m.subscript_move(
-        &mut (unsafe { make_key_3(4) }),
-        |__k| cpp_move_unsafe!(__k),
-        || 0_i32,
-    )) = 40;
-    (*m.subscript_move(
-        &mut (unsafe { make_key_3(4) }),
-        |__k| cpp_move_unsafe!(__k),
-        || 0_i32,
-    )) = 41;
+    (*match ((&mut (unsafe { make_key_3(4) }) as *mut Key),) {
+        (__tmp_0,) => &mut (*m.subscript_move(__tmp_0, |__k| cpp_move_unsafe!(__k), || 0_i32)),
+    }) = 40;
+    (*match ((&mut (unsafe { make_key_3(4) }) as *mut Key),) {
+        (__tmp_1,) => &mut (*m.subscript_move(__tmp_1, |__k| cpp_move_unsafe!(__k), || 0_i32)),
+    }) = 41;
     ok = ((ok as i32)
         & (((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
@@ -151,15 +147,14 @@ unsafe fn main_0() -> i32 {
             && ((*m.subscript(&a, || 0_i32)) == (12))) as i32))
         != 0;
     let mut first: *const Key = (&(*m.begin().iter_deref()).0 as *const Key);
-    (*m.subscript_move(
-        &mut {
-            let mut __v: Key = <Key>::zero_init();
-            Key::construct(&mut __v, { 0 });
-            __v
-        },
-        |__k| cpp_move_unsafe!(__k),
-        || 0_i32,
-    )) = 0;
+    (*match ((&mut {
+        let mut __v: Key = <Key>::zero_init();
+        Key::construct(&mut __v, { 0 });
+        __v
+    } as *mut Key),)
+    {
+        (__tmp_2,) => &mut (*m.subscript_move(__tmp_2, |__k| cpp_move_unsafe!(__k), || 0_i32)),
+    }) = 0;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)) as i32))
         != 0;

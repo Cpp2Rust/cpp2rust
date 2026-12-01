@@ -17,14 +17,29 @@ pub unsafe fn test_0() {
 }
 pub unsafe fn test_1() {
     let mut m: UnsafeMap<i32, (i32, Vec<libc::c_char>)> = UnsafeMap::new();
-    assert!(
-        (((*m.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || vec![0])).len() - 1)
-            == (0_usize))
-    );
-    assert!(
-        (((*(*m.subscript_move(&mut 1, |__k| cpp_move_unsafe!(__k), || vec![0])).as_ptr()) as i32)
-            == (('\0' as libc::c_char) as i32))
-    );
+    {
+        let mut __tmp_0: i32;
+        assert!(
+            (((*{
+                __tmp_0 = 1;
+                &raw mut (*m.subscript_move(&mut __tmp_0, |__k| cpp_move_unsafe!(__k), || vec![0]))
+            })
+            .len()
+                - 1)
+                == (0_usize))
+        )
+    };
+    {
+        let mut __tmp_1: i32;
+        assert!(
+            (((*(*{
+                __tmp_1 = 1;
+                &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move_unsafe!(__k), || vec![0]))
+            })
+            .as_ptr()) as i32)
+                == (('\0' as libc::c_char) as i32))
+        )
+    };
     assert!(((m.len()) == (1_usize)));
 }
 pub fn main() {

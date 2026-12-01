@@ -1852,15 +1852,19 @@ bool Converter::Convert(clang::Expr *expr,
 }
 
 bool Converter::VisitExprWithCleanups(clang::ExprWithCleanups *expr) {
+  ConvertFullExpression([&] { Convert(expr->getSubExpr()); });
+  return false;
+}
+
+void Converter::ConvertFullExpression(llvm::function_ref<void()> convert) {
   std::string declarations;
   ScopedValue scope(full_expression_temporaries_, &declarations);
   auto start = rs_code_->size();
-  Convert(expr->getSubExpr());
+  convert();
   if (!declarations.empty()) {
     rs_code_->insert(start, "{ " + declarations);
     StrCat('}');
   }
-  return false;
 }
 
 bool Converter::VisitMaterializeTemporaryExpr(
@@ -2222,6 +2226,15 @@ void Converter::EmitCallResult(clang::CallExpr *expr, std::string str,
   }
   if (deref && DeferTemporaries(expr, temps)) {
     StrCat(str);
+  } else if (deref && temps && !temps->temporary_bindings.empty() &&
+             Mapper::IsRefExpr(ctx_, expr) && full_expression_temporaries_) {
+    // The temporaries live through the full expression, and so the place is
+    // reached through a pointer to it, as a place in their block is not one.
+    StrCat(std::format(
+        "(*{})",
+        temps->Wrap(std::format(
+            "&raw {} {}", expr->getType().isConstQualified() ? "const" : "mut",
+            str))));
   } else {
     StrCat(temps ? temps->Wrap(std::move(str)) : str);
   }
@@ -4568,15 +4581,8 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
 void Converter::ConstructInPlace(clang::Expr *init,
                                  const clang::CXXConstructExpr *construct,
                                  std::string receiver) {
-  std::string declarations;
-  ScopedValue scope(full_expression_temporaries_, &declarations);
   ScopedValue in_place(in_place_, {construct, std::move(receiver)});
-  auto start = rs_code_->size();
-  Convert(init);
-  if (!declarations.empty()) {
-    rs_code_->insert(start, "{ " + declarations);
-    StrCat('}');
-  }
+  ConvertFullExpression([&] { Convert(init); });
   StrCat(token::kSemiColon);
 }
 
@@ -5190,6 +5196,14 @@ std::string Converter::GetUnsafeTypeAsString(clang::QualType qual_type) const {
 }
 
 void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
+  // The temporaries of the initializer of a reference end after the
+  // reference is made to the object, which outlives them.
+  if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(expr);
+      cleanups && qual_type->isReferenceType()) {
+    ConvertFullExpression(
+        [&] { ConvertVarInit(qual_type, cleanups->getSubExpr()); });
+    return;
+  }
   if (qual_type->isFunctionReferenceType()) {
     PushExprKind push(*this, ExprKind::AddrOf);
     ScopedPush init_type(curr_init_type_, qual_type);
@@ -6068,12 +6082,15 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   if (ph_ctx.needs_materialization()) {
     auto materialized = ph_ctx.materialize_ctx->GetOrMaterialize(
         static_cast<unsigned>(ph_ctx.materialize_idx),
-        [this, arg](clang::QualType type) {
+        [this, expr, arg](clang::QualType type) {
           // Call arguments live through the full expression, not as statics
-          // alongside the global whose initializer evaluates the call.
-          return MaterializeTemp(
-              NewTempName(), type, arg,
-              in_const_initializer_ ? full_expression_temporaries_ : nullptr);
+          // alongside the global whose initializer evaluates the call, and
+          // so does a place that the call returns, which may be one of them.
+          return MaterializeTemp(NewTempName(), type, arg,
+                                 in_const_initializer_ ||
+                                         Mapper::IsRefExpr(ctx_, expr)
+                                     ? full_expression_temporaries_
+                                     : nullptr);
         });
     // The temporary is initialized in a statement, which ends its borrows.
     if (!materialized.empty()) {

@@ -39,6 +39,27 @@ pub struct Foo {
     pub a: Vec<i32>,
     pub b: Vec<i32>,
 }
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
+#[cpp_from(i32, construct, value)]
+pub struct Wrapped {
+    pub v: i32,
+}
+impl Wrapped {
+    pub unsafe fn construct(&mut self, mut v: i32) {
+        (&raw mut self.v).write(v);
+    }
+}
 pub unsafe fn exchange_1(x: *mut Vec<i32>, y: *mut Vec<i32>) {
     std::mem::swap(&mut (*x), &mut (*y));
 }
@@ -147,7 +168,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp = Vec::new();
         let mut __it = (__tmp_2).clone();
         while __it != __tmp_3 {
-            __tmp.push((*__it.iter_deref()).clone());
+            __tmp.push((*__it.iter_deref()));
             __it.iter_inc();
         }
         v2.splice(__off..__off, __tmp);
@@ -459,6 +480,101 @@ unsafe fn main_0() -> i32 {
         (((v16[(0_usize)]) == (10)) && ((v16[(2_usize)]) == (8)))
             && ((after_v16[(0_usize)]) == (0))
     );
+    {
+        let mut ints: [i32; 3] = [1, 2, 3];
+        let mut longs: Vec<i64> = Vec::from([10_i64, 20_i64]);
+        let mut pos: UnsafeRandomAccessIterator<i64> = {
+            let mut __tmp_7 =
+                { <UnsafeRandomAccessIterator<i64>>::from(longs.begin().iter_add(1_isize)) };
+            let mut __tmp_8 = { ints.as_mut_ptr().offset((3) as isize) };
+            let __off = __tmp_7.iter_distance(&UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr()))
+                as usize;
+            let mut __tmp = Vec::new();
+            let mut __it = ints.as_mut_ptr();
+            while __it != __tmp_8 {
+                __tmp.push(((*__it.iter_deref()) as i64));
+                __it.iter_inc();
+            }
+            longs.splice(__off..__off, __tmp);
+            UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr().add(__off))
+        };
+        assert!(
+            ((((longs.len()) == (5_usize)) && ((*pos.iter_deref()) == (1_i64)))
+                && ((longs[(3_usize)]) == (3_i64)))
+                && ((longs[(4_usize)]) == (20_i64))
+        );
+        let mut more: Vec<i32> = Vec::from([4, 5]);
+        {
+            let mut __tmp_9 = { <UnsafeRandomAccessIterator<i64>>::from(longs.end()) };
+            let mut __tmp_10 = { more.begin() };
+            let mut __tmp_11 = { more.end() };
+            let __off = __tmp_9.iter_distance(&UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr()))
+                as usize;
+            let mut __tmp = Vec::new();
+            let mut __it = (__tmp_10).clone();
+            while __it != __tmp_11 {
+                __tmp.push(((*__it.iter_deref()) as i64));
+                __it.iter_inc();
+            }
+            longs.splice(__off..__off, __tmp);
+            UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr().add(__off))
+        };
+        assert!(((longs.len()) == (7_usize)) && ((longs[(6_usize)]) == (5_i64)));
+        let mut doubles: Vec<f64> = Vec::new();
+        {
+            let mut __tmp_12 = { <UnsafeRandomAccessIterator<f64>>::from(doubles.begin()) };
+            let mut __tmp_13 = { ints.as_mut_ptr().offset((2) as isize) };
+            let __off = __tmp_12
+                .iter_distance(&UnsafeRandomAccessIterator::Vec(doubles.as_mut_ptr()))
+                as usize;
+            let mut __tmp = Vec::new();
+            let mut __it = ints.as_mut_ptr();
+            while __it != __tmp_13 {
+                __tmp.push(((*__it.iter_deref()) as f64));
+                __it.iter_inc();
+            }
+            doubles.splice(__off..__off, __tmp);
+            UnsafeRandomAccessIterator::Vec(doubles.as_mut_ptr().add(__off))
+        };
+        assert!(((doubles.len()) == (2_usize)) && ((doubles[(1_usize)]) == (2_f64)));
+        let mut wrapped: Vec<Wrapped> = Vec::new();
+        {
+            let mut __tmp_14 = { <UnsafeRandomAccessIterator<Wrapped>>::from(wrapped.begin()) };
+            let mut __tmp_15 = { ints.as_mut_ptr().offset((3) as isize) };
+            let __off = __tmp_14
+                .iter_distance(&UnsafeRandomAccessIterator::Vec(wrapped.as_mut_ptr()))
+                as usize;
+            let mut __tmp = Vec::new();
+            let mut __it = ints.as_mut_ptr();
+            while __it != __tmp_15 {
+                __tmp.push(<Wrapped as CppFromUnsafe<i32>>::cpp_from(__it.iter_deref()));
+                __it.iter_inc();
+            }
+            wrapped.splice(__off..__off, __tmp);
+            UnsafeRandomAccessIterator::Vec(wrapped.as_mut_ptr().add(__off))
+        };
+        assert!(((wrapped.len()) == (3_usize)) && ((wrapped[(2_usize)].v) == (3)));
+        let mut same: Vec<i32> = Vec::from([7]);
+        {
+            let mut __tmp_16 = { <UnsafeRandomAccessIterator<i32>>::from(same.begin()) };
+            let mut __tmp_17 = { more.begin() };
+            let mut __tmp_18 = { more.end() };
+            let __off = __tmp_16.iter_distance(&UnsafeRandomAccessIterator::Vec(same.as_mut_ptr()))
+                as usize;
+            let mut __tmp = Vec::new();
+            let mut __it = (__tmp_17).clone();
+            while __it != __tmp_18 {
+                __tmp.push((*__it.iter_deref()));
+                __it.iter_inc();
+            }
+            same.splice(__off..__off, __tmp);
+            UnsafeRandomAccessIterator::Vec(same.as_mut_ptr().add(__off))
+        };
+        assert!(
+            (((same.len()) == (3_usize)) && ((same[(0_usize)]) == (4)))
+                && ((same[(2_usize)]) == (7))
+        );
+    }
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

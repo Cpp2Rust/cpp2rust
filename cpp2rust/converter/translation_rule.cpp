@@ -423,9 +423,9 @@ bool ExprRule::takesTemporaryAddress(clang::ASTContext &ctx,
                                      const clang::Expr *expr, unsigned i,
                                      const clang::Expr *arg) const {
   auto *call = clang::dyn_cast<clang::CallExpr>(expr);
-  unsigned first_arg = clang::isa<clang::CXXMemberCallExpr>(expr);
-  return call && i >= first_arg && takesAddress(ctx, expr, i, arg) &&
-         GetRefBindingTempType(ctx, call, i - first_arg).has_value();
+  unsigned receiver = call && HasReceiver(const_cast<clang::CallExpr *>(call));
+  return call && i >= receiver && takesAddress(ctx, expr, i, arg) &&
+         GetRefBindingTempType(ctx, call, i - receiver).has_value();
 }
 
 void RefExprFragment::dump() const {
