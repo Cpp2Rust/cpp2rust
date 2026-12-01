@@ -41,13 +41,14 @@ pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,
 }
-pub unsafe fn make_0() -> Outer {
-    return Outer {
+pub unsafe fn make_0(this: *mut Outer) {
+    this.write(Outer {
         values: Vec::from([1, 2, 3]),
         inner: Inner {
             values: Vec::from([4, 5, 6]),
         },
-    };
+    });
+    return;
 }
 pub unsafe fn two_1(a: *const Vec<i32>, b: *const Vec<i32>) -> i32 {
     return (((&(*a))[(0_usize)]) + ((&(*b))[(2_usize)]));
@@ -63,8 +64,19 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             (unsafe {
-                let _a: *const Vec<i32> = &(unsafe { make_0() }).values;
-                let _b: *const Vec<i32> = &(unsafe { make_0() }).inner.values;
+                let _a: *const Vec<i32> = &{
+                    let mut __v: Outer = <Outer>::zero_init();
+                    (unsafe { make_0(&mut __v) });
+                    __v
+                }
+                .values;
+                let _b: *const Vec<i32> = &{
+                    let mut __v: Outer = <Outer>::zero_init();
+                    (unsafe { make_0(&mut __v) });
+                    __v
+                }
+                .inner
+                .values;
                 two_1(_a, _b)
             }),
         )

@@ -65,13 +65,10 @@ impl Clone for Key {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-pub fn make_key_3(mut k: i32) -> Key {
+pub fn make_key_3(this: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
-    return {
-        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::construct(&__v.as_pointer(), { k });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    KeyImpl::construct(&this, { k });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -129,7 +126,13 @@ fn main_0() -> i32 {
             != 0
     };
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
-    match (Rc::new(RefCell::new(({ make_key_3(4) }))).as_pointer(),) {
+    match (Rc::new(RefCell::new({
+        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        ({ make_key_3(Ptr::clone(&__v.as_pointer()), 4) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }))
+    .as_pointer(),)
+    {
         (__tmp_3,) => {
             ({
                 (*m.borrow_mut()).subscript_move((__tmp_3).clone(), |__k| cpp_move!(__k), || 0_i32)
@@ -137,7 +140,13 @@ fn main_0() -> i32 {
         }
     }
     .write(40);
-    match (Rc::new(RefCell::new(({ make_key_3(4) }))).as_pointer(),) {
+    match (Rc::new(RefCell::new({
+        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        ({ make_key_3(Ptr::clone(&__v.as_pointer()), 4) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }))
+    .as_pointer(),)
+    {
         (__tmp_4,) => {
             ({
                 (*m.borrow_mut()).subscript_move((__tmp_4).clone(), |__k| cpp_move!(__k), || 0_i32)

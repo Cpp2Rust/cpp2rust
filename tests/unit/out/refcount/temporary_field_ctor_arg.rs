@@ -27,10 +27,11 @@ pub struct Outer {
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
-pub fn make_0() -> Outer {
-    return Outer {
+pub fn make_0(this: Ptr<Outer>) {
+    this.write(Outer {
         values: Vec::from([1, 2, 3, 4]),
-    };
+    });
+    return;
 }
 #[derive(
     Copy,
@@ -58,7 +59,13 @@ pub fn main() {
 fn main_0() -> i32 {
     let h: Value<H> = Rc::new(RefCell::new(<H>::zero_init()));
     HImpl::construct(&h.as_pointer(), {
-        (match Rc::new(RefCell::new(({ make_0() }))).as_pointer() {
+        (match Rc::new(RefCell::new({
+            let __v: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+            ({ make_0(Ptr::clone(&__v.as_pointer())) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }))
+        .as_pointer()
+        {
             __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
         })
     });

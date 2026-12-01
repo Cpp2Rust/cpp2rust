@@ -23,10 +23,11 @@ use std::rc::Rc;
 pub struct Outer {
     pub values: Vec<i32>,
 }
-pub unsafe fn make_0() -> Outer {
-    return Outer {
+pub unsafe fn make_0(this: *mut Outer) {
+    this.write(Outer {
         values: Vec::from([1, 2, 3, 4]),
-    };
+    });
+    return;
 }
 #[repr(C)]
 #[derive(
@@ -57,7 +58,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut h: H = <H>::zero_init();
-    H::construct(&mut h, { &(unsafe { make_0() }).values });
+    H::construct(&mut h, {
+        &{
+            let mut __v: Outer = <Outer>::zero_init();
+            (unsafe { make_0(&mut __v) });
+            __v
+        }
+        .values
+    });
     (unsafe { libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last)) });
     return 0;
 }

@@ -151,14 +151,11 @@ impl Clone for NoexceptMove {
 pub unsafe fn by_value_0(mut m: MoveOnly) -> i32 {
     return m.v;
 }
-pub unsafe fn make_1(mut v: i32) -> MoveOnly {
+pub unsafe fn make_1(this: *mut MoveOnly, mut v: i32) {
     let mut m: MoveOnly = <MoveOnly>::zero_init();
     MoveOnly::construct(&mut m, { v });
-    return {
-        let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
-        __v
-    };
+    MoveConstructibleUnsafe::move_constructor(&mut *this, { &mut m });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -181,7 +178,8 @@ unsafe fn main_0() -> i32 {
     MoveConstructibleUnsafe::move_constructor(&mut d, { &mut c });
     assert!(((d.v) == (1)));
     assert!(((c.v) == (0)));
-    let mut e: MoveOnly = (unsafe { make_1(5) });
+    let mut e: MoveOnly = <MoveOnly>::zero_init();
+    (unsafe { make_1(&mut e, 5) });
     assert!(((e.v) == (5)));
     assert!(
         ((unsafe {

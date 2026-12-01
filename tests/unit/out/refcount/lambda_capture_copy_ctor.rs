@@ -122,25 +122,28 @@ fn main_0() -> i32 {
     let h: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     assert!(({ (({ (*h.borrow()).call() }) == 11) }));
     let mut returned: i32 = {
-        ({
-            lambda!(
-                {
-                    let c: Value<Counted> = Rc::new(RefCell::new({
-                        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                        CopyConstructible::copy_constructor(&__v.as_pointer(), { c.as_pointer() });
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    }));
-                },
-                || -> Counted {
-                    return {
-                        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                        CopyConstructible::copy_constructor(&__v.as_pointer(), { c.as_pointer() });
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    };
-                }
-            )
-            .call()
-        })
+        {
+            let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+            ({
+                lambda!(
+                    {
+                        let c: Value<Counted> = Rc::new(RefCell::new({
+                            let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+                            CopyConstructible::copy_constructor(&__v.as_pointer(), {
+                                c.as_pointer()
+                            });
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }));
+                    },
+                    |this: Ptr<Counted>| {
+                        CopyConstructible::copy_constructor(&this, { c.as_pointer() });
+                        return;
+                    }
+                )
+                .call(Ptr::clone(&__v.as_pointer()))
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }
         .copies
     };
     assert!((returned == 2));

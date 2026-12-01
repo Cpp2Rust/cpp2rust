@@ -267,14 +267,11 @@ pub unsafe fn touch_1(mut t: *const Tracked) {
 pub unsafe fn by_value_2(mut c: Counted) -> i32 {
     return c.v;
 }
-pub unsafe fn make_3(mut v: i32) -> Counted {
+pub unsafe fn make_3(this: *mut Counted, mut v: i32) {
     let mut c: Counted = <Counted>::zero_init();
     Counted::construct(&mut c, { v });
-    return {
-        let mut __v: Counted = <Counted>::zero_init();
-        CopyConstructibleUnsafe::copy_constructor(&mut __v, { &c });
-        __v
-    };
+    CopyConstructibleUnsafe::copy_constructor(&mut *this, { &c });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -303,7 +300,8 @@ unsafe fn main_0() -> i32 {
         }) == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (4)));
-    let mut e: Counted = (unsafe { make_3(5) });
+    let mut e: Counted = <Counted>::zero_init();
+    (unsafe { make_3(&mut e, 5) });
     assert!(((e.v) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
     let mut f: Counted = <Counted>::zero_init();

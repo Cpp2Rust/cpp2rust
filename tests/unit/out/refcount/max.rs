@@ -67,12 +67,9 @@ impl Clone for Bag {
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }
-pub fn make_5(mut n: i32) -> Bag {
-    return {
-        let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-        BagImpl::construct(&__v.as_pointer(), { n });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+pub fn make_5(this: Ptr<Bag>, mut n: i32) {
+    BagImpl::construct(&this, { n });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -169,8 +166,18 @@ fn main_0() -> i32 {
     calls_0.with(|rc| *rc.borrow_mut() = 0);
     assert!(
         (match (
-            Rc::new(RefCell::new(({ make_5(1,) }))).as_pointer(),
-            Rc::new(RefCell::new(({ make_5(2,) }))).as_pointer(),
+            Rc::new(RefCell::new({
+                let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+                ({ make_5(Ptr::clone(&__v.as_pointer()), 1) });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }))
+            .as_pointer(),
+            Rc::new(RefCell::new({
+                let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+                ({ make_5(Ptr::clone(&__v.as_pointer()), 2) });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }))
+            .as_pointer(),
         ) {
             (__tmp_8, __tmp_9) => {
                 if CppLess::less(&(__tmp_8).clone(), &(__tmp_9).clone()) {
@@ -183,8 +190,18 @@ fn main_0() -> i32 {
         .with(|__s| __s.n)
             == 2)
             && (match (
-                Rc::new(RefCell::new(({ make_5(1,) }))).as_pointer(),
-                Rc::new(RefCell::new(({ make_5(2,) }))).as_pointer(),
+                Rc::new(RefCell::new({
+                    let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+                    ({ make_5(Ptr::clone(&__v.as_pointer()), 1) });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }))
+                .as_pointer(),
+                Rc::new(RefCell::new({
+                    let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+                    ({ make_5(Ptr::clone(&__v.as_pointer()), 2) });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }))
+                .as_pointer(),
             ) {
                 (__tmp_10, __tmp_11) => {
                     if CppLess::less(&(__tmp_11).clone(), &(__tmp_10).clone()) {

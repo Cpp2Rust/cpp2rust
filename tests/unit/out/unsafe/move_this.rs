@@ -34,19 +34,13 @@ impl Chain {
         self.v += n;
         return &mut (*(self as *mut Chain));
     }
-    pub unsafe fn take(&mut self) -> Chain {
-        return {
-            let mut __v: Chain = <Chain>::zero_init();
-            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*(self as *mut Chain)) });
-            __v
-        };
+    pub unsafe fn take(&mut self, this: *mut Chain) {
+        MoveConstructibleUnsafe::move_constructor(&mut *this, { &mut (*(self as *mut Chain)) });
+        return;
     }
-    pub unsafe fn copy(&self) -> Chain {
-        return {
-            let mut __v: Chain = <Chain>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, { &(*(self as *const Chain)) });
-            __v
-        };
+    pub unsafe fn copy(&self, this: *mut Chain) {
+        CopyConstructibleUnsafe::copy_constructor(&mut *this, { &(*(self as *const Chain)) });
+        return;
     }
     pub unsafe fn self_(&mut self) -> *mut Chain {
         return &mut (*(self as *mut Chain));
@@ -93,15 +87,20 @@ unsafe fn main_0() -> i32 {
         (unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&mut b0, 1) })), 1) })
     });
     assert!(((b.v) == (8)) && ((b0.v) == (0)));
-    let mut c: Chain = (unsafe {
-        Chain::take(&mut {
-            let mut __v: Chain = <Chain>::zero_init();
-            Chain::construct(&mut __v, { 10 });
-            __v
-        })
+    let mut c: Chain = <Chain>::zero_init();
+    (unsafe {
+        Chain::take(
+            &mut {
+                let mut __v: Chain = <Chain>::zero_init();
+                Chain::construct(&mut __v, { 10 });
+                __v
+            },
+            &mut c,
+        )
     });
     assert!(((c.v) == (11)));
-    let mut d: Chain = (unsafe { Chain::copy(&c) });
+    let mut d: Chain = <Chain>::zero_init();
+    (unsafe { Chain::copy(&c, &mut d) });
     assert!(((d.v) == (111)) && ((c.v) == (11)));
     let mut g: Chain = <Chain>::zero_init();
     Chain::construct(&mut g, { 20 });
@@ -118,7 +117,8 @@ unsafe fn main_0() -> i32 {
     );
     let mut e: Chain = <Chain>::zero_init();
     Chain::construct(&mut e, { 30 });
-    let mut f: Chain = (unsafe { Chain::take(&mut e) });
+    let mut f: Chain = <Chain>::zero_init();
+    (unsafe { Chain::take(&mut e, &mut f) });
     assert!(((f.v) == (31)) && ((e.v) == (0)));
     return 0;
 }

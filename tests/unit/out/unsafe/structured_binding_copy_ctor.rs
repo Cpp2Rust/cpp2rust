@@ -44,12 +44,9 @@ impl Clone for Counted {
         }
     }
 }
-pub unsafe fn make_counted_1() -> Counted {
-    return {
-        let mut __v: Counted = <Counted>::zero_init();
-        Counted::construct(&mut __v, { 5 }, { 6 });
-        __v
-    };
+pub unsafe fn make_counted_1(this: *mut Counted) {
+    Counted::construct(&mut *this, { 5 }, { 6 });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -75,7 +72,11 @@ unsafe fn main_0() -> i32 {
     let __decomp_4: *const Counted = &s;
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!((((*__decomp_4).x) == (1)));
-    let mut __decomp_5: Counted = (unsafe { make_counted_1() });
+    let mut __decomp_5: Counted = {
+        let mut __v: Counted = <Counted>::zero_init();
+        (unsafe { make_counted_1(&mut __v) });
+        __v
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));
     assert!(((__decomp_5.x) == (5)));
     assert!(((__decomp_5.y) == (6)));

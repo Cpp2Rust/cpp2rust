@@ -130,12 +130,13 @@ pub struct Pair {
     pub a: Tracked,
     pub b: Tracked,
 }
-pub unsafe fn forward_pack_into_ctor_8(args_0: *mut Tracked, args_1: *mut Tracked) -> Pair {
-    return {
-        let mut __v: Pair = <Pair>::zero_init();
-        Pair::construct(&mut __v, { args_0 }, { args_1 });
-        __v
-    };
+pub unsafe fn forward_pack_into_ctor_8(
+    this: *mut Pair,
+    args_0: *mut Tracked,
+    args_1: *mut Tracked,
+) {
+    Pair::construct(&mut *this, { args_0 }, { args_1 });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -175,13 +176,14 @@ unsafe fn main_0() -> i32 {
     assert!(((i) == (3)));
     let mut lhs: Tracked = <Tracked>::zero_init();
     Tracked::construct(&mut lhs, { 6 });
-    let mut p: Pair = (unsafe {
+    let mut p: Pair = <Pair>::zero_init();
+    (unsafe {
         let mut _args_1: Tracked = {
             let mut __v: Tracked = <Tracked>::zero_init();
             Tracked::construct(&mut __v, { 7 });
             __v
         };
-        forward_pack_into_ctor_8(&mut lhs, &mut _args_1)
+        forward_pack_into_ctor_8(&mut p, &mut lhs, &mut _args_1)
     });
     assert!(((p.a.v) == (6)));
     assert!(((p.a.copies) == (1)));

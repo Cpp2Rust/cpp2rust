@@ -92,26 +92,22 @@ impl Default for p6_forward_like_Holder {
         }
     }
 }
-pub unsafe fn take_1(self_: *mut p6_forward_like_Holder) -> p6_forward_like_Movable {
-    return {
-        let mut __v: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
-        CopyConstructibleUnsafe::copy_constructor(&mut __v, { &(*self_).member });
-        __v
-    };
+pub unsafe fn take_1(this: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
+    CopyConstructibleUnsafe::copy_constructor(&mut *this, { &(*self_).member });
+    return;
 }
-pub unsafe fn take_2(self_: *mut p6_forward_like_Holder) -> p6_forward_like_Movable {
-    return {
-        let mut __v: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut (*self_).member });
-        __v
-    };
+pub unsafe fn take_2(this: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
+    MoveConstructibleUnsafe::move_constructor(&mut *this, { &mut (*self_).member });
+    return;
 }
 pub unsafe fn test_3() {
     let mut holder: p6_forward_like_Holder = <p6_forward_like_Holder>::zero_init();
     p6_forward_like_Holder::construct_1(&mut holder);
-    let mut copied: p6_forward_like_Movable = (unsafe { take_1(&mut holder) });
+    let mut copied: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
+    (unsafe { take_1(&mut copied, &mut holder) });
     assert!(((copied.value) == (1)) && ((holder.member.value) == (1)));
-    let mut moved: p6_forward_like_Movable = (unsafe { take_2(&mut holder) });
+    let mut moved: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
+    (unsafe { take_2(&mut moved, &mut holder) });
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
 #[repr(C)]
@@ -222,27 +218,23 @@ impl Default for p10_forward_in_template_A {
         unsafe { <p10_forward_in_template_A>::zero_init() }
     }
 }
-pub unsafe fn make_5(source: *mut p10_forward_in_template_A) -> p10_forward_in_template_A {
-    return {
-        let mut __v: p10_forward_in_template_A = <p10_forward_in_template_A>::zero_init();
-        CopyConstructibleUnsafe::copy_constructor(&mut __v, { source });
-        __v
-    };
+pub unsafe fn make_5(this: *mut p10_forward_in_template_A, source: *mut p10_forward_in_template_A) {
+    CopyConstructibleUnsafe::copy_constructor(&mut *this, { source });
+    return;
 }
-pub unsafe fn make_6(source: *mut p10_forward_in_template_A) -> p10_forward_in_template_A {
-    return {
-        let mut __v: p10_forward_in_template_A = <p10_forward_in_template_A>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { source });
-        __v
-    };
+pub unsafe fn make_6(this: *mut p10_forward_in_template_A, source: *mut p10_forward_in_template_A) {
+    MoveConstructibleUnsafe::move_constructor(&mut *this, { source });
+    return;
 }
 pub unsafe fn test_7() {
     let mut a: p10_forward_in_template_A = <p10_forward_in_template_A>::zero_init();
     p10_forward_in_template_A::construct(&mut a, { 1 });
-    let mut copied: p10_forward_in_template_A = (unsafe { make_5(&mut a) });
+    let mut copied: p10_forward_in_template_A = <p10_forward_in_template_A>::zero_init();
+    (unsafe { make_5(&mut copied, &mut a) });
     assert!((((copied.value) == (1)) && ((copied.copies) == (1))) && ((copied.moves) == (0)));
     assert!(((a.value) == (1)));
-    let mut moved: p10_forward_in_template_A = (unsafe { make_6(&mut a) });
+    let mut moved: p10_forward_in_template_A = <p10_forward_in_template_A>::zero_init();
+    (unsafe { make_6(&mut moved, &mut a) });
     assert!((((moved.value) == (1)) && ((moved.copies) == (0))) && ((moved.moves) == (1)));
     assert!(((a.value) == (0)));
 }

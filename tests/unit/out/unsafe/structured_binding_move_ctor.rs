@@ -73,11 +73,12 @@ pub struct Holder {
     pub ys: Vec<i32>,
 }
 impl Holder {
-    pub unsafe fn extract(&mut self) -> Holder {
-        return Holder {
+    pub unsafe fn extract(&mut self, this: *mut Holder) {
+        this.write(Holder {
             xs: std::mem::take(&mut self.xs),
             ys: std::mem::take(&mut self.ys),
-        };
+        });
+        return;
     }
 }
 pub fn main() {
@@ -104,7 +105,11 @@ unsafe fn main_0() -> i32 {
         xs: Vec::from([1, 2, 3]),
         ys: Vec::from([4, 5]),
     };
-    let mut __decomp_3: Holder = (unsafe { Holder::extract(&mut h) });
+    let mut __decomp_3: Holder = {
+        let mut __v: Holder = <Holder>::zero_init();
+        (unsafe { Holder::extract(&mut h, &mut __v) });
+        __v
+    };
     assert!(((__decomp_3.xs.len()) == (3_usize)));
     assert!(((__decomp_3.ys.len()) == (2_usize)));
     assert!(((__decomp_3.xs[(2_usize)]) == (3)));

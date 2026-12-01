@@ -69,8 +69,8 @@ pub struct Two {
     pub a: Elem,
     pub b: Elem,
 }
-pub unsafe fn make_two_2() -> Two {
-    return Two {
+pub unsafe fn make_two_2(this: *mut Two) {
+    this.write(Two {
         a: {
             let mut __v: Elem = <Elem>::zero_init();
             Elem::construct(&mut __v, { 1 });
@@ -81,7 +81,8 @@ pub unsafe fn make_two_2() -> Two {
             Elem::construct(&mut __v, { 2 });
             __v
         },
-    };
+    });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -129,7 +130,11 @@ unsafe fn main_0() -> i32 {
     assert!(((t.a.v) == (-1_i32)));
     let mut before_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     let mut before_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
-    let mut __decomp_6: Two = (unsafe { make_two_2() });
+    let mut __decomp_6: Two = {
+        let mut __v: Two = <Two>::zero_init();
+        (unsafe { make_two_2(&mut __v) });
+        __v
+    };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (before_copies)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (before_moves)));
     assert!(((__decomp_6.a.v) == (1)));

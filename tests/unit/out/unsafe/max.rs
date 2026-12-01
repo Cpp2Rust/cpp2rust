@@ -82,12 +82,9 @@ impl Clone for Bag {
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }
-pub unsafe fn make_5(mut n: i32) -> Bag {
-    return {
-        let mut __v: Bag = <Bag>::zero_init();
-        Bag::construct(&mut __v, { n });
-        __v
-    };
+pub unsafe fn make_5(this: *mut Bag, mut n: i32) {
+    Bag::construct(&mut *this, { n });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -169,8 +166,16 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) = 0;
     assert!(
         (((*match (
-            (&mut (unsafe { make_5(1,) }) as *const Bag),
-            (&mut (unsafe { make_5(2,) }) as *const Bag),
+            (&mut {
+                let mut __v: Bag = <Bag>::zero_init();
+                (unsafe { make_5(&mut __v, 1) });
+                __v
+            } as *const Bag),
+            (&mut {
+                let mut __v: Bag = <Bag>::zero_init();
+                (unsafe { make_5(&mut __v, 2) });
+                __v
+            } as *const Bag),
         ) {
             (__tmp_4, __tmp_5) => {
                 {
@@ -182,8 +187,16 @@ unsafe fn main_0() -> i32 {
         })
         .n) == (2))
             && (((*match (
-                (&mut (unsafe { make_5(1,) }) as *const Bag),
-                (&mut (unsafe { make_5(2,) }) as *const Bag),
+                (&mut {
+                    let mut __v: Bag = <Bag>::zero_init();
+                    (unsafe { make_5(&mut __v, 1) });
+                    __v
+                } as *const Bag),
+                (&mut {
+                    let mut __v: Bag = <Bag>::zero_init();
+                    (unsafe { make_5(&mut __v, 2) });
+                    __v
+                } as *const Bag),
             ) {
                 (__tmp_6, __tmp_7) => {
                     {

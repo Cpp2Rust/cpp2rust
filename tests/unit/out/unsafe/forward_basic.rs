@@ -106,19 +106,13 @@ pub unsafe fn forward_twice_4(x: *mut Tracked) -> Overload {
 pub unsafe fn forward_twice_5(x: *mut Tracked) -> Overload {
     return (unsafe { forward_once_3(x) });
 }
-pub unsafe fn forward_into_ctor_6(x: *mut Tracked) -> Holder {
-    return {
-        let mut __v: Holder = <Holder>::zero_init();
-        Holder::construct_1(&mut __v, { x });
-        __v
-    };
+pub unsafe fn forward_into_ctor_6(this: *mut Holder, x: *mut Tracked) {
+    Holder::construct_1(&mut *this, { x });
+    return;
 }
-pub unsafe fn forward_into_ctor_7(x: *mut Tracked) -> Holder {
-    return {
-        let mut __v: Holder = <Holder>::zero_init();
-        Holder::construct_2(&mut __v, { x });
-        __v
-    };
+pub unsafe fn forward_into_ctor_7(this: *mut Holder, x: *mut Tracked) {
+    Holder::construct_2(&mut *this, { x });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -163,18 +157,20 @@ unsafe fn main_0() -> i32 {
     );
     let mut kept: Tracked = <Tracked>::zero_init();
     Tracked::construct(&mut kept, { 11 });
-    let mut from_lvalue: Holder = (unsafe { forward_into_ctor_6(&mut kept) });
+    let mut from_lvalue: Holder = <Holder>::zero_init();
+    (unsafe { forward_into_ctor_6(&mut from_lvalue, &mut kept) });
     assert!(((from_lvalue.t.v) == (11)));
     assert!(((from_lvalue.t.copies) == (1)));
     assert!(((from_lvalue.t.moves) == (0)));
     assert!(((kept.v) == (11)));
-    let mut from_rvalue: Holder = (unsafe {
+    let mut from_rvalue: Holder = <Holder>::zero_init();
+    (unsafe {
         let mut _x: Tracked = {
             let mut __v: Tracked = <Tracked>::zero_init();
             Tracked::construct(&mut __v, { 12 });
             __v
         };
-        forward_into_ctor_7(&mut _x)
+        forward_into_ctor_7(&mut from_rvalue, &mut _x)
     });
     assert!(((from_rvalue.t.v) == (12)));
     assert!(((from_rvalue.t.copies) == (0)));
