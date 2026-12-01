@@ -26,16 +26,7 @@ pub const Scoped_NEG: Scoped = -2;
 pub const Scoped_POS: Scoped = 2;
 pub type Empty = bool;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct HoldsEmpty {
     pub e: Empty,
 }

@@ -105,15 +105,7 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
     });
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct HasInlineMembers {}
 impl HasInlineMembers {

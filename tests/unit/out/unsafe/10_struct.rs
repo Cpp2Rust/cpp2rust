@@ -8,15 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct GraphNode {
     pub dst: u32,
@@ -24,15 +16,7 @@ pub struct GraphNode {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Graph {
     pub V: u32,
@@ -51,16 +35,7 @@ impl Graph {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct Partial {
     pub p: *mut i32,
 }
@@ -80,29 +55,13 @@ impl Default for Partial {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Declared {}
 impl Declared {}
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct S {
     pub i: i32,

@@ -7,17 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    TriviallyCopyable,
-    Copyable,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
 )]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(4)]
@@ -36,18 +26,7 @@ impl Default for A {
         }
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    TriviallyCopyable,
-    Copyable,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct B {
     #[offset(0)]
@@ -73,9 +52,7 @@ impl Default for B {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
     TriviallyCopyable,
-    Copyable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -105,9 +82,7 @@ pub fn always_given_3(mut x: NoDefault) -> i32 {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
     TriviallyCopyable,
-    Copyable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

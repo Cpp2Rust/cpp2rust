@@ -14,9 +14,7 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -36,9 +34,7 @@ impl Celsius {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_into(i32, to_i32)]
@@ -58,9 +54,7 @@ impl Meters {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(Celsius, construct, ptr)]
@@ -80,9 +74,7 @@ impl Label {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(Celsius, construct_1, ptr)]
@@ -109,9 +101,7 @@ impl Owner {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(Celsius, construct, value)]
@@ -125,15 +115,7 @@ impl Holder {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct Fallback {
@@ -157,15 +139,7 @@ impl Default for Fallback {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct Counter {
     pub hits: i32,
@@ -178,9 +152,7 @@ pub struct Counter {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(Counter, construct, mut_ptr)]
@@ -206,9 +178,7 @@ impl Tag {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(Celsius, construct, ptr)]
@@ -223,9 +193,7 @@ pub struct Tag {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(*const libc::c_char , construct, value)]

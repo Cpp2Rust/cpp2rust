@@ -39,9 +39,7 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(Option<unsafe fn(bool ,) -> u64 > , construct, ptr)]

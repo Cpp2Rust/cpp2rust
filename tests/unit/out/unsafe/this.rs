@@ -14,9 +14,7 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct_1, value)]
@@ -119,9 +117,7 @@ pub unsafe fn bump_0(mut p: *mut S) {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

@@ -15,9 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
     TriviallyCopyable,
-    Copyable,
     Default,
 )]
 #[cpp_into(i64, to_i64, mut_ptr)]

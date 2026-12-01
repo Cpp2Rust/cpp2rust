@@ -13,17 +13,7 @@ pub fn first_0() -> i32 {
     return (p.x + p.y);
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    TriviallyCopyable,
-    Copyable,
-    Default,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(8)]
 pub struct anon_1 {
@@ -39,17 +29,7 @@ pub fn second_2() -> i32 {
     return ((q.a + q.b) as i32);
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    TriviallyCopyable,
-    Copyable,
-    Default,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(16)]
 pub struct anon_3 {

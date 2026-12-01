@@ -166,7 +166,31 @@ pub fn expand_trivially_copyable(input: TokenStream, is_unsafe: bool) -> TokenSt
             }
         }
     };
+    let base = [
+        ("copy", false),
+        ("move", false),
+        ("copy", true),
+        ("move", true),
+    ]
+    .map(|(op, is_assign)| impl_trait(&input, op, is_assign, is_unsafe));
+    let swap = impl_swap(&input, is_unsafe);
+    let destroy = if is_unsafe {
+        quote! {
+            impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
+                unsafe fn destroy(&mut self) {}
+            }
+        }
+    } else {
+        quote! {
+            impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
+                fn destroy(_: &::libcc2rs::Ptr<Self>) {}
+            }
+        }
+    };
     quote! {
+        #(#base)*
+        #swap
+        #destroy
         #constructors
         #(impl #impl_generics ::libcc2rs::#markers for #name #ty_generics #where_clause {})*
     }

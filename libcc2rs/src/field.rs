@@ -1271,24 +1271,13 @@ impl<T: 'static> Ptr<T> {
 #[cfg(test)]
 mod tests {
     use crate::{
-        AsPointer, ByteRepr, CopyAssignable, CopyConstructible, Decay, Destructible,
-        MoveAssignable, MoveConstructible, Place, Ptr, Record, TriviallyCopyable, Value,
+        AsPointer, ByteRepr, Decay, Place, Ptr, Record, TriviallyCopyable, Value,
+        ZeroInitialization,
     };
     use std::cell::RefCell;
     use std::rc::Rc;
 
-    #[derive(
-        Clone,
-        Default,
-        Record,
-        ByteRepr,
-        MoveConstructible,
-        CopyConstructible,
-        MoveAssignable,
-        CopyAssignable,
-        Destructible,
-        TriviallyCopyable,
-    )]
+    #[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, TriviallyCopyable)]
     #[byte_size(8)]
     struct Inner {
         #[offset(0)]

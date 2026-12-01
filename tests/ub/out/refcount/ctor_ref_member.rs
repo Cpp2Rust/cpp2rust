@@ -14,9 +14,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
     TriviallyCopyable,
-    Copyable,
     Default,
 )]
 #[cpp_from(i32, construct, ptr)]

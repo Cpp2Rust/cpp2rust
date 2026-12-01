@@ -54,16 +54,7 @@ pub unsafe fn test_8() {
 pub static mut step_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub static mut step_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
@@ -115,15 +106,7 @@ pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct p9_evaluated_each_time_called_Widget {
@@ -152,16 +135,7 @@ static mut base_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
 pub type anon_16 = u32;
 pub const anon_16_kBonus: anon_16 = 5;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct p9_evaluated_each_time_called_Account {
     pub balance: i32,
 }
@@ -243,15 +217,7 @@ pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-    Default,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct p9_not_part_of_the_type_Scale {}
 impl p9_not_part_of_the_type_Scale {

@@ -8,15 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
+    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
 #[cpp_from(i32, construct_1, value)]
 pub struct A {
@@ -42,16 +34,7 @@ impl Default for A {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct B {
     pub v: i32,
 }
@@ -79,9 +62,7 @@ impl Default for B {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -113,9 +94,7 @@ pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(i32, construct, value)]

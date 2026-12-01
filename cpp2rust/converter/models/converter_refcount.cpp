@@ -2350,8 +2350,10 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
   std::vector<const char *> attrs;
 
   if (decl->isUnion()) {
-    std::vector<const char *> union_attrs = {"VaArg", "FnPtrArg",
-                                             "Destructible"};
+    std::vector<const char *> union_attrs = {"VaArg", "FnPtrArg"};
+    if (!RecordDerivesTriviallyCopyable(decl)) {
+      union_attrs.emplace_back("Destructible");
+    }
     AddCopyAndMoveDerives(decl, union_attrs);
     return union_attrs;
   }
@@ -2379,7 +2381,8 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
     attrs.emplace_back("CppFrom");
   }
 
-  if (!ImplementsRecordTrait(decl, kDestructible)) {
+  if (!ImplementsRecordTrait(decl, kDestructible) &&
+      !RecordDerivesTriviallyCopyable(decl)) {
     attrs.emplace_back("Destructible");
   }
 

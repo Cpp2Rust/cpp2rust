@@ -7,17 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    TriviallyCopyable,
-    Copyable,
-    Default,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
 )]
 #[byte_size(8)]
 pub struct StructWithCtor {
@@ -38,9 +28,7 @@ pub fn foo_0(x: Ptr<i32>) -> Ptr<i32> {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
     TriviallyCopyable,
-    Copyable,
     Default,
 )]
 #[cpp_from(i32, construct, value)]
@@ -49,18 +37,7 @@ pub struct Value_ {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    TriviallyCopyable,
-    Copyable,
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Ptr_ {
     #[offset(0)]

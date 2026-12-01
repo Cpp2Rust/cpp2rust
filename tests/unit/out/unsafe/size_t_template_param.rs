@@ -18,9 +18,7 @@ pub unsafe fn array_ref_0(a: *mut [u64; 3]) -> u64 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(*const u64 , construct, value)]
@@ -40,9 +38,7 @@ impl PtrCtor_unsigned_long_ {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
     TriviallyCopyableUnsafe,
-    CopyableUnsafe,
     Default,
 )]
 #[cpp_from(u64, construct, ptr)]

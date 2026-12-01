@@ -19,9 +19,7 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
     TriviallyCopyable,
-    Copyable,
     Default,
 )]
 #[cpp_from(Ptr< u64 > , construct, value)]
@@ -39,9 +37,7 @@ pub struct PtrCtor_unsigned_long_ {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
     TriviallyCopyable,
-    Copyable,
     Default,
 )]
 #[cpp_from(u64, construct, ptr)]

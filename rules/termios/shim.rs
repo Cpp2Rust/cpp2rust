@@ -1,12 +1,10 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::{ByteRepr, Copyable, Destructible, Record, TriviallyCopyable, ZeroInitialization};
+use crate::{ByteRepr, Record, TriviallyCopyable, ZeroInitialization};
 use std::mem::{offset_of, size_of};
 
-#[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, Copyable, Destructible, TriviallyCopyable,
-)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, TriviallyCopyable)]
 #[byte_size(size_of::<::libc::termios>())]
 pub struct Termios {
     #[offset(offset_of!(::libc::termios, c_iflag))]
@@ -107,9 +105,7 @@ impl Termios {
     }
 }
 
-#[derive(
-    Clone, Default, Record, ByteRepr, ZeroInitialization, Copyable, Destructible, TriviallyCopyable,
-)]
+#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, TriviallyCopyable)]
 #[byte_size(size_of::<::libc::winsize>())]
 pub struct Winsize {
     #[offset(offset_of!(::libc::winsize, ws_row))]
