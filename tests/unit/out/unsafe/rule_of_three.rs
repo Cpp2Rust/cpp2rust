@@ -9,7 +9,15 @@ use std::rc::Rc;
 pub static mut alive_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, MovableUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DefaultConstructibleUnsafe,
+    MovableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct Buffer {
     pub data: [i32; 4],

@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct MinHeapNode {
     pub data: libc::c_char,
@@ -242,6 +249,20 @@ impl MinHeap {
                 }
                 i.prefix_dec();
             }
+        }
+    }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.size).write(0_i32);
+        (&raw mut self.capacity).write(0_i32);
+        (&raw mut self.arr).write(None);
+        (&raw mut self.next).write(0_i32);
+        (&raw mut self.alloc).write(None);
+    }
+}
+impl DefaultConstructibleUnsafe for MinHeap {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            MinHeap::construct_1(&mut *self);
         }
     }
 }

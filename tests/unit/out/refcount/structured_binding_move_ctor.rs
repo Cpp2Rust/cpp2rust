@@ -19,6 +19,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -81,6 +82,13 @@ pub struct Holder {
     #[byte_size(24)]
     pub ys: Vec<i32>,
 }
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            HolderImpl::construct_1(this);
+        }
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -118,6 +126,7 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn extract(&self, this: Ptr<Holder>);
+    fn construct_1(&self);
 }
 impl HolderImpl for Ptr<Holder> {
     fn extract(&self, this: Ptr<Holder>) {
@@ -126,6 +135,10 @@ impl HolderImpl for Ptr<Holder> {
             ys: field!((*self), ys).with_mut(std::mem::take),
         });
         return;
+    }
+    fn construct_1(&self) {
+        field!((*self), xs).write(Vec::new());
+        field!((*self), ys).write(Vec::new());
     }
 }
 pub trait MovableImpl {

@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Pointers {
     pub x1: *mut i32,
@@ -19,7 +26,14 @@ pub struct Pointers {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct SmallArrays {
     pub a: [i32; 32],
@@ -28,7 +42,15 @@ pub struct SmallArrays {
     pub p: [Pointers; 2],
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
 pub struct BigArray {
     pub a: [i32; 33],
 }

@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct node_a {
@@ -15,7 +24,15 @@ pub struct node_a {
     pub n: i32,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct node_b {
@@ -38,7 +55,9 @@ fn main_0() -> i32 {
     assert!(({ (out).to_any() } == { (a.as_pointer()).to_any() }));
     return 0;
 }
-#[derive(VaArg, FnPtrArg, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]

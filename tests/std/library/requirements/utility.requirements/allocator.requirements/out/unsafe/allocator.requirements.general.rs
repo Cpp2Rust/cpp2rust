@@ -8,13 +8,32 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_const_int__int__ {}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub id: i32,
+}
+impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    pub unsafe fn construct(&mut self) {
+        (&raw mut self.id).write(0);
+    }
+}
+impl DefaultConstructibleUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p16_rebind_member_Alloc_std_pair_const_int__int__::construct(&mut *self);
+        }
+    }
 }
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
@@ -47,7 +66,14 @@ pub unsafe fn test_0() {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub unsafe fn test_1() {

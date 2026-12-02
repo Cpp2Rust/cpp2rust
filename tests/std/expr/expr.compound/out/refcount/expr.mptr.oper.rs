@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct p3_arrow_star_HasTwoInts {
@@ -30,7 +39,16 @@ pub fn test_0() {
     assert!((((p).member::<i32>(pm)) == ((p).member::<i32>(pm))));
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct p4_object_expression_sequenced_first_HasValue {
@@ -74,7 +92,16 @@ pub fn test_7() {
     assert!((member_stamp_3.with(|rc| *rc.borrow()) == 2));
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
@@ -111,6 +138,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -154,6 +182,7 @@ impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     CopyAssignable,
     MoveAssignable,

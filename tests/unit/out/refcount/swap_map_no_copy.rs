@@ -50,6 +50,13 @@ impl Clone for Tracked {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
+impl DefaultConstructible for Tracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            TrackedImpl::construct_2(this);
+        }
+    }
+}
 impl Default for Tracked {
     fn default() -> Self {
         {
@@ -83,6 +90,13 @@ pub struct Pair {
     #[byte_size(4)]
     pub y: Tracked,
 }
+impl DefaultConstructible for Pair {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            PairImpl::construct_1(this);
+        }
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -106,6 +120,13 @@ pub struct Arrays {
     #[array_len(2)]
     pub b: Box<[Tracked]>,
 }
+impl DefaultConstructible for Arrays {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            ArraysImpl::construct_1(this);
+        }
+    }
+}
 impl Default for Arrays {
     fn default() -> Self {
         {
@@ -126,7 +147,17 @@ thread_local!(
 thread_local!(
     pub static copy_only_dtors_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Movable, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    DefaultConstructible,
+    Movable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct CopyOnly {
@@ -167,6 +198,7 @@ impl Clone for CopyOnly {
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     MoveConstructible,
     Swappable,
@@ -193,7 +225,17 @@ thread_local!(
 thread_local!(
     pub static moved_dtors_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Swappable, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    DefaultConstructible,
+    Swappable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Moved {
@@ -249,6 +291,7 @@ impl Clone for Moved {
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     Swappable,
     Default,
@@ -291,6 +334,13 @@ pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
     pub p: Option<Value<i32>>,
+}
+impl DefaultConstructible for Owner {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            OwnerImpl::construct_1(this);
+        }
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -572,7 +622,8 @@ fn main_0() -> i32 {
             && ({ (*pairs.borrow())[(1) as usize].y.v } == 8)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let arrays: Value<Arrays> = Rc::new(RefCell::new(<Arrays>::default()));
+    let arrays: Value<Arrays> = Rc::new(RefCell::new(<Arrays>::zero_init()));
+    ArraysImpl::construct_1(&arrays.as_pointer());
     field!(array_elem!(arrays.as_pointer(), a, 0), v).write(1);
     field!(array_elem!(arrays.as_pointer(), b, 1), v).write(2);
     Swappable::swap(
@@ -840,6 +891,23 @@ fn main_0() -> i32 {
     );
     return copies_0.with(|rc| *rc.borrow());
 }
+pub trait ArraysImpl {
+    fn construct_1(&self);
+}
+impl ArraysImpl for Ptr<Arrays> {
+    fn construct_1(&self) {
+        field!((*self), a).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct_2(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })));
+        field!((*self), b).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct_2(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })));
+    }
+}
 pub trait CopyOnlyImpl {
     fn construct(&self, v: i32);
 }
@@ -854,6 +922,14 @@ pub trait MovedImpl {
 impl MovedImpl for Ptr<Moved> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
+    }
+}
+pub trait OwnerImpl {
+    fn construct_1(&self);
+}
+impl OwnerImpl for Ptr<Owner> {
+    fn construct_1(&self) {
+        field!((*self), p).write(None);
     }
 }
 pub trait PairImpl {

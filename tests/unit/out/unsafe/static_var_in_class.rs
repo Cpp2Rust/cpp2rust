@@ -9,7 +9,14 @@ use std::rc::Rc;
 static mut inner_const_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct C {}
 impl C {
@@ -22,7 +29,14 @@ pub type anon_3 = u32;
 pub const anon_3_kValue: anon_3 = 3;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct S {}
 impl S {

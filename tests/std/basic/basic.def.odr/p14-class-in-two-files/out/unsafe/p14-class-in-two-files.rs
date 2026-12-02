@@ -58,6 +58,13 @@ impl Clone for LifetimeTracked {
         }
     }
 }
+impl DefaultConstructibleUnsafe for LifetimeTracked {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            LifetimeTracked::construct(&mut *self);
+        }
+    }
+}
 impl Default for LifetimeTracked {
     fn default() -> Self {
         unsafe {
@@ -75,6 +82,7 @@ impl Default for LifetimeTracked {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
@@ -115,7 +123,14 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
     });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct HasInlineMembers {}
 impl HasInlineMembers {

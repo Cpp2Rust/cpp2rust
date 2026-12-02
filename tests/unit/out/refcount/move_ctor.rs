@@ -6,7 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    DefaultConstructible,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
@@ -24,6 +33,13 @@ impl MoveConstructible for MoveOnly {
 pub struct ConstMove {
     #[offset(0)]
     pub mark: i32,
+}
+impl DefaultConstructible for ConstMove {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            ConstMoveImpl::construct(this);
+        }
+    }
 }
 impl Default for ConstMove {
     fn default() -> Self {
@@ -44,6 +60,7 @@ impl Default for ConstMove {
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -94,6 +111,7 @@ impl Clone for ThrowingMove {
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,

@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Data {
@@ -26,12 +35,20 @@ pub struct Holder {
     #[offset(8)]
     pub n: i32,
 }
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            HolderImpl::construct_1(this);
+        }
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::default()));
+    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+    HolderImpl::construct_1(&h.as_pointer());
     (*h.borrow_mut()).n = 1;
     let mut hp: Ptr<Holder> = (h.as_pointer());
     {
@@ -65,6 +82,7 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn set(&self, p: Ptr<Data>);
+    fn construct_1(&self);
 }
 impl HolderImpl for Ptr<Holder> {
     fn set(&self, mut p: Ptr<Data>) {
@@ -72,6 +90,10 @@ impl HolderImpl for Ptr<Holder> {
             let _p: Ptr<_> = (p).clone();
             field_ptr!((*self), data).write(_p.to_owned_opt())
         };
+    }
+    fn construct_1(&self) {
+        field!((*self), data).write(None);
+        field!((*self), n).write(0_i32);
     }
 }
 pub fn __cpp2rust_init_globals() {}

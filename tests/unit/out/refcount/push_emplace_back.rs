@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Chunk {
@@ -15,7 +24,15 @@ pub struct Chunk {
     pub data: i32,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct Writer {
@@ -48,6 +65,13 @@ pub struct JPEGData {
     #[offset(24)]
     #[byte_size(24)]
     pub app_data: Vec<Vec<u8>>,
+}
+impl DefaultConstructible for JPEGData {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            JPEGDataImpl::construct_1(this);
+        }
+    }
 }
 pub fn push_param_0(mut dest: Ptr<Vec<Vec<u8>>>) {
     {
@@ -133,6 +157,13 @@ pub struct Pair {
     pub first: i32,
     #[offset(4)]
     pub second: i32,
+}
+impl DefaultConstructible for Pair {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            PairImpl::construct_2(this);
+        }
+    }
 }
 impl Default for Pair {
     fn default() -> Self {
@@ -317,6 +348,13 @@ pub struct Bytes {
     #[array_len(3)]
     pub b: Box<[u8]>,
 }
+impl DefaultConstructible for Bytes {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            BytesImpl::construct_1(this);
+        }
+    }
+}
 impl Default for Bytes {
     fn default() -> Self {
         {
@@ -345,7 +383,16 @@ pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
         v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_14));
     };
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+)]
 #[byte_size(24)]
 pub struct Plain {
     #[offset(0)]
@@ -379,7 +426,16 @@ thread_local!(
         Rc::new(RefCell::new(Ptr::<Vec<Counted>>::null()));
 );
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Counted {
@@ -427,7 +483,8 @@ fn main_0() -> i32 {
     ({ push_param_0((vecs.as_pointer())) });
     assert!(({ ((*vecs.borrow()).len() == 1_usize) }));
     assert!(({ (*vecs.decay().offset(0_usize).upgrade().deref()).is_empty() }));
-    let jpg: Value<JPEGData> = Rc::new(RefCell::new(<JPEGData>::default()));
+    let jpg: Value<JPEGData> = Rc::new(RefCell::new(<JPEGData>::zero_init()));
+    JPEGDataImpl::construct_1(&jpg.as_pointer());
     ({ push_local_from_field_1((jpg.as_pointer()), true) });
     assert!(({ ((*jpg.borrow()).com_data.len() == 1_usize) }));
     assert!(
@@ -637,6 +694,15 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+pub trait BytesImpl {
+    fn construct_1(&self);
+}
+impl BytesImpl for Ptr<Bytes> {
+    fn construct_1(&self) {
+        field!((*self), v).write(Vec::new());
+        field!((*self), b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
+    }
+}
 pub trait CountedImpl {
     fn construct(&self, _a0: i32);
 }
@@ -648,6 +714,15 @@ impl CountedImpl for Ptr<Counted> {
                 .deref())
             .len(),
         );
+    }
+}
+pub trait JPEGDataImpl {
+    fn construct_1(&self);
+}
+impl JPEGDataImpl for Ptr<JPEGData> {
+    fn construct_1(&self) {
+        field!((*self), com_data).write(Vec::new());
+        field!((*self), app_data).write(Vec::new());
     }
 }
 pub trait PairImpl {

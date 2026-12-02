@@ -10,7 +10,16 @@ thread_local!(
     pub static default_constructions_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Key {
@@ -40,6 +49,13 @@ pub fn operator_eq_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
 pub struct Mapped {
     #[offset(0)]
     pub value: i32,
+}
+impl DefaultConstructible for Mapped {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            MappedImpl::construct(this);
+        }
+    }
 }
 impl Default for Mapped {
     fn default() -> Self {

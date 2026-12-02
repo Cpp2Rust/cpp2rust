@@ -17,6 +17,7 @@ pub unsafe trait Animal {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -29,6 +30,7 @@ pub struct Dog {}
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyableUnsafe,
     Default,
 )]

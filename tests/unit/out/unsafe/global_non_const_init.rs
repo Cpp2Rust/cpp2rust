@@ -40,6 +40,13 @@ impl Ctor {
         (&raw mut self.v).write(x);
     }
 }
+impl DefaultConstructibleUnsafe for Ctor {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Ctor::construct_1(&mut *self);
+        }
+    }
+}
 impl Default for Ctor {
     fn default() -> Self {
         unsafe {
@@ -82,7 +89,14 @@ pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell
 });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Holder {}
 pub static mut member_10: std::cell::LazyCell<i32> =
@@ -111,6 +125,13 @@ impl Singleton {
     }
     pub unsafe fn instance() -> *mut Singleton {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15));
+    }
+}
+impl DefaultConstructibleUnsafe for Singleton {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Singleton::construct(&mut *self);
+        }
     }
 }
 impl Default for Singleton {

@@ -12,6 +12,7 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
@@ -42,6 +43,7 @@ impl DestructibleUnsafe for Tracker {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
@@ -55,7 +57,14 @@ pub struct HoldsTracker {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct TriviallyDestructible {
     pub value: i32,
@@ -147,7 +156,14 @@ pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
     std::cell::LazyCell::new(|| unsafe { TriviallyDestructible { value: 6 } });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct p3_reverse_completion_order_WithStaticMember {}
 pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {

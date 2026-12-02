@@ -61,6 +61,13 @@ impl Clone for Tracked {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
+impl DefaultConstructible for Tracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            TrackedImpl::construct_2(this);
+        }
+    }
+}
 impl Default for Tracked {
     fn default() -> Self {
         {
@@ -85,6 +92,7 @@ pub fn greater_2(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     Swappable,
     Default,
@@ -138,6 +146,13 @@ impl CppLess for Bag {
 impl CppEq for Bag {
     fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_eq_5(__lhs.clone(), __rhs.clone())
+    }
+}
+impl DefaultConstructible for Bag {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            BagImpl::construct_1(this);
+        }
     }
 }
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
@@ -329,9 +344,13 @@ fn main_0() -> i32 {
             && ({ (*vec_.borrow())[3_usize].v } == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(
-        (0..3).map(|_| <Bag>::default()).collect::<Box<[Bag]>>(),
-    ));
+    let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(Box::new(std::array::from_fn::<_, 3, _>(
+        |_| {
+            let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+            BagImpl::construct_1(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
+    ))));
     {
         let mut __tmp_9 = {
             {
@@ -594,6 +613,14 @@ fn main_0() -> i32 {
             && ({ (*moves.borrow())[2_usize].v } == 1)
     );
     return copies_0.with(|rc| *rc.borrow());
+}
+pub trait BagImpl {
+    fn construct_1(&self);
+}
+impl BagImpl for Ptr<Bag> {
+    fn construct_1(&self) {
+        field!((*self), items).write(Vec::new());
+    }
 }
 pub trait MoveOnlyImpl {
     fn construct(&self, v: i32);

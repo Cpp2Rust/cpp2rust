@@ -19,6 +19,7 @@ impl p1_template_constructor_from_own_type_Probe {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]

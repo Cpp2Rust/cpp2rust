@@ -19,6 +19,18 @@ use std::rc::Rc;
 pub struct Holder {
     pub val: Option<Box<i32>>,
 }
+impl Holder {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.val).write(None);
+    }
+}
+impl DefaultConstructibleUnsafe for Holder {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Holder::construct_1(&mut *self);
+        }
+    }
+}
 pub unsafe fn read_val_0(mut h: *const Holder) -> i32 {
     return (*(*h)
         .val
@@ -38,7 +50,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut h: Holder = <Holder>::default();
+    let mut h: Holder = <Holder>::zero_init();
+    Holder::construct_1(&mut h);
     {
         h.val = Some(Box::new(10)).take();
     };

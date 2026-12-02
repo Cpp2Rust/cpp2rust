@@ -12,6 +12,7 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
@@ -37,7 +38,15 @@ impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
@@ -47,7 +56,14 @@ impl DestructibleUnsafe for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub calls: i32,
@@ -73,7 +89,15 @@ impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+)]
 pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub calls: i32,
@@ -85,7 +109,13 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
+)]
 #[cpp_from(FnPtr<fn(i32 ,) -> i32 > , construct, value)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub f: FnPtr<fn(i32) -> i32>,

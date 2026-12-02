@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct StructWithCtor {
     x1_: i32,
@@ -39,6 +46,7 @@ pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -61,6 +69,13 @@ impl Ptr_ {
     pub unsafe fn construct(&mut self) {
         Value_::construct(&mut self.v1, { 11 });
         Value_::construct(&mut self.v2, { 22 });
+    }
+}
+impl DefaultConstructibleUnsafe for Ptr_ {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Ptr_::construct(&mut *self);
+        }
     }
 }
 impl Default for Ptr_ {

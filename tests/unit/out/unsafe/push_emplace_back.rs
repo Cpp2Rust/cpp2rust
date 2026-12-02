@@ -8,14 +8,28 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Chunk {
     pub data: i32,
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Writer {
     pub output: *mut Vec<Chunk>,
@@ -37,6 +51,19 @@ pub struct Writer {
 pub struct JPEGData {
     pub com_data: Vec<Vec<u8>>,
     pub app_data: Vec<Vec<u8>>,
+}
+impl JPEGData {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.com_data).write(Vec::new());
+        (&raw mut self.app_data).write(Vec::new());
+    }
+}
+impl DefaultConstructibleUnsafe for JPEGData {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            JPEGData::construct_1(&mut *self);
+        }
+    }
 }
 pub unsafe fn push_param_0(mut dest: *mut Vec<Vec<u8>>) {
     {
@@ -124,6 +151,13 @@ impl Pair {
     pub unsafe fn construct_3(&mut self, mut a: i32, mut b: i32) {
         (&raw mut self.first).write(a);
         (&raw mut self.second).write(((b) * (2)));
+    }
+}
+impl DefaultConstructibleUnsafe for Pair {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Pair::construct_2(&mut *self);
+        }
     }
 }
 impl Default for Pair {
@@ -226,6 +260,19 @@ pub struct Bytes {
     pub v: Vec<Vec<u8>>,
     pub b: [u8; 3],
 }
+impl Bytes {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.v).write(Vec::new());
+        (&raw mut self.b).write([0_u8; 3]);
+    }
+}
+impl DefaultConstructibleUnsafe for Bytes {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Bytes::construct_1(&mut *self);
+        }
+    }
+}
 pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     let mut p: *mut u8 = (&mut (*v))[(0_usize)].as_mut_ptr();
     (*v).push_mut({
@@ -241,7 +288,14 @@ pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Plain {
     pub a: i32,
@@ -258,7 +312,14 @@ pub static mut all_counted_16: std::cell::LazyCell<*mut Vec<Counted>> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Counted {
     pub seen: usize,
@@ -303,7 +364,8 @@ unsafe fn main_0() -> i32 {
     (unsafe { push_param_0((&mut vecs as *mut Vec<Vec<u8>>)) });
     assert!(((vecs.len()) == (1_usize)));
     assert!(vecs[(0_usize)].is_empty());
-    let mut jpg: JPEGData = <JPEGData>::default();
+    let mut jpg: JPEGData = <JPEGData>::zero_init();
+    JPEGData::construct_1(&mut jpg);
     (unsafe { push_local_from_field_1((&mut jpg as *mut JPEGData), true) });
     assert!(((jpg.com_data.len()) == (1_usize)));
     assert!(((jpg.com_data[(0_usize)].len()) == (3_usize)));

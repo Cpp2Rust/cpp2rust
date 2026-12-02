@@ -6,7 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+)]
 #[byte_size(12)]
 pub struct Inner {
     #[offset(0)]
@@ -27,7 +36,16 @@ impl Default for Inner {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Header {
@@ -70,6 +88,13 @@ pub struct Outer {
     #[byte_size(16)]
     #[array_len(4)]
     pub buf: Box<[i32]>,
+}
+impl DefaultConstructible for Outer {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            OuterImpl::construct_1(this);
+        }
+    }
 }
 impl Default for Outer {
     fn default() -> Self {
@@ -226,6 +251,7 @@ pub trait OuterImpl {
     fn next(&self) -> i32;
     fn sum(&self) -> i32;
     fn push(&self, k: i32);
+    fn construct_1(&self);
 }
 impl OuterImpl for Ptr<Outer> {
     fn next(&self) -> i32 {
@@ -244,6 +270,14 @@ impl OuterImpl for Ptr<Outer> {
             let __a1 = (k + (*self).with(|__s| __s.x));
             field!((*self), v).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
         };
+    }
+    fn construct_1(&self) {
+        field!((*self), x).write(0_i32);
+        field!((*self), inner).write(<Inner>::default());
+        field!((*self), items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
+        field!((*self), v).write(Vec::new());
+        field!((*self), cursor).write(Ptr::<i32>::null());
+        field!((*self), buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
 }
 pub fn __cpp2rust_init_globals() {}

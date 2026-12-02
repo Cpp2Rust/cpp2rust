@@ -14,6 +14,13 @@ pub struct S {
     #[offset(4)]
     pub b: bool,
 }
+impl DefaultConstructible for S {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            SImpl::construct(this);
+        }
+    }
+}
 impl Default for S {
     fn default() -> Self {
         {
@@ -26,7 +33,16 @@ impl Default for S {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Declared {
@@ -40,6 +56,13 @@ pub struct Holder {
     #[byte_size(16)]
     #[array_len(2)]
     pub items: Box<[S]>,
+}
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            HolderImpl::construct_1(this);
+        }
+    }
 }
 impl Default for Holder {
     fn default() -> Self {
@@ -58,6 +81,13 @@ thread_local!(
 pub struct FromStatic {
     #[offset(0)]
     pub v: i32,
+}
+impl DefaultConstructible for FromStatic {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            FromStaticImpl::construct_1(this);
+        }
+    }
 }
 impl Default for FromStatic {
     fn default() -> Self {
@@ -101,6 +131,26 @@ pub trait DeclaredImpl {
     }
 }
 impl DeclaredImpl for Ptr<Declared> {}
+pub trait FromStaticImpl {
+    fn construct_1(&self);
+}
+impl FromStaticImpl for Ptr<FromStatic> {
+    fn construct_1(&self) {
+        field!((*self), v).write(kInit_0.with(|rc| *rc.borrow()));
+    }
+}
+pub trait HolderImpl {
+    fn construct_1(&self);
+}
+impl HolderImpl for Ptr<Holder> {
+    fn construct_1(&self) {
+        field!((*self), items).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
+            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+            SImpl::construct(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })));
+    }
+}
 pub trait SImpl {
     fn construct(&self);
 }

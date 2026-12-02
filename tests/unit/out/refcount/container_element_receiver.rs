@@ -14,6 +14,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     CopyAssignable,

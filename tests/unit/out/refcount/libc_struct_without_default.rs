@@ -29,6 +29,13 @@ pub struct UserDefined {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
+impl DefaultConstructible for UserDefined {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            UserDefinedImpl::construct_1(this);
+        }
+    }
+}
 impl Default for UserDefined {
     fn default() -> Self {
         {
@@ -39,7 +46,16 @@ impl Default for UserDefined {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+)]
 #[byte_size(16)]
 pub struct FieldIsLibcType {
     #[offset(0)]
@@ -80,7 +96,8 @@ fn main_0() -> i32 {
     let st: Value<libcc2rs::Stat> = Rc::new(RefCell::new(Default::default()));
     (*st.borrow_mut()).st_size = (1024 as ::libc::off_t);
     assert!(({ (*st.borrow()).st_size } == (1024 as ::libc::off_t)));
-    let ud: Value<UserDefined> = Rc::new(RefCell::new(<UserDefined>::default()));
+    let ud: Value<UserDefined> = Rc::new(RefCell::new(<UserDefined>::zero_init()));
+    UserDefinedImpl::construct_1(&ud.as_pointer());
     elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).write(3);
     assert!(((elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).read()) == 3));
     assert!(({ ((*ud.borrow()).v.len() == 0_usize) }));
@@ -88,5 +105,16 @@ fn main_0() -> i32 {
     filt.addr.sa_family = 2_u16;
     assert!(((filt.addr.sa_family as i32) == 2));
     return 0;
+}
+pub trait UserDefinedImpl {
+    fn construct_1(&self);
+}
+impl UserDefinedImpl for Ptr<UserDefined> {
+    fn construct_1(&self) {
+        field!((*self), a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
+            0_i32
+        })));
+        field!((*self), v).write(Vec::new());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

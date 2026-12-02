@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(24)]
 pub struct MinHeapNode {
@@ -60,6 +68,13 @@ pub struct MinHeap {
     #[offset(24)]
     #[byte_size(8)]
     pub alloc: Option<Value<Box<[MinHeapNode]>>>,
+}
+impl DefaultConstructible for MinHeap {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            MinHeapImpl::construct_1(this);
+        }
+    }
 }
 pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {
     let mut minHeap: Option<Value<MinHeap>> = Some(Rc::new(RefCell::new(MinHeap {
@@ -277,6 +292,7 @@ pub trait MinHeapImpl {
         freq: Ptr<Option<Value<Box<[i32]>>>>,
         n: i32,
     );
+    fn construct_1(&self);
 }
 impl MinHeapImpl for Ptr<MinHeap> {
     fn Alloc(&self, mut data: i8, mut freq: i32) -> Ptr<MinHeapNode> {
@@ -441,6 +457,13 @@ impl MinHeapImpl for Ptr<MinHeap> {
                 i.prefix_dec();
             }
         }
+    }
+    fn construct_1(&self) {
+        field!((*self), size).write(0_i32);
+        field!((*self), capacity).write(0_i32);
+        field!((*self), arr).write(None);
+        field!((*self), next).write(0_i32);
+        field!((*self), alloc).write(None);
     }
 }
 pub trait MinHeapNodeImpl {

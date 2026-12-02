@@ -14,7 +14,13 @@ pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, MemberwiseUnsafe, Default,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
+    Default,
 )]
 #[memberwise(move_constructor)]
 #[cpp_from(i32, construct, value)]

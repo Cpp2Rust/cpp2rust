@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct S {
     pub x: i32,
@@ -31,6 +38,19 @@ pub struct Foo {
     pub a: Vec<i32>,
     pub b: Vec<i32>,
 }
+impl Foo {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.a).write(Vec::new());
+        (&raw mut self.b).write(Vec::new());
+    }
+}
+impl DefaultConstructibleUnsafe for Foo {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Foo::construct_1(&mut *self);
+        }
+    }
+}
 #[repr(C)]
 #[derive(
     Copy,
@@ -39,6 +59,7 @@ pub struct Foo {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -390,7 +411,8 @@ unsafe fn main_0() -> i32 {
         ((((v10.len()) == (1_usize)) && ((v10[(0_usize)]) == (4))) && ((v11.len()) == (3_usize)))
             && ((v11[(2_usize)]) == (3))
     );
-    let mut foo: Foo = <Foo>::default();
+    let mut foo: Foo = <Foo>::zero_init();
+    Foo::construct_1(&mut foo);
     {
         let __a1 = 5;
         foo.a.push(__a1)

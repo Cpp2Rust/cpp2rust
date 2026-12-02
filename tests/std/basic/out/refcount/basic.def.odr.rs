@@ -17,6 +17,7 @@ thread_local!(
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     Movable,
     Default,
@@ -106,6 +107,13 @@ impl Clone for LifetimeTracked {
         let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
         CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }
+}
+impl DefaultConstructible for LifetimeTracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            LifetimeTrackedImpl::construct(this);
+        }
     }
 }
 impl Default for LifetimeTracked {
@@ -262,6 +270,7 @@ pub trait p4_1_pure_virtual_without_definition_HasPureVirtual {
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Copyable,
     Default,
 )]
@@ -386,6 +395,7 @@ thread_local!(
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     Movable,
     Default,
@@ -474,6 +484,13 @@ pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     #[destroy]
     pub b: LifetimeTracked,
 }
+impl DefaultConstructible for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p6_unevaluated_binding_needs_no_capture_HasTwoMembersImpl::construct_1(this);
+        }
+    }
+}
 pub fn test_20() {
     ({ LifetimeTracked::reset() });
     let p: Value<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> = Rc::new(RefCell::new(
@@ -528,6 +545,13 @@ pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     #[offset(4)]
     pub n: i32,
 }
+impl DefaultConstructible for p7_member_access_captures_this_HasMemberUsedInLambda {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p7_member_access_captures_this_HasMemberUsedInLambdaImpl::construct_1(this);
+        }
+    }
+}
 impl Default for p7_member_access_captures_this_HasMemberUsedInLambda {
     fn default() -> Self {
         {
@@ -577,6 +601,13 @@ pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     #[byte_size(4)]
     #[destroy]
     pub x: LifetimeTracked,
+}
+impl DefaultConstructible for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambdaImpl::construct_1(this);
+        }
+    }
 }
 pub fn test_23() {
     ({ LifetimeTracked::reset() });
@@ -632,6 +663,13 @@ thread_local!(
 #[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
+impl DefaultConstructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p9_destructor_not_potentially_invoked_HasUndefinedDestructorImpl::construct(this);
+        }
+    }
+}
 impl Default for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     fn default() -> Self {
         {
@@ -677,6 +715,13 @@ pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     #[offset(0)]
     pub value: i32,
 }
+impl DefaultConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p9_unused_copy_constructor_HasUndefinedCopyCtorImpl::construct(this);
+        }
+    }
+}
 impl Default for p9_unused_copy_constructor_HasUndefinedCopyCtor {
     fn default() -> Self {
         {
@@ -718,6 +763,13 @@ thread_local!(
 )]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
+impl DefaultConstructible for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p9_unused_implicit_assignment_HasUndefinedCopyAssignmentImpl::construct(this);
+        }
+    }
+}
 impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     fn default() -> Self {
         {
@@ -755,6 +807,15 @@ pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     #[offset(0)]
     #[byte_size(1)]
     pub m: p9_unused_implicit_assignment_HasUndefinedCopyAssignment,
+}
+impl DefaultConstructible for p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignmentImpl::construct_1(
+                this,
+            );
+        }
+    }
 }
 pub fn test_33() {
     let a: Value<p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment> =

@@ -47,6 +47,13 @@ impl Clone for Counted {
         }
     }
 }
+impl DefaultConstructibleUnsafe for Counted {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Counted::construct(&mut *self);
+        }
+    }
+}
 impl Default for Counted {
     fn default() -> Self {
         unsafe {
@@ -89,6 +96,13 @@ impl Clone for Dropped {
             let mut __v: Dropped = <Dropped>::zero_init();
             CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Dropped);
             __v
+        }
+    }
+}
+impl DefaultConstructibleUnsafe for Dropped {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Dropped::construct(&mut *self);
         }
     }
 }

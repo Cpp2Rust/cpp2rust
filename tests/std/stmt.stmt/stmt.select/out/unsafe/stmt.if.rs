@@ -58,6 +58,13 @@ impl Clone for LifetimeTracked {
         }
     }
 }
+impl DefaultConstructibleUnsafe for LifetimeTracked {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            LifetimeTracked::construct(&mut *self);
+        }
+    }
+}
 impl Default for LifetimeTracked {
     fn default() -> Self {
         unsafe {

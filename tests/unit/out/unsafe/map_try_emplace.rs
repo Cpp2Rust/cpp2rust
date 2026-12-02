@@ -56,6 +56,13 @@ impl Clone for Item {
         }
     }
 }
+impl DefaultConstructibleUnsafe for Item {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Item::construct_2(&mut *self);
+        }
+    }
+}
 impl Default for Item {
     fn default() -> Self {
         unsafe {
@@ -86,6 +93,13 @@ impl RefItem {
             (*counter)
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)).prefix_inc();
+    }
+}
+impl DefaultConstructibleUnsafe for RefItem {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            RefItem::construct_1(&mut *self);
+        }
     }
 }
 impl Default for RefItem {

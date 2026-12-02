@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Edge {
     pub u: i32,
@@ -284,6 +291,18 @@ impl DisjointSet {
                 + (1));
         }
     }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.rank).write(None);
+        (&raw mut self.parent).write(None);
+        (&raw mut self.n).write(0_i32);
+    }
+}
+impl DefaultConstructibleUnsafe for DisjointSet {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            DisjointSet::construct_1(&mut *self);
+        }
+    }
 }
 #[repr(C)]
 #[derive(
@@ -299,6 +318,20 @@ pub struct Graph {
     pub edges: Option<Box<[Edge]>>,
     pub V: i32,
     pub E: i32,
+}
+impl Graph {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.edges).write(None);
+        (&raw mut self.V).write(0_i32);
+        (&raw mut self.E).write(0_i32);
+    }
+}
+impl DefaultConstructibleUnsafe for Graph {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Graph::construct_1(&mut *self);
+        }
+    }
 }
 pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
     (unsafe {

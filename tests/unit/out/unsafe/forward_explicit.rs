@@ -18,6 +18,7 @@ pub const Overload_kIntRvalueOverload: Overload = 4;
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,

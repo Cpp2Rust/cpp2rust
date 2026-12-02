@@ -25,6 +25,13 @@ impl Item {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
     }
 }
+impl DefaultConstructibleUnsafe for Item {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Item::construct_1(&mut *self);
+        }
+    }
+}
 impl Default for Item {
     fn default() -> Self {
         unsafe {
@@ -59,6 +66,13 @@ impl Temporary {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
     }
 }
+impl DefaultConstructibleUnsafe for Temporary {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Temporary::construct(&mut *self);
+        }
+    }
+}
 impl Default for Temporary {
     fn default() -> Self {
         unsafe {
@@ -80,6 +94,13 @@ pub struct Nested {
 impl Nested {
     pub unsafe fn construct_1(&mut self) {
         Temporary::construct(&mut self.inner);
+    }
+}
+impl DefaultConstructibleUnsafe for Nested {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Nested::construct_1(&mut *self);
+        }
     }
 }
 pub unsafe fn make_temporary_5() -> Temporary {
@@ -119,6 +140,13 @@ impl Owner {
         .n;
     }
 }
+impl DefaultConstructibleUnsafe for Owner {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Owner::construct(&mut *self);
+        }
+    }
+}
 impl Default for Owner {
     fn default() -> Self {
         unsafe {
@@ -134,6 +162,18 @@ impl Default for Owner {
 #[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
 pub struct Noncopy {
     pub n: i32,
+}
+impl Noncopy {
+    pub unsafe fn construct(&mut self) {
+        (&raw mut self.n).write(5);
+    }
+}
+impl DefaultConstructibleUnsafe for Noncopy {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Noncopy::construct(&mut *self);
+        }
+    }
 }
 impl Default for Noncopy {
     fn default() -> Self {
@@ -157,6 +197,13 @@ impl Held {
     }
     pub unsafe fn construct_3(&mut self, n: *const [i32; 2], mut _a1: i32) {
         (&raw mut self.ptr).write((*n).as_ptr());
+    }
+}
+impl DefaultConstructibleUnsafe for Held {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Held::construct_2(&mut *self);
+        }
     }
 }
 impl Default for Held {
@@ -1287,7 +1334,11 @@ unsafe fn main_0() -> i32 {
     ) = {
         let mut __tmp_103: Option<Box<Noncopy>>;
         match (({
-            __tmp_103 = Some(Box::new(<Noncopy>::default()));
+            __tmp_103 = Some(Box::new({
+                let mut __v: Noncopy = <Noncopy>::zero_init();
+                Noncopy::construct(&mut __v);
+                __v
+            }));
             &mut __tmp_103
         } as *mut Option<Box<Noncopy>>),)
         {
@@ -1300,7 +1351,11 @@ unsafe fn main_0() -> i32 {
     ) = {
         let mut __tmp_105: Option<Box<Noncopy>>;
         match (({
-            __tmp_105 = Some(Box::new(<Noncopy>::default()));
+            __tmp_105 = Some(Box::new({
+                let mut __v: Noncopy = <Noncopy>::zero_init();
+                Noncopy::construct(&mut __v);
+                __v
+            }));
             &mut __tmp_105
         } as *mut Option<Box<Noncopy>>),)
         {

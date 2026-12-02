@@ -56,6 +56,13 @@ impl Clone for Tracked {
         }
     }
 }
+impl DefaultConstructibleUnsafe for Tracked {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Tracked::construct_2(&mut *self);
+        }
+    }
+}
 impl Default for Tracked {
     fn default() -> Self {
         unsafe {
@@ -89,6 +96,13 @@ impl Pair {
         Tracked::construct_2(&mut self.y);
     }
 }
+impl DefaultConstructibleUnsafe for Pair {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Pair::construct_1(&mut *self);
+        }
+    }
+}
 #[repr(C)]
 #[derive(
     Clone,
@@ -105,12 +119,41 @@ pub struct Arrays {
     pub a: [Tracked; 2],
     pub b: [Tracked; 2],
 }
+impl Arrays {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.a).write(std::array::from_fn::<_, 2, _>(|_| {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_2(&mut __v);
+            __v
+        }));
+        (&raw mut self.b).write(std::array::from_fn::<_, 2, _>(|_| {
+            let mut __v: Tracked = <Tracked>::zero_init();
+            Tracked::construct_2(&mut __v);
+            __v
+        }));
+    }
+}
+impl DefaultConstructibleUnsafe for Arrays {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Arrays::construct_1(&mut *self);
+        }
+    }
+}
 pub static mut copy_only_copies_1: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut copy_only_dtors_2: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, MovableUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DefaultConstructibleUnsafe,
+    MovableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct CopyOnly {
     pub v: i32,
@@ -154,6 +197,7 @@ impl Clone for CopyOnly {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
@@ -170,7 +214,15 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut move_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moved_dtors_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, SwappableUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DefaultConstructibleUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct Moved {
     pub v: i32,
@@ -229,6 +281,7 @@ impl Clone for Moved {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
     Default,
@@ -265,6 +318,18 @@ pub unsafe fn swapped_once_6() -> bool {
 #[memberwise(move_constructor, move_assign)]
 pub struct Owner {
     pub p: Option<Box<i32>>,
+}
+impl Owner {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.p).write(None);
+    }
+}
+impl DefaultConstructibleUnsafe for Owner {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Owner::construct_1(&mut *self);
+        }
+    }
 }
 pub fn main() {
     unsafe {
@@ -550,7 +615,8 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((pairs[(0) as usize].x.v) == (7)) && ((pairs[(1) as usize].y.v) == (8)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut arrays: Arrays = <Arrays>::default();
+    let mut arrays: Arrays = <Arrays>::zero_init();
+    Arrays::construct_1(&mut arrays);
     arrays.a[(0) as usize].v = 1;
     arrays.b[(1) as usize].v = 2;
     {

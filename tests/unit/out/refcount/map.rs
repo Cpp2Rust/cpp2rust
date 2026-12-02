@@ -23,6 +23,13 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
+impl DefaultConstructible for Point {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            PointImpl::construct_1(this);
+        }
+    }
+}
 impl Default for Point {
     fn default() -> Self {
         {

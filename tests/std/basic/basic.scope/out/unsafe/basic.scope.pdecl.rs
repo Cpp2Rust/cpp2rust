@@ -20,7 +20,14 @@ pub unsafe fn test_0() {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct p1_own_address_in_initializer_SelfLinked {
     pub next: *mut p1_own_address_in_initializer_SelfLinked,
@@ -82,6 +89,13 @@ impl p9_func_declared_before_function_body_RecordsConstructorName {
     pub unsafe fn construct(&mut self) {
         (&raw mut self.name).write(c"RecordsConstructorName".as_ptr());
         assert!(((self.name) == (c"RecordsConstructorName".as_ptr())));
+    }
+}
+impl DefaultConstructibleUnsafe for p9_func_declared_before_function_body_RecordsConstructorName {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p9_func_declared_before_function_body_RecordsConstructorName::construct(&mut *self);
+        }
     }
 }
 impl Default for p9_func_declared_before_function_body_RecordsConstructorName {

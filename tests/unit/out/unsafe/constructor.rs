@@ -14,6 +14,7 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
@@ -66,6 +67,13 @@ impl Point {
     pub unsafe fn construct_3(&mut self) {
         Point::construct_1(&mut *self, { 4 });
         self.x += 100;
+    }
+}
+impl DefaultConstructibleUnsafe for Point {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Point::construct_3(&mut *self);
+        }
     }
 }
 impl Default for Point {

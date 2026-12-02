@@ -83,6 +83,13 @@ impl Clone for Tracked {
         }
     }
 }
+impl DefaultConstructibleUnsafe for Tracked {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Tracked::construct_2(&mut *self);
+        }
+    }
+}
 impl Default for Tracked {
     fn default() -> Self {
         unsafe {
@@ -106,6 +113,7 @@ pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
     Default,
@@ -166,6 +174,11 @@ pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
 pub struct Bag {
     pub items: Vec<Tracked>,
 }
+impl Bag {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.items).write(Vec::new());
+    }
+}
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
@@ -190,6 +203,13 @@ impl std::cmp::PartialEq for Bag {
     }
 }
 impl std::cmp::Eq for Bag {}
+impl DefaultConstructibleUnsafe for Bag {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Bag::construct_1(&mut *self);
+        }
+    }
+}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).items.len()) < ((*b).items.len()));
 }
@@ -395,7 +415,11 @@ unsafe fn main_0() -> i32 {
             && ((vec_[(3_usize)].v) == (2))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| <Bag>::default());
+    let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| {
+        let mut __v: Bag = <Bag>::zero_init();
+        Bag::construct_1(&mut __v);
+        __v
+    });
     bags[(0) as usize].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
         Tracked::construct_1(&mut __v, { 1 });

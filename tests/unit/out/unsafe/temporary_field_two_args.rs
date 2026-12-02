@@ -22,6 +22,18 @@ use std::rc::Rc;
 pub struct Inner {
     pub values: Vec<i32>,
 }
+impl Inner {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.values).write(Vec::new());
+    }
+}
+impl DefaultConstructibleUnsafe for Inner {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Inner::construct_1(&mut *self);
+        }
+    }
+}
 #[repr(C)]
 #[derive(
     Clone,
@@ -38,6 +50,19 @@ pub struct Inner {
 pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,
+}
+impl Outer {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.values).write(Vec::new());
+        Inner::construct_1(&mut self.inner);
+    }
+}
+impl DefaultConstructibleUnsafe for Outer {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Outer::construct_1(&mut *self);
+        }
+    }
 }
 pub unsafe fn make_0(this: *mut Outer) {
     this.write(Outer {

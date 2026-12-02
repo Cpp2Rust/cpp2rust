@@ -47,6 +47,13 @@ impl Clone for Counted {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
+impl DefaultConstructible for Counted {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            CountedImpl::construct(this);
+        }
+    }
+}
 impl Default for Counted {
     fn default() -> Self {
         {
@@ -83,6 +90,13 @@ impl Clone for Dropped {
         let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
         CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }
+}
+impl DefaultConstructible for Dropped {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            DroppedImpl::construct(this);
+        }
     }
 }
 impl Default for Dropped {

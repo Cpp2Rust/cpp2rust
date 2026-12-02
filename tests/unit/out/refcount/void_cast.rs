@@ -27,6 +27,13 @@ pub struct NonTrivial {
     #[byte_size(24)]
     pub data: Vec<i32>,
 }
+impl DefaultConstructible for NonTrivial {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            NonTrivialImpl::construct_1(this);
+        }
+    }
+}
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
 thread_local!(
@@ -37,7 +44,16 @@ pub fn bump_and_return_4() -> i32 {
     return side_effect_counter_3.with(|rc| *rc.borrow());
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Holder {
@@ -53,6 +69,13 @@ pub struct NonCopyable {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Option<Value<i32>>,
+}
+impl DefaultConstructible for NonCopyable {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            NonCopyableImpl::construct_1(this);
+        }
+    }
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
 pub fn main() {
@@ -102,7 +125,8 @@ fn main_0() -> i32 {
     let mut arr: [i32; 3] = [1, 2, 3];
     let h: Value<Holder> = Rc::new(RefCell::new(Holder { field: 17 }));
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    let nt: Value<NonTrivial> = Rc::new(RefCell::new(<NonTrivial>::default()));
+    let nt: Value<NonTrivial> = Rc::new(RefCell::new(<NonTrivial>::zero_init()));
+    NonTrivialImpl::construct_1(&nt.as_pointer());
     ({ unused_ref_param_1(nt.as_pointer()) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     let g: Value<NonCopyable> = Rc::new(RefCell::new(NonCopyable {
@@ -112,6 +136,22 @@ fn main_0() -> i32 {
     ({ unused_noncopyable_param_5(g.as_pointer()) });
     assert!((({ (*g.borrow()).value.clone() }.as_pointer().read()) == 9));
     return 0;
+}
+pub trait NonCopyableImpl {
+    fn construct_1(&self);
+}
+impl NonCopyableImpl for Ptr<NonCopyable> {
+    fn construct_1(&self) {
+        field!((*self), value).write(None);
+    }
+}
+pub trait NonTrivialImpl {
+    fn construct_1(&self);
+}
+impl NonTrivialImpl for Ptr<NonTrivial> {
+    fn construct_1(&self) {
+        field!((*self), data).write(Vec::new());
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = side_effect_counter_3.with(|_| ());

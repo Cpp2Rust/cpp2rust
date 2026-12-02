@@ -10,7 +10,14 @@ pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Key {
     pub order: i32,
@@ -55,6 +62,13 @@ impl Mapped {
     pub unsafe fn construct(&mut self) {
         (&raw mut self.value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
+    }
+}
+impl DefaultConstructibleUnsafe for Mapped {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Mapped::construct(&mut *self);
+        }
     }
 }
 impl Default for Mapped {

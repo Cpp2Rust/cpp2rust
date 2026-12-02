@@ -38,6 +38,13 @@ pub struct Ctor {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for Ctor {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            CtorImpl::construct_1(this);
+        }
+    }
+}
 impl Default for Ctor {
     fn default() -> Self {
         {
@@ -78,7 +85,16 @@ thread_local!(
     }));
 );
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct Holder {}
@@ -107,6 +123,13 @@ pub struct Singleton {
 impl Singleton {
     pub fn instance() -> Ptr<Singleton> {
         return s_15.with(|v| v.as_pointer());
+    }
+}
+impl DefaultConstructible for Singleton {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            SingletonImpl::construct(this);
+        }
     }
 }
 impl Default for Singleton {

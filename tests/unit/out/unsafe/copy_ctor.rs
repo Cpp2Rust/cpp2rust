@@ -14,6 +14,7 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     MovableUnsafe,
     Default,
@@ -77,6 +78,13 @@ impl Clone for NonConst {
         }
     }
 }
+impl DefaultConstructibleUnsafe for NonConst {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            NonConst::construct(&mut *self);
+        }
+    }
+}
 impl Default for NonConst {
     fn default() -> Self {
         unsafe {
@@ -95,6 +103,7 @@ impl Default for NonConst {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     MovableUnsafe,
     Default,
@@ -131,6 +140,7 @@ impl Clone for Ignored {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
@@ -148,6 +158,7 @@ pub struct Holder {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
@@ -185,6 +196,7 @@ impl Clone for Box_int_ {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
@@ -202,6 +214,7 @@ pub struct Owner {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     MovableUnsafe,
     Default,
@@ -236,6 +249,11 @@ impl Clone for OutOfLine {
 pub struct Tracked {
     pub copied_from: i32,
 }
+impl Tracked {
+    pub unsafe fn construct(&mut self) {
+        (&raw mut self.copied_from).write(0);
+    }
+}
 impl CopyConstructibleUnsafe for Tracked {
     unsafe fn copy_constructor(&mut self, o: *const Tracked) {
         (&raw mut self.copied_from).write(0);
@@ -254,6 +272,13 @@ impl Clone for Tracked {
             let mut __v: Tracked = <Tracked>::zero_init();
             CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Tracked);
             __v
+        }
+    }
+}
+impl DefaultConstructibleUnsafe for Tracked {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Tracked::construct(&mut *self);
         }
     }
 }
@@ -380,12 +405,14 @@ unsafe fn main_0() -> i32 {
     NonConst::construct_2(&mut n2, { &cn });
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
-    let mut t1: Tracked = <Tracked>::default();
+    let mut t1: Tracked = <Tracked>::zero_init();
+    Tracked::construct(&mut t1);
     let mut t2: Tracked = <Tracked>::zero_init();
     CopyConstructibleUnsafe::copy_constructor(&mut t2, { &t1 });
     (unsafe { CopyAssignableUnsafe::copy_assign(&mut t2, &t1) });
     assert!(((t1.copied_from) == (2)));
-    let ct: Tracked = <Tracked>::default();
+    let mut ct: Tracked = <Tracked>::zero_init();
+    Tracked::construct(&mut ct);
     let mut t3: Tracked = <Tracked>::zero_init();
     CopyConstructibleUnsafe::copy_constructor(&mut t3, { &ct });
     (unsafe { touch_1((&ct as *const Tracked)) });

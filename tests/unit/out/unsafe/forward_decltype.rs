@@ -16,6 +16,7 @@ pub const Overload_kRvalueOverload: Overload = 2;
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,

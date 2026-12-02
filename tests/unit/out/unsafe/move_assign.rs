@@ -8,7 +8,13 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe, Default,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
@@ -51,6 +57,13 @@ impl ConstMoveAssign {
     pub unsafe fn operator_assign_3(&mut self, o: *const ConstMoveAssign) -> *mut ConstMoveAssign {
         self.mark = (((*o).mark) + (10));
         return &mut (*(self as *mut ConstMoveAssign));
+    }
+}
+impl DefaultConstructibleUnsafe for ConstMoveAssign {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            ConstMoveAssign::construct(&mut *self);
+        }
     }
 }
 impl Default for ConstMoveAssign {

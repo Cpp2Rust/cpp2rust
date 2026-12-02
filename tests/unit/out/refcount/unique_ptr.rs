@@ -16,8 +16,24 @@ pub struct SafePointer {
     #[byte_size(8)]
     pub ptr: Option<Value<i32>>,
 }
+impl DefaultConstructible for SafePointer {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            SafePointerImpl::construct_1(this);
+        }
+    }
+}
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Pair {
@@ -233,6 +249,7 @@ impl PairImpl for Ptr<Pair> {
 }
 pub trait SafePointerImpl {
     fn inc(&self);
+    fn construct_1(&self);
 }
 impl SafePointerImpl for Ptr<SafePointer> {
     fn inc(&self) {
@@ -242,6 +259,9 @@ impl SafePointerImpl for Ptr<SafePointer> {
             .with_mut(|__v| {
                 __v.prefix_inc();
             });
+    }
+    fn construct_1(&self) {
+        field!((*self), ptr).write(None);
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -31,6 +31,13 @@ pub struct HoldsEmpty {
     #[offset(0)]
     pub e: Empty,
 }
+impl DefaultConstructible for HoldsEmpty {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            HoldsEmptyImpl::construct_1(this);
+        }
+    }
+}
 impl Default for HoldsEmpty {
     fn default() -> Self {
         {
@@ -71,10 +78,19 @@ fn main_0() -> i32 {
     let mut sc: Scoped = Scoped_NEG;
     assert!(((sc as i32) == -2_i32));
     assert!((((Scoped_POS as i8) as i32) == 2));
-    let mut he: HoldsEmpty = <HoldsEmpty>::default();
-    assert!(!(he.e));
+    let he: Value<HoldsEmpty> = Rc::new(RefCell::new(<HoldsEmpty>::zero_init()));
+    HoldsEmptyImpl::construct_1(&he.as_pointer());
+    assert!(!({ (*he.borrow()).e }));
     let mut ev: Empty = <Empty>::default();
-    assert!(((ev as i32) == (he.e as i32)));
+    assert!(((ev as i32) == ({ (*he.borrow()).e } as i32)));
     return 0;
+}
+pub trait HoldsEmptyImpl {
+    fn construct_1(&self);
+}
+impl HoldsEmptyImpl for Ptr<HoldsEmpty> {
+    fn construct_1(&self) {
+        field!((*self), e).write(<Empty>::default());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

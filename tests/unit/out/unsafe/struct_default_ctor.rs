@@ -18,6 +18,13 @@ impl S {
         (&raw mut self.b).write(true);
     }
 }
+impl DefaultConstructibleUnsafe for S {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            S::construct(&mut *self);
+        }
+    }
+}
 impl Default for S {
     fn default() -> Self {
         unsafe {
@@ -31,7 +38,14 @@ impl Default for S {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Declared {
     pub v: i32,
@@ -44,11 +58,39 @@ impl Declared {}
 pub struct Holder {
     pub items: [S; 2],
 }
+impl Holder {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.items).write(std::array::from_fn::<_, 2, _>(|_| {
+            let mut __v: S = <S>::zero_init();
+            S::construct(&mut __v);
+            __v
+        }));
+    }
+}
+impl DefaultConstructibleUnsafe for Holder {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Holder::construct_1(&mut *self);
+        }
+    }
+}
 pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct FromStatic {
     pub v: i32,
+}
+impl FromStatic {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.v).write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInit_0)));
+    }
+}
+impl DefaultConstructibleUnsafe for FromStatic {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            FromStatic::construct_1(&mut *self);
+        }
+    }
 }
 impl Default for FromStatic {
     fn default() -> Self {

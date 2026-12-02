@@ -18,6 +18,13 @@ pub struct Item {
     #[offset(0)]
     pub value: i32,
 }
+impl DefaultConstructible for Item {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            ItemImpl::construct_1(this);
+        }
+    }
+}
 impl Default for Item {
     fn default() -> Self {
         {
@@ -52,6 +59,13 @@ pub struct Temporary {
     #[array_len(2)]
     pub data: Box<[i32]>,
 }
+impl DefaultConstructible for Temporary {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            TemporaryImpl::construct(this);
+        }
+    }
+}
 impl Default for Temporary {
     fn default() -> Self {
         {
@@ -71,6 +85,13 @@ pub struct Nested {
     #[offset(0)]
     #[byte_size(12)]
     pub inner: Temporary,
+}
+impl DefaultConstructible for Nested {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            NestedImpl::construct_1(this);
+        }
+    }
 }
 pub fn make_temporary_5() -> Temporary {
     return {
@@ -94,6 +115,13 @@ pub struct Owner {
     #[byte_size(8)]
     pub ptr: Option<Value<Temporary>>,
 }
+impl DefaultConstructible for Owner {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            OwnerImpl::construct(this);
+        }
+    }
+}
 impl Default for Owner {
     fn default() -> Self {
         {
@@ -111,6 +139,13 @@ pub struct Noncopy {
     #[offset(0)]
     pub n: i32,
 }
+impl DefaultConstructible for Noncopy {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            NoncopyImpl::construct(this);
+        }
+    }
+}
 impl Default for Noncopy {
     fn default() -> Self {
         { Noncopy { n: 5 } }
@@ -125,6 +160,13 @@ pub struct Held {
     #[offset(0)]
     #[byte_size(8)]
     pub ptr: Ptr<i32>,
+}
+impl DefaultConstructible for Held {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            HeldImpl::construct_2(this);
+        }
+    }
 }
 impl Default for Held {
     fn default() -> Self {
@@ -2255,9 +2297,11 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         let __tmp_111: Value<Option<Value<Noncopy>>>;
         match ({
-            __tmp_111 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-                <Noncopy>::default(),
-            )))));
+            __tmp_111 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
+                let __v: Value<Noncopy> = Rc::new(RefCell::new(<Noncopy>::zero_init()));
+                NoncopyImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })))));
             __tmp_111.as_pointer()
         },)
         {
@@ -2293,9 +2337,11 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         let __tmp_113: Value<Option<Value<Noncopy>>>;
         match ({
-            __tmp_113 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-                <Noncopy>::default(),
-            )))));
+            __tmp_113 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
+                let __v: Value<Noncopy> = Rc::new(RefCell::new(<Noncopy>::zero_init()));
+                NoncopyImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            })))));
             __tmp_113.as_pointer()
         },)
         {
@@ -2487,6 +2533,14 @@ pub trait NestedImpl {
 impl NestedImpl for Ptr<Nested> {
     fn construct_1(&self) {
         TemporaryImpl::construct(&field_ptr!(self, inner));
+    }
+}
+pub trait NoncopyImpl {
+    fn construct(&self);
+}
+impl NoncopyImpl for Ptr<Noncopy> {
+    fn construct(&self) {
+        field!((*self), n).write(5);
     }
 }
 pub trait OwnerImpl {

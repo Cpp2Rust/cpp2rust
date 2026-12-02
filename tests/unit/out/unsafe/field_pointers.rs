@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Inner {
     pub a: i32,
@@ -16,7 +23,14 @@ pub struct Inner {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Header {
     pub tag: i32,
@@ -55,6 +69,21 @@ impl Outer {
             let __a1 = ((k) + (self.x));
             self.v.push(__a1)
         };
+    }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.x).write(0_i32);
+        (&raw mut self.inner).write(<Inner>::default());
+        (&raw mut self.items).write([<Inner>::default(); 3]);
+        (&raw mut self.v).write(Vec::new());
+        (&raw mut self.cursor).write(std::ptr::null_mut());
+        (&raw mut self.buf).write([0_i32; 4]);
+    }
+}
+impl DefaultConstructibleUnsafe for Outer {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Outer::construct_1(&mut *self);
+        }
     }
 }
 pub unsafe fn set_0(mut p: *mut i32, mut value: i32) {

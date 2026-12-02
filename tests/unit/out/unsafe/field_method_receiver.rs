@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Counter {
     pub n: i32,
@@ -53,6 +60,19 @@ impl S {
             let _k: i32 = self.tag;
             Counter::add(&mut self.c, _k)
         });
+    }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.tag).write(0_i32);
+        (&raw mut self.c).write(<Counter>::default());
+        (&raw mut self.arr).write([<Counter>::default(); 2]);
+        (&raw mut self.v).write(Vec::new());
+    }
+}
+impl DefaultConstructibleUnsafe for S {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            S::construct_1(&mut *self);
+        }
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {

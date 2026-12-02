@@ -8,7 +8,15 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut assigns_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MovableUnsafe, Default)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
+    MovableUnsafe,
+    Default,
+)]
 pub struct Partial {
     pub v: i32,
     pub keep: i32,
@@ -64,6 +72,13 @@ impl NonConstAssign {
         return &mut (*(self as *mut NonConstAssign));
     }
 }
+impl DefaultConstructibleUnsafe for NonConstAssign {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            NonConstAssign::construct(&mut *self);
+        }
+    }
+}
 impl Default for NonConstAssign {
     fn default() -> Self {
         unsafe {
@@ -100,6 +115,13 @@ impl CopyAssignableUnsafe for RefQualified {
         return &mut (*(self as *mut RefQualified));
     }
 }
+impl DefaultConstructibleUnsafe for RefQualified {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            RefQualified::construct(&mut *self);
+        }
+    }
+}
 impl Default for RefQualified {
     fn default() -> Self {
         unsafe {
@@ -118,6 +140,7 @@ impl Default for RefQualified {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
@@ -136,6 +159,7 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     MovableUnsafe,
     Default,
@@ -172,6 +196,7 @@ impl Clone for CopyCounted {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
@@ -196,12 +221,24 @@ pub struct HasCopyCounted {
 pub struct ExplicitOperatorCall {
     pub w: Vec<i32>,
 }
+impl ExplicitOperatorCall {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.w).write(Vec::new());
+    }
+}
 impl CopyAssignableUnsafe for ExplicitOperatorCall {
     unsafe fn copy_assign(&mut self, o: *const ExplicitOperatorCall) -> *mut ExplicitOperatorCall {
         {
             self.w = (*o).w.clone();
         };
         return &mut (*(self as *mut ExplicitOperatorCall));
+    }
+}
+impl DefaultConstructibleUnsafe for ExplicitOperatorCall {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            ExplicitOperatorCall::construct_1(&mut *self);
+        }
     }
 }
 pub fn main() {
@@ -362,8 +399,10 @@ unsafe fn main_0() -> i32 {
             && ((hc1.arr[(1) as usize].v) == (6))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
-    let mut e1: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
-    let mut e2: ExplicitOperatorCall = <ExplicitOperatorCall>::default();
+    let mut e1: ExplicitOperatorCall = <ExplicitOperatorCall>::zero_init();
+    ExplicitOperatorCall::construct_1(&mut e1);
+    let mut e2: ExplicitOperatorCall = <ExplicitOperatorCall>::zero_init();
+    ExplicitOperatorCall::construct_1(&mut e2);
     {
         let __a1 = 5;
         e1.w.push(__a1)

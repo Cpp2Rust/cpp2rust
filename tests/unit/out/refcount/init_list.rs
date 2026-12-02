@@ -10,7 +10,16 @@ pub fn f_0(list: Vec<i32>) {
     let list: Value<Vec<i32>> = Rc::new(RefCell::new(list));
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Pair {
@@ -25,6 +34,13 @@ pub struct Holder {
     #[offset(0)]
     #[byte_size(8)]
     pub p: Pair,
+}
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            HolderImpl::construct_1(this);
+        }
+    }
 }
 impl Default for Holder {
     fn default() -> Self {
@@ -44,6 +60,13 @@ pub struct Seven {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for Seven {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            SevenImpl::construct_1(this);
+        }
+    }
+}
 impl Default for Seven {
     fn default() -> Self {
         { Seven { v: 7 } }
@@ -62,7 +85,8 @@ fn main_0() -> i32 {
     let mut vec_: Vec<i32> = Vec::from([1, 2, 3]);
     ({ f_0(Vec::from([1, 2, 3, 4])) });
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
-    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::default()));
+    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+    HolderImpl::construct_1(&h.as_pointer());
     ({ HolderImpl::operator_assign_1(&h.as_pointer(), p.as_pointer()) });
     assert!(({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2));
     assert!((({ sum_1(p.as_pointer(),) }) == 3));
@@ -80,11 +104,23 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn operator_assign_1(&self, o: Ptr<Pair>) -> Ptr<Holder>;
+    fn construct_1(&self);
 }
 impl HolderImpl for Ptr<Holder> {
     fn operator_assign_1(&self, o: Ptr<Pair>) -> Ptr<Holder> {
         field!((*self), p).write({ (*o.upgrade().deref()) });
         return (*self).clone();
+    }
+    fn construct_1(&self) {
+        field!((*self), p).write(Pair { a: 0, b: 0 });
+    }
+}
+pub trait SevenImpl {
+    fn construct_1(&self);
+}
+impl SevenImpl for Ptr<Seven> {
+    fn construct_1(&self) {
+        field!((*self), v).write(7);
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -21,6 +21,7 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -79,6 +80,13 @@ impl p6_forward_like_Holder {
         p6_forward_like_Movable::construct(&mut self.member, { 1 });
     }
 }
+impl DefaultConstructibleUnsafe for p6_forward_like_Holder {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p6_forward_like_Holder::construct_1(&mut *self);
+        }
+    }
+}
 impl Default for p6_forward_like_Holder {
     fn default() -> Self {
         unsafe {
@@ -111,7 +119,14 @@ pub unsafe fn test_3() {
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct p9_move_Movable {
     pub value: i32,
@@ -169,6 +184,7 @@ pub unsafe fn test_4() {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -245,6 +261,7 @@ pub unsafe fn test_7() {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -290,6 +307,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,

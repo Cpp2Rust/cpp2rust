@@ -15,6 +15,13 @@ pub struct A {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for A {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            AImpl::construct_2(this);
+        }
+    }
+}
 impl Default for A {
     fn default() -> Self {
         {
@@ -31,6 +38,13 @@ impl Default for A {
 pub struct B {
     #[offset(0)]
     pub v: i32,
+}
+impl DefaultConstructible for B {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            BImpl::construct(this);
+        }
+    }
 }
 impl Default for B {
     fn default() -> Self {
@@ -52,6 +66,7 @@ impl Default for B {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -82,6 +97,7 @@ pub fn always_given_3(mut x: NoDefault) -> i32 {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

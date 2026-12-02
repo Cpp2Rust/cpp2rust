@@ -27,10 +27,27 @@ impl SafePointer {
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
         .prefix_inc();
     }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.ptr).write(None);
+    }
+}
+impl DefaultConstructibleUnsafe for SafePointer {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            SafePointer::construct_1(&mut *self);
+        }
+    }
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Pair {
     pub x: i32,

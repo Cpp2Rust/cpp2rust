@@ -58,6 +58,13 @@ impl Clone for LifetimeTracked {
         }
     }
 }
+impl DefaultConstructibleUnsafe for LifetimeTracked {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            LifetimeTracked::construct(&mut *self);
+        }
+    }
+}
 impl Default for LifetimeTracked {
     fn default() -> Self {
         unsafe {
@@ -80,6 +87,7 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,

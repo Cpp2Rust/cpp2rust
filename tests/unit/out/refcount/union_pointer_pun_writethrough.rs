@@ -18,7 +18,9 @@ fn main_0() -> i32 {
     assert!(({ ((*x.borrow()) == 42_i64) }));
     return 0;
 }
-#[derive(VaArg, FnPtrArg, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]

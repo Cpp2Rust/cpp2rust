@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Inner {
     pub x: i32,
@@ -26,6 +33,18 @@ pub struct Inner {
 #[memberwise(move_constructor, move_assign)]
 pub struct Outer {
     pub inner: Option<Box<Inner>>,
+}
+impl Outer {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.inner).write(None);
+    }
+}
+impl DefaultConstructibleUnsafe for Outer {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Outer::construct_1(&mut *self);
+        }
+    }
 }
 pub fn main() {
     unsafe {

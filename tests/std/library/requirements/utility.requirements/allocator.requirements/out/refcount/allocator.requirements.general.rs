@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_const_int__int__ {}
@@ -16,6 +25,13 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_con
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     #[offset(0)]
     pub id: i32,
+}
+impl DefaultConstructible for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p16_rebind_member_Alloc_std_pair_const_int__int__Impl::construct(this);
+        }
+    }
 }
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
@@ -46,7 +62,16 @@ pub fn test_0() {
     assert!(({ ((*n.borrow()).len() == 1_usize) }));
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
@@ -79,6 +104,7 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p16_rebind_member_Alloc_std_pair_const_int__int__Impl {
+    fn construct(&self);
     fn allocate(&self, mut n: usize) -> Ptr<(Value<i32>, Value<i32>)> {
         unimplemented!()
     }
@@ -89,6 +115,9 @@ pub trait p16_rebind_member_Alloc_std_pair_const_int__int__Impl {
 impl p16_rebind_member_Alloc_std_pair_const_int__int__Impl
     for Ptr<p16_rebind_member_Alloc_std_pair_const_int__int__>
 {
+    fn construct(&self) {
+        field!((*self), id).write(0);
+    }
 }
 pub trait p18_rebind_to_container_node_Alloc_std_pair_const_int__int__Impl {
     fn allocate(&self, mut n: usize) -> Ptr<(Value<i32>, Value<i32>)> {

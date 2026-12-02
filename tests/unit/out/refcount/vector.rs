@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct S {
@@ -38,6 +47,13 @@ pub struct Foo {
     #[byte_size(24)]
     pub b: Vec<i32>,
 }
+impl DefaultConstructible for Foo {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            FooImpl::construct_1(this);
+        }
+    }
+}
 #[derive(
     Copy,
     Clone,
@@ -47,6 +63,7 @@ pub struct Foo {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -508,7 +525,8 @@ fn main_0() -> i32 {
                 && ({ (*v11.borrow())[2_usize] } == 3)
         })
     );
-    let foo: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
+    let foo: Value<Foo> = Rc::new(RefCell::new(<Foo>::zero_init()));
+    FooImpl::construct_1(&foo.as_pointer());
     {
         let __a1 = 5;
         (*foo.borrow_mut()).a.push(__a1)
@@ -755,6 +773,15 @@ fn main_0() -> i32 {
         );
     }
     return 0;
+}
+pub trait FooImpl {
+    fn construct_1(&self);
+}
+impl FooImpl for Ptr<Foo> {
+    fn construct_1(&self) {
+        field!((*self), a).write(Vec::new());
+        field!((*self), b).write(Vec::new());
+    }
 }
 pub trait WrappedImpl {
     fn construct(&self, v: i32);

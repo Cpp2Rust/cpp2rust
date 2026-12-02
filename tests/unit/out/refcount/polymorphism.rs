@@ -18,6 +18,7 @@ pub trait Animal {
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Copyable,
     Default,
 )]
@@ -32,6 +33,7 @@ pub struct Dog {}
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Copyable,
     Default,
 )]

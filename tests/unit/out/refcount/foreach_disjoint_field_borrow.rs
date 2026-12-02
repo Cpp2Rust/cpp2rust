@@ -28,12 +28,20 @@ pub struct S {
     #[offset(24)]
     pub a: i32,
 }
+impl DefaultConstructible for S {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            SImpl::construct_1(this);
+        }
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
+    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    SImpl::construct_1(&s.as_pointer());
     {
         let __a1 = 1;
         (*s.borrow_mut()).v.push(__a1)
@@ -46,5 +54,14 @@ fn main_0() -> i32 {
         (*s.borrow_mut()).a.postfix_inc();
     }
     return 0;
+}
+pub trait SImpl {
+    fn construct_1(&self);
+}
+impl SImpl for Ptr<S> {
+    fn construct_1(&self) {
+        field!((*self), v).write(Vec::new());
+        field!((*self), a).write(0_i32);
+    }
 }
 pub fn __cpp2rust_init_globals() {}

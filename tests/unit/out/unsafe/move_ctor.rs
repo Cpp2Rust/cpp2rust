@@ -7,7 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
     pub v: i32,
@@ -39,6 +46,13 @@ impl ConstMove {
         (&raw mut self.mark).write((((*o).mark) + (10)));
     }
 }
+impl DefaultConstructibleUnsafe for ConstMove {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            ConstMove::construct(&mut *self);
+        }
+    }
+}
 impl Default for ConstMove {
     fn default() -> Self {
         unsafe {
@@ -57,6 +71,7 @@ impl Default for ConstMove {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -106,6 +121,7 @@ impl Clone for ThrowingMove {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,

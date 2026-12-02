@@ -16,6 +16,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     Movable,
     Default,

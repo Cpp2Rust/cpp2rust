@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Counter {
@@ -41,6 +50,13 @@ pub struct S {
     #[offset(16)]
     #[byte_size(24)]
     pub v: Vec<i32>,
+}
+impl DefaultConstructible for S {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            SImpl::construct_1(this);
+        }
+    }
 }
 impl Default for S {
     fn default() -> Self {
@@ -131,10 +147,21 @@ impl CounterImpl for Ptr<Counter> {
 }
 pub trait SImpl {
     fn bump(&self);
+    fn construct_1(&self);
 }
 impl SImpl for Ptr<S> {
     fn bump(&self) {
         ({ CounterImpl::add(&field_ptr!((*self), c), (*self).with(|__s| __s.tag)) });
+    }
+    fn construct_1(&self) {
+        field!((*self), tag).write(0_i32);
+        field!((*self), c).write(<Counter>::default());
+        field!((*self), arr).write(
+            (0..2)
+                .map(|_| <Counter>::default())
+                .collect::<Box<[Counter]>>(),
+        );
+        field!((*self), v).write(Vec::new());
     }
 }
 pub fn __cpp2rust_init_globals() {}

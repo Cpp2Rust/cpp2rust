@@ -28,6 +28,24 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         self.items[(i) as usize] = v;
         self.size.postfix_inc();
     }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.items).write([0_i32; 4]);
+        (&raw mut self.size).write(0);
+        (&raw mut self.cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
+            |mut a: i32, mut b: i32| -> bool {
+                unsafe {
+                    return ((a) > (b));
+                }
+            },
+        ));
+    }
+}
+impl DefaultConstructibleUnsafe for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::construct_1(&mut *self);
+        }
+    }
 }
 impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     fn default() -> Self {
@@ -66,6 +84,24 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
         self.items[(i) as usize] = v;
         self.size.postfix_inc();
     }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.items).write([0_i32; 4]);
+        (&raw mut self.size).write(0);
+        (&raw mut self.cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
+            |mut a: i32, mut b: i32| -> bool {
+                unsafe {
+                    return ((a) < (b));
+                }
+            },
+        ));
+    }
+}
+impl DefaultConstructibleUnsafe for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::construct_1(&mut *self);
+        }
+    }
 }
 impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     fn default() -> Self {
@@ -96,7 +132,8 @@ unsafe fn main_0() -> i32 {
             }
         });
     let mut desc: Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ =
-        <Sorted__lambda_at_lambda_decltype_type_cpp_22_18__>::default();
+        <Sorted__lambda_at_lambda_decltype_type_cpp_22_18__>::zero_init();
+    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::construct_1(&mut desc);
     (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&mut desc, 2) });
     (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&mut desc, 7) });
     (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(&mut desc, 4) });
@@ -104,7 +141,8 @@ unsafe fn main_0() -> i32 {
     assert!(((desc.items[(1) as usize]) == (4)));
     assert!(((desc.items[(2) as usize]) == (2)));
     let mut asc: Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ =
-        <Sorted__lambda_at_lambda_decltype_type_cpp_19_23__>::default();
+        <Sorted__lambda_at_lambda_decltype_type_cpp_19_23__>::zero_init();
+    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::construct_1(&mut asc);
     (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&mut asc, 2) });
     (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&mut asc, 7) });
     (unsafe { Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(&mut asc, 4) });

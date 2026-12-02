@@ -14,6 +14,7 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -78,6 +79,17 @@ impl Holder {
             ys: std::mem::take(&mut self.ys),
         });
         return;
+    }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.xs).write(Vec::new());
+        (&raw mut self.ys).write(Vec::new());
+    }
+}
+impl DefaultConstructibleUnsafe for Holder {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Holder::construct_1(&mut *self);
+        }
     }
 }
 pub fn main() {

@@ -22,6 +22,7 @@ pub fn test_0() {
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -76,6 +77,13 @@ pub struct p6_forward_like_Holder {
     #[byte_size(4)]
     pub member: p6_forward_like_Movable,
 }
+impl DefaultConstructible for p6_forward_like_Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p6_forward_like_HolderImpl::construct_1(this);
+        }
+    }
+}
 impl Default for p6_forward_like_Holder {
     fn default() -> Self {
         {
@@ -111,7 +119,16 @@ pub fn test_3() {
     ({ take_2(Ptr::clone(&moved.as_pointer()), holder.as_pointer()) });
     assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    DefaultConstructible,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p9_move_Movable {
@@ -170,6 +187,7 @@ pub fn test_4() {
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -255,6 +273,7 @@ pub fn test_7() {
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -298,6 +317,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,

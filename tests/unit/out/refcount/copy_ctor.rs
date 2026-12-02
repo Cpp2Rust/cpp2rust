@@ -17,6 +17,7 @@ thread_local!(
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     Movable,
     Default,
@@ -69,6 +70,13 @@ impl Clone for NonConst {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
+impl DefaultConstructible for NonConst {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            NonConstImpl::construct(this);
+        }
+    }
+}
 impl Default for NonConst {
     fn default() -> Self {
         {
@@ -88,6 +96,7 @@ impl Default for NonConst {
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     Movable,
     Default,
@@ -121,6 +130,7 @@ impl Clone for Ignored {
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     MoveConstructible,
     Swappable,
@@ -156,6 +166,7 @@ impl Default for Holder {
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     CopyAssignable,
     MoveAssignable,
@@ -192,6 +203,7 @@ impl Clone for Box_int_ {
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     CopyAssignable,
     MoveAssignable,
@@ -213,6 +225,7 @@ pub struct Owner {
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     Movable,
     Default,
@@ -268,6 +281,13 @@ impl Clone for Tracked {
         let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
         CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }
+}
+impl DefaultConstructible for Tracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            TrackedImpl::construct(this);
+        }
     }
 }
 impl Default for Tracked {
@@ -396,12 +416,14 @@ fn main_0() -> i32 {
     NonConstImpl::construct_2(&n2.as_pointer(), { cn.as_pointer() });
     assert!(({ (*n1.borrow()).mark } == 1));
     assert!(({ (*n2.borrow()).mark } == 10));
-    let t1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
+    let t1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&t1.as_pointer());
     let t2: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
     CopyConstructible::copy_constructor(&t2.as_pointer(), { t1.as_pointer() });
     ({ CopyAssignable::copy_assign(&t2.as_pointer(), t1.as_pointer()) });
     assert!(({ (*t1.borrow()).copied_from } == 2));
-    let ct: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::default()));
+    let ct: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    TrackedImpl::construct(&ct.as_pointer());
     let t3: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
     CopyConstructible::copy_constructor(&t3.as_pointer(), { ct.as_pointer() });
     ({ touch_1((ct.as_pointer())) });
@@ -454,6 +476,14 @@ pub trait OutOfLineImpl {
 impl OutOfLineImpl for Ptr<OutOfLine> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
+    }
+}
+pub trait TrackedImpl {
+    fn construct(&self);
+}
+impl TrackedImpl for Ptr<Tracked> {
+    fn construct(&self) {
+        field!((*self), copied_from).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {

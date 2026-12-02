@@ -9,7 +9,14 @@ use std::rc::Rc;
 pub unsafe fn f_0(mut list: Vec<i32>) {}
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Pair {
     pub a: i32,
@@ -24,6 +31,16 @@ impl Holder {
     pub unsafe fn operator_assign_1(&mut self, o: *mut Pair) -> *mut Holder {
         self.p = (*o);
         return &mut (*(self as *mut Holder));
+    }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.p).write(Pair { a: 0, b: 0 });
+    }
+}
+impl DefaultConstructibleUnsafe for Holder {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Holder::construct_1(&mut *self);
+        }
     }
 }
 impl Default for Holder {
@@ -42,6 +59,18 @@ pub unsafe fn sum_1(p: *const Pair) -> i32 {
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct Seven {
     pub v: i32,
+}
+impl Seven {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.v).write(7);
+    }
+}
+impl DefaultConstructibleUnsafe for Seven {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Seven::construct_1(&mut *self);
+        }
+    }
 }
 impl Default for Seven {
     fn default() -> Self {
@@ -63,7 +92,8 @@ unsafe fn main_0() -> i32 {
     let mut vec_: Vec<i32> = Vec::from([1, 2, 3]);
     (unsafe { f_0(Vec::from([1, 2, 3, 4])) });
     let mut p: Pair = Pair { a: 1, b: 2 };
-    let mut h: Holder = <Holder>::default();
+    let mut h: Holder = <Holder>::zero_init();
+    Holder::construct_1(&mut h);
     (unsafe { Holder::operator_assign_1(&mut h, &mut p) });
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
     assert!(((unsafe { sum_1(&p,) }) == (3)));

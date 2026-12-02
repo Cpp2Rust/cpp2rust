@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Point {
     pub x: i32,
@@ -35,6 +42,19 @@ impl Point {
 pub struct Holder {
     pub values: Vec<i32>,
     pub points: Vec<Point>,
+}
+impl Holder {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.values).write(Vec::new());
+        (&raw mut self.points).write(Vec::new());
+    }
+}
+impl DefaultConstructibleUnsafe for Holder {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Holder::construct_1(&mut *self);
+        }
+    }
 }
 pub unsafe fn push_and_index_0(v: *mut Vec<i32>) -> i32 {
     {
@@ -96,7 +116,8 @@ unsafe fn main_0() -> i32 {
     (*p) = 9;
     assert!(((v[(2_usize)]) == (9)));
     assert!(((unsafe { sum_ref_1(&v,) }) == (((((3) + (0)) + (9)) + (42)) + (5))));
-    let mut h: Holder = <Holder>::default();
+    let mut h: Holder = <Holder>::zero_init();
+    Holder::construct_1(&mut h);
     h.values.resize_with(2_usize, || 0_i32);
     h.values[(1_usize)] = 6;
     {

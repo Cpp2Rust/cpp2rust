@@ -14,6 +14,7 @@ pub static mut copyCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     MovableUnsafe,
     Default,
@@ -95,6 +96,13 @@ impl Clone for LifetimeTracked {
             let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
             CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const LifetimeTracked);
             __v
+        }
+    }
+}
+impl DefaultConstructibleUnsafe for LifetimeTracked {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            LifetimeTracked::construct(&mut *self);
         }
     }
 }
@@ -228,6 +236,7 @@ pub unsafe trait p4_1_pure_virtual_without_definition_HasPureVirtual {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -351,6 +360,7 @@ pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     MovableUnsafe,
     Default,
@@ -436,6 +446,13 @@ impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
         LifetimeTracked::construct(&mut self.b);
     }
 }
+impl DefaultConstructibleUnsafe for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p6_unevaluated_binding_needs_no_capture_HasTwoMembers::construct_1(&mut *self);
+        }
+    }
+}
 pub unsafe fn test_20() {
     (unsafe { LifetimeTracked::reset() });
     let mut p: p6_unevaluated_binding_needs_no_capture_HasTwoMembers =
@@ -500,6 +517,13 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
         (&raw mut self.n).write(1);
     }
 }
+impl DefaultConstructibleUnsafe for p7_member_access_captures_this_HasMemberUsedInLambda {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p7_member_access_captures_this_HasMemberUsedInLambda::construct_1(&mut *self);
+        }
+    }
+}
 impl Default for p7_member_access_captures_this_HasMemberUsedInLambda {
     fn default() -> Self {
         unsafe {
@@ -557,6 +581,13 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
         LifetimeTracked::construct(&mut self.x);
     }
 }
+impl DefaultConstructibleUnsafe for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::construct_1(&mut *self);
+        }
+    }
+}
 pub unsafe fn test_23() {
     (unsafe { LifetimeTracked::reset() });
     let mut c: p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda =
@@ -610,6 +641,13 @@ impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut t_ctors_27)).prefix_inc();
     }
 }
+impl DefaultConstructibleUnsafe for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p9_destructor_not_potentially_invoked_HasUndefinedDestructor::construct(&mut *self);
+        }
+    }
+}
 impl Default for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     fn default() -> Self {
         unsafe {
@@ -654,6 +692,13 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)).prefix_inc();
     }
 }
+impl DefaultConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p9_unused_copy_constructor_HasUndefinedCopyCtor::construct(&mut *self);
+        }
+    }
+}
 impl Default for p9_unused_copy_constructor_HasUndefinedCopyCtor {
     fn default() -> Self {
         unsafe {
@@ -694,6 +739,13 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut m_ctors_32)).prefix_inc();
     }
 }
+impl DefaultConstructibleUnsafe for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p9_unused_implicit_assignment_HasUndefinedCopyAssignment::construct(&mut *self);
+        }
+    }
+}
 impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     fn default() -> Self {
         unsafe {
@@ -727,6 +779,17 @@ pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
 impl p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     pub unsafe fn construct_1(&mut self) {
         p9_unused_implicit_assignment_HasUndefinedCopyAssignment::construct(&mut self.m);
+    }
+}
+impl DefaultConstructibleUnsafe
+    for p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment
+{
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment::construct_1(
+                &mut *self,
+            );
+        }
     }
 }
 pub unsafe fn test_33() {

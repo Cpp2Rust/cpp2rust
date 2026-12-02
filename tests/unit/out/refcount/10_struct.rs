@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct GraphNode {
@@ -18,7 +26,15 @@ pub struct GraphNode {
     pub next: Ptr<GraphNode>,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct Graph {
@@ -35,6 +51,13 @@ pub struct Partial {
     #[byte_size(8)]
     pub p: Ptr<i32>,
 }
+impl DefaultConstructible for Partial {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            PartialImpl::construct_1(this);
+        }
+    }
+}
 impl Default for Partial {
     fn default() -> Self {
         {
@@ -45,12 +68,29 @@ impl Default for Partial {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct Declared {}
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct S {
@@ -71,12 +111,13 @@ fn main_0() -> i32 {
     };
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
     let it: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-    PartialImpl::construct_1(&it.as_pointer(), { arr.decay() });
+    PartialImpl::construct_2(&it.as_pointer(), { arr.decay() });
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
     }
-    let mut def: Partial = <Partial>::default();
-    if !((def.p).is_null()) {
+    let def: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
+    PartialImpl::construct_1(&def.as_pointer());
+    if !(({ (*def.borrow()).p.clone() }).is_null()) {
         return 1;
     }
     let mut s: S = S {
@@ -110,7 +151,8 @@ impl GraphImpl for Ptr<Graph> {
     }
 }
 pub trait PartialImpl {
-    fn construct_1(&self, q: Ptr<i32>);
+    fn construct_1(&self);
+    fn construct_2(&self, q: Ptr<i32>);
     fn get(&self) -> Ptr<i32> {
         unimplemented!()
     }
@@ -122,7 +164,10 @@ pub trait PartialImpl {
     }
 }
 impl PartialImpl for Ptr<Partial> {
-    fn construct_1(&self, mut q: Ptr<i32>) {
+    fn construct_1(&self) {
+        field!((*self), p).write(Ptr::<i32>::null());
+    }
+    fn construct_2(&self, mut q: Ptr<i32>) {
         field!((*self), p).write((q).clone());
     }
 }

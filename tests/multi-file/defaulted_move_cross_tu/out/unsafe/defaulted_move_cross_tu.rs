@@ -12,6 +12,7 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
     Default,
@@ -48,6 +49,16 @@ impl T {
     pub unsafe fn size(&self) -> i32 {
         return ((self.v.len()) as i32);
     }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.v).write(Vec::new());
+    }
+}
+impl DefaultConstructibleUnsafe for T {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            T::construct_1(&mut *self);
+        }
+    }
 }
 pub unsafe fn sum_0(s: *const S) -> i32 {
     return (((((*s).v.len()) as i32) + ((*s).n[(0) as usize])) + ((*s).n[(1) as usize]));
@@ -82,7 +93,8 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     let mut t: T = T { v: Vec::from([1]) };
     let mut u: T = <T>::zero_init();
     MoveConstructibleUnsafe::move_constructor(&mut u, { &mut t });
-    let mut w: T = <T>::default();
+    let mut w: T = <T>::zero_init();
+    T::construct_1(&mut w);
     (unsafe { MoveAssignableUnsafe::move_assign(&mut w, &mut u) });
     assert!(
         (((unsafe { T::size(&t,) }) == (0)) && ((unsafe { T::size(&u,) }) == (0)))

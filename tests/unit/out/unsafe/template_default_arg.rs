@@ -22,6 +22,13 @@ impl A {
         (&raw mut self.v).write(v);
     }
 }
+impl DefaultConstructibleUnsafe for A {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            A::construct_2(&mut *self);
+        }
+    }
+}
 impl Default for A {
     fn default() -> Self {
         unsafe {
@@ -43,6 +50,13 @@ impl B {
         (&raw mut self.v).write(2);
     }
 }
+impl DefaultConstructibleUnsafe for B {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            B::construct(&mut *self);
+        }
+    }
+}
 impl Default for B {
     fn default() -> Self {
         unsafe {
@@ -62,6 +76,7 @@ impl Default for B {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -94,6 +109,7 @@ pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]

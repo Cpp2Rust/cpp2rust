@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    DefaultConstructible,
+    Swappable,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -47,6 +55,13 @@ impl MoveAssignable for PrivateCopy {
         return (*this).clone();
     }
 }
+impl DefaultConstructible for PrivateCopy {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            PrivateCopyImpl::construct(this);
+        }
+    }
+}
 impl Default for PrivateCopy {
     fn default() -> Self {
         {
@@ -64,6 +79,13 @@ pub struct Immovable {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for Immovable {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            ImmovableImpl::construct(this);
+        }
+    }
+}
 impl Default for Immovable {
     fn default() -> Self {
         {
@@ -76,7 +98,15 @@ impl Default for Immovable {
     }
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    Destructible,
+    DefaultConstructible,
+    Memberwise,
+    Swappable,
+    Default,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[byte_size(8)]
@@ -96,6 +126,13 @@ pub struct VecHolder {
     #[offset(0)]
     #[byte_size(24)]
     pub items: Vec<NoCopy>,
+}
+impl DefaultConstructible for VecHolder {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            VecHolderImpl::construct_1(this);
+        }
+    }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
     field!(p, v).with_mut(|__v| __v.postfix_inc());
@@ -145,7 +182,8 @@ fn main_0() -> i32 {
         (({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
             && ({ (*c.borrow()).inner.v } == 0)
     );
-    let h: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::default()));
+    let h: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::zero_init()));
+    VecHolderImpl::construct_1(&h.as_pointer());
     let h2: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::zero_init()));
     MoveConstructible::move_constructor(&h2.as_pointer(), { h.as_pointer() });
     assert!(({ ((*h2.borrow()).items.len() == 0_usize) }));
@@ -183,6 +221,14 @@ pub trait PrivateCopyImpl {
 impl PrivateCopyImpl for Ptr<PrivateCopy> {
     fn construct(&self) {
         field!((*self), v).write(0);
+    }
+}
+pub trait VecHolderImpl {
+    fn construct_1(&self);
+}
+impl VecHolderImpl for Ptr<VecHolder> {
+    fn construct_1(&self) {
+        field!((*self), items).write(Vec::new());
     }
 }
 pub fn __cpp2rust_init_globals() {}

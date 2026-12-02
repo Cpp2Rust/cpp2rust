@@ -17,6 +17,7 @@ pub const Overload_kRvalueOverload: Overload = 2;
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     CopyAssignable,
     MoveAssignable,
     Swappable,

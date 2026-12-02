@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct GraphNode {
     pub dst: u32,
@@ -16,7 +23,14 @@ pub struct GraphNode {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Graph {
     pub V: u32,
@@ -40,8 +54,18 @@ pub struct Partial {
     pub p: *mut i32,
 }
 impl Partial {
-    pub unsafe fn construct_1(&mut self, mut q: *mut i32) {
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.p).write(std::ptr::null_mut());
+    }
+    pub unsafe fn construct_2(&mut self, mut q: *mut i32) {
         (&raw mut self.p).write(q);
+    }
+}
+impl DefaultConstructibleUnsafe for Partial {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Partial::construct_1(&mut *self);
+        }
     }
 }
 impl Default for Partial {
@@ -55,13 +79,27 @@ impl Default for Partial {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Declared {}
 impl Declared {}
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct S {
     pub i: i32,
@@ -80,11 +118,12 @@ unsafe fn main_0() -> i32 {
     };
     let mut arr: [i32; 3] = [3, 1, 4];
     let mut it: Partial = <Partial>::zero_init();
-    Partial::construct_1(&mut it, { arr.as_mut_ptr() });
+    Partial::construct_2(&mut it, { arr.as_mut_ptr() });
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }
-    let mut def: Partial = <Partial>::default();
+    let mut def: Partial = <Partial>::zero_init();
+    Partial::construct_1(&mut def);
     if !((def.p).is_null()) {
         return 1;
     }

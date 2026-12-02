@@ -27,6 +27,16 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
     pub unsafe fn minimum(&self) -> i32 {
         return 2;
     }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.stock).write(9);
+    }
+}
+impl DefaultConstructibleUnsafe for p7_1_function_body_names_later_member_HasLaterMembers {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p7_1_function_body_names_later_member_HasLaterMembers::construct_1(&mut *self);
+        }
+    }
 }
 impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
     fn default() -> Self {
@@ -35,7 +45,8 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
 }
 pub unsafe fn test_3() {
     let mut object: p7_1_function_body_names_later_member_HasLaterMembers =
-        <p7_1_function_body_names_later_member_HasLaterMembers>::default();
+        <p7_1_function_body_names_later_member_HasLaterMembers>::zero_init();
+    p7_1_function_body_names_later_member_HasLaterMembers::construct_1(&mut object);
     assert!(
         ((unsafe { p7_1_function_body_names_later_member_HasLaterMembers::take(&mut object, 3,) })
             == (38))
@@ -55,6 +66,16 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         self.total += amount;
         return self.total;
     }
+    pub unsafe fn construct_1(&mut self) {
+        (&raw mut self.total).write(1);
+    }
+}
+impl DefaultConstructibleUnsafe for p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            p7_2_default_argument_names_later_member_HasLaterStaticStep::construct_1(&mut *self);
+        }
+    }
 }
 impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     fn default() -> Self {
@@ -63,7 +84,8 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
 }
 pub unsafe fn test_6() {
     let mut object: p7_2_default_argument_names_later_member_HasLaterStaticStep =
-        <p7_2_default_argument_names_later_member_HasLaterStaticStep>::default();
+        <p7_2_default_argument_names_later_member_HasLaterStaticStep>::zero_init();
+    p7_2_default_argument_names_later_member_HasLaterStaticStep::construct_1(&mut object);
     assert!(
         ((unsafe {
             p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(

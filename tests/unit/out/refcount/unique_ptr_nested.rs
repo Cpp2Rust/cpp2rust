@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Inner {
@@ -25,6 +34,13 @@ pub struct Outer {
     #[offset(0)]
     #[byte_size(8)]
     pub inner: Option<Value<Inner>>,
+}
+impl DefaultConstructible for Outer {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            OuterImpl::construct_1(this);
+        }
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -52,5 +68,13 @@ fn main_0() -> i32 {
     b.as_pointer().write((a.as_pointer().read()));
     assert!(((sum + (b.as_pointer().read())) == 135));
     return 0;
+}
+pub trait OuterImpl {
+    fn construct_1(&self);
+}
+impl OuterImpl for Ptr<Outer> {
+    fn construct_1(&self) {
+        field!((*self), inner).write(None);
+    }
 }
 pub fn __cpp2rust_init_globals() {}

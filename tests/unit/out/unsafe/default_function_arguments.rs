@@ -25,6 +25,13 @@ impl Bar {
         (&raw mut self.v).write(v);
     }
 }
+impl DefaultConstructibleUnsafe for Bar {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Bar::construct(&mut *self, { 1 });
+        }
+    }
+}
 impl Default for Bar {
     fn default() -> Self {
         unsafe {
@@ -64,7 +71,14 @@ pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Holder_int_ {
     pub v: i32,

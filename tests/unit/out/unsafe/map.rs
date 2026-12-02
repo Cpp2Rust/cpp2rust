@@ -31,6 +31,13 @@ impl Point {
         (&raw mut self.y).write(y);
     }
 }
+impl DefaultConstructibleUnsafe for Point {
+    unsafe fn default_constructor(&mut self) {
+        unsafe {
+            Point::construct_1(&mut *self);
+        }
+    }
+}
 impl Default for Point {
     fn default() -> Self {
         unsafe {

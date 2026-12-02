@@ -26,6 +26,13 @@ pub struct Outer {
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
+impl DefaultConstructible for Outer {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            OuterImpl::construct_1(this);
+        }
+    }
+}
 pub fn make_0(this: Ptr<Outer>) {
     this.write(Outer {
         values: Vec::from([1, 2, 3, 4]),
@@ -41,6 +48,7 @@ pub fn make_0(this: Ptr<Outer>) {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -76,6 +84,14 @@ pub trait HImpl {
 impl HImpl for Ptr<H> {
     fn construct(&self, values: Ptr<Vec<i32>>) {
         field!((*self), last).write((index!(values, 3_usize).read()));
+    }
+}
+pub trait OuterImpl {
+    fn construct_1(&self);
+}
+impl OuterImpl for Ptr<Outer> {
+    fn construct_1(&self) {
+        field!((*self), values).write(Vec::new());
     }
 }
 pub fn __cpp2rust_init_globals() {}

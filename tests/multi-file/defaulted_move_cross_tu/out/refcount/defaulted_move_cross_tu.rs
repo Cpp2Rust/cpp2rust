@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Memberwise, Swappable,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    DefaultConstructible,
+    Memberwise,
+    Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[cpp_from(i32, construct, value)]
@@ -46,6 +54,13 @@ pub struct T {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
+impl DefaultConstructible for T {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            TImpl::construct_1(this);
+        }
+    }
+}
 pub fn sum_0(s: Ptr<S>) -> i32 {
     return ({
         ({ (((*s.upgrade().deref()).v.len()) as i32) } + { (array_elem!(s, n, 0).read()) })
@@ -79,7 +94,8 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     let t: Value<T> = Rc::new(RefCell::new(T { v: Vec::from([1]) }));
     let u: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
     MoveConstructible::move_constructor(&u.as_pointer(), { t.as_pointer() });
-    let w: Value<T> = Rc::new(RefCell::new(<T>::default()));
+    let w: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
+    TImpl::construct_1(&w.as_pointer());
     ({ MoveAssignable::move_assign(&w.as_pointer(), u.as_pointer()) });
     assert!(
         ((({ TImpl::size(&t.as_pointer(),) }) == 0) && (({ TImpl::size(&u.as_pointer(),) }) == 0))
@@ -98,10 +114,14 @@ impl SImpl for Ptr<S> {
 }
 pub trait TImpl {
     fn size(&self) -> i32;
+    fn construct_1(&self);
 }
 impl TImpl for Ptr<T> {
     fn size(&self) -> i32 {
         return (((*(*self).upgrade().deref()).v.len()) as i32);
+    }
+    fn construct_1(&self) {
+        field!((*self), v).write(Vec::new());
     }
 }
 pub fn __cpp2rust_init_globals() {}

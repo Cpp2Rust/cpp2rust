@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Point {
@@ -38,6 +47,13 @@ pub struct Holder {
     #[offset(24)]
     #[byte_size(24)]
     pub points: Vec<Point>,
+}
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            HolderImpl::construct_1(this);
+        }
+    }
 }
 pub fn push_and_index_0(v: Ptr<Vec<i32>>) -> i32 {
     {
@@ -95,7 +111,8 @@ fn main_0() -> i32 {
     p.write(9);
     assert!(({ (*v.borrow())[2_usize] } == 9));
     assert!((({ sum_ref_1(v.as_pointer(),) }) == ((((3 + 0) + 9) + 42) + 5)));
-    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::default()));
+    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+    HolderImpl::construct_1(&h.as_pointer());
     (*h.borrow_mut()).values.resize_with(2_usize, || 0_i32);
     vec_elem!(h.as_pointer(), values, 1_usize).write(6);
     {
@@ -145,6 +162,15 @@ fn main_0() -> i32 {
     (*a.borrow_mut())[1_usize] = ({ (*a.borrow())[0_usize] } + { (*a.borrow())[2_usize] });
     assert!(({ (*a.borrow())[1_usize] } == 10));
     return 0;
+}
+pub trait HolderImpl {
+    fn construct_1(&self);
+}
+impl HolderImpl for Ptr<Holder> {
+    fn construct_1(&self) {
+        field!((*self), values).write(Vec::new());
+        field!((*self), points).write(Vec::new());
+    }
 }
 pub trait PointImpl {
     fn sum(&self) -> i32;

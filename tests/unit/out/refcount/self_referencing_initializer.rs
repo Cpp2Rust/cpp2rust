@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct list_head {
@@ -16,7 +24,15 @@ pub struct list_head {
     pub next: Ptr<list_head>,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct node {
@@ -34,6 +50,13 @@ pub struct node_with_defaults {
     pub next: Ptr<node_with_defaults>,
     #[offset(8)]
     pub value: i32,
+}
+impl DefaultConstructible for node_with_defaults {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            node_with_defaultsImpl::construct_1(this);
+        }
+    }
 }
 impl Default for node_with_defaults {
     fn default() -> Self {
@@ -97,5 +120,14 @@ fn main_0() -> i32 {
     let mut size: usize = ::std::mem::size_of::<usize>();
     assert!((size == ::std::mem::size_of::<usize>()));
     return 0;
+}
+pub trait node_with_defaultsImpl {
+    fn construct_1(&self);
+}
+impl node_with_defaultsImpl for Ptr<node_with_defaults> {
+    fn construct_1(&self) {
+        field!((*self), next).write(Ptr::<node_with_defaults>::null());
+        field!((*self), value).write(3);
+    }
 }
 pub fn __cpp2rust_init_globals() {}

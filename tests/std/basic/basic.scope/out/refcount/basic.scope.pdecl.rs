@@ -19,7 +19,15 @@ pub fn test_0() {
     assert!((level == 5));
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct p1_own_address_in_initializer_SelfLinked {
@@ -81,6 +89,13 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     #[offset(0)]
     #[byte_size(8)]
     pub name: Ptr<i8>,
+}
+impl DefaultConstructible for p9_func_declared_before_function_body_RecordsConstructorName {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p9_func_declared_before_function_body_RecordsConstructorNameImpl::construct(this);
+        }
+    }
 }
 impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
     fn default() -> Self {

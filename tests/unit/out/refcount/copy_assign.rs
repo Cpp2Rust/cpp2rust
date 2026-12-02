@@ -9,7 +9,17 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static assigns_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Movable, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    DefaultConstructible,
+    Movable,
+    Default,
+)]
 #[byte_size(8)]
 pub struct Partial {
     #[offset(0)]
@@ -52,6 +62,13 @@ pub struct NonConstAssign {
     #[offset(0)]
     pub mark: i32,
 }
+impl DefaultConstructible for NonConstAssign {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            NonConstAssignImpl::construct(this);
+        }
+    }
+}
 impl Default for NonConstAssign {
     fn default() -> Self {
         {
@@ -87,6 +104,13 @@ impl CopyAssignable for RefQualified {
         return (*this).clone();
     }
 }
+impl DefaultConstructible for RefQualified {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            RefQualifiedImpl::construct(this);
+        }
+    }
+}
 impl Default for RefQualified {
     fn default() -> Self {
         {
@@ -106,6 +130,7 @@ impl Default for RefQualified {
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     MoveConstructible,
     Swappable,
@@ -144,6 +169,7 @@ thread_local!(
     FnPtrArg,
     CppFrom,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     Movable,
     Default,
@@ -177,6 +203,7 @@ impl Clone for CopyCounted {
     VaArg,
     FnPtrArg,
     Destructible,
+    DefaultConstructible,
     Memberwise,
     MoveConstructible,
     Swappable,
@@ -231,6 +258,13 @@ impl CopyAssignable for ExplicitOperatorCall {
             })
         };
         return (*this).clone();
+    }
+}
+impl DefaultConstructible for ExplicitOperatorCall {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            ExplicitOperatorCallImpl::construct_1(this);
+        }
     }
 }
 pub fn main() {
@@ -398,8 +432,12 @@ fn main_0() -> i32 {
             && (array_elem!(hc1.as_pointer(), arr, 1).with(|__s| __s.v) == 6)
     );
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
-    let e1: Value<ExplicitOperatorCall> = Rc::new(RefCell::new(<ExplicitOperatorCall>::default()));
-    let e2: Value<ExplicitOperatorCall> = Rc::new(RefCell::new(<ExplicitOperatorCall>::default()));
+    let e1: Value<ExplicitOperatorCall> =
+        Rc::new(RefCell::new(<ExplicitOperatorCall>::zero_init()));
+    ExplicitOperatorCallImpl::construct_1(&e1.as_pointer());
+    let e2: Value<ExplicitOperatorCall> =
+        Rc::new(RefCell::new(<ExplicitOperatorCall>::zero_init()));
+    ExplicitOperatorCallImpl::construct_1(&e2.as_pointer());
     {
         let __a1 = 5;
         (*e1.borrow_mut()).w.push(__a1)
@@ -420,6 +458,14 @@ pub trait CopyCountedImpl {
 impl CopyCountedImpl for Ptr<CopyCounted> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
+    }
+}
+pub trait ExplicitOperatorCallImpl {
+    fn construct_1(&self);
+}
+impl ExplicitOperatorCallImpl for Ptr<ExplicitOperatorCall> {
+    fn construct_1(&self) {
+        field!((*self), w).write(Vec::new());
     }
 }
 pub trait NonConstAssignImpl {

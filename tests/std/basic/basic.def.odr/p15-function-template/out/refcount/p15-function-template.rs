@@ -66,6 +66,13 @@ impl Clone for LifetimeTracked {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
+impl DefaultConstructible for LifetimeTracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            LifetimeTrackedImpl::construct(this);
+        }
+    }
+}
 impl Default for LifetimeTracked {
     fn default() -> Self {
         {
@@ -85,6 +92,7 @@ impl Default for LifetimeTracked {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
@@ -186,7 +194,16 @@ fn main_0() -> i32 {
     return 0;
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct S_14 {}
@@ -219,7 +236,16 @@ pub fn b_count_local_15() -> i32 {
     return ({ count_18() });
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct S_21 {}

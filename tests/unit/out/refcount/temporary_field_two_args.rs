@@ -26,6 +26,13 @@ pub struct Inner {
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
+impl DefaultConstructible for Inner {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            InnerImpl::construct_1(this);
+        }
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -48,6 +55,13 @@ pub struct Outer {
     #[offset(24)]
     #[byte_size(24)]
     pub inner: Inner,
+}
+impl DefaultConstructible for Outer {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            OuterImpl::construct_1(this);
+        }
+    }
 }
 pub fn make_0(this: Ptr<Outer>) {
     this.write(Outer {
@@ -90,5 +104,22 @@ fn main_0() -> i32 {
         )
     };
     return 0;
+}
+pub trait InnerImpl {
+    fn construct_1(&self);
+}
+impl InnerImpl for Ptr<Inner> {
+    fn construct_1(&self) {
+        field!((*self), values).write(Vec::new());
+    }
+}
+pub trait OuterImpl {
+    fn construct_1(&self);
+}
+impl OuterImpl for Ptr<Outer> {
+    fn construct_1(&self) {
+        field!((*self), values).write(Vec::new());
+        InnerImpl::construct_1(&field_ptr!(self, inner));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

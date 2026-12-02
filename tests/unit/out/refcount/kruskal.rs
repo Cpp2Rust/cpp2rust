@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct Edge {
@@ -116,6 +125,13 @@ pub struct DisjointSet {
     #[offset(16)]
     pub n: i32,
 }
+impl DefaultConstructible for DisjointSet {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            DisjointSetImpl::construct_1(this);
+        }
+    }
+}
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
@@ -129,6 +145,13 @@ pub struct Graph {
     pub V: i32,
     #[offset(12)]
     pub E: i32,
+}
+impl DefaultConstructible for Graph {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            GraphImpl::construct_1(this);
+        }
+    }
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
     ({ quicksort_1(field_ptr!(graph, edges), 0, (graph.with(|__s| __s.E) - 1)) });
@@ -242,6 +265,7 @@ pub trait DisjointSetImpl {
     fn makeSet(&self);
     fn find(&self, x: i32) -> i32;
     fn merge(&self, x: i32, y: i32);
+    fn construct_1(&self);
 }
 impl DisjointSetImpl for Ptr<DisjointSet> {
     fn makeSet(&self) {
@@ -351,6 +375,21 @@ impl DisjointSetImpl for Ptr<DisjointSet> {
                         + 1),
                 );
         }
+    }
+    fn construct_1(&self) {
+        field!((*self), rank).write(None);
+        field!((*self), parent).write(None);
+        field!((*self), n).write(0_i32);
+    }
+}
+pub trait GraphImpl {
+    fn construct_1(&self);
+}
+impl GraphImpl for Ptr<Graph> {
+    fn construct_1(&self) {
+        field!((*self), edges).write(None);
+        field!((*self), V).write(0_i32);
+        field!((*self), E).write(0_i32);
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    DefaultConstructible,
+    Swappable,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -36,6 +44,13 @@ impl MoveAssignable for MoveOnly {
 pub struct ConstMoveAssign {
     #[offset(0)]
     pub mark: i32,
+}
+impl DefaultConstructible for ConstMoveAssign {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            ConstMoveAssignImpl::construct(this);
+        }
+    }
 }
 impl Default for ConstMoveAssign {
     fn default() -> Self {

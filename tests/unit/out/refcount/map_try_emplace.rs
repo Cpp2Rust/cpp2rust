@@ -59,6 +59,13 @@ impl Clone for Item {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
+impl DefaultConstructible for Item {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            ItemImpl::construct_2(this);
+        }
+    }
+}
 impl Default for Item {
     fn default() -> Self {
         {
@@ -79,6 +86,13 @@ pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
 pub struct RefItem {
     #[offset(0)]
     pub value: i32,
+}
+impl DefaultConstructible for RefItem {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            RefItemImpl::construct_1(this);
+        }
+    }
 }
 impl Default for RefItem {
     fn default() -> Self {

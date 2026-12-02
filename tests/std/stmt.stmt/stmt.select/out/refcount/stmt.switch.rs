@@ -66,6 +66,13 @@ impl Clone for LifetimeTracked {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
+impl DefaultConstructible for LifetimeTracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            LifetimeTrackedImpl::construct(this);
+        }
+    }
+}
 impl Default for LifetimeTracked {
     fn default() -> Self {
         {
@@ -95,6 +102,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
