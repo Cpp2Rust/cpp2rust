@@ -68,7 +68,7 @@ impl Outer {
     }
     pub unsafe fn push(&mut self, mut k: i32) {
         {
-            let __a1 = ((k) + (self.x));
+            let __a1 = move_constructed_unsafe(&raw mut ((k) + (self.x)));
             self.v.push(__a1)
         };
     }

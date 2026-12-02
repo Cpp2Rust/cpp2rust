@@ -171,7 +171,7 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (N)) {
             'for_body: {
                 {
-                    let __a1 = Vec::from_fn(10_usize, |_| 0_i32);
+                    let __a1 = move_constructed_unsafe(&raw mut Vec::from_fn(10_usize, |_| 0_i32));
                     m1.push(__a1)
                 };
             }
@@ -278,7 +278,7 @@ unsafe fn main_0() -> i32 {
     let mut pair3: (Vec<i32>, i32) = (Vec::from_fn(0_usize, |_| 0_i32), 0);
     let mut pair4: (Vec<i32>, i32) = pair3.clone();
     {
-        let __a1 = 1;
+        let __a1 = move_constructed_unsafe(&raw mut 1);
         pair4.0.push(__a1)
     };
     pair4.1 = 1;

@@ -33,9 +33,11 @@ pub fn test_1() {
     )));
     let pairs: Value<Vec<(Value<Option<Value<i32>>>, Value<i32>)>> =
         Rc::new(RefCell::new(Vec::new()));
-    {
-        let __a1 = ({ std::mem::take(&mut (*source.borrow_mut())) });
-        (*pairs.borrow_mut()).push(__a1)
+    match (source.as_pointer(),) {
+        (__tmp_1,) => {
+            let __a1 = move_constructed(&__tmp_1);
+            (*pairs.borrow_mut()).push(__a1)
+        }
     };
     assert!(((({ (*(*pairs.borrow())[0_usize].0.borrow()).as_pointer() }).read()) == 1));
     assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));

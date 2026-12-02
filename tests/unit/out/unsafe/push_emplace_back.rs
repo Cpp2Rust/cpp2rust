@@ -62,7 +62,7 @@ impl DefaultConstructibleUnsafe for JPEGData {
 }
 pub unsafe fn push_param_0(mut dest: *mut Vec<Vec<u8>>) {
     {
-        let __a1 = Vec::new();
+        let __a1 = move_constructed_unsafe(&raw mut Vec::new());
         (*dest).push(__a1)
     };
 }
@@ -75,7 +75,7 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
         dest = (&mut (*jpg).app_data as *mut Vec<Vec<u8>>);
     }
     {
-        let __a1 = {
+        let __a1 = move_constructed_unsafe(&raw mut {
             let mut __tmp_0 = { head.as_mut_ptr().offset((3) as isize) };
             let mut __v = Vec::new();
             let mut __it = head.as_mut_ptr();
@@ -84,7 +84,7 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
                 __it.iter_inc();
             }
             __v
-        };
+        });
         (*dest).push(__a1)
     };
 }
@@ -93,7 +93,7 @@ pub unsafe fn shrink_through_ptr_2(mut comps: *mut Vec<Chunk>) {
 }
 pub unsafe fn nested_push_move_3(mut bw: *mut Writer) {
     {
-        let __a1 = (*bw).chunk;
+        let __a1 = move_constructed_unsafe(&raw mut (*bw).chunk);
         (*(*bw).output).push(__a1)
     };
 }

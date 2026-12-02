@@ -44,11 +44,11 @@ unsafe fn main_0() -> i32 {
     }
     let mut v: Vec<*mut i32> = Vec::new();
     {
-        let __a1 = (Box::leak(Box::new(2)) as *mut i32);
+        let __a1 = move_constructed_unsafe(&raw mut (Box::leak(Box::new(2)) as *mut i32));
         v.push(__a1)
     };
     {
-        let __a1 = (Box::leak(Box::new(3)) as *mut i32);
+        let __a1 = move_constructed_unsafe(&raw mut (Box::leak(Box::new(3)) as *mut i32));
         v.push(__a1)
     };
     'loop_: for p in IterRange::new(v.begin(), v.end()) {

@@ -119,7 +119,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
         }
     }
     {
-        let __a1 = Vec::from([1, 2, 3]);
+        let __a1 = move_constructed_unsafe(&raw mut Vec::from([1, 2, 3]));
         (*s).rows.push(__a1)
     };
 }
@@ -320,7 +320,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut va: [Vec<i32>; 2] = std::array::from_fn::<_, 2, _>(|_| Default::default());
     {
-        let __a1 = 1;
+        let __a1 = move_constructed_unsafe(&raw mut 1);
         va[(0_usize)].push(__a1)
     };
     let mut vb: [Vec<i32>; 2] = {

@@ -39,11 +39,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = 10;
+        let __a1 = move_constructed_unsafe(&raw mut 10);
         v.push(__a1)
     };
     {
-        let __a1 = 20;
+        let __a1 = move_constructed_unsafe(&raw mut 20);
         v.push(__a1)
     };
     let mut p: *mut Vec<i32> = (&mut v as *mut Vec<i32>);
@@ -52,11 +52,11 @@ unsafe fn main_0() -> i32 {
     let mut h: Holder = <Holder>::zero_init();
     DefaultConstructibleUnsafe::default_constructor(&mut h);
     {
-        let __a1 = 40;
+        let __a1 = move_constructed_unsafe(&raw mut 40);
         h.v.push(__a1)
     };
     {
-        let __a1 = 50;
+        let __a1 = move_constructed_unsafe(&raw mut 50);
         h.v.push(__a1)
     };
     let mut hp: *mut Holder = (&mut h as *mut Holder);

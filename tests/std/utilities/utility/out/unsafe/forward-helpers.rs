@@ -157,7 +157,7 @@ pub unsafe fn test_4() {
     )
     .to_vec();
     {
-        let __a1 = std::mem::replace(&mut text, vec![0]);
+        let __a1 = move_constructed_unsafe(&raw mut text);
         strings.push(__a1)
     };
     assert!(

@@ -18,11 +18,11 @@ unsafe fn main_0() -> i32 {
     let mut x3: u32 = 4_u32;
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = 1;
+        let __a1 = move_constructed_unsafe(&raw mut 1);
         v.push(__a1)
     };
     {
-        let __a1 = 2;
+        let __a1 = move_constructed_unsafe(&raw mut 2);
         v.push(__a1)
     };
     let mut sum: i32 = 0;

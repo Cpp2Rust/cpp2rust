@@ -204,21 +204,22 @@ fn main_0() -> i32 {
     assert!(({ (*e.borrow()).v } == 0));
     let mut vec_: Vec<MoveOnly> = Vec::new();
     {
-        let __a1 = {
-            let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            MoveOnlyImpl::construct(&__v.as_pointer(), { 7 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-        vec_.push(__a1)
+        let __tmp_1: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+        match ({
+            MoveOnlyImpl::construct(&__tmp_1.as_pointer(), { 7 });
+            __tmp_1.as_pointer()
+        },)
+        {
+            (__tmp_0,) => {
+                let __a1 = move_constructed(&(__tmp_0).clone());
+                vec_.push(__a1)
+            }
+        }
     };
     let f: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
     MoveOnlyImpl::construct(&f.as_pointer(), { 8 });
     {
-        let __a1 = {
-            let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { f.as_pointer() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
+        let __a1 = move_constructed(&f.as_pointer());
         vec_.push(__a1)
     };
     assert!((vec_[0_usize].v == 7) && (vec_[1_usize].v == 8));

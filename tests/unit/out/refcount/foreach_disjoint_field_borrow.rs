@@ -41,10 +41,13 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
     DefaultConstructible::default_constructor(&s.as_pointer());
-    {
-        let __a1 = 1;
-        (*s.borrow_mut()).v.push(__a1)
-    };
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+        {
+            let __a1 = move_constructed(&__tmp_0.as_pointer());
+            (*s.borrow_mut()).v.push(__a1)
+        }
+    });
     'loop_: for e in IterRange::new(
         field_ref!(s.as_pointer(), v).decay().begin(),
         field_ref!(s.as_pointer(), v).decay().end(),

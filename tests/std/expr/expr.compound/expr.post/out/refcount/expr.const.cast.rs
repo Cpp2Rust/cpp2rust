@@ -41,10 +41,13 @@ pub fn test_1() {
     assert!(({ (*pair.borrow()).x } == 2));
     let vec_: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1])));
     let cvec: Ptr<Vec<i32>> = vec_.as_pointer();
-    {
-        let __a1 = 2;
-        cvec.with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
-    };
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
+        {
+            let __a1 = move_constructed(&__tmp_0.as_pointer());
+            cvec.with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
+        }
+    });
     assert!(({ ((*vec_.borrow()).len() == 2_usize) }));
 }
 pub fn main() {

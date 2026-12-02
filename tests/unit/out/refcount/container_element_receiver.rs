@@ -99,27 +99,30 @@ fn main_0() -> i32 {
     .write(7);
     assert!(((vec_elem!(h.as_pointer(), vec_, 0_usize).read()) == 7));
     let m: Value<Map<i32, (Value<i32>, Value<Vec<i32>>)>> = Rc::new(RefCell::new(Map::new()));
-    {
-        let __a1 = 8;
-        match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_1,) => {
-                ({
-                    (*m.borrow_mut()).subscript_move(
-                        __tmp_1,
-                        |__k| cpp_move!(__k),
-                        || Default::default(),
-                    )
-                })
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(8));
+        {
+            let __a1 = move_constructed(&__tmp_1.as_pointer());
+            match (Rc::new(RefCell::new(1)).as_pointer(),) {
+                (__tmp_2,) => {
+                    ({
+                        (*m.borrow_mut()).subscript_move(
+                            __tmp_2,
+                            |__k| cpp_move!(__k),
+                            || Default::default(),
+                        )
+                    })
+                }
             }
+            .with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
         }
-        .with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
-    };
+    });
     assert!(
         ((match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_2,) => {
+            (__tmp_3,) => {
                 ({
                     (*m.borrow_mut()).subscript_move(
-                        __tmp_2,
+                        __tmp_3,
                         |__k| cpp_move!(__k),
                         || Default::default(),
                     )

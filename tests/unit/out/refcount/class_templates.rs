@@ -270,10 +270,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut ev: Vec<Elem> = Vec::new();
-    {
-        let __a1 = (Elem { i: 2 });
-        ev.push(__a1)
-    };
+    ({
+        let __tmp_0: Value<Elem> = Rc::new(RefCell::new(Elem { i: 2 }));
+        {
+            let __a1 = move_constructed(&(__tmp_0.as_pointer()));
+            ev.push(__a1)
+        }
+    });
     assert!((ev[0_usize].i == 2));
     assert!(((({ Boxed_short_::twice(2_i16,) }) as i32) == 4));
     let oi: Value<Outer_int_> = Rc::new(RefCell::new(Outer_int_ { v: 3 }));

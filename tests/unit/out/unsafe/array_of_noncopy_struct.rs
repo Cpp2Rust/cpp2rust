@@ -52,7 +52,7 @@ unsafe fn main_0() -> i32 {
     });
     arr[(0) as usize].tag = 7;
     {
-        let __a1 = 42;
+        let __a1 = move_constructed_unsafe(&raw mut 42);
         arr[(1) as usize].data.push(__a1)
     };
     assert!(((arr[(0) as usize].tag) == (7)));

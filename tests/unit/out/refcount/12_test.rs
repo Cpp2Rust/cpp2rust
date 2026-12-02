@@ -12,9 +12,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let __a1 = Vec::from_fn(10_usize, |_| 0_i32);
-        (*v.borrow_mut()).push(__a1)
+    match (Rc::new(RefCell::new(Vec::from_fn(10_usize, |_| 0_i32))).as_pointer(),) {
+        (__tmp_0,) => {
+            let __a1 = move_constructed(&(__tmp_0).clone());
+            (*v.borrow_mut()).push(__a1)
+        }
     };
     return 0;
 }

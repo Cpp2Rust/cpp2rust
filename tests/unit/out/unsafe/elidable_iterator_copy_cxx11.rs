@@ -15,11 +15,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = 4;
+        let __a1 = move_constructed_unsafe(&raw mut 4);
         v.push(__a1)
     };
     {
-        let __a1 = 7;
+        let __a1 = move_constructed_unsafe(&raw mut 7);
         v.push(__a1)
     };
     let mut it: UnsafeRandomAccessIterator<i32> = {

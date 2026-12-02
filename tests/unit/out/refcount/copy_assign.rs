@@ -432,10 +432,13 @@ fn main_0() -> i32 {
     let e2: Value<ExplicitOperatorCall> =
         Rc::new(RefCell::new(<ExplicitOperatorCall>::zero_init()));
     DefaultConstructible::default_constructor(&e2.as_pointer());
-    {
-        let __a1 = 5;
-        (*e1.borrow_mut()).w.push(__a1)
-    };
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(5));
+        {
+            let __a1 = move_constructed(&__tmp_1.as_pointer());
+            (*e1.borrow_mut()).w.push(__a1)
+        }
+    });
     ({ CopyAssignable::copy_assign(&e2.as_pointer(), e1.as_pointer()) });
     assert!(
         ({

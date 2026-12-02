@@ -12,18 +12,27 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let __a1 = 1;
-        (*v.borrow_mut()).push(__a1)
-    };
-    {
-        let __a1 = 2;
-        (*v.borrow_mut()).push(__a1)
-    };
-    {
-        let __a1 = 3;
-        (*v.borrow_mut()).push(__a1)
-    };
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+        {
+            let __a1 = move_constructed(&__tmp_0.as_pointer());
+            (*v.borrow_mut()).push(__a1)
+        }
+    });
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
+        {
+            let __a1 = move_constructed(&__tmp_1.as_pointer());
+            (*v.borrow_mut()).push(__a1)
+        }
+    });
+    ({
+        let __tmp_2: Value<i32> = Rc::new(RefCell::new(3));
+        {
+            let __a1 = move_constructed(&__tmp_2.as_pointer());
+            (*v.borrow_mut()).push(__a1)
+        }
+    });
     let mut square: i32 = 0;
     'loop_: for e1 in IterRange::new(v.decay().begin(), v.decay().end()) {
         let mut e1: i32 = (e1.iter_deref().read());
@@ -54,20 +63,26 @@ fn main_0() -> i32 {
         }
     }
     let m: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    let mut v1: Vec<i32> = Vec::new();
-    {
-        let __a1 = std::mem::take(&mut v1);
-        (*m.borrow_mut()).push(__a1)
+    let v1: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    match (v1.as_pointer(),) {
+        (__tmp_3,) => {
+            let __a1 = move_constructed(&__tmp_3);
+            (*m.borrow_mut()).push(__a1)
+        }
     };
-    let mut v2: Vec<i32> = Vec::new();
-    {
-        let __a1 = std::mem::take(&mut v2);
-        (*m.borrow_mut()).push(__a1)
+    let v2: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    match (v2.as_pointer(),) {
+        (__tmp_4,) => {
+            let __a1 = move_constructed(&__tmp_4);
+            (*m.borrow_mut()).push(__a1)
+        }
     };
-    let mut v3: Vec<i32> = Vec::new();
-    {
-        let __a1 = std::mem::take(&mut v3);
-        (*m.borrow_mut()).push(__a1)
+    let v3: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    match (v3.as_pointer(),) {
+        (__tmp_5,) => {
+            let __a1 = move_constructed(&__tmp_5);
+            (*m.borrow_mut()).push(__a1)
+        }
     };
     'loop_: for row in IterRange::new(m.decay().begin(), m.decay().end()) {
         let row: Ptr<Vec<i32>> = row.iter_deref();

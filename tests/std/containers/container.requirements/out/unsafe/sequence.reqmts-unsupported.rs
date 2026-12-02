@@ -31,7 +31,7 @@ pub unsafe fn test_1() {
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
     let mut pairs: Vec<(Option<Box<i32>>, i32)> = Vec::new();
     {
-        let __a1 = std::mem::take(&mut source);
+        let __a1 = move_constructed_unsafe(&raw mut source);
         pairs.push(__a1)
     };
     assert!(

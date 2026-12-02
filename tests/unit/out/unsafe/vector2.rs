@@ -8,22 +8,22 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn fn_0(v: *mut Vec<i32>, mut v3: Vec<i32>) {
     {
-        let __a1 = 20;
+        let __a1 = move_constructed_unsafe(&raw mut 20);
         (*v).push(__a1)
     };
     let mut x: i32 = 0_i32;
     let mut v2: Vec<i32> = Vec::new();
     let mut v4: *mut Vec<i32> = (&mut v3 as *mut Vec<i32>);
     {
-        let __a1 = 0;
+        let __a1 = move_constructed_unsafe(&raw mut 0);
         v2.push(__a1)
     };
     {
-        let __a1 = 1;
+        let __a1 = move_constructed_unsafe(&raw mut 1);
         v2.push(__a1)
     };
     {
-        let __a1 = 3;
+        let __a1 = move_constructed_unsafe(&raw mut 3);
         v2.push(__a1)
     };
     x = (&mut (*v))[(2_usize)];
@@ -53,7 +53,7 @@ pub unsafe fn fn_0(v: *mut Vec<i32>, mut v3: Vec<i32>) {
     assert!(((v3[(0_usize)]) == (7)));
     assert!(((v3[(1_usize)]) == (13)));
     {
-        let __a1 = 20;
+        let __a1 = move_constructed_unsafe(&raw mut 20);
         (*v).push(__a1)
     };
 }
@@ -67,23 +67,23 @@ unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
     let mut v2: Vec<i32> = Vec::new();
     {
-        let __a1 = 4;
+        let __a1 = move_constructed_unsafe(&raw mut 4);
         v.push(__a1)
     };
     {
-        let __a1 = 5;
+        let __a1 = move_constructed_unsafe(&raw mut 5);
         v.push(__a1)
     };
     {
-        let __a1 = 6;
+        let __a1 = move_constructed_unsafe(&raw mut 6);
         v.push(__a1)
     };
     {
-        let __a1 = 8;
+        let __a1 = move_constructed_unsafe(&raw mut 8);
         v2.push(__a1)
     };
     {
-        let __a1 = 9;
+        let __a1 = move_constructed_unsafe(&raw mut 9);
         v2.push(__a1)
     };
     (unsafe { fn_0(&mut v, v2.clone()) });

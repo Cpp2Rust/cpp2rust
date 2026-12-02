@@ -101,10 +101,13 @@ pub fn ret_vec_12(mut v: Vec<i32>) -> Vec<i32> {
 }
 pub fn ret_vec_local_13() -> Vec<i32> {
     let mut v: Vec<i32> = Vec::new();
-    {
-        let __a1 = 1;
-        v.push(__a1)
-    };
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+        {
+            let __a1 = move_constructed(&__tmp_0.as_pointer());
+            v.push(__a1)
+        }
+    });
     return std::mem::take(&mut v);
 }
 pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {

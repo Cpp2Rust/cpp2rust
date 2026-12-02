@@ -700,13 +700,17 @@ fn main_0() -> i32 {
         let a0_clone = (*b.borrow()).clone();
         vec_.push(a0_clone)
     };
+    match (Rc::new(RefCell::new({
+        let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
+        ExplicitImpl::construct(&__v.as_pointer(), { 9 });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }))
+    .as_pointer(),)
     {
-        let __a1 = {
-            let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-            ExplicitImpl::construct(&__v.as_pointer(), { 9 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-        vec_.push(__a1)
+        (__tmp_1,) => {
+            let __a1 = move_constructed(&(__tmp_1).clone());
+            vec_.push(__a1)
+        }
     };
     assert!((vec_[0_usize].v == 1) && (vec_[1_usize].v == 9));
     let m: Value<DefaultCopyUserMove> = Rc::new(RefCell::new(<DefaultCopyUserMove>::zero_init()));
@@ -778,16 +782,14 @@ fn main_0() -> i32 {
         })
     );
     let bufs: Value<Vec<Buffer>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let __a1 = {
-            let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { r.as_pointer() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-        (*bufs.borrow_mut()).push(__a1)
+    match (r.as_pointer(),) {
+        (__tmp_2,) => {
+            let __a1 = move_constructed(&__tmp_2);
+            (*bufs.borrow_mut()).push(__a1)
+        }
     };
     {
-        let mut __tmp_1 = {
+        let mut __tmp_3 = {
             {
                 let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
                 MoveConstructible::move_constructor(&__v.as_pointer(), {
@@ -796,7 +798,7 @@ fn main_0() -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*bufs.borrow_mut()).push(__tmp_1);
+        (*bufs.borrow_mut()).push(__tmp_3);
     };
     assert!(
         ({
@@ -807,10 +809,13 @@ fn main_0() -> i32 {
     );
     let o1: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
     DefaultConstructible::default_constructor(&o1.as_pointer());
-    {
-        let __a1 = 5;
-        (*o1.borrow_mut()).data.push(__a1)
-    };
+    ({
+        let __tmp_4: Value<i32> = Rc::new(RefCell::new(5));
+        {
+            let __a1 = move_constructed(&__tmp_4.as_pointer());
+            (*o1.borrow_mut()).data.push(__a1)
+        }
+    });
     (*o1.borrow_mut()).n = 5;
     array_elem!(o1.as_pointer(), arr, 0).write(5);
     array_elem!(o1.as_pointer(), arr, 1).write(6);
@@ -979,10 +984,13 @@ fn main_0() -> i32 {
         let a3: Value<OutOfLineAssign> = Rc::new(RefCell::new(<OutOfLineAssign>::zero_init()));
         DefaultConstructible::default_constructor(&a3.as_pointer());
         (*a1.borrow_mut()).v = 3;
-        {
-            let __a1 = 4;
-            (*a1.borrow_mut()).w.push(__a1)
-        };
+        ({
+            let __tmp_5: Value<i32> = Rc::new(RefCell::new(4));
+            {
+                let __a1 = move_constructed(&__tmp_5.as_pointer());
+                (*a1.borrow_mut()).w.push(__a1)
+            }
+        });
         ({ CopyAssignable::copy_assign(&a2.as_pointer(), a1.as_pointer()) });
         assert!(
             ({

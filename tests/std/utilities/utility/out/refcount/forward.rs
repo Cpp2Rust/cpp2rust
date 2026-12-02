@@ -46,14 +46,17 @@ pub fn test_1() {
     assert!((assigned.x == 3) && (assigned.y == 4));
     assert!((other.x == 3) && (other.y == 4));
     let mut points: Vec<p9_move_trivially_copyable_Point> = Vec::new();
-    let mut element: p9_move_trivially_copyable_Point =
-        p9_move_trivially_copyable_Point { x: 5, y: 6 };
+    let element: Value<p9_move_trivially_copyable_Point> =
+        Rc::new(RefCell::new(p9_move_trivially_copyable_Point {
+            x: 5,
+            y: 6,
+        }));
     {
-        let __a1 = element;
+        let __a1 = move_constructed(&element.as_pointer());
         points.push(__a1)
     };
     assert!((points[0_usize].x == 5) && (points[0_usize].y == 6));
-    assert!((element.x == 5) && (element.y == 6));
+    assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
 }
 #[derive(
     Record,
@@ -91,12 +94,7 @@ pub fn test_2() {
         Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
     p10_move_constructor_AImpl::construct(&element.as_pointer(), { 2 });
     {
-        let __a1 = {
-            let __v: Value<p10_move_constructor_A> =
-                Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { element.as_pointer() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
+        let __a1 = move_constructed(&element.as_pointer());
         values.push(__a1)
     };
     assert!((values[0_usize].value == 2));

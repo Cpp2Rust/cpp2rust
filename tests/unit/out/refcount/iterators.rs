@@ -40,13 +40,17 @@ fn main_0() -> i32 {
         printf!(b"%c\n", (c as i32));
     }
     let v: Value<Vec<Ptr<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let __a1 = Ptr::alloc(2);
-        (*v.borrow_mut()).push(__a1)
+    match (Rc::new(RefCell::new(Ptr::alloc(2))).as_pointer(),) {
+        (__tmp_0,) => {
+            let __a1 = move_constructed(&(__tmp_0).clone());
+            (*v.borrow_mut()).push(__a1)
+        }
     };
-    {
-        let __a1 = Ptr::alloc(3);
-        (*v.borrow_mut()).push(__a1)
+    match (Rc::new(RefCell::new(Ptr::alloc(3))).as_pointer(),) {
+        (__tmp_1,) => {
+            let __a1 = move_constructed(&(__tmp_1).clone());
+            (*v.borrow_mut()).push(__a1)
+        }
     };
     'loop_: for p in IterRange::new(v.decay().begin(), v.decay().end()) {
         let mut p: Ptr<i32> = (p.iter_deref().read());

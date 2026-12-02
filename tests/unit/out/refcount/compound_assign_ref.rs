@@ -12,10 +12,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
-    {
-        let __a1 = 10;
-        v.push(__a1)
-    };
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(10));
+        {
+            let __a1 = move_constructed(&__tmp_0.as_pointer());
+            v.push(__a1)
+        }
+    });
     v[0] += 5;
     assert!((v[0] == 15));
     return 0;

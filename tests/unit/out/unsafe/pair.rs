@@ -27,7 +27,7 @@ unsafe fn main_0() -> i32 {
     let arr: [i32; 2] = [1, 2];
     let mut n: u32 = 2_u32;
     let mut const_ptr_pairs: Vec<(*const i32, u64)> =
-        Vec::from_fn(1_usize, |_| <(*const i32, u64)>::default());
+        Vec::from_fn(1_usize, |_| (std::ptr::null(), 0_u64));
     match (
         (&mut const_ptr_pairs[(0_usize)] as *mut (*const i32, u64)),
         (&mut (arr.as_ptr().offset((1) as isize), n) as *mut (*const i32, u32)),
@@ -65,7 +65,10 @@ unsafe fn main_0() -> i32 {
     let mut pd: *mut i32 = (&mut d.0 as *mut i32);
     let mut ps: *mut i32 = (&mut s.0 as *mut i32);
     {
-        d = std::mem::take(&mut s);
+        d = (
+            move_constructed_unsafe(&raw mut (s).0),
+            move_constructed_unsafe(&raw mut (s).1),
+        );
     };
     assert!(((*pd) == (3)));
     (*ps) = 5;
@@ -90,7 +93,10 @@ unsafe fn main_0() -> i32 {
     .1 = 7;
     assert!(((p.1) == (7)) && ((q.1) == (4)));
     (*{
-        d = std::mem::take(&mut q);
+        d = (
+            move_constructed_unsafe(&raw mut (q).0),
+            move_constructed_unsafe(&raw mut (q).1),
+        );
         &mut d
     })
     .0 = 8;

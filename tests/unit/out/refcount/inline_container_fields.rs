@@ -156,9 +156,11 @@ pub fn fill_1(mut s: Ptr<State>) {
             i.prefix_inc();
         }
     }
-    {
-        let __a1 = Vec::from([1, 2, 3]);
-        field!(s, rows).with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__a1))
+    match (Rc::new(RefCell::new(Vec::from([1, 2, 3]))).as_pointer(),) {
+        (__tmp_0,) => {
+            let __a1 = move_constructed(&(__tmp_0).clone());
+            field!(s, rows).with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__a1))
+        }
     };
 }
 thread_local!(
@@ -453,10 +455,13 @@ fn main_0() -> i32 {
     let va: Value<Box<[Vec<i32>]>> = Rc::new(RefCell::new(Box::<[Vec<i32>]>::from(
         std::array::from_fn::<_, 2, _>(|_| Default::default()),
     )));
-    {
-        let __a1 = 1;
-        elem!(va.decay(), 0_usize).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
-    };
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
+        {
+            let __a1 = move_constructed(&__tmp_1.as_pointer());
+            elem!(va.decay(), 0_usize).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
+        }
+    });
     let vb: Value<Box<[Vec<i32>]>> = Rc::new(RefCell::new({
         let __v: Value<Box<[Vec<i32>]>> = Rc::new(RefCell::new(
             (0..2).map(|_| <Vec<i32>>::zero_init()).collect(),

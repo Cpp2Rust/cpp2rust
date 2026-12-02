@@ -95,7 +95,7 @@ pub unsafe fn run_0(mut o: *mut S) {
     (unsafe { S::bump(&mut (*o)) });
     assert!(((unsafe { Counter::get(&(*o).c,) }) == (1)));
     {
-        let __a1 = (unsafe { Counter::get(&(*o).c) });
+        let __a1 = move_constructed_unsafe(&raw mut (unsafe { Counter::get(&(*o).c) }));
         (*o).v.push(__a1)
     };
     assert!((((*o).v.len()) == (1_usize)) && (((&mut (*o)).v[(0_usize)]) == (1)));

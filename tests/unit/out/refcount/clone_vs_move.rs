@@ -205,9 +205,11 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                {
-                    let __a1 = Vec::from_fn(10_usize, |_| 0_i32);
-                    (*m1.borrow_mut()).push(__a1)
+                match (Rc::new(RefCell::new(Vec::from_fn(10_usize, |_| 0_i32))).as_pointer(),) {
+                    (__tmp_0,) => {
+                        let __a1 = move_constructed(&(__tmp_0).clone());
+                        (*m1.borrow_mut()).push(__a1)
+                    }
                 };
             }
             i.prefix_inc();
@@ -364,10 +366,13 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((*pair3.borrow()).0.borrow().clone())),
         Rc::new(RefCell::new((*pair3.borrow()).1.borrow().clone())),
     )));
-    {
-        let __a1 = 1;
-        (*(*pair4.borrow()).0.borrow_mut()).push(__a1)
-    };
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
+        {
+            let __a1 = move_constructed(&__tmp_1.as_pointer());
+            (*(*pair4.borrow()).0.borrow_mut()).push(__a1)
+        }
+    });
     (*(*pair4.borrow()).1.borrow_mut()) = 1;
     assert!(({ ((*(*pair4.borrow()).0.borrow()).len() == 1_usize) }));
     assert!(({ ((*(*pair4.borrow()).1.borrow()) == 1) }));
