@@ -136,8 +136,8 @@ impl Clone for NoexceptMove {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-pub fn by_value_0(mut m: MoveOnly) -> i32 {
-    return m.v;
+pub fn by_value_0(m: Ptr<MoveOnly>) -> i32 {
+    return m.with(|__s| __s.v);
 }
 pub fn make_1(this: Ptr<MoveOnly>, mut v: i32) {
     let m: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
@@ -169,20 +169,16 @@ fn main_0() -> i32 {
     assert!(({ (*e.borrow()).v } == 5));
     assert!(
         (({
-            by_value_0({
-                let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveOnlyImpl::construct(&__v.as_pointer(), { 6 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
+            let _m: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+            MoveOnlyImpl::construct(&_m.as_pointer(), { 6 });
+            by_value_0(_m.as_pointer())
         }) == 6)
     );
     assert!(
         (({
-            by_value_0({
-                let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveConstructible::move_constructor(&__v.as_pointer(), { e.as_pointer() });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
+            let _m: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+            MoveConstructible::move_constructor(&_m.as_pointer(), { e.as_pointer() });
+            by_value_0(_m.as_pointer())
         }) == 5)
     );
     assert!(({ (*e.borrow()).v } == 0));

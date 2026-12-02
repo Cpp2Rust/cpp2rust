@@ -280,8 +280,8 @@ pub fn touch_1(mut t: Ptr<Tracked>) {
         __v.prefix_inc();
     });
 }
-pub fn by_value_2(mut c: Counted) -> i32 {
-    return c.v;
+pub fn by_value_2(c: Ptr<Counted>) -> i32 {
+    return c.with(|__s| __s.v);
 }
 pub fn make_3(this: Ptr<Counted>, mut v: i32) {
     let c: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
@@ -308,11 +308,9 @@ fn main_0() -> i32 {
     );
     assert!(
         (({
-            by_value_2({
-                let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                CopyConstructible::copy_constructor(&__v.as_pointer(), { a.as_pointer() });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
+            let _c: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+            CopyConstructible::copy_constructor(&_c.as_pointer(), { a.as_pointer() });
+            by_value_2(_c.as_pointer())
         }) == 1)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 4));

@@ -44,8 +44,8 @@ impl Clone for Chain {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-pub fn consume_0(mut c: Chain) -> i32 {
-    return c.v;
+pub fn consume_0(c: Ptr<Chain>) -> i32 {
+    return c.with(|__s| __s.v);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -84,13 +84,11 @@ fn main_0() -> i32 {
     ChainImpl::construct(&g.as_pointer(), { 20 });
     assert!(
         (({
-            consume_0({
-                let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-                MoveConstructible::move_constructor(&__v.as_pointer(), {
-                    ({ ChainImpl::self_(&g.as_pointer()) })
-                });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
+            let _c: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
+            MoveConstructible::move_constructor(&_c.as_pointer(), {
+                ({ ChainImpl::self_(&g.as_pointer()) })
+            });
+            consume_0(_c.as_pointer())
         }) == 21)
     );
     let e: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
