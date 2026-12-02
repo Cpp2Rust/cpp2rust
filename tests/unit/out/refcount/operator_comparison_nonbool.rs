@@ -179,8 +179,17 @@ pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     };
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    DefaultInitializable,
+    Memberwise,
+    MoveAssignable,
+    Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_into(bool, to_bool)]
 #[byte_size(1)]
 pub struct RefBool {
