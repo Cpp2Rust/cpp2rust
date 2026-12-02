@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct StructWithCtor {
@@ -28,6 +37,7 @@ pub fn foo_0(x: Ptr<i32>) -> Ptr<i32> {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -47,12 +57,18 @@ pub struct Ptr_ {
     #[byte_size(4)]
     pub v2: Value_,
 }
+impl DefaultConstructible for Ptr_ {
+    fn default_constructor(this: &Ptr<Self>) {
+        Value_Impl::construct(&field_ptr!(this, v1), { 11 });
+        Value_Impl::construct(&field_ptr!(this, v2), { 22 });
+    }
+}
 impl Default for Ptr_ {
     fn default() -> Self {
         {
             {
                 let __v: Value<Ptr_> = Rc::new(RefCell::new(<Ptr_>::zero_init()));
-                Ptr_Impl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -73,19 +89,10 @@ fn main_0() -> i32 {
             && ((({ StructWithCtorImpl::x2(&struct_with_ctor.as_pointer(),) }).read()) == 1)
     );
     let p: Value<Ptr_> = Rc::new(RefCell::new(<Ptr_>::zero_init()));
-    Ptr_Impl::construct(&p.as_pointer());
+    DefaultConstructible::default_constructor(&p.as_pointer());
     assert!(({ (*p.borrow()).v1.v } == 11));
     assert!(({ (*p.borrow()).v2.v } == 22));
     return 0;
-}
-pub trait Ptr_Impl {
-    fn construct(&self);
-}
-impl Ptr_Impl for Ptr<Ptr_> {
-    fn construct(&self) {
-        Value_Impl::construct(&field_ptr!(self, v1), { 11 });
-        Value_Impl::construct(&field_ptr!(self, v2), { 22 });
-    }
 }
 pub trait StructWithCtorImpl {
     fn construct(&self, x1: i32, x2: i32);

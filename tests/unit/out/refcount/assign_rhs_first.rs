@@ -16,7 +16,15 @@ pub fn advance_1() -> i32 {
     return 10;
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct S {

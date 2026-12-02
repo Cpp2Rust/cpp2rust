@@ -15,6 +15,21 @@ pub struct S {
     pub j: i32,
     pub k: i32,
 }
+impl DefaultConstructibleUnsafe for S {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.j).write(10);
+        (&raw mut self.k).write(
+            ((unsafe {
+                FnPtr::<fn() -> i32>::new(|| -> i32 {
+                    unsafe {
+                        return 3;
+                    }
+                })
+                .call()
+            }) + (1)),
+        );
+    }
+}
 impl Default for S {
     fn default() -> Self {
         unsafe {
@@ -74,7 +89,8 @@ unsafe fn main_0() -> i32 {
         }) == (237))
     );
     assert!(((unsafe { pick_0(1,) }) == (1)));
-    let mut s: S = <S>::default();
+    let mut s: S = <S>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut s);
     assert!(((s.k) == (4)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_1)) == (10)));
     let mut a: i32 = 2;

@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct S {
     pub x: i32,
@@ -31,6 +38,12 @@ pub struct Foo {
     pub a: Vec<i32>,
     pub b: Vec<i32>,
 }
+impl DefaultConstructibleUnsafe for Foo {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.a).write(Vec::new());
+        (&raw mut self.b).write(Vec::new());
+    }
+}
 #[repr(C)]
 #[derive(
     Copy,
@@ -39,6 +52,7 @@ pub struct Foo {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -249,8 +263,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut v7: Vec<(*const i32, i32)> =
-        Vec::from_fn(200_usize, |_| <(*const i32, i32)>::default());
+    let mut v7: Vec<(*const i32, i32)> = Vec::from_fn(200_usize, |_| (std::ptr::null(), 0_i32));
     assert!(((v7.len()) == (200_usize)));
     {
         let mut i: u32 = 0_u32;
@@ -390,7 +403,8 @@ unsafe fn main_0() -> i32 {
         ((((v10.len()) == (1_usize)) && ((v10[(0_usize)]) == (4))) && ((v11.len()) == (3_usize)))
             && ((v11[(2_usize)]) == (3))
     );
-    let mut foo: Foo = <Foo>::default();
+    let mut foo: Foo = <Foo>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut foo);
     {
         let __a1 = 5;
         foo.a.push(__a1)

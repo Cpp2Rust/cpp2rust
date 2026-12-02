@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(24)]
 pub struct MinHeapNode {
@@ -60,6 +68,15 @@ pub struct MinHeap {
     #[offset(24)]
     #[byte_size(8)]
     pub alloc: Option<Value<Box<[MinHeapNode]>>>,
+}
+impl DefaultConstructible for MinHeap {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), size).write(0_i32);
+        field!((*this), capacity).write(0_i32);
+        field!((*this), arr).write(None);
+        field!((*this), next).write(0_i32);
+        field!((*this), alloc).write(None);
+    }
 }
 pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {
     let mut minHeap: Option<Value<MinHeap>> = Some(Rc::new(RefCell::new(MinHeap {

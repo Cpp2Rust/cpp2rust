@@ -45,6 +45,12 @@ impl LifetimeTracked {
         });
     }
 }
+impl DefaultConstructible for LifetimeTracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), uses).write(0);
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
 impl CopyConstructible for LifetimeTracked {
     fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
         field!((*this), uses).write(0);
@@ -72,7 +78,7 @@ impl Default for LifetimeTracked {
             {
                 let __v: Value<LifetimeTracked> =
                     Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-                LifetimeTrackedImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -89,7 +95,7 @@ pub fn test_6() {
     let mut choice: i32 = 9;
     {
         let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTrackedImpl::construct(&guard.as_pointer());
+        DefaultConstructible::default_constructor(&guard.as_pointer());
         let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| {
             Destructible::destroy(&__p.as_pointer())
         });
@@ -109,7 +115,7 @@ pub fn test_6() {
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
     {
         let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTrackedImpl::construct(&guard.as_pointer());
+        DefaultConstructible::default_constructor(&guard.as_pointer());
         let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| {
             Destructible::destroy(&__p.as_pointer())
         });
@@ -207,14 +213,9 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait LifetimeTrackedImpl {
-    fn construct(&self);
     fn use_(&self);
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
-    fn construct(&self) {
-        field!((*self), uses).write(0);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
     fn use_(&self) {
         field!((*self), uses).with_mut(|__v| {
             __v.prefix_inc();

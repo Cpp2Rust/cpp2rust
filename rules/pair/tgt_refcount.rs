@@ -5,10 +5,10 @@ use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-fn t1<T1: Default, T2: Default>() -> (Value<T1>, Value<T2>) {
+fn t1<T1: DefaultConstructible + ZeroInitialization, T2: DefaultConstructible + ZeroInitialization>() -> (Value<T1>, Value<T2>) {
     (
-        Rc::new(RefCell::new(T1::default())),
-        Rc::new(RefCell::new(T2::default())),
+        Rc::new(RefCell::new(<T1>::default_constructed())),
+        Rc::new(RefCell::new(<T2>::default_constructed())),
     )
 }
 

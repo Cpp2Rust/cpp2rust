@@ -27,6 +27,12 @@ pub struct NonCopy {
     #[offset(24)]
     pub tag: i32,
 }
+impl DefaultConstructible for NonCopy {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), data).write(Vec::new());
+        field!((*this), tag).write(0);
+    }
+}
 impl Default for NonCopy {
     fn default() -> Self {
         {
@@ -42,7 +48,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut arr: [NonCopy; 3] = std::array::from_fn::<_, 3, _>(|_| <NonCopy>::default());
+    let mut arr: [NonCopy; 3] = std::array::from_fn::<_, 3, _>(|_| {
+        let __v: Value<NonCopy> = Rc::new(RefCell::new(<NonCopy>::zero_init()));
+        DefaultConstructible::default_constructor(&__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     arr[(0) as usize].tag = 7;
     {
         let __a1 = 42;

@@ -12,7 +12,7 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,

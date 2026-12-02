@@ -15,11 +15,13 @@ pub struct A {
     pub v: i32,
 }
 impl A {
-    pub unsafe fn construct_2(&mut self) {
-        (&raw mut self.v).write(1);
-    }
     pub unsafe fn construct_1(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
+    }
+}
+impl DefaultConstructibleUnsafe for A {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.v).write(1);
     }
 }
 impl Default for A {
@@ -27,7 +29,7 @@ impl Default for A {
         unsafe {
             {
                 let mut __v: A = <A>::zero_init();
-                A::construct_2(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -38,8 +40,8 @@ impl Default for A {
 pub struct B {
     pub v: i32,
 }
-impl B {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for B {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.v).write(2);
     }
 }
@@ -48,7 +50,7 @@ impl Default for B {
         unsafe {
             {
                 let mut __v: B = <B>::zero_init();
-                B::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -62,6 +64,7 @@ impl Default for B {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -94,6 +97,7 @@ pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -120,7 +124,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_0({
                 let mut __v: A = <A>::zero_init();
-                A::construct_2(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             })
         }) == (1))
@@ -138,7 +142,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_1({
                 let mut __v: B = <B>::zero_init();
-                B::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             })
         }) == (2))

@@ -18,7 +18,7 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -80,6 +80,12 @@ pub struct Holder {
     #[offset(24)]
     #[byte_size(24)]
     pub ys: Vec<i32>,
+}
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), xs).write(Vec::new());
+        field!((*this), ys).write(Vec::new());
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();

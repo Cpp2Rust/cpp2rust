@@ -6,9 +6,23 @@ use crate::capture::{
 };
 use crate::fn_ptr::{FnPtr, FnSig};
 use crate::initialization::ZeroInitialization;
-use crate::rc::Ptr;
+use crate::rc::{AsPointer, Ptr, Value};
 use crate::reinterpret::ByteRepr;
 use crate::void::AnyPtr;
+
+pub trait DefaultConstructible: Sized {
+    fn default_constructor(this: &Ptr<Self>);
+
+    // TODO: remove default_constructed.
+    fn default_constructed() -> Self
+    where
+        Self: ZeroInitialization,
+    {
+        let dst: Value<Self> = std::rc::Rc::new(std::cell::RefCell::new(Self::zero_init()));
+        Self::default_constructor(&AsPointer::<Self>::as_pointer(&dst));
+        std::rc::Rc::try_unwrap(dst).ok().unwrap().into_inner()
+    }
+}
 
 pub trait MoveConstructible: Sized {
     fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>);
@@ -42,6 +56,12 @@ pub trait Swappable: Sized {
     fn swap(this: &Ptr<Self>, other: Ptr<Self>);
 }
 
+pub trait TriviallyDefaultConstructible: DefaultConstructible {}
+
+pub trait DefaultInitializable: DefaultConstructible + Destructible {}
+
+impl<T: DefaultConstructible + Destructible> DefaultInitializable for T {}
+
 pub trait Movable: MoveConstructible + MoveAssignable + Swappable + Destructible {}
 
 impl<T: MoveConstructible + MoveAssignable + Swappable + Destructible> Movable for T {}
@@ -67,6 +87,24 @@ impl<
         + TriviallyDestructible,
 > TriviallyCopyable for T
 {
+}
+
+pub trait DefaultConstructibleUnsafe {
+    /// # Safety
+    /// `self` must be valid for writes.
+    unsafe fn default_constructor(&mut self);
+
+    // TODO: remove default_constructed.
+    fn default_constructed() -> Self
+    where
+        Self: Sized,
+    {
+        let mut dst = std::mem::MaybeUninit::<Self>::zeroed();
+        unsafe {
+            (*dst.as_mut_ptr()).default_constructor();
+            dst.assume_init()
+        }
+    }
 }
 
 pub trait MoveConstructibleUnsafe {
@@ -114,6 +152,12 @@ pub trait SwappableUnsafe {
     /// `other` must point to a live value.
     unsafe fn swap(&mut self, other: *mut Self);
 }
+
+pub trait TriviallyDefaultConstructibleUnsafe: DefaultConstructibleUnsafe {}
+
+pub trait DefaultInitializableUnsafe: DefaultConstructibleUnsafe + DestructibleUnsafe {}
+
+impl<T: DefaultConstructibleUnsafe + DestructibleUnsafe> DefaultInitializableUnsafe for T {}
 
 pub trait MovableUnsafe:
     MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe + DestructibleUnsafe
@@ -398,6 +442,123 @@ macro_rules! impl_move_by_take {
     )*};
 }
 pub(crate) use impl_move_by_take;
+
+macro_rules! impl_default_by_zeroed {
+    ($($ty:ty),* $(,)?) => {$(
+        impl $crate::DefaultConstructibleUnsafe for $ty {
+            unsafe fn default_constructor(&mut self) {
+                unsafe { std::ptr::write(self, std::mem::zeroed()) }
+            }
+        }
+
+        impl $crate::TriviallyDefaultConstructibleUnsafe for $ty {}
+    )*};
+}
+pub(crate) use impl_default_by_zeroed;
+
+macro_rules! impl_trivially_default_constructible {
+    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param),*> DefaultConstructible for $ty
+        where
+            $ty: Default + ByteRepr,
+        {
+            fn default_constructor(this: &Ptr<Self>) {
+                this.write(Self::default());
+            }
+        }
+
+        impl<$($param),*> TriviallyDefaultConstructible for $ty where $ty: Default + ByteRepr {}
+
+        impl<$($param),*> DefaultConstructibleUnsafe for $ty
+        where
+            $ty: Default,
+        {
+            unsafe fn default_constructor(&mut self) {
+                unsafe { std::ptr::write(self, Self::default()) }
+            }
+        }
+
+        impl<$($param),*> TriviallyDefaultConstructibleUnsafe for $ty where $ty: Default {}
+    )*};
+}
+
+impl_trivially_default_constructible!(
+    <> (),
+    <> bool,
+    <> i8,
+    <> u8,
+    <> i16,
+    <> u16,
+    <> i32,
+    <> u32,
+    <> i64,
+    <> u64,
+    <> i128,
+    <> u128,
+    <> isize,
+    <> usize,
+    <> f32,
+    <> f64,
+    <> AnyPtr,
+    <T> Ptr<T>,
+);
+
+impl<T: FnSig> TriviallyDefaultConstructible for FnPtr<T> {}
+
+impl<T: FnSig> TriviallyDefaultConstructibleUnsafe for FnPtr<T> {}
+
+impl<T: TriviallyDefaultConstructible + ByteRepr> TriviallyDefaultConstructible for Box<[T]> {}
+
+impl<T: TriviallyDefaultConstructibleUnsafe, const N: usize> TriviallyDefaultConstructibleUnsafe
+    for [T; N]
+{
+}
+
+impl<T> TriviallyDefaultConstructibleUnsafe for *mut T {}
+
+impl<T> TriviallyDefaultConstructibleUnsafe for *const T {}
+
+impl<T: FnSig> DefaultConstructible for FnPtr<T> {
+    fn default_constructor(this: &Ptr<Self>) {
+        this.with_mut(|dst| *dst = <Self as ZeroInitialization>::zero_init());
+    }
+}
+
+impl<T: FnSig> DefaultConstructibleUnsafe for FnPtr<T> {
+    unsafe fn default_constructor(&mut self) {
+        unsafe { std::ptr::write(self, <Self as ZeroInitialization>::zero_init()) }
+    }
+}
+
+impl<T: DefaultConstructible + ByteRepr> DefaultConstructible for Box<[T]> {
+    fn default_constructor(this: &Ptr<Self>) {
+        let len = this.with(|elems| elems.len());
+        let dst = this.decay();
+        for i in 0..len {
+            T::default_constructor(&dst.offset(i));
+        }
+    }
+}
+
+impl<T: DefaultConstructibleUnsafe, const N: usize> DefaultConstructibleUnsafe for [T; N] {
+    unsafe fn default_constructor(&mut self) {
+        for elem in self.iter_mut() {
+            unsafe { elem.default_constructor() }
+        }
+    }
+}
+
+impl<T> DefaultConstructibleUnsafe for *mut T {
+    unsafe fn default_constructor(&mut self) {
+        unsafe { std::ptr::write(self, std::ptr::null_mut()) }
+    }
+}
+
+impl<T> DefaultConstructibleUnsafe for *const T {
+    unsafe fn default_constructor(&mut self) {
+        unsafe { std::ptr::write(self, std::ptr::null()) }
+    }
+}
 
 impl_trivial_copy_move!(
     (),

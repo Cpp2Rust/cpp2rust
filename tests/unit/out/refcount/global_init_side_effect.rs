@@ -18,6 +18,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

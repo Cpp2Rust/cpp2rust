@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Counter {
@@ -41,6 +50,18 @@ pub struct S {
     #[offset(16)]
     #[byte_size(24)]
     pub v: Vec<i32>,
+}
+impl DefaultConstructible for S {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), tag).write(0_i32);
+        field!((*this), c).write(<Counter>::default());
+        field!((*this), arr).write(
+            (0..2)
+                .map(|_| <Counter>::default())
+                .collect::<Box<[Counter]>>(),
+        );
+        field!((*this), v).write(Vec::new());
+    }
 }
 impl Default for S {
     fn default() -> Self {

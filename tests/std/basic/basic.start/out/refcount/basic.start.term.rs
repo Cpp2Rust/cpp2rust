@@ -13,6 +13,7 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
@@ -36,7 +37,7 @@ impl Destructible for Tracker {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
+    DefaultInitializable,
     Memberwise,
     CopyConstructible,
     MoveConstructible,
@@ -52,7 +53,16 @@ pub struct HoldsTracker {
     pub member: Tracker,
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct TriviallyDestructible {
@@ -142,7 +152,16 @@ thread_local!(
         Rc::new(RefCell::new(TriviallyDestructible { value: 6 }));
 );
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct p3_reverse_completion_order_WithStaticMember {}

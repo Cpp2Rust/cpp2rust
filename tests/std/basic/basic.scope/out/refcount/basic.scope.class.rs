@@ -15,6 +15,11 @@ pub struct p1_member_hides_namespace_variable_HasBalance {
     #[offset(0)]
     pub balance: i32,
 }
+impl DefaultConstructible for p1_member_hides_namespace_variable_HasBalance {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), balance).write(7);
+    }
+}
 impl Default for p1_member_hides_namespace_variable_HasBalance {
     fn default() -> Self {
         { p1_member_hides_namespace_variable_HasBalance { balance: 7 } }
@@ -22,8 +27,9 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
 }
 pub fn test_1() {
     let object: Value<p1_member_hides_namespace_variable_HasBalance> = Rc::new(RefCell::new(
-        <p1_member_hides_namespace_variable_HasBalance>::default(),
+        <p1_member_hides_namespace_variable_HasBalance>::zero_init(),
     ));
+    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p1_member_hides_namespace_variable_HasBalanceImpl::deposit(&object.as_pointer(), 3)
@@ -51,6 +57,11 @@ pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     #[offset(0)]
     pub held: i32,
 }
+impl DefaultConstructible for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), held).write(1);
+    }
+}
 impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     fn default() -> Self {
         { p1_out_of_class_definition_is_in_class_scope_HasStaticTotal { held: 1 } }
@@ -65,8 +76,9 @@ thread_local!(
 pub fn test_5() {
     assert!((total_4.with(|rc| *rc.borrow()) == 7));
     let object: Value<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal> = Rc::new(
-        RefCell::new(<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::default()),
+        RefCell::new(<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::zero_init()),
     );
+    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p1_out_of_class_definition_is_in_class_scope_HasStaticTotalImpl::add(

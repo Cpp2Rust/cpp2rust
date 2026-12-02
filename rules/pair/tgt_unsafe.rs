@@ -3,8 +3,8 @@
 
 use libcc2rs::*;
 
-fn t1<T1: Default, T2: Default>() -> (T1, T2) {
-    <(T1, T2)>::default()
+fn t1<T1: DefaultConstructibleUnsafe, T2: DefaultConstructibleUnsafe>() -> (T1, T2) {
+    (<T1>::default_constructed(), <T2>::default_constructed())
 }
 
 fn t2<T1>() -> T1 {
@@ -37,8 +37,11 @@ fn f13<T1: Clone, T2: Clone>(a0: &mut (T1, T2), a1: (T1, T2)) -> &mut (T1, T2) {
     a0
 }
 
-fn f14<'a, T1: Default, T2: Default>(a0: &'a mut (T1, T2), a1: &mut (T1, T2)) -> &'a mut (T1, T2) {
-    *a0 = std::mem::take(&mut *a1);
+unsafe fn f14<'a, T1, T2>(a0: &'a mut (T1, T2), a1: &mut (T1, T2)) -> &'a mut (T1, T2)
+where
+    (T1, T2): MoveConstructibleUnsafe,
+{
+    *a0 = move_constructed_unsafe(&mut *a1);
     a0
 }
 

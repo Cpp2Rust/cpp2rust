@@ -15,7 +15,7 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
+    DefaultInitializable,
     Memberwise,
     Movable,
     Default,

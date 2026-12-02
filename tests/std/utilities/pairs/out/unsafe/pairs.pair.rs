@@ -108,7 +108,7 @@ pub unsafe fn test_3() {
         .1
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    let mut target: (i64, Option<Box<i32>>) = <(i64, Option<Box<i32>>)>::default();
+    let mut target: (i64, Option<Box<i32>>) = (0_i64, None);
     {
         target = (((*&mut source.0) as i64), cpp_move_unsafe!(&mut source.1));
     };

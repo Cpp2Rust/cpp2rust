@@ -28,9 +28,21 @@ impl SafePointer {
         .prefix_inc();
     }
 }
+impl DefaultConstructibleUnsafe for SafePointer {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.ptr).write(None);
+    }
+}
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Pair {
     pub x: i32,

@@ -523,7 +523,7 @@ impl<'a, 'tcx> AstVisitor<'a, 'tcx> {
                 }
             }
             rustc_hir::ExprKind::Call(callee, args) => {
-                if self.is_std_mem_take(expr) && args.len() == 1 {
+                if self.is_take(expr) && args.len() == 1 {
                     self.visit_expr(&args[0], Access::Take);
                 } else {
                     self.visit_expr(callee, context);
@@ -556,9 +556,23 @@ impl<'a, 'tcx> AstVisitor<'a, 'tcx> {
                     self.fn_ir
                         .resolve_next_param(&param, &mut self.visited, |p| {
                             if p.access == Access::Unknown {
-                                p.access = Access::Borrow;
+                                p.access = if context == Access::Take {
+                                    Access::Take
+                                } else {
+                                    Access::Borrow
+                                };
                             }
                         });
+                    if context == Access::Take
+                        && let Some(info) = self
+                            .fn_ir
+                            .params
+                            .as_mut()
+                            .and_then(|params| params.get_mut(&param))
+                    {
+                        info.is_refcount_pointer = false;
+                        info.is_reference = true;
+                    }
                     return;
                 }
                 self.visit_expr(inner, Access::Borrow);
@@ -717,12 +731,14 @@ impl<'a, 'tcx> AstVisitor<'a, 'tcx> {
         }
     }
 
-    fn is_std_mem_take(&self, expr: &rustc_hir::Expr<'tcx>) -> bool {
+    fn is_take(&self, expr: &rustc_hir::Expr<'tcx>) -> bool {
         if let rustc_hir::ExprKind::Call(callee, _) = &expr.kind
             && let rustc_middle::ty::TyKind::FnDef(def_id, _) =
                 self.tcx.typeck(expr.hir_id.owner).expr_ty(callee).kind()
         {
-            return self.tcx.def_path_str(*def_id) == "std::mem::take";
+            let name = self.tcx.item_name(*def_id);
+            return ["move_constructed", "move_constructed_unsafe"].contains(&name.as_str())
+                && self.tcx.crate_name(def_id.krate).as_str() == "libcc2rs";
         }
         false
     }

@@ -105,45 +105,72 @@ const char *GetCopyOrMoveName(const clang::CXXMethodDecl *method);
 bool CanUseCopyOrMoveName(const clang::CXXMethodDecl *decl,
                           const std::string &name);
 
-struct RecordTrait {
+struct RecordTraitSpelling {
   const char *name;
-  const char *unsafe_name;
-  const char *method;
-  const char *signature;
-  const char *unsafe_signature;
+  const char *signature = nullptr;
+  const char *receiver = nullptr;
 };
 
+struct RecordTrait {
+  const char *method;
+  RecordTraitSpelling refcount;
+  RecordTraitSpelling unsafe;
+};
+
+inline constexpr RecordTrait kDefaultConstructible{
+    "default_constructor",
+    {"DefaultConstructible", "fn default_constructor(this: &Ptr<Self>)",
+     "this"},
+    {"DefaultConstructibleUnsafe", "unsafe fn default_constructor(&mut self)",
+     "&mut *self"}};
 inline constexpr RecordTrait kCopyConstructible{
-    "CopyConstructible", "CopyConstructibleUnsafe", "copy_constructor",
-    "fn copy_constructor(_: &Ptr<Self>, _: Ptr<Self>)",
-    "unsafe fn copy_constructor(&mut self, _: *const Self)"};
+    "copy_constructor",
+    {"CopyConstructible", "fn copy_constructor(this: &Ptr<Self>, _: Ptr<Self>)",
+     "this"},
+    {"CopyConstructibleUnsafe",
+     "unsafe fn copy_constructor(&mut self, _: *const Self)", "&mut *self"}};
 inline constexpr RecordTrait kMoveConstructible{
-    "MoveConstructible", "MoveConstructibleUnsafe", "move_constructor",
-    "fn move_constructor(_: &Ptr<Self>, _: Ptr<Self>)",
-    "unsafe fn move_constructor(&mut self, _: *mut Self)"};
+    "move_constructor",
+    {"MoveConstructible", "fn move_constructor(this: &Ptr<Self>, _: Ptr<Self>)",
+     "this"},
+    {"MoveConstructibleUnsafe",
+     "unsafe fn move_constructor(&mut self, _: *mut Self)", "&mut *self"}};
 inline constexpr RecordTrait kCopyAssignable{
-    "CopyAssignable", "CopyAssignableUnsafe", "copy_assign",
-    "fn copy_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>",
-    "unsafe fn copy_assign(&mut self, _: *const Self) -> *mut Self"};
+    "copy_assign",
+    {"CopyAssignable",
+     "fn copy_assign(this: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>", "this"},
+    {"CopyAssignableUnsafe",
+     "unsafe fn copy_assign(&mut self, _: *const Self) -> *mut Self",
+     "&mut *self"}};
 inline constexpr RecordTrait kMoveAssignable{
-    "MoveAssignable", "MoveAssignableUnsafe", "move_assign",
-    "fn move_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>",
-    "unsafe fn move_assign(&mut self, _: *mut Self) -> *mut Self"};
+    "move_assign",
+    {"MoveAssignable",
+     "fn move_assign(this: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>", "this"},
+    {"MoveAssignableUnsafe",
+     "unsafe fn move_assign(&mut self, _: *mut Self) -> *mut Self",
+     "&mut *self"}};
 inline constexpr RecordTrait kSwappable{
-    "Swappable", "SwappableUnsafe", "swap",
-    "fn swap(_: &Ptr<Self>, _: Ptr<Self>)",
-    "unsafe fn swap(&mut self, _: *mut Self)"};
+    "swap",
+    {"Swappable", "fn swap(this: &Ptr<Self>, _: Ptr<Self>)", "this"},
+    {"SwappableUnsafe", "unsafe fn swap(&mut self, _: *mut Self)",
+     "&mut *self"}};
 inline constexpr RecordTrait kDestructible{
-    "Destructible", "DestructibleUnsafe", "destroy",
-    "fn destroy(_: &Ptr<Self>)", "unsafe fn destroy(&mut self)"};
-inline constexpr RecordTrait kMovable{"Movable", "MovableUnsafe", nullptr,
-                                      nullptr, nullptr};
-inline constexpr RecordTrait kCopyable{"Copyable", "CopyableUnsafe", nullptr,
-                                       nullptr, nullptr};
+    "destroy",
+    {"Destructible", "fn destroy(this: &Ptr<Self>)", "this"},
+    {"DestructibleUnsafe", "unsafe fn destroy(&mut self)", "&mut *self"}};
+inline constexpr RecordTrait kTriviallyDefaultConstructible{
+    nullptr,
+    {"TriviallyDefaultConstructible"},
+    {"TriviallyDefaultConstructibleUnsafe"}};
+inline constexpr RecordTrait kDefaultInitializable{
+    nullptr, {"DefaultInitializable"}, {"DefaultInitializableUnsafe"}};
+inline constexpr RecordTrait kMovable{nullptr, {"Movable"}, {"MovableUnsafe"}};
+inline constexpr RecordTrait kCopyable{
+    nullptr, {"Copyable"}, {"CopyableUnsafe"}};
 inline constexpr RecordTrait kTriviallyCopyable{
-    "TriviallyCopyable", "TriviallyCopyableUnsafe", nullptr, nullptr, nullptr};
-inline constexpr RecordTrait kMemberwise{"Memberwise", "MemberwiseUnsafe",
-                                         nullptr, nullptr, nullptr};
+    nullptr, {"TriviallyCopyable"}, {"TriviallyCopyableUnsafe"}};
+inline constexpr RecordTrait kMemberwise{
+    nullptr, {"Memberwise"}, {"MemberwiseUnsafe"}};
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 
@@ -163,7 +190,7 @@ bool IsConvertibleCopyOrMoveConstructor(const clang::CXXConstructorDecl *ctor);
 bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor);
 
 // Whether ctor is a defaulted default constructor that is translated, as it
-// default-initializes a field with a translated constructor, in place.
+// is not trivial.
 bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor);
 
 bool IsDefaultedMoveConstructor(const clang::CXXConstructorDecl *ctor);
@@ -276,6 +303,9 @@ unsigned GetCtorIndex(clang::CXXConstructorDecl *ctor);
 
 clang::CXXConstructorDecl *
 GetUserDefinedDefaultConstructor(const clang::CXXRecordDecl *decl);
+
+clang::CXXConstructorDecl *
+GetConvertedDefaultConstructor(const clang::RecordDecl *decl);
 
 bool HasUsableDefaultArg(const clang::ParmVarDecl *param);
 

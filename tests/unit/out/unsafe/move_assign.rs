@@ -8,7 +8,12 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe, Default,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DefaultInitializableUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
@@ -41,9 +46,6 @@ pub struct ConstMoveAssign {
     pub mark: i32,
 }
 impl ConstMoveAssign {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.mark).write(0);
-    }
     pub unsafe fn operator_assign_2(&mut self, o: *mut ConstMoveAssign) -> *mut ConstMoveAssign {
         self.mark = (((*o).mark) + (1));
         return &mut (*(self as *mut ConstMoveAssign));
@@ -53,12 +55,17 @@ impl ConstMoveAssign {
         return &mut (*(self as *mut ConstMoveAssign));
     }
 }
+impl DefaultConstructibleUnsafe for ConstMoveAssign {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.mark).write(0);
+    }
+}
 impl Default for ConstMoveAssign {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: ConstMoveAssign = <ConstMoveAssign>::zero_init();
-                ConstMoveAssign::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -130,13 +137,13 @@ unsafe fn main_0() -> i32 {
     assert!(((vec_[(0_usize)].v) == (8)));
     assert!(((d.v) == (0)));
     let mut m: ConstMoveAssign = <ConstMoveAssign>::zero_init();
-    ConstMoveAssign::construct(&mut m);
+    DefaultConstructibleUnsafe::default_constructor(&mut m);
     let mut m1: ConstMoveAssign = <ConstMoveAssign>::zero_init();
-    ConstMoveAssign::construct(&mut m1);
+    DefaultConstructibleUnsafe::default_constructor(&mut m1);
     let mut m2: ConstMoveAssign = <ConstMoveAssign>::zero_init();
-    ConstMoveAssign::construct(&mut m2);
+    DefaultConstructibleUnsafe::default_constructor(&mut m2);
     let mut cm: ConstMoveAssign = <ConstMoveAssign>::zero_init();
-    ConstMoveAssign::construct(&mut cm);
+    DefaultConstructibleUnsafe::default_constructor(&mut cm);
     (unsafe { ConstMoveAssign::operator_assign_2(&mut m1, &mut m) });
     (unsafe { ConstMoveAssign::operator_assign_3(&mut m2, &cm) });
     assert!(((m1.mark) == (1)));

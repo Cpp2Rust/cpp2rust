@@ -20,6 +20,11 @@ pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     #[offset(0)]
     pub stock: i32,
 }
+impl DefaultConstructible for p7_1_function_body_names_later_member_HasLaterMembers {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), stock).write(9);
+    }
+}
 impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
     fn default() -> Self {
         { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
@@ -27,8 +32,9 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
 }
 pub fn test_3() {
     let object: Value<p7_1_function_body_names_later_member_HasLaterMembers> = Rc::new(
-        RefCell::new(<p7_1_function_body_names_later_member_HasLaterMembers>::default()),
+        RefCell::new(<p7_1_function_body_names_later_member_HasLaterMembers>::zero_init()),
     );
+    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p7_1_function_body_names_later_member_HasLaterMembersImpl::take(&object.as_pointer(), 3)
@@ -49,6 +55,11 @@ pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     #[offset(0)]
     pub total: i32,
 }
+impl DefaultConstructible for p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), total).write(1);
+    }
+}
 impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     fn default() -> Self {
         { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }
@@ -56,8 +67,9 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
 }
 pub fn test_6() {
     let object: Value<p7_2_default_argument_names_later_member_HasLaterStaticStep> = Rc::new(
-        RefCell::new(<p7_2_default_argument_names_later_member_HasLaterStaticStep>::default()),
+        RefCell::new(<p7_2_default_argument_names_later_member_HasLaterStaticStep>::zero_init()),
     );
+    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p7_2_default_argument_names_later_member_HasLaterStaticStepImpl::advance(

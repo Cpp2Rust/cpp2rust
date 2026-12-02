@@ -21,6 +21,13 @@ pub struct Bar {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for Bar {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            BarImpl::construct(this, { 1 });
+        }
+    }
+}
 impl Default for Bar {
     fn default() -> Self {
         {
@@ -61,7 +68,16 @@ pub fn first_9(r: Ptr<i32>) -> i32 {
     return (elem!(r, 0).read());
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Holder_int_ {

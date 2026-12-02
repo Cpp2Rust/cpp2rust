@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct GraphNode {
@@ -18,7 +26,15 @@ pub struct GraphNode {
     pub next: Ptr<GraphNode>,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct Graph {
@@ -35,6 +51,11 @@ pub struct Partial {
     #[byte_size(8)]
     pub p: Ptr<i32>,
 }
+impl DefaultConstructible for Partial {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), p).write(Ptr::<i32>::null());
+    }
+}
 impl Default for Partial {
     fn default() -> Self {
         {
@@ -45,12 +66,29 @@ impl Default for Partial {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct Declared {}
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct S {
@@ -75,8 +113,9 @@ fn main_0() -> i32 {
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
     }
-    let mut def: Partial = <Partial>::default();
-    if !((def.p).is_null()) {
+    let def: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
+    DefaultConstructible::default_constructor(&def.as_pointer());
+    if !(({ (*def.borrow()).p.clone() }).is_null()) {
         return 1;
     }
     let mut s: S = S {

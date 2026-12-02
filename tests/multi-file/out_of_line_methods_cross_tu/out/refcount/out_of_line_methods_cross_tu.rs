@@ -13,6 +13,7 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
@@ -24,7 +25,7 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]
@@ -41,7 +42,7 @@ pub trait Base {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
+    DefaultInitializable,
     Copyable,
     Default,
 )]
@@ -51,7 +52,16 @@ pub struct Derived {
     pub factor: i32,
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Pair {

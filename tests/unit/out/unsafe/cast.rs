@@ -12,7 +12,14 @@ pub const E_B: E = 1;
 pub const E_C: E = 2;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Pair {
     pub x: i32,
@@ -20,14 +27,28 @@ pub struct Pair {
 }
 #[repr(C, align(64))]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Wide {
     pub c: libc::c_char,
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Grid {
     pub h: i32,
@@ -50,6 +71,12 @@ pub struct Grid {
 pub struct Bag {
     pub n: i32,
     pub items: Vec<i32>,
+}
+impl DefaultConstructibleUnsafe for Bag {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.n).write(0_i32);
+        (&raw mut self.items).write(Vec::new());
+    }
 }
 pub unsafe fn adjacent_arrays_0() {
     let mut a: [i32; 4] = [1, 2, 3, 4];
@@ -283,7 +310,8 @@ pub unsafe fn nested_5() {
     assert!(((m[(1) as usize][(1) as usize]) == (42)));
     assert!(((pm) == (&mut m[(1) as usize][(1) as usize] as *mut i32)));
     assert!(((pm) < (&mut m[(2) as usize][(0) as usize] as *mut i32)));
-    let mut b: Bag = <Bag>::default();
+    let mut b: Bag = <Bag>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut b);
     if 4_usize > b.items.capacity() as usize {
         let len_0 = b.items.len();
         b.items.reserve_exact(4_usize - len_0 as usize);

@@ -8,14 +8,28 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct list_head {
     pub next: *mut list_head,
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct node {
     pub value: i32,
@@ -26,6 +40,12 @@ pub struct node {
 pub struct node_with_defaults {
     pub next: *mut node_with_defaults,
     pub value: i32,
+}
+impl DefaultConstructibleUnsafe for node_with_defaults {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.next).write(std::ptr::null_mut());
+        (&raw mut self.value).write(3);
+    }
 }
 impl Default for node_with_defaults {
     fn default() -> Self {

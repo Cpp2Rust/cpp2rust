@@ -11,7 +11,16 @@ pub const E_A: E = 0;
 pub const E_B: E = 1;
 pub const E_C: E = 2;
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Pair {
@@ -21,7 +30,16 @@ pub struct Pair {
     pub y: i32,
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(64)]
 #[byte_align(64)]
@@ -29,7 +47,16 @@ pub struct Wide {
     #[offset(0)]
     pub c: i8,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+)]
 #[byte_size(40)]
 pub struct Grid {
     #[offset(0)]
@@ -77,6 +104,12 @@ pub struct Bag {
     #[offset(8)]
     #[byte_size(24)]
     pub items: Vec<i32>,
+}
+impl DefaultConstructible for Bag {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), n).write(0_i32);
+        field!((*this), items).write(Vec::new());
+    }
 }
 pub fn adjacent_arrays_0() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
@@ -347,7 +380,8 @@ pub fn nested_5() {
     assert!(({ ((*m.borrow())[(1) as usize][(1) as usize] == 42) }));
     assert!(({ (pm).clone() } == { (m.decay().offset(1).decay().offset(1)) }));
     assert!(({ (pm).clone() } < { (m.decay().offset(2).decay().offset(0)) }));
-    let b: Value<Bag> = Rc::new(RefCell::new(<Bag>::default()));
+    let b: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+    DefaultConstructible::default_constructor(&b.as_pointer());
     if 4_usize > (*b.borrow()).items.capacity() as usize {
         let len_0 = (*b.borrow()).items.len();
         (*b.borrow_mut())

@@ -73,12 +73,11 @@ void Converter::EmitUndefinedRecordTraits(Model model, std::string &out) {
       if (converted_record_traits_.contains({record, name})) {
         continue;
       }
+      const auto &spelling = is_unsafe ? trait->unsafe : trait->refcount;
       out += std::format(
           "impl {} for {} {{ {} {{ unreachable!(\"{}::{} is never defined\") "
           "}} }}\n",
-          is_unsafe ? trait->unsafe_name : trait->name, record,
-          is_unsafe ? trait->unsafe_signature : trait->signature, record,
-          trait->method);
+          spelling.name, record, spelling.signature, record, trait->method);
     }
   }
 }
@@ -88,16 +87,16 @@ void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
   for (auto *method : decl->methods()) {
     if (auto *trait = GetRecordTrait(method);
         trait && !IsDerivedCopyOrMove(method)) {
-      traits.emplace(trait->name, trait);
+      traits.emplace(trait->refcount.name, trait);
     }
   }
-  if (traits.contains(kCopyConstructible.name) &&
+  if (traits.contains(kCopyConstructible.refcount.name) &&
       !decl->hasUserDeclaredMoveConstructor()) {
-    traits.emplace(kMoveConstructible.name, &kMoveConstructible);
+    traits.emplace(kMoveConstructible.refcount.name, &kMoveConstructible);
   }
-  if (traits.contains(kCopyAssignable.name) &&
+  if (traits.contains(kCopyAssignable.refcount.name) &&
       !decl->hasUserDeclaredMoveAssignment()) {
-    traits.emplace(kMoveAssignable.name, &kMoveAssignable);
+    traits.emplace(kMoveAssignable.refcount.name, &kMoveAssignable);
   }
 }
 
@@ -1099,7 +1098,7 @@ void Converter::ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
     return;
   }
   converted_record_traits_.emplace(GetRecordName(method->getParent()),
-                                   trait.name);
+                                   trait.refcount.name);
   StrCat(keyword::kImpl, GetCopyOrMoveTraitName(trait), "for",
          GetRecordName(method->getParent()));
   PushBrace brace(*this);
@@ -2666,8 +2665,13 @@ std::string Converter::GetUFCSName(const clang::CXXMethodDecl *method) const {
   return GetRecordName(method->getParent());
 }
 
+const RecordTraitSpelling &
+Converter::GetRecordTraitSpelling(const RecordTrait &trait) const {
+  return trait.unsafe;
+}
+
 const char *Converter::GetCopyOrMoveTraitName(const RecordTrait &trait) const {
-  return trait.unsafe_name;
+  return GetRecordTraitSpelling(trait).name;
 }
 
 void Converter::ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr) {
@@ -5256,10 +5260,7 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   if (decl->isUnion()) {
     std::vector<const char *> union_attrs = {
         "Copy", "Clone", "FnPtrArg", "VaArg", "ZeroInitializationUnsafe"};
-    if (!RecordDerivesTriviallyCopyable(decl)) {
-      union_attrs.emplace_back("DestructibleUnsafe");
-    }
-    AddCopyAndMoveDerives(decl, union_attrs);
+    AddSpecialMemberDerives(decl, union_attrs);
     return union_attrs;
   }
 
@@ -5283,12 +5284,7 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
     struct_attrs.emplace_back("CppFromUnsafe");
   }
 
-  if (!ImplementsRecordTrait(decl, kDestructible) &&
-      !RecordDerivesTriviallyCopyable(decl)) {
-    struct_attrs.emplace_back("DestructibleUnsafe");
-  }
-
-  AddCopyAndMoveDerives(decl, struct_attrs);
+  AddSpecialMemberDerives(decl, struct_attrs);
 
   if (RecordDerivesDefault(decl)) {
     struct_attrs.emplace_back("Default");
@@ -5810,8 +5806,8 @@ void Converter::AddCloneTrait(const clang::RecordDecl *decl) {
       TakePlacementValue()));
 }
 
-void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
-                                      std::vector<const char *> &attrs) {
+void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
+                                        std::vector<const char *> &attrs) {
   auto implements = [&](const RecordTrait *trait) {
     return ImplementsRecordTrait(decl, *trait);
   };
@@ -5820,9 +5816,26 @@ void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
     attrs.emplace_back(GetCopyOrMoveTraitName(trait));
     for (const auto *provided_trait : provided) {
       converted_record_traits_.emplace(GetRecordName(decl),
-                                       provided_trait->name);
+                                       provided_trait->refcount.name);
     }
   };
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  bool trivial_default = !cxx || cxx->hasTrivialDefaultConstructor();
+  if (trivial_default) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(kTriviallyDefaultConstructible));
+  }
+  bool derives_default = !trivial_default &&
+                         !implements(&kDefaultConstructible) &&
+                         !GetConvertedDefaultConstructor(decl);
+  bool derives_destructible =
+      !implements(&kDestructible) && !RecordDerivesTriviallyCopyable(decl);
+  if (derives_default && derives_destructible) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(kDefaultInitializable));
+  } else if (derives_default) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(kDefaultConstructible));
+  } else if (derives_destructible) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(kDestructible));
+  }
   if (!GetDerivedCopyOrMoves(decl).empty()) {
     attrs.emplace_back(GetCopyOrMoveTraitName(kMemberwise));
   }
@@ -5887,6 +5900,11 @@ void Converter::AddDefaultTraitForUnion(const clang::RecordDecl *decl) {
 }
 
 void Converter::AddDefaultTrait(const clang::RecordDecl *decl) {
+  if (auto *default_ctor = GetConvertedDefaultConstructor(decl);
+      default_ctor && !GetRecordTrait(default_ctor)) {
+    AddDefaultConstructibleTrait(clang::cast<clang::CXXRecordDecl>(decl),
+                                 default_ctor);
+  }
   if (decl->isUnion()) {
     AddDefaultTraitForUnion(decl);
     return;
@@ -5904,17 +5922,35 @@ void Converter::AddDefaultTrait(const clang::RecordDecl *decl) {
     }
     if (auto *default_ctor =
             cxx ? GetUserDefinedDefaultConstructor(cxx) : nullptr) {
-      std::vector<clang::Expr *> args;
-      for (auto *param : default_ctor->parameters()) {
-        args.push_back(clang::CXXDefaultArgExpr::Create(
-            ctx_, param->getLocation(), param, nullptr, default_ctor));
-      }
-      Convert(MakeConstructExpr(ctx_, ctx_.getCanonicalTagType(decl),
-                                default_ctor, args));
+      Convert(MakeDefaultConstructExpr(cxx, default_ctor));
     } else {
       EmitDefaultStructLiteral(decl);
     }
   });
+}
+
+clang::CXXConstructExpr *
+Converter::MakeDefaultConstructExpr(const clang::CXXRecordDecl *decl,
+                                    clang::CXXConstructorDecl *ctor) {
+  std::vector<clang::Expr *> args;
+  for (auto *param : ctor->parameters()) {
+    args.push_back(clang::CXXDefaultArgExpr::Create(ctx_, param->getLocation(),
+                                                    param, nullptr, ctor));
+  }
+  return MakeConstructExpr(ctx_, ctx_.getCanonicalTagType(decl), ctor, args);
+}
+
+void Converter::AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
+                                             clang::CXXConstructorDecl *ctor) {
+  const auto &spelling = GetRecordTraitSpelling(kDefaultConstructible);
+  StrCat(keyword::kImpl, spelling.name, "for", GetRecordName(decl));
+  PushBrace impl_brace(*this);
+  StrCat(spelling.signature);
+  PushBrace fn_brace(*this);
+  StrCat(keyword_unsafe_);
+  PushBrace unsafe_brace(*this);
+  auto *construct = MakeDefaultConstructExpr(decl, ctor);
+  ConstructInPlace(construct, construct, spelling.receiver);
 }
 
 void Converter::EmitDefaultImpl(const clang::RecordDecl *decl,
@@ -6857,8 +6893,8 @@ std::string Converter::ConvertGenericCall(
     assert(expr && "unbound generic outside an expression rule");
     type = RuleRegistry::GetGenericType(ctx_, expr, call.generic);
   }
-  if (call.method == "default") {
-    assert(call_args.empty() && "default takes no arguments");
+  if (call.method == "default_constructed") {
+    assert(call_args.empty() && "default_constructed takes no arguments");
     return GetUnboxedDefaultAsString(type);
   }
   if (call.method == "cpp_from" || call.method == "cpp_from_move") {

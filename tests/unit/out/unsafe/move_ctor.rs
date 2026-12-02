@@ -7,7 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
     pub v: i32,
@@ -29,9 +31,6 @@ pub struct ConstMove {
     pub mark: i32,
 }
 impl ConstMove {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.mark).write(0);
-    }
     pub unsafe fn construct_1(&mut self, o: *mut ConstMove) {
         (&raw mut self.mark).write((((*o).mark) + (1)));
     }
@@ -39,12 +38,17 @@ impl ConstMove {
         (&raw mut self.mark).write((((*o).mark) + (10)));
     }
 }
+impl DefaultConstructibleUnsafe for ConstMove {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.mark).write(0);
+    }
+}
 impl Default for ConstMove {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: ConstMove = <ConstMove>::zero_init();
-                ConstMove::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -56,7 +60,7 @@ impl Default for ConstMove {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -105,7 +109,7 @@ impl Clone for ThrowingMove {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -218,11 +222,11 @@ unsafe fn main_0() -> i32 {
     assert!(((vec_[(0_usize)].v) == (7)) && ((vec_[(1_usize)].v) == (8)));
     assert!(((f.v) == (0)));
     let mut m: ConstMove = <ConstMove>::zero_init();
-    ConstMove::construct(&mut m);
+    DefaultConstructibleUnsafe::default_constructor(&mut m);
     let mut m1: ConstMove = <ConstMove>::zero_init();
     ConstMove::construct_1(&mut m1, { &mut m });
     let mut cm: ConstMove = <ConstMove>::zero_init();
-    ConstMove::construct(&mut cm);
+    DefaultConstructibleUnsafe::default_constructor(&mut cm);
     let mut m2: ConstMove = <ConstMove>::zero_init();
     ConstMove::construct_2(&mut m2, { &cm });
     assert!(((m1.mark) == (1)));

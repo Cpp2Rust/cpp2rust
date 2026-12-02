@@ -13,7 +13,7 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
+    DefaultInitializable,
     Memberwise,
     CopyConstructible,
     CopyAssignable,

@@ -8,14 +8,29 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     pub first: i32,
     pub second: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     pub selector: isize,
 }
@@ -110,7 +125,14 @@ pub unsafe fn test_12() {
 static mut counter_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct p6_2_zero_initialized_class_Inner {
     pub number: i32,
@@ -119,7 +141,14 @@ pub struct p6_2_zero_initialized_class_Inner {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct p6_2_zero_initialized_class_Outer {
     pub letter: libc::c_char,
@@ -172,7 +201,15 @@ pub unsafe fn test_15() {
     };
 }
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    FnPtrArg,
+    VaArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
 pub union p6_3_zero_initialized_union_Number {
     pub integer: i32,
     pub bytes: [libc::c_char; 8],
@@ -192,7 +229,14 @@ pub unsafe fn test_17() {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct p6_4_zero_initialized_array_Pair {
     pub first: i32,
@@ -288,6 +332,12 @@ pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     pub zeroed: i32,
     pub five: i32,
 }
+impl DefaultConstructibleUnsafe for p9_1_2_zero_then_default_initialized_WithDefaultMember {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.zeroed).write(0_i32);
+        (&raw mut self.five).write(5);
+    }
+}
 impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
     fn default() -> Self {
         unsafe {
@@ -303,8 +353,8 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub untouched: i32,
 }
-impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.untouched).write(0_i32);
     }
 }
@@ -314,7 +364,7 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
             {
                 let mut __v: p9_1_2_zero_then_default_initialized_LeavesMemberAlone =
                     <p9_1_2_zero_then_default_initialized_LeavesMemberAlone>::zero_init();
-                p9_1_2_zero_then_default_initialized_LeavesMemberAlone::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -328,21 +378,25 @@ pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     pub number: i32,
     pub member: p9_1_2_zero_then_default_initialized_LeavesMemberAlone,
 }
-impl p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
-    pub unsafe fn construct_1(&mut self) {
+impl DefaultConstructibleUnsafe for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.number).write(0_i32);
-        p9_1_2_zero_then_default_initialized_LeavesMemberAlone::construct(&mut self.member);
+        DefaultConstructibleUnsafe::default_constructor(&mut self.member);
     }
 }
 pub unsafe fn test_22() {
     let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =
-        <p9_1_2_zero_then_default_initialized_WithDefaultMember>::default();
+        <p9_1_2_zero_then_default_initialized_WithDefaultMember>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut value);
     assert!(((value.zeroed) == (0)));
     assert!(((value.five) == (5)));
-    let mut heap: *mut p9_1_2_zero_then_default_initialized_WithDefaultMember = (Box::leak(
-        Box::new(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::default()),
-    )
-        as *mut p9_1_2_zero_then_default_initialized_WithDefaultMember);
+    let mut heap: *mut p9_1_2_zero_then_default_initialized_WithDefaultMember = {
+        let __p: *mut p9_1_2_zero_then_default_initialized_WithDefaultMember = Box::leak(Box::new(
+            <p9_1_2_zero_then_default_initialized_WithDefaultMember>::zero_init(),
+        ));
+        DefaultConstructibleUnsafe::default_constructor(&mut *__p);
+        __p
+    };
     assert!((((*heap).zeroed) == (0)));
     assert!((((*heap).five) == (5)));
     {
@@ -353,14 +407,14 @@ pub unsafe fn test_22() {
     };
     let mut holder: p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone =
         <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::zero_init();
-    p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone::construct_1(&mut holder);
+    DefaultConstructibleUnsafe::default_constructor(&mut holder);
     assert!(((holder.number) == (0)));
     assert!(((holder.member.untouched) == (0)));
     let mut heap_holder: *mut p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone = {
         let __p: *mut p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone = Box::leak(
             Box::new(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::zero_init()),
         );
-        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone::construct_1(&mut *__p);
+        DefaultConstructibleUnsafe::default_constructor(&mut *__p);
         __p
     };
     assert!((((*heap_holder).number) == (0)));

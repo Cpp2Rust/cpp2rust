@@ -7,7 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Memberwise, Swappable,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[cpp_from(i32, construct, value)]
@@ -46,6 +53,11 @@ pub struct T {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
+impl DefaultConstructible for T {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(Vec::new());
+    }
+}
 pub fn sum_0(s: Ptr<S>) -> i32 {
     return ({
         ({ (((*s.upgrade().deref()).v.len()) as i32) } + { (array_elem!(s, n, 0).read()) })
@@ -79,7 +91,8 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     let t: Value<T> = Rc::new(RefCell::new(T { v: Vec::from([1]) }));
     let u: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
     MoveConstructible::move_constructor(&u.as_pointer(), { t.as_pointer() });
-    let w: Value<T> = Rc::new(RefCell::new(<T>::default()));
+    let w: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
+    DefaultConstructible::default_constructor(&w.as_pointer());
     ({ MoveAssignable::move_assign(&w.as_pointer(), u.as_pointer()) });
     assert!(
         ((({ TImpl::size(&t.as_pointer(),) }) == 0) && (({ TImpl::size(&u.as_pointer(),) }) == 0))

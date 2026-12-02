@@ -19,6 +19,7 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
@@ -44,7 +45,16 @@ pub fn with_default_3(s: Ptr<S>) -> i32 {
     return s.with(|__s| __s.v);
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Holder {

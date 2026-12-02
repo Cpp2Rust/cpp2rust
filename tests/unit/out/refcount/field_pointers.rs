@@ -6,7 +6,16 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+)]
 #[byte_size(12)]
 pub struct Inner {
     #[offset(0)]
@@ -27,7 +36,16 @@ impl Default for Inner {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Header {
@@ -70,6 +88,16 @@ pub struct Outer {
     #[byte_size(16)]
     #[array_len(4)]
     pub buf: Box<[i32]>,
+}
+impl DefaultConstructible for Outer {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), x).write(0_i32);
+        field!((*this), inner).write(<Inner>::default());
+        field!((*this), items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
+        field!((*this), v).write(Vec::new());
+        field!((*this), cursor).write(Ptr::<i32>::null());
+        field!((*this), buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+    }
 }
 impl Default for Outer {
     fn default() -> Self {

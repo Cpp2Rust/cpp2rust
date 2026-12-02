@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Edge {
     pub u: i32,
@@ -285,6 +292,13 @@ impl DisjointSet {
         }
     }
 }
+impl DefaultConstructibleUnsafe for DisjointSet {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.rank).write(None);
+        (&raw mut self.parent).write(None);
+        (&raw mut self.n).write(0_i32);
+    }
+}
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -299,6 +313,13 @@ pub struct Graph {
     pub edges: Option<Box<[Edge]>>,
     pub V: i32,
     pub E: i32,
+}
+impl DefaultConstructibleUnsafe for Graph {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.edges).write(None);
+        (&raw mut self.V).write(0_i32);
+        (&raw mut self.E).write(0_i32);
+    }
 }
 pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
     (unsafe {

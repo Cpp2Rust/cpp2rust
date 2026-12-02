@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct list_head {
@@ -16,7 +24,15 @@ pub struct list_head {
     pub next: Ptr<list_head>,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct node {
@@ -34,6 +50,12 @@ pub struct node_with_defaults {
     pub next: Ptr<node_with_defaults>,
     #[offset(8)]
     pub value: i32,
+}
+impl DefaultConstructible for node_with_defaults {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), next).write(Ptr::<node_with_defaults>::null());
+        field!((*this), value).write(3);
+    }
 }
 impl Default for node_with_defaults {
     fn default() -> Self {

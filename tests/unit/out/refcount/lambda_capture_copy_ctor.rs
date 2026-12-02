@@ -24,6 +24,12 @@ pub struct Counted {
     #[offset(4)]
     pub moves: i32,
 }
+impl DefaultConstructible for Counted {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), copies).write(0);
+        field!((*this), moves).write(0);
+    }
+}
 impl CopyConstructible for Counted {
     fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
         field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
@@ -52,7 +58,7 @@ impl Default for Counted {
         {
             {
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                CountedImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -66,6 +72,9 @@ thread_local!(
 )]
 #[byte_size(1)]
 pub struct Dropped {}
+impl DefaultConstructible for Dropped {
+    fn default_constructor(this: &Ptr<Self>) {}
+}
 impl CopyConstructible for Dropped {
     fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
 }
@@ -90,7 +99,7 @@ impl Default for Dropped {
         {
             {
                 let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                DroppedImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -102,7 +111,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let c: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-    CountedImpl::construct(&c.as_pointer());
+    DefaultConstructible::default_constructor(&c.as_pointer());
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
             let c: Value<Counted> = Rc::new(RefCell::new({
@@ -150,7 +159,7 @@ fn main_0() -> i32 {
     let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(
         std::array::from_fn::<_, 2, _>(|_| {
             let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-            CountedImpl::construct(&__v.as_pointer());
+            DefaultConstructible::default_constructor(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }),
     )));
@@ -182,7 +191,7 @@ fn main_0() -> i32 {
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
                     let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                    DroppedImpl::construct(&__v.as_pointer());
+                    DefaultConstructible::default_constructor(&__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
@@ -200,7 +209,7 @@ fn main_0() -> i32 {
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
                     let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                    DroppedImpl::construct(&__v.as_pointer());
+                    DefaultConstructible::default_constructor(&__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
@@ -218,7 +227,7 @@ fn main_0() -> i32 {
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
                     let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                    DroppedImpl::construct(&__v.as_pointer());
+                    DefaultConstructible::default_constructor(&__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
@@ -240,21 +249,6 @@ fn main_0() -> i32 {
     }
     assert!((drops_0.with(|rc| *rc.borrow()) == 6));
     return 0;
-}
-pub trait CountedImpl {
-    fn construct(&self);
-}
-impl CountedImpl for Ptr<Counted> {
-    fn construct(&self) {
-        field!((*self), copies).write(0);
-        field!((*self), moves).write(0);
-    }
-}
-pub trait DroppedImpl {
-    fn construct(&self);
-}
-impl DroppedImpl for Ptr<Dropped> {
-    fn construct(&self) {}
 }
 pub fn __cpp2rust_init_globals() {
     let _ = drops_0.with(|_| ());

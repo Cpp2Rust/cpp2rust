@@ -29,7 +29,15 @@ pub fn test_11() {
     assert!((ceiling_10.with(|rc| *rc.borrow()) == 40));
     assert!(((ceiling_10.with(|v| v.as_pointer())) == ({ ceiling_address_in_b_12() })));
 }
-#[derive(VaArg, FnPtrArg, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
+)]
 #[byte_size(4)]
 pub struct anon_13 {
     #[offset(0)]
@@ -73,6 +81,11 @@ pub struct Record_19 {
     #[offset(0)]
     pub id: i32,
 }
+impl DefaultConstructible for Record_19 {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), id).write(100);
+    }
+}
 impl Default for Record_19 {
     fn default() -> Self {
         { Record_19 { id: 100 } }
@@ -85,8 +98,9 @@ pub fn test_21() {
     assert!((({ bump_18() }) == 2));
     assert!((({ bump_in_b_22() }) == 51));
     assert!((counter_17.with(|rc| *rc.borrow()) == 2));
-    let mut record: Record_19 = <Record_19>::default();
-    assert!((record.id == 100));
+    let record: Value<Record_19> = Rc::new(RefCell::new(<Record_19>::zero_init()));
+    DefaultConstructible::default_constructor(&record.as_pointer());
+    assert!(({ (*record.borrow()).id } == 100));
     assert!((({ record_id_in_b_23() }) == 200));
     assert!((depth_20.with(|rc| *rc.borrow()) == 3));
     assert!((({ depth_in_b_24() }) == 4));
@@ -104,7 +118,16 @@ pub fn test_29() {
     assert!((({ raise_30(1,) }) == 11));
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct Tally_31 {}
@@ -118,7 +141,16 @@ pub fn test_33() {
     assert!((total_32.with(|rc| *rc.borrow()) == 11));
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct p5_members_of_class_with_external_linkage_Ledger {}
@@ -175,12 +207,14 @@ thread_local!(
     static count_48: Value<i32> = Rc::new(RefCell::new(1));
 );
 pub fn first_key_51() -> i32 {
-    let mut entry: Entry_52 = <Entry_52>::default();
-    return entry.key;
+    let entry: Value<Entry_52> = Rc::new(RefCell::new(<Entry_52>::zero_init()));
+    DefaultConstructible::default_constructor(&entry.as_pointer());
+    return { (*entry.borrow()).key };
 }
 pub fn second_key_plus_value_53() -> i32 {
-    let mut entry: Entry_54 = <Entry_54>::default();
-    return (entry.key + entry.value);
+    let entry: Value<Entry_54> = Rc::new(RefCell::new(<Entry_54>::zero_init()));
+    DefaultConstructible::default_constructor(&entry.as_pointer());
+    return ({ (*entry.borrow()).key } + { (*entry.borrow()).value });
 }
 pub fn test_55() {
     assert!((({ first_key_51() }) == 1));
@@ -192,6 +226,11 @@ pub fn test_55() {
 pub struct Entry_52 {
     #[offset(0)]
     pub key: i32,
+}
+impl DefaultConstructible for Entry_52 {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), key).write(1);
+    }
 }
 impl Default for Entry_52 {
     fn default() -> Self {
@@ -205,6 +244,12 @@ pub struct Entry_54 {
     pub key: i32,
     #[offset(4)]
     pub value: i32,
+}
+impl DefaultConstructible for Entry_54 {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), key).write(2);
+        field!((*this), value).write(30);
+    }
 }
 impl Default for Entry_54 {
     fn default() -> Self {
@@ -270,7 +315,15 @@ thread_local!(
 pub fn ceiling_address_in_b_12() -> Ptr<i32> {
     return (ceiling_10.with(|v| v.as_pointer()));
 }
-#[derive(VaArg, FnPtrArg, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization)]
+#[derive(
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
+)]
 #[byte_size(4)]
 pub struct anon_62 {
     #[offset(0)]
@@ -316,6 +369,12 @@ pub struct Record_65 {
     #[offset(8)]
     pub extra: i32,
 }
+impl DefaultConstructible for Record_65 {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), id).write(200_i64);
+        field!((*this), extra).write(1);
+    }
+}
 impl Default for Record_65 {
     fn default() -> Self {
         {
@@ -333,8 +392,9 @@ pub fn bump_in_b_22() -> i32 {
     return ({ bump_64() });
 }
 pub fn record_id_in_b_23() -> i32 {
-    let mut record: Record_65 = <Record_65>::default();
-    return (record.id as i32);
+    let record: Value<Record_65> = Rc::new(RefCell::new(<Record_65>::zero_init()));
+    DefaultConstructible::default_constructor(&record.as_pointer());
+    return ({ (*record.borrow()).id } as i32);
 }
 pub fn depth_in_b_24() -> i32 {
     return depth_66.with(|rc| *rc.borrow());
@@ -353,7 +413,16 @@ pub fn raise_30(mut by: i32) -> i32 {
     return level_28.with(|rc| *rc.borrow());
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct Tally_67 {}
@@ -393,14 +462,20 @@ thread_local!(
     static count_70: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn key_in_b_56() -> i32 {
-    let mut entry: Entry_71 = <Entry_71>::default();
-    return (entry.key as i32);
+    let entry: Value<Entry_71> = Rc::new(RefCell::new(<Entry_71>::zero_init()));
+    DefaultConstructible::default_constructor(&entry.as_pointer());
+    return ({ (*entry.borrow()).key } as i32);
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Entry_71 {
     #[offset(0)]
     pub key: i64,
+}
+impl DefaultConstructible for Entry_71 {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), key).write(400_i64);
+    }
 }
 impl Default for Entry_71 {
     fn default() -> Self {

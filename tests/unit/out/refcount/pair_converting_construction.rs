@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -33,6 +34,7 @@ pub struct Celsius {
     VaArg,
     FnPtrArg,
     CppFrom,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -51,6 +53,7 @@ pub struct Meters {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -69,6 +72,7 @@ pub struct Label {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -90,6 +94,7 @@ pub struct Owner {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -108,6 +113,13 @@ pub struct Fallback {
     #[offset(0)]
     pub value: i32,
 }
+impl DefaultConstructible for Fallback {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            FallbackImpl::construct(this, { -1_i32 });
+        }
+    }
+}
 impl Default for Fallback {
     fn default() -> Self {
         {
@@ -120,7 +132,16 @@ impl Default for Fallback {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Counter {
@@ -136,6 +157,7 @@ pub struct Counter {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -154,6 +176,7 @@ pub struct Observer {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -172,6 +195,7 @@ pub struct Tag {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

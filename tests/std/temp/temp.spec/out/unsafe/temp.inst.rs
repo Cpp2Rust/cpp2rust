@@ -19,6 +19,11 @@ impl p2_reference_does_not_instantiate_Member {
         (&raw mut self.value).write(2);
     }
 }
+impl DefaultConstructibleUnsafe for p2_reference_does_not_instantiate_Member {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.value).write(1);
+    }
+}
 impl Default for p2_reference_does_not_instantiate_Member {
     fn default() -> Self {
         unsafe { p2_reference_does_not_instantiate_Member { value: 1 } }
@@ -30,9 +35,15 @@ impl Default for p2_reference_does_not_instantiate_Member {
 pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
 }
+impl DefaultConstructibleUnsafe for p2_reference_does_not_instantiate_Holder {
+    unsafe fn default_constructor(&mut self) {
+        DefaultConstructibleUnsafe::default_constructor(&mut self.member);
+    }
+}
 pub unsafe fn test_0() {
     let mut holder: p2_reference_does_not_instantiate_Holder =
-        <p2_reference_does_not_instantiate_Holder>::default();
+        <p2_reference_does_not_instantiate_Holder>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut holder);
     assert!(((holder.member.value) == (1)));
     holder.member.value = 3;
     assert!(((holder.member.value) == (3)));

@@ -46,6 +46,11 @@ impl MyContainer_int_ {
         };
     }
 }
+impl DefaultConstructibleUnsafe for MyContainer_int_ {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.vec_).write(Vec::new());
+    }
+}
 #[repr(C)]
 #[derive(
     Clone,
@@ -84,6 +89,11 @@ impl MyContainer_char_ {
             let a0_clone = (*item).clone();
             self.vec_.push(a0_clone)
         };
+    }
+}
+impl DefaultConstructibleUnsafe for MyContainer_char_ {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.vec_).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -126,9 +136,21 @@ impl MyContainer_float_ {
         };
     }
 }
+impl DefaultConstructibleUnsafe for MyContainer_float_ {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.vec_).write(Vec::new());
+    }
+}
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Boxed_short_ {
     pub value: i16,
@@ -143,7 +165,14 @@ impl Boxed_short_ {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Boxed_int_ {
     pub value: i32,
@@ -158,7 +187,14 @@ impl Boxed_int_ {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Boxed_long_ {
     pub value: i64,
@@ -173,7 +209,14 @@ impl Boxed_long_ {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Outer_int__Inner_int_ {
     pub t: i32,
@@ -186,7 +229,14 @@ impl Outer_int__Inner_int_ {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Outer_int_ {
     pub v: i32,
@@ -198,7 +248,14 @@ impl Outer_int_ {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Outer_long__Inner_int_ {
     pub t: i64,
@@ -211,7 +268,14 @@ impl Outer_long__Inner_int_ {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Outer_long__Inner_char_ {
     pub t: i64,
@@ -224,7 +288,14 @@ impl Outer_long__Inner_char_ {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Outer_long_ {
     pub v: i64,
@@ -236,7 +307,14 @@ impl Outer_long_ {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Elem {
     pub i: i32,
@@ -277,7 +355,8 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { Boxed_long_::twice(10_i64,) }) == (20_i64)));
     let mut bl: Boxed_long_ = Boxed_long_ { value: 7_i64 };
     assert!(((unsafe { Boxed_long_::plus(&bl, 1_i64,) }) == (8_i64)));
-    let mut imc: MyContainer_int_ = <MyContainer_int_>::default();
+    let mut imc: MyContainer_int_ = <MyContainer_int_>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut imc);
     assert!((unsafe { MyContainer_int_::empty(&imc,) }));
     (unsafe {
         let mut _item: i32 = 1;
@@ -289,7 +368,8 @@ unsafe fn main_0() -> i32 {
     );
     (unsafe { MyContainer_int_::pop_back(&mut imc) });
     assert!((unsafe { MyContainer_int_::empty(&imc,) }));
-    let mut cmc: MyContainer_char_ = <MyContainer_char_>::default();
+    let mut cmc: MyContainer_char_ = <MyContainer_char_>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut cmc);
     assert!((unsafe { MyContainer_char_::empty(&cmc,) }));
     (unsafe {
         let mut _item: libc::c_char = ('a' as libc::c_char);
@@ -302,7 +382,8 @@ unsafe fn main_0() -> i32 {
     );
     (unsafe { MyContainer_char_::pop_back(&mut cmc) });
     assert!((unsafe { MyContainer_char_::empty(&cmc,) }));
-    let mut fmc: MyContainer_float_ = <MyContainer_float_>::default();
+    let mut fmc: MyContainer_float_ = <MyContainer_float_>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut fmc);
     assert!((unsafe { MyContainer_float_::empty(&fmc,) }));
     (unsafe {
         let mut _item: f32 = (1_f64 as f32);

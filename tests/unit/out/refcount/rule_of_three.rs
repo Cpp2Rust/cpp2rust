@@ -12,7 +12,9 @@ thread_local!(
 thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Movable)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, DefaultConstructible, Movable,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(20)]
 pub struct Buffer {

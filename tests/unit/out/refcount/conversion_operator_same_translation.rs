@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -34,6 +35,7 @@ pub struct S {
     VaArg,
     FnPtrArg,
     CppFrom,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

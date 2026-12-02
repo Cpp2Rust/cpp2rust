@@ -7,7 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    DefaultInitializable,
+    Swappable,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -37,13 +44,18 @@ pub struct ConstMoveAssign {
     #[offset(0)]
     pub mark: i32,
 }
+impl DefaultConstructible for ConstMoveAssign {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), mark).write(0);
+    }
+}
 impl Default for ConstMoveAssign {
     fn default() -> Self {
         {
             {
                 let __v: Value<ConstMoveAssign> =
                     Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-                ConstMoveAssignImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -112,13 +124,13 @@ fn main_0() -> i32 {
     assert!(({ (*vec_.borrow())[0_usize].v } == 8));
     assert!(({ (*d.borrow()).v } == 0));
     let m: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-    ConstMoveAssignImpl::construct(&m.as_pointer());
+    DefaultConstructible::default_constructor(&m.as_pointer());
     let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-    ConstMoveAssignImpl::construct(&m1.as_pointer());
+    DefaultConstructible::default_constructor(&m1.as_pointer());
     let m2: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-    ConstMoveAssignImpl::construct(&m2.as_pointer());
+    DefaultConstructible::default_constructor(&m2.as_pointer());
     let cm: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-    ConstMoveAssignImpl::construct(&cm.as_pointer());
+    DefaultConstructible::default_constructor(&cm.as_pointer());
     ({ ConstMoveAssignImpl::operator_assign_2(&m1.as_pointer(), m.as_pointer()) });
     ({ ConstMoveAssignImpl::operator_assign_3(&m2.as_pointer(), cm.as_pointer()) });
     assert!(({ (*m1.borrow()).mark } == 1));
@@ -126,14 +138,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait ConstMoveAssignImpl {
-    fn construct(&self);
     fn operator_assign_2(&self, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign>;
     fn operator_assign_3(&self, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign>;
 }
 impl ConstMoveAssignImpl for Ptr<ConstMoveAssign> {
-    fn construct(&self) {
-        field!((*self), mark).write(0);
-    }
     fn operator_assign_2(&self, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign> {
         field!((*self), mark).write((o.with(|__s| __s.mark) + 1));
         return (*self).clone();

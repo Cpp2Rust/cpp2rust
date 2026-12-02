@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Inner {
     pub a: i32,
@@ -16,7 +23,14 @@ pub struct Inner {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Cookie {
     pub x: i32,
@@ -33,6 +47,11 @@ pub struct Counter {
 impl Counter {
     pub unsafe fn inc(&mut self) {
         self.n.prefix_inc();
+    }
+}
+impl DefaultConstructibleUnsafe for Counter {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.n).write(0);
     }
 }
 impl Default for Counter {
@@ -102,7 +121,8 @@ unsafe fn main_0() -> i32 {
     let mut field_addr: Inner = Inner { a: 0, b: 0 };
     (unsafe { set_0((&mut field_addr.b as *mut i32), 7) });
     assert!(((field_addr.b) == (7)));
-    let mut counter: Counter = <Counter>::default();
+    let mut counter: Counter = <Counter>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut counter);
     (unsafe { Counter::inc(&mut counter) });
     assert!(((counter.n) == (1)));
     return 0;
