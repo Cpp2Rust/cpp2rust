@@ -66,8 +66,8 @@ impl Clone for Chain {
         }
     }
 }
-pub unsafe fn consume_0(mut c: Chain) -> i32 {
-    return c.v;
+pub unsafe fn consume_0(c: *mut Chain) -> i32 {
+    return (*c).v;
 }
 pub fn main() {
     unsafe {
@@ -108,13 +108,11 @@ unsafe fn main_0() -> i32 {
     Chain::construct(&mut g, { 20 });
     assert!(
         ((unsafe {
-            consume_0({
-                let mut __v: Chain = <Chain>::zero_init();
-                MoveConstructibleUnsafe::move_constructor(&mut __v, {
-                    (unsafe { Chain::self_(&mut g) })
-                });
-                __v
-            })
+            let mut _c: Chain = <Chain>::zero_init();
+            MoveConstructibleUnsafe::move_constructor(&mut _c, {
+                (unsafe { Chain::self_(&mut g) })
+            });
+            consume_0(&mut _c)
         }) == (21))
     );
     let mut e: Chain = <Chain>::zero_init();

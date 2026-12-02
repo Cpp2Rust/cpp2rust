@@ -848,7 +848,7 @@ static bool HasFieldWithMoveAssign(const clang::RecordDecl *decl) {
 
 // Whether a defaulted move assignment of decl isn't a copy assignment.
 static bool NeedsDefaultedMoveAssignment(const clang::CXXRecordDecl *decl) {
-  return !decl->isTriviallyCopyable() || !HasDefaultedCopyAssignment(decl) ||
+  return !decl->canPassInRegisters() || !HasDefaultedCopyAssignment(decl) ||
          HasFieldWithMoveAssign(decl);
 }
 
@@ -902,7 +902,7 @@ bool HasMoveAssignOperator(const clang::RecordDecl *decl) {
 // fields: when the record has a copy constructor, or a field (or element of
 // an array field) has a copy assignment operator.
 static bool NeedsDefaultedCopyAssignment(const clang::CXXRecordDecl *decl) {
-  return !decl->isTriviallyCopyable() || GetUserDefinedCopyConstructor(decl) ||
+  return !decl->canPassInRegisters() || GetUserDefinedCopyConstructor(decl) ||
          llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
            auto *record =
                field->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
@@ -1063,7 +1063,7 @@ static const clang::Expr *IgnorePlacementWrappers(const clang::Expr *init) {
 bool UsesReturnSlot(clang::QualType type) {
   auto *record = type->getAsCXXRecordDecl();
   return record && record->hasDefinition() && IsUserDefinedDecl(record) &&
-         !record->isLambda() && !record->isTriviallyCopyable();
+         !record->isLambda() && !record->canPassInRegisters();
 }
 
 bool IsReturnSlotCall(const clang::Expr *expr) {
@@ -1889,11 +1889,23 @@ const clang::FieldDecl *AsLambdaCaptureThis(const clang::FunctionDecl *fn) {
   return nullptr;
 }
 
+clang::QualType GetPassedParamType(const clang::ASTContext &ctx,
+                                   clang::QualType type) {
+  return UsesReturnSlot(type) ? ctx.getLValueReferenceType(type) : type;
+}
+
+clang::QualType GetConvertedVarType(const clang::ValueDecl *decl) {
+  if (clang::isa<clang::ParmVarDecl>(decl)) {
+    return GetPassedParamType(decl->getASTContext(), decl->getType());
+  }
+  return decl->getType();
+}
+
 clang::QualType GetDeclRefType(const clang::FunctionDecl *fn,
                                const clang::Expr *expr,
                                const clang::ValueDecl *decl) {
   auto field = AsLambdaCaptureField(fn, expr);
-  return field ? field->getType() : decl->getType();
+  return field ? field->getType() : GetConvertedVarType(decl);
 }
 
 bool IsUserOperatorCall(const clang::CXXOperatorCallExpr *expr) {

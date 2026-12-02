@@ -272,8 +272,8 @@ impl Default for Tracked {
 pub unsafe fn touch_1(mut t: *const Tracked) {
     (*(&raw const (*t).copied_from).cast_mut()).prefix_inc();
 }
-pub unsafe fn by_value_2(mut c: Counted) -> i32 {
-    return c.v;
+pub unsafe fn by_value_2(c: *mut Counted) -> i32 {
+    return (*c).v;
 }
 pub unsafe fn make_3(this: *mut Counted, mut v: i32) {
     let mut c: Counted = <Counted>::zero_init();
@@ -300,11 +300,9 @@ unsafe fn main_0() -> i32 {
     assert!((((b.v) == (1)) && ((c.v) == (1))) && ((d.v) == (1)));
     assert!(
         ((unsafe {
-            by_value_2({
-                let mut __v: Counted = <Counted>::zero_init();
-                CopyConstructibleUnsafe::copy_constructor(&mut __v, { &a });
-                __v
-            })
+            let mut _c: Counted = <Counted>::zero_init();
+            CopyConstructibleUnsafe::copy_constructor(&mut _c, { &a });
+            by_value_2(&mut _c)
         }) == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (4)));

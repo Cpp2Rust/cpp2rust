@@ -73,9 +73,8 @@ pub fn chosen_overload_2(_a0: Ptr<i32>) -> Overload {
 pub fn chosen_overload_3(_a0: Ptr<i32>) -> Overload {
     return Overload_kIntRvalueOverload;
 }
-pub fn copy_or_move_into_param_4(this: Ptr<Tracked>, t: Tracked) {
-    let t: Value<Tracked> = Rc::new(RefCell::new(t));
-    MoveConstructible::move_constructor(&this, { t.as_pointer() });
+pub fn copy_or_move_into_param_4(this: Ptr<Tracked>, t: Ptr<Tracked>) {
+    MoveConstructible::move_constructor(&this, { (t).clone() });
     return;
 }
 pub fn main() {
@@ -97,11 +96,9 @@ fn main_0() -> i32 {
     TrackedImpl::construct(&b.as_pointer(), { 6 });
     let moved: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
     ({
-        copy_or_move_into_param_4(Ptr::clone(&moved.as_pointer()), {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { b.as_pointer() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })
+        let _t: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        MoveConstructible::move_constructor(&_t.as_pointer(), { b.as_pointer() });
+        copy_or_move_into_param_4(Ptr::clone(&moved.as_pointer()), _t.as_pointer())
     });
     assert!(({ (*moved.borrow()).v } == 6));
     assert!(({ (*moved.borrow()).copies } == 0));
@@ -111,11 +108,9 @@ fn main_0() -> i32 {
     TrackedImpl::construct(&c.as_pointer(), { 7 });
     let copied: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
     ({
-        copy_or_move_into_param_4(Ptr::clone(&copied.as_pointer()), {
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            CopyConstructible::copy_constructor(&__v.as_pointer(), { c.as_pointer() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })
+        let _t: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        CopyConstructible::copy_constructor(&_t.as_pointer(), { c.as_pointer() });
+        copy_or_move_into_param_4(Ptr::clone(&copied.as_pointer()), _t.as_pointer())
     });
     assert!(({ (*copied.borrow()).v } == 7));
     assert!(({ (*copied.borrow()).copies } == 1));

@@ -334,8 +334,9 @@ Converter::MaterializeTemp(const std::string &binding_name,
   std::string value;
   {
     ScopedPush init_type(curr_init_type_, pointee);
-    value = retain_bound_temporaries_ ? ConvertFreshRValue(expr, pointee)
-                                      : ConvertRValue(expr, pointee);
+    value = retain_bound_temporaries_ || !param_type->isReferenceType()
+                ? ConvertFreshRValue(expr, pointee)
+                : ConvertRValue(expr, pointee);
   }
   auto type_str = ToStringBase(pointee);
   bool is_static = in_const_initializer_ && !declarations;
@@ -405,7 +406,7 @@ Converter::ConvertFunctionPointerType(const clang::FunctionProtoType *proto) {
     result += ',';
   }
   for (auto p_ty : proto->param_types()) {
-    result += ToString(p_ty);
+    result += ToString(GetPassedParamType(ctx_, p_ty));
     result += ',';
   }
   if (proto->isVariadic()) {
@@ -616,7 +617,7 @@ bool Converter::NeedsMut(const clang::VarDecl *decl, clang::QualType type,
 }
 
 bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
-  auto qual_type = decl->getType();
+  auto qual_type = GetConvertedVarType(decl);
   if (IsVaListType(qual_type) && decl->isLocalVarDecl()) {
     StrCat(keyword::kLet, keyword_mut_, GetNamedDeclAsString(decl),
            token::kColon);
@@ -2461,7 +2462,9 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
                                                              : Kind::Hoisted,
     };
     bool is_materialize = clang::isa<clang::MaterializeTemporaryExpr>(arg);
-    if (is_materialize && ca.param_type->isReferenceType()) {
+    if (UsesReturnSlot(ca.param_type)) {
+      ca.kind = Kind::Materialized;
+    } else if (is_materialize && ca.param_type->isReferenceType()) {
       ca.kind = Kind::Materialized;
     } else if (is_materialize) {
       ca.kind = Kind::Inline;
@@ -4660,7 +4663,12 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
       }
       {
         PushBrace brace(*this);
-        ConvertVarInit(ctor->getParamDecl(i)->getType(), arg);
+        auto type = ctor->getParamDecl(i)->getType();
+        if (UsesReturnSlot(type)) {
+          StrCat(EmitMaterializedTempBinding(type, arg));
+        } else {
+          ConvertVarInit(type, arg);
+        }
       }
       StrCat(token::kComma);
     }
