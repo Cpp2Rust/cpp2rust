@@ -636,7 +636,14 @@ pub unsafe fn test_28() {
 pub static mut ctor_calls_29: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+)]
 #[memberwise(copy_assign)]
 pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     pub value: i32,
@@ -860,13 +867,6 @@ impl CopyConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor
     unsafe fn copy_constructor(&mut self, _: *const Self) {
         unreachable!(
             "p9_unused_copy_constructor_HasUndefinedCopyCtor::copy_constructor is never defined"
-        )
-    }
-}
-impl MoveConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    unsafe fn move_constructor(&mut self, _: *mut Self) {
-        unreachable!(
-            "p9_unused_copy_constructor_HasUndefinedCopyCtor::move_constructor is never defined"
         )
     }
 }

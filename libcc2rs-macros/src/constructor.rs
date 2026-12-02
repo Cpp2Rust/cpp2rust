@@ -78,13 +78,29 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
     } else {
         format_ident!("{}_constructor", op)
     };
+    let copy_trait = format_ident!(
+        "Copy{}{}",
+        if is_assign {
+            "Assignable"
+        } else {
+            "Constructible"
+        },
+        if is_unsafe { "Unsafe" } else { "" }
+    );
+    let copy_method = if is_assign {
+        format_ident!("copy_assign")
+    } else {
+        format_ident!("copy_constructor")
+    };
     if is_unsafe {
         let src_ty = if is_move {
             quote!(*mut Self)
         } else {
             quote!(*const Self)
         };
-        let body = if is_assign {
+        let body = if is_move {
+            quote!(unsafe { ::libcc2rs::#copy_trait::#copy_method(self, src) })
+        } else if is_assign {
             quote! {
                 unsafe { *self = (*src).clone() };
                 self
@@ -110,16 +126,20 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         } else {
             quote!()
         };
-        let tail = if is_assign {
-            quote!(this.clone())
+        let body = if is_move {
+            quote!(::libcc2rs::#copy_trait::#copy_method(this, src))
+        } else if is_assign {
+            quote! {
+                this.write(src.with(Self::clone));
+                this.clone()
+            }
         } else {
-            quote!()
+            quote!(this.write(src.with(Self::clone));)
         };
         quote! {
             impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
                 fn #method(this: &::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
-                    this.write(src.with(Self::clone));
-                    #tail
+                    #body
                 }
             }
         }

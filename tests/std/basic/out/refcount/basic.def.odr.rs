@@ -661,7 +661,16 @@ pub fn test_28() {
 thread_local!(
     pub static ctor_calls_29: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
@@ -906,13 +915,6 @@ impl CopyConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
     fn copy_constructor(_: &Ptr<Self>, _: Ptr<Self>) {
         unreachable!(
             "p9_unused_copy_constructor_HasUndefinedCopyCtor::copy_constructor is never defined"
-        )
-    }
-}
-impl MoveConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    fn move_constructor(_: &Ptr<Self>, _: Ptr<Self>) {
-        unreachable!(
-            "p9_unused_copy_constructor_HasUndefinedCopyCtor::move_constructor is never defined"
         )
     }
 }

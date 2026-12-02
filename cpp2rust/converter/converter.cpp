@@ -5843,6 +5843,12 @@ void Converter::AddCopyAndMoveDerives(const clang::RecordDecl *decl,
   if (!writes_move) {
     if (copies) {
       derive(kMovable, {&kMoveConstructible, &kMoveAssignable, &kSwappable});
+      return;
+    }
+    for (size_t i = 0; i < std::size(copy); ++i) {
+      if (implements(copy[i])) {
+        derive(*move[i], {move[i]});
+      }
     }
     return;
   }
