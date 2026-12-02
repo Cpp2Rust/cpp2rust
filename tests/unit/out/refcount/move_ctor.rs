@@ -211,7 +211,11 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_0,) => {
-                let __a1 = move_constructed(&(__tmp_0).clone());
+                let __a1 = {
+                    let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+                    MoveConstructible::move_constructor(&__v.as_pointer(), { (__tmp_0).clone() });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                };
                 vec_.push(__a1)
             }
         }
@@ -219,7 +223,11 @@ fn main_0() -> i32 {
     let f: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
     MoveOnlyImpl::construct(&f.as_pointer(), { 8 });
     {
-        let __a1 = move_constructed(&f.as_pointer());
+        let __a1 = {
+            let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+            MoveConstructible::move_constructor(&__v.as_pointer(), { f.as_pointer() });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
         vec_.push(__a1)
     };
     assert!((vec_[0_usize].v == 7) && (vec_[1_usize].v == 8));

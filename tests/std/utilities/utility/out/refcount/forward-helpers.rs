@@ -161,18 +161,16 @@ pub fn test_4() {
         __bytes.push(0);
         __bytes
     }));
-    match (text.as_pointer(),) {
-        (__tmp_0,) => {
-            let __a1 = move_constructed(&__tmp_0);
-            (*strings.borrow_mut()).push(__a1)
-        }
+    {
+        let __a1 = ({ std::mem::replace(&mut (*text.borrow_mut()), vec![0]) });
+        (*strings.borrow_mut()).push(__a1)
     };
     assert!(
         ({
             match (strings.decay().offset(0_usize),) {
-                (__tmp_1,) => Ptr::<i8>::from_string_literal(b"text").with_c_str(|__s| {
-                    (*__tmp_1.upgrade().deref())
-                        [..(*__tmp_1.upgrade().deref()).len().saturating_sub(1)]
+                (__tmp_0,) => Ptr::<i8>::from_string_literal(b"text").with_c_str(|__s| {
+                    (*__tmp_0.upgrade().deref())
+                        [..(*__tmp_0.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 }),
             }

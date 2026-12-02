@@ -18,34 +18,28 @@ unsafe fn main_0() -> i32 {
     v.push_mut(Vec::new());
     let mut row: Vec<Vec<libc::c_char>> = Vec::new();
     {
-        let __a1 = move_constructed_unsafe(
-            &raw mut std::slice::from_raw_parts(
-                c"a".as_ptr(),
-                (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1,
-            )
-            .to_vec(),
-        );
+        let __a1 = std::slice::from_raw_parts(
+            c"a".as_ptr(),
+            (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1,
+        )
+        .to_vec();
         row.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(
-            &raw mut std::slice::from_raw_parts(
-                c"bc".as_ptr(),
-                (0..).take_while(|&i| *c"bc".as_ptr().add(i) != 0).count() + 1,
-            )
-            .to_vec(),
-        );
+        let __a1 = std::slice::from_raw_parts(
+            c"bc".as_ptr(),
+            (0..).take_while(|&i| *c"bc".as_ptr().add(i) != 0).count() + 1,
+        )
+        .to_vec();
         row.push(__a1)
     };
     v[(0_usize)].push((row).clone());
     {
-        let __a1 = move_constructed_unsafe(
-            &raw mut std::slice::from_raw_parts(
-                c"def".as_ptr(),
-                (0..).take_while(|&i| *c"def".as_ptr().add(i) != 0).count() + 1,
-            )
-            .to_vec(),
-        );
+        let __a1 = std::slice::from_raw_parts(
+            c"def".as_ptr(),
+            (0..).take_while(|&i| *c"def".as_ptr().add(i) != 0).count() + 1,
+        )
+        .to_vec();
         row.push(__a1)
     };
     v[(1_usize)].push((row).clone());
@@ -59,7 +53,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Vec<Vec<libc::c_char>>),
     ) {
         (__tmp_0,) => {
-            let __a1 = move_constructed_unsafe(&raw mut {
+            let __a1 = {
                 let mut __tmp2 = v[(0_usize)][0][(1_usize)].clone();
                 __tmp2.pop();
                 __tmp2.extend_from_slice(::std::slice::from_raw_parts(
@@ -68,7 +62,7 @@ unsafe fn main_0() -> i32 {
                 ));
                 __tmp2.push(0);
                 __tmp2
-            });
+            };
             (*__tmp_0).push(__a1)
         }
     };

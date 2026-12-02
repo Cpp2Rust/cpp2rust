@@ -22,7 +22,7 @@ pub unsafe fn test_2() {
     let mut vec_: Vec<i32> = Vec::from([1]);
     let cvec: *const Vec<i32> = &vec_;
     {
-        let __a1 = move_constructed_unsafe(&raw mut 2);
+        let __a1 = 2;
         (*(&raw const (*cvec)).cast_mut()).push(__a1)
     };
     assert!(((vec_.len()) == (2_usize)));

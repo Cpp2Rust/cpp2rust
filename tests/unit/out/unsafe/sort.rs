@@ -15,43 +15,43 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = move_constructed_unsafe(&raw mut 10);
+        let __a1 = 10;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 1);
+        let __a1 = 1;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 9);
+        let __a1 = 9;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 2);
+        let __a1 = 2;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 8);
+        let __a1 = 8;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 3);
+        let __a1 = 3;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 7);
+        let __a1 = 7;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 4);
+        let __a1 = 4;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 5);
+        let __a1 = 5;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 6);
+        let __a1 = 6;
         v.push(__a1)
     };
     {

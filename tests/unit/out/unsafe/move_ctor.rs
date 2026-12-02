@@ -213,21 +213,21 @@ unsafe fn main_0() -> i32 {
     assert!(((e.v) == (0)));
     let mut vec_: Vec<MoveOnly> = Vec::new();
     {
-        let mut __tmp_0: MoveOnly = <MoveOnly>::zero_init();
-        {
-            let __a1 = move_constructed_unsafe(
-                &raw mut (*{
-                    MoveOnly::construct(&mut __tmp_0, { 7 });
-                    &mut __tmp_0
-                }),
-            );
-            vec_.push(__a1)
-        }
+        let __a1 = {
+            let mut __v: MoveOnly = <MoveOnly>::zero_init();
+            MoveOnly::construct(&mut __v, { 7 });
+            __v
+        };
+        vec_.push(__a1)
     };
     let mut f: MoveOnly = <MoveOnly>::zero_init();
     MoveOnly::construct(&mut f, { 8 });
     {
-        let __a1 = move_constructed_unsafe(&raw mut f);
+        let __a1 = {
+            let mut __v: MoveOnly = <MoveOnly>::zero_init();
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut f });
+            __v
+        };
         vec_.push(__a1)
     };
     assert!(((vec_[(0_usize)].v) == (7)) && ((vec_[(1_usize)].v) == (8)));

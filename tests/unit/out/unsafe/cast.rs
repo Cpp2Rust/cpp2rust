@@ -238,16 +238,16 @@ pub unsafe fn vector_capacity_4() {
         v.reserve_exact(4_usize - len_0 as usize);
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 1);
+        let __a1 = 1;
         v.push(__a1)
     };
     let mut i0: usize = ((&mut v[(0_usize)] as *mut i32) as *mut i32 as usize);
     {
-        let __a1 = move_constructed_unsafe(&raw mut 2);
+        let __a1 = 2;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 3);
+        let __a1 = 3;
         v.push(__a1)
     };
     assert!(
@@ -320,11 +320,11 @@ pub unsafe fn nested_5() {
         b.items.reserve_exact(4_usize - len_0 as usize);
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 1);
+        let __a1 = 1;
         b.items.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 2);
+        let __a1 = 2;
         b.items.push(__a1)
     };
     let mut ib: usize = ((&mut b.items[(0_usize)] as *mut i32) as *mut i32 as usize);
@@ -333,7 +333,7 @@ pub unsafe fn nested_5() {
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
     {
-        let __a1 = move_constructed_unsafe(&raw mut 3);
+        let __a1 = 3;
         b.items.push(__a1)
     };
     assert!(

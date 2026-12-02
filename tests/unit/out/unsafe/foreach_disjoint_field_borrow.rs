@@ -39,7 +39,7 @@ unsafe fn main_0() -> i32 {
     let mut s: S = <S>::zero_init();
     DefaultConstructibleUnsafe::default_constructor(&mut s);
     {
-        let __a1 = move_constructed_unsafe(&raw mut 1);
+        let __a1 = 1;
         s.v.push(__a1)
     };
     'loop_: for e in IterRange::new(s.v.begin(), s.v.end()) {

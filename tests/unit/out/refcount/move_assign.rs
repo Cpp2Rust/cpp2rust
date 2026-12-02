@@ -119,7 +119,11 @@ fn main_0() -> i32 {
         },)
         {
             (__tmp_0,) => {
-                let __a1 = move_constructed(&(__tmp_0).clone());
+                let __a1 = {
+                    let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+                    MoveConstructible::move_constructor(&__v.as_pointer(), { (__tmp_0).clone() });
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                };
                 (*vec_.borrow_mut()).push(__a1)
             }
         }

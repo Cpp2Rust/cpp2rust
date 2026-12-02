@@ -92,7 +92,7 @@ pub unsafe fn ret_vec_12(mut v: Vec<i32>) -> Vec<i32> {
 pub unsafe fn ret_vec_local_13() -> Vec<i32> {
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = move_constructed_unsafe(&raw mut 1);
+        let __a1 = 1;
         v.push(__a1)
     };
     return std::mem::take(&mut v);

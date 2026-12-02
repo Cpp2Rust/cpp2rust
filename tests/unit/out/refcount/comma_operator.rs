@@ -82,13 +82,10 @@ fn main_0() -> i32 {
         }
     })
     .clone();
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(3));
-        {
-            let __a1 = move_constructed(&__tmp_0.as_pointer());
-            v2.push(__a1)
-        }
-    });
+    {
+        let __a1 = 3;
+        v2.push(__a1)
+    };
     assert!((a == 5));
     assert!(({ ((*v1.borrow()).len() == 2_usize) }));
     assert!((v2.len() == 3_usize));

@@ -14,7 +14,7 @@ fn main_0() -> i32 {
     let v: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
     match (Rc::new(RefCell::new(Vec::from_fn(10_usize, |_| 0_i32))).as_pointer(),) {
         (__tmp_0,) => {
-            let __a1 = move_constructed(&(__tmp_0).clone());
+            let __a1 = __tmp_0.with_mut(std::mem::take);
             (*v.borrow_mut()).push(__a1)
         }
     };

@@ -80,7 +80,7 @@ unsafe fn main_0() -> i32 {
     assert!(((v1.len()) == (0_usize)));
     assert!(v1.is_empty());
     {
-        let __a1 = move_constructed_unsafe(&raw mut 1);
+        let __a1 = 1;
         v1.push(__a1)
     };
     assert!(!(v1.is_empty()));
@@ -97,15 +97,15 @@ unsafe fn main_0() -> i32 {
     let mut v2: Vec<i32> = Vec::new();
     assert!(((v2.len()) == (0_usize)));
     {
-        let __a1 = move_constructed_unsafe(&raw mut 1);
+        let __a1 = 1;
         v2.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 2);
+        let __a1 = 2;
         v2.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 3);
+        let __a1 = 3;
         v2.push(__a1)
     };
     assert!(((v2.len()) == (3_usize)));
@@ -385,14 +385,14 @@ unsafe fn main_0() -> i32 {
     let mut pa: *mut S = (&mut a as *mut S);
     let mut v8: Vec<*const *mut S> = Vec::new();
     {
-        let __a1 = move_constructed_unsafe(&raw mut (&mut pa as *mut *mut S).cast_const());
+        let __a1 = (&mut pa as *mut *mut S).cast_const();
         v8.push(__a1)
     };
     assert!((((*(*v8[(0_usize)])).x) == (1)));
     let mut ppa: *mut *mut S = (&mut pa as *mut *mut S);
     let mut v9: Vec<*mut *mut *mut S> = Vec::new();
     {
-        let __a1 = move_constructed_unsafe(&raw mut (&mut ppa as *mut *mut *mut S));
+        let __a1 = (&mut ppa as *mut *mut *mut S);
         v9.push(__a1)
     };
     (*(*(*v9[(0_usize)]))).x = 2;
@@ -407,15 +407,15 @@ unsafe fn main_0() -> i32 {
     let mut foo: Foo = <Foo>::zero_init();
     DefaultConstructibleUnsafe::default_constructor(&mut foo);
     {
-        let __a1 = move_constructed_unsafe(&raw mut 5);
+        let __a1 = 5;
         foo.a.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 6);
+        let __a1 = 6;
         foo.b.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 7);
+        let __a1 = 7;
         foo.b.push(__a1)
     };
     std::mem::swap(&mut foo.a, &mut foo.b);
@@ -430,14 +430,14 @@ unsafe fn main_0() -> i32 {
     let mut v12: Vec<i32> = Vec::new();
     let mut moved: i32 = 5;
     {
-        let __a1 = move_constructed_unsafe(&raw mut moved);
+        let __a1 = moved;
         v12.push(__a1)
     };
     assert!(((v12[(0_usize)]) == (5)) && ((moved) == (5)));
     let mut v13: Vec<*mut i32> = Vec::new();
     let mut moved_ptr: *mut i32 = (&mut moved as *mut i32);
     {
-        let __a1 = move_constructed_unsafe(&raw mut moved_ptr);
+        let __a1 = moved_ptr;
         v13.push(__a1)
     };
     assert!(

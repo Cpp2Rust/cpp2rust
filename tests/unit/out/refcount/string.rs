@@ -409,22 +409,26 @@ fn main_0() -> i32 {
     }));
     printf!(b"position: %s %zu\n", once.decay(), substr_pos);
     let mut substr_count: usize = 2_usize;
+    match (Rc::new(RefCell::new({
+        let mut __tmp_3 = { substr_count.postfix_inc() };
+        s1.as_pointer().with(|__s: &Vec<i8>| {
+            let mut __tmp1 = __s
+                [1_usize..::std::cmp::min(1_usize + __tmp_3, __s.len().saturating_sub(1))]
+                .to_vec();
+            __tmp1.push(0);
+            __tmp1
+        })
+    }))
+    .as_pointer(),)
     {
-        (*once.borrow_mut()) = {
-            let mut __tmp_2 = { substr_count.postfix_inc() };
-            s1.as_pointer().with(|__s: &Vec<i8>| {
-                let mut __tmp1 = __s
-                    [1_usize..::std::cmp::min(1_usize + __tmp_2, __s.len().saturating_sub(1))]
-                    .to_vec();
-                __tmp1.push(0);
-                __tmp1
-            })
-        };
+        (__tmp_2,) => {
+            (*once.borrow_mut()) = __tmp_2.with_mut(|__v| std::mem::replace(__v, vec![0]));
+        }
     };
     printf!(b"count: %s %zu\n", once.decay(), substr_count);
     let receiver_calls: Value<i32> = Rc::new(RefCell::new(0));
-    {
-        (*once.borrow_mut()) = Rc::new(RefCell::new(
+    match (Rc::new(RefCell::new(
+        Rc::new(RefCell::new(
             ({ counted_string_0(receiver_calls.as_pointer()) }),
         ))
         .as_pointer()
@@ -434,7 +438,13 @@ fn main_0() -> i32 {
                 .to_vec();
             __tmp1.push(0);
             __tmp1
-        });
+        }),
+    ))
+    .as_pointer(),)
+    {
+        (__tmp_4,) => {
+            (*once.borrow_mut()) = __tmp_4.with_mut(|__v| std::mem::replace(__v, vec![0]));
+        }
     };
     printf!(
         b"receiver: %s %d\n",
@@ -448,18 +458,18 @@ fn main_0() -> i32 {
         __bytes
     }));
     match (({ counted_ref_1(target.as_pointer(), ref_calls.as_pointer()) }),) {
-        (__tmp_3,) => __tmp_3.with_mut(|__b0| {
+        (__tmp_5,) => __tmp_5.with_mut(|__b0| {
             (*__b0).pop();
             (*__b0).resize((1_usize) as usize, 0);
             (*__b0).push(0)
         }),
     };
     match (({ counted_ref_1(target.as_pointer(), ref_calls.as_pointer()) }),) {
-        (__tmp_4,) => {
-            if 0_usize >= (*__tmp_4.upgrade().deref()).len() - 1 {
+        (__tmp_6,) => {
+            if 0_usize >= (*__tmp_6.upgrade().deref()).len() - 1 {
                 panic!("out of bounds access")
             }
-            __tmp_4.decay().offset((0_usize) as isize)
+            __tmp_6.decay().offset((0_usize) as isize)
         }
     }
     .write(('A' as i8));
@@ -486,7 +496,7 @@ fn main_0() -> i32 {
     ])));
     let mut target_index: i32 = 0;
     match (targets.decay().offset(target_index.postfix_inc()),) {
-        (__tmp_5,) => __tmp_5.with_mut(|__b0| {
+        (__tmp_7,) => __tmp_7.with_mut(|__b0| {
             (*__b0).pop();
             (*__b0).resize((1_usize) as usize, 0);
             (*__b0).push(0)
@@ -518,8 +528,8 @@ fn main_0() -> i32 {
     {
         {
             ({
-                let mut __tmp_6 = { (*target.borrow()).clone() };
-                (*chained.borrow_mut()) = __tmp_6;
+                let mut __tmp_8 = { (*target.borrow()).clone() };
+                (*chained.borrow_mut()) = __tmp_8;
             });
             chained.with_mut(|__b0| {
                 (*__b0).pop();
@@ -569,18 +579,18 @@ fn main_0() -> i32 {
     }));
     let self_ptr: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new((self_.as_pointer())));
     {
-        let mut __tmp_7 = { { (*self_.borrow())[0_usize] } };
+        let mut __tmp_9 = { { (*self_.borrow())[0_usize] } };
         self_.with_mut(|__b0| {
             (*__b0).pop();
-            (*__b0).resize((*__b0).len() + 2_usize, __tmp_7);
+            (*__b0).resize((*__b0).len() + 2_usize, __tmp_9);
             (*__b0).push(0);
         })
     };
     {
-        let mut __tmp_8 = { (index!((*self_ptr.borrow()), 1_usize).read()) };
+        let mut __tmp_10 = { (index!((*self_ptr.borrow()), 1_usize).read()) };
         (*self_ptr.borrow()).with_mut(|__b0| {
             (*__b0).pop();
-            (*__b0).resize((*__b0).len() + 1_usize, __tmp_8);
+            (*__b0).resize((*__b0).len() + 1_usize, __tmp_10);
             (*__b0).push(0);
         })
     };
@@ -628,10 +638,10 @@ fn main_0() -> i32 {
     }));
     {
         {
-            let mut __tmp_9 = { { (*local.borrow())[0_usize] } };
+            let mut __tmp_11 = { { (*local.borrow())[0_usize] } };
             local.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).resize((*__b0).len() + 1_usize, __tmp_9);
+                (*__b0).resize((*__b0).len() + 1_usize, __tmp_11);
                 (*__b0).push(0);
             })
         };
@@ -642,8 +652,8 @@ fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_10 = { (*local.borrow()).clone() };
-        (*local.borrow_mut()) = __tmp_10;
+        let mut __tmp_12 = { (*local.borrow()).clone() };
+        (*local.borrow_mut()) = __tmp_12;
     };
     assert!(
         ({
@@ -668,10 +678,10 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_11,) => {
+        (__tmp_13,) => {
             Ptr::<i8>::from_string_literal(b"-42").with_c_str(|__s| {
-                (*__tmp_11.upgrade().deref())
-                    [..(*__tmp_11.upgrade().deref()).len().saturating_sub(1)]
+                (*__tmp_13.upgrade().deref())
+                    [..(*__tmp_13.upgrade().deref()).len().saturating_sub(1)]
                     == *__s
             })
         }
@@ -686,10 +696,10 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_12,) => {
+        (__tmp_14,) => {
             Ptr::<i8>::from_string_literal(b"-9223372036854775808").with_c_str(|__s| {
-                (*__tmp_12.upgrade().deref())
-                    [..(*__tmp_12.upgrade().deref()).len().saturating_sub(1)]
+                (*__tmp_14.upgrade().deref())
+                    [..(*__tmp_14.upgrade().deref()).len().saturating_sub(1)]
                     == *__s
             })
         }
@@ -704,10 +714,10 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_13,) => {
+        (__tmp_15,) => {
             Ptr::<i8>::from_string_literal(b"1099511627776").with_c_str(|__s| {
-                (*__tmp_13.upgrade().deref())
-                    [..(*__tmp_13.upgrade().deref()).len().saturating_sub(1)]
+                (*__tmp_15.upgrade().deref())
+                    [..(*__tmp_15.upgrade().deref()).len().saturating_sub(1)]
                     == *__s
             })
         }
@@ -722,10 +732,10 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_14,) => {
+        (__tmp_16,) => {
             Ptr::<i8>::from_string_literal(b"4294967295").with_c_str(|__s| {
-                (*__tmp_14.upgrade().deref())
-                    [..(*__tmp_14.upgrade().deref()).len().saturating_sub(1)]
+                (*__tmp_16.upgrade().deref())
+                    [..(*__tmp_16.upgrade().deref()).len().saturating_sub(1)]
                     == *__s
             })
         }
@@ -740,10 +750,10 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_15,) => {
+        (__tmp_17,) => {
             Ptr::<i8>::from_string_literal(b"18446744073709551615").with_c_str(|__s| {
-                (*__tmp_15.upgrade().deref())
-                    [..(*__tmp_15.upgrade().deref()).len().saturating_sub(1)]
+                (*__tmp_17.upgrade().deref())
+                    [..(*__tmp_17.upgrade().deref()).len().saturating_sub(1)]
                     == *__s
             })
         }
@@ -758,10 +768,10 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_16,) => {
+        (__tmp_18,) => {
             Ptr::<i8>::from_string_literal(b"0").with_c_str(|__s| {
-                (*__tmp_16.upgrade().deref())
-                    [..(*__tmp_16.upgrade().deref()).len().saturating_sub(1)]
+                (*__tmp_18.upgrade().deref())
+                    [..(*__tmp_18.upgrade().deref()).len().saturating_sub(1)]
                     == *__s
             })
         }
@@ -775,10 +785,10 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_17,) => {
+        (__tmp_19,) => {
             Ptr::<i8>::from_string_literal(b"1.500000").with_c_str(|__s| {
-                (*__tmp_17.upgrade().deref())
-                    [..(*__tmp_17.upgrade().deref()).len().saturating_sub(1)]
+                (*__tmp_19.upgrade().deref())
+                    [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
                     == *__s
             })
         }
@@ -792,10 +802,10 @@ fn main_0() -> i32 {
     ))
     .as_pointer(),)
     {
-        (__tmp_18,) => {
+        (__tmp_20,) => {
             Ptr::<i8>::from_string_literal(b"-0.250000").with_c_str(|__s| {
-                (*__tmp_18.upgrade().deref())
-                    [..(*__tmp_18.upgrade().deref()).len().saturating_sub(1)]
+                (*__tmp_20.upgrade().deref())
+                    [..(*__tmp_20.upgrade().deref()).len().saturating_sub(1)]
                     == *__s
             })
         }
@@ -823,10 +833,10 @@ fn main_0() -> i32 {
         ))
         .as_pointer(),)
         {
-            (__tmp_19,) => {
+            (__tmp_21,) => {
                 Ptr::<i8>::from_string_literal(b"-5").with_c_str(|__s| {
-                    (*__tmp_19.upgrade().deref())
-                        [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
+                    (*__tmp_21.upgrade().deref())
+                        [..(*__tmp_21.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 })
             }
@@ -840,10 +850,10 @@ fn main_0() -> i32 {
         ))
         .as_pointer(),)
         {
-            (__tmp_20,) => {
+            (__tmp_22,) => {
                 Ptr::<i8>::from_string_literal(b"15").with_c_str(|__s| {
-                    (*__tmp_20.upgrade().deref())
-                        [..(*__tmp_20.upgrade().deref()).len().saturating_sub(1)]
+                    (*__tmp_22.upgrade().deref())
+                        [..(*__tmp_22.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 })
             }

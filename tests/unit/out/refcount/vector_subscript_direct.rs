@@ -56,13 +56,10 @@ impl DefaultConstructible for Holder {
     }
 }
 pub fn push_and_index_0(v: Ptr<Vec<i32>>) -> i32 {
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
-        {
-            let __a1 = move_constructed(&__tmp_0.as_pointer());
-            v.with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
-        }
-    });
+    {
+        let __a1 = 42;
+        v.with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
+    };
     return ((((*v.upgrade().deref()).len()) as i32) - 1);
 }
 pub fn sum_ref_1(v: Ptr<Vec<i32>>) -> i32 {
@@ -118,13 +115,10 @@ fn main_0() -> i32 {
     DefaultConstructible::default_constructor(&h.as_pointer());
     (*h.borrow_mut()).values.resize_with(2_usize, || 0_i32);
     vec_elem!(h.as_pointer(), values, 1_usize).write(6);
-    ({
-        let __tmp_1: Value<Point> = Rc::new(RefCell::new(Point { x: 1, y: 2 }));
-        {
-            let __a1 = move_constructed(&(__tmp_1.as_pointer()));
-            (*h.borrow_mut()).points.push(__a1)
-        }
-    });
+    {
+        let __a1 = (Point { x: 1, y: 2 });
+        (*h.borrow_mut()).points.push(__a1)
+    };
     field!(vec_elem!(h.as_pointer(), points, 0_usize), y).write(5);
     assert!(((vec_elem!(h.as_pointer(), values, 1_usize).read()) == 6));
     assert!(
@@ -142,14 +136,14 @@ fn main_0() -> i32 {
     assert!((vec_elem!(h.as_pointer(), points, 0_usize).with(|__s| __s.x) == 7));
     let grid: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
     match (Rc::new(RefCell::new(vec![0; 3_usize])).as_pointer(),) {
-        (__tmp_2,) => {
-            let __a1 = move_constructed(&(__tmp_2).clone());
+        (__tmp_0,) => {
+            let __a1 = __tmp_0.with_mut(std::mem::take);
             (*grid.borrow_mut()).push(__a1)
         }
     };
     match (Rc::new(RefCell::new(vec![0; 3_usize])).as_pointer(),) {
-        (__tmp_3,) => {
-            let __a1 = move_constructed(&(__tmp_3).clone());
+        (__tmp_1,) => {
+            let __a1 = __tmp_1.with_mut(std::mem::take);
             (*grid.borrow_mut()).push(__a1)
         }
     };

@@ -27,7 +27,7 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_0,) => {
-            let __a1 = move_constructed(&(__tmp_0).clone());
+            let __a1 = __tmp_0.with_mut(|__v| std::mem::replace(__v, vec![0]));
             (*row.borrow_mut()).push(__a1)
         }
     };
@@ -39,7 +39,7 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_1,) => {
-            let __a1 = move_constructed(&(__tmp_1).clone());
+            let __a1 = __tmp_1.with_mut(|__v| std::mem::replace(__v, vec![0]));
             (*row.borrow_mut()).push(__a1)
         }
     };
@@ -53,7 +53,7 @@ fn main_0() -> i32 {
     .as_pointer(),)
     {
         (__tmp_2,) => {
-            let __a1 = move_constructed(&(__tmp_2).clone());
+            let __a1 = __tmp_2.with_mut(|__v| std::mem::replace(__v, vec![0]));
             (*row.borrow_mut()).push(__a1)
         }
     };
@@ -90,7 +90,7 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_4, __tmp_6) => {
-            let __a1 = move_constructed(&(__tmp_6).clone());
+            let __a1 = __tmp_6.with_mut(|__v| std::mem::replace(__v, vec![0]));
             __tmp_4.with_mut(|__v: &mut Vec<Vec<i8>>| __v.push(__a1))
         }
     };

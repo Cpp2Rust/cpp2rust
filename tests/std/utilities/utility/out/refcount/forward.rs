@@ -52,7 +52,7 @@ pub fn test_1() {
             y: 6,
         }));
     {
-        let __a1 = move_constructed(&element.as_pointer());
+        let __a1 = ({ (*element.borrow()) });
         points.push(__a1)
     };
     assert!((points[0_usize].x == 5) && (points[0_usize].y == 6));
@@ -94,7 +94,12 @@ pub fn test_2() {
         Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
     p10_move_constructor_AImpl::construct(&element.as_pointer(), { 2 });
     {
-        let __a1 = move_constructed(&element.as_pointer());
+        let __a1 = {
+            let __v: Value<p10_move_constructor_A> =
+                Rc::new(RefCell::new(<p10_move_constructor_A>::zero_init()));
+            MoveConstructible::move_constructor(&__v.as_pointer(), { element.as_pointer() });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
         values.push(__a1)
     };
     assert!((values[0_usize].value == 2));

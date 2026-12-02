@@ -79,7 +79,7 @@ unsafe fn main_0() -> i32 {
     }
     .clone();
     {
-        let __a1 = move_constructed_unsafe(&raw mut 3);
+        let __a1 = 3;
         v2.push(__a1)
     };
     assert!(((a) == (5)));

@@ -45,7 +45,7 @@ pub unsafe fn test_1() {
     let mut element: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 5, y: 6 };
     {
-        let __a1 = move_constructed_unsafe(&raw mut element);
+        let __a1 = element;
         points.push(__a1)
     };
     assert!(((points[(0_usize)].x) == (5)) && ((points[(0_usize)].y) == (6)));
@@ -86,7 +86,11 @@ pub unsafe fn test_2() {
     let mut element: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
     p10_move_constructor_A::construct(&mut element, { 2 });
     {
-        let __a1 = move_constructed_unsafe(&raw mut element);
+        let __a1 = {
+            let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut element });
+            __v
+        };
         values.push(__a1)
     };
     assert!(((values[(0_usize)].value) == (2)));

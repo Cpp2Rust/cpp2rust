@@ -25,15 +25,16 @@ pub fn print_moved_from_0(mut label: Ptr<i8>, from: Ptr<Vec<i8>>, to: Ptr<Vec<i8
     );
 }
 pub fn return_local_1() -> Vec<i8> {
-    let mut word: Vec<i8> = {
+    let word: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"returned local").to_c_bytes();
         __bytes.push(0);
         __bytes
-    };
-    return std::mem::take(&mut (word));
+    }));
+    return ({ std::mem::take(&mut (*word.borrow_mut())) });
 }
-pub fn return_parameter_2(mut word: Vec<i8>) -> Vec<i8> {
-    return std::mem::take(&mut word);
+pub fn return_parameter_2(word: Vec<i8>) -> Vec<i8> {
+    let word: Value<Vec<i8>> = Rc::new(RefCell::new(word));
+    return ({ std::mem::take(&mut (*word.borrow_mut())) });
 }
 pub fn return_reference_3(word: Ptr<Vec<i8>>) -> Vec<i8> {
     return word.with_mut(|__v| std::mem::replace(__v, vec![0]));

@@ -642,11 +642,11 @@ unsafe fn main_0() -> i32 {
         vec_.push(a0_clone)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut {
+        let __a1 = {
             let mut __v: Explicit = <Explicit>::zero_init();
             Explicit::construct(&mut __v, { 9 });
             __v
-        });
+        };
         vec_.push(__a1)
     };
     assert!(((vec_[(0_usize)].v) == (1)) && ((vec_[(1_usize)].v) == (9)));
@@ -698,7 +698,11 @@ unsafe fn main_0() -> i32 {
     );
     let mut bufs: Vec<Buffer> = Vec::new();
     {
-        let __a1 = move_constructed_unsafe(&raw mut r);
+        let __a1 = {
+            let mut __v: Buffer = <Buffer>::zero_init();
+            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut r });
+            __v
+        };
         bufs.push(__a1)
     };
     {
@@ -718,7 +722,7 @@ unsafe fn main_0() -> i32 {
     let mut o1: Owner = <Owner>::zero_init();
     DefaultConstructibleUnsafe::default_constructor(&mut o1);
     {
-        let __a1 = move_constructed_unsafe(&raw mut 5);
+        let __a1 = 5;
         o1.data.push(__a1)
     };
     o1.n = 5;
@@ -904,7 +908,7 @@ unsafe fn main_0() -> i32 {
         DefaultConstructibleUnsafe::default_constructor(&mut a3);
         a1.v = 3;
         {
-            let __a1 = move_constructed_unsafe(&raw mut 4);
+            let __a1 = 4;
             a1.w.push(__a1)
         };
         (unsafe { CopyAssignableUnsafe::copy_assign(&mut a2, &a1) });

@@ -74,7 +74,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_0: i32;
         {
-            let __a1 = move_constructed_unsafe(&raw mut 8);
+            let __a1 = 8;
             (*{
                 __tmp_0 = 1;
                 &raw mut (*m.subscript_move(

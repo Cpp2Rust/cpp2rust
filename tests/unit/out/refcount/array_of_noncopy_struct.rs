@@ -54,13 +54,10 @@ fn main_0() -> i32 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     });
     arr[(0) as usize].tag = 7;
-    ({
-        let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
-        {
-            let __a1 = move_constructed(&__tmp_0.as_pointer());
-            arr[(1) as usize].data.push(__a1)
-        }
-    });
+    {
+        let __a1 = 42;
+        arr[(1) as usize].data.push(__a1)
+    };
     assert!((arr[(0) as usize].tag == 7));
     assert!((arr[(1) as usize].data.len() == 1_usize));
     assert!((arr[(1) as usize].data[0_usize] == 42));

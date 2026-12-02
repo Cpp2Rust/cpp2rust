@@ -42,13 +42,13 @@ fn main_0() -> i32 {
     let v: Value<Vec<Ptr<i32>>> = Rc::new(RefCell::new(Vec::new()));
     match (Rc::new(RefCell::new(Ptr::alloc(2))).as_pointer(),) {
         (__tmp_0,) => {
-            let __a1 = move_constructed(&(__tmp_0).clone());
+            let __a1 = (__tmp_0.read());
             (*v.borrow_mut()).push(__a1)
         }
     };
     match (Rc::new(RefCell::new(Ptr::alloc(3))).as_pointer(),) {
         (__tmp_1,) => {
-            let __a1 = move_constructed(&(__tmp_1).clone());
+            let __a1 = (__tmp_1.read());
             (*v.borrow_mut()).push(__a1)
         }
     };

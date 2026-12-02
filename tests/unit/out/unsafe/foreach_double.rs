@@ -15,15 +15,15 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = move_constructed_unsafe(&raw mut 1);
+        let __a1 = 1;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 2);
+        let __a1 = 2;
         v.push(__a1)
     };
     {
-        let __a1 = move_constructed_unsafe(&raw mut 3);
+        let __a1 = 3;
         v.push(__a1)
     };
     let mut square: i32 = 0;
@@ -58,17 +58,17 @@ unsafe fn main_0() -> i32 {
     let mut m: Vec<Vec<i32>> = Vec::new();
     let mut v1: Vec<i32> = Vec::new();
     {
-        let __a1 = move_constructed_unsafe(&raw mut v1);
+        let __a1 = std::mem::take(&mut v1);
         m.push(__a1)
     };
     let mut v2: Vec<i32> = Vec::new();
     {
-        let __a1 = move_constructed_unsafe(&raw mut v2);
+        let __a1 = std::mem::take(&mut v2);
         m.push(__a1)
     };
     let mut v3: Vec<i32> = Vec::new();
     {
-        let __a1 = move_constructed_unsafe(&raw mut v3);
+        let __a1 = std::mem::take(&mut v3);
         m.push(__a1)
     };
     'loop_: for row in IterRange::new(m.begin(), m.end()) {

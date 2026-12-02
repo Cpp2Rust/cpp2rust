@@ -385,7 +385,7 @@ unsafe fn main_0() -> i32 {
     let mut e2: ExplicitOperatorCall = <ExplicitOperatorCall>::zero_init();
     DefaultConstructibleUnsafe::default_constructor(&mut e2);
     {
-        let __a1 = move_constructed_unsafe(&raw mut 5);
+        let __a1 = 5;
         e1.w.push(__a1)
     };
     (unsafe { CopyAssignableUnsafe::copy_assign(&mut e2, &e1) });

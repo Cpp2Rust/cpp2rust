@@ -65,10 +65,7 @@ unsafe fn main_0() -> i32 {
     let mut pd: *mut i32 = (&mut d.0 as *mut i32);
     let mut ps: *mut i32 = (&mut s.0 as *mut i32);
     {
-        d = (
-            move_constructed_unsafe(&raw mut (s).0),
-            move_constructed_unsafe(&raw mut (s).1),
-        );
+        d = std::mem::take(&mut s);
     };
     assert!(((*pd) == (3)));
     (*ps) = 5;
@@ -93,10 +90,7 @@ unsafe fn main_0() -> i32 {
     .1 = 7;
     assert!(((p.1) == (7)) && ((q.1) == (4)));
     (*{
-        d = (
-            move_constructed_unsafe(&raw mut (q).0),
-            move_constructed_unsafe(&raw mut (q).1),
-        );
+        d = std::mem::take(&mut q);
         &mut d
     })
     .0 = 8;
