@@ -15,11 +15,10 @@ use std::rc::Rc;
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct Inner {
     pub values: Vec<i32>,
 }
@@ -32,11 +31,10 @@ pub struct Inner {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,

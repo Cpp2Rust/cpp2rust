@@ -21,11 +21,10 @@ thread_local!(
     CppFrom,
     Destructible,
     Memberwise,
-    MoveAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(copy_assign, move_assign)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Elem {

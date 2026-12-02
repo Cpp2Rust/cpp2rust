@@ -458,10 +458,11 @@ pub fn test_19() {
     FnPtrArg,
     Destructible,
     Memberwise,
-    Movable,
+    MoveConstructible,
+    Swappable,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     #[offset(0)]
@@ -506,9 +507,18 @@ pub fn test_20() {
     assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Memberwise, Movable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    Swappable,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     #[offset(0)]
@@ -556,10 +566,11 @@ pub fn test_22() {
     FnPtrArg,
     Destructible,
     Memberwise,
-    Movable,
+    MoveConstructible,
+    Swappable,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 #[byte_size(4)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     #[offset(0)]
@@ -607,7 +618,18 @@ pub fn test_26() {
 thread_local!(
     pub static t_ctors_27: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+)]
+#[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl Default for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
@@ -639,7 +661,8 @@ pub fn test_28() {
 thread_local!(
     pub static ctor_calls_29: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     #[offset(0)]
@@ -711,9 +734,13 @@ impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     VaArg,
     FnPtrArg,
     Destructible,
-    Copyable,
+    Memberwise,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
     Default,
 )]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     #[offset(0)]

@@ -25,11 +25,10 @@ pub fn copy_0(mut copy_vector: Vec<i32>) {}
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(48)]
 pub struct Foo {
     #[offset(0)]

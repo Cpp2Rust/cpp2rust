@@ -16,11 +16,10 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     CppFromUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    MoveAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(copy_assign, move_assign)]
 #[cpp_from(i32, construct, value)]
 pub struct Elem {
     pub v: i32,

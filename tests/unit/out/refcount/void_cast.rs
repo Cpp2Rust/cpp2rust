@@ -17,11 +17,10 @@ pub fn unused_param_0(mut x: i32) {}
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct NonTrivial {
     #[offset(0)]

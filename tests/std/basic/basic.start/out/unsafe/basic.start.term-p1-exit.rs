@@ -7,7 +7,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MovableUnsafe,
+    Default,
+)]
+#[memberwise(copy_assign)]
 pub struct Tracker {
     pub tag: i32,
 }

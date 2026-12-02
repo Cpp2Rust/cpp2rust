@@ -76,8 +76,17 @@ pub static mut other_case_runs_5: std::cell::LazyCell<i32> =
 pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MovableUnsafe,
+    Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_into(i32, to_i32)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     pub value: i32,

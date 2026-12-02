@@ -78,7 +78,19 @@ impl Default for LifetimeTracked {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    Default,
+)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]

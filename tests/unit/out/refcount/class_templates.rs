@@ -16,11 +16,10 @@ use std::rc::{Rc, Weak};
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct MyContainer_int_ {
     #[offset(0)]
@@ -37,11 +36,10 @@ pub struct MyContainer_int_ {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct MyContainer_char_ {
     #[offset(0)]
@@ -58,11 +56,10 @@ pub struct MyContainer_char_ {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct MyContainer_float_ {
     #[offset(0)]

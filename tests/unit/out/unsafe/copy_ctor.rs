@@ -132,10 +132,11 @@ impl Clone for Ignored {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 pub struct Holder {
     pub c: Counted,
     pub arr: [Counted; 2],

@@ -168,10 +168,11 @@ impl Clone for CopyOnly {
     FnPtrArg,
     Destructible,
     Memberwise,
-    Movable,
+    MoveConstructible,
+    Swappable,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, copy_assign, move_assign)]
 #[byte_size(8)]
 pub struct CopyOnlyPair {
     #[offset(0)]

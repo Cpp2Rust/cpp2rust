@@ -15,10 +15,9 @@ use std::rc::Rc;
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct UserDefined {
     pub a: [i32; 1],
     pub v: Vec<i32>,

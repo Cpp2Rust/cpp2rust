@@ -16,11 +16,10 @@ use std::rc::{Rc, Weak};
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Inner {
     #[offset(0)]
@@ -37,10 +36,9 @@ pub struct Inner {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(56)]
 pub struct Outer {
     #[offset(0)]

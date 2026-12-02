@@ -68,11 +68,10 @@ impl Clone for Movable {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(48)]
 pub struct Holder {
     #[offset(0)]

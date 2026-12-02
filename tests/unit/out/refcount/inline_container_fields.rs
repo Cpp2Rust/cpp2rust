@@ -16,10 +16,9 @@ use std::rc::{Rc, Weak};
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(48)]
 pub struct Elem {
     #[offset(0)]
@@ -53,10 +52,9 @@ impl Default for Elem {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(88)]
 pub struct State {
     #[offset(0)]

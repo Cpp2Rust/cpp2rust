@@ -155,10 +155,11 @@ impl Clone for CopyOnly {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, copy_assign, move_assign)]
 pub struct CopyOnlyPair {
     #[destroy]
     pub x: CopyOnly,

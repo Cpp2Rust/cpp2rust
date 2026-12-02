@@ -119,10 +119,11 @@ impl Default for RefQualified {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, copy_assign, move_assign)]
 pub struct Holder {
     pub p: Partial,
     pub arr: [Partial; 2],
@@ -172,10 +173,11 @@ impl Clone for CopyCounted {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 pub struct HasCopyCounted {
     pub c: CopyCounted,
     pub arr: [CopyCounted; 2],

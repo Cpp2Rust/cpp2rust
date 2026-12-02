@@ -12,7 +12,19 @@ thread_local!(
 thread_local!(
     pub static last_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    Default,
+)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -25,8 +37,20 @@ impl Destructible for S {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    Default,
 )]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
@@ -162,12 +186,11 @@ fn main_0() -> i32 {
         let s: Value<S> = Rc::new(RefCell::new(S { v: 12 }));
         let _dtor_s =
             std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-        let __rhs = {
-            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            ({ make_2(Ptr::clone(&__v.as_pointer()), 13) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-        (*s.borrow_mut()) = __rhs;
+        ({
+            let _arg0: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+            ({ make_2(Ptr::clone(&_arg0.as_pointer()), 13) });
+            CopyAssignable::copy_assign(&s.as_pointer(), _arg0.as_pointer())
+        });
         assert!(
             ((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 13))
                 && ({ (*s.borrow()).v } == 13)
