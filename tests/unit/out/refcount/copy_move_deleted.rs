@@ -184,12 +184,12 @@ fn main_0() -> i32 {
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
-    fn copy_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
+    fn copy_assign(this: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }
 impl CopyConstructible for PrivateCopy {
-    fn copy_constructor(_: &Ptr<Self>, _: Ptr<Self>) {
+    fn copy_constructor(this: &Ptr<Self>, _: Ptr<Self>) {
         unreachable!("PrivateCopy::copy_constructor is never defined")
     }
 }

@@ -944,21 +944,21 @@ impl p4_1_pure_virtual_without_definition_HasPureVirtual
     }
 }
 impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    fn destroy(_: &Ptr<Self>) {
+    fn destroy(this: &Ptr<Self>) {
         unreachable!(
             "p9_destructor_not_potentially_invoked_HasUndefinedDestructor::destroy is never defined"
         )
     }
 }
 impl CopyConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    fn copy_constructor(_: &Ptr<Self>, _: Ptr<Self>) {
+    fn copy_constructor(this: &Ptr<Self>, _: Ptr<Self>) {
         unreachable!(
             "p9_unused_copy_constructor_HasUndefinedCopyCtor::copy_constructor is never defined"
         )
     }
 }
 impl CopyAssignable for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    fn copy_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
+    fn copy_assign(this: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
         unreachable!(
             "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
         )

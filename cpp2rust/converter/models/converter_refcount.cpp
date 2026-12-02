@@ -2360,7 +2360,7 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
     if (!RecordDerivesTriviallyCopyable(decl)) {
       union_attrs.emplace_back("Destructible");
     }
-    AddCopyAndMoveDerives(decl, union_attrs);
+    AddSpecialMemberDerives(decl, union_attrs);
     return union_attrs;
   }
 
@@ -2392,7 +2392,7 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
     attrs.emplace_back("Destructible");
   }
 
-  AddCopyAndMoveDerives(decl, attrs);
+  AddSpecialMemberDerives(decl, attrs);
 
   if (RecordDerivesDefault(decl)) {
     attrs.emplace_back("Default");
@@ -2404,9 +2404,9 @@ const char *ConverterRefCount::GetConversionTraitName() const {
   return "CppFrom";
 }
 
-const char *
-ConverterRefCount::GetCopyOrMoveTraitName(const RecordTrait &trait) const {
-  return trait.name;
+const RecordTraitSpelling &
+ConverterRefCount::GetRecordTraitSpelling(const RecordTrait &trait) const {
+  return trait.refcount;
 }
 
 bool ConverterRefCount::TypeDerivesDefault(clang::QualType qual_type) {

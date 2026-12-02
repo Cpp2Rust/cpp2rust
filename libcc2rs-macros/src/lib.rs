@@ -175,6 +175,16 @@ pub fn derive_zero_initialization_unsafe(input: TokenStream) -> TokenStream {
     initialization::expand_unsafe(input)
 }
 
+#[proc_macro_derive(DefaultConstructible)]
+pub fn derive_default_constructible(input: TokenStream) -> TokenStream {
+    constructor::expand_default_constructible(input, false)
+}
+
+#[proc_macro_derive(DefaultConstructibleUnsafe)]
+pub fn derive_default_constructible_unsafe(input: TokenStream) -> TokenStream {
+    constructor::expand_default_constructible(input, true)
+}
+
 #[proc_macro_derive(CopyConstructible)]
 pub fn derive_copy_constructible(input: TokenStream) -> TokenStream {
     constructor::expand(input, "copy", false, false)

@@ -32,6 +32,35 @@ pub fn expand_movable(input: TokenStream, is_unsafe: bool) -> TokenStream {
     quote!(#(#impls)* #swap).into()
 }
 
+pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    if is_unsafe {
+        quote! {
+            impl #impl_generics ::libcc2rs::DefaultConstructibleUnsafe for #name #ty_generics #where_clause {
+                unsafe fn default_constructor(&mut self) {
+                    unsafe {
+                        ::std::ptr::write(
+                            self,
+                            <Self as ::libcc2rs::ZeroInitializationUnsafe>::zero_init(),
+                        )
+                    }
+                }
+            }
+        }
+    } else {
+        quote! {
+            impl #impl_generics ::libcc2rs::DefaultConstructible for #name #ty_generics #where_clause {
+                fn default_constructor(this: &::libcc2rs::Ptr<Self>) {
+                    this.write(<Self as ::libcc2rs::ZeroInitialization>::zero_init());
+                }
+            }
+        }
+    }
+    .into()
+}
+
 pub fn expand_swappable(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     impl_swap(&input, is_unsafe).into()
@@ -237,6 +266,10 @@ pub fn expand_memberwise(input: TokenStream, is_unsafe: bool) -> TokenStream {
     }
     let mut impls = Vec::new();
     for method in methods {
+        if method == "default_constructor" {
+            impls.push(impl_memberwise_default(&input, is_unsafe));
+            continue;
+        }
         let (op, is_assign) = match method.to_string().as_str() {
             "copy_constructor" => ("copy", false),
             "move_constructor" => ("move", false),
@@ -251,6 +284,34 @@ pub fn expand_memberwise(input: TokenStream, is_unsafe: bool) -> TokenStream {
         impls.push(impl_memberwise(&input, op, is_assign, is_unsafe));
     }
     quote!(#(#impls)*).into()
+}
+
+fn impl_memberwise_default(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
+    let syn::Data::Struct(data) = &input.data else {
+        return syn::Error::new_spanned(input, "memberwise derives need a struct")
+            .to_compile_error();
+    };
+    let members: Vec<_> = data.fields.members().collect();
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    if is_unsafe {
+        let tr = quote!(::libcc2rs::DefaultConstructibleUnsafe);
+        return quote! {
+            impl #impl_generics #tr for #name #ty_generics #where_clause {
+                unsafe fn default_constructor(&mut self) {
+                    #(unsafe { #tr::default_constructor(&mut self.#members) };)*
+                }
+            }
+        };
+    }
+    let tr = quote!(::libcc2rs::DefaultConstructible);
+    quote! {
+        impl #impl_generics #tr for #name #ty_generics #where_clause {
+            fn default_constructor(this: &::libcc2rs::Ptr<Self>) {
+                #(#tr::default_constructor(&::libcc2rs::field_ptr!(this, #members));)*
+            }
+        }
+    }
 }
 
 fn impl_memberwise(

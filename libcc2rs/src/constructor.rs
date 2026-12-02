@@ -456,8 +456,54 @@ impl_default_by_default!(
     <> usize,
     <> f32,
     <> f64,
+    <> AnyPtr,
     <T> Ptr<T>,
+    <T> Option<T>,
+    <T> Vec<T>,
+    <K, V> std::collections::BTreeMap<K, V>,
 );
+
+impl<T: FnSig> DefaultConstructible for FnPtr<T> {
+    fn default_constructor(this: &Ptr<Self>) {
+        this.with_mut(|dst| *dst = <Self as ZeroInitialization>::zero_init());
+    }
+}
+
+impl<T: FnSig> DefaultConstructibleUnsafe for FnPtr<T> {
+    unsafe fn default_constructor(&mut self) {
+        unsafe { std::ptr::write(self, <Self as ZeroInitialization>::zero_init()) }
+    }
+}
+
+impl<T: DefaultConstructible + ByteRepr> DefaultConstructible for Box<[T]> {
+    fn default_constructor(this: &Ptr<Self>) {
+        let len = this.with(|elems| elems.len());
+        let dst = this.decay();
+        for i in 0..len {
+            T::default_constructor(&dst.offset(i));
+        }
+    }
+}
+
+impl<T: DefaultConstructibleUnsafe, const N: usize> DefaultConstructibleUnsafe for [T; N] {
+    unsafe fn default_constructor(&mut self) {
+        for elem in self.iter_mut() {
+            unsafe { elem.default_constructor() }
+        }
+    }
+}
+
+impl<T> DefaultConstructibleUnsafe for *mut T {
+    unsafe fn default_constructor(&mut self) {
+        unsafe { std::ptr::write(self, std::ptr::null_mut()) }
+    }
+}
+
+impl<T> DefaultConstructibleUnsafe for *const T {
+    unsafe fn default_constructor(&mut self) {
+        unsafe { std::ptr::write(self, std::ptr::null()) }
+    }
+}
 
 impl_trivial_copy_move!(
     (),

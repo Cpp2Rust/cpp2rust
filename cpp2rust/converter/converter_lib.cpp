@@ -578,6 +578,9 @@ const char *GetCopyOrMoveName(const clang::CXXMethodDecl *method) {
     if (ctor->isMoveConstructor()) {
       return "move_from";
     }
+    if (ctor->isDefaultConstructor() && ctor->getNumParams() == 0) {
+      return "default_constructor";
+    }
     return nullptr;
   }
   if (method->isCopyAssignmentOperator()) {
@@ -606,8 +609,14 @@ static bool IsTranslatedCopyAssignment(const clang::CXXMethodDecl *method);
 
 static bool IsTranslatedMoveAssignment(const clang::CXXMethodDecl *method);
 
-static bool IsTranslatedCopyOrMove(const clang::CXXMethodDecl *method) {
+static bool IsConvertibleImplicitMemberParent(const clang::CXXRecordDecl *decl);
+
+static bool IsTranslatedSpecialMember(const clang::CXXMethodDecl *method) {
   if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method)) {
+    if (ctor->isDefaultConstructor()) {
+      return !ctor->isUserProvided() && !ctor->getParent()->isUnion() &&
+             IsConvertibleImplicitMemberParent(ctor->getParent());
+    }
     return IsConvertibleCopyOrMoveConstructor(ctor);
   }
   return method->isCopyAssignmentOperator()
@@ -633,12 +642,15 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   const char *name = GetCopyOrMoveName(method);
   if (!name || method->isDeleted() || method->isVirtual() ||
       !CanUseCopyOrMoveName(method, name) ||
-      (!IsUserWrittenMember(method) && !IsTranslatedCopyOrMove(method))) {
+      (!IsUserWrittenMember(method) && !IsTranslatedSpecialMember(method))) {
     return nullptr;
   }
   auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
   if (!ctor && !method->getReturnType()->isLValueReferenceType()) {
     return nullptr;
+  }
+  if (ctor && ctor->isDefaultConstructor()) {
+    return &kDefaultConstructible;
   }
   auto param = method->getParamDecl(0)->getType();
   bool is_copy =
@@ -654,6 +666,10 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
 }
 
 bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method) {
+  if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
+      ctor && ctor->isDefaultConstructor() && !ctor->isTrivial()) {
+    return false;
+  }
   return !method->isUserProvided() && GetRecordTrait(method);
 }
 
@@ -708,35 +724,11 @@ bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor) {
           HasFieldWithCopyConstructor(ctor->getParent()));
 }
 
-// Whether default-initializing a field of decl runs a translated constructor,
-// which receives the field in place.
-static bool HasFieldWithDefaultConstructor(const clang::CXXRecordDecl *decl) {
-  for (const auto *field : decl->fields()) {
-    if (auto *init = field->getInClassInitializer()) {
-      if (GetPlacementInitializer(init)) {
-        return true;
-      }
-      continue;
-    }
-    auto *record = field->getType()->getAsCXXRecordDecl();
-    if (!record || !record->hasDefinition() || !IsUserDefinedDecl(record) ||
-        record->isLambda()) {
-      continue;
-    }
-    if (record->hasUserProvidedDefaultConstructor() ||
-        (IsConvertibleImplicitMemberParent(record) &&
-         HasFieldWithDefaultConstructor(record))) {
-      return true;
-    }
-  }
-  return false;
-}
-
 bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor) {
   return ctor->isDefaultConstructor() && !ctor->isUserProvided() &&
          !ctor->isDeleted() &&
          IsConvertibleImplicitMemberParent(ctor->getParent()) &&
-         HasFieldWithDefaultConstructor(ctor->getParent());
+         !ctor->isTrivial();
 }
 
 // Whether moving a field of decl isn't a copy: the field is a record with a
@@ -1243,6 +1235,23 @@ GetUserDefinedDefaultConstructor(const clang::CXXRecordDecl *decl) {
     if (c->isUserProvided() && c->isDefaultConstructor() && c->hasBody() &&
         std::ranges::all_of(c->parameters(), HasUsableDefaultArg)) {
       return c;
+    }
+  }
+  return nullptr;
+}
+
+clang::CXXConstructorDecl *
+GetConvertedDefaultConstructor(const clang::RecordDecl *decl) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  if (!cxx || cxx->isUnion()) {
+    return nullptr;
+  }
+  if (auto *ctor = GetUserDefinedDefaultConstructor(cxx)) {
+    return ctor;
+  }
+  for (auto *ctor : cxx->ctors()) {
+    if (IsConvertibleDefaultConstructor(ctor)) {
+      return ctor;
     }
   }
   return nullptr;
