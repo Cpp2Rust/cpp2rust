@@ -38,7 +38,7 @@ bool IsFlatVec(clang::QualType type) {
 // and iterators translated to pointers, unless they have a destructor, which
 // is called with a pointer to them.
 bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
-  auto type = decl->getType();
+  auto type = GetConvertedVarType(decl);
   if (IsFlatVec(type)) {
     // Vectors are flat Vecs.
   } else if (type->isConstantArrayType()) {

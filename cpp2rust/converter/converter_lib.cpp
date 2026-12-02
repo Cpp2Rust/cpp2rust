@@ -1882,11 +1882,23 @@ const clang::FieldDecl *AsLambdaCaptureThis(const clang::FunctionDecl *fn) {
   return nullptr;
 }
 
+clang::QualType GetPassedParamType(const clang::ASTContext &ctx,
+                                   clang::QualType type) {
+  return UsesReturnSlot(type) ? ctx.getLValueReferenceType(type) : type;
+}
+
+clang::QualType GetConvertedVarType(const clang::ValueDecl *decl) {
+  if (clang::isa<clang::ParmVarDecl>(decl)) {
+    return GetPassedParamType(decl->getASTContext(), decl->getType());
+  }
+  return decl->getType();
+}
+
 clang::QualType GetDeclRefType(const clang::FunctionDecl *fn,
                                const clang::Expr *expr,
                                const clang::ValueDecl *decl) {
   auto field = AsLambdaCaptureField(fn, expr);
-  return field ? field->getType() : decl->getType();
+  return field ? field->getType() : GetConvertedVarType(decl);
 }
 
 bool IsUserOperatorCall(const clang::CXXOperatorCallExpr *expr) {

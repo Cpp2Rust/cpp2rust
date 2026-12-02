@@ -930,7 +930,7 @@ void ConverterRefCount::EmitFunctionPreamble(clang::FunctionDecl *decl) {
   }
   for (auto *param : DefinitionParameters(decl)) {
     // Unboxed parameters are used in place.
-    if (param->getType()->isReferenceType() || IsUnboxedVar(param)) {
+    if (GetConvertedVarType(param)->isReferenceType() || IsUnboxedVar(param)) {
       continue;
     }
     auto name = GetNamedDeclAsString(param);

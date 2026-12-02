@@ -353,6 +353,11 @@ clang::Expr *AsLambdaUncapturedConstant(const clang::FunctionDecl *fn,
 
 const clang::FieldDecl *AsLambdaCaptureThis(const clang::FunctionDecl *fn);
 
+clang::QualType GetPassedParamType(const clang::ASTContext &ctx,
+                                   clang::QualType type);
+
+clang::QualType GetConvertedVarType(const clang::ValueDecl *decl);
+
 clang::QualType GetDeclRefType(const clang::FunctionDecl *fn,
                                const clang::Expr *expr,
                                const clang::ValueDecl *decl);
