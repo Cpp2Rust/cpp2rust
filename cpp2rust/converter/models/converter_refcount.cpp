@@ -485,8 +485,14 @@ std::string ConverterRefCount::ConvertTemporaryPointer(
   if (KeepsTemporaryOwner(expr)) {
     return Converter::ConvertTemporaryPointer(expr, implicit_convert_to);
   }
-  return std::format("Rc::new(RefCell::new({})).as_pointer()",
-                     ConvertFreshRValue(expr, implicit_convert_to));
+  // The borrows of the value end before the temporary is used, which the
+  // temporaries of a match would otherwise keep.
+  bool outer_borrows = std::exchange(borrows_, false);
+  auto value = ConvertFreshRValue(expr, implicit_convert_to);
+  if (std::exchange(borrows_, outer_borrows)) {
+    value = std::format("{{ {} }}", value);
+  }
+  return std::format("Rc::new(RefCell::new({})).as_pointer()", value);
 }
 
 std::string ConverterRefCount::ConvertFresh(
@@ -693,24 +699,6 @@ void ConverterRefCount::ConvertOrdAndPartialOrdTraits(
   emit("CppEq", "equal", GetEqBody(decl, eq, lt, cmp, "__lhs", "__rhs"));
 }
 
-std::string ConverterRefCount::GetShallowCopy(const clang::RecordDecl *decl,
-                                              std::string_view src) {
-  std::string fields;
-  for (auto *field : decl->fields()) {
-    auto name = GetNamedDeclAsString(field);
-    auto value = std::format("{}.{}", src, name);
-    // Fields are copied without running their copy constructors.
-    if (auto *record = field->getType()->getAsRecordDecl();
-        record && IsUserDefinedDecl(record)) {
-      value = GetShallowCopy(record, value);
-    } else {
-      value += ".clone()";
-    }
-    fields += std::format("{}: {},", name, value);
-  }
-  return std::format("{} {{ {} }}", GetRecordName(decl), fields);
-}
-
 // Whether decl is copied by copying its bytes or the pointers it holds.
 static bool IsClonedShallowly(const clang::RecordDecl *decl) {
   return decl->isUnion() || (HasDefaultedCopyConstructor(decl) &&
@@ -736,6 +724,9 @@ static bool HasDefaultedBaseCopies(const clang::CXXRecordDecl *decl) {
 }
 
 bool ConverterRefCount::RecordDerivesClone(const clang::RecordDecl *decl) {
+  if (HasUserCopyConstructor(decl)) {
+    return false;
+  }
   if (IsClonedShallowly(decl)) {
     return true;
   }
@@ -760,45 +751,6 @@ bool ConverterRefCount::RecordDerivesCopyTrait(const clang::RecordDecl *decl) {
   return llvm::all_of(decl->fields(), [&](const clang::FieldDecl *field) {
     return TypeIsCopyable(field->getType());
   });
-}
-
-void ConverterRefCount::AddCloneTrait(const clang::RecordDecl *decl) {
-  if (RecordDerivesClone(decl) || !RecordImplementsClone(decl)) {
-    return;
-  }
-
-  auto record_name = GetRecordName(decl);
-  auto *cxx = clang::cast<clang::CXXRecordDecl>(decl);
-  StrCat(keyword::kImpl, "Clone for", record_name, '{');
-  StrCat("fn clone(&self) -> Self {");
-
-  if (auto *ctor = GetUserDefinedCopyConstructor(cxx)) {
-    PushConversionKind push(*this, ConversionKind::FullRefCount);
-    StrCat(std::format("let __src: Value<{}> = {};", record_name,
-                       BoxValue(GetShallowCopy(decl, "self"))));
-    StrCat(CreatePlacementStorage(record_name));
-    StrCat(std::format("{}::{}({}, __src.as_pointer());",
-                       GetConstructorPath(ctor), GetCtorName(ctor),
-                       GetPlacementReceiver()));
-    StrCat(TakePlacementValue());
-  } else {
-    for (auto ctor : cxx->ctors()) {
-      if (ctor->isCopyConstructor()) {
-        PushConversionKind push(*this, ConversionKind::FullRefCount);
-        StrCat(std::format("let __src: Value<{}> = {};", record_name,
-                           BoxValue(GetShallowCopy(decl, "self"))));
-        StrCat(CreatePlacementStorage(record_name));
-        StrCat(std::format("{}::{}({}, __src.as_pointer());",
-                           GetConstructorPath(ctor), GetCtorName(ctor),
-                           GetPlacementReceiver()));
-        StrCat(TakePlacementValue());
-        break;
-      }
-    }
-  }
-
-  StrCat('}');
-  StrCat('}');
 }
 
 void ConverterRefCount::AddDefaultTrait(const clang::RecordDecl *decl) {
@@ -842,7 +794,6 @@ void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
     }
   }
 
-  AddCloneTrait(decl);
   AddDefaultTrait(decl);
 }
 
@@ -1129,13 +1080,21 @@ void ConverterRefCount::ConvertDeclRefValue(clang::Expr *expr,
 
   const auto decl_t = GetDeclRefType(curr_function_, expr, decl);
   bool is_global_value = false;
-  if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
-      var && IsGlobalVar(var)) {
+  auto *var = clang::dyn_cast<clang::VarDecl>(decl);
+  bool is_global = var && IsGlobalVar(var);
+  if (is_global) {
     if (decl_t->isReferenceType()) {
       str += ".with(Ptr::clone)";
     } else {
       is_global_value = true;
     }
+  }
+
+  // A local variable operand of the assign macro is named, a Value or a Ptr.
+  bool named_object =
+      isAddrOf() && expr == object_operand_ && var && !is_global;
+  if (named_object) {
+    object_operand_ = nullptr;
   }
 
   if (auto *ref = decl_t->getAs<clang::ReferenceType>()) {
@@ -1176,6 +1135,8 @@ void ConverterRefCount::ConvertDeclRefValue(clang::Expr *expr,
     if (is_global_value) {
       StrCat(std::format("{}.with(|v| v{})", std::move(str),
                          AsPointerMethod(decl_t)));
+    } else if (named_object) {
+      StrCat(str);
     } else {
       StrCat(str, AsPointerMethod(decl_t));
     }
@@ -2375,7 +2336,7 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
   attrs.emplace_back("ByteRepr");
   attrs.emplace_back("ZeroInitialization");
 
-  if (RecordImplementsClone(decl)) {
+  if (RecordImplementsClone(decl) && !HasUserCopyConstructor(decl)) {
     attrs.emplace_back("VaArg");
   }
   attrs.emplace_back("FnPtrArg");
@@ -3179,6 +3140,11 @@ ConverterRefCount::ConvertMoveThroughPointer(clang::QualType type,
   return std::format("cpp_move!({})", ptr);
 }
 
+std::string
+ConverterRefCount::ConvertCopyThroughPointer(const std::string &ptr) {
+  return std::format("copy_constructed({})", ptr);
+}
+
 std::string ConverterRefCount::ConvertTake(clang::Expr *arg) {
   auto moved_from =
       IsImplicitReturnMove(arg) ? "" : GetMovedFromValue(arg->getType());
@@ -3790,6 +3756,27 @@ ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
                        GetNamedDeclAsString(field));
   }
   return out;
+}
+
+const char *ConverterRefCount::GetObjectMacro() const { return "object!"; }
+
+const char *ConverterRefCount::GetAssignMacro() const { return "assign!"; }
+
+std::string ConverterRefCount::ConvertObjectOperand(clang::Expr *expr,
+                                                    bool is_arrow) {
+  if (is_arrow) {
+    return std::format("*{}", ConvertRValue(expr));
+  }
+  // A variable is named, and any other object is reached from its pointer.
+  ScopedValue operand(object_operand_, expr->IgnoreParenNoopCasts(ctx_));
+  auto ptr = ConvertPointer(expr);
+  return object_operand_ ? std::format("*{}", ptr) : ptr;
+}
+
+std::string
+ConverterRefCount::GetAssignmentTraitSignature(const RecordTrait &trait) const {
+  return std::format("fn {}(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self>",
+                     trait.method);
 }
 
 const char *ConverterRefCount::GetConstructorSelf() const {

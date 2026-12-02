@@ -68,8 +68,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    SImpl::construct(&s.as_pointer(), { 2 });
+    object!(s, S(2));
     assert!((({ sum_0(s.as_pointer(),) }) == 7));
     assert!((({ shuffle_1(3,) }) == 10));
     let t: Value<T> = Rc::new(RefCell::new(T {
@@ -79,21 +78,16 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn shuffle_1(mut x: i32) -> i32 {
-    let a: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    SImpl::construct(&a.as_pointer(), { x });
-    let b: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    MoveConstructible::move_constructor(&b.as_pointer(), { a.as_pointer() });
+    object!(a, S(x));
+    object!(b, S, Moved(a.as_pointer()));
     assert!(({ (*a.borrow()).v.is_empty() }));
-    let c: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    SImpl::construct(&c.as_pointer(), { 1 });
-    ({ MoveAssignable::move_assign(&c.as_pointer(), b.as_pointer()) });
+    object!(c, S(1));
+    assign!(c = Moved(b));
     assert!(({ (*b.borrow()).v.is_empty() }));
     let t: Value<T> = Rc::new(RefCell::new(T { v: Vec::from([1]) }));
-    let u: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
-    MoveConstructible::move_constructor(&u.as_pointer(), { t.as_pointer() });
-    let w: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
-    DefaultConstructible::default_constructor(&w.as_pointer());
-    ({ MoveAssignable::move_assign(&w.as_pointer(), u.as_pointer()) });
+    object!(u, T, Moved(t.as_pointer()));
+    object!(w, T);
+    assign!(w = Moved(u));
     assert!(
         ((({ TImpl::size(&t.as_pointer(),) }) == 0) && (({ TImpl::size(&u.as_pointer(),) }) == 0))
             && (({ TImpl::size(&w.as_pointer(),) }) == 1)
@@ -104,9 +98,14 @@ pub trait SImpl {
     fn construct(&self, x: i32);
 }
 impl SImpl for Ptr<S> {
-    fn construct(&self, mut x: i32) {
-        field!((*self), v).write(vec![x; (x as usize)]);
-        field!((*self), n).write(Box::new([x, (x + 1)]));
+    fn construct(&self, x: i32) {
+        let x: Value<i32> = Rc::new(RefCell::new(x));
+        field!((*self), v).write(
+            (0..({ ((*x.borrow()) as usize) }))
+                .map(|_| copy_constructed(x.as_pointer().clone()))
+                .collect(),
+        );
+        field!((*self), n).write(Box::new([(*x.borrow()), ((*x.borrow()) + 1)]));
     }
 }
 pub trait TImpl {

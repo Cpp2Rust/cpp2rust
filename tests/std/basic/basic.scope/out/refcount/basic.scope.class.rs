@@ -26,10 +26,7 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
     }
 }
 pub fn test_1() {
-    let object: Value<p1_member_hides_namespace_variable_HasBalance> = Rc::new(RefCell::new(
-        <p1_member_hides_namespace_variable_HasBalance>::zero_init(),
-    ));
-    DefaultConstructible::default_constructor(&object.as_pointer());
+    object!(object, p1_member_hides_namespace_variable_HasBalance);
     assert!(
         (({
             p1_member_hides_namespace_variable_HasBalanceImpl::deposit(&object.as_pointer(), 3)
@@ -75,10 +72,10 @@ thread_local!(
 );
 pub fn test_5() {
     assert!((total_4.with(|rc| *rc.borrow()) == 7));
-    let object: Value<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal> = Rc::new(
-        RefCell::new(<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::zero_init()),
+    object!(
+        object,
+        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal
     );
-    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p1_out_of_class_definition_is_in_class_scope_HasStaticTotalImpl::add(

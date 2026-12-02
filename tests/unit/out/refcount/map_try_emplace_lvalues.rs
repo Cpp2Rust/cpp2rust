@@ -378,7 +378,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                 Rc::new(RefCell::new({
                     let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                    ItemImpl::construct_1(&__v.as_pointer(), { counter.as_pointer() }, { 3 });
+                    ItemImpl::construct_1(&__v.as_pointer(), counter.as_pointer(), 3);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })),
             )
@@ -406,7 +406,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                         Rc::new(RefCell::new({
                             let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                            ItemImpl::construct_1(&__v.as_pointer(), { (__tmp_9).clone() }, { 2 });
+                            ItemImpl::construct_1(&__v.as_pointer(), (__tmp_9).clone(), 2);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
                     )
@@ -444,7 +444,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                         Rc::new(RefCell::new({
                             let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                            ItemImpl::construct_1(&__v.as_pointer(), { (__tmp_11).clone() }, { 2 });
+                            ItemImpl::construct_1(&__v.as_pointer(), (__tmp_11).clone(), 2);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
                     )
@@ -479,7 +479,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                         Rc::new(RefCell::new({
                             let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                            ItemImpl::construct_1(&__v.as_pointer(), { (__tmp_13).clone() }, { 2 });
+                            ItemImpl::construct_1(&__v.as_pointer(), (__tmp_13).clone(), 2);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
                     )
@@ -515,7 +515,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                         Rc::new(RefCell::new({
                             let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                            ItemImpl::construct_1(&__v.as_pointer(), { (__tmp_16).clone() }, { 2 });
+                            ItemImpl::construct_1(&__v.as_pointer(), (__tmp_16).clone(), 2);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
                     )
@@ -560,7 +560,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                     Rc::new(RefCell::new({
                         let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                        ItemImpl::construct_1(&__v.as_pointer(), { (__tmp_19).clone() }, { 3 });
+                        ItemImpl::construct_1(&__v.as_pointer(), (__tmp_19).clone(), 3);
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     })),
                 )
@@ -591,7 +591,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                     Rc::new(RefCell::new({
                         let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                        ItemImpl::construct_1(&__v.as_pointer(), { (__tmp_21).clone() }, { 3 });
+                        ItemImpl::construct_1(&__v.as_pointer(), (__tmp_21).clone(), 3);
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     })),
                 )
@@ -622,7 +622,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                     Rc::new(RefCell::new({
                         let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                        ItemImpl::construct_1(&__v.as_pointer(), { (__tmp_24).clone() }, { 3 });
+                        ItemImpl::construct_1(&__v.as_pointer(), (__tmp_24).clone(), 3);
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     })),
                 )
@@ -661,7 +661,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                     Rc::new(RefCell::new({
                         let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                        ItemImpl::construct_1(&__v.as_pointer(), { (__tmp_27).clone() }, { 3 });
+                        ItemImpl::construct_1(&__v.as_pointer(), (__tmp_27).clone(), 3);
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     })),
                 )
@@ -702,7 +702,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                     Rc::new(RefCell::new({
                         let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                        ItemImpl::construct_1(&__v.as_pointer(), { (__tmp_30).clone() }, { 3 });
+                        ItemImpl::construct_1(&__v.as_pointer(), (__tmp_30).clone(), 3);
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     })),
                 )
@@ -729,7 +729,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                     Rc::new(RefCell::new({
                         let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                        ItemImpl::construct_1(&__v.as_pointer(), { (__tmp_33).clone() }, { 3 });
+                        ItemImpl::construct_1(&__v.as_pointer(), (__tmp_33).clone(), 3);
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     })),
                 )
@@ -1248,8 +1248,8 @@ fn main_0() -> i32 {
                                                         );
                                                         ItemImpl::construct_1(
                                                             &__v.as_pointer(),
-                                                            { (__tmp_61).clone() },
-                                                            { 2 },
+                                                            (__tmp_61).clone(),
+                                                            2,
                                                         );
                                                         Rc::try_unwrap(__v)
                                                             .ok()
@@ -1301,8 +1301,8 @@ fn main_0() -> i32 {
                                                         );
                                                         ItemImpl::construct_1(
                                                             &__v.as_pointer(),
-                                                            { (__tmp_64).clone() },
-                                                            { 2 },
+                                                            (__tmp_64).clone(),
+                                                            2,
                                                         );
                                                         Rc::try_unwrap(__v)
                                                             .ok()
@@ -1354,8 +1354,8 @@ fn main_0() -> i32 {
                                                         );
                                                         ItemImpl::construct_1(
                                                             &__v.as_pointer(),
-                                                            { (__tmp_69).clone() },
-                                                            { 2 },
+                                                            (__tmp_69).clone(),
+                                                            2,
                                                         );
                                                         Rc::try_unwrap(__v)
                                                             .ok()
@@ -1616,9 +1616,10 @@ fn main_0() -> i32 {
                                                 Rc::new(RefCell::new({
                                                     let __v: Value<Held> =
                                                         Rc::new(RefCell::new(<Held>::zero_init()));
-                                                    HeldImpl::construct_1(&__v.as_pointer(), {
-                                                        ordinary.as_pointer()
-                                                    });
+                                                    HeldImpl::construct_1(
+                                                        &__v.as_pointer(),
+                                                        ordinary.as_pointer(),
+                                                    );
                                                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                                                 })),
                                             )
@@ -1670,7 +1671,7 @@ fn main_0() -> i32 {
                                                             );
                                                             HeldImpl::construct_1(
                                                                 &__v.as_pointer(),
-                                                                { (__tmp_83).clone() },
+                                                                (__tmp_83).clone(),
                                                             );
                                                             Rc::try_unwrap(__v)
                                                                 .ok()
@@ -1725,8 +1726,8 @@ fn main_0() -> i32 {
                                                         Rc::new(RefCell::new(<Held>::zero_init()));
                                                     HeldImpl::construct_2(
                                                         &__v.as_pointer(),
-                                                        { ordinary_array.decay() },
-                                                        { 0 },
+                                                        ordinary_array.decay(),
+                                                        0,
                                                     );
                                                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                                                 })),
@@ -1778,8 +1779,8 @@ fn main_0() -> i32 {
                                                             );
                                                             HeldImpl::construct_2(
                                                                 &__v.as_pointer(),
-                                                                { (__tmp_88).clone() },
-                                                                { 0 },
+                                                                (__tmp_88).clone(),
+                                                                0,
                                                             );
                                                             Rc::try_unwrap(__v)
                                                                 .ok()
@@ -2105,9 +2106,10 @@ fn main_0() -> i32 {
                                                 Rc::new(RefCell::new({
                                                     let __v: Value<Held> =
                                                         Rc::new(RefCell::new(<Held>::zero_init()));
-                                                    HeldImpl::construct_1(&__v.as_pointer(), {
-                                                        ordinary.as_pointer()
-                                                    });
+                                                    HeldImpl::construct_1(
+                                                        &__v.as_pointer(),
+                                                        ordinary.as_pointer(),
+                                                    );
                                                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                                                 })),
                                             )
@@ -2178,7 +2180,7 @@ fn main_0() -> i32 {
                                                             );
                                                             HeldImpl::construct_1(
                                                                 &__v.as_pointer(),
-                                                                { (__tmp_105).clone() },
+                                                                (__tmp_105).clone(),
                                                             );
                                                             Rc::try_unwrap(__v)
                                                                 .ok()
@@ -2244,7 +2246,7 @@ fn main_0() -> i32 {
                                                             );
                                                             HeldImpl::construct_1(
                                                                 &__v.as_pointer(),
-                                                                { (__tmp_108).clone() },
+                                                                (__tmp_108).clone(),
                                                             );
                                                             Rc::try_unwrap(__v)
                                                                 .ok()

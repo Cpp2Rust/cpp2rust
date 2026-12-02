@@ -26,6 +26,20 @@ pub trait DefaultConstructible: Sized {
 
 pub trait MoveConstructible: Sized {
     fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>);
+
+    // Pushes to the vector that v points to an element that the move
+    // constructor constructs in place from src. A type that moves by Clone, or
+    // by take, pushes the moved value.
+    fn push_moved(v: &Ptr<Vec<Self>>, src: Ptr<Self>)
+    where
+        Self: ZeroInitialization + ByteRepr,
+    {
+        let i = v.with_mut(|elems| {
+            elems.push(Self::zero_init());
+            elems.len() - 1
+        });
+        Self::move_constructor(&v.decay().offset(i), src);
+    }
 }
 
 pub trait TriviallyMoveConstructible: MoveConstructible {
@@ -34,6 +48,40 @@ pub trait TriviallyMoveConstructible: MoveConstructible {
 
 pub trait CopyConstructible: MoveConstructible {
     fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>);
+
+    // A copy of the value that src points to, made by the copy constructor,
+    // which a type with Clone clones.
+    fn copied(src: Ptr<Self>) -> Self
+    where
+        Self: ZeroInitialization,
+    {
+        crate::swap::copy_constructed_in_storage(src)
+    }
+
+    // Pushes to the vector that v points to an element that the copy
+    // constructor constructs in place from src. A type with Clone pushes a
+    // clone.
+    fn push_copied(v: &Ptr<Vec<Self>>, src: Ptr<Self>)
+    where
+        Self: ZeroInitialization + ByteRepr,
+    {
+        let i = v.with_mut(|elems| {
+            elems.push(Self::zero_init());
+            elems.len() - 1
+        });
+        Self::copy_constructor(&v.decay().offset(i), src);
+    }
+
+    // A copy of the elements of the vector that src points to, made by the
+    // copy constructor, which a type with Clone clones.
+    fn copied_elems(src: &Ptr<Vec<Self>>) -> Vec<Self>
+    where
+        Self: ZeroInitialization + ByteRepr,
+    {
+        let len = src.with(|elems| elems.len());
+        let elems = src.decay();
+        (0..len).map(|i| Self::copied(elems.offset(i))).collect()
+    }
 }
 
 pub trait TriviallyCopyConstructible: CopyConstructible {
@@ -201,6 +249,19 @@ macro_rules! impl_copy_by_clone {
             fn copy_constructor(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) {
                 this.write(src.with(Self::clone));
             }
+
+            fn copied(src: $crate::Ptr<Self>) -> Self {
+                src.with(Self::clone)
+            }
+
+            fn copied_elems(src: &$crate::Ptr<Vec<Self>>) -> Vec<Self> {
+                src.with(|elems| elems.clone())
+            }
+
+            fn push_copied(v: &$crate::Ptr<Vec<Self>>, src: $crate::Ptr<Self>) {
+                let value = src.with(Self::clone);
+                v.with_mut(|elems| elems.push(value));
+            }
         }
 
         impl<$($param),*> $crate::CopyAssignable for $ty
@@ -243,6 +304,11 @@ macro_rules! impl_move_by_clone {
         {
             fn move_constructor(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) {
                 this.write(src.with(Self::clone));
+            }
+
+            fn push_moved(v: &$crate::Ptr<Vec<Self>>, src: $crate::Ptr<Self>) {
+                let value = src.with(Self::clone);
+                v.with_mut(|elems| elems.push(value));
             }
         }
 
@@ -392,6 +458,11 @@ macro_rules! impl_move_by_take {
             fn move_constructor(this: &$crate::Ptr<Self>, src: $crate::Ptr<Self>) {
                 let value = src.with_mut(std::mem::take);
                 this.with_mut(|dst| *dst = value);
+            }
+
+            fn push_moved(v: &$crate::Ptr<Vec<Self>>, src: $crate::Ptr<Self>) {
+                let value = src.with_mut(std::mem::take);
+                v.with_mut(|elems| elems.push(value));
             }
         }
 

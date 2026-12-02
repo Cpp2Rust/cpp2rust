@@ -36,11 +36,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = <S>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut s);
+    object_unsafe!(s, S);
     {
-        let __a1 = 1;
-        s.v.push(__a1)
+        let mut __tmp_0: i32 = 1;
+        s.v.push_moved(&mut __tmp_0)
     };
     'loop_: for e in IterRange::new(s.v.begin(), s.v.end()) {
         let mut e: i32 = (*e.iter_deref());

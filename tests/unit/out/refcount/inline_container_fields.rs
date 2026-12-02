@@ -150,15 +150,24 @@ pub fn fill_1(mut s: Ptr<State>) {
             'for_body: {
                 field!(vec_elem!(s, elems, (i as usize)), id).write(i);
                 index!(field!(vec_elem!(s, elems, (i as usize)), hist), i).write((10 * i));
-                field!(vec_elem!(s, elems, (i as usize)), coeffs)
-                    .with_mut(|__v: &mut Vec<i16>| __v.resize(4_usize, (i as i16)));
+                ({
+                    let __tmp_0: Value<i16> = Rc::new(RefCell::new((i as i16)));
+                    field!(vec_elem!(s, elems, (i as usize)), coeffs).with_mut(
+                        |__v: &mut Vec<i16>| {
+                            __v.resize_with(4_usize, || {
+                                copy_constructed(__tmp_0.as_pointer().clone())
+                            })
+                        },
+                    )
+                });
             }
             i.prefix_inc();
         }
     }
-    {
-        let __a1 = Vec::from([1, 2, 3]);
-        field!(s, rows).with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__a1))
+    match (Rc::new(RefCell::new(Vec::from([1, 2, 3]))).as_pointer(),) {
+        (__tmp_1,) => {
+            MoveConstructible::push_moved(&field_ref!(s, rows).as_pointer(), (__tmp_1).clone())
+        }
     };
 }
 thread_local!(
@@ -173,7 +182,7 @@ thread_local!(
 thread_local!(
     pub static move_assigns_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Swappable)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable)]
 #[byte_size(4)]
 pub struct Counted {
     #[offset(0)]
@@ -210,14 +219,6 @@ impl MoveAssignable for Counted {
         field!(o, v).write(-1_i32);
         (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
         return (*this).clone();
-    }
-}
-impl Clone for Counted {
-    fn clone(&self) -> Self {
-        let __src: Value<Counted> = Rc::new(RefCell::new(Counted { v: self.v.clone() }));
-        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 impl Default for Counted {
@@ -320,10 +321,10 @@ fn main_0() -> i32 {
         })
     });
     assert!(((index!(field!(vec_elem!(t.as_pointer(), elems, 0_usize), hist), 3).read()) == 11));
-    {
-        let a0_clone = (*vec_elem!(p, elems, 2_usize).upgrade().deref()).clone();
-        field!(p, elems).with_mut(|__v: &mut Vec<Elem>| __v.push(a0_clone))
-    };
+    CopyConstructible::push_copied(
+        &field_ref!(p, elems).as_pointer(),
+        field_ref!(p, elems).decay().offset(2_usize),
+    );
     assert!(
         ({
             ((*p.upgrade().deref()).elems.len() == 4_usize)
@@ -343,8 +344,7 @@ fn main_0() -> i32 {
         ((array_elem!(elems.decay().offset(1_usize), hist, 2).read()) == 5)
             && ((array_elem!(first, hist, 2).read()) == 0)
     );
-    let moved: Value<State> = Rc::new(RefCell::new(<State>::zero_init()));
-    MoveConstructible::move_constructor(&moved.as_pointer(), { t.as_pointer() });
+    object!(moved, State, Moved(t.as_pointer()));
     assert!(
         ({
             ((*moved.borrow()).grid[(0) as usize][(0) as usize] == 100)
@@ -362,7 +362,7 @@ fn main_0() -> i32 {
             && ((elem!(field_ref!(t.as_pointer(), arr).decay(), 1_usize).read()) == 7)
     );
     let assigned: Value<State> = Rc::new(RefCell::new(<State>::default()));
-    ({ MoveAssignable::move_assign(&assigned.as_pointer(), moved.as_pointer()) });
+    assign!(assigned = Moved(moved));
     assert!(
         ({
             ((*assigned.borrow()).grid[(0) as usize][(0) as usize] == 100)
@@ -399,7 +399,8 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Counted> = __v.decay();
         for __i in 0..3 {
-            MoveConstructible::move_constructor(&__p.offset(__i), ca.decay().offset(__i));
+            __p.offset(__i)
+                .construct_from(Moved(ca.decay().offset(__i)));
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
@@ -421,10 +422,7 @@ fn main_0() -> i32 {
     (*cc.borrow_mut())[2_usize].v = 8;
     {
         for __i in 0..3 {
-            CopyAssignable::copy_assign(
-                &cb.as_pointer().decay().offset(__i),
-                cc.decay().offset(__i),
-            );
+            assign!(*cb.as_pointer().decay().offset(__i) = *cc.decay().offset(__i));
         }
         cb.as_pointer()
     };
@@ -435,10 +433,7 @@ fn main_0() -> i32 {
     );
     {
         for __i in 0..3 {
-            MoveAssignable::move_assign(
-                &ca.as_pointer().decay().offset(__i),
-                cb.decay().offset(__i),
-            );
+            assign!(*ca.as_pointer().decay().offset(__i) = Moved(*cb.decay().offset(__i)));
         }
         ca.as_pointer()
     };
@@ -453,17 +448,18 @@ fn main_0() -> i32 {
     let va: Value<Box<[Vec<i32>]>> = Rc::new(RefCell::new(Box::<[Vec<i32>]>::from(
         std::array::from_fn::<_, 2, _>(|_| Default::default()),
     )));
-    {
-        let __a1 = 1;
-        elem!(va.decay(), 0_usize).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
-    };
+    ({
+        let __tmp_2: Value<i32> = Rc::new(RefCell::new(1));
+        MoveConstructible::push_moved(&va.decay().offset(0_usize), __tmp_2.as_pointer())
+    });
     let vb: Value<Box<[Vec<i32>]>> = Rc::new(RefCell::new({
         let __v: Value<Box<[Vec<i32>]>> = Rc::new(RefCell::new(
             (0..2).map(|_| <Vec<i32>>::zero_init()).collect(),
         ));
         let __p: Ptr<Vec<i32>> = __v.decay();
         for __i in 0..2 {
-            MoveConstructible::move_constructor(&__p.offset(__i), va.decay().offset(__i));
+            __p.offset(__i)
+                .construct_from(Moved(va.decay().offset(__i)));
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
@@ -478,10 +474,7 @@ fn main_0() -> i32 {
     )));
     {
         for __i in 0..2 {
-            MoveAssignable::move_assign(
-                &vc.as_pointer().decay().offset(__i),
-                vb.decay().offset(__i),
-            );
+            assign!(*vc.as_pointer().decay().offset(__i) = Moved(*vb.decay().offset(__i)));
         }
         vc.as_pointer()
     };

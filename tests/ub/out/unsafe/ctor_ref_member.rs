@@ -34,11 +34,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = <S>::zero_init();
-    {
+    object_unsafe!(s, S, |s| {
         let mut __tmp_0: i32 = 5;
-        S::construct(&mut s, { &mut __tmp_0 })
-    };
+        S::construct(s, &mut __tmp_0)
+    });
     assert!(((*s.r) == (5)));
     return 0;
 }

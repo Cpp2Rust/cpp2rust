@@ -10,7 +10,6 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
@@ -41,15 +40,6 @@ impl MoveConstructibleUnsafe for Elem {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
-impl Clone for Elem {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: Elem = <Elem>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Elem);
-            __v
-        }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -62,25 +52,19 @@ unsafe fn main_0() -> i32 {
         let len_0 = v.len();
         v.reserve_exact(4_usize - len_0 as usize);
     };
-    let mut a: Elem = <Elem>::zero_init();
-    Elem::construct(&mut a, { 1 });
-    let mut b: Elem = <Elem>::zero_init();
-    Elem::construct(&mut b, { 2 });
+    object_unsafe!(a, Elem(1));
+    object_unsafe!(b, Elem(2));
     {
         let pos = <UnsafeRandomAccessIterator<Elem>>::from(v.end())
             .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))
             as usize;
-        UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, {
-            let mut __v: Elem = <Elem>::zero_init();
-            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut a });
-            __v
-        }))
+        UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, move_constructed_unsafe(&mut *&mut a)))
     };
     {
         let pos = <UnsafeRandomAccessIterator<Elem>>::from(v.end())
             .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))
             as usize;
-        UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, (b).clone()))
+        UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, copy_constructed_unsafe(&mut b)))
     };
     let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))

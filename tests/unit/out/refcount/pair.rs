@@ -82,18 +82,14 @@ fn main_0() -> i32 {
     )));
     let mut f: Ptr<i32> = ((*p.borrow()).0.as_pointer());
     {
-        let __first = (*q.borrow()).0.borrow().clone();
-        let __second = (*q.borrow()).1.borrow().clone();
-        *(*p.borrow()).0.borrow_mut() = __first;
-        *(*p.borrow()).1.borrow_mut() = __second;
+        assign!((*p.borrow()).0 = (*q.borrow()).0);
+        assign!((*p.borrow()).1 = (*q.borrow()).1);
     };
     assert!(((f.read()) == 3));
     let alias: Ptr<(Value<i32>, Value<i32>)> = p.as_pointer();
     {
-        let __first = (*alias.upgrade().deref()).0.borrow().clone();
-        let __second = (*alias.upgrade().deref()).1.borrow().clone();
-        *(*p.borrow()).0.borrow_mut() = __first;
-        *(*p.borrow()).1.borrow_mut() = __second;
+        assign!((*p.borrow()).0 = (*alias.upgrade().deref()).0);
+        assign!((*p.borrow()).1 = (*alias.upgrade().deref()).1);
     };
     assert!(((f.read()) == 3));
     let a: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
@@ -119,10 +115,8 @@ fn main_0() -> i32 {
     let mut pd: Ptr<i32> = ((*d.borrow()).0.as_pointer());
     let mut ps: Ptr<i32> = ((*s.borrow()).0.as_pointer());
     {
-        let __first = cpp_move!((*s.borrow()).0.as_pointer());
-        let __second = cpp_move!((*s.borrow()).1.as_pointer());
-        *(*d.borrow()).0.borrow_mut() = __first;
-        *(*d.borrow()).1.borrow_mut() = __second;
+        assign!((*d.borrow()).0 = Moved((*s.borrow()).0));
+        assign!((*d.borrow()).1 = Moved((*s.borrow()).1));
     };
     assert!(((pd.read()) == 3));
     ps.write(5);
@@ -156,10 +150,8 @@ fn main_0() -> i32 {
     };
     assert!(((pw.read()) == 5_i64));
     (*(*{
-        let __first = (*q.borrow()).0.borrow().clone();
-        let __second = (*q.borrow()).1.borrow().clone();
-        *(*p.borrow()).0.borrow_mut() = __first;
-        *(*p.borrow()).1.borrow_mut() = __second;
+        assign!((*p.borrow()).0 = (*q.borrow()).0);
+        assign!((*p.borrow()).1 = (*q.borrow()).1);
         p.as_pointer()
     }
     .upgrade()
@@ -168,10 +160,8 @@ fn main_0() -> i32 {
     .borrow_mut()) = 7;
     assert!(({ ((*(*p.borrow()).1.borrow()) == 7) && ((*(*q.borrow()).1.borrow()) == 4) }));
     (*(*{
-        let __first = cpp_move!((*q.borrow()).0.as_pointer());
-        let __second = cpp_move!((*q.borrow()).1.as_pointer());
-        *(*d.borrow()).0.borrow_mut() = __first;
-        *(*d.borrow()).1.borrow_mut() = __second;
+        assign!((*d.borrow()).0 = Moved((*q.borrow()).0));
+        assign!((*d.borrow()).1 = Moved((*q.borrow()).1));
         d.as_pointer()
     }
     .upgrade()

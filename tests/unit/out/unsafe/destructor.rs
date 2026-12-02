@@ -17,7 +17,6 @@ pub static mut global_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct S {}
@@ -37,7 +36,6 @@ impl DestructibleUnsafe for S {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct Defaulted {
@@ -56,7 +54,6 @@ pub struct Defaulted {
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct Middle {
@@ -75,7 +72,6 @@ pub struct Middle {
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign, move_assign)]
 pub struct Outer {
@@ -94,7 +90,6 @@ pub struct Outer {
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct ArrayMember {
@@ -111,7 +106,6 @@ pub struct ArrayMember {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct EmptyBody {
@@ -132,7 +126,6 @@ impl DestructibleUnsafe for EmptyBody {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct Templated_char_ {
@@ -155,7 +148,6 @@ impl DestructibleUnsafe for Templated_char_ {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct Templated_int_ {
@@ -178,7 +170,6 @@ impl DestructibleUnsafe for Templated_int_ {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct Copied {
@@ -202,7 +193,6 @@ pub static mut order_count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct Tagged {
@@ -227,7 +217,6 @@ impl DestructibleUnsafe for Tagged {
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_assign, copy_assign)]
 pub struct Ordered {
@@ -248,53 +237,53 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut s: S = <S>::default();
+        let mut s: S = <S>::default_constructed();
         let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (1)));
     {
-        let mut s: S = <S>::default();
+        let mut s: S = <S>::default_constructed();
         let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (2)));
     {
-        let mut d: Defaulted = <Defaulted>::default();
+        let mut d: Defaulted = <Defaulted>::default_constructed();
         let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (3)));
     {
-        let mut o: Outer = <Outer>::default();
+        let mut o: Outer = <Outer>::default_constructed();
         let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (4)));
     {
-        let mut am: ArrayMember = <ArrayMember>::default();
+        let mut am: ArrayMember = <ArrayMember>::default_constructed();
         let _dtor_am = std::mem::DropGuard::new(&raw mut am, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (7)));
     {
-        let mut e: EmptyBody = <EmptyBody>::default();
+        let mut e: EmptyBody = <EmptyBody>::default_constructed();
         let _dtor_e = std::mem::DropGuard::new(&raw mut e, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (8)));
     {
-        let mut tc: Templated_char_ = <Templated_char_>::default();
+        let mut tc: Templated_char_ = <Templated_char_>::default_constructed();
         let _dtor_tc = std::mem::DropGuard::new(&raw mut tc, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
-        let mut ti: Templated_int_ = <Templated_int_>::default();
+        let mut ti: Templated_int_ = <Templated_int_>::default_constructed();
         let _dtor_ti = std::mem::DropGuard::new(&raw mut ti, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
@@ -330,7 +319,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))[(2) as usize]) == (1)));
     let mut before: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0));
     {
-        let mut cs: S = <S>::default();
+        let mut cs: S = <S>::default_constructed();
         let _dtor_cs = std::mem::DropGuard::new(&raw mut cs, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });

@@ -98,8 +98,7 @@ pub fn test_21() {
     assert!((({ bump_18() }) == 2));
     assert!((({ bump_in_b_22() }) == 51));
     assert!((counter_17.with(|rc| *rc.borrow()) == 2));
-    let record: Value<Record_19> = Rc::new(RefCell::new(<Record_19>::zero_init()));
-    DefaultConstructible::default_constructor(&record.as_pointer());
+    object!(record, Record_19);
     assert!(({ (*record.borrow()).id } == 100));
     assert!((({ record_id_in_b_23() }) == 200));
     assert!((depth_20.with(|rc| *rc.borrow()) == 3));
@@ -207,13 +206,11 @@ thread_local!(
     static count_48: Value<i32> = Rc::new(RefCell::new(1));
 );
 pub fn first_key_51() -> i32 {
-    let entry: Value<Entry_52> = Rc::new(RefCell::new(<Entry_52>::zero_init()));
-    DefaultConstructible::default_constructor(&entry.as_pointer());
+    object!(entry, Entry_52);
     return { (*entry.borrow()).key };
 }
 pub fn second_key_plus_value_53() -> i32 {
-    let entry: Value<Entry_54> = Rc::new(RefCell::new(<Entry_54>::zero_init()));
-    DefaultConstructible::default_constructor(&entry.as_pointer());
+    object!(entry, Entry_54);
     return ({ (*entry.borrow()).key } + { (*entry.borrow()).value });
 }
 pub fn test_55() {
@@ -392,8 +389,7 @@ pub fn bump_in_b_22() -> i32 {
     return ({ bump_64() });
 }
 pub fn record_id_in_b_23() -> i32 {
-    let record: Value<Record_65> = Rc::new(RefCell::new(<Record_65>::zero_init()));
-    DefaultConstructible::default_constructor(&record.as_pointer());
+    object!(record, Record_65);
     return ({ (*record.borrow()).id } as i32);
 }
 pub fn depth_in_b_24() -> i32 {
@@ -462,8 +458,7 @@ thread_local!(
     static count_70: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn key_in_b_56() -> i32 {
-    let entry: Value<Entry_71> = Rc::new(RefCell::new(<Entry_71>::zero_init()));
-    DefaultConstructible::default_constructor(&entry.as_pointer());
+    object!(entry, Entry_71);
     return ({ (*entry.borrow()).key } as i32);
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]

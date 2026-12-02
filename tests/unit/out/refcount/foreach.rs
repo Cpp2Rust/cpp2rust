@@ -13,15 +13,12 @@ pub fn main() {
 fn main_0() -> i32 {
     let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < 10) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < 10) {
             'for_body: {
-                {
-                    let a0_clone = i.clone();
-                    (*v.borrow_mut()).push(a0_clone)
-                };
+                CopyConstructible::push_copied(&v.as_pointer(), i.as_pointer());
             }
-            i.prefix_inc();
+            (*i.borrow_mut()).prefix_inc();
         }
     }
     let mut sum: i32 = 0;

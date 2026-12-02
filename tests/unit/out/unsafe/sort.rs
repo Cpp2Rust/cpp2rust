@@ -15,56 +15,56 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = 10;
-        v.push(__a1)
+        let mut __tmp_0: i32 = 10;
+        v.push_moved(&mut __tmp_0)
     };
     {
-        let __a1 = 1;
-        v.push(__a1)
+        let mut __tmp_1: i32 = 1;
+        v.push_moved(&mut __tmp_1)
     };
     {
-        let __a1 = 9;
-        v.push(__a1)
+        let mut __tmp_2: i32 = 9;
+        v.push_moved(&mut __tmp_2)
     };
     {
-        let __a1 = 2;
-        v.push(__a1)
+        let mut __tmp_3: i32 = 2;
+        v.push_moved(&mut __tmp_3)
     };
     {
-        let __a1 = 8;
-        v.push(__a1)
+        let mut __tmp_4: i32 = 8;
+        v.push_moved(&mut __tmp_4)
     };
     {
-        let __a1 = 3;
-        v.push(__a1)
+        let mut __tmp_5: i32 = 3;
+        v.push_moved(&mut __tmp_5)
     };
     {
-        let __a1 = 7;
-        v.push(__a1)
+        let mut __tmp_6: i32 = 7;
+        v.push_moved(&mut __tmp_6)
     };
     {
-        let __a1 = 4;
-        v.push(__a1)
+        let mut __tmp_7: i32 = 4;
+        v.push_moved(&mut __tmp_7)
     };
     {
-        let __a1 = 5;
-        v.push(__a1)
+        let mut __tmp_8: i32 = 5;
+        v.push_moved(&mut __tmp_8)
     };
     {
-        let __a1 = 6;
-        v.push(__a1)
+        let mut __tmp_9: i32 = 6;
+        v.push_moved(&mut __tmp_9)
     };
     {
-        let mut __tmp_0 = { v.begin() };
-        let __n = v.end().iter_distance(&__tmp_0);
+        let mut __tmp_10 = { v.begin() };
+        let __n = v.end().iter_distance(&__tmp_10);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| (*__tmp_0.iter_at(__x)).cmp(&*__tmp_0.iter_at(__y)));
+        __order.sort_by(|&__x, &__y| (*__tmp_10.iter_at(__x)).cmp(&*__tmp_10.iter_at(__y)));
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_0.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_10.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_0.iter_at(__i), __v);
+            std::ptr::write(__tmp_10.iter_at(__i), __v);
         }
     };
     {

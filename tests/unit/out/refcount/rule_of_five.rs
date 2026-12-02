@@ -16,7 +16,7 @@ thread_local!(
     pub static moves_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, DefaultConstructible, Swappable,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultConstructible, Swappable,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(20)]
@@ -109,28 +109,9 @@ impl MoveAssignable for Buffer {
         return (*this).clone();
     }
 }
-impl Clone for Buffer {
-    fn clone(&self) -> Self {
-        let __src: Value<Buffer> = Rc::new(RefCell::new(Buffer {
-            data: self.data.clone(),
-            size: self.size.clone(),
-        }));
-        let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
-impl Default for Buffer {
-    fn default() -> Self {
-        { <Buffer>::zero_init() }
-    }
-}
 pub fn make_3(this: Ptr<Buffer>, mut size: i32) {
-    let b: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-    BufferImpl::construct(&b.as_pointer(), { size });
-    let _dtor_b =
-        std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-    MoveConstructible::move_constructor(&this, { b.as_pointer() });
+    object!(b, Buffer(size));
+    ConstructFrom::construct_from(&this, Moved(b.as_pointer()));
     return;
 }
 pub fn main() {
@@ -139,24 +120,15 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let a: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        BufferImpl::construct(&a.as_pointer(), { 4 });
-        let _dtor_a =
-            std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-        let b: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        CopyConstructible::copy_constructor(&b.as_pointer(), { a.as_pointer() });
-        let _dtor_b =
-            std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+        object!(a, Buffer(4));
+        object!(b, Buffer, a.as_pointer());
         assert!(
             ((alive_0.with(|rc| *rc.borrow()) == 2) && (copies_1.with(|rc| *rc.borrow()) == 1))
                 && (moves_2.with(|rc| *rc.borrow()) == 0)
         );
         array_elem!(b.as_pointer(), data, 0).write(100);
         assert!(((array_elem!(a.as_pointer(), data, 0).read()) == 0));
-        let c: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        MoveConstructible::move_constructor(&c.as_pointer(), { a.as_pointer() });
-        let _dtor_c =
-            std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+        object!(c, Buffer, Moved(a.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 3) && (moves_2.with(|rc| *rc.borrow()) == 1));
         assert!(
             ({ (*a.borrow()).size } == 0)
@@ -165,23 +137,20 @@ fn main_0() -> i32 {
         assert!(
             ({ (*c.borrow()).size } == 4) && ((array_elem!(c.as_pointer(), data, 3).read()) == 3)
         );
-        let d: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        ({ make_3(Ptr::clone(&d.as_pointer()), 2) });
-        let _dtor_d =
-            std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+        object!(d, Buffer, |d| ({ make_3(Ptr::clone(d), 2,) }));
         assert!(({ (*d.borrow()).size } == 2) && (moves_2.with(|rc| *rc.borrow()) == 2));
-        ({ CopyAssignable::copy_assign(&d.as_pointer(), b.as_pointer()) });
+        assign!(d = b);
         assert!(
             (({ (*d.borrow()).size } == 4)
                 && ((array_elem!(d.as_pointer(), data, 0).read()) == 100))
                 && (copies_1.with(|rc| *rc.borrow()) == 2)
         );
-        ({ MoveAssignable::move_assign(&d.as_pointer(), c.as_pointer()) });
+        assign!(d = Moved(c));
         assert!(
             (((array_elem!(d.as_pointer(), data, 0).read()) == 0) && ({ (*c.borrow()).size } == 0))
                 && (moves_2.with(|rc| *rc.borrow()) == 3)
         );
-        ({ MoveAssignable::move_assign(&d.as_pointer(), d.as_pointer()) });
+        assign!(d = Moved(d));
         assert!(({ (*d.borrow()).size } == 4) && (moves_2.with(|rc| *rc.borrow()) == 3));
     }
     assert!((alive_0.with(|rc| *rc.borrow()) == 0));

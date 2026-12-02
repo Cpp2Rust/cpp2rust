@@ -24,7 +24,7 @@ pub struct Bar {
 impl DefaultConstructible for Bar {
     fn default_constructor(this: &Ptr<Self>) {
         {
-            BarImpl::construct(this, { 1 });
+            BarImpl::construct(this, 1);
         }
     }
 }
@@ -33,7 +33,7 @@ impl Default for Bar {
         {
             {
                 let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-                BarImpl::construct(&__v.as_pointer(), { 1 });
+                BarImpl::construct(&__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -54,7 +54,7 @@ pub fn by_ref_5(b: Ptr<Bar>) -> i32 {
 thread_local!(
     pub static global_bar_6: Value<Bar> = Rc::new(RefCell::new({
         let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-        BarImpl::construct(&__v.as_pointer(), { 9 });
+        BarImpl::construct(&__v.as_pointer(), 9);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -94,14 +94,13 @@ fn main_0() -> i32 {
     let a: Value<i32> = Rc::new(RefCell::new(0));
     assert!(((({ baz_1((a.as_pointer()), Ptr::<i32>::null(),) }) as i32) == (false as i32)));
     assert!(((({ baz_1((a.as_pointer()), (a.as_pointer()),) }) as i32) == (true as i32)));
-    let b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-    BarImpl::construct(&b.as_pointer(), { 1 });
+    object!(b, Bar(1));
     assert!(({ (*b.borrow()).v } == 1));
     {
         let __tmp_0: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
         assert!(
             ({
-                BarImpl::construct(&__tmp_0.as_pointer(), { 2 });
+                BarImpl::construct(&__tmp_0.as_pointer(), 2);
                 __tmp_0.as_pointer()
             }
             .with(|__s| __s.v)
@@ -111,17 +110,17 @@ fn main_0() -> i32 {
     let mut arr: [Bar; 3] = [
         {
             let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&__v.as_pointer(), { 1 });
+            BarImpl::construct(&__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&__v.as_pointer(), { 1 });
+            BarImpl::construct(&__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&__v.as_pointer(), { 1 });
+            BarImpl::construct(&__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     ];
@@ -134,14 +133,14 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&_b.as_pointer(), { 7 });
+            BarImpl::construct(&_b.as_pointer(), 7);
             by_ref_5(_b.as_pointer())
         }) == 7)
     );
     assert!(
         (({
             let _b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&_b.as_pointer(), { 3 });
+            BarImpl::construct(&_b.as_pointer(), 3);
             by_ref_5(_b.as_pointer())
         }) == 3)
     );
@@ -149,12 +148,11 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&_b.as_pointer(), { 4 });
+            BarImpl::construct(&_b.as_pointer(), 4);
             by_global_ref_7(_b.as_pointer())
         }) == 4)
     );
-    let h: Value<Holder_int_> = Rc::new(RefCell::new(<Holder_int_>::zero_init()));
-    Holder_int_Impl::construct(&h.as_pointer(), { 4 });
+    object!(h, Holder_int_(4));
     assert!(({ (*h.borrow()).v } == 4));
     assert!((({ shifted_8(3, -1_i32,) }) == 2));
     assert!((({ shifted_8(3, 4,) }) == 7));

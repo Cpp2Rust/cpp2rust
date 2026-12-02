@@ -3,6 +3,7 @@
 
 use proc_macro::TokenStream;
 
+mod assign;
 mod byte_repr;
 mod constructor;
 mod cpp_from;
@@ -89,6 +90,25 @@ pub fn lambda(input: TokenStream) -> TokenStream {
 #[proc_macro]
 pub fn lambda_unsafe(input: TokenStream) -> TokenStream {
     lambda::expand(input, true)
+}
+
+//     assign!(a = b);           // a = b;
+//     assign!(*p = Moved(b));   // *p = std::move(b);
+//
+// The C++ operator= of a class, picked by its source as AssignFrom does. Both
+// operands are objects, written as in C++: a variable, or *p for the object
+// that the pointer p points to (in the unsafe model, any place). The source is
+// evaluated first. The result is the pointer that operator= returns.
+// assign_unsafe! is the same in the unsafe model.
+
+#[proc_macro]
+pub fn assign(input: TokenStream) -> TokenStream {
+    assign::expand(input, false)
+}
+
+#[proc_macro]
+pub fn assign_unsafe(input: TokenStream) -> TokenStream {
+    assign::expand(input, true)
 }
 
 #[proc_macro]

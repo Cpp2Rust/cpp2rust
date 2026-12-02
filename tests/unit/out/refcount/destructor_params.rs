@@ -23,7 +23,6 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -101,11 +100,10 @@ fn main_0() -> i32 {
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 5));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-        {
+        object!(h, Holder, |h| {
             let __tmp_0: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
-            HolderImpl::construct(&h.as_pointer(), { __tmp_0.as_pointer() })
-        };
+            HolderImpl::construct(h, __tmp_0.as_pointer())
+        });
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 3)
         );

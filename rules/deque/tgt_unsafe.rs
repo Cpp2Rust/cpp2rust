@@ -50,16 +50,16 @@ fn f7<T1>(a0: &mut Vec<T1>, a1: T1) {
     a0.push(a1)
 }
 
-fn f8<T1: Clone>(a0: Vec<T1>) -> Vec<T1> {
-    a0.clone()
+unsafe fn f8<T1: CopyConstructibleUnsafe>(a0: *const Vec<T1>) -> Vec<T1> {
+    copy_constructed_unsafe(a0)
 }
 
 unsafe fn f9<T1>(a0: &mut Vec<T1>) -> Vec<T1> {
     move_constructed_unsafe(&mut *a0)
 }
 
-fn f10<T1: Clone>(a0: &mut Vec<T1>, a1: Vec<T1>) -> &mut Vec<T1> {
-    *a0 = a1.clone();
+unsafe fn f10<'a, T1: CopyConstructibleUnsafe>(a0: &'a mut Vec<T1>, a1: *const Vec<T1>) -> &'a mut Vec<T1> {
+    a0.assign_from(a1);
     a0
 }
 

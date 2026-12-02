@@ -54,11 +54,6 @@ pub struct Explicit {
 impl Destructible for Explicit {
     fn destroy(this: &Ptr<Self>) {}
 }
-impl Default for Explicit {
-    fn default() -> Self {
-        { <Explicit>::zero_init() }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -131,7 +126,6 @@ impl MoveAssignable for DefaultCopyUserMove {
     Record,
     ByteRepr,
     ZeroInitialization,
-    VaArg,
     FnPtrArg,
     CppFrom,
     DefaultInitializable,
@@ -155,16 +149,6 @@ impl CopyAssignable for UserCopyDefaultMove {
     fn copy_assign(this: &Ptr<Self>, o: Ptr<UserCopyDefaultMove>) -> Ptr<UserCopyDefaultMove> {
         field!((*this), v).write((o.with(|__s| __s.v) + 100));
         return (*this).clone();
-    }
-}
-impl Clone for UserCopyDefaultMove {
-    fn clone(&self) -> Self {
-        let __src: Value<UserCopyDefaultMove> =
-            Rc::new(RefCell::new(UserCopyDefaultMove { v: self.v.clone() }));
-        let __v: Value<UserCopyDefaultMove> =
-            Rc::new(RefCell::new(<UserCopyDefaultMove>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 #[derive(
@@ -270,7 +254,6 @@ impl DefaultConstructible for Copyable {
     DefaultInitializable,
     Memberwise,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[cpp_from(i32, construct, value)]
@@ -394,9 +377,7 @@ impl DefaultConstructible for HasCounted {
         field!((*this), w).write(Vec::new());
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Swappable,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable)]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(16)]
 pub struct CtorSeesThis {
@@ -434,17 +415,6 @@ impl MoveAssignable for CtorSeesThis {
         return (*this).clone();
     }
 }
-impl Clone for CtorSeesThis {
-    fn clone(&self) -> Self {
-        let __src: Value<CtorSeesThis> = Rc::new(RefCell::new(CtorSeesThis {
-            self_: self.self_.clone(),
-            id: self.id.clone(),
-        }));
-        let __v: Value<CtorSeesThis> = Rc::new(RefCell::new(<CtorSeesThis>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
 impl Default for CtorSeesThis {
     fn default() -> Self {
         {
@@ -457,16 +427,7 @@ impl Default for CtorSeesThis {
     }
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(40)]
@@ -484,17 +445,7 @@ impl DefaultConstructible for HasCtorSeesThis {
         field!((*this), v).write(Vec::new());
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    Swappable,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(32)]
 pub struct InitsCtorSeesThis {
@@ -507,8 +458,8 @@ pub struct InitsCtorSeesThis {
 }
 impl DefaultConstructible for InitsCtorSeesThis {
     fn default_constructor(this: &Ptr<Self>) {
-        CtorSeesThisImpl::construct_1(&field_ptr!(this, x), { 1 });
-        CtorSeesThisImpl::construct_1(&field_ptr!(this, y), { 2 });
+        CtorSeesThisImpl::construct_1(&field_ptr!(this, x), 1);
+        CtorSeesThisImpl::construct_1(&field_ptr!(this, y), 2);
     }
 }
 impl Default for InitsCtorSeesThis {
@@ -524,7 +475,15 @@ impl Default for InitsCtorSeesThis {
     }
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Memberwise, Movable,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(24)]
@@ -537,23 +496,8 @@ pub struct OutOfLineDefaulted {
 }
 impl CopyConstructible for OutOfLineDefaulted {
     fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<OutOfLineDefaulted>) {
-        CopyConstructible::copy_constructor(&field_ptr!(this, x), { field_ptr!(_a0, x) });
+        ConstructFrom::construct_from(&field_ptr!(this, x), field_ptr!(_a0, x));
         field!((*this), v).write(_a0.with(|__s| __s.v));
-    }
-}
-impl Clone for OutOfLineDefaulted {
-    fn clone(&self) -> Self {
-        let __src: Value<OutOfLineDefaulted> = Rc::new(RefCell::new(OutOfLineDefaulted {
-            x: CtorSeesThis {
-                self_: self.x.self_.clone(),
-                id: self.x.id.clone(),
-            },
-            v: self.v.clone(),
-        }));
-        let __v: Value<OutOfLineDefaulted> =
-            Rc::new(RefCell::new(<OutOfLineDefaulted>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 impl DefaultConstructible for OutOfLineDefaulted {
@@ -608,20 +552,19 @@ impl Default for OutOfLineAssign {
 }
 impl CopyAssignable for OutOfLineAssign {
     fn copy_assign(this: &Ptr<Self>, _a0: Ptr<OutOfLineAssign>) -> Ptr<OutOfLineAssign> {
-        ({ CopyAssignable::copy_assign(&field_ptr!((*this), s), field_ptr!(_a0, s)) });
+        assign!(*field_ptr!((*this), s) = *field_ptr!(_a0, s));
         field!((*this), v).write(_a0.with(|__s| __s.v));
-        {
-            let mut __tmp_0 = { _a0.with(|__s| __s.w.clone()) };
-            field!((*this), w).with_mut(|__b0| {
-                (*__b0) = __tmp_0;
-            })
+        match (field_ref!(_a0, w).as_pointer(),) {
+            (__tmp_0,) => field!((*this), w).with_mut(|__b0| {
+                (*__b0) = copy_constructed(__tmp_0);
+            }),
         };
         return (*this).clone();
     }
 }
 impl MoveAssignable for OutOfLineAssign {
     fn move_assign(this: &Ptr<Self>, _a0: Ptr<OutOfLineAssign>) -> Ptr<OutOfLineAssign> {
-        ({ MoveAssignable::move_assign(&field_ptr!((*this), s), field_ptr!(_a0, s)) });
+        assign!(*field_ptr!((*this), s) = Moved(*field_ptr!(_a0, s)));
         field!((*this), v).write({ (*_a0.upgrade().deref()).v });
         field!((*this), w).with_mut(|__b0| {
             (*__b0) = field!(_a0, w).with_mut(std::mem::take);
@@ -634,10 +577,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-    ExplicitImpl::construct(&a.as_pointer(), { 1 });
-    let _dtor_a =
-        std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+    object!(a, Explicit(1));
     let b: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
     let _dtor_b =
         std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
@@ -652,30 +592,16 @@ fn main_0() -> i32 {
             && ({ same_0(c.as_pointer(), a.as_pointer(),) }))
             && ({ same_0(d.as_pointer(), a.as_pointer(),) })
     );
-    let e: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-    ExplicitImpl::construct(&e.as_pointer(), { 2 });
-    let _dtor_e =
-        std::mem::DropGuard::new(e.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-    let f: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-    ExplicitImpl::construct(&f.as_pointer(), { 3 });
-    let _dtor_f =
-        std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-    ({ CopyAssignable::copy_assign(&e.as_pointer(), b.as_pointer()) });
-    ({ MoveAssignable::move_assign(&f.as_pointer(), c.as_pointer()) });
+    object!(e, Explicit(2));
+    object!(f, Explicit(3));
+    assign!(e = b);
+    assign!(f = Moved(c));
     assert!(
         ({ same_0(e.as_pointer(), b.as_pointer(),) })
             && ({ same_0(f.as_pointer(), c.as_pointer(),) })
     );
-    let g: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-    ExplicitImpl::construct(&g.as_pointer(), { 4 });
-    let _dtor_g =
-        std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-    ({
-        CopyAssignable::copy_assign(
-            &g.as_pointer(),
-            ({ CopyAssignable::copy_assign(&e.as_pointer(), f.as_pointer()) }),
-        )
-    });
+    object!(g, Explicit(4));
+    assign!(g = *assign!(e = f));
     assert!(
         ({ same_0(g.as_pointer(), f.as_pointer(),) })
             && ({ same_0(e.as_pointer(), f.as_pointer(),) })
@@ -696,58 +622,45 @@ fn main_0() -> i32 {
     };
     l = (j).clone();
     assert!(((l.v == 5) && (l.inner.x == 50)) && (l.arr[(0) as usize] == 5));
-    let mut vec_: Vec<Explicit> = Vec::new();
+    let vec_: Value<Vec<Explicit>> = Rc::new(RefCell::new(Vec::new()));
+    CopyConstructible::push_copied(&vec_.as_pointer(), b.as_pointer());
+    match (Rc::new(RefCell::new({
+        let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
+        ExplicitImpl::construct(&__v.as_pointer(), 9);
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }))
+    .as_pointer(),)
     {
-        let a0_clone = (*b.borrow()).clone();
-        vec_.push(a0_clone)
+        (__tmp_1,) => MoveConstructible::push_moved(&vec_.as_pointer(), (__tmp_1).clone()),
     };
-    {
-        let __a1 = {
-            let __v: Value<Explicit> = Rc::new(RefCell::new(<Explicit>::zero_init()));
-            ExplicitImpl::construct(&__v.as_pointer(), { 9 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-        vec_.push(__a1)
-    };
-    assert!((vec_[0_usize].v == 1) && (vec_[1_usize].v == 9));
-    let m: Value<DefaultCopyUserMove> = Rc::new(RefCell::new(<DefaultCopyUserMove>::zero_init()));
-    DefaultCopyUserMoveImpl::construct(&m.as_pointer(), { 7 });
+    assert!(({ (*vec_.borrow())[0_usize].v } == 1) && ({ (*vec_.borrow())[1_usize].v } == 9));
+    object!(m, DefaultCopyUserMove(7));
     let m1: Value<DefaultCopyUserMove> = Rc::new(RefCell::new((*m.borrow())));
-    let m2: Value<DefaultCopyUserMove> = Rc::new(RefCell::new(<DefaultCopyUserMove>::zero_init()));
-    MoveConstructible::move_constructor(&m2.as_pointer(), { m.as_pointer() });
+    object!(m2, DefaultCopyUserMove, Moved(m.as_pointer()));
     assert!(
         (({ (*m1.borrow()).v } == 7) && ({ (*m2.borrow()).v } == 7)) && ({ (*m.borrow()).v } == 0)
     );
-    let m3: Value<DefaultCopyUserMove> = Rc::new(RefCell::new(<DefaultCopyUserMove>::zero_init()));
-    DefaultCopyUserMoveImpl::construct(&m3.as_pointer(), { 1 });
-    let m4: Value<DefaultCopyUserMove> = Rc::new(RefCell::new(<DefaultCopyUserMove>::zero_init()));
-    DefaultCopyUserMoveImpl::construct(&m4.as_pointer(), { 1 });
-    ({ CopyAssignable::copy_assign(&m3.as_pointer(), m1.as_pointer()) });
-    ({ MoveAssignable::move_assign(&m4.as_pointer(), m1.as_pointer()) });
+    object!(m3, DefaultCopyUserMove(1));
+    object!(m4, DefaultCopyUserMove(1));
+    assign!(m3 = m1);
+    assign!(m4 = Moved(m1));
     assert!(
         (({ (*m3.borrow()).v } == 7) && ({ (*m4.borrow()).v } == 7)) && ({ (*m1.borrow()).v } == 0)
     );
-    let u: Value<UserCopyDefaultMove> = Rc::new(RefCell::new(<UserCopyDefaultMove>::zero_init()));
-    UserCopyDefaultMoveImpl::construct(&u.as_pointer(), { 8 });
-    let u1: Value<UserCopyDefaultMove> = Rc::new(RefCell::new(<UserCopyDefaultMove>::zero_init()));
-    CopyConstructible::copy_constructor(&u1.as_pointer(), { u.as_pointer() });
-    let u2: Value<UserCopyDefaultMove> = Rc::new(RefCell::new(<UserCopyDefaultMove>::zero_init()));
-    MoveConstructible::move_constructor(&u2.as_pointer(), { u.as_pointer() });
+    object!(u, UserCopyDefaultMove(8));
+    object!(u1, UserCopyDefaultMove, u.as_pointer());
+    object!(u2, UserCopyDefaultMove, Moved(u.as_pointer()));
     assert!(
         (({ (*u1.borrow()).v } == 108) && ({ (*u2.borrow()).v } == 8))
             && ({ (*u.borrow()).v } == 8)
     );
-    let u3: Value<UserCopyDefaultMove> = Rc::new(RefCell::new(<UserCopyDefaultMove>::zero_init()));
-    UserCopyDefaultMoveImpl::construct(&u3.as_pointer(), { 1 });
-    let u4: Value<UserCopyDefaultMove> = Rc::new(RefCell::new(<UserCopyDefaultMove>::zero_init()));
-    UserCopyDefaultMoveImpl::construct(&u4.as_pointer(), { 1 });
-    ({ CopyAssignable::copy_assign(&u3.as_pointer(), u2.as_pointer()) });
-    ({ MoveAssignable::move_assign(&u4.as_pointer(), u2.as_pointer()) });
+    object!(u3, UserCopyDefaultMove(1));
+    object!(u4, UserCopyDefaultMove(1));
+    assign!(u3 = u2);
+    assign!(u4 = Moved(u2));
     assert!(({ (*u3.borrow()).v } == 108) && ({ (*u4.borrow()).v } == 8));
-    let p: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-    BufferImpl::construct(&p.as_pointer(), { 3 });
-    let q: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-    MoveConstructible::move_constructor(&q.as_pointer(), { p.as_pointer() });
+    object!(p, Buffer(3));
+    object!(q, Buffer, Moved(p.as_pointer()));
     assert!(
         ({
             ((({ (*q.borrow()).n } == 3) && ((*q.borrow()).data.len() == 3_usize))
@@ -755,9 +668,8 @@ fn main_0() -> i32 {
                 && ((*p.borrow()).data.is_empty())
         })
     );
-    let r: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-    BufferImpl::construct(&r.as_pointer(), { 1 });
-    ({ MoveAssignable::move_assign(&r.as_pointer(), q.as_pointer()) });
+    object!(r, Buffer(1));
+    assign!(r = Moved(q));
     assert!(
         ({
             ((({ (*r.borrow()).n } == 3) && ((*r.borrow()).data.len() == 3_usize))
@@ -779,25 +691,19 @@ fn main_0() -> i32 {
         })
     );
     let bufs: Value<Vec<Buffer>> = Rc::new(RefCell::new(Vec::new()));
+    MoveConstructible::push_moved(&bufs.as_pointer(), r.as_pointer());
     {
-        let __a1 = {
-            let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { r.as_pointer() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-        (*bufs.borrow_mut()).push(__a1)
-    };
-    {
-        let mut __tmp_1 = {
+        let mut __tmp_2 = {
             {
                 let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-                MoveConstructible::move_constructor(&__v.as_pointer(), {
-                    bufs.decay().offset(0_usize)
-                });
+                ConstructFrom::construct_from(
+                    &__v.as_pointer(),
+                    Moved(bufs.decay().offset(0_usize)),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*bufs.borrow_mut()).push(__tmp_1);
+        (*bufs.borrow_mut()).push(__tmp_2);
     };
     assert!(
         ({
@@ -806,12 +712,14 @@ fn main_0() -> i32 {
                 && ((*bufs.borrow())[0_usize].data.is_empty())
         })
     );
-    let o1: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-    DefaultConstructible::default_constructor(&o1.as_pointer());
-    {
-        let __a1 = 5;
-        (*o1.borrow_mut()).data.push(__a1)
-    };
+    object!(o1, Owner);
+    ({
+        let __tmp_3: Value<i32> = Rc::new(RefCell::new(5));
+        MoveConstructible::push_moved(
+            &field_ref!(o1.as_pointer(), data).as_pointer(),
+            __tmp_3.as_pointer(),
+        )
+    });
     (*o1.borrow_mut()).n = 5;
     array_elem!(o1.as_pointer(), arr, 0).write(5);
     array_elem!(o1.as_pointer(), arr, 1).write(6);
@@ -819,8 +727,7 @@ fn main_0() -> i32 {
         let _p: Ptr<_> = Ptr::alloc(7);
         field_ptr!(o1.as_pointer(), p).write(_p.to_owned_opt())
     };
-    let o2: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-    MoveConstructible::move_constructor(&o2.as_pointer(), { o1.as_pointer() });
+    object!(o2, Owner, Moved(o1.as_pointer()));
     assert!(
         ({
             ((({ (*o2.borrow()).n } == 5) && ((*o2.borrow()).data.len() == 1_usize))
@@ -834,9 +741,8 @@ fn main_0() -> i32 {
                 && (({ (*o1.borrow()).p.clone() }.as_pointer()).is_null())
         })
     );
-    let o3: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-    DefaultConstructible::default_constructor(&o3.as_pointer());
-    ({ MoveAssignable::move_assign(&o3.as_pointer(), o2.as_pointer()) });
+    object!(o3, Owner);
+    assign!(o3 = Moved(o2));
     assert!(
         ((({ (*o3.borrow()).n } == 5)
             && ((vec_elem!(o3.as_pointer(), data, 0_usize).read()) == 5))
@@ -853,94 +759,70 @@ fn main_0() -> i32 {
         data: Vec::from([1, 2]),
     }));
     let mut c2: Copyable = (*c1.borrow()).clone();
-    let c3: Value<Copyable> = Rc::new(RefCell::new(<Copyable>::zero_init()));
-    MoveConstructible::move_constructor(&c3.as_pointer(), { c1.as_pointer() });
+    object!(c3, Copyable, Moved(c1.as_pointer()));
     assert!(({ (c2.data.len() == 2_usize) && ((*c3.borrow()).data.len() == 2_usize) }));
     assert!(({ (*c1.borrow()).data.is_empty() }));
-    let c4: Value<Copyable> = Rc::new(RefCell::new(<Copyable>::zero_init()));
-    DefaultConstructible::default_constructor(&c4.as_pointer());
-    ({ MoveAssignable::move_assign(&c4.as_pointer(), c3.as_pointer()) });
+    object!(c4, Copyable);
+    assign!(c4 = Moved(c3));
     assert!(
         ({
             ((vec_elem!(c4.as_pointer(), data, 1_usize).read()) == 2)
                 && ((*c3.borrow()).data.is_empty())
         })
     );
-    let h1: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    HolderImpl::construct(&h1.as_pointer(), { 4 });
-    let _dtor_h1 =
-        std::mem::DropGuard::new(h1.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+    object!(h1, Holder(4));
     {
         let _p: Ptr<_> = Ptr::alloc(9);
         field_ptr!(h1.as_pointer(), p).write(_p.to_owned_opt())
     };
-    let h2: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    MoveConstructible::move_constructor(&h2.as_pointer(), { h1.as_pointer() });
-    let _dtor_h2 =
-        std::mem::DropGuard::new(h2.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+    object!(h2, Holder, Moved(h1.as_pointer()));
     assert!(
         ((({ (*h2.borrow()).inner.x } == 4) && ({ (*h2.borrow()).e.v } == 4))
             && (({ (*h2.borrow()).p.clone() }.as_pointer().read()) == 9))
             && (({ (*h1.borrow()).p.clone() }.as_pointer()).is_null())
     );
-    let h3: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    HolderImpl::construct(&h3.as_pointer(), { 1 });
-    let _dtor_h3 =
-        std::mem::DropGuard::new(h3.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-    ({ MoveAssignable::move_assign(&h3.as_pointer(), h2.as_pointer()) });
+    object!(h3, Holder(1));
+    assign!(h3 = Moved(h2));
     assert!(
         ((({ (*h3.borrow()).inner.x } == 4)
             && ((array_elem!(field_ptr!(h3.as_pointer(), e), arr, 1).read()) == 5))
             && (({ (*h3.borrow()).p.clone() }.as_pointer().read()) == 9))
             && (({ (*h2.borrow()).p.clone() }.as_pointer()).is_null())
     );
-    let t1: Value<HasSeesThis> = Rc::new(RefCell::new(<HasSeesThis>::zero_init()));
-    DefaultConstructible::default_constructor(&t1.as_pointer());
-    let t2: Value<HasSeesThis> = Rc::new(RefCell::new(<HasSeesThis>::zero_init()));
-    DefaultConstructible::default_constructor(&t2.as_pointer());
-    let t3: Value<HasSeesThis> = Rc::new(RefCell::new(<HasSeesThis>::zero_init()));
-    DefaultConstructible::default_constructor(&t3.as_pointer());
-    ({ MoveAssignable::move_assign(&t2.as_pointer(), t1.as_pointer()) });
+    object!(t1, HasSeesThis);
+    object!(t2, HasSeesThis);
+    object!(t3, HasSeesThis);
+    assign!(t2 = Moved(t1));
     assert!(({ { (*t2.borrow()).s.self_.clone() } } == { (field_ptr!(t2.as_pointer(), s)) }));
-    ({ CopyAssignable::copy_assign(&t3.as_pointer(), t2.as_pointer()) });
+    assign!(t3 = t2);
     assert!(({ { (*t3.borrow()).s.self_.clone() } } == { (field_ptr!(t3.as_pointer(), s)) }));
-    let k1: Value<HasCounted> = Rc::new(RefCell::new(<HasCounted>::zero_init()));
-    DefaultConstructible::default_constructor(&k1.as_pointer());
-    let k2: Value<HasCounted> = Rc::new(RefCell::new(<HasCounted>::zero_init()));
-    MoveConstructible::move_constructor(&k2.as_pointer(), { k1.as_pointer() });
+    object!(k1, HasCounted);
+    object!(k2, HasCounted, Moved(k1.as_pointer()));
     assert!(({ (*k2.borrow()).c.moves } == 1));
-    let k3: Value<HasCounted> = Rc::new(RefCell::new(<HasCounted>::zero_init()));
-    DefaultConstructible::default_constructor(&k3.as_pointer());
-    ({ MoveAssignable::move_assign(&k3.as_pointer(), k2.as_pointer()) });
+    object!(k3, HasCounted);
+    assign!(k3 = Moved(k2));
     assert!(({ (*k3.borrow()).c.moves } == 2));
     {
-        let d: Value<CtorSeesThis> = Rc::new(RefCell::new(<CtorSeesThis>::zero_init()));
-        DefaultConstructible::default_constructor(&d.as_pointer());
+        object!(d, CtorSeesThis);
         assert!(({ { (*d.borrow()).self_.clone() } } == { (d.as_pointer()) }));
-        let e: Value<CtorSeesThis> = Rc::new(RefCell::new(<CtorSeesThis>::zero_init()));
-        CopyConstructible::copy_constructor(&e.as_pointer(), { d.as_pointer() });
+        object!(e, CtorSeesThis, d.as_pointer());
         assert!(({ { (*e.borrow()).self_.clone() } } == { (e.as_pointer()) }));
-        let f: Value<CtorSeesThis> = Rc::new(RefCell::new(<CtorSeesThis>::zero_init()));
-        CtorSeesThisImpl::construct_1(&f.as_pointer(), { 3 });
+        object!(f, CtorSeesThis::construct_1(3));
         assert!(
             ({ { (*f.borrow()).self_.clone() } } == { (f.as_pointer()) })
                 && ({ (*f.borrow()).id } == 3)
         );
-        let h1: Value<HasCtorSeesThis> = Rc::new(RefCell::new(<HasCtorSeesThis>::zero_init()));
-        DefaultConstructible::default_constructor(&h1.as_pointer());
+        object!(h1, HasCtorSeesThis);
         assert!(({ { (*h1.borrow()).x.self_.clone() } } == { (field_ptr!(h1.as_pointer(), x)) }));
-        let h2: Value<HasCtorSeesThis> = Rc::new(RefCell::new(<HasCtorSeesThis>::zero_init()));
-        CopyConstructible::copy_constructor(&h2.as_pointer(), { h1.as_pointer() });
+        object!(h2, HasCtorSeesThis, h1.as_pointer());
         assert!(({ { (*h2.borrow()).x.self_.clone() } } == { (field_ptr!(h2.as_pointer(), x)) }));
-        let h3: Value<HasCtorSeesThis> = Rc::new(RefCell::new(<HasCtorSeesThis>::zero_init()));
-        MoveConstructible::move_constructor(&h3.as_pointer(), { h1.as_pointer() });
+        object!(h3, HasCtorSeesThis, Moved(h1.as_pointer()));
         assert!(({ { (*h3.borrow()).x.self_.clone() } } == { (field_ptr!(h3.as_pointer(), x)) }));
-        ({ MoveAssignable::move_assign(&h2.as_pointer(), h3.as_pointer()) });
+        assign!(h2 = Moved(h3));
         assert!(({ { (*h2.borrow()).x.self_.clone() } } == { (field_ptr!(h2.as_pointer(), x)) }));
-        ({ CopyAssignable::copy_assign(&h2.as_pointer(), h1.as_pointer()) });
+        assign!(h2 = h1);
         assert!(({ { (*h2.borrow()).x.self_.clone() } } == { (field_ptr!(h2.as_pointer(), x)) }));
-        let i: Value<InitsCtorSeesThis> = Rc::new(RefCell::new(<InitsCtorSeesThis>::zero_init()));
-        DefaultConstructible::default_constructor(&i.as_pointer());
+        object!(i, InitsCtorSeesThis);
         assert!(
             ({ { (*i.borrow()).x.self_.clone() } } == { (field_ptr!(i.as_pointer(), x)) })
                 && ({ (*i.borrow()).x.id } == 1)
@@ -951,40 +833,36 @@ fn main_0() -> i32 {
         );
         let mut p: Ptr<CtorSeesThis> = {
             let __p = Ptr::alloc(<CtorSeesThis>::zero_init());
-            CtorSeesThisImpl::construct_1(&__p, { 4 });
+            CtorSeesThisImpl::construct_1(&__p, 4);
             __p
         };
         assert!(
             ({ p.with(|__s| __s.self_.clone()) } == { (p).clone() }) && (p.with(|__s| __s.id) == 4)
         );
         p.delete();
-        let o1: Value<OutOfLineDefaulted> =
-            Rc::new(RefCell::new(<OutOfLineDefaulted>::zero_init()));
-        OutOfLineDefaultedImpl::construct(&o1.as_pointer());
+        object!(o1, OutOfLineDefaulted());
         assert!(
             ({ (*o1.borrow()).v } == 1)
                 && ({ { (*o1.borrow()).x.self_.clone() } } == { (field_ptr!(o1.as_pointer(), x)) })
         );
         (*o1.borrow_mut()).v = 2;
-        let o2: Value<OutOfLineDefaulted> =
-            Rc::new(RefCell::new(<OutOfLineDefaulted>::zero_init()));
-        CopyConstructible::copy_constructor(&o2.as_pointer(), { o1.as_pointer() });
+        object!(o2, OutOfLineDefaulted, o1.as_pointer());
         assert!(
             ({ (*o2.borrow()).v } == 2)
                 && ({ { (*o2.borrow()).x.self_.clone() } } == { (field_ptr!(o2.as_pointer(), x)) })
         );
-        let a1: Value<OutOfLineAssign> = Rc::new(RefCell::new(<OutOfLineAssign>::zero_init()));
-        DefaultConstructible::default_constructor(&a1.as_pointer());
-        let a2: Value<OutOfLineAssign> = Rc::new(RefCell::new(<OutOfLineAssign>::zero_init()));
-        DefaultConstructible::default_constructor(&a2.as_pointer());
-        let a3: Value<OutOfLineAssign> = Rc::new(RefCell::new(<OutOfLineAssign>::zero_init()));
-        DefaultConstructible::default_constructor(&a3.as_pointer());
+        object!(a1, OutOfLineAssign);
+        object!(a2, OutOfLineAssign);
+        object!(a3, OutOfLineAssign);
         (*a1.borrow_mut()).v = 3;
-        {
-            let __a1 = 4;
-            (*a1.borrow_mut()).w.push(__a1)
-        };
-        ({ CopyAssignable::copy_assign(&a2.as_pointer(), a1.as_pointer()) });
+        ({
+            let __tmp_4: Value<i32> = Rc::new(RefCell::new(4));
+            MoveConstructible::push_moved(
+                &field_ref!(a1.as_pointer(), w).as_pointer(),
+                __tmp_4.as_pointer(),
+            )
+        });
+        assign!(a2 = a1);
         assert!(
             ({
                 (({ (*a2.borrow()).v } == 3) && ((*a2.borrow()).w.len() == 1_usize))
@@ -992,7 +870,7 @@ fn main_0() -> i32 {
             })
         );
         assert!(({ { (*a2.borrow()).s.self_.clone() } } == { (field_ptr!(a2.as_pointer(), s)) }));
-        ({ MoveAssignable::move_assign(&a3.as_pointer(), a2.as_pointer()) });
+        assign!(a3 = Moved(a2));
         assert!(
             ({
                 (({ (*a3.borrow()).v } == 3) && ((*a3.borrow()).w.len() == 1_usize))
@@ -1001,8 +879,7 @@ fn main_0() -> i32 {
                     })
             })
         );
-        let r: Ptr<OutOfLineAssign> =
-            ({ CopyAssignable::copy_assign(&a1.as_pointer(), a3.as_pointer()) });
+        let r: Ptr<OutOfLineAssign> = (assign!(a1 = a3));
         assert!(({ (r).clone() } == { (a1.as_pointer()) }));
     }
     return 0;
@@ -1011,15 +888,20 @@ pub trait BufferImpl {
     fn construct(&self, n: i32);
 }
 impl BufferImpl for Ptr<Buffer> {
-    fn construct(&self, mut n: i32) {
-        field!((*self), data).write(vec![n; (n as usize)]);
+    fn construct(&self, n: i32) {
+        let n: Value<i32> = Rc::new(RefCell::new(n));
+        field!((*self), data).write(
+            (0..({ ((*n.borrow()) as usize) }))
+                .map(|_| copy_constructed(n.as_pointer().clone()))
+                .collect(),
+        );
         field!((*self), rows).write(Vec::new());
-        field!((*self), n).write(n);
-        field!((*self), arr).write(Box::new([n, (n + 1)]));
-        {
-            let a0_clone = (*(*self).upgrade().deref()).data.clone();
-            field!((*self), rows).with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(a0_clone))
-        };
+        field!((*self), n).write((*n.borrow()));
+        field!((*self), arr).write(Box::new([(*n.borrow()), ((*n.borrow()) + 1)]));
+        CopyConstructible::push_copied(
+            &field_ref!((*self), rows).as_pointer(),
+            field_ref!((*self), data).as_pointer(),
+        );
     }
 }
 pub trait CtorSeesThisImpl {
@@ -1055,7 +937,7 @@ pub trait HolderImpl {
 impl HolderImpl for Ptr<Holder> {
     fn construct(&self, mut v: i32) {
         field!((*self), inner).write(Inner { x: v });
-        ExplicitImpl::construct(&field_ptr!(self, e), { v });
+        ExplicitImpl::construct(&field_ptr!(self, e), v);
         field!((*self), p).write(None);
     }
 }

@@ -16,7 +16,6 @@ use std::rc::Rc;
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct S {
@@ -76,26 +75,18 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = <S>::zero_init();
-    S::construct(&mut s, { 1 });
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        DestructibleUnsafe::destroy(&mut *__p)
-    });
+    object_unsafe!(s, S(1));
     assert!(((unsafe { S::get(&s,) }) == (1)));
     (unsafe { S::set(&mut s, 4) });
     assert!(((unsafe { S::get(&s,) }) == (4)));
     assert!(((unsafe { S::add(&mut s, 2,) }) == (6)));
-    let mut m: M = <M>::zero_init();
-    M::construct(&mut m, { 2 });
-    let mut n: M = <M>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut n, { &mut m });
+    object_unsafe!(m, M(2));
+    object_unsafe!(n, M, Moved(&mut m));
     assert!(((n.v) == (2)));
-    let mut c: M = <M>::zero_init();
-    CopyConstructibleUnsafe::copy_constructor(&mut c, { &n });
+    object_unsafe!(c, M, &n);
     assert!(((c.v) == (3)));
     assert!(((unsafe { move_m_1(5,) }) == (5)));
-    let mut derived: Derived = <Derived>::zero_init();
-    Derived::construct(&mut derived, { 3 });
+    object_unsafe!(derived, Derived(3));
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
     assert!(((unsafe { (*base).apply(5,) }) == (15)));
     let mut pair: Pair = Pair {
@@ -148,10 +139,8 @@ impl S {
 }
 impl M {}
 pub unsafe fn move_m_1(mut x: i32) -> i32 {
-    let mut m: M = <M>::zero_init();
-    M::construct(&mut m, { x });
-    let mut n: M = <M>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut n, { &mut m });
+    object_unsafe!(m, M(x));
+    object_unsafe!(n, M, Moved(&mut m));
     return n.v;
 }
 impl Derived {}

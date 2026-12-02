@@ -12,10 +12,12 @@ fn t1<T1: DefaultConstructible + ZeroInitialization, T2: DefaultConstructible + 
     )
 }
 
-fn f2<T1: Clone, T2: Clone>(a0: (Value<T1>, Value<T2>)) -> (Value<T1>, Value<T2>) {
+fn f2<T1: CopyConstructible + ZeroInitialization, T2: CopyConstructible + ZeroInitialization>(
+    a0: (Value<T1>, Value<T2>),
+) -> (Value<T1>, Value<T2>) {
     (
-        Rc::new(RefCell::new(a0.0.borrow().clone())),
-        Rc::new(RefCell::new(a0.1.borrow().clone())),
+        Rc::new(RefCell::new(copy_constructed(a0.0.as_pointer()))),
+        Rc::new(RefCell::new(copy_constructed(a0.1.as_pointer()))),
     )
 }
 
@@ -38,25 +40,21 @@ fn f12<T1, T2>(a0: &mut (Value<T1>, Value<T2>)) -> (Value<T1>, Value<T2>) {
     )
 }
 
-fn f13<T1: Clone, T2: Clone>(
+fn f13<T1: CopyAssignable, T2: CopyAssignable>(
     a0: &mut (Value<T1>, Value<T2>),
     a1: (Value<T1>, Value<T2>),
 ) -> &mut (Value<T1>, Value<T2>) {
-    let __first = a1.0.borrow().clone();
-    let __second = a1.1.borrow().clone();
-    *a0.0.borrow_mut() = __first;
-    *a0.1.borrow_mut() = __second;
+    assign!(a0.0 = a1.0);
+    assign!(a0.1 = a1.1);
     a0
 }
 
-fn f14<'a, T1: ByteRepr, T2: ByteRepr>(
+fn f14<'a, T1: MoveAssignable, T2: MoveAssignable>(
     a0: &'a mut (Value<T1>, Value<T2>),
     a1: &mut (Value<T1>, Value<T2>),
 ) -> &'a mut (Value<T1>, Value<T2>) {
-    let __first = cpp_move!(a1.0.as_pointer());
-    let __second = cpp_move!(a1.1.as_pointer());
-    *a0.0.borrow_mut() = __first;
-    *a0.1.borrow_mut() = __second;
+    assign!(a0.0 = Moved(a1.0));
+    assign!(a0.1 = Moved(a1.1));
     a0
 }
 

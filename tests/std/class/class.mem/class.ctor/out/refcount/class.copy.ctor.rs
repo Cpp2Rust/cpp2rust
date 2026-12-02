@@ -32,7 +32,7 @@ pub fn pass_0(
         let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> = Rc::new(RefCell::new(
             <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init(),
         ));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { object.as_pointer() });
+        ConstructFrom::construct_from(&__v.as_pointer(), Moved(object.as_pointer()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -42,9 +42,7 @@ pub fn test_1() {
             let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> = Rc::new(
                 RefCell::new(<p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init()),
             );
-            p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl::construct(&__v.as_pointer(), {
-                7
-            });
+            p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl::construct(&__v.as_pointer(), 7);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
     });

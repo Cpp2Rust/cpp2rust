@@ -195,14 +195,14 @@ fn main_0() -> i32 {
     assert!((({ OuterImpl::sum(&o.as_pointer(),) }) == 7));
     let y: Value<i32> = Rc::new(RefCell::new(0));
     {
-        let mut __tmp_0 = {
+        let mut __tmp_1 = {
             (field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((2) as isize),
                 a
             ))
             .to_any()
         };
-        __tmp_0.memcpy(
+        __tmp_1.memcpy(
             &(field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((1) as isize),
                 a
@@ -210,11 +210,11 @@ fn main_0() -> i32 {
             .to_any(),
             ::std::mem::size_of::<i32>(),
         );
-        (__tmp_0).clone()
+        (__tmp_1).clone()
     };
     {
-        let mut __tmp_1 = { (y.as_pointer()).to_any() };
-        __tmp_1.memcpy(
+        let mut __tmp_2 = { (y.as_pointer()).to_any() };
+        __tmp_2.memcpy(
             &(field_ptr!(
                 array_field_ptr!(o.as_pointer(), items).offset((2) as isize),
                 a
@@ -222,7 +222,7 @@ fn main_0() -> i32 {
             .to_any(),
             ::std::mem::size_of::<i32>(),
         );
-        (__tmp_1).clone()
+        (__tmp_2).clone()
     };
     assert!(({ ((*y.borrow()) == 4) }));
     let bytes: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([0_u8; 8])));
@@ -268,10 +268,13 @@ impl OuterImpl for Ptr<Outer> {
         return ((*self).with(|__s| __s.x) + (*self).with(|__s| __s.inner.a));
     }
     fn push(&self, mut k: i32) {
-        {
-            let __a1 = (k + (*self).with(|__s| __s.x));
-            field!((*self), v).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
-        };
+        ({
+            let __tmp_0: Value<i32> = Rc::new(RefCell::new((k + (*self).with(|__s| __s.x))));
+            MoveConstructible::push_moved(
+                &field_ref!((*self), v).as_pointer(),
+                __tmp_0.as_pointer(),
+            )
+        });
     }
 }
 pub fn __cpp2rust_init_globals() {}

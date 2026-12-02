@@ -30,8 +30,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s1: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    SImpl::construct(&s1.as_pointer(), { 1 }, { 2 });
+    object!(s1, S(1, 2));
     let s2: Ptr<S> = s1.as_pointer();
     assert!((s2.with(|__s| __s.a) == 1));
     assert!((s2.with(|__s| __s.b) == 2));

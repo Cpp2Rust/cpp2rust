@@ -83,16 +83,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = <S>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut s);
+    object_unsafe!(s, S);
     assert!(((s.a) == (1)));
     assert!(((s.b as i32) == (2)));
     assert!(((s.c.x) == (3)));
     assert!(((s.c.y) == (4)));
     assert!(((s.d.x) == (3)));
     assert!(((s.d.y) == (4)));
-    let mut boxed: Boxed_int_ = <Boxed_int_>::zero_init();
-    Boxed_int_::construct(&mut boxed, { 5 }, { 9 });
+    object_unsafe!(boxed, Boxed_int_(5, 9));
     assert!(((boxed.v) == (5)));
     assert!(((boxed.tag) == (9)));
     return 0;

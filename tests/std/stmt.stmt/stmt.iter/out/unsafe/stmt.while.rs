@@ -19,7 +19,6 @@ pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
@@ -44,14 +43,10 @@ pub unsafe fn test_2() {
     let mut remaining: i32 = 2;
     let mut iterations: i32 = 0;
     'loop_: loop {
-        let mut condition: p2_condition_variable_created_each_iteration_ConvertsToBool =
-            <p2_condition_variable_created_each_iteration_ConvertsToBool>::zero_init();
-        p2_condition_variable_created_each_iteration_ConvertsToBool::construct(&mut condition, {
-            remaining
-        });
-        let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
-        });
+        object_unsafe!(
+            condition,
+            p2_condition_variable_created_each_iteration_ConvertsToBool(remaining)
+        );
         if !(unsafe {
             p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(&condition)
         }) {
@@ -82,7 +77,6 @@ pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
@@ -108,14 +102,10 @@ pub unsafe fn test_5() {
     let mut continued: i32 = 0;
     let mut completed: i32 = 0;
     'loop_: loop {
-        let mut condition: p2_continue_destroys_condition_variable_ConvertsToBool =
-            <p2_continue_destroys_condition_variable_ConvertsToBool>::zero_init();
-        p2_continue_destroys_condition_variable_ConvertsToBool::construct(&mut condition, {
-            remaining
-        });
-        let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
-        });
+        object_unsafe!(
+            condition,
+            p2_continue_destroys_condition_variable_ConvertsToBool(remaining)
+        );
         if !(unsafe { p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(&condition) })
         {
             break;

@@ -76,8 +76,7 @@ fn main_0() -> i32 {
     let mut sc: Scoped = Scoped_NEG;
     assert!(((sc as i32) == -2_i32));
     assert!((((Scoped_POS as i8) as i32) == 2));
-    let he: Value<HoldsEmpty> = Rc::new(RefCell::new(<HoldsEmpty>::zero_init()));
-    DefaultConstructible::default_constructor(&he.as_pointer());
+    object!(he, HoldsEmpty);
     assert!(!({ (*he.borrow()).e }));
     let mut ev: Empty = <Empty>::default();
     assert!(((ev as i32) == ({ (*he.borrow()).e } as i32)));

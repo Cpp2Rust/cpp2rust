@@ -10,17 +10,7 @@ pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    DefaultInitializable,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(12)]
@@ -45,18 +35,6 @@ impl MoveConstructible for Tracked {
         field!((*this), copies).write(o.with(|__s| __s.copies));
         field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
         field!(o, v).write(0);
-    }
-}
-impl Clone for Tracked {
-    fn clone(&self) -> Self {
-        let __src: Value<Tracked> = Rc::new(RefCell::new(Tracked {
-            v: self.v.clone(),
-            copies: self.copies.clone(),
-            moves: self.moves.clone(),
-        }));
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
@@ -87,8 +65,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-    TrackedImpl::construct(&a.as_pointer(), { 3 });
+    object!(a, Tracked(3));
     assert!(
         ((({ forward_by_decltype_2(a.as_pointer(),) }) as i32)
             == (Overload_kLvalueOverload as i32))
@@ -97,13 +74,12 @@ fn main_0() -> i32 {
     assert!(
         ((({
             let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct(&_x.as_pointer(), { 4 });
+            TrackedImpl::construct(&_x.as_pointer(), 4);
             forward_by_decltype_3(_x.as_pointer())
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let b: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-    TrackedImpl::construct(&b.as_pointer(), { 5 });
+    object!(b, Tracked(5));
     assert!(
         ((({ forward_abbreviated_4(b.as_pointer(),) }) as i32)
             == (Overload_kLvalueOverload as i32))
@@ -112,17 +88,16 @@ fn main_0() -> i32 {
     assert!(
         ((({
             let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct(&_x.as_pointer(), { 6 });
+            TrackedImpl::construct(&_x.as_pointer(), 6);
             forward_abbreviated_5(_x.as_pointer())
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let c: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-    TrackedImpl::construct(&c.as_pointer(), { 7 });
+    object!(c, Tracked(7));
     assert!(
         (({
             let _args_1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct(&_args_1.as_pointer(), { 8 });
+            TrackedImpl::construct(&_args_1.as_pointer(), 8);
             forward_abbreviated_pack_6(c.as_pointer(), _args_1.as_pointer())
         }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
     );

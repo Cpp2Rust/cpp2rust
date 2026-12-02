@@ -71,10 +71,10 @@ impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
     }
 }
 pub fn test_11() {
-    let object: Value<p9_static_member_hides_namespace_variable_HasStaticStep> = Rc::new(
-        RefCell::new(<p9_static_member_hides_namespace_variable_HasStaticStep>::zero_init()),
+    object!(
+        object,
+        p9_static_member_hides_namespace_variable_HasStaticStep
     );
-    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p9_static_member_hides_namespace_variable_HasStaticStepImpl::advance(
@@ -123,7 +123,7 @@ pub struct p9_evaluated_each_time_called_Widget {
 impl DefaultConstructible for p9_evaluated_each_time_called_Widget {
     fn default_constructor(this: &Ptr<Self>) {
         {
-            p9_evaluated_each_time_called_WidgetImpl::construct(this, { ({ count_default_13() }) });
+            p9_evaluated_each_time_called_WidgetImpl::construct(this, ({ count_default_13() }));
         }
     }
 }
@@ -134,9 +134,10 @@ impl Default for p9_evaluated_each_time_called_Widget {
                 let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
                     <p9_evaluated_each_time_called_Widget>::zero_init(),
                 ));
-                p9_evaluated_each_time_called_WidgetImpl::construct(&__v.as_pointer(), {
-                    ({ count_default_13() })
-                });
+                p9_evaluated_each_time_called_WidgetImpl::construct(
+                    &__v.as_pointer(),
+                    ({ count_default_13() }),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -181,30 +182,20 @@ pub fn test_17() {
     assert!((({ combine_14((*first.prefix_inc()), ({ count_default_13() }),) }) == 103));
     assert!((first == 1));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 3));
-    let a: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
-        <p9_evaluated_each_time_called_Widget>::zero_init(),
-    ));
-    p9_evaluated_each_time_called_WidgetImpl::construct(&a.as_pointer(), {
-        ({ count_default_13() })
-    });
-    let b: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
-        <p9_evaluated_each_time_called_Widget>::zero_init(),
-    ));
-    p9_evaluated_each_time_called_WidgetImpl::construct(&b.as_pointer(), { 40 });
-    let c: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
-        <p9_evaluated_each_time_called_Widget>::zero_init(),
-    ));
-    p9_evaluated_each_time_called_WidgetImpl::construct(&c.as_pointer(), {
-        ({ count_default_13() })
-    });
+    object!(
+        a,
+        p9_evaluated_each_time_called_Widget(({ count_default_13() }))
+    );
+    object!(b, p9_evaluated_each_time_called_Widget(40));
+    object!(
+        c,
+        p9_evaluated_each_time_called_Widget(({ count_default_13() }))
+    );
     assert!(({ (*a.borrow()).id } == 4));
     assert!(({ (*b.borrow()).id } == 40));
     assert!(({ (*c.borrow()).id } == 5));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 5));
-    let account: Value<p9_evaluated_each_time_called_Account> = Rc::new(RefCell::new(
-        <p9_evaluated_each_time_called_Account>::zero_init(),
-    ));
-    DefaultConstructible::default_constructor(&account.as_pointer());
+    object!(account, p9_evaluated_each_time_called_Account);
     assert!(
         (({
             p9_evaluated_each_time_called_AccountImpl::deposit(

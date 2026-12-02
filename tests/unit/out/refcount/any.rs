@@ -33,7 +33,7 @@ fn main_0() -> i32 {
     let a: Value<Option<Rc<dyn std::any::Any>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
             let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-            PointImpl::construct(&__v.as_pointer(), { 3 }, { 4 });
+            PointImpl::construct(&__v.as_pointer(), 3, 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })))));
     assert!(({ (*a.borrow()).is_some() }));
@@ -73,7 +73,7 @@ fn main_0() -> i32 {
         let mut __tmp_2 = {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                PointImpl::construct(&__v.as_pointer(), { 5 }, { 6 });
+                PointImpl::construct(&__v.as_pointer(), 5, 6);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };

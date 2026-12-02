@@ -14,7 +14,9 @@ pub unsafe fn test_0() {
         let pos = <UnsafeRandomAccessIterator<(Option<Box<i32>>, i32)>>::from(pairs.end())
             .iter_distance(&UnsafeRandomAccessIterator::Vec(pairs.as_mut_ptr()))
             as usize;
-        UnsafeRandomAccessIterator::Vec(pairs.insert_mut(pos, cpp_move_unsafe!(&mut source)))
+        UnsafeRandomAccessIterator::Vec(
+            pairs.insert_mut(pos, move_constructed_unsafe(&mut *&mut source)),
+        )
     };
     assert!(
         ((*pairs[(0_usize)]
@@ -30,10 +32,7 @@ pub unsafe fn test_1() {
     let mut source: (Option<Box<i32>>, i32) =
         (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))), 2);
     let mut pairs: Vec<(Option<Box<i32>>, i32)> = Vec::new();
-    {
-        let __a1 = std::mem::take(&mut source);
-        pairs.push(__a1)
-    };
+    pairs.push_moved(&mut source);
     assert!(
         ((*pairs[(0_usize)]
             .0

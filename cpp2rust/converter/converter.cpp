@@ -697,10 +697,10 @@ void Converter::EmitHoistedInArmAssignment(clang::VarDecl *decl) {
   StrCat(token::kSemiColon);
 }
 
-void Converter::ConvertVarDecl(clang::VarDecl *decl) {
+bool Converter::ConvertVarDecl(clang::VarDecl *decl) {
   if (hoisted_decls_.contains(decl)) {
     EmitHoistedInArmAssignment(decl);
-    return;
+    return false;
   }
 
   HoistMaterializedTempBindings hoist_temps(*this);
@@ -718,26 +718,24 @@ void Converter::ConvertVarDecl(clang::VarDecl *decl) {
     }
     EmitHoistedDecl(decl);
     EmitHoistedInArmAssignment(decl);
-    return;
+    return false;
   }
 
   if (auto *construct = GetInPlaceVarConstruct(decl)) {
-    auto name = GetNamedDeclAsString(decl);
-    StrCat(CreatePlacementStorage(
-        GetRecordName(construct->getType()->getAsCXXRecordDecl()), name));
-    ConstructInPlace(decl->getInit(), construct, GetPlacementReceiver(name));
-    return;
+    EmitLocalObject(decl, construct);
+    return true;
   }
 
   if (!ConvertVarDeclSkipInit(decl)) {
     // Skip global variables declared extern
-    return;
+    return false;
   }
   ScopedValue static_init(in_const_initializer_,
                           decl->isFileVarDecl() || decl->isStaticLocal());
   StrCat(token::kAssign);
   ConvertVarDeclInitializer(decl);
   StrCat(token::kSemiColon);
+  return false;
 }
 
 void Converter::ConvertGlobalVarDecl(clang::VarDecl *decl) {
@@ -771,10 +769,10 @@ bool Converter::VisitVarDecl(clang::VarDecl *decl) {
           "self-referential initializer of a static variable is not supported");
     }
     ConvertGlobalVarDecl(decl);
-  } else {
-    ConvertVarDecl(decl);
+    EmitScopedDestructor(decl);
+  } else if (!ConvertVarDecl(decl)) {
+    EmitScopedDestructor(decl);
   }
-  EmitScopedDestructor(decl);
 
   if (auto *decomp = clang::dyn_cast<clang::DecompositionDecl>(decl)) {
     for (auto *binding : decomp->bindings()) {
@@ -826,6 +824,9 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
 }
 
 bool Converter::RecordDerivesDefault(const clang::RecordDecl *decl) {
+  if (RecordNeedsDestruction(decl)) {
+    return false;
+  }
   if (auto cxx_decl = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
     if (GetUserDefinedDefaultConstructor(cxx_decl)) {
       return false;
@@ -1049,9 +1050,46 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
     ConvertVirtualMethods(cxx);
     AddOrdTrait(cxx);
     DeclareRecordTraits(cxx);
+    AddAssignmentTraits(cxx);
   }
-  AddCloneTrait(decl);
   AddDefaultTrait(decl);
+}
+
+void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
+  auto *method = GetWrappedCopyAssignment(decl);
+  if (!method) {
+    return;
+  }
+  auto record_name = GetRecordName(decl);
+  auto param_type = method->getParamDecl(0)->getType();
+  for (const auto *trait : {&kCopyAssignable, &kMoveAssignable}) {
+    if (trait == &kMoveAssignable && !WrapsMoveAssignment(decl)) {
+      continue;
+    }
+    converted_record_traits_.emplace(record_name, trait->refcount.name);
+    const auto &spelling = GetRecordTraitSpelling(*trait);
+    StrCat(keyword::kImpl, spelling.name, "for", record_name);
+    PushBrace impl_brace(*this);
+    StrCat(GetAssignmentTraitSignature(*trait));
+    PushBrace fn_brace(*this);
+    // An argument by value is constructed from the source.
+    std::string arg = "src";
+    if (!param_type->isReferenceType()) {
+      StrCat(std::format("{}(__o, {}, {});", GetObjectMacro(), record_name,
+                         trait == &kMoveAssignable ? "Moved(src)" : "src"));
+      arg = GetReturnSlotArg(GetPlacementReceiver("__o"));
+    }
+    StrCat(std::format("{}::{}({}, {});", GetUFCSName(method),
+                       GetMethodName(method), spelling.receiver, arg),
+           GetReturnSlotArg(spelling.receiver));
+  }
+}
+
+std::string
+Converter::GetAssignmentTraitSignature(const RecordTrait &trait) const {
+  return std::format("unsafe fn {}(&mut self, src: {} Self) -> *mut Self",
+                     trait.method,
+                     &trait == &kMoveAssignable ? "*mut" : "*const");
 }
 
 void Converter::ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl) {
@@ -1366,7 +1404,7 @@ std::string Converter::GetCtorName(clang::CXXConstructorDecl *decl) {
   }
   return GetNumberOfConvertingCtors(decl->getParent()) != 1
              ? std::format("construct_{}", GetCtorIndex(decl))
-             : "construct";
+             : kConstructName;
 }
 
 bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
@@ -2559,6 +2597,23 @@ void Converter::EmitHoistedArgs(CallInfo &info) {
   }
 }
 
+std::string Converter::ConvertArg(const clang::Expr *call,
+                                  llvm::function_ref<void()> convert) {
+  bool outer_borrows = std::exchange(borrows_, false);
+  std::string arg;
+  {
+    Buffer buf(*this);
+    convert();
+    arg = std::move(buf).str();
+  }
+  if (borrows_ && MayHaveSideEffects(ctx_, call)) {
+    borrows_ = outer_borrows;
+    return std::format("{{ {} }}", MakeFresh(std::move(arg)));
+  }
+  borrows_ |= outer_borrows;
+  return arg;
+}
+
 void Converter::EmitArgList(const CallInfo &info) {
   using Kind = CallArg::Kind;
   PushParen call_args(*this);
@@ -2572,8 +2627,16 @@ void Converter::EmitArgList(const CallInfo &info) {
     StrCat(GetReturnSlotArg(in_place_.receiver), token::kComma);
   }
 
+  // The move operator= is picked by a Moved source.
+  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(
+      info.expr->getDirectCallee());
+  bool moved = method && GetRecordTrait(method) == &kMoveAssignable;
   for (unsigned i = 0; i < info.args.size(); i++) {
     const auto &ca = info.args[i];
+    if (moved) {
+      StrCat("Moved");
+    }
+    PushParen moved_paren(*this, moved);
     switch (ca.kind) {
     case Kind::Hoisted:
       StrCat(ca.param_name);
@@ -2582,23 +2645,8 @@ void Converter::EmitArgList(const CallInfo &info) {
       StrCat(ca.ref_temp_name);
       break;
     case Kind::Inline: {
-      // The borrows that the argument keeps last until the end of the
-      // statement, and so during the evaluation of the next arguments and the
-      // call. If they may write what is borrowed, a block ends them.
-      bool outer_borrows = std::exchange(borrows_, false);
-      std::string arg;
-      {
-        Buffer buf(*this);
-        ConvertParamTy(ca.param_type, ca.expr);
-        arg = std::move(buf).str();
-      }
-      if (borrows_ && MayHaveSideEffects(ctx_, info.expr)) {
-        StrCat(std::format("{{ {} }}", MakeFresh(std::move(arg))));
-        borrows_ = outer_borrows;
-      } else {
-        StrCat(arg);
-        borrows_ |= outer_borrows;
-      }
+      StrCat(ConvertArg(info.expr,
+                        [&] { ConvertParamTy(ca.param_type, ca.expr); }));
 
       if (info.is_libc_passthrough) {
         StrCat(std::format("as {}", Mapper::GetParamType(*this, info.expr, i)));
@@ -2676,10 +2724,18 @@ const char *Converter::GetCopyOrMoveTraitName(const RecordTrait &trait) const {
 
 void Converter::ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr) {
   auto *callee = expr->getDirectCallee();
-  PushParen outer(*this);
-  StrCat(keyword_unsafe_);
-  PushBrace unsafe_brace(*this);
   auto info = CollectCallInfo(expr);
+  // A call whose result is discarded needs no block, unless it is unsafe or
+  // binds its arguments first.
+  bool block = !isVoid() || *keyword_unsafe_ ||
+               llvm::any_of(info.args, [](const CallArg &arg) {
+                 return arg.kind != CallArg::Kind::Inline;
+               });
+  PushParen outer(*this, block);
+  if (block) {
+    StrCat(keyword_unsafe_);
+  }
+  PushBrace unsafe_brace(*this, block);
   EmitHoistedArgs(info);
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(callee)) {
     if (method->isInstance()) {
@@ -2690,6 +2746,53 @@ void Converter::ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr) {
     StrCat(GetNamedDeclAsString(callee->getCanonicalDecl()));
   }
   EmitArgList(info);
+}
+
+void Converter::ConvertAssignCall(clang::CallExpr *expr,
+                                  const clang::CXXMethodDecl *method) {
+  using Kind = CallArg::Kind;
+  auto info = CollectCallInfo(expr);
+  // The assign macro is a safe expression, in a block only if it binds its
+  // arguments first.
+  bool block = llvm::any_of(
+      info.args, [](const CallArg &arg) { return arg.kind != Kind::Inline; });
+  PushParen outer(*this, block);
+  if (block) {
+    StrCat(keyword_unsafe_);
+  }
+  PushBrace unsafe_brace(*this, block);
+  EmitHoistedArgs(info);
+  // The objects are written as in C++: a bound reference is dereferenced,
+  // and a source that is not an object of the class is reached from the
+  // pointer to it.
+  const auto &arg = info.args[0];
+  std::string src;
+  if (arg.kind == Kind::Hoisted) {
+    src = std::format("*{}", arg.param_name);
+  } else if (arg.kind == Kind::Materialized) {
+    src = arg.param_name;
+  } else if (auto *object = const_cast<clang::Expr *>(
+                                IgnoreTransparentStdCall(ctx_, arg.expr))
+                                ->IgnoreParenNoopCasts(ctx_);
+             object->isGLValue() && !IsTemporaryObject(ctx_, object) &&
+             object->getType()->getAsCXXRecordDecl() == method->getParent()) {
+    src = ConvertObjectOperand(object);
+  } else {
+    src = std::format("*{}", ConvertArg(expr, [&] {
+                        ConvertParamTy(arg.param_type, arg.expr);
+                      }));
+  }
+  if (GetRecordTrait(method) == &kMoveAssignable) {
+    src = std::format("Moved({})", src);
+  }
+  std::string dst;
+  if (auto *member = clang::dyn_cast<clang::CXXMemberCallExpr>(expr)) {
+    auto *callee = clang::cast<clang::MemberExpr>(member->getCallee());
+    dst = ConvertObjectOperand(callee->getBase(), callee->isArrow());
+  } else {
+    dst = ConvertObjectOperand(expr->getArg(0));
+  }
+  StrCat(std::format("{}({} = {})", GetAssignMacro(), dst, src));
 }
 
 std::optional<Converter::TempMaterializationCtx>
@@ -2713,6 +2816,11 @@ Converter::ConvertCallExpr(clang::CallExpr *expr) {
     auto ctx = CollectRefBindingTempArgs(expr);
     StrCat(GetMappedAsString(expr, args, num_args, &ctx));
     return ctx;
+  } else if (auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(
+                 expr->getDirectCallee());
+             method && (GetRecordTrait(method) == &kCopyAssignable ||
+                        GetRecordTrait(method) == &kMoveAssignable)) {
+    ConvertAssignCall(expr, method);
   } else if (auto *opcall = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr)) {
     // Calls to other operators are converted by VisitCallExpr.
     assert(IsUserOperatorCall(opcall));
@@ -4650,29 +4758,53 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
     block.emplace(*this);
     StrCat(CreatePlacementStorage(GetRecordName(ctor->getParent())));
   }
-  StrCat(GetConstructorPath(ctor), token::kDoubleColon, GetCtorName(ctor));
-  {
-    PushParen paren(*this);
-    StrCat(in_place ? in_place_.receiver : GetPlacementReceiver(),
-           token::kComma);
-    for (unsigned i = 0; i < ctor->getNumParams(); ++i) {
-      assert(i < expr->getNumArgs());
-      clang::Expr *arg = expr->getArg(i);
-      if (auto *default_arg = clang::dyn_cast<clang::CXXDefaultArgExpr>(arg)) {
-        arg = default_arg->getExpr();
-      }
-      {
-        PushBrace brace(*this);
-        auto type = ctor->getParamDecl(i)->getType();
-        if (UsesReturnSlot(type)) {
-          StrCat(EmitMaterializedTempBinding(type, arg));
-        } else {
-          ConvertVarInit(type, arg);
-        }
-      }
-      StrCat(token::kComma);
+  std::string args;
+  for (unsigned i = 0; i < ctor->getNumParams(); ++i) {
+    assert(i < expr->getNumArgs());
+    clang::Expr *arg = expr->getArg(i);
+    if (auto *default_arg = clang::dyn_cast<clang::CXXDefaultArgExpr>(arg)) {
+      arg = default_arg->getExpr();
     }
+    auto converted = ConvertArg(expr, [&] {
+      auto type = ctor->getParamDecl(i)->getType();
+      if (UsesReturnSlot(type)) {
+        StrCat(EmitMaterializedTempBinding(type, arg));
+      } else {
+        ConvertVarInit(type, arg);
+      }
+    });
+    args += std::format("{}{}", i ? ", " : "", converted);
   }
+  // The copy and move constructors are picked by the type of the source.
+  auto *trait = GetRecordTrait(ctor);
+  bool from_source =
+      trait == &kCopyConstructible || trait == &kMoveConstructible;
+  if (trait == &kMoveConstructible) {
+    args = std::format("Moved({})", args);
+  }
+  if (in_place && in_place_.object_tail && hoist_temps.empty() &&
+      full_expression_temporaries_->empty()) {
+    auto record_name = GetRecordName(ctor->getParent());
+    if (from_source) {
+      in_place_.object_tail->emplace(std::format("{}, {}", record_name, args));
+    } else if (auto name = GetCtorName(ctor); name == kConstructName) {
+      in_place_.object_tail->emplace(std::format("{}({})", record_name, args));
+    } else if (trait != &kDefaultConstructible) {
+      in_place_.object_tail->emplace(
+          std::format("{}::{}({})", record_name, name, args));
+    } else {
+      in_place_.object_tail->emplace(record_name);
+    }
+    return;
+  }
+  auto path =
+      from_source
+          ? std::format("{}::{}", GetCopyOrMoveTraitName(kConstructFrom),
+                        kConstructFrom.method)
+          : std::format("{}::{}", GetConstructorPath(ctor), GetCtorName(ctor));
+  StrCat(std::format("{}({}{}{})", path,
+                     in_place ? in_place_.receiver : GetPlacementReceiver(),
+                     args.empty() ? "" : ", ", args));
   if (!in_place) {
     StrCat(token::kSemiColon, TakePlacementValue());
   }
@@ -4693,6 +4825,50 @@ const clang::Expr *Converter::GetInPlaceVarConstruct(clang::VarDecl *decl) {
     return nullptr;
   }
   return GetPlacementInitializer(decl->getInit());
+}
+
+void Converter::EmitLocalObject(clang::VarDecl *decl,
+                                const clang::Expr *construct) {
+  auto name = GetNamedDeclAsString(decl);
+  std::optional<std::string> tail;
+  std::string declarations;
+  std::string init;
+  {
+    Buffer buf(*this);
+    // The full expression of the initializer, whose wrappers of a constructor
+    // call (parentheses, casts to its type) emit nothing else.
+    ScopedValue scope(full_expression_temporaries_, &declarations);
+    // Any other construction gets the storage as a reference named name.
+    ScopedValue in_place(in_place_, {construct, name, &tail});
+    auto *init_expr = clang::isa<clang::CXXConstructExpr>(construct)
+                          ? const_cast<clang::Expr *>(construct)
+                          : decl->getInit();
+    Convert(init_expr);
+    init = std::move(buf).str();
+  }
+  if (!tail) {
+    tail = std::format(
+        "{}, |{}| {}",
+        GetRecordName(construct->getType()->getAsCXXRecordDecl()), name,
+        declarations.empty() ? init
+                             : std::format("{{ {}{} }}", declarations, init));
+  }
+  StrCat(std::format("{}({}, {});", GetObjectMacro(), name, *tail));
+}
+
+const char *Converter::GetObjectMacro() const { return "object_unsafe!"; }
+
+const char *Converter::GetAssignMacro() const { return "assign_unsafe!"; }
+
+std::string Converter::ConvertObjectOperand(clang::Expr *expr, bool is_arrow) {
+  Buffer buf(*this);
+  PushExprKind push(*this, ExprKind::LValue);
+  if (is_arrow) {
+    ConvertArrow(expr);
+  } else {
+    Convert(expr);
+  }
+  return std::move(buf).str();
 }
 
 const char *Converter::GetConstructorSelf() const { return "&mut self"; }
@@ -4764,6 +4940,13 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
   if (IsLambdaCopyOrMoveConstructor(ctor)) {
     Convert(expr->getArg(0));
     EmitFresh(std::format(".{}()", GetCopyOrMoveName(ctor)));
+    return false;
+  }
+
+  // A library type copies the objects it holds with their copy constructors.
+  if (IsPassThroughConstructor(ctor) && ctor->isCopyConstructor() &&
+      HasUserCopyConstructor(ctor->getParent())) {
+    EmitFresh(ConvertCopyThroughPointer(ConvertPointer(expr->getArg(0))));
     return false;
   }
 
@@ -5181,6 +5364,13 @@ std::string Converter::GetDefaultAsString(clang::QualType qual_type) {
                                       : "std::ptr::null_mut()";
   }
 
+  // A type without Default is constructed by its default constructor.
+  if (auto *record = qual_type->getAsRecordDecl();
+      record && RecordNeedsDestruction(record)) {
+    return std::format("<{}>::default_constructed()",
+                       ToString(qual_type.getUnqualifiedType()));
+  }
+
   return GetDefaultAsStringFallback(qual_type);
 }
 
@@ -5266,15 +5456,17 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
 
   std::vector<const char *> struct_attrs;
 
-  if (HasDefaultedCopyConstructor(decl) && RecordHasCopyableFields(decl)) {
+  bool clones =
+      HasDefaultedCopyConstructor(decl) && !HasUserCopyConstructor(decl);
+  if (clones && RecordHasCopyableFields(decl)) {
     struct_attrs.emplace_back("Copy");
   }
 
-  if (HasDefaultedCopyConstructor(decl)) {
+  if (clones) {
     struct_attrs.emplace_back("Clone");
   }
 
-  if (RecordImplementsClone(decl)) {
+  if (RecordImplementsClone(decl) && !HasUserCopyConstructor(decl)) {
     struct_attrs.emplace_back("VaArg");
   }
   struct_attrs.emplace_back("FnPtrArg");
@@ -5787,25 +5979,6 @@ void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {
   ConvertOrdAndPartialOrdTraits(decl, eq, lt, cmp);
 }
 
-void Converter::AddCloneTrait(const clang::RecordDecl *decl) {
-  auto *ctor = GetUserDefinedCopyConstructor(decl);
-  if (!ctor) {
-    return;
-  }
-  auto record_name = GetRecordName(decl);
-  StrCat(keyword::kImpl, "Clone for", record_name);
-  PushBrace impl_brace(*this);
-  StrCat("fn clone(&self) -> Self");
-  PushBrace fn_brace(*this);
-  auto source = ctor->getParamDecl(0)->getType().getNonReferenceType();
-  StrCat(std::format(
-      "unsafe {{ {}{}::{}({}, self as *const {}{}); {} }}",
-      CreatePlacementStorage(record_name), GetConstructorPath(ctor),
-      GetCtorName(ctor), GetPlacementReceiver(), record_name,
-      source.isConstQualified() ? "" : std::format(" as *mut {}", record_name),
-      TakePlacementValue()));
-}
-
 void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
                                         std::vector<const char *> &attrs) {
   auto implements = [&](const RecordTrait *trait) {
@@ -5847,7 +6020,9 @@ void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
             &kMoveAssignable, &kSwappable, &kDestructible});
     return;
   }
-  bool copies = decl->isUnion() || RecordImplementsClone(decl);
+  // The derived copy members copy with Clone.
+  bool copies = decl->isUnion() ||
+                (RecordImplementsClone(decl) && !HasUserCopyConstructor(decl));
   bool writes_move = llvm::any_of(move, implements);
   if (copies && !writes_move && llvm::none_of(copy, implements)) {
     derive(kCopyable, {&kCopyConstructible, &kCopyAssignable,
@@ -5861,26 +6036,23 @@ void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
       }
     }
   }
-  if (!writes_move) {
-    if (copies) {
-      derive(kMovable, {&kMoveConstructible, &kMoveAssignable, &kSwappable});
-      return;
-    }
-    for (size_t i = 0; i < std::size(copy); ++i) {
-      if (implements(copy[i])) {
-        derive(*move[i], {move[i]});
-      }
-    }
+  if (!writes_move && copies) {
+    derive(kMovable, {&kMoveConstructible, &kMoveAssignable, &kSwappable});
     return;
   }
-  if (copies) {
-    for (const auto *trait : move) {
-      if (!implements(trait)) {
-        derive(*trait, {trait});
-      }
+  // A move member that the record doesn't write moves by copying.
+  bool swaps = true;
+  for (size_t i = 0; i < std::size(copy); ++i) {
+    if (implements(move[i])) {
+      continue;
+    }
+    if (copies || implements(copy[i])) {
+      derive(*move[i], {move[i]});
+    } else {
+      swaps = false;
     }
   }
-  if (copies || llvm::all_of(move, implements)) {
+  if (swaps) {
     derive(kSwappable, {&kSwappable});
   }
 }
@@ -5909,7 +6081,7 @@ void Converter::AddDefaultTrait(const clang::RecordDecl *decl) {
     AddDefaultTraitForUnion(decl);
     return;
   }
-  if (RecordDerivesDefault(decl)) {
+  if (RecordDerivesDefault(decl) || RecordNeedsDestruction(decl)) {
     return;
   }
   EmitDefaultImpl(decl, [&] {
@@ -6332,20 +6504,10 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
         record && (IsUserDefinedDecl(record) ||
                    (ph_ctx.access == TranslationRule::Access::kMove &&
                     GetBoundVar(var).init_arg))) {
-      for (auto *ctor : record->ctors()) {
-        if (!ctor->isMoveConstructor() || ctor->isDeleted()) {
-          continue;
-        }
-        // A bound rvalue is no longer a temporary expression. Reuse its move
-        // rule as well, rather than cloning the value through the binding.
-        auto *init = MakeConstructExpr(ctx_, arg->getType(), ctor, arg);
-        if (!IsConvertibleMoveConstructor(ctor) &&
-            !Mapper::Contains(ctx_, init)) {
-          continue;
-        }
-        Buffer buf(*this);
-        Convert(init);
-        return std::move(buf).str();
+      // A bound rvalue is no longer a temporary expression. Reuse its move
+      // rule as well, rather than cloning the value through the binding.
+      if (auto moved = ConvertMoveConstruction(arg)) {
+        return *moved;
       }
       if (IsUserDefinedDecl(record)) {
         if (TypeIsCopyable(arg->getType())) {
@@ -6353,6 +6515,18 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
         }
         return ConvertFreshRValue(arg);
       }
+    }
+  }
+
+  // C++ constructs the object from a temporary too, e.g., push_back(T(1)),
+  // which runs user code only for a user-defined type.
+  if (auto *record = arg->getType()->getAsCXXRecordDecl();
+      record && IsUserDefinedDecl(record) &&
+      clang::isa<clang::MaterializeTemporaryExpr>(arg) &&
+      (ph_ctx.access == TranslationRule::Access::kTake ||
+       ph_ctx.access == TranslationRule::Access::kMove)) {
+    if (auto moved = ConvertMoveConstruction(arg)) {
+      return *moved;
     }
   }
 
@@ -6374,6 +6548,45 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   }
 
   return ConvertRValue(arg, ph_ctx.implicit_convert_to);
+}
+
+std::optional<std::string>
+Converter::ConvertMoveConstruction(clang::Expr *arg) {
+  auto *record = arg->getType()->getAsCXXRecordDecl();
+  if (!record) {
+    return std::nullopt;
+  }
+  // C++ picks the move constructor, or else the copy constructor, whose const
+  // reference binds the rvalue.
+  const clang::CXXConstructorDecl *picked = nullptr;
+  for (auto *ctor : record->ctors()) {
+    if (ctor->isDeleted()) {
+      continue;
+    }
+    if (ctor->isMoveConstructor()) {
+      picked = ctor;
+      break;
+    }
+    if (ctor->isCopyConstructor() && ctor->getParamDecl(0)
+                                         ->getType()
+                                         .getNonReferenceType()
+                                         .isConstQualified()) {
+      picked = ctor;
+    }
+  }
+  if (!picked) {
+    return std::nullopt;
+  }
+  auto *ctor = const_cast<clang::CXXConstructorDecl *>(picked);
+  auto *init = MakeConstructExpr(ctx_, arg->getType(), ctor, arg);
+  // Otherwise the construction is a bitwise move.
+  if (!IsConvertibleCopyOrMoveConstructor(ctor) &&
+      !Mapper::Contains(ctx_, init)) {
+    return std::nullopt;
+  }
+  Buffer buf(*this);
+  Convert(init);
+  return std::move(buf).str();
 }
 
 std::string Converter::ConvertBorrowMut(clang::Expr *arg) {
@@ -6419,6 +6632,10 @@ std::string Converter::ConvertMoveThroughPointer(clang::QualType type,
     return std::format("std::mem::replace(&mut *{}, {})", ptr, moved_from);
   }
   return std::format("cpp_move_unsafe!({})", ptr);
+}
+
+std::string Converter::ConvertCopyThroughPointer(const std::string &ptr) {
+  return std::format("unsafe {{ copy_constructed_unsafe({}) }}", ptr);
 }
 
 std::string Converter::ConvertMappedMethodCall(
@@ -6576,8 +6793,9 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
         PushExprKind push(*this, ExprKind::Object);
         ScopedValue retain(retain_bound_temporaries_,
                            retain_bound_temporaries_ || tgt_ir->usesInit());
-        ptr = ConvertPointerReceiver(arg, ToString(ctx_.getPointerType(type)),
-                                     convert_to);
+        // The match owns the pointer, so a pointer variable is copied.
+        ptr = MakeFresh(ConvertPointerReceiver(
+            arg, ToString(ctx_.getPointerType(type)), convert_to));
       }
       if (NeedsImplicitPointeeCast(ctx_, arg, var_type)) {
         PushExprKind push(*this, ExprKind::AddrOf);

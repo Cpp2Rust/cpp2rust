@@ -18,7 +18,8 @@ fn main_0() -> i32 {
         }
     }
     .write(10);
-    let b: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new((*a.borrow()).clone()));
+    let b: Value<Map<i32, (Value<i32>, Value<i32>)>> =
+        Rc::new(RefCell::new(copy_constructed(a.as_pointer())));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
         (__tmp_1,) => {
             ({ (*b.borrow_mut()).subscript_move(__tmp_1, |__k| cpp_move!(__k), || 0_i32) })
@@ -41,7 +42,8 @@ fn main_0() -> i32 {
         }
     }
     .write(3);
-    let y: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new((*x.borrow()).clone()));
+    let y: Value<Map<i32, (Value<i32>, Value<i32>)>> =
+        Rc::new(RefCell::new(copy_constructed(x.as_pointer())));
     match (Rc::new(RefCell::new(2)).as_pointer(),) {
         (__tmp_4,) => {
             ({ (*y.borrow_mut()).subscript_move(__tmp_4, |__k| cpp_move!(__k), || 0_i32) })

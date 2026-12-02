@@ -29,7 +29,8 @@ fn main_0() -> i32 {
         (*r.borrow_mut()) = {
             let mut __tmp_1 =
                 { <RandomAccessIterator<i32>>::from((*it2.borrow_mut()).iter_post_inc()) };
-            (*v.borrow_mut()).insert(__tmp_1.index(), 9);
+            let __a2 = 9;
+            (*v.borrow_mut()).insert(__tmp_1.index(), __a2);
             (__tmp_1).clone()
         };
     };

@@ -18,10 +18,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (10)) {
             'for_body: {
-                {
-                    let a0_clone = i.clone();
-                    v.push(a0_clone)
-                };
+                v.push_copied(&mut i);
             }
             i.prefix_inc();
         }

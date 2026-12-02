@@ -30,27 +30,8 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
         ({ (*(*this).upgrade().deref()).f.call() });
     }
 }
-impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    fn default() -> Self {
-        {
-            Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-                f: FnPtr::<fn()>::new(|| {
-                    (*count_0.with(Value::clone).borrow_mut()).postfix_inc();
-                }),
-            }
-        }
-    }
-}
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    Copyable,
-    Default,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, DefaultConstructible, Copyable,
 )]
 #[byte_size(8)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
@@ -135,6 +116,18 @@ impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
         { <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init() }
     }
 }
+pub fn wrap_0(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
+    let fn_: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(fn_));
+    return lambda!(
+        {
+            let fn_: Value<FnPtr<fn(i32) -> i32>> =
+                Rc::new(RefCell::new((*fn_.borrow()).copy_from()));
+        },
+        |mut x: i32| -> i32 {
+            return (({ (*fn_.borrow()).call(x) }) + 1);
+        }
+    );
+}
 pub fn wrap_1(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
     let fn_: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(fn_));
     return lambda!(
@@ -147,20 +140,8 @@ pub fn wrap_1(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
         }
     );
 }
-pub fn wrap_2(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
-    let fn_: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(fn_));
-    return lambda!(
-        {
-            let fn_: Value<FnPtr<fn(i32) -> i32>> =
-                Rc::new(RefCell::new((*fn_.borrow()).copy_from()));
-        },
-        |mut x: i32| -> i32 {
-            return (({ (*fn_.borrow()).call(x) }) + 1);
-        }
-    );
-}
 thread_local!(
-    pub static count_0: Value<i32> = Rc::new(RefCell::new(0));
+    pub static count_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -171,14 +152,14 @@ fn main_0() -> i32 {
         let g: Value<Guard__lambda_at_lambda_as_field_cpp_34_13__> =
             Rc::new(RefCell::new(Guard__lambda_at_lambda_as_field_cpp_34_13__ {
                 f: FnPtr::<fn()>::new(|| {
-                    (*count_0.with(Value::clone).borrow_mut()).postfix_inc();
+                    (*count_2.with(Value::clone).borrow_mut()).postfix_inc();
                 }),
             }));
         let _dtor_g =
             std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-        assert!((count_0.with(|rc| *rc.borrow()) == 0));
+        assert!((count_2.with(|rc| *rc.borrow()) == 0));
     }
-    assert!((count_0.with(|rc| *rc.borrow()) == 1));
+    assert!((count_2.with(|rc| *rc.borrow()) == 1));
     let n: Value<Holder__lambda_at_lambda_as_field_cpp_39_12__> = Rc::new(RefCell::new(
         Holder__lambda_at_lambda_as_field_cpp_39_12__ {
             f: FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
@@ -235,7 +216,7 @@ fn main_0() -> i32 {
     assert!(({ (*h.borrow()).calls } == 2));
     let w: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         ({
-            wrap_1({
+            wrap_0({
                 lambda!(
                     {
                         let factor: Value<i32> = Rc::new(RefCell::new((*factor.borrow())));
@@ -250,22 +231,23 @@ fn main_0() -> i32 {
     (*factor.borrow_mut()) = 7;
     assert!(({ (({ (*w.borrow()).call(2,) }) == 201) }));
     let ww: Value<FnPtr<fn(i32) -> i32>> =
-        Rc::new(RefCell::new(({ wrap_2({ (*w.borrow()).copy_from() }) })));
+        Rc::new(RefCell::new(({ wrap_1({ (*w.borrow()).copy_from() }) })));
     assert!(({ (({ (*ww.borrow()).call(2,) }) == 202) }));
-    let m: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
-        <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
-    ));
-    Moving__lambda_at_lambda_as_field_cpp_64_12__Impl::construct(&m.as_pointer(), {
-        FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
-            {
-                return (x * 2);
+    object!(
+        m,
+        Moving__lambda_at_lambda_as_field_cpp_64_12__(FnPtr::<fn(i32) -> i32>::new(
+            |mut x: i32| -> i32 {
+                {
+                    return (x * 2);
+                }
             }
-        })
-    });
-    let m2: Value<Moving__lambda_at_lambda_as_field_cpp_64_12__> = Rc::new(RefCell::new(
-        <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init(),
-    ));
-    MoveConstructible::move_constructor(&m2.as_pointer(), { m.as_pointer() });
+        ))
+    );
+    object!(
+        m2,
+        Moving__lambda_at_lambda_as_field_cpp_64_12__,
+        Moved(m.as_pointer())
+    );
     assert!(({ (({ (*m2.borrow()).f.call(3,) }) == 6) }));
     assert!(({ (*m2.borrow()).moves } == 1));
     return 0;
@@ -305,5 +287,5 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__Impl
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = count_0.with(|_| ());
+    let _ = count_2.with(|_| ());
 }

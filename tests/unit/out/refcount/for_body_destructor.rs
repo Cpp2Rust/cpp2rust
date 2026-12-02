@@ -17,7 +17,6 @@ use std::rc::{Rc, Weak};
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]

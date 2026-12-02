@@ -154,15 +154,21 @@ fn main_0() -> i32 {
     });
     assert!((pair.second == 4) && (heap.with(|__s| __s.first) == 3));
     heap.delete();
-    let mut vec_: Vec<i32> = vec![1; 3_usize];
-    let mut four: i32 = 4;
-    {
-        let a0_clone = four.clone();
-        vec_.push(a0_clone)
-    };
-    vec_[0_usize] = (vec_[3_usize] + 1);
-    vec_[1_usize].postfix_inc();
-    assert!(((vec_.len() == 4_usize) && (vec_[0_usize] == 5)) && (vec_[1_usize] == 2));
+    let vec_: Value<Vec<i32>> = Rc::new(RefCell::new(
+        (0..3_usize)
+            .map(|_| copy_constructed(Rc::new(RefCell::new(1)).as_pointer().clone()))
+            .collect(),
+    ));
+    let four: Value<i32> = Rc::new(RefCell::new(4));
+    CopyConstructible::push_copied(&vec_.as_pointer(), four.as_pointer());
+    (*vec_.borrow_mut())[0_usize] = ({ (*vec_.borrow())[3_usize] } + 1);
+    (*vec_.borrow_mut())[1_usize].postfix_inc();
+    assert!(
+        ({
+            (((*vec_.borrow()).len() == 4_usize) && ({ (*vec_.borrow())[0_usize] } == 5))
+                && ({ (*vec_.borrow())[1_usize] } == 2)
+        })
+    );
     let high: Value<i32> = Rc::new(RefCell::new(3));
     let mut low: i32 = {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
@@ -174,12 +180,24 @@ fn main_0() -> i32 {
         .read())
     };
     assert!((low == 2));
-    let by_ref: Value<Vec<i32>> = Rc::new(RefCell::new(vec![3; 2_usize]));
+    let by_ref: Value<Vec<i32>> = Rc::new(RefCell::new(
+        (0..2_usize)
+            .map(|_| copy_constructed(Rc::new(RefCell::new(3)).as_pointer().clone()))
+            .collect(),
+    ));
     assert!((({ total_2(by_ref.as_pointer(),) }) == 6));
-    let elem_ptr: Value<Vec<i32>> = Rc::new(RefCell::new(vec![0; 2_usize]));
+    let elem_ptr: Value<Vec<i32>> = Rc::new(RefCell::new(
+        (0..2_usize)
+            .map(|_| copy_constructed(Rc::new(RefCell::new(0)).as_pointer().clone()))
+            .collect(),
+    ));
     ({ set_0((elem_ptr.decay().offset(1_usize)), 7) });
     assert!(({ (*elem_ptr.borrow())[1_usize] } == 7));
-    let data: Value<Vec<i32>> = Rc::new(RefCell::new(vec![0; 2_usize]));
+    let data: Value<Vec<i32>> = Rc::new(RefCell::new(
+        (0..2_usize)
+            .map(|_| copy_constructed(Rc::new(RefCell::new(0)).as_pointer().clone()))
+            .collect(),
+    ));
     ({ set_0(data.decay(), 8) });
     assert!(({ (*data.borrow())[0_usize] } == 8));
     let square: Value<Square> = Rc::new(RefCell::new(<Square>::default()));

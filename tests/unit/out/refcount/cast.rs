@@ -283,19 +283,19 @@ pub fn vector_capacity_4() {
             (*__b0).reserve_exact(4_usize - len_0 as usize);
         }
     });
-    {
-        let __a1 = 1;
-        (*v.borrow_mut()).push(__a1)
-    };
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_1.as_pointer())
+    });
     let mut i0: usize = (v.decay().offset(0_usize)).to_int();
-    {
-        let __a1 = 2;
-        (*v.borrow_mut()).push(__a1)
-    };
-    {
-        let __a1 = 3;
-        (*v.borrow_mut()).push(__a1)
-    };
+    ({
+        let __tmp_2: Value<i32> = Rc::new(RefCell::new(2));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_2.as_pointer())
+    });
+    ({
+        let __tmp_3: Value<i32> = Rc::new(RefCell::new(3));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_3.as_pointer())
+    });
     assert!(
         ((v.decay().offset(2_usize)).to_int()
             == ((i0 as u64).wrapping_add(
@@ -380,31 +380,39 @@ pub fn nested_5() {
     assert!(({ ((*m.borrow())[(1) as usize][(1) as usize] == 42) }));
     assert!(({ (pm).clone() } == { (m.decay().offset(1).decay().offset(1)) }));
     assert!(({ (pm).clone() } < { (m.decay().offset(2).decay().offset(0)) }));
-    let b: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-    DefaultConstructible::default_constructor(&b.as_pointer());
+    object!(b, Bag);
     if 4_usize > (*b.borrow()).items.capacity() as usize {
         let len_0 = (*b.borrow()).items.len();
         (*b.borrow_mut())
             .items
             .reserve_exact(4_usize - len_0 as usize);
     };
-    {
-        let __a1 = 1;
-        (*b.borrow_mut()).items.push(__a1)
-    };
-    {
-        let __a1 = 2;
-        (*b.borrow_mut()).items.push(__a1)
-    };
+    ({
+        let __tmp_4: Value<i32> = Rc::new(RefCell::new(1));
+        MoveConstructible::push_moved(
+            &field_ref!(b.as_pointer(), items).as_pointer(),
+            __tmp_4.as_pointer(),
+        )
+    });
+    ({
+        let __tmp_5: Value<i32> = Rc::new(RefCell::new(2));
+        MoveConstructible::push_moved(
+            &field_ref!(b.as_pointer(), items).as_pointer(),
+            __tmp_5.as_pointer(),
+        )
+    });
     let mut ib: usize = (field_ref!(b.as_pointer(), items).decay().offset(0_usize)).to_int();
     assert!(
         ((field_ref!(b.as_pointer(), items).decay().offset(1_usize)).to_int()
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
-    {
-        let __a1 = 3;
-        (*b.borrow_mut()).items.push(__a1)
-    };
+    ({
+        let __tmp_6: Value<i32> = Rc::new(RefCell::new(3));
+        MoveConstructible::push_moved(
+            &field_ref!(b.as_pointer(), items).as_pointer(),
+            __tmp_6.as_pointer(),
+        )
+    });
     assert!(
         ((field_ref!(b.as_pointer(), items).decay().offset(2_usize)).to_int()
             == ((ib as u64).wrapping_add(
@@ -420,7 +428,19 @@ pub fn nested_5() {
         (<Ptr<i32>>::from_int(ib) == (field_ref!(b.as_pointer(), items).decay().offset(0_usize)))
     );
     assert!(((b.as_pointer()).to_int() != ib));
-    let vv: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(vec![vec![5; 3_usize]; 2_usize]));
+    let vv: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(
+        match (Rc::new(RefCell::new(
+            (0..3_usize)
+                .map(|_| copy_constructed(Rc::new(RefCell::new(5)).as_pointer().clone()))
+                .collect(),
+        ))
+        .as_pointer(),)
+        {
+            (__tmp_7,) => (0..2_usize)
+                .map(|_| copy_constructed((__tmp_7).clone().clone()))
+                .collect(),
+        },
+    ));
     let mut iv: usize = (vv.decay().offset(1_usize).decay().offset(0_usize)).to_int();
     assert!(
         ((vv.decay().offset(1_usize).decay().offset(2_usize)).to_int()
@@ -498,9 +518,9 @@ pub fn c_strings_8() {
     );
     let d: Value<Box<[i8]>> = Rc::new(RefCell::new((0..6).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
-        let mut __tmp_1 = { (<Ptr<i8>>::from_int(d.decay().to_int())).to_any() };
-        __tmp_1.memcpy(&(p).to_any(), ::std::mem::size_of::<[i8; 6]>());
-        (__tmp_1).clone()
+        let mut __tmp_8 = { (<Ptr<i8>>::from_int(d.decay().to_int())).to_any() };
+        __tmp_8.memcpy(&(p).to_any(), ::std::mem::size_of::<[i8; 6]>());
+        (__tmp_8).clone()
     };
     assert!(
         ((<Ptr<i8>>::from_int(d.decay().to_int()))

@@ -18,7 +18,16 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, Movable)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
@@ -62,28 +71,6 @@ impl Destructible for LifetimeTracked {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Clone for LifetimeTracked {
-    fn clone(&self) -> Self {
-        let __src: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked {
-            uses: self.uses.clone(),
-        }));
-        let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
-impl Default for LifetimeTracked {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<LifetimeTracked> =
-                    Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 thread_local!(
     pub static matching_case_runs_4: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
@@ -105,7 +92,6 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[cpp_into(i32, to_i32)]
@@ -163,11 +149,7 @@ pub fn test_10() {
     ({ LifetimeTracked::reset() });
     let mut selector: i32 = 9;
     {
-        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        DefaultConstructible::default_constructor(&guard.as_pointer());
-        let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
-        });
+        object!(guard, LifetimeTracked);
         let mut selector: i32 = 2;
         'switch: {
             match { selector } {

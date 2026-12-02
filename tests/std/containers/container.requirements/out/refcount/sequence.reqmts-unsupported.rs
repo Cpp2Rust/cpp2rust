@@ -19,7 +19,8 @@ pub fn test_0() {
                 pairs.decay().end(),
             )
         };
-        (*pairs.borrow_mut()).insert(__tmp_0.index(), cpp_move!(source.as_pointer()));
+        let __a2 = ({ std::mem::take(&mut (*source.borrow_mut())) });
+        (*pairs.borrow_mut()).insert(__tmp_0.index(), __a2);
         (__tmp_0).clone()
     };
     assert!(((({ (*(*pairs.borrow())[0_usize].0.borrow()).as_pointer() }).read()) == 1));
@@ -33,10 +34,7 @@ pub fn test_1() {
     )));
     let pairs: Value<Vec<(Value<Option<Value<i32>>>, Value<i32>)>> =
         Rc::new(RefCell::new(Vec::new()));
-    {
-        let __a1 = ({ std::mem::take(&mut (*source.borrow_mut())) });
-        (*pairs.borrow_mut()).push(__a1)
-    };
+    MoveConstructible::push_moved(&pairs.as_pointer(), source.as_pointer());
     assert!(((({ (*(*pairs.borrow())[0_usize].0.borrow()).as_pointer() }).read()) == 1));
     assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
     assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));

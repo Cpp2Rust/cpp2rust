@@ -44,12 +44,12 @@ fn main_0() -> i32 {
     ) {
         let i: Value<(Value<i32>, Value<f64>)> = Rc::new(RefCell::new(match (i.iter_deref(),) {
             (__tmp_0,) => (
-                Rc::new(RefCell::new(
-                    (*__tmp_0.upgrade().deref()).0.borrow().clone(),
-                )),
-                Rc::new(RefCell::new(
-                    (*__tmp_0.upgrade().deref()).1.borrow().clone(),
-                )),
+                Rc::new(RefCell::new(copy_constructed(
+                    (*__tmp_0.upgrade().deref()).0.as_pointer(),
+                ))),
+                Rc::new(RefCell::new(copy_constructed(
+                    (*__tmp_0.upgrade().deref()).1.as_pointer(),
+                ))),
             ),
         }));
         sum += ((*(*i.borrow()).0.borrow()) as f64);
@@ -63,12 +63,12 @@ fn main_0() -> i32 {
     ) {
         let i: Value<(Value<i32>, Value<f64>)> = Rc::new(RefCell::new(match (i.iter_deref(),) {
             (__tmp_1,) => (
-                Rc::new(RefCell::new(
-                    (*__tmp_1.upgrade().deref()).0.borrow().clone(),
-                )),
-                Rc::new(RefCell::new(
-                    (*__tmp_1.upgrade().deref()).1.borrow().clone(),
-                )),
+                Rc::new(RefCell::new(copy_constructed(
+                    (*__tmp_1.upgrade().deref()).0.as_pointer(),
+                ))),
+                Rc::new(RefCell::new(copy_constructed(
+                    (*__tmp_1.upgrade().deref()).1.as_pointer(),
+                ))),
             ),
         }));
         (*(*i.borrow()).1.borrow_mut()) = (-1_i32 as f64);

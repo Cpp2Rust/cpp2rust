@@ -67,8 +67,8 @@ pub struct Ptr_ {
 }
 impl DefaultConstructibleUnsafe for Ptr_ {
     unsafe fn default_constructor(&mut self) {
-        Value_::construct(&mut self.v1, { 11 });
-        Value_::construct(&mut self.v2, { 22 });
+        Value_::construct(&mut self.v1, 11);
+        Value_::construct(&mut self.v2, 22);
     }
 }
 impl Default for Ptr_ {
@@ -89,16 +89,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut struct_with_ctor: StructWithCtor = <StructWithCtor>::zero_init();
-    StructWithCtor::construct(&mut struct_with_ctor, { 1 }, { 2 });
+    object_unsafe!(struct_with_ctor, StructWithCtor(1, 2));
     let mut x: i32 = 3;
     assert!(
         (((*(unsafe { foo_0(&mut x,) })) == (3))
             && ((*(unsafe { StructWithCtor::x1(&struct_with_ctor,) })) == (2)))
             && ((*(unsafe { StructWithCtor::x2(&struct_with_ctor,) })) == (1))
     );
-    let mut p: Ptr_ = <Ptr_>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut p);
+    object_unsafe!(p, Ptr_);
     assert!(((p.v1.v) == (11)));
     assert!(((p.v2.v) == (22)));
     return 0;

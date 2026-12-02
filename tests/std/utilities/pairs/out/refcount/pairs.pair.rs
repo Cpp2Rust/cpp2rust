@@ -50,7 +50,9 @@ pub fn test_1() {
             })
         })
     );
-    let mut values: Vec<i32> = vec![7; 2_usize];
+    let mut values: Vec<i32> = (0..2_usize)
+        .map(|_| copy_constructed(Rc::new(RefCell::new(7)).as_pointer().clone()))
+        .collect();
     let copied: Value<(Value<Vec<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((values).clone())),
         Rc::new(RefCell::new(3)),

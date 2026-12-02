@@ -18,7 +18,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Vec<i32> = vec![1; 4_usize];
+    let mut v: Vec<i32> = Vec::from_fn(4_usize, |_| copy_constructed_unsafe(&mut 1));
     let mut items: Vec<u32> = Vec::from_fn(3_usize, |_| 0_u32);
     {
         let mut i: u32 = 0_u32;

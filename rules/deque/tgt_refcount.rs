@@ -22,8 +22,18 @@ fn f2<T1>(a0: &mut Vec<T1>) -> &mut T1 {
     &mut a0[0]
 }
 
-fn f10<T1>(a0: &mut Vec<T1>, a1: Vec<T1>) -> &mut Vec<T1> {
-    *a0 = a1;
+fn f8<T1>(a0: Ptr<Vec<T1>>) -> Vec<T1>
+where
+    Vec<T1>: CopyConstructible + ZeroInitialization,
+{
+    copy_constructed(a0)
+}
+
+fn f10<T1>(a0: &mut Vec<T1>, a1: Ptr<Vec<T1>>) -> &mut Vec<T1>
+where
+    Vec<T1>: CopyConstructible + ZeroInitialization,
+{
+    *a0 = copy_constructed(a1);
     a0
 }
 

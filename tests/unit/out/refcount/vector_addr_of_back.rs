@@ -12,11 +12,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let outer: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    let mut inner: Vec<i32> = Vec::new();
-    {
-        let a0_clone = inner.clone();
-        (*outer.borrow_mut()).push(a0_clone)
-    };
+    let inner: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    CopyConstructible::push_copied(&outer.as_pointer(), inner.as_pointer());
     let mut sink: Ptr<Vec<i32>> = ({
         let __n = (*outer.borrow()).len() - 1;
         outer.decay().offset((__n) as isize)

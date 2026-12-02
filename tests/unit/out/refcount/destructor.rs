@@ -20,7 +20,6 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
@@ -42,7 +41,6 @@ impl Destructible for S {
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
@@ -65,7 +63,6 @@ pub struct Defaulted {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(1)]
@@ -88,7 +85,6 @@ pub struct Middle {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(1)]
@@ -121,15 +117,6 @@ pub struct ArrayMember {
     #[destroy]
     pub items: Box<[S]>,
 }
-impl Default for ArrayMember {
-    fn default() -> Self {
-        {
-            ArrayMember {
-                items: (0..3).map(|_| <S>::default()).collect::<Box<[S]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -141,7 +128,6 @@ impl Default for ArrayMember {
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
@@ -166,7 +152,6 @@ impl Destructible for EmptyBody {
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
@@ -195,7 +180,6 @@ impl Destructible for Templated_char_ {
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -224,7 +208,6 @@ impl Destructible for Templated_int_ {
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -255,7 +238,6 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -283,7 +265,6 @@ impl Destructible for Tagged {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(20)]
@@ -311,46 +292,48 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
+        let s: Value<S> = Rc::new(RefCell::new(<S>::default_constructed()));
         let _dtor_s =
             std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 1));
     {
-        let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
+        let s: Value<S> = Rc::new(RefCell::new(<S>::default_constructed()));
         let _dtor_s =
             std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 2));
     {
-        let d: Value<Defaulted> = Rc::new(RefCell::new(<Defaulted>::default()));
+        let d: Value<Defaulted> = Rc::new(RefCell::new(<Defaulted>::default_constructed()));
         let _dtor_d =
             std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 3));
     {
-        let o: Value<Outer> = Rc::new(RefCell::new(<Outer>::default()));
+        let o: Value<Outer> = Rc::new(RefCell::new(<Outer>::default_constructed()));
         let _dtor_o =
             std::mem::DropGuard::new(o.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 4));
     {
-        let am: Value<ArrayMember> = Rc::new(RefCell::new(<ArrayMember>::default()));
+        let am: Value<ArrayMember> = Rc::new(RefCell::new(<ArrayMember>::default_constructed()));
         let _dtor_am =
             std::mem::DropGuard::new(am.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 7));
     {
-        let e: Value<EmptyBody> = Rc::new(RefCell::new(<EmptyBody>::default()));
+        let e: Value<EmptyBody> = Rc::new(RefCell::new(<EmptyBody>::default_constructed()));
         let _dtor_e =
             std::mem::DropGuard::new(e.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 8));
     {
-        let tc: Value<Templated_char_> = Rc::new(RefCell::new(<Templated_char_>::default()));
+        let tc: Value<Templated_char_> =
+            Rc::new(RefCell::new(<Templated_char_>::default_constructed()));
         let _dtor_tc =
             std::mem::DropGuard::new(tc.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-        let ti: Value<Templated_int_> = Rc::new(RefCell::new(<Templated_int_>::default()));
+        let ti: Value<Templated_int_> =
+            Rc::new(RefCell::new(<Templated_int_>::default_constructed()));
         let _dtor_ti =
             std::mem::DropGuard::new(ti.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     }
@@ -397,7 +380,7 @@ fn main_0() -> i32 {
     );
     let mut before: i32 = global_0.with(|rc| *rc.borrow());
     {
-        let cs: Value<S> = Rc::new(RefCell::new(<S>::default()));
+        let cs: Value<S> = Rc::new(RefCell::new(<S>::default_constructed()));
         let _dtor_cs =
             std::mem::DropGuard::new(cs.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
     }

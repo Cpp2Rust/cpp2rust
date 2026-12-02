@@ -39,9 +39,10 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
     }
 }
 pub unsafe fn test_3() {
-    let mut object: p7_1_function_body_names_later_member_HasLaterMembers =
-        <p7_1_function_body_names_later_member_HasLaterMembers>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut object);
+    object_unsafe!(
+        object,
+        p7_1_function_body_names_later_member_HasLaterMembers
+    );
     assert!(
         ((unsafe { p7_1_function_body_names_later_member_HasLaterMembers::take(&mut object, 3,) })
             == (38))
@@ -73,9 +74,10 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     }
 }
 pub unsafe fn test_6() {
-    let mut object: p7_2_default_argument_names_later_member_HasLaterStaticStep =
-        <p7_2_default_argument_names_later_member_HasLaterStaticStep>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut object);
+    object_unsafe!(
+        object,
+        p7_2_default_argument_names_later_member_HasLaterStaticStep
+    );
     assert!(
         ((unsafe {
             p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(

@@ -149,6 +149,10 @@ inline constexpr RecordTrait kMoveAssignable{
     {"MoveAssignableUnsafe",
      "unsafe fn move_assign(&mut self, _: *mut Self) -> *mut Self",
      "&mut *self"}};
+// The construction from a source, which picks the copy or the move
+// constructor from the type of the source.
+inline constexpr RecordTrait kConstructFrom{
+    "construct_from", {"ConstructFrom"}, {"ConstructFromUnsafe"}};
 inline constexpr RecordTrait kSwappable{
     "swap",
     {"Swappable", "fn swap(this: &Ptr<Self>, _: Ptr<Self>)", "this"},
@@ -235,6 +239,11 @@ GetUserDefinedCopyConstructor(const clang::RecordDecl *decl);
 bool HasCallableCopyConstructor(const clang::RecordDecl *decl);
 
 bool HasDefaultedCopyConstructor(const clang::RecordDecl *decl);
+
+// Whether copying an object of decl runs a copy constructor that the user
+// wrote, of decl or of an object in it. Such a type has no Clone: it is copied
+// by its copy constructor, through CopyConstructible.
+bool HasUserCopyConstructor(const clang::RecordDecl *decl);
 
 bool IsTriviallyCopyable(const clang::RecordDecl *decl);
 
@@ -404,6 +413,15 @@ bool IsConvertedDestructor(const clang::CXXDestructorDecl *dtor);
 // the C++ implicit destructor.
 bool IsDestroyedByDerive(const clang::FieldDecl *field);
 
+// A copy assignment operator that the user wrote but that isn't a
+// CopyAssignable method, as it takes its argument by value or doesn't return a
+// reference. CopyAssignable, and MoveAssignable if WrapsMoveAssignment, call
+// it.
+const clang::CXXMethodDecl *
+GetWrappedCopyAssignment(const clang::CXXRecordDecl *decl);
+
+bool WrapsMoveAssignment(const clang::CXXRecordDecl *decl);
+
 bool ImplementsRecordTrait(const clang::RecordDecl *decl,
                            const RecordTrait &trait);
 
@@ -411,7 +429,10 @@ bool TypeNeedsDestruction(clang::QualType type);
 
 bool HasFieldsNeedingDestruction(const clang::CXXRecordDecl *decl);
 
-bool RecordNeedsDestruction(const clang::CXXRecordDecl *decl);
+// Whether an object of decl has a destructor to run. Such a type has no
+// Default: it is constructed by its default constructor, through
+// DefaultConstructible.
+bool RecordNeedsDestruction(const clang::RecordDecl *decl);
 
 // The fields of decl that need destruction, in the order they are destroyed.
 std::vector<const clang::FieldDecl *>

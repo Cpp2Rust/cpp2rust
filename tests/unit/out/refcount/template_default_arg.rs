@@ -121,7 +121,7 @@ fn main_0() -> i32 {
         (({
             used_0({
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                AImpl::construct_1(&__v.as_pointer(), { 5 });
+                AImpl::construct_1(&__v.as_pointer(), 5);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)
@@ -140,7 +140,7 @@ fn main_0() -> i32 {
             scaled_2(
                 {
                     let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                    AImpl::construct_1(&__v.as_pointer(), { 3 });
+                    AImpl::construct_1(&__v.as_pointer(), 3);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
                 (4usize as i32),
@@ -152,7 +152,7 @@ fn main_0() -> i32 {
             scaled_2(
                 {
                     let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                    AImpl::construct_1(&__v.as_pointer(), { 3 });
+                    AImpl::construct_1(&__v.as_pointer(), 3);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
                 2,
@@ -163,18 +163,17 @@ fn main_0() -> i32 {
         (({
             always_given_3({
                 let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
-                NoDefaultImpl::construct(&__v.as_pointer(), { 3 });
+                NoDefaultImpl::construct(&__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 3)
     );
-    let s: Value<S_NoDefault_> = Rc::new(RefCell::new(<S_NoDefault_>::zero_init()));
-    S_NoDefault_Impl::construct(&s.as_pointer(), { 1 });
+    object!(s, S_NoDefault_(1));
     assert!(
         (({
             S_NoDefault_Impl::get(&s.as_pointer(), {
                 let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
-                NoDefaultImpl::construct(&__v.as_pointer(), { 4 });
+                NoDefaultImpl::construct(&__v.as_pointer(), 4);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)

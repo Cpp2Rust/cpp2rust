@@ -46,12 +46,14 @@ unsafe fn main_0() -> i32 {
     let mut q: (i32, i32) = (3, 4);
     let mut f: *mut i32 = (&mut p.0 as *mut i32);
     {
-        p = q.clone();
+        assign_unsafe!(p.0 = (*&mut q).0);
+        assign_unsafe!(p.1 = (*&mut q).1);
     };
     assert!(((*f) == (3)));
     let alias: *mut (i32, i32) = &mut p;
     {
-        p = (*alias).clone();
+        assign_unsafe!(p.0 = (*alias).0);
+        assign_unsafe!(p.1 = (*alias).1);
     };
     assert!(((*f) == (3)));
     let mut a: (i32, i32) = (1, 2);
@@ -65,7 +67,8 @@ unsafe fn main_0() -> i32 {
     let mut pd: *mut i32 = (&mut d.0 as *mut i32);
     let mut ps: *mut i32 = (&mut s.0 as *mut i32);
     {
-        d = std::mem::take(&mut s);
+        assign_unsafe!(d.0 = Moved(s.0));
+        assign_unsafe!(d.1 = Moved(s.1));
     };
     assert!(((*pd) == (3)));
     (*ps) = 5;
@@ -84,13 +87,15 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((*pw) == (5_i64)));
     (*{
-        p = q.clone();
+        assign_unsafe!(p.0 = (*&mut q).0);
+        assign_unsafe!(p.1 = (*&mut q).1);
         &mut p
     })
     .1 = 7;
     assert!(((p.1) == (7)) && ((q.1) == (4)));
     (*{
-        d = std::mem::take(&mut q);
+        assign_unsafe!(d.0 = Moved(q.0));
+        assign_unsafe!(d.1 = Moved(q.1));
         &mut d
     })
     .0 = 8;

@@ -44,7 +44,11 @@ fn main_0() -> i32 {
         }
         __out
     };
-    let widened: Value<Vec<i64>> = Rc::new(RefCell::new(vec![0_i64; 3_usize]));
+    let widened: Value<Vec<i64>> = Rc::new(RefCell::new(
+        (0..3_usize)
+            .map(|_| copy_constructed(Rc::new(RefCell::new(0_i64)).as_pointer().clone()))
+            .collect(),
+    ));
     {
         let mut __tmp_1 = { input.decay().offset((3) as isize) };
         let mut __first = input.decay();
@@ -61,19 +65,23 @@ fn main_0() -> i32 {
     assert!(
         ({ (*widened.borrow())[0_usize] } == 1_i64) && ({ (*widened.borrow())[2_usize] } == 3_i64)
     );
-    let constructed: Value<Vec<Degrees>> = Rc::new(RefCell::new(vec![
+    let constructed: Value<Vec<Degrees>> = Rc::new(RefCell::new({
+        let __tmp_3: Value<Degrees> = Rc::new(RefCell::new(<Degrees>::zero_init()));
+        match ({
+            DegreesImpl::construct(&__tmp_3.as_pointer(), 0);
+            __tmp_3.as_pointer()
+        },)
         {
-            let __v: Value<Degrees> = Rc::new(RefCell::new(<Degrees>::zero_init()));
-            DegreesImpl::construct(&__v.as_pointer(), { 0 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
-        3_usize
-    ]));
+            (__tmp_2,) => (0..3_usize)
+                .map(|_| copy_constructed((__tmp_2).clone().clone()))
+                .collect(),
+        }
+    }));
     {
-        let mut __tmp_2 = { input.decay().offset((3) as isize) };
+        let mut __tmp_4 = { input.decay().offset((3) as isize) };
         let mut __first = input.decay();
         let mut __out = constructed.decay().begin();
-        while __first != __tmp_2 {
+        while __first != __tmp_4 {
             __out
                 .iter_deref()
                 .write(<Degrees as CppFrom<i32>>::cpp_from(__first.iter_deref()));
@@ -87,12 +95,16 @@ fn main_0() -> i32 {
             && ({ { (*constructed.borrow())[2_usize] }.value } == 3)
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::new([7_i64, 8_i64])));
-    let floating: Value<Vec<f64>> = Rc::new(RefCell::new(vec![0_f64; 2_usize]));
+    let floating: Value<Vec<f64>> = Rc::new(RefCell::new(
+        (0..2_usize)
+            .map(|_| copy_constructed(Rc::new(RefCell::new(0_f64)).as_pointer().clone()))
+            .collect(),
+    ));
     {
-        let mut __tmp_3 = { wide.decay().offset((2) as isize) };
+        let mut __tmp_5 = { wide.decay().offset((2) as isize) };
         let mut __first = wide.decay();
         let mut __out = floating.decay().begin();
-        while __first != __tmp_3 {
+        while __first != __tmp_5 {
             __out
                 .iter_deref()
                 .write(((__first.iter_deref().read()) as f64));

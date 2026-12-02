@@ -55,10 +55,10 @@ impl DefaultConstructible for Holder {
     }
 }
 pub fn push_and_index_0(v: Ptr<Vec<i32>>) -> i32 {
-    {
-        let __a1 = 42;
-        v.with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
-    };
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
+        MoveConstructible::push_moved(&v, __tmp_0.as_pointer())
+    });
     return ((((*v.upgrade().deref()).len()) as i32) - 1);
 }
 pub fn sum_ref_1(v: Ptr<Vec<i32>>) -> i32 {
@@ -110,14 +110,16 @@ fn main_0() -> i32 {
     p.write(9);
     assert!(({ (*v.borrow())[2_usize] } == 9));
     assert!((({ sum_ref_1(v.as_pointer(),) }) == ((((3 + 0) + 9) + 42) + 5)));
-    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    DefaultConstructible::default_constructor(&h.as_pointer());
+    object!(h, Holder);
     (*h.borrow_mut()).values.resize_with(2_usize, || 0_i32);
     vec_elem!(h.as_pointer(), values, 1_usize).write(6);
-    {
-        let __a1 = (Point { x: 1, y: 2 });
-        (*h.borrow_mut()).points.push(__a1)
-    };
+    ({
+        let __tmp_1: Value<Point> = Rc::new(RefCell::new(Point { x: 1, y: 2 }));
+        MoveConstructible::push_moved(
+            &field_ref!(h.as_pointer(), points).as_pointer(),
+            (__tmp_1.as_pointer()),
+        )
+    });
     field!(vec_elem!(h.as_pointer(), points, 0_usize), y).write(5);
     assert!(((vec_elem!(h.as_pointer(), values, 1_usize).read()) == 6));
     assert!(
@@ -134,13 +136,23 @@ fn main_0() -> i32 {
     q.x = 0;
     assert!((vec_elem!(h.as_pointer(), points, 0_usize).with(|__s| __s.x) == 7));
     let grid: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
+    match (Rc::new(RefCell::new(
+        (0..3_usize)
+            .map(|_| copy_constructed(Rc::new(RefCell::new(0)).as_pointer().clone()))
+            .collect(),
+    ))
+    .as_pointer(),)
     {
-        let __a1 = vec![0; 3_usize];
-        (*grid.borrow_mut()).push(__a1)
+        (__tmp_2,) => MoveConstructible::push_moved(&grid.as_pointer(), (__tmp_2).clone()),
     };
+    match (Rc::new(RefCell::new(
+        (0..3_usize)
+            .map(|_| copy_constructed(Rc::new(RefCell::new(0)).as_pointer().clone()))
+            .collect(),
+    ))
+    .as_pointer(),)
     {
-        let __a1 = vec![0; 3_usize];
-        (*grid.borrow_mut()).push(__a1)
+        (__tmp_3,) => MoveConstructible::push_moved(&grid.as_pointer(), (__tmp_3).clone()),
     };
     index!(elem!(grid.decay(), 1_usize), 2_usize).write(8);
     assert!(

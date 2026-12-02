@@ -82,8 +82,7 @@ fn main_0() -> i32 {
         identity: 7,
     }));
     ok = {
-        ((ok as i32)
-            & (({ operator_eq_2(distinct_a.as_pointer(), distinct_b.as_pointer()) }) as i32))
+        ((ok as i32) & ((operator_eq_2(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
             != 0
     };
     let distinct: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
@@ -158,8 +157,7 @@ fn main_0() -> i32 {
             != 0
     };
     ok = {
-        ((ok as i32)
-            & (({ operator_eq_2(distinct_a.as_pointer(), distinct_b.as_pointer()) }) as i32))
+        ((ok as i32) & ((operator_eq_2(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
             != 0
     };
     let mut distinct_count: usize = 0_usize;

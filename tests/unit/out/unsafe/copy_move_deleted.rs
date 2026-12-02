@@ -137,25 +137,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: NoCopy = <NoCopy>::zero_init();
-    NoCopy::construct(&mut a, { 1 });
-    let mut b: NoCopy = <NoCopy>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut b, { &mut a });
+    object_unsafe!(a, NoCopy(1));
+    object_unsafe!(b, NoCopy, Moved(&mut a));
     assert!(((b.v) == (1)) && ((a.v) == (0)));
-    (unsafe { MoveAssignableUnsafe::move_assign(&mut a, &mut b) });
+    assign_unsafe!(a = Moved(b));
     assert!(((a.v) == (1)) && ((b.v) == (0)));
     (unsafe { bump_0((&mut a as *mut NoCopy)) });
     assert!(((a.v) == (2)));
-    let mut p: PrivateCopy = <PrivateCopy>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut p);
+    object_unsafe!(p, PrivateCopy);
     p.v = 3;
-    let mut q: PrivateCopy = <PrivateCopy>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut q, { &mut p });
+    object_unsafe!(q, PrivateCopy, Moved(&mut p));
     assert!(((q.v) == (3)) && ((p.v) == (0)));
-    (unsafe { MoveAssignableUnsafe::move_assign(&mut p, &mut q) });
+    assign_unsafe!(p = Moved(q));
     assert!(((p.v) == (3)) && ((q.v) == (0)));
-    let mut im: Immovable = <Immovable>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut im);
+    object_unsafe!(im, Immovable);
     im.v = 4;
     (unsafe { bump_ref_1(&mut im) });
     let mut pim: *mut Immovable = (&mut im as *mut Immovable);
@@ -163,18 +158,15 @@ unsafe fn main_0() -> i32 {
     let mut c: Container = Container {
         inner: {
             let mut __v: NoCopy = <NoCopy>::zero_init();
-            NoCopy::construct(&mut __v, { 6 });
+            NoCopy::construct(&mut __v, 6);
             __v
         },
         tag: 7,
     };
-    let mut d: Container = <Container>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut d, { &mut c });
+    object_unsafe!(d, Container, Moved(&mut c));
     assert!((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0)));
-    let mut h: VecHolder = <VecHolder>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut h);
-    let mut h2: VecHolder = <VecHolder>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut h2, { &mut h });
+    object_unsafe!(h, VecHolder);
+    object_unsafe!(h2, VecHolder, Moved(&mut h));
     assert!(((h2.items.len()) == (0_usize)));
     return 0;
 }

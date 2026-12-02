@@ -116,7 +116,7 @@ pub struct Fallback {
 impl DefaultConstructible for Fallback {
     fn default_constructor(this: &Ptr<Self>) {
         {
-            FallbackImpl::construct(this, { -1_i32 });
+            FallbackImpl::construct(this, -1_i32);
         }
     }
 }
@@ -125,7 +125,7 @@ impl Default for Fallback {
         {
             {
                 let __v: Value<Fallback> = Rc::new(RefCell::new(<Fallback>::zero_init()));
-                FallbackImpl::construct(&__v.as_pointer(), { -1_i32 });
+                FallbackImpl::construct(&__v.as_pointer(), -1_i32);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -219,12 +219,12 @@ fn main_0() -> i32 {
     let from_ints: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-            CelsiusImpl::construct(&__v.as_pointer(), { 1 });
+            CelsiusImpl::construct(&__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
             let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-            CelsiusImpl::construct(&__v.as_pointer(), { 2 });
+            CelsiusImpl::construct(&__v.as_pointer(), 2);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
@@ -289,12 +289,12 @@ fn main_0() -> i32 {
     let celsius: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-            CelsiusImpl::construct(&__v.as_pointer(), { 10 });
+            CelsiusImpl::construct(&__v.as_pointer(), 10);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
             let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-            CelsiusImpl::construct(&__v.as_pointer(), { 11 });
+            CelsiusImpl::construct(&__v.as_pointer(), 11);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
@@ -313,12 +313,12 @@ fn main_0() -> i32 {
         match (Rc::new(RefCell::new((
             Rc::new(RefCell::new({
                 let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-                CelsiusImpl::construct(&__v.as_pointer(), { 12 });
+                CelsiusImpl::construct(&__v.as_pointer(), 12);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
             Rc::new(RefCell::new({
                 let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-                CelsiusImpl::construct(&__v.as_pointer(), { 13 });
+                CelsiusImpl::construct(&__v.as_pointer(), 13);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
         )))
@@ -351,12 +351,12 @@ fn main_0() -> i32 {
         match (Rc::new(RefCell::new((
             Rc::new(RefCell::new({
                 let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-                CelsiusImpl::construct(&__v.as_pointer(), { 14 });
+                CelsiusImpl::construct(&__v.as_pointer(), 14);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
             Rc::new(RefCell::new({
                 let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-                CelsiusImpl::construct(&__v.as_pointer(), { 15 });
+                CelsiusImpl::construct(&__v.as_pointer(), 15);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
         )))
@@ -374,8 +374,7 @@ fn main_0() -> i32 {
     ));
     assert!(({ (*(*from_moved_by_value_pair.borrow()).0.borrow()).value } == 14));
     assert!(({ (*(*from_moved_by_value_pair.borrow()).1.borrow()).value } == 15));
-    let defaulted: Value<Fallback> = Rc::new(RefCell::new(<Fallback>::zero_init()));
-    FallbackImpl::construct(&defaulted.as_pointer(), { -1_i32 });
+    object!(defaulted, Fallback(-1_i32));
     assert!(({ (*defaulted.borrow()).value } == -1_i32));
     let from_defaulted_ctor: Value<(Value<Fallback>, Value<i64>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(<Fallback as CppFrom<i32>>::cpp_from(
@@ -391,7 +390,7 @@ fn main_0() -> i32 {
     let forwarded_mutable_ref: Value<(Value<Observer>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Observer> = Rc::new(RefCell::new(<Observer>::zero_init()));
-            ObserverImpl::construct(&__v.as_pointer(), { counter.as_pointer() });
+            ObserverImpl::construct(&__v.as_pointer(), counter.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new(0)),
@@ -408,19 +407,17 @@ fn main_0() -> i32 {
     )));
     assert!(({ (*(*from_template_ctor.borrow()).0.borrow()).code } == 110));
     assert!(({ (*(*from_template_ctor.borrow()).1.borrow()).code } == 111));
-    let lvalue_source: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-    CelsiusImpl::construct(&lvalue_source.as_pointer(), { 16 });
-    let moved_source: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-    CelsiusImpl::construct(&moved_source.as_pointer(), { 17 });
+    object!(lvalue_source, Celsius(16));
+    object!(moved_source, Celsius(17));
     let forwarded_records: Value<(Value<Label>, Value<Owner>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Label> = Rc::new(RefCell::new(<Label>::zero_init()));
-            LabelImpl::construct(&__v.as_pointer(), { lvalue_source.as_pointer() });
+            LabelImpl::construct(&__v.as_pointer(), lvalue_source.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
             let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-            OwnerImpl::construct_2(&__v.as_pointer(), { moved_source.as_pointer() });
+            OwnerImpl::construct_2(&__v.as_pointer(), moved_source.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
@@ -430,14 +427,12 @@ fn main_0() -> i32 {
     let from_string_literals: Value<(Value<Name>, Value<Name>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
             let __v: Value<Name> = Rc::new(RefCell::new(<Name>::zero_init()));
-            NameImpl::construct(&__v.as_pointer(), { Ptr::<i8>::from_string_literal(b"ab") });
+            NameImpl::construct(&__v.as_pointer(), Ptr::<i8>::from_string_literal(b"ab"));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
             let __v: Value<Name> = Rc::new(RefCell::new(<Name>::zero_init()));
-            NameImpl::construct(&__v.as_pointer(), {
-                Ptr::<i8>::from_string_literal(b"cde")
-            });
+            NameImpl::construct(&__v.as_pointer(), Ptr::<i8>::from_string_literal(b"cde"));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));

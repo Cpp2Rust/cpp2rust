@@ -43,8 +43,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut h: Holder = <Holder>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut h);
+    object_unsafe!(h, Holder);
     {
         h.val = Some(Box::new(10)).take();
     };

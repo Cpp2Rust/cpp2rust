@@ -28,10 +28,7 @@ pub struct p13_3_member_reads_earlier_member_Pair {
     pub second: i32,
 }
 pub fn test_0() {
-    let pair: Value<p13_3_member_reads_earlier_member_Pair> = Rc::new(RefCell::new(
-        <p13_3_member_reads_earlier_member_Pair>::zero_init(),
-    ));
-    p13_3_member_reads_earlier_member_PairImpl::construct(&pair.as_pointer(), { 5 });
+    object!(pair, p13_3_member_reads_earlier_member_Pair(5));
     assert!(({ (*pair.borrow()).first } == 5));
     assert!(({ (*pair.borrow()).second } == 6));
 }

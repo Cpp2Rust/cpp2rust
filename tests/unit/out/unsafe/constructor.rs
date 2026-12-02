@@ -18,7 +18,6 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
@@ -61,13 +60,13 @@ impl Point {
         (&raw mut self.y).write(y);
     }
     pub unsafe fn construct_1(&mut self, mut v: i32) {
-        Point::construct_2(&mut *self, { v }, { ((v) + (1)) });
+        Point::construct_2(&mut *self, v, ((v) + (1)));
         self.y *= 10;
     }
 }
 impl DefaultConstructibleUnsafe for Point {
     unsafe fn default_constructor(&mut self) {
-        Point::construct_1(&mut *self, { 4 });
+        Point::construct_1(&mut *self, 4);
         self.x += 100;
     }
 }
@@ -90,21 +89,15 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut s: S = <S>::zero_init();
-        S::construct(&mut s, { 3 });
-        let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
-        });
+        object_unsafe!(s, S(3));
         assert!(((s.v) == (4)));
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (8)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (18)));
-    let mut p: Point = <Point>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut p);
+    object_unsafe!(p, Point);
     assert!(((p.x) == (104)));
     assert!(((p.y) == (50)));
-    let mut q: Point = <Point>::zero_init();
-    Point::construct_1(&mut q, { 7 });
+    object_unsafe!(q, Point::construct_1(7));
     assert!(((q.x) == (7)));
     assert!(((q.y) == (80)));
     return 0;

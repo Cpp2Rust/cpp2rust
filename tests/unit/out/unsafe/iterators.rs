@@ -43,13 +43,11 @@ unsafe fn main_0() -> i32 {
         (unsafe { libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32)) });
     }
     let mut v: Vec<*mut i32> = Vec::new();
-    {
-        let __a1 = (Box::leak(Box::new(2)) as *mut i32);
-        v.push(__a1)
+    match ((&mut (Box::leak(Box::new(2)) as *mut i32) as *mut *mut i32),) {
+        (__tmp_0,) => v.push_moved(__tmp_0),
     };
-    {
-        let __a1 = (Box::leak(Box::new(3)) as *mut i32);
-        v.push(__a1)
+    match ((&mut (Box::leak(Box::new(3)) as *mut i32) as *mut *mut i32),) {
+        (__tmp_1,) => v.push_moved(__tmp_1),
     };
     'loop_: for p in IterRange::new(v.begin(), v.end()) {
         let mut p: *mut i32 = (*p.iter_deref());

@@ -16,7 +16,6 @@ thread_local!(
     Record,
     ByteRepr,
     ZeroInitialization,
-    VaArg,
     FnPtrArg,
     CppFrom,
     DefaultInitializable,
@@ -43,14 +42,6 @@ impl MoveConstructible for Elem {
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Clone for Elem {
-    fn clone(&self) -> Self {
-        let __src: Value<Elem> = Rc::new(RefCell::new(Elem { v: self.v.clone() }));
-        let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -63,24 +54,27 @@ fn main_0() -> i32 {
             (*__b0).reserve_exact(4_usize - len_0 as usize);
         }
     });
-    let a: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-    ElemImpl::construct(&a.as_pointer(), { 1 });
-    let b: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-    ElemImpl::construct(&b.as_pointer(), { 2 });
+    object!(a, Elem(1));
+    object!(b, Elem(2));
     {
         let mut __tmp_0 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
-        (*v.borrow_mut()).insert(__tmp_0.index(), {
+        let __a2 = {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { a.as_pointer() });
+            ConstructFrom::construct_from(&__v.as_pointer(), Moved(a.as_pointer()));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        });
+        };
+        (*v.borrow_mut()).insert(__tmp_0.index(), __a2);
         (__tmp_0).clone()
     };
-    {
-        let mut __tmp_1 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
-        let mut __tmp_2 = { (*b.borrow()).clone() };
-        (*v.borrow_mut()).insert(__tmp_1.index(), __tmp_2);
-        (__tmp_1).clone()
+    match (
+        { <RandomAccessIterator<Elem>>::from(v.decay().end()) },
+        b.as_pointer(),
+    ) {
+        (mut __tmp_1, __tmp_2) => {
+            let __a2 = copy_constructed(__tmp_2);
+            (*v.borrow_mut()).insert(__tmp_1.index(), __a2);
+            (__tmp_1).clone()
+        }
     };
     let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)
         && (moves_1.with(|rc| *rc.borrow()) == 1))

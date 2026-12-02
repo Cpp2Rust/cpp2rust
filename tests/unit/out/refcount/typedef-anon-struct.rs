@@ -55,15 +55,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let o: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-    DefaultConstructible::default_constructor(&o.as_pointer());
-    let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
-    info.block_idx = 1;
-    info.num_extra_zero_runs = 2;
-    {
-        let a0_clone = info.clone();
-        (*o.borrow_mut()).runs.push(a0_clone)
-    };
+    object!(o, Outer);
+    let info: Value<Outer_RunInfo> = Rc::new(RefCell::new(<Outer_RunInfo>::default()));
+    (*info.borrow_mut()).block_idx = 1;
+    (*info.borrow_mut()).num_extra_zero_runs = 2;
+    CopyConstructible::push_copied(
+        &field_ref!(o.as_pointer(), runs).as_pointer(),
+        info.as_pointer(),
+    );
     assert!(({ ((*o.borrow()).runs.len() == 1_usize) }));
     assert!((vec_elem!(o.as_pointer(), runs, 0_usize).with(|__s| __s.block_idx) == 1));
     assert!((vec_elem!(o.as_pointer(), runs, 0_usize).with(|__s| __s.num_extra_zero_runs) == 2));

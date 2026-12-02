@@ -33,8 +33,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: S_int_ = <S_int_>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut p);
+    object_unsafe!(p, S_int_);
     (unsafe { S_int_::set(&mut p, 3) });
     assert!(((unsafe { f_0((&mut p as *mut S_int_),) }) == (3)));
     return 0;

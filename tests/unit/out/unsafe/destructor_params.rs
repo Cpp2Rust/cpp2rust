@@ -18,7 +18,6 @@ pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct S {
@@ -107,11 +106,10 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        let mut h: Holder = <Holder>::zero_init();
-        {
+        object_unsafe!(h, Holder, |h| {
             let mut __tmp_0: S = S { v: 3 };
-            Holder::construct(&mut h, { &mut __tmp_0 })
-        };
+            Holder::construct(h, &mut __tmp_0)
+        });
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) == (3))

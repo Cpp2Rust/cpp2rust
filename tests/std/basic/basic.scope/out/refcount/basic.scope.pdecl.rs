@@ -135,10 +135,10 @@ pub fn test_6() {
         } == 0)
     );
     assert!((({ plain_function_5() }) == ({ plain_function_5() })));
-    let object: Value<p9_func_declared_before_function_body_RecordsConstructorName> = Rc::new(
-        RefCell::new(<p9_func_declared_before_function_body_RecordsConstructorName>::zero_init()),
+    object!(
+        object,
+        p9_func_declared_before_function_body_RecordsConstructorName
     );
-    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         ({
             let mut __it1 = { (*object.borrow()).name.clone() }.to_c_string_iterator();

@@ -34,18 +34,15 @@ impl DefaultConstructible for S {
         field!((*this), v).write(Vec::new());
     }
 }
-pub fn add_0(mut v: Ptr<Vec<i32>>, mut k: i32) {
-    {
-        let a0_clone = k.clone();
-        v.with_mut(|__v: &mut Vec<i32>| __v.push(a0_clone))
-    };
+pub fn add_0(mut v: Ptr<Vec<i32>>, k: i32) {
+    let k: Value<i32> = Rc::new(RefCell::new(k));
+    CopyConstructible::push_copied(&v, k.as_pointer());
 }
 pub fn run_1(mut h: Ptr<S>) {
     ({ add_0((field_ref!(h, v).as_pointer()), h.with(|__s| __s.tag)) });
     let mut pv: Ptr<Vec<i32>> = (field_ref!(h, v).as_pointer());
-    {
-        let __a1 = (((*pv.upgrade().deref()).len()) as i32);
-        pv.with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
+    match (Rc::new(RefCell::new({ (((*pv.upgrade().deref()).len()) as i32) })).as_pointer(),) {
+        (__tmp_0,) => MoveConstructible::push_moved(&pv, (__tmp_0).clone()),
     };
     assert!(
         ({
@@ -61,8 +58,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let local: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    DefaultConstructible::default_constructor(&local.as_pointer());
+    object!(local, S);
     (*local.borrow_mut()).tag = 7;
     ({ run_1((local.as_pointer())) });
     let mut heap: Ptr<S> = {

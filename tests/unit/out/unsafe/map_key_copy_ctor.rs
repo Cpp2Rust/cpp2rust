@@ -11,15 +11,7 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut made_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DefaultInitializableUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct Key {
@@ -72,18 +64,9 @@ impl std::cmp::PartialEq for Key {
     }
 }
 impl std::cmp::Eq for Key {}
-impl Clone for Key {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: Key = <Key>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Key);
-            __v
-        }
-    }
-}
 pub unsafe fn make_key_3(this: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
-    Key::construct(&mut *this, { k });
+    Key::construct(&mut *this, k);
     return;
 }
 pub fn main() {
@@ -95,12 +78,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut ok: bool = true;
     let mut m: UnsafeMap<Key, (Key, i32)> = UnsafeMap::new();
-    let mut a: Key = <Key>::zero_init();
-    Key::construct(&mut a, { 1 });
-    let mut b: Key = <Key>::zero_init();
-    Key::construct(&mut b, { 2 });
-    let mut c: Key = <Key>::zero_init();
-    Key::construct(&mut c, { 3 });
+    object_unsafe!(a, Key(1));
+    object_unsafe!(b, Key(2));
+    object_unsafe!(c, Key(3));
     (*m.subscript(&a, || 0_i32)) = 10;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)) as i32))
@@ -161,7 +141,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_5: Key = <Key>::zero_init();
         (*match (({
-            Key::construct(&mut __tmp_5, { 0 });
+            Key::construct(&mut __tmp_5, 0);
             &mut __tmp_5
         } as *mut Key),)
         {
@@ -172,7 +152,7 @@ unsafe fn main_0() -> i32 {
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (3)) as i32))
         != 0;
     ok = ((ok as i32) & (((&(*m.find(&a).iter_deref()).0 as *const Key) == (first)) as i32)) != 0;
-    let mut n: UnsafeMap<Key, (Key, i32)> = m.clone();
+    let mut n: UnsafeMap<Key, (Key, i32)> = copy_constructed_unsafe(&mut m);
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((2) + (5))) as i32))
         != 0;

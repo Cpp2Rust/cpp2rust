@@ -13,15 +13,7 @@ pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
 #[repr(C)]
 #[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DefaultInitializableUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct Tracked {
@@ -49,15 +41,6 @@ impl MoveConstructibleUnsafe for Tracked {
         (&raw mut self.copies).write((*o).copies);
         (&raw mut self.moves).write((((*o).moves) + (1)));
         (*o).v = 0;
-    }
-}
-impl Clone for Tracked {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: Tracked = <Tracked>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Tracked);
-            __v
-        }
     }
 }
 pub unsafe fn chosen_overload_0(_a0: *const Tracked) -> Overload {
@@ -108,22 +91,13 @@ pub unsafe fn forward_pack_7(
 }
 impl Pair {
     pub unsafe fn construct(&mut self, x: *mut Tracked, y: *mut Tracked) {
-        CopyConstructibleUnsafe::copy_constructor(&mut self.a, { x });
-        MoveConstructibleUnsafe::move_constructor(&mut self.b, { y });
+        ConstructFromUnsafe::construct_from(&mut self.a, x);
+        ConstructFromUnsafe::construct_from(&mut self.b, Moved(y));
     }
 }
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
 pub struct Pair {
@@ -135,7 +109,7 @@ pub unsafe fn forward_pack_into_ctor_8(
     args_0: *mut Tracked,
     args_1: *mut Tracked,
 ) {
-    Pair::construct(&mut *this, { args_0 }, { args_1 });
+    Pair::construct(&mut *this, args_0, args_1);
     return;
 }
 pub fn main() {
@@ -146,14 +120,13 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(((unsafe { forward_pack_4() }) == (0)));
-    let mut a: Tracked = <Tracked>::zero_init();
-    Tracked::construct(&mut a, { 1 });
+    object_unsafe!(a, Tracked(1));
     assert!(((unsafe { forward_pack_5(&mut a,) }) == (Overload_kLvalueOverload as i32)));
     assert!(((a.v) == (1)));
     assert!(
         ((unsafe {
             let mut _args: Tracked = <Tracked>::zero_init();
-            Tracked::construct(&mut _args, { 2 });
+            Tracked::construct(&mut _args, 2);
             forward_pack_6(&mut _args)
         }) == (Overload_kRvalueOverload as i32))
     );
@@ -161,21 +134,19 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _args_1: Tracked = <Tracked>::zero_init();
-            Tracked::construct(&mut _args_1, { 4 });
+            Tracked::construct(&mut _args_1, 4);
             let mut _args_3: i32 = 5;
             forward_pack_7(&mut a, &mut _args_1, &mut i, &mut _args_3)
         }) == (1234))
     );
     assert!(((a.v) == (1)));
     assert!(((i) == (3)));
-    let mut lhs: Tracked = <Tracked>::zero_init();
-    Tracked::construct(&mut lhs, { 6 });
-    let mut p: Pair = <Pair>::zero_init();
-    (unsafe {
+    object_unsafe!(lhs, Tracked(6));
+    object_unsafe!(p, Pair, |p| (unsafe {
         let mut _args_1: Tracked = <Tracked>::zero_init();
-        Tracked::construct(&mut _args_1, { 7 });
-        forward_pack_into_ctor_8(&mut p, &mut lhs, &mut _args_1)
-    });
+        Tracked::construct(&mut _args_1, 7);
+        forward_pack_into_ctor_8(p, &mut lhs, &mut _args_1)
+    }));
     assert!(((p.a.v) == (6)));
     assert!(((p.a.copies) == (1)));
     assert!(((p.b.v) == (7)));

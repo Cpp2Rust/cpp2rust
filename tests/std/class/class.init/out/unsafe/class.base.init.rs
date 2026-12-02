@@ -30,9 +30,7 @@ impl p13_3_member_reads_earlier_member_Pair {
     }
 }
 pub unsafe fn test_0() {
-    let mut pair: p13_3_member_reads_earlier_member_Pair =
-        <p13_3_member_reads_earlier_member_Pair>::zero_init();
-    p13_3_member_reads_earlier_member_Pair::construct(&mut pair, { 5 });
+    object_unsafe!(pair, p13_3_member_reads_earlier_member_Pair(5));
     assert!(((pair.first) == (5)));
     assert!(((pair.second) == (6)));
 }

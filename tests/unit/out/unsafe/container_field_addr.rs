@@ -30,10 +30,7 @@ impl DefaultConstructibleUnsafe for S {
     }
 }
 pub unsafe fn add_0(mut v: *mut Vec<i32>, mut k: i32) {
-    {
-        let a0_clone = k.clone();
-        (*v).push(a0_clone)
-    };
+    (*v).push_copied(&mut k);
 }
 pub unsafe fn run_1(mut h: *mut S) {
     (unsafe {
@@ -42,9 +39,8 @@ pub unsafe fn run_1(mut h: *mut S) {
         add_0(_v, _k)
     });
     let mut pv: *mut Vec<i32> = (&mut (*h).v as *mut Vec<i32>);
-    {
-        let __a1 = (((*(pv).cast_const()).len()) as i32);
-        (*pv).push(__a1)
+    match ((&mut (((*(pv).cast_const()).len()) as i32) as *mut i32),) {
+        (__tmp_0,) => (*pv).push_moved(__tmp_0),
     };
     assert!(
         ((((*h).v.len()) == (2_usize)) && (((&mut (*h)).v[(0_usize)]) == (7)))
@@ -59,8 +55,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut local: S = <S>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut local);
+    object_unsafe!(local, S);
     local.tag = 7;
     (unsafe { run_1((&mut local as *mut S)) });
     let mut heap: *mut S = {

@@ -108,13 +108,11 @@ fn main_0() -> i32 {
         adj: Ptr::<Ptr<GraphNode>>::null(),
     };
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
-    let it: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-    PartialImpl::construct_1(&it.as_pointer(), { arr.decay() });
+    object!(it, Partial::construct_1(arr.decay()));
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
     }
-    let def: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-    DefaultConstructible::default_constructor(&def.as_pointer());
+    object!(def, Partial);
     if !(({ (*def.borrow()).p.clone() }).is_null()) {
         return 1;
     }

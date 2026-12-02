@@ -17,7 +17,6 @@ use std::rc::{Rc, Weak};
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -34,7 +33,7 @@ thread_local!(
     pub static global_0: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::construct(&__v.as_pointer(), { 1 });
+            TrackerImpl::construct(&__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -47,18 +46,14 @@ pub fn exit_from_nested_call_1() {
     printf!(b"local static %d\n", {
         (*local_static_2.with(Value::clone).borrow()).tag
     });
-    let automatic: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-    TrackerImpl::construct(&automatic.as_pointer(), { 3 });
-    let _dtor_automatic = std::mem::DropGuard::new(automatic.clone(), |__p| {
-        Destructible::destroy(&__p.as_pointer())
-    });
+    object!(automatic, Tracker(3));
     libcc2rs::cpp2rust_exit(0);
 }
 thread_local!(
     static local_static_2: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::construct(&__v.as_pointer(), { 2 });
+            TrackerImpl::construct(&__v.as_pointer(), 2);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {

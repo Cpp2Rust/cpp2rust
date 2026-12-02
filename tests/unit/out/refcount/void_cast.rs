@@ -121,8 +121,7 @@ fn main_0() -> i32 {
     let mut arr: [i32; 3] = [1, 2, 3];
     let h: Value<Holder> = Rc::new(RefCell::new(Holder { field: 17 }));
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    let nt: Value<NonTrivial> = Rc::new(RefCell::new(<NonTrivial>::zero_init()));
-    DefaultConstructible::default_constructor(&nt.as_pointer());
+    object!(nt, NonTrivial);
     ({ unused_ref_param_1(nt.as_pointer()) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     let g: Value<NonCopyable> = Rc::new(RefCell::new(NonCopyable {

@@ -300,7 +300,7 @@ unsafe fn main_0() -> i32 {
     let mut counter: i32 = 0;
     m.try_emplace(key, || {
         let mut __v: Item = <Item>::zero_init();
-        Item::construct_1(&mut __v, { &mut counter }, { 3 });
+        Item::construct_1(&mut __v, &mut counter, 3);
         __v
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) = 0;
@@ -314,7 +314,7 @@ unsafe fn main_0() -> i32 {
     ) {
         (__tmp_7, __tmp_8) => (*__tmp_7).try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&mut __v, { __tmp_8 }, { 2 });
+            Item::construct_1(&mut __v, __tmp_8, 2);
             __v
         }),
     };
@@ -332,7 +332,7 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_10,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&mut __v, { __tmp_10 }, { 2 });
+            Item::construct_1(&mut __v, __tmp_10, 2);
             __v
         }),
     };
@@ -350,7 +350,7 @@ unsafe fn main_0() -> i32 {
         {
             (__tmp_12,) => m.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                Item::construct_1(&mut __v, { __tmp_12 }, { 2 });
+                Item::construct_1(&mut __v, __tmp_12, 2);
                 __v
             }),
         };
@@ -369,7 +369,7 @@ unsafe fn main_0() -> i32 {
         {
             (__tmp_15,) => m.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                Item::construct_1(&mut __v, { __tmp_15 }, { 2 });
+                Item::construct_1(&mut __v, __tmp_15, 2);
                 __v
             }),
         };
@@ -392,7 +392,7 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_18,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&mut __v, { __tmp_18 }, { 3 });
+            Item::construct_1(&mut __v, __tmp_18, 3);
             __v
         }),
     };
@@ -413,7 +413,7 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_20,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&mut __v, { __tmp_20 }, { 3 });
+            Item::construct_1(&mut __v, __tmp_20, 3);
             __v
         }),
     };
@@ -430,7 +430,7 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_23,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&mut __v, { __tmp_23 }, { 3 });
+            Item::construct_1(&mut __v, __tmp_23, 3);
             __v
         }),
     };
@@ -456,7 +456,7 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_26,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&mut __v, { __tmp_26 }, { 3 });
+            Item::construct_1(&mut __v, __tmp_26, 3);
             __v
         }),
     };
@@ -481,7 +481,7 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_29,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&mut __v, { __tmp_29 }, { 3 });
+            Item::construct_1(&mut __v, __tmp_29, 3);
             __v
         }),
     };
@@ -496,7 +496,7 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_32,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&mut __v, { __tmp_32 }, { 3 });
+            Item::construct_1(&mut __v, __tmp_32, 3);
             __v
         }),
     };
@@ -727,7 +727,7 @@ unsafe fn main_0() -> i32 {
                                 {
                                     (__tmp_60,) => selected.try_emplace(keys[(0) as usize], || {
                                         let mut __v: Item = <Item>::zero_init();
-                                        Item::construct_1(&mut __v, { __tmp_60 }, { 2 });
+                                        Item::construct_1(&mut __v, __tmp_60, 2);
                                         __v
                                     }),
                                 };
@@ -750,7 +750,7 @@ unsafe fn main_0() -> i32 {
                                 {
                                     (__tmp_63,) => selected.try_emplace(keys[(1) as usize], || {
                                         let mut __v: Item = <Item>::zero_init();
-                                        Item::construct_1(&mut __v, { __tmp_63 }, { 2 });
+                                        Item::construct_1(&mut __v, __tmp_63, 2);
                                         __v
                                     }),
                                 };
@@ -773,7 +773,7 @@ unsafe fn main_0() -> i32 {
                                 {
                                     (__tmp_68,) => selected.try_emplace(keys[(2) as usize], || {
                                         let mut __v: Item = <Item>::zero_init();
-                                        Item::construct_1(&mut __v, { __tmp_68 }, { 2 });
+                                        Item::construct_1(&mut __v, __tmp_68, 2);
                                         __v
                                     }),
                                 };
@@ -913,7 +913,7 @@ unsafe fn main_0() -> i32 {
                             if (hit != 0) {
                                 references.try_emplace(key, || {
                                     let mut __v: Held = <Held>::zero_init();
-                                    Held::construct_1(&mut __v, { &ordinary });
+                                    Held::construct_1(&mut __v, &ordinary);
                                     __v
                                 });
                             }
@@ -944,7 +944,7 @@ unsafe fn main_0() -> i32 {
                                     {
                                         (__tmp_79,) => references.try_emplace(key, || {
                                             let mut __v: Held = <Held>::zero_init();
-                                            Held::construct_1(&mut __v, { __tmp_79 });
+                                            Held::construct_1(&mut __v, __tmp_79);
                                             __v
                                         }),
                                     };
@@ -971,7 +971,7 @@ unsafe fn main_0() -> i32 {
                             if (hit != 0) {
                                 arrays.try_emplace(key, || {
                                     let mut __v: Held = <Held>::zero_init();
-                                    Held::construct_2(&mut __v, { &ordinary_array }, { 0 });
+                                    Held::construct_2(&mut __v, &ordinary_array, 0);
                                     __v
                                 });
                             }
@@ -1000,7 +1000,7 @@ unsafe fn main_0() -> i32 {
                                     {
                                         (__tmp_82,) => arrays.try_emplace(key, || {
                                             let mut __v: Held = <Held>::zero_init();
-                                            Held::construct_2(&mut __v, { __tmp_82 }, { 0 });
+                                            Held::construct_2(&mut __v, __tmp_82, 0);
                                             __v
                                         }),
                                     };
@@ -1192,7 +1192,7 @@ unsafe fn main_0() -> i32 {
                             if (hit != 0) {
                                 references.try_emplace(key, || {
                                     let mut __v: Held = <Held>::zero_init();
-                                    Held::construct_1(&mut __v, { &ordinary });
+                                    Held::construct_1(&mut __v, &ordinary);
                                     __v
                                 });
                             }
@@ -1242,7 +1242,7 @@ unsafe fn main_0() -> i32 {
                                     {
                                         (__tmp_97,) => references.try_emplace(key, || {
                                             let mut __v: Held = <Held>::zero_init();
-                                            Held::construct_1(&mut __v, { __tmp_97 });
+                                            Held::construct_1(&mut __v, __tmp_97);
                                             __v
                                         }),
                                     };
@@ -1281,7 +1281,7 @@ unsafe fn main_0() -> i32 {
                                     {
                                         (__tmp_100,) => owners.try_emplace(key, || {
                                             let mut __v: Held = <Held>::zero_init();
-                                            Held::construct_1(&mut __v, { __tmp_100 });
+                                            Held::construct_1(&mut __v, __tmp_100);
                                             __v
                                         }),
                                     };

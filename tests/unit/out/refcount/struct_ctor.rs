@@ -59,8 +59,8 @@ pub struct Ptr_ {
 }
 impl DefaultConstructible for Ptr_ {
     fn default_constructor(this: &Ptr<Self>) {
-        Value_Impl::construct(&field_ptr!(this, v1), { 11 });
-        Value_Impl::construct(&field_ptr!(this, v2), { 22 });
+        Value_Impl::construct(&field_ptr!(this, v1), 11);
+        Value_Impl::construct(&field_ptr!(this, v2), 22);
     }
 }
 impl Default for Ptr_ {
@@ -79,17 +79,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let struct_with_ctor: Value<StructWithCtor> =
-        Rc::new(RefCell::new(<StructWithCtor>::zero_init()));
-    StructWithCtorImpl::construct(&struct_with_ctor.as_pointer(), { 1 }, { 2 });
+    object!(struct_with_ctor, StructWithCtor(1, 2));
     let x: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
         (((({ foo_0(x.as_pointer(),) }).read()) == 3)
             && ((({ StructWithCtorImpl::x1(&struct_with_ctor.as_pointer(),) }).read()) == 2))
             && ((({ StructWithCtorImpl::x2(&struct_with_ctor.as_pointer(),) }).read()) == 1)
     );
-    let p: Value<Ptr_> = Rc::new(RefCell::new(<Ptr_>::zero_init()));
-    DefaultConstructible::default_constructor(&p.as_pointer());
+    object!(p, Ptr_);
     assert!(({ (*p.borrow()).v1.v } == 11));
     assert!(({ (*p.borrow()).v2.v } == 22));
     return 0;

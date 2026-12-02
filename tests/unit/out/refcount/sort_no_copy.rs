@@ -9,9 +9,7 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Destructible, Swappable,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable)]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(4)]
 pub struct Tracked {
@@ -56,14 +54,6 @@ impl CppEq for Tracked {
     fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         !(operator_lt_1(__lhs.clone(), __rhs.clone()))
             && !(operator_lt_1(__rhs.clone(), __lhs.clone()))
-    }
-}
-impl Clone for Tracked {
-    fn clone(&self) -> Self {
-        let __src: Value<Tracked> = Rc::new(RefCell::new(Tracked { v: self.v.clone() }));
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 impl Default for Tracked {
@@ -116,19 +106,9 @@ pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
-#[memberwise(move_constructor, copy_assign, move_assign)]
+#[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Bag {
     #[offset(0)]
@@ -164,27 +144,27 @@ fn main_0() -> i32 {
     let arr: Value<Box<[Tracked]>> = Rc::new(RefCell::new(Box::new([
         {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), { 3 });
+            TrackedImpl::construct_1(&__v.as_pointer(), 3);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), { 1 });
+            TrackedImpl::construct_1(&__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), { 4 });
+            TrackedImpl::construct_1(&__v.as_pointer(), 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), { 1 });
+            TrackedImpl::construct_1(&__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), { 5 });
+            TrackedImpl::construct_1(&__v.as_pointer(), 5);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     ])));
@@ -214,7 +194,7 @@ fn main_0() -> i32 {
         let mut __tmp_1 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), { 2 });
+                TrackedImpl::construct_1(&__v.as_pointer(), 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -224,7 +204,7 @@ fn main_0() -> i32 {
         let mut __tmp_2 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), { 7 });
+                TrackedImpl::construct_1(&__v.as_pointer(), 7);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -234,7 +214,7 @@ fn main_0() -> i32 {
         let mut __tmp_3 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), { 1 });
+                TrackedImpl::construct_1(&__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -244,7 +224,7 @@ fn main_0() -> i32 {
         let mut __tmp_4 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), { 8 });
+                TrackedImpl::construct_1(&__v.as_pointer(), 8);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -350,7 +330,7 @@ fn main_0() -> i32 {
         let mut __tmp_9 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), { 1 });
+                TrackedImpl::construct_1(&__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -360,7 +340,7 @@ fn main_0() -> i32 {
         let mut __tmp_10 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), { 2 });
+                TrackedImpl::construct_1(&__v.as_pointer(), 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -370,7 +350,7 @@ fn main_0() -> i32 {
         let mut __tmp_11 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), { 3 });
+                TrackedImpl::construct_1(&__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -398,7 +378,7 @@ fn main_0() -> i32 {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), { 4 });
+                TrackedImpl::construct_1(&__v.as_pointer(), 4);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         },
@@ -412,7 +392,7 @@ fn main_0() -> i32 {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), { 5 });
+                TrackedImpl::construct_1(&__v.as_pointer(), 5);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         },
@@ -426,7 +406,7 @@ fn main_0() -> i32 {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), { 6 });
+                TrackedImpl::construct_1(&__v.as_pointer(), 6);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         },
@@ -533,7 +513,7 @@ fn main_0() -> i32 {
         let mut __tmp_26 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveOnlyImpl::construct(&__v.as_pointer(), { 3 });
+                MoveOnlyImpl::construct(&__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -543,7 +523,7 @@ fn main_0() -> i32 {
         let mut __tmp_27 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveOnlyImpl::construct(&__v.as_pointer(), { 1 });
+                MoveOnlyImpl::construct(&__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -553,7 +533,7 @@ fn main_0() -> i32 {
         let mut __tmp_28 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveOnlyImpl::construct(&__v.as_pointer(), { 2 });
+                MoveOnlyImpl::construct(&__v.as_pointer(), 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };

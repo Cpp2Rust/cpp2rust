@@ -118,8 +118,7 @@ unsafe fn main_0() -> i32 {
     let mut arr: [i32; 3] = [1, 2, 3];
     let mut h: Holder = Holder { field: 17 };
     let mut hp: *mut Holder = (&mut h as *mut Holder);
-    let mut nt: NonTrivial = <NonTrivial>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut nt);
+    object_unsafe!(nt, NonTrivial);
     (unsafe { unused_ref_param_1(&nt) });
     (unsafe { unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const()) });
     let mut g: NonCopyable = NonCopyable {

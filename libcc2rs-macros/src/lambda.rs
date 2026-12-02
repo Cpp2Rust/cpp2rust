@@ -222,10 +222,10 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
             quote! { from_lambda_unsafe },
             quote! {
                 use ::libcc2rs::__capture::{
-                    CopyCloneUnsafe as _, CopyLambdaUnsafe as _, CopyNoneUnsafe as _,
+                    CopyCloneUnsafe as _, CopyCtorUnsafe as _, CopyLambdaUnsafe as _, CopyNoneUnsafe as _,
                 };
                 unsafe {
-                    __Lambda { #(#names: (&&&::libcc2rs::__capture::CaptureUnsafe(
+                    __Lambda { #(#names: (&&&&::libcc2rs::__capture::CaptureUnsafe(
                         &raw mut self.#names
                     )).copy_capture(),)* }
                 }
@@ -252,8 +252,10 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
             },
             quote! { from_lambda },
             quote! {
-                use ::libcc2rs::__capture::{CopyClone as _, CopyLambda as _, CopyNone as _};
-                __Lambda { #(#names: (&&&::libcc2rs::__capture::Capture(
+                use ::libcc2rs::__capture::{
+                    CopyClone as _, CopyCtor as _, CopyLambda as _, CopyNone as _,
+                };
+                __Lambda { #(#names: (&&&&::libcc2rs::__capture::Capture(
                     &self.#names
                 )).copy_capture(),)* }
             },

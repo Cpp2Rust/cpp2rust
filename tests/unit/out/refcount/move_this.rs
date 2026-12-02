@@ -7,17 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    DefaultInitializable,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -36,14 +26,6 @@ impl MoveConstructible for Chain {
         field!(o, v).write(0);
     }
 }
-impl Clone for Chain {
-    fn clone(&self) -> Self {
-        let __src: Value<Chain> = Rc::new(RefCell::new(Chain { v: self.v.clone() }));
-        let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
 pub fn consume_0(c: Ptr<Chain>) -> i32 {
     return c.with(|__s| __s.v);
 }
@@ -52,49 +34,48 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-    ChainImpl::construct(&a.as_pointer(), { 1 });
+    object!(a, Chain(1));
     ({ ChainImpl::add_4(&({ ChainImpl::add_4(&a.as_pointer(), 1) }), 1) });
     assert!(({ (*a.borrow()).v } == 3));
-    let b0: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-    ChainImpl::construct(&b0.as_pointer(), { 5 });
-    let b: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-    MoveConstructible::move_constructor(&b.as_pointer(), {
-        ({ ChainImpl::add_5(&({ ChainImpl::add_5(&b0.as_pointer(), 1) }), 1) })
-    });
+    object!(b0, Chain(5));
+    object!(
+        b,
+        Chain,
+        Moved(({ ChainImpl::add_5(&({ ChainImpl::add_5(&b0.as_pointer(), 1,) }), 1,) }))
+    );
     assert!(({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0));
-    let c: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-    {
+    object!(c, Chain, |c| {
         let __tmp_0: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
         ({
             ChainImpl::take(
                 &{
-                    ChainImpl::construct(&__tmp_0.as_pointer(), { 10 });
+                    ChainImpl::construct(&__tmp_0.as_pointer(), 10);
                     __tmp_0.as_pointer()
                 },
-                Ptr::clone(&c.as_pointer()),
+                Ptr::clone(c),
             )
         })
-    };
+    });
     assert!(({ (*c.borrow()).v } == 11));
-    let d: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-    ({ ChainImpl::copy(&c.as_pointer(), Ptr::clone(&d.as_pointer())) });
+    object!(d, Chain, |d| ({
+        ChainImpl::copy(&c.as_pointer(), Ptr::clone(d))
+    }));
     assert!(({ (*d.borrow()).v } == 111) && ({ (*c.borrow()).v } == 11));
-    let g: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-    ChainImpl::construct(&g.as_pointer(), { 20 });
+    object!(g, Chain(20));
     assert!(
         (({
             let _c: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-            MoveConstructible::move_constructor(&_c.as_pointer(), {
-                ({ ChainImpl::self_(&g.as_pointer()) })
-            });
+            ConstructFrom::construct_from(
+                &_c.as_pointer(),
+                Moved(({ ChainImpl::self_(&g.as_pointer()) })),
+            );
             consume_0(_c.as_pointer())
         }) == 21)
     );
-    let e: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-    ChainImpl::construct(&e.as_pointer(), { 30 });
-    let f: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-    ({ ChainImpl::take(&e.as_pointer(), Ptr::clone(&f.as_pointer())) });
+    object!(e, Chain(30));
+    object!(f, Chain, |f| ({
+        ChainImpl::take(&e.as_pointer(), Ptr::clone(f))
+    }));
     assert!(({ (*f.borrow()).v } == 31) && ({ (*e.borrow()).v } == 0));
     return 0;
 }
@@ -123,11 +104,11 @@ impl ChainImpl for Ptr<Chain> {
         return (*self).clone();
     }
     fn take(&self, this: Ptr<Chain>) {
-        MoveConstructible::move_constructor(&this, { (*self).clone() });
+        ConstructFrom::construct_from(&this, Moved((*self).clone()));
         return;
     }
     fn copy(&self, this: Ptr<Chain>) {
-        CopyConstructible::copy_constructor(&this, { (*self).clone() });
+        ConstructFrom::construct_from(&this, (*self).clone());
         return;
     }
     fn self_(&self) -> Ptr<Chain> {

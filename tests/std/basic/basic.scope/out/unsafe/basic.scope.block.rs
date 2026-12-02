@@ -11,7 +11,14 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, MemberwiseUnsafe, MovableUnsafe)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    MemberwiseUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+)]
 #[memberwise(copy_assign)]
 pub struct LifetimeTracked {
     pub uses: i32,
@@ -51,26 +58,6 @@ impl DestructibleUnsafe for LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
-impl Clone for LifetimeTracked {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const LifetimeTracked);
-            __v
-        }
-    }
-}
-impl Default for LifetimeTracked {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
-                __v
-            }
-        }
-    }
-}
 pub static mut then_runs_4: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut else_runs_5: std::cell::LazyCell<i32> =
@@ -86,7 +73,6 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
@@ -160,21 +146,13 @@ pub unsafe fn test_8() {
 }
 pub unsafe fn test_9() {
     (unsafe { LifetimeTracked::reset() });
-    let mut scoped: LifetimeTracked = <LifetimeTracked>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut scoped);
-    let _dtor_scoped = std::mem::DropGuard::new(&raw mut scoped, |__p| unsafe {
-        DestructibleUnsafe::destroy(&mut *__p)
-    });
+    object_unsafe!(scoped, LifetimeTracked);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
     {
         let mut index: i32 = 0;
         'loop_: while ((index) < (3)) {
             'for_body: {
-                let mut scoped: LifetimeTracked = <LifetimeTracked>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut scoped);
-                let _dtor_scoped = std::mem::DropGuard::new(&raw mut scoped, |__p| unsafe {
-                    DestructibleUnsafe::destroy(&mut *__p)
-                });
+                object_unsafe!(scoped, LifetimeTracked);
             }
             index.prefix_inc();
         }
@@ -182,21 +160,13 @@ pub unsafe fn test_9() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (4)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (3)));
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (4)) {
-        let mut scoped: LifetimeTracked = <LifetimeTracked>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut scoped);
-        let _dtor_scoped = std::mem::DropGuard::new(&raw mut scoped, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
-        });
+        object_unsafe!(scoped, LifetimeTracked);
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (4)));
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (0)) {
     } else {
-        let mut scoped: LifetimeTracked = <LifetimeTracked>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut scoped);
-        let _dtor_scoped = std::mem::DropGuard::new(&raw mut scoped, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
-        });
+        object_unsafe!(scoped, LifetimeTracked);
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (6)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (5)));
@@ -221,17 +191,9 @@ pub unsafe fn test_10() {
 }
 pub unsafe fn test_11() {
     (unsafe { LifetimeTracked::reset() });
-    let mut tracked: LifetimeTracked = <LifetimeTracked>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut tracked);
-    let _dtor_tracked = std::mem::DropGuard::new(&raw mut tracked, |__p| unsafe {
-        DestructibleUnsafe::destroy(&mut *__p)
-    });
+    object_unsafe!(tracked, LifetimeTracked);
     {
-        let mut tracked: LifetimeTracked = <LifetimeTracked>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut tracked);
-        let _dtor_tracked = std::mem::DropGuard::new(&raw mut tracked, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
-        });
+        object_unsafe!(tracked, LifetimeTracked);
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (2)));
         (unsafe { LifetimeTracked::use_(&tracked) });
         assert!(((tracked.uses) == (1)));

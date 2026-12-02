@@ -95,8 +95,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut d: Ptr<Declared> = Ptr::<Declared>::null();
     assert!((d).is_null());
-    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    DefaultConstructible::default_constructor(&s.as_pointer());
+    object!(s, S);
     assert!(({ (*s.borrow()).a } == 11));
     assert!((({ (*s.borrow()).b } as i32) == (true as i32)));
     let mut h: Ptr<Holder> = Ptr::alloc_array(

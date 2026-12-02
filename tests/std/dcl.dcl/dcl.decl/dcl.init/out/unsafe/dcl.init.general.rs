@@ -385,9 +385,10 @@ impl DefaultConstructibleUnsafe for p9_1_2_zero_then_default_initialized_HoldsLe
     }
 }
 pub unsafe fn test_22() {
-    let mut value: p9_1_2_zero_then_default_initialized_WithDefaultMember =
-        <p9_1_2_zero_then_default_initialized_WithDefaultMember>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut value);
+    object_unsafe!(
+        value,
+        p9_1_2_zero_then_default_initialized_WithDefaultMember
+    );
     assert!(((value.zeroed) == (0)));
     assert!(((value.five) == (5)));
     let mut heap: *mut p9_1_2_zero_then_default_initialized_WithDefaultMember = {
@@ -405,9 +406,10 @@ pub unsafe fn test_22() {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut holder: p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone =
-        <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut holder);
+    object_unsafe!(
+        holder,
+        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone
+    );
     assert!(((holder.number) == (0)));
     assert!(((holder.member.untouched) == (0)));
     let mut heap_holder: *mut p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone = {

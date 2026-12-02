@@ -61,18 +61,18 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let h: Value<H> = Rc::new(RefCell::new(<H>::zero_init()));
-    {
+    object!(h, H, |h| {
         let __tmp_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-        HImpl::construct(&h.as_pointer(), {
+        HImpl::construct(
+            h,
             (match {
                 ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
                 __tmp_1.as_pointer()
             } {
                 __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
-            })
-        })
-    };
+            }),
+        )
+    });
     printf!(b"%d\n", { (*h.borrow()).last });
     return 0;
 }

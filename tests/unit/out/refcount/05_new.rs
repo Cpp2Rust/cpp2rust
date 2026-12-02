@@ -44,12 +44,10 @@ fn main_0() -> i32 {
     d.delete();
     let mut c: Ptr<i32> = Ptr::alloc(3);
     c.delete();
-    ({
-        DImpl::operator_call(
-            &Rc::new(RefCell::new(<D>::default())).as_pointer(),
-            Ptr::alloc(<A>::default()),
-        )
-    });
+    DImpl::operator_call(
+        &Rc::new(RefCell::new(<D>::default())).as_pointer(),
+        Ptr::alloc(<A>::default()),
+    );
     return 0;
 }
 pub trait DImpl {

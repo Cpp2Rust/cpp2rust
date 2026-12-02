@@ -460,10 +460,10 @@ impl DefaultConstructible for p9_1_2_zero_then_default_initialized_HoldsLeavesMe
     }
 }
 pub fn test_22() {
-    let value: Value<p9_1_2_zero_then_default_initialized_WithDefaultMember> = Rc::new(
-        RefCell::new(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::zero_init()),
+    object!(
+        value,
+        p9_1_2_zero_then_default_initialized_WithDefaultMember
     );
-    DefaultConstructible::default_constructor(&value.as_pointer());
     assert!(({ (*value.borrow()).zeroed } == 0));
     assert!(({ (*value.borrow()).five } == 5));
     let mut heap: Ptr<p9_1_2_zero_then_default_initialized_WithDefaultMember> = {
@@ -474,10 +474,10 @@ pub fn test_22() {
     assert!((heap.with(|__s| __s.zeroed) == 0));
     assert!((heap.with(|__s| __s.five) == 5));
     heap.delete();
-    let holder: Value<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> = Rc::new(
-        RefCell::new(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::zero_init()),
+    object!(
+        holder,
+        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone
     );
-    DefaultConstructible::default_constructor(&holder.as_pointer());
     assert!(({ (*holder.borrow()).number } == 0));
     assert!(({ (*holder.borrow()).member.untouched } == 0));
     let mut heap_holder: Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> = {

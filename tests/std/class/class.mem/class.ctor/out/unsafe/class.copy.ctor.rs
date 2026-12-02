@@ -31,7 +31,7 @@ pub unsafe fn pass_0(
     return {
         let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
             <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut object });
+        ConstructFromUnsafe::construct_from(&mut __v, Moved(&mut object));
         __v
     };
 }
@@ -40,7 +40,7 @@ pub unsafe fn test_1() {
         pass_0({
             let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
                 <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init();
-            p11_defaulted_move_constructor_is_trivial_MoveOnly::construct(&mut __v, { 7 });
+            p11_defaulted_move_constructor_is_trivial_MoveOnly::construct(&mut __v, 7);
             __v
         })
     });

@@ -80,8 +80,7 @@ unsafe fn main_0() -> i32 {
     let mut vec_: Vec<i32> = Vec::from([1, 2, 3]);
     (unsafe { f_0(Vec::from([1, 2, 3, 4])) });
     let mut p: Pair = Pair { a: 1, b: 2 };
-    let mut h: Holder = <Holder>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut h);
+    object_unsafe!(h, Holder);
     (unsafe { Holder::operator_assign_1(&mut h, &mut p) });
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
     assert!(((unsafe { sum_1(&p,) }) == (3)));

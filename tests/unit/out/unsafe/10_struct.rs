@@ -112,13 +112,11 @@ unsafe fn main_0() -> i32 {
         adj: std::ptr::null_mut(),
     };
     let mut arr: [i32; 3] = [3, 1, 4];
-    let mut it: Partial = <Partial>::zero_init();
-    Partial::construct_1(&mut it, { arr.as_mut_ptr() });
+    object_unsafe!(it, Partial::construct_1(arr.as_mut_ptr()));
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }
-    let mut def: Partial = <Partial>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut def);
+    object_unsafe!(def, Partial);
     if !((def.p).is_null()) {
         return 1;
     }

@@ -15,16 +15,16 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = 1;
-        v.push(__a1)
+        let mut __tmp_0: i32 = 1;
+        v.push_moved(&mut __tmp_0)
     };
     {
-        let __a1 = 2;
-        v.push(__a1)
+        let mut __tmp_1: i32 = 2;
+        v.push_moved(&mut __tmp_1)
     };
     {
-        let __a1 = 3;
-        v.push(__a1)
+        let mut __tmp_2: i32 = 3;
+        v.push_moved(&mut __tmp_2)
     };
     let mut square: i32 = 0;
     'loop_: for e1 in IterRange::new(v.begin(), v.end()) {
@@ -57,20 +57,11 @@ unsafe fn main_0() -> i32 {
     }
     let mut m: Vec<Vec<i32>> = Vec::new();
     let mut v1: Vec<i32> = Vec::new();
-    {
-        let __a1 = std::mem::take(&mut v1);
-        m.push(__a1)
-    };
+    m.push_moved(&mut v1);
     let mut v2: Vec<i32> = Vec::new();
-    {
-        let __a1 = std::mem::take(&mut v2);
-        m.push(__a1)
-    };
+    m.push_moved(&mut v2);
     let mut v3: Vec<i32> = Vec::new();
-    {
-        let __a1 = std::mem::take(&mut v3);
-        m.push(__a1)
-    };
+    m.push_moved(&mut v3);
     'loop_: for row in IterRange::new(m.begin(), m.end()) {
         let row: *mut Vec<i32> = &mut (*row.iter_deref());
         'loop_: for col in IterRange::new((*row).begin(), (*row).end()) {

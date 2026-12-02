@@ -31,10 +31,10 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
     }
 }
 pub fn test_3() {
-    let object: Value<p7_1_function_body_names_later_member_HasLaterMembers> = Rc::new(
-        RefCell::new(<p7_1_function_body_names_later_member_HasLaterMembers>::zero_init()),
+    object!(
+        object,
+        p7_1_function_body_names_later_member_HasLaterMembers
     );
-    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p7_1_function_body_names_later_member_HasLaterMembersImpl::take(&object.as_pointer(), 3)
@@ -66,10 +66,10 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     }
 }
 pub fn test_6() {
-    let object: Value<p7_2_default_argument_names_later_member_HasLaterStaticStep> = Rc::new(
-        RefCell::new(<p7_2_default_argument_names_later_member_HasLaterStaticStep>::zero_init()),
+    object!(
+        object,
+        p7_2_default_argument_names_later_member_HasLaterStaticStep
     );
-    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p7_2_default_argument_names_later_member_HasLaterStaticStepImpl::advance(

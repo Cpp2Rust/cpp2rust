@@ -40,27 +40,32 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let __a1 = 10;
-        (*v.borrow_mut()).push(__a1)
-    };
-    {
-        let __a1 = 20;
-        (*v.borrow_mut()).push(__a1)
-    };
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(10));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_0.as_pointer())
+    });
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(20));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_1.as_pointer())
+    });
     let mut p: Ptr<Vec<i32>> = (v.as_pointer());
     let mut a: i32 = (index!(p, 0_usize).read());
     index!(p, 1_usize).write(30);
-    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    DefaultConstructible::default_constructor(&h.as_pointer());
-    {
-        let __a1 = 40;
-        (*h.borrow_mut()).v.push(__a1)
-    };
-    {
-        let __a1 = 50;
-        (*h.borrow_mut()).v.push(__a1)
-    };
+    object!(h, Holder);
+    ({
+        let __tmp_2: Value<i32> = Rc::new(RefCell::new(40));
+        MoveConstructible::push_moved(
+            &field_ref!(h.as_pointer(), v).as_pointer(),
+            __tmp_2.as_pointer(),
+        )
+    });
+    ({
+        let __tmp_3: Value<i32> = Rc::new(RefCell::new(50));
+        MoveConstructible::push_moved(
+            &field_ref!(h.as_pointer(), v).as_pointer(),
+            __tmp_3.as_pointer(),
+        )
+    });
     let mut hp: Ptr<Holder> = (h.as_pointer());
     let mut b: i32 = (vec_elem!((hp), v, 0_usize).read());
     vec_elem!((hp), v, 1_usize).write(60);

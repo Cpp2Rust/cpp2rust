@@ -9,16 +9,7 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-    Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default)]
 pub struct Movable {
     pub x: i32,
     pub y: i32,
@@ -43,15 +34,6 @@ impl MoveConstructibleUnsafe for Movable {
         (*other).x = 0;
         (*other).y = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
-    }
-}
-impl Clone for Movable {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: Movable = <Movable>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Movable);
-            __v
-        }
     }
 }
 #[repr(C)]
@@ -93,11 +75,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut m: Movable = <Movable>::zero_init();
-    Movable::construct(&mut m, { 3 }, { 4 });
+    object_unsafe!(m, Movable(3, 4));
     let mut __decomp_2: Movable = {
         let mut __v: Movable = <Movable>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
+        ConstructFromUnsafe::construct_from(&mut __v, Moved(&mut m));
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));

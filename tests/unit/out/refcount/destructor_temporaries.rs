@@ -23,7 +23,6 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -50,7 +49,6 @@ impl Destructible for S {
     CopyConstructible,
     MoveConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
@@ -191,7 +189,7 @@ fn main_0() -> i32 {
         ({
             let _arg0: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
             ({ make_2(Ptr::clone(&_arg0.as_pointer()), 13) });
-            CopyAssignable::copy_assign(&s.as_pointer(), _arg0.as_pointer())
+            assign!(s = _arg0)
         });
         assert!(
             ((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 13))

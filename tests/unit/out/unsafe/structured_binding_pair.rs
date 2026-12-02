@@ -22,7 +22,10 @@ unsafe fn main_0() -> i32 {
     assert!(((*value) == (5)));
     assert!(((*positive) as bool));
     let mut p: (i32, i32) = (1, 2);
-    let mut __decomp_2: (i32, i32) = p.clone();
+    let mut __decomp_2: (i32, i32) = (
+        copy_constructed_unsafe(&raw const (*&mut p).0),
+        copy_constructed_unsafe(&raw const (*&mut p).1),
+    );
     let a: *mut i32 = &mut *__decomp_2.get_mut::<0>();
     let b: *mut i32 = &mut *__decomp_2.get_mut::<1>();
     (*a) = 10;

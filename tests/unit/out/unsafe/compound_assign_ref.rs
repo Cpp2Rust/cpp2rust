@@ -15,8 +15,8 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = 10;
-        v.push(__a1)
+        let mut __tmp_0: i32 = 10;
+        v.push_moved(&mut __tmp_0)
     };
     v[0] += 5;
     assert!(((v[0]) == (15)));

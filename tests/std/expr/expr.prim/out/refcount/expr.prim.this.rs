@@ -32,10 +32,7 @@ impl Default for p1_default_member_initializer_names_object_Holder {
     }
 }
 pub fn test_0() {
-    let holder: Value<p1_default_member_initializer_names_object_Holder> = Rc::new(RefCell::new(
-        <p1_default_member_initializer_names_object_Holder>::zero_init(),
-    ));
-    p1_default_member_initializer_names_object_HolderImpl::construct(&holder.as_pointer(), { 4 });
+    object!(holder, p1_default_member_initializer_names_object_Holder(4));
     assert!(({ (*holder.borrow()).value } == 4));
 }
 #[derive(
@@ -60,10 +57,7 @@ pub struct p1_mem_initializer_names_object_Holder {
     pub value: i32,
 }
 pub fn test_1() {
-    let holder: Value<p1_mem_initializer_names_object_Holder> = Rc::new(RefCell::new(
-        <p1_mem_initializer_names_object_Holder>::zero_init(),
-    ));
-    p1_mem_initializer_names_object_HolderImpl::construct(&holder.as_pointer(), { 4 });
+    object!(holder, p1_mem_initializer_names_object_Holder(4));
     assert!(({ (*holder.borrow()).value } == 5));
 }
 pub fn main() {

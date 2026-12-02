@@ -134,7 +134,7 @@ impl Fallback {
 impl DefaultConstructibleUnsafe for Fallback {
     unsafe fn default_constructor(&mut self) {
         unsafe {
-            Fallback::construct(&mut *self, { -1_i32 });
+            Fallback::construct(&mut *self, -1_i32);
         }
     }
 }
@@ -143,7 +143,7 @@ impl Default for Fallback {
         unsafe {
             {
                 let mut __v: Fallback = <Fallback>::zero_init();
-                Fallback::construct(&mut __v, { -1_i32 });
+                Fallback::construct(&mut __v, -1_i32);
                 __v
             }
         }
@@ -243,12 +243,12 @@ unsafe fn main_0() -> i32 {
     let mut from_ints: (Celsius, Celsius) = (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, { 1 });
+            Celsius::construct(&mut __v, 1);
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, { 2 });
+            Celsius::construct(&mut __v, 2);
             __v
         },
     );
@@ -283,12 +283,12 @@ unsafe fn main_0() -> i32 {
     let mut celsius: (Celsius, Celsius) = (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, { 10 });
+            Celsius::construct(&mut __v, 10);
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, { 11 });
+            Celsius::construct(&mut __v, 11);
             __v
         },
     );
@@ -302,12 +302,12 @@ unsafe fn main_0() -> i32 {
     let mut from_moved_record_pair: (Label, Owner) = match ((&mut (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, { 12 });
+            Celsius::construct(&mut __v, 12);
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, { 13 });
+            Celsius::construct(&mut __v, 13);
             __v
         },
     ) as *mut (Celsius, Celsius)),)
@@ -329,12 +329,12 @@ unsafe fn main_0() -> i32 {
     let mut from_moved_by_value_pair: (Holder, Holder) = match ((&mut (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, { 14 });
+            Celsius::construct(&mut __v, 14);
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, { 15 });
+            Celsius::construct(&mut __v, 15);
             __v
         },
     ) as *mut (Celsius, Celsius)),)
@@ -346,8 +346,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((from_moved_by_value_pair.0.value) == (14)));
     assert!(((from_moved_by_value_pair.1.value) == (15)));
-    let mut defaulted: Fallback = <Fallback>::zero_init();
-    Fallback::construct(&mut defaulted, { -1_i32 });
+    object_unsafe!(defaulted, Fallback(-1_i32));
     assert!(((defaulted.value) == (-1_i32)));
     let mut from_defaulted_ctor: (Fallback, i64) = (
         <Fallback as CppFromUnsafe<i32>>::cpp_from(&ints.0),
@@ -359,7 +358,7 @@ unsafe fn main_0() -> i32 {
     let mut forwarded_mutable_ref: (Observer, i32) = (
         {
             let mut __v: Observer = <Observer>::zero_init();
-            Observer::construct(&mut __v, { &mut counter });
+            Observer::construct(&mut __v, &mut counter);
             __v
         },
         0,
@@ -372,19 +371,17 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((from_template_ctor.0.code) == (110)));
     assert!(((from_template_ctor.1.code) == (111)));
-    let mut lvalue_source: Celsius = <Celsius>::zero_init();
-    Celsius::construct(&mut lvalue_source, { 16 });
-    let mut moved_source: Celsius = <Celsius>::zero_init();
-    Celsius::construct(&mut moved_source, { 17 });
+    object_unsafe!(lvalue_source, Celsius(16));
+    object_unsafe!(moved_source, Celsius(17));
     let mut forwarded_records: (Label, Owner) = (
         {
             let mut __v: Label = <Label>::zero_init();
-            Label::construct(&mut __v, { &lvalue_source });
+            Label::construct(&mut __v, &lvalue_source);
             __v
         },
         {
             let mut __v: Owner = <Owner>::zero_init();
-            Owner::construct_2(&mut __v, { &mut moved_source });
+            Owner::construct_2(&mut __v, &mut moved_source);
             __v
         },
     );
@@ -394,12 +391,12 @@ unsafe fn main_0() -> i32 {
     let mut from_string_literals: (Name, Name) = (
         {
             let mut __v: Name = <Name>::zero_init();
-            Name::construct(&mut __v, { c"ab".as_ptr() });
+            Name::construct(&mut __v, c"ab".as_ptr());
             __v
         },
         {
             let mut __v: Name = <Name>::zero_init();
-            Name::construct(&mut __v, { c"cde".as_ptr() });
+            Name::construct(&mut __v, c"cde".as_ptr());
             __v
         },
     );

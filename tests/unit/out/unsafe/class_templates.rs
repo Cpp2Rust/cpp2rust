@@ -40,10 +40,7 @@ impl MyContainer_int_ {
         return;
     }
     pub unsafe fn push_back(&mut self, item: *const i32) {
-        {
-            let a0_clone = (*item).clone();
-            self.vec_.push(a0_clone)
-        };
+        self.vec_.push_copied(item);
     }
 }
 impl DefaultConstructibleUnsafe for MyContainer_int_ {
@@ -85,10 +82,7 @@ impl MyContainer_char_ {
         return;
     }
     pub unsafe fn push_back(&mut self, item: *const libc::c_char) {
-        {
-            let a0_clone = (*item).clone();
-            self.vec_.push(a0_clone)
-        };
+        self.vec_.push_copied(item);
     }
 }
 impl DefaultConstructibleUnsafe for MyContainer_char_ {
@@ -130,10 +124,7 @@ impl MyContainer_float_ {
         return;
     }
     pub unsafe fn push_back(&mut self, item: *const f32) {
-        {
-            let a0_clone = (*item).clone();
-            self.vec_.push(a0_clone)
-        };
+        self.vec_.push_copied(item);
     }
 }
 impl DefaultConstructibleUnsafe for MyContainer_float_ {
@@ -328,8 +319,8 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut ev: Vec<Elem> = Vec::new();
     {
-        let __a1 = (Elem { i: 2 });
-        ev.push(__a1)
+        let mut __tmp_0: Elem = Elem { i: 2 };
+        ev.push_moved((&mut __tmp_0))
     };
     assert!(((ev[(0_usize)].i) == (2)));
     assert!((((unsafe { Boxed_short_::twice(2_i16,) }) as i32) == (4)));
@@ -355,8 +346,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { Boxed_long_::twice(10_i64,) }) == (20_i64)));
     let mut bl: Boxed_long_ = Boxed_long_ { value: 7_i64 };
     assert!(((unsafe { Boxed_long_::plus(&bl, 1_i64,) }) == (8_i64)));
-    let mut imc: MyContainer_int_ = <MyContainer_int_>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut imc);
+    object_unsafe!(imc, MyContainer_int_);
     assert!((unsafe { MyContainer_int_::empty(&imc,) }));
     (unsafe {
         let mut _item: i32 = 1;
@@ -368,8 +358,7 @@ unsafe fn main_0() -> i32 {
     );
     (unsafe { MyContainer_int_::pop_back(&mut imc) });
     assert!((unsafe { MyContainer_int_::empty(&imc,) }));
-    let mut cmc: MyContainer_char_ = <MyContainer_char_>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut cmc);
+    object_unsafe!(cmc, MyContainer_char_);
     assert!((unsafe { MyContainer_char_::empty(&cmc,) }));
     (unsafe {
         let mut _item: libc::c_char = ('a' as libc::c_char);
@@ -382,8 +371,7 @@ unsafe fn main_0() -> i32 {
     );
     (unsafe { MyContainer_char_::pop_back(&mut cmc) });
     assert!((unsafe { MyContainer_char_::empty(&cmc,) }));
-    let mut fmc: MyContainer_float_ = <MyContainer_float_>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut fmc);
+    object_unsafe!(fmc, MyContainer_float_);
     assert!((unsafe { MyContainer_float_::empty(&fmc,) }));
     (unsafe {
         let mut _item: f32 = (1_f64 as f32);

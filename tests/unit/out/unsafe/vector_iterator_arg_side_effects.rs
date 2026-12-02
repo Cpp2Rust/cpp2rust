@@ -29,10 +29,15 @@ unsafe fn main_0() -> i32 {
     let mut it2: UnsafeRandomAccessIterator<i32> = v.begin();
     {
         r = {
-            let pos = <UnsafeRandomAccessIterator<i32>>::from(it2.iter_post_inc())
-                .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))
-                as usize;
-            UnsafeRandomAccessIterator::Vec(v.insert_mut(pos, 9))
+            let mut __tmp_1: i32 = 9;
+            {
+                let pos = <UnsafeRandomAccessIterator<i32>>::from(it2.iter_post_inc())
+                    .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))
+                    as usize;
+                UnsafeRandomAccessIterator::Vec(
+                    v.insert_mut(pos, move_constructed_unsafe(&mut *&mut __tmp_1)),
+                )
+            }
         };
     };
     assert!((((*r.iter_deref()) == (9)) && ((v[(0_usize)]) == (9))) && ((v.len()) == (4_usize)));

@@ -59,9 +59,8 @@ impl DefaultConstructibleUnsafe for JPEGData {
     }
 }
 pub unsafe fn push_param_0(mut dest: *mut Vec<Vec<u8>>) {
-    {
-        let __a1 = Vec::new();
-        (*dest).push(__a1)
+    match ((&mut Vec::new() as *mut Vec<u8>),) {
+        (__tmp_0,) => (*dest).push_moved(__tmp_0),
     };
 }
 pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
@@ -72,28 +71,25 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
     } else {
         dest = (&mut (*jpg).app_data as *mut Vec<Vec<u8>>);
     }
+    match ((&mut {
+        let mut __tmp_2 = { head.as_mut_ptr().offset((3) as isize) };
+        let mut __v = Vec::new();
+        let mut __it = head.as_mut_ptr();
+        while __it != __tmp_2 {
+            __v.push((*__it.iter_deref()));
+            __it.iter_inc();
+        }
+        __v
+    } as *mut Vec<u8>),)
     {
-        let __a1 = {
-            let mut __tmp_0 = { head.as_mut_ptr().offset((3) as isize) };
-            let mut __v = Vec::new();
-            let mut __it = head.as_mut_ptr();
-            while __it != __tmp_0 {
-                __v.push((*__it.iter_deref()));
-                __it.iter_inc();
-            }
-            __v
-        };
-        (*dest).push(__a1)
+        (__tmp_1,) => (*dest).push_moved(__tmp_1),
     };
 }
 pub unsafe fn shrink_through_ptr_2(mut comps: *mut Vec<Chunk>) {
     (*comps).shrink_to_fit();
 }
 pub unsafe fn nested_push_move_3(mut bw: *mut Writer) {
-    {
-        let __a1 = (*bw).chunk;
-        (*(*bw).output).push(__a1)
-    };
+    (*(*bw).output).push_moved(&mut (*bw).chunk);
 }
 pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool) {
     let mut head: [u8; 3] = [1_u8, 2_u8, 3_u8];
@@ -104,10 +100,10 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
         dest = (&mut (*jpg).app_data as *mut Vec<Vec<u8>>);
     }
     (*dest).push_mut({
-        let mut __tmp_1 = { head.as_mut_ptr().offset((3) as isize) };
+        let mut __tmp_3 = { head.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = head.as_mut_ptr();
-        while __it != __tmp_1 {
+        while __it != __tmp_3 {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -118,10 +114,7 @@ pub unsafe fn nested_emplace_move_5(mut bw: *mut Writer) {
     (*(*bw).output).push_mut((*bw).chunk);
 }
 pub unsafe fn self_ref_push_6(mut comps: *mut Vec<Chunk>) {
-    {
-        let a0_clone = (&mut (*comps))[0].clone();
-        (*comps).push(a0_clone)
-    };
+    (*comps).push_copied(&raw mut (&mut (*comps))[0]);
 }
 #[repr(C)]
 #[derive(
@@ -167,19 +160,19 @@ pub unsafe fn emplace_ctor_args_7(mut pairs: *mut Vec<Pair>) {
     });
     (*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::construct_1(&mut __v, { 3 });
+        Pair::construct_1(&mut __v, 3);
         __v
     });
     (*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::construct_2(&mut __v, { 4 }, { 5 });
+        Pair::construct_2(&mut __v, 4, 5);
         __v
     });
 }
 pub unsafe fn emplace_deque_8(mut queue: *mut Vec<Pair>) {
     (*queue).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::construct_2(&mut __v, { 6 }, { 7 });
+        Pair::construct_2(&mut __v, 6, 7);
         __v
     });
     (*queue).push_mut({
@@ -195,13 +188,13 @@ pub unsafe fn emplace_scalar_9(mut values: *mut Vec<i64>, mut x: i32) {
 pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut Vec<Pair>) {
     let p: *mut Pair = (*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::construct_2(&mut __v, { 1 }, { 2 });
+        Pair::construct_2(&mut __v, 1, 2);
         __v
     });
     (*p).second = 3;
     (*(*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::construct_1(&mut __v, { 4 });
+        Pair::construct_1(&mut __v, 4);
         __v
     }))
     .second += 1;
@@ -216,14 +209,12 @@ pub unsafe fn emplace_self_reads_12(mut values: *mut Vec<i64>, mut pairs: *mut V
         let mut __v: Pair = <Pair>::zero_init();
         Pair::construct_2(
             &mut __v,
-            {
-                (*{
-                    let __n = (*pairs).len() - 1;
-                    &mut (&mut (*pairs))[__n]
-                })
-                .first
-            },
-            { (((*(pairs).cast_const()).len()) as i32) },
+            (*{
+                let __n = (*pairs).len() - 1;
+                &mut (&mut (*pairs))[__n]
+            })
+            .first,
+            (((*(pairs).cast_const()).len()) as i32),
         );
         __v
     });
@@ -257,10 +248,10 @@ impl DefaultConstructibleUnsafe for Bytes {
 pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     let mut p: *mut u8 = (&mut (*v))[(0_usize)].as_mut_ptr();
     (*v).push_mut({
-        let mut __tmp_2 = { p.offset((3) as isize) };
+        let mut __tmp_4 = { p.offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = p;
-        while __it != __tmp_2 {
+        while __it != __tmp_4 {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -316,7 +307,7 @@ impl Counted {}
 pub unsafe fn emplace_counted_17(mut v: *mut Vec<Counted>) {
     (*v).push_mut({
         let mut __v: Counted = <Counted>::zero_init();
-        Counted::construct(&mut __v, { 1 });
+        Counted::construct(&mut __v, 1);
         __v
     });
 }
@@ -324,10 +315,10 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
     let mut p: *mut u8 = (*s).b.as_mut_ptr();
     let mut v: *mut Vec<Vec<u8>> = (&mut (*s).v as *mut Vec<Vec<u8>>);
     (*v).push_mut({
-        let mut __tmp_3 = { p.offset((3) as isize) };
+        let mut __tmp_5 = { p.offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = p;
-        while __it != __tmp_3 {
+        while __it != __tmp_5 {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -345,8 +336,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { push_param_0((&mut vecs as *mut Vec<Vec<u8>>)) });
     assert!(((vecs.len()) == (1_usize)));
     assert!(vecs[(0_usize)].is_empty());
-    let mut jpg: JPEGData = <JPEGData>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut jpg);
+    object_unsafe!(jpg, JPEGData);
     (unsafe { push_local_from_field_1((&mut jpg as *mut JPEGData), true) });
     assert!(((jpg.com_data.len()) == (1_usize)));
     assert!(((jpg.com_data[(0_usize)].len()) == (3_usize)));
@@ -425,7 +415,7 @@ unsafe fn main_0() -> i32 {
     let mut self_pairs: Vec<Pair> = Vec::new();
     self_pairs.push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        Pair::construct_2(&mut __v, { 1 }, { 2 });
+        Pair::construct_2(&mut __v, 1, 2);
         __v
     });
     (unsafe {

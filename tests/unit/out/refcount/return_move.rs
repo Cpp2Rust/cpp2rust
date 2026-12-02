@@ -98,12 +98,12 @@ pub fn ret_vec_12(mut v: Vec<i32>) -> Vec<i32> {
     return std::mem::take(&mut v);
 }
 pub fn ret_vec_local_13() -> Vec<i32> {
-    let mut v: Vec<i32> = Vec::new();
-    {
-        let __a1 = 1;
-        v.push(__a1)
-    };
-    return std::mem::take(&mut v);
+    let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_0.as_pointer())
+    });
+    return ({ std::mem::take(&mut (*v.borrow_mut())) });
 }
 pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {
     'loop_: while !(n.with(|__s| __s.next.clone())).is_null() {

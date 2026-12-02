@@ -28,14 +28,14 @@ pub struct S {}
 thread_local!(
     pub static a_1: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 1 });
+        SImpl::construct(&__v.as_pointer(), 1);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 thread_local!(
     pub static b_2: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&__v.as_pointer(), { 10 });
+        SImpl::construct(&__v.as_pointer(), 10);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );

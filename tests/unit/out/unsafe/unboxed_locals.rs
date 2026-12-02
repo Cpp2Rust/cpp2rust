@@ -152,12 +152,9 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut vec_: Vec<i32> = vec![1; 3_usize];
+    let mut vec_: Vec<i32> = Vec::from_fn(3_usize, |_| copy_constructed_unsafe(&mut 1));
     let mut four: i32 = 4;
-    {
-        let a0_clone = four.clone();
-        vec_.push(a0_clone)
-    };
+    vec_.push_copied(&mut four);
     vec_[(0_usize)] = ((vec_[(3_usize)]) + (1));
     vec_[(1_usize)].postfix_inc();
     assert!(
@@ -173,12 +170,12 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(((low) == (2)));
-    let mut by_ref: Vec<i32> = vec![3; 2_usize];
+    let mut by_ref: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 3));
     assert!(((unsafe { total_2(&by_ref,) }) == (6)));
-    let mut elem_ptr: Vec<i32> = vec![0; 2_usize];
+    let mut elem_ptr: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 0));
     (unsafe { set_0((&mut elem_ptr[(1_usize)] as *mut i32), 7) });
     assert!(((elem_ptr[(1_usize)]) == (7)));
-    let mut data: Vec<i32> = vec![0; 2_usize];
+    let mut data: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 0));
     (unsafe { set_0(data.as_mut_ptr(), 8) });
     assert!(((data[(0_usize)]) == (8)));
     let mut square: Square = <Square>::default();

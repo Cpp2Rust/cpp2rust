@@ -15,16 +15,16 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v1: Vec<i32> = Vec::new();
     {
-        let __a1 = 1;
-        v1.push(__a1)
+        let mut __tmp_0: i32 = 1;
+        v1.push_moved(&mut __tmp_0)
     };
     {
-        let __a1 = 2;
-        v1.push(__a1)
+        let mut __tmp_1: i32 = 2;
+        v1.push_moved(&mut __tmp_1)
     };
     {
-        let __a1 = 3;
-        v1.push(__a1)
+        let mut __tmp_2: i32 = 3;
+        v1.push_moved(&mut __tmp_2)
     };
     let mut sum: i32 = 0;
     'loop_: for x in IterRange::new(v1.begin(), v1.end()) {
@@ -44,17 +44,14 @@ unsafe fn main_0() -> i32 {
         sum += (*x);
     }
     let mut v2: Vec<*mut i32> = Vec::new();
-    {
-        let __a1 = (&mut v1[(0_usize)] as *mut i32);
-        v2.push(__a1)
+    match ((&mut (&mut v1[(0_usize)] as *mut i32) as *mut *mut i32),) {
+        (__tmp_3,) => v2.push_moved(__tmp_3),
     };
-    {
-        let __a1 = (&mut v1[(1_usize)] as *mut i32);
-        v2.push(__a1)
+    match ((&mut (&mut v1[(1_usize)] as *mut i32) as *mut *mut i32),) {
+        (__tmp_4,) => v2.push_moved(__tmp_4),
     };
-    {
-        let __a1 = (&mut v1[(2_usize)] as *mut i32);
-        v2.push(__a1)
+    match ((&mut (&mut v1[(2_usize)] as *mut i32) as *mut *mut i32),) {
+        (__tmp_5,) => v2.push_moved(__tmp_5),
     };
     'loop_: for p in IterRange::new(v2.begin(), v2.end()) {
         let mut p: *mut i32 = (*p.iter_deref());

@@ -90,7 +90,7 @@ pub trait CopyLambda<T> {
     fn copy_capture(&self) -> T;
 }
 
-impl<S: FnSig> CopyLambda<Value<FnPtr<S>>> for &&Capture<'_, Value<FnPtr<S>>> {
+impl<S: FnSig> CopyLambda<Value<FnPtr<S>>> for &&&Capture<'_, Value<FnPtr<S>>> {
     fn copy_capture(&self) -> Value<FnPtr<S>> {
         let dst: Value<FnPtr<S>> = Rc::new(RefCell::new(FnPtr::zero_init()));
         CopyConstructible::copy_constructor(
@@ -105,15 +105,31 @@ pub trait CopyClone<T> {
     fn copy_capture(&self) -> T;
 }
 
-impl<T: Clone> CopyClone<Value<T>> for &Capture<'_, Value<T>> {
+impl<T: Clone> CopyClone<Value<T>> for &&Capture<'_, Value<T>> {
     fn copy_capture(&self) -> Value<T> {
         Rc::new(RefCell::new(self.0.borrow().clone()))
     }
 }
 
-impl<T> CopyClone<Ptr<T>> for &Capture<'_, Ptr<T>> {
+impl<T> CopyClone<Ptr<T>> for &&Capture<'_, Ptr<T>> {
     fn copy_capture(&self) -> Ptr<T> {
         self.0.clone()
+    }
+}
+
+// A type without Clone is copied by its copy constructor.
+pub trait CopyCtor<T> {
+    fn copy_capture(&self) -> T;
+}
+
+impl<T: ZeroInitialization + CopyConstructible> CopyCtor<Value<T>> for &Capture<'_, Value<T>> {
+    fn copy_capture(&self) -> Value<T> {
+        let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
+        T::copy_constructor(
+            &AsPointer::<T>::as_pointer(&dst),
+            AsPointer::<T>::as_pointer(self.0),
+        );
+        dst
     }
 }
 
@@ -207,7 +223,7 @@ pub trait CopyLambdaUnsafe<T> {
     unsafe fn copy_capture(&self) -> T;
 }
 
-impl<S: FnSig> CopyLambdaUnsafe<FnPtr<S>> for &&CaptureUnsafe<FnPtr<S>> {
+impl<S: FnSig> CopyLambdaUnsafe<FnPtr<S>> for &&&CaptureUnsafe<FnPtr<S>> {
     unsafe fn copy_capture(&self) -> FnPtr<S> {
         let mut dst = std::mem::MaybeUninit::<FnPtr<S>>::uninit();
         unsafe {
@@ -221,9 +237,23 @@ pub trait CopyCloneUnsafe<T> {
     unsafe fn copy_capture(&self) -> T;
 }
 
-impl<T: Clone> CopyCloneUnsafe<T> for &CaptureUnsafe<T> {
+impl<T: Clone> CopyCloneUnsafe<T> for &&CaptureUnsafe<T> {
     unsafe fn copy_capture(&self) -> T {
         unsafe { (*self.0).clone() }
+    }
+}
+
+pub trait CopyCtorUnsafe<T> {
+    unsafe fn copy_capture(&self) -> T;
+}
+
+impl<T: CopyConstructibleUnsafe> CopyCtorUnsafe<T> for &CaptureUnsafe<T> {
+    unsafe fn copy_capture(&self) -> T {
+        let mut dst = std::mem::MaybeUninit::<T>::uninit();
+        unsafe {
+            (*dst.as_mut_ptr()).copy_constructor(self.0);
+            dst.assume_init()
+        }
     }
 }
 

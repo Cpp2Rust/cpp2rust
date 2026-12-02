@@ -66,8 +66,8 @@ impl Outer {
     }
     pub unsafe fn push(&mut self, mut k: i32) {
         {
-            let __a1 = ((k) + (self.x));
-            self.v.push(__a1)
+            let mut __tmp_0: i32 = ((k) + (self.x));
+            self.v.push_moved(&mut __tmp_0)
         };
     }
 }
@@ -141,20 +141,20 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { Outer::sum(&o,) }) == (7)));
     let mut y: i32 = 0;
     {
-        let mut __tmp_0 = { ((&mut o.items[(2) as usize].a as *mut i32) as *mut ::libc::c_void) };
-        let mut __tmp_1 = { ((&mut o.items[(1) as usize].a as *mut i32) as *const ::libc::c_void) };
+        let mut __tmp_1 = { ((&mut o.items[(2) as usize].a as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_2 = { ((&mut o.items[(1) as usize].a as *mut i32) as *const ::libc::c_void) };
         if ::std::mem::size_of::<i32>() != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, ::std::mem::size_of::<i32>())
+            ::std::ptr::copy_nonoverlapping(__tmp_2, __tmp_1, ::std::mem::size_of::<i32>())
         }
-        __tmp_0
+        __tmp_1
     };
     {
-        let mut __tmp_2 = { ((&mut y as *mut i32) as *mut ::libc::c_void) };
-        let mut __tmp_3 = { ((&mut o.items[(2) as usize].a as *mut i32) as *const ::libc::c_void) };
+        let mut __tmp_3 = { ((&mut y as *mut i32) as *mut ::libc::c_void) };
+        let mut __tmp_4 = { ((&mut o.items[(2) as usize].a as *mut i32) as *const ::libc::c_void) };
         if ::std::mem::size_of::<i32>() != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, ::std::mem::size_of::<i32>())
+            ::std::ptr::copy_nonoverlapping(__tmp_4, __tmp_3, ::std::mem::size_of::<i32>())
         }
-        __tmp_2
+        __tmp_3
     };
     assert!(((y) == (4)));
     let mut bytes: [u8; 8] = [0_u8; 8];

@@ -15,8 +15,8 @@ fn t3<T1, T2>() -> T2 {
     unimplemented!()
 }
 
-fn f2<T1: Clone, T2: Clone>(a0: (T1, T2)) -> (T1, T2) {
-    a0.clone()
+unsafe fn f2<T1: CopyConstructibleUnsafe, T2: CopyConstructibleUnsafe>(a0: *const (T1, T2)) -> (T1, T2) {
+    (copy_constructed_unsafe(&raw const (*a0).0), copy_constructed_unsafe(&raw const (*a0).1))
 }
 fn f7<T1, T2>(a0: T1, a1: T2) -> (T1, T2) {
     (a0, a1)
@@ -32,16 +32,15 @@ unsafe fn f12<T1, T2>(a0: &mut (T1, T2)) -> (T1, T2) {
     (cpp_move_unsafe!(&mut a0.0), cpp_move_unsafe!(&mut a0.1))
 }
 
-fn f13<T1: Clone, T2: Clone>(a0: &mut (T1, T2), a1: (T1, T2)) -> &mut (T1, T2) {
-    *a0 = a1.clone();
+unsafe fn f13<'a, T1: CopyAssignableUnsafe, T2: CopyAssignableUnsafe>(a0: &'a mut (T1, T2), a1: *const (T1, T2)) -> &'a mut (T1, T2) {
+    assign_unsafe!(a0.0 = (*a1).0);
+    assign_unsafe!(a0.1 = (*a1).1);
     a0
 }
 
-unsafe fn f14<'a, T1, T2>(a0: &'a mut (T1, T2), a1: &mut (T1, T2)) -> &'a mut (T1, T2)
-where
-    (T1, T2): MoveConstructibleUnsafe,
-{
-    *a0 = move_constructed_unsafe(&mut *a1);
+unsafe fn f14<'a, T1: MoveAssignableUnsafe, T2: MoveAssignableUnsafe>(a0: &'a mut (T1, T2), a1: &mut (T1, T2)) -> &'a mut (T1, T2) {
+    assign_unsafe!(a0.0 = Moved(a1.0));
+    assign_unsafe!(a0.1 = Moved(a1.1));
     a0
 }
 

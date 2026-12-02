@@ -73,8 +73,7 @@ unsafe fn main_0() -> i32 {
     let mut sc: Scoped = Scoped_NEG;
     assert!(((sc as i32) == (-2_i32)));
     assert!((((Scoped_POS as i8) as i32) == (2)));
-    let mut he: HoldsEmpty = <HoldsEmpty>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut he);
+    object_unsafe!(he, HoldsEmpty);
     assert!(!(he.e));
     let mut ev: Empty = false;
     assert!(((ev as i32) == (he.e as i32)));

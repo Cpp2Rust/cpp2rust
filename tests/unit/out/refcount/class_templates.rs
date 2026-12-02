@@ -260,12 +260,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut ev: Vec<Elem> = Vec::new();
-    {
-        let __a1 = (Elem { i: 2 });
-        ev.push(__a1)
-    };
-    assert!((ev[0_usize].i == 2));
+    let ev: Value<Vec<Elem>> = Rc::new(RefCell::new(Vec::new()));
+    ({
+        let __tmp_0: Value<Elem> = Rc::new(RefCell::new(Elem { i: 2 }));
+        MoveConstructible::push_moved(&ev.as_pointer(), (__tmp_0.as_pointer()))
+    });
+    assert!(({ { (*ev.borrow())[0_usize] }.i } == 2));
     assert!(((({ Boxed_short_::twice(2_i16,) }) as i32) == 4));
     let oi: Value<Outer_int_> = Rc::new(RefCell::new(Outer_int_ { v: 3 }));
     assert!(
@@ -302,8 +302,7 @@ fn main_0() -> i32 {
     assert!((({ Boxed_long_::twice(10_i64,) }) == 20_i64));
     let bl: Value<Boxed_long_> = Rc::new(RefCell::new(Boxed_long_ { value: 7_i64 }));
     assert!((({ Boxed_long_Impl::plus(&bl.as_pointer(), 1_i64,) }) == 8_i64));
-    let imc: Value<MyContainer_int_> = Rc::new(RefCell::new(<MyContainer_int_>::zero_init()));
-    DefaultConstructible::default_constructor(&imc.as_pointer());
+    object!(imc, MyContainer_int_);
     assert!(({ MyContainer_int_Impl::empty(&imc.as_pointer(),) }));
     ({
         let _item: Value<i32> = Rc::new(RefCell::new(1));
@@ -315,8 +314,7 @@ fn main_0() -> i32 {
     );
     ({ MyContainer_int_Impl::pop_back(&imc.as_pointer()) });
     assert!(({ MyContainer_int_Impl::empty(&imc.as_pointer(),) }));
-    let cmc: Value<MyContainer_char_> = Rc::new(RefCell::new(<MyContainer_char_>::zero_init()));
-    DefaultConstructible::default_constructor(&cmc.as_pointer());
+    object!(cmc, MyContainer_char_);
     assert!(({ MyContainer_char_Impl::empty(&cmc.as_pointer(),) }));
     ({
         let _item: Value<i8> = Rc::new(RefCell::new(('a' as i8)));
@@ -329,8 +327,7 @@ fn main_0() -> i32 {
     );
     ({ MyContainer_char_Impl::pop_back(&cmc.as_pointer()) });
     assert!(({ MyContainer_char_Impl::empty(&cmc.as_pointer(),) }));
-    let fmc: Value<MyContainer_float_> = Rc::new(RefCell::new(<MyContainer_float_>::zero_init()));
-    DefaultConstructible::default_constructor(&fmc.as_pointer());
+    object!(fmc, MyContainer_float_);
     assert!(({ MyContainer_float_Impl::empty(&fmc.as_pointer(),) }));
     ({
         let _item: Value<f32> = Rc::new(RefCell::new((1_f64 as f32)));
@@ -397,10 +394,7 @@ impl MyContainer_char_Impl for Ptr<MyContainer_char_> {
         return;
     }
     fn push_back(&self, item: Ptr<i8>) {
-        {
-            let a0_clone = (item.read()).clone();
-            field!((*self), vec_).with_mut(|__v: &mut Vec<i8>| __v.push(a0_clone))
-        };
+        CopyConstructible::push_copied(&field_ref!((*self), vec_).as_pointer(), (item).clone());
     }
 }
 pub trait MyContainer_float_Impl {
@@ -431,10 +425,7 @@ impl MyContainer_float_Impl for Ptr<MyContainer_float_> {
         return;
     }
     fn push_back(&self, item: Ptr<f32>) {
-        {
-            let a0_clone = (item.read()).clone();
-            field!((*self), vec_).with_mut(|__v: &mut Vec<f32>| __v.push(a0_clone))
-        };
+        CopyConstructible::push_copied(&field_ref!((*self), vec_).as_pointer(), (item).clone());
     }
 }
 pub trait MyContainer_int_Impl {
@@ -465,10 +456,7 @@ impl MyContainer_int_Impl for Ptr<MyContainer_int_> {
         return;
     }
     fn push_back(&self, item: Ptr<i32>) {
-        {
-            let a0_clone = (item.read()).clone();
-            field!((*self), vec_).with_mut(|__v: &mut Vec<i32>| __v.push(a0_clone))
-        };
+        CopyConstructible::push_copied(&field_ref!((*self), vec_).as_pointer(), (item).clone());
     }
 }
 pub trait Outer_int_Impl {

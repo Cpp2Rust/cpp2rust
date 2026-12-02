@@ -36,24 +36,24 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: Vec<Item> = Vec::new();
     {
-        let __a1 = (Item { key: 3, value: 30 });
-        v.push(__a1)
+        let mut __tmp_0: Item = Item { key: 3, value: 30 };
+        v.push_moved((&mut __tmp_0))
     };
     {
-        let __a1 = (Item { key: 1, value: 10 });
-        v.push(__a1)
+        let mut __tmp_1: Item = Item { key: 1, value: 10 };
+        v.push_moved((&mut __tmp_1))
     };
     {
-        let __a1 = (Item { key: 2, value: 20 });
-        v.push(__a1)
+        let mut __tmp_2: Item = Item { key: 2, value: 20 };
+        v.push_moved((&mut __tmp_2))
     };
     {
-        let mut __tmp_0 = { v.begin() };
-        let __n = v.end().iter_distance(&__tmp_0);
+        let mut __tmp_3 = { v.begin() };
+        let __n = v.end().iter_distance(&__tmp_3);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_0.iter_at(__x) as *const _;
-            let __b = __tmp_0.iter_at(__y) as *const _;
+            let __a = __tmp_3.iter_at(__x) as *const _;
+            let __b = __tmp_3.iter_at(__y) as *const _;
             if (Compare_0 as unsafe fn(*const Item, *const Item) -> bool).call(__a, __b) {
                 std::cmp::Ordering::Less
             } else if (Compare_0 as unsafe fn(*const Item, *const Item) -> bool).call(__b, __a) {
@@ -64,22 +64,22 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_0.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_3.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_0.iter_at(__i), __v);
+            std::ptr::write(__tmp_3.iter_at(__i), __v);
         }
     };
     assert!(((v[(0_usize)].key) == (1)));
     assert!(((v[(1_usize)].key) == (2)));
     assert!(((v[(2_usize)].key) == (3)));
     {
-        let mut __tmp_1 = { v.begin() };
-        let __n = v.end().iter_distance(&__tmp_1);
+        let mut __tmp_4 = { v.begin() };
+        let __n = v.end().iter_distance(&__tmp_4);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_1.iter_at(__x) as *const _;
-            let __b = __tmp_1.iter_at(__y) as *const _;
+            let __a = __tmp_4.iter_at(__x) as *const _;
+            let __b = __tmp_4.iter_at(__y) as *const _;
             if (CompareDesc_1 as unsafe fn(*const Item, *const Item) -> bool).call(__a, __b) {
                 std::cmp::Ordering::Less
             } else if (CompareDesc_1 as unsafe fn(*const Item, *const Item) -> bool).call(__b, __a)
@@ -91,10 +91,10 @@ unsafe fn main_0() -> i32 {
         });
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_1.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_4.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_1.iter_at(__i), __v);
+            std::ptr::write(__tmp_4.iter_at(__i), __v);
         }
     };
     assert!(((v[(0_usize)].key) == (3)));

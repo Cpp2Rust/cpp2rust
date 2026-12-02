@@ -24,7 +24,6 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
@@ -42,17 +41,10 @@ pub fn test_2() {
     let mut remaining: i32 = 2;
     let mut iterations: i32 = 0;
     'loop_: loop {
-        let condition: Value<p2_condition_variable_created_each_iteration_ConvertsToBool> =
-            Rc::new(RefCell::new(
-                <p2_condition_variable_created_each_iteration_ConvertsToBool>::zero_init(),
-            ));
-        p2_condition_variable_created_each_iteration_ConvertsToBoolImpl::construct(
-            &condition.as_pointer(),
-            { remaining },
+        object!(
+            condition,
+            p2_condition_variable_created_each_iteration_ConvertsToBool(remaining)
         );
-        let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
-        });
         if !({
             p2_condition_variable_created_each_iteration_ConvertsToBoolImpl::to_bool(
                 &condition.as_pointer(),
@@ -88,7 +80,6 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
@@ -107,16 +98,10 @@ pub fn test_5() {
     let mut continued: i32 = 0;
     let mut completed: i32 = 0;
     'loop_: loop {
-        let condition: Value<p2_continue_destroys_condition_variable_ConvertsToBool> = Rc::new(
-            RefCell::new(<p2_continue_destroys_condition_variable_ConvertsToBool>::zero_init()),
+        object!(
+            condition,
+            p2_continue_destroys_condition_variable_ConvertsToBool(remaining)
         );
-        p2_continue_destroys_condition_variable_ConvertsToBoolImpl::construct(
-            &condition.as_pointer(),
-            { remaining },
-        );
-        let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
-        });
         if !({
             p2_continue_destroys_condition_variable_ConvertsToBoolImpl::to_bool(
                 &condition.as_pointer(),

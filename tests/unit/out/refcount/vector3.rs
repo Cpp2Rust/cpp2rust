@@ -35,8 +35,7 @@ fn main_0() -> i32 {
         }
     }
     'loop_: for v2 in IterRange::new(v.decay().begin(), v.decay().end()) {
-        let v2: Value<Vec<i32>> =
-            Rc::new(RefCell::new((*v2.iter_deref().upgrade().deref()).clone()));
+        let v2: Value<Vec<i32>> = Rc::new(RefCell::new(copy_constructed(v2.iter_deref())));
         'loop_: for i in IterRange::new(v2.decay().begin(), v2.decay().end()) {
             let mut i: i32 = (i.iter_deref().read());
             printf!(b"%d\n", i);

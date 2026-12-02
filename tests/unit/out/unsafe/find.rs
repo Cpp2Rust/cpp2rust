@@ -40,23 +40,23 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = 1;
-        v.push(__a1)
+        let mut __tmp_0: i32 = 1;
+        v.push_moved(&mut __tmp_0)
     };
     {
-        let __a1 = 2;
-        v.push(__a1)
+        let mut __tmp_1: i32 = 2;
+        v.push_moved(&mut __tmp_1)
     };
     {
-        let __a1 = 3;
-        v.push(__a1)
+        let mut __tmp_2: i32 = 3;
+        v.push_moved(&mut __tmp_2)
     };
     let mut v_begin: UnsafeRandomAccessIterator<i32> = v.begin();
     let mut v_end: UnsafeRandomAccessIterator<i32> = v.end();
     let mut it: UnsafeRandomAccessIterator<i32> = {
-        let mut __tmp_0 = { (v_end).clone() };
+        let mut __tmp_3 = { (v_end).clone() };
         let mut __it = (v_begin).clone();
-        while __it != __tmp_0 && *__it.iter_deref() != 2 {
+        while __it != __tmp_3 && *__it.iter_deref() != 2 {
             __it.iter_inc();
         }
         __it
@@ -64,24 +64,24 @@ unsafe fn main_0() -> i32 {
     let mut v_result_true: bool = it != v.end();
     let mut m: UnsafeMap<i32, (i32, f64)> = UnsafeMap::new();
     {
-        let mut __tmp_1: i32;
+        let mut __tmp_4: i32;
         (*{
-            __tmp_1 = 1;
-            &raw mut (*m.subscript_move(&mut __tmp_1, |__k| cpp_move_unsafe!(__k), || 0_f64))
+            __tmp_4 = 1;
+            &raw mut (*m.subscript_move(&mut __tmp_4, |__k| cpp_move_unsafe!(__k), || 0_f64))
         }) = 1_f64
     };
     {
-        let mut __tmp_2: i32;
+        let mut __tmp_5: i32;
         (*{
-            __tmp_2 = 2;
-            &raw mut (*m.subscript_move(&mut __tmp_2, |__k| cpp_move_unsafe!(__k), || 0_f64))
+            __tmp_5 = 2;
+            &raw mut (*m.subscript_move(&mut __tmp_5, |__k| cpp_move_unsafe!(__k), || 0_f64))
         }) = 2_f64
     };
     {
-        let mut __tmp_3: i32;
+        let mut __tmp_6: i32;
         (*{
-            __tmp_3 = 3;
-            &raw mut (*m.subscript_move(&mut __tmp_3, |__k| cpp_move_unsafe!(__k), || 0_f64))
+            __tmp_6 = 3;
+            &raw mut (*m.subscript_move(&mut __tmp_6, |__k| cpp_move_unsafe!(__k), || 0_f64))
         }) = 3_f64
     };
     let mut m_begin: UnsafeBidirectionalIterator<(i32, f64)> = m.begin();
@@ -90,10 +90,10 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((v_result_true) && (m_result_true))
             && ({
-                let mut __tmp_4 = { v.begin() };
-                let mut __tmp_5 = { v.begin() };
-                let mut __it = (__tmp_4).clone();
-                while __it != __tmp_5 && *__it.iter_deref() != 2 {
+                let mut __tmp_7 = { v.begin() };
+                let mut __tmp_8 = { v.begin() };
+                let mut __it = (__tmp_7).clone();
+                while __it != __tmp_8 && *__it.iter_deref() != 2 {
                     __it.iter_inc();
                 }
                 __it
@@ -102,10 +102,10 @@ unsafe fn main_0() -> i32 {
     let mut w: Vec<i32> = Vec::from([1, 2, 3, 4, 5]);
     assert!(
         {
-            let mut __tmp_6 = { w.begin().iter_add(2_isize) };
-            let mut __tmp_7 = { w.end() };
-            let mut __it = (__tmp_6).clone();
-            while __it != __tmp_7 && *__it.iter_deref() != 4 {
+            let mut __tmp_9 = { w.begin().iter_add(2_isize) };
+            let mut __tmp_10 = { w.end() };
+            let mut __it = (__tmp_9).clone();
+            while __it != __tmp_10 && *__it.iter_deref() != 4 {
                 __it.iter_inc();
             }
             __it
@@ -113,10 +113,10 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         {
-            let mut __tmp_8 = { w.begin().iter_add(2_isize) };
-            let mut __tmp_9 = { w.end() };
-            let mut __it = (__tmp_8).clone();
-            while __it != __tmp_9 && *__it.iter_deref() != 1 {
+            let mut __tmp_11 = { w.begin().iter_add(2_isize) };
+            let mut __tmp_12 = { w.end() };
+            let mut __it = (__tmp_11).clone();
+            while __it != __tmp_12 && *__it.iter_deref() != 1 {
                 __it.iter_inc();
             }
             __it
@@ -124,10 +124,10 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         {
-            let mut __tmp_10 = { w.begin().iter_add(2_isize) };
-            let mut __tmp_11 = { w.begin().iter_add(4_isize) };
-            let mut __it = (__tmp_10).clone();
-            while __it != __tmp_11 && *__it.iter_deref() != 5 {
+            let mut __tmp_13 = { w.begin().iter_add(2_isize) };
+            let mut __tmp_14 = { w.begin().iter_add(4_isize) };
+            let mut __it = (__tmp_13).clone();
+            while __it != __tmp_14 && *__it.iter_deref() != 5 {
                 __it.iter_inc();
             }
             __it
@@ -136,10 +136,10 @@ unsafe fn main_0() -> i32 {
     let mut p: Vec<P> = Vec::from([P { x: 0 }, P { x: 1 }, P { x: 2 }]);
     assert!(
         {
-            let mut __tmp_12 = { p.begin() };
-            let mut __tmp_13 = { p.end() };
-            let mut __it = (__tmp_12).clone();
-            while __it != __tmp_13 && *__it.iter_deref() != (P { x: 1 }) {
+            let mut __tmp_15 = { p.begin() };
+            let mut __tmp_16 = { p.end() };
+            let mut __it = (__tmp_15).clone();
+            while __it != __tmp_16 && *__it.iter_deref() != (P { x: 1 }) {
                 __it.iter_inc();
             }
             __it

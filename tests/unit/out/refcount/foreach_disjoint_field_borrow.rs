@@ -39,12 +39,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    DefaultConstructible::default_constructor(&s.as_pointer());
-    {
-        let __a1 = 1;
-        (*s.borrow_mut()).v.push(__a1)
-    };
+    object!(s, S);
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+        MoveConstructible::push_moved(
+            &field_ref!(s.as_pointer(), v).as_pointer(),
+            __tmp_0.as_pointer(),
+        )
+    });
     'loop_: for e in IterRange::new(
         field_ref!(s.as_pointer(), v).decay().begin(),
         field_ref!(s.as_pointer(), v).decay().end(),

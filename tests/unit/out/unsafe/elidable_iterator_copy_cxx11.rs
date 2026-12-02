@@ -15,18 +15,18 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = 4;
-        v.push(__a1)
+        let mut __tmp_0: i32 = 4;
+        v.push_moved(&mut __tmp_0)
     };
     {
-        let __a1 = 7;
-        v.push(__a1)
+        let mut __tmp_1: i32 = 7;
+        v.push_moved(&mut __tmp_1)
     };
     let mut it: UnsafeRandomAccessIterator<i32> = {
-        let mut __tmp_0 = { v.begin() };
-        let mut __tmp_1 = { v.end() };
-        let mut __it = (__tmp_0).clone();
-        while __it != __tmp_1 && *__it.iter_deref() != 7 {
+        let mut __tmp_2 = { v.begin() };
+        let mut __tmp_3 = { v.end() };
+        let mut __it = (__tmp_2).clone();
+        while __it != __tmp_3 && *__it.iter_deref() != 7 {
             __it.iter_inc();
         }
         __it
@@ -34,24 +34,24 @@ unsafe fn main_0() -> i32 {
     assert!(it != v.end());
     assert!(((*it.iter_deref()) == (7)));
     {
-        let mut __tmp_2 = { v.begin() };
-        let __n = v.end().iter_distance(&__tmp_2);
+        let mut __tmp_4 = { v.begin() };
+        let __n = v.end().iter_distance(&__tmp_4);
         for __i in (1..__n).rev() {
             let __j = libc::rand() as isize % (__i + 1);
-            SwappableUnsafe::swap(&mut *__tmp_2.iter_at(__i), __tmp_2.iter_at(__j));
+            SwappableUnsafe::swap(&mut *__tmp_4.iter_at(__i), __tmp_4.iter_at(__j));
         }
     };
     {
-        let mut __tmp_3 = { v.begin() };
-        let __n = v.end().iter_distance(&__tmp_3);
+        let mut __tmp_5 = { v.begin() };
+        let __n = v.end().iter_distance(&__tmp_5);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| (*__tmp_3.iter_at(__x)).cmp(&*__tmp_3.iter_at(__y)));
+        __order.sort_by(|&__x, &__y| (*__tmp_5.iter_at(__x)).cmp(&*__tmp_5.iter_at(__y)));
         let __values: Vec<_> = __order
             .iter()
-            .map(|&__i| std::ptr::read(__tmp_3.iter_at(__i)))
+            .map(|&__i| std::ptr::read(__tmp_5.iter_at(__i)))
             .collect();
         for (__i, __v) in (0..__n).zip(__values) {
-            std::ptr::write(__tmp_3.iter_at(__i), __v);
+            std::ptr::write(__tmp_5.iter_at(__i), __v);
         }
     };
     assert!(((v[(0_usize)]) == (4)) && ((v[(1_usize)]) == (7)));

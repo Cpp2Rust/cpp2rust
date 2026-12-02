@@ -133,7 +133,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_0({
                 let mut __v: A = <A>::zero_init();
-                A::construct_1(&mut __v, { 5 });
+                A::construct_1(&mut __v, 5);
                 __v
             })
         }) == (5))
@@ -152,7 +152,7 @@ unsafe fn main_0() -> i32 {
             scaled_2(
                 {
                     let mut __v: A = <A>::zero_init();
-                    A::construct_1(&mut __v, { 3 });
+                    A::construct_1(&mut __v, 3);
                     __v
                 },
                 (::std::mem::size_of::<A>() as i32),
@@ -164,7 +164,7 @@ unsafe fn main_0() -> i32 {
             scaled_2(
                 {
                     let mut __v: A = <A>::zero_init();
-                    A::construct_1(&mut __v, { 3 });
+                    A::construct_1(&mut __v, 3);
                     __v
                 },
                 2,
@@ -175,18 +175,17 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             always_given_3({
                 let mut __v: NoDefault = <NoDefault>::zero_init();
-                NoDefault::construct(&mut __v, { 3 });
+                NoDefault::construct(&mut __v, 3);
                 __v
             })
         }) == (3))
     );
-    let mut s: S_NoDefault_ = <S_NoDefault_>::zero_init();
-    S_NoDefault_::construct(&mut s, { 1 });
+    object_unsafe!(s, S_NoDefault_(1));
     assert!(
         ((unsafe {
             S_NoDefault_::get(&s, {
                 let mut __v: NoDefault = <NoDefault>::zero_init();
-                NoDefault::construct(&mut __v, { 4 });
+                NoDefault::construct(&mut __v, 4);
                 __v
             })
         }) == (5))

@@ -43,10 +43,7 @@ pub unsafe fn test_1() {
     let mut points: Vec<p9_move_trivially_copyable_Point> = Vec::new();
     let mut element: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 5, y: 6 };
-    {
-        let __a1 = element;
-        points.push(__a1)
-    };
+    points.push_moved(&mut element);
     assert!(((points[(0_usize)].x) == (5)) && ((points[(0_usize)].y) == (6)));
     assert!(((element.x) == (5)) && ((element.y) == (6)));
 }
@@ -70,23 +67,13 @@ impl MoveConstructibleUnsafe for p10_move_constructor_A {
     }
 }
 pub unsafe fn test_2() {
-    let mut source: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-    p10_move_constructor_A::construct(&mut source, { 1 });
-    let mut target: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut target, { &mut source });
+    object_unsafe!(source, p10_move_constructor_A(1));
+    object_unsafe!(target, p10_move_constructor_A, Moved(&mut source));
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
-    let mut element: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-    p10_move_constructor_A::construct(&mut element, { 2 });
-    {
-        let __a1 = {
-            let mut __v: p10_move_constructor_A = <p10_move_constructor_A>::zero_init();
-            MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut element });
-            __v
-        };
-        values.push(__a1)
-    };
+    object_unsafe!(element, p10_move_constructor_A(2));
+    values.push_moved(&mut element);
     assert!(((values[(0_usize)].value) == (2)));
     assert!(((element.value) == (0)));
 }

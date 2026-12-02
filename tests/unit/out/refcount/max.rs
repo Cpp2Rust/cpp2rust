@@ -24,12 +24,13 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     Record,
     ByteRepr,
     ZeroInitialization,
-    VaArg,
     FnPtrArg,
     CppFrom,
     DefaultInitializable,
     Memberwise,
-    Movable,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
     Default,
 )]
 #[memberwise(copy_assign)]
@@ -56,19 +57,11 @@ impl CppEq for Bag {
             && !(operator_lt_4(__rhs.clone(), __lhs.clone()))
     }
 }
-impl Clone for Bag {
-    fn clone(&self) -> Self {
-        let __src: Value<Bag> = Rc::new(RefCell::new(Bag { n: self.n.clone() }));
-        let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }
 pub fn make_5(this: Ptr<Bag>, mut n: i32) {
-    BagImpl::construct(&this, { n });
+    BagImpl::construct(&this, n);
     return;
 }
 pub fn main() {

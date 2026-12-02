@@ -121,8 +121,7 @@ unsafe fn main_0() -> i32 {
     let mut field_addr: Inner = Inner { a: 0, b: 0 };
     (unsafe { set_0((&mut field_addr.b as *mut i32), 7) });
     assert!(((field_addr.b) == (7)));
-    let mut counter: Counter = <Counter>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut counter);
+    object_unsafe!(counter, Counter);
     (unsafe { Counter::inc(&mut counter) });
     assert!(((counter.n) == (1)));
     return 0;

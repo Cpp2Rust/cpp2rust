@@ -75,9 +75,10 @@ impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
     }
 }
 pub unsafe fn test_11() {
-    let mut object: p9_static_member_hides_namespace_variable_HasStaticStep =
-        <p9_static_member_hides_namespace_variable_HasStaticStep>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut object);
+    object_unsafe!(
+        object,
+        p9_static_member_hides_namespace_variable_HasStaticStep
+    );
     assert!(
         ((unsafe {
             p9_static_member_hides_namespace_variable_HasStaticStep::advance(
@@ -126,9 +127,10 @@ impl p9_evaluated_each_time_called_Widget {
 impl DefaultConstructibleUnsafe for p9_evaluated_each_time_called_Widget {
     unsafe fn default_constructor(&mut self) {
         unsafe {
-            p9_evaluated_each_time_called_Widget::construct(&mut *self, {
-                (unsafe { count_default_13() })
-            });
+            p9_evaluated_each_time_called_Widget::construct(
+                &mut *self,
+                (unsafe { count_default_13() }),
+            );
         }
     }
 }
@@ -138,9 +140,10 @@ impl Default for p9_evaluated_each_time_called_Widget {
             {
                 let mut __v: p9_evaluated_each_time_called_Widget =
                     <p9_evaluated_each_time_called_Widget>::zero_init();
-                p9_evaluated_each_time_called_Widget::construct(&mut __v, {
-                    (unsafe { count_default_13() })
-                });
+                p9_evaluated_each_time_called_Widget::construct(
+                    &mut __v,
+                    (unsafe { count_default_13() }),
+                );
                 __v
             }
         }
@@ -188,22 +191,20 @@ pub unsafe fn test_17() {
     );
     assert!(((first) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (3)));
-    let mut a: p9_evaluated_each_time_called_Widget =
-        <p9_evaluated_each_time_called_Widget>::zero_init();
-    p9_evaluated_each_time_called_Widget::construct(&mut a, { (unsafe { count_default_13() }) });
-    let mut b: p9_evaluated_each_time_called_Widget =
-        <p9_evaluated_each_time_called_Widget>::zero_init();
-    p9_evaluated_each_time_called_Widget::construct(&mut b, { 40 });
-    let mut c: p9_evaluated_each_time_called_Widget =
-        <p9_evaluated_each_time_called_Widget>::zero_init();
-    p9_evaluated_each_time_called_Widget::construct(&mut c, { (unsafe { count_default_13() }) });
+    object_unsafe!(
+        a,
+        p9_evaluated_each_time_called_Widget((unsafe { count_default_13() }))
+    );
+    object_unsafe!(b, p9_evaluated_each_time_called_Widget(40));
+    object_unsafe!(
+        c,
+        p9_evaluated_each_time_called_Widget((unsafe { count_default_13() }))
+    );
     assert!(((a.id) == (4)));
     assert!(((b.id) == (40)));
     assert!(((c.id) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (5)));
-    let mut account: p9_evaluated_each_time_called_Account =
-        <p9_evaluated_each_time_called_Account>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut account);
+    object_unsafe!(account, p9_evaluated_each_time_called_Account);
     assert!(
         ((unsafe {
             p9_evaluated_each_time_called_Account::deposit(

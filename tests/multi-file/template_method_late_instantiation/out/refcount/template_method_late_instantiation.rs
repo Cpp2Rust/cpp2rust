@@ -27,8 +27,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let p: Value<S_int_> = Rc::new(RefCell::new(<S_int_>::zero_init()));
-    DefaultConstructible::default_constructor(&p.as_pointer());
+    object!(p, S_int_);
     ({ S_int_Impl::set(&p.as_pointer(), 3) });
     assert!((({ f_0((p.as_pointer()),) }) == 3));
     return 0;

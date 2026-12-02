@@ -277,10 +277,10 @@ impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
     }
 }
 pub fn test_12() {
-    let object: Value<p3_2_const_qualified_member_is_distinct_HasConstOverload> = Rc::new(
-        RefCell::new(<p3_2_const_qualified_member_is_distinct_HasConstOverload>::zero_init()),
+    object!(
+        object,
+        p3_2_const_qualified_member_is_distinct_HasConstOverload
     );
-    DefaultConstructible::default_constructor(&object.as_pointer());
     let view: Ptr<p3_2_const_qualified_member_is_distinct_HasConstOverload> = object.as_pointer();
     assert!(
         (({
@@ -326,13 +326,10 @@ impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplici
     }
 }
 pub fn test_15() {
-    let object: Value<
-        p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
-    > = Rc::new(RefCell::new(
-        <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::zero_init(
-        ),
-    ));
-    DefaultConstructible::default_constructor(&object.as_pointer());
+    object!(
+        object,
+        p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
+    );
     assert!(
         (({
             <Ptr<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload> as p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl>::pick_1 ( object .as_pointer() , 1 , )
@@ -344,7 +341,7 @@ pub fn test_15() {
         let __tmp_0: Value<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload> = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::zero_init()));
         assert!(
             (({
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl :: pick_2 ( &{ DefaultConstructible :: default_constructor ( &__tmp_0.as_pointer() , ) ; __tmp_0.as_pointer() } , 2 , )
+                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl :: pick_2 ( &{ DefaultConstructible::default_constructor(&__tmp_0.as_pointer()) ; __tmp_0.as_pointer() } , 2 , )
             }) == 112)
         )
     };
@@ -433,8 +430,10 @@ impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemp
     }
 }
 pub fn test_19() {
-    let object: Value<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload> = Rc::new(RefCell::new(<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>::zero_init()));
-    DefaultConstructible::default_constructor(&object.as_pointer());
+    object!(
+        object,
+        p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
+    );
     let view: Ptr<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload> =
         object.as_pointer();
     assert!(

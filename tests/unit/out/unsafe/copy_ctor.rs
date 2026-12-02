@@ -9,13 +9,14 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[memberwise(copy_assign)]
@@ -34,24 +35,9 @@ impl CopyConstructibleUnsafe for Counted {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl Clone for Counted {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: Counted = <Counted>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Counted);
-            __v
-        }
-    }
-}
 #[repr(C)]
 #[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    MovableUnsafe,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, MoveAssignableUnsafe,
 )]
 #[memberwise(copy_assign)]
 pub struct NonConst {
@@ -70,15 +56,6 @@ impl DefaultConstructibleUnsafe for NonConst {
         (&raw mut self.mark).write(0);
     }
 }
-impl Clone for NonConst {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: NonConst = <NonConst>::zero_init();
-            NonConst::construct_1(&mut __v, self as *const NonConst as *mut NonConst);
-            __v
-        }
-    }
-}
 impl Default for NonConst {
     fn default() -> Self {
         unsafe {
@@ -92,13 +69,14 @@ impl Default for NonConst {
 }
 #[repr(C)]
 #[derive(
-    VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[memberwise(copy_assign)]
@@ -117,43 +95,27 @@ impl CopyConstructibleUnsafe for Ignored {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl Clone for Ignored {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: Ignored = <Ignored>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Ignored);
-            __v
-        }
-    }
-}
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
-    MoveConstructibleUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_constructor, move_assign, copy_assign)]
+#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 pub struct Holder {
     pub c: Counted,
     pub arr: [Counted; 2],
 }
 #[repr(C)]
 #[derive(
-    VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
     Default,
 )]
 #[memberwise(move_constructor)]
@@ -171,27 +133,9 @@ impl CopyConstructibleUnsafe for Box_int_ {
         (&raw mut self.val).write((*o).val);
     }
 }
-impl Clone for Box_int_ {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: Box_int_ = <Box_int_>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Box_int_);
-            __v
-        }
-    }
-}
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
 pub struct Owner {
@@ -199,13 +143,14 @@ pub struct Owner {
 }
 #[repr(C)]
 #[derive(
-    VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[memberwise(copy_assign)]
@@ -224,17 +169,15 @@ impl CopyConstructibleUnsafe for OutOfLine {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl Clone for OutOfLine {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: OutOfLine = <OutOfLine>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const OutOfLine);
-            __v
-        }
-    }
-}
 #[repr(C)]
-#[derive(VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MovableUnsafe)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
+)]
 pub struct Tracked {
     pub copied_from: i32,
 }
@@ -255,15 +198,6 @@ impl CopyAssignableUnsafe for Tracked {
         return &mut (*(self as *mut Tracked));
     }
 }
-impl Clone for Tracked {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: Tracked = <Tracked>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Tracked);
-            __v
-        }
-    }
-}
 impl Default for Tracked {
     fn default() -> Self {
         unsafe { Tracked { copied_from: 0 } }
@@ -276,10 +210,76 @@ pub unsafe fn by_value_2(c: *mut Counted) -> i32 {
     return (*c).v;
 }
 pub unsafe fn make_3(this: *mut Counted, mut v: i32) {
-    let mut c: Counted = <Counted>::zero_init();
-    Counted::construct(&mut c, { v });
-    CopyConstructibleUnsafe::copy_constructor(&mut *this, { &c });
+    object_unsafe!(c, Counted(v));
+    ConstructFromUnsafe::construct_from(&mut *this, &c);
     return;
+}
+#[repr(C)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
+pub struct SelfPtr {
+    pub self_: *mut SelfPtr,
+}
+impl DefaultConstructibleUnsafe for SelfPtr {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.self_).write((self as *mut SelfPtr));
+    }
+}
+impl CopyConstructibleUnsafe for SelfPtr {
+    unsafe fn copy_constructor(&mut self, _a0: *const SelfPtr) {
+        (&raw mut self.self_).write((self as *mut SelfPtr));
+    }
+}
+impl MoveConstructibleUnsafe for SelfPtr {
+    unsafe fn move_constructor(&mut self, _a0: *mut SelfPtr) {
+        (&raw mut self.self_).write((self as *mut SelfPtr));
+    }
+}
+impl Default for SelfPtr {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: SelfPtr = <SelfPtr>::zero_init();
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                __v
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+)]
+pub struct EmptyBase {}
+#[repr(C)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
+)]
+#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+pub struct Derived {
+    pub c: Counted,
+}
+impl DefaultConstructibleUnsafe for Derived {
+    unsafe fn default_constructor(&mut self) {
+        Counted::construct(&mut self.c, 20);
+    }
+}
+impl Default for Derived {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: Derived = <Derived>::zero_init();
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                __v
+            }
+        }
+    }
 }
 pub fn main() {
     unsafe {
@@ -288,115 +288,154 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Counted = <Counted>::zero_init();
-    Counted::construct(&mut a, { 1 });
-    let mut b: Counted = <Counted>::zero_init();
-    CopyConstructibleUnsafe::copy_constructor(&mut b, { &a });
-    let mut c: Counted = <Counted>::zero_init();
-    CopyConstructibleUnsafe::copy_constructor(&mut c, { &a });
-    let mut d: Counted = <Counted>::zero_init();
-    CopyConstructibleUnsafe::copy_constructor(&mut d, { &a });
+    object_unsafe!(a, Counted(1));
+    object_unsafe!(b, Counted, &a);
+    object_unsafe!(c, Counted, &a);
+    object_unsafe!(d, Counted, &a);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (3)));
     assert!((((b.v) == (1)) && ((c.v) == (1))) && ((d.v) == (1)));
     assert!(
         ((unsafe {
             let mut _c: Counted = <Counted>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut _c, { &a });
+            ConstructFromUnsafe::construct_from(&mut _c, &a);
             by_value_2(&mut _c)
         }) == (1))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (4)));
-    let mut e: Counted = <Counted>::zero_init();
-    (unsafe { make_3(&mut e, 5) });
+    object_unsafe!(e, Counted, |e| (unsafe { make_3(e, 5,) }));
     assert!(((e.v) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
-    let mut f: Counted = <Counted>::zero_init();
-    Counted::construct(&mut f, { 6 });
+    object_unsafe!(f, Counted(6));
     assert!(((f.v) == (6)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (5)));
-    let mut g: Counted = <Counted>::zero_init();
-    Counted::construct(&mut g, { 7 });
-    let mut h: Counted = <Counted>::zero_init();
-    CopyConstructibleUnsafe::copy_constructor(&mut h, { &g });
+    object_unsafe!(g, Counted(7));
+    object_unsafe!(h, Counted, &g);
     assert!(((h.v) == (7)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (6)));
     let mut hold: Holder = Holder {
         c: {
             let mut __v: Counted = <Counted>::zero_init();
-            Counted::construct(&mut __v, { 8 });
+            Counted::construct(&mut __v, 8);
             __v
         },
         arr: [
             {
                 let mut __v: Counted = <Counted>::zero_init();
-                Counted::construct(&mut __v, { 9 });
+                Counted::construct(&mut __v, 9);
                 __v
             },
             {
                 let mut __v: Counted = <Counted>::zero_init();
-                Counted::construct(&mut __v, { 10 });
+                Counted::construct(&mut __v, 10);
                 __v
             },
         ],
     };
-    let mut hold2: Holder = <Holder>::zero_init();
-    CopyConstructibleUnsafe::copy_constructor(&mut hold2, { &hold });
+    object_unsafe!(hold2, Holder, &hold);
     assert!(
         (((hold2.c.v) == (8)) && ((hold2.arr[(0) as usize].v) == (9)))
             && ((hold2.arr[(1) as usize].v) == (10))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (9)));
     let mut vec_: Vec<Counted> = Vec::new();
-    {
-        let a0_clone = a.clone();
-        vec_.push(a0_clone)
-    };
+    vec_.push_copied(&mut a);
     assert!(((vec_[(0_usize)].v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (10)));
-    let mut i1: Ignored = <Ignored>::zero_init();
-    Ignored::construct(&mut i1, { 1 });
-    let mut i2: Ignored = <Ignored>::zero_init();
-    CopyConstructibleUnsafe::copy_constructor(&mut i2, { &i1 });
+    object_unsafe!(i1, Ignored(1));
+    object_unsafe!(i2, Ignored, &i1);
     assert!(((i1.v) == (1)) && ((i2.v) == (-1_i32)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (11)));
     let mut o: Owner = Owner {
         box_: {
             let mut __v: Box_int_ = <Box_int_>::zero_init();
-            Box_int_::construct(&mut __v, { 3 });
+            Box_int_::construct(&mut __v, 3);
             __v
         },
     };
-    let mut o2: Owner = <Owner>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut o2, { &mut o });
+    object_unsafe!(o2, Owner, Moved(&mut o));
     assert!(((o2.box_.val) == (3)));
-    let mut ol1: OutOfLine = <OutOfLine>::zero_init();
-    OutOfLine::construct(&mut ol1, { 5 });
-    let mut ol2: OutOfLine = <OutOfLine>::zero_init();
-    CopyConstructibleUnsafe::copy_constructor(&mut ol2, { &ol1 });
+    object_unsafe!(ol1, OutOfLine(5));
+    object_unsafe!(ol2, OutOfLine, &ol1);
     assert!(((ol2.v) == (105)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (12)));
-    let mut n: NonConst = <NonConst>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut n);
-    let mut n1: NonConst = <NonConst>::zero_init();
-    NonConst::construct_1(&mut n1, { &mut n });
-    let mut cn: NonConst = <NonConst>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut cn);
-    let mut n2: NonConst = <NonConst>::zero_init();
-    NonConst::construct_2(&mut n2, { &cn });
+    object_unsafe!(n, NonConst);
+    object_unsafe!(n1, NonConst::construct_1(&mut n));
+    object_unsafe!(cn, NonConst);
+    object_unsafe!(n2, NonConst::construct_2(&cn));
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
-    let mut t1: Tracked = <Tracked>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut t1);
-    let mut t2: Tracked = <Tracked>::zero_init();
-    CopyConstructibleUnsafe::copy_constructor(&mut t2, { &t1 });
-    (unsafe { CopyAssignableUnsafe::copy_assign(&mut t2, &t1) });
+    object_unsafe!(t1, Tracked);
+    object_unsafe!(t2, Tracked, &t1);
+    assign_unsafe!(t2 = t1);
     assert!(((t1.copied_from) == (2)));
-    let mut ct: Tracked = <Tracked>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut ct);
-    let mut t3: Tracked = <Tracked>::zero_init();
-    CopyConstructibleUnsafe::copy_constructor(&mut t3, { &ct });
+    object_unsafe!(ct, Tracked);
+    object_unsafe!(t3, Tracked, &ct);
     (unsafe { touch_1((&ct as *const Tracked)) });
     assert!(((ct.copied_from) == (2)));
+    let mut before: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
+    object_unsafe!(der, Derived);
+    object_unsafe!(der2, Derived, &der);
+    assert!(
+        ((der2.c.v) == (20))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (1)))
+    );
+    let mut range: Vec<Counted> = {
+        let mut __tmp_0 = { vec_.begin() };
+        let mut __tmp_1 = { vec_.end() };
+        let mut __v = Vec::new();
+        let mut __it = (__tmp_0).clone();
+        while __it != __tmp_1 {
+            __v.push(<Counted as CppFromUnsafe<Counted>>::cpp_from(
+                __it.iter_deref(),
+            ));
+            __it.iter_inc();
+        }
+        __v
+    };
+    assert!(
+        ((range[(0_usize)].v) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (2)))
+    );
+    let mut selfs: Vec<SelfPtr> = Vec::new();
+    if 2_usize > selfs.capacity() as usize {
+        let len_0 = selfs.len();
+        selfs.reserve_exact(2_usize - len_0 as usize);
+    };
+    {
+        let mut __tmp_3: SelfPtr = <SelfPtr>::zero_init();
+        match (({
+            DefaultConstructibleUnsafe::default_constructor(&mut __tmp_3);
+            &mut __tmp_3
+        } as *mut SelfPtr),)
+        {
+            (__tmp_2,) => selfs.push_moved(__tmp_2),
+        }
+    };
+    object_unsafe!(self_src, SelfPtr);
+    selfs.push_copied(&mut self_src);
+    assert!(
+        ((selfs[(0_usize)].self_) == (&mut selfs[(0_usize)] as *mut SelfPtr))
+            && ((selfs[(1_usize)].self_) == (&mut selfs[(1_usize)] as *mut SelfPtr))
+    );
+    let mut temps: Vec<Counted> = Vec::new();
+    if 1_usize > temps.capacity() as usize {
+        let len_0 = temps.len();
+        temps.reserve_exact(1_usize - len_0 as usize);
+    };
+    {
+        let mut __tmp_5: Counted = <Counted>::zero_init();
+        match (({
+            Counted::construct(&mut __tmp_5, 30);
+            &mut __tmp_5
+        } as *mut Counted),)
+        {
+            (__tmp_4,) => temps.push_moved(__tmp_4),
+        }
+    };
+    assert!(
+        ((temps[(0_usize)].v) == (30))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (3)))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

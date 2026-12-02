@@ -23,15 +23,24 @@ pub trait CppFromUnsafe<S>: Sized {
     }
 }
 
+// The construction of a T from a T, by its copy or move constructor.
 impl<T: crate::ZeroInitialization + crate::CopyConstructible> CppFrom<T> for T {
     fn cpp_from(src: Ptr<T>) -> T {
         crate::copy_constructed(src)
     }
+
+    fn cpp_from_move(src: Ptr<T>) -> T {
+        crate::move_constructed(&src)
+    }
 }
 
-impl<T: Clone> CppFromUnsafe<T> for T {
+impl<T: crate::CopyConstructibleUnsafe> CppFromUnsafe<T> for T {
     unsafe fn cpp_from(src: *const T) -> T {
-        unsafe { (*src).clone() }
+        unsafe { crate::copy_constructed_unsafe(src) }
+    }
+
+    unsafe fn cpp_from_move(src: *mut T) -> T {
+        unsafe { crate::move_constructed_unsafe(src) }
     }
 }
 

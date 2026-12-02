@@ -103,5 +103,9 @@ int main() {
   assert(g1.v == 3);
   assert(g.v == 0);
 
+  std::vector<NoexceptMove> nv;
+  nv.push_back(NoexceptMove(4));
+  assert(nv[0].v == 4 && nv[0].moves == 1 && nv[0].copies == 0);
+
   return 0;
 }

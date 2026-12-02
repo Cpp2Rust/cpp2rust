@@ -16,7 +16,7 @@ unsafe fn main_0() -> i32 {
     let mut v: Vec<i32> = Vec::from([1, 2]);
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
-            let v: Vec<i32> = v.clone();
+            let v: Vec<i32> = copy_constructed_unsafe(&mut v);
         },
         || -> i32 {
             return ((v.len()) as i32);

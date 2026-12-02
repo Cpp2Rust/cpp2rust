@@ -20,7 +20,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let v: Value<Vec<i32>> = Rc::new(RefCell::new(vec![1; 4_usize]));
+    let v: Value<Vec<i32>> = Rc::new(RefCell::new(
+        (0..4_usize)
+            .map(|_| copy_constructed(Rc::new(RefCell::new(1)).as_pointer().clone()))
+            .collect(),
+    ));
     let mut items: Vec<u32> = Vec::from_fn(3_usize, |_| 0_u32);
     {
         let mut i: u32 = 0_u32;

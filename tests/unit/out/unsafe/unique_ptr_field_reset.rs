@@ -59,8 +59,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut h: Holder = <Holder>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut h);
+    object_unsafe!(h, Holder);
     h.n = 1;
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     {

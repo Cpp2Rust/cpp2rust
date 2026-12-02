@@ -68,6 +68,34 @@ struct ExplicitOperatorCall {
   }
 };
 
+static int swap_copies = 0;
+
+struct Swapped {
+  int v;
+  Swapped(int v) : v(v) {}
+  Swapped(const Swapped &o) : v(o.v) { ++swap_copies; }
+  Swapped &operator=(Swapped o) {
+    int t = v;
+    v = o.v;
+    o.v = t;
+    return *this;
+  }
+};
+
+struct HoldsSwapped {
+  Swapped s;
+};
+
+struct VoidAssign {
+  int x;
+  VoidAssign() : x(0) {}
+  void operator=(const VoidAssign &o) { x = o.x + 5; }
+};
+
+struct HoldsVoidAssign {
+  VoidAssign v;
+};
+
 int main() {
   Partial a(1, 100), b(2, 200), c(3, 300);
   a = b;
@@ -129,5 +157,16 @@ int main() {
   e1.w.push_back(5);
   e2 = e1;
   assert(e2.w.size() == 1 && e2.w[0] == 5 && e1.w.size() == 1);
+  Swapped sw1(1), sw2(2);
+  sw1 = sw2;
+  assert(sw1.v == 2 && swap_copies == 1);
+  HoldsSwapped hs1{Swapped(3)}, hs2{Swapped(4)};
+  hs1 = hs2;
+  assert(hs1.s.v == 4 && swap_copies == 2);
+
+  HoldsVoidAssign hv1, hv2;
+  hv1 = hv2;
+  assert(hv1.v.x == 5);
+
   return 0;
 }

@@ -101,20 +101,14 @@ fn main_0() -> i32 {
                 }
             },
         )));
-    let desc: Value<Sorted__lambda_at_lambda_decltype_type_cpp_22_18__> = Rc::new(RefCell::new(
-        <Sorted__lambda_at_lambda_decltype_type_cpp_22_18__>::zero_init(),
-    ));
-    DefaultConstructible::default_constructor(&desc.as_pointer());
+    object!(desc, Sorted__lambda_at_lambda_decltype_type_cpp_22_18__);
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_22_18__Impl::insert(&desc.as_pointer(), 2) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_22_18__Impl::insert(&desc.as_pointer(), 7) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_22_18__Impl::insert(&desc.as_pointer(), 4) });
     assert!(((array_elem!(desc.as_pointer(), items, 0).read()) == 7));
     assert!(((array_elem!(desc.as_pointer(), items, 1).read()) == 4));
     assert!(((array_elem!(desc.as_pointer(), items, 2).read()) == 2));
-    let asc: Value<Sorted__lambda_at_lambda_decltype_type_cpp_19_23__> = Rc::new(RefCell::new(
-        <Sorted__lambda_at_lambda_decltype_type_cpp_19_23__>::zero_init(),
-    ));
-    DefaultConstructible::default_constructor(&asc.as_pointer());
+    object!(asc, Sorted__lambda_at_lambda_decltype_type_cpp_19_23__);
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_19_23__Impl::insert(&asc.as_pointer(), 2) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_19_23__Impl::insert(&asc.as_pointer(), 7) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_19_23__Impl::insert(&asc.as_pointer(), 4) });

@@ -47,7 +47,7 @@ unsafe fn main_0() -> i32 {
         }
         __out
     };
-    let mut widened: Vec<i64> = vec![0_i64; 3_usize];
+    let mut widened: Vec<i64> = Vec::from_fn(3_usize, |_| copy_constructed_unsafe(&mut 0_i64));
     {
         let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
@@ -60,19 +60,21 @@ unsafe fn main_0() -> i32 {
         __out
     };
     assert!(((widened[(0_usize)]) == (1_i64)) && ((widened[(2_usize)]) == (3_i64)));
-    let mut constructed: Vec<Degrees> = vec![
+    let mut constructed: Vec<Degrees> = {
+        let mut __tmp_3: Degrees = <Degrees>::zero_init();
+        match (({
+            Degrees::construct(&mut __tmp_3, 0);
+            &mut __tmp_3
+        } as *const Degrees),)
         {
-            let mut __v: Degrees = <Degrees>::zero_init();
-            Degrees::construct(&mut __v, { 0 });
-            __v
-        };
-        3_usize
-    ];
+            (__tmp_2,) => Vec::from_fn(3_usize, |_| copy_constructed_unsafe(__tmp_2)),
+        }
+    };
     {
-        let mut __tmp_2 = { input.as_mut_ptr().offset((3) as isize) };
+        let mut __tmp_4 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = constructed.begin();
-        while __first != __tmp_2 {
+        while __first != __tmp_4 {
             *__out.iter_deref() = <Degrees as CppFromUnsafe<i32>>::cpp_from(__first.iter_deref());
             __first.iter_inc();
             __out.iter_inc();
@@ -81,12 +83,12 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((constructed[(0_usize)].value) == (1)) && ((constructed[(2_usize)].value) == (3)));
     let mut wide: [i64; 2] = [7_i64, 8_i64];
-    let mut floating: Vec<f64> = vec![0_f64; 2_usize];
+    let mut floating: Vec<f64> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 0_f64));
     {
-        let mut __tmp_3 = { wide.as_mut_ptr().offset((2) as isize) };
+        let mut __tmp_5 = { wide.as_mut_ptr().offset((2) as isize) };
         let mut __first = wide.as_mut_ptr();
         let mut __out = floating.begin();
-        while __first != __tmp_3 {
+        while __first != __tmp_5 {
             *__out.iter_deref() = ((*__first.iter_deref()) as f64);
             __first.iter_inc();
             __out.iter_inc();

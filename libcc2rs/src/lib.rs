@@ -69,7 +69,8 @@ pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 
 mod swap;
 pub use swap::{
-    copy_constructed, move_constructed, move_constructed_unsafe, swap_by_move, swap_by_move_unsafe,
+    copy_constructed, copy_constructed_unsafe, move_constructed, move_constructed_unsafe,
+    swap_by_move, swap_by_move_unsafe,
 };
 // Used by cpp_move! and cpp_move_unsafe!.
 #[doc(hidden)]
@@ -80,11 +81,19 @@ pub mod __swap {
 #[doc(hidden)]
 pub mod __capture {
     pub use crate::capture::{
-        Capture, CaptureUnsafe, CopyClone, CopyCloneUnsafe, CopyLambda, CopyLambdaUnsafe, CopyNone,
-        CopyNoneUnsafe, DestroyElems, DestroyNone, DestroyNoneUnsafe, DestroyWithDtor,
-        DestroyWithDtorUnsafe, MoveClone, MoveCloneUnsafe, MoveNone, MoveNoneUnsafe, MoveWithCtor,
-        MoveWithCtorUnsafe,
+        Capture, CaptureUnsafe, CopyClone, CopyCloneUnsafe, CopyCtor, CopyCtorUnsafe, CopyLambda,
+        CopyLambdaUnsafe, CopyNone, CopyNoneUnsafe, DestroyElems, DestroyNone, DestroyNoneUnsafe,
+        DestroyWithDtor, DestroyWithDtorUnsafe, MoveClone, MoveCloneUnsafe, MoveNone,
+        MoveNoneUnsafe, MoveWithCtor, MoveWithCtorUnsafe,
     };
+}
+
+mod object;
+pub use object::{AssignFrom, AssignFromUnsafe, ConstructFrom, ConstructFromUnsafe, Moved};
+// Used by object! and object_unsafe!.
+#[doc(hidden)]
+pub mod __object {
+    pub use crate::object::*;
 }
 
 mod callable;
@@ -128,5 +137,6 @@ pub use libcc2rs_macros::{
     MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record,
     Swappable, SwappableUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
     TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, VaArg, ZeroInitialization,
-    ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe, switch,
+    ZeroInitializationUnsafe, assign, assign_unsafe, goto, goto_block, lambda, lambda_unsafe,
+    switch,
 };

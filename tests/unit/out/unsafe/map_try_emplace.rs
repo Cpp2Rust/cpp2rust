@@ -11,16 +11,7 @@ pub static mut made_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DestructibleUnsafe,
-    CopyAssignableUnsafe,
-    MoveAssignableUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe)]
 #[cpp_from(i32, construct_1, value)]
 pub struct Item {
     pub value: i32,
@@ -47,15 +38,6 @@ impl MoveConstructibleUnsafe for Item {
         (&raw mut self.value).write((*other).value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
         (*other).value = -1_i32;
-    }
-}
-impl Clone for Item {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: Item = <Item>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Item);
-            __v
-        }
     }
 }
 impl Default for Item {
@@ -269,11 +251,10 @@ unsafe fn main_0() -> i32 {
     let mut key: i32 = 0;
     items.try_emplace(key, || {
         let mut __v: Item = <Item>::zero_init();
-        Item::construct_1(&mut __v, { 10 });
+        Item::construct_1(&mut __v, 10);
         __v
     });
-    let mut source: Item = <Item>::zero_init();
-    Item::construct_1(&mut source, { 20 });
+    object_unsafe!(source, Item::construct_1(20));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) = {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) = 0;
@@ -285,7 +266,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_6,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                CopyConstructibleUnsafe::copy_constructor(&mut __v, { __tmp_6 });
+                ConstructFromUnsafe::construct_from(&mut __v, __tmp_6);
                 __v
             }),
         };
@@ -301,7 +282,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_7,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                MoveConstructibleUnsafe::move_constructor(&mut __v, { __tmp_7 });
+                ConstructFromUnsafe::construct_from(&mut __v, Moved(__tmp_7));
                 __v
             }),
         };
@@ -318,7 +299,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_8,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                CopyConstructibleUnsafe::copy_constructor(&mut __v, { __tmp_8 });
+                ConstructFromUnsafe::construct_from(&mut __v, __tmp_8);
                 __v
             }),
         };
@@ -335,7 +316,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_9,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                MoveConstructibleUnsafe::move_constructor(&mut __v, { __tmp_9 });
+                ConstructFromUnsafe::construct_from(&mut __v, Moved(__tmp_9));
                 __v
             }),
         };
@@ -355,7 +336,7 @@ unsafe fn main_0() -> i32 {
     let mut counter: i32 = 0;
     refs.try_emplace(key, || {
         let mut __v: RefItem = <RefItem>::zero_init();
-        RefItem::construct_1(&mut __v, { &mut counter }, { 5 });
+        RefItem::construct_1(&mut __v, &mut counter, 5);
         __v
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = 0;
@@ -363,7 +344,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
             (__tmp_10,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = <RefItem>::zero_init();
-                RefItem::construct_1(&mut __v, { __tmp_10 }, { 2 });
+                RefItem::construct_1(&mut __v, __tmp_10, 2);
                 __v
             }),
         };
@@ -378,7 +359,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
             (__tmp_11,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = <RefItem>::zero_init();
-                RefItem::construct_1(&mut __v, { __tmp_11 }, { 2 });
+                RefItem::construct_1(&mut __v, __tmp_11, 2);
                 __v
             }),
         };
@@ -403,13 +384,13 @@ unsafe fn main_0() -> i32 {
     let mut temporary_hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = {
         let mut __tmp_13: Item = <Item>::zero_init();
         match (({
-            Item::construct_1(&mut __tmp_13, { 30 });
+            Item::construct_1(&mut __tmp_13, 30);
             &mut __tmp_13
         } as *mut Item),)
         {
             (__tmp_12,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                MoveConstructibleUnsafe::move_constructor(&mut __v, { __tmp_12 });
+                ConstructFromUnsafe::construct_from(&mut __v, Moved(__tmp_12));
                 __v
             }),
         }
@@ -426,13 +407,13 @@ unsafe fn main_0() -> i32 {
     let mut temporary_new: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = {
         let mut __tmp_15: Item = <Item>::zero_init();
         match (({
-            Item::construct_1(&mut __tmp_15, { 40 });
+            Item::construct_1(&mut __tmp_15, 40);
             &mut __tmp_15
         } as *mut Item),)
         {
             (__tmp_14,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                MoveConstructibleUnsafe::move_constructor(&mut __v, { __tmp_14 });
+                ConstructFromUnsafe::construct_from(&mut __v, Moved(__tmp_14));
                 __v
             }),
         }

@@ -15,10 +15,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut outer: Vec<Vec<i32>> = Vec::new();
     let mut inner: Vec<i32> = Vec::new();
-    {
-        let a0_clone = inner.clone();
-        outer.push(a0_clone)
-    };
+    outer.push_copied(&mut inner);
     let mut sink: *mut Vec<i32> = ({
         let __n = outer.len() - 1;
         &raw mut outer[__n]

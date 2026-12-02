@@ -32,8 +32,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    DefaultConstructible::default_constructor(&h.as_pointer());
+    object!(h, Holder);
     {
         (*h.borrow_mut()).val = Some(Rc::new(RefCell::new(10))).take();
     };

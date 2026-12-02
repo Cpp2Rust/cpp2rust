@@ -240,9 +240,10 @@ impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
     }
 }
 pub unsafe fn test_12() {
-    let mut object: p3_2_const_qualified_member_is_distinct_HasConstOverload =
-        <p3_2_const_qualified_member_is_distinct_HasConstOverload>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut object);
+    object_unsafe!(
+        object,
+        p3_2_const_qualified_member_is_distinct_HasConstOverload
+    );
     let view: *const p3_2_const_qualified_member_is_distinct_HasConstOverload = &object;
     assert!(
         ((unsafe {
@@ -297,10 +298,10 @@ impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplici
     }
 }
 pub unsafe fn test_15() {
-    let mut object: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload =
-        <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::zero_init(
-        );
-    DefaultConstructibleUnsafe::default_constructor(&mut object);
+    object_unsafe!(
+        object,
+        p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
+    );
     assert!(
         ((unsafe {
             p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1(
@@ -315,7 +316,7 @@ pub unsafe fn test_15() {
         let mut __tmp_0: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload = <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::zero_init();
         assert!(
             ((unsafe {
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( &mut (*{ DefaultConstructibleUnsafe :: default_constructor ( &mut __tmp_0 , ) ; & mut __tmp_0 } ) , 2 , )
+                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( &mut (*{ DefaultConstructibleUnsafe::default_constructor(&mut __tmp_0) ; & mut __tmp_0 } ) , 2 , )
             }) == (112))
         )
     };
@@ -410,9 +411,10 @@ impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemp
     }
 }
 pub unsafe fn test_19() {
-    let mut object: p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload =
-        <p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut object);
+    object_unsafe!(
+        object,
+        p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
+    );
     let view: *const p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload =
         &object;
     assert!(

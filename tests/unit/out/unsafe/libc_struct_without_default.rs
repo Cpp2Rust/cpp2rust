@@ -87,8 +87,7 @@ unsafe fn main_0() -> i32 {
     let mut st: ::libc::stat = std::mem::zeroed();
     st.st_size = (1024 as ::libc::off_t);
     assert!(((st.st_size) == (1024 as ::libc::off_t)));
-    let mut ud: UserDefined = <UserDefined>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut ud);
+    object_unsafe!(ud, UserDefined);
     ud.a[(0_usize)] = 3;
     assert!(((ud.a[(0_usize)]) == (3)));
     assert!(((ud.v.len()) == (0_usize)));

@@ -12,18 +12,18 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let __a1 = 1;
-        (*v.borrow_mut()).push(__a1)
-    };
-    {
-        let __a1 = 2;
-        (*v.borrow_mut()).push(__a1)
-    };
-    {
-        let __a1 = 3;
-        (*v.borrow_mut()).push(__a1)
-    };
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_0.as_pointer())
+    });
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_1.as_pointer())
+    });
+    ({
+        let __tmp_2: Value<i32> = Rc::new(RefCell::new(3));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_2.as_pointer())
+    });
     let mut square: i32 = 0;
     'loop_: for e1 in IterRange::new(v.decay().begin(), v.decay().end()) {
         let mut e1: i32 = (e1.iter_deref().read());
@@ -54,21 +54,12 @@ fn main_0() -> i32 {
         }
     }
     let m: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    let mut v1: Vec<i32> = Vec::new();
-    {
-        let __a1 = std::mem::take(&mut v1);
-        (*m.borrow_mut()).push(__a1)
-    };
-    let mut v2: Vec<i32> = Vec::new();
-    {
-        let __a1 = std::mem::take(&mut v2);
-        (*m.borrow_mut()).push(__a1)
-    };
-    let mut v3: Vec<i32> = Vec::new();
-    {
-        let __a1 = std::mem::take(&mut v3);
-        (*m.borrow_mut()).push(__a1)
-    };
+    let v1: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    MoveConstructible::push_moved(&m.as_pointer(), v1.as_pointer());
+    let v2: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    MoveConstructible::push_moved(&m.as_pointer(), v2.as_pointer());
+    let v3: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
+    MoveConstructible::push_moved(&m.as_pointer(), v3.as_pointer());
     'loop_: for row in IterRange::new(m.decay().begin(), m.decay().end()) {
         let row: Ptr<Vec<i32>> = row.iter_deref();
         'loop_: for col in IterRange::new(row.decay().begin(), row.decay().end()) {

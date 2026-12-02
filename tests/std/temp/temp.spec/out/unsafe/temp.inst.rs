@@ -41,9 +41,7 @@ impl DefaultConstructibleUnsafe for p2_reference_does_not_instantiate_Holder {
     }
 }
 pub unsafe fn test_0() {
-    let mut holder: p2_reference_does_not_instantiate_Holder =
-        <p2_reference_does_not_instantiate_Holder>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut holder);
+    object_unsafe!(holder, p2_reference_does_not_instantiate_Holder);
     assert!(((holder.member.value) == (1)));
     holder.member.value = 3;
     assert!(((holder.member.value) == (3)));

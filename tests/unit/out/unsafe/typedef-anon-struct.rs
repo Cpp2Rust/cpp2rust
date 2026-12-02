@@ -49,15 +49,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut o: Outer = <Outer>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut o);
+    object_unsafe!(o, Outer);
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;
-    {
-        let a0_clone = info.clone();
-        o.runs.push(a0_clone)
-    };
+    o.runs.push_copied(&mut info);
     assert!(((o.runs.len()) == (1_usize)));
     assert!(((o.runs[(0_usize)].block_idx) == (1)));
     assert!(((o.runs[(0_usize)].num_extra_zero_runs) == (2)));

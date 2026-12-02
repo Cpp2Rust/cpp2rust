@@ -10,17 +10,7 @@ pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    DefaultInitializable,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(12)]
@@ -47,18 +37,6 @@ impl MoveConstructible for Tracked {
         field!(o, v).write(0);
     }
 }
-impl Clone for Tracked {
-    fn clone(&self) -> Self {
-        let __src: Value<Tracked> = Rc::new(RefCell::new(Tracked {
-            v: self.v.clone(),
-            copies: self.copies.clone(),
-            moves: self.moves.clone(),
-        }));
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -66,18 +44,13 @@ pub fn chosen_overload_1(_a0: Ptr<Tracked>) -> Overload {
     return Overload_kRvalueOverload;
 }
 #[derive(
-    Clone,
     Record,
     ByteRepr,
     ZeroInitialization,
-    VaArg,
     FnPtrArg,
     CppFrom,
     DefaultInitializable,
     Memberwise,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
     Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
@@ -102,11 +75,11 @@ pub fn forward_twice_5(x: Ptr<Tracked>) -> Overload {
     return ({ forward_once_3((x).clone()) });
 }
 pub fn forward_into_ctor_6(this: Ptr<Holder>, x: Ptr<Tracked>) {
-    HolderImpl::construct_1(&this, { (x).clone() });
+    HolderImpl::construct_1(&this, (x).clone());
     return;
 }
 pub fn forward_into_ctor_7(this: Ptr<Holder>, x: Ptr<Tracked>) {
-    HolderImpl::construct_2(&this, { (x).clone() });
+    HolderImpl::construct_2(&this, (x).clone());
     return;
 }
 pub fn main() {
@@ -114,8 +87,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let lvalue: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-    TrackedImpl::construct(&lvalue.as_pointer(), { 7 });
+    object!(lvalue, Tracked(7));
     assert!(
         ((({ forward_once_2(lvalue.as_pointer(),) }) as i32) == (Overload_kLvalueOverload as i32))
     );
@@ -123,13 +95,12 @@ fn main_0() -> i32 {
     assert!(
         ((({
             let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct(&_x.as_pointer(), { 8 });
+            TrackedImpl::construct(&_x.as_pointer(), 8);
             forward_once_3(_x.as_pointer())
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let relayed: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-    TrackedImpl::construct(&relayed.as_pointer(), { 9 });
+    object!(relayed, Tracked(9));
     assert!(
         ((({ forward_twice_4(relayed.as_pointer(),) }) as i32)
             == (Overload_kLvalueOverload as i32))
@@ -138,25 +109,24 @@ fn main_0() -> i32 {
     assert!(
         ((({
             let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct(&_x.as_pointer(), { 10 });
+            TrackedImpl::construct(&_x.as_pointer(), 10);
             forward_twice_5(_x.as_pointer())
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    let kept: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-    TrackedImpl::construct(&kept.as_pointer(), { 11 });
-    let from_lvalue: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    ({ forward_into_ctor_6(Ptr::clone(&from_lvalue.as_pointer()), kept.as_pointer()) });
+    object!(kept, Tracked(11));
+    object!(from_lvalue, Holder, |from_lvalue| ({
+        forward_into_ctor_6(Ptr::clone(from_lvalue), kept.as_pointer())
+    }));
     assert!(({ (*from_lvalue.borrow()).t.v } == 11));
     assert!(({ (*from_lvalue.borrow()).t.copies } == 1));
     assert!(({ (*from_lvalue.borrow()).t.moves } == 0));
     assert!(({ (*kept.borrow()).v } == 11));
-    let from_rvalue: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    ({
+    object!(from_rvalue, Holder, |from_rvalue| ({
         let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        TrackedImpl::construct(&_x.as_pointer(), { 12 });
-        forward_into_ctor_7(Ptr::clone(&from_rvalue.as_pointer()), _x.as_pointer())
-    });
+        TrackedImpl::construct(&_x.as_pointer(), 12);
+        forward_into_ctor_7(Ptr::clone(from_rvalue), _x.as_pointer())
+    }));
     assert!(({ (*from_rvalue.borrow()).t.v } == 12));
     assert!(({ (*from_rvalue.borrow()).t.copies } == 0));
     assert!(({ (*from_rvalue.borrow()).t.moves } == 1));
@@ -168,10 +138,10 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn construct_1(&self, x: Ptr<Tracked>) {
-        CopyConstructible::copy_constructor(&field_ptr!(self, t), { (x).clone() });
+        ConstructFrom::construct_from(&field_ptr!(self, t), (x).clone());
     }
     fn construct_2(&self, x: Ptr<Tracked>) {
-        MoveConstructible::move_constructor(&field_ptr!(self, t), { (x).clone() });
+        ConstructFrom::construct_from(&field_ptr!(self, t), Moved((x).clone()));
     }
 }
 pub trait TrackedImpl {

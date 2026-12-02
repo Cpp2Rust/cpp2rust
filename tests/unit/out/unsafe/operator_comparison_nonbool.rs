@@ -224,14 +224,14 @@ impl std::cmp::Eq for Boolish {}
 pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = <MyBool>::zero_init();
-        MyBool::construct(&mut __v, { ((a.v) == (b.v)) });
+        MyBool::construct(&mut __v, ((a.v) == (b.v)));
         __v
     };
 }
 pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = <MyBool>::zero_init();
-        MyBool::construct(&mut __v, { ((a.v) < (b.v)) });
+        MyBool::construct(&mut __v, ((a.v) < (b.v)));
         __v
     };
 }
@@ -261,7 +261,7 @@ impl RefBool {
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: RefBool = <RefBool>::zero_init();
-        RefBool::construct(&mut __v, { true });
+        RefBool::construct(&mut __v, true);
         __v
     }
 });

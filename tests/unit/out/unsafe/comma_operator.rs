@@ -72,14 +72,13 @@ unsafe fn main_0() -> i32 {
         assert!(((b) == (2)));
     }
     let mut v1: Vec<i32> = Vec::from([1, 2]);
-    let mut v2: Vec<i32> = {
+    let mut v2: Vec<i32> = copy_constructed_unsafe({
         a = 5;
-        (v1).clone()
-    }
-    .clone();
+        &mut v1
+    });
     {
-        let __a1 = 3;
-        v2.push(__a1)
+        let mut __tmp_0: i32 = 3;
+        v2.push_moved(&mut __tmp_0)
     };
     assert!(((a) == (5)));
     assert!(((v1.len()) == (2_usize)));

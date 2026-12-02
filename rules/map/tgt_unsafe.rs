@@ -19,7 +19,7 @@ fn t6<T1, T2>() -> T2 {
     unimplemented!()
 }
 
-unsafe fn f1<T1: Ord + Clone, T2: DefaultConstructibleUnsafe>(a0: &mut UnsafeMap<T1, (T1, T2)>, a1: T1) -> &mut T2 {
+unsafe fn f1<T1: Ord + CopyConstructibleUnsafe, T2: DefaultConstructibleUnsafe>(a0: &mut UnsafeMap<T1, (T1, T2)>, a1: T1) -> &mut T2 {
     &mut (*a0.subscript(&a1, || <T2>::default_constructed()))
 }
 
@@ -35,8 +35,8 @@ fn f5<T1, T2>() -> UnsafeMap<T1, (T1, T2)> {
     UnsafeMap::new()
 }
 
-fn f6<T1: Ord + Clone, T2: Clone>(a0: UnsafeMap<T1, (T1, T2)>) -> UnsafeMap<T1, (T1, T2)> {
-    a0.clone()
+unsafe fn f6<T1: Ord + CopyConstructibleUnsafe, T2: CopyConstructibleUnsafe>(a0: *const UnsafeMap<T1, (T1, T2)>) -> UnsafeMap<T1, (T1, T2)> {
+    copy_constructed_unsafe(a0)
 }
 
 unsafe fn f7<T1: Ord, T2>(a0: &mut UnsafeMap<T1, (T1, T2)>, a1: T1) -> *const T2 {
@@ -80,8 +80,8 @@ unsafe fn f25<'a, T1, T2>(a0: &'a mut UnsafeMap<T1, (T1, T2)>, a1: &mut UnsafeMa
     a0
 }
 
-fn f26<T1: Ord + Clone, T2: Clone>(a0: &mut UnsafeMap<T1, (T1, T2)>, a1: UnsafeMap<T1, (T1, T2)>) -> &mut UnsafeMap<T1, (T1, T2)> {
-    *a0 = a1.clone();
+unsafe fn f26<'a, T1: Ord + CopyConstructibleUnsafe, T2: CopyConstructibleUnsafe>(a0: &'a mut UnsafeMap<T1, (T1, T2)>, a1: *const UnsafeMap<T1, (T1, T2)>) -> &'a mut UnsafeMap<T1, (T1, T2)> {
+    a0.assign_from(a1);
     a0
 }
 

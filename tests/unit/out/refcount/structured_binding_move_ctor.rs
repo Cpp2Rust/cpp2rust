@@ -12,18 +12,7 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultInitializable,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
-    Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
 #[byte_size(8)]
 pub struct Movable {
     #[offset(0)]
@@ -45,17 +34,6 @@ impl MoveConstructible for Movable {
         field!(other, x).write(0);
         field!(other, y).write(0);
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl Clone for Movable {
-    fn clone(&self) -> Self {
-        let __src: Value<Movable> = Rc::new(RefCell::new(Movable {
-            x: self.x.clone(),
-            y: self.y.clone(),
-        }));
-        let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
 #[derive(
@@ -92,11 +70,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let m: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-    MovableImpl::construct(&m.as_pointer(), { 3 }, { 4 });
+    object!(m, Movable(3, 4));
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
+        ConstructFrom::construct_from(&__v.as_pointer(), Moved(m.as_pointer()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));

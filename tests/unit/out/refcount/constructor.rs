@@ -21,7 +21,6 @@ thread_local!(
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
@@ -50,7 +49,7 @@ pub struct Point {
 }
 impl DefaultConstructible for Point {
     fn default_constructor(this: &Ptr<Self>) {
-        PointImpl::construct_1(this, { 4 });
+        PointImpl::construct_1(this, 4);
         {
             field!((*this), x).with_mut(|__v| *__v = *__v + 100)
         };
@@ -73,20 +72,15 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        SImpl::construct(&s.as_pointer(), { 3 });
-        let _dtor_s =
-            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+        object!(s, S(3));
         assert!(({ (*s.borrow()).v } == 4));
         assert!((total_0.with(|rc| *rc.borrow()) == 8));
     }
     assert!((total_0.with(|rc| *rc.borrow()) == 18));
-    let p: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-    DefaultConstructible::default_constructor(&p.as_pointer());
+    object!(p, Point);
     assert!(({ (*p.borrow()).x } == 104));
     assert!(({ (*p.borrow()).y } == 50));
-    let q: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-    PointImpl::construct_1(&q.as_pointer(), { 7 });
+    object!(q, Point::construct_1(7));
     assert!(({ (*q.borrow()).x } == 7));
     assert!(({ (*q.borrow()).y } == 80));
     return 0;
@@ -101,7 +95,7 @@ impl PointImpl for Ptr<Point> {
         field!((*self), y).write(y);
     }
     fn construct_1(&self, mut v: i32) {
-        PointImpl::construct_2(self, { v }, { (v + 1) });
+        PointImpl::construct_2(self, v, (v + 1));
         {
             field!((*self), y).with_mut(|__v| *__v = *__v * 10)
         };

@@ -34,11 +34,9 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     }
 }
 pub unsafe fn test_0() {
-    let mut object: p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter =
-        <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>::zero_init();
-    p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::construct(
-        &mut object,
-        { 4 },
+    object_unsafe!(
+        object,
+        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter(4)
     );
     assert!(((object.amount) == (5)));
     assert!(

@@ -87,16 +87,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    DefaultConstructible::default_constructor(&s.as_pointer());
+    object!(s, S);
     assert!(({ (*s.borrow()).a } == 1));
     assert!((({ (*s.borrow()).b } as i32) == 2));
     assert!(({ (*s.borrow()).c.x } == 3));
     assert!(({ (*s.borrow()).c.y } == 4));
     assert!(({ (*s.borrow()).d.x } == 3));
     assert!(({ (*s.borrow()).d.y } == 4));
-    let boxed: Value<Boxed_int_> = Rc::new(RefCell::new(<Boxed_int_>::zero_init()));
-    Boxed_int_Impl::construct(&boxed.as_pointer(), { 5 }, { 9 });
+    object!(boxed, Boxed_int_(5, 9));
     assert!(({ (*boxed.borrow()).v } == 5));
     assert!(({ (*boxed.borrow()).tag } == 9));
     return 0;

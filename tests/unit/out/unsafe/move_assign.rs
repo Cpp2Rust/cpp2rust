@@ -72,9 +72,8 @@ impl Default for ConstMoveAssign {
     }
 }
 pub unsafe fn make_0(this: *mut MoveOnly, mut v: i32) {
-    let mut m: MoveOnly = <MoveOnly>::zero_init();
-    MoveOnly::construct(&mut m, { v });
-    MoveConstructibleUnsafe::move_constructor(&mut *this, { &mut m });
+    object_unsafe!(m, MoveOnly(v));
+    ConstructFromUnsafe::construct_from(&mut *this, Moved(&mut m));
     return;
 }
 pub fn main() {
@@ -84,66 +83,55 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: MoveOnly = <MoveOnly>::zero_init();
-    MoveOnly::construct(&mut a, { 1 });
-    let mut b: MoveOnly = <MoveOnly>::zero_init();
-    MoveOnly::construct(&mut b, { 2 });
-    let mut c: MoveOnly = <MoveOnly>::zero_init();
-    MoveOnly::construct(&mut c, { 3 });
-    (unsafe { MoveAssignableUnsafe::move_assign(&mut a, &mut b) });
+    object_unsafe!(a, MoveOnly(1));
+    object_unsafe!(b, MoveOnly(2));
+    object_unsafe!(c, MoveOnly(3));
+    assign_unsafe!(a = Moved(b));
     assert!(((a.v) == (2)));
     assert!(((b.v) == (0)));
     (unsafe {
         let mut _o: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::construct(&mut _o, { 3 });
-        MoveAssignableUnsafe::move_assign(&mut b, &mut _o)
+        MoveOnly::construct(&mut _o, 3);
+        assign_unsafe!(b = Moved(_o))
     });
-    (unsafe {
-        MoveAssignableUnsafe::move_assign(
-            &mut c,
-            &mut (*(unsafe { MoveAssignableUnsafe::move_assign(&mut a, &mut b) })),
-        )
-    });
+    assign_unsafe!(c = Moved((*assign_unsafe!(a = Moved(b)))));
     assert!((((b.v) == (0)) && ((a.v) == (0))) && ((c.v) == (3)));
     (unsafe {
         let mut _o: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::construct(&mut _o, { 5 });
-        MoveAssignableUnsafe::move_assign(&mut a, &mut _o)
+        MoveOnly::construct(&mut _o, 5);
+        assign_unsafe!(a = Moved(_o))
     });
     assert!(((a.v) == (5)));
     (unsafe {
         let mut _o: MoveOnly = <MoveOnly>::zero_init();
         (unsafe { make_0(&mut _o, 6) });
-        MoveAssignableUnsafe::move_assign(&mut a, &mut _o)
+        assign_unsafe!(a = Moved(_o))
     });
     assert!(((a.v) == (6)));
     (unsafe {
         let _o: *mut MoveOnly = &mut a;
-        MoveAssignableUnsafe::move_assign(&mut a, _o)
+        assign_unsafe!(a = Moved(*_o))
     });
     assert!(((a.v) == (6)));
     let mut vec_: Vec<MoveOnly> = Vec::new();
     {
-        let __a1 = {
-            let mut __v: MoveOnly = <MoveOnly>::zero_init();
-            MoveOnly::construct(&mut __v, { 7 });
-            __v
-        };
-        vec_.push(__a1)
+        let mut __tmp_1: MoveOnly = <MoveOnly>::zero_init();
+        match (({
+            MoveOnly::construct(&mut __tmp_1, 7);
+            &mut __tmp_1
+        } as *mut MoveOnly),)
+        {
+            (__tmp_0,) => vec_.push_moved(__tmp_0),
+        }
     };
-    let mut d: MoveOnly = <MoveOnly>::zero_init();
-    MoveOnly::construct(&mut d, { 8 });
-    (unsafe { MoveAssignableUnsafe::move_assign(&mut vec_[(0_usize)], &mut d) });
+    object_unsafe!(d, MoveOnly(8));
+    assign_unsafe!(vec_[(0_usize)] = Moved(d));
     assert!(((vec_[(0_usize)].v) == (8)));
     assert!(((d.v) == (0)));
-    let mut m: ConstMoveAssign = <ConstMoveAssign>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut m);
-    let mut m1: ConstMoveAssign = <ConstMoveAssign>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut m1);
-    let mut m2: ConstMoveAssign = <ConstMoveAssign>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut m2);
-    let mut cm: ConstMoveAssign = <ConstMoveAssign>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut cm);
+    object_unsafe!(m, ConstMoveAssign);
+    object_unsafe!(m1, ConstMoveAssign);
+    object_unsafe!(m2, ConstMoveAssign);
+    object_unsafe!(cm, ConstMoveAssign);
     (unsafe { ConstMoveAssign::operator_assign_2(&mut m1, &mut m) });
     (unsafe { ConstMoveAssign::operator_assign_3(&mut m2, &cm) });
     assert!(((m1.mark) == (1)));

@@ -54,13 +54,23 @@ pub fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>)
     Rc::try_unwrap(dst).ok().unwrap().into_inner()
 }
 
+// A copy of the value that src points to, by its copy constructor, which a
+// type with Clone clones.
 pub fn copy_constructed<T: ZeroInitialization + CopyConstructible>(src: Ptr<T>) -> T {
+    T::copied(src)
+}
+
+pub(crate) fn copy_constructed_in_storage<T: ZeroInitialization + CopyConstructible>(
+    src: Ptr<T>,
+) -> T {
     let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
     T::copy_constructor(&pointer(&dst), src);
     Rc::try_unwrap(dst).ok().unwrap().into_inner()
 }
 
-unsafe fn copy_constructed_unsafe<T: CopyConstructibleUnsafe>(src: *const T) -> T {
+/// # Safety
+/// `src` must point to a live value.
+pub unsafe fn copy_constructed_unsafe<T: CopyConstructibleUnsafe>(src: *const T) -> T {
     let mut dst = std::mem::MaybeUninit::<T>::uninit();
     unsafe {
         (*dst.as_mut_ptr()).copy_constructor(src);

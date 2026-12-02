@@ -36,10 +36,7 @@ impl DefaultConstructible for p2_reference_does_not_instantiate_Holder {
     }
 }
 pub fn test_0() {
-    let holder: Value<p2_reference_does_not_instantiate_Holder> = Rc::new(RefCell::new(
-        <p2_reference_does_not_instantiate_Holder>::zero_init(),
-    ));
-    DefaultConstructible::default_constructor(&holder.as_pointer());
+    object!(holder, p2_reference_does_not_instantiate_Holder);
     assert!(({ (*holder.borrow()).member.value } == 1));
     (*holder.borrow_mut()).member.value = 3;
     assert!(({ (*holder.borrow()).member.value } == 3));

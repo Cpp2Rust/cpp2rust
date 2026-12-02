@@ -135,13 +135,9 @@ thread_local!(
     Record,
     ByteRepr,
     ZeroInitialization,
-    VaArg,
     FnPtrArg,
     TriviallyDefaultConstructible,
     Destructible,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
     Default,
 )]
 #[byte_size(1)]
@@ -162,31 +158,14 @@ impl MoveConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMov
         (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
-    fn clone(&self) -> Self {
-        let __src: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> = Rc::new(
-            RefCell::new(p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}),
-        );
-        let __v: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> = Rc::new(
-            RefCell::new(<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init()),
-        );
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
 #[derive(
-    Clone,
     Record,
     ByteRepr,
     ZeroInitialization,
-    VaArg,
     FnPtrArg,
     TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
     Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
@@ -202,20 +181,21 @@ pub fn test_11() {
     let holder: Value<p6_data_member_of_rvalue_is_xvalue_HoldsCounted> = Rc::new(RefCell::new(
         <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default(),
     ));
-    let from_lvalue: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> = Rc::new(
-        RefCell::new(<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init()),
-    );
-    CopyConstructible::copy_constructor(&from_lvalue.as_pointer(), {
+    object!(
+        from_lvalue,
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
         (holder.as_pointer()).member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
-    });
+    );
     assert!((copyCount_9.with(|rc| *rc.borrow()) == 1));
     assert!((moveCount_10.with(|rc| *rc.borrow()) == 0));
-    let from_xvalue: Value<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves> = Rc::new(
-        RefCell::new(<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>::zero_init()),
+    object!(
+        from_xvalue,
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
+        Moved(
+            (holder.as_pointer())
+                .member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
+        )
     );
-    MoveConstructible::move_constructor(&from_xvalue.as_pointer(), {
-        (holder.as_pointer()).member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
-    });
     assert!((copyCount_9.with(|rc| *rc.borrow()) == 1));
     assert!((moveCount_10.with(|rc| *rc.borrow()) == 1));
 }

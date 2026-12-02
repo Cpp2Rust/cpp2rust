@@ -17,7 +17,6 @@ use std::rc::{Rc, Weak};
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -78,25 +77,18 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    SImpl::construct(&s.as_pointer(), { 1 });
-    let _dtor_s =
-        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+    object!(s, S(1));
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 1));
     ({ SImpl::set(&s.as_pointer(), 4) });
     assert!((({ SImpl::get(&s.as_pointer(),) }) == 4));
     assert!((({ SImpl::add(&s.as_pointer(), 2,) }) == 6));
-    let m: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-    MImpl::construct(&m.as_pointer(), { 2 });
-    let n: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-    MoveConstructible::move_constructor(&n.as_pointer(), { m.as_pointer() });
+    object!(m, M(2));
+    object!(n, M, Moved(m.as_pointer()));
     assert!(({ (*n.borrow()).v } == 2));
-    let c: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-    CopyConstructible::copy_constructor(&c.as_pointer(), { n.as_pointer() });
+    object!(c, M, n.as_pointer());
     assert!(({ (*c.borrow()).v } == 3));
     assert!((({ move_m_1(5,) }) == 5));
-    let derived: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
-    DerivedImpl::construct(&derived.as_pointer(), { 3 });
+    object!(derived, Derived(3));
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
     assert!((({ (*base.upgrade().deref_mut()).apply(5,) }) == 15));
     let pair: Value<Pair> = Rc::new(RefCell::new(Pair {
@@ -123,10 +115,8 @@ impl Destructible for S {
 }
 impl M {}
 pub fn move_m_1(mut x: i32) -> i32 {
-    let m: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-    MImpl::construct(&m.as_pointer(), { x });
-    let n: Value<M> = Rc::new(RefCell::new(<M>::zero_init()));
-    MoveConstructible::move_constructor(&n.as_pointer(), { m.as_pointer() });
+    object!(m, M(x));
+    object!(n, M, Moved(m.as_pointer()));
     return { (*n.borrow()).v };
 }
 impl Derived {}

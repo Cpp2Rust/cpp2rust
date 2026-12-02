@@ -9,11 +9,7 @@ use std::rc::Rc;
 pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    let mut guard: Guard_1 = <Guard_1>::zero_init();
-    Guard_1::construct(&mut guard, { &mut ap });
-    let _dtor_guard = std::mem::DropGuard::new(&raw mut guard, |__p| unsafe {
-        DestructibleUnsafe::destroy(&mut *__p)
-    });
+    object_unsafe!(guard, Guard_1(&mut ap));
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -35,7 +31,6 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     CppFromUnsafe,
     DefaultConstructibleUnsafe,
     CopyableUnsafe,
-    Default,
 )]
 #[cpp_from(*const VaArg , construct, mut_ptr)]
 pub struct Guard_1 {

@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     'loop_: for v2 in IterRange::new(v.begin(), v.end()) {
-        let mut v2: Vec<i32> = (*v2.iter_deref()).clone();
+        let mut v2: Vec<i32> = copy_constructed_unsafe(v2.iter_deref());
         'loop_: for i in IterRange::new(v2.begin(), v2.end()) {
             let mut i: i32 = (*i.iter_deref());
             (unsafe { libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (i)) });

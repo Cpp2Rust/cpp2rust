@@ -24,7 +24,9 @@ pub struct S {
 }
 impl S {
     pub unsafe fn construct(&mut self, mut x: i32) {
-        (&raw mut self.v).write(vec![x; (x as usize)]);
+        (&raw mut self.v).write(Vec::from_fn((x as usize), |_| {
+            copy_constructed_unsafe(&mut x)
+        }));
         (&raw mut self.n).write([x, ((x) + (1))]);
     }
 }
@@ -64,8 +66,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = <S>::zero_init();
-    S::construct(&mut s, { 2 });
+    object_unsafe!(s, S(2));
     assert!(((unsafe { sum_0(&s,) }) == (7)));
     assert!(((unsafe { shuffle_1(3,) }) == (10)));
     let mut t: T = T {
@@ -75,21 +76,16 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
-    let mut a: S = <S>::zero_init();
-    S::construct(&mut a, { x });
-    let mut b: S = <S>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut b, { &mut a });
+    object_unsafe!(a, S(x));
+    object_unsafe!(b, S, Moved(&mut a));
     assert!(a.v.is_empty());
-    let mut c: S = <S>::zero_init();
-    S::construct(&mut c, { 1 });
-    (unsafe { MoveAssignableUnsafe::move_assign(&mut c, &mut b) });
+    object_unsafe!(c, S(1));
+    assign_unsafe!(c = Moved(b));
     assert!(b.v.is_empty());
     let mut t: T = T { v: Vec::from([1]) };
-    let mut u: T = <T>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut u, { &mut t });
-    let mut w: T = <T>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut w);
-    (unsafe { MoveAssignableUnsafe::move_assign(&mut w, &mut u) });
+    object_unsafe!(u, T, Moved(&mut t));
+    object_unsafe!(w, T);
+    assign_unsafe!(w = Moved(u));
     assert!(
         (((unsafe { T::size(&t,) }) == (0)) && ((unsafe { T::size(&u,) }) == (0)))
             && ((unsafe { T::size(&w,) }) == (1))

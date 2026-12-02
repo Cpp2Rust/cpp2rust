@@ -81,9 +81,8 @@ fn main_0() -> i32 {
     let mut vec_: Vec<i32> = Vec::from([1, 2, 3]);
     ({ f_0(Vec::from([1, 2, 3, 4])) });
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
-    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    DefaultConstructible::default_constructor(&h.as_pointer());
-    ({ HolderImpl::operator_assign_1(&h.as_pointer(), p.as_pointer()) });
+    object!(h, Holder);
+    HolderImpl::operator_assign_1(&h.as_pointer(), p.as_pointer());
     assert!(({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2));
     assert!((({ sum_1(p.as_pointer(),) }) == 3));
     let mut sevens: [Seven; 4] = [<Seven>::default(); 4];

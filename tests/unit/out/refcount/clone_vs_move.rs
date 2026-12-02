@@ -157,34 +157,22 @@ fn main_0() -> i32 {
     assert!((f2.bar.w == 20));
     assert!((f1.bar.w == 10));
     let mut N: i32 = 5;
-    let mut v1: Vec<i32> = Vec::new();
+    let v1: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut i: i32 = 0;
-        'loop_: while (i < N) {
+        let i: Value<i32> = Rc::new(RefCell::new(0));
+        'loop_: while ((*i.borrow()) < N) {
             'for_body: {
-                {
-                    let a0_clone = i.clone();
-                    v1.push(a0_clone)
-                };
+                CopyConstructible::push_copied(&v1.as_pointer(), i.as_pointer());
             }
-            i.prefix_inc();
+            (*i.borrow_mut()).prefix_inc();
         }
     }
-    let mut v2: Vec<i32> = v1.clone();
+    let v2: Value<Vec<i32>> = Rc::new(RefCell::new(copy_constructed(v1.as_pointer())));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                assert!((v2[(i as usize)] == i));
-            }
-            i.prefix_inc();
-        }
-    }
-    {
-        let mut i: i32 = 0;
-        'loop_: while (i < N) {
-            'for_body: {
-                v2[(i as usize)].prefix_inc();
+                assert!(({ (*v2.borrow())[(i as usize)] } == i));
             }
             i.prefix_inc();
         }
@@ -193,8 +181,17 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                assert!((v2[(i as usize)] == (i + 1)));
-                assert!((v1[(i as usize)] == i));
+                (*v2.borrow_mut())[(i as usize)].prefix_inc();
+            }
+            i.prefix_inc();
+        }
+    }
+    {
+        let mut i: i32 = 0;
+        'loop_: while (i < N) {
+            'for_body: {
+                assert!(({ (*v2.borrow())[(i as usize)] } == (i + 1)));
+                assert!(({ (*v1.borrow())[(i as usize)] } == i));
             }
             i.prefix_inc();
         }
@@ -204,15 +201,16 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                {
-                    let __a1 = Vec::from_fn(10_usize, |_| 0_i32);
-                    (*m1.borrow_mut()).push(__a1)
+                match (Rc::new(RefCell::new(Vec::from_fn(10_usize, |_| 0_i32))).as_pointer(),) {
+                    (__tmp_0,) => {
+                        MoveConstructible::push_moved(&m1.as_pointer(), (__tmp_0).clone())
+                    }
                 };
             }
             i.prefix_inc();
         }
     }
-    let m2: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new((*m1.borrow()).clone()));
+    let m2: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(copy_constructed(m1.as_pointer())));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -303,7 +301,7 @@ fn main_0() -> i32 {
         }
     }
     let map2: Value<Map<i32, (Value<i32>, Value<i32>)>> =
-        Rc::new(RefCell::new((*map1.borrow()).clone()));
+        Rc::new(RefCell::new(copy_constructed(map1.as_pointer())));
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         'loop_: while ((*i.borrow()) < N) {
@@ -346,8 +344,12 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(2)),
     )));
     let pair2: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((*pair1.borrow()).0.borrow().clone())),
-        Rc::new(RefCell::new((*pair1.borrow()).1.borrow().clone())),
+        Rc::new(RefCell::new(copy_constructed(
+            (*pair1.borrow()).0.as_pointer(),
+        ))),
+        Rc::new(RefCell::new(copy_constructed(
+            (*pair1.borrow()).1.as_pointer(),
+        ))),
     )));
     (*(*pair2.borrow()).0.borrow_mut()) = { ((*(*pair2.borrow()).0.borrow()) * 10) };
     (*(*pair2.borrow()).1.borrow_mut()) = { ((*(*pair2.borrow()).1.borrow()) * 10) };
@@ -360,13 +362,20 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(0)),
     )));
     let pair4: Value<(Value<Vec<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((*pair3.borrow()).0.borrow().clone())),
-        Rc::new(RefCell::new((*pair3.borrow()).1.borrow().clone())),
+        Rc::new(RefCell::new(copy_constructed(
+            (*pair3.borrow()).0.as_pointer(),
+        ))),
+        Rc::new(RefCell::new(copy_constructed(
+            (*pair3.borrow()).1.as_pointer(),
+        ))),
     )));
-    {
-        let __a1 = 1;
-        (*(*pair4.borrow()).0.borrow_mut()).push(__a1)
-    };
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(1));
+        MoveConstructible::push_moved(
+            &({ (*pair4.borrow()).0.as_pointer() }),
+            __tmp_1.as_pointer(),
+        )
+    });
     (*(*pair4.borrow()).1.borrow_mut()) = 1;
     assert!(({ ((*(*pair4.borrow()).0.borrow()).len() == 1_usize) }));
     assert!(({ ((*(*pair4.borrow()).1.borrow()) == 1) }));
@@ -395,7 +404,7 @@ fn main_0() -> i32 {
     assert!((b2.w == 2));
     let mut v4: Vec<i32> = Vec::new();
     {
-        v4 = (v2).clone();
+        v4 = copy_constructed(v2.as_pointer());
     };
     {
         let mut i: i32 = 0;
@@ -412,7 +421,7 @@ fn main_0() -> i32 {
         'loop_: while (i < N) {
             'for_body: {
                 assert!((v4[(i as usize)] == (i + 2)));
-                assert!((v2[(i as usize)] == (i + 1)));
+                assert!(({ (*v2.borrow())[(i as usize)] } == (i + 1)));
             }
             i.prefix_inc();
         }

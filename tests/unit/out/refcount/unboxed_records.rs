@@ -141,8 +141,7 @@ fn main_0() -> i32 {
     let field_addr: Value<Inner> = Rc::new(RefCell::new(Inner { a: 0, b: 0 }));
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));
-    let counter: Value<Counter> = Rc::new(RefCell::new(<Counter>::zero_init()));
-    DefaultConstructible::default_constructor(&counter.as_pointer());
+    object!(counter, Counter);
     ({ CounterImpl::inc(&counter.as_pointer()) });
     assert!(({ (*counter.borrow()).n } == 1));
     return 0;

@@ -18,7 +18,16 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         }
     }
     destroyed.reverse();
-    if is_unsafe {
+    // With no field to destroy, the destructor does nothing.
+    let trivial = destroyed.is_empty().then(|| {
+        let tr = if is_unsafe {
+            quote!(::libcc2rs::TriviallyDestructibleUnsafe)
+        } else {
+            quote!(::libcc2rs::TriviallyDestructible)
+        };
+        quote!(impl #impl_generics #tr for #name #ty_generics #where_clause {})
+    });
+    let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
                 unsafe fn destroy(&mut self) {
@@ -39,6 +48,6 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
                 }
             }
         }
-    }
-    .into()
+    };
+    quote!(#destroy #trivial).into()
 }

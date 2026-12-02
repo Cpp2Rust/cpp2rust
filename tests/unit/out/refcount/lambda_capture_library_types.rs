@@ -14,7 +14,7 @@ fn main_0() -> i32 {
     let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2])));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
-            let v: Value<Vec<i32>> = Rc::new(RefCell::new((*v.borrow()).clone()));
+            let v: Value<Vec<i32>> = Rc::new(RefCell::new(copy_constructed(v.as_pointer())));
         },
         || -> i32 {
             return (((*v.borrow()).len()) as i32);

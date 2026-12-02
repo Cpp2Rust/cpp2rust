@@ -16,7 +16,6 @@ use std::rc::Rc;
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 pub struct Tracker {
@@ -37,7 +36,7 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
     {
         let __static = {
             let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&mut __v, { 1 });
+            Tracker::construct(&mut __v, 1);
             __v
         };
         libcc2rs::register_static_destructor(|| {
@@ -53,18 +52,14 @@ pub unsafe fn exit_from_nested_call_1() {
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).tag),
         )
     });
-    let mut automatic: Tracker = <Tracker>::zero_init();
-    Tracker::construct(&mut automatic, { 3 });
-    let _dtor_automatic = std::mem::DropGuard::new(&raw mut automatic, |__p| unsafe {
-        DestructibleUnsafe::destroy(&mut *__p)
-    });
+    object_unsafe!(automatic, Tracker(3));
     libcc2rs::cpp2rust_exit(0);
 }
 static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
             let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&mut __v, { 2 });
+            Tracker::construct(&mut __v, 2);
             __v
         };
         libcc2rs::register_static_destructor(|| {

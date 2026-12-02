@@ -630,6 +630,38 @@ static bool IsUserWrittenMember(const clang::CXXMethodDecl *method) {
   return !definition || !definition->isDefaulted();
 }
 
+bool HasUserCopyConstructor(const clang::RecordDecl *decl) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  if (!cxx || !cxx->hasDefinition()) {
+    return false;
+  }
+  auto has = [](clang::QualType type) {
+    auto *record = type->getBaseElementTypeUnsafe()->getAsRecordDecl();
+    return record && HasUserCopyConstructor(record);
+  };
+  // A library type, such as std::vector<T>, copies the objects of its type
+  // arguments.
+  if (!IsUserDefinedDecl(cxx)) {
+    auto *spec = clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(cxx);
+    return spec && llvm::any_of(spec->getTemplateArgs().asArray(),
+                                [&](const clang::TemplateArgument &arg) {
+                                  return arg.getKind() ==
+                                             clang::TemplateArgument::Type &&
+                                         has(arg.getAsType());
+                                });
+  }
+  return llvm::any_of(cxx->ctors(),
+                      [](const clang::CXXConstructorDecl *ctor) {
+                        return ctor->isCopyConstructor() &&
+                               IsUserWrittenMember(ctor);
+                      }) ||
+         llvm::any_of(cxx->bases(),
+                      [&](const auto &base) { return has(base.getType()); }) ||
+         llvm::any_of(cxx->fields(), [&](const clang::FieldDecl *field) {
+           return has(field->getType());
+         });
+}
+
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   method = method->getCanonicalDecl();
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(method)) {
@@ -699,17 +731,29 @@ IsConvertibleImplicitMemberParent(const clang::CXXRecordDecl *decl) {
          decl->getNumBases() == 0;
 }
 
-// Whether copying a field of decl runs a translated copy constructor, which
-// receives the field in place.
-static bool HasFieldWithCopyConstructor(const clang::RecordDecl *decl) {
-  return llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
-    auto *record =
-        field->getType()->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
-    return record && IsUserDefinedDecl(record) &&
-           llvm::any_of(record->ctors(), [](auto *ctor) {
-             return IsConvertibleCopyConstructor(ctor);
+// Whether a base, or a base of it, has a copy or move member that the user
+// wrote.
+static bool HasUserCopyOrMoveBases(const clang::CXXRecordDecl *decl) {
+  return llvm::any_of(decl->bases(), [](const clang::CXXBaseSpecifier &base) {
+    auto *record = base.getType()->getAsCXXRecordDecl();
+    return !record || HasUserCopyOrMoveBases(record) ||
+           llvm::any_of(record->methods(), [](auto *method) {
+             auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
+             return IsUserWrittenMember(method) &&
+                    (ctor ? ctor->isCopyOrMoveConstructor()
+                          : method->isCopyAssignmentOperator() ||
+                                method->isMoveAssignmentOperator());
            });
   });
+}
+
+// Whether the defaulted copy and move members of decl are translated. A type
+// without Clone translates them even with bases, which are traits without
+// state, as long as copying or moving the bases runs no user code.
+static bool IsConvertibleCopyOrMoveParent(const clang::CXXRecordDecl *decl) {
+  return IsConvertibleImplicitMemberParent(decl) ||
+         (IsUserDefinedDecl(decl) && !decl->isAbstract() &&
+          HasUserCopyConstructor(decl) && !HasUserCopyOrMoveBases(decl));
 }
 
 bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor) {
@@ -718,8 +762,8 @@ bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor) {
   }
   return IsUserDefinedCopyConstructor(ctor) ||
          (!ctor->isUserProvided() &&
-          IsConvertibleImplicitMemberParent(ctor->getParent()) &&
-          HasFieldWithCopyConstructor(ctor->getParent()));
+          IsConvertibleCopyOrMoveParent(ctor->getParent()) &&
+          HasUserCopyConstructor(ctor->getParent()));
 }
 
 bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor) {
@@ -746,18 +790,22 @@ static bool HasFieldWithMoveFrom(const clang::RecordDecl *decl) {
   });
 }
 
-// Whether a defaulted move constructor of decl isn't a copy.
+// Whether a defaulted move constructor of decl isn't a copy by Clone.
 static bool NeedsDefaultedMoveConstructor(const clang::CXXRecordDecl *decl) {
-  return !HasDefaultedCopyConstructor(decl) || HasFieldWithMoveFrom(decl);
+  return !HasDefaultedCopyConstructor(decl) || HasFieldWithMoveFrom(decl) ||
+         HasUserCopyConstructor(decl);
 }
 
 bool IsConvertibleMoveConstructor(const clang::CXXConstructorDecl *ctor) {
   auto *parent = ctor->getParent();
-  if (!ctor->isMoveConstructor() || ctor->isDeleted() ||
-      !IsConvertibleImplicitMemberParent(parent)) {
+  if (!ctor->isMoveConstructor() || ctor->isDeleted()) {
     return false;
   }
-  return ctor->isUserProvided() || NeedsDefaultedMoveConstructor(parent);
+  if (ctor->isUserProvided()) {
+    return IsConvertibleImplicitMemberParent(parent);
+  }
+  return IsConvertibleCopyOrMoveParent(parent) &&
+         NeedsDefaultedMoveConstructor(parent);
 }
 
 bool MovesRuleArg(clang::Expr *expr, unsigned arg_idx, clang::Expr *arg,
@@ -855,7 +903,7 @@ static bool NeedsDefaultedMoveAssignment(const clang::CXXRecordDecl *decl) {
 bool IsConvertibleMoveAssignment(const clang::CXXMethodDecl *method) {
   auto *parent = method->getParent();
   if (!method->isMoveAssignmentOperator() || method->isUserProvided() ||
-      method->isDeleted() || !IsConvertibleImplicitMemberParent(parent)) {
+      method->isDeleted() || !IsConvertibleCopyOrMoveParent(parent)) {
     return false;
   }
   return NeedsDefaultedMoveAssignment(parent);
@@ -914,7 +962,7 @@ bool IsConvertibleCopyAssignment(const clang::CXXMethodDecl *method) {
   auto *parent = method->getParent();
   if (!method->isCopyAssignmentOperator() || method->isUserProvided() ||
       method->isDeleted() || !method->hasBody() ||
-      !IsConvertibleImplicitMemberParent(parent)) {
+      !IsConvertibleCopyOrMoveParent(parent)) {
     return false;
   }
   return NeedsDefaultedCopyAssignment(parent);
@@ -1995,12 +2043,38 @@ bool IsDestroyedByDerive(const clang::FieldDecl *field) {
          TypeNeedsDestruction(field->getType());
 }
 
+const clang::CXXMethodDecl *
+GetWrappedCopyAssignment(const clang::CXXRecordDecl *decl) {
+  for (auto *method : decl->methods()) {
+    if (method->isCopyAssignmentOperator() && IsUserWrittenMember(method) &&
+        !method->isDeleted() && !method->isVirtual() &&
+        !GetRecordTrait(method) &&
+        (!method->getParamDecl(0)->getType()->isReferenceType() ||
+         !method->getReturnType()->isLValueReferenceType())) {
+      return method;
+    }
+  }
+  return nullptr;
+}
+
+bool WrapsMoveAssignment(const clang::CXXRecordDecl *decl) {
+  return GetWrappedCopyAssignment(decl) &&
+         !decl->hasUserDeclaredMoveAssignment();
+}
+
 bool ImplementsRecordTrait(const clang::RecordDecl *decl,
                            const RecordTrait &trait) {
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-  return cxx && llvm::any_of(cxx->methods(), [&](auto *method) {
-           return GetRecordTrait(method) == &trait;
-         });
+  if (!cxx) {
+    return false;
+  }
+  if ((&trait == &kCopyAssignable && GetWrappedCopyAssignment(cxx)) ||
+      (&trait == &kMoveAssignable && WrapsMoveAssignment(cxx))) {
+    return true;
+  }
+  return llvm::any_of(cxx->methods(), [&](auto *method) {
+    return GetRecordTrait(method) == &trait;
+  });
 }
 
 bool TypeNeedsDestruction(clang::QualType type) {
@@ -2023,8 +2097,10 @@ bool HasFieldsNeedingDestruction(const clang::CXXRecordDecl *decl) {
   return false;
 }
 
-bool RecordNeedsDestruction(const clang::CXXRecordDecl *decl) {
-  return GetUserDefinedDestructor(decl) || HasFieldsNeedingDestruction(decl);
+bool RecordNeedsDestruction(const clang::RecordDecl *decl) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  return cxx &&
+         (GetUserDefinedDestructor(cxx) || HasFieldsNeedingDestruction(cxx));
 }
 
 std::vector<const clang::FieldDecl *>

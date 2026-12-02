@@ -34,27 +34,27 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let __a1 = 1;
-        (*v.borrow_mut()).push(__a1)
-    };
-    {
-        let __a1 = 2;
-        (*v.borrow_mut()).push(__a1)
-    };
-    {
-        let __a1 = 3;
-        (*v.borrow_mut()).push(__a1)
-    };
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_0.as_pointer())
+    });
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_1.as_pointer())
+    });
+    ({
+        let __tmp_2: Value<i32> = Rc::new(RefCell::new(3));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_2.as_pointer())
+    });
     let v_begin: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().begin()));
     let v_end: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().end()));
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
         ({
-            let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
+            let __tmp_4: Value<i32> = Rc::new(RefCell::new(2));
             {
-                let mut __tmp_0 = { (*v_end.borrow()).clone() };
+                let mut __tmp_3 = { (*v_end.borrow()).clone() };
                 let mut __it = ({ (*v_begin.borrow()).clone() });
-                while __it != __tmp_0 && !CppEq::equal(&__it.iter_deref(), &__tmp_1.as_pointer()) {
+                while __it != __tmp_3 && !CppEq::equal(&__it.iter_deref(), &__tmp_4.as_pointer()) {
                     __it.iter_inc();
                 }
                 __it
@@ -64,20 +64,20 @@ fn main_0() -> i32 {
     let mut v_result_true: bool = (*it.borrow()) != v.decay().end();
     let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
-        (__tmp_2,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_2, |__k| cpp_move!(__k), || 0_f64) })
+        (__tmp_5,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_5, |__k| cpp_move!(__k), || 0_f64) })
         }
     }
     .write(1_f64);
     match (Rc::new(RefCell::new(2)).as_pointer(),) {
-        (__tmp_3,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_3, |__k| cpp_move!(__k), || 0_f64) })
+        (__tmp_6,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_6, |__k| cpp_move!(__k), || 0_f64) })
         }
     }
     .write(2_f64);
     match (Rc::new(RefCell::new(3)).as_pointer(),) {
-        (__tmp_4,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_4, |__k| cpp_move!(__k), || 0_f64) })
+        (__tmp_7,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_7, |__k| cpp_move!(__k), || 0_f64) })
         }
     }
     .write(3_f64);
@@ -93,13 +93,13 @@ fn main_0() -> i32 {
     assert!(
         ((v_result_true) && (m_result_true))
             && (({
-                let __tmp_7: Value<i32> = Rc::new(RefCell::new(2));
+                let __tmp_10: Value<i32> = Rc::new(RefCell::new(2));
                 {
-                    let mut __tmp_5 = { v.decay().begin() };
-                    let mut __tmp_6 = { v.decay().begin() };
-                    let mut __it = (__tmp_5).clone();
-                    while __it != __tmp_6
-                        && !CppEq::equal(&__it.iter_deref(), &__tmp_7.as_pointer())
+                    let mut __tmp_8 = { v.decay().begin() };
+                    let mut __tmp_9 = { v.decay().begin() };
+                    let mut __it = (__tmp_8).clone();
+                    while __it != __tmp_9
+                        && !CppEq::equal(&__it.iter_deref(), &__tmp_10.as_pointer())
                     {
                         __it.iter_inc();
                     }
@@ -110,21 +110,7 @@ fn main_0() -> i32 {
     let w: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1, 2, 3, 4, 5])));
     assert!(
         ({
-            let __tmp_10: Value<i32> = Rc::new(RefCell::new(4));
-            {
-                let mut __tmp_8 = { w.decay().begin().iter_add(2_isize) };
-                let mut __tmp_9 = { w.decay().end() };
-                let mut __it = (__tmp_8).clone();
-                while __it != __tmp_9 && !CppEq::equal(&__it.iter_deref(), &__tmp_10.as_pointer()) {
-                    __it.iter_inc();
-                }
-                __it
-            }
-        }) == w.decay().begin().iter_add(3_isize)
-    );
-    assert!(
-        ({
-            let __tmp_13: Value<i32> = Rc::new(RefCell::new(1));
+            let __tmp_13: Value<i32> = Rc::new(RefCell::new(4));
             {
                 let mut __tmp_11 = { w.decay().begin().iter_add(2_isize) };
                 let mut __tmp_12 = { w.decay().end() };
@@ -135,16 +121,31 @@ fn main_0() -> i32 {
                 }
                 __it
             }
+        }) == w.decay().begin().iter_add(3_isize)
+    );
+    assert!(
+        ({
+            let __tmp_16: Value<i32> = Rc::new(RefCell::new(1));
+            {
+                let mut __tmp_14 = { w.decay().begin().iter_add(2_isize) };
+                let mut __tmp_15 = { w.decay().end() };
+                let mut __it = (__tmp_14).clone();
+                while __it != __tmp_15 && !CppEq::equal(&__it.iter_deref(), &__tmp_16.as_pointer())
+                {
+                    __it.iter_inc();
+                }
+                __it
+            }
         }) == w.decay().end()
     );
     assert!(
         ({
-            let __tmp_16: Value<i32> = Rc::new(RefCell::new(5));
+            let __tmp_19: Value<i32> = Rc::new(RefCell::new(5));
             {
-                let mut __tmp_14 = { w.decay().begin().iter_add(2_isize) };
-                let mut __tmp_15 = { w.decay().begin().iter_add(4_isize) };
-                let mut __it = (__tmp_14).clone();
-                while __it != __tmp_15 && !CppEq::equal(&__it.iter_deref(), &__tmp_16.as_pointer())
+                let mut __tmp_17 = { w.decay().begin().iter_add(2_isize) };
+                let mut __tmp_18 = { w.decay().begin().iter_add(4_isize) };
+                let mut __it = (__tmp_17).clone();
+                while __it != __tmp_18 && !CppEq::equal(&__it.iter_deref(), &__tmp_19.as_pointer())
                 {
                     __it.iter_inc();
                 }
@@ -159,13 +160,13 @@ fn main_0() -> i32 {
     ])));
     assert!(
         ({
-            let __tmp_19: Value<P> = Rc::new(RefCell::new(P { x: 1 }));
+            let __tmp_22: Value<P> = Rc::new(RefCell::new(P { x: 1 }));
             {
-                let mut __tmp_17 = { p.decay().begin() };
-                let mut __tmp_18 = { p.decay().end() };
-                let mut __it = (__tmp_17).clone();
-                while __it != __tmp_18
-                    && !CppEq::equal(&__it.iter_deref(), &(__tmp_19.as_pointer()))
+                let mut __tmp_20 = { p.decay().begin() };
+                let mut __tmp_21 = { p.decay().end() };
+                let mut __it = (__tmp_20).clone();
+                while __it != __tmp_21
+                    && !CppEq::equal(&__it.iter_deref(), &(__tmp_22.as_pointer()))
                 {
                     __it.iter_inc();
                 }

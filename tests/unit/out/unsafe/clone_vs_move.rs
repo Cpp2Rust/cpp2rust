@@ -127,15 +127,12 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                {
-                    let a0_clone = i.clone();
-                    v1.push(a0_clone)
-                };
+                v1.push_copied(&mut i);
             }
             i.prefix_inc();
         }
     }
-    let mut v2: Vec<i32> = v1.clone();
+    let mut v2: Vec<i32> = copy_constructed_unsafe(&mut v1);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -169,15 +166,14 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                {
-                    let __a1 = Vec::from_fn(10_usize, |_| 0_i32);
-                    m1.push(__a1)
+                match ((&mut Vec::from_fn(10_usize, |_| 0_i32) as *mut Vec<i32>),) {
+                    (__tmp_0,) => m1.push_moved(__tmp_0),
                 };
             }
             i.prefix_inc();
         }
     }
-    let mut m2: Vec<Vec<i32>> = m1.clone();
+    let mut m2: Vec<Vec<i32>> = copy_constructed_unsafe(&mut m1);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -245,7 +241,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let mut map2: UnsafeMap<i32, (i32, i32)> = map1.clone();
+    let mut map2: UnsafeMap<i32, (i32, i32)> = copy_constructed_unsafe(&mut map1);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -267,7 +263,10 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut pair1: (i32, i32) = (1, 2);
-    let mut pair2: (i32, i32) = pair1.clone();
+    let mut pair2: (i32, i32) = (
+        copy_constructed_unsafe(&raw const (*&mut pair1).0),
+        copy_constructed_unsafe(&raw const (*&mut pair1).1),
+    );
     pair2.0 = ((pair2.0) * (10));
     pair2.1 = ((pair2.1) * (10));
     assert!(((pair2.0) == (10)));
@@ -275,10 +274,13 @@ unsafe fn main_0() -> i32 {
     assert!(((pair1.0) == (1)));
     assert!(((pair1.1) == (2)));
     let mut pair3: (Vec<i32>, i32) = (Vec::from_fn(0_usize, |_| 0_i32), 0);
-    let mut pair4: (Vec<i32>, i32) = pair3.clone();
+    let mut pair4: (Vec<i32>, i32) = (
+        copy_constructed_unsafe(&raw const (*&mut pair3).0),
+        copy_constructed_unsafe(&raw const (*&mut pair3).1),
+    );
     {
-        let __a1 = 1;
-        pair4.0.push(__a1)
+        let mut __tmp_1: i32 = 1;
+        pair4.0.push_moved(&mut __tmp_1)
     };
     pair4.1 = 1;
     assert!(((pair4.0.len()) == (1_usize)));
@@ -308,7 +310,7 @@ unsafe fn main_0() -> i32 {
     assert!(((b2.w) == (2)));
     let mut v4: Vec<i32> = Vec::new();
     {
-        v4 = v2.clone();
+        v4.assign_from(&mut v2);
     };
     {
         let mut i: i32 = 0;

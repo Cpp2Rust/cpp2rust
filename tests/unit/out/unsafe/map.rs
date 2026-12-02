@@ -344,8 +344,8 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) > (30_u32)) {
             'for_body: {
                 {
-                    let __a1 = (i as i32);
-                    indexes.push(__a1)
+                    let mut __tmp_24: i32 = (i as i32);
+                    indexes.push_moved(&mut __tmp_24)
                 };
             }
             i.prefix_dec();
@@ -356,8 +356,8 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) > (60_u32)) {
             'for_body: {
                 {
-                    let __a1 = (i as i32);
-                    indexes.push(__a1)
+                    let mut __tmp_25: i32 = (i as i32);
+                    indexes.push_moved(&mut __tmp_25)
                 };
             }
             i.prefix_dec();
@@ -368,8 +368,8 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) > (0_u32)) {
             'for_body: {
                 {
-                    let __a1 = (i as i32);
-                    indexes.push(__a1)
+                    let mut __tmp_26: i32 = (i as i32);
+                    indexes.push_moved(&mut __tmp_26)
                 };
             }
             i.prefix_dec();
@@ -400,24 +400,24 @@ unsafe fn main_0() -> i32 {
     assert!(!(not_inserted.1));
     assert!((((*not_inserted.0.iter_deref()).1) == (2)));
     m3.emplace(match ((&mut (4, 5) as *mut (i32, i32)),) {
-        (__tmp_24,) => ((*&mut (*__tmp_24).0), (*&mut (*__tmp_24).1)),
+        (__tmp_27,) => ((*&mut (*__tmp_27).0), (*&mut (*__tmp_27).1)),
     });
     assert!(((m3.len()) == (2_usize)));
     {
-        let mut __tmp_25: i32;
+        let mut __tmp_28: i32;
         assert!(
             ((*{
-                __tmp_25 = 1;
-                &raw mut (*m3.subscript_move(&mut __tmp_25, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                __tmp_28 = 1;
+                &raw mut (*m3.subscript_move(&mut __tmp_28, |__k| cpp_move_unsafe!(__k), || 0_i32))
             }) == (2))
         )
     };
     {
-        let mut __tmp_26: i32;
+        let mut __tmp_29: i32;
         assert!(
             ((*{
-                __tmp_26 = 4;
-                &raw mut (*m3.subscript_move(&mut __tmp_26, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                __tmp_29 = 4;
+                &raw mut (*m3.subscript_move(&mut __tmp_29, |__k| cpp_move_unsafe!(__k), || 0_i32))
             }) == (5))
         )
     };
@@ -434,11 +434,11 @@ unsafe fn main_0() -> i32 {
     let mut tried_new: (UnsafeBidirectionalIterator<(i32, i32)>, bool) = m3.try_emplace(key8, || 9);
     assert!(((tried_new.1) as bool));
     {
-        let mut __tmp_27: i32;
+        let mut __tmp_30: i32;
         assert!(
             ((*{
-                __tmp_27 = 8;
-                &raw mut (*m3.subscript_move(&mut __tmp_27, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                __tmp_30 = 8;
+                &raw mut (*m3.subscript_move(&mut __tmp_30, |__k| cpp_move_unsafe!(__k), || 0_i32))
             }) == (9))
         )
     };
@@ -447,17 +447,17 @@ unsafe fn main_0() -> i32 {
     let mut point_new: (UnsafeBidirectionalIterator<(i32, Point)>, bool) =
         points.try_emplace(key1, || {
             let mut __v: Point = <Point>::zero_init();
-            Point::construct_1(&mut __v, { 3 }, { 4 });
+            Point::construct_1(&mut __v, 3, 4);
             __v
         });
     assert!(((point_new.1) as bool));
     {
-        let mut __tmp_28: i32;
+        let mut __tmp_31: i32;
         assert!(
             (({
-                __tmp_28 = 1;
+                __tmp_31 = 1;
                 (*points.subscript_move(
-                    &mut __tmp_28,
+                    &mut __tmp_31,
                     |__k| cpp_move_unsafe!(__k),
                     || <Point>::default(),
                 ))
@@ -466,12 +466,12 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_29: i32;
+        let mut __tmp_32: i32;
         assert!(
             (({
-                __tmp_29 = 1;
+                __tmp_32 = 1;
                 (*points.subscript_move(
-                    &mut __tmp_29,
+                    &mut __tmp_32,
                     |__k| cpp_move_unsafe!(__k),
                     || <Point>::default(),
                 ))
@@ -481,16 +481,16 @@ unsafe fn main_0() -> i32 {
     };
     points.emplace((key8, {
         let mut __v: Point = <Point>::zero_init();
-        Point::construct_1(&mut __v, { 5 }, { 6 });
+        Point::construct_1(&mut __v, 5, 6);
         __v
     }));
     {
-        let mut __tmp_30: i32;
+        let mut __tmp_33: i32;
         assert!(
             (({
-                __tmp_30 = 8;
+                __tmp_33 = 8;
                 (*points.subscript_move(
-                    &mut __tmp_30,
+                    &mut __tmp_33,
                     |__k| cpp_move_unsafe!(__k),
                     || <Point>::default(),
                 ))
@@ -499,12 +499,12 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        let mut __tmp_31: i32;
+        let mut __tmp_34: i32;
         assert!(
             (({
-                __tmp_31 = 8;
+                __tmp_34 = 8;
                 (*points.subscript_move(
-                    &mut __tmp_31,
+                    &mut __tmp_34,
                     |__k| cpp_move_unsafe!(__k),
                     || <Point>::default(),
                 ))
@@ -553,23 +553,23 @@ unsafe fn main_0() -> i32 {
     ptr_key = (&mut pk1 as *mut i32);
     assert!(((*ptr_counts.subscript(&ptr_key, || 0_i32)) == (1)));
     {
-        let mut __tmp_32: *mut i32;
+        let mut __tmp_35: *mut i32;
         (*{
-            __tmp_32 = (&mut pk2 as *mut i32);
+            __tmp_35 = (&mut pk2 as *mut i32);
             &raw mut (*ptr_counts.subscript_move(
-                &mut __tmp_32,
+                &mut __tmp_35,
                 |__k| cpp_move_unsafe!(__k),
                 || 0_i32,
             ))
         }) += 1
     };
     {
-        let mut __tmp_33: *mut i32;
+        let mut __tmp_36: *mut i32;
         assert!(
             ((*{
-                __tmp_33 = (&mut pk2 as *mut i32);
+                __tmp_36 = (&mut pk2 as *mut i32);
                 &raw mut (*ptr_counts.subscript_move(
-                    &mut __tmp_33,
+                    &mut __tmp_36,
                     |__k| cpp_move_unsafe!(__k),
                     || 0_i32,
                 ))
@@ -580,51 +580,51 @@ unsafe fn main_0() -> i32 {
     {
         let mut t: UnsafeMap<i64, (i64, i32)> = UnsafeMap::new();
         {
-            let mut __tmp_34: i64;
+            let mut __tmp_37: i64;
             (*{
-                __tmp_34 = 1_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_34, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                __tmp_37 = 1_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_37, |__k| cpp_move_unsafe!(__k), || 0_i32))
             }) = 5
         };
         {
-            let mut __tmp_35: i64;
+            let mut __tmp_38: i64;
             (*{
-                __tmp_35 = 2_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_35, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                __tmp_38 = 2_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_38, |__k| cpp_move_unsafe!(__k), || 0_i32))
             }) += 3
         };
         {
-            let mut __tmp_36: i64;
+            let mut __tmp_39: i64;
             (*{
-                __tmp_36 = 3_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_36, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                __tmp_39 = 3_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_39, |__k| cpp_move_unsafe!(__k), || 0_i32))
             })
             .postfix_inc()
         };
         let r: *mut i32 = {
-            let mut __tmp_37: i64;
+            let mut __tmp_40: i64;
             &mut (*{
-                __tmp_37 = 1_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_37, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                __tmp_40 = 1_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_40, |__k| cpp_move_unsafe!(__k), || 0_i32))
             })
         };
         (*r) = 6;
         let mut p: *mut i32 = {
-            let mut __tmp_38: i64;
+            let mut __tmp_41: i64;
             (&mut (*{
-                __tmp_38 = 2_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_38, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                __tmp_41 = 2_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_41, |__k| cpp_move_unsafe!(__k), || 0_i32))
             }) as *mut i32)
         };
         (*p) = 4;
         {
-            let mut __tmp_39: i64;
+            let mut __tmp_42: i64;
             (unsafe {
                 inc_2(
                     &mut (*{
-                        __tmp_39 = 3_i64;
+                        __tmp_42 = 3_i64;
                         &raw mut (*t.subscript_move(
-                            &mut __tmp_39,
+                            &mut __tmp_42,
                             |__k| cpp_move_unsafe!(__k),
                             || 0_i32,
                         ))
@@ -633,61 +633,61 @@ unsafe fn main_0() -> i32 {
             })
         };
         {
-            let mut __tmp_40: i64;
-            let mut __tmp_41: i64;
+            let mut __tmp_43: i64;
+            let mut __tmp_44: i64;
             {
                 let __a: *mut _ = {
-                    __tmp_40 = 1_i64;
-                    &mut (*t.subscript_move(&mut __tmp_40, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                    __tmp_43 = 1_i64;
+                    &mut (*t.subscript_move(&mut __tmp_43, |__k| cpp_move_unsafe!(__k), || 0_i32))
                 };
                 let __b: *mut _ = {
-                    __tmp_41 = 2_i64;
-                    &mut (*t.subscript_move(&mut __tmp_41, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                    __tmp_44 = 2_i64;
+                    &mut (*t.subscript_move(&mut __tmp_44, |__k| cpp_move_unsafe!(__k), || 0_i32))
                 };
                 SwappableUnsafe::swap(&mut *__a, __b)
             }
         };
         let mut x: i32 = {
-            let mut __tmp_42: i64;
-            let mut __tmp_43: i64;
+            let mut __tmp_45: i64;
+            let mut __tmp_46: i64;
             ((*{
-                __tmp_42 = 1_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_42, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                __tmp_45 = 1_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_45, |__k| cpp_move_unsafe!(__k), || 0_i32))
             }) + (*{
-                __tmp_43 = 2_i64;
-                &raw mut (*t.subscript_move(&mut __tmp_43, |__k| cpp_move_unsafe!(__k), || 0_i32))
+                __tmp_46 = 2_i64;
+                &raw mut (*t.subscript_move(&mut __tmp_46, |__k| cpp_move_unsafe!(__k), || 0_i32))
             }))
         };
         assert!(
             ((((x) == (10))
                 && ({
-                    let mut __tmp_44: i64;
+                    let mut __tmp_47: i64;
                     ((*{
-                        __tmp_44 = 1_i64;
+                        __tmp_47 = 1_i64;
                         &raw mut (*t.subscript_move(
-                            &mut __tmp_44,
+                            &mut __tmp_47,
                             |__k| cpp_move_unsafe!(__k),
                             || 0_i32,
                         ))
                     }) == (4))
                 }))
                 && ({
-                    let mut __tmp_45: i64;
+                    let mut __tmp_48: i64;
                     ((*{
-                        __tmp_45 = 2_i64;
+                        __tmp_48 = 2_i64;
                         &raw mut (*t.subscript_move(
-                            &mut __tmp_45,
+                            &mut __tmp_48,
                             |__k| cpp_move_unsafe!(__k),
                             || 0_i32,
                         ))
                     }) == (6))
                 }))
                 && ({
-                    let mut __tmp_46: i64;
+                    let mut __tmp_49: i64;
                     ((*{
-                        __tmp_46 = 3_i64;
+                        __tmp_49 = 3_i64;
                         &raw mut (*t.subscript_move(
-                            &mut __tmp_46,
+                            &mut __tmp_49,
                             |__k| cpp_move_unsafe!(__k),
                             || 0_i32,
                         ))

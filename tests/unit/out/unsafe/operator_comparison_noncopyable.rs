@@ -62,12 +62,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: S = <S>::zero_init();
-    S::construct(&mut a, { 1 });
-    let mut b: S = <S>::zero_init();
-    S::construct(&mut b, { 2 });
-    let mut c: S = <S>::zero_init();
-    S::construct(&mut c, { 1 });
+    object_unsafe!(a, S(1));
+    object_unsafe!(b, S(2));
+    object_unsafe!(c, S(1));
     assert!(
         (unsafe {
             let _x: *const S = &a;

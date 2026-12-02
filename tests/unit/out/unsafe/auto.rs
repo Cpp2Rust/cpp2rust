@@ -18,12 +18,12 @@ unsafe fn main_0() -> i32 {
     let mut x3: u32 = 4_u32;
     let mut v: Vec<i32> = Vec::new();
     {
-        let __a1 = 1;
-        v.push(__a1)
+        let mut __tmp_0: i32 = 1;
+        v.push_moved(&mut __tmp_0)
     };
     {
-        let __a1 = 2;
-        v.push(__a1)
+        let mut __tmp_1: i32 = 2;
+        v.push_moved(&mut __tmp_1)
     };
     let mut sum: i32 = 0;
     'loop_: for elem in IterRange::new(v.begin(), v.end()) {

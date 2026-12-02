@@ -48,21 +48,26 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut arr: [NonCopy; 3] = std::array::from_fn::<_, 3, _>(|_| {
-        let __v: Value<NonCopy> = Rc::new(RefCell::new(<NonCopy>::zero_init()));
-        DefaultConstructible::default_constructor(&__v.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    let arr: Value<Box<[NonCopy]>> = Rc::new(RefCell::new(Box::new(
+        std::array::from_fn::<_, 3, _>(|_| {
+            let __v: Value<NonCopy> = Rc::new(RefCell::new(<NonCopy>::zero_init()));
+            DefaultConstructible::default_constructor(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }),
+    )));
+    (*arr.borrow_mut())[(0) as usize].tag = 7;
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));
+        MoveConstructible::push_moved(
+            &field_ref!(arr.decay().offset(1), data).as_pointer(),
+            __tmp_0.as_pointer(),
+        )
     });
-    arr[(0) as usize].tag = 7;
-    {
-        let __a1 = 42;
-        arr[(1) as usize].data.push(__a1)
-    };
-    assert!((arr[(0) as usize].tag == 7));
-    assert!((arr[(1) as usize].data.len() == 1_usize));
-    assert!((arr[(1) as usize].data[0_usize] == 42));
-    assert!((arr[(2) as usize].tag == 0));
-    assert!((arr[(2) as usize].data.len() == 0_usize));
+    assert!(({ (*arr.borrow())[(0) as usize].tag } == 7));
+    assert!(({ ((*arr.borrow())[(1) as usize].data.len() == 1_usize) }));
+    assert!(((vec_elem!(arr.decay().offset(1), data, 0_usize).read()) == 42));
+    assert!(({ (*arr.borrow())[(2) as usize].tag } == 0));
+    assert!(({ ((*arr.borrow())[(2) as usize].data.len() == 0_usize) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

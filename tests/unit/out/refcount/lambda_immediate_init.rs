@@ -91,8 +91,7 @@ fn main_0() -> i32 {
         }) == 237)
     );
     assert!((({ pick_0(1,) }) == 1));
-    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    DefaultConstructible::default_constructor(&s.as_pointer());
+    object!(s, S);
     assert!(({ (*s.borrow()).k } == 4));
     assert!((g_1.with(|rc| *rc.borrow()) == 10));
     let a: Value<i32> = Rc::new(RefCell::new(2));

@@ -16,17 +16,7 @@ thread_local!(
     pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    CppFrom,
-    DefaultInitializable,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -57,17 +47,9 @@ impl CppEq for Key {
             && !(KeyImpl::operator_lt(__rhs, __lhs.clone()))
     }
 }
-impl Clone for Key {
-    fn clone(&self) -> Self {
-        let __src: Value<Key> = Rc::new(RefCell::new(Key { k: self.k.clone() }));
-        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
 pub fn make_key_3(this: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
-    KeyImpl::construct(&this, { k });
+    KeyImpl::construct(&this, k);
     return;
 }
 pub fn main() {
@@ -77,12 +59,9 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut ok: bool = true;
     let m: Value<Map<Key, (Value<Key>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let a: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-    KeyImpl::construct(&a.as_pointer(), { 1 });
-    let b: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-    KeyImpl::construct(&b.as_pointer(), { 2 });
-    let c: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-    KeyImpl::construct(&c.as_pointer(), { 3 });
+    object!(a, Key(1));
+    object!(b, Key(2));
+    object!(c, Key(3));
     match (a.as_pointer(),) {
         (__tmp_0,) => ({ (*m.borrow_mut()).subscript(__tmp_0, || 0_i32) }),
     }
@@ -224,7 +203,7 @@ fn main_0() -> i32 {
     {
         let __tmp_12: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
         match ({
-            KeyImpl::construct(&__tmp_12.as_pointer(), { 0 });
+            KeyImpl::construct(&__tmp_12.as_pointer(), 0);
             __tmp_12.as_pointer()
         },)
         {
@@ -254,7 +233,8 @@ fn main_0() -> i32 {
             } == { (first).clone() }) as i32))
             != 0
     };
-    let n: Value<Map<Key, (Value<Key>, Value<i32>)>> = Rc::new(RefCell::new((*m.borrow()).clone()));
+    let n: Value<Map<Key, (Value<Key>, Value<i32>)>> =
+        Rc::new(RefCell::new(copy_constructed(m.as_pointer())));
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == (2 + 5)) as i32)) != 0 };
     ok = {
         ((ok as i32)

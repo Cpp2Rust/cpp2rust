@@ -26,16 +26,14 @@ pub struct p1_template_constructor_from_own_type_Probe {
     pub value: i32,
 }
 pub fn test_0() {
-    let probe: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
-        <p1_template_constructor_from_own_type_Probe>::zero_init(),
-    ));
-    p1_template_constructor_from_own_type_ProbeImpl::construct_2(&probe.as_pointer(), { 22 });
-    let converted: Value<p1_template_constructor_from_own_type_Probe> = Rc::new(RefCell::new(
-        <p1_template_constructor_from_own_type_Probe>::zero_init(),
-    ));
-    p1_template_constructor_from_own_type_ProbeImpl::construct_1(&converted.as_pointer(), {
-        probe.as_pointer()
-    });
+    object!(
+        probe,
+        p1_template_constructor_from_own_type_Probe::construct_2(22)
+    );
+    object!(
+        converted,
+        p1_template_constructor_from_own_type_Probe::construct_1(probe.as_pointer())
+    );
     assert!(({ (*converted.borrow()).value } == 23));
 }
 pub fn main() {

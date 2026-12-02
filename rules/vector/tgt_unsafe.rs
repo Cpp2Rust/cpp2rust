@@ -109,9 +109,8 @@ fn f72<T1>(a0: &mut Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
     a0.begin()
 }
 
-unsafe fn f73<T1: MoveConstructibleUnsafe>(a0: &mut Vec<T1>, a1: &mut T1) {
-    let __a1 = move_constructed_unsafe(&mut *a1);
-    a0.push(__a1)
+unsafe fn f73<T1: MoveConstructibleUnsafe>(a0: &mut Vec<T1>, a1: *mut T1) {
+    a0.push_moved(a1)
 }
 
 fn f74<T1: DefaultConstructibleUnsafe>(a0: &mut Vec<T1>, a1: usize) {
@@ -127,24 +126,23 @@ fn f76<T1>(a0: &mut Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
 }
 
 // The insertion may reallocate, so a1 may no longer point into a0.
-fn f77<T1>(a0: &mut Vec<T1>, a1: UnsafeRandomAccessIterator<T1>, a2: T1) -> UnsafeRandomAccessIterator<T1> {
+unsafe fn f77<T1: MoveConstructibleUnsafe>(a0: &mut Vec<T1>, a1: UnsafeRandomAccessIterator<T1>, a2: *mut T1) -> UnsafeRandomAccessIterator<T1> {
     let pos = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
-    UnsafeRandomAccessIterator::Vec(a0.insert_mut(pos, a2))
+    UnsafeRandomAccessIterator::Vec(a0.insert_mut(pos, move_constructed_unsafe(&mut *a2)))
 }
 
-fn f78<T1: Clone>(a0: usize, a1: T1) -> Vec<T1> {
-    vec![a1; a0]
+unsafe fn f78<T1: CopyConstructibleUnsafe>(a0: usize, a1: *const T1) -> Vec<T1> {
+    Vec::from_fn(a0, |_| copy_constructed_unsafe(a1))
 }
 
 // The insertion may reallocate, so a1 may no longer point into a0.
-fn f79<T1>(a0: &mut Vec<T1>, a1: UnsafeRandomAccessIterator<T1>, a2: T1) -> UnsafeRandomAccessIterator<T1> {
+unsafe fn f79<T1: CopyConstructibleUnsafe>(a0: &mut Vec<T1>, a1: UnsafeRandomAccessIterator<T1>, a2: *const T1) -> UnsafeRandomAccessIterator<T1> {
     let pos = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
-    UnsafeRandomAccessIterator::Vec(a0.insert_mut(pos, a2))
+    UnsafeRandomAccessIterator::Vec(a0.insert_mut(pos, copy_constructed_unsafe(a2)))
 }
 
-fn f80<T1: Clone>(a0: &mut Vec<T1>, a1: T1) {
-    let a0_clone = a1.clone();
-    a0.push(a0_clone)
+unsafe fn f80<T1: CopyConstructibleUnsafe>(a0: &mut Vec<T1>, a1: *const T1) {
+    a0.push_copied(a1)
 }
 
 fn f91<T1>(a0: Vec<T1>) -> Vec<T1> {
@@ -203,11 +201,18 @@ unsafe fn f101<T1: CppFromUnsafe<T4>, T2, T3: UnsafeCppInputIterator<T4>, T4>(
     UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr().add(__off))
 }
 
-fn f102<T1: Clone>(a0: &mut Vec<T1>, a1: usize, a2: T1) {
-    a0.resize(a1, a2)
+// The value is copied before the vector grows, as a2 may point into it.
+unsafe fn f102<T1: CopyConstructibleUnsafe>(a0: &mut Vec<T1>, a1: usize, a2: *const T1) {
+    if a1 <= a0.len() {
+        a0.truncate(a1);
+        return;
+    }
+    let __a2: T1 = copy_constructed_unsafe(a2);
+    a0.resize_with(a1 - 1, || copy_constructed_unsafe(&__a2));
+    a0.push(__a2)
 }
 
-unsafe fn f103<'a, T1: Clone>(a0: &'a mut Vec<T1>, a1: &mut Vec<T1>) -> &'a mut Vec<T1> {
+unsafe fn f103<'a, T1>(a0: &'a mut Vec<T1>, a1: &mut Vec<T1>) -> &'a mut Vec<T1> {
     *a0 = move_constructed_unsafe(&mut *a1);
     a0
 }
@@ -216,8 +221,8 @@ fn f104<T1>(a0: Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
     a0.end()
 }
 
-fn f105<T1: Clone>(a0: &mut Vec<T1>, a1: Vec<T1>) -> &mut Vec<T1> {
-    *a0 = a1.clone();
+unsafe fn f105<'a, T1: CopyConstructibleUnsafe>(a0: &'a mut Vec<T1>, a1: *const Vec<T1>) -> &'a mut Vec<T1> {
+    a0.assign_from(a1);
     a0
 }
 
@@ -229,8 +234,8 @@ unsafe fn f108<T1>(a0: &mut Vec<T1>) -> Vec<T1> {
     move_constructed_unsafe(&mut *a0)
 }
 
-fn f110<T1: Clone>(a0: Vec<T1>) -> Vec<T1> {
-    a0.clone()
+unsafe fn f110<T1: CopyConstructibleUnsafe>(a0: *const Vec<T1>) -> Vec<T1> {
+    copy_constructed_unsafe(a0)
 }
 
 fn f114<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {
@@ -241,9 +246,9 @@ fn f122<T1>(a0: &mut Vec<T1>, init: T1) {
     a0.push(init)
 }
 
-unsafe fn f115<T1: Clone>(a0: &mut Vec<T1>, a1: UnsafeRandomAccessIterator<T1>, a2: usize, a3: T1) -> UnsafeRandomAccessIterator<T1> {
+unsafe fn f115<T1: CopyConstructibleUnsafe>(a0: &mut Vec<T1>, a1: UnsafeRandomAccessIterator<T1>, a2: usize, a3: *const T1) -> UnsafeRandomAccessIterator<T1> {
     let __off = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
-    a0.splice(__off..__off, std::iter::repeat_n(a3, a2));
+    a0.splice(__off..__off, (0..a2).map(|_| copy_constructed_unsafe(a3)).collect::<Vec<T1>>());
     UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr().add(__off))
 }
 

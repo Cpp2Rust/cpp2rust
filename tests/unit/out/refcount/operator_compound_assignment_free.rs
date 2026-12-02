@@ -83,33 +83,31 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 6_u32 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 4_u32 }));
-    ({ operator_add_assign_0(a.as_pointer(), b.as_pointer()) });
+    operator_add_assign_0(a.as_pointer(), b.as_pointer());
     assert!(({ (*a.borrow()).v } == 10_u32));
-    ({ operator_sub_assign_1(a.as_pointer(), b.as_pointer()) });
+    operator_sub_assign_1(a.as_pointer(), b.as_pointer());
     assert!(({ (*a.borrow()).v } == 6_u32));
-    ({ operator_mul_assign_2(a.as_pointer(), b.as_pointer()) });
+    operator_mul_assign_2(a.as_pointer(), b.as_pointer());
     assert!(({ (*a.borrow()).v } == 24_u32));
-    ({ operator_div_assign_3(a.as_pointer(), b.as_pointer()) });
+    operator_div_assign_3(a.as_pointer(), b.as_pointer());
     assert!(({ (*a.borrow()).v } == 6_u32));
-    ({ operator_rem_assign_4(a.as_pointer(), b.as_pointer()) });
+    operator_rem_assign_4(a.as_pointer(), b.as_pointer());
     assert!(({ (*a.borrow()).v } == 2_u32));
-    ({ operator_bitor_assign_6(a.as_pointer(), b.as_pointer()) });
+    operator_bitor_assign_6(a.as_pointer(), b.as_pointer());
     assert!(({ (*a.borrow()).v } == 6_u32));
-    ({ operator_bitand_assign_5(a.as_pointer(), b.as_pointer()) });
+    operator_bitand_assign_5(a.as_pointer(), b.as_pointer());
     assert!(({ (*a.borrow()).v } == 4_u32));
-    ({ operator_bitxor_assign_7(a.as_pointer(), b.as_pointer()) });
+    operator_bitxor_assign_7(a.as_pointer(), b.as_pointer());
     assert!(({ (*a.borrow()).v } == 0_u32));
     (*a.borrow_mut()).v = 3_u32;
-    ({ operator_shl_assign_8(a.as_pointer(), 2) });
+    operator_shl_assign_8(a.as_pointer(), 2);
     assert!(({ (*a.borrow()).v } == 12_u32));
-    ({ operator_shr_assign_9(a.as_pointer(), 1) });
+    operator_shr_assign_9(a.as_pointer(), 1);
     assert!(({ (*a.borrow()).v } == 6_u32));
-    ({
-        operator_add_assign_0(
-            ({ operator_add_assign_0(a.as_pointer(), b.as_pointer()) }),
-            b.as_pointer(),
-        )
-    });
+    operator_add_assign_0(
+        ({ operator_add_assign_0(a.as_pointer(), b.as_pointer()) }),
+        b.as_pointer(),
+    );
     assert!(({ (*a.borrow()).v } == 14_u32));
     return 0;
 }

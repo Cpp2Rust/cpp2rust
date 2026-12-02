@@ -73,7 +73,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_0: i32;
         {
-            let __a1 = 8;
+            let mut __tmp_1: i32 = 8;
             (*{
                 __tmp_0 = 1;
                 &raw mut (*m.subscript_move(
@@ -82,16 +82,16 @@ unsafe fn main_0() -> i32 {
                     || Default::default(),
                 ))
             })
-            .push(__a1)
+            .push_moved(&mut __tmp_1)
         }
     };
     {
-        let mut __tmp_1: i32;
+        let mut __tmp_2: i32;
         assert!(
             ((*(*{
-                __tmp_1 = 1;
+                __tmp_2 = 1;
                 &raw mut (*m.subscript_move(
-                    &mut __tmp_1,
+                    &mut __tmp_2,
                     |__k| cpp_move_unsafe!(__k),
                     || Default::default(),
                 ))

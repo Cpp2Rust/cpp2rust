@@ -66,6 +66,20 @@ static Counted make(int v) {
   return std::move(c);
 }
 
+struct SelfPtr {
+  SelfPtr *self;
+  SelfPtr() : self(this) {}
+  SelfPtr(const SelfPtr &) : self(this) {}
+  SelfPtr(SelfPtr &&) : self(this) {}
+};
+
+struct EmptyBase {};
+
+struct Derived : EmptyBase {
+  Counted c;
+  Derived() : c(20) {}
+};
+
 int main() {
   Counted a(1);
   Counted b(a);
@@ -129,5 +143,25 @@ int main() {
   Tracked t3(ct);
   touch(&ct);
   assert(ct.copied_from == 2);
+  int before = copies;
+  Derived der;
+  Derived der2 = der;
+  assert(der2.c.v == 20 && copies == before + 1);
+
+  std::vector<Counted> range(vec.begin(), vec.end());
+  assert(range[0].v == 1 && copies == before + 2);
+
+  std::vector<SelfPtr> selfs;
+  selfs.reserve(2);
+  selfs.push_back(SelfPtr());
+  SelfPtr self_src;
+  selfs.push_back(self_src);
+  assert(selfs[0].self == &selfs[0] && selfs[1].self == &selfs[1]);
+
+  std::vector<Counted> temps;
+  temps.reserve(1);
+  temps.push_back(Counted(30));
+  assert(temps[0].v == 30 && copies == before + 3);
+
   return 0;
 }

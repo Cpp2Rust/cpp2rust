@@ -137,25 +137,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
-    NoCopyImpl::construct(&a.as_pointer(), { 1 });
-    let b: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
-    MoveConstructible::move_constructor(&b.as_pointer(), { a.as_pointer() });
+    object!(a, NoCopy(1));
+    object!(b, NoCopy, Moved(a.as_pointer()));
     assert!(({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0));
-    ({ MoveAssignable::move_assign(&a.as_pointer(), b.as_pointer()) });
+    assign!(a = Moved(b));
     assert!(({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0));
     ({ bump_0((a.as_pointer())) });
     assert!(({ (*a.borrow()).v } == 2));
-    let p: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
-    DefaultConstructible::default_constructor(&p.as_pointer());
+    object!(p, PrivateCopy);
     (*p.borrow_mut()).v = 3;
-    let q: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
-    MoveConstructible::move_constructor(&q.as_pointer(), { p.as_pointer() });
+    object!(q, PrivateCopy, Moved(p.as_pointer()));
     assert!(({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0));
-    ({ MoveAssignable::move_assign(&p.as_pointer(), q.as_pointer()) });
+    assign!(p = Moved(q));
     assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
-    let im: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
-    DefaultConstructible::default_constructor(&im.as_pointer());
+    object!(im, Immovable);
     (*im.borrow_mut()).v = 4;
     ({ bump_ref_1(im.as_pointer()) });
     let mut pim: Ptr<Immovable> = (im.as_pointer());
@@ -163,21 +158,18 @@ fn main_0() -> i32 {
     let c: Value<Container> = Rc::new(RefCell::new(Container {
         inner: {
             let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
-            NoCopyImpl::construct(&__v.as_pointer(), { 6 });
+            NoCopyImpl::construct(&__v.as_pointer(), 6);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         tag: 7,
     }));
-    let d: Value<Container> = Rc::new(RefCell::new(<Container>::zero_init()));
-    MoveConstructible::move_constructor(&d.as_pointer(), { c.as_pointer() });
+    object!(d, Container, Moved(c.as_pointer()));
     assert!(
         (({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
             && ({ (*c.borrow()).inner.v } == 0)
     );
-    let h: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::zero_init()));
-    DefaultConstructible::default_constructor(&h.as_pointer());
-    let h2: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::zero_init()));
-    MoveConstructible::move_constructor(&h2.as_pointer(), { h.as_pointer() });
+    object!(h, VecHolder);
+    object!(h2, VecHolder, Moved(h.as_pointer()));
     assert!(({ ((*h2.borrow()).items.len() == 0_usize) }));
     return 0;
 }

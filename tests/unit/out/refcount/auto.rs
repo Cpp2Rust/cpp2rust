@@ -15,14 +15,14 @@ fn main_0() -> i32 {
     let mut x2: i16 = 2_i16;
     let mut x3: u32 = 4_u32;
     let v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let __a1 = 1;
-        (*v.borrow_mut()).push(__a1)
-    };
-    {
-        let __a1 = 2;
-        (*v.borrow_mut()).push(__a1)
-    };
+    ({
+        let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_0.as_pointer())
+    });
+    ({
+        let __tmp_1: Value<i32> = Rc::new(RefCell::new(2));
+        MoveConstructible::push_moved(&v.as_pointer(), __tmp_1.as_pointer())
+    });
     let mut sum: i32 = 0;
     'loop_: for elem in IterRange::new(v.decay().begin(), v.decay().end()) {
         let mut elem: i32 = (elem.iter_deref().read());

@@ -26,13 +26,9 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
     pub amount: i32,
 }
 pub fn test_0() {
-    let object: Value<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> =
-        Rc::new(RefCell::new(
-            <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>::zero_init(),
-        ));
-    p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl::construct(
-        &object.as_pointer(),
-        { 4 },
+    object!(
+        object,
+        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter(4)
     );
     assert!(({ (*object.borrow()).amount } == 5));
     assert!(

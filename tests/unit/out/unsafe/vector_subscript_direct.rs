@@ -51,8 +51,8 @@ impl DefaultConstructibleUnsafe for Holder {
 }
 pub unsafe fn push_and_index_0(v: *mut Vec<i32>) -> i32 {
     {
-        let __a1 = 42;
-        (*v).push(__a1)
+        let mut __tmp_0: i32 = 42;
+        (*v).push_moved(&mut __tmp_0)
     };
     return ((((*v).len()) as i32) - (1));
 }
@@ -109,13 +109,12 @@ unsafe fn main_0() -> i32 {
     (*p) = 9;
     assert!(((v[(2_usize)]) == (9)));
     assert!(((unsafe { sum_ref_1(&v,) }) == (((((3) + (0)) + (9)) + (42)) + (5))));
-    let mut h: Holder = <Holder>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut h);
+    object_unsafe!(h, Holder);
     h.values.resize_with(2_usize, || 0_i32);
     h.values[(1_usize)] = 6;
     {
-        let __a1 = (Point { x: 1, y: 2 });
-        h.points.push(__a1)
+        let mut __tmp_1: Point = Point { x: 1, y: 2 };
+        h.points.push_moved((&mut __tmp_1))
     };
     h.points[(0_usize)].y = 5;
     assert!(((h.values[(1_usize)]) == (6)));
@@ -128,13 +127,11 @@ unsafe fn main_0() -> i32 {
     q.x = 0;
     assert!(((h.points[(0_usize)].x) == (7)));
     let mut grid: Vec<Vec<i32>> = Vec::new();
-    {
-        let __a1 = vec![0; 3_usize];
-        grid.push(__a1)
+    match ((&mut Vec::from_fn(3_usize, |_| copy_constructed_unsafe(&mut 0)) as *mut Vec<i32>),) {
+        (__tmp_2,) => grid.push_moved(__tmp_2),
     };
-    {
-        let __a1 = vec![0; 3_usize];
-        grid.push(__a1)
+    match ((&mut Vec::from_fn(3_usize, |_| copy_constructed_unsafe(&mut 0)) as *mut Vec<i32>),) {
+        (__tmp_3,) => grid.push_moved(__tmp_3),
     };
     grid[(1_usize)][(2_usize)] = 8;
     assert!(((grid[(1_usize)][(2_usize)]) == (8)) && ((grid[(0_usize)][(2_usize)]) == (0)));

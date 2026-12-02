@@ -30,11 +30,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    {
+    object!(s, S, |s| {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
-        SImpl::construct(&s.as_pointer(), { __tmp_0.as_pointer() })
-    };
+        SImpl::construct(s, __tmp_0.as_pointer())
+    });
     assert!((({ (*s.borrow()).r.clone() }.read()) == 5));
     return 0;
 }

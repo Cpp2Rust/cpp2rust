@@ -60,10 +60,6 @@ public:
                                      const clang::FunctionDecl *lt,
                                      const clang::FunctionDecl *cmp) override;
 
-  std::string GetShallowCopy(const clang::RecordDecl *decl,
-                             std::string_view src);
-  void AddCloneTrait(const clang::RecordDecl *decl) override;
-
   bool RecordImplementsClone(const clang::RecordDecl *decl) override;
 
   bool RecordDerivesClone(const clang::RecordDecl *decl);
@@ -86,6 +82,15 @@ public:
   bool ConvertOutOfLineMethod(clang::CXXMethodDecl *decl) override;
 
   const char *GetConstructorSelf() const override;
+
+  const char *GetObjectMacro() const override;
+
+  const char *GetAssignMacro() const override;
+
+  std::string ConvertObjectOperand(clang::Expr *expr, bool is_arrow) override;
+
+  std::string
+  GetAssignmentTraitSignature(const RecordTrait &trait) const override;
 
   const char *GetConstructorWrite() const override;
 
@@ -390,6 +395,8 @@ public:
   std::string ConvertMoveThroughPointer(clang::QualType type,
                                         const std::string &ptr) override;
 
+  std::string ConvertCopyThroughPointer(const std::string &ptr) override;
+
   std::string ConvertBorrowMut(clang::Expr *arg) override;
 
   // Whether the receiver of a method call translated by a rule is being
@@ -544,6 +551,10 @@ private:
 
   const RecordTraitSpelling &
   GetRecordTraitSpelling(const RecordTrait &trait) const override;
+
+  // The object operand of the assign macro being converted, until it is
+  // named instead of reached from its pointer.
+  const clang::Expr *object_operand_ = nullptr;
 
   bool IsBoxedType(clang::QualType type);
   bool IsVecType(clang::QualType type);

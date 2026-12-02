@@ -17,54 +17,52 @@ unsafe fn main_0() -> i32 {
     v.push_mut(Vec::new());
     v.push_mut(Vec::new());
     let mut row: Vec<Vec<libc::c_char>> = Vec::new();
+    match ((&mut std::slice::from_raw_parts(
+        c"a".as_ptr(),
+        (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1,
+    )
+    .to_vec() as *mut Vec<libc::c_char>),)
     {
-        let __a1 = std::slice::from_raw_parts(
-            c"a".as_ptr(),
-            (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1,
-        )
-        .to_vec();
-        row.push(__a1)
+        (__tmp_0,) => row.push_moved(__tmp_0),
     };
+    match ((&mut std::slice::from_raw_parts(
+        c"bc".as_ptr(),
+        (0..).take_while(|&i| *c"bc".as_ptr().add(i) != 0).count() + 1,
+    )
+    .to_vec() as *mut Vec<libc::c_char>),)
     {
-        let __a1 = std::slice::from_raw_parts(
-            c"bc".as_ptr(),
-            (0..).take_while(|&i| *c"bc".as_ptr().add(i) != 0).count() + 1,
-        )
-        .to_vec();
-        row.push(__a1)
+        (__tmp_1,) => row.push_moved(__tmp_1),
     };
     v[(0_usize)].push((row).clone());
+    match ((&mut std::slice::from_raw_parts(
+        c"def".as_ptr(),
+        (0..).take_while(|&i| *c"def".as_ptr().add(i) != 0).count() + 1,
+    )
+    .to_vec() as *mut Vec<libc::c_char>),)
     {
-        let __a1 = std::slice::from_raw_parts(
-            c"def".as_ptr(),
-            (0..).take_while(|&i| *c"def".as_ptr().add(i) != 0).count() + 1,
-        )
-        .to_vec();
-        row.push(__a1)
+        (__tmp_2,) => row.push_moved(__tmp_2),
     };
     v[(1_usize)].push((row).clone());
     v[(1_usize)].push_mut(Vec::new());
     match (
         (match ((&mut v[(1_usize)] as *mut Vec<Vec<Vec<libc::c_char>>>),) {
-            (__tmp_1,) => {
-                let __n = (*__tmp_1).len() - 1;
-                &raw mut (&mut (*__tmp_1))[__n]
+            (__tmp_4,) => {
+                let __n = (*__tmp_4).len() - 1;
+                &raw mut (&mut (*__tmp_4))[__n]
             }
         } as *mut Vec<Vec<libc::c_char>>),
+        (&mut {
+            let mut __tmp2 = v[(0_usize)][0][(1_usize)].clone();
+            __tmp2.pop();
+            __tmp2.extend_from_slice(::std::slice::from_raw_parts(
+                c"x".as_ptr(),
+                (0..).position(|i| *c"x".as_ptr().add(i) == 0).unwrap(),
+            ));
+            __tmp2.push(0);
+            __tmp2
+        } as *mut Vec<libc::c_char>),
     ) {
-        (__tmp_0,) => {
-            let __a1 = {
-                let mut __tmp2 = v[(0_usize)][0][(1_usize)].clone();
-                __tmp2.pop();
-                __tmp2.extend_from_slice(::std::slice::from_raw_parts(
-                    c"x".as_ptr(),
-                    (0..).position(|i| *c"x".as_ptr().add(i) == 0).unwrap(),
-                ));
-                __tmp2.push(0);
-                __tmp2
-            };
-            (*__tmp_0).push(__a1)
-        }
+        (__tmp_3, __tmp_5) => (*__tmp_3).push_moved(__tmp_5),
     };
     assert!(((v[(0_usize)][0].len()) == (2_usize)));
     assert!(
@@ -79,10 +77,10 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         (*match ((&mut v[(1_usize)] as *mut Vec<Vec<Vec<libc::c_char>>>),) {
-            (__tmp_2,) => {
+            (__tmp_6,) => {
                 {
-                    let __n = (*__tmp_2).len() - 1;
-                    &mut (&mut (*__tmp_2))[__n]
+                    let __n = (*__tmp_6).len() - 1;
+                    &mut (&mut (*__tmp_6))[__n]
                 }
             }
         })[(0_usize)]
@@ -94,7 +92,7 @@ unsafe fn main_0() -> i32 {
                 .to_vec()
             }
     );
-    let mut copy: Vec<Vec<Vec<Vec<libc::c_char>>>> = v.clone();
+    let mut copy: Vec<Vec<Vec<Vec<libc::c_char>>>> = copy_constructed_unsafe(&mut v);
     match (
         (&mut copy[(0_usize)][0][(0_usize)] as *mut Vec<libc::c_char>),
         (&mut std::slice::from_raw_parts(
@@ -103,16 +101,16 @@ unsafe fn main_0() -> i32 {
         )
         .to_vec() as *mut Vec<libc::c_char>),
     ) {
-        (__tmp_3, __tmp_4) => {
-            (*__tmp_3) = std::mem::replace(&mut (*__tmp_4), vec![0]);
+        (__tmp_7, __tmp_8) => {
+            (*__tmp_7) = std::mem::replace(&mut (*__tmp_8), vec![0]);
         }
     };
     (*match ((&mut v[(0_usize)][0][(1_usize)] as *mut Vec<libc::c_char>),) {
-        (__tmp_5,) => {
-            if 0_usize >= (*__tmp_5).len() - 1 {
+        (__tmp_9,) => {
+            if 0_usize >= (*__tmp_9).len() - 1 {
                 panic!("out of bounds access")
             }
-            &mut (&mut (*__tmp_5))[0_usize]
+            &mut (&mut (*__tmp_9))[0_usize]
         }
     }) = ('B' as libc::c_char);
     assert!(

@@ -12,11 +12,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let v1: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    let mut v2: Vec<i32> = Vec::from([1]);
-    {
-        let a0_clone = v2.clone();
-        (*v1.borrow_mut()).push(a0_clone)
-    };
+    let v2: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::from([1])));
+    CopyConstructible::push_copied(&v1.as_pointer(), v2.as_pointer());
     assert!(
         ({
             ((match ({

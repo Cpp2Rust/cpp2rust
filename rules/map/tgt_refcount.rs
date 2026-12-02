@@ -31,8 +31,10 @@ fn f5<T1, T2>() -> Map<T1, (Value<T1>, Value<T2>)> {
     Map::new()
 }
 
-fn f6<T1: CppLess + Clone + 'static, T2: Clone>(a0: Map<T1, (Value<T1>, Value<T2>)>) -> Map<T1, (Value<T1>, Value<T2>)> {
-    a0.clone()
+fn f6<T1: CppLess + CopyConstructible + ZeroInitialization + 'static, T2: CopyConstructible + ZeroInitialization + 'static>(
+    a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
+) -> Map<T1, (Value<T1>, Value<T2>)> {
+    copy_constructed(a0)
 }
 
 fn f7<T1: CppLess + 'static, T2>(a0: &mut Map<T1, (Value<T1>, Value<T2>)>, a1: Ptr<T1>) -> Ptr<T2> {
@@ -82,8 +84,11 @@ where
     a0
 }
 
-fn f26<T1: CppLess + Clone + 'static, T2: Clone + 'static>(a0: &mut Map<T1, (Value<T1>, Value<T2>)>, a1: Map<T1, (Value<T1>, Value<T2>)>) -> &mut Map<T1, (Value<T1>, Value<T2>)> {
-    *a0 = a1.clone();
+fn f26<T1: CppLess + CopyConstructible + ZeroInitialization + 'static, T2: CopyConstructible + ZeroInitialization + 'static>(
+    a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
+    a1: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
+) -> &mut Map<T1, (Value<T1>, Value<T2>)> {
+    *a0 = copy_constructed(a1);
     a0
 }
 

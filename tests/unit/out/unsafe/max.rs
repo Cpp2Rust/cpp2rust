@@ -18,13 +18,14 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
 }
 #[repr(C)]
 #[derive(
-    VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
     Default,
 )]
 #[memberwise(copy_assign)]
@@ -70,20 +71,11 @@ impl std::cmp::PartialEq for Bag {
     }
 }
 impl std::cmp::Eq for Bag {}
-impl Clone for Bag {
-    fn clone(&self) -> Self {
-        unsafe {
-            let mut __v: Bag = <Bag>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut __v, self as *const Bag);
-            __v
-        }
-    }
-}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }
 pub unsafe fn make_5(this: *mut Bag, mut n: i32) {
-    Bag::construct(&mut *this, { n });
+    Bag::construct(&mut *this, n);
     return;
 }
 pub fn main() {

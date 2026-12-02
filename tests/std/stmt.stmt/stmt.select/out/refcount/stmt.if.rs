@@ -18,7 +18,16 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, Movable)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
+)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
@@ -62,28 +71,6 @@ impl Destructible for LifetimeTracked {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Clone for LifetimeTracked {
-    fn clone(&self) -> Self {
-        let __src: Value<LifetimeTracked> = Rc::new(RefCell::new(LifetimeTracked {
-            uses: self.uses.clone(),
-        }));
-        let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
-impl Default for LifetimeTracked {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<LifetimeTracked> =
-                    Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 thread_local!(
     pub static then_runs_4: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
@@ -94,11 +81,7 @@ pub fn test_6() {
     ({ LifetimeTracked::reset() });
     let mut choice: i32 = 9;
     {
-        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        DefaultConstructible::default_constructor(&guard.as_pointer());
-        let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
-        });
+        object!(guard, LifetimeTracked);
         let mut choice: i32 = 0;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
@@ -114,11 +97,7 @@ pub fn test_6() {
     assert!((else_runs_5.with(|rc| *rc.borrow()) == 1));
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
     {
-        let guard: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        DefaultConstructible::default_constructor(&guard.as_pointer());
-        let _dtor_guard = std::mem::DropGuard::new(guard.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
-        });
+        object!(guard, LifetimeTracked);
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();

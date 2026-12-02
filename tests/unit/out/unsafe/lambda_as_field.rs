@@ -26,26 +26,9 @@ impl DestructibleUnsafe for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
         (unsafe { self.f.call() });
     }
 }
-impl Default for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    fn default() -> Self {
-        unsafe {
-            Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-                f: FnPtr::<fn()>::new(|| unsafe {
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut count_0)).postfix_inc();
-                }),
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    CopyableUnsafe,
-    Default,
+    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DefaultConstructibleUnsafe, CopyableUnsafe,
 )]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
@@ -132,6 +115,16 @@ impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
         unsafe { <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init() }
     }
 }
+pub unsafe fn wrap_0(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
+    return lambda_unsafe!(
+        {
+            let fn_: FnPtr<fn(i32) -> i32> = fn_.copy_from();
+        },
+        |mut x: i32| -> i32 {
+            return ((unsafe { fn_.call(x) }) + (1));
+        }
+    );
+}
 pub unsafe fn wrap_1(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
     return lambda_unsafe!(
         {
@@ -142,17 +135,7 @@ pub unsafe fn wrap_1(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
         }
     );
 }
-pub unsafe fn wrap_2(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
-    return lambda_unsafe!(
-        {
-            let fn_: FnPtr<fn(i32) -> i32> = fn_.copy_from();
-        },
-        |mut x: i32| -> i32 {
-            return ((unsafe { fn_.call(x) }) + (1));
-        }
-    );
-}
-pub static mut count_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -164,15 +147,15 @@ unsafe fn main_0() -> i32 {
         let mut g: Guard__lambda_at_lambda_as_field_cpp_34_13__ =
             Guard__lambda_at_lambda_as_field_cpp_34_13__ {
                 f: FnPtr::<fn()>::new(|| unsafe {
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut count_0)).postfix_inc();
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)).postfix_inc();
                 }),
             };
         let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
-        assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_0)) == (0)));
+        assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (0)));
     }
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_0)) == (1)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (1)));
     let mut n: Holder__lambda_at_lambda_as_field_cpp_39_12__ =
         Holder__lambda_at_lambda_as_field_cpp_39_12__ {
             f: FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
@@ -221,7 +204,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { Holder__lambda_at_lambda_as_field_cpp_51_12__::call(&mut h, 5,) }) == (15)));
     assert!(((h.calls) == (2)));
     let mut w: FnPtr<fn(i32) -> i32> = (unsafe {
-        wrap_1(lambda_unsafe!(
+        wrap_0(lambda_unsafe!(
             {
                 let factor: i32 = factor;
             },
@@ -232,24 +215,27 @@ unsafe fn main_0() -> i32 {
     });
     factor = 7;
     assert!(((unsafe { w.call(2,) }) == (201)));
-    let mut ww: FnPtr<fn(i32) -> i32> = (unsafe { wrap_2(w.copy_from()) });
+    let mut ww: FnPtr<fn(i32) -> i32> = (unsafe { wrap_1(w.copy_from()) });
     assert!(((unsafe { ww.call(2,) }) == (202)));
-    let mut m: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
-        <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init();
-    Moving__lambda_at_lambda_as_field_cpp_64_12__::construct(&mut m, {
-        FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
-            unsafe {
-                return ((x) * (2));
+    object_unsafe!(
+        m,
+        Moving__lambda_at_lambda_as_field_cpp_64_12__(FnPtr::<fn(i32) -> i32>::new(
+            |mut x: i32| -> i32 {
+                unsafe {
+                    return ((x) * (2));
+                }
             }
-        })
-    });
-    let mut m2: Moving__lambda_at_lambda_as_field_cpp_64_12__ =
-        <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init();
-    MoveConstructibleUnsafe::move_constructor(&mut m2, { &mut m });
+        ))
+    );
+    object_unsafe!(
+        m2,
+        Moving__lambda_at_lambda_as_field_cpp_64_12__,
+        Moved(&mut m)
+    );
     assert!(((unsafe { m2.f.call(3,) }) == (6)));
     assert!(((m2.moves) == (1)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const count_0);
+    std::cell::LazyCell::force(&*&raw const count_2);
 }

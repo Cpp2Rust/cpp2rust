@@ -21,7 +21,7 @@ unsafe fn main_0() -> i32 {
             &raw mut (*a.subscript_move(&mut __tmp_0, |__k| cpp_move_unsafe!(__k), || 0_i32))
         }) = 10
     };
-    let mut b: UnsafeMap<i32, (i32, i32)> = a.clone();
+    let mut b: UnsafeMap<i32, (i32, i32)> = copy_constructed_unsafe(&mut a);
     {
         let mut __tmp_1: i32;
         (*{
@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
             &raw mut (*x.subscript_move(&mut __tmp_3, |__k| cpp_move_unsafe!(__k), || 0_i32))
         }) = 3
     };
-    let mut y: UnsafeMap<i32, (i32, i32)> = x.clone();
+    let mut y: UnsafeMap<i32, (i32, i32)> = copy_constructed_unsafe(&mut x);
     {
         let mut __tmp_4: i32;
         (*{

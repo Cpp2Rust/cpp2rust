@@ -63,7 +63,7 @@ pub static mut default_ctor_7: std::cell::LazyCell<Ctor> = std::cell::LazyCell::
 pub static mut arg_ctor_8: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Ctor = <Ctor>::zero_init();
-        Ctor::construct_1(&mut __v, { 7 });
+        Ctor::construct_1(&mut __v, 7);
         __v
     }
 });
@@ -78,7 +78,7 @@ pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
 pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Ctor = <Ctor>::zero_init();
-        Ctor::construct_1(&mut __v, { 5 });
+        Ctor::construct_1(&mut __v, 5);
         __v
     }
 });
@@ -105,7 +105,7 @@ static mut once_13: std::cell::LazyCell<i32> =
 static mut local_ctor_14: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Ctor = <Ctor>::zero_init();
-        Ctor::construct_1(&mut __v, { 3 });
+        Ctor::construct_1(&mut __v, 3);
         __v
     }
 });

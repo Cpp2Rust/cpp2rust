@@ -14,9 +14,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut v: Vec<Vec<i32>> = Vec::new();
-    {
-        let __a1 = Vec::from_fn(10_usize, |_| 0_i32);
-        v.push(__a1)
+    match ((&mut Vec::from_fn(10_usize, |_| 0_i32) as *mut Vec<i32>),) {
+        (__tmp_0,) => v.push_moved(__tmp_0),
     };
     return 0;
 }

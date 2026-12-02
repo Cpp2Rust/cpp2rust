@@ -13,11 +13,12 @@ thread_local!(
     Record,
     ByteRepr,
     ZeroInitialization,
-    VaArg,
     FnPtrArg,
     DefaultInitializable,
     Memberwise,
-    Movable,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
     Default,
 )]
 #[memberwise(copy_assign)]
@@ -35,19 +36,8 @@ impl CopyConstructible for Counted {
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Clone for Counted {
-    fn clone(&self) -> Self {
-        let __src: Value<Counted> = Rc::new(RefCell::new(Counted {
-            x: self.x.clone(),
-            y: self.y.clone(),
-        }));
-        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
 pub fn make_counted_1(this: Ptr<Counted>) {
-    CountedImpl::construct(&this, { 5 }, { 6 });
+    CountedImpl::construct(&this, 5, 6);
     return;
 }
 pub fn main() {
@@ -55,11 +45,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-    CountedImpl::construct(&s.as_pointer(), { 1 }, { 2 });
+    object!(s, Counted(1, 2));
     let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), { s.as_pointer() });
+        ConstructFrom::construct_from(&__v.as_pointer(), s.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));

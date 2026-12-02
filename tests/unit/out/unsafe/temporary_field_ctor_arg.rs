@@ -61,17 +61,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut h: H = <H>::zero_init();
-    {
+    object_unsafe!(h, H, |h| {
         let mut __tmp_0: Outer = <Outer>::zero_init();
-        H::construct(&mut h, {
+        H::construct(
+            h,
             &(*{
                 (unsafe { make_0(&mut __tmp_0) });
                 &mut __tmp_0
             })
-            .values
-        })
-    };
+            .values,
+        )
+    });
     (unsafe { libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last)) });
     return 0;
 }

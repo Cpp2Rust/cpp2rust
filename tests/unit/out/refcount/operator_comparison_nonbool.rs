@@ -167,14 +167,14 @@ impl CppEq for Boolish {
 pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
-        MyBoolImpl::construct(&__v.as_pointer(), { (a.v == b.v) });
+        MyBoolImpl::construct(&__v.as_pointer(), (a.v == b.v));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
-        MyBoolImpl::construct(&__v.as_pointer(), { (a.v < b.v) });
+        MyBoolImpl::construct(&__v.as_pointer(), (a.v < b.v));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -199,7 +199,7 @@ pub struct RefBool {
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
         let __v: Value<RefBool> = Rc::new(RefCell::new(<RefBool>::zero_init()));
-        RefBoolImpl::construct(&__v.as_pointer(), { true });
+        RefBoolImpl::construct(&__v.as_pointer(), true);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );

@@ -8,9 +8,10 @@ use std::ops::Bound;
 use std::rc::{Rc, Weak};
 
 use crate::{
-    AsPointer, BidirectionalIterator, ByteRepr, CopyConstructible, CppIterator, CppLess, Ptr,
-    UnsafeBidirectionalIterator, UnsafeCppIterator, Value, ZeroInitialization, copy_constructed,
-    cpp_cmp,
+    AsPointer, BidirectionalIterator, ByteRepr, CopyAssignable, CopyAssignableUnsafe,
+    CopyConstructible, CopyConstructibleUnsafe, CppIterator, CppLess, Ptr,
+    UnsafeBidirectionalIterator, UnsafeCppIterator, Value, ZeroInitialization,
+    copy_constructed, copy_constructed_unsafe, cpp_cmp,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
@@ -106,6 +107,52 @@ impl<K, T> Default for Map<K, T> {
 }
 
 impl<K: 'static, T: 'static> ByteRepr for Map<K, T> {}
+
+// A map is copied by copying its keys and values, each with its copy
+// constructor.
+impl<K, V> CopyConstructible for Map<K, (Value<K>, Value<V>)>
+where
+    K: CppLess + CopyConstructible + ZeroInitialization + 'static,
+    V: CopyConstructible + ZeroInitialization + 'static,
+{
+    fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
+        this.write(Self::copied(src));
+    }
+
+    fn copied(src: Ptr<Self>) -> Self {
+        let mut map = Self::default();
+        let mut prev = map.header.clone();
+        let nodes: Vec<_> = src.with(|src| src.nodes.values().cloned().collect());
+        for node in nodes {
+            let entry = {
+                let node = node.borrow();
+                let entry = node
+                    .value
+                    .as_ref()
+                    .expect("map node without a value")
+                    .borrow();
+                (
+                    Rc::new(RefCell::new(copy_constructed(entry.0.as_pointer()))),
+                    Rc::new(RefCell::new(copy_constructed(entry.1.as_pointer()))),
+                )
+            };
+            prev = map.link_after(prev, entry);
+        }
+        map
+    }
+}
+
+impl<K, V> CopyAssignable for Map<K, (Value<K>, Value<V>)>
+where
+    K: CppLess + CopyConstructible + ZeroInitialization + 'static,
+    V: CopyConstructible + ZeroInitialization + 'static,
+{
+    fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
+        let map = Self::copied(src);
+        this.write(map);
+        this.clone()
+    }
+}
 
 impl<K: CppLess + Clone + 'static, V: Clone> Clone for Map<K, (Value<K>, Value<V>)> {
     fn clone(&self) -> Self {
@@ -401,6 +448,38 @@ impl<K, T> Default for UnsafeMap<K, T> {
     }
 }
 
+impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> UnsafeMap<K, (K, V)> {
+    // A copy of the map, which copies its keys and values, each with its copy
+    // constructor.
+    unsafe fn copied(&self) -> Self {
+        let mut map = Self::default();
+        let mut prev = map.header_ptr();
+        for node in self.nodes.values() {
+            let (key, value) = node.value.as_ref().expect("map node without a value");
+            let entry = unsafe { (copy_constructed_unsafe(key), copy_constructed_unsafe(value)) };
+            prev = map.link_after(prev, entry);
+        }
+        map
+    }
+}
+
+impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyConstructibleUnsafe
+    for UnsafeMap<K, (K, V)>
+{
+    unsafe fn copy_constructor(&mut self, src: *const Self) {
+        unsafe { std::ptr::write(self, (*src).copied()) }
+    }
+}
+
+impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyAssignableUnsafe
+    for UnsafeMap<K, (K, V)>
+{
+    unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self {
+        unsafe { *self = (*src).copied() };
+        self
+    }
+}
+
 impl<K: Ord + Clone, V: Clone> Clone for UnsafeMap<K, (K, V)> {
     fn clone(&self) -> Self {
         let mut map = Self::default();
@@ -494,11 +573,14 @@ impl<K: Ord, V> UnsafeMap<K, (K, V)> {
     // inserted.
     pub fn subscript(&mut self, key: &K, new_value: impl FnOnce() -> V) -> *mut V
     where
-        K: Clone,
+        K: CopyConstructibleUnsafe,
     {
         match self.search(key) {
             Ok(node) => Self::mapped(node),
-            Err(prev) => Self::mapped(self.link_after(prev, (key.clone(), new_value()))),
+            Err(prev) => {
+                let key = unsafe { copy_constructed_unsafe(key) };
+                Self::mapped(self.link_after(prev, (key, new_value())))
+            }
         }
     }
 
@@ -606,11 +688,7 @@ impl<T> Iterator for UnsafeMapRange<T> {
     }
 }
 
-crate::constructor::impl_copy_by_clone!(
-    <K, V> BTreeMap<K, V>,
-    <K, T> Map<K, T>,
-    <K, T> UnsafeMap<K, T>,
-);
+crate::constructor::impl_copy_by_clone!(<K, V> BTreeMap<K, V>);
 crate::constructor::impl_move_by_take!(
     <K, V> BTreeMap<K, V>,
     <K, T> Map<K, T>,

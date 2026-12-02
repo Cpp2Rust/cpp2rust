@@ -56,7 +56,7 @@ pub unsafe fn test_1() {
             .to_vec()
         }
     );
-    let values: Vec<i32> = vec![7; 2_usize];
+    let values: Vec<i32> = Vec::from_fn(2_usize, |_| copy_constructed_unsafe(&mut 7));
     let mut copied: (Vec<i32>, i32) = ((values).clone(), 3);
     assert!(((values.len()) == (2_usize)));
     assert!(((copied.0.len()) == (2_usize)) && ((copied.0[(1_usize)]) == (7)));

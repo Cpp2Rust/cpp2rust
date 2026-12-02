@@ -89,8 +89,7 @@ unsafe fn main_0() -> i32 {
         }) == (237))
     );
     assert!(((unsafe { pick_0(1,) }) == (1)));
-    let mut s: S = <S>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut s);
+    object_unsafe!(s, S);
     assert!(((s.k) == (4)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_1)) == (10)));
     let mut a: i32 = 2;

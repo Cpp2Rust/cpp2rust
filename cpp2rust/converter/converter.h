@@ -31,6 +31,8 @@ namespace cpp2rust {
 class BoxedVars;
 
 inline constexpr const char kDestructorName[] = "destructor";
+// The name of the constructor of a record that has one converting constructor.
+inline constexpr const char kConstructName[] = "construct";
 
 // Sets var to value while in scope.
 template <typename T> class ScopedValue {
@@ -162,7 +164,8 @@ public:
   virtual bool LazyStaticInit() const { return true; }
   virtual std::string ForceGlobalInit(const clang::VarDecl *decl);
 
-  void ConvertVarDecl(clang::VarDecl *decl);
+  // Returns whether the declaration also destroys decl at the end of its scope.
+  bool ConvertVarDecl(clang::VarDecl *decl);
 
   virtual void EmitHoistedInArmAssignment(clang::VarDecl *decl);
 
@@ -234,6 +237,10 @@ public:
                                const clang::CXXMethodDecl *method);
 
   void ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr);
+
+  // A call to the copy or the move operator= of a class, method.
+  void ConvertAssignCall(clang::CallExpr *expr,
+                         const clang::CXXMethodDecl *method);
 
   virtual std::string GetUFCSName(const clang::CXXMethodDecl *method) const;
 
@@ -386,6 +393,15 @@ public:
 
   const char *GetCopyOrMoveTraitName(const RecordTrait &trait) const;
 
+  virtual const char *GetObjectMacro() const;
+
+  // The macro that calls the copy or the move operator= of a class.
+  virtual const char *GetAssignMacro() const;
+
+  // The object expr, or *expr if is_arrow, as an operand of the assign macro.
+  virtual std::string ConvertObjectOperand(clang::Expr *expr,
+                                           bool is_arrow = false);
+
   void AddSpecialMemberDerives(const clang::RecordDecl *decl,
                                std::vector<const char *> &attrs);
 
@@ -486,6 +502,13 @@ public:
   void EmitHoistedArgs(CallInfo &info);
 
   void EmitArgList(const CallInfo &info);
+
+  // Converts an argument of call by convert. The borrows that it keeps last
+  // until the end of the statement, and so during the evaluation of the next
+  // arguments and the call. If they may write what is borrowed, a block ends
+  // them.
+  std::string ConvertArg(const clang::Expr *call,
+                         llvm::function_ref<void()> convert);
 
   // The variadic arguments, each followed by a comma, converted to VaArg if
   // into_va_arg.
@@ -963,13 +986,18 @@ protected:
   virtual std::string GetComparisonReceiver(const clang::CXXMethodDecl *method,
                                             std::string_view lhs);
 
-  virtual void AddCloneTrait(const clang::RecordDecl *decl);
-
   virtual bool RecordImplementsClone(const clang::RecordDecl *decl);
 
   bool RecordDerivesTriviallyCopyable(const clang::RecordDecl *decl);
 
   virtual void AddDefaultTrait(const clang::RecordDecl *decl);
+
+  // The CopyAssignable and MoveAssignable impls that call a copy assignment
+  // operator that isn't their method (GetWrappedCopyAssignment).
+  void AddAssignmentTraits(const clang::CXXRecordDecl *decl);
+
+  virtual std::string
+  GetAssignmentTraitSignature(const RecordTrait &trait) const;
 
   virtual void AddDefaultTraitForUnion(const clang::RecordDecl *decl);
 
@@ -1041,8 +1069,15 @@ protected:
   virtual std::string ConvertMoveThroughPointer(clang::QualType type,
                                                 const std::string &ptr);
 
+  // A copy of the object that ptr points to, by its copy constructor.
+  virtual std::string ConvertCopyThroughPointer(const std::string &ptr);
+
   // The place of `arg`, which is borrowed mutably by a rule.
   virtual std::string ConvertBorrowMut(clang::Expr *arg);
+
+  // The construction of an object from the rvalue arg, by the constructor
+  // that C++ picks, if it isn't a bitwise move.
+  std::optional<std::string> ConvertMoveConstruction(clang::Expr *arg);
 
   // The places that the arguments of the rule being converted are borrowed
   // through, with the names they are borrowed as, e.g., a pointer and the
@@ -1240,10 +1275,13 @@ protected:
   std::string *full_expression_temporaries_ = nullptr;
 
   // A construction that constructs its object in place, in the storage that
-  // receiver gives to the constructor.
+  // receiver gives to the constructor. A local object also gets, in
+  // object_tail, the arguments of the object! macro after its name, if the
+  // constructor call is all that its construction emits.
   struct InPlaceConstruct {
     const clang::Expr *expr = nullptr;
     std::string receiver;
+    std::optional<std::string> *object_tail = nullptr;
   };
   InPlaceConstruct in_place_;
 
@@ -1270,6 +1308,10 @@ protected:
   // The construction of decl by its initializer, if it can be done in the
   // storage of decl.
   const clang::Expr *GetInPlaceVarConstruct(clang::VarDecl *decl);
+
+  // Declares decl, which construct constructs in place, with the object!
+  // macro, which also destroys it at the end of its scope.
+  void EmitLocalObject(clang::VarDecl *decl, const clang::Expr *construct);
   bool retain_bound_temporaries_ = false;
   class HoistMaterializedTempBindings {
     Converter &c;
@@ -1284,6 +1326,7 @@ protected:
           as_block(as_block) {
       c.materialized_temp_bindings_ = &bindings;
     }
+    bool empty() const { return bindings.empty(); }
     ~HoistMaterializedTempBindings() {
       c.materialized_temp_bindings_ = prev;
       std::string body = std::move(*buf).str();
