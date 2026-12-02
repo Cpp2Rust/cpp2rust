@@ -16,13 +16,12 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(copy_assign, default_constructor)]
 #[byte_size(1)]
 pub struct S {}
 impl Destructible for S {
@@ -38,13 +37,12 @@ impl Destructible for S {
     VaArg,
     FnPtrArg,
     Destructible,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(default_constructor, copy_assign)]
 #[byte_size(1)]
 pub struct Defaulted {
     #[offset(0)]
@@ -60,14 +58,13 @@ pub struct Defaulted {
     VaArg,
     FnPtrArg,
     Destructible,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     MoveConstructible,
     Swappable,
     Default,
 )]
-#[memberwise(move_assign, copy_assign)]
+#[memberwise(move_assign, default_constructor, copy_assign)]
 #[byte_size(1)]
 pub struct Middle {
     #[offset(0)]
@@ -83,14 +80,13 @@ pub struct Middle {
     VaArg,
     FnPtrArg,
     Destructible,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     MoveConstructible,
     Swappable,
     Default,
 )]
-#[memberwise(copy_assign, move_assign)]
+#[memberwise(default_constructor, copy_assign, move_assign)]
 #[byte_size(1)]
 pub struct Outer {
     #[offset(0)]
@@ -106,13 +102,12 @@ pub struct Outer {
     VaArg,
     FnPtrArg,
     Destructible,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     MoveConstructible,
     Swappable,
 )]
-#[memberwise(move_assign, copy_assign)]
+#[memberwise(move_assign, default_constructor, copy_assign)]
 #[byte_size(3)]
 pub struct ArrayMember {
     #[offset(0)]
@@ -137,13 +132,12 @@ impl Default for ArrayMember {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(default_constructor, copy_assign)]
 #[byte_size(1)]
 pub struct EmptyBody {
     #[offset(0)]
@@ -162,13 +156,12 @@ impl Destructible for EmptyBody {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(default_constructor, copy_assign)]
 #[byte_size(1)]
 pub struct Templated_char_ {
     #[offset(0)]
@@ -191,13 +184,12 @@ impl Destructible for Templated_char_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(default_constructor, copy_assign)]
 #[byte_size(4)]
 pub struct Templated_int_ {
     #[offset(0)]
@@ -220,13 +212,12 @@ impl Destructible for Templated_int_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(default_constructor, copy_assign)]
 #[byte_size(4)]
 pub struct Copied {
     #[offset(0)]
@@ -251,13 +242,12 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(copy_assign, default_constructor)]
 #[byte_size(4)]
 pub struct Tagged {
     #[offset(0)]
@@ -278,14 +268,13 @@ impl Destructible for Tagged {
     VaArg,
     FnPtrArg,
     Destructible,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     MoveConstructible,
     Swappable,
     Default,
 )]
-#[memberwise(move_assign, copy_assign)]
+#[memberwise(move_assign, default_constructor, copy_assign)]
 #[byte_size(20)]
 pub struct Ordered {
     #[offset(0)]

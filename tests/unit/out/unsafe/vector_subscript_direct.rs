@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
@@ -43,17 +44,10 @@ pub struct Holder {
     pub values: Vec<i32>,
     pub points: Vec<Point>,
 }
-impl Holder {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.values).write(Vec::new());
-        (&raw mut self.points).write(Vec::new());
-    }
-}
 impl DefaultConstructibleUnsafe for Holder {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Holder::construct_1(&mut *self);
-        }
+        (&raw mut self.values).write(Vec::new());
+        (&raw mut self.points).write(Vec::new());
     }
 }
 pub unsafe fn push_and_index_0(v: *mut Vec<i32>) -> i32 {
@@ -117,7 +111,7 @@ unsafe fn main_0() -> i32 {
     assert!(((v[(2_usize)]) == (9)));
     assert!(((unsafe { sum_ref_1(&v,) }) == (((((3) + (0)) + (9)) + (42)) + (5))));
     let mut h: Holder = <Holder>::zero_init();
-    Holder::construct_1(&mut h);
+    DefaultConstructibleUnsafe::default_constructor(&mut h);
     h.values.resize_with(2_usize, || 0_i32);
     h.values[(1_usize)] = 6;
     {

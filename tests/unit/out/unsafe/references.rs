@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,
@@ -29,10 +30,11 @@ pub struct Pair {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Nested {
     pub p: Pair,
 }

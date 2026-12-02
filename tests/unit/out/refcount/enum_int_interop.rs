@@ -26,10 +26,11 @@ pub const Tag_TAG_TWO: Tag = 2;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct Entry {
     #[offset(0)]

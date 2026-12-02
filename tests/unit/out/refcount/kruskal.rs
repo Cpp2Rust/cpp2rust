@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct Edge {
     #[offset(0)]
@@ -127,9 +128,9 @@ pub struct DisjointSet {
 }
 impl DefaultConstructible for DisjointSet {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            DisjointSetImpl::construct_1(this);
-        }
+        field!((*this), rank).write(None);
+        field!((*this), parent).write(None);
+        field!((*this), n).write(0_i32);
     }
 }
 #[derive(
@@ -148,9 +149,9 @@ pub struct Graph {
 }
 impl DefaultConstructible for Graph {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            GraphImpl::construct_1(this);
-        }
+        field!((*this), edges).write(None);
+        field!((*this), V).write(0_i32);
+        field!((*this), E).write(0_i32);
     }
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
@@ -265,7 +266,6 @@ pub trait DisjointSetImpl {
     fn makeSet(&self);
     fn find(&self, x: i32) -> i32;
     fn merge(&self, x: i32, y: i32);
-    fn construct_1(&self);
 }
 impl DisjointSetImpl for Ptr<DisjointSet> {
     fn makeSet(&self) {
@@ -375,21 +375,6 @@ impl DisjointSetImpl for Ptr<DisjointSet> {
                         + 1),
                 );
         }
-    }
-    fn construct_1(&self) {
-        field!((*self), rank).write(None);
-        field!((*self), parent).write(None);
-        field!((*self), n).write(0_i32);
-    }
-}
-pub trait GraphImpl {
-    fn construct_1(&self);
-}
-impl GraphImpl for Ptr<Graph> {
-    fn construct_1(&self) {
-        field!((*self), edges).write(None);
-        field!((*self), V).write(0_i32);
-        field!((*self), E).write(0_i32);
     }
 }
 pub fn __cpp2rust_init_globals() {}

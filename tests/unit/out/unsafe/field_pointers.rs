@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Inner {
     pub a: i32,
     pub name: [libc::c_char; 8],
@@ -28,10 +29,11 @@ pub struct Inner {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Header {
     pub tag: i32,
     pub size: i16,
@@ -70,20 +72,15 @@ impl Outer {
             self.v.push(__a1)
         };
     }
-    pub unsafe fn construct_1(&mut self) {
+}
+impl DefaultConstructibleUnsafe for Outer {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.x).write(0_i32);
         (&raw mut self.inner).write(<Inner>::default());
         (&raw mut self.items).write([<Inner>::default(); 3]);
         (&raw mut self.v).write(Vec::new());
         (&raw mut self.cursor).write(std::ptr::null_mut());
         (&raw mut self.buf).write([0_i32; 4]);
-    }
-}
-impl DefaultConstructibleUnsafe for Outer {
-    unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Outer::construct_1(&mut *self);
-        }
     }
 }
 pub unsafe fn set_0(mut p: *mut i32, mut value: i32) {

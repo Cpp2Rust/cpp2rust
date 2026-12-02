@@ -62,10 +62,11 @@ pub struct HoldsTracker {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct TriviallyDestructible {
     pub value: i32,
 }
@@ -161,10 +162,11 @@ pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
 pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {

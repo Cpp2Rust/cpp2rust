@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -33,10 +34,11 @@ pub struct Pair {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct Triple {
     #[offset(0)]

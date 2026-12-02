@@ -50,9 +50,10 @@ pub struct Point {
 }
 impl DefaultConstructible for Point {
     fn default_constructor(this: &Ptr<Self>) {
+        PointImpl::construct_1(this, { 4 });
         {
-            PointImpl::construct_3(this);
-        }
+            field!((*this), x).with_mut(|__v| *__v = *__v + 100)
+        };
     }
 }
 impl Default for Point {
@@ -60,7 +61,7 @@ impl Default for Point {
         {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                PointImpl::construct_3(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -81,7 +82,7 @@ fn main_0() -> i32 {
     }
     assert!((total_0.with(|rc| *rc.borrow()) == 18));
     let p: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-    PointImpl::construct_3(&p.as_pointer());
+    DefaultConstructible::default_constructor(&p.as_pointer());
     assert!(({ (*p.borrow()).x } == 104));
     assert!(({ (*p.borrow()).y } == 50));
     let q: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
@@ -93,7 +94,6 @@ fn main_0() -> i32 {
 pub trait PointImpl {
     fn construct_2(&self, x: i32, y: i32);
     fn construct_1(&self, v: i32);
-    fn construct_3(&self);
 }
 impl PointImpl for Ptr<Point> {
     fn construct_2(&self, mut x: i32, mut y: i32) {
@@ -104,12 +104,6 @@ impl PointImpl for Ptr<Point> {
         PointImpl::construct_2(self, { v }, { (v + 1) });
         {
             field!((*self), y).with_mut(|__v| *__v = *__v * 10)
-        };
-    }
-    fn construct_3(&self) {
-        PointImpl::construct_1(self, { 4 });
-        {
-            field!((*self), x).with_mut(|__v| *__v = *__v + 100)
         };
     }
 }

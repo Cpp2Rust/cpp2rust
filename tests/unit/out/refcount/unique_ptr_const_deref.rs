@@ -18,9 +18,7 @@ pub struct Holder {
 }
 impl DefaultConstructible for Holder {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            HolderImpl::construct_1(this);
-        }
+        field!((*this), val).write(None);
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
@@ -35,20 +33,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    HolderImpl::construct_1(&h.as_pointer());
+    DefaultConstructible::default_constructor(&h.as_pointer());
     {
         (*h.borrow_mut()).val = Some(Rc::new(RefCell::new(10))).take();
     };
     ({ write_val_1((h.as_pointer()), 42) });
     assert!((({ read_val_0((h.as_pointer()),) }) == 42));
     return 0;
-}
-pub trait HolderImpl {
-    fn construct_1(&self);
-}
-impl HolderImpl for Ptr<Holder> {
-    fn construct_1(&self) {
-        field!((*self), val).write(None);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

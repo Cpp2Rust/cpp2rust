@@ -68,10 +68,11 @@ pub fn zero_0() -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct X1 {}
 pub fn foo_1(mut x1: i32, x2: Ptr<i32>, mut x3: Ptr<i32>, p2: Ptr<Pair>, mut p3: Ptr<Pair>) {}

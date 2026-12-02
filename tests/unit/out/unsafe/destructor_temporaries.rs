@@ -14,13 +14,12 @@ pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(copy_assign, default_constructor)]
 pub struct S {
     pub v: i32,
 }
@@ -42,14 +41,13 @@ impl DestructibleUnsafe for S {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_assign, copy_assign)]
+#[memberwise(move_assign, default_constructor, copy_assign)]
 pub struct Outer {
     #[destroy]
     pub inner: S,

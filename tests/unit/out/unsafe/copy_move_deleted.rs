@@ -43,8 +43,8 @@ impl MoveAssignableUnsafe for NoCopy {
 pub struct PrivateCopy {
     pub v: i32,
 }
-impl PrivateCopy {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for PrivateCopy {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.v).write(0);
     }
 }
@@ -61,19 +61,12 @@ impl MoveAssignableUnsafe for PrivateCopy {
         return &mut (*(self as *mut PrivateCopy));
     }
 }
-impl DefaultConstructibleUnsafe for PrivateCopy {
-    unsafe fn default_constructor(&mut self) {
-        unsafe {
-            PrivateCopy::construct(&mut *self);
-        }
-    }
-}
 impl Default for PrivateCopy {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: PrivateCopy = <PrivateCopy>::zero_init();
-                PrivateCopy::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -84,16 +77,9 @@ impl Default for PrivateCopy {
 pub struct Immovable {
     pub v: i32,
 }
-impl Immovable {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.v).write(0);
-    }
-}
 impl DefaultConstructibleUnsafe for Immovable {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Immovable::construct(&mut *self);
-        }
+        (&raw mut self.v).write(0);
     }
 }
 impl Default for Immovable {
@@ -101,7 +87,7 @@ impl Default for Immovable {
         unsafe {
             {
                 let mut __v: Immovable = <Immovable>::zero_init();
-                Immovable::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -135,16 +121,9 @@ pub struct Container {
 pub struct VecHolder {
     pub items: Vec<NoCopy>,
 }
-impl VecHolder {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.items).write(Vec::new());
-    }
-}
 impl DefaultConstructibleUnsafe for VecHolder {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            VecHolder::construct_1(&mut *self);
-        }
+        (&raw mut self.items).write(Vec::new());
     }
 }
 pub unsafe fn bump_0(mut p: *mut NoCopy) {
@@ -170,7 +149,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { bump_0((&mut a as *mut NoCopy)) });
     assert!(((a.v) == (2)));
     let mut p: PrivateCopy = <PrivateCopy>::zero_init();
-    PrivateCopy::construct(&mut p);
+    DefaultConstructibleUnsafe::default_constructor(&mut p);
     p.v = 3;
     let mut q: PrivateCopy = <PrivateCopy>::zero_init();
     MoveConstructibleUnsafe::move_constructor(&mut q, { &mut p });
@@ -178,7 +157,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { MoveAssignableUnsafe::move_assign(&mut p, &mut q) });
     assert!(((p.v) == (3)) && ((q.v) == (0)));
     let mut im: Immovable = <Immovable>::zero_init();
-    Immovable::construct(&mut im);
+    DefaultConstructibleUnsafe::default_constructor(&mut im);
     im.v = 4;
     (unsafe { bump_ref_1(&mut im) });
     let mut pim: *mut Immovable = (&mut im as *mut Immovable);
@@ -195,7 +174,7 @@ unsafe fn main_0() -> i32 {
     MoveConstructibleUnsafe::move_constructor(&mut d, { &mut c });
     assert!((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0)));
     let mut h: VecHolder = <VecHolder>::zero_init();
-    VecHolder::construct_1(&mut h);
+    DefaultConstructibleUnsafe::default_constructor(&mut h);
     let mut h2: VecHolder = <VecHolder>::zero_init();
     MoveConstructibleUnsafe::move_constructor(&mut h2, { &mut h });
     assert!(((h2.items.len()) == (0_usize)));

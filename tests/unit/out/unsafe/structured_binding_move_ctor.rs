@@ -80,16 +80,11 @@ impl Holder {
         });
         return;
     }
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.xs).write(Vec::new());
-        (&raw mut self.ys).write(Vec::new());
-    }
 }
 impl DefaultConstructibleUnsafe for Holder {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Holder::construct_1(&mut *self);
-        }
+        (&raw mut self.xs).write(Vec::new());
+        (&raw mut self.ys).write(Vec::new());
     }
 }
 pub fn main() {

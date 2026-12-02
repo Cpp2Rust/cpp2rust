@@ -15,15 +15,10 @@ impl S_int_ {
     pub unsafe fn set(&mut self, mut v: i32) {
         self.x = v;
     }
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.x).write(0);
-    }
 }
 impl DefaultConstructibleUnsafe for S_int_ {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            S_int_::construct_1(&mut *self);
-        }
+        (&raw mut self.x).write(0);
     }
 }
 impl Default for S_int_ {
@@ -39,7 +34,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p: S_int_ = <S_int_>::zero_init();
-    S_int_::construct_1(&mut p);
+    DefaultConstructibleUnsafe::default_constructor(&mut p);
     (unsafe { S_int_::set(&mut p, 3) });
     assert!(((unsafe { f_0((&mut p as *mut S_int_),) }) == (3)));
     return 0;

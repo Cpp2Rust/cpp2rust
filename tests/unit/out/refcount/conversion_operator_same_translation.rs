@@ -15,10 +15,11 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[cpp_into(i8, to_i8)]
 #[cpp_into(u8, to_u8)]
 #[byte_size(4)]
@@ -35,10 +36,11 @@ pub struct S {
     VaArg,
     FnPtrArg,
     CppFrom,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[cpp_into(i64, to_i64_1)]
 #[byte_size(4)]
 pub struct T {

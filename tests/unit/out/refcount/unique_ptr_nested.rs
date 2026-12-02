@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -37,9 +38,7 @@ pub struct Outer {
 }
 impl DefaultConstructible for Outer {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            OuterImpl::construct_1(this);
-        }
+        field!((*this), inner).write(None);
     }
 }
 pub fn main() {
@@ -68,13 +67,5 @@ fn main_0() -> i32 {
     b.as_pointer().write((a.as_pointer().read()));
     assert!(((sum + (b.as_pointer().read())) == 135));
     return 0;
-}
-pub trait OuterImpl {
-    fn construct_1(&self);
-}
-impl OuterImpl for Ptr<Outer> {
-    fn construct_1(&self) {
-        field!((*self), inner).write(None);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

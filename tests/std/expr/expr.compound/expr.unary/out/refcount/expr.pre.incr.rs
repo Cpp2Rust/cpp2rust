@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct p1_result_is_updated_operand_Counter {
     #[offset(0)]

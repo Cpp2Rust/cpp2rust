@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Layout {
     pub a: u8,
     pub b: u32,
@@ -29,9 +30,10 @@ pub struct Layout {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
 )]
+#[memberwise(default_constructor)]
 pub struct Frame {
     pub tag: u16,
     pub body: [libc::c_char; 64],

@@ -62,9 +62,7 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
 }
 impl DefaultConstructible for p9_static_member_hides_namespace_variable_HasStaticStep {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            p9_static_member_hides_namespace_variable_HasStaticStepImpl::construct_1(this);
-        }
+        field!((*this), total).write(1);
     }
 }
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
@@ -76,7 +74,7 @@ pub fn test_11() {
     let object: Value<p9_static_member_hides_namespace_variable_HasStaticStep> = Rc::new(
         RefCell::new(<p9_static_member_hides_namespace_variable_HasStaticStep>::zero_init()),
     );
-    p9_static_member_hides_namespace_variable_HasStaticStepImpl::construct_1(&object.as_pointer());
+    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p9_static_member_hides_namespace_variable_HasStaticStepImpl::advance(
@@ -165,9 +163,7 @@ impl p9_evaluated_each_time_called_Account {
 }
 impl DefaultConstructible for p9_evaluated_each_time_called_Account {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            p9_evaluated_each_time_called_AccountImpl::construct_1(this);
-        }
+        field!((*this), balance).write(0);
     }
 }
 impl Default for p9_evaluated_each_time_called_Account {
@@ -208,7 +204,7 @@ pub fn test_17() {
     let account: Value<p9_evaluated_each_time_called_Account> = Rc::new(RefCell::new(
         <p9_evaluated_each_time_called_Account>::zero_init(),
     ));
-    p9_evaluated_each_time_called_AccountImpl::construct_1(&account.as_pointer());
+    DefaultConstructible::default_constructor(&account.as_pointer());
     assert!(
         (({
             p9_evaluated_each_time_called_AccountImpl::deposit(
@@ -245,10 +241,11 @@ pub fn add_18(mut a: i32, mut b: i32) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p9_not_part_of_the_type_Scale {}
 impl p9_not_part_of_the_type_Scale {
@@ -322,7 +319,6 @@ fn main_0() -> i32 {
 }
 pub trait p9_evaluated_each_time_called_AccountImpl {
     fn deposit(&self, amount: i32) -> i32;
-    fn construct_1(&self);
 }
 impl p9_evaluated_each_time_called_AccountImpl for Ptr<p9_evaluated_each_time_called_Account> {
     fn deposit(&self, mut amount: i32) -> i32 {
@@ -330,9 +326,6 @@ impl p9_evaluated_each_time_called_AccountImpl for Ptr<p9_evaluated_each_time_ca
             field!((*self), balance).with_mut(|__v| *__v = *__v + amount)
         };
         return (*self).with(|__s| __s.balance);
-    }
-    fn construct_1(&self) {
-        field!((*self), balance).write(0);
     }
 }
 pub trait p9_evaluated_each_time_called_WidgetImpl {
@@ -345,7 +338,6 @@ impl p9_evaluated_each_time_called_WidgetImpl for Ptr<p9_evaluated_each_time_cal
 }
 pub trait p9_static_member_hides_namespace_variable_HasStaticStepImpl {
     fn advance(&self, amount: i32) -> i32;
-    fn construct_1(&self);
 }
 impl p9_static_member_hides_namespace_variable_HasStaticStepImpl
     for Ptr<p9_static_member_hides_namespace_variable_HasStaticStep>
@@ -355,9 +347,6 @@ impl p9_static_member_hides_namespace_variable_HasStaticStepImpl
             field!((*self), total).with_mut(|__v| *__v = *__v + amount)
         };
         return (*self).with(|__s| __s.total);
-    }
-    fn construct_1(&self) {
-        field!((*self), total).write(1);
     }
 }
 pub fn __cpp2rust_init_globals() {

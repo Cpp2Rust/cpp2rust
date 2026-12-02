@@ -52,10 +52,11 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {}
 pub fn test_5() {
@@ -91,10 +92,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p2_12_class_name_in_own_scope_HasStaticCounter {}
 impl p2_12_class_name_in_own_scope_HasStaticCounter {
@@ -170,10 +172,11 @@ impl Default for anon_9 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
     #[offset(0)]
@@ -244,9 +247,8 @@ pub struct p3_2_const_qualified_member_is_distinct_HasConstOverload {
 }
 impl DefaultConstructible for p3_2_const_qualified_member_is_distinct_HasConstOverload {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            p3_2_const_qualified_member_is_distinct_HasConstOverloadImpl::construct_1(this);
-        }
+        field!((*this), plain_calls).write(0);
+        field!((*this), const_calls).write(0);
     }
 }
 impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
@@ -263,7 +265,7 @@ pub fn test_12() {
     let object: Value<p3_2_const_qualified_member_is_distinct_HasConstOverload> = Rc::new(
         RefCell::new(<p3_2_const_qualified_member_is_distinct_HasConstOverload>::zero_init()),
     );
-    p3_2_const_qualified_member_is_distinct_HasConstOverloadImpl::construct_1(&object.as_pointer());
+    DefaultConstructible::default_constructor(&object.as_pointer());
     let view: Ptr<p3_2_const_qualified_member_is_distinct_HasConstOverload> = object.as_pointer();
     assert!(
         (({
@@ -296,9 +298,7 @@ impl DefaultConstructible
     for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
 {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl :: construct_1 ( this , ) ;
-        }
+        field!((*this), base).write(10);
     }
 }
 impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
@@ -317,9 +317,7 @@ pub fn test_15() {
         <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::zero_init(
         ),
     ));
-    p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl::construct_1(
-        &object.as_pointer(),
-    );
+    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             <Ptr<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload> as p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl>::pick_1 ( object .as_pointer() , 1 , )
@@ -331,7 +329,7 @@ pub fn test_15() {
         let __tmp_0: Value<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload> = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::zero_init()));
         assert!(
             (({
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl :: pick_2 ( &{ p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl :: construct_1 ( &__tmp_0.as_pointer() , ) ; __tmp_0.as_pointer() } , 2 , )
+                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl :: pick_2 ( &{ DefaultConstructible :: default_constructor ( &__tmp_0.as_pointer() , ) ; __tmp_0.as_pointer() } , 2 , )
             }) == 112)
         )
     };
@@ -352,10 +350,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {}
 pub fn test_18() {
@@ -405,9 +404,8 @@ impl DefaultConstructible
     for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
 {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverloadImpl :: construct_1 ( this , ) ;
-        }
+        field!((*this), plain_calls).write(0);
+        field!((*this), const_calls).write(0);
     }
 }
 impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
@@ -422,9 +420,7 @@ impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemp
 }
 pub fn test_19() {
     let object: Value<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload> = Rc::new(RefCell::new(<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>::zero_init()));
-    p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverloadImpl::construct_1(
-        &object.as_pointer(),
-    );
+    DefaultConstructible::default_constructor(&object.as_pointer());
     let view: Ptr<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload> =
         object.as_pointer();
     assert!(
@@ -456,10 +452,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {}
 pub fn test_22() {
@@ -497,10 +494,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {}
 pub fn shared_friend_24() -> i32 {
@@ -515,10 +513,11 @@ pub fn shared_friend_24() -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {}
 pub fn test_25() {
@@ -558,10 +557,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct p4_2_class_and_function_share_name_Reading {
     #[offset(0)]
@@ -587,10 +587,11 @@ pub fn test_33() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct p4_2_class_and_variable_share_name_Limit {
     #[offset(0)]
@@ -790,7 +791,6 @@ impl p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnionImpl
 pub trait p3_2_const_qualified_member_is_distinct_HasConstOverloadImpl {
     fn get_1(&self) -> i32;
     fn get_2(&self) -> i32;
-    fn construct_1(&self);
 }
 impl p3_2_const_qualified_member_is_distinct_HasConstOverloadImpl
     for Ptr<p3_2_const_qualified_member_is_distinct_HasConstOverload>
@@ -807,10 +807,6 @@ impl p3_2_const_qualified_member_is_distinct_HasConstOverloadImpl
         });
         return 2;
     }
-    fn construct_1(&self) {
-        field!((*self), plain_calls).write(0);
-        field!((*self), const_calls).write(0);
-    }
 }
 pub trait p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl {
     fn pick_1(
@@ -818,7 +814,6 @@ pub trait p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObject
         amount: i32,
     ) -> i32;
     fn pick_2(&self, amount: i32) -> i32;
-    fn construct_1(&self);
 }
 impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl
     for Ptr<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>
@@ -833,9 +828,6 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
     fn pick_2(&self, mut amount: i32) -> i32 {
         (*rvalue_calls_14.with(Value::clone).borrow_mut()).prefix_inc();
         return (((*self).with(|__s| __s.base) + amount) + 100);
-    }
-    fn construct_1(&self) {
-        field!((*self), base).write(10);
     }
 }
 pub trait p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloadsImpl {
@@ -855,17 +847,12 @@ impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloadsImpl
     }
 }
 pub trait p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverloadImpl {
-    fn construct_1(&self);
     fn get_1_int(&self, value: i32) -> i32;
     fn get_2_int(&self, value: i32) -> i32;
 }
 impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverloadImpl
     for Ptr<p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload>
 {
-    fn construct_1(&self) {
-        field!((*self), plain_calls).write(0);
-        field!((*self), const_calls).write(0);
-    }
     fn get_1_int(&self, mut value: i32) -> i32 {
         field!((*self), plain_calls).with_mut(|__v| {
             __v.prefix_inc();

@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p4_1_both_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -34,10 +35,11 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p4_2_one_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -82,10 +84,11 @@ pub unsafe fn test_2() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p4_6_data_members_HasTwoInts {
     pub first: i32,
     pub second: i32,

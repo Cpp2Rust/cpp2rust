@@ -27,10 +27,11 @@ pub fn twice_2(mut n: i32) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct Access_S_ {}
 #[derive(
@@ -41,10 +42,11 @@ pub struct Access_S_ {}
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -58,10 +60,11 @@ pub struct S {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Box_ {
     #[offset(0)]

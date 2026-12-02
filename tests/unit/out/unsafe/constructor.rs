@@ -64,16 +64,11 @@ impl Point {
         Point::construct_2(&mut *self, { v }, { ((v) + (1)) });
         self.y *= 10;
     }
-    pub unsafe fn construct_3(&mut self) {
-        Point::construct_1(&mut *self, { 4 });
-        self.x += 100;
-    }
 }
 impl DefaultConstructibleUnsafe for Point {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Point::construct_3(&mut *self);
-        }
+        Point::construct_1(&mut *self, { 4 });
+        self.x += 100;
     }
 }
 impl Default for Point {
@@ -81,7 +76,7 @@ impl Default for Point {
         unsafe {
             {
                 let mut __v: Point = <Point>::zero_init();
-                Point::construct_3(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -105,7 +100,7 @@ unsafe fn main_0() -> i32 {
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (18)));
     let mut p: Point = <Point>::zero_init();
-    Point::construct_3(&mut p);
+    DefaultConstructibleUnsafe::default_constructor(&mut p);
     assert!(((p.x) == (104)));
     assert!(((p.y) == (50)));
     let mut q: Point = <Point>::zero_init();

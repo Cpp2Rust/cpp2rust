@@ -12,13 +12,12 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(default_constructor, copy_assign)]
 pub struct Element {
     pub id: i64,
     pub value: i64,

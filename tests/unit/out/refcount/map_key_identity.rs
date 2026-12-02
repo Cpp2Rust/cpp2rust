@@ -17,10 +17,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Key {
     #[offset(0)]
@@ -52,9 +53,8 @@ pub struct Mapped {
 }
 impl DefaultConstructible for Mapped {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            MappedImpl::construct(this);
-        }
+        field!((*this), value).write(0);
+        (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Default for Mapped {
@@ -62,7 +62,7 @@ impl Default for Mapped {
         {
             {
                 let __v: Value<Mapped> = Rc::new(RefCell::new(<Mapped>::zero_init()));
-                MappedImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -445,15 +445,6 @@ fn main_0() -> i32 {
             != 0
     };
     return if ok { 0 } else { 1 };
-}
-pub trait MappedImpl {
-    fn construct(&self);
-}
-impl MappedImpl for Ptr<Mapped> {
-    fn construct(&self) {
-        field!((*self), value).write(0);
-        (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = default_constructions_0.with(|_| ());

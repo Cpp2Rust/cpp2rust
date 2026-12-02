@@ -61,10 +61,11 @@ pub struct HoldsTracker {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct TriviallyDestructible {
     #[offset(0)]
@@ -160,10 +161,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
 thread_local!(

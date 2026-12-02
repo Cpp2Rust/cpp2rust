@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Outer_RunInfo {
     pub block_idx: i32,
     pub num_extra_zero_runs: i32,
@@ -37,16 +38,9 @@ pub struct Outer_RunInfo {
 pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
 }
-impl Outer {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.runs).write(Vec::new());
-    }
-}
 impl DefaultConstructibleUnsafe for Outer {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Outer::construct_1(&mut *self);
-        }
+        (&raw mut self.runs).write(Vec::new());
     }
 }
 pub fn main() {
@@ -57,7 +51,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut o: Outer = <Outer>::zero_init();
-    Outer::construct_1(&mut o);
+    DefaultConstructibleUnsafe::default_constructor(&mut o);
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;

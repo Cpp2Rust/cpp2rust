@@ -23,10 +23,11 @@ pub fn bar_2(x: Ptr<i32>) -> Ptr<i32> {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct X1 {
     #[offset(0)]
@@ -56,10 +57,11 @@ pub struct X2 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct X3 {
     #[offset(0)]
@@ -73,10 +75,11 @@ pub struct X3 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct X4 {
     #[offset(0)]

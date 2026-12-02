@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -26,15 +27,9 @@ pub struct S {
     pub y: i32,
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(28)]
 pub struct W {
     #[offset(0)]
@@ -55,15 +50,9 @@ impl Default for W {
     }
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(32)]
 pub struct P {
     #[offset(0)]

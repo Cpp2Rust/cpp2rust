@@ -28,9 +28,7 @@ pub struct Inner {
 }
 impl DefaultConstructible for Inner {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            InnerImpl::construct_1(this);
-        }
+        field!((*this), values).write(Vec::new());
     }
 }
 #[derive(
@@ -61,9 +59,9 @@ pub struct Outer {
 }
 impl DefaultConstructible for Outer {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            OuterImpl::construct_1(this);
-        }
+        field!((*this), values).write(Vec::new());
+        DefaultConstructible::default_constructor(&field_ptr!(this, inner));
+        field!((*this), name).write((0..8).map(|_| 0_i8).collect::<Box<[i8]>>());
     }
 }
 impl Default for Outer {
@@ -186,23 +184,5 @@ fn main_0() -> i32 {
         (*calls.borrow())
     );
     return 0;
-}
-pub trait InnerImpl {
-    fn construct_1(&self);
-}
-impl InnerImpl for Ptr<Inner> {
-    fn construct_1(&self) {
-        field!((*self), values).write(Vec::new());
-    }
-}
-pub trait OuterImpl {
-    fn construct_1(&self);
-}
-impl OuterImpl for Ptr<Outer> {
-    fn construct_1(&self) {
-        field!((*self), values).write(Vec::new());
-        InnerImpl::construct_1(&field_ptr!(self, inner));
-        field!((*self), name).write((0..8).map(|_| 0_i8).collect::<Box<[i8]>>());
-    }
 }
 pub fn __cpp2rust_init_globals() {}

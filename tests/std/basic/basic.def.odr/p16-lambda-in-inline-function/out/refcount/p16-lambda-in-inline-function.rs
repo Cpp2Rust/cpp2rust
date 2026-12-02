@@ -45,6 +45,12 @@ impl LifetimeTracked {
         });
     }
 }
+impl DefaultConstructible for LifetimeTracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), uses).write(0);
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
 impl CopyConstructible for LifetimeTracked {
     fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
         field!((*this), uses).write(0);
@@ -66,20 +72,13 @@ impl Clone for LifetimeTracked {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-impl DefaultConstructible for LifetimeTracked {
-    fn default_constructor(this: &Ptr<Self>) {
-        {
-            LifetimeTrackedImpl::construct(this);
-        }
-    }
-}
 impl Default for LifetimeTracked {
     fn default() -> Self {
         {
             {
                 let __v: Value<LifetimeTracked> =
                     Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-                LifetimeTrackedImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -92,13 +91,12 @@ impl Default for LifetimeTracked {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(default_constructor, copy_assign)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
@@ -127,7 +125,7 @@ thread_local!(
     static local_5: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            LifetimeTrackedImpl::construct(&__v.as_pointer());
+            DefaultConstructible::default_constructor(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -163,14 +161,9 @@ pub fn b_call_7() {
     ({ f_4(true, FnPtr::<fn()>::null()) });
 }
 pub trait LifetimeTrackedImpl {
-    fn construct(&self);
     fn use_(&self);
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
-    fn construct(&self) {
-        field!((*self), uses).write(0);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
     fn use_(&self) {
         field!((*self), uses).with_mut(|__v| {
             __v.prefix_inc();

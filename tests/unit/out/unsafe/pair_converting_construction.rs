@@ -35,10 +35,11 @@ impl Celsius {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[cpp_into(i32, to_i32)]
 pub struct Meters {
     pub value: i32,
@@ -156,10 +157,11 @@ impl Default for Fallback {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Counter {
     pub hits: i32,
 }

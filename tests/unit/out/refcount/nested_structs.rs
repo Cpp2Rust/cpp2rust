@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Level0_Level1_1_Level2_1_Level3_1 {
     #[offset(0)]
@@ -31,10 +32,11 @@ pub struct Level0_Level1_1_Level2_1_Level3_1 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Level0_Level1_1_Level2_1_Level3_2 {
     #[offset(0)]
@@ -50,10 +52,11 @@ pub struct Level0_Level1_1_Level2_1_Level3_2 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Level0_Level1_1_Level2_1 {
     #[offset(0)]
@@ -67,10 +70,11 @@ pub struct Level0_Level1_1_Level2_1 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Level0_Level1_1 {
     #[offset(0)]
@@ -84,10 +88,11 @@ pub struct Level0_Level1_1 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Level0_Level1_2 {
     #[offset(0)]
@@ -103,10 +108,11 @@ pub struct Level0_Level1_2 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct Level0 {}
 pub fn main() {

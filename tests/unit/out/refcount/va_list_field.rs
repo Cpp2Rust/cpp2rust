@@ -81,10 +81,11 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Cursor_3 {
     #[offset(0)]

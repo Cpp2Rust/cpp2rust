@@ -25,10 +25,11 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p1_own_address_in_initializer_SelfLinked {
     pub next: *mut p1_own_address_in_initializer_SelfLinked,
     pub value: i32,
@@ -85,17 +86,10 @@ pub const anon_4_above: anon_4 = 14;
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: *const libc::c_char,
 }
-impl p9_func_declared_before_function_body_RecordsConstructorName {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.name).write(c"RecordsConstructorName".as_ptr());
-        assert!(((self.name) == (c"RecordsConstructorName".as_ptr())));
-    }
-}
 impl DefaultConstructibleUnsafe for p9_func_declared_before_function_body_RecordsConstructorName {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            p9_func_declared_before_function_body_RecordsConstructorName::construct(&mut *self);
-        }
+        (&raw mut self.name).write(c"RecordsConstructorName".as_ptr());
+        assert!(((self.name) == (c"RecordsConstructorName".as_ptr())));
     }
 }
 impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
@@ -104,7 +98,7 @@ impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
             {
                 let mut __v: p9_func_declared_before_function_body_RecordsConstructorName =
                     <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init();
-                p9_func_declared_before_function_body_RecordsConstructorName::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -118,7 +112,7 @@ pub unsafe fn test_6() {
     assert!(((unsafe { plain_function_5() }) == (unsafe { plain_function_5() })));
     let mut object: p9_func_declared_before_function_body_RecordsConstructorName =
         <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init();
-    p9_func_declared_before_function_body_RecordsConstructorName::construct(&mut object);
+    DefaultConstructibleUnsafe::default_constructor(&mut object);
     assert!(((libc::strcmp(object.name, c"RecordsConstructorName".as_ptr())) == (0)));
     let mut enclosing: *const libc::c_char = c"test".as_ptr();
     let mut lambda: FnPtr<fn() -> *const libc::c_char> =

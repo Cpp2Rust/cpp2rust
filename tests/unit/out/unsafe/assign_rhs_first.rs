@@ -19,10 +19,11 @@ pub unsafe fn advance_1() -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct S {
     pub ptr: *mut i32,
 }

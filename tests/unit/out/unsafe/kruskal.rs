@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Edge {
     pub u: i32,
     pub v: i32,
@@ -291,17 +292,12 @@ impl DisjointSet {
                 + (1));
         }
     }
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.rank).write(None);
-        (&raw mut self.parent).write(None);
-        (&raw mut self.n).write(0_i32);
-    }
 }
 impl DefaultConstructibleUnsafe for DisjointSet {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            DisjointSet::construct_1(&mut *self);
-        }
+        (&raw mut self.rank).write(None);
+        (&raw mut self.parent).write(None);
+        (&raw mut self.n).write(0_i32);
     }
 }
 #[repr(C)]
@@ -319,18 +315,11 @@ pub struct Graph {
     pub V: i32,
     pub E: i32,
 }
-impl Graph {
-    pub unsafe fn construct_1(&mut self) {
+impl DefaultConstructibleUnsafe for Graph {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.edges).write(None);
         (&raw mut self.V).write(0_i32);
         (&raw mut self.E).write(0_i32);
-    }
-}
-impl DefaultConstructibleUnsafe for Graph {
-    unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Graph::construct_1(&mut *self);
-        }
     }
 }
 pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {

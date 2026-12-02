@@ -45,6 +45,12 @@ impl LifetimeTracked {
         });
     }
 }
+impl DefaultConstructible for LifetimeTracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), uses).write(0);
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
 impl CopyConstructible for LifetimeTracked {
     fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
         field!((*this), uses).write(0);
@@ -66,20 +72,13 @@ impl Clone for LifetimeTracked {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-impl DefaultConstructible for LifetimeTracked {
-    fn default_constructor(this: &Ptr<Self>) {
-        {
-            LifetimeTrackedImpl::construct(this);
-        }
-    }
-}
 impl Default for LifetimeTracked {
     fn default() -> Self {
         {
             {
                 let __v: Value<LifetimeTracked> =
                     Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-                LifetimeTrackedImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -101,13 +100,12 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(default_constructor, copy_assign)]
 #[byte_size(4)]
 pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
     #[offset(0)]
@@ -185,7 +183,7 @@ pub fn test_8() {
 pub fn test_9() {
     ({ LifetimeTracked::reset() });
     let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-    LifetimeTrackedImpl::construct(&scoped.as_pointer());
+    DefaultConstructible::default_constructor(&scoped.as_pointer());
     let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
         Destructible::destroy(&__p.as_pointer())
     });
@@ -196,7 +194,7 @@ pub fn test_9() {
             'for_body: {
                 let scoped: Value<LifetimeTracked> =
                     Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-                LifetimeTrackedImpl::construct(&scoped.as_pointer());
+                DefaultConstructible::default_constructor(&scoped.as_pointer());
                 let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
                     Destructible::destroy(&__p.as_pointer())
                 });
@@ -208,7 +206,7 @@ pub fn test_9() {
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 3));
     if (ctorCount_0.with(|rc| *rc.borrow()) == 4) {
         let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTrackedImpl::construct(&scoped.as_pointer());
+        DefaultConstructible::default_constructor(&scoped.as_pointer());
         let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
             Destructible::destroy(&__p.as_pointer())
         });
@@ -218,7 +216,7 @@ pub fn test_9() {
     if (ctorCount_0.with(|rc| *rc.borrow()) == 0) {
     } else {
         let scoped: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTrackedImpl::construct(&scoped.as_pointer());
+        DefaultConstructible::default_constructor(&scoped.as_pointer());
         let _dtor_scoped = std::mem::DropGuard::new(scoped.clone(), |__p| {
             Destructible::destroy(&__p.as_pointer())
         });
@@ -251,13 +249,13 @@ pub fn test_10() {
 pub fn test_11() {
     ({ LifetimeTracked::reset() });
     let tracked: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-    LifetimeTrackedImpl::construct(&tracked.as_pointer());
+    DefaultConstructible::default_constructor(&tracked.as_pointer());
     let _dtor_tracked = std::mem::DropGuard::new(tracked.clone(), |__p| {
         Destructible::destroy(&__p.as_pointer())
     });
     {
         let tracked: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-        LifetimeTrackedImpl::construct(&tracked.as_pointer());
+        DefaultConstructible::default_constructor(&tracked.as_pointer());
         let _dtor_tracked = std::mem::DropGuard::new(tracked.clone(), |__p| {
             Destructible::destroy(&__p.as_pointer())
         });
@@ -347,14 +345,9 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait LifetimeTrackedImpl {
-    fn construct(&self);
     fn use_(&self);
 }
 impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
-    fn construct(&self) {
-        field!((*self), uses).write(0);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
     fn use_(&self) {
         field!((*self), uses).with_mut(|__v| {
             __v.prefix_inc();

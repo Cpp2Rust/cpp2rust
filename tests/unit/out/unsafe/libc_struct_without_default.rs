@@ -22,17 +22,10 @@ pub struct UserDefined {
     pub a: [i32; 1],
     pub v: Vec<i32>,
 }
-impl UserDefined {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.a).write(std::array::from_fn::<_, 1, _>(|_| 0_i32));
-        (&raw mut self.v).write(Vec::new());
-    }
-}
 impl DefaultConstructibleUnsafe for UserDefined {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            UserDefined::construct_1(&mut *self);
-        }
+        (&raw mut self.a).write(std::array::from_fn::<_, 1, _>(|_| 0_i32));
+        (&raw mut self.v).write(Vec::new());
     }
 }
 impl Default for UserDefined {
@@ -52,9 +45,10 @@ impl Default for UserDefined {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
 )]
+#[memberwise(default_constructor)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,
 }
@@ -95,7 +89,7 @@ unsafe fn main_0() -> i32 {
     st.st_size = (1024 as ::libc::off_t);
     assert!(((st.st_size) == (1024 as ::libc::off_t)));
     let mut ud: UserDefined = <UserDefined>::zero_init();
-    UserDefined::construct_1(&mut ud);
+    DefaultConstructibleUnsafe::default_constructor(&mut ud);
     ud.a[(0_usize)] = 3;
     assert!(((ud.a[(0_usize)]) == (3)));
     assert!(((ud.v.len()) == (0_usize)));

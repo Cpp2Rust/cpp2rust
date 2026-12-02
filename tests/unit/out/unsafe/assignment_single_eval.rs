@@ -928,10 +928,11 @@ pub unsafe fn test_pointer_elements_11() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Holder_12 {
     pub p: *mut i32,
 }
@@ -1045,10 +1046,11 @@ pub unsafe fn test_reference_subfields_18() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Index_16 {
     pub value: u32,
 }
@@ -1073,10 +1075,11 @@ pub struct Slot_17 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Index_19 {
     pub value: i16,
 }
@@ -1136,10 +1139,11 @@ pub unsafe fn observe_24(mut assigned: i32, mut stored: *const i32) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct GlobalRecord_Inner {
     pub value: i32,
 }
@@ -1150,10 +1154,11 @@ pub struct GlobalRecord_Inner {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct GlobalRecord {
     pub inner: GlobalRecord_Inner,
 }
@@ -1425,10 +1430,11 @@ static mut flag_31: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsa
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Record_32 {
     pub value: i32,
 }
@@ -1439,10 +1445,11 @@ pub struct Record_32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Link_33 {
     pub next: *mut Link_33,
 }
@@ -1455,10 +1462,11 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
     pub unsafe fn get_1_0(&mut self) -> *mut u32 {
@@ -1683,10 +1691,11 @@ pub static mut global_rows_46: std::cell::LazyCell<[[u32; 2]; 2]> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct IndexedMember {
     pub key: i32,
     pub value: u32,
@@ -1951,10 +1960,11 @@ pub static mut scoped_pointers_53: std::cell::LazyCell<[*mut u32; 1]> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct PointerSelector {
     pub ptr: *mut u32,
 }
@@ -2125,16 +2135,9 @@ pub unsafe fn test_stable_containers_58() {
 pub struct Counts_59 {
     pub counts: Vec<u32>,
 }
-impl Counts_59 {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.counts).write(Vec::new());
-    }
-}
 impl DefaultConstructibleUnsafe for Counts_59 {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Counts_59::construct_1(&mut *self);
-        }
+        (&raw mut self.counts).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -2144,10 +2147,11 @@ impl DefaultConstructibleUnsafe for Counts_59 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Pair_60 {
     pub u: u32,
     pub f: i32,
@@ -2455,10 +2459,11 @@ unsafe fn main_0() -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Index_62 {
     pub value: i32,
 }
@@ -2469,10 +2474,11 @@ pub struct Index_62 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Owner_63 {
     pub values: [i32; 2],
     pub index: i32,

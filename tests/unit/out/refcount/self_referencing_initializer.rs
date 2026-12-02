@@ -13,10 +13,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct list_head {
     #[offset(0)]
@@ -30,10 +31,11 @@ pub struct list_head {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct node {
     #[offset(0)]
@@ -53,9 +55,8 @@ pub struct node_with_defaults {
 }
 impl DefaultConstructible for node_with_defaults {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            node_with_defaultsImpl::construct_1(this);
-        }
+        field!((*this), next).write(Ptr::<node_with_defaults>::null());
+        field!((*this), value).write(3);
     }
 }
 impl Default for node_with_defaults {
@@ -120,14 +121,5 @@ fn main_0() -> i32 {
     let mut size: usize = ::std::mem::size_of::<usize>();
     assert!((size == ::std::mem::size_of::<usize>()));
     return 0;
-}
-pub trait node_with_defaultsImpl {
-    fn construct_1(&self);
-}
-impl node_with_defaultsImpl for Ptr<node_with_defaults> {
-    fn construct_1(&self) {
-        field!((*self), next).write(Ptr::<node_with_defaults>::null());
-        field!((*self), value).write(3);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

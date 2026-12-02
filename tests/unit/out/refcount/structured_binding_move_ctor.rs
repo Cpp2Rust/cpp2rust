@@ -84,9 +84,8 @@ pub struct Holder {
 }
 impl DefaultConstructible for Holder {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            HolderImpl::construct_1(this);
-        }
+        field!((*this), xs).write(Vec::new());
+        field!((*this), ys).write(Vec::new());
     }
 }
 pub fn main() {
@@ -126,7 +125,6 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn extract(&self, this: Ptr<Holder>);
-    fn construct_1(&self);
 }
 impl HolderImpl for Ptr<Holder> {
     fn extract(&self, this: Ptr<Holder>) {
@@ -135,10 +133,6 @@ impl HolderImpl for Ptr<Holder> {
             ys: field!((*self), ys).with_mut(std::mem::take),
         });
         return;
-    }
-    fn construct_1(&self) {
-        field!((*self), xs).write(Vec::new());
-        field!((*self), ys).write(Vec::new());
     }
 }
 pub trait MovableImpl {

@@ -67,10 +67,11 @@ pub fn pick_10(s: Ptr<i8>) -> Ptr<i8> {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]

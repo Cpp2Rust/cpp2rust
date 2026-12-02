@@ -29,10 +29,11 @@ pub fn bar_4(x: Ptr<i32>) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct Foo {}
 pub fn func_5(mut x: i32) -> i32 {

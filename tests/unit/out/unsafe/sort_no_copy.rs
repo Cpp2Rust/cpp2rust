@@ -16,11 +16,13 @@ pub struct Tracked {
     pub v: i32,
 }
 impl Tracked {
-    pub unsafe fn construct_2(&mut self) {
-        (&raw mut self.v).write(0);
-    }
     pub unsafe fn construct_1(&mut self, mut v: i32) {
         (&raw mut self.v).write(v);
+    }
+}
+impl DefaultConstructibleUnsafe for Tracked {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.v).write(0);
     }
 }
 impl CopyConstructibleUnsafe for Tracked {
@@ -83,19 +85,12 @@ impl Clone for Tracked {
         }
     }
 }
-impl DefaultConstructibleUnsafe for Tracked {
-    unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Tracked::construct_2(&mut *self);
-        }
-    }
-}
 impl Default for Tracked {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::construct_2(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -174,8 +169,8 @@ pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
 pub struct Bag {
     pub items: Vec<Tracked>,
 }
-impl Bag {
-    pub unsafe fn construct_1(&mut self) {
+impl DefaultConstructibleUnsafe for Bag {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.items).write(Vec::new());
     }
 }
@@ -203,13 +198,6 @@ impl std::cmp::PartialEq for Bag {
     }
 }
 impl std::cmp::Eq for Bag {}
-impl DefaultConstructibleUnsafe for Bag {
-    unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Bag::construct_1(&mut *self);
-        }
-    }
-}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).items.len()) < ((*b).items.len()));
 }
@@ -417,7 +405,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| {
         let mut __v: Bag = <Bag>::zero_init();
-        Bag::construct_1(&mut __v);
+        DefaultConstructibleUnsafe::default_constructor(&mut __v);
         __v
     });
     bags[(0) as usize].items.push_mut({

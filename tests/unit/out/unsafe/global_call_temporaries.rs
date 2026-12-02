@@ -83,10 +83,11 @@ pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Item {
     pub value: i32,
 }

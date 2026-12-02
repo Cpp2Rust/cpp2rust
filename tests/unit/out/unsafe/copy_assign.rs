@@ -60,9 +60,6 @@ pub struct NonConstAssign {
     pub mark: i32,
 }
 impl NonConstAssign {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.mark).write(0);
-    }
     pub unsafe fn operator_assign_2(&mut self, o: *mut NonConstAssign) -> *mut NonConstAssign {
         self.mark = (((*o).mark) + (1));
         return &mut (*(self as *mut NonConstAssign));
@@ -74,9 +71,7 @@ impl NonConstAssign {
 }
 impl DefaultConstructibleUnsafe for NonConstAssign {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            NonConstAssign::construct(&mut *self);
-        }
+        (&raw mut self.mark).write(0);
     }
 }
 impl Default for NonConstAssign {
@@ -84,7 +79,7 @@ impl Default for NonConstAssign {
         unsafe {
             {
                 let mut __v: NonConstAssign = <NonConstAssign>::zero_init();
-                NonConstAssign::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -104,8 +99,8 @@ impl Default for NonConstAssign {
 pub struct RefQualified {
     pub mark: i32,
 }
-impl RefQualified {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for RefQualified {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.mark).write(0);
     }
 }
@@ -115,19 +110,12 @@ impl CopyAssignableUnsafe for RefQualified {
         return &mut (*(self as *mut RefQualified));
     }
 }
-impl DefaultConstructibleUnsafe for RefQualified {
-    unsafe fn default_constructor(&mut self) {
-        unsafe {
-            RefQualified::construct(&mut *self);
-        }
-    }
-}
 impl Default for RefQualified {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: RefQualified = <RefQualified>::zero_init();
-                RefQualified::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -221,11 +209,6 @@ pub struct HasCopyCounted {
 pub struct ExplicitOperatorCall {
     pub w: Vec<i32>,
 }
-impl ExplicitOperatorCall {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.w).write(Vec::new());
-    }
-}
 impl CopyAssignableUnsafe for ExplicitOperatorCall {
     unsafe fn copy_assign(&mut self, o: *const ExplicitOperatorCall) -> *mut ExplicitOperatorCall {
         {
@@ -236,9 +219,7 @@ impl CopyAssignableUnsafe for ExplicitOperatorCall {
 }
 impl DefaultConstructibleUnsafe for ExplicitOperatorCall {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            ExplicitOperatorCall::construct_1(&mut *self);
-        }
+        (&raw mut self.w).write(Vec::new());
     }
 }
 pub fn main() {
@@ -309,21 +290,21 @@ unsafe fn main_0() -> i32 {
     assert!(((h.arr[(1) as usize].v) == (2)) && ((h.arr[(1) as usize].keep) == (60)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (8)));
     let mut n: NonConstAssign = <NonConstAssign>::zero_init();
-    NonConstAssign::construct(&mut n);
+    DefaultConstructibleUnsafe::default_constructor(&mut n);
     let mut n1: NonConstAssign = <NonConstAssign>::zero_init();
-    NonConstAssign::construct(&mut n1);
+    DefaultConstructibleUnsafe::default_constructor(&mut n1);
     let mut n2: NonConstAssign = <NonConstAssign>::zero_init();
-    NonConstAssign::construct(&mut n2);
+    DefaultConstructibleUnsafe::default_constructor(&mut n2);
     let mut cn: NonConstAssign = <NonConstAssign>::zero_init();
-    NonConstAssign::construct(&mut cn);
+    DefaultConstructibleUnsafe::default_constructor(&mut cn);
     (unsafe { NonConstAssign::operator_assign_2(&mut n1, &mut n) });
     (unsafe { NonConstAssign::operator_assign_3(&mut n2, &cn) });
     assert!(((n1.mark) == (1)));
     assert!(((n2.mark) == (10)));
     let mut r: RefQualified = <RefQualified>::zero_init();
-    RefQualified::construct(&mut r);
+    DefaultConstructibleUnsafe::default_constructor(&mut r);
     let mut r1: RefQualified = <RefQualified>::zero_init();
-    RefQualified::construct(&mut r1);
+    DefaultConstructibleUnsafe::default_constructor(&mut r1);
     (unsafe { CopyAssignableUnsafe::copy_assign(&mut r1, &r) });
     assert!(((r1.mark) == (1)));
     let mut h2: Holder = Holder {
@@ -400,9 +381,9 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
     let mut e1: ExplicitOperatorCall = <ExplicitOperatorCall>::zero_init();
-    ExplicitOperatorCall::construct_1(&mut e1);
+    DefaultConstructibleUnsafe::default_constructor(&mut e1);
     let mut e2: ExplicitOperatorCall = <ExplicitOperatorCall>::zero_init();
-    ExplicitOperatorCall::construct_1(&mut e2);
+    DefaultConstructibleUnsafe::default_constructor(&mut e2);
     {
         let __a1 = 5;
         e1.w.push(__a1)

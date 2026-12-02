@@ -13,26 +13,20 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_const_int__int__ {}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub id: i32,
 }
-impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.id).write(0);
-    }
-}
 impl DefaultConstructibleUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            p16_rebind_member_Alloc_std_pair_const_int__int__::construct(&mut *self);
-        }
+        (&raw mut self.id).write(0);
     }
 }
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
@@ -71,10 +65,11 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub unsafe fn test_1() {
     let mut m: UnsafeMap<i32, (i32, i32)> = UnsafeMap::new();

@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Outer_RunInfo {
     #[offset(0)]
@@ -47,9 +48,7 @@ pub struct Outer {
 }
 impl DefaultConstructible for Outer {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            OuterImpl::construct_1(this);
-        }
+        field!((*this), runs).write(Vec::new());
     }
 }
 pub fn main() {
@@ -58,7 +57,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let o: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-    OuterImpl::construct_1(&o.as_pointer());
+    DefaultConstructible::default_constructor(&o.as_pointer());
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;
@@ -70,13 +69,5 @@ fn main_0() -> i32 {
     assert!((vec_elem!(o.as_pointer(), runs, 0_usize).with(|__s| __s.block_idx) == 1));
     assert!((vec_elem!(o.as_pointer(), runs, 0_usize).with(|__s| __s.num_extra_zero_runs) == 2));
     return 0;
-}
-pub trait OuterImpl {
-    fn construct_1(&self);
-}
-impl OuterImpl for Ptr<Outer> {
-    fn construct_1(&self) {
-        field!((*self), runs).write(Vec::new());
-    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -15,10 +15,11 @@ pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Key {
     pub order: i32,
     pub identity: i32,
@@ -58,17 +59,10 @@ pub unsafe fn operator_eq_2(a: *const Key, b: *const Key) -> bool {
 pub struct Mapped {
     pub value: i32,
 }
-impl Mapped {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.value).write(0);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
-    }
-}
 impl DefaultConstructibleUnsafe for Mapped {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Mapped::construct(&mut *self);
-        }
+        (&raw mut self.value).write(0);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
 }
 impl Default for Mapped {
@@ -76,7 +70,7 @@ impl Default for Mapped {
         unsafe {
             {
                 let mut __v: Mapped = <Mapped>::zero_init();
-                Mapped::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }

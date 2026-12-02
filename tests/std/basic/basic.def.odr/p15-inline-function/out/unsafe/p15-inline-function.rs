@@ -29,13 +29,15 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
         };
     }
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.uses).write(0);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
-    }
     pub unsafe fn use_(&self) {
         (*(&raw const self.uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
+    }
+}
+impl DefaultConstructibleUnsafe for LifetimeTracked {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.uses).write(0);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
 impl CopyConstructibleUnsafe for LifetimeTracked {
@@ -58,19 +60,12 @@ impl Clone for LifetimeTracked {
         }
     }
 }
-impl DefaultConstructibleUnsafe for LifetimeTracked {
-    unsafe fn default_constructor(&mut self) {
-        unsafe {
-            LifetimeTracked::construct(&mut *self);
-        }
-    }
-}
 impl Default for LifetimeTracked {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-                LifetimeTracked::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -82,13 +77,12 @@ impl Default for LifetimeTracked {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(copy_assign)]
+#[memberwise(default_constructor, copy_assign)]
 pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }
@@ -104,7 +98,7 @@ static mut t_5: std::cell::LazyCell<LifetimeTracked> = std::cell::LazyCell::new(
     {
         let __static = {
             let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-            LifetimeTracked::construct(&mut __v);
+            DefaultConstructibleUnsafe::default_constructor(&mut __v);
             __v
         };
         libcc2rs::register_static_destructor(|| {

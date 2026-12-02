@@ -17,10 +17,11 @@ pub const E_C: E = 2;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,
@@ -32,10 +33,11 @@ pub struct Pair {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Wide {
     pub c: libc::c_char,
 }
@@ -46,10 +48,11 @@ pub struct Wide {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Grid {
     pub h: i32,
     pub row: [i32; 3],
@@ -72,17 +75,10 @@ pub struct Bag {
     pub n: i32,
     pub items: Vec<i32>,
 }
-impl Bag {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.n).write(0_i32);
-        (&raw mut self.items).write(Vec::new());
-    }
-}
 impl DefaultConstructibleUnsafe for Bag {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Bag::construct_1(&mut *self);
-        }
+        (&raw mut self.n).write(0_i32);
+        (&raw mut self.items).write(Vec::new());
     }
 }
 pub unsafe fn adjacent_arrays_0() {
@@ -318,7 +314,7 @@ pub unsafe fn nested_5() {
     assert!(((pm) == (&mut m[(1) as usize][(1) as usize] as *mut i32)));
     assert!(((pm) < (&mut m[(2) as usize][(0) as usize] as *mut i32)));
     let mut b: Bag = <Bag>::zero_init();
-    Bag::construct_1(&mut b);
+    DefaultConstructibleUnsafe::default_constructor(&mut b);
     if 4_usize > b.items.capacity() as usize {
         let len_0 = b.items.len();
         b.items.reserve_exact(4_usize - len_0 as usize);

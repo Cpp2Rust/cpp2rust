@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Static {}
 impl Static {
     pub unsafe fn operator_call(mut a: i32, mut b: i32) -> i32 {
@@ -31,10 +32,11 @@ impl Static {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[cpp_into(i32, to_i32)]
 pub struct S {
     pub v: i32,

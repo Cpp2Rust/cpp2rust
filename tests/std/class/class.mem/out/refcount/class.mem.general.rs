@@ -22,9 +22,7 @@ pub struct p7_1_function_body_names_later_member_HasLaterMembers {
 }
 impl DefaultConstructible for p7_1_function_body_names_later_member_HasLaterMembers {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            p7_1_function_body_names_later_member_HasLaterMembersImpl::construct_1(this);
-        }
+        field!((*this), stock).write(9);
     }
 }
 impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
@@ -36,7 +34,7 @@ pub fn test_3() {
     let object: Value<p7_1_function_body_names_later_member_HasLaterMembers> = Rc::new(
         RefCell::new(<p7_1_function_body_names_later_member_HasLaterMembers>::zero_init()),
     );
-    p7_1_function_body_names_later_member_HasLaterMembersImpl::construct_1(&object.as_pointer());
+    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p7_1_function_body_names_later_member_HasLaterMembersImpl::take(&object.as_pointer(), 3)
@@ -59,9 +57,7 @@ pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
 }
 impl DefaultConstructible for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            p7_2_default_argument_names_later_member_HasLaterStaticStepImpl::construct_1(this);
-        }
+        field!((*this), total).write(1);
     }
 }
 impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
@@ -73,9 +69,7 @@ pub fn test_6() {
     let object: Value<p7_2_default_argument_names_later_member_HasLaterStaticStep> = Rc::new(
         RefCell::new(<p7_2_default_argument_names_later_member_HasLaterStaticStep>::zero_init()),
     );
-    p7_2_default_argument_names_later_member_HasLaterStaticStepImpl::construct_1(
-        &object.as_pointer(),
-    );
+    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p7_2_default_argument_names_later_member_HasLaterStaticStepImpl::advance(
@@ -106,7 +100,6 @@ fn main_0() -> i32 {
 pub trait p7_1_function_body_names_later_member_HasLaterMembersImpl {
     fn take(&self, amount: i32) -> i32;
     fn minimum(&self) -> i32;
-    fn construct_1(&self);
 }
 impl p7_1_function_body_names_later_member_HasLaterMembersImpl
     for Ptr<p7_1_function_body_names_later_member_HasLaterMembers>
@@ -122,13 +115,9 @@ impl p7_1_function_body_names_later_member_HasLaterMembersImpl
     fn minimum(&self) -> i32 {
         return 2;
     }
-    fn construct_1(&self) {
-        field!((*self), stock).write(9);
-    }
 }
 pub trait p7_2_default_argument_names_later_member_HasLaterStaticStepImpl {
     fn advance(&self, amount: i32) -> i32;
-    fn construct_1(&self);
 }
 impl p7_2_default_argument_names_later_member_HasLaterStaticStepImpl
     for Ptr<p7_2_default_argument_names_later_member_HasLaterStaticStep>
@@ -138,9 +127,6 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStepImpl
             field!((*self), total).with_mut(|__v| *__v = *__v + amount)
         };
         return (*self).with(|__s| __s.total);
-    }
-    fn construct_1(&self) {
-        field!((*self), total).write(1);
     }
 }
 pub fn __cpp2rust_init_globals() {

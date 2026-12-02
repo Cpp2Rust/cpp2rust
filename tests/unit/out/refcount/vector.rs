@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -49,9 +50,8 @@ pub struct Foo {
 }
 impl DefaultConstructible for Foo {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            FooImpl::construct_1(this);
-        }
+        field!((*this), a).write(Vec::new());
+        field!((*this), b).write(Vec::new());
     }
 }
 #[derive(
@@ -526,7 +526,7 @@ fn main_0() -> i32 {
         })
     );
     let foo: Value<Foo> = Rc::new(RefCell::new(<Foo>::zero_init()));
-    FooImpl::construct_1(&foo.as_pointer());
+    DefaultConstructible::default_constructor(&foo.as_pointer());
     {
         let __a1 = 5;
         (*foo.borrow_mut()).a.push(__a1)
@@ -773,15 +773,6 @@ fn main_0() -> i32 {
         );
     }
     return 0;
-}
-pub trait FooImpl {
-    fn construct_1(&self);
-}
-impl FooImpl for Ptr<Foo> {
-    fn construct_1(&self) {
-        field!((*self), a).write(Vec::new());
-        field!((*self), b).write(Vec::new());
-    }
 }
 pub trait WrappedImpl {
     fn construct(&self, v: i32);

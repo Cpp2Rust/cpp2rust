@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -26,15 +27,9 @@ pub struct Inner {
     pub b: i32,
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(48)]
 pub struct Cookie {
     #[offset(0)]
@@ -74,9 +69,7 @@ pub struct Counter {
 }
 impl DefaultConstructible for Counter {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            CounterImpl::construct_1(this);
-        }
+        field!((*this), n).write(0);
     }
 }
 impl Default for Counter {
@@ -144,23 +137,19 @@ fn main_0() -> i32 {
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));
     let counter: Value<Counter> = Rc::new(RefCell::new(<Counter>::zero_init()));
-    CounterImpl::construct_1(&counter.as_pointer());
+    DefaultConstructible::default_constructor(&counter.as_pointer());
     ({ CounterImpl::inc(&counter.as_pointer()) });
     assert!(({ (*counter.borrow()).n } == 1));
     return 0;
 }
 pub trait CounterImpl {
     fn inc(&self);
-    fn construct_1(&self);
 }
 impl CounterImpl for Ptr<Counter> {
     fn inc(&self) {
         field!((*self), n).with_mut(|__v| {
             __v.prefix_inc();
         });
-    }
-    fn construct_1(&self) {
-        field!((*self), n).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {}

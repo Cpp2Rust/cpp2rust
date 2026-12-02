@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct MinHeapNode {
     pub data: libc::c_char,
     pub freq: i32,
@@ -251,19 +252,14 @@ impl MinHeap {
             }
         }
     }
-    pub unsafe fn construct_1(&mut self) {
+}
+impl DefaultConstructibleUnsafe for MinHeap {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.size).write(0_i32);
         (&raw mut self.capacity).write(0_i32);
         (&raw mut self.arr).write(None);
         (&raw mut self.next).write(0_i32);
         (&raw mut self.alloc).write(None);
-    }
-}
-impl DefaultConstructibleUnsafe for MinHeap {
-    unsafe fn default_constructor(&mut self) {
-        unsafe {
-            MinHeap::construct_1(&mut *self);
-        }
     }
 }
 pub unsafe fn AllocMinHeap_1(mut capacity: i32) -> Option<Box<MinHeap>> {

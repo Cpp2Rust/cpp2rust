@@ -33,9 +33,9 @@ pub struct Elem {
 }
 impl DefaultConstructible for Elem {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            ElemImpl::construct_1(this);
-        }
+        field!((*this), id).write(0_i32);
+        field!((*this), hist).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!((*this), coeffs).write(Vec::new());
     }
 }
 impl Default for Elem {
@@ -83,9 +83,17 @@ pub struct State {
 }
 impl DefaultConstructible for State {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            StateImpl::construct_1(this);
-        }
+        field!((*this), count).write(0_i32);
+        field!((*this), grid).write(
+            (0..2)
+                .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
+                .collect::<Box<[Box<[i32]>]>>(),
+        );
+        field!((*this), arr).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| {
+            0_i32
+        })));
+        field!((*this), elems).write(Vec::new());
+        field!((*this), rows).write(Vec::new());
     }
 }
 impl Default for State {
@@ -171,6 +179,11 @@ pub struct Counted {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for Counted {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(0);
+    }
+}
 impl CopyConstructible for Counted {
     fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
         field!((*this), v).write(o.with(|__s| __s.v));
@@ -205,13 +218,6 @@ impl Clone for Counted {
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
         CopyConstructible::copy_constructor(&__v.as_pointer(), __src.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-}
-impl DefaultConstructible for Counted {
-    fn default_constructor(this: &Ptr<Self>) {
-        {
-            CountedImpl::construct(this);
-        }
     }
 }
 impl Default for Counted {
@@ -486,42 +492,6 @@ fn main_0() -> i32 {
         })
     );
     return 0;
-}
-pub trait CountedImpl {
-    fn construct(&self);
-}
-impl CountedImpl for Ptr<Counted> {
-    fn construct(&self) {
-        field!((*self), v).write(0);
-    }
-}
-pub trait ElemImpl {
-    fn construct_1(&self);
-}
-impl ElemImpl for Ptr<Elem> {
-    fn construct_1(&self) {
-        field!((*self), id).write(0_i32);
-        field!((*self), hist).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!((*self), coeffs).write(Vec::new());
-    }
-}
-pub trait StateImpl {
-    fn construct_1(&self);
-}
-impl StateImpl for Ptr<State> {
-    fn construct_1(&self) {
-        field!((*self), count).write(0_i32);
-        field!((*self), grid).write(
-            (0..2)
-                .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
-                .collect::<Box<[Box<[i32]>]>>(),
-        );
-        field!((*self), arr).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| {
-            0_i32
-        })));
-        field!((*self), elems).write(Vec::new());
-        field!((*self), rows).write(Vec::new());
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_2.with(|_| ());

@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p6_2_zero_initialized_padding_Padded {
     pub letter: libc::c_char,
     pub number: i32,
@@ -28,10 +29,11 @@ pub struct p6_2_zero_initialized_padding_Padded {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p6_2_zero_initialized_padding_TailPadded {
     pub number: i32,
     pub letter: libc::c_char,
@@ -43,10 +45,11 @@ pub struct p6_2_zero_initialized_padding_TailPadded {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p6_2_zero_initialized_padding_HoldsPadded {
     pub letter: libc::c_char,
     pub inner: p6_2_zero_initialized_padding_Padded,

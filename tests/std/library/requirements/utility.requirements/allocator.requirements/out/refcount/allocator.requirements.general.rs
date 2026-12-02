@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_const_int__int__ {}
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
@@ -28,9 +29,7 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
 }
 impl DefaultConstructible for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            p16_rebind_member_Alloc_std_pair_const_int__int__Impl::construct(this);
-        }
+        field!((*this), id).write(0);
     }
 }
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
@@ -69,10 +68,11 @@ pub fn test_0() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub fn test_1() {
@@ -104,7 +104,6 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait p16_rebind_member_Alloc_std_pair_const_int__int__Impl {
-    fn construct(&self);
     fn allocate(&self, mut n: usize) -> Ptr<(Value<i32>, Value<i32>)> {
         unimplemented!()
     }
@@ -115,9 +114,6 @@ pub trait p16_rebind_member_Alloc_std_pair_const_int__int__Impl {
 impl p16_rebind_member_Alloc_std_pair_const_int__int__Impl
     for Ptr<p16_rebind_member_Alloc_std_pair_const_int__int__>
 {
-    fn construct(&self) {
-        field!((*self), id).write(0);
-    }
 }
 pub trait p18_rebind_to_container_node_Alloc_std_pair_const_int__int__Impl {
     fn allocate(&self, mut n: usize) -> Ptr<(Value<i32>, Value<i32>)> {

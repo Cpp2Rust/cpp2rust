@@ -36,9 +36,7 @@ pub struct ConstMove {
 }
 impl DefaultConstructible for ConstMove {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            ConstMoveImpl::construct(this);
-        }
+        field!((*this), mark).write(0);
     }
 }
 impl Default for ConstMove {
@@ -46,7 +44,7 @@ impl Default for ConstMove {
         {
             {
                 let __v: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::zero_init()));
-                ConstMoveImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -226,11 +224,11 @@ fn main_0() -> i32 {
     assert!((vec_[0_usize].v == 7) && (vec_[1_usize].v == 8));
     assert!(({ (*f.borrow()).v } == 0));
     let m: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::zero_init()));
-    ConstMoveImpl::construct(&m.as_pointer());
+    DefaultConstructible::default_constructor(&m.as_pointer());
     let m1: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::zero_init()));
     ConstMoveImpl::construct_1(&m1.as_pointer(), { m.as_pointer() });
     let cm: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::zero_init()));
-    ConstMoveImpl::construct(&cm.as_pointer());
+    DefaultConstructible::default_constructor(&cm.as_pointer());
     let m2: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::zero_init()));
     ConstMoveImpl::construct_2(&m2.as_pointer(), { cm.as_pointer() });
     assert!(({ (*m1.borrow()).mark } == 1));
@@ -260,14 +258,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait ConstMoveImpl {
-    fn construct(&self);
     fn construct_1(&self, o: Ptr<ConstMove>);
     fn construct_2(&self, o: Ptr<ConstMove>);
 }
 impl ConstMoveImpl for Ptr<ConstMove> {
-    fn construct(&self) {
-        field!((*self), mark).write(0);
-    }
     fn construct_1(&self, o: Ptr<ConstMove>) {
         field!((*self), mark).write((o.with(|__s| __s.mark) + 1));
     }

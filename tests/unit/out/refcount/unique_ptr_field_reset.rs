@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Data {
     #[offset(0)]
@@ -37,9 +38,8 @@ pub struct Holder {
 }
 impl DefaultConstructible for Holder {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            HolderImpl::construct_1(this);
-        }
+        field!((*this), data).write(None);
+        field!((*this), n).write(0_i32);
     }
 }
 pub fn main() {
@@ -48,7 +48,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    HolderImpl::construct_1(&h.as_pointer());
+    DefaultConstructible::default_constructor(&h.as_pointer());
     (*h.borrow_mut()).n = 1;
     let mut hp: Ptr<Holder> = (h.as_pointer());
     {
@@ -82,7 +82,6 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn set(&self, p: Ptr<Data>);
-    fn construct_1(&self);
 }
 impl HolderImpl for Ptr<Holder> {
     fn set(&self, mut p: Ptr<Data>) {
@@ -90,10 +89,6 @@ impl HolderImpl for Ptr<Holder> {
             let _p: Ptr<_> = (p).clone();
             field_ptr!((*self), data).write(_p.to_owned_opt())
         };
-    }
-    fn construct_1(&self) {
-        field!((*self), data).write(None);
-        field!((*self), n).write(0_i32);
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -64,9 +64,7 @@ pub struct NonConstAssign {
 }
 impl DefaultConstructible for NonConstAssign {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            NonConstAssignImpl::construct(this);
-        }
+        field!((*this), mark).write(0);
     }
 }
 impl Default for NonConstAssign {
@@ -75,7 +73,7 @@ impl Default for NonConstAssign {
             {
                 let __v: Value<NonConstAssign> =
                     Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-                NonConstAssignImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -98,17 +96,15 @@ pub struct RefQualified {
     #[offset(0)]
     pub mark: i32,
 }
+impl DefaultConstructible for RefQualified {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), mark).write(0);
+    }
+}
 impl CopyAssignable for RefQualified {
     fn copy_assign(this: &Ptr<Self>, o: Ptr<RefQualified>) -> Ptr<RefQualified> {
         field!((*this), mark).write((o.with(|__s| __s.mark) + 1));
         return (*this).clone();
-    }
-}
-impl DefaultConstructible for RefQualified {
-    fn default_constructor(this: &Ptr<Self>) {
-        {
-            RefQualifiedImpl::construct(this);
-        }
     }
 }
 impl Default for RefQualified {
@@ -116,7 +112,7 @@ impl Default for RefQualified {
         {
             {
                 let __v: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
-                RefQualifiedImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -262,9 +258,7 @@ impl CopyAssignable for ExplicitOperatorCall {
 }
 impl DefaultConstructible for ExplicitOperatorCall {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            ExplicitOperatorCallImpl::construct_1(this);
-        }
+        field!((*this), w).write(Vec::new());
     }
 }
 pub fn main() {
@@ -338,21 +332,21 @@ fn main_0() -> i32 {
     );
     assert!((assigns_0.with(|rc| *rc.borrow()) == 8));
     let n: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-    NonConstAssignImpl::construct(&n.as_pointer());
+    DefaultConstructible::default_constructor(&n.as_pointer());
     let n1: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-    NonConstAssignImpl::construct(&n1.as_pointer());
+    DefaultConstructible::default_constructor(&n1.as_pointer());
     let n2: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-    NonConstAssignImpl::construct(&n2.as_pointer());
+    DefaultConstructible::default_constructor(&n2.as_pointer());
     let cn: Value<NonConstAssign> = Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-    NonConstAssignImpl::construct(&cn.as_pointer());
+    DefaultConstructible::default_constructor(&cn.as_pointer());
     ({ NonConstAssignImpl::operator_assign_2(&n1.as_pointer(), n.as_pointer()) });
     ({ NonConstAssignImpl::operator_assign_3(&n2.as_pointer(), cn.as_pointer()) });
     assert!(({ (*n1.borrow()).mark } == 1));
     assert!(({ (*n2.borrow()).mark } == 10));
     let r: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
-    RefQualifiedImpl::construct(&r.as_pointer());
+    DefaultConstructible::default_constructor(&r.as_pointer());
     let r1: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
-    RefQualifiedImpl::construct(&r1.as_pointer());
+    DefaultConstructible::default_constructor(&r1.as_pointer());
     ({ CopyAssignable::copy_assign(&r1.as_pointer(), r.as_pointer()) });
     assert!(({ (*r1.borrow()).mark } == 1));
     let h2: Value<Holder> = Rc::new(RefCell::new(Holder {
@@ -434,10 +428,10 @@ fn main_0() -> i32 {
     assert!((copies_1.with(|rc| *rc.borrow()) == 0));
     let e1: Value<ExplicitOperatorCall> =
         Rc::new(RefCell::new(<ExplicitOperatorCall>::zero_init()));
-    ExplicitOperatorCallImpl::construct_1(&e1.as_pointer());
+    DefaultConstructible::default_constructor(&e1.as_pointer());
     let e2: Value<ExplicitOperatorCall> =
         Rc::new(RefCell::new(<ExplicitOperatorCall>::zero_init()));
-    ExplicitOperatorCallImpl::construct_1(&e2.as_pointer());
+    DefaultConstructible::default_constructor(&e2.as_pointer());
     {
         let __a1 = 5;
         (*e1.borrow_mut()).w.push(__a1)
@@ -460,23 +454,11 @@ impl CopyCountedImpl for Ptr<CopyCounted> {
         field!((*self), v).write(v);
     }
 }
-pub trait ExplicitOperatorCallImpl {
-    fn construct_1(&self);
-}
-impl ExplicitOperatorCallImpl for Ptr<ExplicitOperatorCall> {
-    fn construct_1(&self) {
-        field!((*self), w).write(Vec::new());
-    }
-}
 pub trait NonConstAssignImpl {
-    fn construct(&self);
     fn operator_assign_2(&self, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign>;
     fn operator_assign_3(&self, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign>;
 }
 impl NonConstAssignImpl for Ptr<NonConstAssign> {
-    fn construct(&self) {
-        field!((*self), mark).write(0);
-    }
     fn operator_assign_2(&self, o: Ptr<NonConstAssign>) -> Ptr<NonConstAssign> {
         field!((*self), mark).write((o.with(|__s| __s.mark) + 1));
         return (*self).clone();
@@ -493,14 +475,6 @@ impl PartialImpl for Ptr<Partial> {
     fn construct(&self, mut v: i32, mut keep: i32) {
         field!((*self), v).write(v);
         field!((*self), keep).write(keep);
-    }
-}
-pub trait RefQualifiedImpl {
-    fn construct(&self);
-}
-impl RefQualifiedImpl for Ptr<RefQualified> {
-    fn construct(&self) {
-        field!((*self), mark).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {

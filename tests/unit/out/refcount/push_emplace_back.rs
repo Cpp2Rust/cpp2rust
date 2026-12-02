@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Chunk {
     #[offset(0)]
@@ -30,10 +31,11 @@ pub struct Chunk {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct Writer {
     #[offset(0)]
@@ -68,9 +70,8 @@ pub struct JPEGData {
 }
 impl DefaultConstructible for JPEGData {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            JPEGDataImpl::construct_1(this);
-        }
+        field!((*this), com_data).write(Vec::new());
+        field!((*this), app_data).write(Vec::new());
     }
 }
 pub fn push_param_0(mut dest: Ptr<Vec<Vec<u8>>>) {
@@ -160,9 +161,8 @@ pub struct Pair {
 }
 impl DefaultConstructible for Pair {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            PairImpl::construct_2(this);
-        }
+        field!((*this), first).write(-1_i32);
+        field!((*this), second).write(-1_i32);
     }
 }
 impl Default for Pair {
@@ -170,7 +170,7 @@ impl Default for Pair {
         {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                PairImpl::construct_2(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -181,7 +181,7 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<Vec<Pair>>) {
         pairs.with_mut(|__v: &mut Vec<Pair>| {
             __v.push({
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                PairImpl::construct_2(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         });
@@ -200,7 +200,7 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<Vec<Pair>>) {
         let mut __tmp_5 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                PairImpl::construct_3(&__v.as_pointer(), { 4 }, { 5 });
+                PairImpl::construct_2(&__v.as_pointer(), { 4 }, { 5 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -212,7 +212,7 @@ pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
         let mut __tmp_6 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                PairImpl::construct_3(&__v.as_pointer(), { 6 }, { 7 });
+                PairImpl::construct_2(&__v.as_pointer(), { 6 }, { 7 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -222,7 +222,7 @@ pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
         queue.with_mut(|__v: &mut Vec<Pair>| {
             __v.push({
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                PairImpl::construct_2(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         });
@@ -242,7 +242,7 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<Vec<Pair>>) {
         let mut __tmp_7 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                PairImpl::construct_3(&__v.as_pointer(), { 1 }, { 2 });
+                PairImpl::construct_2(&__v.as_pointer(), { 1 }, { 2 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -294,7 +294,7 @@ pub fn emplace_self_reads_12(mut values: Ptr<Vec<i64>>, mut pairs: Ptr<Vec<Pair>
         let mut __tmp_11 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                PairImpl::construct_3(
+                PairImpl::construct_2(
                     &__v.as_pointer(),
                     {
                         pairs.with(|__s| {
@@ -350,9 +350,8 @@ pub struct Bytes {
 }
 impl DefaultConstructible for Bytes {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            BytesImpl::construct_1(this);
-        }
+        field!((*this), v).write(Vec::new());
+        field!((*this), b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
     }
 }
 impl Default for Bytes {
@@ -384,15 +383,9 @@ pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
     };
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(24)]
 pub struct Plain {
     #[offset(0)]
@@ -484,7 +477,7 @@ fn main_0() -> i32 {
     assert!(({ ((*vecs.borrow()).len() == 1_usize) }));
     assert!(({ (*vecs.decay().offset(0_usize).upgrade().deref()).is_empty() }));
     let jpg: Value<JPEGData> = Rc::new(RefCell::new(<JPEGData>::zero_init()));
-    JPEGDataImpl::construct_1(&jpg.as_pointer());
+    DefaultConstructible::default_constructor(&jpg.as_pointer());
     ({ push_local_from_field_1((jpg.as_pointer()), true) });
     assert!(({ ((*jpg.borrow()).com_data.len() == 1_usize) }));
     assert!(
@@ -632,7 +625,7 @@ fn main_0() -> i32 {
         let mut __tmp_18 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                PairImpl::construct_3(&__v.as_pointer(), { 1 }, { 2 });
+                PairImpl::construct_2(&__v.as_pointer(), { 1 }, { 2 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -694,15 +687,6 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-pub trait BytesImpl {
-    fn construct_1(&self);
-}
-impl BytesImpl for Ptr<Bytes> {
-    fn construct_1(&self) {
-        field!((*self), v).write(Vec::new());
-        field!((*self), b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
-    }
-}
 pub trait CountedImpl {
     fn construct(&self, _a0: i32);
 }
@@ -716,30 +700,16 @@ impl CountedImpl for Ptr<Counted> {
         );
     }
 }
-pub trait JPEGDataImpl {
-    fn construct_1(&self);
-}
-impl JPEGDataImpl for Ptr<JPEGData> {
-    fn construct_1(&self) {
-        field!((*self), com_data).write(Vec::new());
-        field!((*self), app_data).write(Vec::new());
-    }
-}
 pub trait PairImpl {
-    fn construct_2(&self);
     fn construct_1(&self, a: i32);
-    fn construct_3(&self, a: i32, b: i32);
+    fn construct_2(&self, a: i32, b: i32);
 }
 impl PairImpl for Ptr<Pair> {
-    fn construct_2(&self) {
-        field!((*self), first).write(-1_i32);
-        field!((*self), second).write(-1_i32);
-    }
     fn construct_1(&self, mut a: i32) {
         field!((*self), first).write(a);
         field!((*self), second).write(0);
     }
-    fn construct_3(&self, mut a: i32, mut b: i32) {
+    fn construct_2(&self, mut a: i32, mut b: i32) {
         field!((*self), first).write(a);
         field!((*self), second).write((b * 2));
     }

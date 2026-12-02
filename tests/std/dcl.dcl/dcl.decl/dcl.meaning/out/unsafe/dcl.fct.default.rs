@@ -63,15 +63,10 @@ impl p9_static_member_hides_namespace_variable_HasStaticStep {
         self.total += amount;
         return self.total;
     }
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.total).write(1);
-    }
 }
 impl DefaultConstructibleUnsafe for p9_static_member_hides_namespace_variable_HasStaticStep {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            p9_static_member_hides_namespace_variable_HasStaticStep::construct_1(&mut *self);
-        }
+        (&raw mut self.total).write(1);
     }
 }
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
@@ -82,7 +77,7 @@ impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
 pub unsafe fn test_11() {
     let mut object: p9_static_member_hides_namespace_variable_HasStaticStep =
         <p9_static_member_hides_namespace_variable_HasStaticStep>::zero_init();
-    p9_static_member_hides_namespace_variable_HasStaticStep::construct_1(&mut object);
+    DefaultConstructibleUnsafe::default_constructor(&mut object);
     assert!(
         ((unsafe {
             p9_static_member_hides_namespace_variable_HasStaticStep::advance(
@@ -170,15 +165,10 @@ impl p9_evaluated_each_time_called_Account {
     pub unsafe fn set_base(mut value: i32) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)) = value;
     }
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.balance).write(0);
-    }
 }
 impl DefaultConstructibleUnsafe for p9_evaluated_each_time_called_Account {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            p9_evaluated_each_time_called_Account::construct_1(&mut *self);
-        }
+        (&raw mut self.balance).write(0);
     }
 }
 impl Default for p9_evaluated_each_time_called_Account {
@@ -213,7 +203,7 @@ pub unsafe fn test_17() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (5)));
     let mut account: p9_evaluated_each_time_called_Account =
         <p9_evaluated_each_time_called_Account>::zero_init();
-    p9_evaluated_each_time_called_Account::construct_1(&mut account);
+    DefaultConstructibleUnsafe::default_constructor(&mut account);
     assert!(
         ((unsafe {
             p9_evaluated_each_time_called_Account::deposit(
@@ -253,10 +243,11 @@ pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p9_not_part_of_the_type_Scale {}
 impl p9_not_part_of_the_type_Scale {
     pub unsafe fn times(mut a: i32, mut b: i32) -> i32 {

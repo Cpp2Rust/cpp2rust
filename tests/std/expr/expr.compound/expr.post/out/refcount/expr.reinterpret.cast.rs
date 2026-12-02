@@ -24,10 +24,11 @@ pub fn test_0() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p10_null_converts_to_null_HasTwoInts {
     #[offset(0)]
@@ -43,10 +44,11 @@ pub struct p10_null_converts_to_null_HasTwoInts {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p10_null_converts_to_null_HasChar {
     #[offset(0)]
@@ -65,10 +67,11 @@ pub fn test_1() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p10_2_data_member_round_trip_HasTwoInts {
     #[offset(0)]
@@ -84,10 +87,11 @@ pub struct p10_2_data_member_round_trip_HasTwoInts {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p10_2_data_member_round_trip_HasChar {
     #[offset(0)]

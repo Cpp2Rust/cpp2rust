@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Inner {
     pub a: i32,
     pub b: i32,
@@ -28,10 +29,11 @@ pub struct Inner {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Cookie {
     pub x: i32,
     pub data: *mut i32,
@@ -48,15 +50,10 @@ impl Counter {
     pub unsafe fn inc(&mut self) {
         self.n.prefix_inc();
     }
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.n).write(0);
-    }
 }
 impl DefaultConstructibleUnsafe for Counter {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Counter::construct_1(&mut *self);
-        }
+        (&raw mut self.n).write(0);
     }
 }
 impl Default for Counter {
@@ -127,7 +124,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { set_0((&mut field_addr.b as *mut i32), 7) });
     assert!(((field_addr.b) == (7)));
     let mut counter: Counter = <Counter>::zero_init();
-    Counter::construct_1(&mut counter);
+    DefaultConstructibleUnsafe::default_constructor(&mut counter);
     (unsafe { Counter::inc(&mut counter) });
     assert!(((counter.n) == (1)));
     return 0;

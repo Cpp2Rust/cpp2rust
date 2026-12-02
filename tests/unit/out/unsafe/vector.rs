@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct S {
     pub x: i32,
 }
@@ -38,17 +39,10 @@ pub struct Foo {
     pub a: Vec<i32>,
     pub b: Vec<i32>,
 }
-impl Foo {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.a).write(Vec::new());
-        (&raw mut self.b).write(Vec::new());
-    }
-}
 impl DefaultConstructibleUnsafe for Foo {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Foo::construct_1(&mut *self);
-        }
+        (&raw mut self.a).write(Vec::new());
+        (&raw mut self.b).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -412,7 +406,7 @@ unsafe fn main_0() -> i32 {
             && ((v11[(2_usize)]) == (3))
     );
     let mut foo: Foo = <Foo>::zero_init();
-    Foo::construct_1(&mut foo);
+    DefaultConstructibleUnsafe::default_constructor(&mut foo);
     {
         let __a1 = 5;
         foo.a.push(__a1)

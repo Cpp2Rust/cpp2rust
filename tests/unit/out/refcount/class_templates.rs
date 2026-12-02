@@ -28,9 +28,7 @@ pub struct MyContainer_int_ {
 }
 impl DefaultConstructible for MyContainer_int_ {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            MyContainer_int_Impl::construct_1(this);
-        }
+        field!((*this), vec_).write(Vec::new());
     }
 }
 #[derive(
@@ -55,9 +53,7 @@ pub struct MyContainer_char_ {
 }
 impl DefaultConstructible for MyContainer_char_ {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            MyContainer_char_Impl::construct_1(this);
-        }
+        field!((*this), vec_).write(Vec::new());
     }
 }
 #[derive(
@@ -82,9 +78,7 @@ pub struct MyContainer_float_ {
 }
 impl DefaultConstructible for MyContainer_float_ {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            MyContainer_float_Impl::construct_1(this);
-        }
+        field!((*this), vec_).write(Vec::new());
     }
 }
 #[derive(
@@ -95,10 +89,11 @@ impl DefaultConstructible for MyContainer_float_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(2)]
 pub struct Boxed_short_ {
     #[offset(0)]
@@ -117,10 +112,11 @@ impl Boxed_short_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Boxed_int_ {
     #[offset(0)]
@@ -139,10 +135,11 @@ impl Boxed_int_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Boxed_long_ {
     #[offset(0)]
@@ -161,10 +158,11 @@ impl Boxed_long_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Outer_int__Inner_int_ {
     #[offset(0)]
@@ -180,10 +178,11 @@ pub struct Outer_int__Inner_int_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Outer_int_ {
     #[offset(0)]
@@ -197,10 +196,11 @@ pub struct Outer_int_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct Outer_long__Inner_int_ {
     #[offset(0)]
@@ -216,10 +216,11 @@ pub struct Outer_long__Inner_int_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct Outer_long__Inner_char_ {
     #[offset(0)]
@@ -235,10 +236,11 @@ pub struct Outer_long__Inner_char_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Outer_long_ {
     #[offset(0)]
@@ -252,10 +254,11 @@ pub struct Outer_long_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]
@@ -309,7 +312,7 @@ fn main_0() -> i32 {
     let bl: Value<Boxed_long_> = Rc::new(RefCell::new(Boxed_long_ { value: 7_i64 }));
     assert!((({ Boxed_long_Impl::plus(&bl.as_pointer(), 1_i64,) }) == 8_i64));
     let imc: Value<MyContainer_int_> = Rc::new(RefCell::new(<MyContainer_int_>::zero_init()));
-    MyContainer_int_Impl::construct_1(&imc.as_pointer());
+    DefaultConstructible::default_constructor(&imc.as_pointer());
     assert!(({ MyContainer_int_Impl::empty(&imc.as_pointer(),) }));
     ({
         let _item: Value<i32> = Rc::new(RefCell::new(1));
@@ -322,7 +325,7 @@ fn main_0() -> i32 {
     ({ MyContainer_int_Impl::pop_back(&imc.as_pointer()) });
     assert!(({ MyContainer_int_Impl::empty(&imc.as_pointer(),) }));
     let cmc: Value<MyContainer_char_> = Rc::new(RefCell::new(<MyContainer_char_>::zero_init()));
-    MyContainer_char_Impl::construct_1(&cmc.as_pointer());
+    DefaultConstructible::default_constructor(&cmc.as_pointer());
     assert!(({ MyContainer_char_Impl::empty(&cmc.as_pointer(),) }));
     ({
         let _item: Value<i8> = Rc::new(RefCell::new(('a' as i8)));
@@ -336,7 +339,7 @@ fn main_0() -> i32 {
     ({ MyContainer_char_Impl::pop_back(&cmc.as_pointer()) });
     assert!(({ MyContainer_char_Impl::empty(&cmc.as_pointer(),) }));
     let fmc: Value<MyContainer_float_> = Rc::new(RefCell::new(<MyContainer_float_>::zero_init()));
-    MyContainer_float_Impl::construct_1(&fmc.as_pointer());
+    DefaultConstructible::default_constructor(&fmc.as_pointer());
     assert!(({ MyContainer_float_Impl::empty(&fmc.as_pointer(),) }));
     ({
         let _item: Value<f32> = Rc::new(RefCell::new((1_f64 as f32)));
@@ -384,7 +387,6 @@ pub trait MyContainer_char_Impl {
     fn back_4(&self) -> Ptr<i8>;
     fn pop_back(&self);
     fn push_back(&self, item: Ptr<i8>);
-    fn construct_1(&self);
 }
 impl MyContainer_char_Impl for Ptr<MyContainer_char_> {
     fn empty(&self) -> bool {
@@ -409,9 +411,6 @@ impl MyContainer_char_Impl for Ptr<MyContainer_char_> {
             field!((*self), vec_).with_mut(|__v: &mut Vec<i8>| __v.push(a0_clone))
         };
     }
-    fn construct_1(&self) {
-        field!((*self), vec_).write(Vec::new());
-    }
 }
 pub trait MyContainer_float_Impl {
     fn empty(&self) -> bool;
@@ -422,7 +421,6 @@ pub trait MyContainer_float_Impl {
     fn back_4(&self) -> Ptr<f32>;
     fn pop_back(&self);
     fn push_back(&self, item: Ptr<f32>);
-    fn construct_1(&self);
 }
 impl MyContainer_float_Impl for Ptr<MyContainer_float_> {
     fn empty(&self) -> bool {
@@ -447,9 +445,6 @@ impl MyContainer_float_Impl for Ptr<MyContainer_float_> {
             field!((*self), vec_).with_mut(|__v: &mut Vec<f32>| __v.push(a0_clone))
         };
     }
-    fn construct_1(&self) {
-        field!((*self), vec_).write(Vec::new());
-    }
 }
 pub trait MyContainer_int_Impl {
     fn empty(&self) -> bool;
@@ -460,7 +455,6 @@ pub trait MyContainer_int_Impl {
     fn back_4(&self) -> Ptr<i32>;
     fn pop_back(&self);
     fn push_back(&self, item: Ptr<i32>);
-    fn construct_1(&self);
 }
 impl MyContainer_int_Impl for Ptr<MyContainer_int_> {
     fn empty(&self) -> bool {
@@ -484,9 +478,6 @@ impl MyContainer_int_Impl for Ptr<MyContainer_int_> {
             let a0_clone = (item.read()).clone();
             field!((*self), vec_).with_mut(|__v: &mut Vec<i32>| __v.push(a0_clone))
         };
-    }
-    fn construct_1(&self) {
-        field!((*self), vec_).write(Vec::new());
     }
 }
 pub trait Outer_int_Impl {

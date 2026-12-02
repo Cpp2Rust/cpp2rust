@@ -72,16 +72,9 @@ pub unsafe fn bump_18() -> i32 {
 pub struct Record_19 {
     pub id: i32,
 }
-impl Record_19 {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.id).write(100);
-    }
-}
 impl DefaultConstructibleUnsafe for Record_19 {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Record_19::construct_1(&mut *self);
-        }
+        (&raw mut self.id).write(100);
     }
 }
 impl Default for Record_19 {
@@ -95,7 +88,7 @@ pub unsafe fn test_21() {
     assert!(((unsafe { bump_in_b_22() }) == (51)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_17)) == (2)));
     let mut record: Record_19 = <Record_19>::zero_init();
-    Record_19::construct_1(&mut record);
+    DefaultConstructibleUnsafe::default_constructor(&mut record);
     assert!(((record.id) == (100)));
     assert!(((unsafe { record_id_in_b_23() }) == (200)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut depth_20)) == (3)));
@@ -120,10 +113,11 @@ pub unsafe fn test_29() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Tally_31 {}
 impl Tally_31 {
     pub unsafe fn add(&mut self, mut amount: i32) -> i32 {
@@ -145,10 +139,11 @@ pub unsafe fn test_33() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct p5_members_of_class_with_external_linkage_Ledger {}
 pub unsafe fn test_36() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) == (50)));
@@ -198,12 +193,12 @@ static mut count_46: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsa
 static mut count_48: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub unsafe fn first_key_51() -> i32 {
     let mut entry: Entry_52 = <Entry_52>::zero_init();
-    Entry_52::construct_1(&mut entry);
+    DefaultConstructibleUnsafe::default_constructor(&mut entry);
     return entry.key;
 }
 pub unsafe fn second_key_plus_value_53() -> i32 {
     let mut entry: Entry_54 = <Entry_54>::zero_init();
-    Entry_54::construct_1(&mut entry);
+    DefaultConstructibleUnsafe::default_constructor(&mut entry);
     return ((entry.key) + (entry.value));
 }
 pub unsafe fn test_55() {
@@ -216,16 +211,9 @@ pub unsafe fn test_55() {
 pub struct Entry_52 {
     pub key: i32,
 }
-impl Entry_52 {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.key).write(1);
-    }
-}
 impl DefaultConstructibleUnsafe for Entry_52 {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Entry_52::construct_1(&mut *self);
-        }
+        (&raw mut self.key).write(1);
     }
 }
 impl Default for Entry_52 {
@@ -239,17 +227,10 @@ pub struct Entry_54 {
     pub key: i32,
     pub value: i32,
 }
-impl Entry_54 {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.key).write(2);
-        (&raw mut self.value).write(30);
-    }
-}
 impl DefaultConstructibleUnsafe for Entry_54 {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Entry_54::construct_1(&mut *self);
-        }
+        (&raw mut self.key).write(2);
+        (&raw mut self.value).write(30);
     }
 }
 impl Default for Entry_54 {
@@ -345,17 +326,10 @@ pub struct Record_65 {
     pub id: i64,
     pub extra: i32,
 }
-impl Record_65 {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.id).write(200_i64);
-        (&raw mut self.extra).write(1);
-    }
-}
 impl DefaultConstructibleUnsafe for Record_65 {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Record_65::construct_1(&mut *self);
-        }
+        (&raw mut self.id).write(200_i64);
+        (&raw mut self.extra).write(1);
     }
 }
 impl Default for Record_65 {
@@ -374,7 +348,7 @@ pub unsafe fn bump_in_b_22() -> i32 {
 }
 pub unsafe fn record_id_in_b_23() -> i32 {
     let mut record: Record_65 = <Record_65>::zero_init();
-    Record_65::construct_1(&mut record);
+    DefaultConstructibleUnsafe::default_constructor(&mut record);
     return (record.id as i32);
 }
 pub unsafe fn depth_in_b_24() -> i32 {
@@ -397,10 +371,11 @@ pub unsafe fn raise_30(mut by: i32) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Tally_67 {}
 impl Tally_67 {
     pub unsafe fn add(&mut self, mut amount: i32) -> i32 {
@@ -435,7 +410,7 @@ pub unsafe fn next_in_b_50() -> i32 {
 static mut count_70: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn key_in_b_56() -> i32 {
     let mut entry: Entry_71 = <Entry_71>::zero_init();
-    Entry_71::construct_1(&mut entry);
+    DefaultConstructibleUnsafe::default_constructor(&mut entry);
     return (entry.key as i32);
 }
 #[repr(C)]
@@ -443,16 +418,9 @@ pub unsafe fn key_in_b_56() -> i32 {
 pub struct Entry_71 {
     pub key: i64,
 }
-impl Entry_71 {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.key).write(400_i64);
-    }
-}
 impl DefaultConstructibleUnsafe for Entry_71 {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Entry_71::construct_1(&mut *self);
-        }
+        (&raw mut self.key).write(400_i64);
     }
 }
 impl Default for Entry_71 {

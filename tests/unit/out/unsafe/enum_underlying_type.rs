@@ -30,16 +30,9 @@ pub type Empty = bool;
 pub struct HoldsEmpty {
     pub e: Empty,
 }
-impl HoldsEmpty {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.e).write(false);
-    }
-}
 impl DefaultConstructibleUnsafe for HoldsEmpty {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            HoldsEmpty::construct_1(&mut *self);
-        }
+        (&raw mut self.e).write(false);
     }
 }
 impl Default for HoldsEmpty {
@@ -81,7 +74,7 @@ unsafe fn main_0() -> i32 {
     assert!(((sc as i32) == (-2_i32)));
     assert!((((Scoped_POS as i8) as i32) == (2)));
     let mut he: HoldsEmpty = <HoldsEmpty>::zero_init();
-    HoldsEmpty::construct_1(&mut he);
+    DefaultConstructibleUnsafe::default_constructor(&mut he);
     assert!(!(he.e));
     let mut ev: Empty = false;
     assert!(((ev as i32) == (he.e as i32)));

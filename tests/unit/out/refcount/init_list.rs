@@ -17,10 +17,11 @@ pub fn f_0(list: Vec<i32>) {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -37,9 +38,7 @@ pub struct Holder {
 }
 impl DefaultConstructible for Holder {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            HolderImpl::construct_1(this);
-        }
+        field!((*this), p).write(Pair { a: 0, b: 0 });
     }
 }
 impl Default for Holder {
@@ -62,9 +61,7 @@ pub struct Seven {
 }
 impl DefaultConstructible for Seven {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            SevenImpl::construct_1(this);
-        }
+        field!((*this), v).write(7);
     }
 }
 impl Default for Seven {
@@ -86,7 +83,7 @@ fn main_0() -> i32 {
     ({ f_0(Vec::from([1, 2, 3, 4])) });
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
     let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    HolderImpl::construct_1(&h.as_pointer());
+    DefaultConstructible::default_constructor(&h.as_pointer());
     ({ HolderImpl::operator_assign_1(&h.as_pointer(), p.as_pointer()) });
     assert!(({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2));
     assert!((({ sum_1(p.as_pointer(),) }) == 3));
@@ -104,23 +101,11 @@ fn main_0() -> i32 {
 }
 pub trait HolderImpl {
     fn operator_assign_1(&self, o: Ptr<Pair>) -> Ptr<Holder>;
-    fn construct_1(&self);
 }
 impl HolderImpl for Ptr<Holder> {
     fn operator_assign_1(&self, o: Ptr<Pair>) -> Ptr<Holder> {
         field!((*self), p).write({ (*o.upgrade().deref()) });
         return (*self).clone();
-    }
-    fn construct_1(&self) {
-        field!((*self), p).write(Pair { a: 0, b: 0 });
-    }
-}
-pub trait SevenImpl {
-    fn construct_1(&self);
-}
-impl SevenImpl for Ptr<Seven> {
-    fn construct_1(&self) {
-        field!((*self), v).write(7);
     }
 }
 pub fn __cpp2rust_init_globals() {}

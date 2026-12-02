@@ -29,9 +29,8 @@ pub struct NonCopy {
 }
 impl DefaultConstructible for NonCopy {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            NonCopyImpl::construct_1(this);
-        }
+        field!((*this), data).write(Vec::new());
+        field!((*this), tag).write(0);
     }
 }
 impl Default for NonCopy {
@@ -51,7 +50,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut arr: [NonCopy; 3] = std::array::from_fn::<_, 3, _>(|_| {
         let __v: Value<NonCopy> = Rc::new(RefCell::new(<NonCopy>::zero_init()));
-        NonCopyImpl::construct_1(&__v.as_pointer());
+        DefaultConstructible::default_constructor(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     });
     arr[(0) as usize].tag = 7;
@@ -65,14 +64,5 @@ fn main_0() -> i32 {
     assert!((arr[(2) as usize].tag == 0));
     assert!((arr[(2) as usize].data.len() == 0_usize));
     return 0;
-}
-pub trait NonCopyImpl {
-    fn construct_1(&self);
-}
-impl NonCopyImpl for Ptr<NonCopy> {
-    fn construct_1(&self) {
-        field!((*self), data).write(Vec::new());
-        field!((*self), tag).write(0);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

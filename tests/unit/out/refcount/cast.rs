@@ -18,10 +18,11 @@ pub const E_C: E = 2;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -37,10 +38,11 @@ pub struct Pair {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(64)]
 #[byte_align(64)]
 pub struct Wide {
@@ -48,15 +50,9 @@ pub struct Wide {
     pub c: i8,
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(40)]
 pub struct Grid {
     #[offset(0)]
@@ -107,9 +103,8 @@ pub struct Bag {
 }
 impl DefaultConstructible for Bag {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            BagImpl::construct_1(this);
-        }
+        field!((*this), n).write(0_i32);
+        field!((*this), items).write(Vec::new());
     }
 }
 pub fn adjacent_arrays_0() {
@@ -382,7 +377,7 @@ pub fn nested_5() {
     assert!(({ (pm).clone() } == { (m.decay().offset(1).decay().offset(1)) }));
     assert!(({ (pm).clone() } < { (m.decay().offset(2).decay().offset(0)) }));
     let b: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-    BagImpl::construct_1(&b.as_pointer());
+    DefaultConstructible::default_constructor(&b.as_pointer());
     if 4_usize > (*b.borrow()).items.capacity() as usize {
         let len_0 = (*b.borrow()).items.len();
         (*b.borrow_mut())
@@ -565,14 +560,5 @@ fn main_0() -> i32 {
     ({ c_strings_8() });
     ({ bool_to_floating_10() });
     return 0;
-}
-pub trait BagImpl {
-    fn construct_1(&self);
-}
-impl BagImpl for Ptr<Bag> {
-    fn construct_1(&self) {
-        field!((*self), n).write(0_i32);
-        field!((*self), items).write(Vec::new());
-    }
 }
 pub fn __cpp2rust_init_globals() {}

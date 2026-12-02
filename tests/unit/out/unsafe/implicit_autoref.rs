@@ -22,16 +22,9 @@ use std::rc::Rc;
 pub struct Holder {
     pub v: Vec<i32>,
 }
-impl Holder {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.v).write(Vec::new());
-    }
-}
 impl DefaultConstructibleUnsafe for Holder {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Holder::construct_1(&mut *self);
-        }
+        (&raw mut self.v).write(Vec::new());
     }
 }
 pub unsafe fn write_through_0(mut p: *mut i32) {
@@ -57,7 +50,7 @@ unsafe fn main_0() -> i32 {
     let mut a: i32 = (&mut (*p))[(0_usize)];
     (&mut (*p))[(1_usize)] = 30;
     let mut h: Holder = <Holder>::zero_init();
-    Holder::construct_1(&mut h);
+    DefaultConstructibleUnsafe::default_constructor(&mut h);
     {
         let __a1 = 40;
         h.v.push(__a1)

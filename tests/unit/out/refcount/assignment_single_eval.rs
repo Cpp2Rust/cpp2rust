@@ -926,10 +926,11 @@ pub fn test_pointer_elements_11() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Holder_12 {
     #[offset(0)]
@@ -1078,10 +1079,11 @@ pub fn test_reference_subfields_18() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Index_16 {
     #[offset(0)]
@@ -1112,10 +1114,11 @@ pub struct Slot_17 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(2)]
 pub struct Index_19 {
     #[offset(0)]
@@ -1181,10 +1184,11 @@ pub fn observe_24(mut assigned: i32, mut stored: Ptr<i32>) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct GlobalRecord_Inner {
     #[offset(0)]
@@ -1198,10 +1202,11 @@ pub struct GlobalRecord_Inner {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct GlobalRecord {
     #[offset(0)]
@@ -1450,10 +1455,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Record_32 {
     #[offset(0)]
@@ -1466,10 +1472,11 @@ pub struct Record_32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Link_33 {
     #[offset(0)]
@@ -1488,10 +1495,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct IndexedBinding {}
 pub fn test_binding_35() {
@@ -1734,10 +1742,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(12)]
 pub struct IndexedMember {
     #[offset(0)]
@@ -2105,10 +2114,11 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct PointerSelector {
     #[offset(0)]
@@ -2331,9 +2341,7 @@ pub struct Counts_59 {
 }
 impl DefaultConstructible for Counts_59 {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            Counts_59Impl::construct_1(this);
-        }
+        field!((*this), counts).write(Vec::new());
     }
 }
 #[derive(
@@ -2344,10 +2352,11 @@ impl DefaultConstructible for Counts_59 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Pair_60 {
     #[offset(0)]
@@ -2666,25 +2675,20 @@ fn main_0() -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Index_62 {
     #[offset(0)]
     pub value: i32,
 }
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(12)]
 pub struct Owner_63 {
     #[offset(0)]
@@ -2702,14 +2706,6 @@ impl Default for Owner_63 {
                 index: 0_i32,
             }
         }
-    }
-}
-pub trait Counts_59Impl {
-    fn construct_1(&self);
-}
-impl Counts_59Impl for Ptr<Counts_59> {
-    fn construct_1(&self) {
-        field!((*self), counts).write(Vec::new());
     }
 }
 pub trait IndexedBindingImpl {

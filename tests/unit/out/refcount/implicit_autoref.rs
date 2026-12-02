@@ -28,9 +28,7 @@ pub struct Holder {
 }
 impl DefaultConstructible for Holder {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            HolderImpl::construct_1(this);
-        }
+        field!((*this), v).write(Vec::new());
     }
 }
 pub fn write_through_0(mut p: Ptr<i32>) {
@@ -54,7 +52,7 @@ fn main_0() -> i32 {
     let mut a: i32 = (index!(p, 0_usize).read());
     index!(p, 1_usize).write(30);
     let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-    HolderImpl::construct_1(&h.as_pointer());
+    DefaultConstructible::default_constructor(&h.as_pointer());
     {
         let __a1 = 40;
         (*h.borrow_mut()).v.push(__a1)
@@ -82,13 +80,5 @@ fn main_0() -> i32 {
     });
     assert!(((index!(p, 0_usize).read()) == 42));
     return 0;
-}
-pub trait HolderImpl {
-    fn construct_1(&self);
-}
-impl HolderImpl for Ptr<Holder> {
-    fn construct_1(&self) {
-        field!((*self), v).write(Vec::new());
-    }
 }
 pub fn __cpp2rust_init_globals() {}

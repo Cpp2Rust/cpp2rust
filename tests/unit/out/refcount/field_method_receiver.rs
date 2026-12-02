@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Counter {
     #[offset(0)]
@@ -53,9 +54,14 @@ pub struct S {
 }
 impl DefaultConstructible for S {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            SImpl::construct_1(this);
-        }
+        field!((*this), tag).write(0_i32);
+        field!((*this), c).write(<Counter>::default());
+        field!((*this), arr).write(
+            (0..2)
+                .map(|_| <Counter>::default())
+                .collect::<Box<[Counter]>>(),
+        );
+        field!((*this), v).write(Vec::new());
     }
 }
 impl Default for S {
@@ -147,21 +153,10 @@ impl CounterImpl for Ptr<Counter> {
 }
 pub trait SImpl {
     fn bump(&self);
-    fn construct_1(&self);
 }
 impl SImpl for Ptr<S> {
     fn bump(&self) {
         ({ CounterImpl::add(&field_ptr!((*self), c), (*self).with(|__s| __s.tag)) });
-    }
-    fn construct_1(&self) {
-        field!((*self), tag).write(0_i32);
-        field!((*self), c).write(<Counter>::default());
-        field!((*self), arr).write(
-            (0..2)
-                .map(|_| <Counter>::default())
-                .collect::<Box<[Counter]>>(),
-        );
-        field!((*self), v).write(Vec::new());
     }
 }
 pub fn __cpp2rust_init_globals() {}

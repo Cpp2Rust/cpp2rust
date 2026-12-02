@@ -16,9 +16,8 @@ pub struct Inner {
 }
 impl DefaultConstructible for Inner {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            InnerImpl::construct_1(this);
-        }
+        field!((*this), x).write(3);
+        field!((*this), y).write(4);
     }
 }
 impl Default for Inner {
@@ -42,9 +41,10 @@ pub struct S {
 }
 impl DefaultConstructible for S {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            SImpl::construct_1(this);
-        }
+        field!((*this), a).write(1);
+        field!((*this), b).write(2_i8);
+        field!((*this), c).write(<Inner>::default());
+        DefaultConstructible::default_constructor(&field_ptr!(this, d));
     }
 }
 impl Default for S {
@@ -88,7 +88,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    SImpl::construct_1(&s.as_pointer());
+    DefaultConstructible::default_constructor(&s.as_pointer());
     assert!(({ (*s.borrow()).a } == 1));
     assert!((({ (*s.borrow()).b } as i32) == 2));
     assert!(({ (*s.borrow()).c.x } == 3));
@@ -108,26 +108,6 @@ impl Boxed_int_Impl for Ptr<Boxed_int_> {
     fn construct(&self, mut x: i32, mut t: i32) {
         field!((*self), v).write(x);
         field!((*self), tag).write(t);
-    }
-}
-pub trait InnerImpl {
-    fn construct_1(&self);
-}
-impl InnerImpl for Ptr<Inner> {
-    fn construct_1(&self) {
-        field!((*self), x).write(3);
-        field!((*self), y).write(4);
-    }
-}
-pub trait SImpl {
-    fn construct_1(&self);
-}
-impl SImpl for Ptr<S> {
-    fn construct_1(&self) {
-        field!((*self), a).write(1);
-        field!((*self), b).write(2_i8);
-        field!((*self), c).write(<Inner>::default());
-        InnerImpl::construct_1(&field_ptr!(self, d));
     }
 }
 pub fn __cpp2rust_init_globals() {}

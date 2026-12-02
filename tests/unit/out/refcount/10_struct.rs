@@ -13,10 +13,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct GraphNode {
     #[offset(0)]
@@ -32,10 +33,11 @@ pub struct GraphNode {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct Graph {
     #[offset(0)]
@@ -53,9 +55,7 @@ pub struct Partial {
 }
 impl DefaultConstructible for Partial {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            PartialImpl::construct_1(this);
-        }
+        field!((*this), p).write(Ptr::<i32>::null());
     }
 }
 impl Default for Partial {
@@ -88,10 +88,11 @@ pub struct Declared {}
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct S {
     #[offset(0)]
@@ -111,12 +112,12 @@ fn main_0() -> i32 {
     };
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
     let it: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-    PartialImpl::construct_2(&it.as_pointer(), { arr.decay() });
+    PartialImpl::construct_1(&it.as_pointer(), { arr.decay() });
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
     }
     let def: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-    PartialImpl::construct_1(&def.as_pointer());
+    DefaultConstructible::default_constructor(&def.as_pointer());
     if !(({ (*def.borrow()).p.clone() }).is_null()) {
         return 1;
     }
@@ -151,8 +152,7 @@ impl GraphImpl for Ptr<Graph> {
     }
 }
 pub trait PartialImpl {
-    fn construct_1(&self);
-    fn construct_2(&self, q: Ptr<i32>);
+    fn construct_1(&self, q: Ptr<i32>);
     fn get(&self) -> Ptr<i32> {
         unimplemented!()
     }
@@ -164,10 +164,7 @@ pub trait PartialImpl {
     }
 }
 impl PartialImpl for Ptr<Partial> {
-    fn construct_1(&self) {
-        field!((*self), p).write(Ptr::<i32>::null());
-    }
-    fn construct_2(&self, mut q: Ptr<i32>) {
+    fn construct_1(&self, mut q: Ptr<i32>) {
         field!((*self), p).write((q).clone());
     }
 }

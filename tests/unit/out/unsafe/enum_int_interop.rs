@@ -26,10 +26,11 @@ pub const Tag_TAG_TWO: Tag = 2;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Entry {
     pub name: *const libc::c_char,
     pub color: Color,

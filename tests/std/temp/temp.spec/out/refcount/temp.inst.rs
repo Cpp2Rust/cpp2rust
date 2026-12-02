@@ -14,9 +14,7 @@ pub struct p2_reference_does_not_instantiate_Member {
 }
 impl DefaultConstructible for p2_reference_does_not_instantiate_Member {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            p2_reference_does_not_instantiate_MemberImpl::construct_1(this);
-        }
+        field!((*this), value).write(1);
     }
 }
 impl Default for p2_reference_does_not_instantiate_Member {
@@ -34,16 +32,14 @@ pub struct p2_reference_does_not_instantiate_Holder {
 }
 impl DefaultConstructible for p2_reference_does_not_instantiate_Holder {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            p2_reference_does_not_instantiate_HolderImpl::construct_1(this);
-        }
+        DefaultConstructible::default_constructor(&field_ptr!(this, member));
     }
 }
 pub fn test_0() {
     let holder: Value<p2_reference_does_not_instantiate_Holder> = Rc::new(RefCell::new(
         <p2_reference_does_not_instantiate_Holder>::zero_init(),
     ));
-    p2_reference_does_not_instantiate_HolderImpl::construct_1(&holder.as_pointer());
+    DefaultConstructible::default_constructor(&holder.as_pointer());
     assert!(({ (*holder.borrow()).member.value } == 1));
     (*holder.borrow_mut()).member.value = 3;
     assert!(({ (*holder.borrow()).member.value } == 3));
@@ -59,27 +55,13 @@ fn main_0() -> i32 {
 #[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg)]
 #[byte_size(1)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;
-pub trait p2_reference_does_not_instantiate_HolderImpl {
-    fn construct_1(&self);
-}
-impl p2_reference_does_not_instantiate_HolderImpl
-    for Ptr<p2_reference_does_not_instantiate_Holder>
-{
-    fn construct_1(&self) {
-        p2_reference_does_not_instantiate_MemberImpl::construct_1(&field_ptr!(self, member));
-    }
-}
 pub trait p2_reference_does_not_instantiate_MemberImpl {
-    fn construct_1(&self);
-    fn construct_2(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>);
+    fn construct_1(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>);
 }
 impl p2_reference_does_not_instantiate_MemberImpl
     for Ptr<p2_reference_does_not_instantiate_Member>
 {
-    fn construct_1(&self) {
-        field!((*self), value).write(1);
-    }
-    fn construct_2(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>) {
+    fn construct_1(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>) {
         field!((*self), value).write(2);
     }
 }

@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Inner {
     pub x: i32,
     pub y: i32,
@@ -34,16 +35,9 @@ pub struct Inner {
 pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }
-impl Outer {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.inner).write(None);
-    }
-}
 impl DefaultConstructibleUnsafe for Outer {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Outer::construct_1(&mut *self);
-        }
+        (&raw mut self.inner).write(None);
     }
 }
 pub fn main() {

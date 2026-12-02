@@ -56,9 +56,7 @@ pub struct T {
 }
 impl DefaultConstructible for T {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            TImpl::construct_1(this);
-        }
+        field!((*this), v).write(Vec::new());
     }
 }
 pub fn sum_0(s: Ptr<S>) -> i32 {
@@ -95,7 +93,7 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     let u: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
     MoveConstructible::move_constructor(&u.as_pointer(), { t.as_pointer() });
     let w: Value<T> = Rc::new(RefCell::new(<T>::zero_init()));
-    TImpl::construct_1(&w.as_pointer());
+    DefaultConstructible::default_constructor(&w.as_pointer());
     ({ MoveAssignable::move_assign(&w.as_pointer(), u.as_pointer()) });
     assert!(
         ((({ TImpl::size(&t.as_pointer(),) }) == 0) && (({ TImpl::size(&u.as_pointer(),) }) == 0))
@@ -114,14 +112,10 @@ impl SImpl for Ptr<S> {
 }
 pub trait TImpl {
     fn size(&self) -> i32;
-    fn construct_1(&self);
 }
 impl TImpl for Ptr<T> {
     fn size(&self) -> i32 {
         return (((*(*self).upgrade().deref()).v.len()) as i32);
-    }
-    fn construct_1(&self) {
-        field!((*self), v).write(Vec::new());
     }
 }
 pub fn __cpp2rust_init_globals() {}

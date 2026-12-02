@@ -14,10 +14,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p6_2_zero_initialized_padding_Padded {
     #[offset(0)]
@@ -33,10 +34,11 @@ pub struct p6_2_zero_initialized_padding_Padded {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p6_2_zero_initialized_padding_TailPadded {
     #[offset(0)]
@@ -52,10 +54,11 @@ pub struct p6_2_zero_initialized_padding_TailPadded {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct p6_2_zero_initialized_padding_HoldsPadded {
     #[offset(0)]

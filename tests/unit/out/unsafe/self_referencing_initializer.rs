@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct list_head {
     pub next: *mut list_head,
 }
@@ -27,10 +28,11 @@ pub struct list_head {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct node {
     pub value: i32,
     pub value_ptr: *mut i32,
@@ -41,17 +43,10 @@ pub struct node_with_defaults {
     pub next: *mut node_with_defaults,
     pub value: i32,
 }
-impl node_with_defaults {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.next).write(std::ptr::null_mut());
-        (&raw mut self.value).write(3);
-    }
-}
 impl DefaultConstructibleUnsafe for node_with_defaults {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            node_with_defaults::construct_1(&mut *self);
-        }
+        (&raw mut self.next).write(std::ptr::null_mut());
+        (&raw mut self.value).write(3);
     }
 }
 impl Default for node_with_defaults {

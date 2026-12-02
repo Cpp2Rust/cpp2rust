@@ -26,12 +26,14 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub unsafe fn construct_2(&mut self) {
-        (&raw mut self.value).write(0);
-    }
     pub unsafe fn construct_1(&mut self, mut value: i32) {
         (&raw mut self.value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)).prefix_inc();
+    }
+}
+impl DefaultConstructibleUnsafe for Item {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.value).write(0);
     }
 }
 impl CopyConstructibleUnsafe for Item {
@@ -56,19 +58,12 @@ impl Clone for Item {
         }
     }
 }
-impl DefaultConstructibleUnsafe for Item {
-    unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Item::construct_2(&mut *self);
-        }
-    }
-}
 impl Default for Item {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Item = <Item>::zero_init();
-                Item::construct_2(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -84,10 +79,7 @@ pub struct RefItem {
     pub value: i32,
 }
 impl RefItem {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.value).write(0);
-    }
-    pub unsafe fn construct_2(&mut self, counter: *mut i32, mut amount: i32) {
+    pub unsafe fn construct_1(&mut self, counter: *mut i32, mut amount: i32) {
         (&raw mut self.value).write({
             (*counter) += amount;
             (*counter)
@@ -97,9 +89,7 @@ impl RefItem {
 }
 impl DefaultConstructibleUnsafe for RefItem {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            RefItem::construct_1(&mut *self);
-        }
+        (&raw mut self.value).write(0);
     }
 }
 impl Default for RefItem {
@@ -107,7 +97,7 @@ impl Default for RefItem {
         unsafe {
             {
                 let mut __v: RefItem = <RefItem>::zero_init();
-                RefItem::construct_1(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -365,7 +355,7 @@ unsafe fn main_0() -> i32 {
     let mut counter: i32 = 0;
     refs.try_emplace(key, || {
         let mut __v: RefItem = <RefItem>::zero_init();
-        RefItem::construct_2(&mut __v, { &mut counter }, { 5 });
+        RefItem::construct_1(&mut __v, { &mut counter }, { 5 });
         __v
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = 0;
@@ -373,7 +363,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
             (__tmp_10,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = <RefItem>::zero_init();
-                RefItem::construct_2(&mut __v, { __tmp_10 }, { 2 });
+                RefItem::construct_1(&mut __v, { __tmp_10 }, { 2 });
                 __v
             }),
         };
@@ -388,7 +378,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { reference_5(&mut counter) }) as *mut i32),) {
             (__tmp_11,) => refs.try_emplace(key, || {
                 let mut __v: RefItem = <RefItem>::zero_init();
-                RefItem::construct_2(&mut __v, { __tmp_11 }, { 2 });
+                RefItem::construct_1(&mut __v, { __tmp_11 }, { 2 });
                 __v
             }),
         };

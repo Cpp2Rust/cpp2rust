@@ -7,15 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(12)]
 pub struct Inner {
     #[offset(0)]
@@ -43,10 +37,11 @@ impl Default for Inner {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Header {
     #[offset(0)]
@@ -91,9 +86,12 @@ pub struct Outer {
 }
 impl DefaultConstructible for Outer {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            OuterImpl::construct_1(this);
-        }
+        field!((*this), x).write(0_i32);
+        field!((*this), inner).write(<Inner>::default());
+        field!((*this), items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
+        field!((*this), v).write(Vec::new());
+        field!((*this), cursor).write(Ptr::<i32>::null());
+        field!((*this), buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
 }
 impl Default for Outer {
@@ -251,7 +249,6 @@ pub trait OuterImpl {
     fn next(&self) -> i32;
     fn sum(&self) -> i32;
     fn push(&self, k: i32);
-    fn construct_1(&self);
 }
 impl OuterImpl for Ptr<Outer> {
     fn next(&self) -> i32 {
@@ -270,14 +267,6 @@ impl OuterImpl for Ptr<Outer> {
             let __a1 = (k + (*self).with(|__s| __s.x));
             field!((*self), v).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
         };
-    }
-    fn construct_1(&self) {
-        field!((*self), x).write(0_i32);
-        field!((*self), inner).write(<Inner>::default());
-        field!((*self), items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
-        field!((*self), v).write(Vec::new());
-        field!((*self), cursor).write(Ptr::<i32>::null());
-        field!((*self), buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
 }
 pub fn __cpp2rust_init_globals() {}

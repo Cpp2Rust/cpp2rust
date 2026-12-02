@@ -17,10 +17,11 @@ pub const Overload_kConstOverload: Overload = 2;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]

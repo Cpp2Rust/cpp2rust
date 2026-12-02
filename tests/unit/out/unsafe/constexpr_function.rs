@@ -28,10 +28,11 @@ pub unsafe fn half_3(mut x: f64) -> f64 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Flag {
     pub v: i32,
 }
@@ -63,10 +64,11 @@ pub unsafe fn imm_7(mut b: bool) -> bool {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct P {
     pub v: i32,
 }

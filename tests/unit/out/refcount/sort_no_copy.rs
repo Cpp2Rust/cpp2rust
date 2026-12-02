@@ -18,6 +18,11 @@ pub struct Tracked {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for Tracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(0);
+    }
+}
 impl CopyConstructible for Tracked {
     fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
         field!((*this), v).write(o.with(|__s| __s.v));
@@ -61,19 +66,12 @@ impl Clone for Tracked {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-impl DefaultConstructible for Tracked {
-    fn default_constructor(this: &Ptr<Self>) {
-        {
-            TrackedImpl::construct_2(this);
-        }
-    }
-}
 impl Default for Tracked {
     fn default() -> Self {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_2(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -138,6 +136,11 @@ pub struct Bag {
     #[byte_size(24)]
     pub items: Vec<Tracked>,
 }
+impl DefaultConstructible for Bag {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), items).write(Vec::new());
+    }
+}
 impl CppLess for Bag {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_lt_4(__lhs.clone(), __rhs.clone())
@@ -146,13 +149,6 @@ impl CppLess for Bag {
 impl CppEq for Bag {
     fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_eq_5(__lhs.clone(), __rhs.clone())
-    }
-}
-impl DefaultConstructible for Bag {
-    fn default_constructor(this: &Ptr<Self>) {
-        {
-            BagImpl::construct_1(this);
-        }
     }
 }
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
@@ -347,7 +343,7 @@ fn main_0() -> i32 {
     let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(Box::new(std::array::from_fn::<_, 3, _>(
         |_| {
             let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-            BagImpl::construct_1(&__v.as_pointer());
+            DefaultConstructible::default_constructor(&__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     ))));
@@ -614,14 +610,6 @@ fn main_0() -> i32 {
     );
     return copies_0.with(|rc| *rc.borrow());
 }
-pub trait BagImpl {
-    fn construct_1(&self);
-}
-impl BagImpl for Ptr<Bag> {
-    fn construct_1(&self) {
-        field!((*self), items).write(Vec::new());
-    }
-}
 pub trait MoveOnlyImpl {
     fn construct(&self, v: i32);
 }
@@ -631,13 +619,9 @@ impl MoveOnlyImpl for Ptr<MoveOnly> {
     }
 }
 pub trait TrackedImpl {
-    fn construct_2(&self);
     fn construct_1(&self, v: i32);
 }
 impl TrackedImpl for Ptr<Tracked> {
-    fn construct_2(&self) {
-        field!((*self), v).write(0);
-    }
     fn construct_1(&self, mut v: i32) {
         field!((*self), v).write(v);
     }

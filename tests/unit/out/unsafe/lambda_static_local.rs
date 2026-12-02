@@ -74,10 +74,11 @@ static mut calls_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsaf
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct P_4 {
     pub x: i32,
     pub y: i32,

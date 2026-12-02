@@ -22,16 +22,9 @@ use std::rc::Rc;
 pub struct Outer {
     pub values: Vec<i32>,
 }
-impl Outer {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.values).write(Vec::new());
-    }
-}
 impl DefaultConstructibleUnsafe for Outer {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Outer::construct_1(&mut *self);
-        }
+        (&raw mut self.values).write(Vec::new());
     }
 }
 pub unsafe fn make_0(this: *mut Outer) {

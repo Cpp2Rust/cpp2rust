@@ -13,10 +13,11 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(24)]
 pub struct MinHeapNode {
     #[offset(0)]
@@ -71,9 +72,11 @@ pub struct MinHeap {
 }
 impl DefaultConstructible for MinHeap {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            MinHeapImpl::construct_1(this);
-        }
+        field!((*this), size).write(0_i32);
+        field!((*this), capacity).write(0_i32);
+        field!((*this), arr).write(None);
+        field!((*this), next).write(0_i32);
+        field!((*this), alloc).write(None);
     }
 }
 pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {
@@ -292,7 +295,6 @@ pub trait MinHeapImpl {
         freq: Ptr<Option<Value<Box<[i32]>>>>,
         n: i32,
     );
-    fn construct_1(&self);
 }
 impl MinHeapImpl for Ptr<MinHeap> {
     fn Alloc(&self, mut data: i8, mut freq: i32) -> Ptr<MinHeapNode> {
@@ -457,13 +459,6 @@ impl MinHeapImpl for Ptr<MinHeap> {
                 i.prefix_dec();
             }
         }
-    }
-    fn construct_1(&self) {
-        field!((*self), size).write(0_i32);
-        field!((*self), capacity).write(0_i32);
-        field!((*self), arr).write(None);
-        field!((*self), next).write(0_i32);
-        field!((*self), alloc).write(None);
     }
 }
 pub trait MinHeapNodeImpl {

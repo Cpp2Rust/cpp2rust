@@ -36,6 +36,11 @@ pub struct Item {
     #[offset(0)]
     pub value: i32,
 }
+impl DefaultConstructible for Item {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), value).write(0);
+    }
+}
 impl CopyConstructible for Item {
     fn copy_constructor(this: &Ptr<Self>, other: Ptr<Item>) {
         field!((*this), value).write(other.with(|__s| __s.value));
@@ -59,19 +64,12 @@ impl Clone for Item {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-impl DefaultConstructible for Item {
-    fn default_constructor(this: &Ptr<Self>) {
-        {
-            ItemImpl::construct_2(this);
-        }
-    }
-}
 impl Default for Item {
     fn default() -> Self {
         {
             {
                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                ItemImpl::construct_2(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -89,9 +87,7 @@ pub struct RefItem {
 }
 impl DefaultConstructible for RefItem {
     fn default_constructor(this: &Ptr<Self>) {
-        {
-            RefItemImpl::construct_1(this);
-        }
+        field!((*this), value).write(0);
     }
 }
 impl Default for RefItem {
@@ -99,7 +95,7 @@ impl Default for RefItem {
         {
             {
                 let __v: Value<RefItem> = Rc::new(RefCell::new(<RefItem>::zero_init()));
-                RefItemImpl::construct_1(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -568,7 +564,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                 Rc::new(RefCell::new({
                     let __v: Value<RefItem> = Rc::new(RefCell::new(<RefItem>::zero_init()));
-                    RefItemImpl::construct_2(&__v.as_pointer(), { counter.as_pointer() }, { 5 });
+                    RefItemImpl::construct_1(&__v.as_pointer(), { counter.as_pointer() }, { 5 });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })),
             )
@@ -590,7 +586,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                         Rc::new(RefCell::new({
                             let __v: Value<RefItem> = Rc::new(RefCell::new(<RefItem>::zero_init()));
-                            RefItemImpl::construct_2(&__v.as_pointer(), { (__tmp_10).clone() }, {
+                            RefItemImpl::construct_1(&__v.as_pointer(), { (__tmp_10).clone() }, {
                                 2
                             });
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -623,7 +619,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                         Rc::new(RefCell::new({
                             let __v: Value<RefItem> = Rc::new(RefCell::new(<RefItem>::zero_init()));
-                            RefItemImpl::construct_2(&__v.as_pointer(), { (__tmp_11).clone() }, {
+                            RefItemImpl::construct_1(&__v.as_pointer(), { (__tmp_11).clone() }, {
                                 2
                             });
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -765,27 +761,19 @@ fn main_0() -> i32 {
     return if ok { 0 } else { 1 };
 }
 pub trait ItemImpl {
-    fn construct_2(&self);
     fn construct_1(&self, value: i32);
 }
 impl ItemImpl for Ptr<Item> {
-    fn construct_2(&self) {
-        field!((*self), value).write(0);
-    }
     fn construct_1(&self, mut value: i32) {
         field!((*self), value).write(value);
         (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub trait RefItemImpl {
-    fn construct_1(&self);
-    fn construct_2(&self, counter: Ptr<i32>, amount: i32);
+    fn construct_1(&self, counter: Ptr<i32>, amount: i32);
 }
 impl RefItemImpl for Ptr<RefItem> {
-    fn construct_1(&self) {
-        field!((*self), value).write(0);
-    }
-    fn construct_2(&self, counter: Ptr<i32>, mut amount: i32) {
+    fn construct_1(&self, counter: Ptr<i32>, mut amount: i32) {
         field!((*self), value).write({
             {
                 counter.with_mut(|__v| *__v = *__v + amount)

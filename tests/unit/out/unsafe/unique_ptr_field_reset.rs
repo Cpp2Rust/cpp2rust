@@ -13,10 +13,11 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    MemberwiseUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[memberwise(default_constructor)]
 pub struct Data {
     pub v: i32,
 }
@@ -45,16 +46,11 @@ impl Holder {
             }
         };
     }
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.data).write(None);
-        (&raw mut self.n).write(0_i32);
-    }
 }
 impl DefaultConstructibleUnsafe for Holder {
     unsafe fn default_constructor(&mut self) {
-        unsafe {
-            Holder::construct_1(&mut *self);
-        }
+        (&raw mut self.data).write(None);
+        (&raw mut self.n).write(0_i32);
     }
 }
 pub fn main() {
@@ -65,7 +61,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut h: Holder = <Holder>::zero_init();
-    Holder::construct_1(&mut h);
+    DefaultConstructibleUnsafe::default_constructor(&mut h);
     h.n = 1;
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     {

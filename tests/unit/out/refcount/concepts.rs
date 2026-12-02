@@ -19,10 +19,11 @@ const _: () = assert!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    Memberwise,
     TriviallyCopyable,
     Default,
 )]
+#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct Sized {}
 pub fn is_small_0() -> bool {
