@@ -858,7 +858,8 @@ static bool HasFieldWithMoveAssign(const clang::RecordDecl *decl) {
 
 // Whether a defaulted move assignment of decl isn't a copy assignment.
 static bool NeedsDefaultedMoveAssignment(const clang::CXXRecordDecl *decl) {
-  return !HasDefaultedCopyAssignment(decl) || HasFieldWithMoveAssign(decl);
+  return !decl->isTriviallyCopyable() || !HasDefaultedCopyAssignment(decl) ||
+         HasFieldWithMoveAssign(decl);
 }
 
 bool IsConvertibleMoveAssignment(const clang::CXXMethodDecl *method) {
@@ -911,7 +912,7 @@ bool HasMoveAssignOperator(const clang::RecordDecl *decl) {
 // fields: when the record has a copy constructor, or a field (or element of
 // an array field) has a copy assignment operator.
 static bool NeedsDefaultedCopyAssignment(const clang::CXXRecordDecl *decl) {
-  return GetUserDefinedCopyConstructor(decl) ||
+  return !decl->isTriviallyCopyable() || GetUserDefinedCopyConstructor(decl) ||
          llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
            auto *record =
                field->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
