@@ -743,13 +743,9 @@ impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     VaArg,
     FnPtrArg,
     Destructible,
-    Memberwise,
-    CopyConstructible,
-    MoveConstructible,
-    Swappable,
+    Copyable,
     Default,
 )]
-#[memberwise(copy_assign, move_assign)]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     #[offset(0)]

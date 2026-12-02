@@ -858,7 +858,7 @@ static bool HasFieldWithMoveAssign(const clang::RecordDecl *decl) {
 
 // Whether a defaulted move assignment of decl isn't a copy assignment.
 static bool NeedsDefaultedMoveAssignment(const clang::CXXRecordDecl *decl) {
-  return !decl->isTriviallyCopyable() || !HasDefaultedCopyAssignment(decl) ||
+  return !decl->canPassInRegisters() || !HasDefaultedCopyAssignment(decl) ||
          HasFieldWithMoveAssign(decl);
 }
 
@@ -912,7 +912,7 @@ bool HasMoveAssignOperator(const clang::RecordDecl *decl) {
 // fields: when the record has a copy constructor, or a field (or element of
 // an array field) has a copy assignment operator.
 static bool NeedsDefaultedCopyAssignment(const clang::CXXRecordDecl *decl) {
-  return !decl->isTriviallyCopyable() || GetUserDefinedCopyConstructor(decl) ||
+  return !decl->canPassInRegisters() || GetUserDefinedCopyConstructor(decl) ||
          llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
            auto *record =
                field->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
@@ -1073,7 +1073,7 @@ static const clang::Expr *IgnorePlacementWrappers(const clang::Expr *init) {
 bool UsesReturnSlot(clang::QualType type) {
   auto *record = type->getAsCXXRecordDecl();
   return record && record->hasDefinition() && IsUserDefinedDecl(record) &&
-         !record->isLambda() && !record->isTriviallyCopyable();
+         !record->isLambda() && !record->canPassInRegisters();
 }
 
 bool IsReturnSlotCall(const clang::Expr *expr) {

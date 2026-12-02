@@ -132,7 +132,18 @@ pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    Destructible,
+    Memberwise,
+    MoveAssignable,
+    Default,
+)]
+#[memberwise(copy_assign)]
 #[cpp_into(bool, to_bool)]
 #[byte_size(1)]
 pub struct RefBool {
