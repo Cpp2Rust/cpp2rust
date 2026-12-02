@@ -11,8 +11,7 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
+    DefaultInitializableUnsafe,
     SwappableUnsafe,
     Default,
 )]

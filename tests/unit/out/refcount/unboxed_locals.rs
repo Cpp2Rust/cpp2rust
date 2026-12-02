@@ -74,8 +74,7 @@ pub trait Shape {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     Copyable,
 )]
 #[byte_size(16)]

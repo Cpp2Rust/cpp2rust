@@ -67,8 +67,7 @@ pub unsafe trait Shape {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyableUnsafe,
 )]
 pub struct Square {

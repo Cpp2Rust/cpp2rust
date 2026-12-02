@@ -184,14 +184,7 @@ pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     };
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    DefaultConstructible,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
 #[cpp_into(bool, to_bool)]
 #[byte_size(1)]

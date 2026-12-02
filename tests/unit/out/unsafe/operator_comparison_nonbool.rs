@@ -242,12 +242,7 @@ pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
 #[cpp_into(bool, to_bool)]
 pub struct RefBool {

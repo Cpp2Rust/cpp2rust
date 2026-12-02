@@ -18,8 +18,7 @@ pub fn operator_lt_1(x: Ptr<S>, y: Ptr<S>) -> bool {
     ZeroInitialization,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     Memberwise,
     Default,
 )]

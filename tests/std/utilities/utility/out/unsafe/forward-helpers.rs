@@ -20,8 +20,7 @@ pub unsafe fn test_0() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -113,12 +112,7 @@ pub unsafe fn test_3() {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
 #[cpp_from(i32, construct, value)]
 pub struct p9_move_Movable {
@@ -176,8 +170,7 @@ pub unsafe fn test_4() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -253,8 +246,7 @@ pub unsafe fn test_7() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -299,8 +291,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,

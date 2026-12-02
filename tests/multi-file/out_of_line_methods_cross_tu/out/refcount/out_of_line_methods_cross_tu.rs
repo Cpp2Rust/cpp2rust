@@ -25,9 +25,7 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, DefaultConstructible, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]
@@ -44,8 +42,7 @@ pub trait Base {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     Copyable,
     Default,
 )]

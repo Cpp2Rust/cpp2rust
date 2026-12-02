@@ -293,6 +293,20 @@ pub fn derive_memberwise_unsafe(input: TokenStream) -> TokenStream {
 // Implements the C++ implicit destructor of S, which destroys the fields with a
 // destroy attribute, in reverse declaration order.
 
+#[proc_macro_derive(DefaultInitializable, attributes(destroy))]
+pub fn derive_default_initializable(input: TokenStream) -> TokenStream {
+    let mut impls = constructor::expand_default_constructible(input.clone(), false);
+    impls.extend(destructor::expand(input, false));
+    impls
+}
+
+#[proc_macro_derive(DefaultInitializableUnsafe, attributes(destroy))]
+pub fn derive_default_initializable_unsafe(input: TokenStream) -> TokenStream {
+    let mut impls = constructor::expand_default_constructible(input.clone(), true);
+    impls.extend(destructor::expand(input, true));
+    impls
+}
+
 #[proc_macro_derive(Destructible, attributes(destroy))]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {
     destructor::expand(input, false)

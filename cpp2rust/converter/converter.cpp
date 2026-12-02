@@ -5252,9 +5252,6 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   if (decl->isUnion()) {
     std::vector<const char *> union_attrs = {
         "Copy", "Clone", "FnPtrArg", "VaArg", "ZeroInitializationUnsafe"};
-    if (!RecordDerivesTriviallyCopyable(decl)) {
-      union_attrs.emplace_back("DestructibleUnsafe");
-    }
     AddSpecialMemberDerives(decl, union_attrs);
     return union_attrs;
   }
@@ -5277,11 +5274,6 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
 
   if (HasImplicitConversions(decl)) {
     struct_attrs.emplace_back("CppFromUnsafe");
-  }
-
-  if (!ImplementsRecordTrait(decl, kDestructible) &&
-      !RecordDerivesTriviallyCopyable(decl)) {
-    struct_attrs.emplace_back("DestructibleUnsafe");
   }
 
   AddSpecialMemberDerives(decl, struct_attrs);
@@ -5819,9 +5811,16 @@ void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
                                        provided_trait->refcount.name);
     }
   };
-  if (!implements(&kDefaultConstructible) &&
-      !GetConvertedDefaultConstructor(decl)) {
+  bool derives_default = !implements(&kDefaultConstructible) &&
+                         !GetConvertedDefaultConstructor(decl);
+  bool derives_destructible =
+      !implements(&kDestructible) && !RecordDerivesTriviallyCopyable(decl);
+  if (derives_default && derives_destructible) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(kDefaultInitializable));
+  } else if (derives_default) {
     attrs.emplace_back(GetCopyOrMoveTraitName(kDefaultConstructible));
+  } else if (derives_destructible) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(kDestructible));
   }
   if (!GetDerivedCopyOrMoves(decl).empty()) {
     attrs.emplace_back(GetCopyOrMoveTraitName(kMemberwise));

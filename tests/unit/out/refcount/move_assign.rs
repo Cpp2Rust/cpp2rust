@@ -12,8 +12,7 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     Swappable,
     Default,
 )]

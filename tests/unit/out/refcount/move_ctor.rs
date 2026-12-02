@@ -7,14 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    DefaultConstructible,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -57,8 +50,7 @@ impl Default for ConstMove {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -108,8 +100,7 @@ impl Clone for ThrowingMove {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,

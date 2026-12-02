@@ -10,15 +10,7 @@ thread_local!(
     pub static assigns_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    DefaultConstructible,
-    Movable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, DefaultInitializable, Movable, Default,
 )]
 #[byte_size(8)]
 pub struct Partial {
@@ -125,8 +117,7 @@ impl Default for RefQualified {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     Memberwise,
     MoveConstructible,
     Swappable,
@@ -164,8 +155,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     Memberwise,
     Movable,
     Default,
@@ -198,8 +188,7 @@ impl Clone for CopyCounted {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     Memberwise,
     MoveConstructible,
     Swappable,

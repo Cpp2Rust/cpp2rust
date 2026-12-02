@@ -56,14 +56,7 @@ pub fn test_1() {
     assert!((element.x == 5) && (element.y == 6));
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    DefaultConstructible,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]

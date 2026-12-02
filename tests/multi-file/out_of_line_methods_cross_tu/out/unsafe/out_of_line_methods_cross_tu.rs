@@ -28,9 +28,7 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, DefaultConstructibleUnsafe, Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default)]
 pub struct M {
     pub v: i32,
 }
@@ -45,8 +43,7 @@ pub unsafe trait Base {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyableUnsafe,
     Default,
 )]

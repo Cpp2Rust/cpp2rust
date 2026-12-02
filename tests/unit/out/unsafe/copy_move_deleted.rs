@@ -11,8 +11,7 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
+    DefaultInitializableUnsafe,
     SwappableUnsafe,
     Default,
 )]
@@ -97,8 +96,7 @@ impl Default for Immovable {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
+    DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
     Default,

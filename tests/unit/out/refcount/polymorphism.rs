@@ -17,8 +17,7 @@ pub trait Animal {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     Copyable,
     Default,
 )]
@@ -32,8 +31,7 @@ pub struct Dog {}
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     Copyable,
     Default,
 )]

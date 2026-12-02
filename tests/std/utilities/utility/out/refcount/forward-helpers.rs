@@ -21,8 +21,7 @@ pub fn test_0() {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -118,14 +117,7 @@ pub fn test_3() {
     assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    CppFrom,
-    Destructible,
-    DefaultConstructible,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -184,8 +176,7 @@ pub fn test_4() {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -270,8 +261,7 @@ pub fn test_7() {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -314,8 +304,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
-    DefaultConstructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,

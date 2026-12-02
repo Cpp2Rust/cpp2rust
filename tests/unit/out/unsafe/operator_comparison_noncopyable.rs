@@ -17,8 +17,7 @@ pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
-    DefaultConstructibleUnsafe,
+    DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     Default,
 )]
