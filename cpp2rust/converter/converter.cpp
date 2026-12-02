@@ -6880,8 +6880,8 @@ std::string Converter::ConvertGenericCall(
     assert(expr && "unbound generic outside an expression rule");
     type = RuleRegistry::GetGenericType(ctx_, expr, call.generic);
   }
-  if (call.method == "default") {
-    assert(call_args.empty() && "default takes no arguments");
+  if (call.method == "default_constructed") {
+    assert(call_args.empty() && "default_constructed takes no arguments");
     return GetUnboxedDefaultAsString(type);
   }
   if (call.method == "cpp_from" || call.method == "cpp_from_move") {

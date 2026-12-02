@@ -6,12 +6,22 @@ use crate::capture::{
 };
 use crate::fn_ptr::{FnPtr, FnSig};
 use crate::initialization::ZeroInitialization;
-use crate::rc::Ptr;
+use crate::rc::{AsPointer, Ptr, Value};
 use crate::reinterpret::ByteRepr;
 use crate::void::AnyPtr;
 
 pub trait DefaultConstructible: Sized {
     fn default_constructor(this: &Ptr<Self>);
+
+    // TODO: remove default_constructed.
+    fn default_constructed() -> Self
+    where
+        Self: ZeroInitialization,
+    {
+        let dst: Value<Self> = std::rc::Rc::new(std::cell::RefCell::new(Self::zero_init()));
+        Self::default_constructor(&AsPointer::<Self>::as_pointer(&dst));
+        std::rc::Rc::try_unwrap(dst).ok().unwrap().into_inner()
+    }
 }
 
 pub trait MoveConstructible: Sized {
@@ -81,6 +91,18 @@ pub trait DefaultConstructibleUnsafe {
     /// # Safety
     /// `self` must be valid for writes.
     unsafe fn default_constructor(&mut self);
+
+    // TODO: remove default_constructed.
+    fn default_constructed() -> Self
+    where
+        Self: Sized,
+    {
+        let mut dst = std::mem::MaybeUninit::<Self>::zeroed();
+        unsafe {
+            (*dst.as_mut_ptr()).default_constructor();
+            dst.assume_init()
+        }
+    }
 }
 
 pub trait MoveConstructibleUnsafe {

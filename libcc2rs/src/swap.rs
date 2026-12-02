@@ -48,7 +48,7 @@ pub fn pointer<T>(value: &Value<T>) -> Ptr<T> {
     <Value<T> as AsPointer<T>>::as_pointer(value)
 }
 
-fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>) -> T {
+pub fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>) -> T {
     let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
     T::move_constructor(&pointer(&dst), src.clone());
     Rc::try_unwrap(dst).ok().unwrap().into_inner()
@@ -68,7 +68,7 @@ unsafe fn copy_constructed_unsafe<T: CopyConstructibleUnsafe>(src: *const T) -> 
     }
 }
 
-unsafe fn move_constructed_unsafe<T: MoveConstructibleUnsafe>(src: *mut T) -> T {
+pub unsafe fn move_constructed_unsafe<T: MoveConstructibleUnsafe>(src: *mut T) -> T {
     let mut dst = std::mem::MaybeUninit::<T>::uninit();
     unsafe {
         (*dst.as_mut_ptr()).move_constructor(src);
