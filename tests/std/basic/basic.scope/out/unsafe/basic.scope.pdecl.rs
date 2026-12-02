@@ -25,11 +25,10 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p1_own_address_in_initializer_SelfLinked {
     pub next: *mut p1_own_address_in_initializer_SelfLinked,
     pub value: i32,

@@ -52,11 +52,10 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {}
 pub fn test_5() {
@@ -92,11 +91,10 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p2_12_class_name_in_own_scope_HasStaticCounter {}
 impl p2_12_class_name_in_own_scope_HasStaticCounter {
@@ -113,7 +111,13 @@ pub fn test_7() {
     assert!((count_6.with(|rc| *rc.borrow()) == 6));
 }
 #[derive(
-    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
 )]
 #[byte_size(8)]
 pub struct anon_8 {
@@ -141,7 +145,13 @@ thread_local!(
     pub static anon_8: Value<anon_8> = Rc::new(RefCell::new(<anon_8>::default()));
 );
 #[derive(
-    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
 )]
 #[byte_size(8)]
 pub struct anon_9 {
@@ -172,11 +182,10 @@ impl Default for anon_9 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
     #[offset(0)]
@@ -213,7 +222,13 @@ pub fn test_10() {
     assert!(((anon_11::block_ratio(anon_11.as_pointer()).read()) == 0.75_f64));
 }
 #[derive(
-    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
 )]
 #[byte_size(8)]
 pub struct anon_11 {
@@ -350,11 +365,10 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {}
 pub fn test_18() {
@@ -452,11 +466,10 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {}
 pub fn test_22() {
@@ -494,11 +507,10 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {}
 pub fn shared_friend_24() -> i32 {
@@ -513,11 +525,10 @@ pub fn shared_friend_24() -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {}
 pub fn test_25() {
@@ -557,11 +568,10 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct p4_2_class_and_function_share_name_Reading {
     #[offset(0)]
@@ -587,11 +597,10 @@ pub fn test_33() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct p4_2_class_and_variable_share_name_Limit {
     #[offset(0)]

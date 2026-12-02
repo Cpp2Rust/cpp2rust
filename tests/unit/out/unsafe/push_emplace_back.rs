@@ -13,11 +13,10 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Chunk {
     pub data: i32,
 }
@@ -28,11 +27,10 @@ pub struct Chunk {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Writer {
     pub output: *mut Vec<Chunk>,
     pub chunk: Chunk,
@@ -276,11 +274,10 @@ pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Plain {
     pub a: i32,
     pub b: [f64; 2],

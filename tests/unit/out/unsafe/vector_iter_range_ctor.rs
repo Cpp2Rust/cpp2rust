@@ -35,11 +35,10 @@ impl Degrees {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[cpp_into(i64, to_i64)]
 pub struct Reading {
     pub raw_: i32,

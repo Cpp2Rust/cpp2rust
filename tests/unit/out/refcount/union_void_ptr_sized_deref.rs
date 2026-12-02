@@ -11,7 +11,13 @@ pub const Width_enum_W_64: Width_enum = 0;
 pub const Width_enum_W_32: Width_enum = 1;
 pub const Width_enum_W_16: Width_enum = 2;
 #[derive(
-    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
 )]
 #[byte_size(8)]
 pub struct anon_0 {
@@ -48,7 +54,7 @@ impl Default for anon_0 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

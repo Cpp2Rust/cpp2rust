@@ -83,7 +83,7 @@ pub unsafe fn from_switch_2(mut n: i32) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]

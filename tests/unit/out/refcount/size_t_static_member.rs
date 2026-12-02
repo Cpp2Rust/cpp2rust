@@ -17,11 +17,10 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct S {}
 thread_local!(
@@ -35,11 +34,10 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct Table_char_ {}
 pub fn main() {

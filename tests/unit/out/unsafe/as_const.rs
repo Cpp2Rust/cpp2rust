@@ -16,11 +16,10 @@ pub const Overload_kConstOverload: Overload = 2;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct S {
     pub v: i32,
 }

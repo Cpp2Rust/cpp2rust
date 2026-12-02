@@ -14,7 +14,7 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -29,7 +29,13 @@ pub fn sum_inner_0(mut i: Ptr<Inner>) -> i32 {
     return ({ i.with(|__s| __s.a) } + { i.with(|__s| __s.b) });
 }
 #[derive(
-    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
 )]
 #[byte_size(16)]
 pub struct anon_1 {
@@ -60,7 +66,7 @@ impl Default for anon_1 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

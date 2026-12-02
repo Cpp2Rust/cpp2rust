@@ -49,11 +49,10 @@ pub fn bump_and_return_4() -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]

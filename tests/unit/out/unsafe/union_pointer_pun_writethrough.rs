@@ -27,7 +27,7 @@ unsafe fn main_0() -> i32 {
     FnPtrArg,
     VaArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
 pub union anon_0 {

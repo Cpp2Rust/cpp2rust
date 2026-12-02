@@ -14,11 +14,10 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     #[offset(0)]
@@ -34,10 +33,9 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     #[offset(0)]
@@ -141,11 +139,10 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(24)]
 pub struct p6_2_zero_initialized_class_Inner {
     #[offset(0)]
@@ -157,9 +154,15 @@ pub struct p6_2_zero_initialized_class_Inner {
     pub pointer: Ptr<i32>,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(96)]
 pub struct p6_2_zero_initialized_class_Outer {
     #[offset(0)]
@@ -231,7 +234,13 @@ pub fn test_15() {
     heap_outer.delete();
 }
 #[derive(
-    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
 )]
 #[byte_size(8)]
 pub struct p6_3_zero_initialized_union_Number {
@@ -277,11 +286,10 @@ pub fn test_17() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p6_4_zero_initialized_array_Pair {
     #[offset(0)]

@@ -13,11 +13,10 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Probe {}
 #[repr(C)]
 #[derive(
@@ -26,11 +25,10 @@ pub struct Probe {}
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Wrapper_Probe_ {
     pub base_: Probe,
     pub tag: i32,

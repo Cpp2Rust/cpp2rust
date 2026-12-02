@@ -17,7 +17,7 @@ pub const Choice_enum_C_INTEGERS: Choice_enum = 3;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -39,7 +39,7 @@ pub struct anon_1 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -62,7 +62,7 @@ pub struct anon_2 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -80,7 +80,13 @@ pub struct anon_3 {
     pub width: i32,
 }
 #[derive(
-    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
 )]
 #[byte_size(40)]
 pub struct anon_0 {
@@ -114,7 +120,7 @@ impl Default for anon_0 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

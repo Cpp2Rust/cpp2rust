@@ -18,11 +18,10 @@ pub const E_C: E = 2;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -38,11 +37,10 @@ pub struct Pair {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(64)]
 #[byte_align(64)]
 pub struct Wide {
@@ -50,9 +48,15 @@ pub struct Wide {
     pub c: i8,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(40)]
 pub struct Grid {
     #[offset(0)]

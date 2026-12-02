@@ -13,11 +13,10 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p2_6_pointer_to_member_argument_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -30,11 +29,10 @@ pub static mut count_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_first_
 {}
 pub static mut count_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -45,11 +43,10 @@ pub static mut count_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_refp2_6_pointer_to_member_argument_HasTwoInts_second_
 {}
 pub static mut count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -60,11 +57,10 @@ pub static mut count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p2_6_pointer_to_member_argument_CountsPerMember_nullptr_ {}
 pub unsafe fn test_3() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut count_0)).prefix_inc();

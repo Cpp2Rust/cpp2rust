@@ -25,11 +25,10 @@ pub unsafe fn scaled_3(v: *const V, mut k: f64) -> f64 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct V {
     pub x: i32,
 }
@@ -49,11 +48,10 @@ pub unsafe fn get_4(w: *const W_int_) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct W_int_ {
     pub x: i32,
 }
@@ -67,11 +65,10 @@ pub unsafe fn get_5(w: *const W_long_) -> i64 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct W_long_ {
     pub x: i64,
 }
@@ -82,11 +79,10 @@ pub struct W_long_ {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct D {
     pub x: i32,
 }

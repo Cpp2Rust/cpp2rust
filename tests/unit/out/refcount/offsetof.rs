@@ -14,11 +14,10 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(12)]
 pub struct Layout {
     #[offset(0)]
@@ -29,9 +28,15 @@ pub struct Layout {
     pub c: u16,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(66)]
 pub struct Frame {
     #[offset(0)]

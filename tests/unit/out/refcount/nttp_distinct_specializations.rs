@@ -14,11 +14,10 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct S_2_ {
     #[offset(0)]
@@ -34,11 +33,10 @@ pub struct S_2_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct S_1_ {
     #[offset(0)]
@@ -52,11 +50,10 @@ pub struct S_1_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct S_3_ {
     #[offset(0)]

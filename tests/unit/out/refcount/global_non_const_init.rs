@@ -90,11 +90,10 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct Holder {}
 thread_local!(

@@ -14,11 +14,10 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct HasTwoInts {
     #[offset(0)]
@@ -34,11 +33,10 @@ pub struct HasTwoInts {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct AlsoHasTwoInts {
     #[offset(0)]

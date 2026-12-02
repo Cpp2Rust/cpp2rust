@@ -19,11 +19,10 @@ pub const anon_1_SECOND_B: anon_1 = 1;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct S {
     pub a: i32,
 }
@@ -40,11 +39,10 @@ pub const anon_2_FIELD_B: anon_2 = 1;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct WithAnonField {
     pub a: i32,
     pub field: anon_2,

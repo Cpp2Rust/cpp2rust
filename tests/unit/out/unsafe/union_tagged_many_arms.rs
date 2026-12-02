@@ -19,7 +19,7 @@ pub const Tag_enum_T_REF: Tag_enum = 4;
     FnPtrArg,
     VaArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
 pub union anon_0 {
@@ -41,7 +41,7 @@ impl Default for anon_0 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]

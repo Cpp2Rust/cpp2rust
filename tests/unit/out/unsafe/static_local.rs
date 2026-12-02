@@ -28,11 +28,10 @@ static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct S_8 {}
 impl S_8 {
     pub unsafe fn get(&self) -> i32 {

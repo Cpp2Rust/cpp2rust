@@ -36,11 +36,10 @@ pub unsafe fn test_double_cast_2() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Command {
     pub data: *mut ::libc::c_void,
 }

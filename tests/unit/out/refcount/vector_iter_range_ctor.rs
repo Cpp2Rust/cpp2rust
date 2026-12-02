@@ -34,11 +34,10 @@ pub struct Degrees {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[cpp_into(i64, to_i64)]
 #[byte_size(4)]
 pub struct Reading {

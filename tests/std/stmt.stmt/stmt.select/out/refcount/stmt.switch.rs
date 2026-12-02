@@ -101,12 +101,13 @@ thread_local!(
     VaArg,
     FnPtrArg,
     CppFrom,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 #[cpp_into(i32, to_i32)]
 #[byte_size(4)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {

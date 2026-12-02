@@ -15,11 +15,10 @@ pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Key {
     pub order: i32,
     pub identity: i32,

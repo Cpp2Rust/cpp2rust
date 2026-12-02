@@ -77,12 +77,13 @@ impl Default for LifetimeTracked {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }
@@ -179,11 +180,10 @@ unsafe fn main_0() -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct S_14 {}
 pub unsafe fn count_18() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_20)).prefix_inc());
@@ -218,11 +218,10 @@ pub unsafe fn b_count_local_15() -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct S_21 {}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ctorCount_0);

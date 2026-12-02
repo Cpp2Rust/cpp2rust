@@ -20,7 +20,7 @@ pub fn first_0() -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -45,7 +45,7 @@ pub fn second_2() -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

@@ -18,7 +18,7 @@ pub const widget_enum_MODE_DONE: widget_enum = 2;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -37,7 +37,7 @@ pub struct widget {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -49,7 +49,13 @@ pub struct point_struct {
     pub y: i32,
 }
 #[derive(
-    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
 )]
 #[byte_size(4)]
 pub struct point {
@@ -74,7 +80,13 @@ impl Default for point {
     }
 }
 #[derive(
-    VaArg, FnPtrArg, DefaultConstructible, TriviallyCopyable, ByteRepr, Clone, ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    ByteRepr,
+    Clone,
+    ZeroInitialization,
 )]
 #[byte_size(4)]
 pub struct slot_union {
@@ -109,7 +121,7 @@ pub const slot_SLOT_B: slot = 1;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -126,7 +138,7 @@ pub struct Inner {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -144,7 +156,7 @@ pub struct Outer {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

@@ -17,7 +17,7 @@ pub const widget_enum_MODE_DONE: widget_enum = 2;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -32,7 +32,7 @@ pub struct widget {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -47,7 +47,7 @@ pub struct point_struct {
     FnPtrArg,
     VaArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
 pub union point {
@@ -66,7 +66,7 @@ impl Default for point {
     FnPtrArg,
     VaArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
 pub union slot_union {
@@ -88,7 +88,7 @@ pub const slot_SLOT_B: slot = 1;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -102,7 +102,7 @@ pub struct Inner {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -116,7 +116,7 @@ pub struct Outer {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]

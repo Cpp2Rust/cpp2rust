@@ -77,12 +77,13 @@ impl Default for LifetimeTracked {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }
@@ -122,11 +123,10 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct HasInlineMembers {}
 impl HasInlineMembers {
     pub unsafe fn instance() -> *mut LifetimeTracked {

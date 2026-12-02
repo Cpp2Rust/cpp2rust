@@ -12,12 +12,13 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 pub struct Guard {
     pub digit: i32,
 }

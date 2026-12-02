@@ -19,11 +19,10 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p9_move_trivially_copyable_Point {
     pub x: i32,
     pub y: i32,

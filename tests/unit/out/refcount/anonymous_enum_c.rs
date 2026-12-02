@@ -20,7 +20,7 @@ pub const anon_1_SECOND_B: anon_1 = 1;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -43,7 +43,7 @@ pub const anon_2_FIELD_B: anon_2 = 1;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

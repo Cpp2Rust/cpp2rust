@@ -20,11 +20,10 @@ pub const anon_1_SECOND_B: anon_1 = 1;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -44,11 +43,10 @@ pub const anon_2_FIELD_B: anon_2 = 1;
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct WithAnonField {
     #[offset(0)]

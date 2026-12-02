@@ -48,9 +48,15 @@ impl Default for UserDefined {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct FieldIsLibcType {
     #[offset(0)]

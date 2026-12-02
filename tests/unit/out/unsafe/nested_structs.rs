@@ -13,11 +13,10 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Level0_Level1_1_Level2_1_Level3_1 {
     pub x1: i32,
 }
@@ -28,11 +27,10 @@ pub struct Level0_Level1_1_Level2_1_Level3_1 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Level0_Level1_1_Level2_1_Level3_2 {
     pub x1: i32,
     pub x2: i32,
@@ -44,11 +42,10 @@ pub struct Level0_Level1_1_Level2_1_Level3_2 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Level0_Level1_1_Level2_1 {
     pub x1: i32,
 }
@@ -59,11 +56,10 @@ pub struct Level0_Level1_1_Level2_1 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Level0_Level1_1 {
     pub x1: i32,
 }
@@ -74,11 +70,10 @@ pub struct Level0_Level1_1 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Level0_Level1_2 {
     pub x1: i32,
     pub x2: i32,
@@ -90,11 +85,10 @@ pub struct Level0_Level1_2 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Level0 {}
 pub fn main() {
     unsafe {

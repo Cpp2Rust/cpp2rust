@@ -13,11 +13,10 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct Inner {
     #[offset(0)]
@@ -27,9 +26,15 @@ pub struct Inner {
     pub name: Ptr<i8>,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Memberwise, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(88)]
 pub struct Outer {
     #[offset(0)]
@@ -82,11 +87,10 @@ impl Default for Outer {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(40)]
 pub struct Foo {
     #[offset(0)]

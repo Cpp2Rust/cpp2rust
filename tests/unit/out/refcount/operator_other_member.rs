@@ -14,11 +14,10 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct Static {}
 impl Static {
@@ -35,11 +34,10 @@ impl Static {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[cpp_into(i32, to_i32)]
 #[byte_size(4)]
 pub struct S {

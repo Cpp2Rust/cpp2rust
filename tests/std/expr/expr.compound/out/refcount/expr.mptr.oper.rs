@@ -14,11 +14,10 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p3_arrow_star_HasTwoInts {
     #[offset(0)]
@@ -47,11 +46,10 @@ pub fn test_0() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct p4_object_expression_sequenced_first_HasValue {
     #[offset(0)]
@@ -101,11 +99,10 @@ pub fn test_7() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     #[offset(0)]
@@ -140,14 +137,13 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Destructible,
-    Memberwise,
     CopyAssignable,
     MoveAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl CopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
@@ -185,6 +181,7 @@ impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
     CopyAssignable,
@@ -192,7 +189,7 @@ impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     Swappable,
     Default,
 )]
-#[memberwise(copy_constructor, move_constructor, default_constructor)]
+#[memberwise(copy_constructor, move_constructor)]
 #[byte_size(1)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     #[offset(0)]

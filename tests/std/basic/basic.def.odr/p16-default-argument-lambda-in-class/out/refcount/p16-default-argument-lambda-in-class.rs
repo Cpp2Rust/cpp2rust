@@ -91,12 +91,13 @@ impl Default for LifetimeTracked {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
@@ -115,11 +116,10 @@ impl Destructible for AssertsDtorCountAtExit {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(1)]
 pub struct X {}
 thread_local!(

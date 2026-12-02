@@ -14,11 +14,10 @@ pub static mut c_0: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| uns
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct S {}
 pub static mut table_size_1: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { 256_usize });
@@ -29,11 +28,10 @@ pub static mut table_size_1: std::cell::LazyCell<usize> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Table_char_ {}
 pub fn main() {
     unsafe {

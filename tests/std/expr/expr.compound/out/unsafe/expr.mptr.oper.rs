@@ -13,11 +13,10 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p3_arrow_star_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -47,11 +46,10 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
 }
@@ -91,11 +89,10 @@ pub unsafe fn test_7() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -128,14 +125,13 @@ pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
-    MemberwiseUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl CopyConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     unsafe fn copy_constructor(
@@ -172,6 +168,7 @@ impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyAssignableUnsafe,
@@ -179,7 +176,7 @@ impl Clone for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_constructor, move_constructor, default_constructor)]
+#[memberwise(copy_constructor, move_constructor)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }

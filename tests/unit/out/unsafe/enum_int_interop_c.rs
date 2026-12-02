@@ -26,7 +26,7 @@ pub const Tag_enum_TAG_TWO: Tag_enum = 2;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]

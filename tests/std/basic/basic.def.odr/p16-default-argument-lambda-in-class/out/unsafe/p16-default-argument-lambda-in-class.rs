@@ -77,12 +77,13 @@ impl Default for LifetimeTracked {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }
@@ -98,11 +99,10 @@ impl DestructibleUnsafe for AssertsDtorCountAtExit {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct X {}
 impl X {
     pub unsafe fn h(&mut self, mut cond: bool, mut p: Option<unsafe fn()>) {

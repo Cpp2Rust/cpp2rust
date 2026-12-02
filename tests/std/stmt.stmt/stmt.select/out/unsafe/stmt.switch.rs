@@ -83,12 +83,13 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 #[cpp_into(i32, to_i32)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     pub value: i32,

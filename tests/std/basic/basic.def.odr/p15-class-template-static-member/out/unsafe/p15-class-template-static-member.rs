@@ -92,11 +92,10 @@ pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct HasStaticMember_int_ {}
 pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
@@ -119,11 +118,10 @@ pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct HasStaticMember_long_ {}
 pub fn main() {
     unsafe {

@@ -100,12 +100,13 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
     #[offset(0)]

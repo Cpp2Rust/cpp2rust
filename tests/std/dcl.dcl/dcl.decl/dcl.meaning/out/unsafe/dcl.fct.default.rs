@@ -243,11 +243,10 @@ pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p9_not_part_of_the_type_Scale {}
 impl p9_not_part_of_the_type_Scale {
     pub unsafe fn times(mut a: i32, mut b: i32) -> i32 {

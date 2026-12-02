@@ -23,11 +23,10 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p10_null_converts_to_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -39,11 +38,10 @@ pub struct p10_null_converts_to_null_HasTwoInts {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p10_null_converts_to_null_HasChar {
     pub character: libc::c_char,
 }
@@ -59,11 +57,10 @@ pub unsafe fn test_1() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p10_2_data_member_round_trip_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -75,11 +72,10 @@ pub struct p10_2_data_member_round_trip_HasTwoInts {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p10_2_data_member_round_trip_HasChar {
     pub character: libc::c_char,
 }

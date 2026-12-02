@@ -13,11 +13,10 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -29,10 +28,9 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
-#[memberwise(default_constructor)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     pub selector: isize,
 }
@@ -132,11 +130,10 @@ static mut counter_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p6_2_zero_initialized_class_Inner {
     pub number: i32,
     pub real: f64,
@@ -149,11 +146,10 @@ pub struct p6_2_zero_initialized_class_Inner {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p6_2_zero_initialized_class_Outer {
     pub letter: libc::c_char,
     pub inner: p6_2_zero_initialized_class_Inner,
@@ -211,7 +207,7 @@ pub unsafe fn test_15() {
     FnPtrArg,
     VaArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
 pub union p6_3_zero_initialized_union_Number {
@@ -238,11 +234,10 @@ pub unsafe fn test_17() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p6_4_zero_initialized_array_Pair {
     pub first: i32,
     pub second: i32,

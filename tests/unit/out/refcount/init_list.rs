@@ -17,11 +17,10 @@ pub fn f_0(list: Vec<i32>) {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]

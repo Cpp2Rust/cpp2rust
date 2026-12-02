@@ -14,11 +14,10 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p2_pointer_to_data_member_bytes_round_trip_HasTwoInts {
     #[offset(0)]
@@ -89,11 +88,10 @@ pub fn test_0() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts {
     #[offset(0)]

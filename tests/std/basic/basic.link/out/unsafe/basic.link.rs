@@ -43,7 +43,7 @@ pub unsafe fn test_11() {
     FnPtrArg,
     VaArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
 pub union anon_13 {
@@ -113,11 +113,10 @@ pub unsafe fn test_29() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Tally_31 {}
 impl Tally_31 {
     pub unsafe fn add(&mut self, mut amount: i32) -> i32 {
@@ -139,11 +138,10 @@ pub unsafe fn test_33() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p5_members_of_class_with_external_linkage_Ledger {}
 pub unsafe fn test_36() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) == (50)));
@@ -296,7 +294,7 @@ pub unsafe fn ceiling_address_in_b_12() -> *const i32 {
     FnPtrArg,
     VaArg,
     ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
 pub union anon_62 {
@@ -371,11 +369,10 @@ pub unsafe fn raise_30(mut by: i32) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Tally_67 {}
 impl Tally_67 {
     pub unsafe fn add(&mut self, mut amount: i32) -> i32 {

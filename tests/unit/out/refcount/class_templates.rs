@@ -89,11 +89,10 @@ impl DefaultConstructible for MyContainer_float_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(2)]
 pub struct Boxed_short_ {
     #[offset(0)]
@@ -112,11 +111,10 @@ impl Boxed_short_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Boxed_int_ {
     #[offset(0)]
@@ -135,11 +133,10 @@ impl Boxed_int_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Boxed_long_ {
     #[offset(0)]
@@ -158,11 +155,10 @@ impl Boxed_long_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Outer_int__Inner_int_ {
     #[offset(0)]
@@ -178,11 +174,10 @@ pub struct Outer_int__Inner_int_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Outer_int_ {
     #[offset(0)]
@@ -196,11 +191,10 @@ pub struct Outer_int_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct Outer_long__Inner_int_ {
     #[offset(0)]
@@ -216,11 +210,10 @@ pub struct Outer_long__Inner_int_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(16)]
 pub struct Outer_long__Inner_char_ {
     #[offset(0)]
@@ -236,11 +229,10 @@ pub struct Outer_long__Inner_char_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(8)]
 pub struct Outer_long_ {
     #[offset(0)]
@@ -254,11 +246,10 @@ pub struct Outer_long_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]

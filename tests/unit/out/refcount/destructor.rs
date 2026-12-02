@@ -16,12 +16,13 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign, default_constructor)]
+#[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct S {}
 impl Destructible for S {
@@ -36,13 +37,14 @@ impl Destructible for S {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct Defaulted {
     #[offset(0)]
@@ -57,6 +59,7 @@ pub struct Defaulted {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
     CopyConstructible,
@@ -64,7 +67,7 @@ pub struct Defaulted {
     Swappable,
     Default,
 )]
-#[memberwise(move_assign, default_constructor, copy_assign)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(1)]
 pub struct Middle {
     #[offset(0)]
@@ -79,6 +82,7 @@ pub struct Middle {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
     CopyConstructible,
@@ -86,7 +90,7 @@ pub struct Middle {
     Swappable,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign, move_assign)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(1)]
 pub struct Outer {
     #[offset(0)]
@@ -101,13 +105,14 @@ pub struct Outer {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
     CopyConstructible,
     MoveConstructible,
     Swappable,
 )]
-#[memberwise(move_assign, default_constructor, copy_assign)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(3)]
 pub struct ArrayMember {
     #[offset(0)]
@@ -132,12 +137,13 @@ impl Default for ArrayMember {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct EmptyBody {
     #[offset(0)]
@@ -156,12 +162,13 @@ impl Destructible for EmptyBody {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct Templated_char_ {
     #[offset(0)]
@@ -184,12 +191,13 @@ impl Destructible for Templated_char_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Templated_int_ {
     #[offset(0)]
@@ -212,12 +220,13 @@ impl Destructible for Templated_int_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Copied {
     #[offset(0)]
@@ -242,12 +251,13 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign, default_constructor)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Tagged {
     #[offset(0)]
@@ -267,6 +277,7 @@ impl Destructible for Tagged {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
     CopyConstructible,
@@ -274,7 +285,7 @@ impl Destructible for Tagged {
     Swappable,
     Default,
 )]
-#[memberwise(move_assign, default_constructor, copy_assign)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(20)]
 pub struct Ordered {
     #[offset(0)]

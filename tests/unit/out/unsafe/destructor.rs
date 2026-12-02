@@ -13,12 +13,13 @@ pub static mut global_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(copy_assign, default_constructor)]
+#[memberwise(copy_assign)]
 pub struct S {}
 impl DestructibleUnsafe for S {
     unsafe fn destroy(&mut self) {
@@ -31,13 +32,14 @@ impl DestructibleUnsafe for S {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 pub struct Defaulted {
     #[destroy]
     pub s: S,
@@ -48,6 +50,7 @@ pub struct Defaulted {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
@@ -55,7 +58,7 @@ pub struct Defaulted {
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_assign, default_constructor, copy_assign)]
+#[memberwise(move_assign, copy_assign)]
 pub struct Middle {
     #[destroy]
     pub s: S,
@@ -66,6 +69,7 @@ pub struct Middle {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
@@ -73,7 +77,7 @@ pub struct Middle {
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign, move_assign)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Outer {
     #[destroy]
     pub m: Middle,
@@ -84,6 +88,7 @@ pub struct Outer {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
@@ -91,7 +96,7 @@ pub struct Outer {
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_assign, default_constructor, copy_assign)]
+#[memberwise(move_assign, copy_assign)]
 pub struct ArrayMember {
     #[destroy]
     pub items: [S; 3],
@@ -102,12 +107,13 @@ pub struct ArrayMember {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 pub struct EmptyBody {
     pub s: S,
 }
@@ -122,12 +128,13 @@ impl DestructibleUnsafe for EmptyBody {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 pub struct Templated_char_ {
     pub v: libc::c_char,
 }
@@ -144,12 +151,13 @@ impl DestructibleUnsafe for Templated_char_ {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 pub struct Templated_int_ {
     pub v: i32,
 }
@@ -166,12 +174,13 @@ impl DestructibleUnsafe for Templated_int_ {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor, copy_assign)]
+#[memberwise(copy_assign)]
 pub struct Copied {
     pub v: i32,
 }
@@ -189,12 +198,13 @@ pub static mut order_count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
 )]
-#[memberwise(copy_assign, default_constructor)]
+#[memberwise(copy_assign)]
 pub struct Tagged {
     pub tag: i32,
 }
@@ -211,6 +221,7 @@ impl DestructibleUnsafe for Tagged {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
@@ -218,7 +229,7 @@ impl DestructibleUnsafe for Tagged {
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_assign, default_constructor, copy_assign)]
+#[memberwise(move_assign, copy_assign)]
 pub struct Ordered {
     #[destroy]
     pub first: Tagged,

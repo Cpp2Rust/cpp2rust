@@ -14,11 +14,10 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[cpp_into(i64, to_i64, mut_ptr)]
 pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,

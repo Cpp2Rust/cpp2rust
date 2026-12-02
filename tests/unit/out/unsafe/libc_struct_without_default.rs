@@ -45,10 +45,9 @@ impl Default for UserDefined {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
-#[memberwise(default_constructor)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,
 }

@@ -15,11 +15,10 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[cpp_into(i64, to_i64, mut_ptr)]
 #[byte_size(8)]
 pub struct p2_non_const_conversion_function_Gauge {

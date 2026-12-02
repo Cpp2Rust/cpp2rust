@@ -13,11 +13,10 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Pointers {
     pub x1: *mut i32,
     pub x2: *const i32,
@@ -32,11 +31,10 @@ pub struct Pointers {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct SmallArrays {
     pub a: [i32; 32],
     pub f: Option<unsafe fn(i32) -> i32>,
@@ -50,10 +48,9 @@ pub struct SmallArrays {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
-#[memberwise(default_constructor)]
 pub struct BigArray {
     pub a: [i32; 33],
 }

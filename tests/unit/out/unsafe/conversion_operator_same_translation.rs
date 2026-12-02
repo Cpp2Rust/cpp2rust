@@ -14,11 +14,10 @@ use std::rc::Rc;
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[cpp_into(libc::c_char, to_libcc_char)]
 #[cpp_into(u8, to_u8)]
 pub struct S {
@@ -40,11 +39,10 @@ impl S {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[cpp_into(i64, to_i64_1)]
 pub struct T {
     pub v: i32,

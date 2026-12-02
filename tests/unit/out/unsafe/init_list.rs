@@ -14,11 +14,10 @@ pub unsafe fn f_0(mut list: Vec<i32>) {}
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Pair {
     pub a: i32,
     pub b: i32,

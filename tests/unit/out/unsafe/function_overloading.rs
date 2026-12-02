@@ -28,11 +28,10 @@ pub unsafe fn bar_4(x: *mut i32) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Foo {}
 impl Foo {
     pub unsafe fn foo_1(&self) {}

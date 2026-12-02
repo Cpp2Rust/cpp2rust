@@ -34,11 +34,10 @@ pub struct Celsius {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[cpp_into(i32, to_i32)]
 #[byte_size(4)]
 pub struct Meters {
@@ -140,11 +139,10 @@ impl Default for Fallback {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Counter {
     #[offset(0)]

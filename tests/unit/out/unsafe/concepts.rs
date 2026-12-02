@@ -18,11 +18,10 @@ const _: () = assert!(
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Sized {}
 impl Sized {
     pub unsafe fn size(&mut self) -> i32 {

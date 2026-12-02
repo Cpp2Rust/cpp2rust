@@ -14,11 +14,10 @@ static mut inner_const_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct C {}
 impl C {
     pub unsafe fn get(&mut self) -> i32 {
@@ -35,11 +34,10 @@ pub const anon_3_kValue: anon_3 = 3;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct S {}
 impl S {
     pub unsafe fn f() -> i32 {

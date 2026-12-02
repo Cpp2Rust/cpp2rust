@@ -29,11 +29,10 @@ pub fn half_3(mut x: f64) -> f64 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct Flag {
     #[offset(0)]
@@ -64,11 +63,10 @@ pub fn imm_7(mut b: bool) -> bool {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Memberwise,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[memberwise(default_constructor)]
 #[byte_size(4)]
 pub struct P {
     #[offset(0)]

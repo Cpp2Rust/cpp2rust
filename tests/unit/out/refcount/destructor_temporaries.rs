@@ -19,12 +19,13 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
     Default,
 )]
-#[memberwise(copy_assign, default_constructor)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -43,6 +44,7 @@ impl Destructible for S {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
     CopyConstructible,
@@ -50,7 +52,7 @@ impl Destructible for S {
     Swappable,
     Default,
 )]
-#[memberwise(move_assign, default_constructor, copy_assign)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]

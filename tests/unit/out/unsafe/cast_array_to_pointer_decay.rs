@@ -23,11 +23,10 @@ pub unsafe fn strlen_1(mut s: *mut libc::c_char) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct Row {
     pub a: [i32; 3],
 }

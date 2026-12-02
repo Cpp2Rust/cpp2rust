@@ -13,11 +13,10 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p2_pointer_to_array_member_HasIntArray {
     pub before: i32,
     pub elements: [i32; 3],
@@ -54,11 +53,10 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p2_pointer_to_data_member_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -102,11 +100,10 @@ pub static mut pm_2: std::cell::LazyCell<isize> = std::cell::LazyCell::new(|| un
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p2_pointer_to_member_of_incomplete_class_CompletedLater {
     pub first: i32,
     pub second: i32,
@@ -136,11 +133,10 @@ pub unsafe fn test_3() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[memberwise(default_constructor)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -152,10 +148,9 @@ pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    MemberwiseUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
-#[memberwise(default_constructor)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
     pub selector: isize,
 }

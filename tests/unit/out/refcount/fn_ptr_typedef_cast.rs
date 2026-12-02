@@ -26,7 +26,7 @@ pub fn via_size_t_return_3(mut b: u64) -> usize {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    DefaultConstructible,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
