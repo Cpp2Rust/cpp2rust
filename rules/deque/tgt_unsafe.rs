@@ -38,8 +38,8 @@ fn f3<T1>(a0: Vec<T1>) -> bool {
     a0.is_empty()
 }
 
-fn f4<T1: Default>(a0: &mut Vec<T1>, a1: &mut T1) {
-    a0.push(std::mem::take(&mut *a1))
+unsafe fn f4<T1: MoveConstructibleUnsafe>(a0: &mut Vec<T1>, a1: &mut T1) {
+    a0.push(move_constructed_unsafe(&raw mut *a1))
 }
 
 fn f5<T1>(a0: &mut Vec<T1>) -> T1 {

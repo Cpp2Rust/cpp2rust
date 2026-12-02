@@ -37,3 +37,7 @@ fn f12<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {
     let __n = a0.len() - 1;
     &mut a0[__n]
 }
+
+fn f4<T1: MoveConstructible + ZeroInitialization>(a0: &mut Vec<T1>, a1: Ptr<T1>) {
+    a0.push(move_constructed(&a1))
+}

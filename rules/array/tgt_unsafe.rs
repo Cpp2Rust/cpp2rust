@@ -3,8 +3,8 @@
 
 use libcc2rs::*;
 
-fn t1<T1: Default, const T2: usize>() -> [T1; T2] {
-    std::array::from_fn::<_, T2, _>(|_| <T1>::default())
+fn t1<T1: DefaultConstructibleUnsafe, const T2: usize>() -> [T1; T2] {
+    std::array::from_fn::<_, T2, _>(|_| <T1>::default_constructed())
 }
 
 fn t2() -> usize {

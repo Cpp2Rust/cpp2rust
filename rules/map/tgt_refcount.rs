@@ -9,11 +9,11 @@ fn t1<T1, T2>() -> Map<T1, (Value<T1>, Value<T2>)> {
     Map::new()
 }
 
-fn f1<T1: CppLess + ZeroInitialization + CopyConstructible + 'static, T2: Default + 'static>(
+fn f1<T1: CppLess + ZeroInitialization + CopyConstructible + 'static, T2: DefaultConstructible + ZeroInitialization + 'static>(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<T1>,
 ) -> Ptr<T2> {
-    a0.subscript(a1, || T2::default())
+    a0.subscript(a1, || <T2>::default_constructed())
 }
 
 fn f2<T1, T2>(a0: Map<T1, (Value<T1>, Value<T2>)>) -> usize {
@@ -39,11 +39,11 @@ fn f7<T1: CppLess + 'static, T2>(a0: &mut Map<T1, (Value<T1>, Value<T2>)>, a1: P
     a0.get(&a1).expect("out of range!").borrow().1.as_pointer()
 }
 
-fn f8<T1: CppLess + 'static, T2: Default + 'static>(
+fn f8<T1: CppLess + 'static, T2: DefaultConstructible + ZeroInitialization + 'static>(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<T1>,
 ) -> Ptr<T2> {
-    a0.subscript_move(a1, |__k| cpp_move!(__k), || T2::default())
+    a0.subscript_move(a1, |__k| cpp_move!(__k), || <T2>::default_constructed())
 }
 
 fn f9<T1: 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {

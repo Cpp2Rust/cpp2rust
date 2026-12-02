@@ -81,8 +81,8 @@ fn f66<T1>(a0: &mut Vec<T1>, a1: usize) -> &mut T1 {
     &mut a0[a1]
 }
 
-fn f67<T1: Default>(a0: usize) -> Vec<T1> {
-    Vec::from_fn(a0, |_| <T1>::default())
+fn f67<T1: DefaultConstructibleUnsafe>(a0: usize) -> Vec<T1> {
+    Vec::from_fn(a0, |_| <T1>::default_constructed())
 }
 
 fn f68<T1>(a0: &mut Vec<T1>) -> &mut T1 {
@@ -109,13 +109,13 @@ fn f72<T1>(a0: &mut Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
     a0.begin()
 }
 
-fn f73<T1: Default>(a0: &mut Vec<T1>, a1: &mut T1) {
-    let __a1 = std::mem::take(&mut *a1);
+unsafe fn f73<T1: MoveConstructibleUnsafe>(a0: &mut Vec<T1>, a1: &mut T1) {
+    let __a1 = move_constructed_unsafe(&raw mut *a1);
     a0.push(__a1)
 }
 
-fn f74<T1: Default>(a0: &mut Vec<T1>, a1: usize) {
-    a0.resize_with(a1, || <T1>::default())
+fn f74<T1: DefaultConstructibleUnsafe>(a0: &mut Vec<T1>, a1: usize) {
+    a0.resize_with(a1, || <T1>::default_constructed())
 }
 
 fn f75<T1>(a0: &mut Vec<T1>) {
@@ -132,7 +132,7 @@ fn f77<T1>(a0: &mut Vec<T1>, a1: UnsafeRandomAccessIterator<T1>, a2: T1) -> Unsa
     UnsafeRandomAccessIterator::Vec(a0.insert_mut(pos, a2))
 }
 
-fn f78<T1: Default + Clone>(a0: usize, a1: T1) -> Vec<T1> {
+fn f78<T1: Clone>(a0: usize, a1: T1) -> Vec<T1> {
     vec![a1; a0]
 }
 
@@ -203,7 +203,7 @@ unsafe fn f101<T1: CppFromUnsafe<T4>, T2, T3: UnsafeCppInputIterator<T4>, T4>(
     UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr().add(__off))
 }
 
-fn f102<T1: Default + Clone>(a0: &mut Vec<T1>, a1: usize, a2: T1) {
+fn f102<T1: Clone>(a0: &mut Vec<T1>, a1: usize, a2: T1) {
     a0.resize(a1, a2)
 }
 

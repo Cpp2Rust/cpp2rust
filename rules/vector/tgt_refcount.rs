@@ -58,6 +58,12 @@ fn f72<T1>(a0: Ptr<T1>) -> RandomAccessIterator<T1> {
     a0.begin()
 }
 
+fn f73<T1: MoveConstructible + ZeroInitialization>(a0: &mut Vec<T1>, a1: Ptr<T1>) {
+    let __a1 = move_constructed(&a1);
+    a0.push(__a1)
+}
+
+
 fn f76<T1>(a0: Ptr<T1>) -> RandomAccessIterator<T1> {
     a0.end()
 }
