@@ -1,10 +1,13 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::DefaultConstructible;
 use crate::{ByteRepr, Record, TriviallyCopyable, ZeroInitialization};
 use std::mem::{offset_of, size_of};
 
-#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, TriviallyCopyable)]
+#[derive(
+    Clone, Default, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable,
+)]
 #[byte_size(size_of::<::libc::pollfd>())]
 pub struct Pollfd {
     #[offset(offset_of!(::libc::pollfd, fd))]
@@ -18,3 +21,5 @@ pub struct Pollfd {
 impl ByteRepr for ::libc::pollfd {}
 
 crate::constructor::impl_trivial_copy_move!(::libc::pollfd,);
+
+crate::constructor::impl_default_by_zeroed!(::libc::pollfd,);

@@ -1,10 +1,13 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::DefaultConstructible;
 use crate::{ByteRepr, Ptr, Record, Sockaddr, TriviallyCopyable, ZeroInitialization};
 use std::mem::{offset_of, size_of};
 
-#[derive(Clone, Default, Record, ByteRepr, ZeroInitialization, TriviallyCopyable)]
+#[derive(
+    Clone, Default, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable,
+)]
 #[byte_size(size_of::<::libc::addrinfo>())]
 pub struct Addrinfo {
     #[offset(offset_of!(::libc::addrinfo, ai_flags))]
@@ -28,3 +31,5 @@ pub struct Addrinfo {
 impl ByteRepr for ::libc::addrinfo {}
 
 crate::constructor::impl_trivial_copy_move!(::libc::addrinfo,);
+
+crate::constructor::impl_default_by_zeroed!(::libc::addrinfo,);

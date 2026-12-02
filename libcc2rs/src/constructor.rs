@@ -439,6 +439,17 @@ macro_rules! impl_default_by_default {
     )*};
 }
 
+macro_rules! impl_default_by_zeroed {
+    ($($ty:ty),* $(,)?) => {$(
+        impl $crate::DefaultConstructibleUnsafe for $ty {
+            unsafe fn default_constructor(&mut self) {
+                unsafe { std::ptr::write(self, std::mem::zeroed()) }
+            }
+        }
+    )*};
+}
+pub(crate) use impl_default_by_zeroed;
+
 impl_default_by_default!(
     <> (),
     <> bool,

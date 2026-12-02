@@ -1,11 +1,12 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::DefaultConstructible;
 use crate::{ByteRepr, Record, TriviallyCopyable, ZeroInitialization, size_of_field};
 use std::cell::Cell;
 use std::mem::{offset_of, size_of};
 
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, TriviallyCopyable)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable)]
 #[byte_size(size_of::<::libc::dirent>())]
 pub struct Dirent {
     #[offset(offset_of!(::libc::dirent, d_ino))]
@@ -87,3 +88,5 @@ impl ByteRepr for CDir {}
 impl ByteRepr for ::libc::dirent {}
 
 crate::constructor::impl_trivial_copy_move!(::libc::dirent,);
+
+crate::constructor::impl_default_by_zeroed!(::libc::dirent,);
