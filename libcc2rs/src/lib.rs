@@ -49,7 +49,8 @@ pub use capture::{
 mod constructor;
 pub use constructor::{
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Copyable,
-    CopyableUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    CopyableUnsafe, DefaultConstructible, DefaultConstructibleUnsafe, DefaultInitializable,
+    DefaultInitializableUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
     MoveConstructible, MoveConstructibleUnsafe, Swappable, SwappableUnsafe,
     TriviallyCopyAssignable, TriviallyCopyAssignableUnsafe, TriviallyCopyConstructible,
     TriviallyCopyConstructibleUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
@@ -119,8 +120,9 @@ pub use format::*;
 
 pub use libcc2rs_macros::{
     ByteRepr, CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    Copyable, CopyableUnsafe, CppFrom, CppFromUnsafe, Destructible, DestructibleUnsafe, FnPtrArg,
-    Memberwise, MemberwiseUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    Copyable, CopyableUnsafe, CppFrom, CppFromUnsafe, DefaultConstructible,
+    DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe, FnPtrArg, Memberwise,
+    MemberwiseUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
     MoveConstructible, MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe,
     TriviallyCopyable, TriviallyCopyableUnsafe, VaArg, ZeroInitialization,
     ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe, switch,

@@ -10,6 +10,10 @@ use crate::rc::Ptr;
 use crate::reinterpret::ByteRepr;
 use crate::void::AnyPtr;
 
+pub trait DefaultConstructible: Sized {
+    fn default_constructor(this: &Ptr<Self>);
+}
+
 pub trait MoveConstructible: Sized {
     fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>);
 }
@@ -42,6 +46,10 @@ pub trait Swappable: Sized {
     fn swap(this: &Ptr<Self>, other: Ptr<Self>);
 }
 
+pub trait DefaultInitializable: DefaultConstructible + Destructible {}
+
+impl<T: DefaultConstructible + Destructible> DefaultInitializable for T {}
+
 pub trait Movable: MoveConstructible + MoveAssignable + Swappable + Destructible {}
 
 impl<T: MoveConstructible + MoveAssignable + Swappable + Destructible> Movable for T {}
@@ -67,6 +75,12 @@ impl<
         + TriviallyDestructible,
 > TriviallyCopyable for T
 {
+}
+
+pub trait DefaultConstructibleUnsafe {
+    /// # Safety
+    /// `self` must be valid for writes.
+    unsafe fn default_constructor(&mut self);
 }
 
 pub trait MoveConstructibleUnsafe {
@@ -114,6 +128,10 @@ pub trait SwappableUnsafe {
     /// `other` must point to a live value.
     unsafe fn swap(&mut self, other: *mut Self);
 }
+
+pub trait DefaultInitializableUnsafe: DefaultConstructibleUnsafe + DestructibleUnsafe {}
+
+impl<T: DefaultConstructibleUnsafe + DestructibleUnsafe> DefaultInitializableUnsafe for T {}
 
 pub trait MovableUnsafe:
     MoveConstructibleUnsafe + MoveAssignableUnsafe + SwappableUnsafe + DestructibleUnsafe
@@ -398,6 +416,48 @@ macro_rules! impl_move_by_take {
     )*};
 }
 pub(crate) use impl_move_by_take;
+
+macro_rules! impl_default_by_default {
+    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param),*> $crate::DefaultConstructible for $ty
+        where
+            $ty: Default + $crate::ByteRepr,
+        {
+            fn default_constructor(this: &$crate::Ptr<Self>) {
+                this.write(Self::default());
+            }
+        }
+
+        impl<$($param),*> $crate::DefaultConstructibleUnsafe for $ty
+        where
+            $ty: Default,
+        {
+            unsafe fn default_constructor(&mut self) {
+                unsafe { std::ptr::write(self, Self::default()) }
+            }
+        }
+    )*};
+}
+
+impl_default_by_default!(
+    <> (),
+    <> bool,
+    <> i8,
+    <> u8,
+    <> i16,
+    <> u16,
+    <> i32,
+    <> u32,
+    <> i64,
+    <> u64,
+    <> i128,
+    <> u128,
+    <> isize,
+    <> usize,
+    <> f32,
+    <> f64,
+    <T> Ptr<T>,
+);
 
 impl_trivial_copy_move!(
     (),
