@@ -62,53 +62,49 @@ fn main_0() -> i32 {
     {
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
         ({ make_2(Ptr::clone(&__v.as_pointer()), 1) });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 1));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     &({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
         ({ make_2(Ptr::clone(&__v.as_pointer()), 2) });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     });
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 2));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     let mut x: i32 = {
+        let __tmp_0: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
         {
-            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            ({ make_2(Ptr::clone(&__v.as_pointer()), 3) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            ({ make_2(Ptr::clone(&__tmp_0.as_pointer()), 3) });
+            __tmp_0.as_pointer()
         }
-        .v
+        .with(|__s| __s.v)
     };
     assert!(
         ((x == 3) && (destroyed_0.with(|rc| *rc.borrow()) == 1))
             && (last_1.with(|rc| *rc.borrow()) == 3)
     );
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
-    x = ({
-        SImpl::get(
-            &Rc::new(RefCell::new({
-                let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-                ({ make_2(Ptr::clone(&__v.as_pointer()), 4) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }))
-            .as_pointer(),
-        )
-    });
+    {
+        let __tmp_1: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        x = ({
+            SImpl::get(&{
+                ({ make_2(Ptr::clone(&__tmp_1.as_pointer()), 4) });
+                __tmp_1.as_pointer()
+            })
+        })
+    };
     assert!(
         ((x == 4) && (destroyed_0.with(|rc| *rc.borrow()) == 1))
             && (last_1.with(|rc| *rc.borrow()) == 4)
     );
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
-    x = {
-        {
-            let __v: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-            ({ make_outer_3(Ptr::clone(&__v.as_pointer())) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    {
+        let __tmp_2: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        x = {
+            ({ make_outer_3(Ptr::clone(&__tmp_2.as_pointer())) });
+            __tmp_2.as_pointer()
         }
-        .inner
-        .v
+        .with(|__s| __s.inner.v)
     };
     assert!(
         ((x == 7) && (destroyed_0.with(|rc| *rc.borrow()) == 1))
@@ -119,11 +115,8 @@ fn main_0() -> i32 {
     assert!((x == 5) && (destroyed_0.with(|rc| *rc.borrow()) == 1));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     x = ({
-        let _s: Value<S> = Rc::new(RefCell::new({
-            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            ({ make_2(Ptr::clone(&__v.as_pointer()), 6) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        ({ make_2(Ptr::clone(&_s.as_pointer()), 6) });
         use_4(_s.as_pointer())
     });
     assert!(
@@ -158,12 +151,9 @@ fn main_0() -> i32 {
     );
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        let __tmp_0: Value<S> = Rc::new(RefCell::new({
-            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            ({ make_2(Ptr::clone(&__v.as_pointer()), 11) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        let r: Ptr<S> = __tmp_0.as_pointer();
+        let __tmp_3: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        ({ make_2(Ptr::clone(&__tmp_3.as_pointer()), 11) });
+        let r: Ptr<S> = __tmp_3.as_pointer();
         assert!((destroyed_0.with(|rc| *rc.borrow()) == 0) && (r.with(|__s| __s.v) == 11));
     }
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 11));

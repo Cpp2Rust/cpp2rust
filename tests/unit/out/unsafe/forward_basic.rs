@@ -129,11 +129,8 @@ unsafe fn main_0() -> i32 {
     assert!(((lvalue.v) == (7)));
     assert!(
         (((unsafe {
-            let mut _x: Tracked = {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::construct(&mut __v, { 8 });
-                __v
-            };
+            let mut _x: Tracked = <Tracked>::zero_init();
+            Tracked::construct(&mut _x, { 8 });
             forward_once_3(&mut _x)
         }) as i32)
             == (Overload_kRvalueOverload as i32))
@@ -146,11 +143,8 @@ unsafe fn main_0() -> i32 {
     assert!(((relayed.v) == (9)));
     assert!(
         (((unsafe {
-            let mut _x: Tracked = {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::construct(&mut __v, { 10 });
-                __v
-            };
+            let mut _x: Tracked = <Tracked>::zero_init();
+            Tracked::construct(&mut _x, { 10 });
             forward_twice_5(&mut _x)
         }) as i32)
             == (Overload_kRvalueOverload as i32))
@@ -165,11 +159,8 @@ unsafe fn main_0() -> i32 {
     assert!(((kept.v) == (11)));
     let mut from_rvalue: Holder = <Holder>::zero_init();
     (unsafe {
-        let mut _x: Tracked = {
-            let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct(&mut __v, { 12 });
-            __v
-        };
+        let mut _x: Tracked = <Tracked>::zero_init();
+        Tracked::construct(&mut _x, { 12 });
         forward_into_ctor_7(&mut from_rvalue, &mut _x)
     });
     assert!(((from_rvalue.t.v) == (12)));

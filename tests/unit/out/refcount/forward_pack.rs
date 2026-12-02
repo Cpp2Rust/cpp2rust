@@ -149,22 +149,16 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 1));
     assert!(
         (({
-            let _args: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 2 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _args: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_args.as_pointer(), { 2 });
             forward_pack_6(_args.as_pointer())
         }) == (Overload_kRvalueOverload as i32))
     );
     let i: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
         (({
-            let _args_1: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 4 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _args_1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_args_1.as_pointer(), { 4 });
             let _args_3: Value<i32> = Rc::new(RefCell::new(5));
             forward_pack_7(
                 a.as_pointer(),
@@ -180,11 +174,8 @@ fn main_0() -> i32 {
     TrackedImpl::construct(&lhs.as_pointer(), { 6 });
     let p: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
     ({
-        let _args_1: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct(&__v.as_pointer(), { 7 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _args_1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct(&_args_1.as_pointer(), { 7 });
         forward_pack_into_ctor_8(
             Ptr::clone(&p.as_pointer()),
             lhs.as_pointer(),

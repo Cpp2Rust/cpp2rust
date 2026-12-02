@@ -1251,16 +1251,12 @@ unsafe fn main_0() -> i32 {
                             );
                             let mut owners: UnsafeMap<i32, (i32, Held)> = UnsafeMap::new();
                             {
-                                let mut __tmp_101: Owner;
+                                let mut __tmp_101: Owner = <Owner>::zero_init();
                                 {
                                     match (((unsafe {
                                         Owner::value(
                                             &mut (*{
-                                                __tmp_101 = {
-                                                    let mut __v: Owner = <Owner>::zero_init();
-                                                    Owner::construct(&mut __v);
-                                                    __v
-                                                };
+                                                Owner::construct(&mut __tmp_101);
                                                 &mut __tmp_101
                                             }),
                                         )

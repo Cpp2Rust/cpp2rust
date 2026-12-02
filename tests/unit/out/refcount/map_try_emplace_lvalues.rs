@@ -2177,16 +2177,12 @@ fn main_0() -> i32 {
                             let owners: Value<Map<i32, (Value<i32>, Value<Held>)>> =
                                 Rc::new(RefCell::new(Map::new()));
                             {
-                                let __tmp_109: Value<Owner>;
+                                let __tmp_109: Value<Owner> =
+                                    Rc::new(RefCell::new(<Owner>::zero_init()));
                                 {
                                     match (({
                                         OwnerImpl::value(&{
-                                            __tmp_109 = Rc::new(RefCell::new({
-                                                let __v: Value<Owner> =
-                                                    Rc::new(RefCell::new(<Owner>::zero_init()));
-                                                OwnerImpl::construct(&__v.as_pointer());
-                                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                            }));
+                                            OwnerImpl::construct(&__tmp_109.as_pointer());
                                             __tmp_109.as_pointer()
                                         })
                                     }),)

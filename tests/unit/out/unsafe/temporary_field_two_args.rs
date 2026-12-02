@@ -60,27 +60,29 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe {
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            (unsafe {
-                let _a: *const Vec<i32> = &{
-                    let mut __v: Outer = <Outer>::zero_init();
-                    (unsafe { make_0(&mut __v) });
-                    __v
-                }
-                .values;
-                let _b: *const Vec<i32> = &{
-                    let mut __v: Outer = <Outer>::zero_init();
-                    (unsafe { make_0(&mut __v) });
-                    __v
-                }
-                .inner
-                .values;
-                two_1(_a, _b)
-            }),
-        )
-    });
+    {
+        let mut __tmp_0: Outer = <Outer>::zero_init();
+        let mut __tmp_1: Outer = <Outer>::zero_init();
+        (unsafe {
+            libc::printf(
+                c"%d\n".as_ptr() as *const libc::c_char,
+                (unsafe {
+                    let _a: *const Vec<i32> = &(*{
+                        (unsafe { make_0(&mut __tmp_0) });
+                        &mut __tmp_0
+                    })
+                    .values;
+                    let _b: *const Vec<i32> = &(*{
+                        (unsafe { make_0(&mut __tmp_1) });
+                        &mut __tmp_1
+                    })
+                    .inner
+                    .values;
+                    two_1(_a, _b)
+                }),
+            )
+        })
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

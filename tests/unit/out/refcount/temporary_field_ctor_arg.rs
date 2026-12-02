@@ -57,17 +57,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let h: Value<H> = Rc::new(RefCell::new(<H>::zero_init()));
-    HImpl::construct(&h.as_pointer(), {
-        (match Rc::new(RefCell::new({
-            let __v: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-            ({ make_0(Ptr::clone(&__v.as_pointer())) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }))
-        .as_pointer()
-        {
-            __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+    {
+        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        HImpl::construct(&h.as_pointer(), {
+            (match {
+                ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
+                __tmp_1.as_pointer()
+            } {
+                __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+            })
         })
-    });
+    };
     printf!(b"%d\n", { (*h.borrow()).last });
     return 0;
 }

@@ -69,43 +69,51 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut calls: i32 = 0;
-    let mut member: i32 = (unsafe {
-        sum_1(
-            &{
-                let mut __v: Outer = <Outer>::zero_init();
-                (unsafe { make_0(&mut __v, &mut calls) });
-                __v
-            }
-            .values,
-        )
-    });
-    let mut nested: i32 = (unsafe {
-        sum_1(
-            &{
-                let mut __v: Outer = <Outer>::zero_init();
-                (unsafe { make_0(&mut __v, &mut calls) });
-                __v
-            }
-            .inner
-            .values,
-        )
-    });
+    let mut member: i32 = {
+        let mut __tmp_0: Outer = <Outer>::zero_init();
+        (unsafe {
+            sum_1(
+                &(*{
+                    (unsafe { make_0(&mut __tmp_0, &mut calls) });
+                    &mut __tmp_0
+                })
+                .values,
+            )
+        })
+    };
+    let mut nested: i32 = {
+        let mut __tmp_1: Outer = <Outer>::zero_init();
+        (unsafe {
+            sum_1(
+                &(*{
+                    (unsafe { make_0(&mut __tmp_1, &mut calls) });
+                    &mut __tmp_1
+                })
+                .inner
+                .values,
+            )
+        })
+    };
     let mut element: i32 = {
-        let mut __v: Outer = <Outer>::zero_init();
-        (unsafe { make_0(&mut __v, &mut calls) });
-        __v
-    }
-    .values[(((calls) - (2)) as usize)];
-    let mut length: usize = libc::strlen(
-        ({
-            let mut __v: Outer = <Outer>::zero_init();
-            (unsafe { make_0(&mut __v, &mut calls) });
-            __v
-        }
-        .name
-        .as_mut_ptr())
-        .cast_const(),
-    );
+        let mut __tmp_2: Outer = <Outer>::zero_init();
+        (*{
+            (unsafe { make_0(&mut __tmp_2, &mut calls) });
+            &mut __tmp_2
+        })
+        .values[(((calls) - (2)) as usize)]
+    };
+    let mut length: usize = {
+        let mut __tmp_3: Outer = <Outer>::zero_init();
+        libc::strlen(
+            ((*{
+                (unsafe { make_0(&mut __tmp_3, &mut calls) });
+                &mut __tmp_3
+            })
+            .name
+            .as_mut_ptr())
+            .cast_const(),
+        )
+    };
     let mut aggregate: i32 = (unsafe {
         sum_1(
             &Outer {

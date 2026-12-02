@@ -122,8 +122,8 @@ fn main_0() -> i32 {
     let h: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     assert!(({ (({ (*h.borrow()).call() }) == 11) }));
     let mut returned: i32 = {
+        let __tmp_0: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
         {
-            let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
             ({
                 lambda!(
                     {
@@ -140,11 +140,11 @@ fn main_0() -> i32 {
                         return;
                     }
                 )
-                .call(Ptr::clone(&__v.as_pointer()))
+                .call(Ptr::clone(&__tmp_0.as_pointer()))
             });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            __tmp_0.as_pointer()
         }
-        .copies
+        .with(|__s| __s.copies)
     };
     assert!((returned == 2));
     let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(

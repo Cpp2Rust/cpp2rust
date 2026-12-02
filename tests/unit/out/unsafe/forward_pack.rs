@@ -152,22 +152,16 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (1)));
     assert!(
         ((unsafe {
-            let mut _args: Tracked = {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::construct(&mut __v, { 2 });
-                __v
-            };
+            let mut _args: Tracked = <Tracked>::zero_init();
+            Tracked::construct(&mut _args, { 2 });
             forward_pack_6(&mut _args)
         }) == (Overload_kRvalueOverload as i32))
     );
     let mut i: i32 = 3;
     assert!(
         ((unsafe {
-            let mut _args_1: Tracked = {
-                let mut __v: Tracked = <Tracked>::zero_init();
-                Tracked::construct(&mut __v, { 4 });
-                __v
-            };
+            let mut _args_1: Tracked = <Tracked>::zero_init();
+            Tracked::construct(&mut _args_1, { 4 });
             let mut _args_3: i32 = 5;
             forward_pack_7(&mut a, &mut _args_1, &mut i, &mut _args_3)
         }) == (1234))
@@ -178,11 +172,8 @@ unsafe fn main_0() -> i32 {
     Tracked::construct(&mut lhs, { 6 });
     let mut p: Pair = <Pair>::zero_init();
     (unsafe {
-        let mut _args_1: Tracked = {
-            let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct(&mut __v, { 7 });
-            __v
-        };
+        let mut _args_1: Tracked = <Tracked>::zero_init();
+        Tracked::construct(&mut _args_1, { 7 });
         forward_pack_into_ctor_8(&mut p, &mut lhs, &mut _args_1)
     });
     assert!(((p.a.v) == (6)));

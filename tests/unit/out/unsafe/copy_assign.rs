@@ -232,11 +232,8 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
     (unsafe {
-        let mut _o: Partial = {
-            let mut __v: Partial = <Partial>::zero_init();
-            Partial::construct(&mut __v, { 9 }, { 900 });
-            __v
-        };
+        let mut _o: Partial = <Partial>::zero_init();
+        Partial::construct(&mut _o, { 9 }, { 900 });
         CopyAssignableUnsafe::copy_assign(&mut a, &mut _o)
     });
     assert!(((a.v) == (9)) && ((a.keep) == (100)));

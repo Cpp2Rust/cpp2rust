@@ -165,54 +165,53 @@ fn main_0() -> i32 {
     );
     calls_0.with(|rc| *rc.borrow_mut() = 0);
     assert!(
-        (match (
-            Rc::new(RefCell::new({
-                let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-                ({ make_5(Ptr::clone(&__v.as_pointer()), 1) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }))
-            .as_pointer(),
-            Rc::new(RefCell::new({
-                let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-                ({ make_5(Ptr::clone(&__v.as_pointer()), 2) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }))
-            .as_pointer(),
-        ) {
-            (__tmp_8, __tmp_9) => {
-                if CppLess::less(&(__tmp_8).clone(), &(__tmp_9).clone()) {
-                    (__tmp_9).clone()
-                } else {
-                    (__tmp_8).clone()
+        ({
+            let __tmp_9: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+            let __tmp_11: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+            (match (
+                {
+                    ({ make_5(Ptr::clone(&__tmp_9.as_pointer()), 1) });
+                    __tmp_9.as_pointer()
+                },
+                {
+                    ({ make_5(Ptr::clone(&__tmp_11.as_pointer()), 2) });
+                    __tmp_11.as_pointer()
+                },
+            ) {
+                (__tmp_8, __tmp_10) => {
+                    if CppLess::less(&(__tmp_8).clone(), &(__tmp_10).clone()) {
+                        (__tmp_10).clone()
+                    } else {
+                        (__tmp_8).clone()
+                    }
                 }
             }
-        }
-        .with(|__s| __s.n)
-            == 2)
-            && (match (
-                Rc::new(RefCell::new({
-                    let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-                    ({ make_5(Ptr::clone(&__v.as_pointer()), 1) });
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }))
-                .as_pointer(),
-                Rc::new(RefCell::new({
-                    let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-                    ({ make_5(Ptr::clone(&__v.as_pointer()), 2) });
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }))
-                .as_pointer(),
+            .with(|__s| __s.n)
+                == 2)
+        }) && ({
+            let __tmp_13: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+            let __tmp_15: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+            (match (
+                {
+                    ({ make_5(Ptr::clone(&__tmp_13.as_pointer()), 1) });
+                    __tmp_13.as_pointer()
+                },
+                {
+                    ({ make_5(Ptr::clone(&__tmp_15.as_pointer()), 2) });
+                    __tmp_15.as_pointer()
+                },
             ) {
-                (__tmp_10, __tmp_11) => {
-                    if CppLess::less(&(__tmp_11).clone(), &(__tmp_10).clone()) {
-                        (__tmp_11).clone()
+                (__tmp_12, __tmp_14) => {
+                    if CppLess::less(&(__tmp_14).clone(), &(__tmp_12).clone()) {
+                        (__tmp_14).clone()
                     } else {
-                        (__tmp_10).clone()
+                        (__tmp_12).clone()
                     }
                 }
             }
             .with(|__s| __s.n)
                 == 1)
+        })
     );
     assert!((calls_0.with(|rc| *rc.borrow()) == 0));
     let mut largest: usize = 0_usize;
@@ -221,13 +220,13 @@ fn main_0() -> i32 {
         'loop_: while (i < 3) {
             'for_body: {
                 largest = (({
-                    let __tmp_13: Value<u64> = Rc::new(RefCell::new((largest as u64)));
+                    let __tmp_17: Value<u64> = Rc::new(RefCell::new((largest as u64)));
                     (match (Rc::new(RefCell::new((({ size_of_2(i) }) as u64))).as_pointer(),) {
-                        (__tmp_12,) => {
-                            if CppLess::less(&__tmp_13.as_pointer(), &(__tmp_12).clone()) {
-                                (__tmp_12).clone()
+                        (__tmp_16,) => {
+                            if CppLess::less(&__tmp_17.as_pointer(), &(__tmp_16).clone()) {
+                                (__tmp_16).clone()
                             } else {
-                                __tmp_13.as_pointer()
+                                __tmp_17.as_pointer()
                             }
                         }
                     }

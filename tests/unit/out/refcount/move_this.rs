@@ -64,17 +64,18 @@ fn main_0() -> i32 {
     });
     assert!(({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0));
     let c: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-    ({
-        ChainImpl::take(
-            &Rc::new(RefCell::new({
-                let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-                ChainImpl::construct(&__v.as_pointer(), { 10 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }))
-            .as_pointer(),
-            Ptr::clone(&c.as_pointer()),
-        )
-    });
+    {
+        let __tmp_0: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
+        ({
+            ChainImpl::take(
+                &{
+                    ChainImpl::construct(&__tmp_0.as_pointer(), { 10 });
+                    __tmp_0.as_pointer()
+                },
+                Ptr::clone(&c.as_pointer()),
+            )
+        })
+    };
     assert!(({ (*c.borrow()).v } == 11));
     let d: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
     ({ ChainImpl::copy(&c.as_pointer(), Ptr::clone(&d.as_pointer())) });

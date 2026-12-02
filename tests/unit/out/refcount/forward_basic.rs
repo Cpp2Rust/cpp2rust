@@ -122,11 +122,8 @@ fn main_0() -> i32 {
     assert!(({ (*lvalue.borrow()).v } == 7));
     assert!(
         ((({
-            let _x: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 8 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_x.as_pointer(), { 8 });
             forward_once_3(_x.as_pointer())
         }) as i32)
             == (Overload_kRvalueOverload as i32))
@@ -140,11 +137,8 @@ fn main_0() -> i32 {
     assert!(({ (*relayed.borrow()).v } == 9));
     assert!(
         ((({
-            let _x: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 10 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_x.as_pointer(), { 10 });
             forward_twice_5(_x.as_pointer())
         }) as i32)
             == (Overload_kRvalueOverload as i32))
@@ -159,11 +153,8 @@ fn main_0() -> i32 {
     assert!(({ (*kept.borrow()).v } == 11));
     let from_rvalue: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
     ({
-        let _x: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct(&__v.as_pointer(), { 12 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct(&_x.as_pointer(), { 12 });
         forward_into_ctor_7(Ptr::clone(&from_rvalue.as_pointer()), _x.as_pointer())
     });
     assert!(({ (*from_rvalue.borrow()).t.v } == 12));

@@ -68,31 +68,29 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    printf!(
-        b"%d\n",
-        ({
-            two_1(
-                (match Rc::new(RefCell::new({
-                    let __v: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-                    ({ make_0(Ptr::clone(&__v.as_pointer())) });
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }))
-                .as_pointer()
-                {
-                    __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
-                }),
-                (match Rc::new(RefCell::new({
-                    let __v: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-                    ({ make_0(Ptr::clone(&__v.as_pointer())) });
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }))
-                .as_pointer()
-                {
-                    __tmp_1 => field_ref!(field_ptr!(__tmp_1, inner), values).as_pointer(),
-                }),
-            )
-        })
-    );
+    {
+        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        let __tmp_3: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        printf!(
+            b"%d\n",
+            ({
+                two_1(
+                    (match {
+                        ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
+                        __tmp_1.as_pointer()
+                    } {
+                        __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+                    }),
+                    (match {
+                        ({ make_0(Ptr::clone(&__tmp_3.as_pointer())) });
+                        __tmp_3.as_pointer()
+                    } {
+                        __tmp_2 => field_ref!(field_ptr!(__tmp_2, inner), values).as_pointer(),
+                    }),
+                )
+            })
+        )
+    };
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -92,63 +92,63 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let calls: Value<i32> = Rc::new(RefCell::new(0));
-    let mut member: i32 = ({
-        sum_1(
-            (match Rc::new(RefCell::new({
-                let __v: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-                ({ make_0(Ptr::clone(&__v.as_pointer()), calls.as_pointer()) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }))
-            .as_pointer()
-            {
-                __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+    let mut member: i32 = {
+        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        ({
+            sum_1(
+                (match {
+                    ({ make_0(Ptr::clone(&__tmp_1.as_pointer()), calls.as_pointer()) });
+                    __tmp_1.as_pointer()
+                } {
+                    __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+                }),
+            )
+        })
+    };
+    let mut nested: i32 = {
+        let __tmp_3: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        ({
+            sum_1(
+                (match {
+                    ({ make_0(Ptr::clone(&__tmp_3.as_pointer()), calls.as_pointer()) });
+                    __tmp_3.as_pointer()
+                } {
+                    __tmp_2 => field_ref!(field_ptr!(__tmp_2, inner), values).as_pointer(),
+                }),
+            )
+        })
+    };
+    let mut element: i32 = {
+        let __tmp_6: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        (match (
+            (match {
+                ({ make_0(Ptr::clone(&__tmp_6.as_pointer()), calls.as_pointer()) });
+                __tmp_6.as_pointer()
+            } {
+                __tmp_5 => field_ref!(__tmp_5, values).as_pointer(),
             }),
-        )
-    });
-    let mut nested: i32 = ({
-        sum_1(
-            (match Rc::new(RefCell::new({
-                let __v: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-                ({ make_0(Ptr::clone(&__v.as_pointer()), calls.as_pointer()) });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }))
-            .as_pointer()
-            {
-                __tmp_1 => field_ref!(field_ptr!(__tmp_1, inner), values).as_pointer(),
-            }),
-        )
-    });
-    let mut element: i32 = (match (
-        (match Rc::new(RefCell::new({
-            let __v: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-            ({ make_0(Ptr::clone(&__v.as_pointer()), calls.as_pointer()) });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }))
-        .as_pointer()
-        {
-            __tmp_3 => field_ref!(__tmp_3, values).as_pointer(),
-        }),
-        { (((*calls.borrow()) - 2) as usize) },
-    ) {
-        (__tmp_2, mut __tmp_4) => {
-            if __tmp_4 >= (*__tmp_2.upgrade().deref()).len() {
-                panic!("out of bounds access")
+            { (((*calls.borrow()) - 2) as usize) },
+        ) {
+            (__tmp_4, mut __tmp_7) => {
+                if __tmp_7 >= (*__tmp_4.upgrade().deref()).len() {
+                    panic!("out of bounds access")
+                }
+                __tmp_4.decay().offset((__tmp_7) as isize)
             }
-            __tmp_2.decay().offset((__tmp_4) as isize)
         }
-    }
-    .read());
-    let mut length: usize = (match Rc::new(RefCell::new({
-        let __v: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-        ({ make_0(Ptr::clone(&__v.as_pointer()), calls.as_pointer()) });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }))
-    .as_pointer()
-    {
-        __tmp_5 => array_field_ptr!(__tmp_5, name),
-    })
-    .to_c_string_iterator()
-    .count();
+        .read())
+    };
+    let mut length: usize = {
+        let __tmp_9: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        (match {
+            ({ make_0(Ptr::clone(&__tmp_9.as_pointer()), calls.as_pointer()) });
+            __tmp_9.as_pointer()
+        } {
+            __tmp_8 => array_field_ptr!(__tmp_8, name),
+        })
+        .to_c_string_iterator()
+        .count()
+    };
     let mut aggregate: i32 = ({
         sum_1(
             (match Rc::new(RefCell::new(Outer {
@@ -160,7 +160,7 @@ fn main_0() -> i32 {
             }))
             .as_pointer()
             {
-                __tmp_6 => field_ref!(field_ptr!(__tmp_6, inner), values).as_pointer(),
+                __tmp_10 => field_ref!(field_ptr!(__tmp_10, inner), values).as_pointer(),
             }),
         )
     });

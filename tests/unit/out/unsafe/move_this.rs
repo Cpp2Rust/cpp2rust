@@ -88,16 +88,18 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((b.v) == (8)) && ((b0.v) == (0)));
     let mut c: Chain = <Chain>::zero_init();
-    (unsafe {
-        Chain::take(
-            &mut {
-                let mut __v: Chain = <Chain>::zero_init();
-                Chain::construct(&mut __v, { 10 });
-                __v
-            },
-            &mut c,
-        )
-    });
+    {
+        let mut __tmp_0: Chain = <Chain>::zero_init();
+        (unsafe {
+            Chain::take(
+                &mut (*{
+                    Chain::construct(&mut __tmp_0, { 10 });
+                    &mut __tmp_0
+                }),
+                &mut c,
+            )
+        })
+    };
     assert!(((c.v) == (11)));
     let mut d: Chain = <Chain>::zero_init();
     (unsafe { Chain::copy(&c, &mut d) });
