@@ -26,6 +26,11 @@ pub struct Inner {
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
+impl DefaultConstructible for Inner {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), values).write(Vec::new());
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -48,6 +53,12 @@ pub struct Outer {
     #[offset(24)]
     #[byte_size(24)]
     pub inner: Inner,
+}
+impl DefaultConstructible for Outer {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), values).write(Vec::new());
+        DefaultConstructible::default_constructor(&field_ptr!(this, inner));
+    }
 }
 pub fn make_0(this: Ptr<Outer>) {
     this.write(Outer {

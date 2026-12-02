@@ -19,7 +19,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
+    DefaultInitializable,
     Memberwise,
     Swappable,
     Default,

@@ -19,8 +19,8 @@ fn t4<T1>() -> *mut T1 {
     ::std::ptr::null_mut()
 }
 
-fn f1<T1: CppArray<T2>, T2: Default>(a0: usize) -> Option<Box<[T2]>> {
-    Some((0..a0).map(|_| <T2>::default()).collect::<Box<[_]>>())
+fn f1<T1: CppArray<T2>, T2: DefaultConstructibleUnsafe>(a0: usize) -> Option<Box<[T2]>> {
+    Some((0..a0).map(|_| <T2>::default_constructed()).collect::<Box<[_]>>())
 }
 fn f2<T1>(a0: &mut Option<Box<T1>>) -> *mut T1 {
     a0.as_deref_mut()
@@ -32,7 +32,7 @@ unsafe fn f3<T1>(a0: *mut T1) -> Option<Box<T1>> {
 unsafe fn f4<T1>(a0: *mut T1) -> Option<Box<T1>> {
     Some(Box::from_raw(a0))
 }
-unsafe fn f5<T1: Default>(a0: &mut Option<Box<T1>>, a1: *mut T1) {
+unsafe fn f5<T1>(a0: &mut Option<Box<T1>>, a1: *mut T1) {
     let _a0: *mut T1 = a1;
     *a0 = if _a0.is_null() {
         None
@@ -60,7 +60,7 @@ fn f16<T1>(a0: &mut Option<Box<T1>>) {
     *a0 = None
 }
 
-fn f10<T1: Default>() -> Option<Box<T1>> {
+fn f10<T1>() -> Option<Box<T1>> {
     None
 }
 

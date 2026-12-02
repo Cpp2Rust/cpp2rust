@@ -14,12 +14,18 @@ pub struct S {
     #[offset(4)]
     pub b: bool,
 }
+impl DefaultConstructible for S {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), a).write(11);
+        field!((*this), b).write(true);
+    }
+}
 impl Default for S {
     fn default() -> Self {
         {
             {
                 let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-                SImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -41,6 +47,15 @@ pub struct Holder {
     #[array_len(2)]
     pub items: Box<[S]>,
 }
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), items).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
+            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+            DefaultConstructible::default_constructor(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })));
+    }
+}
 impl Default for Holder {
     fn default() -> Self {
         {
@@ -59,6 +74,11 @@ pub struct FromStatic {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for FromStatic {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(kInit_0.with(|rc| *rc.borrow()));
+    }
+}
 impl Default for FromStatic {
     fn default() -> Self {
         {
@@ -76,7 +96,7 @@ fn main_0() -> i32 {
     let mut d: Ptr<Declared> = Ptr::<Declared>::null();
     assert!((d).is_null());
     let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-    SImpl::construct(&s.as_pointer());
+    DefaultConstructible::default_constructor(&s.as_pointer());
     assert!(({ (*s.borrow()).a } == 11));
     assert!((({ (*s.borrow()).b } as i32) == (true as i32)));
     let mut h: Ptr<Holder> = Ptr::alloc_array(
@@ -95,19 +115,9 @@ fn main_0() -> i32 {
     fs.delete();
     return 0;
 }
-pub trait DeclaredImpl {
-    fn construct(&self) {
-        unimplemented!()
-    }
-}
-impl DeclaredImpl for Ptr<Declared> {}
-pub trait SImpl {
-    fn construct(&self);
-}
-impl SImpl for Ptr<S> {
-    fn construct(&self) {
-        field!((*self), a).write(11);
-        field!((*self), b).write(true);
+impl DefaultConstructible for Declared {
+    fn default_constructor(this: &Ptr<Self>) {
+        unreachable!("Declared::default_constructor is never defined")
     }
 }
 pub fn __cpp2rust_init_globals() {

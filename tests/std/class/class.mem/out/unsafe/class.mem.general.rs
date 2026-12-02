@@ -28,6 +28,11 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
         return 2;
     }
 }
+impl DefaultConstructibleUnsafe for p7_1_function_body_names_later_member_HasLaterMembers {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.stock).write(9);
+    }
+}
 impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
     fn default() -> Self {
         unsafe { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
@@ -35,7 +40,8 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
 }
 pub unsafe fn test_3() {
     let mut object: p7_1_function_body_names_later_member_HasLaterMembers =
-        <p7_1_function_body_names_later_member_HasLaterMembers>::default();
+        <p7_1_function_body_names_later_member_HasLaterMembers>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut object);
     assert!(
         ((unsafe { p7_1_function_body_names_later_member_HasLaterMembers::take(&mut object, 3,) })
             == (38))
@@ -56,6 +62,11 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         return self.total;
     }
 }
+impl DefaultConstructibleUnsafe for p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.total).write(1);
+    }
+}
 impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     fn default() -> Self {
         unsafe { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }
@@ -63,7 +74,8 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
 }
 pub unsafe fn test_6() {
     let mut object: p7_2_default_argument_names_later_member_HasLaterStaticStep =
-        <p7_2_default_argument_names_later_member_HasLaterStaticStep>::default();
+        <p7_2_default_argument_names_later_member_HasLaterStaticStep>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut object);
     assert!(
         ((unsafe {
             p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(

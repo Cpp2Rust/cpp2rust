@@ -7,7 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct Handler {
@@ -24,7 +32,16 @@ pub fn negate_1(mut x: i32) -> i32 {
     return -x;
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct S {}
@@ -39,7 +56,9 @@ impl S {
         return (x + 3);
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {

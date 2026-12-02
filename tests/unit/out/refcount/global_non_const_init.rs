@@ -38,12 +38,17 @@ pub struct Ctor {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for Ctor {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(({ next_0() }));
+    }
+}
 impl Default for Ctor {
     fn default() -> Self {
         {
             {
                 let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-                CtorImpl::construct_1(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -52,14 +57,14 @@ impl Default for Ctor {
 thread_local!(
     pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_1(&__v.as_pointer());
+        DefaultConstructible::default_constructor(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 thread_local!(
     pub static arg_ctor_8: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_2(&__v.as_pointer(), { 7 });
+        CtorImpl::construct_1(&__v.as_pointer(), { 7 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -73,12 +78,21 @@ thread_local!(
 thread_local!(
     pub static inline_member_11: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_2(&__v.as_pointer(), { 5 });
+        CtorImpl::construct_1(&__v.as_pointer(), { 5 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct Holder {}
@@ -94,7 +108,7 @@ thread_local!(
 thread_local!(
     static local_ctor_14: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_2(&__v.as_pointer(), { 3 });
+        CtorImpl::construct_1(&__v.as_pointer(), { 3 });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -109,12 +123,17 @@ impl Singleton {
         return s_15.with(|v| v.as_pointer());
     }
 }
+impl DefaultConstructible for Singleton {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), hits).write(0);
+    }
+}
 impl Default for Singleton {
     fn default() -> Self {
         {
             {
                 let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
-                SingletonImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -123,7 +142,7 @@ impl Default for Singleton {
 thread_local!(
     static s_15: Value<Singleton> = Rc::new(RefCell::new({
         let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
-        SingletonImpl::construct(&__v.as_pointer());
+        DefaultConstructible::default_constructor(&__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -171,23 +190,11 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait CtorImpl {
-    fn construct_1(&self);
-    fn construct_2(&self, x: i32);
+    fn construct_1(&self, x: i32);
 }
 impl CtorImpl for Ptr<Ctor> {
-    fn construct_1(&self) {
-        field!((*self), v).write(({ next_0() }));
-    }
-    fn construct_2(&self, mut x: i32) {
+    fn construct_1(&self, mut x: i32) {
         field!((*self), v).write(x);
-    }
-}
-pub trait SingletonImpl {
-    fn construct(&self);
-}
-impl SingletonImpl for Ptr<Singleton> {
-    fn construct(&self) {
-        field!((*self), hits).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {

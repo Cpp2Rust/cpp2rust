@@ -26,6 +26,11 @@ pub struct MyContainer_int_ {
     #[byte_size(24)]
     vec_: Vec<i32>,
 }
+impl DefaultConstructible for MyContainer_int_ {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), vec_).write(Vec::new());
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -45,6 +50,11 @@ pub struct MyContainer_char_ {
     #[offset(0)]
     #[byte_size(24)]
     vec_: Vec<i8>,
+}
+impl DefaultConstructible for MyContainer_char_ {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), vec_).write(Vec::new());
+    }
 }
 #[derive(
     Clone,
@@ -66,8 +76,22 @@ pub struct MyContainer_float_ {
     #[byte_size(24)]
     vec_: Vec<f32>,
 }
+impl DefaultConstructible for MyContainer_float_ {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), vec_).write(Vec::new());
+    }
+}
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(2)]
 pub struct Boxed_short_ {
@@ -80,7 +104,16 @@ impl Boxed_short_ {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Boxed_int_ {
@@ -93,7 +126,16 @@ impl Boxed_int_ {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Boxed_long_ {
@@ -106,7 +148,16 @@ impl Boxed_long_ {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Outer_int__Inner_int_ {
@@ -116,7 +167,16 @@ pub struct Outer_int__Inner_int_ {
     pub u: i32,
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Outer_int_ {
@@ -124,7 +184,16 @@ pub struct Outer_int_ {
     pub v: i32,
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct Outer_long__Inner_int_ {
@@ -134,7 +203,16 @@ pub struct Outer_long__Inner_int_ {
     pub u: i32,
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(16)]
 pub struct Outer_long__Inner_char_ {
@@ -144,7 +222,16 @@ pub struct Outer_long__Inner_char_ {
     pub u: i8,
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Outer_long_ {
@@ -152,7 +239,16 @@ pub struct Outer_long_ {
     pub v: i64,
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct Elem {
@@ -206,7 +302,8 @@ fn main_0() -> i32 {
     assert!((({ Boxed_long_::twice(10_i64,) }) == 20_i64));
     let bl: Value<Boxed_long_> = Rc::new(RefCell::new(Boxed_long_ { value: 7_i64 }));
     assert!((({ Boxed_long_Impl::plus(&bl.as_pointer(), 1_i64,) }) == 8_i64));
-    let imc: Value<MyContainer_int_> = Rc::new(RefCell::new(<MyContainer_int_>::default()));
+    let imc: Value<MyContainer_int_> = Rc::new(RefCell::new(<MyContainer_int_>::zero_init()));
+    DefaultConstructible::default_constructor(&imc.as_pointer());
     assert!(({ MyContainer_int_Impl::empty(&imc.as_pointer(),) }));
     ({
         let _item: Value<i32> = Rc::new(RefCell::new(1));
@@ -218,7 +315,8 @@ fn main_0() -> i32 {
     );
     ({ MyContainer_int_Impl::pop_back(&imc.as_pointer()) });
     assert!(({ MyContainer_int_Impl::empty(&imc.as_pointer(),) }));
-    let cmc: Value<MyContainer_char_> = Rc::new(RefCell::new(<MyContainer_char_>::default()));
+    let cmc: Value<MyContainer_char_> = Rc::new(RefCell::new(<MyContainer_char_>::zero_init()));
+    DefaultConstructible::default_constructor(&cmc.as_pointer());
     assert!(({ MyContainer_char_Impl::empty(&cmc.as_pointer(),) }));
     ({
         let _item: Value<i8> = Rc::new(RefCell::new(('a' as i8)));
@@ -231,7 +329,8 @@ fn main_0() -> i32 {
     );
     ({ MyContainer_char_Impl::pop_back(&cmc.as_pointer()) });
     assert!(({ MyContainer_char_Impl::empty(&cmc.as_pointer(),) }));
-    let fmc: Value<MyContainer_float_> = Rc::new(RefCell::new(<MyContainer_float_>::default()));
+    let fmc: Value<MyContainer_float_> = Rc::new(RefCell::new(<MyContainer_float_>::zero_init()));
+    DefaultConstructible::default_constructor(&fmc.as_pointer());
     assert!(({ MyContainer_float_Impl::empty(&fmc.as_pointer(),) }));
     ({
         let _item: Value<f32> = Rc::new(RefCell::new((1_f64 as f32)));

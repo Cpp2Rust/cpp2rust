@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultConstructible, Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(8)]
 pub struct Owner {

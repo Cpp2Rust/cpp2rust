@@ -8,7 +8,12 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, MemberwiseUnsafe, Default,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    DefaultInitializableUnsafe,
+    MemberwiseUnsafe,
+    Default,
 )]
 #[memberwise(move_constructor)]
 #[cpp_from(i32, construct, value)]

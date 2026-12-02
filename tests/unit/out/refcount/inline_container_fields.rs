@@ -31,6 +31,13 @@ pub struct Elem {
     #[byte_size(24)]
     pub coeffs: Vec<i16>,
 }
+impl DefaultConstructible for Elem {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), id).write(0_i32);
+        field!((*this), hist).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!((*this), coeffs).write(Vec::new());
+    }
+}
 impl Default for Elem {
     fn default() -> Self {
         {
@@ -73,6 +80,21 @@ pub struct State {
     #[offset(64)]
     #[byte_size(24)]
     pub rows: Vec<Vec<i32>>,
+}
+impl DefaultConstructible for State {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), count).write(0_i32);
+        field!((*this), grid).write(
+            (0..2)
+                .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
+                .collect::<Box<[Box<[i32]>]>>(),
+        );
+        field!((*this), arr).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| {
+            0_i32
+        })));
+        field!((*this), elems).write(Vec::new());
+        field!((*this), rows).write(Vec::new());
+    }
 }
 impl Default for State {
     fn default() -> Self {
@@ -156,6 +178,11 @@ thread_local!(
 pub struct Counted {
     #[offset(0)]
     pub v: i32,
+}
+impl DefaultConstructible for Counted {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(0);
+    }
 }
 impl CopyConstructible for Counted {
     fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {

@@ -381,10 +381,13 @@ public:
 
   virtual const char *GetConversionTraitName() const;
 
-  virtual const char *GetCopyOrMoveTraitName(const RecordTrait &trait) const;
+  virtual const RecordTraitSpelling &
+  GetRecordTraitSpelling(const RecordTrait &trait) const;
 
-  void AddCopyAndMoveDerives(const clang::RecordDecl *decl,
-                             std::vector<const char *> &attrs);
+  const char *GetCopyOrMoveTraitName(const RecordTrait &trait) const;
+
+  void AddSpecialMemberDerives(const clang::RecordDecl *decl,
+                               std::vector<const char *> &attrs);
 
   virtual std::string DerefPtrExpr(std::string_view ptr_expr,
                                    clang::QualType pointee_type);
@@ -969,6 +972,13 @@ protected:
   virtual void AddDefaultTrait(const clang::RecordDecl *decl);
 
   virtual void AddDefaultTraitForUnion(const clang::RecordDecl *decl);
+
+  clang::CXXConstructExpr *
+  MakeDefaultConstructExpr(const clang::CXXRecordDecl *decl,
+                           clang::CXXConstructorDecl *ctor);
+
+  void AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
+                                    clang::CXXConstructorDecl *ctor);
 
   void EmitDefaultStructLiteral(const clang::RecordDecl *decl);
 

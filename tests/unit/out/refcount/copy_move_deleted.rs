@@ -7,7 +7,14 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    DefaultInitializable,
+    Swappable,
+    Default,
 )]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
@@ -34,6 +41,11 @@ pub struct PrivateCopy {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for PrivateCopy {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(0);
+    }
+}
 impl MoveConstructible for PrivateCopy {
     fn move_constructor(this: &Ptr<Self>, o: Ptr<PrivateCopy>) {
         field!((*this), v).write(o.with(|__s| __s.v));
@@ -52,7 +64,7 @@ impl Default for PrivateCopy {
         {
             {
                 let __v: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
-                PrivateCopyImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -64,19 +76,31 @@ pub struct Immovable {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for Immovable {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(0);
+    }
+}
 impl Default for Immovable {
     fn default() -> Self {
         {
             {
                 let __v: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
-                ImmovableImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
     }
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    DefaultInitializable,
+    Memberwise,
+    Swappable,
+    Default,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[byte_size(8)]
@@ -96,6 +120,11 @@ pub struct VecHolder {
     #[offset(0)]
     #[byte_size(24)]
     pub items: Vec<NoCopy>,
+}
+impl DefaultConstructible for VecHolder {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), items).write(Vec::new());
+    }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
     field!(p, v).with_mut(|__v| __v.postfix_inc());
@@ -118,7 +147,7 @@ fn main_0() -> i32 {
     ({ bump_0((a.as_pointer())) });
     assert!(({ (*a.borrow()).v } == 2));
     let p: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
-    PrivateCopyImpl::construct(&p.as_pointer());
+    DefaultConstructible::default_constructor(&p.as_pointer());
     (*p.borrow_mut()).v = 3;
     let q: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
     MoveConstructible::move_constructor(&q.as_pointer(), { p.as_pointer() });
@@ -126,7 +155,7 @@ fn main_0() -> i32 {
     ({ MoveAssignable::move_assign(&p.as_pointer(), q.as_pointer()) });
     assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
     let im: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
-    ImmovableImpl::construct(&im.as_pointer());
+    DefaultConstructible::default_constructor(&im.as_pointer());
     (*im.borrow_mut()).v = 4;
     ({ bump_ref_1(im.as_pointer()) });
     let mut pim: Ptr<Immovable> = (im.as_pointer());
@@ -145,28 +174,21 @@ fn main_0() -> i32 {
         (({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
             && ({ (*c.borrow()).inner.v } == 0)
     );
-    let h: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::default()));
+    let h: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::zero_init()));
+    DefaultConstructible::default_constructor(&h.as_pointer());
     let h2: Value<VecHolder> = Rc::new(RefCell::new(<VecHolder>::zero_init()));
     MoveConstructible::move_constructor(&h2.as_pointer(), { h.as_pointer() });
     assert!(({ ((*h2.borrow()).items.len() == 0_usize) }));
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
-    fn copy_assign(_: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
+    fn copy_assign(this: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }
 impl CopyConstructible for PrivateCopy {
-    fn copy_constructor(_: &Ptr<Self>, _: Ptr<Self>) {
+    fn copy_constructor(this: &Ptr<Self>, _: Ptr<Self>) {
         unreachable!("PrivateCopy::copy_constructor is never defined")
-    }
-}
-pub trait ImmovableImpl {
-    fn construct(&self);
-}
-impl ImmovableImpl for Ptr<Immovable> {
-    fn construct(&self) {
-        field!((*self), v).write(0);
     }
 }
 pub trait NoCopyImpl {
@@ -175,14 +197,6 @@ pub trait NoCopyImpl {
 impl NoCopyImpl for Ptr<NoCopy> {
     fn construct(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-}
-pub trait PrivateCopyImpl {
-    fn construct(&self);
-}
-impl PrivateCopyImpl for Ptr<PrivateCopy> {
-    fn construct(&self) {
-        field!((*self), v).write(0);
     }
 }
 pub fn __cpp2rust_init_globals() {}

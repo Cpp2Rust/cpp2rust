@@ -13,7 +13,14 @@ pub fn operator_lt_1(x: Ptr<S>, y: Ptr<S>) -> bool {
     return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Memberwise, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    CppFrom,
+    DefaultInitializable,
+    Memberwise,
+    Default,
 )]
 #[memberwise(move_constructor)]
 #[cpp_from(i32, construct, value)]

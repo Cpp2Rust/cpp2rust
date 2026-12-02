@@ -15,12 +15,17 @@ pub struct A {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for A {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(1);
+    }
+}
 impl Default for A {
     fn default() -> Self {
         {
             {
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                AImpl::construct_2(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -32,12 +37,17 @@ pub struct B {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for B {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(2);
+    }
+}
 impl Default for B {
     fn default() -> Self {
         {
             {
                 let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                BImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -52,6 +62,7 @@ impl Default for B {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -82,6 +93,7 @@ pub fn always_given_3(mut x: NoDefault) -> i32 {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -100,7 +112,7 @@ fn main_0() -> i32 {
         (({
             used_0({
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                AImpl::construct_2(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 1)
@@ -118,7 +130,7 @@ fn main_0() -> i32 {
         (({
             used_1({
                 let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                BImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 2)
@@ -170,23 +182,11 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait AImpl {
-    fn construct_2(&self);
     fn construct_1(&self, v: i32);
 }
 impl AImpl for Ptr<A> {
-    fn construct_2(&self) {
-        field!((*self), v).write(1);
-    }
     fn construct_1(&self, mut v: i32) {
         field!((*self), v).write(v);
-    }
-}
-pub trait BImpl {
-    fn construct(&self);
-}
-impl BImpl for Ptr<B> {
-    fn construct(&self) {
-        field!((*self), v).write(2);
     }
 }
 pub trait NoDefaultImpl {

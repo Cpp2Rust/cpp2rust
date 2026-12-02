@@ -21,7 +21,7 @@ pub fn test_0() {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -76,6 +76,11 @@ pub struct p6_forward_like_Holder {
     #[byte_size(4)]
     pub member: p6_forward_like_Movable,
 }
+impl DefaultConstructible for p6_forward_like_Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        p6_forward_like_MovableImpl::construct(&field_ptr!(this, member), { 1 });
+    }
+}
 impl Default for p6_forward_like_Holder {
     fn default() -> Self {
         {
@@ -101,7 +106,7 @@ pub fn take_2(this: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like_Hol
 pub fn test_3() {
     let holder: Value<p6_forward_like_Holder> =
         Rc::new(RefCell::new(<p6_forward_like_Holder>::zero_init()));
-    p6_forward_like_HolderImpl::construct_1(&holder.as_pointer());
+    DefaultConstructible::default_constructor(&holder.as_pointer());
     let copied: Value<p6_forward_like_Movable> =
         Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
     ({ take_1(Ptr::clone(&copied.as_pointer()), holder.as_pointer()) });
@@ -111,7 +116,9 @@ pub fn test_3() {
     ({ take_2(Ptr::clone(&moved.as_pointer()), holder.as_pointer()) });
     assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p9_move_Movable {
@@ -169,7 +176,7 @@ pub fn test_4() {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -254,7 +261,7 @@ pub fn test_7() {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -297,7 +304,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,
@@ -389,14 +396,6 @@ pub trait p11_move_if_noexcept_ThrowingMoveImpl {
 impl p11_move_if_noexcept_ThrowingMoveImpl for Ptr<p11_move_if_noexcept_ThrowingMove> {
     fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
-    }
-}
-pub trait p6_forward_like_HolderImpl {
-    fn construct_1(&self);
-}
-impl p6_forward_like_HolderImpl for Ptr<p6_forward_like_Holder> {
-    fn construct_1(&self) {
-        p6_forward_like_MovableImpl::construct(&field_ptr!(self, member), { 1 });
     }
 }
 pub trait p6_forward_like_MovableImpl {

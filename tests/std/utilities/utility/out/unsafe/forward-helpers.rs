@@ -20,7 +20,7 @@ pub unsafe fn test_0() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -74,8 +74,8 @@ impl Clone for p6_forward_like_Movable {
 pub struct p6_forward_like_Holder {
     pub member: p6_forward_like_Movable,
 }
-impl p6_forward_like_Holder {
-    pub unsafe fn construct_1(&mut self) {
+impl DefaultConstructibleUnsafe for p6_forward_like_Holder {
+    unsafe fn default_constructor(&mut self) {
         p6_forward_like_Movable::construct(&mut self.member, { 1 });
     }
 }
@@ -102,7 +102,7 @@ pub unsafe fn take_2(this: *mut p6_forward_like_Movable, self_: *mut p6_forward_
 }
 pub unsafe fn test_3() {
     let mut holder: p6_forward_like_Holder = <p6_forward_like_Holder>::zero_init();
-    p6_forward_like_Holder::construct_1(&mut holder);
+    DefaultConstructibleUnsafe::default_constructor(&mut holder);
     let mut copied: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
     (unsafe { take_1(&mut copied, &mut holder) });
     assert!(((copied.value) == (1)) && ((holder.member.value) == (1)));
@@ -111,7 +111,9 @@ pub unsafe fn test_3() {
     assert!(((moved.value) == (1)) && ((holder.member.value) == (0)));
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
+)]
 #[cpp_from(i32, construct, value)]
 pub struct p9_move_Movable {
     pub value: i32,
@@ -168,7 +170,7 @@ pub unsafe fn test_4() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -244,7 +246,7 @@ pub unsafe fn test_7() {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
@@ -289,7 +291,7 @@ impl Clone for p11_move_if_noexcept_NoexceptMove {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,

@@ -15,6 +15,7 @@ use std::rc::{Rc, Weak};
     VaArg,
     FnPtrArg,
     CppFrom,
+    TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

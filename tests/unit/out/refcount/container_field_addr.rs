@@ -28,6 +28,12 @@ pub struct S {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
+impl DefaultConstructible for S {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), tag).write(0_i32);
+        field!((*this), v).write(Vec::new());
+    }
+}
 pub fn add_0(mut v: Ptr<Vec<i32>>, mut k: i32) {
     {
         let a0_clone = k.clone();
@@ -55,10 +61,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let local: Value<S> = Rc::new(RefCell::new(<S>::default()));
+    let local: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    DefaultConstructible::default_constructor(&local.as_pointer());
     (*local.borrow_mut()).tag = 7;
     ({ run_1((local.as_pointer())) });
-    let mut heap: Ptr<S> = Ptr::alloc(<S>::default());
+    let mut heap: Ptr<S> = {
+        let __p = Ptr::alloc(<S>::zero_init());
+        DefaultConstructible::default_constructor(&__p);
+        __p
+    };
     field!(heap, tag).write(7);
     ({ run_1((heap).clone()) });
     heap.delete();

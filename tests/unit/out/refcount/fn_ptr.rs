@@ -36,6 +36,7 @@ pub fn identity_hash_6(mut v: bool) -> usize {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]

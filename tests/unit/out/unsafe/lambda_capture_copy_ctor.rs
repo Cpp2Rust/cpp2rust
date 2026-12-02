@@ -20,8 +20,8 @@ pub struct Counted {
     pub copies: i32,
     pub moves: i32,
 }
-impl Counted {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for Counted {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write(0);
     }
@@ -52,7 +52,7 @@ impl Default for Counted {
         unsafe {
             {
                 let mut __v: Counted = <Counted>::zero_init();
-                Counted::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -69,8 +69,8 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     SwappableUnsafe,
 )]
 pub struct Dropped {}
-impl Dropped {
-    pub unsafe fn construct(&mut self) {}
+impl DefaultConstructibleUnsafe for Dropped {
+    unsafe fn default_constructor(&mut self) {}
 }
 impl CopyConstructibleUnsafe for Dropped {
     unsafe fn copy_constructor(&mut self, _a0: *const Dropped) {}
@@ -97,7 +97,7 @@ impl Default for Dropped {
         unsafe {
             {
                 let mut __v: Dropped = <Dropped>::zero_init();
-                Dropped::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -111,7 +111,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut c: Counted = <Counted>::zero_init();
-    Counted::construct(&mut c);
+    DefaultConstructibleUnsafe::default_constructor(&mut c);
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
             let c: Counted = {
@@ -156,7 +156,7 @@ unsafe fn main_0() -> i32 {
     assert!(((returned) == (2)));
     let mut arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|_| {
         let mut __v: Counted = <Counted>::zero_init();
-        Counted::construct(&mut __v);
+        DefaultConstructibleUnsafe::default_constructor(&mut __v);
         __v
     });
     let mut a: FnPtr<fn() -> i32> = lambda_unsafe!(
@@ -181,7 +181,7 @@ unsafe fn main_0() -> i32 {
             {
                 let d: Dropped = {
                     let mut __v: Dropped = <Dropped>::zero_init();
-                    Dropped::construct(&mut __v);
+                    DefaultConstructibleUnsafe::default_constructor(&mut __v);
                     __v
                 };
             },
@@ -201,7 +201,7 @@ unsafe fn main_0() -> i32 {
             {
                 let d: Dropped = {
                     let mut __v: Dropped = <Dropped>::zero_init();
-                    Dropped::construct(&mut __v);
+                    DefaultConstructibleUnsafe::default_constructor(&mut __v);
                     __v
                 };
             },
@@ -221,7 +221,7 @@ unsafe fn main_0() -> i32 {
             {
                 let d: Dropped = {
                     let mut __v: Dropped = <Dropped>::zero_init();
-                    Dropped::construct(&mut __v);
+                    DefaultConstructibleUnsafe::default_constructor(&mut __v);
                     __v
                 };
             },

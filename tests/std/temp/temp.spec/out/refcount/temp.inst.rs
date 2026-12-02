@@ -12,6 +12,11 @@ pub struct p2_reference_does_not_instantiate_Member {
     #[offset(0)]
     pub value: i32,
 }
+impl DefaultConstructible for p2_reference_does_not_instantiate_Member {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), value).write(1);
+    }
+}
 impl Default for p2_reference_does_not_instantiate_Member {
     fn default() -> Self {
         { p2_reference_does_not_instantiate_Member { value: 1 } }
@@ -25,12 +30,19 @@ pub struct p2_reference_does_not_instantiate_Holder {
     #[byte_size(4)]
     pub member: p2_reference_does_not_instantiate_Member,
 }
+impl DefaultConstructible for p2_reference_does_not_instantiate_Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        DefaultConstructible::default_constructor(&field_ptr!(this, member));
+    }
+}
 pub fn test_0() {
-    let mut holder: p2_reference_does_not_instantiate_Holder =
-        <p2_reference_does_not_instantiate_Holder>::default();
-    assert!((holder.member.value == 1));
-    holder.member.value = 3;
-    assert!((holder.member.value == 3));
+    let holder: Value<p2_reference_does_not_instantiate_Holder> = Rc::new(RefCell::new(
+        <p2_reference_does_not_instantiate_Holder>::zero_init(),
+    ));
+    DefaultConstructible::default_constructor(&holder.as_pointer());
+    assert!(({ (*holder.borrow()).member.value } == 1));
+    (*holder.borrow_mut()).member.value = 3;
+    assert!(({ (*holder.borrow()).member.value } == 3));
 }
 pub fn main() {
     __cpp2rust_init_globals();

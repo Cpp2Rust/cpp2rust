@@ -178,8 +178,8 @@ fn f27(a0: Vec<i8>) -> Vec<i8> {
     a0
 }
 
-fn f28(a0: &mut Vec<i8>) -> Vec<i8> {
-    std::mem::take(&mut *a0)
+fn f28(a0: Ptr<Vec<i8>>) -> Vec<i8> {
+    move_constructed(&a0)
 }
 
 fn f29(a0: &mut Vec<i8>, a1: Vec<i8>) -> &mut Vec<i8> {
@@ -187,8 +187,8 @@ fn f29(a0: &mut Vec<i8>, a1: Vec<i8>) -> &mut Vec<i8> {
     a0
 }
 
-fn f30<'a>(a0: &'a mut Vec<i8>, a1: &mut Vec<i8>) -> &'a mut Vec<i8> {
-    *a0 = std::mem::take(&mut *a1);
+fn f30<'a>(a0: &'a mut Vec<i8>, a1: Ptr<Vec<i8>>) -> &'a mut Vec<i8> {
+    *a0 = move_constructed(&a1);
     a0
 }
 

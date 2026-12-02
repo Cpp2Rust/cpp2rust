@@ -15,7 +15,7 @@ pub static mut made_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyAssignableUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,

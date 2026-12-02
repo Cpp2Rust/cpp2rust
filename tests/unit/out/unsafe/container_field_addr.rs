@@ -23,6 +23,12 @@ pub struct S {
     pub tag: i32,
     pub v: Vec<i32>,
 }
+impl DefaultConstructibleUnsafe for S {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.tag).write(0_i32);
+        (&raw mut self.v).write(Vec::new());
+    }
+}
 pub unsafe fn add_0(mut v: *mut Vec<i32>, mut k: i32) {
     {
         let a0_clone = k.clone();
@@ -53,10 +59,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut local: S = <S>::default();
+    let mut local: S = <S>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut local);
     local.tag = 7;
     (unsafe { run_1((&mut local as *mut S)) });
-    let mut heap: *mut S = (Box::leak(Box::new(<S>::default())) as *mut S);
+    let mut heap: *mut S = {
+        let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
+        DefaultConstructibleUnsafe::default_constructor(&mut *__p);
+        __p
+    };
     (*heap).tag = 7;
     (unsafe { run_1(heap) });
     {

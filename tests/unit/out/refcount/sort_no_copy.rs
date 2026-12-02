@@ -18,6 +18,11 @@ pub struct Tracked {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for Tracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(0);
+    }
+}
 impl CopyConstructible for Tracked {
     fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
         field!((*this), v).write(o.with(|__s| __s.v));
@@ -66,7 +71,7 @@ impl Default for Tracked {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_2(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -84,7 +89,7 @@ pub fn greater_2(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     ZeroInitialization,
     FnPtrArg,
     CppFrom,
-    Destructible,
+    DefaultInitializable,
     Memberwise,
     Swappable,
     Default,
@@ -129,6 +134,11 @@ pub struct Bag {
     #[offset(0)]
     #[byte_size(24)]
     pub items: Vec<Tracked>,
+}
+impl DefaultConstructible for Bag {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), items).write(Vec::new());
+    }
 }
 impl CppLess for Bag {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
@@ -329,9 +339,13 @@ fn main_0() -> i32 {
             && ({ (*vec_.borrow())[3_usize].v } == 2)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(
-        (0..3).map(|_| <Bag>::default()).collect::<Box<[Bag]>>(),
-    ));
+    let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(Box::new(std::array::from_fn::<_, 3, _>(
+        |_| {
+            let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+            DefaultConstructible::default_constructor(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        },
+    ))));
     {
         let mut __tmp_9 = {
             {
@@ -604,13 +618,9 @@ impl MoveOnlyImpl for Ptr<MoveOnly> {
     }
 }
 pub trait TrackedImpl {
-    fn construct_2(&self);
     fn construct_1(&self, v: i32);
 }
 impl TrackedImpl for Ptr<Tracked> {
-    fn construct_2(&self) {
-        field!((*self), v).write(0);
-    }
     fn construct_1(&self, mut v: i32) {
         field!((*self), v).write(v);
     }

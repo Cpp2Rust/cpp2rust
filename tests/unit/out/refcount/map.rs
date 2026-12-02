@@ -23,12 +23,18 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
+impl DefaultConstructible for Point {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), x).write(0);
+        field!((*this), y).write(0);
+    }
+}
 impl Default for Point {
     fn default() -> Self {
         {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                PointImpl::construct_1(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -733,7 +739,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(copy_constructed(key1.as_pointer().clone()))),
                 Rc::new(RefCell::new({
                     let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                    PointImpl::construct_2(&__v.as_pointer(), { 3 }, { 4 });
+                    PointImpl::construct_1(&__v.as_pointer(), { 3 }, { 4 });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })),
             )
@@ -780,7 +786,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(({ (*key8.borrow()) }))),
                 Rc::new(RefCell::new({
                     let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                    PointImpl::construct_2(&__v.as_pointer(), { 5 }, { 6 });
+                    PointImpl::construct_1(&__v.as_pointer(), { 5 }, { 6 });
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })),
             )
@@ -1035,15 +1041,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait PointImpl {
-    fn construct_1(&self);
-    fn construct_2(&self, x: i32, y: i32);
+    fn construct_1(&self, x: i32, y: i32);
 }
 impl PointImpl for Ptr<Point> {
-    fn construct_1(&self) {
-        field!((*self), x).write(0);
-        field!((*self), y).write(0);
-    }
-    fn construct_2(&self, mut x: i32, mut y: i32) {
+    fn construct_1(&self, mut x: i32, mut y: i32) {
         field!((*self), x).write(x);
         field!((*self), y).write(y);
     }

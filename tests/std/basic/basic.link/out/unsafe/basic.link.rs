@@ -37,7 +37,15 @@ pub unsafe fn test_11() {
     );
 }
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    FnPtrArg,
+    VaArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
 pub union anon_13 {
     pub whole: i32,
     pub fraction: f32,
@@ -64,6 +72,11 @@ pub unsafe fn bump_18() -> i32 {
 pub struct Record_19 {
     pub id: i32,
 }
+impl DefaultConstructibleUnsafe for Record_19 {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.id).write(100);
+    }
+}
 impl Default for Record_19 {
     fn default() -> Self {
         unsafe { Record_19 { id: 100 } }
@@ -74,7 +87,8 @@ pub unsafe fn test_21() {
     assert!(((unsafe { bump_18() }) == (2)));
     assert!(((unsafe { bump_in_b_22() }) == (51)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_17)) == (2)));
-    let mut record: Record_19 = <Record_19>::default();
+    let mut record: Record_19 = <Record_19>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut record);
     assert!(((record.id) == (100)));
     assert!(((unsafe { record_id_in_b_23() }) == (200)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut depth_20)) == (3)));
@@ -94,7 +108,14 @@ pub unsafe fn test_29() {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Tally_31 {}
 impl Tally_31 {
@@ -112,7 +133,14 @@ pub unsafe fn test_33() {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct p5_members_of_class_with_external_linkage_Ledger {}
 pub unsafe fn test_36() {
@@ -162,11 +190,13 @@ pub unsafe fn test_49() {
 static mut count_46: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 static mut count_48: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub unsafe fn first_key_51() -> i32 {
-    let mut entry: Entry_52 = <Entry_52>::default();
+    let mut entry: Entry_52 = <Entry_52>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut entry);
     return entry.key;
 }
 pub unsafe fn second_key_plus_value_53() -> i32 {
-    let mut entry: Entry_54 = <Entry_54>::default();
+    let mut entry: Entry_54 = <Entry_54>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut entry);
     return ((entry.key) + (entry.value));
 }
 pub unsafe fn test_55() {
@@ -179,6 +209,11 @@ pub unsafe fn test_55() {
 pub struct Entry_52 {
     pub key: i32,
 }
+impl DefaultConstructibleUnsafe for Entry_52 {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.key).write(1);
+    }
+}
 impl Default for Entry_52 {
     fn default() -> Self {
         unsafe { Entry_52 { key: 1 } }
@@ -189,6 +224,12 @@ impl Default for Entry_52 {
 pub struct Entry_54 {
     pub key: i32,
     pub value: i32,
+}
+impl DefaultConstructibleUnsafe for Entry_54 {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.key).write(2);
+        (&raw mut self.value).write(30);
+    }
 }
 impl Default for Entry_54 {
     fn default() -> Self {
@@ -247,7 +288,15 @@ pub unsafe fn ceiling_address_in_b_12() -> *const i32 {
     return (&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut ceiling_10)) as *const i32);
 }
 #[repr(C)]
-#[derive(Copy, Clone, FnPtrArg, VaArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    FnPtrArg,
+    VaArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
 pub union anon_62 {
     pub whole: i32,
     pub fraction: f32,
@@ -275,6 +324,12 @@ pub struct Record_65 {
     pub id: i64,
     pub extra: i32,
 }
+impl DefaultConstructibleUnsafe for Record_65 {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.id).write(200_i64);
+        (&raw mut self.extra).write(1);
+    }
+}
 impl Default for Record_65 {
     fn default() -> Self {
         unsafe {
@@ -290,7 +345,8 @@ pub unsafe fn bump_in_b_22() -> i32 {
     return (unsafe { bump_64() });
 }
 pub unsafe fn record_id_in_b_23() -> i32 {
-    let mut record: Record_65 = <Record_65>::default();
+    let mut record: Record_65 = <Record_65>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut record);
     return (record.id as i32);
 }
 pub unsafe fn depth_in_b_24() -> i32 {
@@ -308,7 +364,14 @@ pub unsafe fn raise_30(mut by: i32) -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Tally_67 {}
 impl Tally_67 {
@@ -343,13 +406,19 @@ pub unsafe fn next_in_b_50() -> i32 {
 }
 static mut count_70: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn key_in_b_56() -> i32 {
-    let mut entry: Entry_71 = <Entry_71>::default();
+    let mut entry: Entry_71 = <Entry_71>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut entry);
     return (entry.key as i32);
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct Entry_71 {
     pub key: i64,
+}
+impl DefaultConstructibleUnsafe for Entry_71 {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.key).write(400_i64);
+    }
 }
 impl Default for Entry_71 {
     fn default() -> Self {

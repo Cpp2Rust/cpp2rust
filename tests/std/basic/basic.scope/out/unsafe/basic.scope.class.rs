@@ -22,6 +22,11 @@ impl p1_member_hides_namespace_variable_HasBalance {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0));
     }
 }
+impl DefaultConstructibleUnsafe for p1_member_hides_namespace_variable_HasBalance {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.balance).write(7);
+    }
+}
 impl Default for p1_member_hides_namespace_variable_HasBalance {
     fn default() -> Self {
         unsafe { p1_member_hides_namespace_variable_HasBalance { balance: 7 } }
@@ -29,7 +34,8 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
 }
 pub unsafe fn test_1() {
     let mut object: p1_member_hides_namespace_variable_HasBalance =
-        <p1_member_hides_namespace_variable_HasBalance>::default();
+        <p1_member_hides_namespace_variable_HasBalance>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut object);
     assert!(
         ((unsafe { p1_member_hides_namespace_variable_HasBalance::deposit(&mut object, 3,) })
             == (10))
@@ -49,6 +55,11 @@ pub static mut initial_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub held: i32,
+}
+impl DefaultConstructibleUnsafe for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.held).write(1);
+    }
 }
 impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     fn default() -> Self {
@@ -70,7 +81,8 @@ impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
 pub unsafe fn test_5() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_4)) == (7)));
     let mut object: p1_out_of_class_definition_is_in_class_scope_HasStaticTotal =
-        <p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::default();
+        <p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut object);
     assert!(
         ((unsafe {
             p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(&mut object, 4)

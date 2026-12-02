@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct StructWithCtor {
     x1_: i32,
@@ -39,6 +46,7 @@ pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
@@ -57,8 +65,8 @@ pub struct Ptr_ {
     pub v1: Value_,
     pub v2: Value_,
 }
-impl Ptr_ {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for Ptr_ {
+    unsafe fn default_constructor(&mut self) {
         Value_::construct(&mut self.v1, { 11 });
         Value_::construct(&mut self.v2, { 22 });
     }
@@ -68,7 +76,7 @@ impl Default for Ptr_ {
         unsafe {
             {
                 let mut __v: Ptr_ = <Ptr_>::zero_init();
-                Ptr_::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -90,7 +98,7 @@ unsafe fn main_0() -> i32 {
             && ((*(unsafe { StructWithCtor::x2(&struct_with_ctor,) })) == (1))
     );
     let mut p: Ptr_ = <Ptr_>::zero_init();
-    Ptr_::construct(&mut p);
+    DefaultConstructibleUnsafe::default_constructor(&mut p);
     assert!(((p.v1.v) == (11)));
     assert!(((p.v2.v) == (22)));
     return 0;

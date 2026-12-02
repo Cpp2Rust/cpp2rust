@@ -14,6 +14,12 @@ pub struct Inner {
     #[offset(4)]
     pub y: i32,
 }
+impl DefaultConstructible for Inner {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), x).write(3);
+        field!((*this), y).write(4);
+    }
+}
 impl Default for Inner {
     fn default() -> Self {
         { Inner { x: 3, y: 4 } }
@@ -33,6 +39,14 @@ pub struct S {
     #[byte_size(8)]
     pub d: Inner,
 }
+impl DefaultConstructible for S {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), a).write(1);
+        field!((*this), b).write(2_i8);
+        field!((*this), c).write(<Inner>::default());
+        DefaultConstructible::default_constructor(&field_ptr!(this, d));
+    }
+}
 impl Default for S {
     fn default() -> Self {
         {
@@ -45,7 +59,17 @@ impl Default for S {
         }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+)]
 #[byte_size(8)]
 pub struct Boxed_int_ {
     #[offset(0)]
@@ -63,13 +87,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut s: S = <S>::default();
-    assert!((s.a == 1));
-    assert!(((s.b as i32) == 2));
-    assert!((s.c.x == 3));
-    assert!((s.c.y == 4));
-    assert!((s.d.x == 3));
-    assert!((s.d.y == 4));
+    let s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+    DefaultConstructible::default_constructor(&s.as_pointer());
+    assert!(({ (*s.borrow()).a } == 1));
+    assert!((({ (*s.borrow()).b } as i32) == 2));
+    assert!(({ (*s.borrow()).c.x } == 3));
+    assert!(({ (*s.borrow()).c.y } == 4));
+    assert!(({ (*s.borrow()).d.x } == 3));
+    assert!(({ (*s.borrow()).d.y } == 4));
     let boxed: Value<Boxed_int_> = Rc::new(RefCell::new(<Boxed_int_>::zero_init()));
     Boxed_int_Impl::construct(&boxed.as_pointer(), { 5 }, { 9 });
     assert!(({ (*boxed.borrow()).v } == 5));

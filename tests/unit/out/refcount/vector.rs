@@ -7,7 +7,16 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(4)]
 pub struct S {
@@ -38,6 +47,12 @@ pub struct Foo {
     #[byte_size(24)]
     pub b: Vec<i32>,
 }
+impl DefaultConstructible for Foo {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), a).write(Vec::new());
+        field!((*this), b).write(Vec::new());
+    }
+}
 #[derive(
     Copy,
     Clone,
@@ -47,6 +62,7 @@ pub struct Foo {
     VaArg,
     FnPtrArg,
     CppFrom,
+    DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
@@ -508,7 +524,8 @@ fn main_0() -> i32 {
                 && ({ (*v11.borrow())[2_usize] } == 3)
         })
     );
-    let foo: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
+    let foo: Value<Foo> = Rc::new(RefCell::new(<Foo>::zero_init()));
+    DefaultConstructible::default_constructor(&foo.as_pointer());
     {
         let __a1 = 5;
         (*foo.borrow_mut()).a.push(__a1)

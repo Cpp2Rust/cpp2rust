@@ -32,6 +32,51 @@ pub fn expand_movable(input: TokenStream, is_unsafe: bool) -> TokenStream {
     quote!(#(#impls)* #swap).into()
 }
 
+pub fn expand_trivially_default_constructible(input: TokenStream, is_unsafe: bool) -> TokenStream {
+    let mut impls = expand_default_constructible(input.clone(), is_unsafe);
+    let input = parse_macro_input!(input as DeriveInput);
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    let tr = if is_unsafe {
+        quote!(::libcc2rs::TriviallyDefaultConstructibleUnsafe)
+    } else {
+        quote!(::libcc2rs::TriviallyDefaultConstructible)
+    };
+    let marker: TokenStream =
+        quote!(impl #impl_generics #tr for #name #ty_generics #where_clause {}).into();
+    impls.extend(marker);
+    impls
+}
+
+pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    if is_unsafe {
+        quote! {
+            impl #impl_generics ::libcc2rs::DefaultConstructibleUnsafe for #name #ty_generics #where_clause {
+                unsafe fn default_constructor(&mut self) {
+                    unsafe {
+                        ::std::ptr::write(
+                            self,
+                            <Self as ::libcc2rs::ZeroInitializationUnsafe>::zero_init(),
+                        )
+                    }
+                }
+            }
+        }
+    } else {
+        quote! {
+            impl #impl_generics ::libcc2rs::DefaultConstructible for #name #ty_generics #where_clause {
+                fn default_constructor(this: &::libcc2rs::Ptr<Self>) {
+                    this.write(<Self as ::libcc2rs::ZeroInitialization>::zero_init());
+                }
+            }
+        }
+    }
+    .into()
+}
+
 pub fn expand_swappable(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     impl_swap(&input, is_unsafe).into()

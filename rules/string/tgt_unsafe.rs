@@ -182,8 +182,8 @@ fn f27(a0: Vec<libc::c_char>) -> Vec<libc::c_char> {
     a0.clone()
 }
 
-fn f28(a0: &mut Vec<libc::c_char>) -> Vec<libc::c_char> {
-    std::mem::take(&mut *a0)
+unsafe fn f28(a0: &mut Vec<libc::c_char>) -> Vec<libc::c_char> {
+    move_constructed_unsafe(&mut *a0)
 }
 
 fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> &mut Vec<libc::c_char> {
@@ -191,8 +191,8 @@ fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> &mut Vec<libc::c_ch
     a0
 }
 
-fn f30<'a>(a0: &'a mut Vec<libc::c_char>, a1: &mut Vec<libc::c_char>) -> &'a mut Vec<libc::c_char> {
-    *a0 = std::mem::take(&mut *a1);
+unsafe fn f30<'a>(a0: &'a mut Vec<libc::c_char>, a1: &mut Vec<libc::c_char>) -> &'a mut Vec<libc::c_char> {
+    *a0 = move_constructed_unsafe(&mut *a1);
     a0
 }
 

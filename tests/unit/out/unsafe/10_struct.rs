@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct GraphNode {
     pub dst: u32,
@@ -16,7 +23,14 @@ pub struct GraphNode {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Graph {
     pub V: u32,
@@ -44,6 +58,11 @@ impl Partial {
         (&raw mut self.p).write(q);
     }
 }
+impl DefaultConstructibleUnsafe for Partial {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.p).write(std::ptr::null_mut());
+    }
+}
 impl Default for Partial {
     fn default() -> Self {
         unsafe {
@@ -55,13 +74,27 @@ impl Default for Partial {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Declared {}
 impl Declared {}
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct S {
     pub i: i32,
@@ -84,7 +117,8 @@ unsafe fn main_0() -> i32 {
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }
-    let mut def: Partial = <Partial>::default();
+    let mut def: Partial = <Partial>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut def);
     if !((def.p).is_null()) {
         return 1;
     }

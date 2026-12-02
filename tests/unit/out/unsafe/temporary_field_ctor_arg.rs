@@ -22,6 +22,11 @@ use std::rc::Rc;
 pub struct Outer {
     pub values: Vec<i32>,
 }
+impl DefaultConstructibleUnsafe for Outer {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.values).write(Vec::new());
+    }
+}
 pub unsafe fn make_0(this: *mut Outer) {
     this.write(Outer {
         values: Vec::from([1, 2, 3, 4]),
@@ -36,6 +41,7 @@ pub unsafe fn make_0(this: *mut Outer) {
     FnPtrArg,
     ZeroInitializationUnsafe,
     CppFromUnsafe,
+    DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]

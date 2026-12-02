@@ -22,7 +22,7 @@ thread_local!(
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
+    DefaultInitializable,
     CopyAssignable,
     MoveAssignable,
     Swappable,

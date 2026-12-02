@@ -27,7 +27,7 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     VaArg,
     FnPtrArg,
     CppFrom,
-    Destructible,
+    DefaultInitializable,
     Memberwise,
     Movable,
     Default,

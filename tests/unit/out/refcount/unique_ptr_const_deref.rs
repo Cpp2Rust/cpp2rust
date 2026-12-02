@@ -16,6 +16,11 @@ pub struct Holder {
     #[byte_size(8)]
     pub val: Option<Value<i32>>,
 }
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), val).write(None);
+    }
+}
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
     return (h.with(|__s| __s.val.clone()).as_pointer().read());
 }
@@ -27,7 +32,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::default()));
+    let h: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+    DefaultConstructible::default_constructor(&h.as_pointer());
     {
         (*h.borrow_mut()).val = Some(Rc::new(RefCell::new(10))).take();
     };

@@ -60,6 +60,11 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     #[offset(0)]
     pub total: i32,
 }
+impl DefaultConstructible for p9_static_member_hides_namespace_variable_HasStaticStep {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), total).write(1);
+    }
+}
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
     fn default() -> Self {
         { p9_static_member_hides_namespace_variable_HasStaticStep { total: 1 } }
@@ -67,8 +72,9 @@ impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
 }
 pub fn test_11() {
     let object: Value<p9_static_member_hides_namespace_variable_HasStaticStep> = Rc::new(
-        RefCell::new(<p9_static_member_hides_namespace_variable_HasStaticStep>::default()),
+        RefCell::new(<p9_static_member_hides_namespace_variable_HasStaticStep>::zero_init()),
     );
+    DefaultConstructible::default_constructor(&object.as_pointer());
     assert!(
         (({
             p9_static_member_hides_namespace_variable_HasStaticStepImpl::advance(
@@ -114,6 +120,13 @@ pub struct p9_evaluated_each_time_called_Widget {
     #[offset(0)]
     pub id: i32,
 }
+impl DefaultConstructible for p9_evaluated_each_time_called_Widget {
+    fn default_constructor(this: &Ptr<Self>) {
+        {
+            p9_evaluated_each_time_called_WidgetImpl::construct(this, { ({ count_default_13() }) });
+        }
+    }
+}
 impl Default for p9_evaluated_each_time_called_Widget {
     fn default() -> Self {
         {
@@ -146,6 +159,11 @@ impl p9_evaluated_each_time_called_Account {
     }
     pub fn set_base(mut value: i32) {
         base_15.with(|rc| *rc.borrow_mut() = value);
+    }
+}
+impl DefaultConstructible for p9_evaluated_each_time_called_Account {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), balance).write(0);
     }
 }
 impl Default for p9_evaluated_each_time_called_Account {
@@ -184,8 +202,9 @@ pub fn test_17() {
     assert!(({ (*c.borrow()).id } == 5));
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 5));
     let account: Value<p9_evaluated_each_time_called_Account> = Rc::new(RefCell::new(
-        <p9_evaluated_each_time_called_Account>::default(),
+        <p9_evaluated_each_time_called_Account>::zero_init(),
     ));
+    DefaultConstructible::default_constructor(&account.as_pointer());
     assert!(
         (({
             p9_evaluated_each_time_called_AccountImpl::deposit(
@@ -215,7 +234,16 @@ pub fn add_18(mut a: i32, mut b: i32) -> i32 {
     return (a + b);
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(1)]
 pub struct p9_not_part_of_the_type_Scale {}

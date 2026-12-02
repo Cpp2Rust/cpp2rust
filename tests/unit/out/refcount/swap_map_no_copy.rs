@@ -18,6 +18,11 @@ pub struct Tracked {
     #[offset(0)]
     pub v: i32,
 }
+impl DefaultConstructible for Tracked {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), v).write(0);
+    }
+}
 impl CopyConstructible for Tracked {
     fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
         field!((*this), v).write(o.with(|__s| __s.v));
@@ -55,7 +60,7 @@ impl Default for Tracked {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_2(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -83,6 +88,12 @@ pub struct Pair {
     #[byte_size(4)]
     pub y: Tracked,
 }
+impl DefaultConstructible for Pair {
+    fn default_constructor(this: &Ptr<Self>) {
+        DefaultConstructible::default_constructor(&field_ptr!(this, x));
+        DefaultConstructible::default_constructor(&field_ptr!(this, y));
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -106,6 +117,20 @@ pub struct Arrays {
     #[array_len(2)]
     pub b: Box<[Tracked]>,
 }
+impl DefaultConstructible for Arrays {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), a).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            DefaultConstructible::default_constructor(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })));
+        field!((*this), b).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
+            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            DefaultConstructible::default_constructor(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })));
+    }
+}
 impl Default for Arrays {
     fn default() -> Self {
         {
@@ -126,7 +151,17 @@ thread_local!(
 thread_local!(
     pub static copy_only_dtors_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Movable, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    DefaultConstructible,
+    Movable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct CopyOnly {
@@ -166,7 +201,7 @@ impl Clone for CopyOnly {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
+    DefaultInitializable,
     Memberwise,
     MoveConstructible,
     Swappable,
@@ -193,7 +228,17 @@ thread_local!(
 thread_local!(
     pub static moved_dtors_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Swappable, Default)]
+#[derive(
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    DefaultConstructible,
+    Swappable,
+    Default,
+)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Moved {
@@ -248,7 +293,7 @@ impl Clone for Moved {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
+    DefaultInitializable,
     Memberwise,
     Swappable,
     Default,
@@ -291,6 +336,11 @@ pub struct Owner {
     #[offset(0)]
     #[byte_size(8)]
     pub p: Option<Value<i32>>,
+}
+impl DefaultConstructible for Owner {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), p).write(None);
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -572,7 +622,8 @@ fn main_0() -> i32 {
             && ({ (*pairs.borrow())[(1) as usize].y.v } == 8)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let arrays: Value<Arrays> = Rc::new(RefCell::new(<Arrays>::default()));
+    let arrays: Value<Arrays> = Rc::new(RefCell::new(<Arrays>::zero_init()));
+    DefaultConstructible::default_constructor(&arrays.as_pointer());
     field!(array_elem!(arrays.as_pointer(), a, 0), v).write(1);
     field!(array_elem!(arrays.as_pointer(), b, 1), v).write(2);
     Swappable::swap(
@@ -856,23 +907,10 @@ impl MovedImpl for Ptr<Moved> {
         field!((*self), v).write(v);
     }
 }
-pub trait PairImpl {
-    fn construct_1(&self);
-}
-impl PairImpl for Ptr<Pair> {
-    fn construct_1(&self) {
-        TrackedImpl::construct_2(&field_ptr!(self, x));
-        TrackedImpl::construct_2(&field_ptr!(self, y));
-    }
-}
 pub trait TrackedImpl {
-    fn construct_2(&self);
     fn construct_1(&self, v: i32);
 }
 impl TrackedImpl for Ptr<Tracked> {
-    fn construct_2(&self) {
-        field!((*self), v).write(0);
-    }
     fn construct_1(&self, mut v: i32) {
         field!((*self), v).write(v);
     }

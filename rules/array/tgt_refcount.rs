@@ -5,8 +5,8 @@ use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-fn t1<T1: Default, const T2: usize>() -> Box<[T1]> {
-    Box::<[T1]>::from(std::array::from_fn::<_, T2, _>(|_| <T1>::default()))
+fn t1<T1: DefaultConstructible + ZeroInitialization, const T2: usize>() -> Box<[T1]> {
+    Box::<[T1]>::from(std::array::from_fn::<_, T2, _>(|_| <T1>::default_constructed()))
 }
 
 fn t4<T1>() -> Ptr<T1> {

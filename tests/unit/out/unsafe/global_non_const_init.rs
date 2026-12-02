@@ -33,11 +33,13 @@ pub struct Ctor {
     pub v: i32,
 }
 impl Ctor {
-    pub unsafe fn construct_1(&mut self) {
-        (&raw mut self.v).write((unsafe { next_0() }));
-    }
-    pub unsafe fn construct_2(&mut self, mut x: i32) {
+    pub unsafe fn construct_1(&mut self, mut x: i32) {
         (&raw mut self.v).write(x);
+    }
+}
+impl DefaultConstructibleUnsafe for Ctor {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.v).write((unsafe { next_0() }));
     }
 }
 impl Default for Ctor {
@@ -45,7 +47,7 @@ impl Default for Ctor {
         unsafe {
             {
                 let mut __v: Ctor = <Ctor>::zero_init();
-                Ctor::construct_1(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -54,14 +56,14 @@ impl Default for Ctor {
 pub static mut default_ctor_7: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Ctor = <Ctor>::zero_init();
-        Ctor::construct_1(&mut __v);
+        DefaultConstructibleUnsafe::default_constructor(&mut __v);
         __v
     }
 });
 pub static mut arg_ctor_8: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Ctor = <Ctor>::zero_init();
-        Ctor::construct_2(&mut __v, { 7 });
+        Ctor::construct_1(&mut __v, { 7 });
         __v
     }
 });
@@ -76,13 +78,20 @@ pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
 pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Ctor = <Ctor>::zero_init();
-        Ctor::construct_2(&mut __v, { 5 });
+        Ctor::construct_1(&mut __v, { 5 });
         __v
     }
 });
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Holder {}
 pub static mut member_10: std::cell::LazyCell<i32> =
@@ -96,7 +105,7 @@ static mut once_13: std::cell::LazyCell<i32> =
 static mut local_ctor_14: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Ctor = <Ctor>::zero_init();
-        Ctor::construct_2(&mut __v, { 3 });
+        Ctor::construct_1(&mut __v, { 3 });
         __v
     }
 });
@@ -106,11 +115,13 @@ pub struct Singleton {
     pub hits: i32,
 }
 impl Singleton {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.hits).write(0);
-    }
     pub unsafe fn instance() -> *mut Singleton {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15));
+    }
+}
+impl DefaultConstructibleUnsafe for Singleton {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.hits).write(0);
     }
 }
 impl Default for Singleton {
@@ -118,7 +129,7 @@ impl Default for Singleton {
         unsafe {
             {
                 let mut __v: Singleton = <Singleton>::zero_init();
-                Singleton::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -127,7 +138,7 @@ impl Default for Singleton {
 static mut s_15: std::cell::LazyCell<Singleton> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Singleton = <Singleton>::zero_init();
-        Singleton::construct(&mut __v);
+        DefaultConstructibleUnsafe::default_constructor(&mut __v);
         __v
     }
 });

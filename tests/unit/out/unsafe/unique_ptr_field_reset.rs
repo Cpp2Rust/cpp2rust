@@ -8,7 +8,14 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
 )]
 pub struct Data {
     pub v: i32,
@@ -39,6 +46,12 @@ impl Holder {
         };
     }
 }
+impl DefaultConstructibleUnsafe for Holder {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.data).write(None);
+        (&raw mut self.n).write(0_i32);
+    }
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -46,7 +59,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut h: Holder = <Holder>::default();
+    let mut h: Holder = <Holder>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut h);
     h.n = 1;
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     {

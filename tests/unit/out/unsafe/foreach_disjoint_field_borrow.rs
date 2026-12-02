@@ -23,6 +23,12 @@ pub struct S {
     pub v: Vec<i32>,
     pub a: i32,
 }
+impl DefaultConstructibleUnsafe for S {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.v).write(Vec::new());
+        (&raw mut self.a).write(0_i32);
+    }
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -30,7 +36,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: S = <S>::default();
+    let mut s: S = <S>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut s);
     {
         let __a1 = 1;
         s.v.push(__a1)

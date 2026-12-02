@@ -16,8 +16,22 @@ pub struct SafePointer {
     #[byte_size(8)]
     pub ptr: Option<Value<i32>>,
 }
+impl DefaultConstructible for SafePointer {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), ptr).write(None);
+    }
+}
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(8)]
 pub struct Pair {
