@@ -280,7 +280,7 @@ std::string Converter::ConvertPointerReceiver(
 
 std::string Converter::ConvertTemporaryPointer(
     clang::Expr *expr, std::optional<clang::QualType> implicit_convert_to) {
-  if (retain_bound_temporaries_ && full_expression_temporaries_) {
+  if (KeepsTemporaryOwner(expr)) {
     auto [binding, ref] =
         MaterializeTemp(NewTempName(),
                         ctx_.getLValueReferenceType(
@@ -327,6 +327,11 @@ Converter::MaterializeTemp(const std::string &binding_name,
     declarations = full_expression_temporaries_;
   }
   auto pointee = param_type.getNonReferenceType();
+  if (auto *init = GetTemporaryPlacementInitializer(ctx_, expr, pointee);
+      init && (declarations || !in_const_initializer_)) {
+    return {ConstructTemporaryInPlace(binding_name, expr, init, declarations),
+            std::format("& mut {}", binding_name)};
+  }
   std::string value;
   {
     ScopedPush init_type(curr_init_type_, pointee);
@@ -657,9 +662,7 @@ void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
   // Rust-only argument conversions can need temporaries even when Clang
   // supplies no ExprWithCleanups for the initializer.
   std::string declarations;
-  ScopedValue scope(full_expression_temporaries_,
-                    in_const_initializer_ ? &declarations
-                                          : full_expression_temporaries_);
+  ScopedValue scope(full_expression_temporaries_, &declarations);
   auto start = rs_code_->size();
   bool registers_destructor = NeedsStaticDestructor(decl);
   if (registers_destructor) {
@@ -1548,7 +1551,13 @@ static bool IsaSemiColonStmt(const clang::Stmt *stmt) {
 
 bool Converter::Convert(clang::Stmt *stmt) {
   PushExprKind push(*this, ExprKind::Void);
-  auto exited_visit = TraverseStmt(stmt);
+  bool exited_visit = false;
+  if (stmt &&
+      (clang::isa<clang::Expr>(stmt) || clang::isa<clang::ReturnStmt>(stmt))) {
+    ConvertFullExpression([&] { exited_visit = TraverseStmt(stmt); });
+  } else {
+    exited_visit = TraverseStmt(stmt);
+  }
   if (stmt && IsaSemiColonStmt(stmt)) {
     StrCat(token::kSemiColon);
   }
@@ -1641,7 +1650,7 @@ bool Converter::VisitGotoStmt(clang::GotoStmt *stmt) {
 
 void Converter::ConvertCondition(clang::Expr *cond) {
   PushExprKind push(*this, ExprKind::RValue);
-  Convert(NormalizeToBool(cond, ctx_));
+  ConvertFullExpression([&] { Convert(NormalizeToBool(cond, ctx_)); });
 }
 
 void Converter::ConvertIfCondition(clang::Expr *cond) {
@@ -1897,13 +1906,35 @@ void Converter::ConvertFullExpression(llvm::function_ref<void()> convert) {
   }
 }
 
+bool Converter::KeepsTemporaryOwner(const clang::Expr *temporary) const {
+  return full_expression_temporaries_ &&
+         (retain_bound_temporaries_ ||
+          GetTemporaryPlacementInitializer(ctx_, temporary,
+                                           temporary->getType()));
+}
+
+std::string Converter::ConstructTemporaryInPlace(const std::string &name,
+                                                 clang::Expr *temporary,
+                                                 const clang::Expr *init,
+                                                 std::string *declarations) {
+  auto storage = CreatePlacementStorage(
+      GetRecordName(init->getType()->getAsCXXRecordDecl()), name);
+  PushExprKind push(*this, ExprKind::Void);
+  ScopedValue in_place(in_place_, {init, GetPlacementReceiver(name)});
+  auto construct = std::format("{};", ToString(temporary->IgnoreImplicit()));
+  if (!declarations) {
+    return storage + construct;
+  }
+  *declarations += storage;
+  return construct;
+}
+
 bool Converter::VisitMaterializeTemporaryExpr(
     clang::MaterializeTemporaryExpr *expr) {
   // A temporary bound to a reference variable lives as long as the variable.
   bool extended = IsExtendedTemporary(expr);
   // A consuming conversion moves the temporary into its result instead.
-  if (isFreshRValue() || (!extended && (!retain_bound_temporaries_ ||
-                                        !full_expression_temporaries_))) {
+  if (isFreshRValue() || (!extended && !KeepsTemporaryOwner(expr))) {
     return true;
   }
   // Keep the owner through the full expression, or the scope of the variable
@@ -1919,6 +1950,12 @@ bool Converter::VisitMaterializeTemporaryExpr(
                        : materialized_temp_bindings_;
   }
   bool pointer = isAddrOf();
+  if (!pointer &&
+      GetTemporaryPlacementInitializer(ctx_, expr, expr->getType())) {
+    StrCat(DerefPtrExpr(ConvertFreshPointer(expr), expr->getType()));
+    SetValueFreshness(expr->getType());
+    return false;
+  }
   auto name = NewTempName();
   auto type = ctx_.getLValueReferenceType(expr->getType());
   auto [binding, ref] =
@@ -2171,7 +2208,10 @@ bool Converter::VisitCallExpr(clang::CallExpr *expr) {
       ScopedValue in_place(in_place_, {expr, GetPlacementReceiver()});
       Convert(expr);
     }
-    StrCat(token::kSemiColon, TakePlacementValue());
+    StrCat(token::kSemiColon);
+    if (!isVoid()) {
+      StrCat(TakePlacementValue());
+    }
     MarkFresh();
     return false;
   }

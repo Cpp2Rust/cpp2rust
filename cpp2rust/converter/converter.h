@@ -1245,6 +1245,13 @@ protected:
   // temporaries that live through it, if there are any.
   void ConvertFullExpression(llvm::function_ref<void()> convert);
 
+  bool KeepsTemporaryOwner(const clang::Expr *temporary) const;
+
+  std::string ConstructTemporaryInPlace(const std::string &name,
+                                        clang::Expr *temporary,
+                                        const clang::Expr *init,
+                                        std::string *declarations);
+
   // Converts init, which constructs an object by construct, to a statement that
   // constructs the object in the storage that receiver gives.
   void ConstructInPlace(clang::Expr *init, const clang::Expr *construct,

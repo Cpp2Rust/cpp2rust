@@ -1095,6 +1095,17 @@ const clang::Expr *GetPlacementInitializer(const clang::Expr *init) {
   return GetInPlaceConstruct(init);
 }
 
+const clang::Expr *
+GetTemporaryPlacementInitializer(const clang::ASTContext &ctx,
+                                 const clang::Expr *temporary,
+                                 clang::QualType type) {
+  auto *init = GetPlacementInitializer(temporary->IgnoreImplicit());
+  if (!init || !ctx.hasSameUnqualifiedType(init->getType(), type)) {
+    return nullptr;
+  }
+  return init;
+}
+
 const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
   init = IgnorePlacementWrappers(init);
   auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(init);

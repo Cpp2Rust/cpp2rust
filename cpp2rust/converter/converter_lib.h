@@ -228,6 +228,11 @@ bool IsReturnSlotCall(const clang::Expr *expr);
 
 const clang::Expr *GetPlacementInitializer(const clang::Expr *init);
 
+const clang::Expr *
+GetTemporaryPlacementInitializer(const clang::ASTContext &ctx,
+                                 const clang::Expr *temporary,
+                                 clang::QualType type);
+
 bool IsPassThroughConstructor(const clang::CXXConstructorDecl *ctor);
 
 bool MethodNeedsMutableReceiver(const clang::CXXMethodDecl *method);
