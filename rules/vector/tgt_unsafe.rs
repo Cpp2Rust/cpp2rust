@@ -110,7 +110,7 @@ fn f72<T1>(a0: &mut Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
 }
 
 unsafe fn f73<T1: MoveConstructibleUnsafe>(a0: &mut Vec<T1>, a1: &mut T1) {
-    let __a1 = move_constructed_unsafe(&raw mut *a1);
+    let __a1 = move_constructed_unsafe(&mut *a1);
     a0.push(__a1)
 }
 
@@ -207,8 +207,8 @@ fn f102<T1: Clone>(a0: &mut Vec<T1>, a1: usize, a2: T1) {
     a0.resize(a1, a2)
 }
 
-fn f103<'a, T1: Clone>(a0: &'a mut Vec<T1>, a1: &mut Vec<T1>) -> &'a mut Vec<T1> {
-    *a0 = std::mem::take(&mut *a1);
+unsafe fn f103<'a, T1: Clone>(a0: &'a mut Vec<T1>, a1: &mut Vec<T1>) -> &'a mut Vec<T1> {
+    *a0 = move_constructed_unsafe(&mut *a1);
     a0
 }
 
@@ -225,8 +225,8 @@ fn f106<T1>(a0: &mut Vec<T1>) {
     a0.shrink_to_fit()
 }
 
-fn f108<T1>(a0: &mut Vec<T1>) -> Vec<T1> {
-    std::mem::take(&mut *a0)
+unsafe fn f108<T1>(a0: &mut Vec<T1>) -> Vec<T1> {
+    move_constructed_unsafe(&mut *a0)
 }
 
 fn f110<T1: Clone>(a0: Vec<T1>) -> Vec<T1> {

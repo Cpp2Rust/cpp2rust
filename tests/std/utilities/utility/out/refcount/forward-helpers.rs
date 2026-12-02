@@ -156,13 +156,13 @@ pub fn test_4() {
     MoveConstructible::move_constructor(&destination.as_pointer(), { source.as_pointer() });
     assert!(({ (*destination.borrow()).value } == 3) && ({ (*source.borrow()).value } == 0));
     let strings: Value<Vec<Vec<i8>>> = Rc::new(RefCell::new(Vec::new()));
-    let text: Value<Vec<i8>> = Rc::new(RefCell::new({
+    let mut text: Vec<i8> = {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"text").to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
+    };
     {
-        let __a1 = ({ std::mem::replace(&mut (*text.borrow_mut()), vec![0]) });
+        let __a1 = std::mem::replace(&mut text, vec![0]);
         (*strings.borrow_mut()).push(__a1)
     };
     assert!(

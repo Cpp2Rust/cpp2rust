@@ -43,11 +43,9 @@ pub fn add_0(mut v: Ptr<Vec<i32>>, mut k: i32) {
 pub fn run_1(mut h: Ptr<S>) {
     ({ add_0((field_ref!(h, v).as_pointer()), h.with(|__s| __s.tag)) });
     let mut pv: Ptr<Vec<i32>> = (field_ref!(h, v).as_pointer());
-    match (Rc::new(RefCell::new((((*pv.upgrade().deref()).len()) as i32))).as_pointer(),) {
-        (__tmp_0,) => {
-            let __a1 = (__tmp_0.read());
-            pv.with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
-        }
+    {
+        let __a1 = (((*pv.upgrade().deref()).len()) as i32);
+        pv.with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
     };
     assert!(
         ({

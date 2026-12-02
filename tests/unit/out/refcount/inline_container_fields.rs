@@ -156,11 +156,9 @@ pub fn fill_1(mut s: Ptr<State>) {
             i.prefix_inc();
         }
     }
-    match (Rc::new(RefCell::new(Vec::from([1, 2, 3]))).as_pointer(),) {
-        (__tmp_0,) => {
-            let __a1 = __tmp_0.with_mut(std::mem::take);
-            field!(s, rows).with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__a1))
-        }
+    {
+        let __a1 = Vec::from([1, 2, 3]);
+        field!(s, rows).with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__a1))
     };
 }
 thread_local!(

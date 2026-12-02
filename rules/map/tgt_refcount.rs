@@ -74,8 +74,11 @@ fn f24<T1: 'static, T2: 'static>(a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>) -> Ma
     a0.with_mut(|__m: &mut Map<T1, (Value<T1>, Value<T2>)>| std::mem::take(__m))
 }
 
-fn f25<'a, T1: 'static, T2: 'static>(a0: &'a mut Map<T1, (Value<T1>, Value<T2>)>, a1: &mut Map<T1, (Value<T1>, Value<T2>)>) -> &'a mut Map<T1, (Value<T1>, Value<T2>)> {
-    *a0 = std::mem::take(&mut *a1);
+fn f25<'a, T1: 'static, T2: 'static>(a0: &'a mut Map<T1, (Value<T1>, Value<T2>)>, a1: Ptr<Map<T1, (Value<T1>, Value<T2>)>>) -> &'a mut Map<T1, (Value<T1>, Value<T2>)>
+where
+    Map<T1, (Value<T1>, Value<T2>)>: MoveConstructible + ZeroInitialization,
+{
+    *a0 = move_constructed(&a1);
     a0
 }
 

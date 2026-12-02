@@ -205,11 +205,9 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                match (Rc::new(RefCell::new(Vec::from_fn(10_usize, |_| 0_i32))).as_pointer(),) {
-                    (__tmp_0,) => {
-                        let __a1 = __tmp_0.with_mut(std::mem::take);
-                        (*m1.borrow_mut()).push(__a1)
-                    }
+                {
+                    let __a1 = Vec::from_fn(10_usize, |_| 0_i32);
+                    (*m1.borrow_mut()).push(__a1)
                 };
             }
             i.prefix_inc();

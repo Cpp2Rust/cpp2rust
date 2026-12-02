@@ -100,11 +100,9 @@ pub fn run_0(mut o: Ptr<S>) {
     assert!((({ CounterImpl::get(&field_ptr!(o, c),) }) == 0));
     ({ SImpl::bump(&o) });
     assert!((({ CounterImpl::get(&field_ptr!(o, c),) }) == 1));
-    match (Rc::new(RefCell::new(({ CounterImpl::get(&field_ptr!(o, c)) }))).as_pointer(),) {
-        (__tmp_0,) => {
-            let __a1 = (__tmp_0.read());
-            field!(o, v).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
-        }
+    {
+        let __a1 = ({ CounterImpl::get(&field_ptr!(o, c)) });
+        field!(o, v).with_mut(|__v: &mut Vec<i32>| __v.push(__a1))
     };
     assert!(
         ({

@@ -135,8 +135,11 @@ fn f101<T1: CppFrom<T4> + ByteRepr, T2, T3: CppInputIterator<T4>, T4: ByteRepr>(
     a1
 }
 
-fn f103<'a, T1>(a0: &'a mut Vec<T1>, a1: &mut Vec<T1>) -> &'a mut Vec<T1> {
-    *a0 = std::mem::take(&mut *a1);
+fn f103<'a, T1>(a0: &'a mut Vec<T1>, a1: Ptr<Vec<T1>>) -> &'a mut Vec<T1>
+where
+    Vec<T1>: MoveConstructible + ZeroInitialization,
+{
+    *a0 = move_constructed(&a1);
     a0
 }
 
@@ -184,4 +187,11 @@ fn f114<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {
     a0.push(init);
     let __n = a0.len() - 1;
     &mut a0[__n]
+}
+
+fn f108<T1>(a0: Ptr<Vec<T1>>) -> Vec<T1>
+where
+    Vec<T1>: MoveConstructible + ZeroInitialization,
+{
+    move_constructed(&a0)
 }

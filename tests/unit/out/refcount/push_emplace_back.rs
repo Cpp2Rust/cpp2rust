@@ -75,11 +75,9 @@ impl DefaultConstructible for JPEGData {
     }
 }
 pub fn push_param_0(mut dest: Ptr<Vec<Vec<u8>>>) {
-    match (Rc::new(RefCell::new(Vec::new())).as_pointer(),) {
-        (__tmp_0,) => {
-            let __a1 = __tmp_0.with_mut(std::mem::take);
-            dest.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__a1))
-        }
+    {
+        let __a1 = Vec::new();
+        dest.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__a1))
     };
 }
 pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
@@ -90,22 +88,18 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
     } else {
         dest = (field_ref!(jpg, app_data).as_pointer());
     }
-    match (Rc::new(RefCell::new({
-        let mut __tmp_2 = { head.decay().offset((3) as isize) };
-        let mut __v = Vec::new();
-        let mut __it = head.decay();
-        while __it != __tmp_2 {
-            __v.push((__it.iter_deref().read()));
-            __it.iter_inc();
-        }
-        __v
-    }))
-    .as_pointer(),)
     {
-        (__tmp_1,) => {
-            let __a1 = __tmp_1.with_mut(std::mem::take);
-            dest.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__a1))
-        }
+        let __a1 = {
+            let mut __tmp_0 = { head.decay().offset((3) as isize) };
+            let mut __v = Vec::new();
+            let mut __it = head.decay();
+            while __it != __tmp_0 {
+                __v.push((__it.iter_deref().read()));
+                __it.iter_inc();
+            }
+            __v
+        };
+        dest.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__a1))
     };
 }
 pub fn shrink_through_ptr_2(mut comps: Ptr<Vec<Chunk>>) {
@@ -129,10 +123,10 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
     {
         dest.with_mut(|__v: &mut Vec<Vec<u8>>| {
             __v.push({
-                let mut __tmp_3 = { head.decay().offset((3) as isize) };
+                let mut __tmp_1 = { head.decay().offset((3) as isize) };
                 let mut __v = Vec::new();
                 let mut __it = head.decay();
-                while __it != __tmp_3 {
+                while __it != __tmp_1 {
                     __v.push((__it.iter_deref().read()));
                     __it.iter_inc();
                 }
@@ -143,9 +137,9 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
 }
 pub fn nested_emplace_move_5(mut bw: Ptr<Writer>) {
     {
-        let mut __tmp_4 = { bw.with(|__s| __s.output.clone()) };
-        let mut __tmp_5 = { bw.with(|__s| __s.chunk) };
-        __tmp_4.with_mut(|__v: &mut Vec<Chunk>| __v.push(__tmp_5));
+        let mut __tmp_2 = { bw.with(|__s| __s.output.clone()) };
+        let mut __tmp_3 = { bw.with(|__s| __s.chunk) };
+        __tmp_2.with_mut(|__v: &mut Vec<Chunk>| __v.push(__tmp_3));
     };
 }
 pub fn self_ref_push_6(mut comps: Ptr<Vec<Chunk>>) {
@@ -193,36 +187,36 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<Vec<Pair>>) {
         });
     };
     {
-        let mut __tmp_6 = {
+        let mut __tmp_4 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
                 PairImpl::construct_1(&__v.as_pointer(), { 3 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_6));
+        pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_4));
     };
     {
-        let mut __tmp_7 = {
+        let mut __tmp_5 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
                 PairImpl::construct_2(&__v.as_pointer(), { 4 }, { 5 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_7));
+        pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_5));
     };
 }
 pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
     {
-        let mut __tmp_8 = {
+        let mut __tmp_6 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
                 PairImpl::construct_2(&__v.as_pointer(), { 6 }, { 7 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        queue.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_8));
+        queue.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_6));
     };
     {
         queue.with_mut(|__v: &mut Vec<Pair>| {
@@ -245,7 +239,7 @@ pub fn emplace_scalar_9(mut values: Ptr<Vec<i64>>, x: i32) {
 }
 pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<Vec<Pair>>) {
     let p: Ptr<Pair> = {
-        let mut __tmp_9 = {
+        let mut __tmp_7 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
                 PairImpl::construct_2(&__v.as_pointer(), { 1 }, { 2 });
@@ -253,7 +247,7 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<Vec<Pair>>) {
             }
         };
         pairs.with_mut(|__b0| {
-            (*__b0).push(__tmp_9);
+            (*__b0).push(__tmp_7);
             let __n = (*__b0).len() - 1;
             pairs.decay().offset((__n) as isize)
         })
@@ -262,7 +256,7 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<Vec<Pair>>) {
     {
         field!(
             {
-                let mut __tmp_10 = {
+                let mut __tmp_8 = {
                     {
                         let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
                         PairImpl::construct_1(&__v.as_pointer(), { 4 });
@@ -270,7 +264,7 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<Vec<Pair>>) {
                     }
                 };
                 pairs.with_mut(|__b0| {
-                    (*__b0).push(__tmp_10);
+                    (*__b0).push(__tmp_8);
                     let __n = (*__b0).len() - 1;
                     pairs.decay().offset((__n) as isize)
                 })
@@ -289,15 +283,15 @@ pub fn emplace_addr_11(values: Ptr<Vec<i32>>) -> Ptr<i32> {
 }
 pub fn emplace_self_reads_12(mut values: Ptr<Vec<i64>>, mut pairs: Ptr<Vec<Pair>>) {
     {
-        let mut __tmp_11 = { (((*values.upgrade().deref()).len()) as i64) };
-        values.with_mut(|__v: &mut Vec<i64>| __v.push(__tmp_11));
+        let mut __tmp_9 = { (((*values.upgrade().deref()).len()) as i64) };
+        values.with_mut(|__v: &mut Vec<i64>| __v.push(__tmp_9));
     };
     {
-        let mut __tmp_12 = { index!(pairs, 0_usize).read() };
-        pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_12));
+        let mut __tmp_10 = { index!(pairs, 0_usize).read() };
+        pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_10));
     };
     {
-        let mut __tmp_13 = {
+        let mut __tmp_11 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
                 PairImpl::construct_2(
@@ -318,14 +312,14 @@ pub fn emplace_self_reads_12(mut values: Ptr<Vec<i64>>, mut pairs: Ptr<Vec<Pair>
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_13));
+        pairs.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_11));
     };
 }
 pub fn emplace_ref_self_read_13(values: Ptr<Vec<i64>>) -> Ptr<i64> {
     return {
-        let mut __tmp_14 = { (values.decay().read()) };
+        let mut __tmp_12 = { (values.decay().read()) };
         values.with_mut(|__b0| {
-            (*__b0).push(__tmp_14);
+            (*__b0).push(__tmp_12);
             let __n = (*__b0).len() - 1;
             values.decay().offset((__n) as isize)
         })
@@ -373,19 +367,19 @@ impl Default for Bytes {
 pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new((v).decay().offset(0_usize).decay()));
     {
-        let mut __tmp_16 = {
+        let mut __tmp_14 = {
             {
-                let mut __tmp_15 = { (*p.borrow()).offset((3) as isize) };
+                let mut __tmp_13 = { (*p.borrow()).offset((3) as isize) };
                 let mut __v = Vec::new();
                 let mut __it = ({ (*p.borrow()).clone() });
-                while __it != __tmp_15 {
+                while __it != __tmp_13 {
                     __v.push((__it.iter_deref().read()));
                     __it.iter_inc();
                 }
                 __v
             }
         };
-        v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_16));
+        v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_14));
     };
 }
 #[derive(
@@ -444,33 +438,33 @@ pub struct Counted {
 impl Counted {}
 pub fn emplace_counted_17(mut v: Ptr<Vec<Counted>>) {
     {
-        let mut __tmp_17 = {
+        let mut __tmp_15 = {
             {
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
                 CountedImpl::construct(&__v.as_pointer(), { 1 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        v.with_mut(|__v: &mut Vec<Counted>| __v.push(__tmp_17));
+        v.with_mut(|__v: &mut Vec<Counted>| __v.push(__tmp_15));
     };
 }
 pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(array_field_ptr!(s, b)));
     let mut v: Ptr<Vec<Vec<u8>>> = (field_ref!(s, v).as_pointer());
     {
-        let mut __tmp_19 = {
+        let mut __tmp_17 = {
             {
-                let mut __tmp_18 = { (*p.borrow()).offset((3) as isize) };
+                let mut __tmp_16 = { (*p.borrow()).offset((3) as isize) };
                 let mut __v = Vec::new();
                 let mut __it = ({ (*p.borrow()).clone() });
-                while __it != __tmp_18 {
+                while __it != __tmp_16 {
                     __v.push((__it.iter_deref().read()));
                     __it.iter_inc();
                 }
                 __v
             }
         };
-        v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_19));
+        v.with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(__tmp_17));
     };
 }
 pub fn main() {
@@ -628,14 +622,14 @@ fn main_0() -> i32 {
     let self_values: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::from([7_i64])));
     let self_pairs: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut __tmp_20 = {
+        let mut __tmp_18 = {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
                 PairImpl::construct_2(&__v.as_pointer(), { 1 }, { 2 });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*self_pairs.borrow_mut()).push(__tmp_20);
+        (*self_pairs.borrow_mut()).push(__tmp_18);
     };
     ({ emplace_self_reads_12((self_values.as_pointer()), (self_pairs.as_pointer())) });
     {

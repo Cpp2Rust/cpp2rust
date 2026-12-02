@@ -112,21 +112,12 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 6));
     let vec_: Value<Vec<MoveOnly>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let __tmp_1: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        match ({
-            MoveOnlyImpl::construct(&__tmp_1.as_pointer(), { 7 });
-            __tmp_1.as_pointer()
-        },)
-        {
-            (__tmp_0,) => {
-                let __a1 = {
-                    let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                    MoveConstructible::move_constructor(&__v.as_pointer(), { (__tmp_0).clone() });
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                };
-                (*vec_.borrow_mut()).push(__a1)
-            }
-        }
+        let __a1 = {
+            let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+            MoveOnlyImpl::construct(&__v.as_pointer(), { 7 });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
+        (*vec_.borrow_mut()).push(__a1)
     };
     let d: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
     MoveOnlyImpl::construct(&d.as_pointer(), { 8 });

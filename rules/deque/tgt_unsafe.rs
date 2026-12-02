@@ -39,7 +39,7 @@ fn f3<T1>(a0: Vec<T1>) -> bool {
 }
 
 unsafe fn f4<T1: MoveConstructibleUnsafe>(a0: &mut Vec<T1>, a1: &mut T1) {
-    a0.push(move_constructed_unsafe(&raw mut *a1))
+    a0.push(move_constructed_unsafe(&mut *a1))
 }
 
 fn f5<T1>(a0: &mut Vec<T1>) -> T1 {
@@ -54,8 +54,8 @@ fn f8<T1: Clone>(a0: Vec<T1>) -> Vec<T1> {
     a0.clone()
 }
 
-fn f9<T1>(a0: &mut Vec<T1>) -> Vec<T1> {
-    std::mem::take(&mut *a0)
+unsafe fn f9<T1>(a0: &mut Vec<T1>) -> Vec<T1> {
+    move_constructed_unsafe(&mut *a0)
 }
 
 fn f10<T1: Clone>(a0: &mut Vec<T1>, a1: Vec<T1>) -> &mut Vec<T1> {
@@ -63,8 +63,8 @@ fn f10<T1: Clone>(a0: &mut Vec<T1>, a1: Vec<T1>) -> &mut Vec<T1> {
     a0
 }
 
-fn f11<'a, T1>(a0: &'a mut Vec<T1>, a1: &mut Vec<T1>) -> &'a mut Vec<T1> {
-    *a0 = std::mem::take(&mut *a1);
+unsafe fn f11<'a, T1>(a0: &'a mut Vec<T1>, a1: &mut Vec<T1>) -> &'a mut Vec<T1> {
+    *a0 = move_constructed_unsafe(&mut *a1);
     a0
 }
 

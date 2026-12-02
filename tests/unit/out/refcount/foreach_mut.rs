@@ -44,23 +44,17 @@ fn main_0() -> i32 {
         sum += (x.read());
     }
     let v2: Value<Vec<Ptr<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    match (Rc::new(RefCell::new((v1.decay().offset(0_usize)))).as_pointer(),) {
-        (__tmp_0,) => {
-            let __a1 = (__tmp_0.read());
-            (*v2.borrow_mut()).push(__a1)
-        }
+    {
+        let __a1 = (v1.decay().offset(0_usize));
+        (*v2.borrow_mut()).push(__a1)
     };
-    match (Rc::new(RefCell::new((v1.decay().offset(1_usize)))).as_pointer(),) {
-        (__tmp_1,) => {
-            let __a1 = (__tmp_1.read());
-            (*v2.borrow_mut()).push(__a1)
-        }
+    {
+        let __a1 = (v1.decay().offset(1_usize));
+        (*v2.borrow_mut()).push(__a1)
     };
-    match (Rc::new(RefCell::new((v1.decay().offset(2_usize)))).as_pointer(),) {
-        (__tmp_2,) => {
-            let __a1 = (__tmp_2.read());
-            (*v2.borrow_mut()).push(__a1)
-        }
+    {
+        let __a1 = (v1.decay().offset(2_usize));
+        (*v2.borrow_mut()).push(__a1)
     };
     'loop_: for p in IterRange::new(v2.decay().begin(), v2.decay().end()) {
         let mut p: Ptr<i32> = (p.iter_deref().read());

@@ -135,17 +135,13 @@ fn main_0() -> i32 {
     q.x = 0;
     assert!((vec_elem!(h.as_pointer(), points, 0_usize).with(|__s| __s.x) == 7));
     let grid: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    match (Rc::new(RefCell::new(vec![0; 3_usize])).as_pointer(),) {
-        (__tmp_0,) => {
-            let __a1 = __tmp_0.with_mut(std::mem::take);
-            (*grid.borrow_mut()).push(__a1)
-        }
+    {
+        let __a1 = vec![0; 3_usize];
+        (*grid.borrow_mut()).push(__a1)
     };
-    match (Rc::new(RefCell::new(vec![0; 3_usize])).as_pointer(),) {
-        (__tmp_1,) => {
-            let __a1 = __tmp_1.with_mut(std::mem::take);
-            (*grid.borrow_mut()).push(__a1)
-        }
+    {
+        let __a1 = vec![0; 3_usize];
+        (*grid.borrow_mut()).push(__a1)
     };
     index!(elem!(grid.decay(), 1_usize), 2_usize).write(8);
     assert!(

@@ -37,11 +37,11 @@ fn f13<T1: Clone, T2: Clone>(a0: &mut (T1, T2), a1: (T1, T2)) -> &mut (T1, T2) {
     a0
 }
 
-unsafe fn f14<'a, T1: MoveConstructibleUnsafe, T2: MoveConstructibleUnsafe>(a0: &'a mut (T1, T2), a1: &mut (T1, T2)) -> &'a mut (T1, T2) {
-    *a0 = (
-        move_constructed_unsafe(&raw mut (*a1).0),
-        move_constructed_unsafe(&raw mut (*a1).1),
-    );
+unsafe fn f14<'a, T1, T2>(a0: &'a mut (T1, T2), a1: &mut (T1, T2)) -> &'a mut (T1, T2)
+where
+    (T1, T2): MoveConstructibleUnsafe,
+{
+    *a0 = move_constructed_unsafe(&mut *a1);
     a0
 }
 

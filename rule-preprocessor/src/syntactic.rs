@@ -309,9 +309,14 @@ impl<'a> FragmentCtx<'a> {
                 if param.is_mut_ref && self.text_buf.ends_with('*') {
                     self.text_buf.pop();
                 }
-                if param.is_mut_ref && self.text_buf.ends_with("std::mem::take(&mut ") {
-                    self.text_buf
-                        .truncate(self.text_buf.len() - "std::mem::take(&mut ".len());
+                let take = if param.is_refcount_pointer {
+                    "move_constructed(&"
+                } else {
+                    "move_constructed_unsafe(&mut "
+                };
+                if (param.is_refcount_pointer || param.is_mut_ref) && self.text_buf.ends_with(take)
+                {
+                    self.text_buf.truncate(self.text_buf.len() - take.len());
                     self.pending_close_parens += 1;
                     access = Access::Unknown;
                 }

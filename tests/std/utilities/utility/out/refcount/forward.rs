@@ -46,17 +46,14 @@ pub fn test_1() {
     assert!((assigned.x == 3) && (assigned.y == 4));
     assert!((other.x == 3) && (other.y == 4));
     let mut points: Vec<p9_move_trivially_copyable_Point> = Vec::new();
-    let element: Value<p9_move_trivially_copyable_Point> =
-        Rc::new(RefCell::new(p9_move_trivially_copyable_Point {
-            x: 5,
-            y: 6,
-        }));
+    let mut element: p9_move_trivially_copyable_Point =
+        p9_move_trivially_copyable_Point { x: 5, y: 6 };
     {
-        let __a1 = ({ (*element.borrow()) });
+        let __a1 = element;
         points.push(__a1)
     };
     assert!((points[0_usize].x == 5) && (points[0_usize].y == 6));
-    assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
+    assert!((element.x == 5) && (element.y == 6));
 }
 #[derive(
     Record,
