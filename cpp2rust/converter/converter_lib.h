@@ -158,6 +158,10 @@ inline constexpr RecordTrait kDestructible{
     "destroy",
     {"Destructible", "fn destroy(this: &Ptr<Self>)", "this"},
     {"DestructibleUnsafe", "unsafe fn destroy(&mut self)", "&mut *self"}};
+inline constexpr RecordTrait kTriviallyDefaultConstructible{
+    nullptr,
+    {"TriviallyDefaultConstructible"},
+    {"TriviallyDefaultConstructibleUnsafe"}};
 inline constexpr RecordTrait kDefaultInitializable{
     nullptr, {"DefaultInitializable"}, {"DefaultInitializableUnsafe"}};
 inline constexpr RecordTrait kMovable{nullptr, {"Movable"}, {"MovableUnsafe"}};

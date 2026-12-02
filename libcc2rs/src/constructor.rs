@@ -56,6 +56,8 @@ pub trait Swappable: Sized {
     fn swap(this: &Ptr<Self>, other: Ptr<Self>);
 }
 
+pub trait TriviallyDefaultConstructible: DefaultConstructible {}
+
 pub trait DefaultInitializable: DefaultConstructible + Destructible {}
 
 impl<T: DefaultConstructible + Destructible> DefaultInitializable for T {}
@@ -150,6 +152,8 @@ pub trait SwappableUnsafe {
     /// `other` must point to a live value.
     unsafe fn swap(&mut self, other: *mut Self);
 }
+
+pub trait TriviallyDefaultConstructibleUnsafe: DefaultConstructibleUnsafe {}
 
 pub trait DefaultInitializableUnsafe: DefaultConstructibleUnsafe + DestructibleUnsafe {}
 
@@ -439,28 +443,6 @@ macro_rules! impl_move_by_take {
 }
 pub(crate) use impl_move_by_take;
 
-macro_rules! impl_default_by_default {
-    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param),*> $crate::DefaultConstructible for $ty
-        where
-            $ty: Default + $crate::ByteRepr,
-        {
-            fn default_constructor(this: &$crate::Ptr<Self>) {
-                this.write(Self::default());
-            }
-        }
-
-        impl<$($param),*> $crate::DefaultConstructibleUnsafe for $ty
-        where
-            $ty: Default,
-        {
-            unsafe fn default_constructor(&mut self) {
-                unsafe { std::ptr::write(self, Self::default()) }
-            }
-        }
-    )*};
-}
-
 macro_rules! impl_default_by_zeroed {
     ($($ty:ty),* $(,)?) => {$(
         impl $crate::DefaultConstructibleUnsafe for $ty {
@@ -468,11 +450,39 @@ macro_rules! impl_default_by_zeroed {
                 unsafe { std::ptr::write(self, std::mem::zeroed()) }
             }
         }
+
+        impl $crate::TriviallyDefaultConstructibleUnsafe for $ty {}
     )*};
 }
 pub(crate) use impl_default_by_zeroed;
 
-impl_default_by_default!(
+macro_rules! impl_trivially_default_constructible {
+    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param),*> DefaultConstructible for $ty
+        where
+            $ty: Default + ByteRepr,
+        {
+            fn default_constructor(this: &Ptr<Self>) {
+                this.write(Self::default());
+            }
+        }
+
+        impl<$($param),*> TriviallyDefaultConstructible for $ty where $ty: Default + ByteRepr {}
+
+        impl<$($param),*> DefaultConstructibleUnsafe for $ty
+        where
+            $ty: Default,
+        {
+            unsafe fn default_constructor(&mut self) {
+                unsafe { std::ptr::write(self, Self::default()) }
+            }
+        }
+
+        impl<$($param),*> TriviallyDefaultConstructibleUnsafe for $ty where $ty: Default {}
+    )*};
+}
+
+impl_trivially_default_constructible!(
     <> (),
     <> bool,
     <> i8,
@@ -491,10 +501,22 @@ impl_default_by_default!(
     <> f64,
     <> AnyPtr,
     <T> Ptr<T>,
-    <T> Option<T>,
-    <T> Vec<T>,
-    <K, V> std::collections::BTreeMap<K, V>,
 );
+
+impl<T: FnSig> TriviallyDefaultConstructible for FnPtr<T> {}
+
+impl<T: FnSig> TriviallyDefaultConstructibleUnsafe for FnPtr<T> {}
+
+impl<T: TriviallyDefaultConstructible + ByteRepr> TriviallyDefaultConstructible for Box<[T]> {}
+
+impl<T: TriviallyDefaultConstructibleUnsafe, const N: usize> TriviallyDefaultConstructibleUnsafe
+    for [T; N]
+{
+}
+
+impl<T> TriviallyDefaultConstructibleUnsafe for *mut T {}
+
+impl<T> TriviallyDefaultConstructibleUnsafe for *const T {}
 
 impl<T: FnSig> DefaultConstructible for FnPtr<T> {
     fn default_constructor(this: &Ptr<Self>) {

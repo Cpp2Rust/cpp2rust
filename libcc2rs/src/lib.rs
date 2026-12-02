@@ -54,8 +54,8 @@ pub use constructor::{
     MoveConstructible, MoveConstructibleUnsafe, Swappable, SwappableUnsafe,
     TriviallyCopyAssignable, TriviallyCopyAssignableUnsafe, TriviallyCopyConstructible,
     TriviallyCopyConstructibleUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
-    TriviallyMoveAssignable, TriviallyMoveAssignableUnsafe, TriviallyMoveConstructible,
-    TriviallyMoveConstructibleUnsafe,
+    TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, TriviallyMoveAssignable,
+    TriviallyMoveAssignableUnsafe, TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe,
 };
 
 mod cmp;
@@ -126,6 +126,7 @@ pub use libcc2rs_macros::{
     DefaultConstructibleUnsafe, DefaultInitializable, DefaultInitializableUnsafe, Destructible,
     DestructibleUnsafe, FnPtrArg, Memberwise, MemberwiseUnsafe, Movable, MovableUnsafe,
     MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record,
-    Swappable, SwappableUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe, VaArg,
-    ZeroInitialization, ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe, switch,
+    Swappable, SwappableUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
+    TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, VaArg, ZeroInitialization,
+    ZeroInitializationUnsafe, goto, goto_block, lambda, lambda_unsafe, switch,
 };

@@ -1,11 +1,13 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::DefaultConstructible;
+use crate::TriviallyDefaultConstructible;
 use crate::{ByteRepr, CChar, In6Addr, InAddr, Ptr, Record, TriviallyCopyable, ZeroInitialization};
 
 // The fields are at the offsets of the byte representation below.
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
+)]
 #[byte_size(16)]
 pub struct Sockaddr {
     #[offset(0)]
@@ -16,7 +18,9 @@ pub struct Sockaddr {
     pub sa_data: Box<[i8]>,
 }
 
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
+)]
 #[byte_size(16)]
 pub struct SockaddrIn {
     #[offset(0)]
@@ -32,7 +36,13 @@ pub struct SockaddrIn {
 }
 
 #[derive(
-    Clone, Default, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable,
+    Clone,
+    Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
 )]
 #[byte_size(28)]
 pub struct SockaddrIn6 {
@@ -48,7 +58,9 @@ pub struct SockaddrIn6 {
     pub sin6_scope_id: u32,
 }
 
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
+)]
 #[byte_size(110)]
 pub struct SockaddrUn {
     #[offset(0)]
@@ -59,7 +71,9 @@ pub struct SockaddrUn {
     pub sun_path: Box<[i8]>,
 }
 
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
+)]
 #[byte_size(128)]
 pub struct SockaddrStorage {
     #[offset(0)]

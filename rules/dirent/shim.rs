@@ -1,12 +1,14 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::DefaultConstructible;
+use crate::TriviallyDefaultConstructible;
 use crate::{ByteRepr, Record, TriviallyCopyable, ZeroInitialization, size_of_field};
 use std::cell::Cell;
 use std::mem::{offset_of, size_of};
 
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
+)]
 #[byte_size(size_of::<::libc::dirent>())]
 pub struct Dirent {
     #[offset(offset_of!(::libc::dirent, d_ino))]

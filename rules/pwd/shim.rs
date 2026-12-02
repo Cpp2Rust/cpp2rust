@@ -1,12 +1,18 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::DefaultConstructible;
+use crate::TriviallyDefaultConstructible;
 use crate::{ByteRepr, Ptr, Record, TriviallyCopyable, ZeroInitialization};
 use std::mem::{offset_of, size_of};
 
 #[derive(
-    Clone, Default, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable,
+    Clone,
+    Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
 )]
 #[byte_size(size_of::<::libc::passwd>())]
 pub struct Passwd {

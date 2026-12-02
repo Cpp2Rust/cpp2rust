@@ -5811,7 +5811,13 @@ void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
                                        provided_trait->refcount.name);
     }
   };
-  bool derives_default = !implements(&kDefaultConstructible) &&
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  bool trivial_default = !cxx || cxx->hasTrivialDefaultConstructor();
+  if (trivial_default) {
+    attrs.emplace_back(GetCopyOrMoveTraitName(kTriviallyDefaultConstructible));
+  }
+  bool derives_default = !trivial_default &&
+                         !implements(&kDefaultConstructible) &&
                          !GetConvertedDefaultConstructor(decl);
   bool derives_destructible =
       !implements(&kDestructible) && !RecordDerivesTriviallyCopyable(decl);

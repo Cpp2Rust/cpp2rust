@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::DefaultConstructible;
+use crate::TriviallyDefaultConstructible;
 use crate::{
     ByteRepr, Ptr, Record, Sockaddr, SockaddrIn, SockaddrIn6, SockaddrStorage, TriviallyCopyable,
     ZeroInitialization,
@@ -9,7 +9,13 @@ use crate::{
 use std::mem::{offset_of, size_of};
 
 #[derive(
-    Clone, Default, Record, ByteRepr, ZeroInitialization, DefaultConstructible, TriviallyCopyable,
+    Clone,
+    Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
 )]
 #[byte_size(size_of::<::libc::ifaddrs>())]
 pub struct Ifaddrs {

@@ -609,13 +609,11 @@ static bool IsTranslatedCopyAssignment(const clang::CXXMethodDecl *method);
 
 static bool IsTranslatedMoveAssignment(const clang::CXXMethodDecl *method);
 
-static bool IsConvertibleImplicitMemberParent(const clang::CXXRecordDecl *decl);
-
 static bool IsTranslatedSpecialMember(const clang::CXXMethodDecl *method) {
   if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method)) {
     if (ctor->isDefaultConstructor()) {
-      return !ctor->isUserProvided() && !ctor->getParent()->isUnion() &&
-             IsConvertibleImplicitMemberParent(ctor->getParent());
+      return !ctor->getParent()->isUnion() &&
+             IsConvertibleDefaultConstructor(ctor);
     }
     return IsConvertibleCopyOrMoveConstructor(ctor);
   }
@@ -667,7 +665,7 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
 
 bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method) {
   if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
-      ctor && ctor->isDefaultConstructor() && !ctor->isTrivial()) {
+      ctor && ctor->isDefaultConstructor()) {
     return false;
   }
   return !method->isUserProvided() && GetRecordTrait(method);
