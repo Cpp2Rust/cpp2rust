@@ -104,7 +104,15 @@ fn main_0() -> i32 {
         __tmp_6
     };
     printf!(b"snapshot value=%ld state=%d\n", result, (*calls.borrow()));
-    printf!(b"pure n=%zu value=%ld\n", 1, 10_i64);
+    (*calls.borrow_mut()) = 0;
+    result = 1_i64;
+    printf!(
+        b"pure n=%zu value=%ld folded=%ld calls=%d\n",
+        1,
+        10_i64,
+        result,
+        (*calls.borrow())
+    );
     0
 }
 pub fn __cpp2rust_init_globals() {

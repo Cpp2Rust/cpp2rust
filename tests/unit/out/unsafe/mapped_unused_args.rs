@@ -114,11 +114,15 @@ unsafe fn main_0() -> i32 {
             (calls),
         )
     });
+    calls = 0;
+    result = 1_i64;
     (unsafe {
         libc::printf(
-            c"pure n=%zu value=%ld\n".as_ptr() as *const libc::c_char,
+            c"pure n=%zu value=%ld folded=%ld calls=%d\n".as_ptr() as *const libc::c_char,
             (1),
             (10_i64),
+            (result),
+            (calls),
         )
     });
     0

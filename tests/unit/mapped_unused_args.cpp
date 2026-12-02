@@ -55,5 +55,8 @@ int main() {
   calls = 2;
   result = __builtin_expect(read_calls(&calls), bump(&calls, 2));
   std::printf("snapshot value=%ld state=%d\n", result, calls);
-  std::printf("pure n=%zu value=%ld\n", a.size(), __builtin_expect(10, 1));
+  calls = 0;
+  result = __builtin_expect(1, ++calls);
+  std::printf("pure n=%zu value=%ld folded=%ld calls=%d\n", a.size(),
+              __builtin_expect(10, 1), result, calls);
 }
