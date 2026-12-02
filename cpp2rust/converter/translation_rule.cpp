@@ -365,6 +365,7 @@ ExprRule::argsToBind(clang::ASTContext &ctx, const clang::Expr *expr,
   bool right_to_left = op && op->isAssignmentOp();
   std::vector<bool> bind(args.size());
   bool bind_rest = false;
+  bool bind_before_unused = false;
   unsigned next_first = position;
   bool init_args = usesInit();
   auto num_args =
@@ -377,16 +378,40 @@ ExprRule::argsToBind(clang::ASTContext &ctx, const clang::Expr *expr,
       continue;
     }
     if (arg->HasSideEffects(ctx)) {
+      if (uses[i] == 0) {
+        // A constexpr constructor need not have runtime side effects.
+        clang::Expr::EvalResult result;
+        if (!arg->isValueDependent() && arg->EvaluateAsRValue(result, ctx) &&
+            !result.HasSideEffects && !result.HasUndefinedBehavior) {
+          continue;
+        }
+        // Match Clang's folding of constant builtins, which can ignore an
+        // unused operand. Evaluate in runtime, not constant, context.
+        auto *call = clang::dyn_cast<clang::CallExpr>(expr);
+        clang::Expr::EvalResult call_result;
+        if (call && call->getBuiltinCallee() && call->isPRValue() &&
+            !call->isValueDependent() &&
+            call->EvaluateAsRValue(call_result, ctx) &&
+            !call_result.HasSideEffects &&
+            (call_result.Val.isInt() || call_result.Val.isFloat())) {
+          continue;
+        }
+      }
+      bind_before_unused |= uses[i] == 0;
       // A temporary that a reference parameter is bound to would be
       // materialized before the call, out of order.
       bind_rest |=
-          uses[i] > 1 ||
+          uses[i] != 1 ||
           (i < params.size() && takesTemporaryAddress(ctx, expr, i, arg)) ||
           (uses[i] == 1 && first[i] > next_first);
       bind[i] = bind_rest;
       if (uses[i] == 1) {
         next_first = std::min(next_first, first[i]);
       }
+    } else if (bind_before_unused && uses[i] != 0) {
+      // Capture earlier values and places before an omitted operand changes
+      // what they would read or select.
+      bind[i] = true;
     } else if (uses[i] > 1 && arg->isPRValue() && !arg->isEvaluatable(ctx) &&
                !clang::isa<clang::DeclRefExpr>(arg->IgnoreParenLValueCasts())) {
       // A value computed from others is not computed again, nor before the

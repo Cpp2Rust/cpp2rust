@@ -6480,9 +6480,18 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
 
   // Bindings in a global initializer are local to the expansion too.
   clang::DeclContext *binding_context = curr_function_;
-  if (!binding_context && tgt_ir->usesInit()) {
-    binding_context = clang::BlockDecl::Create(
-        ctx_, ctx_.getTranslationUnitDecl(), expr->getExprLoc());
+  if (!binding_context) {
+    auto unused_bind = bind;
+    TranslationRule::AnyFragment(tgt_ir->body, [&](const auto &frag) {
+      if (auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&frag)) {
+        unused_bind[ph->n] = false;
+      }
+      return false;
+    });
+    if (tgt_ir->usesInit() || llvm::is_contained(unused_bind, true)) {
+      binding_context = clang::BlockDecl::Create(
+          ctx_, ctx_.getTranslationUnitDecl(), expr->getExprLoc());
+    }
   }
 
   for (size_t i = 0; binding_context && i < all_args.size(); ++i) {
