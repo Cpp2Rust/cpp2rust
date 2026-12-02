@@ -68,11 +68,10 @@ impl Clone for Movable {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(48)]
 pub struct Holder {
     #[offset(0)]
@@ -104,8 +103,11 @@ fn main_0() -> i32 {
         xs: Vec::from([1, 2, 3]),
         ys: Vec::from([4, 5]),
     }));
-    let __decomp_3: Value<Holder> =
-        Rc::new(RefCell::new(({ HolderImpl::extract(&h.as_pointer()) })));
+    let __decomp_3: Value<Holder> = Rc::new(RefCell::new({
+        let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+        ({ HolderImpl::extract(&h.as_pointer(), Ptr::clone(&__v.as_pointer())) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!(({ ((*__decomp_3.borrow()).xs.len() == 3_usize) }));
     assert!(({ ((*__decomp_3.borrow()).ys.len() == 2_usize) }));
     assert!(((elem!(field_ref!(__decomp_3.as_pointer(), xs).decay(), 2_usize).read()) == 3));
@@ -115,14 +117,15 @@ fn main_0() -> i32 {
     return 0;
 }
 pub trait HolderImpl {
-    fn extract(&self) -> Holder;
+    fn extract(&self, this: Ptr<Holder>);
 }
 impl HolderImpl for Ptr<Holder> {
-    fn extract(&self) -> Holder {
-        return Holder {
+    fn extract(&self, this: Ptr<Holder>) {
+        this.write(Holder {
             xs: field!((*self), xs).with_mut(std::mem::take),
             ys: field!((*self), ys).with_mut(std::mem::take),
-        };
+        });
+        return;
     }
 }
 pub trait MovableImpl {

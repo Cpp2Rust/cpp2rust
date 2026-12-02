@@ -139,14 +139,11 @@ impl Clone for NoexceptMove {
 pub fn by_value_0(mut m: MoveOnly) -> i32 {
     return m.v;
 }
-pub fn make_1(mut v: i32) -> MoveOnly {
+pub fn make_1(this: Ptr<MoveOnly>, mut v: i32) {
     let m: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
     MoveOnlyImpl::construct(&m.as_pointer(), { v });
-    return {
-        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    MoveConstructible::move_constructor(&this, { m.as_pointer() });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -167,7 +164,8 @@ fn main_0() -> i32 {
     MoveConstructible::move_constructor(&d.as_pointer(), { c.as_pointer() });
     assert!(({ (*d.borrow()).v } == 1));
     assert!(({ (*c.borrow()).v } == 0));
-    let e: Value<MoveOnly> = Rc::new(RefCell::new(({ make_1(5) })));
+    let e: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+    ({ make_1(Ptr::clone(&e.as_pointer()), 5) });
     assert!(({ (*e.borrow()).v } == 5));
     assert!(
         (({

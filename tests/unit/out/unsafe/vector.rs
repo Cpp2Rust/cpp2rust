@@ -23,11 +23,10 @@ pub unsafe fn copy_0(mut copy_vector: Vec<i32>) {}
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct Foo {
     pub a: Vec<i32>,
     pub b: Vec<i32>,

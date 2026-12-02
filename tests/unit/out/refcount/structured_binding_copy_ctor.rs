@@ -46,12 +46,9 @@ impl Clone for Counted {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-pub fn make_counted_1() -> Counted {
-    return {
-        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CountedImpl::construct(&__v.as_pointer(), { 5 }, { 6 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+pub fn make_counted_1(this: Ptr<Counted>) {
+    CountedImpl::construct(&this, { 5 }, { 6 });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -75,7 +72,11 @@ fn main_0() -> i32 {
     let __decomp_4: Ptr<Counted> = s.as_pointer();
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
     assert!((__decomp_4.with(|__s| __s.x) == 1));
-    let __decomp_5: Value<Counted> = Rc::new(RefCell::new(({ make_counted_1() })));
+    let __decomp_5: Value<Counted> = Rc::new(RefCell::new({
+        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+        ({ make_counted_1(Ptr::clone(&__v.as_pointer())) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
     assert!(({ (*__decomp_5.borrow()).x } == 5));
     assert!(({ (*__decomp_5.borrow()).y } == 6));

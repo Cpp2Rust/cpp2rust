@@ -64,14 +64,11 @@ impl Default for ConstMoveAssign {
         }
     }
 }
-pub unsafe fn make_0(mut v: i32) -> MoveOnly {
+pub unsafe fn make_0(this: *mut MoveOnly, mut v: i32) {
     let mut m: MoveOnly = <MoveOnly>::zero_init();
     MoveOnly::construct(&mut m, { v });
-    return {
-        let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
-        __v
-    };
+    MoveConstructibleUnsafe::move_constructor(&mut *this, { &mut m });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -90,11 +87,8 @@ unsafe fn main_0() -> i32 {
     assert!(((a.v) == (2)));
     assert!(((b.v) == (0)));
     (unsafe {
-        let mut _o: MoveOnly = {
-            let mut __v: MoveOnly = <MoveOnly>::zero_init();
-            MoveOnly::construct(&mut __v, { 3 });
-            __v
-        };
+        let mut _o: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::construct(&mut _o, { 3 });
         MoveAssignableUnsafe::move_assign(&mut b, &mut _o)
     });
     (unsafe {
@@ -105,16 +99,14 @@ unsafe fn main_0() -> i32 {
     });
     assert!((((b.v) == (0)) && ((a.v) == (0))) && ((c.v) == (3)));
     (unsafe {
-        let mut _o: MoveOnly = {
-            let mut __v: MoveOnly = <MoveOnly>::zero_init();
-            MoveOnly::construct(&mut __v, { 5 });
-            __v
-        };
+        let mut _o: MoveOnly = <MoveOnly>::zero_init();
+        MoveOnly::construct(&mut _o, { 5 });
         MoveAssignableUnsafe::move_assign(&mut a, &mut _o)
     });
     assert!(((a.v) == (5)));
     (unsafe {
-        let mut _o: MoveOnly = (unsafe { make_0(6) });
+        let mut _o: MoveOnly = <MoveOnly>::zero_init();
+        (unsafe { make_0(&mut _o, 6) });
         MoveAssignableUnsafe::move_assign(&mut a, &mut _o)
     });
     assert!(((a.v) == (6)));

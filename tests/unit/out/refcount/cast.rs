@@ -66,11 +66,10 @@ impl Default for Grid {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(32)]
 pub struct Bag {
     #[offset(0)]

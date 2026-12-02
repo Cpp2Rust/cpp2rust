@@ -656,13 +656,9 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_13: Value<Item>;
+        let __tmp_13: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
         match ({
-            __tmp_13 = Rc::new(RefCell::new({
-                let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                ItemImpl::construct_1(&__v.as_pointer(), { 30 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            ItemImpl::construct_1(&__tmp_13.as_pointer(), { 30 });
             __tmp_13.as_pointer()
         },)
         {
@@ -702,13 +698,9 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        let __tmp_15: Value<Item>;
+        let __tmp_15: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
         match ({
-            __tmp_15 = Rc::new(RefCell::new({
-                let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                ItemImpl::construct_1(&__v.as_pointer(), { 40 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            ItemImpl::construct_1(&__tmp_15.as_pointer(), { 40 });
             __tmp_15.as_pointer()
         },)
         {

@@ -99,9 +99,18 @@ impl Default for RefQualified {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Memberwise, Movable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    Swappable,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Holder {
     #[offset(0)]
@@ -161,9 +170,18 @@ impl Clone for CopyCounted {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Memberwise, Movable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    Swappable,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 #[byte_size(12)]
 pub struct HasCopyCounted {
     #[offset(0)]
@@ -240,11 +258,8 @@ fn main_0() -> i32 {
     ({ CopyAssignable::copy_assign(&a.as_pointer(), a.as_pointer()) });
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
     ({
-        let _o: Value<Partial> = Rc::new(RefCell::new({
-            let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-            PartialImpl::construct(&__v.as_pointer(), { 9 }, { 900 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _o: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
+        PartialImpl::construct(&_o.as_pointer(), { 9 }, { 900 });
         CopyAssignable::copy_assign(&a.as_pointer(), _o.as_pointer())
     });
     assert!(({ (*a.borrow()).v } == 9) && ({ (*a.borrow()).keep } == 100));

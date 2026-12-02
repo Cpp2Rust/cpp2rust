@@ -30,11 +30,10 @@ pub struct Writer {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct JPEGData {
     pub com_data: Vec<Vec<u8>>,
     pub app_data: Vec<Vec<u8>>,
@@ -219,11 +218,10 @@ pub unsafe fn emplace_ref_self_read_13(values: *mut Vec<i64>) -> *mut i64 {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct Bytes {
     pub v: Vec<Vec<u8>>,
     pub b: [u8; 3],

@@ -37,11 +37,10 @@ impl S {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct T {
     pub v: Vec<i32>,
 }

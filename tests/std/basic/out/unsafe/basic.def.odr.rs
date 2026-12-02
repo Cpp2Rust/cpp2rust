@@ -419,10 +419,11 @@ pub unsafe fn test_19() {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     #[destroy]
     pub a: LifetimeTracked,
@@ -472,9 +473,10 @@ pub unsafe fn test_20() {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     #[destroy]
     pub x: LifetimeTracked,
@@ -534,10 +536,11 @@ pub unsafe fn test_22() {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     #[destroy]
     pub x: LifetimeTracked,
@@ -591,7 +594,16 @@ pub unsafe fn test_26() {
 }
 pub static mut t_ctors_27: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MovableUnsafe,
+)]
+#[memberwise(copy_assign)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     pub unsafe fn construct(&mut self) {
@@ -624,7 +636,15 @@ pub unsafe fn test_28() {
 pub static mut ctor_calls_29: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
+#[derive(
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+)]
+#[memberwise(copy_assign)]
 pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     pub value: i32,
 }
@@ -694,9 +714,13 @@ impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     FnPtrArg,
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
-    CopyableUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
     Default,
 )]
+#[memberwise(copy_assign, move_assign)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     pub m: p9_unused_implicit_assignment_HasUndefinedCopyAssignment,
 }
@@ -843,13 +867,6 @@ impl CopyConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor
     unsafe fn copy_constructor(&mut self, _: *const Self) {
         unreachable!(
             "p9_unused_copy_constructor_HasUndefinedCopyCtor::copy_constructor is never defined"
-        )
-    }
-}
-impl MoveConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    unsafe fn move_constructor(&mut self, _: *mut Self) {
-        unreachable!(
-            "p9_unused_copy_constructor_HasUndefinedCopyCtor::move_constructor is never defined"
         )
     }
 }

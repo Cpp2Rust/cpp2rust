@@ -122,26 +122,29 @@ fn main_0() -> i32 {
     let h: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     assert!(({ (({ (*h.borrow()).call() }) == 11) }));
     let mut returned: i32 = {
-        ({
-            lambda!(
-                {
-                    let c: Value<Counted> = Rc::new(RefCell::new({
-                        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                        CopyConstructible::copy_constructor(&__v.as_pointer(), { c.as_pointer() });
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    }));
-                },
-                || -> Counted {
-                    return {
-                        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                        CopyConstructible::copy_constructor(&__v.as_pointer(), { c.as_pointer() });
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    };
-                }
-            )
-            .call()
-        })
-        .copies
+        let __tmp_0: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+        {
+            ({
+                lambda!(
+                    {
+                        let c: Value<Counted> = Rc::new(RefCell::new({
+                            let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+                            CopyConstructible::copy_constructor(&__v.as_pointer(), {
+                                c.as_pointer()
+                            });
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }));
+                    },
+                    |this: Ptr<Counted>| {
+                        CopyConstructible::copy_constructor(&this, { c.as_pointer() });
+                        return;
+                    }
+                )
+                .call(Ptr::clone(&__tmp_0.as_pointer()))
+            });
+            __tmp_0.as_pointer()
+        }
+        .with(|__s| __s.copies)
     };
     assert!((returned == 2));
     let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(

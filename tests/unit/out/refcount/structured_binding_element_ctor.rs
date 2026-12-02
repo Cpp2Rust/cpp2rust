@@ -76,8 +76,8 @@ pub struct Two {
     #[byte_size(4)]
     pub b: Elem,
 }
-pub fn make_two_2() -> Two {
-    return Two {
+pub fn make_two_2(this: Ptr<Two>) {
+    this.write(Two {
         a: {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
             ElemImpl::construct(&__v.as_pointer(), { 1 });
@@ -88,7 +88,8 @@ pub fn make_two_2() -> Two {
             ElemImpl::construct(&__v.as_pointer(), { 2 });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
-    };
+    });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -134,7 +135,11 @@ fn main_0() -> i32 {
     assert!(({ (*t.borrow()).a.v } == -1_i32));
     let mut before_copies: i32 = copies_0.with(|rc| *rc.borrow());
     let mut before_moves: i32 = moves_1.with(|rc| *rc.borrow());
-    let __decomp_6: Value<Two> = Rc::new(RefCell::new(({ make_two_2() })));
+    let __decomp_6: Value<Two> = Rc::new(RefCell::new({
+        let __v: Value<Two> = Rc::new(RefCell::new(<Two>::zero_init()));
+        ({ make_two_2(Ptr::clone(&__v.as_pointer())) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     assert!((copies_0.with(|rc| *rc.borrow()) == before_copies));
     assert!((moves_1.with(|rc| *rc.borrow()) == before_moves));
     assert!(({ (*__decomp_6.borrow()).a.v } == 1));

@@ -101,19 +101,13 @@ pub fn forward_twice_4(x: Ptr<Tracked>) -> Overload {
 pub fn forward_twice_5(x: Ptr<Tracked>) -> Overload {
     return ({ forward_once_3((x).clone()) });
 }
-pub fn forward_into_ctor_6(x: Ptr<Tracked>) -> Holder {
-    return {
-        let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-        HolderImpl::construct_1(&__v.as_pointer(), { (x).clone() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+pub fn forward_into_ctor_6(this: Ptr<Holder>, x: Ptr<Tracked>) {
+    HolderImpl::construct_1(&this, { (x).clone() });
+    return;
 }
-pub fn forward_into_ctor_7(x: Ptr<Tracked>) -> Holder {
-    return {
-        let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-        HolderImpl::construct_2(&__v.as_pointer(), { (x).clone() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+pub fn forward_into_ctor_7(this: Ptr<Holder>, x: Ptr<Tracked>) {
+    HolderImpl::construct_2(&this, { (x).clone() });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -128,11 +122,8 @@ fn main_0() -> i32 {
     assert!(({ (*lvalue.borrow()).v } == 7));
     assert!(
         ((({
-            let _x: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 8 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_x.as_pointer(), { 8 });
             forward_once_3(_x.as_pointer())
         }) as i32)
             == (Overload_kRvalueOverload as i32))
@@ -146,33 +137,29 @@ fn main_0() -> i32 {
     assert!(({ (*relayed.borrow()).v } == 9));
     assert!(
         ((({
-            let _x: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 10 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_x.as_pointer(), { 10 });
             forward_twice_5(_x.as_pointer())
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
     let kept: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
     TrackedImpl::construct(&kept.as_pointer(), { 11 });
-    let mut from_lvalue: Holder = ({ forward_into_ctor_6(kept.as_pointer()) });
-    assert!((from_lvalue.t.v == 11));
-    assert!((from_lvalue.t.copies == 1));
-    assert!((from_lvalue.t.moves == 0));
+    let from_lvalue: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+    ({ forward_into_ctor_6(Ptr::clone(&from_lvalue.as_pointer()), kept.as_pointer()) });
+    assert!(({ (*from_lvalue.borrow()).t.v } == 11));
+    assert!(({ (*from_lvalue.borrow()).t.copies } == 1));
+    assert!(({ (*from_lvalue.borrow()).t.moves } == 0));
     assert!(({ (*kept.borrow()).v } == 11));
-    let mut from_rvalue: Holder = ({
-        let _x: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct(&__v.as_pointer(), { 12 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        forward_into_ctor_7(_x.as_pointer())
+    let from_rvalue: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+    ({
+        let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct(&_x.as_pointer(), { 12 });
+        forward_into_ctor_7(Ptr::clone(&from_rvalue.as_pointer()), _x.as_pointer())
     });
-    assert!((from_rvalue.t.v == 12));
-    assert!((from_rvalue.t.copies == 0));
-    assert!((from_rvalue.t.moves == 1));
+    assert!(({ (*from_rvalue.borrow()).t.v } == 12));
+    assert!(({ (*from_rvalue.borrow()).t.copies } == 0));
+    assert!(({ (*from_rvalue.borrow()).t.moves } == 1));
     return 0;
 }
 pub trait HolderImpl {

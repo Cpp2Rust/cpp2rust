@@ -713,7 +713,7 @@ bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor) {
 static bool HasFieldWithDefaultConstructor(const clang::CXXRecordDecl *decl) {
   for (const auto *field : decl->fields()) {
     if (auto *init = field->getInClassInitializer()) {
-      if (GetInPlaceConstruct(init)) {
+      if (GetPlacementInitializer(init)) {
         return true;
       }
       continue;
@@ -858,7 +858,8 @@ static bool HasFieldWithMoveAssign(const clang::RecordDecl *decl) {
 
 // Whether a defaulted move assignment of decl isn't a copy assignment.
 static bool NeedsDefaultedMoveAssignment(const clang::CXXRecordDecl *decl) {
-  return !HasDefaultedCopyAssignment(decl) || HasFieldWithMoveAssign(decl);
+  return !decl->isTriviallyCopyable() || !HasDefaultedCopyAssignment(decl) ||
+         HasFieldWithMoveAssign(decl);
 }
 
 bool IsConvertibleMoveAssignment(const clang::CXXMethodDecl *method) {
@@ -911,7 +912,7 @@ bool HasMoveAssignOperator(const clang::RecordDecl *decl) {
 // fields: when the record has a copy constructor, or a field (or element of
 // an array field) has a copy assignment operator.
 static bool NeedsDefaultedCopyAssignment(const clang::CXXRecordDecl *decl) {
-  return GetUserDefinedCopyConstructor(decl) ||
+  return !decl->isTriviallyCopyable() || GetUserDefinedCopyConstructor(decl) ||
          llvm::any_of(decl->fields(), [](const clang::FieldDecl *field) {
            auto *record =
                field->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
@@ -1052,7 +1053,7 @@ bool IsPassThroughConstructor(const clang::CXXConstructorDecl *ctor) {
           IsRValueConvertingConstructor(ctor));
 }
 
-const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
+static const clang::Expr *IgnorePlacementWrappers(const clang::Expr *init) {
   while (true) {
     init = init->IgnoreParens();
     if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(init)) {
@@ -1064,9 +1065,50 @@ const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
                cast && cast->getCastKind() == clang::CK_ConstructorConversion) {
       init = cast->getSubExpr();
     } else {
-      break;
+      return init;
     }
   }
+}
+
+bool UsesReturnSlot(clang::QualType type) {
+  auto *record = type->getAsCXXRecordDecl();
+  return record && record->hasDefinition() && IsUserDefinedDecl(record) &&
+         !record->isLambda() && !record->isTriviallyCopyable();
+}
+
+bool IsReturnSlotCall(const clang::Expr *expr) {
+  auto *call = clang::dyn_cast<clang::CallExpr>(expr);
+  if (!call || !call->isPRValue() || !UsesReturnSlot(call->getType())) {
+    return false;
+  }
+  auto *callee = call->getDirectCallee();
+  return !callee || IsUserDefinedDecl(callee);
+}
+
+const clang::Expr *GetPlacementInitializer(const clang::Expr *init) {
+  auto *call = IgnorePlacementWrappers(init);
+  if (auto *bind = clang::dyn_cast<clang::CXXBindTemporaryExpr>(call)) {
+    call = bind->getSubExpr();
+  }
+  if (IsReturnSlotCall(call)) {
+    return call;
+  }
+  return GetInPlaceConstruct(init);
+}
+
+const clang::Expr *
+GetTemporaryPlacementInitializer(const clang::ASTContext &ctx,
+                                 const clang::Expr *temporary,
+                                 clang::QualType type) {
+  auto *init = GetPlacementInitializer(temporary->IgnoreImplicit());
+  if (!init || !ctx.hasSameUnqualifiedType(init->getType(), type)) {
+    return nullptr;
+  }
+  return init;
+}
+
+const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init) {
+  init = IgnorePlacementWrappers(init);
   auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(init);
   if (!construct || construct->isElidable() ||
       construct->getType()->isArrayType()) {

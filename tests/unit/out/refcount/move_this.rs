@@ -63,21 +63,23 @@ fn main_0() -> i32 {
         ({ ChainImpl::add_5(&({ ChainImpl::add_5(&b0.as_pointer(), 1) }), 1) })
     });
     assert!(({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0));
-    let c: Value<Chain> = Rc::new(RefCell::new(
+    let c: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
+    {
+        let __tmp_0: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
         ({
             ChainImpl::take(
-                &Rc::new(RefCell::new({
-                    let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-                    ChainImpl::construct(&__v.as_pointer(), { 10 });
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                }))
-                .as_pointer(),
+                &{
+                    ChainImpl::construct(&__tmp_0.as_pointer(), { 10 });
+                    __tmp_0.as_pointer()
+                },
+                Ptr::clone(&c.as_pointer()),
             )
-        }),
-    ));
+        })
+    };
     assert!(({ (*c.borrow()).v } == 11));
-    let mut d: Chain = ({ ChainImpl::copy(&c.as_pointer()) });
-    assert!((d.v == 111) && ({ (*c.borrow()).v } == 11));
+    let d: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
+    ({ ChainImpl::copy(&c.as_pointer(), Ptr::clone(&d.as_pointer())) });
+    assert!(({ (*d.borrow()).v } == 111) && ({ (*c.borrow()).v } == 11));
     let g: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
     ChainImpl::construct(&g.as_pointer(), { 20 });
     assert!(
@@ -93,16 +95,17 @@ fn main_0() -> i32 {
     );
     let e: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
     ChainImpl::construct(&e.as_pointer(), { 30 });
-    let mut f: Chain = ({ ChainImpl::take(&e.as_pointer()) });
-    assert!((f.v == 31) && ({ (*e.borrow()).v } == 0));
+    let f: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
+    ({ ChainImpl::take(&e.as_pointer(), Ptr::clone(&f.as_pointer())) });
+    assert!(({ (*f.borrow()).v } == 31) && ({ (*e.borrow()).v } == 0));
     return 0;
 }
 pub trait ChainImpl {
     fn construct(&self, v: i32);
     fn add_4(&self, n: i32) -> Ptr<Chain>;
     fn add_5(&self, n: i32) -> Ptr<Chain>;
-    fn take(&self) -> Chain;
-    fn copy(&self) -> Chain;
+    fn take(&self, this: Ptr<Chain>);
+    fn copy(&self, this: Ptr<Chain>);
     fn self_(&self) -> Ptr<Chain>;
 }
 impl ChainImpl for Ptr<Chain> {
@@ -121,19 +124,13 @@ impl ChainImpl for Ptr<Chain> {
         };
         return (*self).clone();
     }
-    fn take(&self) -> Chain {
-        return {
-            let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-            MoveConstructible::move_constructor(&__v.as_pointer(), { (*self).clone() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
+    fn take(&self, this: Ptr<Chain>) {
+        MoveConstructible::move_constructor(&this, { (*self).clone() });
+        return;
     }
-    fn copy(&self) -> Chain {
-        return {
-            let __v: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-            CopyConstructible::copy_constructor(&__v.as_pointer(), { (*self).clone() });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        };
+    fn copy(&self, this: Ptr<Chain>) {
+        CopyConstructible::copy_constructor(&this, { (*self).clone() });
+        return;
     }
     fn self_(&self) -> Ptr<Chain> {
         return (*self).clone();

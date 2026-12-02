@@ -52,22 +52,14 @@ impl MoveConstructible for MoveOnly {
         field!(x, data_).write(0);
     }
 }
-pub fn make_move_only_2() -> MoveOnly {
-    return {
-        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnlyImpl::construct(&__v.as_pointer(), { 4 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+pub fn make_move_only_2(this: Ptr<MoveOnly>) {
+    MoveOnlyImpl::construct(&this, { 4 });
+    return;
 }
-pub fn scale_move_only_3(x: MoveOnly) -> MoveOnly {
+pub fn scale_move_only_3(this: Ptr<MoveOnly>, x: MoveOnly) {
     let x: Value<MoveOnly> = Rc::new(RefCell::new(x));
-    return {
-        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveOnlyImpl::construct(&__v.as_pointer(), {
-            (({ MoveOnlyImpl::get(&x.as_pointer()) }) * 10)
-        });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    MoveOnlyImpl::construct(&this, { (({ MoveOnlyImpl::get(&x.as_pointer()) }) * 10) });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -98,20 +90,20 @@ fn main_0() -> i32 {
     h1.cb = FnPtr::<fn(i32) -> i32>::new(negate_1);
     assert!((({ h1.cb.call(3,) }) == -3_i32));
     assert!(({ (h1.cb).clone() } == { (h2.cb).clone() }));
-    let mut mk: FnPtr<fn() -> MoveOnly> = FnPtr::<fn() -> MoveOnly>::new(make_move_only_2);
-    let m: Value<MoveOnly> = Rc::new(RefCell::new(({ mk.call() })));
+    let mut mk: FnPtr<fn(Ptr<MoveOnly>)> = FnPtr::<fn(Ptr<MoveOnly>)>::new(make_move_only_2);
+    let m: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+    ({ mk.call(Ptr::clone(&m.as_pointer())) });
     assert!((({ MoveOnlyImpl::get(&m.as_pointer(),) }) == 4));
-    let mut sc: FnPtr<fn(MoveOnly) -> MoveOnly> =
-        FnPtr::<fn(MoveOnly) -> MoveOnly>::new(scale_move_only_3);
-    let n: Value<MoveOnly> = Rc::new(RefCell::new(
-        ({
-            sc.call({
-                let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            })
-        }),
-    ));
+    let mut sc: FnPtr<fn(Ptr<MoveOnly>, MoveOnly)> =
+        FnPtr::<fn(Ptr<MoveOnly>, MoveOnly)>::new(scale_move_only_3);
+    let n: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+    ({
+        sc.call(Ptr::clone(&n.as_pointer()), {
+            let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+            MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
+    });
     assert!((({ MoveOnlyImpl::get(&n.as_pointer(),) }) == 40));
     assert!((({ MoveOnlyImpl::get(&m.as_pointer(),) }) == 0));
     return 0;

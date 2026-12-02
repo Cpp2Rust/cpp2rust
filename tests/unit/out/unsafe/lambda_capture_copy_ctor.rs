@@ -130,26 +130,29 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { f.call() }) == (10)));
     let mut h: FnPtr<fn() -> i32> = f.move_from();
     assert!(((unsafe { h.call() }) == (11)));
-    let mut returned: i32 = (unsafe {
-        lambda_unsafe!(
-            {
-                let c: Counted = {
-                    let mut __v: Counted = <Counted>::zero_init();
-                    CopyConstructibleUnsafe::copy_constructor(&mut __v, { &c });
-                    __v
-                };
-            },
-            || -> Counted {
-                return {
-                    let mut __v: Counted = <Counted>::zero_init();
-                    CopyConstructibleUnsafe::copy_constructor(&mut __v, { &c });
-                    __v
-                };
-            }
-        )
-        .call()
-    })
-    .copies;
+    let mut returned: i32 = {
+        let mut __tmp_0: Counted = <Counted>::zero_init();
+        (*{
+            (unsafe {
+                lambda_unsafe!(
+                    {
+                        let c: Counted = {
+                            let mut __v: Counted = <Counted>::zero_init();
+                            CopyConstructibleUnsafe::copy_constructor(&mut __v, { &c });
+                            __v
+                        };
+                    },
+                    |this: *mut Counted| {
+                        CopyConstructibleUnsafe::copy_constructor(&mut *this, { &c });
+                        return;
+                    }
+                )
+                .call(&mut __tmp_0)
+            });
+            &mut __tmp_0
+        })
+        .copies
+    };
     assert!(((returned) == (2)));
     let mut arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|_| {
         let mut __v: Counted = <Counted>::zero_init();

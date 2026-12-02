@@ -10,8 +10,17 @@ pub static mut ctorCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MovableUnsafe,
+    Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
@@ -63,8 +72,17 @@ pub static mut ctorCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MovableUnsafe,
+    Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,

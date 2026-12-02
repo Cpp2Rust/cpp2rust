@@ -222,6 +222,17 @@ bool IsRValueConvertingConstructor(const clang::CXXConstructorDecl *ctor);
 // is translated to a function that receives the storage.
 const clang::CXXConstructExpr *GetInPlaceConstruct(const clang::Expr *init);
 
+bool UsesReturnSlot(clang::QualType type);
+
+bool IsReturnSlotCall(const clang::Expr *expr);
+
+const clang::Expr *GetPlacementInitializer(const clang::Expr *init);
+
+const clang::Expr *
+GetTemporaryPlacementInitializer(const clang::ASTContext &ctx,
+                                 const clang::Expr *temporary,
+                                 clang::QualType type);
+
 bool IsPassThroughConstructor(const clang::CXXConstructorDecl *ctor);
 
 bool MethodNeedsMutableReceiver(const clang::CXXMethodDecl *method);

@@ -81,16 +81,17 @@ fn main_0() -> i32 {
     let b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
     BarImpl::construct(&b.as_pointer(), { 1 });
     assert!(({ (*b.borrow()).v } == 1));
-    assert!(
-        ({
-            {
-                let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-                BarImpl::construct(&__v.as_pointer(), { 2 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    {
+        let __tmp_0: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
+        assert!(
+            ({
+                BarImpl::construct(&__tmp_0.as_pointer(), { 2 });
+                __tmp_0.as_pointer()
             }
-            .v
-        } == 2)
-    );
+            .with(|__s| __s.v)
+                == 2)
+        )
+    };
     let mut arr: [Bar; 3] = [
         {
             let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
@@ -116,32 +117,23 @@ fn main_0() -> i32 {
     assert!((counter_2.with(|rc| *rc.borrow()) == 1));
     assert!(
         (({
-            let _b: Value<Bar> = Rc::new(RefCell::new({
-                let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-                BarImpl::construct(&__v.as_pointer(), { 7 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
+            BarImpl::construct(&_b.as_pointer(), { 7 });
             by_ref_5(_b.as_pointer())
         }) == 7)
     );
     assert!(
         (({
-            let _b: Value<Bar> = Rc::new(RefCell::new({
-                let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-                BarImpl::construct(&__v.as_pointer(), { 3 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
+            BarImpl::construct(&_b.as_pointer(), { 3 });
             by_ref_5(_b.as_pointer())
         }) == 3)
     );
     assert!((({ by_global_ref_7(global_bar_6.with(|v| v.as_pointer()),) }) == 9));
     assert!(
         (({
-            let _b: Value<Bar> = Rc::new(RefCell::new({
-                let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-                BarImpl::construct(&__v.as_pointer(), { 4 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
+            BarImpl::construct(&_b.as_pointer(), { 4 });
             by_global_ref_7(_b.as_pointer())
         }) == 4)
     );

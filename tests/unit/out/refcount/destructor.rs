@@ -9,7 +9,19 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static global_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    Default,
+)]
+#[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct S {}
 impl Destructible for S {
@@ -18,8 +30,19 @@ impl Destructible for S {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    Default,
 )]
+#[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct Defaulted {
     #[offset(0)]
@@ -28,8 +51,20 @@ pub struct Defaulted {
     pub s: S,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    Default,
 )]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(1)]
 pub struct Middle {
     #[offset(0)]
@@ -38,8 +73,20 @@ pub struct Middle {
     pub s: S,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    Default,
 )]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(1)]
 pub struct Outer {
     #[offset(0)]
@@ -47,7 +94,20 @@ pub struct Outer {
     #[destroy]
     pub m: Middle,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(3)]
 pub struct ArrayMember {
     #[offset(0)]
@@ -65,7 +125,19 @@ impl Default for ArrayMember {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    Default,
+)]
+#[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct EmptyBody {
     #[offset(0)]
@@ -77,7 +149,19 @@ impl Destructible for EmptyBody {
         Destructible::destroy(&field_ptr!(this, s));
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    Default,
+)]
+#[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct Templated_char_ {
     #[offset(0)]
@@ -93,7 +177,19 @@ impl Destructible for Templated_char_ {
         });
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    Default,
+)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Templated_int_ {
     #[offset(0)]
@@ -109,7 +205,19 @@ impl Destructible for Templated_int_ {
         });
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    Default,
+)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Copied {
     #[offset(0)]
@@ -127,7 +235,19 @@ thread_local!(
 thread_local!(
     pub static order_count_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Copyable, Default)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    Default,
+)]
+#[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Tagged {
     #[offset(0)]
@@ -141,8 +261,20 @@ impl Destructible for Tagged {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    Default,
 )]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(20)]
 pub struct Ordered {
     #[offset(0)]

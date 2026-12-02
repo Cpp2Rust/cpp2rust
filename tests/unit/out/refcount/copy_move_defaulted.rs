@@ -14,7 +14,20 @@ pub struct Inner {
     #[offset(0)]
     pub x: i32,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Memberwise,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+)]
+#[memberwise(copy_assign, move_assign)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(16)]
 pub struct Explicit {
@@ -70,11 +83,12 @@ impl Default for Implicit {
     FnPtrArg,
     CppFrom,
     Destructible,
+    Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct DefaultCopyUserMove {
@@ -198,11 +212,10 @@ impl Default for Owner {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Copyable {
     #[offset(0)]
@@ -553,8 +566,8 @@ fn main_0() -> i32 {
     ExplicitImpl::construct(&f.as_pointer(), { 3 });
     let _dtor_f =
         std::mem::DropGuard::new(f.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-    (*e.borrow_mut()) = (*b.borrow()).clone();
-    (*f.borrow_mut()) = (*c.borrow()).clone();
+    ({ CopyAssignable::copy_assign(&e.as_pointer(), b.as_pointer()) });
+    ({ MoveAssignable::move_assign(&f.as_pointer(), c.as_pointer()) });
     assert!(
         ({ same_0(e.as_pointer(), b.as_pointer(),) })
             && ({ same_0(f.as_pointer(), c.as_pointer(),) })
@@ -563,11 +576,12 @@ fn main_0() -> i32 {
     ExplicitImpl::construct(&g.as_pointer(), { 4 });
     let _dtor_g =
         std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-    let __rhs = {
-        (*e.borrow_mut()) = (*f.borrow()).clone();
-        (*e.borrow()).clone()
-    };
-    (*g.borrow_mut()) = __rhs;
+    ({
+        CopyAssignable::copy_assign(
+            &g.as_pointer(),
+            ({ CopyAssignable::copy_assign(&e.as_pointer(), f.as_pointer()) }),
+        )
+    });
     assert!(
         ({ same_0(g.as_pointer(), f.as_pointer(),) })
             && ({ same_0(e.as_pointer(), f.as_pointer(),) })
@@ -614,7 +628,7 @@ fn main_0() -> i32 {
     DefaultCopyUserMoveImpl::construct(&m3.as_pointer(), { 1 });
     let m4: Value<DefaultCopyUserMove> = Rc::new(RefCell::new(<DefaultCopyUserMove>::zero_init()));
     DefaultCopyUserMoveImpl::construct(&m4.as_pointer(), { 1 });
-    (*m3.borrow_mut()) = (*m1.borrow());
+    ({ CopyAssignable::copy_assign(&m3.as_pointer(), m1.as_pointer()) });
     ({ MoveAssignable::move_assign(&m4.as_pointer(), m1.as_pointer()) });
     assert!(
         (({ (*m3.borrow()).v } == 7) && ({ (*m4.borrow()).v } == 7)) && ({ (*m1.borrow()).v } == 0)

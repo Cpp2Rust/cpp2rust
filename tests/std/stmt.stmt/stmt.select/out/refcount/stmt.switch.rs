@@ -88,8 +88,19 @@ thread_local!(
     pub static dtorCount_6: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    CppFrom,
+    Memberwise,
+    CopyConstructible,
+    Movable,
+    Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_into(i32, to_i32)]
 #[byte_size(4)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {

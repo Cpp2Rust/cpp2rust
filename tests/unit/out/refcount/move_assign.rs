@@ -49,14 +49,11 @@ impl Default for ConstMoveAssign {
         }
     }
 }
-pub fn make_0(mut v: i32) -> MoveOnly {
+pub fn make_0(this: Ptr<MoveOnly>, mut v: i32) {
     let m: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
     MoveOnlyImpl::construct(&m.as_pointer(), { v });
-    return {
-        let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { m.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    MoveConstructible::move_constructor(&this, { m.as_pointer() });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -73,11 +70,8 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 2));
     assert!(({ (*b.borrow()).v } == 0));
     ({
-        let _o: Value<MoveOnly> = Rc::new(RefCell::new({
-            let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            MoveOnlyImpl::construct(&__v.as_pointer(), { 3 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _o: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+        MoveOnlyImpl::construct(&_o.as_pointer(), { 3 });
         MoveAssignable::move_assign(&b.as_pointer(), _o.as_pointer())
     });
     ({
@@ -90,16 +84,14 @@ fn main_0() -> i32 {
         (({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3)
     );
     ({
-        let _o: Value<MoveOnly> = Rc::new(RefCell::new({
-            let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            MoveOnlyImpl::construct(&__v.as_pointer(), { 5 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _o: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+        MoveOnlyImpl::construct(&_o.as_pointer(), { 5 });
         MoveAssignable::move_assign(&a.as_pointer(), _o.as_pointer())
     });
     assert!(({ (*a.borrow()).v } == 5));
     ({
-        let _o: Value<MoveOnly> = Rc::new(RefCell::new(({ make_0(6) })));
+        let _o: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+        ({ make_0(Ptr::clone(&_o.as_pointer()), 6) });
         MoveAssignable::move_assign(&a.as_pointer(), _o.as_pointer())
     });
     assert!(({ (*a.borrow()).v } == 6));

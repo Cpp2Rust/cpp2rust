@@ -65,13 +65,10 @@ impl Clone for Key {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
 }
-pub fn make_key_3(mut k: i32) -> Key {
+pub fn make_key_3(this: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
-    return {
-        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::construct(&__v.as_pointer(), { k });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    KeyImpl::construct(&this, { k });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -129,22 +126,44 @@ fn main_0() -> i32 {
             != 0
     };
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
-    match (Rc::new(RefCell::new(({ make_key_3(4) }))).as_pointer(),) {
-        (__tmp_3,) => {
-            ({
-                (*m.borrow_mut()).subscript_move((__tmp_3).clone(), |__k| cpp_move!(__k), || 0_i32)
-            })
+    {
+        let __tmp_4: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        match ({
+            ({ make_key_3(Ptr::clone(&__tmp_4.as_pointer()), 4) });
+            __tmp_4.as_pointer()
+        },)
+        {
+            (__tmp_3,) => {
+                ({
+                    (*m.borrow_mut()).subscript_move(
+                        (__tmp_3).clone(),
+                        |__k| cpp_move!(__k),
+                        || 0_i32,
+                    )
+                })
+            }
         }
-    }
-    .write(40);
-    match (Rc::new(RefCell::new(({ make_key_3(4) }))).as_pointer(),) {
-        (__tmp_4,) => {
-            ({
-                (*m.borrow_mut()).subscript_move((__tmp_4).clone(), |__k| cpp_move!(__k), || 0_i32)
-            })
+        .write(40)
+    };
+    {
+        let __tmp_6: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        match ({
+            ({ make_key_3(Ptr::clone(&__tmp_6.as_pointer()), 4) });
+            __tmp_6.as_pointer()
+        },)
+        {
+            (__tmp_5,) => {
+                ({
+                    (*m.borrow_mut()).subscript_move(
+                        (__tmp_5).clone(),
+                        |__k| cpp_move!(__k),
+                        || 0_i32,
+                    )
+                })
+            }
         }
-    }
-    .write(41);
+        .write(41)
+    };
     ok = {
         ((ok as i32)
             & ((((made_2.with(|rc| *rc.borrow()) == 2) && (moves_1.with(|rc| *rc.borrow()) == 1))
@@ -152,14 +171,14 @@ fn main_0() -> i32 {
             != 0
     };
     match (c.as_pointer(),) {
-        (__tmp_5,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_5, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_7,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_7, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(30);
     match (c.as_pointer(),) {
-        (__tmp_6,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_6, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_8,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_8, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(31);
@@ -180,7 +199,7 @@ fn main_0() -> i32 {
         .0
         .as_pointer(),)
         {
-            (__tmp_7,) => ({ (*m.borrow_mut()).subscript(__tmp_7, || 0_i32) }),
+            (__tmp_9,) => ({ (*m.borrow_mut()).subscript(__tmp_9, || 0_i32) }),
         }
         .with_mut(|__v| *__v = *__v + 1)
     };
@@ -188,7 +207,7 @@ fn main_0() -> i32 {
         ((ok as i32)
             & (((copies_0.with(|rc| *rc.borrow()) == 2)
                 && ((match (a.as_pointer(),) {
-                    (__tmp_8,) => ({ (*m.borrow_mut()).subscript(__tmp_8, || 0_i32) }),
+                    (__tmp_10,) => ({ (*m.borrow_mut()).subscript(__tmp_10, || 0_i32) }),
                 }
                 .read())
                     == 12)) as i32))
@@ -202,20 +221,25 @@ fn main_0() -> i32 {
         .deref())
     .0
     .as_pointer());
-    match (Rc::new(RefCell::new({
-        let __v: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
-        KeyImpl::construct(&__v.as_pointer(), { 0 });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }))
-    .as_pointer(),)
     {
-        (__tmp_9,) => {
-            ({
-                (*m.borrow_mut()).subscript_move((__tmp_9).clone(), |__k| cpp_move!(__k), || 0_i32)
-            })
+        let __tmp_12: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        match ({
+            KeyImpl::construct(&__tmp_12.as_pointer(), { 0 });
+            __tmp_12.as_pointer()
+        },)
+        {
+            (__tmp_11,) => {
+                ({
+                    (*m.borrow_mut()).subscript_move(
+                        (__tmp_11).clone(),
+                        |__k| cpp_move!(__k),
+                        || 0_i32,
+                    )
+                })
+            }
         }
-    }
-    .write(0);
+        .write(0)
+    };
     ok = { ((ok as i32) & ((moves_1.with(|rc| *rc.borrow()) == 3) as i32)) != 0 };
     ok = {
         ((ok as i32)
@@ -236,7 +260,7 @@ fn main_0() -> i32 {
         ((ok as i32)
             & ((((*n.borrow()).len() == 5_usize)
                 && ((match (a.as_pointer(),) {
-                    (__tmp_10,) => ({ (*n.borrow_mut()).subscript(__tmp_10, || 0_i32) }),
+                    (__tmp_13,) => ({ (*n.borrow_mut()).subscript(__tmp_13, || 0_i32) }),
                 }
                 .read())
                     == 12)) as i32))

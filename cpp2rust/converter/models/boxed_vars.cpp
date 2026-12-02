@@ -164,7 +164,7 @@ public:
   // constructor as `this`, which constructs it in place.
   bool VisitVarDecl(clang::VarDecl *decl) {
     if (decl->isLocalVarDecl() && decl->hasInit() &&
-        GetInPlaceConstruct(decl->getInit())) {
+        GetPlacementInitializer(decl->getInit())) {
       AddressTaken(decl);
     }
     return true;

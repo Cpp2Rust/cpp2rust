@@ -15,8 +15,18 @@ pub struct Inner {
 }
 #[repr(C)]
 #[derive(
-    Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, CopyableUnsafe, Default,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    CppFromUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
+    Default,
 )]
+#[memberwise(copy_assign, move_assign)]
 #[cpp_from(i32, construct, value)]
 pub struct Explicit {
     pub v: i32,
@@ -51,11 +61,12 @@ pub struct Implicit {
     ZeroInitializationUnsafe,
     CppFromUnsafe,
     DestructibleUnsafe,
+    MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
+#[memberwise(copy_assign)]
 #[cpp_from(i32, construct, value)]
 pub struct DefaultCopyUserMove {
     pub v: i32,
@@ -174,11 +185,10 @@ pub struct Owner {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct Copyable {
     pub data: Vec<i32>,
 }
@@ -522,18 +532,20 @@ unsafe fn main_0() -> i32 {
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
         DestructibleUnsafe::destroy(&mut *__p)
     });
-    e = (b).clone();
-    f = (c).clone();
+    (unsafe { CopyAssignableUnsafe::copy_assign(&mut e, &b) });
+    (unsafe { MoveAssignableUnsafe::move_assign(&mut f, &mut c) });
     assert!((unsafe { same_0(&e, &b,) }) && (unsafe { same_0(&f, &c,) }));
     let mut g: Explicit = <Explicit>::zero_init();
     Explicit::construct(&mut g, { 4 });
     let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
         DestructibleUnsafe::destroy(&mut *__p)
     });
-    g = {
-        e = (f).clone();
-        (e).clone()
-    };
+    (unsafe {
+        CopyAssignableUnsafe::copy_assign(
+            &mut g,
+            &(*(unsafe { CopyAssignableUnsafe::copy_assign(&mut e, &f) })),
+        )
+    });
     assert!((unsafe { same_0(&g, &f,) }) && (unsafe { same_0(&e, &f,) }));
     let mut i: Implicit = Implicit {
         v: 5,
@@ -575,7 +587,7 @@ unsafe fn main_0() -> i32 {
     DefaultCopyUserMove::construct(&mut m3, { 1 });
     let mut m4: DefaultCopyUserMove = <DefaultCopyUserMove>::zero_init();
     DefaultCopyUserMove::construct(&mut m4, { 1 });
-    m3 = m1;
+    (unsafe { CopyAssignableUnsafe::copy_assign(&mut m3, &m1) });
     (unsafe { MoveAssignableUnsafe::move_assign(&mut m4, &mut m1) });
     assert!((((m3.v) == (7)) && ((m4.v) == (7))) && ((m1.v) == (0)));
     let mut u: UserCopyDefaultMove = <UserCopyDefaultMove>::zero_init();

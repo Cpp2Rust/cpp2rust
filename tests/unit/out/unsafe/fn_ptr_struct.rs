@@ -56,19 +56,13 @@ impl MoveConstructibleUnsafe for MoveOnly {
         (*x).data_ = 0;
     }
 }
-pub unsafe fn make_move_only_2() -> MoveOnly {
-    return {
-        let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::construct(&mut __v, { 4 });
-        __v
-    };
+pub unsafe fn make_move_only_2(this: *mut MoveOnly) {
+    MoveOnly::construct(&mut *this, { 4 });
+    return;
 }
-pub unsafe fn scale_move_only_3(mut x: MoveOnly) -> MoveOnly {
-    return {
-        let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::construct(&mut __v, { ((unsafe { MoveOnly::get(&x) }) * (10)) });
-        __v
-    };
+pub unsafe fn scale_move_only_3(this: *mut MoveOnly, mut x: MoveOnly) {
+    MoveOnly::construct(&mut *this, { ((unsafe { MoveOnly::get(&x) }) * (10)) });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -101,12 +95,14 @@ unsafe fn main_0() -> i32 {
     (h1.cb) = Some(negate_1);
     assert!(((unsafe { (h1.cb).unwrap()(3,) }) == (-3_i32)));
     assert!(((h1.cb) == (h2.cb)));
-    let mut mk: Option<unsafe fn() -> MoveOnly> = Some(make_move_only_2);
-    let mut m: MoveOnly = (unsafe { (mk).unwrap()() });
+    let mut mk: Option<unsafe fn(*mut MoveOnly)> = Some(make_move_only_2);
+    let mut m: MoveOnly = <MoveOnly>::zero_init();
+    (unsafe { (mk).unwrap()(&mut m) });
     assert!(((unsafe { MoveOnly::get(&m,) }) == (4)));
-    let mut sc: Option<unsafe fn(MoveOnly) -> MoveOnly> = Some(scale_move_only_3);
-    let mut n: MoveOnly = (unsafe {
-        (sc).unwrap()({
+    let mut sc: Option<unsafe fn(*mut MoveOnly, MoveOnly)> = Some(scale_move_only_3);
+    let mut n: MoveOnly = <MoveOnly>::zero_init();
+    (unsafe {
+        (sc).unwrap()(&mut n, {
             let mut __v: MoveOnly = <MoveOnly>::zero_init();
             MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut m });
             __v

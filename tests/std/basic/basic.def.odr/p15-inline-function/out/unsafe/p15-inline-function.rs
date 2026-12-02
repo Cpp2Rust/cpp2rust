@@ -70,7 +70,17 @@ impl Default for LifetimeTracked {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MovableUnsafe,
+    Default,
+)]
+#[memberwise(copy_assign)]
 pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }

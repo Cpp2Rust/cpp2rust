@@ -2184,11 +2184,10 @@ pub fn test_stable_containers_58() {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Counts_59 {
     #[offset(0)]

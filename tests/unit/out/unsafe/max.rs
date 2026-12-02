@@ -82,12 +82,9 @@ impl Clone for Bag {
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }
-pub unsafe fn make_5(mut n: i32) -> Bag {
-    return {
-        let mut __v: Bag = <Bag>::zero_init();
-        Bag::construct(&mut __v, { n });
-        __v
-    };
+pub unsafe fn make_5(this: *mut Bag, mut n: i32) {
+    Bag::construct(&mut *this, { n });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -168,32 +165,47 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) = 0;
     assert!(
-        (((*match (
-            (&mut (unsafe { make_5(1,) }) as *const Bag),
-            (&mut (unsafe { make_5(2,) }) as *const Bag),
-        ) {
-            (__tmp_4, __tmp_5) => {
-                {
+        ({
+            let mut __tmp_5: Bag = <Bag>::zero_init();
+            let mut __tmp_7: Bag = <Bag>::zero_init();
+            (((*match (
+                ({
+                    (unsafe { make_5(&mut __tmp_5, 1) });
+                    &mut __tmp_5
+                } as *const Bag),
+                ({
+                    (unsafe { make_5(&mut __tmp_7, 2) });
+                    &mut __tmp_7
+                } as *const Bag),
+            ) {
+                (__tmp_4, __tmp_6) => {
                     let __a: *const _ = __tmp_4;
-                    let __b: *const _ = __tmp_5;
+                    let __b: *const _ = __tmp_6;
                     if *__a < *__b { __b } else { __a }
                 }
-            }
-        })
-        .n) == (2))
-            && (((*match (
-                (&mut (unsafe { make_5(1,) }) as *const Bag),
-                (&mut (unsafe { make_5(2,) }) as *const Bag),
+            })
+            .n) == (2))
+        }) && ({
+            let mut __tmp_9: Bag = <Bag>::zero_init();
+            let mut __tmp_11: Bag = <Bag>::zero_init();
+            (((*match (
+                ({
+                    (unsafe { make_5(&mut __tmp_9, 1) });
+                    &mut __tmp_9
+                } as *const Bag),
+                ({
+                    (unsafe { make_5(&mut __tmp_11, 2) });
+                    &mut __tmp_11
+                } as *const Bag),
             ) {
-                (__tmp_6, __tmp_7) => {
-                    {
-                        let __a: *const _ = __tmp_6;
-                        let __b: *const _ = __tmp_7;
-                        if *__b < *__a { __b } else { __a }
-                    }
+                (__tmp_8, __tmp_10) => {
+                    let __a: *const _ = __tmp_8;
+                    let __b: *const _ = __tmp_10;
+                    if *__b < *__a { __b } else { __a }
                 }
             })
             .n) == (1))
+        })
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (0)));
     let mut largest: usize = 0_usize;
@@ -202,11 +214,11 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((i) < (3)) {
             'for_body: {
                 largest = (({
-                    let mut __tmp_9: u64 = (largest as u64);
+                    let mut __tmp_13: u64 = (largest as u64);
                     (*match ((&mut ((unsafe { size_of_2(i) }) as u64) as *const u64),) {
-                        (__tmp_8,) => {
-                            let __a: *const _ = &mut __tmp_9;
-                            let __b: *const _ = __tmp_8;
+                        (__tmp_12,) => {
+                            let __a: *const _ = &mut __tmp_13;
+                            let __b: *const _ = __tmp_12;
                             if *__a < *__b { __b } else { __a }
                         }
                     })

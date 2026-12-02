@@ -656,29 +656,33 @@ unsafe fn main_0() -> i32 {
                 &raw mut (*t.subscript_move(&mut __tmp_43, |__k| cpp_move_unsafe!(__k), || 0_i32))
             }))
         };
-        {
-            let mut __tmp_44: i64;
-            let mut __tmp_45: i64;
-            let mut __tmp_46: i64;
-            assert!(
-                ((((x) == (10))
-                    && ((*{
+        assert!(
+            ((((x) == (10))
+                && ({
+                    let mut __tmp_44: i64;
+                    ((*{
                         __tmp_44 = 1_i64;
                         &raw mut (*t.subscript_move(
                             &mut __tmp_44,
                             |__k| cpp_move_unsafe!(__k),
                             || 0_i32,
                         ))
-                    }) == (4)))
-                    && ((*{
+                    }) == (4))
+                }))
+                && ({
+                    let mut __tmp_45: i64;
+                    ((*{
                         __tmp_45 = 2_i64;
                         &raw mut (*t.subscript_move(
                             &mut __tmp_45,
                             |__k| cpp_move_unsafe!(__k),
                             || 0_i32,
                         ))
-                    }) == (6)))
-                    && ((*{
+                    }) == (6))
+                }))
+                && ({
+                    let mut __tmp_46: i64;
+                    ((*{
                         __tmp_46 = 3_i64;
                         &raw mut (*t.subscript_move(
                             &mut __tmp_46,
@@ -686,8 +690,8 @@ unsafe fn main_0() -> i32 {
                             || 0_i32,
                         ))
                     }) == (2))
-            )
-        };
+                })
+        );
     }
     return 0;
 }

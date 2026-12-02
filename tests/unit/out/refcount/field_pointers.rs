@@ -46,10 +46,9 @@ pub struct Header {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(104)]
 pub struct Outer {
     #[offset(0)]

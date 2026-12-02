@@ -16,11 +16,10 @@ pub unsafe fn unused_param_0(mut x: i32) {}
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct NonTrivial {
     pub data: Vec<i32>,
 }

@@ -96,11 +96,8 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 3));
     assert!(
         ((({
-            let _x: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 4 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_x.as_pointer(), { 4 });
             forward_by_decltype_3(_x.as_pointer())
         }) as i32)
             == (Overload_kRvalueOverload as i32))
@@ -114,11 +111,8 @@ fn main_0() -> i32 {
     assert!(({ (*b.borrow()).v } == 5));
     assert!(
         ((({
-            let _x: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 6 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _x: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_x.as_pointer(), { 6 });
             forward_abbreviated_5(_x.as_pointer())
         }) as i32)
             == (Overload_kRvalueOverload as i32))
@@ -127,11 +121,8 @@ fn main_0() -> i32 {
     TrackedImpl::construct(&c.as_pointer(), { 7 });
     assert!(
         (({
-            let _args_1: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 8 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _args_1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_args_1.as_pointer(), { 8 });
             forward_abbreviated_pack_6(c.as_pointer(), _args_1.as_pointer())
         }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
     );

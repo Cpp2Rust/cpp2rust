@@ -114,9 +114,18 @@ impl Clone for Ignored {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Memberwise, Movable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    Swappable,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 #[byte_size(12)]
 pub struct Holder {
     #[offset(0)]
@@ -274,14 +283,11 @@ pub fn touch_1(mut t: Ptr<Tracked>) {
 pub fn by_value_2(mut c: Counted) -> i32 {
     return c.v;
 }
-pub fn make_3(mut v: i32) -> Counted {
+pub fn make_3(this: Ptr<Counted>, mut v: i32) {
     let c: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
     CountedImpl::construct(&c.as_pointer(), { v });
-    return {
-        let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), { c.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    CopyConstructible::copy_constructor(&this, { c.as_pointer() });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -310,8 +316,9 @@ fn main_0() -> i32 {
         }) == 1)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 4));
-    let mut e: Counted = ({ make_3(5) });
-    assert!((e.v == 5));
+    let e: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+    ({ make_3(Ptr::clone(&e.as_pointer()), 5) });
+    assert!(({ (*e.borrow()).v } == 5));
     assert!((copies_0.with(|rc| *rc.borrow()) == 5));
     let f: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
     CountedImpl::construct(&f.as_pointer(), { 6 });

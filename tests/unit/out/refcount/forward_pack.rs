@@ -133,14 +133,9 @@ pub struct Pair {
     #[byte_size(12)]
     pub b: Tracked,
 }
-pub fn forward_pack_into_ctor_8(args_0: Ptr<Tracked>, args_1: Ptr<Tracked>) -> Pair {
-    return {
-        let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-        PairImpl::construct(&__v.as_pointer(), { (args_0).clone() }, {
-            (args_1).clone()
-        });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+pub fn forward_pack_into_ctor_8(this: Ptr<Pair>, args_0: Ptr<Tracked>, args_1: Ptr<Tracked>) {
+    PairImpl::construct(&this, { (args_0).clone() }, { (args_1).clone() });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -154,22 +149,16 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 1));
     assert!(
         (({
-            let _args: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 2 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _args: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_args.as_pointer(), { 2 });
             forward_pack_6(_args.as_pointer())
         }) == (Overload_kRvalueOverload as i32))
     );
     let i: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
         (({
-            let _args_1: Value<Tracked> = Rc::new(RefCell::new({
-                let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct(&__v.as_pointer(), { 4 });
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
+            let _args_1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+            TrackedImpl::construct(&_args_1.as_pointer(), { 4 });
             let _args_3: Value<i32> = Rc::new(RefCell::new(5));
             forward_pack_7(
                 a.as_pointer(),
@@ -183,19 +172,21 @@ fn main_0() -> i32 {
     assert!(({ ((*i.borrow()) == 3) }));
     let lhs: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
     TrackedImpl::construct(&lhs.as_pointer(), { 6 });
-    let mut p: Pair = ({
-        let _args_1: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct(&__v.as_pointer(), { 7 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        forward_pack_into_ctor_8(lhs.as_pointer(), _args_1.as_pointer())
+    let p: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+    ({
+        let _args_1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct(&_args_1.as_pointer(), { 7 });
+        forward_pack_into_ctor_8(
+            Ptr::clone(&p.as_pointer()),
+            lhs.as_pointer(),
+            _args_1.as_pointer(),
+        )
     });
-    assert!((p.a.v == 6));
-    assert!((p.a.copies == 1));
-    assert!((p.b.v == 7));
-    assert!((p.b.copies == 0));
-    assert!((p.b.moves == 1));
+    assert!(({ (*p.borrow()).a.v } == 6));
+    assert!(({ (*p.borrow()).a.copies } == 1));
+    assert!(({ (*p.borrow()).b.v } == 7));
+    assert!(({ (*p.borrow()).b.copies } == 0));
+    assert!(({ (*p.borrow()).b.moves } == 1));
     assert!(({ (*lhs.borrow()).v } == 6));
     return 0;
 }

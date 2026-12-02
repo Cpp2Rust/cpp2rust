@@ -73,13 +73,10 @@ pub fn chosen_overload_2(_a0: Ptr<i32>) -> Overload {
 pub fn chosen_overload_3(_a0: Ptr<i32>) -> Overload {
     return Overload_kIntRvalueOverload;
 }
-pub fn copy_or_move_into_param_4(t: Tracked) -> Tracked {
+pub fn copy_or_move_into_param_4(this: Ptr<Tracked>, t: Tracked) {
     let t: Value<Tracked> = Rc::new(RefCell::new(t));
-    return {
-        let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { t.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    MoveConstructible::move_constructor(&this, { t.as_pointer() });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -98,29 +95,31 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 5));
     let b: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
     TrackedImpl::construct(&b.as_pointer(), { 6 });
-    let mut moved: Tracked = ({
-        copy_or_move_into_param_4({
+    let moved: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    ({
+        copy_or_move_into_param_4(Ptr::clone(&moved.as_pointer()), {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
             MoveConstructible::move_constructor(&__v.as_pointer(), { b.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
     });
-    assert!((moved.v == 6));
-    assert!((moved.copies == 0));
-    assert!((moved.moves == 2));
+    assert!(({ (*moved.borrow()).v } == 6));
+    assert!(({ (*moved.borrow()).copies } == 0));
+    assert!(({ (*moved.borrow()).moves } == 2));
     assert!(({ (*b.borrow()).v } == 0));
     let c: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
     TrackedImpl::construct(&c.as_pointer(), { 7 });
-    let mut copied: Tracked = ({
-        copy_or_move_into_param_4({
+    let copied: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+    ({
+        copy_or_move_into_param_4(Ptr::clone(&copied.as_pointer()), {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
             CopyConstructible::copy_constructor(&__v.as_pointer(), { c.as_pointer() });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
     });
-    assert!((copied.v == 7));
-    assert!((copied.copies == 1));
-    assert!((copied.moves == 1));
+    assert!(({ (*copied.borrow()).v } == 7));
+    assert!(({ (*copied.borrow()).copies } == 1));
+    assert!(({ (*copied.borrow()).moves } == 1));
     assert!(({ (*c.borrow()).v } == 7));
     let i: Value<i32> = Rc::new(RefCell::new(8));
     assert!(

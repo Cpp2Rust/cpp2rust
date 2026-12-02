@@ -24,10 +24,9 @@ pub struct Counter {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct S {
     #[offset(0)]

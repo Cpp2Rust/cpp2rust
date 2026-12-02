@@ -15,11 +15,10 @@ use std::rc::Rc;
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct Inner {
     pub values: Vec<i32>,
 }
@@ -32,22 +31,22 @@ pub struct Inner {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,
 }
-pub unsafe fn make_0() -> Outer {
-    return Outer {
+pub unsafe fn make_0(this: *mut Outer) {
+    this.write(Outer {
         values: Vec::from([1, 2, 3]),
         inner: Inner {
             values: Vec::from([4, 5, 6]),
         },
-    };
+    });
+    return;
 }
 pub unsafe fn two_1(a: *const Vec<i32>, b: *const Vec<i32>) -> i32 {
     return (((&(*a))[(0_usize)]) + ((&(*b))[(2_usize)]));
@@ -59,16 +58,29 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe {
-        libc::printf(
-            c"%d\n".as_ptr() as *const libc::c_char,
-            (unsafe {
-                let _a: *const Vec<i32> = &(unsafe { make_0() }).values;
-                let _b: *const Vec<i32> = &(unsafe { make_0() }).inner.values;
-                two_1(_a, _b)
-            }),
-        )
-    });
+    {
+        let mut __tmp_0: Outer = <Outer>::zero_init();
+        let mut __tmp_1: Outer = <Outer>::zero_init();
+        (unsafe {
+            libc::printf(
+                c"%d\n".as_ptr() as *const libc::c_char,
+                (unsafe {
+                    let _a: *const Vec<i32> = &(*{
+                        (unsafe { make_0(&mut __tmp_0) });
+                        &mut __tmp_0
+                    })
+                    .values;
+                    let _b: *const Vec<i32> = &(*{
+                        (unsafe { make_0(&mut __tmp_1) });
+                        &mut __tmp_1
+                    })
+                    .inner
+                    .values;
+                    two_1(_a, _b)
+                }),
+            )
+        })
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

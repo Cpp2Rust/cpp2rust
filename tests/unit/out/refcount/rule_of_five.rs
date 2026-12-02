@@ -123,16 +123,13 @@ impl Default for Buffer {
         { <Buffer>::zero_init() }
     }
 }
-pub fn make_3(mut size: i32) -> Buffer {
+pub fn make_3(this: Ptr<Buffer>, mut size: i32) {
     let b: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
     BufferImpl::construct(&b.as_pointer(), { size });
     let _dtor_b =
         std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
-    return {
-        let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), { b.as_pointer() });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    MoveConstructible::move_constructor(&this, { b.as_pointer() });
+    return;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -166,7 +163,8 @@ fn main_0() -> i32 {
         assert!(
             ({ (*c.borrow()).size } == 4) && ((array_elem!(c.as_pointer(), data, 3).read()) == 3)
         );
-        let d: Value<Buffer> = Rc::new(RefCell::new(({ make_3(2) })));
+        let d: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
+        ({ make_3(Ptr::clone(&d.as_pointer()), 2) });
         let _dtor_d =
             std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
         assert!(({ (*d.borrow()).size } == 2) && (moves_2.with(|rc| *rc.borrow()) == 2));

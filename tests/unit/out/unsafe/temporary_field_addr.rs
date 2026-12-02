@@ -15,11 +15,10 @@ use std::rc::Rc;
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct Inner {
     pub values: Vec<i32>,
 }
@@ -32,25 +31,25 @@ pub struct Inner {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,
     pub name: [libc::c_char; 8],
 }
-pub unsafe fn make_0(calls: *mut i32) -> Outer {
+pub unsafe fn make_0(this: *mut Outer, calls: *mut i32) {
     (*calls).prefix_inc();
-    return Outer {
+    this.write(Outer {
         values: Vec::from([1, 2, 3]),
         inner: Inner {
             values: Vec::from([4, 5, 6]),
         },
         name: std::mem::transmute(*b"abc\0\0\0\0\0"),
-    };
+    });
+    return;
 }
 pub unsafe fn sum_1(values: *const Vec<i32>) -> i32 {
     let mut total: i32 = 0;
@@ -68,11 +67,51 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut calls: i32 = 0;
-    let mut member: i32 = (unsafe { sum_1(&(unsafe { make_0(&mut calls) }).values) });
-    let mut nested: i32 = (unsafe { sum_1(&(unsafe { make_0(&mut calls) }).inner.values) });
-    let mut element: i32 = (unsafe { make_0(&mut calls) }).values[(((calls) - (2)) as usize)];
-    let mut length: usize =
-        libc::strlen(((unsafe { make_0(&mut calls) }).name.as_mut_ptr()).cast_const());
+    let mut member: i32 = {
+        let mut __tmp_0: Outer = <Outer>::zero_init();
+        (unsafe {
+            sum_1(
+                &(*{
+                    (unsafe { make_0(&mut __tmp_0, &mut calls) });
+                    &mut __tmp_0
+                })
+                .values,
+            )
+        })
+    };
+    let mut nested: i32 = {
+        let mut __tmp_1: Outer = <Outer>::zero_init();
+        (unsafe {
+            sum_1(
+                &(*{
+                    (unsafe { make_0(&mut __tmp_1, &mut calls) });
+                    &mut __tmp_1
+                })
+                .inner
+                .values,
+            )
+        })
+    };
+    let mut element: i32 = {
+        let mut __tmp_2: Outer = <Outer>::zero_init();
+        (*{
+            (unsafe { make_0(&mut __tmp_2, &mut calls) });
+            &mut __tmp_2
+        })
+        .values[(((calls) - (2)) as usize)]
+    };
+    let mut length: usize = {
+        let mut __tmp_3: Outer = <Outer>::zero_init();
+        libc::strlen(
+            ((*{
+                (unsafe { make_0(&mut __tmp_3, &mut calls) });
+                &mut __tmp_3
+            })
+            .name
+            .as_mut_ptr())
+            .cast_const(),
+        )
+    };
     let mut aggregate: i32 = (unsafe {
         sum_1(
             &Outer {

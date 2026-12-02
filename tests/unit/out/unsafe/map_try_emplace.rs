@@ -397,13 +397,9 @@ unsafe fn main_0() -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2))
     };
     let mut temporary_hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = {
-        let mut __tmp_13: Item;
+        let mut __tmp_13: Item = <Item>::zero_init();
         match (({
-            __tmp_13 = {
-                let mut __v: Item = <Item>::zero_init();
-                Item::construct_1(&mut __v, { 30 });
-                __v
-            };
+            Item::construct_1(&mut __tmp_13, { 30 });
             &mut __tmp_13
         } as *mut Item),)
         {
@@ -424,13 +420,9 @@ unsafe fn main_0() -> i32 {
     key.prefix_inc();
     key.prefix_inc();
     let mut temporary_new: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = {
-        let mut __tmp_15: Item;
+        let mut __tmp_15: Item = <Item>::zero_init();
         match (({
-            __tmp_15 = {
-                let mut __v: Item = <Item>::zero_init();
-                Item::construct_1(&mut __v, { 40 });
-                __v
-            };
+            Item::construct_1(&mut __tmp_15, { 40 });
             &mut __tmp_15
         } as *mut Item),)
         {

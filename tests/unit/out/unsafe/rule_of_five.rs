@@ -122,17 +122,14 @@ impl Clone for Buffer {
         }
     }
 }
-pub unsafe fn make_3(mut size: i32) -> Buffer {
+pub unsafe fn make_3(this: *mut Buffer, mut size: i32) {
     let mut b: Buffer = <Buffer>::zero_init();
     Buffer::construct(&mut b, { size });
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
         DestructibleUnsafe::destroy(&mut *__p)
     });
-    return {
-        let mut __v: Buffer = <Buffer>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&mut __v, { &mut b });
-        __v
-    };
+    MoveConstructibleUnsafe::move_constructor(&mut *this, { &mut b });
+    return;
 }
 pub fn main() {
     unsafe {
@@ -170,7 +167,8 @@ unsafe fn main_0() -> i32 {
         );
         assert!(((a.size) == (0)) && ((a.data[(0) as usize]) == (-1_i32)));
         assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
-        let mut d: Buffer = (unsafe { make_3(2) });
+        let mut d: Buffer = <Buffer>::zero_init();
+        (unsafe { make_3(&mut d, 2) });
         let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });

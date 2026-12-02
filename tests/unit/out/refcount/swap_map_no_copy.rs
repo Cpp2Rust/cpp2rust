@@ -168,10 +168,11 @@ impl Clone for CopyOnly {
     FnPtrArg,
     Destructible,
     Memberwise,
-    Movable,
+    MoveConstructible,
+    Swappable,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, copy_assign, move_assign)]
 #[byte_size(8)]
 pub struct CopyOnlyPair {
     #[offset(0)]
@@ -305,11 +306,8 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let m1: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
     ({
-        let _o: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), { 10 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _o: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct_1(&_o.as_pointer(), { 10 });
         MoveAssignable::move_assign(
             &match (Rc::new(RefCell::new(1)).as_pointer(),) {
                 (__tmp_0,) => {
@@ -326,11 +324,8 @@ fn main_0() -> i32 {
         )
     });
     ({
-        let _o: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), { 20 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _o: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct_1(&_o.as_pointer(), { 20 });
         MoveAssignable::move_assign(
             &match (Rc::new(RefCell::new(2)).as_pointer(),) {
                 (__tmp_1,) => {
@@ -348,11 +343,8 @@ fn main_0() -> i32 {
     });
     let m2: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
     ({
-        let _o: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), { 30 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _o: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct_1(&_o.as_pointer(), { 30 });
         MoveAssignable::move_assign(
             &match (Rc::new(RefCell::new(3)).as_pointer(),) {
                 (__tmp_2,) => {
@@ -657,11 +649,8 @@ fn main_0() -> i32 {
             .collect::<Box<[Map<i32, (Value<i32>, Value<Tracked>)>]>>(),
     ));
     ({
-        let _o: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), { 1 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _o: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct_1(&_o.as_pointer(), { 1 });
         MoveAssignable::move_assign(
             &match (Rc::new(RefCell::new(1)).as_pointer(),) {
                 (__tmp_18,) => {
@@ -678,11 +667,8 @@ fn main_0() -> i32 {
         )
     });
     ({
-        let _o: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), { 2 });
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
+        let _o: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
+        TrackedImpl::construct_1(&_o.as_pointer(), { 2 });
         MoveAssignable::move_assign(
             &match (Rc::new(RefCell::new(2)).as_pointer(),) {
                 (__tmp_19,) => {

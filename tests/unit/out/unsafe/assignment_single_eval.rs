@@ -2006,11 +2006,10 @@ pub unsafe fn test_stable_containers_58() {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct Counts_59 {
     pub counts: Vec<u32>,
 }

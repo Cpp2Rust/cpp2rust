@@ -1,4 +1,3 @@
-// panic: refcount
 // nondet-result: unsafe
 
 // Valid C++: the temporary lives until H's constructor returns. Both

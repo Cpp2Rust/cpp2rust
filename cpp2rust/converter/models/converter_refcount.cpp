@@ -482,7 +482,7 @@ std::string ConverterRefCount::ConvertFreshObject(clang::Expr *expr) {
 
 std::string ConverterRefCount::ConvertTemporaryPointer(
     clang::Expr *expr, std::optional<clang::QualType> implicit_convert_to) {
-  if (retain_bound_temporaries_ && full_expression_temporaries_) {
+  if (KeepsTemporaryOwner(expr)) {
     return Converter::ConvertTemporaryPointer(expr, implicit_convert_to);
   }
   return std::format("Rc::new(RefCell::new({})).as_pointer()",
@@ -547,6 +547,11 @@ std::pair<std::string, std::string> ConverterRefCount::MaterializeTemp(
   }
   auto pointee = param_type.getNonReferenceType();
   bool is_static = in_const_initializer_ && !declarations;
+  if (auto *init = GetTemporaryPlacementInitializer(ctx_, expr, pointee);
+      init && !is_static) {
+    return {ConstructTemporaryInPlace(binding_name, expr, init, declarations),
+            binding_name + ".as_pointer()"};
+  }
   const auto *decl = is_static ? keyword::kStatic : keyword::kLet;
   std::string type, value;
   if (pointee->isConstantArrayType()) {
@@ -2069,13 +2074,14 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
           array_size_as_string, default_alloc_type_as_string,
           alloc_type_as_string));
     }
-  } else if (auto *construct = expr->getInitializer()
-                                   ? GetInPlaceConstruct(expr->getInitializer())
-                                   : nullptr) {
+  } else if (auto *construct =
+                 expr->getInitializer()
+                     ? GetPlacementInitializer(expr->getInitializer())
+                     : nullptr) {
     PushBrace block(*this);
     StrCat(
         std::format("let __p = Ptr::alloc(<{}>::zero_init());",
-                    GetRecordName(construct->getConstructor()->getParent())));
+                    GetRecordName(construct->getType()->getAsCXXRecordDecl())));
     ConstructInPlace(expr->getInitializer(), construct, "&__p");
     StrCat("__p");
   } else {
@@ -3637,7 +3643,7 @@ void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
   }
   if (IsTemporaryObject(ctx_, base) && base->getType()->isRecordType() &&
       !IsReferenceType(base->IgnoreImplicit())) {
-    if (retain_bound_temporaries_ && full_expression_temporaries_) {
+    if (KeepsTemporaryOwner(base)) {
       ufcs_receiver_ = token::kRef + ConvertTemporaryPointer(base, {});
       return;
     }
@@ -3847,6 +3853,13 @@ bool ConverterRefCount::CanConstructVarInPlace(
 
 const char *ConverterRefCount::TakePlacementValue() const {
   return "Rc::try_unwrap(__v).ok().unwrap().into_inner()";
+}
+
+const char *ConverterRefCount::GetReturnSlotReceiver() const { return "&this"; }
+
+std::string
+ConverterRefCount::GetReturnSlotArg(std::string_view receiver) const {
+  return std::format("Ptr::clone({})", receiver);
 }
 
 bool ConverterRefCount::VisitCXXThisExpr(

@@ -119,10 +119,11 @@ impl Default for RefQualified {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, copy_assign, move_assign)]
 pub struct Holder {
     pub p: Partial,
     pub arr: [Partial; 2],
@@ -172,10 +173,11 @@ impl Clone for CopyCounted {
     ZeroInitializationUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    MovableUnsafe,
+    MoveConstructibleUnsafe,
+    SwappableUnsafe,
     Default,
 )]
-#[memberwise(copy_constructor, copy_assign)]
+#[memberwise(copy_constructor, move_assign, copy_assign)]
 pub struct HasCopyCounted {
     pub c: CopyCounted,
     pub arr: [CopyCounted; 2],
@@ -232,11 +234,8 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
     (unsafe {
-        let mut _o: Partial = {
-            let mut __v: Partial = <Partial>::zero_init();
-            Partial::construct(&mut __v, { 9 }, { 900 });
-            __v
-        };
+        let mut _o: Partial = <Partial>::zero_init();
+        Partial::construct(&mut _o, { 9 }, { 900 });
         CopyAssignableUnsafe::copy_assign(&mut a, &mut _o)
     });
     assert!(((a.v) == (9)) && ((a.keep) == (100)));
