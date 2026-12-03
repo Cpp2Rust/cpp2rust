@@ -28,9 +28,6 @@ impl Key {
     pub fn construct(this: Ptr<Self>, mut k: i32) {
         field!(this, k).write(k);
     }
-    pub fn operator_lt(this: Ptr<Self>, o: Ptr<Key>) -> bool {
-        return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
-    }
 }
 impl CopyConstructible for Key {
     fn copy_constructor(this: Ptr<Self>, o: Ptr<Key>) {
@@ -44,9 +41,9 @@ impl MoveConstructible for Key {
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CppLess for Key {
-    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        Key::operator_lt(this.clone(), o.clone())
+impl LessThanComparable for Key {
+    fn less(this: Ptr<Self>, o: Ptr<Key>) -> bool {
+        return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
     }
 }
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {

@@ -664,30 +664,6 @@ ConverterRefCount::GetComparisonReceiver(const clang::CXXMethodDecl *,
   return std::format("{}.clone()", lhs);
 }
 
-// Records implement the comparisons of the standard library (CppLess and
-// WeaklyEqualityComparableWith) with their comparison operators, which get
-// pointers to the values. They don't implement Ord and PartialEq, which get
-// references to the values, as passing those to the operators would require
-// copying the values.
-void ConverterRefCount::ConvertOrdAndPartialOrdTraits(
-    const clang::CXXRecordDecl *decl, const clang::FunctionDecl *eq,
-    const clang::FunctionDecl *lt, const clang::FunctionDecl *cmp) {
-  auto record_name = GetRecordName(decl);
-  if (auto *op = lt ? lt : cmp) {
-    auto [lhs, rhs] = GetComparisonOperandNames(op);
-    StrCat(std::format(
-        "impl CppLess for {} {{ fn less({}: Ptr<Self>, {}: Ptr<Self>) -> bool "
-        "{{ {} }} }}",
-        record_name, lhs, rhs,
-        lt ? GetComparisonBool(lt, decl, lhs, rhs)
-           : std::format("{} == std::cmp::Ordering::Less",
-                         GetComparisonCall(cmp, decl, lhs, rhs))));
-  }
-  if (eq && !GetComparisonTrait(eq)) {
-    ConvertEqualityComparableImpl(decl, eq);
-  }
-}
-
 std::string ConverterRefCount::GetComparisonTraitSignature(
     const RecordTrait &trait, std::string_view lhs, std::string_view rhs,
     std::string_view rhs_type) const {

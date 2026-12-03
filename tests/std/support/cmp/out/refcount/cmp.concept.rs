@@ -1,0 +1,319 @@
+extern crate libcc2rs;
+use libcc2rs::*;
+use std::cell::RefCell;
+use std::collections::BTreeMap;
+use std::io::prelude::*;
+use std::io::{Read, Seek, Write};
+use std::os::fd::AsFd;
+use std::rc::{Rc, Weak};
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
+    PartiallyOrderedWith,
+)]
+#[three_way(ThreeWayComparable::three_way)]
+#[byte_size(8)]
+pub struct p1_defaulted_three_way_Version {
+    #[offset(0)]
+    pub major: i32,
+    #[offset(4)]
+    pub minor: i32,
+}
+impl ThreeWayComparable for p1_defaulted_three_way_Version {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(
+        this: Ptr<Self>,
+        _a0: Ptr<p1_defaulted_three_way_Version>,
+    ) -> libcc2rs::StrongOrdering {
+        {
+            let cmp: Value<libcc2rs::StrongOrdering> =
+                Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                    std::cmp::Ord::cmp(&(this.with(|__s| __s.major)), &(_a0.with(|__s| __s.major))),
+                )));
+            if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
+                return (*cmp.borrow_mut());
+            }
+        }
+        {
+            let cmp: Value<libcc2rs::StrongOrdering> =
+                Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                    std::cmp::Ord::cmp(&(this.with(|__s| __s.minor)), &(_a0.with(|__s| __s.minor))),
+                )));
+            if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
+                return (*cmp.borrow_mut());
+            }
+        }
+        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+    }
+}
+impl LessThanComparable for p1_defaulted_three_way_Version {
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
+    }
+}
+const _: () = assert!(true, "std::three_way_comparable<Version>");
+const _: () = assert!(
+    true,
+    "std::three_way_comparable<Version, std::strong_ordering>"
+);
+pub fn test_0() {
+    let old_version: Value<p1_defaulted_three_way_Version> =
+        Rc::new(RefCell::new(p1_defaulted_three_way_Version {
+            major: 1,
+            minor: 9,
+        }));
+    let new_version: Value<p1_defaulted_three_way_Version> =
+        Rc::new(RefCell::new(p1_defaulted_three_way_Version {
+            major: 2,
+            minor: 0,
+        }));
+    let order: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
+        ({ ThreeWayComparable::three_way(old_version.as_pointer(), new_version.as_pointer()) }),
+    ));
+    assert!(libcc2rs::is_lt(({ (*order.borrow()) })));
+    assert!(libcc2rs::is_gt(
+        ({ ThreeWayComparable::three_way(new_version.as_pointer(), old_version.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_eq(
+        ({ ThreeWayComparable::three_way(old_version.as_pointer(), old_version.as_pointer(),) })
+    ));
+    assert!(
+        ({
+            WeaklyEqualityComparableWith::equal(old_version.as_pointer(), old_version.as_pointer())
+        })
+    );
+    assert!(libcc2rs::is_lt(
+        ({ ThreeWayComparable::three_way(old_version.as_pointer(), new_version.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_gteq(
+        ({ ThreeWayComparable::three_way(new_version.as_pointer(), old_version.as_pointer(),) })
+    ));
+}
+thread_local!(
+    pub static three_way_calls_1: Value<i32> = Rc::new(RefCell::new(0));
+);
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
+    PartiallyOrderedWith,
+)]
+#[three_way(ThreeWayComparable::three_way)]
+#[byte_size(4)]
+pub struct p1_user_written_three_way_Money {
+    #[offset(0)]
+    pub cents: i32,
+}
+impl ThreeWayComparable for p1_user_written_three_way_Money {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(
+        this: Ptr<Self>,
+        other: Ptr<p1_user_written_three_way_Money>,
+    ) -> libcc2rs::StrongOrdering {
+        (*three_way_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(this.with(|__s| __s.cents)),
+            &(other.with(|__s| __s.cents)),
+        ));
+    }
+}
+impl LessThanComparable for p1_user_written_three_way_Money {
+    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
+        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), other.clone()))
+    }
+}
+const _: () = assert!(true, "std::three_way_comparable<Money>");
+pub fn test_2() {
+    let small: Value<p1_user_written_three_way_Money> =
+        Rc::new(RefCell::new(p1_user_written_three_way_Money { cents: 150 }));
+    let large: Value<p1_user_written_three_way_Money> =
+        Rc::new(RefCell::new(p1_user_written_three_way_Money { cents: 900 }));
+    assert!(libcc2rs::is_lt(
+        ({ ThreeWayComparable::three_way(small.as_pointer(), large.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_lt(
+        ({ ThreeWayComparable::three_way(small.as_pointer(), large.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_gt(
+        ({ ThreeWayComparable::three_way(large.as_pointer(), small.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_lteq(
+        ({ ThreeWayComparable::three_way(small.as_pointer(), small.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_gteq(
+        ({ ThreeWayComparable::three_way(large.as_pointer(), small.as_pointer(),) })
+    ));
+    assert!((three_way_calls_1.with(|rc| *rc.borrow()) == 5));
+    assert!(({ WeaklyEqualityComparableWith::equal(small.as_pointer(), small.as_pointer(),) }));
+    assert!((three_way_calls_1.with(|rc| *rc.borrow()) == 5));
+}
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
+    PartiallyOrderedWith,
+)]
+#[three_way(ThreeWayComparable::three_way)]
+#[byte_size(8)]
+pub struct p1_weaker_category_Temperature {
+    #[offset(0)]
+    pub degrees: f64,
+}
+impl ThreeWayComparable for p1_weaker_category_Temperature {
+    type Category = libcc2rs::PartialOrdering;
+    fn three_way(
+        this: Ptr<Self>,
+        other: Ptr<p1_weaker_category_Temperature>,
+    ) -> libcc2rs::PartialOrdering {
+        return libcc2rs::PartialOrdering::from(std::cmp::PartialOrd::partial_cmp(
+            &(this.with(|__s| __s.degrees)),
+            &(other.with(|__s| __s.degrees)),
+        ));
+    }
+}
+impl LessThanComparable for p1_weaker_category_Temperature {
+    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
+        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), other.clone()))
+    }
+}
+const _: () = assert!(true, "std::three_way_comparable<Temperature>");
+const _: () = assert!(
+    !(false),
+    "!std::three_way_comparable<Temperature, std::strong_ordering>"
+);
+pub fn test_3() {
+    let cold: Value<p1_weaker_category_Temperature> =
+        Rc::new(RefCell::new(p1_weaker_category_Temperature {
+            degrees: -5_f64,
+        }));
+    let warm: Value<p1_weaker_category_Temperature> =
+        Rc::new(RefCell::new(p1_weaker_category_Temperature {
+            degrees: 21.5_f64,
+        }));
+    let order: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
+        ({ ThreeWayComparable::three_way(cold.as_pointer(), warm.as_pointer()) }),
+    ));
+    assert!(libcc2rs::is_lt(({ (*order.borrow()) })));
+    assert!(libcc2rs::is_lt(
+        ({ ThreeWayComparable::three_way(cold.as_pointer(), warm.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_gteq(
+        ({ ThreeWayComparable::three_way(warm.as_pointer(), cold.as_pointer(),) })
+    ));
+}
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
+    PartiallyOrderedWith,
+)]
+#[three_way(p1_three_way_without_equality_Rank::operator_cmp)]
+#[byte_size(4)]
+pub struct p1_three_way_without_equality_Rank {
+    #[offset(0)]
+    pub value: i32,
+}
+impl p1_three_way_without_equality_Rank {
+    pub fn operator_cmp(
+        this: Ptr<Self>,
+        other: Ptr<p1_three_way_without_equality_Rank>,
+    ) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(this.with(|__s| __s.value)),
+            &(other.with(|__s| __s.value)),
+        ));
+    }
+}
+impl LessThanComparable for p1_three_way_without_equality_Rank {
+    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
+        libcc2rs::is_lt(p1_three_way_without_equality_Rank::operator_cmp(
+            this.clone(),
+            other.clone(),
+        ))
+    }
+}
+const _: () = assert!(!(false), "!std::three_way_comparable<Rank>");
+pub fn test_4() {
+    let low: Value<p1_three_way_without_equality_Rank> =
+        Rc::new(RefCell::new(p1_three_way_without_equality_Rank {
+            value: 1,
+        }));
+    let high: Value<p1_three_way_without_equality_Rank> =
+        Rc::new(RefCell::new(p1_three_way_without_equality_Rank {
+            value: 2,
+        }));
+    assert!(libcc2rs::is_lt(
+        ({
+            p1_three_way_without_equality_Rank::operator_cmp(low.as_pointer(), high.as_pointer())
+        })
+    ));
+    assert!(libcc2rs::is_lt(
+        ({
+            p1_three_way_without_equality_Rank::operator_cmp(low.as_pointer(), high.as_pointer())
+        })
+    ));
+    assert!(libcc2rs::is_gteq(
+        ({
+            p1_three_way_without_equality_Rank::operator_cmp(high.as_pointer(), low.as_pointer())
+        })
+    ));
+}
+pub fn main() {
+    __cpp2rust_init_globals();
+    libcc2rs::cpp2rust_exit(main_0());
+}
+fn main_0() -> i32 {
+    ({ test_0() });
+    ({ test_2() });
+    ({ test_3() });
+    ({ test_4() });
+    return 0;
+}
+impl WeaklyEqualityComparableWith for p1_defaulted_three_way_Version {
+    fn equal(this: Ptr<Self>, _a0: Ptr<p1_defaulted_three_way_Version>) -> bool {
+        return ({ this.with(|__s| __s.major) } == { _a0.with(|__s| __s.major) })
+            && ({ this.with(|__s| __s.minor) } == { _a0.with(|__s| __s.minor) });
+    }
+}
+impl WeaklyEqualityComparableWith for p1_user_written_three_way_Money {
+    fn equal(this: Ptr<Self>, other: Ptr<p1_user_written_three_way_Money>) -> bool {
+        return ({ this.with(|__s| __s.cents) } == { other.with(|__s| __s.cents) });
+    }
+}
+impl WeaklyEqualityComparableWith for p1_weaker_category_Temperature {
+    fn equal(this: Ptr<Self>, other: Ptr<p1_weaker_category_Temperature>) -> bool {
+        return ({ this.with(|__s| __s.degrees) } == { other.with(|__s| __s.degrees) });
+    }
+}
+pub fn __cpp2rust_init_globals() {
+    let _ = three_way_calls_1.with(|_| ());
+}

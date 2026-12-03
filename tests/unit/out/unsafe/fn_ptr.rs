@@ -65,8 +65,8 @@ pub unsafe fn string_size_10(mut s: Vec<libc::c_char>) -> usize {
 pub unsafe fn vector_sum_11(mut v: Vec<i32>) -> i32 {
     return ((v[(0_usize)]) + (v[(1_usize)]));
 }
-pub unsafe fn is_less_12(mut o: std::cmp::Ordering) -> bool {
-    return o == std::cmp::Ordering::Less;
+pub unsafe fn is_less_12(mut o: libcc2rs::StrongOrdering) -> bool {
+    return libcc2rs::is_lt(o);
 }
 pub fn main() {
     unsafe {
@@ -122,12 +122,33 @@ unsafe fn main_0() -> i32 {
     );
     let mut vf: Option<unsafe fn(Vec<i32>) -> i32> = Some(vector_sum_11);
     assert!(((unsafe { (vf).unwrap()(Vec::from([1, 2,]),) }) == (3)));
-    let mut of: Option<unsafe fn(std::cmp::Ordering) -> bool> = Some(is_less_12);
-    assert!((unsafe { (of).unwrap()(std::cmp::Ord::cmp(&(1), &(2)),) }));
-    assert!(!(unsafe { (of).unwrap()(std::cmp::Ord::cmp(&(2), &(1)),) }));
-    let mut o: std::cmp::Ordering = std::cmp::Ord::cmp(&(1), &(2));
-    let mut op: *mut std::cmp::Ordering = (&mut o as *mut std::cmp::Ordering);
-    assert!((*op) == libcc2rs::STRONG_ORDERING_LESS);
+    let mut of: Option<unsafe fn(libcc2rs::StrongOrdering) -> bool> = Some(is_less_12);
+    assert!(
+        (unsafe {
+            (of).unwrap()(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(1),
+                &(2),
+            )))
+        })
+    );
+    assert!(
+        !(unsafe {
+            (of).unwrap()(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(2),
+                &(1),
+            )))
+        })
+    );
+    let mut o: libcc2rs::StrongOrdering =
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)));
+    let mut op: *mut libcc2rs::StrongOrdering = (&mut o as *mut libcc2rs::StrongOrdering);
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from((*op));
+        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_LESS);
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

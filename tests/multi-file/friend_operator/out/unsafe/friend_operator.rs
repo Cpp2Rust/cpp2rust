@@ -52,33 +52,35 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _x: *const S = &s1;
-            operator_lt_0(_x, &s3)
+            LessThanComparableUnsafe::less(_x, &s3)
         })
     );
     assert!(
         !(unsafe {
             let _x: *const S = &s3;
-            operator_lt_0(_x, &s1)
+            LessThanComparableUnsafe::less(_x, &s1)
         })
     );
-    assert!(((unsafe { compare_1(&s1, &s3,) }) == (-1_i32)));
-    assert!(((unsafe { compare_1(&s3, &s1,) }) == (1)));
-    assert!(((unsafe { compare_1(&s1, &s2,) }) == (0)));
+    assert!(((unsafe { compare_0(&s1, &s3,) }) == (-1_i32)));
+    assert!(((unsafe { compare_0(&s3, &s1,) }) == (1)));
+    assert!(((unsafe { compare_0(&s1, &s2,) }) == (0)));
     return 0;
 }
-pub unsafe fn operator_lt_0(x: *const S, y: *const S) -> bool {
-    return (((*x).a) < ((*y).a)) || ((((*x).a) == ((*y).a)) && (((*x).b) < ((*y).b)));
+impl LessThanComparableUnsafe for S {
+    unsafe fn less(x: *const S, y: *const S) -> bool {
+        return (((*x).a) < ((*y).a)) || ((((*x).a) == ((*y).a)) && (((*x).b) < ((*y).b)));
+    }
 }
-pub unsafe fn compare_1(x: *const S, y: *const S) -> i32 {
+pub unsafe fn compare_0(x: *const S, y: *const S) -> i32 {
     if (unsafe {
         let _x: *const S = x;
-        operator_lt_0(_x, y)
+        LessThanComparableUnsafe::less(_x, y)
     }) {
         return -1_i32;
     }
     if (unsafe {
         let _x: *const S = y;
-        operator_lt_0(_x, x)
+        LessThanComparableUnsafe::less(_x, x)
     }) {
         return 1;
     }

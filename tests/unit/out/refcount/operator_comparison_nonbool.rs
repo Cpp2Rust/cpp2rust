@@ -23,27 +23,27 @@ pub struct X {
     #[offset(0)]
     pub v: i32,
 }
-impl CppLess for X {
+impl LessThanComparable for X {
     fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        ((operator_lt_1(a.read(), b.read())) != 0)
+        ((operator_lt_4(a.read(), b.read())) != 0)
     }
 }
-pub fn operator_eq_2(mut a: X, mut b: X) -> i32 {
+pub fn operator_eq_5(mut a: X, mut b: X) -> i32 {
     return if (a.v == b.v) { 2 } else { 0 };
 }
 pub fn operator_ne_0(mut a: X, mut b: X) -> i32 {
     return if (a.v != b.v) { 3 } else { 0 };
 }
-pub fn operator_lt_1(mut a: X, mut b: X) -> i32 {
+pub fn operator_lt_4(mut a: X, mut b: X) -> i32 {
     return if (a.v < b.v) { 4 } else { 0 };
 }
-pub fn operator_gt_3(mut a: X, mut b: X) -> i32 {
+pub fn operator_gt_1(mut a: X, mut b: X) -> i32 {
     return if (a.v > b.v) { 5 } else { 0 };
 }
-pub fn operator_le_4(mut a: X, mut b: X) -> i32 {
+pub fn operator_le_2(mut a: X, mut b: X) -> i32 {
     return if (a.v <= b.v) { 6 } else { 0 };
 }
-pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
+pub fn operator_ge_3(mut a: X, mut b: X) -> i32 {
     return if (a.v >= b.v) { 7 } else { 0 };
 }
 #[derive(
@@ -125,7 +125,7 @@ impl Mixed {
         };
     }
 }
-impl CppLess for Mixed {
+impl LessThanComparable for Mixed {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
         ((Mixed::operator_lt(this.clone(), o.clone())) != 0)
     }
@@ -174,7 +174,7 @@ pub struct Boolish {
     #[offset(0)]
     pub v: i32,
 }
-impl CppLess for Boolish {
+impl LessThanComparable for Boolish {
     fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
             let __cmp = operator_lt_6(a.read(), b.read());
@@ -259,13 +259,13 @@ fn main_0() -> i32 {
     let mut a: X = X { v: 1 };
     let mut b: X = X { v: 2 };
     let mut c: X = X { v: 1 };
-    assert!((({ operator_eq_2(a, c,) }) == 2));
-    assert!((({ operator_eq_2(a, b,) }) == 0));
+    assert!((({ operator_eq_5(a, c,) }) == 2));
+    assert!((({ operator_eq_5(a, b,) }) == 0));
     assert!((({ operator_ne_0(a, b,) }) == 3));
-    assert!((({ operator_lt_1(a, b,) }) == 4));
-    assert!((({ operator_gt_3(b, a,) }) == 5));
-    assert!((({ operator_le_4(a, c,) }) == 6));
-    assert!((({ operator_ge_5(a, c,) }) == 7));
+    assert!((({ operator_lt_4(a, b,) }) == 4));
+    assert!((({ operator_gt_1(b, a,) }) == 5));
+    assert!((({ operator_le_2(a, c,) }) == 6));
+    assert!((({ operator_ge_3(a, c,) }) == 7));
     let xs: Value<Box<[X]>> = Rc::new(RefCell::new(Box::new([X { v: 3 }, X { v: 1 }, X { v: 2 }])));
     {
         let mut __tmp_0 = { xs.decay() };
@@ -358,6 +358,20 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl PartiallyOrderedWith for X {
+    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        <Self as LessThanComparable>::less(lhs, rhs)
+    }
+    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        ((operator_gt_1(lhs.read(), rhs.read())) != 0)
+    }
+    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        ((operator_le_2(lhs.read(), rhs.read())) != 0)
+    }
+    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        ((operator_ge_3(lhs.read(), rhs.read())) != 0)
+    }
+}
 impl WeaklyEqualityComparableWith for Boolish {
     fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
@@ -384,7 +398,7 @@ impl WeaklyEqualityComparableWith for X {
         ((operator_ne_0(a.read(), b.read())) != 0)
     }
     fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        ((operator_eq_2(a.read(), b.read())) != 0)
+        ((operator_eq_5(a.read(), b.read())) != 0)
     }
 }
 pub fn __cpp2rust_init_globals() {

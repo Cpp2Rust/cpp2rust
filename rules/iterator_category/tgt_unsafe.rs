@@ -105,20 +105,20 @@ fn f19<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: isize) -> *mut T2 
     a0.iter_at(a1)
 }
 
-fn f20<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    a0 < a1
+unsafe fn f20<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
+    PartiallyOrderedWithUnsafe::less(&a0, &a1)
 }
 
-fn f21<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    a0 > a1
+unsafe fn f21<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
+    PartiallyOrderedWithUnsafe::greater(&a0, &a1)
 }
 
-fn f22<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    a0 <= a1
+unsafe fn f22<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
+    PartiallyOrderedWithUnsafe::less_equal(&a0, &a1)
 }
 
-fn f23<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    a0 >= a1
+unsafe fn f23<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
+    PartiallyOrderedWithUnsafe::greater_equal(&a0, &a1)
 }
 
 fn f24<T1: From<T2>, T2>(a0: T2) -> T1 {

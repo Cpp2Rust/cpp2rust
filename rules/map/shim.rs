@@ -9,8 +9,8 @@ use std::rc::{Rc, Weak};
 
 use crate::{
     AsPointer, BidirectionalIterator, ByteRepr, CopyAssignable, CopyAssignableUnsafe,
-    CopyConstructible, CopyConstructibleUnsafe, CppIterator, CppLess, Ptr,
-    UnsafeBidirectionalIterator, UnsafeCppIterator, Value, ZeroInitialization, copy_constructed,
+    CopyConstructible, CopyConstructibleUnsafe, LessThanComparable, LessThanComparableUnsafe, Ptr,
+    UnsafeBidirectionalIterator, Value, ZeroInitialization, copy_constructed,
     copy_constructed_unsafe, cpp_cmp,
 };
 
@@ -18,29 +18,29 @@ impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
 
 // A map keeps a single copy of each key, as C++ does, since copying a key may
 // have side effects. Its index points to the keys of the entries, is ordered
-// by them with operator< (CppLess), and is searched for a key through a
+// by them with operator< (LessThanComparable), and is searched for a key through a
 // pointer to it.
 struct MapKey<K>(Ptr<K>);
 
-impl<K: CppLess> Ord for MapKey<K> {
+impl<K: LessThanComparable> Ord for MapKey<K> {
     fn cmp(&self, other: &Self) -> Ordering {
         cpp_cmp(&self.0, &other.0)
     }
 }
 
-impl<K: CppLess> PartialOrd for MapKey<K> {
+impl<K: LessThanComparable> PartialOrd for MapKey<K> {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
         Some(self.cmp(other))
     }
 }
 
-impl<K: CppLess> PartialEq for MapKey<K> {
+impl<K: LessThanComparable> PartialEq for MapKey<K> {
     fn eq(&self, other: &Self) -> bool {
         self.cmp(other) == Ordering::Equal
     }
 }
 
-impl<K: CppLess> Eq for MapKey<K> {}
+impl<K: LessThanComparable> Eq for MapKey<K> {}
 
 pub struct MapNode<T> {
     value: Option<Value<T>>,
@@ -112,7 +112,7 @@ impl<K: 'static, T: 'static> ByteRepr for Map<K, T> {}
 // constructor.
 impl<K, V> CopyConstructible for Map<K, (Value<K>, Value<V>)>
 where
-    K: CppLess + CopyConstructible + ZeroInitialization + 'static,
+    K: LessThanComparable + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
 {
     fn copy_constructor(this: Ptr<Self>, src: Ptr<Self>) {
@@ -144,7 +144,7 @@ where
 
 impl<K, V> CopyAssignable for Map<K, (Value<K>, Value<V>)>
 where
-    K: CppLess + CopyConstructible + ZeroInitialization + 'static,
+    K: LessThanComparable + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
 {
     fn copy_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
@@ -154,7 +154,7 @@ where
     }
 }
 
-impl<K: CppLess + Clone + 'static, V: Clone> Clone for Map<K, (Value<K>, Value<V>)> {
+impl<K: LessThanComparable + Clone + 'static, V: Clone> Clone for Map<K, (Value<K>, Value<V>)> {
     fn clone(&self) -> Self {
         let mut map = Self::default();
         let mut prev = map.header.clone();
@@ -202,7 +202,7 @@ impl<K, T> Map<K, T> {
 type Entry<K, V> = (Value<K>, Value<V>);
 type EntryNode<K, V> = Value<MapNode<Entry<K, V>>>;
 
-impl<K: CppLess + 'static, V> Map<K, Entry<K, V>> {
+impl<K: LessThanComparable + 'static, V> Map<K, Entry<K, V>> {
     fn link_after(
         &mut self,
         prev: Value<MapNode<Entry<K, V>>>,
@@ -277,7 +277,7 @@ impl<K: CppLess + 'static, V> Map<K, Entry<K, V>> {
 
 // The functions that modify a map take a pointer to it, and borrow it after
 // their arguments are evaluated, which may access the map.
-impl<K: CppLess + 'static, V: 'static> Map<K, Entry<K, V>> {
+impl<K: LessThanComparable + 'static, V: 'static> Map<K, Entry<K, V>> {
     // operator[] with a key that is copied, and a value made by new_value, if
     // inserted.
     pub fn subscript(&mut self, key: Ptr<K>, new_value: impl FnOnce() -> V) -> Ptr<V>
@@ -351,27 +351,8 @@ impl<K: CppLess + 'static, V: 'static> Map<K, Entry<K, V>> {
 }
 
 impl<K: 'static, T: 'static> Map<K, T> {
-    pub fn range(map: Ptr<Self>) -> MapRange<T> {
-        map.with(|map| MapRange {
-            cur: map.begin(),
-            end: map.end(),
-        })
-    }
-}
-
-pub struct MapRange<T> {
-    cur: BidirectionalIterator<T>,
-    end: BidirectionalIterator<T>,
-}
-
-impl<T> Iterator for MapRange<T> {
-    type Item = BidirectionalIterator<T>;
-
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.cur == self.end {
-            return None;
-        }
-        Some(self.cur.iter_post_inc())
+    pub fn range(map: Ptr<Self>) -> crate::IterRange<BidirectionalIterator<T>> {
+        map.with(|map| crate::IterRange::new(map.begin(), map.end()))
     }
 }
 
@@ -416,25 +397,33 @@ impl<T> UnsafeMapNode<T> {
 // the nodes, so that each key has a single copy, as in Map.
 struct UnsafeMapKey<K>(*const K);
 
-impl<K: Ord> Ord for UnsafeMapKey<K> {
+impl<K: LessThanComparableUnsafe> Ord for UnsafeMapKey<K> {
     fn cmp(&self, other: &Self) -> Ordering {
-        unsafe { (*self.0).cmp(&*other.0) }
+        unsafe {
+            if K::less(self.0, other.0) {
+                Ordering::Less
+            } else if K::less(other.0, self.0) {
+                Ordering::Greater
+            } else {
+                Ordering::Equal
+            }
+        }
     }
 }
 
-impl<K: Ord> PartialOrd for UnsafeMapKey<K> {
+impl<K: LessThanComparableUnsafe> PartialOrd for UnsafeMapKey<K> {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
         Some(self.cmp(other))
     }
 }
 
-impl<K: Ord> PartialEq for UnsafeMapKey<K> {
+impl<K: LessThanComparableUnsafe> PartialEq for UnsafeMapKey<K> {
     fn eq(&self, other: &Self) -> bool {
         self.cmp(other) == Ordering::Equal
     }
 }
 
-impl<K: Ord> Eq for UnsafeMapKey<K> {}
+impl<K: LessThanComparableUnsafe> Eq for UnsafeMapKey<K> {}
 
 pub struct UnsafeMap<K, T> {
     nodes: BTreeMap<UnsafeMapKey<K>, Box<UnsafeMapNode<T>>>,
@@ -450,7 +439,9 @@ impl<K, T> Default for UnsafeMap<K, T> {
     }
 }
 
-impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> UnsafeMap<K, (K, V)> {
+impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
+    UnsafeMap<K, (K, V)>
+{
     // A copy of the map, which copies its keys and values, each with its copy
     // constructor.
     unsafe fn copied(&self) -> Self {
@@ -465,16 +456,16 @@ impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> UnsafeMap<K, 
     }
 }
 
-impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyConstructibleUnsafe
-    for UnsafeMap<K, (K, V)>
+impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
+    CopyConstructibleUnsafe for UnsafeMap<K, (K, V)>
 {
     unsafe fn copy_constructor(this: *mut Self, src: *const Self) {
         unsafe { std::ptr::write(this, (*src).copied()) }
     }
 }
 
-impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyAssignableUnsafe
-    for UnsafeMap<K, (K, V)>
+impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
+    CopyAssignableUnsafe for UnsafeMap<K, (K, V)>
 {
     unsafe fn copy_assign(this: *mut Self, src: *const Self) -> *mut Self {
         unsafe { *this = (*src).copied() };
@@ -482,7 +473,7 @@ impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyAssignabl
     }
 }
 
-impl<K: Ord + Clone, V: Clone> Clone for UnsafeMap<K, (K, V)> {
+impl<K: LessThanComparableUnsafe + Clone, V: Clone> Clone for UnsafeMap<K, (K, V)> {
     fn clone(&self) -> Self {
         let mut map = Self::default();
         let mut prev = map.header_ptr();
@@ -521,19 +512,14 @@ impl<K, T> UnsafeMap<K, T> {
 
     /// # Safety
     /// `map` must point to a live map.
-    pub unsafe fn range(map: *const Self) -> UnsafeMapRange<T> {
-        unsafe {
-            UnsafeMapRange {
-                cur: (*map).begin(),
-                end: (*map).end(),
-            }
-        }
+    pub unsafe fn range(map: *const Self) -> crate::IterRange<UnsafeBidirectionalIterator<T>> {
+        unsafe { crate::IterRange::new((*map).begin(), (*map).end()) }
     }
 }
 
 type UnsafeEntryNode<K, V> = *mut UnsafeMapNode<(K, V)>;
 
-impl<K: Ord, V> UnsafeMap<K, (K, V)> {
+impl<K: LessThanComparableUnsafe, V> UnsafeMap<K, (K, V)> {
     fn link_after(
         &mut self,
         prev: *mut UnsafeMapNode<(K, V)>,
@@ -676,22 +662,6 @@ impl<K: Ord, V> UnsafeMap<K, (K, V)> {
             }
             None => 0,
         }
-    }
-}
-
-pub struct UnsafeMapRange<T> {
-    cur: UnsafeBidirectionalIterator<T>,
-    end: UnsafeBidirectionalIterator<T>,
-}
-
-impl<T> Iterator for UnsafeMapRange<T> {
-    type Item = UnsafeBidirectionalIterator<T>;
-
-    fn next(&mut self) -> Option<Self::Item> {
-        if self.cur == self.end {
-            return None;
-        }
-        Some(self.cur.iter_post_inc())
     }
 }
 

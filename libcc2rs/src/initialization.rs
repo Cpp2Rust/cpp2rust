@@ -48,13 +48,6 @@ impl_zero_init!(
     f64,
 );
 
-impl ZeroInitialization for std::cmp::Ordering {
-    #[inline]
-    fn zero_init() -> Self {
-        std::cmp::Ordering::Equal
-    }
-}
-
 impl<T> ZeroInitialization for Option<T> {
     #[inline]
     fn zero_init() -> Self {
