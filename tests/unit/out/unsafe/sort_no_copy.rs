@@ -26,25 +26,29 @@ impl DefaultConstructibleUnsafe for Tracked {
     }
 }
 impl CopyConstructibleUnsafe for Tracked {
-    unsafe fn copy_constructor(this: *mut Self, o: *const Tracked) {
+    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<Tracked>>) {
+        let o = (o.as_ptr() as *const Tracked);
         (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 impl MoveConstructibleUnsafe for Tracked {
-    unsafe fn move_constructor(this: *mut Self, o: *mut Tracked) {
+    unsafe fn move_constructor(this: *mut Self, o: RvalueRefUnsafe<Tracked>) {
+        let o = (o.as_ptr() as *mut Tracked);
         (&raw mut (*this).v).write((*o).v);
     }
 }
 impl CopyAssignableUnsafe for Tracked {
-    unsafe fn copy_assign(this: *mut Self, o: *const Tracked) -> *mut Tracked {
+    unsafe fn copy_assign(this: *mut Self, o: LvalueRefUnsafe<Const<Tracked>>) -> *mut Tracked {
+        let o = (o.as_ptr() as *const Tracked);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
         return &mut (*this);
     }
 }
 impl MoveAssignableUnsafe for Tracked {
-    unsafe fn move_assign(this: *mut Self, o: *mut Tracked) -> *mut Tracked {
+    unsafe fn move_assign(this: *mut Self, o: RvalueRefUnsafe<Tracked>) -> *mut Tracked {
+        let o = (o.as_ptr() as *mut Tracked);
         (*this).v = (*o).v;
         return &mut (*this);
     }

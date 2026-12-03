@@ -144,7 +144,7 @@ thread_local!(
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl CopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     fn copy_constructor(
-        this: &Ptr<Self>,
+        this: Ptr<Self>,
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = _a0.as_pointer();
@@ -153,7 +153,7 @@ impl CopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMov
 }
 impl MoveConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     fn move_constructor(
-        this: &Ptr<Self>,
+        this: Ptr<Self>,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = _a0.as_pointer();

@@ -29,14 +29,16 @@ impl Tracked {
     }
 }
 impl CopyConstructibleUnsafe for Tracked {
-    unsafe fn copy_constructor(this: *mut Self, o: *const Tracked) {
+    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<Tracked>>) {
+        let o = (o.as_ptr() as *const Tracked);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((((*o).copies) + (1)));
         (&raw mut (*this).moves).write((*o).moves);
     }
 }
 impl MoveConstructibleUnsafe for Tracked {
-    unsafe fn move_constructor(this: *mut Self, o: *mut Tracked) {
+    unsafe fn move_constructor(this: *mut Self, o: RvalueRefUnsafe<Tracked>) {
+        let o = (o.as_ptr() as *mut Tracked);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((*o).copies);
         (&raw mut (*this).moves).write((((*o).moves) + (1)));
@@ -56,7 +58,7 @@ pub unsafe fn chosen_overload_3(_a0: *mut i32) -> Overload {
     return Overload_kIntRvalueOverload;
 }
 pub unsafe fn copy_or_move_into_param_4(__return: *mut Tracked, t: *mut Tracked) {
-    ConstructFromUnsafe::construct_from(__return, Moved(t));
+    MoveConstructibleUnsafe::move_constructor(__return, RvalueRefUnsafe::bind(t));
     return;
 }
 pub fn main() {
@@ -76,7 +78,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(b, Tracked(6));
     object_unsafe!(moved, Tracked, |moved| (unsafe {
         let mut _t: Tracked = <Tracked>::zero_init();
-        ConstructFromUnsafe::construct_from(&raw mut _t, Moved(&mut b));
+        MoveConstructibleUnsafe::move_constructor(&raw mut _t, RvalueRefUnsafe::bind(&mut b));
         copy_or_move_into_param_4(moved, &mut _t)
     }));
     assert!(((moved.v) == (6)));
@@ -86,7 +88,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(c, Tracked(7));
     object_unsafe!(copied, Tracked, |copied| (unsafe {
         let mut _t: Tracked = <Tracked>::zero_init();
-        ConstructFromUnsafe::construct_from(&raw mut _t, &c);
+        CopyConstructibleUnsafe::copy_constructor(&raw mut _t, LvalueRefUnsafe::bind(&c));
         copy_or_move_into_param_4(copied, &mut _t)
     }));
     assert!(((copied.v) == (7)));

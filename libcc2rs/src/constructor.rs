@@ -183,7 +183,10 @@ pub trait TriviallyCopyConstructibleUnsafe: CopyConstructibleUnsafe {
 pub trait CopyAssignableUnsafe: MoveAssignableUnsafe {
     /// # Safety
     /// `src` must point to a live value.
-    unsafe fn copy_assign(this: *mut Self, src: crate::LvalueRefUnsafe<crate::Const<Self>>) -> *mut Self;
+    unsafe fn copy_assign(
+        this: *mut Self,
+        src: crate::LvalueRefUnsafe<crate::Const<Self>>,
+    ) -> *mut Self;
 }
 
 pub trait TriviallyCopyAssignableUnsafe: CopyAssignableUnsafe {}
@@ -849,7 +852,10 @@ impl<T: FnSig> MoveAssignableUnsafe for FnPtr<T> {
 }
 
 impl<T: FnSig> CopyAssignableUnsafe for FnPtr<T> {
-    unsafe fn copy_assign(this: *mut Self, src: crate::LvalueRefUnsafe<crate::Const<Self>>) -> *mut Self {
+    unsafe fn copy_assign(
+        this: *mut Self,
+        src: crate::LvalueRefUnsafe<crate::Const<Self>>,
+    ) -> *mut Self {
         let src = src.as_const_ptr();
         unsafe { *this = (*src).copy_from() };
         this
@@ -1011,7 +1017,10 @@ impl<T: MoveAssignableUnsafe, const N: usize> MoveAssignableUnsafe for [T; N] {
 }
 
 impl<T: CopyAssignableUnsafe, const N: usize> CopyAssignableUnsafe for [T; N] {
-    unsafe fn copy_assign(this: *mut Self, src: crate::LvalueRefUnsafe<crate::Const<Self>>) -> *mut Self {
+    unsafe fn copy_assign(
+        this: *mut Self,
+        src: crate::LvalueRefUnsafe<crate::Const<Self>>,
+    ) -> *mut Self {
         let src = src.as_const_ptr();
         let src = src as *const T;
         let dst = this as *mut T;

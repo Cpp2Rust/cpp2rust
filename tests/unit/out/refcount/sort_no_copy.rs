@@ -27,25 +27,29 @@ impl DefaultConstructible for Tracked {
     }
 }
 impl CopyConstructible for Tracked {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl MoveConstructible for Tracked {
-    fn move_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+    fn move_constructor(this: Ptr<Self>, o: RvalueRef<Tracked>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
 }
 impl MoveAssignable for Tracked {
-    fn move_assign(this: Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
+    fn move_assign(this: Ptr<Self>, o: RvalueRef<Tracked>) -> Ptr<Tracked> {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         return (this).clone();
     }

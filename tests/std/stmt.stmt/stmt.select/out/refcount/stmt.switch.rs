@@ -53,22 +53,28 @@ impl LifetimeTracked {
             }
         });
     }
+    pub fn use_(this: Ptr<Self>) {
+        field!(this, uses).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+    }
 }
 impl DefaultConstructible for LifetimeTracked {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), uses).write(0);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyConstructible for LifetimeTracked {
-    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+    fn copy_constructor(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
-        field!((*this), uses).write(0);
+        field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -101,8 +107,13 @@ pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     #[offset(0)]
     pub value: i32,
 }
+impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
+    pub fn to_i32(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.value);
+    }
+}
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -113,13 +124,13 @@ pub fn test_7() {
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt { value: 2 },
             ));
         let _dtor_selector = std::mem::DropGuard::new(selector.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
+            Destructible::destroy(__p.as_pointer())
         });
         'switch: {
             match {
                 ({
-                    p2_condition_variable_lives_for_whole_statement_ConvertsToIntImpl::to_i32(
-                        &selector.as_pointer(),
+                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                        selector.as_pointer(),
                     )
                 })
             } {
@@ -156,7 +167,7 @@ pub fn test_10() {
             match { selector } {
                 __v if __v == 2 => {
                     (*matching_case_runs_8.with(Value::clone).borrow_mut()).prefix_inc();
-                    ({ LifetimeTrackedImpl::use_(&guard.as_pointer()) });
+                    ({ LifetimeTracked::use_(guard.as_pointer()) });
                     assert!(({ (*guard.borrow()).uses } == 1));
                     assert!((selector == 2));
                     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
@@ -220,27 +231,6 @@ fn main_0() -> i32 {
     ({ test_7() });
     ({ test_10() });
     return 0;
-}
-pub trait LifetimeTrackedImpl {
-    fn use_(&self);
-}
-impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
-    fn use_(&self) {
-        field!((*self), uses).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-pub trait p2_condition_variable_lives_for_whole_statement_ConvertsToIntImpl {
-    fn to_i32(&self) -> i32;
-}
-impl p2_condition_variable_lives_for_whole_statement_ConvertsToIntImpl
-    for Ptr<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>
-{
-    fn to_i32(&self) -> i32 {
-        return (*self).with(|__s| __s.value);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

@@ -245,12 +245,7 @@ macro_rules! reference_unsafe {
 
         impl<T: SwappableUnsafe> SwappableUnsafe for $name<T> {
             unsafe fn swap(this: *mut Self, other: *mut Self) {
-                unsafe {
-                    T::swap(
-                        (*this).as_ptr().cast::<T>(),
-                        (*other).as_ptr().cast::<T>(),
-                    )
-                }
+                unsafe { T::swap((*this).as_ptr().cast::<T>(), (*other).as_ptr().cast::<T>()) }
             }
         }
 

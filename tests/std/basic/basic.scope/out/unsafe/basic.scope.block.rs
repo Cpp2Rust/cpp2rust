@@ -36,26 +36,26 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
         };
     }
-    pub unsafe fn use_(&self) {
-        (*(&raw const self.uses).cast_mut()).prefix_inc();
+    pub unsafe fn use_(this: *const Self) {
+        (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
 }
 impl DefaultConstructibleUnsafe for LifetimeTracked {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.uses).write(0);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
 impl CopyConstructibleUnsafe for LifetimeTracked {
-    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
+    unsafe fn copy_constructor(this: *mut Self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
-        (&raw mut self.uses).write(0);
+        (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
 }
 impl DestructibleUnsafe for LifetimeTracked {
-    unsafe fn destroy(&mut self) {
+    unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
@@ -80,12 +80,12 @@ pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
     pub value: i32,
 }
 impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
-    pub unsafe fn to_bool(&self) -> bool {
-        return ((self.value) != (0));
+    pub unsafe fn to_bool(this: *const Self) -> bool {
+        return (((*this).value) != (0));
     }
 }
 impl DestructibleUnsafe for p1_1_condition_variable_visible_in_else_ConvertsToBool {
-    unsafe fn destroy(&mut self) {
+    unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
     }
 }
@@ -94,10 +94,11 @@ pub unsafe fn test_7() {
         let mut condition: p1_1_condition_variable_visible_in_else_ConvertsToBool =
             p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 0 };
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
+            DestructibleUnsafe::destroy(__p)
         });
-        if (unsafe { p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&condition) })
-        {
+        if (unsafe {
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&raw const condition)
+        }) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
         } else {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)).prefix_inc();
@@ -112,10 +113,11 @@ pub unsafe fn test_7() {
         let mut condition: p1_1_condition_variable_visible_in_else_ConvertsToBool =
             p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 6 };
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
+            DestructibleUnsafe::destroy(__p)
         });
-        if (unsafe { p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&condition) })
-        {
+        if (unsafe {
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&raw const condition)
+        }) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
             assert!(((condition.value) == (6)));
             assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (1)));
@@ -171,7 +173,7 @@ pub unsafe fn test_9() {
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (6)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (5)));
-    (unsafe { LifetimeTracked::use_(&scoped) });
+    (unsafe { LifetimeTracked::use_(&raw const scoped) });
     assert!(((scoped.uses) == (1)));
 }
 pub unsafe fn test_10() {
@@ -196,13 +198,13 @@ pub unsafe fn test_11() {
     {
         object_unsafe!(tracked, LifetimeTracked);
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (2)));
-        (unsafe { LifetimeTracked::use_(&tracked) });
+        (unsafe { LifetimeTracked::use_(&raw const tracked) });
         assert!(((tracked.uses) == (1)));
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (1)));
     assert!(((tracked.uses) == (0)));
-    (unsafe { LifetimeTracked::use_(&tracked) });
+    (unsafe { LifetimeTracked::use_(&raw const tracked) });
     assert!(((tracked.uses) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) == (2)));
 }

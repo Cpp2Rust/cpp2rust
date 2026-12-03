@@ -28,13 +28,15 @@ impl DefaultConstructibleUnsafe for Item {
     }
 }
 impl CopyConstructibleUnsafe for Item {
-    unsafe fn copy_constructor(this: *mut Self, other: *const Item) {
+    unsafe fn copy_constructor(this: *mut Self, other: LvalueRefUnsafe<Const<Item>>) {
+        let other = (other.as_ptr() as *const Item);
         (&raw mut (*this).value).write((*other).value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
 }
 impl MoveConstructibleUnsafe for Item {
-    unsafe fn move_constructor(this: *mut Self, other: *mut Item) {
+    unsafe fn move_constructor(this: *mut Self, other: RvalueRefUnsafe<Item>) {
+        let other = (other.as_ptr() as *mut Item);
         (&raw mut (*this).value).write((*other).value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
         (*other).value = -1_i32;
@@ -262,14 +264,16 @@ unsafe fn main_0() -> i32 {
         };
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2))
     };
-    let mut hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
-        match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
-            (__tmp_6,) => items.try_emplace(key, || {
-                let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&raw mut __v, __tmp_6);
-                __v
-            }),
-        };
+    let mut hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = match (((unsafe {
+        argument_4(&mut source)
+    }) as *mut Item),)
+    {
+        (__tmp_6,) => items.try_emplace(key, || {
+            let mut __v: Item = <Item>::zero_init();
+            CopyConstructibleUnsafe::copy_constructor(&raw mut __v, LvalueRefUnsafe::bind(__tmp_6));
+            __v
+        }),
+    };
     ok = ((ok as i32)
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (0)))
@@ -278,14 +282,17 @@ unsafe fn main_0() -> i32 {
             as i32))
         != 0;
     ok = ((ok as i32) & (((!(hit.1)) && (((*hit.0.iter_deref()).1.value) == (10))) as i32)) != 0;
-    let mut move_hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
-        match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
-            (__tmp_7,) => items.try_emplace(key, || {
-                let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&raw mut __v, Moved(__tmp_7));
-                __v
-            }),
-        };
+    let mut move_hit: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = match (((unsafe {
+        argument_4(&mut source)
+    })
+        as *mut Item),)
+    {
+        (__tmp_7,) => items.try_emplace(key, || {
+            let mut __v: Item = <Item>::zero_init();
+            MoveConstructibleUnsafe::move_constructor(&raw mut __v, RvalueRefUnsafe::bind(__tmp_7));
+            __v
+        }),
+    };
     ok = ((ok as i32)
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (0)))
@@ -295,14 +302,16 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((!(move_hit.1)) && ((source.value) == (20))) as i32)) != 0;
     key.prefix_inc();
-    let mut copied: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
-        match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
-            (__tmp_8,) => items.try_emplace(key, || {
-                let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&raw mut __v, __tmp_8);
-                __v
-            }),
-        };
+    let mut copied: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = match (((unsafe {
+        argument_4(&mut source)
+    }) as *mut Item),)
+    {
+        (__tmp_8,) => items.try_emplace(key, || {
+            let mut __v: Item = <Item>::zero_init();
+            CopyConstructibleUnsafe::copy_constructor(&raw mut __v, LvalueRefUnsafe::bind(__tmp_8));
+            __v
+        }),
+    };
     ok = ((ok as i32)
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (3))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (0)))
@@ -312,14 +321,16 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((copied.1) && (((*copied.0.iter_deref()).1.value) == (20))) as i32)) != 0;
     key.prefix_inc();
-    let mut moved: (UnsafeBidirectionalIterator<(i32, Item)>, bool) =
-        match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
-            (__tmp_9,) => items.try_emplace(key, || {
-                let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&raw mut __v, Moved(__tmp_9));
-                __v
-            }),
-        };
+    let mut moved: (UnsafeBidirectionalIterator<(i32, Item)>, bool) = match (((unsafe {
+        argument_4(&mut source)
+    }) as *mut Item),)
+    {
+        (__tmp_9,) => items.try_emplace(key, || {
+            let mut __v: Item = <Item>::zero_init();
+            MoveConstructibleUnsafe::move_constructor(&raw mut __v, RvalueRefUnsafe::bind(__tmp_9));
+            __v
+        }),
+    };
     ok = ((ok as i32)
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (4))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (0)))
@@ -390,7 +401,10 @@ unsafe fn main_0() -> i32 {
         {
             (__tmp_12,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&raw mut __v, Moved(__tmp_12));
+                MoveConstructibleUnsafe::move_constructor(
+                    &raw mut __v,
+                    RvalueRefUnsafe::bind(__tmp_12),
+                );
                 __v
             }),
         }
@@ -413,7 +427,10 @@ unsafe fn main_0() -> i32 {
         {
             (__tmp_14,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&raw mut __v, Moved(__tmp_14));
+                MoveConstructibleUnsafe::move_constructor(
+                    &raw mut __v,
+                    RvalueRefUnsafe::bind(__tmp_14),
+                );
                 __v
             }),
         }

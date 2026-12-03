@@ -56,14 +56,14 @@ pub struct p10_move_constructor_A {
     pub value: i32,
 }
 impl p10_move_constructor_A {
-    pub unsafe fn construct(&mut self, mut value: i32) {
-        (&raw mut self.value).write(value);
+    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value).write(value);
     }
 }
 impl MoveConstructibleUnsafe for p10_move_constructor_A {
-    unsafe fn move_constructor(&mut self, other: RvalueRefUnsafe<p10_move_constructor_A>) {
+    unsafe fn move_constructor(this: *mut Self, other: RvalueRefUnsafe<p10_move_constructor_A>) {
         let other = (other.as_ptr() as *mut p10_move_constructor_A);
-        (&raw mut self.value).write((*other).value);
+        (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
 }

@@ -55,7 +55,8 @@ impl Destructible for Buffer {
     }
 }
 impl CopyConstructible for Buffer {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Buffer>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
+        let o = o.as_pointer();
         field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, size).write(o.with(|__s| __s.size));
         {
@@ -72,7 +73,8 @@ impl CopyConstructible for Buffer {
     }
 }
 impl CopyAssignable for Buffer {
-    fn copy_assign(this: Ptr<Self>, o: Ptr<Buffer>) -> Ptr<Buffer> {
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) -> Ptr<Buffer> {
+        let o = o.as_pointer();
         if (this == (o)) {
             return (this).clone();
         }
@@ -110,7 +112,7 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         object!(a, Buffer(4));
-        object!(b, Buffer, a.as_pointer());
+        object!(b, Buffer, LvalueRef::bind(a.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 2) && (copies_1.with(|rc| *rc.borrow()) == 1));
         array_elem!(b.as_pointer(), data, 0).write(100);
         assert!(((array_elem!(a.as_pointer(), data, 0).read()) == 0));
@@ -124,7 +126,7 @@ fn main_0() -> i32 {
         assert!((copies_1.with(|rc| *rc.borrow()) == 2));
         assert!((({ sum_2(a.as_pointer(),) }) == 6));
         assert!((({ sum_2(b.as_pointer(),) }) == 106));
-        object!(d, Buffer, a.as_pointer());
+        object!(d, Buffer, LvalueRef::bind(a.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 4) && (copies_1.with(|rc| *rc.borrow()) == 3));
         assert!(
             ({ (*a.borrow()).size } == 4) && ((array_elem!(a.as_pointer(), data, 3).read()) == 3)
