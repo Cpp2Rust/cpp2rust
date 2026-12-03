@@ -81,7 +81,7 @@ unsafe fn f25<'a, T1, T2>(a0: &'a mut UnsafeMap<T1, (T1, T2)>, a1: &mut UnsafeMa
 }
 
 unsafe fn f26<'a, T1: Ord + CopyConstructibleUnsafe, T2: CopyConstructibleUnsafe>(a0: &'a mut UnsafeMap<T1, (T1, T2)>, a1: *const UnsafeMap<T1, (T1, T2)>) -> &'a mut UnsafeMap<T1, (T1, T2)> {
-    a0.assign_from(a1);
+    a0.copy_assign(LvalueRefUnsafe::bind(a1));
     a0
 }
 

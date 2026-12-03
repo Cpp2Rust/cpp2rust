@@ -39,8 +39,8 @@ unsafe fn f13<'a, T1: CopyAssignableUnsafe, T2: CopyAssignableUnsafe>(a0: &'a mu
 }
 
 unsafe fn f14<'a, T1: MoveAssignableUnsafe, T2: MoveAssignableUnsafe>(a0: &'a mut (T1, T2), a1: &mut (T1, T2)) -> &'a mut (T1, T2) {
-    assign_unsafe!(a0.0 = Moved(a1.0));
-    assign_unsafe!(a0.1 = Moved(a1.1));
+    assign_unsafe!(a0.0 = RvalueRefUnsafe(a1.0));
+    assign_unsafe!(a0.1 = RvalueRefUnsafe(a1.1));
     a0
 }
 
@@ -116,4 +116,8 @@ fn f31<T1: PartialOrd, T2: PartialOrd>(a0: (T1, T2), a1: (T1, T2)) -> bool {
 
 fn f32<T1: PartialOrd, T2: PartialOrd>(a0: (T1, T2), a1: (T1, T2)) -> bool {
     a0 >= a1
+}
+
+fn f33<T1: PartialEq, T2: PartialEq>(a0: (T1, T2), a1: (T1, T2)) -> bool {
+    a0 == a1
 }

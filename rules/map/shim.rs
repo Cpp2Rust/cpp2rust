@@ -8,9 +8,9 @@ use std::ops::Bound;
 use std::rc::{Rc, Weak};
 
 use crate::{
-    AsPointer, BidirectionalIterator, ByteRepr, CopyAssignable, CopyAssignableUnsafe,
-    CopyConstructible, CopyConstructibleUnsafe, CppIterator, CppLess, Ptr,
-    UnsafeBidirectionalIterator, UnsafeCppIterator, Value, ZeroInitialization,
+    AsPointer, BidirectionalIterator, ByteRepr, Const, CopyAssignable, CopyAssignableUnsafe,
+    CopyConstructible, CopyConstructibleUnsafe, CppIterator, CppLess, LvalueRef, LvalueRefUnsafe,
+    Ptr, UnsafeBidirectionalIterator, UnsafeCppIterator, Value, ZeroInitialization,
     copy_constructed, copy_constructed_unsafe, cpp_cmp,
 };
 
@@ -115,8 +115,8 @@ where
     K: CppLess + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
 {
-    fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
-        this.write(Self::copied(src));
+    fn copy_constructor(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) {
+        this.write(Self::copied(src.as_pointer()));
     }
 
     fn copied(src: Ptr<Self>) -> Self {
@@ -147,8 +147,8 @@ where
     K: CppLess + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
 {
-    fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        let map = Self::copied(src);
+    fn copy_assign(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        let map = Self::copied(src.as_pointer());
         this.write(map);
         this.clone()
     }
@@ -273,7 +273,6 @@ impl<K: CppLess + 'static, V> Map<K, Entry<K, V>> {
         next.borrow_mut().prev = Rc::downgrade(&prev);
         next
     }
-
 }
 
 // The functions that modify a map take a pointer to it, and borrow it after
@@ -315,7 +314,10 @@ impl<K: CppLess + 'static, V: 'static> Map<K, Entry<K, V>> {
     ) -> (BidirectionalIterator<Entry<K, V>>, bool) {
         map.with_mut(|map| match map.search(key) {
             Ok(node) => (BidirectionalIterator::Map(node), false),
-            Err(prev) => (BidirectionalIterator::Map(map.link_after(prev, entry())), true),
+            Err(prev) => (
+                BidirectionalIterator::Map(map.link_after(prev, entry())),
+                true,
+            ),
         })
     }
 
@@ -466,7 +468,8 @@ impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> UnsafeMap<K, 
 impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyConstructibleUnsafe
     for UnsafeMap<K, (K, V)>
 {
-    unsafe fn copy_constructor(&mut self, src: *const Self) {
+    unsafe fn copy_constructor(&mut self, src: LvalueRefUnsafe<Const<Self>>) {
+        let src = src.as_const_ptr();
         unsafe { std::ptr::write(self, (*src).copied()) }
     }
 }
@@ -474,7 +477,8 @@ impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyConstruct
 impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyAssignableUnsafe
     for UnsafeMap<K, (K, V)>
 {
-    unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self {
+    unsafe fn copy_assign(&mut self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+        let src = src.as_const_ptr();
         unsafe { *self = (*src).copied() };
         self
     }
@@ -607,7 +611,10 @@ impl<K: Ord, V> UnsafeMap<K, (K, V)> {
     pub fn emplace(&mut self, entry: (K, V)) -> (UnsafeBidirectionalIterator<(K, V)>, bool) {
         match self.search(&entry.0) {
             Ok(node) => (UnsafeBidirectionalIterator::Map(node), false),
-            Err(prev) => (UnsafeBidirectionalIterator::Map(self.link_after(prev, entry)), true),
+            Err(prev) => (
+                UnsafeBidirectionalIterator::Map(self.link_after(prev, entry)),
+                true,
+            ),
         }
     }
 
@@ -627,7 +634,9 @@ impl<K: Ord, V> UnsafeMap<K, (K, V)> {
 
     pub fn get(&self, key: &K) -> Option<*mut (K, V)> {
         self.nodes.get(&UnsafeMapKey(key)).map(|node| {
-            UnsafeMapNode::value(&**node as *const UnsafeMapNode<(K, V)> as *mut UnsafeMapNode<(K, V)>)
+            UnsafeMapNode::value(
+                &**node as *const UnsafeMapNode<(K, V)> as *mut UnsafeMapNode<(K, V)>,
+            )
         })
     }
 

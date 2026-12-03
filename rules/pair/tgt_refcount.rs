@@ -49,12 +49,12 @@ fn f13<T1: CopyAssignable, T2: CopyAssignable>(
     a0
 }
 
-fn f14<'a, T1: MoveAssignable, T2: MoveAssignable>(
+fn f14<'a, T1: MoveAssignable + ByteRepr, T2: MoveAssignable + ByteRepr>(
     a0: &'a mut (Value<T1>, Value<T2>),
     a1: &mut (Value<T1>, Value<T2>),
 ) -> &'a mut (Value<T1>, Value<T2>) {
-    assign!(a0.0 = Moved(a1.0));
-    assign!(a0.1 = Moved(a1.1));
+    assign!(a0.0 = RvalueRef(a1.0));
+    assign!(a0.1 = RvalueRef(a1.1));
     a0
 }
 

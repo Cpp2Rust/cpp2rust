@@ -3,7 +3,7 @@
 
 use crate::{
     ByteRepr, MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe,
-    Ptr, Swappable, SwappableUnsafe, Value,
+    Ptr, RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
 };
 
 pub trait CppArray<T> {}
@@ -12,8 +12,8 @@ impl<T> MoveConstructible for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
-        let value = src.with_mut(Option::take);
+    fn move_constructor(this: &Ptr<Self>, src: RvalueRef<Self>) {
+        let value = src.as_pointer().with_mut(Option::take);
         this.with_mut(|dst| *dst = value);
     }
 }
@@ -22,21 +22,23 @@ impl<T> MoveAssignable for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        let value = src.with_mut(Option::take);
+    fn move_assign(this: &Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+        let value = src.as_pointer().with_mut(Option::take);
         this.with_mut(|dst| *dst = value);
         this.clone()
     }
 }
 
 impl<T: ?Sized> MoveConstructibleUnsafe for Option<Box<T>> {
-    unsafe fn move_constructor(&mut self, src: *mut Self) {
+    unsafe fn move_constructor(&mut self, src: RvalueRefUnsafe<Self>) {
+        let src = src.as_ptr();
         unsafe { std::ptr::write(self, (*src).take()) }
     }
 }
 
 impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
-    unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
+    unsafe fn move_assign(&mut self, src: RvalueRefUnsafe<Self>) -> *mut Self {
+        let src = src.as_ptr();
         unsafe { *self = (*src).take() };
         self
     }

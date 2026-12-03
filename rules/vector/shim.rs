@@ -2,9 +2,9 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ArgRepr, ByteRepr, ConstructFromUnsafe, CopyAssignable, CopyAssignableUnsafe,
-    CopyConstructible, CopyConstructibleUnsafe, FnPtrArg, MoveConstructibleUnsafe, Moved, Ptr,
-    ZeroInitialization, copy_constructed_unsafe, record_from_repr,
+    ArgRepr, ByteRepr, Const, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
+    CopyConstructibleUnsafe, FnPtrArg, LvalueRef, LvalueRefUnsafe, MoveConstructibleUnsafe, Ptr,
+    RvalueRefUnsafe, ZeroInitialization, copy_constructed_unsafe, record_from_repr,
 };
 
 impl<T: ByteRepr> ByteRepr for Vec<T> {}
@@ -23,8 +23,8 @@ crate::constructor::impl_move_by_take!(<T> Vec<T>);
 
 // A vector is copied by copying its elements, each with its copy constructor.
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyConstructible for Vec<T> {
-    fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
-        this.write(T::copied_elems(&src));
+    fn copy_constructor(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) {
+        this.write(T::copied_elems(&src.as_pointer()));
     }
 
     fn copied(src: Ptr<Self>) -> Self {
@@ -33,8 +33,8 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyConstructible for
 }
 
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyAssignable for Vec<T> {
-    fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        this.write(T::copied_elems(&src));
+    fn copy_assign(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        this.write(T::copied_elems(&src.as_pointer()));
         this.clone()
     }
 }
@@ -84,7 +84,7 @@ impl<T> PushConstructedUnsafe<T> for Vec<T> {
     {
         unsafe {
             push_constructed(self, src.cast_mut(), |dst, src| {
-                dst.construct_from(src.cast_const())
+                dst.copy_constructor(LvalueRefUnsafe::bind(src))
             })
         }
     }
@@ -93,22 +93,33 @@ impl<T> PushConstructedUnsafe<T> for Vec<T> {
     where
         T: MoveConstructibleUnsafe,
     {
-        unsafe { push_constructed(self, src, |dst, src| dst.construct_from(Moved(src))) }
+        unsafe {
+            push_constructed(self, src, |dst, src| {
+                dst.move_constructor(RvalueRefUnsafe::bind(src))
+            })
+        }
     }
 }
 
 unsafe fn copied_elems_unsafe<T: CopyConstructibleUnsafe>(src: *const Vec<T>) -> Vec<T> {
-    unsafe { (*src).iter().map(|elem| copy_constructed_unsafe(elem)).collect() }
+    unsafe {
+        (*src)
+            .iter()
+            .map(|elem| copy_constructed_unsafe(elem))
+            .collect()
+    }
 }
 
 impl<T: CopyConstructibleUnsafe> CopyConstructibleUnsafe for Vec<T> {
-    unsafe fn copy_constructor(&mut self, src: *const Self) {
+    unsafe fn copy_constructor(&mut self, src: LvalueRefUnsafe<Const<Self>>) {
+        let src = src.as_const_ptr();
         unsafe { std::ptr::write(self, copied_elems_unsafe(src)) }
     }
 }
 
 impl<T: CopyConstructibleUnsafe> CopyAssignableUnsafe for Vec<T> {
-    unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self {
+    unsafe fn copy_assign(&mut self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+        let src = src.as_const_ptr();
         unsafe { *self = copied_elems_unsafe(src) };
         self
     }

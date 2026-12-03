@@ -27,3 +27,8 @@ template <typename T1, typename T2>
 bool f32(const std::pair<T1, T2> &a0, const std::pair<T1, T2> &a1) {
   return a0 >= a1;
 }
+
+template <typename T1, typename T2>
+bool f33(const std::pair<T1, T2> &a0, const std::pair<T1, T2> &a1) {
+  return a0 == a1;
+}
