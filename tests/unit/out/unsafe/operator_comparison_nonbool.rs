@@ -22,25 +22,25 @@ pub struct X {
 }
 impl LessThanComparableUnsafe for X {
     unsafe fn less(a: *const Self, b: *const Self) -> bool {
-        ((operator_lt_1((*a).clone(), (*b).clone())) != 0)
+        ((operator_lt_4((*a).clone(), (*b).clone())) != 0)
     }
 }
-pub unsafe fn operator_eq_2(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_eq_5(mut a: X, mut b: X) -> i32 {
     return if ((a.v) == (b.v)) { 2 } else { 0 };
 }
 pub unsafe fn operator_ne_0(mut a: X, mut b: X) -> i32 {
     return if ((a.v) != (b.v)) { 3 } else { 0 };
 }
-pub unsafe fn operator_lt_1(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_lt_4(mut a: X, mut b: X) -> i32 {
     return if ((a.v) < (b.v)) { 4 } else { 0 };
 }
-pub unsafe fn operator_gt_3(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_gt_1(mut a: X, mut b: X) -> i32 {
     return if ((a.v) > (b.v)) { 5 } else { 0 };
 }
-pub unsafe fn operator_le_4(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_le_2(mut a: X, mut b: X) -> i32 {
     return if ((a.v) <= (b.v)) { 6 } else { 0 };
 }
-pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_ge_3(mut a: X, mut b: X) -> i32 {
     return if ((a.v) >= (b.v)) { 7 } else { 0 };
 }
 #[repr(C)]
@@ -232,13 +232,13 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_eq_2(_a, c)
+            operator_eq_5(_a, c)
         }) == (2))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_eq_2(_a, b)
+            operator_eq_5(_a, b)
         }) == (0))
     );
     assert!(
@@ -250,25 +250,25 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_lt_1(_a, b)
+            operator_lt_4(_a, b)
         }) == (4))
     );
     assert!(
         ((unsafe {
             let _a: X = b;
-            operator_gt_3(_a, a)
+            operator_gt_1(_a, a)
         }) == (5))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_le_4(_a, c)
+            operator_le_2(_a, c)
         }) == (6))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_ge_5(_a, c)
+            operator_ge_3(_a, c)
         }) == (7))
     );
     let mut xs: [X; 3] = [X { v: 3 }, X { v: 1 }, X { v: 2 }];
@@ -418,6 +418,20 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+impl PartiallyOrderedWithUnsafe for X {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        ((operator_gt_1((*lhs).clone(), (*rhs).clone())) != 0)
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        ((operator_le_2((*lhs).clone(), (*rhs).clone())) != 0)
+    }
+    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        ((operator_ge_3((*lhs).clone(), (*rhs).clone())) != 0)
+    }
+}
 impl WeaklyEqualityComparableWithUnsafe for Boolish {
     unsafe fn equal(a: *const Self, b: *const Self) -> bool {
         {
@@ -444,7 +458,7 @@ impl WeaklyEqualityComparableWithUnsafe for X {
         ((operator_ne_0((*a).clone(), (*b).clone())) != 0)
     }
     unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        ((operator_eq_2((*a).clone(), (*b).clone())) != 0)
+        ((operator_eq_5((*a).clone(), (*b).clone())) != 0)
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

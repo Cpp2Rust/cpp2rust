@@ -345,6 +345,34 @@ pub trait TotallyOrderedUnsafe:
 
 impl<T: EqualityComparableUnsafe + PartiallyOrderedWithUnsafe<T>> TotallyOrderedUnsafe for T {}
 
+pub trait TotallyOrderedWith<
+    U: TotallyOrdered + WeaklyEqualityComparableWith<Self> + PartiallyOrderedWith<Self>,
+>: TotallyOrdered + EqualityComparableWith<U> + PartiallyOrderedWith<U>
+{
+}
+
+impl<T, U> TotallyOrderedWith<U> for T
+where
+    T: TotallyOrdered + EqualityComparableWith<U> + PartiallyOrderedWith<U>,
+    U: TotallyOrdered + WeaklyEqualityComparableWith<T> + PartiallyOrderedWith<T>,
+{
+}
+
+pub trait TotallyOrderedWithUnsafe<
+    U: TotallyOrderedUnsafe
+        + WeaklyEqualityComparableWithUnsafe<Self>
+        + PartiallyOrderedWithUnsafe<Self>,
+>: TotallyOrderedUnsafe + EqualityComparableWithUnsafe<U> + PartiallyOrderedWithUnsafe<U>
+{
+}
+
+impl<T, U> TotallyOrderedWithUnsafe<U> for T
+where
+    T: TotallyOrderedUnsafe + EqualityComparableWithUnsafe<U> + PartiallyOrderedWithUnsafe<U>,
+    U: TotallyOrderedUnsafe + WeaklyEqualityComparableWithUnsafe<T> + PartiallyOrderedWithUnsafe<T>,
+{
+}
+
 macro_rules! impl_partially_ordered_with {
     ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
         impl<$($param),*> $crate::PartiallyOrderedWith for $ty
@@ -389,9 +417,17 @@ macro_rules! impl_partially_ordered_with_unsafe {
     )*};
 }
 
-impl_partially_ordered_with!(<T> Ptr<T>);
+impl_partially_ordered_with!(
+    <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
+    <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
+    <T> Ptr<T>,
+);
 
-impl_partially_ordered_with_unsafe!(<T> *mut T, <T> *const T);
+impl_partially_ordered_with_unsafe!(
+    <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
+    <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
+    <T> *mut T, <T> *const T,
+);
 
 // The order of two values that std::sort and std::map derive from operator<.
 pub fn cpp_cmp<T: LessThanComparable>(lhs: &Ptr<T>, rhs: &Ptr<T>) -> Ordering {

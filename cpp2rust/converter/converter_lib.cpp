@@ -681,48 +681,104 @@ clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn) {
       .getCanonicalType();
 }
 
-bool HasEqualityOperator(clang::ASTContext &ctx, clang::QualType lhs,
-                         clang::QualType rhs) {
+const clang::FunctionDecl *
+FindComparisonOperator(clang::ASTContext &ctx, clang::QualType lhs,
+                       clang::QualType rhs, clang::OverloadedOperatorKind op) {
   auto same = [](clang::QualType type, clang::QualType expected) {
     return type.getNonReferenceType().getUnqualifiedType().getCanonicalType() ==
            expected;
   };
-  auto is_equality = [&](const clang::NamedDecl *found) {
+  auto as_operator =
+      [&](const clang::NamedDecl *found) -> const clang::FunctionDecl * {
     auto *fn = clang::dyn_cast_or_null<clang::FunctionDecl>(found);
-    if (!fn || fn->getOverloadedOperator() != clang::OO_EqualEqual ||
-        fn->isDeleted()) {
-      return false;
+    if (!fn || fn->getOverloadedOperator() != op || fn->isDeleted()) {
+      return nullptr;
     }
     if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn)) {
       return method->isInstance() && method->getNumParams() == 1 &&
-             same(ctx.getCanonicalTagType(method->getParent()), lhs) &&
-             same(method->getParamDecl(0)->getType(), rhs);
+                     same(ctx.getCanonicalTagType(method->getParent()), lhs) &&
+                     same(method->getParamDecl(0)->getType(), rhs)
+                 ? fn
+                 : nullptr;
     }
     return fn->getNumParams() == 2 &&
-           same(fn->getParamDecl(0)->getType(), lhs) &&
-           same(fn->getParamDecl(1)->getType(), rhs);
+                   same(fn->getParamDecl(0)->getType(), lhs) &&
+                   same(fn->getParamDecl(1)->getType(), rhs)
+               ? fn
+               : nullptr;
   };
-  auto name = ctx.DeclarationNames.getCXXOperatorName(clang::OO_EqualEqual);
+  auto name = ctx.DeclarationNames.getCXXOperatorName(op);
   for (auto type : {lhs, rhs}) {
     auto *record = type->getAsCXXRecordDecl();
     if (!record || !record->hasDefinition()) {
       continue;
     }
-    if (llvm::any_of(record->methods(), is_equality) ||
-        llvm::any_of(record->getDeclContext()->lookup(name), is_equality) ||
-        llvm::any_of(record->friends(), [&](const clang::FriendDecl *decl) {
-          return is_equality(decl->getFriendDecl());
-        })) {
-      return true;
+    for (auto *method : record->methods()) {
+      if (auto *fn = as_operator(method)) {
+        return fn;
+      }
+    }
+    for (auto *found : record->getDeclContext()->lookup(name)) {
+      if (auto *fn = as_operator(found)) {
+        return fn;
+      }
+    }
+    for (auto *friend_decl : record->friends()) {
+      if (auto *fn = as_operator(friend_decl->getFriendDecl())) {
+        return fn;
+      }
     }
   }
-  return false;
+  return nullptr;
+}
+
+const RecordTrait &
+GetPartiallyOrderedWithTrait(clang::OverloadedOperatorKind op) {
+  switch (op) {
+  case clang::OO_Less:
+    return kPartiallyOrderedWith;
+  case clang::OO_Greater:
+    return kPartiallyOrderedWithGreater;
+  case clang::OO_LessEqual:
+    return kPartiallyOrderedWithLessEqual;
+  case clang::OO_GreaterEqual:
+    return kPartiallyOrderedWithGreaterEqual;
+  default:
+    llvm_unreachable("not a relational operator");
+  }
+}
+
+bool IsPartiallyOrderedWithTrait(const RecordTrait &trait) {
+  return &trait == &kPartiallyOrderedWith ||
+         &trait == &kPartiallyOrderedWithGreater ||
+         &trait == &kPartiallyOrderedWithLessEqual ||
+         &trait == &kPartiallyOrderedWithGreaterEqual;
+}
+
+bool HasDeferredComparisonImpl(const RecordTrait &trait) {
+  return IsEqualityComparableTrait(trait) || IsPartiallyOrderedWithTrait(trait);
+}
+
+bool IsPartiallyOrdered(clang::ASTContext &ctx,
+                        const clang::CXXRecordDecl *record) {
+  clang::QualType type = ctx.getCanonicalTagType(record);
+  auto *cmp = FindComparisonOperator(ctx, type, type, clang::OO_Spaceship);
+  if (cmp && ctx.CompCategories.lookupInfoForType(cmp->getReturnType())) {
+    return true;
+  }
+  return llvm::all_of(std::array{clang::OO_Less, clang::OO_Greater,
+                                 clang::OO_LessEqual, clang::OO_GreaterEqual},
+                      [&](clang::OverloadedOperatorKind op) {
+                        return FindComparisonOperator(ctx, type, type, op);
+                      });
 }
 
 const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
   auto op = fn->getOverloadedOperator();
+  bool is_relational = op == clang::OO_Greater || op == clang::OO_LessEqual ||
+                       op == clang::OO_GreaterEqual;
   if (op != clang::OO_EqualEqual && op != clang::OO_ExclaimEqual &&
-      op != clang::OO_Less) {
+      op != clang::OO_Less && !is_relational) {
     return nullptr;
   }
   auto *record = GetComparisonRecord(fn);
@@ -751,12 +807,17 @@ const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
   if (op == clang::OO_Less) {
     return IsSameTypeComparison(fn, record) ? &kLessThanComparable : nullptr;
   }
+  auto &ctx = fn->getASTContext();
+  if (is_relational) {
+    return IsSameTypeComparison(fn, record) && IsPartiallyOrdered(ctx, record)
+               ? &GetPartiallyOrderedWithTrait(op)
+               : nullptr;
+  }
   if (op == clang::OO_EqualEqual) {
     return &kWeaklyEqualityComparableWith;
   }
-  auto &ctx = fn->getASTContext();
-  return HasEqualityOperator(ctx, ctx.getCanonicalTagType(record),
-                             GetComparisonRhsType(fn))
+  return FindComparisonOperator(ctx, ctx.getCanonicalTagType(record),
+                                GetComparisonRhsType(fn), clang::OO_EqualEqual)
              ? &kWeaklyEqualityComparableWithNotEqual
              : nullptr;
 }

@@ -74,36 +74,36 @@ Converter::DeferredBlock &Converter::DeferredImpl(std::string header) {
   return it->second;
 }
 
-void Converter::AddEqualityComparableMethod(const clang::FunctionDecl *op,
-                                            const RecordTrait &trait,
-                                            std::string_view method) {
+void Converter::AddComparisonTraitMethod(const clang::FunctionDecl *op,
+                                         const RecordTrait &trait,
+                                         std::string_view method) {
   auto *record = GetComparisonRecord(op);
   auto name = GetRecordName(record);
   clang::QualType lhs = ctx_.getCanonicalTagType(record);
   auto rhs = GetComparisonRhsType(op);
   if (lhs == rhs) {
-    EqualityComparableImpl(name, "").body += method;
+    ComparisonTraitImpl(trait, name, "").body += method;
     if (&trait == &kWeaklyEqualityComparableWith) {
       converted_record_traits_.emplace(name, trait.refcount.name);
     }
     return;
   }
   auto other = GetUnboxedTypeAsString(rhs);
-  EqualityComparableImpl(name, other).body += method;
+  ComparisonTraitImpl(trait, name, other).body += method;
   if (&trait != &kWeaklyEqualityComparableWith ||
-      HasEqualityOperator(ctx_, rhs, lhs)) {
+      FindComparisonOperator(ctx_, rhs, lhs, clang::OO_EqualEqual)) {
     return;
   }
-  EqualityComparableImpl(other, name).body +=
+  ComparisonTraitImpl(trait, other, name).body +=
       std::format("{} {{ <{} as {}<{}>>::{}(rhs, lhs) }}\n",
                   GetComparisonTraitSignature(trait, "lhs", "rhs", name), name,
                   GetRecordTraitSpelling(trait).name, other, trait.method);
 }
 
 Converter::DeferredBlock &
-Converter::EqualityComparableImpl(std::string_view self,
-                                  std::string_view other) {
-  const char *name = GetRecordTraitSpelling(kWeaklyEqualityComparableWith).name;
+Converter::ComparisonTraitImpl(const RecordTrait &trait, std::string_view self,
+                               std::string_view other) {
+  const char *name = GetRecordTraitSpelling(trait).name;
   if (other.empty()) {
     return DeferredImpl(std::format("impl {} for {}", name, self));
   }
@@ -137,8 +137,9 @@ void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
   auto &traits = declared_record_traits_[GetRecordName(decl)];
   for (auto *method : decl->methods()) {
     if (auto *comparison = GetComparisonTrait(method);
-        comparison && IsEqualityComparableTrait(*comparison)) {
-      if (IsSameTypeComparison(method, decl)) {
+        comparison && HasDeferredComparisonImpl(*comparison)) {
+      if (IsEqualityComparableTrait(*comparison) &&
+          IsSameTypeComparison(method, decl)) {
         traits.emplace(kWeaklyEqualityComparableWith.refcount.name,
                        &kWeaklyEqualityComparableWith);
       }
@@ -591,8 +592,8 @@ void Converter::ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
     }
     method = std::move(buf).str();
   }
-  if (IsEqualityComparableTrait(trait)) {
-    AddEqualityComparableMethod(decl, trait, method);
+  if (HasDeferredComparisonImpl(trait)) {
+    AddComparisonTraitMethod(decl, trait, method);
     return;
   }
   auto record_name = GetRecordName(GetComparisonRecord(decl));
@@ -1225,8 +1226,8 @@ void Converter::ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
   if (body.empty()) {
     return;
   }
-  if (IsEqualityComparableTrait(trait)) {
-    AddEqualityComparableMethod(method, trait, body);
+  if (HasDeferredComparisonImpl(trait)) {
+    AddComparisonTraitMethod(method, trait, body);
     return;
   }
   converted_record_traits_.emplace(GetRecordName(method->getParent()),
@@ -6014,6 +6015,39 @@ void Converter::ConvertComparisonTraitWrappers(const clang::CXXRecordDecl *decl,
   }
 }
 
+void Converter::ConvertPartiallyOrderedWithImpl(
+    const clang::CXXRecordDecl *decl) {
+  if (!IsPartiallyOrdered(ctx_, decl)) {
+    return;
+  }
+  clang::QualType type = ctx_.getCanonicalTagType(decl);
+  auto *cmp = FindComparisonOperator(ctx_, type, type, clang::OO_Spaceship);
+  auto add = [&](const RecordTrait &trait, const std::string &body) {
+    ComparisonTraitImpl(trait, GetRecordName(decl), "").body += std::format(
+        "{} {{ {} }}\n",
+        GetComparisonTraitSignature(trait, "lhs", "rhs", "Self"), body);
+  };
+  add(kPartiallyOrderedWith,
+      std::format("<Self as {}>::{}(lhs, rhs)",
+                  GetRecordTraitSpelling(kLessThanComparable).name,
+                  kLessThanComparable.method));
+  const std::pair<clang::OverloadedOperatorKind, const char *> relations[] = {
+      {clang::OO_Greater, "== std::cmp::Ordering::Greater"},
+      {clang::OO_LessEqual, "!= std::cmp::Ordering::Greater"},
+      {clang::OO_GreaterEqual, "!= std::cmp::Ordering::Less"}};
+  for (auto [kind, from_three_way] : relations) {
+    const auto &trait = GetPartiallyOrderedWithTrait(kind);
+    auto *op = FindComparisonOperator(ctx_, type, type, kind);
+    if (!op) {
+      add(trait,
+          std::format("{} {}", GetComparisonCall(cmp, decl, "lhs", "rhs"),
+                      from_three_way));
+    } else if (!GetComparisonTrait(op)) {
+      add(trait, GetComparisonBool(op, decl, "lhs", "rhs"));
+    }
+  }
+}
+
 std::pair<std::string, std::string>
 Converter::GetComparisonOperandNames(const clang::FunctionDecl *op) {
   auto params = DefinitionParameters(op);
@@ -6029,7 +6063,7 @@ void Converter::ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
                           ? kWeaklyEqualityComparableWithNotEqual
                           : kWeaklyEqualityComparableWith;
   auto [lhs, rhs] = GetComparisonOperandNames(op);
-  AddEqualityComparableMethod(
+  AddComparisonTraitMethod(
       op, trait,
       std::format("{} {{ {} }}\n",
                   GetComparisonTraitSignature(trait, lhs, rhs, "Self"),
@@ -6103,6 +6137,7 @@ void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {
   if (eq && ne && !GetComparisonTrait(ne)) {
     ConvertEqualityComparableImpl(decl, ne);
   }
+  ConvertPartiallyOrderedWithImpl(decl);
 
   if (!eq && !lt && !cmp) {
     return;

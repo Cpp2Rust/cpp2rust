@@ -21,15 +21,6 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_gt(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) > ((*o).v));
-    }
-    pub unsafe fn operator_le(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) <= ((*o).v));
-    }
-    pub unsafe fn operator_ge(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) >= ((*o).v));
-    }
     pub unsafe fn operator_lt_7(this: *const Self, mut o: i32) -> bool {
         return (((*this).v) < (o));
     }
@@ -52,12 +43,26 @@ unsafe fn main_0() -> i32 {
     assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const a, &c,) }));
     assert!((unsafe { WeaklyEqualityComparableWithUnsafe::not_equal(&raw const a, &b,) }));
     assert!((unsafe { LessThanComparableUnsafe::less(&raw const a, &b,) }));
-    assert!((unsafe { S::operator_gt(&raw const b, &a,) }));
-    assert!((unsafe { S::operator_le(&raw const a, &c,) }));
-    assert!((unsafe { S::operator_ge(&raw const a, &c,) }));
+    assert!((unsafe { PartiallyOrderedWithUnsafe::greater(&raw const b, &a,) }));
+    assert!((unsafe { PartiallyOrderedWithUnsafe::less_equal(&raw const a, &c,) }));
+    assert!((unsafe { PartiallyOrderedWithUnsafe::greater_equal(&raw const a, &c,) }));
     assert!(!(unsafe { LessThanComparableUnsafe::less(&raw const b, &a,) }));
     assert!((unsafe { S::operator_lt_7(&raw const a, 5,) }));
     return 0;
+}
+impl PartiallyOrderedWithUnsafe for S {
+    unsafe fn greater(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) > ((*o).v));
+    }
+    unsafe fn less_equal(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) <= ((*o).v));
+    }
+    unsafe fn greater_equal(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) >= ((*o).v));
+    }
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
 }
 impl WeaklyEqualityComparableWithUnsafe for S {
     unsafe fn equal(this: *const Self, o: *const S) -> bool {

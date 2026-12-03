@@ -53,6 +53,20 @@ unsafe fn main_0() -> i32 {
     assert!((unsafe { S::operator_cmp(&raw const a, &b,) }) == libcc2rs::STRONG_ORDERING_LESS);
     return 0;
 }
+impl PartiallyOrderedWithUnsafe for S {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        S::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        S::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
+    }
+    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        S::operator_cmp(lhs, rhs) != std::cmp::Ordering::Less
+    }
+}
 impl WeaklyEqualityComparableWithUnsafe for S {
     unsafe fn equal(this: *const Self, o: *const S) -> bool {
         return (((*this).v) == ((*o).v));

@@ -212,10 +212,6 @@ impl Secondary {
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
-    pub unsafe fn operator_ge(this: *const Self, _a0: *const Secondary) -> bool {
-        return (unsafe { Secondary::operator_cmp(&raw const (*this), _a0) })
-            != std::cmp::Ordering::Less;
-    }
 }
 impl LessThanComparableUnsafe for Secondary {
     unsafe fn less(this: *const Self, _a0: *const Secondary) -> bool {
@@ -315,7 +311,7 @@ unsafe fn main_0() -> i32 {
     let mut s2: Secondary = Secondary { a: 2 };
     assert!((unsafe { WeaklyEqualityComparableWithUnsafe::not_equal(&raw const s1, &s2,) }));
     assert!((unsafe { LessThanComparableUnsafe::less(&raw const s1, &s2,) }));
-    assert!((unsafe { Secondary::operator_ge(&raw const s2, &s1,) }));
+    assert!((unsafe { PartiallyOrderedWithUnsafe::greater_equal(&raw const s2, &s1,) }));
     assert!(!(unsafe { LessThanComparableUnsafe::less(&raw const s2, &s1,) }));
     let mut arr: [i32; 2] = [0, 0];
     let mut p1: PtrMember = PtrMember {
@@ -334,6 +330,105 @@ unsafe fn main_0() -> i32 {
             == libcc2rs::STRONG_ORDERING_GREATER
     );
     return 0;
+}
+impl PartiallyOrderedWithUnsafe for Both {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        Both::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        Both::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
+    }
+    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        Both::operator_cmp(lhs, rhs) != std::cmp::Ordering::Less
+    }
+}
+impl PartiallyOrderedWithUnsafe for Cmp {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        Cmp::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        Cmp::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
+    }
+    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        Cmp::operator_cmp(lhs, rhs) != std::cmp::Ordering::Less
+    }
+}
+impl PartiallyOrderedWithUnsafe for Inner {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        Inner::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        Inner::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
+    }
+    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        Inner::operator_cmp(lhs, rhs) != std::cmp::Ordering::Less
+    }
+}
+impl PartiallyOrderedWithUnsafe for OrdOnly {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        OrdOnly::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        OrdOnly::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
+    }
+    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        OrdOnly::operator_cmp(lhs, rhs) != std::cmp::Ordering::Less
+    }
+}
+impl PartiallyOrderedWithUnsafe for Outer {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        Outer::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        Outer::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
+    }
+    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        Outer::operator_cmp(lhs, rhs) != std::cmp::Ordering::Less
+    }
+}
+impl PartiallyOrderedWithUnsafe for PtrMember {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        PtrMember::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        PtrMember::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
+    }
+    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        PtrMember::operator_cmp(lhs, rhs) != std::cmp::Ordering::Less
+    }
+}
+impl PartiallyOrderedWithUnsafe for Secondary {
+    unsafe fn greater_equal(this: *const Self, _a0: *const Secondary) -> bool {
+        return (unsafe { Secondary::operator_cmp(&raw const (*this), _a0) })
+            != std::cmp::Ordering::Less;
+    }
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        Secondary::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        Secondary::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
+    }
 }
 impl WeaklyEqualityComparableWithUnsafe for Both {
     unsafe fn equal(this: *const Self, _a0: *const Both) -> bool {

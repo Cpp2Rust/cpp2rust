@@ -400,6 +400,23 @@ fn main_0() -> i32 {
     ({ test_3() });
     return 0;
 }
+impl PartiallyOrderedWith for table29_other_operator_shapes_Depth {
+    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        <Self as LessThanComparable>::less(lhs, rhs)
+    }
+    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        table29_other_operator_shapes_Depth::operator_cmp(lhs.clone(), rhs.clone())
+            == std::cmp::Ordering::Greater
+    }
+    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        table29_other_operator_shapes_Depth::operator_cmp(lhs.clone(), rhs.clone())
+            != std::cmp::Ordering::Greater
+    }
+    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+        table29_other_operator_shapes_Depth::operator_cmp(lhs.clone(), rhs.clone())
+            != std::cmp::Ordering::Less
+    }
+}
 pub fn __cpp2rust_init_globals() {
     let _ = less_calls_0.with(|_| ());
 }

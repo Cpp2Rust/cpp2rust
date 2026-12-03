@@ -182,6 +182,32 @@ inline constexpr RecordTrait kLessThanComparable{
      "this.clone()"},
     {"LessThanComparableUnsafe",
      "unsafe fn less(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kPartiallyOrderedWith{
+    "less",
+    {"PartiallyOrderedWith", "fn less(this: Ptr<Self>, _: Ptr<Self>) -> bool",
+     "this.clone()"},
+    {"PartiallyOrderedWithUnsafe",
+     "unsafe fn less(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kPartiallyOrderedWithGreater{
+    "greater",
+    {"PartiallyOrderedWith",
+     "fn greater(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"PartiallyOrderedWithUnsafe",
+     "unsafe fn greater(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kPartiallyOrderedWithLessEqual{
+    "less_equal",
+    {"PartiallyOrderedWith",
+     "fn less_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"PartiallyOrderedWithUnsafe",
+     "unsafe fn less_equal(this: *const Self, _: *const Self) -> bool",
+     "this"}};
+inline constexpr RecordTrait kPartiallyOrderedWithGreaterEqual{
+    "greater_equal",
+    {"PartiallyOrderedWith",
+     "fn greater_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"PartiallyOrderedWithUnsafe",
+     "unsafe fn greater_equal(this: *const Self, _: *const Self) -> bool",
+     "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},
@@ -202,10 +228,21 @@ const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn);
 
 bool IsEqualityComparableTrait(const RecordTrait &trait);
 
+bool IsPartiallyOrderedWithTrait(const RecordTrait &trait);
+
+bool HasDeferredComparisonImpl(const RecordTrait &trait);
+
+const RecordTrait &
+GetPartiallyOrderedWithTrait(clang::OverloadedOperatorKind op);
+
+bool IsPartiallyOrdered(clang::ASTContext &ctx,
+                        const clang::CXXRecordDecl *record);
+
 clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn);
 
-bool HasEqualityOperator(clang::ASTContext &ctx, clang::QualType lhs,
-                         clang::QualType rhs);
+const clang::FunctionDecl *
+FindComparisonOperator(clang::ASTContext &ctx, clang::QualType lhs,
+                       clang::QualType rhs, clang::OverloadedOperatorKind op);
 
 const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn);
 

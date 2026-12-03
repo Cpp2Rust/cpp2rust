@@ -308,6 +308,20 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+impl PartiallyOrderedWithUnsafe for DefaultedOrd {
+    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
+        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
+    }
+    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
+        operator_cmp_0(lhs, rhs) == std::cmp::Ordering::Greater
+    }
+    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        operator_cmp_0(lhs, rhs) != std::cmp::Ordering::Greater
+    }
+    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
+        operator_cmp_0(lhs, rhs) != std::cmp::Ordering::Less
+    }
+}
 impl WeaklyEqualityComparableWithUnsafe for Defaulted {
     unsafe fn equal(_a0: *const Defaulted, _a1: *const Defaulted) -> bool {
         return (((*_a0).a) == ((*_a1).a)) && (((*_a0).b) == ((*_a1).b));
