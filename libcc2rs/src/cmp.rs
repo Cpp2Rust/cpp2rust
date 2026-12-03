@@ -16,12 +16,22 @@ pub trait CppLess: Sized {
 
 pub trait WeaklyEqualityComparableWith<U = Self>: Sized {
     fn equal(this: Ptr<Self>, rhs: Ptr<U>) -> bool;
+
+    fn not_equal(this: Ptr<Self>, rhs: Ptr<U>) -> bool {
+        !Self::equal(this, rhs)
+    }
 }
 
 pub trait WeaklyEqualityComparableWithUnsafe<U = Self>: Sized {
     /// # Safety
     /// `rhs` must point to a live value.
     unsafe fn equal(this: *const Self, rhs: *const U) -> bool;
+
+    /// # Safety
+    /// `this` and `rhs` must point to live values.
+    unsafe fn not_equal(this: *const Self, rhs: *const U) -> bool {
+        unsafe { !Self::equal(this, rhs) }
+    }
 }
 
 pub trait EqualityComparable: WeaklyEqualityComparableWith<Self> {}
@@ -32,7 +42,7 @@ pub trait EqualityComparableUnsafe: WeaklyEqualityComparableWithUnsafe<Self> {}
 
 impl<T: WeaklyEqualityComparableWithUnsafe<T>> EqualityComparableUnsafe for T {}
 
-pub trait EqualityComparableWith<U: EqualityComparable>:
+pub trait EqualityComparableWith<U: EqualityComparable + WeaklyEqualityComparableWith<Self>>:
     EqualityComparable + WeaklyEqualityComparableWith<U>
 {
 }
@@ -40,19 +50,20 @@ pub trait EqualityComparableWith<U: EqualityComparable>:
 impl<T, U> EqualityComparableWith<U> for T
 where
     T: EqualityComparable + WeaklyEqualityComparableWith<U>,
-    U: EqualityComparable,
+    U: EqualityComparable + WeaklyEqualityComparableWith<T>,
 {
 }
 
-pub trait EqualityComparableWithUnsafe<U: EqualityComparableUnsafe>:
-    EqualityComparableUnsafe + WeaklyEqualityComparableWithUnsafe<U>
+pub trait EqualityComparableWithUnsafe<
+    U: EqualityComparableUnsafe + WeaklyEqualityComparableWithUnsafe<Self>,
+>: EqualityComparableUnsafe + WeaklyEqualityComparableWithUnsafe<U>
 {
 }
 
 impl<T, U> EqualityComparableWithUnsafe<U> for T
 where
     T: EqualityComparableUnsafe + WeaklyEqualityComparableWithUnsafe<U>,
-    U: EqualityComparableUnsafe,
+    U: EqualityComparableUnsafe + WeaklyEqualityComparableWithUnsafe<T>,
 {
 }
 

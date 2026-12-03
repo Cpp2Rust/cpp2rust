@@ -21,9 +21,6 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_ne(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) != ((*o).v));
-    }
     pub unsafe fn operator_lt_3(this: *const Self, o: *const S) -> bool {
         return (((*this).v) < ((*o).v));
     }
@@ -38,11 +35,6 @@ impl S {
     }
     pub unsafe fn operator_lt_7(this: *const Self, mut o: i32) -> bool {
         return (((*this).v) < (o));
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for S {
-    unsafe fn equal(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) == ((*o).v));
     }
 }
 impl std::cmp::Ord for S {
@@ -82,7 +74,7 @@ unsafe fn main_0() -> i32 {
     let mut b: S = S { v: 2 };
     let mut c: S = S { v: 1 };
     assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const a, &c,) }));
-    assert!((unsafe { S::operator_ne(&raw const a, &b,) }));
+    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::not_equal(&raw const a, &b,) }));
     assert!((unsafe { S::operator_lt_3(&raw const a, &b,) }));
     assert!((unsafe { S::operator_gt(&raw const b, &a,) }));
     assert!((unsafe { S::operator_le(&raw const a, &c,) }));
@@ -90,5 +82,13 @@ unsafe fn main_0() -> i32 {
     assert!(!(unsafe { S::operator_lt_3(&raw const b, &a,) }));
     assert!((unsafe { S::operator_lt_7(&raw const a, 5,) }));
     return 0;
+}
+impl WeaklyEqualityComparableWithUnsafe for S {
+    unsafe fn equal(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) == ((*o).v));
+    }
+    unsafe fn not_equal(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) != ((*o).v));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

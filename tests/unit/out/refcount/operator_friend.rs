@@ -6,12 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-impl WeaklyEqualityComparableWith for Defaulted {
-    fn equal(_a0: Ptr<Defaulted>, _a1: Ptr<Defaulted>) -> bool {
-        return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) })
-            && ({ _a0.with(|__s| __s.b) } == { _a1.with(|__s| __s.b) });
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -43,11 +37,6 @@ pub fn operator_cmp_0(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> std::cm
     }
     return (*libcc2rs::strong_ordering_equal().upgrade().deref());
 }
-impl WeaklyEqualityComparableWith for DefaultedOrd {
-    fn equal(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> bool {
-        return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) });
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -68,11 +57,6 @@ pub struct DefaultedOrd {
 impl CppLess for DefaultedOrd {
     fn less(_a0: Ptr<Self>, _a1: Ptr<Self>) -> bool {
         operator_cmp_0(_a0.clone(), _a1.clone()) == std::cmp::Ordering::Less
-    }
-}
-impl WeaklyEqualityComparableWith for Inline {
-    fn equal(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
-        return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
     }
 }
 pub fn operator_lt_1(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
@@ -122,23 +106,10 @@ pub struct OutOfLine {
     #[offset(0)]
     pub a: i32,
 }
-impl WeaklyEqualityComparableWith for OutOfLine {
-    fn equal(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
-        return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
-    }
-}
-pub fn operator_ne_3(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
-    return !({ WeaklyEqualityComparableWith::equal((x).clone(), (y).clone()) });
-}
-impl WeaklyEqualityComparableWith for Tmpl_int_ {
-    fn equal(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
-        return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
-    }
-}
-pub fn operator_lt_4(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
+pub fn operator_lt_3(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
     return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
 }
-pub fn operator_eq_5(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_long_>) -> bool {
+pub fn operator_eq_4(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_long_>) -> bool {
     return ({ (x.with(|__s| __s.v) as i64) } == { y.with(|__s| __s.v) });
 }
 #[derive(
@@ -160,7 +131,7 @@ pub struct Tmpl_int_ {
 }
 impl CppLess for Tmpl_int_ {
     fn less(x: Ptr<Self>, y: Ptr<Self>) -> bool {
-        operator_lt_4(x.clone(), y.clone())
+        operator_lt_3(x.clone(), y.clone())
     }
 }
 #[derive(
@@ -179,11 +150,6 @@ impl CppLess for Tmpl_int_ {
 pub struct Tmpl_long_ {
     #[offset(0)]
     pub v: i64,
-}
-impl WeaklyEqualityComparableWith for TmplDefaulted_int_ {
-    fn equal(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>) -> bool {
-        return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
-    }
 }
 #[derive(
     Copy,
@@ -242,18 +208,18 @@ fn main_0() -> i32 {
     let f2: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 4 }));
     let f3: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 5 }));
     assert!(({ WeaklyEqualityComparableWith::equal(f1.as_pointer(), f2.as_pointer(),) }));
-    assert!(({ operator_ne_3(f1.as_pointer(), f3.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::not_equal(f1.as_pointer(), f3.as_pointer(),) }));
     assert!(!({ WeaklyEqualityComparableWith::equal(f1.as_pointer(), f3.as_pointer(),) }));
     let t1: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 1 }));
     let t2: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 2 }));
     let t3: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 1 }));
     assert!(({ WeaklyEqualityComparableWith::equal(t1.as_pointer(), t3.as_pointer(),) }));
     assert!(!({ WeaklyEqualityComparableWith::equal(t1.as_pointer(), t2.as_pointer(),) }));
-    assert!(({ operator_lt_4(t1.as_pointer(), t2.as_pointer(),) }));
+    assert!(({ operator_lt_3(t1.as_pointer(), t2.as_pointer(),) }));
     let u1: Value<Tmpl_long_> = Rc::new(RefCell::new(Tmpl_long_ { v: 1_i64 }));
     let u2: Value<Tmpl_long_> = Rc::new(RefCell::new(Tmpl_long_ { v: 2_i64 }));
-    assert!(({ operator_eq_5(t1.as_pointer(), u1.as_pointer(),) }));
-    assert!(!({ operator_eq_5(t1.as_pointer(), u2.as_pointer(),) }));
+    assert!(({ operator_eq_4(t1.as_pointer(), u1.as_pointer(),) }));
+    assert!(!({ operator_eq_4(t1.as_pointer(), u2.as_pointer(),) }));
     let v1: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v2: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v3: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 8 }));
@@ -261,5 +227,39 @@ fn main_0() -> i32 {
     assert!(!({ WeaklyEqualityComparableWith::equal(v1.as_pointer(), v3.as_pointer(),) }));
     assert!(!({ WeaklyEqualityComparableWith::equal(v1.as_pointer(), v3.as_pointer(),) }));
     return 0;
+}
+impl WeaklyEqualityComparableWith for Defaulted {
+    fn equal(_a0: Ptr<Defaulted>, _a1: Ptr<Defaulted>) -> bool {
+        return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) })
+            && ({ _a0.with(|__s| __s.b) } == { _a1.with(|__s| __s.b) });
+    }
+}
+impl WeaklyEqualityComparableWith for DefaultedOrd {
+    fn equal(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> bool {
+        return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) });
+    }
+}
+impl WeaklyEqualityComparableWith for Inline {
+    fn equal(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
+        return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
+    }
+}
+impl WeaklyEqualityComparableWith for OutOfLine {
+    fn equal(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
+        return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
+    }
+    fn not_equal(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
+        return !({ WeaklyEqualityComparableWith::equal((x).clone(), (y).clone()) });
+    }
+}
+impl WeaklyEqualityComparableWith for TmplDefaulted_int_ {
+    fn equal(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>) -> bool {
+        return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
+    }
+}
+impl WeaklyEqualityComparableWith for Tmpl_int_ {
+    fn equal(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
+        return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

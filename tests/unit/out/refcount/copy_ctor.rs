@@ -425,7 +425,7 @@ fn main_0() -> i32 {
             Rc::new(RefCell::new(vec_.decay().begin()));
         let __last: Value<RandomAccessIterator<Counted>> =
             Rc::new(RefCell::new(vec_.decay().end()));
-        while !<RandomAccessIterator<Counted>>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <RandomAccessIterator<Counted>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             __v.push(<Counted as CppFrom<Counted>>::cpp_from(
                 __it.borrow().iter_deref(),
             ));

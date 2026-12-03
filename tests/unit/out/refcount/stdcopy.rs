@@ -42,7 +42,7 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = output.decay();
-        while !<Ptr<i32>>::equal(__first.as_pointer(), __last.as_pointer()) {
+        while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
             __out
                 .iter_deref()
                 .write((__first.borrow().iter_deref().read()));
@@ -60,7 +60,7 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = widened.decay().begin();
-        while !<Ptr<i32>>::equal(__first.as_pointer(), __last.as_pointer()) {
+        while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
             __out
                 .iter_deref()
                 .write(((__first.borrow().iter_deref().read()) as i64));
@@ -88,7 +88,7 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = constructed.decay().begin();
-        while !<Ptr<i32>>::equal(__first.as_pointer(), __last.as_pointer()) {
+        while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
             __out
                 .iter_deref()
                 .write(<Degrees as CppFrom<i32>>::cpp_from(
@@ -113,7 +113,7 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay()));
         let __last: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));
         let mut __out = floating.decay().begin();
-        while !<Ptr<i64>>::equal(__first.as_pointer(), __last.as_pointer()) {
+        while <Ptr<i64>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
             __out
                 .iter_deref()
                 .write(((__first.borrow().iter_deref().read()) as f64));

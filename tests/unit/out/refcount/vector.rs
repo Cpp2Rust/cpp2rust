@@ -186,7 +186,7 @@ fn main_0() -> i32 {
         let mut temp_vec: Vec<i32> = Vec::new();
         let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().begin()));
         let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().end()));
-        while !<RandomAccessIterator<i32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             temp_vec.push((__it.borrow().iter_deref().read()));
             __it.borrow_mut().iter_inc();
         }
@@ -692,7 +692,7 @@ fn main_0() -> i32 {
             let mut temp_vec: Vec<i64> = Vec::new();
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
-            while !<Ptr<i32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+            while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 temp_vec.push(((__it.borrow().iter_deref().read()) as i64));
                 __it.borrow_mut().iter_inc();
             }
@@ -718,7 +718,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(more.decay().begin()));
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
-            while !<RandomAccessIterator<i32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+            while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 temp_vec.push(((__it.borrow().iter_deref().read()) as i64));
                 __it.borrow_mut().iter_inc();
             }
@@ -737,7 +737,7 @@ fn main_0() -> i32 {
             let mut temp_vec: Vec<f64> = Vec::new();
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((2) as isize)));
-            while !<Ptr<i32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+            while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 temp_vec.push(((__it.borrow().iter_deref().read()) as f64));
                 __it.borrow_mut().iter_inc();
             }
@@ -759,7 +759,7 @@ fn main_0() -> i32 {
             let mut temp_vec: Vec<Wrapped> = Vec::new();
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
-            while !<Ptr<i32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+            while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 temp_vec.push(<Wrapped as CppFrom<i32>>::cpp_from(
                     __it.borrow().iter_deref(),
                 ));
@@ -785,7 +785,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(more.decay().begin()));
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
-            while !<RandomAccessIterator<i32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+            while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 temp_vec.push((__it.borrow().iter_deref().read()));
                 __it.borrow_mut().iter_inc();
             }

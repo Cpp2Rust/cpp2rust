@@ -63,7 +63,7 @@ unsafe fn f9<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
 }
 
 unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    !WeaklyEqualityComparableWithUnsafe::equal(&a0, &a1)
+    WeaklyEqualityComparableWithUnsafe::not_equal(&a0, &a1)
 }
 
 fn f11<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
@@ -135,6 +135,6 @@ fn f26<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
     a0
 }
 
-unsafe fn f27<T1: UnsafeCppInputIterator<T3> + WeaklyEqualityComparableWithUnsafe<T2>, T2: UnsafeCppInputIterator<T3>, T3>(a0: T1, a1: T2) -> bool {
+unsafe fn f27<T1: UnsafeCppInputIterator<T3> + WeaklyEqualityComparableWithUnsafe<T2>, T2: UnsafeCppInputIterator<T3> + WeaklyEqualityComparableWithUnsafe<T1>, T3>(a0: T1, a1: T2) -> bool {
     WeaklyEqualityComparableWithUnsafe::equal(&a0, &a1)
 }

@@ -848,13 +848,6 @@ fn main_0() -> i32 {
 #[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg)]
 #[byte_size(1)]
 pub struct p13_pointer_to_incomplete_class_X;
-impl p4_1_pure_virtual_without_definition_HasPureVirtual
-    for p4_1_pure_virtual_without_definition_OverridesPureVirtual
-{
-    fn f(&mut self) {
-        (*derived_calls_10.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
 impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     fn destroy(this: Ptr<Self>) {
         unreachable!(
@@ -874,6 +867,13 @@ impl CopyAssignable for p9_unused_implicit_assignment_HasUndefinedCopyAssignment
         unreachable!(
             "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
         )
+    }
+}
+impl p4_1_pure_virtual_without_definition_HasPureVirtual
+    for p4_1_pure_virtual_without_definition_OverridesPureVirtual
+{
+    fn f(&mut self) {
+        (*derived_calls_10.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn __cpp2rust_init_globals() {

@@ -21,11 +21,6 @@ pub struct Eq {
     pub a: i32,
     pub b: i32,
 }
-impl WeaklyEqualityComparableWithUnsafe for Eq {
-    unsafe fn equal(this: *const Self, _a0: *const Eq) -> bool {
-        return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
-    }
-}
 impl std::cmp::PartialEq for Eq {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
@@ -64,11 +59,6 @@ impl Cmp {
             }
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for Cmp {
-    unsafe fn equal(this: *const Self, _a0: *const Cmp) -> bool {
-        return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
     }
 }
 impl std::cmp::Ord for Cmp {
@@ -113,11 +103,6 @@ impl Both {
             }
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for Both {
-    unsafe fn equal(this: *const Self, _a0: *const Both) -> bool {
-        return (((*this).a) == ((*_a0).a));
     }
 }
 impl std::cmp::Ord for Both {
@@ -207,11 +192,6 @@ impl Inner {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for Inner {
-    unsafe fn equal(this: *const Self, _a0: *const Inner) -> bool {
-        return (((*this).x) == ((*_a0).x));
-    }
-}
 impl std::cmp::Ord for Inner {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe { Inner::operator_cmp((self as *const Self), (other as *const Self)) }
@@ -266,14 +246,6 @@ impl Outer {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for Outer {
-    unsafe fn equal(this: *const Self, _a0: *const Outer) -> bool {
-        return (unsafe {
-            let _arg0: *const Inner = &(*_a0).i;
-            WeaklyEqualityComparableWithUnsafe::equal(&raw const (*this).i, _arg0)
-        }) && (((*this).y) == ((*_a0).y));
-    }
-}
 impl std::cmp::Ord for Outer {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe { Outer::operator_cmp((self as *const Self), (other as *const Self)) }
@@ -308,9 +280,6 @@ pub struct Secondary {
     pub a: i32,
 }
 impl Secondary {
-    pub unsafe fn operator_ne(this: *const Self, _a0: *const Secondary) -> bool {
-        return !(unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const (*this), _a0) });
-    }
     pub unsafe fn operator_cmp(this: *const Self, _a0: *const Secondary) -> std::cmp::Ordering {
         {
             let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*this).a), &((*_a0).a));
@@ -327,11 +296,6 @@ impl Secondary {
     pub unsafe fn operator_ge(this: *const Self, _a0: *const Secondary) -> bool {
         return (unsafe { Secondary::operator_cmp(&raw const (*this), _a0) })
             != std::cmp::Ordering::Less;
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for Secondary {
-    unsafe fn equal(this: *const Self, _a0: *const Secondary) -> bool {
-        return (((*this).a) == ((*_a0).a));
     }
 }
 impl std::cmp::Ord for Secondary {
@@ -375,11 +339,6 @@ impl PtrMember {
             }
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for PtrMember {
-    unsafe fn equal(this: *const Self, _a0: *const PtrMember) -> bool {
-        return (((*this).p) == ((*_a0).p));
     }
 }
 impl std::cmp::Ord for PtrMember {
@@ -461,7 +420,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut s1: Secondary = Secondary { a: 1 };
     let mut s2: Secondary = Secondary { a: 2 };
-    assert!((unsafe { Secondary::operator_ne(&raw const s1, &s2,) }));
+    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::not_equal(&raw const s1, &s2,) }));
     assert!((unsafe { Secondary::operator_lt(&raw const s1, &s2,) }));
     assert!((unsafe { Secondary::operator_ge(&raw const s2, &s1,) }));
     assert!(!(unsafe { Secondary::operator_lt(&raw const s2, &s1,) }));
@@ -482,5 +441,46 @@ unsafe fn main_0() -> i32 {
             == libcc2rs::STRONG_ORDERING_GREATER
     );
     return 0;
+}
+impl WeaklyEqualityComparableWithUnsafe for Both {
+    unsafe fn equal(this: *const Self, _a0: *const Both) -> bool {
+        return (((*this).a) == ((*_a0).a));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for Cmp {
+    unsafe fn equal(this: *const Self, _a0: *const Cmp) -> bool {
+        return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for Eq {
+    unsafe fn equal(this: *const Self, _a0: *const Eq) -> bool {
+        return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for Inner {
+    unsafe fn equal(this: *const Self, _a0: *const Inner) -> bool {
+        return (((*this).x) == ((*_a0).x));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for Outer {
+    unsafe fn equal(this: *const Self, _a0: *const Outer) -> bool {
+        return (unsafe {
+            let _arg0: *const Inner = &(*_a0).i;
+            WeaklyEqualityComparableWithUnsafe::equal(&raw const (*this).i, _arg0)
+        }) && (((*this).y) == ((*_a0).y));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for PtrMember {
+    unsafe fn equal(this: *const Self, _a0: *const PtrMember) -> bool {
+        return (((*this).p) == ((*_a0).p));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for Secondary {
+    unsafe fn equal(this: *const Self, _a0: *const Secondary) -> bool {
+        return (((*this).a) == ((*_a0).a));
+    }
+    unsafe fn not_equal(this: *const Self, _a0: *const Secondary) -> bool {
+        return !(unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const (*this), _a0) });
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

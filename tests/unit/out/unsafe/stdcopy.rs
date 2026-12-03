@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = output.as_mut_ptr();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__first, &__tmp_0) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_0) {
             *__out.iter_deref() = (*__first.iter_deref());
             __first.iter_inc();
             __out.iter_inc();
@@ -52,7 +52,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = widened.begin();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__first, &__tmp_1) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_1) {
             *__out.iter_deref() = ((*__first.iter_deref()) as i64);
             __first.iter_inc();
             __out.iter_inc();
@@ -74,7 +74,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_4 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = constructed.begin();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__first, &__tmp_4) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_4) {
             *__out.iter_deref() = <Degrees as CppFromUnsafe<i32>>::cpp_from(__first.iter_deref());
             __first.iter_inc();
             __out.iter_inc();
@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_5 = { wide.as_mut_ptr().offset((2) as isize) };
         let mut __first = wide.as_mut_ptr();
         let mut __out = floating.begin();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__first, &__tmp_5) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_5) {
             *__out.iter_deref() = ((*__first.iter_deref()) as f64);
             __first.iter_inc();
             __out.iter_inc();

@@ -95,7 +95,7 @@ fn f92<T1: CppFrom<T4>, T2, T3: CppInputIterator<T4>, T4: ByteRepr>(a0: T3, a1: 
     let mut __v = Vec::new();
     let __it: Value<T3> = Rc::new(RefCell::new(a0));
     let __last: Value<T3> = Rc::new(RefCell::new(a1));
-    while !<T3 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer()) {
+    while <T3 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
         __v.push(T1::cpp_from(__it.borrow().iter_deref()));
         __it.borrow_mut().iter_inc();
     }
@@ -140,7 +140,7 @@ fn f101<T1: CppFrom<T4> + ByteRepr, T2, T3: CppInputIterator<T4>, T4: ByteRepr>(
     let mut temp_vec: Vec<T1> = Vec::new();
     let __it: Value<T3> = Rc::new(RefCell::new(a2));
     let __last: Value<T3> = Rc::new(RefCell::new(a3));
-    while !<T3 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer()) {
+    while <T3 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
         temp_vec.push(T1::cpp_from(__it.borrow().iter_deref()));
         __it.borrow_mut().iter_inc();
     }

@@ -110,7 +110,7 @@ public:
   static void EmitOpaqueRecords(Model model, std::string &out);
   static void EmitGlobalInits(Model model, std::string &out);
 
-  static void EmitVirtualMethods(std::string &out);
+  static void EmitDeferredImpls(std::string &out);
   static void EmitUndefinedRecordTraits(Model model, std::string &out);
 
   virtual bool VisitBuiltinType(clang::BuiltinType *type);
@@ -498,7 +498,7 @@ public:
   GetComparisonOperandNames(const clang::FunctionDecl *op);
 
   void ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
-                                     const clang::FunctionDecl *eq);
+                                     const clang::FunctionDecl *op);
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
@@ -1389,7 +1389,15 @@ protected:
     std::string header;
     std::string body;
   };
-  static std::map<std::string, DeferredBlock> virtual_methods_;
+  static std::map<std::string, DeferredBlock> deferred_impls_;
+
+  static DeferredBlock &DeferredImpl(std::string header);
+
+  DeferredBlock &EqualityComparableImplFor(const clang::CXXRecordDecl *record);
+
+  void AddEqualityComparableMethod(const clang::CXXRecordDecl *record,
+                                   const RecordTrait &trait,
+                                   std::string_view method);
   static std::map<std::string, std::map<std::string, const RecordTrait *>>
       declared_record_traits_;
   static std::set<std::pair<std::string, std::string>> converted_record_traits_;

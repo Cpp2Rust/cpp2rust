@@ -376,7 +376,7 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_28, __tmp_30) => {
-            !WeaklyEqualityComparableWith::equal((__tmp_28).clone(), (__tmp_30).clone())
+            WeaklyEqualityComparableWith::not_equal((__tmp_28).clone(), (__tmp_30).clone())
         }
     });
     Map::erase((r).clone(), &({ (*it4.borrow()).clone() }));

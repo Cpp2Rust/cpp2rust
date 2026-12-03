@@ -46,30 +46,22 @@ impl std::cmp::PartialEq for S {
     }
 }
 impl std::cmp::Eq for S {}
-impl WeaklyEqualityComparableWithUnsafe for S {
-    unsafe fn equal(a: *const S, b: *const S) -> bool {
-        return (((*a).v) == ((*b).v));
-    }
-}
-pub unsafe fn operator_ne_1(a: *const S, b: *const S) -> bool {
-    return (((*a).v) != ((*b).v));
-}
 pub unsafe fn operator_lt_0(a: *const S, b: *const S) -> bool {
     return (((*a).v) < ((*b).v));
 }
-pub unsafe fn operator_gt_2(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_gt_1(a: *const S, b: *const S) -> bool {
     return (((*a).v) > ((*b).v));
 }
-pub unsafe fn operator_le_3(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_le_2(a: *const S, b: *const S) -> bool {
     return (((*a).v) <= ((*b).v));
 }
-pub unsafe fn operator_ge_4(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_ge_3(a: *const S, b: *const S) -> bool {
     return (((*a).v) >= ((*b).v));
 }
-pub unsafe fn operator_lt_5(a: *const S, mut b: i32) -> bool {
+pub unsafe fn operator_lt_4(a: *const S, mut b: i32) -> bool {
     return (((*a).v) < (b));
 }
-pub unsafe fn operator_lt_6(mut a: i32, b: *const S) -> bool {
+pub unsafe fn operator_lt_5(mut a: i32, b: *const S) -> bool {
     return ((a) < ((*b).v));
 }
 #[repr(C)]
@@ -121,21 +113,16 @@ impl std::cmp::PartialEq for V {
     }
 }
 impl std::cmp::Eq for V {}
-impl WeaklyEqualityComparableWithUnsafe for V {
-    unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        operator_eq_8((*a).clone(), (*b).clone())
-    }
-}
 pub unsafe fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return ((a.v) == (b.v));
 }
-pub unsafe fn operator_ne_9(mut a: V, mut b: V) -> bool {
+pub unsafe fn operator_ne_6(mut a: V, mut b: V) -> bool {
     return ((a.v) != (b.v));
 }
 pub unsafe fn operator_lt_7(mut a: V, mut b: V) -> bool {
     return ((a.v) < (b.v));
 }
-pub unsafe fn operator_gt_10(mut a: V, mut b: V) -> bool {
+pub unsafe fn operator_gt_9(mut a: V, mut b: V) -> bool {
     return ((a.v) > (b.v));
 }
 pub fn main() {
@@ -157,7 +144,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _a: V = x;
-            operator_ne_9(_a, y)
+            operator_ne_6(_a, y)
         })
     );
     assert!(
@@ -169,7 +156,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _a: V = y;
-            operator_gt_10(_a, x)
+            operator_gt_9(_a, x)
         })
     );
     assert!(
@@ -190,7 +177,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _a: *const S = &a;
-            operator_ne_1(_a, &b)
+            WeaklyEqualityComparableWithUnsafe::not_equal(_a, &b)
         })
     );
     assert!(
@@ -202,19 +189,19 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _a: *const S = &b;
-            operator_gt_2(_a, &a)
+            operator_gt_1(_a, &a)
         })
     );
     assert!(
         (unsafe {
             let _a: *const S = &a;
-            operator_le_3(_a, &c)
+            operator_le_2(_a, &c)
         })
     );
     assert!(
         (unsafe {
             let _a: *const S = &a;
-            operator_ge_4(_a, &c)
+            operator_ge_3(_a, &c)
         })
     );
     assert!(
@@ -226,10 +213,26 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _a: *const S = &a;
-            operator_lt_5(_a, 5)
+            operator_lt_4(_a, 5)
         })
     );
-    assert!((unsafe { operator_lt_6(0, &a,) }));
+    assert!((unsafe { operator_lt_5(0, &a,) }));
     return 0;
+}
+impl WeaklyEqualityComparableWithUnsafe for S {
+    unsafe fn equal(a: *const S, b: *const S) -> bool {
+        return (((*a).v) == ((*b).v));
+    }
+    unsafe fn not_equal(a: *const S, b: *const S) -> bool {
+        return (((*a).v) != ((*b).v));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for V {
+    unsafe fn not_equal(a: *const Self, b: *const Self) -> bool {
+        operator_ne_6((*a).clone(), (*b).clone())
+    }
+    unsafe fn equal(a: *const Self, b: *const Self) -> bool {
+        operator_eq_8((*a).clone(), (*b).clone())
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

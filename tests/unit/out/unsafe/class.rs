@@ -93,12 +93,6 @@ impl Counter {
         return (*this).v;
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for Counter {
-    unsafe fn equal(this: *const Self, o: *const Counter) -> bool {
-        (*(&raw const (*this).calls).cast_mut()).prefix_inc();
-        return (((*this).v) == ((*o).v));
-    }
-}
 impl std::cmp::PartialEq for Counter {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
@@ -197,5 +191,11 @@ unsafe fn main_0() -> i32 {
     assert!(((t.calls) == (11)));
     assert!(((ct.calls) == (10)));
     return 0;
+}
+impl WeaklyEqualityComparableWithUnsafe for Counter {
+    unsafe fn equal(this: *const Self, o: *const Counter) -> bool {
+        (*(&raw const (*this).calls).cast_mut()).prefix_inc();
+        return (((*this).v) == ((*o).v));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

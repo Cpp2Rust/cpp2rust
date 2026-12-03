@@ -66,11 +66,6 @@ impl std::cmp::Eq for Lt {}
 pub struct Eq {
     pub v: i32,
 }
-impl WeaklyEqualityComparableWithUnsafe for Eq {
-    unsafe fn equal(this: *const Self, o: *const Eq) -> bool {
-        return (((*this).v) == ((*o).v));
-    }
-}
 impl std::cmp::PartialEq for Eq {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
@@ -96,11 +91,6 @@ pub struct Cmp {
 impl Cmp {
     pub unsafe fn operator_cmp(this: *const Self, o: *const Cmp) -> std::cmp::Ordering {
         return std::cmp::Ord::cmp(&((*this).v), &((*o).v));
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for Cmp {
-    unsafe fn equal(this: *const Self, o: *const Cmp) -> bool {
-        return (((*this).v) == ((*o).v));
     }
 }
 impl std::cmp::Ord for Cmp {
@@ -164,11 +154,6 @@ impl std::cmp::Eq for Free {}
 pub unsafe fn operator_lt_0(a: *const Free, b: *const Free) -> bool {
     return (((*a).v) < ((*b).v));
 }
-impl WeaklyEqualityComparableWithUnsafe for Free {
-    unsafe fn equal(a: *const Free, b: *const Free) -> bool {
-        return (((*a).v) == ((*b).v));
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -217,7 +202,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_1 = { eqs.begin() };
             let mut __tmp_2 = { eqs.end() };
             let mut __it = (__tmp_1).clone();
-            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_2)
+            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_2)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &two)
             {
                 __it.iter_inc();
@@ -232,7 +217,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_3 = { eqs.begin() };
             let mut __tmp_4 = { eqs.end() };
             let mut __it = (__tmp_3).clone();
-            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_4)
+            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_4)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &nine)
             {
                 __it.iter_inc();
@@ -262,7 +247,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_6 = { cmps.begin() };
             let mut __tmp_7 = { cmps.end() };
             let mut __it = (__tmp_6).clone();
-            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_7)
+            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_7)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &three)
             {
                 __it.iter_inc();
@@ -293,7 +278,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_9 = { frees.begin() };
             let mut __tmp_10 = { frees.end() };
             let mut __it = (__tmp_9).clone();
-            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_10)
+            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_10)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &ftwo)
             {
                 __it.iter_inc();
@@ -329,5 +314,20 @@ unsafe fn main_0() -> i32 {
         )
     };
     return 0;
+}
+impl WeaklyEqualityComparableWithUnsafe for Cmp {
+    unsafe fn equal(this: *const Self, o: *const Cmp) -> bool {
+        return (((*this).v) == ((*o).v));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for Eq {
+    unsafe fn equal(this: *const Self, o: *const Eq) -> bool {
+        return (((*this).v) == ((*o).v));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for Free {
+    unsafe fn equal(a: *const Free, b: *const Free) -> bool {
+        return (((*a).v) == ((*b).v));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

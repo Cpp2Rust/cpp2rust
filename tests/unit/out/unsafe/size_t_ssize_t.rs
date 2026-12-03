@@ -36,7 +36,7 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_0 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __first = src.as_mut_ptr();
         let mut __out = (dst.as_mut_ptr() as *mut usize).cast::<u64>();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__first, &__tmp_0) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_0) {
             *__out.iter_deref() = ((*__first.iter_deref()) as u64);
             __first.iter_inc();
             __out.iter_inc();
@@ -75,7 +75,7 @@ pub unsafe fn size_t_in_rules_3() {
         |__k| cpp_move_unsafe!(__k),
         || 0_u64,
     )) = 4_u64;
-    assert!(!WeaklyEqualityComparableWithUnsafe::equal(
+    assert!(WeaklyEqualityComparableWithUnsafe::not_equal(
         &m.find(&1_u64),
         &m.end()
     ));
@@ -141,7 +141,7 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_5 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_5) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_5) {
             __v.push(((*__it.iter_deref()) as u64));
             __it.iter_inc();
         }
@@ -158,7 +158,7 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __tmp_7 = { v.begin() };
         let mut __tmp_8 = { v.end() };
         let mut __it = (__tmp_7).clone();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_8) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_8) {
             *__it.iter_deref() = Clone::clone(&(k as u64));
             __it.iter_inc();
         }
@@ -220,12 +220,12 @@ pub unsafe fn size_t_in_rules_3() {
             v3.push(__a2)
         }
     };
-    assert!(!WeaklyEqualityComparableWithUnsafe::equal(
+    assert!(WeaklyEqualityComparableWithUnsafe::not_equal(
         &{
             let mut __tmp_12 = { v3.begin() };
             let mut __tmp_13 = { v3.end() };
             let mut __it = (__tmp_12).clone();
-            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_13)
+            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_13)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &(k as u64))
             {
                 __it.iter_inc();

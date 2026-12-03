@@ -39,7 +39,9 @@ pub fn sum_1(v: Ptr<Vec<i32>>) -> i32 {
     {
         let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().begin()));
         'loop_: while match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
-            (__tmp_0,) => !WeaklyEqualityComparableWith::equal(it.as_pointer(), (__tmp_0).clone()),
+            (__tmp_0,) => {
+                WeaklyEqualityComparableWith::not_equal(it.as_pointer(), (__tmp_0).clone())
+            }
         } {
             'for_body: {
                 total += (({ (*it.borrow()).iter_deref() }).read());

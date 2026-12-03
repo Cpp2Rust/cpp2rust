@@ -36,11 +36,6 @@ impl CppLess for Key {
 pub fn operator_lt_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
 }
-impl WeaklyEqualityComparableWith for Key {
-    fn equal(a: Ptr<Key>, b: Ptr<Key>) -> bool {
-        return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
-    }
-}
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Mapped {
@@ -149,7 +144,7 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_2,) => {
-                    !WeaklyEqualityComparableWith::equal(b_it.as_pointer(), (__tmp_2).clone())
+                    WeaklyEqualityComparableWith::not_equal(b_it.as_pointer(), (__tmp_2).clone())
                 }
             }) as i32))
             != 0
@@ -262,7 +257,7 @@ fn main_0() -> i32 {
                 ))
                 .as_pointer(),)
                 {
-                    (__tmp_3,) => !WeaklyEqualityComparableWith::equal(
+                    (__tmp_3,) => WeaklyEqualityComparableWith::not_equal(
                         first_it.as_pointer(),
                         (__tmp_3).clone(),
                     ),
@@ -500,6 +495,11 @@ fn main_0() -> i32 {
             != 0
     };
     return if ok { 0 } else { 1 };
+}
+impl WeaklyEqualityComparableWith for Key {
+    fn equal(a: Ptr<Key>, b: Ptr<Key>) -> bool {
+        return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = default_constructions_0.with(|_| ());

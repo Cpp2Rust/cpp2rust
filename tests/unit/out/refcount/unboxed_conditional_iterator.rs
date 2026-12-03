@@ -59,7 +59,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                         Rc::new(RefCell::new(items.decay().begin()));
                     let __last: Value<RandomAccessIterator<u32>> =
                         Rc::new(RefCell::new(items.decay().end()));
-                    while !<RandomAccessIterator<u32>>::equal(
+                    while <RandomAccessIterator<u32>>::not_equal(
                         __it.as_pointer(),
                         __last.as_pointer(),
                     ) && !WeaklyEqualityComparableWith::equal(
@@ -73,7 +73,10 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                 assert!(
                     match (Rc::new(RefCell::new(items.decay().end())).as_pointer(),) {
                         (__tmp_0,) => {
-                            !WeaklyEqualityComparableWith::equal(it.as_pointer(), (__tmp_0).clone())
+                            WeaklyEqualityComparableWith::not_equal(
+                                it.as_pointer(),
+                                (__tmp_0).clone(),
+                            )
                         }
                     }
                 );
@@ -97,7 +100,9 @@ pub fn sum_4(v: Ptr<Vec<i32>>) -> i32 {
     {
         let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().begin()));
         'loop_: while match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
-            (__tmp_2,) => !WeaklyEqualityComparableWith::equal(it.as_pointer(), (__tmp_2).clone()),
+            (__tmp_2,) => {
+                WeaklyEqualityComparableWith::not_equal(it.as_pointer(), (__tmp_2).clone())
+            }
         } {
             'for_body: {
                 s += (({ (*it.borrow()).iter_deref() }).read());

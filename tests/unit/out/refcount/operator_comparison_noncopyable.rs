@@ -6,11 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-impl WeaklyEqualityComparableWith for S {
-    fn equal(x: Ptr<S>, y: Ptr<S>) -> bool {
-        return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
-    }
-}
 pub fn operator_lt_0(x: Ptr<S>, y: Ptr<S>) -> bool {
     return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
 }
@@ -53,5 +48,10 @@ fn main_0() -> i32 {
     assert!(({ operator_lt_0(a.as_pointer(), b.as_pointer(),) }));
     assert!(!({ operator_lt_0(b.as_pointer(), a.as_pointer(),) }));
     return 0;
+}
+impl WeaklyEqualityComparableWith for S {
+    fn equal(x: Ptr<S>, y: Ptr<S>) -> bool {
+        return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

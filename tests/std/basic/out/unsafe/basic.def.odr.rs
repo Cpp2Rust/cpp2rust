@@ -758,13 +758,6 @@ unsafe fn main_0() -> i32 {
 }
 #[derive(Clone, Copy, Default, VaArg, FnPtrArg)]
 pub struct p13_pointer_to_incomplete_class_X;
-unsafe impl p4_1_pure_virtual_without_definition_HasPureVirtual
-    for p4_1_pure_virtual_without_definition_OverridesPureVirtual
-{
-    unsafe fn f(&mut self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_10)).prefix_inc();
-    }
-}
 impl DestructibleUnsafe for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     unsafe fn destroy(this: *mut Self) {
         unreachable!(
@@ -784,6 +777,13 @@ impl CopyAssignableUnsafe for p9_unused_implicit_assignment_HasUndefinedCopyAssi
         unreachable!(
             "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
         )
+    }
+}
+unsafe impl p4_1_pure_virtual_without_definition_HasPureVirtual
+    for p4_1_pure_virtual_without_definition_OverridesPureVirtual
+{
+    unsafe fn f(&mut self) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut derived_calls_10)).prefix_inc();
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

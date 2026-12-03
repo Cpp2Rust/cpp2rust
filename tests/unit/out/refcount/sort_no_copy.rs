@@ -126,11 +126,6 @@ impl CppLess for Bag {
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ (*a.upgrade().deref()).items.len() } < { (*b.upgrade().deref()).items.len() });
 }
-impl WeaklyEqualityComparableWith for Bag {
-    fn equal(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
-        return ({ (*a.upgrade().deref()).items.len() } == { (*b.upgrade().deref()).items.len() });
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -432,7 +427,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(bag_vec.decay().begin()));
             let __last: Value<RandomAccessIterator<Bag>> =
                 Rc::new(RefCell::new(bag_vec.decay().end()));
-            while !<RandomAccessIterator<Bag>>::equal(__it.as_pointer(), __last.as_pointer())
+            while <RandomAccessIterator<Bag>>::not_equal(__it.as_pointer(), __last.as_pointer())
                 && !WeaklyEqualityComparableWith::equal(
                     __it.borrow().iter_deref(),
                     bags.decay().offset(1).clone(),
@@ -456,9 +451,10 @@ fn main_0() -> i32 {
             let __last: Value<RandomAccessIterator<Bag>> =
                 Rc::new(RefCell::new(bag_vec.decay().end()));
             let mut __best = __it.borrow().clone();
-            if !<RandomAccessIterator<Bag>>::equal(__it.as_pointer(), __last.as_pointer()) {
+            if <RandomAccessIterator<Bag>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 __it.borrow_mut().iter_inc();
-                while !<RandomAccessIterator<Bag>>::equal(__it.as_pointer(), __last.as_pointer()) {
+                while <RandomAccessIterator<Bag>>::not_equal(__it.as_pointer(), __last.as_pointer())
+                {
                     if CppLess::less(__best.iter_deref(), __it.borrow().iter_deref()) {
                         __best = __it.borrow().clone();
                     }
@@ -616,6 +612,11 @@ fn main_0() -> i32 {
             && ({ (*moves.borrow())[2_usize].v } == 1)
     );
     return copies_0.with(|rc| *rc.borrow());
+}
+impl WeaklyEqualityComparableWith for Bag {
+    fn equal(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
+        return ({ (*a.upgrade().deref()).items.len() } == { (*b.upgrade().deref()).items.len() });
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

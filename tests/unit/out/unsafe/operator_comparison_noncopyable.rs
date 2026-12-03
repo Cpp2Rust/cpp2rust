@@ -6,11 +6,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-impl WeaklyEqualityComparableWithUnsafe for S {
-    unsafe fn equal(x: *const S, y: *const S) -> bool {
-        return (((*x).data_) == ((*y).data_));
-    }
-}
 pub unsafe fn operator_lt_0(x: *const S, y: *const S) -> bool {
     return (((*x).data_) < ((*y).data_));
 }
@@ -88,5 +83,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     return 0;
+}
+impl WeaklyEqualityComparableWithUnsafe for S {
+    unsafe fn equal(x: *const S, y: *const S) -> bool {
+        return (((*x).data_) == ((*y).data_));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

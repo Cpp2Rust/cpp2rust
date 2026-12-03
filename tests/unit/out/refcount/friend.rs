@@ -9,11 +9,6 @@ use std::rc::{Rc, Weak};
 pub fn get_0(v: Ptr<V>) -> i32 {
     return v.with(|__s| __s.x);
 }
-impl WeaklyEqualityComparableWith for V {
-    fn equal(a: Ptr<V>, b: Ptr<V>) -> bool {
-        return ({ a.with(|__s| __s.x) } == { b.with(|__s| __s.x) });
-    }
-}
 pub fn scaled_1(v: Ptr<V>, mut k: i32) -> i32 {
     return ({ v.with(|__s| __s.x) } * { k });
 }
@@ -117,5 +112,10 @@ fn main_0() -> i32 {
     let d: Value<D> = Rc::new(RefCell::new(D { x: 7 }));
     assert!((({ declared_then_defined_5(d.as_pointer(),) }) == 8));
     return 0;
+}
+impl WeaklyEqualityComparableWith for V {
+    fn equal(a: Ptr<V>, b: Ptr<V>) -> bool {
+        return ({ a.with(|__s| __s.x) } == { b.with(|__s| __s.x) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

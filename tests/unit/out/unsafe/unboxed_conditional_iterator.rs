@@ -55,7 +55,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     let mut __tmp_0 = { items.begin() };
                     let mut __tmp_1 = { items.end() };
                     let mut __it = (__tmp_0).clone();
-                    while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_1)
+                    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1)
                         && !WeaklyEqualityComparableWithUnsafe::equal(
                             &*__it.iter_deref(),
                             &(*sigma.offset((i) as isize)),
@@ -65,7 +65,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     }
                     __it
                 };
-                assert!(!WeaklyEqualityComparableWithUnsafe::equal(
+                assert!(WeaklyEqualityComparableWithUnsafe::not_equal(
                     &it,
                     &items.end()
                 ));
@@ -87,7 +87,7 @@ pub unsafe fn sum_4(v: *mut Vec<i32>) -> i32 {
     let mut s: i32 = 0;
     {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
-        'loop_: while !WeaklyEqualityComparableWithUnsafe::equal(&it, &(*v).end()) {
+        'loop_: while WeaklyEqualityComparableWithUnsafe::not_equal(&it, &(*v).end()) {
             'for_body: {
                 s += (*it.iter_deref());
             }

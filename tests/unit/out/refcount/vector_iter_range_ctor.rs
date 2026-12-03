@@ -64,7 +64,7 @@ fn main_0() -> i32 {
         let mut __v = Vec::new();
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while !<Ptr<u32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             __v.push((__it.borrow().iter_deref().read()));
             __it.borrow_mut().iter_inc();
         }
@@ -76,7 +76,7 @@ fn main_0() -> i32 {
         let mut __v = Vec::new();
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while !<Ptr<u32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             __v.push(((__it.borrow().iter_deref().read()) as u64));
             __it.borrow_mut().iter_inc();
         }
@@ -88,7 +88,7 @@ fn main_0() -> i32 {
         let mut __v = Vec::new();
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while !<Ptr<u32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             __v.push(((__it.borrow().iter_deref().read()) as i32));
             __it.borrow_mut().iter_inc();
         }
@@ -101,7 +101,7 @@ fn main_0() -> i32 {
         let mut __v = Vec::new();
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay().to_end()));
-        while !<Ptr<u32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             __v.push((__it.borrow().iter_deref().read()));
             __it.borrow_mut().iter_inc();
         }
@@ -120,7 +120,7 @@ fn main_0() -> i32 {
         let mut __v = Vec::new();
         let __it: Value<Ptr<u8>> = Rc::new(RefCell::new((start).clone()));
         let __last: Value<Ptr<u8>> = Rc::new(RefCell::new(start.offset((len) as isize)));
-        while !<Ptr<u8>>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             __v.push((__it.borrow().iter_deref().read()));
             __it.borrow_mut().iter_inc();
         }
@@ -157,7 +157,7 @@ fn main_0() -> i32 {
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
         ));
-        while !<BidirectionalIterator<(Value<i32>, Value<i32>)>>::equal(
+        while <BidirectionalIterator<(Value<i32>, Value<i32>)>>::not_equal(
             __it.as_pointer(),
             __last.as_pointer(),
         ) {
@@ -198,7 +198,7 @@ fn main_0() -> i32 {
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
         ));
-        while !<BidirectionalIterator<(Value<i32>, Value<i32>)>>::equal(
+        while <BidirectionalIterator<(Value<i32>, Value<i32>)>>::not_equal(
             __it.as_pointer(),
             __last.as_pointer(),
         ) {
@@ -227,7 +227,7 @@ fn main_0() -> i32 {
         let mut __v = Vec::new();
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
-        while !<Ptr<i32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             __v.push(<Degrees as CppFrom<i32>>::cpp_from(
                 __it.borrow().iter_deref(),
             ));
@@ -245,7 +245,7 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<Reading>> = Rc::new(RefCell::new(readings.decay()));
         let __last: Value<Ptr<Reading>> =
             Rc::new(RefCell::new(readings.decay().offset((2) as isize)));
-        while !<Ptr<Reading>>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <Ptr<Reading>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             __v.push(<i64 as CppFrom<Reading>>::cpp_from(
                 __it.borrow().iter_deref(),
             ));

@@ -152,7 +152,7 @@ fn f91<T1>(a0: Vec<T1>) -> Vec<T1> {
 unsafe fn f92<T1: CppFromUnsafe<T4>, T2, T3: UnsafeCppInputIterator<T4>, T4>(a0: T3, a1: T3) -> Vec<T1> {
     let mut __v = Vec::new();
     let mut __it = a0;
-    while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &a1) {
+    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) {
         __v.push(T1::cpp_from(__it.iter_deref()));
         __it.iter_inc();
     }
@@ -193,7 +193,7 @@ unsafe fn f101<T1: CppFromUnsafe<T4>, T2, T3: UnsafeCppInputIterator<T4>, T4>(
     let __off = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
     let mut __tmp = Vec::new();
     let mut __it = a2;
-    while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &a3) {
+    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a3) {
         __tmp.push(T1::cpp_from(__it.iter_deref()));
         __it.iter_inc();
     }

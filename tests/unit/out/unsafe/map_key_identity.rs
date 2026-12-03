@@ -52,11 +52,6 @@ impl std::cmp::Eq for Key {}
 pub unsafe fn operator_lt_1(a: *const Key, b: *const Key) -> bool {
     return (((*a).order) < ((*b).order));
 }
-impl WeaklyEqualityComparableWithUnsafe for Key {
-    unsafe fn equal(a: *const Key, b: *const Key) -> bool {
-        return (((*a).identity) == ((*b).identity));
-    }
-}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct Mapped {
@@ -127,7 +122,7 @@ unsafe fn main_0() -> i32 {
         & ((WeaklyEqualityComparableWithUnsafe::equal(&b_it, &distinct.find(&distinct_b))) as i32))
         != 0;
     ok = ((ok as i32)
-        & ((!WeaklyEqualityComparableWithUnsafe::equal(&b_it, &distinct.end())) as i32))
+        & ((WeaklyEqualityComparableWithUnsafe::not_equal(&b_it, &distinct.end())) as i32))
         != 0;
     ok = ((ok as i32) & (((&mut (*a_it.iter_deref()).1 as *mut Mapped) == (a_value)) as i32)) != 0;
     ok = ((ok as i32) & ((((*a_it.iter_deref()).1.value) == (11)) as i32)) != 0;
@@ -184,7 +179,8 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((equivalent.len()) == (1_usize)) as i32)) != 0;
     if reused {
         ok = ((ok as i32)
-            & ((!WeaklyEqualityComparableWithUnsafe::equal(&first_it, &equivalent.end())) as i32))
+            & ((WeaklyEqualityComparableWithUnsafe::not_equal(&first_it, &equivalent.end()))
+                as i32))
             != 0;
         ok = ((ok as i32) & (((first) == (second)) as i32)) != 0;
         ok = ((ok as i32)
@@ -300,6 +296,11 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & ((((*matched_it.iter_deref()).1.value) == (51)) as i32)) != 0;
     return if ok { 0 } else { 1 };
+}
+impl WeaklyEqualityComparableWithUnsafe for Key {
+    unsafe fn equal(a: *const Key, b: *const Key) -> bool {
+        return (((*a).identity) == ((*b).identity));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const default_constructions_0);

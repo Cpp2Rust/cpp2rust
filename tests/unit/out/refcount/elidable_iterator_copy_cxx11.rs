@@ -28,7 +28,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(v.decay().begin()));
                 let __last: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(v.decay().end()));
-                while !<RandomAccessIterator<i32>>::equal(__it.as_pointer(), __last.as_pointer())
+                while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer())
                     && !WeaklyEqualityComparableWith::equal(
                         __it.borrow().iter_deref(),
                         __tmp_2.as_pointer().clone(),
@@ -43,7 +43,7 @@ fn main_0() -> i32 {
     assert!(
         match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
             (__tmp_3,) => {
-                !WeaklyEqualityComparableWith::equal(it.as_pointer(), (__tmp_3).clone())
+                WeaklyEqualityComparableWith::not_equal(it.as_pointer(), (__tmp_3).clone())
             }
         }
     );

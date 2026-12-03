@@ -31,11 +31,6 @@ impl S {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for S {
-    unsafe fn equal(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) == ((*o).v));
-    }
-}
 impl std::cmp::Ord for S {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe { S::operator_cmp((self as *const Self), (other as *const Self)) }
@@ -70,5 +65,10 @@ unsafe fn main_0() -> i32 {
     assert!(!(unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const a, &b,) }));
     assert!((unsafe { S::operator_cmp(&raw const a, &b,) }) == libcc2rs::STRONG_ORDERING_LESS);
     return 0;
+}
+impl WeaklyEqualityComparableWithUnsafe for S {
+    unsafe fn equal(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) == ((*o).v));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

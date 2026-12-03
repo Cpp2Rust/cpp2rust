@@ -50,11 +50,6 @@ pub struct Eq {
     #[offset(0)]
     pub v: i32,
 }
-impl WeaklyEqualityComparableWith for Eq {
-    fn equal(this: Ptr<Self>, o: Ptr<Eq>) -> bool {
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -75,11 +70,6 @@ pub struct Cmp {
 impl Cmp {
     pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Cmp>) -> std::cmp::Ordering {
         return std::cmp::Ord::cmp(&(this.with(|__s| __s.v)), &(o.with(|__s| __s.v)));
-    }
-}
-impl WeaklyEqualityComparableWith for Cmp {
-    fn equal(this: Ptr<Self>, o: Ptr<Cmp>) -> bool {
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
 impl CppLess for Cmp {
@@ -111,11 +101,6 @@ impl CppLess for Free {
 }
 pub fn operator_lt_0(a: Ptr<Free>, b: Ptr<Free>) -> bool {
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
-}
-impl WeaklyEqualityComparableWith for Free {
-    fn equal(a: Ptr<Free>, b: Ptr<Free>) -> bool {
-        return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
-    }
 }
 #[derive(
     Copy,
@@ -168,7 +153,7 @@ fn main_0() -> i32 {
         ({
             let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
             let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
-            while !<RandomAccessIterator<Eq>>::equal(__it.as_pointer(), __last.as_pointer())
+            while <RandomAccessIterator<Eq>>::not_equal(__it.as_pointer(), __last.as_pointer())
                 && !WeaklyEqualityComparableWith::equal(
                     __it.borrow().iter_deref(),
                     two.as_pointer().clone(),
@@ -186,7 +171,7 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new({
             let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
             let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
-            while !<RandomAccessIterator<Eq>>::equal(__it.as_pointer(), __last.as_pointer())
+            while <RandomAccessIterator<Eq>>::not_equal(__it.as_pointer(), __last.as_pointer())
                 && !WeaklyEqualityComparableWith::equal(
                     __it.borrow().iter_deref(),
                     nine.as_pointer().clone(),
@@ -225,7 +210,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(cmps.decay().begin()));
             let __last: Value<RandomAccessIterator<Cmp>> =
                 Rc::new(RefCell::new(cmps.decay().end()));
-            while !<RandomAccessIterator<Cmp>>::equal(__it.as_pointer(), __last.as_pointer())
+            while <RandomAccessIterator<Cmp>>::not_equal(__it.as_pointer(), __last.as_pointer())
                 && !WeaklyEqualityComparableWith::equal(
                     __it.borrow().iter_deref(),
                     three.as_pointer().clone(),
@@ -255,7 +240,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(frees.decay().begin()));
             let __last: Value<RandomAccessIterator<Free>> =
                 Rc::new(RefCell::new(frees.decay().end()));
-            while !<RandomAccessIterator<Free>>::equal(__it.as_pointer(), __last.as_pointer())
+            while <RandomAccessIterator<Free>>::not_equal(__it.as_pointer(), __last.as_pointer())
                 && !WeaklyEqualityComparableWith::equal(
                     __it.borrow().iter_deref(),
                     ftwo.as_pointer().clone(),
@@ -303,5 +288,20 @@ fn main_0() -> i32 {
             == 20)
     );
     return 0;
+}
+impl WeaklyEqualityComparableWith for Cmp {
+    fn equal(this: Ptr<Self>, o: Ptr<Cmp>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
+}
+impl WeaklyEqualityComparableWith for Eq {
+    fn equal(this: Ptr<Self>, o: Ptr<Eq>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
+}
+impl WeaklyEqualityComparableWith for Free {
+    fn equal(a: Ptr<Free>, b: Ptr<Free>) -> bool {
+        return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

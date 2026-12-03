@@ -26,7 +26,7 @@ fn f2<
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __out = a2;
-    while !<T1 as WeaklyEqualityComparableWith>::equal(__first.as_pointer(), __last.as_pointer()) {
+    while <T1 as WeaklyEqualityComparableWith>::not_equal(__first.as_pointer(), __last.as_pointer()) {
         __out.iter_deref().write(T4::cpp_from(__first.borrow().iter_deref()));
         __first.borrow_mut().iter_inc();
         __out.iter_inc();
@@ -37,7 +37,7 @@ fn f2<
 fn f3<T1: CppInputIterator<T3>, T2, T3: WeaklyEqualityComparableWith<T2>>(a0: T1, a1: T1, a2: Ptr<T2>) -> T1 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    while !<T1 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer())
+    while <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer())
         && !WeaklyEqualityComparableWith::equal(__it.borrow().iter_deref(), a2.clone())
     {
         __it.borrow_mut().iter_inc();
@@ -69,9 +69,9 @@ fn f8<T1: CppInputIterator<T2>, T2: CppLess>(a0: T1, a1: T1) -> T1 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __best = __it.borrow().clone();
-    if !<T1 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer()) {
+    if <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
         __it.borrow_mut().iter_inc();
-        while !<T1 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             if CppLess::less(__best.iter_deref(), __it.borrow().iter_deref()) {
                 __best = __it.borrow().clone();
             }
@@ -96,7 +96,7 @@ fn f10<T1: CppInputIterator<T2>, T2: WeaklyEqualityComparableWith<T2> + Triviall
     } else {
         let mut __write = __it.borrow().clone();
         __it.borrow_mut().iter_inc();
-        while !<T1 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer()) {
+        while <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             if !WeaklyEqualityComparableWith::equal(__write.iter_deref(), __it.borrow().iter_deref()) {
                 __write.iter_inc();
                 __write.iter_deref().write(__it.borrow().iter_deref().read());
@@ -111,7 +111,7 @@ fn f10<T1: CppInputIterator<T2>, T2: WeaklyEqualityComparableWith<T2> + Triviall
 fn f12<T1: CppInputIterator<T2>, T2: Clone + ByteRepr>(a0: T1, a1: T1, a2: T2) {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    while !<T1 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer()) {
+    while <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
         __it.borrow().iter_deref().write(Clone::clone(&a2));
         __it.borrow_mut().iter_inc();
     }
@@ -122,7 +122,7 @@ fn f13<T1: CppInputIterator<i8>>(a0: T1, a1: T1, a2: &mut ::std::fs::File) -> ::
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
-    while !<T1 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer()) {
+    while <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
         __bytes.push(__it.borrow().iter_deref().read() as u8);
         __it.borrow_mut().iter_inc();
     }

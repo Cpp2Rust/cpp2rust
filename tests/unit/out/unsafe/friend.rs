@@ -9,11 +9,6 @@ use std::rc::Rc;
 pub unsafe fn get_0(v: *const V) -> i32 {
     return (*v).x;
 }
-impl WeaklyEqualityComparableWithUnsafe for V {
-    unsafe fn equal(a: *const V, b: *const V) -> bool {
-        return (((*a).x) == ((*b).x));
-    }
-}
 pub unsafe fn scaled_1(v: *const V, mut k: i32) -> i32 {
     return (((*v).x) * (k));
 }
@@ -125,5 +120,10 @@ unsafe fn main_0() -> i32 {
     let mut d: D = D { x: 7 };
     assert!(((unsafe { declared_then_defined_5(&d,) }) == (8)));
     return 0;
+}
+impl WeaklyEqualityComparableWithUnsafe for V {
+    unsafe fn equal(a: *const V, b: *const V) -> bool {
+        return (((*a).x) == ((*b).x));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

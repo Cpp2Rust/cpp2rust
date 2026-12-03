@@ -25,12 +25,6 @@ pub struct Eq {
     #[offset(4)]
     pub b: i32,
 }
-impl WeaklyEqualityComparableWith for Eq {
-    fn equal(this: Ptr<Self>, _a0: Ptr<Eq>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
-            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -73,12 +67,6 @@ impl Cmp {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl WeaklyEqualityComparableWith for Cmp {
-    fn equal(this: Ptr<Self>, _a0: Ptr<Cmp>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
-            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
-    }
-}
 impl CppLess for Cmp {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         Cmp::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
@@ -113,11 +101,6 @@ impl Both {
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
-    }
-}
-impl WeaklyEqualityComparableWith for Both {
-    fn equal(this: Ptr<Self>, _a0: Ptr<Both>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
     }
 }
 impl CppLess for Both {
@@ -192,11 +175,6 @@ impl Inner {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl WeaklyEqualityComparableWith for Inner {
-    fn equal(this: Ptr<Self>, _a0: Ptr<Inner>) -> bool {
-        return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
-    }
-}
 impl CppLess for Inner {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         Inner::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
@@ -244,12 +222,6 @@ impl Outer {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl WeaklyEqualityComparableWith for Outer {
-    fn equal(this: Ptr<Self>, _a0: Ptr<Outer>) -> bool {
-        return ({ WeaklyEqualityComparableWith::equal(field_ptr!(this, i), field_ptr!(_a0, i)) })
-            && ({ this.with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
-    }
-}
 impl CppLess for Outer {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         Outer::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
@@ -273,9 +245,6 @@ pub struct Secondary {
     pub a: i32,
 }
 impl Secondary {
-    pub fn operator_ne(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
-        return !({ WeaklyEqualityComparableWith::equal((this).clone(), (_a0).clone()) });
-    }
     pub fn operator_cmp(this: Ptr<Self>, _a0: Ptr<Secondary>) -> std::cmp::Ordering {
         {
             let cmp: Value<std::cmp::Ordering> = Rc::new(RefCell::new(std::cmp::Ord::cmp(
@@ -295,11 +264,6 @@ impl Secondary {
     pub fn operator_ge(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
         return ({ Secondary::operator_cmp((this).clone(), (_a0).clone()) })
             != std::cmp::Ordering::Less;
-    }
-}
-impl WeaklyEqualityComparableWith for Secondary {
-    fn equal(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
     }
 }
 impl CppLess for Secondary {
@@ -336,11 +300,6 @@ impl PtrMember {
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
-    }
-}
-impl WeaklyEqualityComparableWith for PtrMember {
-    fn equal(this: Ptr<Self>, _a0: Ptr<PtrMember>) -> bool {
-        return ({ this.with(|__s| __s.p.clone()) } == { _a0.with(|__s| __s.p.clone()) });
     }
 }
 impl CppLess for PtrMember {
@@ -408,7 +367,7 @@ fn main_0() -> i32 {
     );
     let s1: Value<Secondary> = Rc::new(RefCell::new(Secondary { a: 1 }));
     let s2: Value<Secondary> = Rc::new(RefCell::new(Secondary { a: 2 }));
-    assert!(({ Secondary::operator_ne(s1.as_pointer(), s2.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::not_equal(s1.as_pointer(), s2.as_pointer(),) }));
     assert!(({ Secondary::operator_lt(s1.as_pointer(), s2.as_pointer(),) }));
     assert!(({ Secondary::operator_ge(s2.as_pointer(), s1.as_pointer(),) }));
     assert!(!({ Secondary::operator_lt(s2.as_pointer(), s1.as_pointer(),) }));
@@ -428,5 +387,46 @@ fn main_0() -> i32 {
             == ({ (*libcc2rs::strong_ordering_greater().upgrade().deref()) })
     );
     return 0;
+}
+impl WeaklyEqualityComparableWith for Both {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Both>) -> bool {
+        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
+    }
+}
+impl WeaklyEqualityComparableWith for Cmp {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Cmp>) -> bool {
+        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
+            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
+    }
+}
+impl WeaklyEqualityComparableWith for Eq {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Eq>) -> bool {
+        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
+            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
+    }
+}
+impl WeaklyEqualityComparableWith for Inner {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Inner>) -> bool {
+        return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
+    }
+}
+impl WeaklyEqualityComparableWith for Outer {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Outer>) -> bool {
+        return ({ WeaklyEqualityComparableWith::equal(field_ptr!(this, i), field_ptr!(_a0, i)) })
+            && ({ this.with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
+    }
+}
+impl WeaklyEqualityComparableWith for PtrMember {
+    fn equal(this: Ptr<Self>, _a0: Ptr<PtrMember>) -> bool {
+        return ({ this.with(|__s| __s.p.clone()) } == { _a0.with(|__s| __s.p.clone()) });
+    }
+}
+impl WeaklyEqualityComparableWith for Secondary {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
+        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
+    }
+    fn not_equal(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
+        return !({ WeaklyEqualityComparableWith::equal((this).clone(), (_a0).clone()) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

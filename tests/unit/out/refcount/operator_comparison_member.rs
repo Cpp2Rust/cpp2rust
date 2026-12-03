@@ -24,9 +24,6 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_ne(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } != { o.with(|__s| __s.v) });
-    }
     pub fn operator_lt_3(this: Ptr<Self>, o: Ptr<S>) -> bool {
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
@@ -43,11 +40,6 @@ impl S {
         return (this.with(|__s| __s.v) < o);
     }
 }
-impl WeaklyEqualityComparableWith for S {
-    fn equal(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
-}
 impl CppLess for S {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
         S::operator_lt_3(this.clone(), o.clone())
@@ -62,7 +54,7 @@ fn main_0() -> i32 {
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     let c: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     assert!(({ WeaklyEqualityComparableWith::equal(a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ S::operator_ne(a.as_pointer(), b.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::not_equal(a.as_pointer(), b.as_pointer(),) }));
     assert!(({ S::operator_lt_3(a.as_pointer(), b.as_pointer(),) }));
     assert!(({ S::operator_gt(b.as_pointer(), a.as_pointer(),) }));
     assert!(({ S::operator_le(a.as_pointer(), c.as_pointer(),) }));
@@ -70,5 +62,13 @@ fn main_0() -> i32 {
     assert!(!({ S::operator_lt_3(b.as_pointer(), a.as_pointer(),) }));
     assert!(({ S::operator_lt_7(a.as_pointer(), 5,) }));
     return 0;
+}
+impl WeaklyEqualityComparableWith for S {
+    fn equal(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
+    fn not_equal(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } != { o.with(|__s| __s.v) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

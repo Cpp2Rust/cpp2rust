@@ -114,9 +114,9 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay().offset((4) as isize)));
         let mut __best = __it.borrow().clone();
-        if !<Ptr<i32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+        if <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             __it.borrow_mut().iter_inc();
-            while !<Ptr<i32>>::equal(__it.as_pointer(), __last.as_pointer()) {
+            while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 if CppLess::less(__best.iter_deref(), __it.borrow().iter_deref()) {
                     __best = __it.borrow().clone();
                 }

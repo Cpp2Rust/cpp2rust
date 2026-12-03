@@ -170,6 +170,12 @@ inline constexpr RecordTrait kWeaklyEqualityComparableWith{
      "fn equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
     {"WeaklyEqualityComparableWithUnsafe",
      "unsafe fn equal(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kWeaklyEqualityComparableWithNotEqual{
+    "not_equal",
+    {"WeaklyEqualityComparableWith",
+     "fn not_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"WeaklyEqualityComparableWithUnsafe",
+     "unsafe fn not_equal(this: *const Self, _: *const Self) -> bool", "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},

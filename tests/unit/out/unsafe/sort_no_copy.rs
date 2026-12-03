@@ -190,11 +190,6 @@ impl std::cmp::Eq for Bag {}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).items.len()) < ((*b).items.len()));
 }
-impl WeaklyEqualityComparableWithUnsafe for Bag {
-    unsafe fn equal(a: *const Bag, b: *const Bag) -> bool {
-        return (((*a).items.len()) == ((*b).items.len()));
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -474,7 +469,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_7 = { bag_vec.begin() };
             let mut __tmp_8 = { bag_vec.end() };
             let mut __it = (__tmp_7).clone();
-            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_8)
+            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_8)
                 && !WeaklyEqualityComparableWithUnsafe::equal(
                     &*__it.iter_deref(),
                     &bags[(1) as usize],
@@ -491,10 +486,10 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_9 = { bag_vec.begin() };
             let mut __tmp_10 = { bag_vec.end() };
             let mut __best = __tmp_9.clone();
-            if !WeaklyEqualityComparableWithUnsafe::equal(&__tmp_9, &__tmp_10) {
+            if WeaklyEqualityComparableWithUnsafe::not_equal(&__tmp_9, &__tmp_10) {
                 let mut __it = (__tmp_9).clone();
                 __it.iter_inc();
-                while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_10) {
+                while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_10) {
                     if *__best.iter_deref() < *__it.iter_deref() {
                         __best = __it.clone();
                     }
@@ -614,6 +609,11 @@ unsafe fn main_0() -> i32 {
             && ((moves[(2_usize)].v) == (1))
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
+}
+impl WeaklyEqualityComparableWithUnsafe for Bag {
+    unsafe fn equal(a: *const Bag, b: *const Bag) -> bool {
+        return (((*a).items.len()) == ((*b).items.len()));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

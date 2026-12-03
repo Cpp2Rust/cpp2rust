@@ -34,11 +34,6 @@ impl S {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl WeaklyEqualityComparableWith for S {
-    fn equal(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
-}
 impl CppLess for S {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
         S::operator_cmp(this.clone(), o.clone()) == std::cmp::Ordering::Less
@@ -61,5 +56,10 @@ fn main_0() -> i32 {
             == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
     );
     return 0;
+}
+impl WeaklyEqualityComparableWith for S {
+    fn equal(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

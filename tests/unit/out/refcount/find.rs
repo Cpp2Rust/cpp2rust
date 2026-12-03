@@ -23,11 +23,6 @@ pub struct P {
     #[offset(0)]
     pub x: i32,
 }
-impl WeaklyEqualityComparableWith for P {
-    fn equal(this: Ptr<Self>, o: Ptr<P>) -> bool {
-        return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -56,7 +51,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(({ (*v_begin.borrow()).clone() })));
                 let __last: Value<RandomAccessIterator<i32>> =
                     Rc::new(RefCell::new(({ (*v_end.borrow()).clone() })));
-                while !<RandomAccessIterator<i32>>::equal(__it.as_pointer(), __last.as_pointer())
+                while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer())
                     && !WeaklyEqualityComparableWith::equal(
                         __it.borrow().iter_deref(),
                         __tmp_3.as_pointer().clone(),
@@ -69,7 +64,7 @@ fn main_0() -> i32 {
         }),
     ));
     let mut v_result_true: bool = match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
-        (__tmp_4,) => !WeaklyEqualityComparableWith::equal(it.as_pointer(), (__tmp_4).clone()),
+        (__tmp_4,) => WeaklyEqualityComparableWith::not_equal(it.as_pointer(), (__tmp_4).clone()),
     };
     let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
@@ -99,7 +94,7 @@ fn main_0() -> i32 {
             .with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()),
     ));
     let mut m_result_true: bool =
-        !WeaklyEqualityComparableWith::equal(m_begin.as_pointer(), m_end.as_pointer());
+        WeaklyEqualityComparableWith::not_equal(m_begin.as_pointer(), m_end.as_pointer());
     assert!(
         ((v_result_true) && (m_result_true))
             && (match (
@@ -111,7 +106,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(v.decay().begin()));
                             let __last: Value<RandomAccessIterator<i32>> =
                                 Rc::new(RefCell::new(v.decay().begin()));
-                            while !<RandomAccessIterator<i32>>::equal(
+                            while <RandomAccessIterator<i32>>::not_equal(
                                 __it.as_pointer(),
                                 __last.as_pointer(),
                             ) && !WeaklyEqualityComparableWith::equal(
@@ -142,7 +137,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(w.decay().begin().iter_add(2_isize)));
                     let __last: Value<RandomAccessIterator<i32>> =
                         Rc::new(RefCell::new(w.decay().end()));
-                    while !<RandomAccessIterator<i32>>::equal(
+                    while <RandomAccessIterator<i32>>::not_equal(
                         __it.as_pointer(),
                         __last.as_pointer(),
                     ) && !WeaklyEqualityComparableWith::equal(
@@ -171,7 +166,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(w.decay().begin().iter_add(2_isize)));
                     let __last: Value<RandomAccessIterator<i32>> =
                         Rc::new(RefCell::new(w.decay().end()));
-                    while !<RandomAccessIterator<i32>>::equal(
+                    while <RandomAccessIterator<i32>>::not_equal(
                         __it.as_pointer(),
                         __last.as_pointer(),
                     ) && !WeaklyEqualityComparableWith::equal(
@@ -200,7 +195,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(w.decay().begin().iter_add(2_isize)));
                     let __last: Value<RandomAccessIterator<i32>> =
                         Rc::new(RefCell::new(w.decay().begin().iter_add(4_isize)));
-                    while !<RandomAccessIterator<i32>>::equal(
+                    while <RandomAccessIterator<i32>>::not_equal(
                         __it.as_pointer(),
                         __last.as_pointer(),
                     ) && !WeaklyEqualityComparableWith::equal(
@@ -234,12 +229,13 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(p.decay().begin()));
                     let __last: Value<RandomAccessIterator<P>> =
                         Rc::new(RefCell::new(p.decay().end()));
-                    while !<RandomAccessIterator<P>>::equal(__it.as_pointer(), __last.as_pointer())
-                        && !WeaklyEqualityComparableWith::equal(
-                            __it.borrow().iter_deref(),
-                            (__tmp_21.as_pointer()).clone(),
-                        )
-                    {
+                    while <RandomAccessIterator<P>>::not_equal(
+                        __it.as_pointer(),
+                        __last.as_pointer(),
+                    ) && !WeaklyEqualityComparableWith::equal(
+                        __it.borrow().iter_deref(),
+                        (__tmp_21.as_pointer()).clone(),
+                    ) {
                         __it.borrow_mut().iter_inc();
                     }
                     __it.borrow().clone()
@@ -254,5 +250,10 @@ fn main_0() -> i32 {
         }
     });
     return 0;
+}
+impl WeaklyEqualityComparableWith for P {
+    fn equal(this: Ptr<Self>, o: Ptr<P>) -> bool {
+        return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

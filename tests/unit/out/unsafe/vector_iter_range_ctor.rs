@@ -60,7 +60,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_0) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_0) {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -75,7 +75,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_1) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1) {
             __v.push(((*__it.iter_deref()) as u64));
             __it.iter_inc();
         }
@@ -90,7 +90,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_2) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_2) {
             __v.push(((*__it.iter_deref()) as i32));
             __it.iter_inc();
         }
@@ -103,7 +103,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_3 = { src1.as_ptr().add(src1.len()) };
         let mut __v = Vec::new();
         let mut __it = src1.as_ptr();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_3) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_3) {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -127,7 +127,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_5 = { start.offset((len) as isize) };
         let mut __v = Vec::new();
         let mut __it = start;
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_5) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_5) {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -162,7 +162,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_10 = { m.end() };
         let mut __v = Vec::new();
         let mut __it = (__tmp_9).clone();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_10) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_10) {
             __v.push(<(i32, i32) as CppFromUnsafe<(i32, i32)>>::cpp_from(
                 __it.iter_deref(),
             ));
@@ -182,7 +182,7 @@ unsafe fn main_0() -> i32 {
             __tmp_11.iter_distance(&UnsafeRandomAccessIterator::Vec(v6.as_mut_ptr())) as usize;
         let mut __tmp = Vec::new();
         let mut __it = (__tmp_12).clone();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_13) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_13) {
             __tmp.push(<(i32, i32) as CppFromUnsafe<(i32, i32)>>::cpp_from(
                 __it.iter_deref(),
             ));
@@ -200,7 +200,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_14 = { ints.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = ints.as_mut_ptr();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_14) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_14) {
             __v.push(<Degrees as CppFromUnsafe<i32>>::cpp_from(__it.iter_deref()));
             __it.iter_inc();
         }
@@ -212,7 +212,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_15 = { readings.as_mut_ptr().offset((2) as isize) };
         let mut __v = Vec::new();
         let mut __it = readings.as_mut_ptr();
-        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_15) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_15) {
             __v.push(<i64 as CppFromUnsafe<Reading>>::cpp_from(__it.iter_deref()));
             __it.iter_inc();
         }
