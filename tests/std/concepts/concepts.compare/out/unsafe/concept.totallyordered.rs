@@ -71,13 +71,16 @@ impl p1_relations_from_three_way_Level {
     pub unsafe fn operator_cmp(
         this: *const Self,
         other: *const p1_relations_from_three_way_Level,
-    ) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(&((*this).depth), &((*other).depth));
+    ) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &((*this).depth),
+            &((*other).depth),
+        ));
     }
 }
 impl LessThanComparableUnsafe for p1_relations_from_three_way_Level {
     unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        p1_relations_from_three_way_Level::operator_cmp(this, other) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(p1_relations_from_three_way_Level::operator_cmp(this, other))
     }
 }
 pub unsafe fn test_4() {
@@ -85,31 +88,30 @@ pub unsafe fn test_4() {
         p1_relations_from_three_way_Level { depth: 1 };
     let mut deep: p1_relations_from_three_way_Level =
         p1_relations_from_three_way_Level { depth: 5 };
-    assert!(
+    assert!(libcc2rs::is_lt(
         (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,) })
-            == std::cmp::Ordering::Less
-    );
-    assert!(
+    ));
+    assert!(libcc2rs::is_gt(
         (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &shallow,) })
-            == std::cmp::Ordering::Greater
-    );
-    assert!(
+    ));
+    assert!(libcc2rs::is_lteq(
         (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,) })
-            != std::cmp::Ordering::Greater
-    );
-    assert!(
+    ));
+    assert!(libcc2rs::is_lteq(
         (unsafe {
             let _other: *const p1_relations_from_three_way_Level = &shallow;
             p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, _other)
-        }) != std::cmp::Ordering::Greater
-    );
-    assert!(
+        })
+    ));
+    assert!(libcc2rs::is_gteq(
         (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &shallow,) })
-            != std::cmp::Ordering::Less
-    );
+    ));
     assert!(
-        !((unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,) })
-            != std::cmp::Ordering::Less)
+        !(libcc2rs::is_gteq(
+            (unsafe {
+                p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep)
+            })
+        ))
     );
 }
 pub static mut greater_calls_5: std::cell::LazyCell<i32> =
@@ -132,14 +134,18 @@ impl p1_operator_preferred_over_three_way_Level {
     pub unsafe fn operator_cmp(
         this: *const Self,
         other: *const p1_operator_preferred_over_three_way_Level,
-    ) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(&((*this).depth), &((*other).depth));
+    ) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &((*this).depth),
+            &((*other).depth),
+        ));
     }
 }
 impl LessThanComparableUnsafe for p1_operator_preferred_over_three_way_Level {
     unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        p1_operator_preferred_over_three_way_Level::operator_cmp(this, other)
-            == std::cmp::Ordering::Less
+        libcc2rs::is_lt(p1_operator_preferred_over_three_way_Level::operator_cmp(
+            this, other,
+        ))
     }
 }
 pub unsafe fn test_6() {
@@ -149,16 +155,16 @@ pub unsafe fn test_6() {
         p1_operator_preferred_over_three_way_Level { depth: 5 };
     assert!((unsafe { PartiallyOrderedWithUnsafe::greater(&raw const deep, &shallow,) }));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
-    assert!(
+    assert!(libcc2rs::is_lt(
         (unsafe {
             p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const shallow, &deep)
-        }) == std::cmp::Ordering::Less
-    );
-    assert!(
+        })
+    ));
+    assert!(libcc2rs::is_gteq(
         (unsafe {
             p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const deep, &shallow)
-        }) != std::cmp::Ordering::Less
-    );
+        })
+    ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
 }
 pub fn main() {
@@ -211,12 +217,14 @@ impl PartiallyOrderedWithUnsafe for p1_operator_preferred_over_three_way_Level {
         <Self as LessThanComparableUnsafe>::less(lhs, rhs)
     }
     unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        p1_operator_preferred_over_three_way_Level::operator_cmp(lhs, rhs)
-            != std::cmp::Ordering::Greater
+        libcc2rs::is_lteq(p1_operator_preferred_over_three_way_Level::operator_cmp(
+            lhs, rhs,
+        ))
     }
     unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        p1_operator_preferred_over_three_way_Level::operator_cmp(lhs, rhs)
-            != std::cmp::Ordering::Less
+        libcc2rs::is_gteq(p1_operator_preferred_over_three_way_Level::operator_cmp(
+            lhs, rhs,
+        ))
     }
 }
 impl WeaklyEqualityComparableWithUnsafe for p1_each_relation_is_an_operator_Score {

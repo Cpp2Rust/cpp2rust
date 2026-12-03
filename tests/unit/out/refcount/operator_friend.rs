@@ -25,13 +25,13 @@ pub struct Defaulted {
     #[offset(4)]
     pub b: i32,
 }
-pub fn operator_cmp_0(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> std::cmp::Ordering {
+pub fn operator_cmp_0(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2rs::StrongOrdering {
     {
-        let cmp: Value<std::cmp::Ordering> = Rc::new(RefCell::new(std::cmp::Ord::cmp(
-            &(_a0.with(|__s| __s.a)),
-            &(_a1.with(|__s| __s.a)),
-        )));
-        if !(({ (*cmp.borrow()) }) == std::cmp::Ordering::Equal) {
+        let cmp: Value<libcc2rs::StrongOrdering> =
+            Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                std::cmp::Ord::cmp(&(_a0.with(|__s| __s.a)), &(_a1.with(|__s| __s.a))),
+            )));
+        if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
             return (*cmp.borrow_mut());
         }
     }
@@ -58,7 +58,7 @@ pub struct DefaultedOrd {
 }
 impl LessThanComparable for DefaultedOrd {
     fn less(_a0: Ptr<Self>, _a1: Ptr<Self>) -> bool {
-        operator_cmp_0(_a0.clone(), _a1.clone()) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(operator_cmp_0(_a0.clone(), _a1.clone()))
     }
 }
 impl LessThanComparable for Inline {
@@ -174,13 +174,23 @@ fn main_0() -> i32 {
     assert!(!({ WeaklyEqualityComparableWith::equal(d1.as_pointer(), d3.as_pointer(),) }));
     let o1: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 1 }));
     let o2: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 2 }));
-    assert!(({ operator_cmp_0(o1.as_pointer(), o2.as_pointer(),) }) == std::cmp::Ordering::Less);
-    assert!(({ operator_cmp_0(o2.as_pointer(), o1.as_pointer(),) }) == std::cmp::Ordering::Greater);
-    assert!(({ WeaklyEqualityComparableWith::equal(o1.as_pointer(), o1.as_pointer(),) }));
-    assert!(
+    assert!(libcc2rs::is_lt(
         ({ operator_cmp_0(o1.as_pointer(), o2.as_pointer(),) })
-            == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
-    );
+    ));
+    assert!(libcc2rs::is_gt(
+        ({ operator_cmp_0(o2.as_pointer(), o1.as_pointer(),) })
+    ));
+    assert!(({ WeaklyEqualityComparableWith::equal(o1.as_pointer(), o1.as_pointer(),) }));
+    assert!({
+        let __a =
+            libcc2rs::PartialOrdering::from(({ operator_cmp_0(o1.as_pointer(), o2.as_pointer()) }));
+        let __b = libcc2rs::PartialOrdering::from(
+            ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
+        );
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     let i1: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));
     let i2: Value<Inline> = Rc::new(RefCell::new(Inline { a: 2 }));
     let i3: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));

@@ -26,7 +26,7 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<S>) -> std::cmp::Ordering {
+    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<S>) -> libcc2rs::StrongOrdering {
         if ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) }) {
             return (*libcc2rs::strong_ordering_less().upgrade().deref());
         }
@@ -38,7 +38,7 @@ impl S {
 }
 impl LessThanComparable for S {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        S::operator_cmp(this.clone(), o.clone()) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(S::operator_cmp(this.clone(), o.clone()))
     }
 }
 pub fn main() {
@@ -48,15 +48,29 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
-    assert!(({ S::operator_cmp(a.as_pointer(), b.as_pointer(),) }) == std::cmp::Ordering::Less);
-    assert!(({ S::operator_cmp(b.as_pointer(), a.as_pointer(),) }) == std::cmp::Ordering::Greater);
-    assert!(({ S::operator_cmp(a.as_pointer(), b.as_pointer(),) }) != std::cmp::Ordering::Greater);
-    assert!(({ S::operator_cmp(b.as_pointer(), a.as_pointer(),) }) != std::cmp::Ordering::Less);
-    assert!(!({ WeaklyEqualityComparableWith::equal(a.as_pointer(), b.as_pointer(),) }));
-    assert!(
+    assert!(libcc2rs::is_lt(
         ({ S::operator_cmp(a.as_pointer(), b.as_pointer(),) })
-            == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
-    );
+    ));
+    assert!(libcc2rs::is_gt(
+        ({ S::operator_cmp(b.as_pointer(), a.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_lteq(
+        ({ S::operator_cmp(a.as_pointer(), b.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_gteq(
+        ({ S::operator_cmp(b.as_pointer(), a.as_pointer(),) })
+    ));
+    assert!(!({ WeaklyEqualityComparableWith::equal(a.as_pointer(), b.as_pointer(),) }));
+    assert!({
+        let __a =
+            libcc2rs::PartialOrdering::from(({ S::operator_cmp(a.as_pointer(), b.as_pointer()) }));
+        let __b = libcc2rs::PartialOrdering::from(
+            ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
+        );
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     return 0;
 }
 impl WeaklyEqualityComparableWith for S {

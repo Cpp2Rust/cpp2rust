@@ -56,13 +56,13 @@ pub struct Cmp {
     pub v: i32,
 }
 impl Cmp {
-    pub unsafe fn operator_cmp(this: *const Self, o: *const Cmp) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(&((*this).v), &((*o).v));
+    pub unsafe fn operator_cmp(this: *const Self, o: *const Cmp) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).v), &((*o).v)));
     }
 }
 impl LessThanComparableUnsafe for Cmp {
     unsafe fn less(this: *const Self, o: *const Self) -> bool {
-        Cmp::operator_cmp(this, o) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(Cmp::operator_cmp(this, o))
     }
 }
 #[repr(C)]

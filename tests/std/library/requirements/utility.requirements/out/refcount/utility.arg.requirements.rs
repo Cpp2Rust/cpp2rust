@@ -243,17 +243,19 @@ impl table29_other_operator_shapes_Depth {
     pub fn operator_cmp(
         this: Ptr<Self>,
         other: Ptr<table29_other_operator_shapes_Depth>,
-    ) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(
+    ) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.millimeters)),
             &(other.with(|__s| __s.millimeters)),
-        );
+        ));
     }
 }
 impl LessThanComparable for table29_other_operator_shapes_Depth {
     fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        table29_other_operator_shapes_Depth::operator_cmp(this.clone(), other.clone())
-            == std::cmp::Ordering::Less
+        libcc2rs::is_lt(table29_other_operator_shapes_Depth::operator_cmp(
+            this.clone(),
+            other.clone(),
+        ))
     }
 }
 pub fn test_2() {

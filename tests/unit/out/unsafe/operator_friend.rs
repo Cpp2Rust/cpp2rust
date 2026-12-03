@@ -24,10 +24,11 @@ pub struct Defaulted {
 pub unsafe fn operator_cmp_0(
     _a0: *const DefaultedOrd,
     _a1: *const DefaultedOrd,
-) -> std::cmp::Ordering {
+) -> libcc2rs::StrongOrdering {
     {
-        let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*_a0).a), &((*_a1).a));
-        if !(cmp == std::cmp::Ordering::Equal) {
+        let mut cmp: libcc2rs::StrongOrdering =
+            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*_a0).a), &((*_a1).a)));
+        if !(libcc2rs::is_eq(cmp)) {
             return cmp;
         }
     }
@@ -51,7 +52,7 @@ pub struct DefaultedOrd {
 }
 impl LessThanComparableUnsafe for DefaultedOrd {
     unsafe fn less(_a0: *const Self, _a1: *const Self) -> bool {
-        operator_cmp_0(_a0, _a1) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(operator_cmp_0(_a0, _a1))
     }
 }
 impl LessThanComparableUnsafe for Inline {
@@ -169,18 +170,18 @@ unsafe fn main_0() -> i32 {
     );
     let mut o1: DefaultedOrd = DefaultedOrd { a: 1 };
     let mut o2: DefaultedOrd = DefaultedOrd { a: 2 };
-    assert!(
+    assert!(libcc2rs::is_lt(
         (unsafe {
             let _arg0: *const DefaultedOrd = &o1;
             operator_cmp_0(_arg0, &o2)
-        }) == std::cmp::Ordering::Less
-    );
-    assert!(
+        })
+    ));
+    assert!(libcc2rs::is_gt(
         (unsafe {
             let _arg0: *const DefaultedOrd = &o2;
             operator_cmp_0(_arg0, &o1)
-        }) == std::cmp::Ordering::Greater
-    );
+        })
+    ));
     assert!(
         (unsafe {
             let _arg0: *const DefaultedOrd = &o1;
@@ -188,12 +189,18 @@ unsafe fn main_0() -> i32 {
             WeaklyEqualityComparableWithUnsafe::equal(_arg0, _arg1)
         })
     );
-    assert!(
-        (unsafe {
-            let _arg0: *const DefaultedOrd = &o1;
-            operator_cmp_0(_arg0, &o2)
-        }) == libcc2rs::STRONG_ORDERING_LESS
-    );
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(
+            (unsafe {
+                let _arg0: *const DefaultedOrd = &o1;
+                operator_cmp_0(_arg0, &o2)
+            }),
+        );
+        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_LESS);
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     let mut i1: Inline = Inline { a: 1 };
     let mut i2: Inline = Inline { a: 2 };
     let mut i3: Inline = Inline { a: 1 };

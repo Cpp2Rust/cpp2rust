@@ -3507,9 +3507,13 @@ bool Converter::VisitBinaryOperator(clang::BinaryOperator *expr) {
   }
 
   if (expr->getOpcode() == clang::BO_Cmp) {
-    EmitFresh(std::format("std::cmp::Ord::cmp(&({}), &({}))",
-                          ConvertRValue(expr->getLHS()),
-                          ConvertRValue(expr->getRHS())));
+    auto *category = ctx_.CompCategories.lookupInfoForType(expr->getType());
+    assert(category && "built-in <=> gives a comparison category");
+    EmitFresh(std::format(
+        "{}::from(std::cmp::{}(&({}), &({})))",
+        GetUnboxedTypeAsString(expr->getType()),
+        category->isPartial() ? "PartialOrd::partial_cmp" : "Ord::cmp",
+        ConvertRValue(expr->getLHS()), ConvertRValue(expr->getRHS())));
     return false;
   }
   bool needs_cast = (expr->isComparisonOp() || expr->isLogicalOp()) &&
@@ -6018,8 +6022,8 @@ void Converter::ConvertComparisonTraitWrappers(const clang::CXXRecordDecl *decl,
     if (lt) {
       StrCat(GetComparisonBool(lt, decl, lhs, rhs));
     } else {
-      StrCat(GetComparisonCall(cmp, decl, lhs, rhs),
-             "== std::cmp::Ordering::Less");
+      StrCat(std::format("libcc2rs::is_lt({})",
+                         GetComparisonCall(cmp, decl, lhs, rhs)));
     }
   }
   if (eq && !GetComparisonTrait(eq)) {
@@ -6045,16 +6049,15 @@ void Converter::ConvertPartiallyOrderedWithImpl(
                   GetRecordTraitSpelling(kLessThanComparable).name,
                   kLessThanComparable.method));
   const std::pair<clang::OverloadedOperatorKind, const char *> relations[] = {
-      {clang::OO_Greater, "== std::cmp::Ordering::Greater"},
-      {clang::OO_LessEqual, "!= std::cmp::Ordering::Greater"},
-      {clang::OO_GreaterEqual, "!= std::cmp::Ordering::Less"}};
+      {clang::OO_Greater, "is_gt"},
+      {clang::OO_LessEqual, "is_lteq"},
+      {clang::OO_GreaterEqual, "is_gteq"}};
   for (auto [kind, from_three_way] : relations) {
     const auto &trait = GetPartiallyOrderedWithTrait(kind);
     auto *op = FindComparisonOperator(ctx_, type, type, kind);
     if (!op) {
-      add(trait,
-          std::format("{} {}", GetComparisonCall(cmp, decl, "lhs", "rhs"),
-                      from_three_way));
+      add(trait, std::format("libcc2rs::{}({})", from_three_way,
+                             GetComparisonCall(cmp, decl, "lhs", "rhs")));
     } else if (!GetComparisonTrait(op)) {
       add(trait, GetComparisonBool(op, decl, "lhs", "rhs"));
     }

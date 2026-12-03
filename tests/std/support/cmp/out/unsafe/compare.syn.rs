@@ -1,0 +1,66 @@
+extern crate libc;
+use libc::*;
+extern crate libcc2rs;
+use libcc2rs::*;
+use std::collections::BTreeMap;
+use std::io::{Read, Seek, Write};
+use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
+use std::rc::Rc;
+pub unsafe fn test_0() {
+    let mut less: libcc2rs::PartialOrdering = libcc2rs::PARTIAL_ORDERING_LESS;
+    let mut equivalent: libcc2rs::PartialOrdering = libcc2rs::PARTIAL_ORDERING_EQUIVALENT;
+    let mut greater: libcc2rs::PartialOrdering = libcc2rs::PARTIAL_ORDERING_GREATER;
+    let mut unordered: libcc2rs::PartialOrdering = libcc2rs::PARTIAL_ORDERING_UNORDERED;
+    assert!(
+        ((libcc2rs::is_eq(equivalent)) && (!(libcc2rs::is_eq(less))))
+            && (!(libcc2rs::is_eq(unordered)))
+    );
+    assert!(
+        ((libcc2rs::is_neq(less)) && (libcc2rs::is_neq(unordered)))
+            && (!(libcc2rs::is_neq(equivalent)))
+    );
+    assert!(
+        ((libcc2rs::is_lt(less)) && (!(libcc2rs::is_lt(equivalent))))
+            && (!(libcc2rs::is_lt(unordered)))
+    );
+    assert!(
+        ((libcc2rs::is_lteq(less)) && (libcc2rs::is_lteq(equivalent)))
+            && (!(libcc2rs::is_lteq(greater)))
+    );
+    assert!(!(libcc2rs::is_lteq(unordered)));
+    assert!(
+        ((libcc2rs::is_gt(greater)) && (!(libcc2rs::is_gt(equivalent))))
+            && (!(libcc2rs::is_gt(unordered)))
+    );
+    assert!(
+        ((libcc2rs::is_gteq(greater)) && (libcc2rs::is_gteq(equivalent)))
+            && (!(libcc2rs::is_gteq(less)))
+    );
+    assert!(!(libcc2rs::is_gteq(unordered)));
+}
+pub unsafe fn test_1() {
+    assert!(libcc2rs::is_lt(libcc2rs::PartialOrdering::from(
+        libcc2rs::STRONG_ORDERING_LESS
+    )));
+    assert!(libcc2rs::is_eq(libcc2rs::PartialOrdering::from(
+        libcc2rs::STRONG_ORDERING_EQUAL
+    )));
+    assert!(libcc2rs::is_gt(libcc2rs::PartialOrdering::from(
+        libcc2rs::WEAK_ORDERING_GREATER
+    )));
+    assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))
+    )));
+}
+pub fn main() {
+    unsafe {
+        __cpp2rust_init_globals();
+        libcc2rs::cpp2rust_exit(main_0() as i32);
+    }
+}
+unsafe fn main_0() -> i32 {
+    (unsafe { test_0() });
+    (unsafe { test_1() });
+    return 0;
+}
+pub unsafe fn __cpp2rust_init_globals() {}

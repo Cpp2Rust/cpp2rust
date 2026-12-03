@@ -17,15 +17,15 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         .parse_args()
         .expect("three_way(path)");
     let relations = [
-        (quote!(greater), quote!(==), quote!(Greater)),
-        (quote!(less_equal), quote!(!=), quote!(Greater)),
-        (quote!(greater_equal), quote!(!=), quote!(Less)),
+        (quote!(greater), quote!(is_gt)),
+        (quote!(less_equal), quote!(is_lteq)),
+        (quote!(greater_equal), quote!(is_gteq)),
     ];
     if is_unsafe {
-        let methods = relations.iter().map(|(method, op, ordering)| {
+        let methods = relations.iter().map(|(method, relation)| {
             quote! {
                 unsafe fn #method(this: *const Self, rhs: *const Self) -> bool {
-                    unsafe { #three_way(this, rhs) #op ::std::cmp::Ordering::#ordering }
+                    ::libcc2rs::#relation(unsafe { #three_way(this, rhs) })
                 }
             }
         });
@@ -39,10 +39,10 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         }
         .into();
     }
-    let methods = relations.iter().map(|(method, op, ordering)| {
+    let methods = relations.iter().map(|(method, relation)| {
         quote! {
             fn #method(this: ::libcc2rs::Ptr<Self>, rhs: ::libcc2rs::Ptr<Self>) -> bool {
-                #three_way(this, rhs) #op ::std::cmp::Ordering::#ordering
+                ::libcc2rs::#relation(#three_way(this, rhs))
             }
         }
     });

@@ -65,13 +65,16 @@ pub struct Cmp {
     pub v: i32,
 }
 impl Cmp {
-    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Cmp>) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(&(this.with(|__s| __s.v)), &(o.with(|__s| __s.v)));
+    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(this.with(|__s| __s.v)),
+            &(o.with(|__s| __s.v)),
+        ));
     }
 }
 impl LessThanComparable for Cmp {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(this.clone(), o.clone()) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(Cmp::operator_cmp(this.clone(), o.clone()))
     }
 }
 #[derive(

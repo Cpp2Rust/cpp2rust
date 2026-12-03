@@ -39,16 +39,18 @@ pub struct Cmp {
     pub b: i32,
 }
 impl Cmp {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Cmp) -> std::cmp::Ordering {
+    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Cmp) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*this).a), &((*_a0).a));
-            if !(cmp == std::cmp::Ordering::Equal) {
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
         {
-            let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*this).b), &((*_a0).b));
-            if !(cmp == std::cmp::Ordering::Equal) {
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).b), &((*_a0).b)));
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
@@ -57,7 +59,7 @@ impl Cmp {
 }
 impl LessThanComparableUnsafe for Cmp {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        Cmp::operator_cmp(this, _a0) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(Cmp::operator_cmp(this, _a0))
     }
 }
 #[repr(C)]
@@ -77,10 +79,11 @@ pub struct Both {
     pub a: i32,
 }
 impl Both {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Both) -> std::cmp::Ordering {
+    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Both) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*this).a), &((*_a0).a));
-            if !(cmp == std::cmp::Ordering::Equal) {
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
@@ -89,7 +92,7 @@ impl Both {
 }
 impl LessThanComparableUnsafe for Both {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        Both::operator_cmp(this, _a0) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(Both::operator_cmp(this, _a0))
     }
 }
 #[repr(C)]
@@ -109,10 +112,11 @@ pub struct OrdOnly {
     pub a: i32,
 }
 impl OrdOnly {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const OrdOnly) -> std::cmp::Ordering {
+    pub unsafe fn operator_cmp(this: *const Self, _a0: *const OrdOnly) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*this).a), &((*_a0).a));
-            if !(cmp == std::cmp::Ordering::Equal) {
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
@@ -121,7 +125,7 @@ impl OrdOnly {
 }
 impl LessThanComparableUnsafe for OrdOnly {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        OrdOnly::operator_cmp(this, _a0) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(OrdOnly::operator_cmp(this, _a0))
     }
 }
 #[repr(C)]
@@ -141,10 +145,11 @@ pub struct Inner {
     pub x: i32,
 }
 impl Inner {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Inner) -> std::cmp::Ordering {
+    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Inner) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*this).x), &((*_a0).x));
-            if !(cmp == std::cmp::Ordering::Equal) {
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).x), &((*_a0).x)));
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
@@ -153,7 +158,7 @@ impl Inner {
 }
 impl LessThanComparableUnsafe for Inner {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        Inner::operator_cmp(this, _a0) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(Inner::operator_cmp(this, _a0))
     }
 }
 #[repr(C)]
@@ -174,19 +179,20 @@ pub struct Outer {
     pub y: i32,
 }
 impl Outer {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Outer) -> std::cmp::Ordering {
+    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Outer) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: std::cmp::Ordering = (unsafe {
+            let mut cmp: libcc2rs::StrongOrdering = (unsafe {
                 let _arg0: *const Inner = &(*_a0).i;
                 Inner::operator_cmp(&raw const (*this).i, _arg0)
             });
-            if !(cmp == std::cmp::Ordering::Equal) {
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
         {
-            let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*this).y), &((*_a0).y));
-            if !(cmp == std::cmp::Ordering::Equal) {
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).y), &((*_a0).y)));
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
@@ -195,7 +201,7 @@ impl Outer {
 }
 impl LessThanComparableUnsafe for Outer {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        Outer::operator_cmp(this, _a0) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(Outer::operator_cmp(this, _a0))
     }
 }
 #[repr(C)]
@@ -213,10 +219,14 @@ pub struct Secondary {
     pub a: i32,
 }
 impl Secondary {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Secondary) -> std::cmp::Ordering {
+    pub unsafe fn operator_cmp(
+        this: *const Self,
+        _a0: *const Secondary,
+    ) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*this).a), &((*_a0).a));
-            if !(cmp == std::cmp::Ordering::Equal) {
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
@@ -225,8 +235,7 @@ impl Secondary {
 }
 impl LessThanComparableUnsafe for Secondary {
     unsafe fn less(this: *const Self, _a0: *const Secondary) -> bool {
-        return (unsafe { Secondary::operator_cmp(&raw const (*this), _a0) })
-            == std::cmp::Ordering::Less;
+        return libcc2rs::is_lt((unsafe { Secondary::operator_cmp(&raw const (*this), _a0) }));
     }
 }
 #[repr(C)]
@@ -246,10 +255,14 @@ pub struct PtrMember {
     pub p: *mut i32,
 }
 impl PtrMember {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const PtrMember) -> std::cmp::Ordering {
+    pub unsafe fn operator_cmp(
+        this: *const Self,
+        _a0: *const PtrMember,
+    ) -> libcc2rs::StrongOrdering {
         {
-            let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*this).p), &((*_a0).p));
-            if !(cmp == std::cmp::Ordering::Equal) {
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).p), &((*_a0).p)));
+            if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
             }
         }
@@ -258,7 +271,7 @@ impl PtrMember {
 }
 impl LessThanComparableUnsafe for PtrMember {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        PtrMember::operator_cmp(this, _a0) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(PtrMember::operator_cmp(this, _a0))
     }
 }
 pub fn main() {
@@ -277,18 +290,31 @@ unsafe fn main_0() -> i32 {
     let mut c2: Cmp = Cmp { a: 1, b: 3 };
     let mut c3: Cmp = Cmp { a: 2, b: 0 };
     let mut c4: Cmp = Cmp { a: 1, b: 9 };
-    assert!((unsafe { Cmp::operator_cmp(&raw const c1, &c2,) }) == std::cmp::Ordering::Less);
-    assert!((unsafe { Cmp::operator_cmp(&raw const c3, &c4,) }) == std::cmp::Ordering::Greater);
+    assert!(libcc2rs::is_lt(
+        (unsafe { Cmp::operator_cmp(&raw const c1, &c2,) })
+    ));
+    assert!(libcc2rs::is_gt(
+        (unsafe { Cmp::operator_cmp(&raw const c3, &c4,) })
+    ));
     assert!(
         (unsafe {
             let _arg0: *const Cmp = &c1;
             WeaklyEqualityComparableWithUnsafe::equal(&raw const c1, _arg0)
         })
     );
-    assert!((unsafe { Cmp::operator_cmp(&raw const c1, &c2,) }) == libcc2rs::STRONG_ORDERING_LESS);
+    assert!({
+        let __a =
+            libcc2rs::PartialOrdering::from((unsafe { Cmp::operator_cmp(&raw const c1, &c2) }));
+        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_LESS);
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     let mut b1: Both = Both { a: 1 };
     let mut b2: Both = Both { a: 2 };
-    assert!((unsafe { Both::operator_cmp(&raw const b1, &b2,) }) == std::cmp::Ordering::Less);
+    assert!(libcc2rs::is_lt(
+        (unsafe { Both::operator_cmp(&raw const b1, &b2,) })
+    ));
     assert!(
         (unsafe {
             let _arg0: *const Both = &b2;
@@ -297,11 +323,17 @@ unsafe fn main_0() -> i32 {
     );
     let mut o1: OrdOnly = OrdOnly { a: 1 };
     let mut o2: OrdOnly = OrdOnly { a: 2 };
-    assert!((unsafe { OrdOnly::operator_cmp(&raw const o1, &o2,) }) == std::cmp::Ordering::Less);
-    assert!(
-        (unsafe { OrdOnly::operator_cmp(&raw const o2, &o1,) })
-            == libcc2rs::STRONG_ORDERING_GREATER
-    );
+    assert!(libcc2rs::is_lt(
+        (unsafe { OrdOnly::operator_cmp(&raw const o1, &o2,) })
+    ));
+    assert!({
+        let __a =
+            libcc2rs::PartialOrdering::from((unsafe { OrdOnly::operator_cmp(&raw const o2, &o1) }));
+        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_GREATER);
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     let mut x1: Outer = Outer {
         i: Inner { x: 1 },
         y: 9,
@@ -314,11 +346,18 @@ unsafe fn main_0() -> i32 {
         i: Inner { x: 1 },
         y: 9,
     };
-    assert!((unsafe { Outer::operator_cmp(&raw const x1, &x2,) }) == std::cmp::Ordering::Less);
+    assert!(libcc2rs::is_lt(
+        (unsafe { Outer::operator_cmp(&raw const x1, &x2,) })
+    ));
     assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const x1, &x3,) }));
-    assert!(
-        (unsafe { Outer::operator_cmp(&raw const x2, &x1,) }) == libcc2rs::STRONG_ORDERING_GREATER
-    );
+    assert!({
+        let __a =
+            libcc2rs::PartialOrdering::from((unsafe { Outer::operator_cmp(&raw const x2, &x1) }));
+        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_GREATER);
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     let mut s1: Secondary = Secondary { a: 1 };
     let mut s2: Secondary = Secondary { a: 2 };
     assert!((unsafe { WeaklyEqualityComparableWithUnsafe::not_equal(&raw const s1, &s2,) }));
@@ -335,27 +374,33 @@ unsafe fn main_0() -> i32 {
     let mut p3: PtrMember = PtrMember {
         p: arr.as_mut_ptr(),
     };
-    assert!((unsafe { PtrMember::operator_cmp(&raw const p1, &p2,) }) == std::cmp::Ordering::Less);
+    assert!(libcc2rs::is_lt(
+        (unsafe { PtrMember::operator_cmp(&raw const p1, &p2,) })
+    ));
     assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const p1, &p3,) }));
-    assert!(
-        (unsafe { PtrMember::operator_cmp(&raw const p2, &p1,) })
-            == libcc2rs::STRONG_ORDERING_GREATER
-    );
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(
+            (unsafe { PtrMember::operator_cmp(&raw const p2, &p1) }),
+        );
+        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_GREATER);
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     return 0;
 }
 impl PartiallyOrderedWithUnsafe for Secondary {
     unsafe fn greater_equal(this: *const Self, _a0: *const Secondary) -> bool {
-        return (unsafe { Secondary::operator_cmp(&raw const (*this), _a0) })
-            != std::cmp::Ordering::Less;
+        return libcc2rs::is_gteq((unsafe { Secondary::operator_cmp(&raw const (*this), _a0) }));
     }
     unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
         <Self as LessThanComparableUnsafe>::less(lhs, rhs)
     }
     unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
-        Secondary::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
+        libcc2rs::is_gt(Secondary::operator_cmp(lhs, rhs))
     }
     unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        Secondary::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
+        libcc2rs::is_lteq(Secondary::operator_cmp(lhs, rhs))
     }
 }
 impl WeaklyEqualityComparableWithUnsafe for Both {

@@ -68,9 +68,9 @@ pub fn string_size_10(mut s: Vec<i8>) -> usize {
 pub fn vector_sum_11(mut v: Vec<i32>) -> i32 {
     return (v[0_usize] + v[1_usize]);
 }
-pub fn is_less_12(o: std::cmp::Ordering) -> bool {
-    let o: Value<std::cmp::Ordering> = Rc::new(RefCell::new(o));
-    return ({ (*o.borrow()) }) == std::cmp::Ordering::Less;
+pub fn is_less_12(o: libcc2rs::StrongOrdering) -> bool {
+    let o: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(o));
+    return libcc2rs::is_lt(({ (*o.borrow()) }));
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -122,16 +122,37 @@ fn main_0() -> i32 {
     );
     let mut vf: FnPtr<fn(Vec<i32>) -> i32> = FnPtr::<fn(Vec<i32>) -> i32>::new(vector_sum_11);
     assert!((({ vf.call(Vec::from([1, 2,]),) }) == 3));
-    let mut of: FnPtr<fn(std::cmp::Ordering) -> bool> =
-        FnPtr::<fn(std::cmp::Ordering) -> bool>::new(is_less_12);
-    assert!(({ of.call(std::cmp::Ord::cmp(&(1), &(2)),) }));
-    assert!(!({ of.call(std::cmp::Ord::cmp(&(2), &(1)),) }));
-    let o: Value<std::cmp::Ordering> = Rc::new(RefCell::new(std::cmp::Ord::cmp(&(1), &(2))));
-    let mut op: Ptr<std::cmp::Ordering> = (o.as_pointer());
+    let mut of: FnPtr<fn(libcc2rs::StrongOrdering) -> bool> =
+        FnPtr::<fn(libcc2rs::StrongOrdering) -> bool>::new(is_less_12);
     assert!(
-        ({ (*op.upgrade().deref()) })
-            == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
+        ({
+            of.call(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(1),
+                &(2),
+            )))
+        })
     );
+    assert!(
+        !({
+            of.call(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+                &(2),
+                &(1),
+            )))
+        })
+    );
+    let o: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+        std::cmp::Ord::cmp(&(1), &(2)),
+    )));
+    let mut op: Ptr<libcc2rs::StrongOrdering> = (o.as_pointer());
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(({ (*op.upgrade().deref()) }));
+        let __b = libcc2rs::PartialOrdering::from(
+            ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
+        );
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

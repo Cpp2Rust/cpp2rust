@@ -649,7 +649,6 @@ impl_trivial_copy_move!(
     usize,
     f32,
     f64,
-    std::cmp::Ordering,
     AnyPtr,
     crate::VaArg,
     std::rc::Rc<dyn std::any::Any>,

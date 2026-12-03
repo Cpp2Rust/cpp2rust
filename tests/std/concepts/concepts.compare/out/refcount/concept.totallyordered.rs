@@ -79,17 +79,19 @@ impl p1_relations_from_three_way_Level {
     pub fn operator_cmp(
         this: Ptr<Self>,
         other: Ptr<p1_relations_from_three_way_Level>,
-    ) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(
+    ) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.depth)),
             &(other.with(|__s| __s.depth)),
-        );
+        ));
     }
 }
 impl LessThanComparable for p1_relations_from_three_way_Level {
     fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        p1_relations_from_three_way_Level::operator_cmp(this.clone(), other.clone())
-            == std::cmp::Ordering::Less
+        libcc2rs::is_lt(p1_relations_from_three_way_Level::operator_cmp(
+            this.clone(),
+            other.clone(),
+        ))
     }
 }
 pub fn test_4() {
@@ -97,38 +99,43 @@ pub fn test_4() {
         Rc::new(RefCell::new(p1_relations_from_three_way_Level { depth: 1 }));
     let deep: Value<p1_relations_from_three_way_Level> =
         Rc::new(RefCell::new(p1_relations_from_three_way_Level { depth: 5 }));
-    assert!(
+    assert!(libcc2rs::is_lt(
         ({
             p1_relations_from_three_way_Level::operator_cmp(shallow.as_pointer(), deep.as_pointer())
-        }) == std::cmp::Ordering::Less
-    );
-    assert!(
+        })
+    ));
+    assert!(libcc2rs::is_gt(
         ({
             p1_relations_from_three_way_Level::operator_cmp(deep.as_pointer(), shallow.as_pointer())
-        }) == std::cmp::Ordering::Greater
-    );
-    assert!(
+        })
+    ));
+    assert!(libcc2rs::is_lteq(
         ({
             p1_relations_from_three_way_Level::operator_cmp(shallow.as_pointer(), deep.as_pointer())
-        }) != std::cmp::Ordering::Greater
-    );
-    assert!(
+        })
+    ));
+    assert!(libcc2rs::is_lteq(
         ({
             p1_relations_from_three_way_Level::operator_cmp(
                 shallow.as_pointer(),
                 shallow.as_pointer(),
             )
-        }) != std::cmp::Ordering::Greater
-    );
-    assert!(
+        })
+    ));
+    assert!(libcc2rs::is_gteq(
         ({
             p1_relations_from_three_way_Level::operator_cmp(deep.as_pointer(), shallow.as_pointer())
-        }) != std::cmp::Ordering::Less
-    );
+        })
+    ));
     assert!(
-        !(({
-            p1_relations_from_three_way_Level::operator_cmp(shallow.as_pointer(), deep.as_pointer())
-        }) != std::cmp::Ordering::Less)
+        !(libcc2rs::is_gteq(
+            ({
+                p1_relations_from_three_way_Level::operator_cmp(
+                    shallow.as_pointer(),
+                    deep.as_pointer(),
+                )
+            })
+        ))
     );
 }
 thread_local!(
@@ -155,17 +162,19 @@ impl p1_operator_preferred_over_three_way_Level {
     pub fn operator_cmp(
         this: Ptr<Self>,
         other: Ptr<p1_operator_preferred_over_three_way_Level>,
-    ) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(
+    ) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.depth)),
             &(other.with(|__s| __s.depth)),
-        );
+        ));
     }
 }
 impl LessThanComparable for p1_operator_preferred_over_three_way_Level {
     fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        p1_operator_preferred_over_three_way_Level::operator_cmp(this.clone(), other.clone())
-            == std::cmp::Ordering::Less
+        libcc2rs::is_lt(p1_operator_preferred_over_three_way_Level::operator_cmp(
+            this.clone(),
+            other.clone(),
+        ))
     }
 }
 pub fn test_6() {
@@ -179,22 +188,22 @@ pub fn test_6() {
         }));
     assert!(({ PartiallyOrderedWith::greater(deep.as_pointer(), shallow.as_pointer(),) }));
     assert!((greater_calls_5.with(|rc| *rc.borrow()) == 1));
-    assert!(
+    assert!(libcc2rs::is_lt(
         ({
             p1_operator_preferred_over_three_way_Level::operator_cmp(
                 shallow.as_pointer(),
                 deep.as_pointer(),
             )
-        }) == std::cmp::Ordering::Less
-    );
-    assert!(
+        })
+    ));
+    assert!(libcc2rs::is_gteq(
         ({
             p1_operator_preferred_over_three_way_Level::operator_cmp(
                 deep.as_pointer(),
                 shallow.as_pointer(),
             )
-        }) != std::cmp::Ordering::Less
-    );
+        })
+    ));
     assert!((greater_calls_5.with(|rc| *rc.borrow()) == 1));
 }
 pub fn main() {
@@ -233,12 +242,16 @@ impl PartiallyOrderedWith for p1_operator_preferred_over_three_way_Level {
         <Self as LessThanComparable>::less(lhs, rhs)
     }
     fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        p1_operator_preferred_over_three_way_Level::operator_cmp(lhs.clone(), rhs.clone())
-            != std::cmp::Ordering::Greater
+        libcc2rs::is_lteq(p1_operator_preferred_over_three_way_Level::operator_cmp(
+            lhs.clone(),
+            rhs.clone(),
+        ))
     }
     fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        p1_operator_preferred_over_three_way_Level::operator_cmp(lhs.clone(), rhs.clone())
-            != std::cmp::Ordering::Less
+        libcc2rs::is_gteq(p1_operator_preferred_over_three_way_Level::operator_cmp(
+            lhs.clone(),
+            rhs.clone(),
+        ))
     }
 }
 impl WeaklyEqualityComparableWith for p1_each_relation_is_an_operator_Score {

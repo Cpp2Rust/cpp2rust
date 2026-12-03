@@ -196,13 +196,18 @@ impl table29_other_operator_shapes_Depth {
     pub unsafe fn operator_cmp(
         this: *const Self,
         other: *const table29_other_operator_shapes_Depth,
-    ) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(&((*this).millimeters), &((*other).millimeters));
+    ) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &((*this).millimeters),
+            &((*other).millimeters),
+        ));
     }
 }
 impl LessThanComparableUnsafe for table29_other_operator_shapes_Depth {
     unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        table29_other_operator_shapes_Depth::operator_cmp(this, other) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(table29_other_operator_shapes_Depth::operator_cmp(
+            this, other,
+        ))
     }
 }
 pub unsafe fn test_2() {

@@ -23,7 +23,7 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_cmp(this: *const Self, o: *const S) -> std::cmp::Ordering {
+    pub unsafe fn operator_cmp(this: *const Self, o: *const S) -> libcc2rs::StrongOrdering {
         if (((*this).v) < ((*o).v)) {
             return libcc2rs::STRONG_ORDERING_LESS;
         }
@@ -35,7 +35,7 @@ impl S {
 }
 impl LessThanComparableUnsafe for S {
     unsafe fn less(this: *const Self, o: *const Self) -> bool {
-        S::operator_cmp(this, o) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(S::operator_cmp(this, o))
     }
 }
 pub fn main() {
@@ -47,12 +47,26 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 1 };
     let mut b: S = S { v: 2 };
-    assert!((unsafe { S::operator_cmp(&raw const a, &b,) }) == std::cmp::Ordering::Less);
-    assert!((unsafe { S::operator_cmp(&raw const b, &a,) }) == std::cmp::Ordering::Greater);
-    assert!((unsafe { S::operator_cmp(&raw const a, &b,) }) != std::cmp::Ordering::Greater);
-    assert!((unsafe { S::operator_cmp(&raw const b, &a,) }) != std::cmp::Ordering::Less);
+    assert!(libcc2rs::is_lt(
+        (unsafe { S::operator_cmp(&raw const a, &b,) })
+    ));
+    assert!(libcc2rs::is_gt(
+        (unsafe { S::operator_cmp(&raw const b, &a,) })
+    ));
+    assert!(libcc2rs::is_lteq(
+        (unsafe { S::operator_cmp(&raw const a, &b,) })
+    ));
+    assert!(libcc2rs::is_gteq(
+        (unsafe { S::operator_cmp(&raw const b, &a,) })
+    ));
     assert!(!(unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const a, &b,) }));
-    assert!((unsafe { S::operator_cmp(&raw const a, &b,) }) == libcc2rs::STRONG_ORDERING_LESS);
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from((unsafe { S::operator_cmp(&raw const a, &b) }));
+        let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_LESS);
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     return 0;
 }
 impl WeaklyEqualityComparableWithUnsafe for S {
