@@ -6,7 +6,6 @@ use proc_macro::TokenStream;
 mod assign;
 mod byte_repr;
 mod constructor;
-mod cpp_from;
 mod destructor;
 mod fn_ptr_arg;
 mod goto;
@@ -345,21 +344,4 @@ pub fn derive_destructible(input: TokenStream) -> TokenStream {
 #[proc_macro_derive(DestructibleUnsafe, attributes(destroy))]
 pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
-}
-
-//     #[derive(CppFrom)]
-//     #[cpp_from(i32, new, value)]
-//     #[cpp_into(i32, to_i32)]
-//     pub struct S { ... }
-//
-// Encodes the C++ converting construction and conversion operators in rules.
-
-#[proc_macro_derive(CppFrom, attributes(cpp_from, cpp_from_move, cpp_into))]
-pub fn derive_cpp_from(input: TokenStream) -> TokenStream {
-    cpp_from::expand(input, false)
-}
-
-#[proc_macro_derive(CppFromUnsafe, attributes(cpp_from, cpp_from_move, cpp_into))]
-pub fn derive_cpp_from_unsafe(input: TokenStream) -> TokenStream {
-    cpp_from::expand(input, true)
 }

@@ -65,7 +65,11 @@ mod reference;
 pub use reference::*;
 
 mod conversion;
-pub use conversion::{CppFrom, CppFromUnsafe};
+pub use conversion::{
+    ConstructibleFrom, ConstructibleFromUnsafe, ConversionFunction, ConversionFunctionUnsafe,
+    ConvertibleTo, ConvertibleToUnsafe, ImplicitConversionFunction,
+    ImplicitConversionFunctionUnsafe,
+};
 
 mod initialization;
 pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
@@ -133,12 +137,11 @@ pub use format::*;
 
 pub use libcc2rs_macros::{
     ByteRepr, CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    Copyable, CopyableUnsafe, CppFrom, CppFromUnsafe, DefaultConstructible,
-    DefaultConstructibleUnsafe, DefaultInitializable, DefaultInitializableUnsafe, Destructible,
-    DestructibleUnsafe, FnPtrArg, Memberwise, MemberwiseUnsafe, Movable, MovableUnsafe,
-    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record,
-    Swappable, SwappableUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
-    TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, VaArg, ZeroInitialization,
-    ZeroInitializationUnsafe, assign, assign_unsafe, goto, goto_block, lambda, lambda_unsafe,
-    switch,
+    Copyable, CopyableUnsafe, DefaultConstructible, DefaultConstructibleUnsafe,
+    DefaultInitializable, DefaultInitializableUnsafe, Destructible, DestructibleUnsafe, FnPtrArg,
+    Memberwise, MemberwiseUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe,
+    TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
+    TriviallyDefaultConstructibleUnsafe, VaArg, ZeroInitialization, ZeroInitializationUnsafe,
+    assign, assign_unsafe, goto, goto_block, lambda, lambda_unsafe, switch,
 };

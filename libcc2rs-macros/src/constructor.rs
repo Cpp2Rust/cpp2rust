@@ -54,8 +54,8 @@ pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> Toke
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     if is_unsafe {
         quote! {
-            impl #impl_generics ::libcc2rs::DefaultConstructibleUnsafe for #name #ty_generics #where_clause {
-                unsafe fn default_constructor(this: *mut Self) {
+            impl #impl_generics ::libcc2rs::ConstructibleFromUnsafe<()> for #name #ty_generics #where_clause {
+                unsafe fn constructor(this: *mut Self, _: ()) {
                     unsafe {
                         ::std::ptr::write(
                             this,
@@ -67,8 +67,8 @@ pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> Toke
         }
     } else {
         quote! {
-            impl #impl_generics ::libcc2rs::DefaultConstructible for #name #ty_generics #where_clause {
-                fn default_constructor(this: ::libcc2rs::Ptr<Self>) {
+            impl #impl_generics ::libcc2rs::ConstructibleFrom<()> for #name #ty_generics #where_clause {
+                fn constructor(this: ::libcc2rs::Ptr<Self>, _: ()) {
                     this.write(<Self as ::libcc2rs::ZeroInitialization>::zero_init());
                 }
             }
@@ -108,6 +108,14 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
     let name = &input.ident;
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     let is_move = op == "move";
+    let source = match (is_move, is_unsafe) {
+        (true, true) => quote!(::libcc2rs::RvalueRefUnsafe<#name #ty_generics>),
+        (false, true) => {
+            quote!(::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<#name #ty_generics>>)
+        }
+        (true, false) => quote!(::libcc2rs::RvalueRef<#name #ty_generics>),
+        (false, false) => quote!(::libcc2rs::LvalueRef<::libcc2rs::Const<#name #ty_generics>>),
+    };
     let trait_name = format_ident!(
         "{}{}{}",
         if is_move { "Move" } else { "Copy" },
@@ -143,26 +151,47 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         } else {
             quote!(::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<Self>>)
         };
-        let body = if is_move {
+        let body = if is_move && !is_assign {
+            quote!(unsafe {
+                <Self as ::libcc2rs::ConstructibleFromUnsafe<(
+                    ::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<Self>>,
+                )>>::constructor(
+                    this, (::libcc2rs::LvalueRefUnsafe::bind(src.as_ptr()),)
+                )
+            })
+        } else if is_move {
             quote!(unsafe {
                 ::libcc2rs::#copy_trait::#copy_method(
-                    self,
+                    this,
                     ::libcc2rs::LvalueRefUnsafe::bind(src.as_ptr()),
                 )
             })
         } else if is_assign {
             quote! {
-                unsafe { *self = (*src.as_const_ptr()).clone() };
-                self
+                unsafe { *this = (*src.as_const_ptr()).clone() };
+                this
             }
         } else {
-            quote!(unsafe { ::std::ptr::write(self, (*src.as_const_ptr()).clone()) })
+            quote!(unsafe { ::std::ptr::write(this, (*src.as_const_ptr()).clone()) })
         };
         let ret = if is_assign {
             quote!(-> *mut Self)
         } else {
             quote!()
         };
+        if !is_assign {
+            return quote! {
+                impl #impl_generics ::libcc2rs::ConstructibleFromUnsafe<(#src_ty,)> for #name #ty_generics #where_clause {
+                    unsafe fn constructor(this: *mut Self, (src,): (#src_ty,)) {
+                        #body
+                    }
+                }
+
+                impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {}
+
+                impl #impl_generics ::libcc2rs::ConvertibleToUnsafe<#name #ty_generics> for #source #where_clause {}
+            };
+        }
         quote! {
             impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
                 unsafe fn #method(this: *mut Self, src: #src_ty) #ret {
@@ -181,7 +210,14 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         } else {
             quote!(::libcc2rs::LvalueRef<::libcc2rs::Const<Self>>)
         };
-        let body = if is_move {
+        let body = if is_move && !is_assign {
+            quote!(<Self as ::libcc2rs::ConstructibleFrom<(
+                ::libcc2rs::LvalueRef<::libcc2rs::Const<Self>>,
+            )>>::constructor(
+                this,
+                (::libcc2rs::LvalueRef::bind(src.as_pointer()),),
+            ))
+        } else if is_move {
             quote!(::libcc2rs::#copy_trait::#copy_method(
                 this,
                 ::libcc2rs::LvalueRef::bind(src.as_pointer()),
@@ -220,9 +256,24 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
             }),
             _ => None,
         };
+        if !is_assign {
+            return quote! {
+                impl #impl_generics ::libcc2rs::ConstructibleFrom<(#src_ty,)> for #name #ty_generics #where_clause {
+                    fn constructor(this: ::libcc2rs::Ptr<Self>, (src,): (#src_ty,)) {
+                        #body
+                    }
+                }
+
+                impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
+                    #copied
+                }
+
+                impl #impl_generics ::libcc2rs::ConvertibleTo<#name #ty_generics> for #source #where_clause {}
+            };
+        }
         quote! {
             impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
-                fn #method(this: &::libcc2rs::Ptr<Self>, src: #src_ty) #ret {
+                fn #method(this: ::libcc2rs::Ptr<Self>, src: #src_ty) #ret {
                     #body
                 }
                 #copied
@@ -349,9 +400,18 @@ fn impl_memberwise(
             .to_compile_error();
     };
     let members: Vec<_> = data.fields.members().collect();
+    let field_types: Vec<_> = data.fields.iter().map(|field| &field.ty).collect();
     let name = &input.ident;
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     let is_move = op == "move";
+    let source = match (is_move, is_unsafe) {
+        (true, true) => quote!(::libcc2rs::RvalueRefUnsafe<#name #ty_generics>),
+        (false, true) => {
+            quote!(::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<#name #ty_generics>>)
+        }
+        (true, false) => quote!(::libcc2rs::RvalueRef<#name #ty_generics>),
+        (false, false) => quote!(::libcc2rs::LvalueRef<::libcc2rs::Const<#name #ty_generics>>),
+    };
     let trait_name = format_ident!(
         "{}{}{}",
         if is_move { "Move" } else { "Copy" },
@@ -389,12 +449,39 @@ fn impl_memberwise(
         } else {
             (quote!(), quote!())
         };
+        if !is_assign {
+            let field_src = |ty: &syn::Type| {
+                if is_move {
+                    quote!(::libcc2rs::RvalueRefUnsafe<#ty>)
+                } else {
+                    quote!(::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<#ty>>)
+                }
+            };
+            let field_srcs: Vec<_> = field_types.iter().map(|ty| field_src(ty)).collect();
+            return quote! {
+                impl #impl_generics ::libcc2rs::ConstructibleFromUnsafe<(#src_ty,)> for #name #ty_generics #where_clause {
+                    unsafe fn constructor(this: *mut Self, (src,): (#src_ty,)) {
+                        let src = src.#object();
+                        #(unsafe {
+                            <#field_types as ::libcc2rs::ConstructibleFromUnsafe<(#field_srcs,)>>::constructor(
+                                &raw mut (*this).#members,
+                                (#marker::bind(#src_field (*src).#members),),
+                            )
+                        };)*
+                    }
+                }
+
+                impl #impl_generics #tr for #name #ty_generics #where_clause {}
+
+                impl #impl_generics ::libcc2rs::ConvertibleToUnsafe<#name #ty_generics> for #source #where_clause {}
+            };
+        }
         return quote! {
             impl #impl_generics #tr for #name #ty_generics #where_clause {
-                unsafe fn #method(&mut self, src: #src_ty) #ret {
+                unsafe fn #method(this: *mut Self, src: #src_ty) #ret {
                     let src = src.#object();
                     #(unsafe {
-                        #tr::#method(&mut self.#members, #marker::bind(#src_field (*src).#members))
+                        #tr::#method(&raw mut (*this).#members, #marker::bind(#src_field (*src).#members))
                     };)*
                     #tail
                 }
@@ -417,12 +504,39 @@ fn impl_memberwise(
     } else {
         (quote!(), quote!())
     };
+    if !is_assign {
+        let field_srcs: Vec<_> = field_types
+            .iter()
+            .map(|ty| {
+                if is_move {
+                    quote!(::libcc2rs::RvalueRef<#ty>)
+                } else {
+                    quote!(::libcc2rs::LvalueRef<::libcc2rs::Const<#ty>>)
+                }
+            })
+            .collect();
+        return quote! {
+            impl #impl_generics ::libcc2rs::ConstructibleFrom<(#src_ty,)> for #name #ty_generics #where_clause {
+                fn constructor(this: ::libcc2rs::Ptr<Self>, (src,): (#src_ty,)) {
+                    let src = src.as_pointer();
+                    #(<#field_types as ::libcc2rs::ConstructibleFrom<(#field_srcs,)>>::constructor(
+                        ::libcc2rs::field_ptr!(this, #members),
+                        (#marker::bind(::libcc2rs::field_ptr!(src, #members)),),
+                    );)*
+                }
+            }
+
+            impl #impl_generics #tr for #name #ty_generics #where_clause {}
+
+            impl #impl_generics ::libcc2rs::ConvertibleTo<#name #ty_generics> for #source #where_clause {}
+        };
+    }
     quote! {
         impl #impl_generics #tr for #name #ty_generics #where_clause {
-            fn #method(this: &::libcc2rs::Ptr<Self>, src: #src_ty) #ret {
+            fn #method(this: ::libcc2rs::Ptr<Self>, src: #src_ty) #ret {
                 let src = src.as_pointer();
                 #(#tr::#method(
-                    &::libcc2rs::field_ptr!(this, #members),
+                    ::libcc2rs::field_ptr!(this, #members),
                     #marker::bind(::libcc2rs::field_ptr!(src, #members)),
                 );)*
                 #tail
