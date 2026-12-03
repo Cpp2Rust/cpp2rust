@@ -59,25 +59,28 @@ pub struct MoveOnly {
     pub data_: i32,
 }
 impl MoveOnly {
-    pub unsafe fn construct(&mut self, mut data: i32) {
-        (&raw mut self.data_).write(data);
+    pub unsafe fn construct(this: *mut Self, mut data: i32) {
+        (&raw mut (*this).data_).write(data);
     }
-    pub unsafe fn get(&self) -> i32 {
-        return self.data_;
+    pub unsafe fn get(this: *const Self) -> i32 {
+        return (*this).data_;
     }
 }
 impl MoveConstructibleUnsafe for MoveOnly {
-    unsafe fn move_constructor(&mut self, x: *mut MoveOnly) {
-        (&raw mut self.data_).write((*x).data_);
+    unsafe fn move_constructor(this: *mut Self, x: *mut MoveOnly) {
+        (&raw mut (*this).data_).write((*x).data_);
         (*x).data_ = 0;
     }
 }
-pub unsafe fn make_move_only_2(this: *mut MoveOnly) {
-    MoveOnly::construct(&mut *this, 4);
+pub unsafe fn make_move_only_2(__return: *mut MoveOnly) {
+    MoveOnly::construct(__return, 4);
     return;
 }
-pub unsafe fn scale_move_only_3(this: *mut MoveOnly, x: *mut MoveOnly) {
-    MoveOnly::construct(&mut *this, ((unsafe { MoveOnly::get(&(*x)) }) * (10)));
+pub unsafe fn scale_move_only_3(__return: *mut MoveOnly, x: *mut MoveOnly) {
+    MoveOnly::construct(
+        __return,
+        ((unsafe { MoveOnly::get(&raw const (*x)) }) * (10)),
+    );
     return;
 }
 pub fn main() {
@@ -113,15 +116,15 @@ unsafe fn main_0() -> i32 {
     assert!(((h1.cb) == (h2.cb)));
     let mut mk: Option<unsafe fn(*mut MoveOnly)> = Some(make_move_only_2);
     object_unsafe!(m, MoveOnly, |m| (unsafe { (mk).unwrap()(m,) }));
-    assert!(((unsafe { MoveOnly::get(&m,) }) == (4)));
+    assert!(((unsafe { MoveOnly::get(&raw const m,) }) == (4)));
     let mut sc: Option<unsafe fn(*mut MoveOnly, *mut MoveOnly)> = Some(scale_move_only_3);
     object_unsafe!(n, MoveOnly, |n| (unsafe {
         let mut _arg0: MoveOnly = <MoveOnly>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut _arg0, Moved(&mut m));
+        ConstructFromUnsafe::construct_from(&raw mut _arg0, Moved(&mut m));
         (sc).unwrap()(n, &mut _arg0)
     }));
-    assert!(((unsafe { MoveOnly::get(&n,) }) == (40)));
-    assert!(((unsafe { MoveOnly::get(&m,) }) == (0)));
+    assert!(((unsafe { MoveOnly::get(&raw const n,) }) == (40)));
+    assert!(((unsafe { MoveOnly::get(&raw const m,) }) == (0)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

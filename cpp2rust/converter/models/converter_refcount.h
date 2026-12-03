@@ -21,8 +21,6 @@ public:
 
   std::string GetUnboxedDefaultAsString(clang::QualType qual_type) override;
 
-  static void EmitMethodsOnPtr(std::string &out);
-
   bool VisitRecordType(clang::RecordType *type) override;
 
   bool VisitConstantArrayType(clang::ConstantArrayType *type) override;
@@ -79,11 +77,11 @@ public:
 
   bool ShouldConvertMethod(const clang::CXXMethodDecl *decl) override;
 
-  bool ConvertOutOfLineMethod(clang::CXXMethodDecl *decl) override;
-
   const char *GetConstructorSelf() const override;
 
   const char *GetObjectMacro() const override;
+
+  std::string GetStorageReceiver(std::string_view name) const override;
 
   const char *GetAssignMacro() const override;
 
@@ -96,9 +94,6 @@ public:
 
   std::string ConvertConstructorFieldWrite(const std::string &field_name,
                                            const std::string &value) override;
-
-  std::string
-  GetConstructorPath(const clang::CXXConstructorDecl *ctor) const override;
 
   std::string
   CreatePlacementStorage(const std::string &record_name,
@@ -118,15 +113,6 @@ public:
   const char *GetReturnSlotReceiver() const override;
 
   std::string GetReturnSlotArg(std::string_view receiver) const override;
-
-  void ConvertCXXRecordMethods(clang::CXXRecordDecl *decl) override;
-
-  void ConvertLateInstantiatedMethods(clang::CXXRecordDecl *decl) override;
-
-  void ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl) override;
-
-  void ConvertMethodOnPtrTraitDecl(clang::CXXMethodDecl *method);
-  void ConvertMethodOnPtr(clang::CXXMethodDecl *method);
 
   bool VisitCXXThisExpr(clang::CXXThisExpr *expr) override;
 
@@ -434,21 +420,6 @@ public:
 private:
   void SetUFCSReceiver(clang::Expr *base, bool is_arrow,
                        const clang::CXXMethodDecl *method) override;
-
-  std::string GetUFCSName(const clang::CXXMethodDecl *method) const override;
-
-  std::string TraitName(const clang::CXXRecordDecl *decl) const;
-
-  struct MethodsOnPtr {
-    DeferredBlock trait;
-    DeferredBlock impl;
-  };
-
-  // record name -> trait and impl for Ptr<record>, emitted after all
-  // translation units.
-  static std::map<std::string, MethodsOnPtr> methods_on_ptr_;
-
-  MethodsOnPtr &MethodsOnPtrFor(const clang::CXXRecordDecl *decl);
 
   bool ReceivesThis() const;
 

@@ -15,9 +15,9 @@ pub struct Inner {
     pub y: i32,
 }
 impl DefaultConstructible for Inner {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), x).write(3);
-        field!((*this), y).write(4);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, x).write(3);
+        field!(this, y).write(4);
     }
 }
 impl Default for Inner {
@@ -40,11 +40,11 @@ pub struct S {
     pub d: Inner,
 }
 impl DefaultConstructible for S {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), a).write(1);
-        field!((*this), b).write(2_i8);
-        field!((*this), c).write(<Inner>::default());
-        DefaultConstructible::default_constructor(&field_ptr!(this, d));
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, a).write(1);
+        field!(this, b).write(2_i8);
+        field!(this, c).write(<Inner>::default());
+        DefaultConstructible::default_constructor(field_ptr!(this, d));
     }
 }
 impl Default for S {
@@ -77,6 +77,12 @@ pub struct Boxed_int_ {
     #[offset(4)]
     pub tag: i32,
 }
+impl Boxed_int_ {
+    pub fn construct(this: Ptr<Self>, mut x: i32, mut t: i32) {
+        field!(this, v).write(x);
+        field!(this, tag).write(t);
+    }
+}
 impl Default for Boxed_int_ {
     fn default() -> Self {
         { <Boxed_int_>::zero_init() }
@@ -98,14 +104,5 @@ fn main_0() -> i32 {
     assert!(({ (*boxed.borrow()).v } == 5));
     assert!(({ (*boxed.borrow()).tag } == 9));
     return 0;
-}
-pub trait Boxed_int_Impl {
-    fn construct(&self, x: i32, t: i32);
-}
-impl Boxed_int_Impl for Ptr<Boxed_int_> {
-    fn construct(&self, mut x: i32, mut t: i32) {
-        field!((*self), v).write(x);
-        field!((*self), tag).write(t);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

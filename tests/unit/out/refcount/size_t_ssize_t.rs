@@ -18,13 +18,13 @@ pub fn sub_signed_2(mut a: isize, mut b: isize) -> isize {
 pub fn size_t_in_rules_3() {
     let s: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::new([1_usize, 2_usize])));
     Swappable::swap(
-        &(s.decay().offset(0)).reinterpret_cast::<u64>(),
+        (s.decay().offset(0)).reinterpret_cast::<u64>(),
         (s.decay().offset(1)).reinterpret_cast::<u64>(),
     );
     let a: Value<usize> = Rc::new(RefCell::new(1_usize));
     let b: Value<usize> = Rc::new(RefCell::new(2_usize));
     Swappable::swap(
-        &(a.as_pointer()).reinterpret_cast::<u64>(),
+        (a.as_pointer()).reinterpret_cast::<u64>(),
         (b.as_pointer()).reinterpret_cast::<u64>(),
     );
     assert!(({ ((*s.borrow())[(0) as usize] == 2_usize) && ((*a.borrow()) == 2_usize) }));
@@ -226,14 +226,14 @@ pub fn size_t_in_rules_3() {
         }
     };
     Swappable::swap(
-        &v.decay().offset(0_usize),
+        v.decay().offset(0_usize),
         (k.as_pointer()).reinterpret_cast::<u64>(),
     );
     let mut big: usize = (({
         let __tmp_12: Value<u64> = Rc::new(RefCell::new(((*k.borrow()) as u64)));
         (match (v.decay().offset(1_usize),) {
             (__tmp_11,) => {
-                if CppLess::less(&(__tmp_11).clone(), &__tmp_12.as_pointer()) {
+                if CppLess::less((__tmp_11).clone().clone(), __tmp_12.as_pointer().clone()) {
                     __tmp_12.as_pointer()
                 } else {
                     (__tmp_11).clone()
@@ -322,7 +322,8 @@ pub fn size_t_in_rules_3() {
                 let mut __tmp_20 = { v3.decay().begin() };
                 let mut __tmp_21 = { v3.decay().end() };
                 let mut __it = (__tmp_20).clone();
-                while __it != __tmp_21 && !CppEq::equal(&__it.iter_deref(), &__tmp_22.as_pointer())
+                while __it != __tmp_21
+                    && !CppEq::equal(__it.iter_deref(), __tmp_22.as_pointer().clone())
                 {
                     __it.iter_inc();
                 }
@@ -388,7 +389,7 @@ fn main_0() -> i32 {
             (::std::mem::size_of::<i64>() as u64).wrapping_add((*ul.borrow())),
         ));
         let __tmp_24: Value<u64> = Rc::new(RefCell::new((sz as u64)));
-        (if CppLess::less(&__tmp_23.as_pointer(), &__tmp_24.as_pointer()) {
+        (if CppLess::less(__tmp_23.as_pointer().clone(), __tmp_24.as_pointer().clone()) {
             __tmp_23.as_pointer()
         } else {
             __tmp_24.as_pointer()
@@ -399,7 +400,7 @@ fn main_0() -> i32 {
         let __tmp_25: Value<u64> = Rc::new(RefCell::new(
             (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)),
         ));
-        (if CppLess::less(&__tmp_25.as_pointer(), &ul.as_pointer()) {
+        (if CppLess::less(__tmp_25.as_pointer().clone(), ul.as_pointer().clone()) {
             ul.as_pointer()
         } else {
             __tmp_25.as_pointer()
@@ -411,7 +412,7 @@ fn main_0() -> i32 {
     let mut bound: usize = (({
         let __tmp_26: Value<u64> = Rc::new(RefCell::new((4_usize as u64)));
         let __tmp_27: Value<u64> = Rc::new(RefCell::new((sz as u64)));
-        (if CppLess::less(&__tmp_26.as_pointer(), &__tmp_27.as_pointer()) {
+        (if CppLess::less(__tmp_26.as_pointer().clone(), __tmp_27.as_pointer().clone()) {
             __tmp_26.as_pointer()
         } else {
             __tmp_27.as_pointer()
@@ -467,7 +468,7 @@ fn main_0() -> i32 {
     let mut smin: isize = (({
         let __tmp_28: Value<i64> = Rc::new(RefCell::new((sm as i64)));
         let __tmp_29: Value<i64> = Rc::new(RefCell::new((sd as i64)));
-        (if CppLess::less(&__tmp_28.as_pointer(), &__tmp_29.as_pointer()) {
+        (if CppLess::less(__tmp_28.as_pointer().clone(), __tmp_29.as_pointer().clone()) {
             __tmp_28.as_pointer()
         } else {
             __tmp_29.as_pointer()
@@ -477,7 +478,7 @@ fn main_0() -> i32 {
     let mut smax: isize = (({
         let __tmp_30: Value<i64> = Rc::new(RefCell::new((sd as i64)));
         let __tmp_31: Value<i64> = Rc::new(RefCell::new((sm as i64)));
-        (if CppLess::less(&__tmp_30.as_pointer(), &__tmp_31.as_pointer()) {
+        (if CppLess::less(__tmp_30.as_pointer().clone(), __tmp_31.as_pointer().clone()) {
             __tmp_31.as_pointer()
         } else {
             __tmp_30.as_pointer()
@@ -504,7 +505,7 @@ fn main_0() -> i32 {
         (({
             let __tmp_32: Value<u64> = Rc::new(RefCell::new((mx as u64)));
             let __tmp_33: Value<u64> = Rc::new(RefCell::new(1_u64));
-            (if CppLess::less(&__tmp_32.as_pointer(), &__tmp_33.as_pointer()) {
+            (if CppLess::less(__tmp_32.as_pointer().clone(), __tmp_33.as_pointer().clone()) {
                 __tmp_32.as_pointer()
             } else {
                 __tmp_33.as_pointer()
@@ -514,7 +515,7 @@ fn main_0() -> i32 {
         (({
             let __tmp_34: Value<u64> = Rc::new(RefCell::new(((mx).wrapping_sub(3_usize) as u64)));
             let __tmp_35: Value<u64> = Rc::new(RefCell::new((mx as u64)));
-            (if CppLess::less(&__tmp_34.as_pointer(), &__tmp_35.as_pointer()) {
+            (if CppLess::less(__tmp_34.as_pointer().clone(), __tmp_35.as_pointer().clone()) {
                 __tmp_34.as_pointer()
             } else {
                 __tmp_35.as_pointer()

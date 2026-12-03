@@ -23,6 +23,26 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
+impl S {
+    pub fn operator_eq(this: Ptr<Self>, mut o: i32) -> bool {
+        return (this.with(|__s| __s.v) == o);
+    }
+    pub fn operator_ne(this: Ptr<Self>, mut o: i32) -> bool {
+        return (this.with(|__s| __s.v) != o);
+    }
+    pub fn operator_lt(this: Ptr<Self>, mut o: i32) -> bool {
+        return (this.with(|__s| __s.v) < o);
+    }
+    pub fn operator_gt(this: Ptr<Self>, mut o: f64) -> bool {
+        return ((this.with(|__s| __s.v) as f64) > o);
+    }
+    pub fn operator_le(this: Ptr<Self>, mut o: i64) -> bool {
+        return ((this.with(|__s| __s.v) as i64) <= o);
+    }
+    pub fn operator_ge(this: Ptr<Self>, mut o: Ptr<i8>) -> bool {
+        return ({ this.with(|__s| __s.v) } >= { (((o.read()) as i32) - (('0' as i8) as i32)) });
+    }
+}
 pub fn operator_eq_0(mut a: i32, b: Ptr<S>) -> bool {
     return ({ a } == { b.with(|__s| __s.v) });
 }
@@ -51,12 +71,12 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 5 }));
     let cs: Ptr<S> = s.as_pointer();
-    assert!(({ SImpl::operator_eq(&cs, 5,) }));
-    assert!(({ SImpl::operator_ne(&cs, 4,) }));
-    assert!(({ SImpl::operator_lt(&cs, 6,) }));
-    assert!(({ SImpl::operator_gt(&cs, 4.5_f64,) }));
-    assert!(({ SImpl::operator_le(&cs, 5_i64,) }));
-    assert!(({ SImpl::operator_ge(&cs, Ptr::<i8>::from_string_literal(b"3"),) }));
+    assert!(({ S::operator_eq((cs).clone(), 5,) }));
+    assert!(({ S::operator_ne((cs).clone(), 4,) }));
+    assert!(({ S::operator_lt((cs).clone(), 6,) }));
+    assert!(({ S::operator_gt((cs).clone(), 4.5_f64,) }));
+    assert!(({ S::operator_le((cs).clone(), 5_i64,) }));
+    assert!(({ S::operator_ge((cs).clone(), Ptr::<i8>::from_string_literal(b"3"),) }));
     assert!(({ operator_eq_0(5, s.as_pointer(),) }));
     assert!(({ operator_ne_1(4, s.as_pointer(),) }));
     assert!(({ operator_lt_2(4, s.as_pointer(),) }));
@@ -66,33 +86,5 @@ fn main_0() -> i32 {
     assert!(({ operator_lt_6(s.as_pointer(), 7,) }));
     assert!(!({ operator_lt_6(s.as_pointer(), 6,) }));
     return 0;
-}
-pub trait SImpl {
-    fn operator_eq(&self, o: i32) -> bool;
-    fn operator_ne(&self, o: i32) -> bool;
-    fn operator_lt(&self, o: i32) -> bool;
-    fn operator_gt(&self, o: f64) -> bool;
-    fn operator_le(&self, o: i64) -> bool;
-    fn operator_ge(&self, o: Ptr<i8>) -> bool;
-}
-impl SImpl for Ptr<S> {
-    fn operator_eq(&self, mut o: i32) -> bool {
-        return ((*self).with(|__s| __s.v) == o);
-    }
-    fn operator_ne(&self, mut o: i32) -> bool {
-        return ((*self).with(|__s| __s.v) != o);
-    }
-    fn operator_lt(&self, mut o: i32) -> bool {
-        return ((*self).with(|__s| __s.v) < o);
-    }
-    fn operator_gt(&self, mut o: f64) -> bool {
-        return (((*self).with(|__s| __s.v) as f64) > o);
-    }
-    fn operator_le(&self, mut o: i64) -> bool {
-        return (((*self).with(|__s| __s.v) as i64) <= o);
-    }
-    fn operator_ge(&self, mut o: Ptr<i8>) -> bool {
-        return ({ (*self).with(|__s| __s.v) } >= { (((o.read()) as i32) - (('0' as i8) as i32)) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

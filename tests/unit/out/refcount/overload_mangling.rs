@@ -33,6 +33,20 @@ pub fn twice_2(mut n: i32) -> i32 {
 )]
 #[byte_size(1)]
 pub struct Access_S_ {}
+impl Access_S_ {
+    pub fn get_1(this: Ptr<Self>, mut p: Ptr<S>) -> i32 {
+        return p.with(|__s| __s.base);
+    }
+    pub fn get_2(this: Ptr<Self>, mut p: Ptr<S>) -> i32 {
+        return (p.with(|__s| __s.base) + 1);
+    }
+    pub fn ref_3(this: Ptr<Self>, r: Ptr<S>) -> i32 {
+        return (r.with(|__s| __s.base) + 2);
+    }
+    pub fn ref_4(this: Ptr<Self>, r: Ptr<S>) -> i32 {
+        return (r.with(|__s| __s.base) + 3);
+    }
+}
 #[derive(
     Copy,
     Clone,
@@ -49,6 +63,83 @@ pub struct Access_S_ {}
 pub struct S {
     #[offset(0)]
     pub base: i32,
+}
+impl S {
+    pub fn plain_4(this: Ptr<Self>, mut x: i32) -> i32 {
+        return (this.with(|__s| __s.base) + x);
+    }
+    pub fn plain_5(this: Ptr<Self>, mut x: i64) -> i32 {
+        return ((this.with(|__s| __s.base) + (x as i32)) + 1);
+    }
+    pub fn take_6(this: Ptr<Self>, x: Ptr<i32>) -> i32 {
+        return (({ this.with(|__s| __s.base) } + { (x.read()) }) + 1);
+    }
+    pub fn take_7(this: Ptr<Self>, x: Ptr<i32>) -> i32 {
+        return (({ this.with(|__s| __s.base) } + { (x.read()) }) + 2);
+    }
+    pub fn pick_8(this: Ptr<Self>, p: (Value<i32>, Value<i32>)) -> i32 {
+        let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new(p));
+        return (this.with(|__s| __s.base) + (*(*p.borrow()).0.borrow()));
+    }
+    pub fn pick_9(this: Ptr<Self>, p: (Value<i32>, Value<i64>)) -> i32 {
+        let p: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new(p));
+        return (this.with(|__s| __s.base) + ((*(*p.borrow()).1.borrow()) as i32));
+    }
+    pub fn apply_10(this: Ptr<Self>, mut f: FnPtr<fn(Ptr<i32>)>, x: i32) -> i32 {
+        let x: Value<i32> = Rc::new(RefCell::new(x));
+        ({ f.call((x.as_pointer())) });
+        return (this.with(|__s| __s.base) + (*x.borrow()));
+    }
+    pub fn apply_11(this: Ptr<Self>, mut f: FnPtr<fn(Ptr<i32>, i32)>, x: i32) -> i32 {
+        let x: Value<i32> = Rc::new(RefCell::new(x));
+        ({ f.call((x.as_pointer()), 10) });
+        return (this.with(|__s| __s.base) + (*x.borrow()));
+    }
+    pub fn apply_12(this: Ptr<Self>, mut f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
+        return ({ this.with(|__s| __s.base) } + { ({ f.call(x) }) });
+    }
+    pub fn combine_13(
+        this: Ptr<Self>,
+        p: Ptr<(Value<i32>, Value<i64>)>,
+        mut f: FnPtr<fn(i32) -> i32>,
+        mut q: Ptr<i32>,
+        mut n: u64,
+    ) -> i32 {
+        return ({
+            ({
+                ({ this.with(|__s| __s.base) } + { ((*(*p.upgrade().deref()).1.borrow()) as i32) })
+            } + { ({ f.call((q.read())) }) })
+        } + { (n as i32) });
+    }
+    pub fn combine_14(
+        this: Ptr<Self>,
+        p: Ptr<(Value<i32>, Value<i32>)>,
+        mut f: FnPtr<fn(Ptr<i32>, i32)>,
+        mut q: Ptr<i32>,
+        mut n: u64,
+    ) -> i32 {
+        ({ f.call((q).clone(), (n as i32)) });
+        return ({ ({ this.with(|__s| __s.base) } + { (*(*p.upgrade().deref()).0.borrow()) }) }
+            + { (q.read()) });
+    }
+    pub fn width_1_char(this: Ptr<Self>, mut x: i32) -> i32 {
+        return (this.with(|__s| __s.base) + (x * (::std::mem::size_of::<i8>() as i32)));
+    }
+    pub fn width_1_int(this: Ptr<Self>, mut x: i32) -> i32 {
+        return (this.with(|__s| __s.base) + (x * (::std::mem::size_of::<i32>() as i32)));
+    }
+    pub fn scale_2_2(this: Ptr<Self>, mut x: i32) -> i32 {
+        return (this.with(|__s| __s.base) + (x * 2));
+    }
+    pub fn scale_2_3(this: Ptr<Self>, mut x: i32) -> i32 {
+        return (this.with(|__s| __s.base) + (x * 3));
+    }
+    pub fn count_3(this: Ptr<Self>, mut x: i32) -> i32 {
+        return ((this.with(|__s| __s.base) + x) + (0 as i32));
+    }
+    pub fn count_3_int_long(this: Ptr<Self>, mut x: i32) -> i32 {
+        return ((this.with(|__s| __s.base) + x) + (2 as i32));
+    }
 }
 #[derive(
     Copy,
@@ -73,45 +164,41 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { base: 100 }));
-    assert!((({ SImpl::width_1_char(&s.as_pointer(), 3,) }) == 103));
-    assert!((({ SImpl::width_1_int(&s.as_pointer(), 3,) }) == 112));
-    assert!((({ SImpl::scale_2_2(&s.as_pointer(), 5,) }) == 110));
-    assert!((({ SImpl::scale_2_3(&s.as_pointer(), 5,) }) == 115));
-    assert!((({ SImpl::count_3(&s.as_pointer(), 1,) }) == 101));
-    assert!((({ SImpl::count_3_int_long(&s.as_pointer(), 1,) }) == 103));
-    assert!((({ SImpl::plain_4(&s.as_pointer(), 1,) }) == 101));
-    assert!((({ SImpl::plain_5(&s.as_pointer(), 1_i64,) }) == 102));
+    assert!((({ S::width_1_char(s.as_pointer(), 3,) }) == 103));
+    assert!((({ S::width_1_int(s.as_pointer(), 3,) }) == 112));
+    assert!((({ S::scale_2_2(s.as_pointer(), 5,) }) == 110));
+    assert!((({ S::scale_2_3(s.as_pointer(), 5,) }) == 115));
+    assert!((({ S::count_3(s.as_pointer(), 1,) }) == 101));
+    assert!((({ S::count_3_int_long(s.as_pointer(), 1,) }) == 103));
+    assert!((({ S::plain_4(s.as_pointer(), 1,) }) == 101));
+    assert!((({ S::plain_5(s.as_pointer(), 1_i64,) }) == 102));
     let y: Value<i32> = Rc::new(RefCell::new(1));
-    assert!((({ SImpl::take_6(&s.as_pointer(), y.as_pointer(),) }) == 102));
+    assert!((({ S::take_6(s.as_pointer(), y.as_pointer(),) }) == 102));
     assert!(
         (({
             let _x: Value<i32> = Rc::new(RefCell::new(5));
-            SImpl::take_7(&s.as_pointer(), _x.as_pointer())
+            S::take_7(s.as_pointer(), _x.as_pointer())
         }) == 107)
     );
     assert!(
         (({
-            SImpl::pick_8(
-                &s.as_pointer(),
+            S::pick_8(
+                s.as_pointer(),
                 (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2))),
             )
         }) == 101)
     );
     assert!(
         (({
-            SImpl::pick_9(
-                &s.as_pointer(),
+            S::pick_9(
+                s.as_pointer(),
                 (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2_i64))),
             )
         }) == 102)
     );
-    assert!((({ SImpl::apply_10(&s.as_pointer(), FnPtr::<fn(Ptr<i32>)>::new(inc_0), 1,) }) == 102));
-    assert!(
-        (({ SImpl::apply_11(&s.as_pointer(), FnPtr::<fn(Ptr<i32>, i32)>::new(add_1), 1,) }) == 111)
-    );
-    assert!(
-        (({ SImpl::apply_12(&s.as_pointer(), FnPtr::<fn(i32) -> i32>::new(twice_2), 3,) }) == 106)
-    );
+    assert!((({ S::apply_10(s.as_pointer(), FnPtr::<fn(Ptr<i32>)>::new(inc_0), 1,) }) == 102));
+    assert!((({ S::apply_11(s.as_pointer(), FnPtr::<fn(Ptr<i32>, i32)>::new(add_1), 1,) }) == 111));
+    assert!((({ S::apply_12(s.as_pointer(), FnPtr::<fn(i32) -> i32>::new(twice_2), 3,) }) == 106));
     let c: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
         (({
@@ -119,8 +206,8 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(1)),
                 Rc::new(RefCell::new(2_i64)),
             )));
-            SImpl::combine_13(
-                &s.as_pointer(),
+            S::combine_13(
+                s.as_pointer(),
                 _p.as_pointer(),
                 FnPtr::<fn(i32) -> i32>::new(twice_2),
                 (c.as_pointer()),
@@ -135,8 +222,8 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(1)),
                 Rc::new(RefCell::new(2)),
             )));
-            SImpl::combine_14(
-                &s.as_pointer(),
+            S::combine_14(
+                s.as_pointer(),
                 _p.as_pointer(),
                 FnPtr::<fn(Ptr<i32>, i32)>::new(add_1),
                 (z.as_pointer()),
@@ -148,142 +235,12 @@ fn main_0() -> i32 {
     let a: Value<Access_S_> = Rc::new(RefCell::new(<Access_S_>::default()));
     let mut cs: Ptr<S> = (s.as_pointer());
     let cr: Ptr<S> = s.as_pointer();
-    assert!((({ Access_S_Impl::get_1(&a.as_pointer(), (s.as_pointer()),) }) == 100));
-    assert!((({ Access_S_Impl::get_2(&a.as_pointer(), (cs).clone(),) }) == 101));
-    assert!((({ Access_S_Impl::ref_3(&a.as_pointer(), s.as_pointer(),) }) == 102));
-    assert!((({ Access_S_Impl::ref_4(&a.as_pointer(), (cr).clone(),) }) == 103));
+    assert!((({ Access_S_::get_1(a.as_pointer(), (s.as_pointer()),) }) == 100));
+    assert!((({ Access_S_::get_2(a.as_pointer(), (cs).clone(),) }) == 101));
+    assert!((({ Access_S_::ref_3(a.as_pointer(), s.as_pointer(),) }) == 102));
+    assert!((({ Access_S_::ref_4(a.as_pointer(), (cr).clone(),) }) == 103));
     let mut b: Box_ = Box_ { v: 4 };
     assert!((b.v == 4));
     return 0;
-}
-pub trait Access_S_Impl {
-    fn get_1(&self, p: Ptr<S>) -> i32;
-    fn get_2(&self, p: Ptr<S>) -> i32;
-    fn ref_3(&self, r: Ptr<S>) -> i32;
-    fn ref_4(&self, r: Ptr<S>) -> i32;
-}
-impl Access_S_Impl for Ptr<Access_S_> {
-    fn get_1(&self, mut p: Ptr<S>) -> i32 {
-        return p.with(|__s| __s.base);
-    }
-    fn get_2(&self, mut p: Ptr<S>) -> i32 {
-        return (p.with(|__s| __s.base) + 1);
-    }
-    fn ref_3(&self, r: Ptr<S>) -> i32 {
-        return (r.with(|__s| __s.base) + 2);
-    }
-    fn ref_4(&self, r: Ptr<S>) -> i32 {
-        return (r.with(|__s| __s.base) + 3);
-    }
-}
-pub trait SImpl {
-    fn plain_4(&self, x: i32) -> i32;
-    fn plain_5(&self, x: i64) -> i32;
-    fn take_6(&self, x: Ptr<i32>) -> i32;
-    fn take_7(&self, x: Ptr<i32>) -> i32;
-    fn pick_8(&self, p: (Value<i32>, Value<i32>)) -> i32;
-    fn pick_9(&self, p: (Value<i32>, Value<i64>)) -> i32;
-    fn apply_10(&self, f: FnPtr<fn(Ptr<i32>)>, x: i32) -> i32;
-    fn apply_11(&self, f: FnPtr<fn(Ptr<i32>, i32)>, x: i32) -> i32;
-    fn apply_12(&self, f: FnPtr<fn(i32) -> i32>, x: i32) -> i32;
-    fn combine_13(
-        &self,
-        p: Ptr<(Value<i32>, Value<i64>)>,
-        f: FnPtr<fn(i32) -> i32>,
-        q: Ptr<i32>,
-        n: u64,
-    ) -> i32;
-    fn combine_14(
-        &self,
-        p: Ptr<(Value<i32>, Value<i32>)>,
-        f: FnPtr<fn(Ptr<i32>, i32)>,
-        q: Ptr<i32>,
-        n: u64,
-    ) -> i32;
-    fn width_1_char(&self, x: i32) -> i32;
-    fn width_1_int(&self, x: i32) -> i32;
-    fn scale_2_2(&self, x: i32) -> i32;
-    fn scale_2_3(&self, x: i32) -> i32;
-    fn count_3(&self, x: i32) -> i32;
-    fn count_3_int_long(&self, x: i32) -> i32;
-}
-impl SImpl for Ptr<S> {
-    fn plain_4(&self, mut x: i32) -> i32 {
-        return ((*self).with(|__s| __s.base) + x);
-    }
-    fn plain_5(&self, mut x: i64) -> i32 {
-        return (((*self).with(|__s| __s.base) + (x as i32)) + 1);
-    }
-    fn take_6(&self, x: Ptr<i32>) -> i32 {
-        return (({ (*self).with(|__s| __s.base) } + { (x.read()) }) + 1);
-    }
-    fn take_7(&self, x: Ptr<i32>) -> i32 {
-        return (({ (*self).with(|__s| __s.base) } + { (x.read()) }) + 2);
-    }
-    fn pick_8(&self, p: (Value<i32>, Value<i32>)) -> i32 {
-        let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new(p));
-        return ((*self).with(|__s| __s.base) + (*(*p.borrow()).0.borrow()));
-    }
-    fn pick_9(&self, p: (Value<i32>, Value<i64>)) -> i32 {
-        let p: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new(p));
-        return ((*self).with(|__s| __s.base) + ((*(*p.borrow()).1.borrow()) as i32));
-    }
-    fn apply_10(&self, mut f: FnPtr<fn(Ptr<i32>)>, x: i32) -> i32 {
-        let x: Value<i32> = Rc::new(RefCell::new(x));
-        ({ f.call((x.as_pointer())) });
-        return ((*self).with(|__s| __s.base) + (*x.borrow()));
-    }
-    fn apply_11(&self, mut f: FnPtr<fn(Ptr<i32>, i32)>, x: i32) -> i32 {
-        let x: Value<i32> = Rc::new(RefCell::new(x));
-        ({ f.call((x.as_pointer()), 10) });
-        return ((*self).with(|__s| __s.base) + (*x.borrow()));
-    }
-    fn apply_12(&self, mut f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
-        return ({ (*self).with(|__s| __s.base) } + { ({ f.call(x) }) });
-    }
-    fn combine_13(
-        &self,
-        p: Ptr<(Value<i32>, Value<i64>)>,
-        mut f: FnPtr<fn(i32) -> i32>,
-        mut q: Ptr<i32>,
-        mut n: u64,
-    ) -> i32 {
-        return ({
-            ({
-                ({ (*self).with(|__s| __s.base) } + {
-                    ((*(*p.upgrade().deref()).1.borrow()) as i32)
-                })
-            } + { ({ f.call((q.read())) }) })
-        } + { (n as i32) });
-    }
-    fn combine_14(
-        &self,
-        p: Ptr<(Value<i32>, Value<i32>)>,
-        mut f: FnPtr<fn(Ptr<i32>, i32)>,
-        mut q: Ptr<i32>,
-        mut n: u64,
-    ) -> i32 {
-        ({ f.call((q).clone(), (n as i32)) });
-        return ({ ({ (*self).with(|__s| __s.base) } + { (*(*p.upgrade().deref()).0.borrow()) }) }
-            + { (q.read()) });
-    }
-    fn width_1_char(&self, mut x: i32) -> i32 {
-        return ((*self).with(|__s| __s.base) + (x * (::std::mem::size_of::<i8>() as i32)));
-    }
-    fn width_1_int(&self, mut x: i32) -> i32 {
-        return ((*self).with(|__s| __s.base) + (x * (::std::mem::size_of::<i32>() as i32)));
-    }
-    fn scale_2_2(&self, mut x: i32) -> i32 {
-        return ((*self).with(|__s| __s.base) + (x * 2));
-    }
-    fn scale_2_3(&self, mut x: i32) -> i32 {
-        return ((*self).with(|__s| __s.base) + (x * 3));
-    }
-    fn count_3(&self, mut x: i32) -> i32 {
-        return (((*self).with(|__s| __s.base) + x) + (0 as i32));
-    }
-    fn count_3_int_long(&self, mut x: i32) -> i32 {
-        return (((*self).with(|__s| __s.base) + x) + (2 as i32));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -23,11 +23,11 @@ pub struct Node {
     pub prev: *mut Node,
 }
 impl Node {
-    pub unsafe fn SetNext(&mut self, mut n: *mut Node) {
-        self.next = n;
+    pub unsafe fn SetNext(this: *mut Self, mut n: *mut Node) {
+        (*this).next = n;
     }
-    pub unsafe fn SetPrev(&mut self, mut p: *mut Node) {
-        self.prev = p;
+    pub unsafe fn SetPrev(this: *mut Self, mut p: *mut Node) {
+        (*this).prev = p;
     }
 }
 pub unsafe fn Find_0(mut head: *mut Node, mut idx: i32) -> *mut Node {
@@ -61,8 +61,8 @@ pub unsafe fn Append_2(head: *mut Node, new_node: *mut Node) {
     'loop_: while !(((*curr).next).is_null()) {
         curr = (*curr).next;
     }
-    (unsafe { Node::SetNext(&mut (*curr), (new_node)) });
-    (unsafe { Node::SetPrev(&mut (*new_node), curr) });
+    (unsafe { Node::SetNext(&raw mut (*curr), (new_node)) });
+    (unsafe { Node::SetPrev(&raw mut (*new_node), curr) });
 }
 pub unsafe fn Delete_3(mut head: *mut Node, mut val: i32) -> *mut Node {
     let mut curr: *mut Node = head;

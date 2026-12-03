@@ -16,9 +16,9 @@ pub struct S {
     pub k: i32,
 }
 impl DefaultConstructibleUnsafe for S {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.j).write(10);
-        (&raw mut self.k).write(
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).j).write(10);
+        (&raw mut (*this).k).write(
             ((unsafe {
                 FnPtr::<fn() -> i32>::new(|| -> i32 {
                     unsafe {

@@ -25,24 +25,24 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn const_method(&self) -> i32 {
-        return ((self.v) * (2));
+    pub unsafe fn const_method(this: *const Self) -> i32 {
+        return (((*this).v) * (2));
     }
-    pub unsafe fn mut_method(&mut self) {
-        self.v += 1;
+    pub unsafe fn mut_method(this: *mut Self) {
+        (*this).v += 1;
     }
-    pub unsafe fn construct(&mut self, mut init: i32) {
-        (&raw mut self.v).write(init);
-        (unsafe { S::mut_method(self) });
+    pub unsafe fn construct(this: *mut Self, mut init: i32) {
+        (&raw mut (*this).v).write(init);
+        (unsafe { S::mut_method(this) });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
-            (unsafe { S::const_method(self) });
+            (unsafe { S::const_method((this).cast_const()) });
     }
 }
 impl DestructibleUnsafe for S {
-    unsafe fn destroy(&mut self) {
-        (unsafe { S::mut_method(self) });
+    unsafe fn destroy(this: *mut Self) {
+        (unsafe { S::mut_method(this) });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
-            (unsafe { S::const_method(self) });
+            (unsafe { S::const_method((this).cast_const()) });
     }
 }
 #[repr(C)]
@@ -55,19 +55,19 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn construct_2(&mut self, mut x: i32, mut y: i32) {
-        (&raw mut self.x).write(x);
-        (&raw mut self.y).write(y);
+    pub unsafe fn construct_2(this: *mut Self, mut x: i32, mut y: i32) {
+        (&raw mut (*this).x).write(x);
+        (&raw mut (*this).y).write(y);
     }
-    pub unsafe fn construct_1(&mut self, mut v: i32) {
-        Point::construct_2(&mut *self, v, ((v) + (1)));
-        self.y *= 10;
+    pub unsafe fn construct_1(this: *mut Self, mut v: i32) {
+        Point::construct_2(this, v, ((v) + (1)));
+        (*this).y *= 10;
     }
 }
 impl DefaultConstructibleUnsafe for Point {
-    unsafe fn default_constructor(&mut self) {
-        Point::construct_1(&mut *self, 4);
-        self.x += 100;
+    unsafe fn default_constructor(this: *mut Self) {
+        Point::construct_1(this, 4);
+        (*this).x += 100;
     }
 }
 impl Default for Point {
@@ -75,7 +75,7 @@ impl Default for Point {
         unsafe {
             {
                 let mut __v: Point = <Point>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }

@@ -40,19 +40,24 @@ pub struct Bag {
     #[offset(0)]
     pub n: i32,
 }
+impl Bag {
+    pub fn construct(this: Ptr<Self>, mut n: i32) {
+        field!(this, n).write(n);
+    }
+}
 impl CopyConstructible for Bag {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Bag>) {
-        field!((*this), n).write(o.with(|__s| __s.n));
+    fn copy_constructor(this: Ptr<Self>, o: Ptr<Bag>) {
+        field!(this, n).write(o.with(|__s| __s.n));
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CppLess for Bag {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_lt_4(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for Bag {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         !(operator_lt_4(__lhs.clone(), __rhs.clone()))
             && !(operator_lt_4(__rhs.clone(), __lhs.clone()))
     }
@@ -60,8 +65,8 @@ impl CppEq for Bag {
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }
-pub fn make_5(this: Ptr<Bag>, mut n: i32) {
-    BagImpl::construct(&this, n);
+pub fn make_5(__return: Ptr<Bag>, mut n: i32) {
+    Bag::construct(__return.clone(), n);
     return;
 }
 pub fn main() {
@@ -75,25 +80,25 @@ fn main_0() -> i32 {
     let x4: Value<i32> = Rc::new(RefCell::new(20));
     let mut p1: Ptr<i32> = (x1.as_pointer());
     let mut p2: Ptr<i32> = (x2.as_pointer());
-    let mut r1: i32 = (if CppLess::less(&x1.as_pointer(), &x2.as_pointer()) {
+    let mut r1: i32 = (if CppLess::less(x1.as_pointer().clone(), x2.as_pointer().clone()) {
         x2.as_pointer()
     } else {
         x1.as_pointer()
     }
     .read());
-    let mut r2: i32 = (if CppLess::less(&x4.as_pointer(), &x3.as_pointer()) {
+    let mut r2: i32 = (if CppLess::less(x4.as_pointer().clone(), x3.as_pointer().clone()) {
         x4.as_pointer()
     } else {
         x3.as_pointer()
     }
     .read());
-    let mut r3: i32 = (if CppLess::less(&(p1).clone(), &x2.as_pointer()) {
+    let mut r3: i32 = (if CppLess::less((p1).clone().clone(), x2.as_pointer().clone()) {
         x2.as_pointer()
     } else {
         (p1).clone()
     }
     .read());
-    let mut r4: i32 = (if CppLess::less(&x3.as_pointer(), &(p2).clone()) {
+    let mut r4: i32 = (if CppLess::less(x3.as_pointer().clone(), (p2).clone().clone()) {
         x3.as_pointer()
     } else {
         (p2).clone()
@@ -102,7 +107,7 @@ fn main_0() -> i32 {
     let mut r5: i32 = {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(30));
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(40));
-        (if CppLess::less(&__tmp_0.as_pointer(), &__tmp_1.as_pointer()) {
+        (if CppLess::less(__tmp_0.as_pointer().clone(), __tmp_1.as_pointer().clone()) {
             __tmp_1.as_pointer()
         } else {
             __tmp_0.as_pointer()
@@ -119,7 +124,7 @@ fn main_0() -> i32 {
             let mut __it = (__tmp_2).clone();
             __it.iter_inc();
             while __it != __tmp_3 {
-                if CppLess::less(&__best.iter_deref(), &__it.iter_deref()) {
+                if CppLess::less(__best.iter_deref(), __it.iter_deref()) {
                     __best = __it.clone();
                 }
                 __it.iter_inc();
@@ -131,7 +136,7 @@ fn main_0() -> i32 {
     assert!(
         ((match (({ pick_3(0,) }), ({ pick_3(1,) }),) {
             (__tmp_4, __tmp_5) => {
-                if CppLess::less(&(__tmp_4).clone(), &(__tmp_5).clone()) {
+                if CppLess::less((__tmp_4).clone().clone(), (__tmp_5).clone().clone()) {
                     (__tmp_5).clone()
                 } else {
                     (__tmp_4).clone()
@@ -145,7 +150,7 @@ fn main_0() -> i32 {
     assert!(
         ((match (({ pick_3(1,) }), ({ pick_3(0,) }),) {
             (__tmp_6, __tmp_7) => {
-                if CppLess::less(&(__tmp_7).clone(), &(__tmp_6).clone()) {
+                if CppLess::less((__tmp_7).clone().clone(), (__tmp_6).clone().clone()) {
                     (__tmp_7).clone()
                 } else {
                     (__tmp_6).clone()
@@ -172,7 +177,7 @@ fn main_0() -> i32 {
                 },
             ) {
                 (__tmp_8, __tmp_10) => {
-                    if CppLess::less(&(__tmp_8).clone(), &(__tmp_10).clone()) {
+                    if CppLess::less((__tmp_8).clone().clone(), (__tmp_10).clone().clone()) {
                         (__tmp_10).clone()
                     } else {
                         (__tmp_8).clone()
@@ -195,7 +200,7 @@ fn main_0() -> i32 {
                 },
             ) {
                 (__tmp_12, __tmp_14) => {
-                    if CppLess::less(&(__tmp_14).clone(), &(__tmp_12).clone()) {
+                    if CppLess::less((__tmp_14).clone().clone(), (__tmp_12).clone().clone()) {
                         (__tmp_14).clone()
                     } else {
                         (__tmp_12).clone()
@@ -216,7 +221,10 @@ fn main_0() -> i32 {
                     let __tmp_17: Value<u64> = Rc::new(RefCell::new((largest as u64)));
                     (match (Rc::new(RefCell::new((({ size_of_2(i) }) as u64))).as_pointer(),) {
                         (__tmp_16,) => {
-                            if CppLess::less(&__tmp_17.as_pointer(), &(__tmp_16).clone()) {
+                            if CppLess::less(
+                                __tmp_17.as_pointer().clone(),
+                                (__tmp_16).clone().clone(),
+                            ) {
                                 (__tmp_16).clone()
                             } else {
                                 __tmp_17.as_pointer()
@@ -231,14 +239,6 @@ fn main_0() -> i32 {
     }
     assert!((largest == 6_usize) && (calls_0.with(|rc| *rc.borrow()) == 3));
     return 0;
-}
-pub trait BagImpl {
-    fn construct(&self, n: i32);
-}
-impl BagImpl for Ptr<Bag> {
-    fn construct(&self, mut n: i32) {
-        field!((*self), n).write(n);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = calls_0.with(|_| ());

@@ -30,10 +30,15 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
+impl S {
+    pub fn get(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.v);
+    }
+}
 impl Destructible for S {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
-        last_1.with(|rc| *rc.borrow_mut() = (*this).with(|__s| __s.v));
+        last_1.with(|rc| *rc.borrow_mut() = this.with(|__s| __s.v));
     }
 }
 #[derive(
@@ -60,12 +65,12 @@ pub struct Outer {
     #[offset(4)]
     pub w: i32,
 }
-pub fn make_2(this: Ptr<S>, mut v: i32) {
-    this.write(S { v: v });
+pub fn make_2(__return: Ptr<S>, mut v: i32) {
+    __return.write(S { v: v });
     return;
 }
-pub fn make_outer_3(this: Ptr<Outer>) {
-    this.write(Outer {
+pub fn make_outer_3(__return: Ptr<Outer>) {
+    __return.write(Outer {
         inner: S { v: 7 },
         w: 8,
     });
@@ -111,7 +116,7 @@ fn main_0() -> i32 {
     {
         let __tmp_1: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
         x = ({
-            SImpl::get(&{
+            S::get({
                 ({ make_2(Ptr::clone(&__tmp_1.as_pointer()), 4) });
                 __tmp_1.as_pointer()
             })
@@ -185,7 +190,7 @@ fn main_0() -> i32 {
     {
         let s: Value<S> = Rc::new(RefCell::new(S { v: 12 }));
         let _dtor_s =
-            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         ({
             let _arg0: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
             ({ make_2(Ptr::clone(&_arg0.as_pointer()), 13) });
@@ -198,14 +203,6 @@ fn main_0() -> i32 {
     }
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 2) && (last_1.with(|rc| *rc.borrow()) == 13));
     return 0;
-}
-pub trait SImpl {
-    fn get(&self) -> i32;
-}
-impl SImpl for Ptr<S> {
-    fn get(&self) -> i32 {
-        return (*self).with(|__s| __s.v);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = destroyed_0.with(|_| ());

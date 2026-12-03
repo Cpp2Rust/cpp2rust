@@ -27,6 +27,12 @@ pub struct p13_3_member_reads_earlier_member_Pair {
     #[offset(4)]
     pub second: i32,
 }
+impl p13_3_member_reads_earlier_member_Pair {
+    pub fn construct(this: Ptr<Self>, mut first: i32) {
+        field!(this, first).write(first);
+        field!(this, second).write((this.with(|__s| __s.first) + 1));
+    }
+}
 pub fn test_0() {
     object!(pair, p13_3_member_reads_earlier_member_Pair(5));
     assert!(({ (*pair.borrow()).first } == 5));
@@ -39,14 +45,5 @@ pub fn main() {
 fn main_0() -> i32 {
     ({ test_0() });
     return 0;
-}
-pub trait p13_3_member_reads_earlier_member_PairImpl {
-    fn construct(&self, first: i32);
-}
-impl p13_3_member_reads_earlier_member_PairImpl for Ptr<p13_3_member_reads_earlier_member_Pair> {
-    fn construct(&self, mut first: i32) {
-        field!((*self), first).write(first);
-        field!((*self), second).write(((*self).with(|__s| __s.first) + 1));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

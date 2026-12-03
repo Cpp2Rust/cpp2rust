@@ -34,6 +34,11 @@ pub struct A {}
 )]
 #[byte_size(1)]
 pub struct D {}
+impl D {
+    pub fn operator_call(this: Ptr<Self>, mut ptr: Ptr<A>) {
+        ptr.delete();
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -44,18 +49,10 @@ fn main_0() -> i32 {
     d.delete();
     let mut c: Ptr<i32> = Ptr::alloc(3);
     c.delete();
-    DImpl::operator_call(
-        &Rc::new(RefCell::new(<D>::default())).as_pointer(),
+    D::operator_call(
+        Rc::new(RefCell::new(<D>::default())).as_pointer(),
         Ptr::alloc(<A>::default()),
     );
     return 0;
-}
-pub trait DImpl {
-    fn operator_call(&self, ptr: Ptr<A>);
-}
-impl DImpl for Ptr<D> {
-    fn operator_call(&self, mut ptr: Ptr<A>) {
-        ptr.delete();
-    }
 }
 pub fn __cpp2rust_init_globals() {}

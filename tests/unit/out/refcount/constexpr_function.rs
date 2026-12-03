@@ -38,9 +38,14 @@ pub struct Flag {
     #[offset(0)]
     pub v: i32,
 }
+impl Flag {
+    pub fn to_bool(this: Ptr<Self>) -> bool {
+        return (this.with(|__s| __s.v) != 0);
+    }
+}
 pub fn use_4(f: Flag) -> i32 {
     let f: Value<Flag> = Rc::new(RefCell::new(f));
-    assert!(({ FlagImpl::to_bool(&f.as_pointer(),) }));
+    assert!(({ Flag::to_bool(f.as_pointer(),) }));
     return { (*f.borrow()).v };
 }
 pub fn checked_5(mut x: i32) -> i32 {
@@ -72,6 +77,11 @@ pub struct P {
     #[offset(0)]
     pub v: i32,
 }
+impl P {
+    pub fn get(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.v);
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -94,7 +104,7 @@ fn main_0() -> i32 {
     let mut ptr: Ptr<i32> = arr.decay();
     assert!(!(ptr).is_null());
     let p: Value<P> = Rc::new(RefCell::new(P { v: 9 }));
-    assert!((({ PImpl::get(&p.as_pointer(),) }) == 9));
+    assert!((({ P::get(p.as_pointer(),) }) == 9));
     let mut k: i32 = ({ scaled_2(4) });
     assert!((k == 4));
     let mut ce: bool = true;
@@ -111,20 +121,4 @@ fn main_0() -> i32 {
 thread_local!(
     static s_8: Value<bool> = Rc::new(RefCell::new(true));
 );
-pub trait FlagImpl {
-    fn to_bool(&self) -> bool;
-}
-impl FlagImpl for Ptr<Flag> {
-    fn to_bool(&self) -> bool {
-        return ((*self).with(|__s| __s.v) != 0);
-    }
-}
-pub trait PImpl {
-    fn get(&self) -> i32;
-}
-impl PImpl for Ptr<P> {
-    fn get(&self) -> i32 {
-        return (*self).with(|__s| __s.v);
-    }
-}
 pub fn __cpp2rust_init_globals() {}

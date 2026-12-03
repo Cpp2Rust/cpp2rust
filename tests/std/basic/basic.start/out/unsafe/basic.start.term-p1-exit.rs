@@ -22,21 +22,26 @@ pub struct Tracker {
     pub tag: i32,
 }
 impl Tracker {
-    pub unsafe fn construct(&mut self, mut tag: i32) {
-        (&raw mut self.tag).write(tag);
+    pub unsafe fn construct(this: *mut Self, mut tag: i32) {
+        (&raw mut (*this).tag).write(tag);
         (unsafe { libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag)) });
     }
 }
 impl DestructibleUnsafe for Tracker {
-    unsafe fn destroy(&mut self) {
-        (unsafe { libc::printf(c"destroy %d\n".as_ptr() as *const libc::c_char, (self.tag)) });
+    unsafe fn destroy(this: *mut Self) {
+        (unsafe {
+            libc::printf(
+                c"destroy %d\n".as_ptr() as *const libc::c_char,
+                ((*this).tag),
+            )
+        });
     }
 }
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
             let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&mut __v, 1);
+            Tracker::construct(&raw mut __v, 1);
             __v
         };
         libcc2rs::register_static_destructor(|| {
@@ -59,7 +64,7 @@ static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::n
     {
         let __static = {
             let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&mut __v, 2);
+            Tracker::construct(&raw mut __v, 2);
             __v
         };
         libcc2rs::register_static_destructor(|| {

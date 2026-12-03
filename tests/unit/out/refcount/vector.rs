@@ -48,9 +48,9 @@ pub struct Foo {
     pub b: Vec<i32>,
 }
 impl DefaultConstructible for Foo {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), a).write(Vec::new());
-        field!((*this), b).write(Vec::new());
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, a).write(Vec::new());
+        field!(this, b).write(Vec::new());
     }
 }
 #[derive(
@@ -71,6 +71,11 @@ impl DefaultConstructible for Foo {
 pub struct Wrapped {
     #[offset(0)]
     pub v: i32,
+}
+impl Wrapped {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
+    }
 }
 pub fn exchange_1(x: Ptr<Vec<i32>>, y: Ptr<Vec<i32>>) {
     x.swap_with(&(y).clone(), |__v| __v.with_mut(std::mem::take));
@@ -794,13 +799,5 @@ fn main_0() -> i32 {
         );
     }
     return 0;
-}
-pub trait WrappedImpl {
-    fn construct(&self, v: i32);
-}
-impl WrappedImpl for Ptr<Wrapped> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), v).write(v);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

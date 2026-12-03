@@ -25,6 +25,11 @@ pub struct Degrees {
     #[offset(0)]
     pub value: i32,
 }
+impl Degrees {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, value).write(v);
+    }
+}
 #[derive(
     Copy,
     Clone,
@@ -43,6 +48,11 @@ pub struct Degrees {
 pub struct Reading {
     #[offset(0)]
     pub raw_: i32,
+}
+impl Reading {
+    pub fn to_i64(this: Ptr<Self>) -> i64 {
+        return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -236,21 +246,5 @@ fn main_0() -> i32 {
     };
     assert!((v8[0_usize] == 40_i64) && (v8[1_usize] == 50_i64));
     return 0;
-}
-pub trait DegreesImpl {
-    fn construct(&self, v: i32);
-}
-impl DegreesImpl for Ptr<Degrees> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), value).write(v);
-    }
-}
-pub trait ReadingImpl {
-    fn to_i64(&self) -> i64;
-}
-impl ReadingImpl for Ptr<Reading> {
-    fn to_i64(&self) -> i64 {
-        return (((*self).with(|__s| __s.raw_) as i64) * 10_i64);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

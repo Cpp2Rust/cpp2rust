@@ -18,22 +18,22 @@ pub struct Key {
     pub k: i32,
 }
 impl Key {
-    pub unsafe fn construct(&mut self, mut k: i32) {
-        (&raw mut self.k).write(k);
+    pub unsafe fn construct(this: *mut Self, mut k: i32) {
+        (&raw mut (*this).k).write(k);
     }
-    pub unsafe fn operator_lt(&self, o: *const Key) -> bool {
-        return ((self.k) < ((*o).k));
+    pub unsafe fn operator_lt(this: *const Self, o: *const Key) -> bool {
+        return (((*this).k) < ((*o).k));
     }
 }
 impl CopyConstructibleUnsafe for Key {
-    unsafe fn copy_constructor(&mut self, o: *const Key) {
-        (&raw mut self.k).write((*o).k);
+    unsafe fn copy_constructor(this: *mut Self, o: *const Key) {
+        (&raw mut (*this).k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 impl MoveConstructibleUnsafe for Key {
-    unsafe fn move_constructor(&mut self, o: *mut Key) {
-        (&raw mut self.k).write((*o).k);
+    unsafe fn move_constructor(this: *mut Self, o: *mut Key) {
+        (&raw mut (*this).k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
@@ -64,9 +64,9 @@ impl std::cmp::PartialEq for Key {
     }
 }
 impl std::cmp::Eq for Key {}
-pub unsafe fn make_key_3(this: *mut Key, mut k: i32) {
+pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
-    Key::construct(&mut *this, k);
+    Key::construct(__return, k);
     return;
 }
 pub fn main() {
@@ -101,7 +101,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_1: Key = <Key>::zero_init();
         (*match (({
-            (unsafe { make_key_3(&mut __tmp_1, 4) });
+            (unsafe { make_key_3(&raw mut __tmp_1, 4) });
             &mut __tmp_1
         } as *mut Key),)
         {
@@ -111,7 +111,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_3: Key = <Key>::zero_init();
         (*match (({
-            (unsafe { make_key_3(&mut __tmp_3, 4) });
+            (unsafe { make_key_3(&raw mut __tmp_3, 4) });
             &mut __tmp_3
         } as *mut Key),)
         {
@@ -141,7 +141,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_5: Key = <Key>::zero_init();
         (*match (({
-            Key::construct(&mut __tmp_5, 0);
+            Key::construct(&raw mut __tmp_5, 0);
             &mut __tmp_5
         } as *mut Key),)
         {

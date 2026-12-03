@@ -35,10 +35,18 @@ pub struct Holder {
     #[offset(8)]
     pub n: i32,
 }
+impl Holder {
+    pub fn set(this: Ptr<Self>, mut p: Ptr<Data>) {
+        {
+            let _p: Ptr<_> = (p).clone();
+            field_ptr!(this, data).write(_p.to_owned_opt())
+        };
+    }
+}
 impl DefaultConstructible for Holder {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), data).write(None);
-        field!((*this), n).write(0_i32);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, data).write(None);
+        field!(this, n).write(0_i32);
     }
 }
 pub fn main() {
@@ -59,7 +67,7 @@ fn main_0() -> i32 {
             .with(|__s| __s.v)
             == 3)
     );
-    ({ HolderImpl::set(&h.as_pointer(), Ptr::alloc(Data { v: 4 })) });
+    ({ Holder::set(h.as_pointer(), Ptr::alloc(Data { v: 4 })) });
     assert!(
         (hp.with(|__s| __s.data.clone())
             .as_pointer()
@@ -77,16 +85,5 @@ fn main_0() -> i32 {
             == 5)
     );
     return 0;
-}
-pub trait HolderImpl {
-    fn set(&self, p: Ptr<Data>);
-}
-impl HolderImpl for Ptr<Holder> {
-    fn set(&self, mut p: Ptr<Data>) {
-        {
-            let _p: Ptr<_> = (p).clone();
-            field_ptr!((*self), data).write(_p.to_owned_opt())
-        };
-    }
 }
 pub fn __cpp2rust_init_globals() {}

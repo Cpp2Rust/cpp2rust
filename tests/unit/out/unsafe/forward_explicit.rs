@@ -22,24 +22,24 @@ pub struct Tracked {
     pub moves: i32,
 }
 impl Tracked {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
-        (&raw mut self.copies).write(0);
-        (&raw mut self.moves).write(0);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).copies).write(0);
+        (&raw mut (*this).moves).write(0);
     }
 }
 impl CopyConstructibleUnsafe for Tracked {
-    unsafe fn copy_constructor(&mut self, o: *const Tracked) {
-        (&raw mut self.v).write((*o).v);
-        (&raw mut self.copies).write((((*o).copies) + (1)));
-        (&raw mut self.moves).write((*o).moves);
+    unsafe fn copy_constructor(this: *mut Self, o: *const Tracked) {
+        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*this).copies).write((((*o).copies) + (1)));
+        (&raw mut (*this).moves).write((*o).moves);
     }
 }
 impl MoveConstructibleUnsafe for Tracked {
-    unsafe fn move_constructor(&mut self, o: *mut Tracked) {
-        (&raw mut self.v).write((*o).v);
-        (&raw mut self.copies).write((*o).copies);
-        (&raw mut self.moves).write((((*o).moves) + (1)));
+    unsafe fn move_constructor(this: *mut Self, o: *mut Tracked) {
+        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*this).copies).write((*o).copies);
+        (&raw mut (*this).moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
 }
@@ -55,8 +55,8 @@ pub unsafe fn chosen_overload_2(_a0: *const i32) -> Overload {
 pub unsafe fn chosen_overload_3(_a0: *mut i32) -> Overload {
     return Overload_kIntRvalueOverload;
 }
-pub unsafe fn copy_or_move_into_param_4(this: *mut Tracked, t: *mut Tracked) {
-    ConstructFromUnsafe::construct_from(&mut *this, Moved(t));
+pub unsafe fn copy_or_move_into_param_4(__return: *mut Tracked, t: *mut Tracked) {
+    ConstructFromUnsafe::construct_from(__return, Moved(t));
     return;
 }
 pub fn main() {
@@ -76,7 +76,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(b, Tracked(6));
     object_unsafe!(moved, Tracked, |moved| (unsafe {
         let mut _t: Tracked = <Tracked>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut _t, Moved(&mut b));
+        ConstructFromUnsafe::construct_from(&raw mut _t, Moved(&mut b));
         copy_or_move_into_param_4(moved, &mut _t)
     }));
     assert!(((moved.v) == (6)));
@@ -86,7 +86,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(c, Tracked(7));
     object_unsafe!(copied, Tracked, |copied| (unsafe {
         let mut _t: Tracked = <Tracked>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut _t, &c);
+        ConstructFromUnsafe::construct_from(&raw mut _t, &c);
         copy_or_move_into_param_4(copied, &mut _t)
     }));
     assert!(((copied.v) == (7)));

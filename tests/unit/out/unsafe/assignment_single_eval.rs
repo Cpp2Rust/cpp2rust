@@ -1461,7 +1461,7 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
 )]
 pub struct IndexedBinding {}
 impl IndexedBinding {
-    pub unsafe fn get_1_0(&mut self) -> *mut u32 {
+    pub unsafe fn get_1_0(this: *mut Self) -> *mut u32 {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))[(0) as usize])
                 as usize];
@@ -1470,10 +1470,10 @@ impl IndexedBinding {
 pub unsafe fn test_binding_35() {
     let mut owner: IndexedBinding = <IndexedBinding>::default();
     let __decomp_36: *mut IndexedBinding = &mut owner;
-    let value: *mut u32 = (unsafe { IndexedBinding::get_1_0(&mut (*__decomp_36)) });
+    let value: *mut u32 = (unsafe { IndexedBinding::get_1_0(&raw mut (*__decomp_36)) });
     let mut result: u32 = (match (
         { 1_u32 },
-        &mut (*(unsafe { IndexedBinding::get_1_0(&mut (*__decomp_36)) })),
+        &mut (*(unsafe { IndexedBinding::get_1_0(&raw mut (*__decomp_36)) })),
     ) {
         (__tmp_97, __tmp_98) => {
             (*__tmp_98) = (*__tmp_98).wrapping_add(__tmp_97);
@@ -2134,8 +2134,8 @@ pub struct Counts_59 {
     pub counts: Vec<u32>,
 }
 impl DefaultConstructibleUnsafe for Counts_59 {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.counts).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).counts).write(Vec::new());
     }
 }
 #[repr(C)]

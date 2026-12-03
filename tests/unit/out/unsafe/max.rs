@@ -34,13 +34,13 @@ pub struct Bag {
     pub n: i32,
 }
 impl Bag {
-    pub unsafe fn construct(&mut self, mut n: i32) {
-        (&raw mut self.n).write(n);
+    pub unsafe fn construct(this: *mut Self, mut n: i32) {
+        (&raw mut (*this).n).write(n);
     }
 }
 impl CopyConstructibleUnsafe for Bag {
-    unsafe fn copy_constructor(&mut self, o: *const Bag) {
-        (&raw mut self.n).write((*o).n);
+    unsafe fn copy_constructor(this: *mut Self, o: *const Bag) {
+        (&raw mut (*this).n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
@@ -74,8 +74,8 @@ impl std::cmp::Eq for Bag {}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }
-pub unsafe fn make_5(this: *mut Bag, mut n: i32) {
-    Bag::construct(&mut *this, n);
+pub unsafe fn make_5(__return: *mut Bag, mut n: i32) {
+    Bag::construct(__return, n);
     return;
 }
 pub fn main() {
@@ -162,11 +162,11 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_7: Bag = <Bag>::zero_init();
             (((*match (
                 ({
-                    (unsafe { make_5(&mut __tmp_5, 1) });
+                    (unsafe { make_5(&raw mut __tmp_5, 1) });
                     &mut __tmp_5
                 } as *const Bag),
                 ({
-                    (unsafe { make_5(&mut __tmp_7, 2) });
+                    (unsafe { make_5(&raw mut __tmp_7, 2) });
                     &mut __tmp_7
                 } as *const Bag),
             ) {
@@ -182,11 +182,11 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_11: Bag = <Bag>::zero_init();
             (((*match (
                 ({
-                    (unsafe { make_5(&mut __tmp_9, 1) });
+                    (unsafe { make_5(&raw mut __tmp_9, 1) });
                     &mut __tmp_9
                 } as *const Bag),
                 ({
-                    (unsafe { make_5(&mut __tmp_11, 2) });
+                    (unsafe { make_5(&raw mut __tmp_11, 2) });
                     &mut __tmp_11
                 } as *const Bag),
             ) {

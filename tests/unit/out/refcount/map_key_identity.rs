@@ -29,12 +29,12 @@ pub struct Key {
     pub identity: i32,
 }
 impl CppLess for Key {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_lt_1(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for Key {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_2(__lhs.clone(), __rhs.clone())
     }
 }
@@ -51,8 +51,8 @@ pub struct Mapped {
     pub value: i32,
 }
 impl DefaultConstructible for Mapped {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), value).write(0);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, value).write(0);
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -61,7 +61,7 @@ impl Default for Mapped {
         {
             {
                 let __v: Value<Mapped> = Rc::new(RefCell::new(<Mapped>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }

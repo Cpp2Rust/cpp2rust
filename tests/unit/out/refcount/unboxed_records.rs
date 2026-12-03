@@ -72,9 +72,16 @@ pub struct Counter {
     #[offset(0)]
     pub n: i32,
 }
+impl Counter {
+    pub fn inc(this: Ptr<Self>) {
+        field!(this, n).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+    }
+}
 impl DefaultConstructible for Counter {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), n).write(0);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, n).write(0);
     }
 }
 impl Default for Counter {
@@ -142,18 +149,8 @@ fn main_0() -> i32 {
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));
     object!(counter, Counter);
-    ({ CounterImpl::inc(&counter.as_pointer()) });
+    ({ Counter::inc(counter.as_pointer()) });
     assert!(({ (*counter.borrow()).n } == 1));
     return 0;
-}
-pub trait CounterImpl {
-    fn inc(&self);
-}
-impl CounterImpl for Ptr<Counter> {
-    fn inc(&self) {
-        field!((*self), n).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

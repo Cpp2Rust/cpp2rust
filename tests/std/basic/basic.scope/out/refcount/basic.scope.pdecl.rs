@@ -91,10 +91,10 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: Ptr<i8>,
 }
 impl DefaultConstructible for p9_func_declared_before_function_body_RecordsConstructorName {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
         assert!(
-            ((*this).with(|__s| __s.name.clone())
+            (this.with(|__s| __s.name.clone())
                 == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
         );
     }
@@ -107,7 +107,7 @@ impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
                     Rc::new(RefCell::new(
                         <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
                     ));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }

@@ -25,15 +25,22 @@ pub struct Pair {
     #[offset(4)]
     pub y: i32,
 }
+impl Pair {
+    pub fn operator_lt(this: Ptr<Self>, other: Ptr<Pair>) -> bool {
+        return ({ this.with(|__s| __s.x) } < { other.with(|__s| __s.x) })
+            || (({ this.with(|__s| __s.x) } == { other.with(|__s| __s.x) })
+                && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
+    }
+}
 impl CppLess for Pair {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        PairImpl::operator_lt(__lhs, __rhs.clone())
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        Pair::operator_lt(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for Pair {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        !(PairImpl::operator_lt(__lhs, __rhs.clone()))
-            && !(PairImpl::operator_lt(__rhs, __lhs.clone()))
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        !(Pair::operator_lt(__lhs.clone(), __rhs.clone()))
+            && !(Pair::operator_lt(__rhs.clone(), __lhs.clone()))
     }
 }
 pub fn main() {
@@ -43,17 +50,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let pair1: Value<Pair> = Rc::new(RefCell::new(Pair { x: 1, y: 2 }));
     let pair2: Value<Pair> = Rc::new(RefCell::new(Pair { x: 1, y: 3 }));
-    assert!(({ PairImpl::operator_lt(&pair1.as_pointer(), pair2.as_pointer(),) }));
+    assert!(({ Pair::operator_lt(pair1.as_pointer(), pair2.as_pointer(),) }));
     return 0;
-}
-pub trait PairImpl {
-    fn operator_lt(&self, other: Ptr<Pair>) -> bool;
-}
-impl PairImpl for Ptr<Pair> {
-    fn operator_lt(&self, other: Ptr<Pair>) -> bool {
-        return ({ (*self).with(|__s| __s.x) } < { other.with(|__s| __s.x) })
-            || (({ (*self).with(|__s| __s.x) } == { other.with(|__s| __s.x) })
-                && ({ (*self).with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

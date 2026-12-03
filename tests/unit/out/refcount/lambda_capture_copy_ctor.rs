@@ -15,21 +15,21 @@ pub struct Counted {
     pub moves: i32,
 }
 impl DefaultConstructible for Counted {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), copies).write(0);
-        field!((*this), moves).write(0);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, copies).write(0);
+        field!(this, moves).write(0);
     }
 }
 impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
-        field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
-        field!((*this), moves).write(o.with(|__s| __s.moves));
+    fn copy_constructor(this: Ptr<Self>, o: Ptr<Counted>) {
+        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
+        field!(this, moves).write(o.with(|__s| __s.moves));
     }
 }
 impl MoveConstructible for Counted {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
-        field!((*this), copies).write(o.with(|__s| __s.copies));
-        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
+    fn move_constructor(this: Ptr<Self>, o: Ptr<Counted>) {
+        field!(this, copies).write(o.with(|__s| __s.copies));
+        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 impl Default for Counted {
@@ -37,7 +37,7 @@ impl Default for Counted {
         {
             {
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -50,16 +50,16 @@ thread_local!(
 #[byte_size(1)]
 pub struct Dropped {}
 impl DefaultConstructible for Dropped {
-    fn default_constructor(this: &Ptr<Self>) {}
+    fn default_constructor(this: Ptr<Self>) {}
 }
 impl CopyConstructible for Dropped {
-    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
+    fn copy_constructor(this: Ptr<Self>, _a0: Ptr<Dropped>) {}
 }
 impl MoveConstructible for Dropped {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
+    fn move_constructor(this: Ptr<Self>, _a0: Ptr<Dropped>) {}
 }
 impl Destructible for Dropped {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*drops_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
@@ -73,7 +73,7 @@ fn main_0() -> i32 {
         {
             let c: Value<Counted> = Rc::new(RefCell::new({
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), c.as_pointer());
+                ConstructFrom::construct_from(__v.as_pointer(), c.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
@@ -95,12 +95,12 @@ fn main_0() -> i32 {
                     {
                         let c: Value<Counted> = Rc::new(RefCell::new({
                             let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                            ConstructFrom::construct_from(&__v.as_pointer(), c.as_pointer());
+                            ConstructFrom::construct_from(__v.as_pointer(), c.as_pointer());
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         }));
                     },
-                    |this: Ptr<Counted>| {
-                        ConstructFrom::construct_from(&this, c.as_pointer());
+                    |__return: Ptr<Counted>| {
+                        ConstructFrom::construct_from(__return.clone(), c.as_pointer());
                         return;
                     }
                 )
@@ -114,7 +114,7 @@ fn main_0() -> i32 {
     let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(
         std::array::from_fn::<_, 2, _>(|_| {
             let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-            DefaultConstructible::default_constructor(&__v.as_pointer());
+            DefaultConstructible::default_constructor(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }),
     )));
@@ -123,7 +123,7 @@ fn main_0() -> i32 {
             let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(
                 std::array::from_fn::<_, 2, _>(|__i: usize| {
                     let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                    ConstructFrom::construct_from(&__v.as_pointer(), arr.decay().offset(__i));
+                    ConstructFrom::construct_from(__v.as_pointer(), arr.decay().offset(__i));
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }),
             )));
@@ -144,17 +144,17 @@ fn main_0() -> i32 {
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
                     let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                    DefaultConstructible::default_constructor(&__v.as_pointer());
+                    DefaultConstructible::default_constructor(__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
             || {}
         )));
         let _dtor_m =
-            std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let m2: Value<FnPtr<fn()>> = Rc::new(RefCell::new((*m.borrow()).move_from()));
         let _dtor_m2 =
-            std::mem::DropGuard::new(m2.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(m2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((drops_0.with(|rc| *rc.borrow()) == 2));
     {
@@ -162,17 +162,17 @@ fn main_0() -> i32 {
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
                     let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                    DefaultConstructible::default_constructor(&__v.as_pointer());
+                    DefaultConstructible::default_constructor(__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
             || {}
         )));
         let _dtor_k =
-            std::mem::DropGuard::new(k.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(k.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let k2: Value<FnPtr<fn()>> = Rc::new(RefCell::new((*k.borrow()).copy_from()));
         let _dtor_k2 =
-            std::mem::DropGuard::new(k2.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(k2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((drops_0.with(|rc| *rc.borrow()) == 4));
     {
@@ -180,15 +180,14 @@ fn main_0() -> i32 {
             {
                 let d: Value<Dropped> = Rc::new(RefCell::new({
                     let __v: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::zero_init()));
-                    DefaultConstructible::default_constructor(&__v.as_pointer());
+                    DefaultConstructible::default_constructor(__v.as_pointer());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
             || {}
         )));
-        let _dtor_inner = std::mem::DropGuard::new(inner.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
-        });
+        let _dtor_inner =
+            std::mem::DropGuard::new(inner.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let outer: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
                 let inner: Value<FnPtr<fn()>> =
@@ -196,9 +195,8 @@ fn main_0() -> i32 {
             },
             || {}
         )));
-        let _dtor_outer = std::mem::DropGuard::new(outer.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
-        });
+        let _dtor_outer =
+            std::mem::DropGuard::new(outer.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((drops_0.with(|rc| *rc.borrow()) == 6));
     return 0;

@@ -13,21 +13,21 @@ pub struct Counted {
     pub moves: i32,
 }
 impl DefaultConstructibleUnsafe for Counted {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.copies).write(0);
-        (&raw mut self.moves).write(0);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).copies).write(0);
+        (&raw mut (*this).moves).write(0);
     }
 }
 impl CopyConstructibleUnsafe for Counted {
-    unsafe fn copy_constructor(&mut self, o: *const Counted) {
-        (&raw mut self.copies).write((((*o).copies) + (1)));
-        (&raw mut self.moves).write((*o).moves);
+    unsafe fn copy_constructor(this: *mut Self, o: *const Counted) {
+        (&raw mut (*this).copies).write((((*o).copies) + (1)));
+        (&raw mut (*this).moves).write((*o).moves);
     }
 }
 impl MoveConstructibleUnsafe for Counted {
-    unsafe fn move_constructor(&mut self, o: *mut Counted) {
-        (&raw mut self.copies).write((*o).copies);
-        (&raw mut self.moves).write((((*o).moves) + (1)));
+    unsafe fn move_constructor(this: *mut Self, o: *mut Counted) {
+        (&raw mut (*this).copies).write((*o).copies);
+        (&raw mut (*this).moves).write((((*o).moves) + (1)));
     }
 }
 impl Default for Counted {
@@ -35,7 +35,7 @@ impl Default for Counted {
         unsafe {
             {
                 let mut __v: Counted = <Counted>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }
@@ -46,16 +46,16 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Dropped {}
 impl DefaultConstructibleUnsafe for Dropped {
-    unsafe fn default_constructor(&mut self) {}
+    unsafe fn default_constructor(this: *mut Self) {}
 }
 impl CopyConstructibleUnsafe for Dropped {
-    unsafe fn copy_constructor(&mut self, _a0: *const Dropped) {}
+    unsafe fn copy_constructor(this: *mut Self, _a0: *const Dropped) {}
 }
 impl MoveConstructibleUnsafe for Dropped {
-    unsafe fn move_constructor(&mut self, _a0: *mut Dropped) {}
+    unsafe fn move_constructor(this: *mut Self, _a0: *mut Dropped) {}
 }
 impl DestructibleUnsafe for Dropped {
-    unsafe fn destroy(&mut self) {
+    unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)).postfix_inc();
     }
 }
@@ -71,7 +71,7 @@ unsafe fn main_0() -> i32 {
         {
             let c: Counted = {
                 let mut __v: Counted = <Counted>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, &c);
+                ConstructFromUnsafe::construct_from(&raw mut __v, &c);
                 __v
             };
         },
@@ -93,16 +93,16 @@ unsafe fn main_0() -> i32 {
                     {
                         let c: Counted = {
                             let mut __v: Counted = <Counted>::zero_init();
-                            ConstructFromUnsafe::construct_from(&mut __v, &c);
+                            ConstructFromUnsafe::construct_from(&raw mut __v, &c);
                             __v
                         };
                     },
-                    |this: *mut Counted| {
-                        ConstructFromUnsafe::construct_from(&mut *this, &c);
+                    |__return: *mut Counted| {
+                        ConstructFromUnsafe::construct_from(__return, &c);
                         return;
                     }
                 )
-                .call(&mut __tmp_0)
+                .call(&raw mut __tmp_0)
             });
             &mut __tmp_0
         })
@@ -111,14 +111,14 @@ unsafe fn main_0() -> i32 {
     assert!(((returned) == (2)));
     let mut arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|_| {
         let mut __v: Counted = <Counted>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut __v);
+        DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
         __v
     });
     let mut a: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
             let arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|__i: usize| {
                 let mut __v: Counted = <Counted>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, &arr[(__i)]);
+                ConstructFromUnsafe::construct_from(&raw mut __v, &arr[(__i)]);
                 __v
             });
         },
@@ -136,18 +136,18 @@ unsafe fn main_0() -> i32 {
             {
                 let d: Dropped = {
                     let mut __v: Dropped = <Dropped>::zero_init();
-                    DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                    DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                     __v
                 };
             },
             || {}
         );
         let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
+            DestructibleUnsafe::destroy(__p)
         });
         let mut m2: FnPtr<fn()> = m.move_from();
         let _dtor_m2 = std::mem::DropGuard::new(&raw mut m2, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
+            DestructibleUnsafe::destroy(__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (2)));
@@ -156,18 +156,18 @@ unsafe fn main_0() -> i32 {
             {
                 let d: Dropped = {
                     let mut __v: Dropped = <Dropped>::zero_init();
-                    DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                    DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                     __v
                 };
             },
             || {}
         );
         let _dtor_k = std::mem::DropGuard::new(&raw mut k, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
+            DestructibleUnsafe::destroy(__p)
         });
         let mut k2: FnPtr<fn()> = k.copy_from();
         let _dtor_k2 = std::mem::DropGuard::new(&raw mut k2, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
+            DestructibleUnsafe::destroy(__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (4)));
@@ -176,14 +176,14 @@ unsafe fn main_0() -> i32 {
             {
                 let d: Dropped = {
                     let mut __v: Dropped = <Dropped>::zero_init();
-                    DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                    DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                     __v
                 };
             },
             || {}
         );
         let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
+            DestructibleUnsafe::destroy(__p)
         });
         let mut outer: FnPtr<fn()> = lambda_unsafe!(
             {
@@ -192,7 +192,7 @@ unsafe fn main_0() -> i32 {
             || {}
         );
         let _dtor_outer = std::mem::DropGuard::new(&raw mut outer, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
+            DestructibleUnsafe::destroy(__p)
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (6)));

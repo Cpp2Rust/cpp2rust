@@ -27,7 +27,9 @@ fn main_0() -> i32 {
                 let mut __tmp_2 = { v.decay().begin() };
                 let mut __tmp_3 = { v.decay().end() };
                 let mut __it = (__tmp_2).clone();
-                while __it != __tmp_3 && !CppEq::equal(&__it.iter_deref(), &__tmp_4.as_pointer()) {
+                while __it != __tmp_3
+                    && !CppEq::equal(__it.iter_deref(), __tmp_4.as_pointer().clone())
+                {
                     __it.iter_inc();
                 }
                 __it
@@ -43,7 +45,7 @@ fn main_0() -> i32 {
         for __i in (1..__n).rev() {
             let __j =
                 (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-            Swappable::swap(&__tmp_5.iter_at(__i), __tmp_5.iter_at(__j));
+            Swappable::swap(__tmp_5.iter_at(__i), __tmp_5.iter_at(__j));
         }
     };
     {

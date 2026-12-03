@@ -32,8 +32,17 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
+impl p2_condition_variable_created_each_iteration_ConvertsToBool {
+    pub fn construct(this: Ptr<Self>, mut value: i32) {
+        field!(this, value).write(value);
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    pub fn to_bool(this: Ptr<Self>) -> bool {
+        return (this.with(|__s| __s.value) != 0);
+    }
+}
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -46,8 +55,8 @@ pub fn test_2() {
             p2_condition_variable_created_each_iteration_ConvertsToBool(remaining)
         );
         if !({
-            p2_condition_variable_created_each_iteration_ConvertsToBoolImpl::to_bool(
-                &condition.as_pointer(),
+            p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(
+                condition.as_pointer(),
             )
         }) {
             break;
@@ -88,8 +97,17 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
+impl p2_continue_destroys_condition_variable_ConvertsToBool {
+    pub fn construct(this: Ptr<Self>, mut value: i32) {
+        field!(this, value).write(value);
+        (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    pub fn to_bool(this: Ptr<Self>) -> bool {
+        return (this.with(|__s| __s.value) != 0);
+    }
+}
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -103,9 +121,7 @@ pub fn test_5() {
             p2_continue_destroys_condition_variable_ConvertsToBool(remaining)
         );
         if !({
-            p2_continue_destroys_condition_variable_ConvertsToBoolImpl::to_bool(
-                &condition.as_pointer(),
-            )
+            p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(condition.as_pointer())
         }) {
             break;
         }
@@ -133,36 +149,6 @@ fn main_0() -> i32 {
     ({ test_2() });
     ({ test_5() });
     return 0;
-}
-pub trait p2_condition_variable_created_each_iteration_ConvertsToBoolImpl {
-    fn construct(&self, value: i32);
-    fn to_bool(&self) -> bool;
-}
-impl p2_condition_variable_created_each_iteration_ConvertsToBoolImpl
-    for Ptr<p2_condition_variable_created_each_iteration_ConvertsToBool>
-{
-    fn construct(&self, mut value: i32) {
-        field!((*self), value).write(value);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn to_bool(&self) -> bool {
-        return ((*self).with(|__s| __s.value) != 0);
-    }
-}
-pub trait p2_continue_destroys_condition_variable_ConvertsToBoolImpl {
-    fn construct(&self, value: i32);
-    fn to_bool(&self) -> bool;
-}
-impl p2_continue_destroys_condition_variable_ConvertsToBoolImpl
-    for Ptr<p2_continue_destroys_condition_variable_ConvertsToBool>
-{
-    fn construct(&self, mut value: i32) {
-        field!((*self), value).write(value);
-        (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn to_bool(&self) -> bool {
-        return ((*self).with(|__s| __s.value) != 0);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

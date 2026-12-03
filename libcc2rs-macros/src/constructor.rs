@@ -55,10 +55,10 @@ pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> Toke
     if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DefaultConstructibleUnsafe for #name #ty_generics #where_clause {
-                unsafe fn default_constructor(&mut self) {
+                unsafe fn default_constructor(this: *mut Self) {
                     unsafe {
                         ::std::ptr::write(
-                            self,
+                            this,
                             <Self as ::libcc2rs::ZeroInitializationUnsafe>::zero_init(),
                         )
                     }
@@ -68,7 +68,7 @@ pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> Toke
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::DefaultConstructible for #name #ty_generics #where_clause {
-                fn default_constructor(this: &::libcc2rs::Ptr<Self>) {
+                fn default_constructor(this: ::libcc2rs::Ptr<Self>) {
                     this.write(<Self as ::libcc2rs::ZeroInitialization>::zero_init());
                 }
             }
@@ -88,15 +88,15 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
     if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::SwappableUnsafe for #name #ty_generics #where_clause {
-                unsafe fn swap(&mut self, other: *mut Self) {
-                    unsafe { ::libcc2rs::swap_by_move_unsafe(self, other) }
+                unsafe fn swap(this: *mut Self, other: *mut Self) {
+                    unsafe { ::libcc2rs::swap_by_move_unsafe(this, other) }
                 }
             }
         }
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::Swappable for #name #ty_generics #where_clause {
-                fn swap(this: &::libcc2rs::Ptr<Self>, other: ::libcc2rs::Ptr<Self>) {
+                fn swap(this: ::libcc2rs::Ptr<Self>, other: ::libcc2rs::Ptr<Self>) {
                     ::libcc2rs::swap_by_move(this, other)
                 }
             }
@@ -144,14 +144,14 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
             quote!(*const Self)
         };
         let body = if is_move {
-            quote!(unsafe { ::libcc2rs::#copy_trait::#copy_method(self, src) })
+            quote!(unsafe { ::libcc2rs::#copy_trait::#copy_method(this, src) })
         } else if is_assign {
             quote! {
-                unsafe { *self = (*src).clone() };
-                self
+                unsafe { *this = (*src).clone() };
+                this
             }
         } else {
-            quote!(unsafe { ::std::ptr::write(self, (*src).clone()) })
+            quote!(unsafe { ::std::ptr::write(this, (*src).clone()) })
         };
         let ret = if is_assign {
             quote!(-> *mut Self)
@@ -160,7 +160,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         };
         quote! {
             impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
-                unsafe fn #method(&mut self, src: #src_ty) #ret {
+                unsafe fn #method(this: *mut Self, src: #src_ty) #ret {
                     #body
                 }
             }
@@ -175,17 +175,17 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
             quote!(::libcc2rs::#copy_trait::#copy_method(this, src))
         } else if is_assign {
             quote! {
-                this.write(src.with(Self::clone));
+                this.write(src.with(<Self as ::std::clone::Clone>::clone));
                 this.clone()
             }
         } else {
-            quote!(this.write(src.with(Self::clone));)
+            quote!(this.write(src.with(<Self as ::std::clone::Clone>::clone));)
         };
         // The copy of a type with Clone is a clone, and its move is its copy.
         let copied = match (is_move, is_assign) {
             (false, false) => Some(quote! {
                 fn copied(src: ::libcc2rs::Ptr<Self>) -> Self {
-                    src.with(Self::clone)
+                    src.with(<Self as ::std::clone::Clone>::clone)
                 }
 
                 fn copied_elems(src: &::libcc2rs::Ptr<Vec<Self>>) -> Vec<Self> {
@@ -193,7 +193,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
                 }
 
                 fn push_copied(v: &::libcc2rs::Ptr<Vec<Self>>, src: ::libcc2rs::Ptr<Self>) {
-                    let value = src.with(Self::clone);
+                    let value = src.with(<Self as ::std::clone::Clone>::clone);
                     v.with_mut(|elems| elems.push(value));
                 }
             }),
@@ -209,7 +209,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         };
         quote! {
             impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
-                fn #method(this: &::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
+                fn #method(this: ::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
                     #body
                 }
                 #copied
@@ -269,13 +269,13 @@ pub fn expand_trivially_copyable(input: TokenStream, is_unsafe: bool) -> TokenSt
     let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
-                unsafe fn destroy(&mut self) {}
+                unsafe fn destroy(_: *mut Self) {}
             }
         }
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
-                fn destroy(_: &::libcc2rs::Ptr<Self>) {}
+                fn destroy(_: ::libcc2rs::Ptr<Self>) {}
             }
         }
     };
@@ -362,14 +362,14 @@ fn impl_memberwise(
             (quote!(*const Self), quote!(&raw const))
         };
         let (ret, tail) = if is_assign {
-            (quote!(-> *mut Self), quote!(self))
+            (quote!(-> *mut Self), quote!(this))
         } else {
             (quote!(), quote!())
         };
         return quote! {
             impl #impl_generics #tr for #name #ty_generics #where_clause {
-                unsafe fn #method(&mut self, src: #src_ty) #ret {
-                    #(unsafe { #tr::#method(&mut self.#members, #src_field (*src).#members) };)*
+                unsafe fn #method(this: *mut Self, src: #src_ty) #ret {
+                    #(unsafe { #tr::#method(&raw mut (*this).#members, #src_field (*src).#members) };)*
                     #tail
                 }
             }
@@ -382,9 +382,9 @@ fn impl_memberwise(
     };
     quote! {
         impl #impl_generics #tr for #name #ty_generics #where_clause {
-            fn #method(this: &::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
+            fn #method(this: ::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
                 #(#tr::#method(
-                    &::libcc2rs::field_ptr!(this, #members),
+                    ::libcc2rs::field_ptr!(this, #members),
                     ::libcc2rs::field_ptr!(src, #members),
                 );)*
                 #tail

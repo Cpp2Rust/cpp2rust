@@ -23,8 +23,8 @@ pub struct Celsius {
     pub degrees: i32,
 }
 impl Celsius {
-    pub unsafe fn construct(&mut self, mut d: i32) {
-        (&raw mut self.degrees).write(d);
+    pub unsafe fn construct(this: *mut Self, mut d: i32) {
+        (&raw mut (*this).degrees).write(d);
     }
 }
 #[repr(C)]
@@ -44,8 +44,8 @@ pub struct Meters {
     pub value: i32,
 }
 impl Meters {
-    pub unsafe fn to_i32(&self) -> i32 {
-        return self.value;
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
+        return (*this).value;
     }
 }
 #[repr(C)]
@@ -65,8 +65,8 @@ pub struct Label {
     pub id: i32,
 }
 impl Label {
-    pub unsafe fn construct(&mut self, c: *const Celsius) {
-        (&raw mut self.id).write((*c).degrees);
+    pub unsafe fn construct(this: *mut Self, c: *const Celsius) {
+        (&raw mut (*this).id).write((*c).degrees);
     }
 }
 #[repr(C)]
@@ -88,13 +88,13 @@ pub struct Owner {
     pub copied: i32,
 }
 impl Owner {
-    pub unsafe fn construct_1(&mut self, c: *const Celsius) {
-        (&raw mut self.taken).write(0);
-        (&raw mut self.copied).write((*c).degrees);
+    pub unsafe fn construct_1(this: *mut Self, c: *const Celsius) {
+        (&raw mut (*this).taken).write(0);
+        (&raw mut (*this).copied).write((*c).degrees);
     }
-    pub unsafe fn construct_2(&mut self, c: *mut Celsius) {
-        (&raw mut self.taken).write((*c).degrees);
-        (&raw mut self.copied).write(0);
+    pub unsafe fn construct_2(this: *mut Self, c: *mut Celsius) {
+        (&raw mut (*this).taken).write((*c).degrees);
+        (&raw mut (*this).copied).write(0);
     }
 }
 #[repr(C)]
@@ -114,8 +114,8 @@ pub struct Holder {
     pub value: i32,
 }
 impl Holder {
-    pub unsafe fn construct(&mut self, mut c: Celsius) {
-        (&raw mut self.value).write(c.degrees);
+    pub unsafe fn construct(this: *mut Self, mut c: Celsius) {
+        (&raw mut (*this).value).write(c.degrees);
     }
 }
 #[repr(C)]
@@ -127,14 +127,14 @@ pub struct Fallback {
     pub value: i32,
 }
 impl Fallback {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.value).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).value).write(v);
     }
 }
 impl DefaultConstructibleUnsafe for Fallback {
-    unsafe fn default_constructor(&mut self) {
+    unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            Fallback::construct(&mut *self, -1_i32);
+            Fallback::construct(this, -1_i32);
         }
     }
 }
@@ -143,7 +143,7 @@ impl Default for Fallback {
         unsafe {
             {
                 let mut __v: Fallback = <Fallback>::zero_init();
-                Fallback::construct(&mut __v, -1_i32);
+                Fallback::construct(&raw mut __v, -1_i32);
                 __v
             }
         }
@@ -180,14 +180,14 @@ pub struct Observer {
     pub seen: i32,
 }
 impl Observer {
-    pub unsafe fn construct(&mut self, c: *mut Counter) {
-        (&raw mut self.seen).write((*c).hits);
+    pub unsafe fn construct(this: *mut Self, c: *mut Counter) {
+        (&raw mut (*this).seen).write((*c).hits);
         (*c).hits.postfix_inc();
     }
 }
 impl Tag {
-    pub unsafe fn construct(&mut self, u: *const Celsius) {
-        (&raw mut self.code).write((((*u).degrees) + (100)));
+    pub unsafe fn construct(this: *mut Self, u: *const Celsius) {
+        (&raw mut (*this).code).write((((*u).degrees) + (100)));
     }
 }
 #[repr(C)]
@@ -223,10 +223,10 @@ pub struct Name {
     pub len: i32,
 }
 impl Name {
-    pub unsafe fn construct(&mut self, mut s: *const libc::c_char) {
-        (&raw mut self.len).write(0);
-        'loop_: while ((*s.offset((self.len) as isize)) != 0) {
-            self.len.prefix_inc();
+    pub unsafe fn construct(this: *mut Self, mut s: *const libc::c_char) {
+        (&raw mut (*this).len).write(0);
+        'loop_: while ((*s.offset(((*this).len) as isize)) != 0) {
+            (*this).len.prefix_inc();
         }
     }
 }
@@ -243,12 +243,12 @@ unsafe fn main_0() -> i32 {
     let mut from_ints: (Celsius, Celsius) = (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, 1);
+            Celsius::construct(&raw mut __v, 1);
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, 2);
+            Celsius::construct(&raw mut __v, 2);
             __v
         },
     );
@@ -256,8 +256,8 @@ unsafe fn main_0() -> i32 {
     assert!(((from_ints.1.degrees) == (2)));
     let mut m: Meters = Meters { value: 7 };
     let mut from_operators: (i32, i64) = (
-        (unsafe { Meters::to_i32(&m) }),
-        ((unsafe { Meters::to_i32(&m) }) as i64),
+        (unsafe { Meters::to_i32(&raw const m) }),
+        ((unsafe { Meters::to_i32(&raw const m) }) as i64),
     );
     assert!(((from_operators.0) == (7)));
     assert!(((from_operators.1) == (7_i64)));
@@ -283,12 +283,12 @@ unsafe fn main_0() -> i32 {
     let mut celsius: (Celsius, Celsius) = (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, 10);
+            Celsius::construct(&raw mut __v, 10);
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, 11);
+            Celsius::construct(&raw mut __v, 11);
             __v
         },
     );
@@ -302,12 +302,12 @@ unsafe fn main_0() -> i32 {
     let mut from_moved_record_pair: (Label, Owner) = match ((&mut (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, 12);
+            Celsius::construct(&raw mut __v, 12);
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, 13);
+            Celsius::construct(&raw mut __v, 13);
             __v
         },
     ) as *mut (Celsius, Celsius)),)
@@ -329,12 +329,12 @@ unsafe fn main_0() -> i32 {
     let mut from_moved_by_value_pair: (Holder, Holder) = match ((&mut (
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, 14);
+            Celsius::construct(&raw mut __v, 14);
             __v
         },
         {
             let mut __v: Celsius = <Celsius>::zero_init();
-            Celsius::construct(&mut __v, 15);
+            Celsius::construct(&raw mut __v, 15);
             __v
         },
     ) as *mut (Celsius, Celsius)),)
@@ -358,7 +358,7 @@ unsafe fn main_0() -> i32 {
     let mut forwarded_mutable_ref: (Observer, i32) = (
         {
             let mut __v: Observer = <Observer>::zero_init();
-            Observer::construct(&mut __v, &mut counter);
+            Observer::construct(&raw mut __v, &mut counter);
             __v
         },
         0,
@@ -376,12 +376,12 @@ unsafe fn main_0() -> i32 {
     let mut forwarded_records: (Label, Owner) = (
         {
             let mut __v: Label = <Label>::zero_init();
-            Label::construct(&mut __v, &lvalue_source);
+            Label::construct(&raw mut __v, &lvalue_source);
             __v
         },
         {
             let mut __v: Owner = <Owner>::zero_init();
-            Owner::construct_2(&mut __v, &mut moved_source);
+            Owner::construct_2(&raw mut __v, &mut moved_source);
             __v
         },
     );
@@ -391,12 +391,12 @@ unsafe fn main_0() -> i32 {
     let mut from_string_literals: (Name, Name) = (
         {
             let mut __v: Name = <Name>::zero_init();
-            Name::construct(&mut __v, c"ab".as_ptr());
+            Name::construct(&raw mut __v, c"ab".as_ptr());
             __v
         },
         {
             let mut __v: Name = <Name>::zero_init();
-            Name::construct(&mut __v, c"cde".as_ptr());
+            Name::construct(&raw mut __v, c"cde".as_ptr());
             __v
         },
     );

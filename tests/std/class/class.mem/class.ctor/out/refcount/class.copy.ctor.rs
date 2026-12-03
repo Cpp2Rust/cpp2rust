@@ -23,6 +23,11 @@ pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     #[offset(0)]
     pub value: i32,
 }
+impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
+    pub fn construct(this: Ptr<Self>, mut value: i32) {
+        field!(this, value).write(value);
+    }
+}
 pub fn pass_0(
     object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {
@@ -32,7 +37,7 @@ pub fn pass_0(
         let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> = Rc::new(RefCell::new(
             <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init(),
         ));
-        ConstructFrom::construct_from(&__v.as_pointer(), Moved(object.as_pointer()));
+        ConstructFrom::construct_from(__v.as_pointer(), Moved(object.as_pointer()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -42,7 +47,7 @@ pub fn test_1() {
             let __v: Value<p11_defaulted_move_constructor_is_trivial_MoveOnly> = Rc::new(
                 RefCell::new(<p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init()),
             );
-            p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl::construct(&__v.as_pointer(), 7);
+            p11_defaulted_move_constructor_is_trivial_MoveOnly::construct(__v.as_pointer(), 7);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
     });
@@ -73,15 +78,5 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_3() });
     return 0;
-}
-pub trait p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl {
-    fn construct(&self, value: i32);
-}
-impl p11_defaulted_move_constructor_is_trivial_MoveOnlyImpl
-    for Ptr<p11_defaulted_move_constructor_is_trivial_MoveOnly>
-{
-    fn construct(&self, mut value: i32) {
-        field!((*self), value).write(value);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

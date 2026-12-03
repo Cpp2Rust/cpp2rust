@@ -1498,13 +1498,23 @@ thread_local!(
 )]
 #[byte_size(1)]
 pub struct IndexedBinding {}
+impl IndexedBinding {
+    pub fn get_1_0(this: Ptr<Self>) -> Ptr<u32> {
+        return selected_values_34.with(|v| v.decay()).offset(
+            ({
+                let __idx0 = (0) as usize;
+                selected_values_34.with(|rc| rc.borrow()[__idx0])
+            }),
+        );
+    }
+}
 pub fn test_binding_35() {
     let owner: Value<IndexedBinding> = Rc::new(RefCell::new(<IndexedBinding>::default()));
     let __decomp_36: Ptr<IndexedBinding> = owner.as_pointer();
-    let value: Ptr<u32> = ({ IndexedBindingImpl::get_1_0(&__decomp_36) });
+    let value: Ptr<u32> = ({ IndexedBinding::get_1_0((__decomp_36).clone()) });
     let mut result: u32 = ({
         match ({ 1_u32 }, {
-            ({ IndexedBindingImpl::get_1_0(&__decomp_36) })
+            ({ IndexedBinding::get_1_0((__decomp_36).clone()) })
         }) {
             (__tmp_97, __tmp_98) => __tmp_98.with_mut(|__tmp_98| {
                 (*__tmp_98) = (*__tmp_98).wrapping_add(__tmp_97);
@@ -2362,8 +2372,8 @@ pub struct Counts_59 {
     pub counts: Vec<u32>,
 }
 impl DefaultConstructible for Counts_59 {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), counts).write(Vec::new());
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, counts).write(Vec::new());
     }
 }
 #[derive(
@@ -2732,19 +2742,6 @@ impl Default for Owner_63 {
                 index: 0_i32,
             }
         }
-    }
-}
-pub trait IndexedBindingImpl {
-    fn get_1_0(&self) -> Ptr<u32>;
-}
-impl IndexedBindingImpl for Ptr<IndexedBinding> {
-    fn get_1_0(&self) -> Ptr<u32> {
-        return selected_values_34.with(|v| v.decay()).offset(
-            ({
-                let __idx0 = (0) as usize;
-                selected_values_34.with(|rc| rc.borrow()[__idx0])
-            }),
-        );
     }
 }
 pub fn __cpp2rust_init_globals() {

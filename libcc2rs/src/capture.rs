@@ -32,14 +32,14 @@ use crate::reinterpret::ByteRepr;
 
 // The C++ destructor of a type, in the refcount model.
 pub trait Destructible: Sized {
-    fn destroy(this: &Ptr<Self>);
+    fn destroy(this: Ptr<Self>);
 }
 
 // The C++ destructor of a type, in the unsafe model.
 pub trait DestructibleUnsafe: Sized {
     /// # Safety
     /// `self` must be a live value.
-    unsafe fn destroy(&mut self);
+    unsafe fn destroy(this: *mut Self);
 }
 
 pub trait TriviallyDestructible: Destructible {}
@@ -47,7 +47,7 @@ pub trait TriviallyDestructible: Destructible {}
 pub trait TriviallyDestructibleUnsafe: DestructibleUnsafe {}
 
 impl<T: FnSig> Destructible for FnPtr<T> {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         this.with(|f| f.destroy())
     }
 }
@@ -55,18 +55,18 @@ impl<T: FnSig> Destructible for FnPtr<T> {
 impl<T: FnSig> TriviallyDestructible for FnPtr<T> {}
 
 impl<T: FnSig> DestructibleUnsafe for FnPtr<T> {
-    unsafe fn destroy(&mut self) {
-        FnPtr::destroy(self)
+    unsafe fn destroy(this: *mut Self) {
+        unsafe { FnPtr::destroy(&*this) }
     }
 }
 
 impl<T: FnSig> TriviallyDestructibleUnsafe for FnPtr<T> {}
 
 impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         let elems = this.decay();
         for i in (0..elems.len()).rev() {
-            T::destroy(&elems.offset(i));
+            T::destroy(elems.offset(i));
         }
     }
 }
@@ -74,9 +74,10 @@ impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
 impl<T: TriviallyDestructible + ByteRepr> TriviallyDestructible for Box<[T]> {}
 
 impl<T: DestructibleUnsafe, const N: usize> DestructibleUnsafe for [T; N] {
-    unsafe fn destroy(&mut self) {
-        for elem in self.iter_mut().rev() {
-            unsafe { DestructibleUnsafe::destroy(elem) }
+    unsafe fn destroy(this: *mut Self) {
+        let elems = this as *mut T;
+        for i in (0..N).rev() {
+            unsafe { DestructibleUnsafe::destroy(elems.add(i)) }
         }
     }
 }
@@ -94,7 +95,7 @@ impl<S: FnSig> CopyLambda<Value<FnPtr<S>>> for &&&Capture<'_, Value<FnPtr<S>>> {
     fn copy_capture(&self) -> Value<FnPtr<S>> {
         let dst: Value<FnPtr<S>> = Rc::new(RefCell::new(FnPtr::zero_init()));
         CopyConstructible::copy_constructor(
-            &AsPointer::<FnPtr<S>>::as_pointer(&dst),
+            AsPointer::<FnPtr<S>>::as_pointer(&dst),
             AsPointer::<FnPtr<S>>::as_pointer(self.0),
         );
         dst
@@ -126,7 +127,7 @@ impl<T: ZeroInitialization + CopyConstructible> CopyCtor<Value<T>> for &Capture<
     fn copy_capture(&self) -> Value<T> {
         let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
         T::copy_constructor(
-            &AsPointer::<T>::as_pointer(&dst),
+            AsPointer::<T>::as_pointer(&dst),
             AsPointer::<T>::as_pointer(self.0),
         );
         dst
@@ -151,7 +152,7 @@ impl<T: ZeroInitialization + MoveConstructible> MoveWithCtor<Value<T>> for &&Cap
     fn move_capture(&self) -> Value<T> {
         let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
         T::move_constructor(
-            &AsPointer::<T>::as_pointer(&dst),
+            AsPointer::<T>::as_pointer(&dst),
             AsPointer::<T>::as_pointer(self.0),
         );
         dst
@@ -192,7 +193,7 @@ impl<T: Destructible> DestroyElems for &&Capture<'_, Value<Box<[T]>>> {
     fn destroy_capture(&self) {
         let p: Ptr<T> = self.0.decay();
         for i in (0..self.0.borrow().len()).rev() {
-            T::destroy(&p.offset(i));
+            T::destroy(p.offset(i));
         }
     }
 }
@@ -203,7 +204,7 @@ pub trait DestroyWithDtor {
 
 impl<T: Destructible> DestroyWithDtor for &Capture<'_, Value<T>> {
     fn destroy_capture(&self) {
-        T::destroy(&AsPointer::<T>::as_pointer(self.0))
+        T::destroy(AsPointer::<T>::as_pointer(self.0))
     }
 }
 
@@ -227,7 +228,7 @@ impl<S: FnSig> CopyLambdaUnsafe<FnPtr<S>> for &&&CaptureUnsafe<FnPtr<S>> {
     unsafe fn copy_capture(&self) -> FnPtr<S> {
         let mut dst = std::mem::MaybeUninit::<FnPtr<S>>::uninit();
         unsafe {
-            (*dst.as_mut_ptr()).copy_constructor(self.0);
+            CopyConstructibleUnsafe::copy_constructor(dst.as_mut_ptr(), self.0);
             dst.assume_init()
         }
     }
@@ -251,7 +252,7 @@ impl<T: CopyConstructibleUnsafe> CopyCtorUnsafe<T> for &CaptureUnsafe<T> {
     unsafe fn copy_capture(&self) -> T {
         let mut dst = std::mem::MaybeUninit::<T>::uninit();
         unsafe {
-            (*dst.as_mut_ptr()).copy_constructor(self.0);
+            T::copy_constructor(dst.as_mut_ptr(), self.0);
             dst.assume_init()
         }
     }
@@ -275,7 +276,7 @@ impl<T: MoveConstructibleUnsafe> MoveWithCtorUnsafe<T> for &&CaptureUnsafe<T> {
     unsafe fn move_capture(&self) -> T {
         let mut dst = std::mem::MaybeUninit::<T>::uninit();
         unsafe {
-            (*dst.as_mut_ptr()).move_constructor(self.0);
+            T::move_constructor(dst.as_mut_ptr(), self.0);
             dst.assume_init()
         }
     }

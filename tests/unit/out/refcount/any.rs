@@ -25,6 +25,12 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
+impl Point {
+    pub fn construct(this: Ptr<Self>, mut x: i32, mut y: i32) {
+        field!(this, x).write(x);
+        field!(this, y).write(y);
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -33,7 +39,7 @@ fn main_0() -> i32 {
     let a: Value<Option<Rc<dyn std::any::Any>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
             let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-            PointImpl::construct(&__v.as_pointer(), 3, 4);
+            Point::construct(__v.as_pointer(), 3, 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })))));
     assert!(({ (*a.borrow()).is_some() }));
@@ -73,7 +79,7 @@ fn main_0() -> i32 {
         let mut __tmp_2 = {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                PointImpl::construct(&__v.as_pointer(), 5, 6);
+                Point::construct(__v.as_pointer(), 5, 6);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -152,14 +158,5 @@ fn main_0() -> i32 {
         .is_null()
     );
     return 0;
-}
-pub trait PointImpl {
-    fn construct(&self, x: i32, y: i32);
-}
-impl PointImpl for Ptr<Point> {
-    fn construct(&self, mut x: i32, mut y: i32) {
-        field!((*self), x).write(x);
-        field!((*self), y).write(y);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

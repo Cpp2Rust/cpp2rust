@@ -12,7 +12,7 @@ impl<T> MoveConstructible for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
+    fn move_constructor(this: Ptr<Self>, src: Ptr<Self>) {
         let value = src.with_mut(Option::take);
         this.with_mut(|dst| *dst = value);
     }
@@ -22,7 +22,7 @@ impl<T> MoveAssignable for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
+    fn move_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         let value = src.with_mut(Option::take);
         this.with_mut(|dst| *dst = value);
         this.clone()
@@ -30,15 +30,15 @@ where
 }
 
 impl<T: ?Sized> MoveConstructibleUnsafe for Option<Box<T>> {
-    unsafe fn move_constructor(&mut self, src: *mut Self) {
-        unsafe { std::ptr::write(self, (*src).take()) }
+    unsafe fn move_constructor(this: *mut Self, src: *mut Self) {
+        unsafe { std::ptr::write(this, (*src).take()) }
     }
 }
 
 impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
-    unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
-        unsafe { *self = (*src).take() };
-        self
+    unsafe fn move_assign(this: *mut Self, src: *mut Self) -> *mut Self {
+        unsafe { *this = (*src).take() };
+        this
     }
 }
 
@@ -46,13 +46,13 @@ impl<T> Swappable for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn swap(this: &Ptr<Self>, other: Ptr<Self>) {
+    fn swap(this: Ptr<Self>, other: Ptr<Self>) {
         this.swap_with(&other, |p| p.with_mut(Option::take));
     }
 }
 
 impl<T: ?Sized> SwappableUnsafe for Option<Box<T>> {
-    unsafe fn swap(&mut self, other: *mut Self) {
-        unsafe { std::ptr::swap(self, other) }
+    unsafe fn swap(this: *mut Self, other: *mut Self) {
+        unsafe { std::ptr::swap(this, other) }
     }
 }

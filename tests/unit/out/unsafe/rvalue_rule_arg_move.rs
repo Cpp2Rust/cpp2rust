@@ -24,19 +24,19 @@ pub struct Elem {
     pub v: i32,
 }
 impl Elem {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
     }
 }
 impl CopyConstructibleUnsafe for Elem {
-    unsafe fn copy_constructor(&mut self, o: *const Elem) {
-        (&raw mut self.v).write((*o).v);
+    unsafe fn copy_constructor(this: *mut Self, o: *const Elem) {
+        (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 impl MoveConstructibleUnsafe for Elem {
-    unsafe fn move_constructor(&mut self, o: *mut Elem) {
-        (&raw mut self.v).write((*o).v);
+    unsafe fn move_constructor(this: *mut Self, o: *mut Elem) {
+        (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }

@@ -41,7 +41,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         quote! {
             unsafe {
                 let #src_name = #src;
-                ::libcc2rs::AssignFromUnsafe::assign_from(&mut #left, #src_name)
+                ::libcc2rs::AssignFromUnsafe::assign_from(&raw mut #left, #src_name)
             }
         }
     } else {
@@ -56,7 +56,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         quote! {
             {
                 let #src_name = #src;
-                ::libcc2rs::AssignFrom::assign_from(&#dst, #src_name)
+                ::libcc2rs::AssignFrom::assign_from(#dst, #src_name)
             }
         }
     };

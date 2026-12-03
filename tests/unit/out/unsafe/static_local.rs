@@ -34,7 +34,7 @@ static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 
 )]
 pub struct S_8 {}
 impl S_8 {
-    pub unsafe fn get(&self) -> i32 {
+    pub unsafe fn get(this: *const Self) -> i32 {
         return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut x_7)).prefix_inc());
     }
 }

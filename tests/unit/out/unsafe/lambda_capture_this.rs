@@ -22,16 +22,16 @@ pub struct S {
     pub step: i32,
 }
 impl S {
-    pub unsafe fn add(&mut self, mut k: i32) {
-        self.n += k;
+    pub unsafe fn add(this: *mut Self, mut k: i32) {
+        (*this).n += k;
     }
-    pub unsafe fn scaled(&self) -> i32 {
-        return ((self.n) * (self.step));
+    pub unsafe fn scaled(this: *const Self) -> i32 {
+        return (((*this).n) * ((*this).step));
     }
-    pub unsafe fn bump(&mut self, mut by: i32) {
+    pub unsafe fn bump(this: *mut Self, mut by: i32) {
         let mut inc: FnPtr<fn(i32)> = lambda_unsafe!(
             {
-                let this_: *mut S = (self as *mut S);
+                let this_: *mut S = this;
             },
             |mut k: i32| {
                 (*this_).n += k;
@@ -40,24 +40,24 @@ impl S {
         (unsafe { inc.call(by) });
         (unsafe { inc.call(by) });
     }
-    pub unsafe fn bump_via_method(&mut self, mut by: i32) {
+    pub unsafe fn bump_via_method(this: *mut Self, mut by: i32) {
         let mut inc: FnPtr<fn(i32)> = lambda_unsafe!(
             {
-                let this_: *mut S = (self as *mut S);
+                let this_: *mut S = this;
             },
             |mut k: i32| {
-                (unsafe { S::add(&mut (*this_), k) });
+                (unsafe { S::add(&raw mut (*this_), k) });
             }
         );
         (unsafe { inc.call(by) });
     }
-    pub unsafe fn read_scaled(&self) -> i32 {
+    pub unsafe fn read_scaled(this: *const Self) -> i32 {
         let mut get: FnPtr<fn() -> i32> = lambda_unsafe!(
             {
-                let this_: *const S = (self as *const S);
+                let this_: *const S = this;
             },
             || -> i32 {
-                return (unsafe { S::scaled(&(*this_)) });
+                return (unsafe { S::scaled(&raw const (*this_)) });
             }
         );
         return (unsafe { get.call() });
@@ -71,11 +71,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { n: 0, step: 2 };
-    (unsafe { S::bump(&mut s, 3) });
+    (unsafe { S::bump(&raw mut s, 3) });
     assert!(((s.n) == (6)));
-    (unsafe { S::bump_via_method(&mut s, 4) });
+    (unsafe { S::bump_via_method(&raw mut s, 4) });
     assert!(((s.n) == (10)));
-    assert!(((unsafe { S::read_scaled(&s,) }) == (20)));
+    assert!(((unsafe { S::read_scaled(&raw const s,) }) == (20)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}
