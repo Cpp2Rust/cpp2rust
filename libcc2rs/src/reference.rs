@@ -424,3 +424,112 @@ impl<T> AddRvalueReference for LvalueRefUnsafe<T> {
 impl<T> AddRvalueReference for RvalueRefUnsafe<T> {
     type Type = RvalueRefUnsafe<T>;
 }
+
+#[cfg(test)]
+mod tests {
+    use std::cell::RefCell;
+    use std::rc::Rc;
+
+    use super::*;
+    use crate::rc::{AsPointer, Value};
+
+    fn object(value: i32) -> Value<i32> {
+        Rc::new(RefCell::new(value))
+    }
+
+    #[test]
+    fn lvalue_reference_binds_as_more_cv_qualified() {
+        let x = object(1);
+        let r = LvalueRef::<i32>::bind(x.as_pointer());
+        let to_const: LvalueRef<Const<i32>> = r.clone().into();
+        let to_volatile: LvalueRef<Volatile<i32>> = r.clone().into();
+        let to_const_volatile: LvalueRef<Const<Volatile<i32>>> = r.clone().into();
+        let from_const: LvalueRef<Const<Volatile<i32>>> = to_const.clone().into();
+        let from_volatile: LvalueRef<Const<Volatile<i32>>> = to_volatile.clone().into();
+        r.as_pointer().write(5);
+        for bound in [
+            to_const.as_pointer(),
+            to_volatile.as_pointer(),
+            to_const_volatile.as_pointer(),
+            from_const.as_pointer(),
+            from_volatile.as_pointer(),
+        ] {
+            assert!(bound == x.as_pointer());
+            assert_eq!(bound.with(|v| *v), 5);
+        }
+    }
+
+    #[test]
+    fn rvalue_binds_to_const_lvalue_reference() {
+        let x = object(1);
+        let r = RvalueRef::<i32>::bind(x.as_pointer());
+        let to_const: LvalueRef<Const<i32>> = r.clone().into();
+        let from_const: LvalueRef<Const<i32>> = RvalueRef::<Const<i32>>::from(r.clone()).into();
+        assert!(to_const.as_pointer() == x.as_pointer());
+        assert!(from_const.as_pointer() == x.as_pointer());
+    }
+
+    #[test]
+    fn rvalue_reference_binds_as_more_cv_qualified() {
+        let x = object(1);
+        let r = RvalueRef::<i32>::bind(x.as_pointer());
+        let to_const: RvalueRef<Const<i32>> = r.clone().into();
+        let to_volatile: RvalueRef<Volatile<i32>> = r.clone().into();
+        let to_const_volatile: RvalueRef<Const<Volatile<i32>>> = r.clone().into();
+        let from_const: RvalueRef<Const<Volatile<i32>>> = to_const.clone().into();
+        let from_volatile: RvalueRef<Const<Volatile<i32>>> = to_volatile.clone().into();
+        for bound in [
+            to_const.as_pointer(),
+            to_volatile.as_pointer(),
+            to_const_volatile.as_pointer(),
+            from_const.as_pointer(),
+            from_volatile.as_pointer(),
+        ] {
+            assert!(bound == x.as_pointer());
+        }
+    }
+
+    #[test]
+    fn unsafe_references_bind_as_more_cv_qualified() {
+        let mut x = 1;
+        let address = &raw mut x;
+        let r = LvalueRefUnsafe::<i32>::bind(address.cast_const());
+        let to_const: LvalueRefUnsafe<Const<i32>> = r.into();
+        let to_const_volatile: LvalueRefUnsafe<Const<Volatile<i32>>> = to_const.into();
+        let moved = RvalueRefUnsafe::<i32>::bind(address.cast_const());
+        let rvalue_to_const: LvalueRefUnsafe<Const<i32>> = moved.into();
+        unsafe { *r.as_ptr() = 5 };
+        assert_eq!(to_const.as_const_ptr(), address.cast_const());
+        assert_eq!(to_const_volatile.as_ptr().cast::<i32>(), address);
+        assert_eq!(rvalue_to_const.as_const_ptr(), address.cast_const());
+        assert_eq!(unsafe { *to_const.as_const_ptr() }, 5);
+    }
+
+    #[test]
+    fn reference_collapsing() {
+        let x = object(1);
+        let _: <LvalueRef<i32> as AddLvalueReference>::Type =
+            LvalueRef::<i32>::bind(x.as_pointer());
+        let _: <RvalueRef<i32> as AddLvalueReference>::Type =
+            LvalueRef::<i32>::bind(x.as_pointer());
+        let _: <LvalueRef<i32> as AddRvalueReference>::Type =
+            LvalueRef::<i32>::bind(x.as_pointer());
+        let _: <RvalueRef<i32> as AddRvalueReference>::Type =
+            RvalueRef::<i32>::bind(x.as_pointer());
+        let _: <LvalueRef<Const<i32>> as AddRvalueReference>::Type =
+            LvalueRef::<Const<i32>>::bind(x.as_pointer());
+    }
+
+    #[test]
+    fn unsafe_reference_collapsing() {
+        let x = 1;
+        let _: <LvalueRefUnsafe<i32> as AddLvalueReference>::Type =
+            LvalueRefUnsafe::<i32>::bind(&raw const x);
+        let _: <RvalueRefUnsafe<i32> as AddLvalueReference>::Type =
+            LvalueRefUnsafe::<i32>::bind(&raw const x);
+        let _: <LvalueRefUnsafe<i32> as AddRvalueReference>::Type =
+            LvalueRefUnsafe::<i32>::bind(&raw const x);
+        let _: <RvalueRefUnsafe<i32> as AddRvalueReference>::Type =
+            RvalueRefUnsafe::<i32>::bind(&raw const x);
+    }
+}
