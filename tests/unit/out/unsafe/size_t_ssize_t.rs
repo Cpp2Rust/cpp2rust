@@ -173,7 +173,11 @@ pub unsafe fn size_t_in_rules_3() {
         (*{
             let __a: *const _ = &mut v[(1_usize)];
             let __b: *const _ = &mut __tmp_10;
-            if *__a < *__b { __b } else { __a }
+            if LessThanComparableUnsafe::less(__a, __b) {
+                __b
+            } else {
+                __a
+            }
         })
     }) as usize);
     let elem: *mut usize = &mut *(&raw mut v[(2_usize)]).cast::<usize>();
@@ -293,7 +297,11 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_15;
             let __b: *const _ = &mut __tmp_16;
-            if *__b < *__a { __b } else { __a }
+            if LessThanComparableUnsafe::less(__b, __a) {
+                __b
+            } else {
+                __a
+            }
         })
     }) as usize);
     let mut hi: usize = (({
@@ -301,7 +309,11 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_17;
             let __b: *const _ = &mut ul;
-            if *__a < *__b { __b } else { __a }
+            if LessThanComparableUnsafe::less(__a, __b) {
+                __b
+            } else {
+                __a
+            }
         })
     }) as usize);
     assert!(((lo) == ((::std::mem::size_of::<i64>() as usize).wrapping_add(10_usize))));
@@ -312,7 +324,11 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_18;
             let __b: *const _ = &mut __tmp_19;
-            if *__b < *__a { __b } else { __a }
+            if LessThanComparableUnsafe::less(__b, __a) {
+                __b
+            } else {
+                __a
+            }
         })
     }) as usize);
     assert!(((bound) == (4_usize)));
@@ -367,7 +383,11 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_20;
             let __b: *const _ = &mut __tmp_21;
-            if *__b < *__a { __b } else { __a }
+            if LessThanComparableUnsafe::less(__b, __a) {
+                __b
+            } else {
+                __a
+            }
         })
     }) as isize);
     let mut smax: isize = (({
@@ -376,7 +396,11 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_22;
             let __b: *const _ = &mut __tmp_23;
-            if *__a < *__b { __b } else { __a }
+            if LessThanComparableUnsafe::less(__a, __b) {
+                __b
+            } else {
+                __a
+            }
         })
     }) as isize);
     assert!(((smin) == (-7_i32 as isize)));
@@ -402,7 +426,11 @@ unsafe fn main_0() -> i32 {
             (*{
                 let __a: *const _ = &mut __tmp_24;
                 let __b: *const _ = &mut __tmp_25;
-                if *__b < *__a { __b } else { __a }
+                if LessThanComparableUnsafe::less(__b, __a) {
+                    __b
+                } else {
+                    __a
+                }
             })
         }) as usize),
         (({
@@ -411,7 +439,11 @@ unsafe fn main_0() -> i32 {
             (*{
                 let __a: *const _ = &mut __tmp_26;
                 let __b: *const _ = &mut __tmp_27;
-                if *__b < *__a { __b } else { __a }
+                if LessThanComparableUnsafe::less(__b, __a) {
+                    __b
+                } else {
+                    __a
+                }
             })
         }) as usize),
         mx,
