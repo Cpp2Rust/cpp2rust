@@ -2726,8 +2726,6 @@ bool Converter::EmitComparisonTraitCallee(const CallInfo &info) {
   return true;
 }
 
-const char *Converter::GetComparisonRhs() const { return "(&*__rhs)"; }
-
 void Converter::ConvertGenericCallExpr(clang::CallExpr *expr) {
   PushParen outer(*this);
   StrCat(keyword_unsafe_);
@@ -5918,12 +5916,16 @@ std::string Converter::GetComparisonBool(const clang::FunctionDecl *op,
 }
 
 std::string Converter::GetComparisonArg(const clang::ParmVarDecl *param,
-                                        const clang::CXXRecordDecl *decl,
+                                        const clang::CXXRecordDecl *,
                                         std::string_view value) {
-  if (param->getType()->isReferenceType()) {
-    return std::format("{} as *const {}", value, GetRecordName(decl));
+  auto type = param->getType();
+  if (!type->isReferenceType()) {
+    return std::format("(*{}).clone()", value);
   }
-  return std::format("{}.clone()", value);
+  if (type.getNonReferenceType().isConstQualified()) {
+    return std::string(value);
+  }
+  return std::format("{}.cast_mut()", value);
 }
 
 std::string
@@ -5931,18 +5933,18 @@ Converter::GetComparisonResultReceiver(const clang::CXXMethodDecl *method,
                                        bool returns_ref,
                                        std::string_view result) {
   return GetComparisonReceiver(
-      method, std::format("{}{}", returns_ref ? "&*" : "&", result));
+      method, returns_ref ? std::format("({} as *const _)", result)
+                          : std::format("(&raw const {})", result));
 }
 
 std::string Converter::GetComparisonReceiver(const clang::CXXMethodDecl *method,
                                              std::string_view lhs) {
-  if (!MethodNeedsMutableReceiver(method)) {
-    return std::string(lhs);
-  }
+  bool is_mut = MethodNeedsMutableReceiver(method);
   if (!IsMethodOnPtr(method)) {
-    return std::format("&mut *(&raw const *{}).cast_mut()", lhs);
+    return is_mut ? std::format("&mut *{}.cast_mut()", lhs)
+                  : std::format("&*{}", lhs);
   }
-  return std::format("(&raw const *{}).cast_mut()", lhs);
+  return is_mut ? std::format("{}.cast_mut()", lhs) : std::string(lhs);
 }
 
 std::string Converter::GetEqBody(const clang::CXXRecordDecl *decl,
@@ -5965,27 +5967,52 @@ void Converter::ConvertOrdAndPartialOrdTraits(const clang::CXXRecordDecl *decl,
                                               const clang::FunctionDecl *eq,
                                               const clang::FunctionDecl *lt,
                                               const clang::FunctionDecl *cmp) {
+  const char *kSelfPtr = "(self as *const Self)";
+  const char *kOtherPtr = "(other as *const Self)";
   std::string cmp_body;
   if (cmp) {
-    cmp_body = GetComparisonCall(cmp, decl, "self", "other");
+    cmp_body = GetComparisonCall(cmp, decl, kSelfPtr, kOtherPtr);
   } else if (lt) {
     cmp_body = std::format("if {} {{ std::cmp::Ordering::Less }} else if {} {{ "
                            "std::cmp::Ordering::Greater }} else {{ "
                            "std::cmp::Ordering::Equal }}",
-                           GetComparisonBool(lt, decl, "self", "other"),
-                           GetComparisonBool(lt, decl, "other", "self"));
+                           GetComparisonBool(lt, decl, kSelfPtr, kOtherPtr),
+                           GetComparisonBool(lt, decl, kOtherPtr, kSelfPtr));
   }
   ConvertOrdAndPartialOrdTraitsBase(
-      cmp_body, GetEqBody(decl, eq, lt, cmp, "self", "other"),
+      cmp_body, GetEqBody(decl, eq, lt, cmp, kSelfPtr, kOtherPtr),
       GetRecordName(decl));
   if (eq && !GetComparisonTrait(eq)) {
-    const auto &spelling =
-        GetRecordTraitSpelling(kWeaklyEqualityComparableWith);
-    StrCat(std::format(
-        "impl {} for {} {{ {} {{ {} }} }}", spelling.name, GetRecordName(decl),
-        spelling.signature,
-        GetComparisonBool(eq, decl, spelling.receiver, GetComparisonRhs())));
+    ConvertEqualityComparableImpl(decl, eq);
   }
+}
+
+std::pair<std::string, std::string>
+Converter::GetComparisonOperandNames(const clang::FunctionDecl *op) {
+  auto params = DefinitionParameters(op);
+  return {clang::isa<clang::CXXMethodDecl>(op)
+              ? "this"
+              : GetNamedDeclAsString(params.front()),
+          GetNamedDeclAsString(params.back())};
+}
+
+void Converter::ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
+                                              const clang::FunctionDecl *eq) {
+  const auto &trait = kWeaklyEqualityComparableWith;
+  auto [lhs, rhs] = GetComparisonOperandNames(eq);
+  StrCat(keyword::kImpl, GetRecordTraitSpelling(trait).name, "for",
+         GetRecordName(decl));
+  PushBrace impl_brace(*this);
+  StrCat(GetComparisonTraitSignature(trait, lhs, rhs));
+  PushBrace body(*this);
+  StrCat(GetComparisonBool(eq, decl, lhs, rhs));
+}
+
+std::string Converter::GetComparisonTraitSignature(const RecordTrait &trait,
+                                                   std::string_view lhs,
+                                                   std::string_view rhs) const {
+  return std::format("unsafe fn {}({}: *const Self, {}: *const Self) -> bool",
+                     trait.method, lhs, rhs);
 }
 
 void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {

@@ -490,7 +490,15 @@ public:
   void ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
                                   const RecordTrait &trait);
 
-  virtual const char *GetComparisonRhs() const;
+  virtual std::string GetComparisonTraitSignature(const RecordTrait &trait,
+                                                  std::string_view lhs,
+                                                  std::string_view rhs) const;
+
+  std::pair<std::string, std::string>
+  GetComparisonOperandNames(const clang::FunctionDecl *op);
+
+  void ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
+                                     const clang::FunctionDecl *eq);
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 

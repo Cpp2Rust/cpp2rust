@@ -167,10 +167,9 @@ inline constexpr RecordTrait kDestructible{
 inline constexpr RecordTrait kWeaklyEqualityComparableWith{
     "equal",
     {"WeaklyEqualityComparableWith",
-     "fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool", "this.clone()"},
+     "fn equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
     {"WeaklyEqualityComparableWithUnsafe",
-     "unsafe fn equal(this: *const Self, __rhs: *const Self) -> bool",
-     "(&*this)"}};
+     "unsafe fn equal(this: *const Self, _: *const Self) -> bool", "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},

@@ -673,30 +673,28 @@ void ConverterRefCount::ConvertOrdAndPartialOrdTraits(
     const clang::CXXRecordDecl *decl, const clang::FunctionDecl *eq,
     const clang::FunctionDecl *lt, const clang::FunctionDecl *cmp) {
   auto record_name = GetRecordName(decl);
-  auto emit = [&](std::string_view trait, std::string_view fn,
-                  std::string_view body) {
-    StrCat(std::format("impl {} for {} {{ fn {}(__lhs: Ptr<Self>, "
-                       "__rhs: Ptr<Self>) -> bool {{ {} }} }}",
-                       trait, record_name, fn, body));
-  };
-  if (lt) {
-    emit("CppLess", "less", GetComparisonBool(lt, decl, "__lhs", "__rhs"));
-  } else if (cmp) {
-    emit("CppLess", "less",
-         std::format("{} == std::cmp::Ordering::Less",
-                     GetComparisonCall(cmp, decl, "__lhs", "__rhs")));
+  if (auto *op = lt ? lt : cmp) {
+    auto [lhs, rhs] = GetComparisonOperandNames(op);
+    StrCat(std::format(
+        "impl CppLess for {} {{ fn less({}: Ptr<Self>, {}: Ptr<Self>) -> bool "
+        "{{ {} }} }}",
+        record_name, lhs, rhs,
+        lt ? GetComparisonBool(lt, decl, lhs, rhs)
+           : std::format("{} == std::cmp::Ordering::Less",
+                         GetComparisonCall(cmp, decl, lhs, rhs))));
   }
   if (eq && !GetComparisonTrait(eq)) {
-    const auto &spelling =
-        GetRecordTraitSpelling(kWeaklyEqualityComparableWith);
-    StrCat(std::format(
-        "impl {} for {} {{ {} {{ {} }} }}", spelling.name, record_name,
-        spelling.signature,
-        GetComparisonBool(eq, decl, spelling.receiver, GetComparisonRhs())));
+    ConvertEqualityComparableImpl(decl, eq);
   }
 }
 
-const char *ConverterRefCount::GetComparisonRhs() const { return "__rhs"; }
+std::string
+ConverterRefCount::GetComparisonTraitSignature(const RecordTrait &trait,
+                                               std::string_view lhs,
+                                               std::string_view rhs) const {
+  return std::format("fn {}({}: Ptr<Self>, {}: Ptr<Self>) -> bool",
+                     trait.method, lhs, rhs);
+}
 
 // Whether decl is copied by copying its bytes or the pointers it holds.
 static bool IsClonedShallowly(const clang::RecordDecl *decl) {
