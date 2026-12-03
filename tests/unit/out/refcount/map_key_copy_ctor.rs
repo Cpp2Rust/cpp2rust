@@ -24,34 +24,40 @@ pub struct Key {
     #[offset(0)]
     pub k: i32,
 }
+impl Key {
+    pub fn construct(this: Ptr<Self>, mut k: i32) {
+        field!(this, k).write(k);
+    }
+    pub fn operator_lt(this: Ptr<Self>, o: Ptr<Key>) -> bool {
+        return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
+    }
+}
 impl CopyConstructible for Key {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Key>>) {
-        let o = o.as_pointer();
-        field!((*this), k).write(o.with(|__s| __s.k));
+    fn copy_constructor(this: Ptr<Self>, o: Ptr<Key>) {
+        field!(this, k).write(o.with(|__s| __s.k));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl MoveConstructible for Key {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Key>) {
-        let o = o.as_pointer();
-        field!((*this), k).write(o.with(|__s| __s.k));
+    fn move_constructor(this: Ptr<Self>, o: Ptr<Key>) {
+        field!(this, k).write(o.with(|__s| __s.k));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CppLess for Key {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        KeyImpl::operator_lt(__lhs, __rhs.clone())
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        Key::operator_lt(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for Key {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        !(KeyImpl::operator_lt(__lhs, __rhs.clone()))
-            && !(KeyImpl::operator_lt(__rhs, __lhs.clone()))
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        !(Key::operator_lt(__lhs.clone(), __rhs.clone()))
+            && !(Key::operator_lt(__rhs.clone(), __lhs.clone()))
     }
 }
-pub fn make_key_3(this: Ptr<Key>, mut k: i32) {
+pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
-    KeyImpl::construct(&this, k);
+    Key::construct(__return.clone(), k);
     return;
 }
 pub fn main() {
@@ -205,7 +211,7 @@ fn main_0() -> i32 {
     {
         let __tmp_12: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
         match ({
-            KeyImpl::construct(&__tmp_12.as_pointer(), 0);
+            Key::construct(__tmp_12.as_pointer(), 0);
             __tmp_12.as_pointer()
         },)
         {
@@ -310,18 +316,6 @@ fn main_0() -> i32 {
         made_2.with(|rc| *rc.borrow())
     );
     return if ok { 0 } else { 1 };
-}
-pub trait KeyImpl {
-    fn construct(&self, k: i32);
-    fn operator_lt(&self, o: Ptr<Key>) -> bool;
-}
-impl KeyImpl for Ptr<Key> {
-    fn construct(&self, mut k: i32) {
-        field!((*self), k).write(k);
-    }
-    fn operator_lt(&self, o: Ptr<Key>) -> bool {
-        return ({ (*self).with(|__s| __s.k) } < { o.with(|__s| __s.k) });
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

@@ -27,8 +27,8 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub id: i32,
 }
 impl DefaultConstructible for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), id).write(0);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, id).write(0);
     }
 }
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
@@ -100,29 +100,5 @@ fn main_0() -> i32 {
     ({ test_0() });
     ({ test_1() });
     return 0;
-}
-pub trait p16_rebind_member_Alloc_std_pair_const_int__int__Impl {
-    fn allocate(&self, mut n: usize) -> Ptr<(Value<i32>, Value<i32>)> {
-        unimplemented!()
-    }
-    fn deallocate(&self, mut p: Ptr<(Value<i32>, Value<i32>)>, mut n: usize) {
-        unimplemented!()
-    }
-}
-impl p16_rebind_member_Alloc_std_pair_const_int__int__Impl
-    for Ptr<p16_rebind_member_Alloc_std_pair_const_int__int__>
-{
-}
-pub trait p18_rebind_to_container_node_Alloc_std_pair_const_int__int__Impl {
-    fn allocate(&self, mut n: usize) -> Ptr<(Value<i32>, Value<i32>)> {
-        unimplemented!()
-    }
-    fn deallocate(&self, mut p: Ptr<(Value<i32>, Value<i32>)>, mut n: usize) {
-        unimplemented!()
-    }
-}
-impl p18_rebind_to_container_node_Alloc_std_pair_const_int__int__Impl
-    for Ptr<p18_rebind_to_container_node_Alloc_std_pair_const_int__int__>
-{
 }
 pub fn __cpp2rust_init_globals() {}

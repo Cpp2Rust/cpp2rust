@@ -34,9 +34,6 @@ std::string TranspileSrc(std::string_view cc_code, Model model,
   Converter::EmitOpaqueRecords(model, rs_code);
   Converter::EmitVirtualMethods(rs_code);
   Converter::EmitUndefinedRecordTraits(model, rs_code);
-  if (model == Model::kRefCount) {
-    ConverterRefCount::EmitMethodsOnPtr(rs_code);
-  }
   Converter::EmitGlobalInits(model, rs_code);
   return rs_code;
 }
@@ -80,9 +77,6 @@ std::string TranspileDir(std::string_view build_dir, Model model,
   Converter::EmitOpaqueRecords(model, rs_code);
   Converter::EmitVirtualMethods(rs_code);
   Converter::EmitUndefinedRecordTraits(model, rs_code);
-  if (model == Model::kRefCount) {
-    ConverterRefCount::EmitMethodsOnPtr(rs_code);
-  }
   Converter::EmitGlobalInits(model, rs_code);
   return rs_code;
 }

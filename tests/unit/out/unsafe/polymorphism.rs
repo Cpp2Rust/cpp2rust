@@ -34,7 +34,7 @@ pub struct Dog {}
 )]
 pub struct Cat {}
 impl Cat {
-    unsafe fn meow(&self) -> bool {
+    unsafe fn meow(this: *const Self) -> bool {
         return true;
     }
 }

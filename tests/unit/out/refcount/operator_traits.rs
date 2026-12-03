@@ -23,14 +23,20 @@ pub struct Lt {
     #[offset(0)]
     pub v: i32,
 }
+impl Lt {
+    pub fn operator_lt(this: Ptr<Self>, o: Ptr<Lt>) -> bool {
+        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
+    }
+}
 impl CppLess for Lt {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        LtImpl::operator_lt(__lhs, __rhs.clone())
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        Lt::operator_lt(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for Lt {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        !(LtImpl::operator_lt(__lhs, __rhs.clone())) && !(LtImpl::operator_lt(__rhs, __lhs.clone()))
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        !(Lt::operator_lt(__lhs.clone(), __rhs.clone()))
+            && !(Lt::operator_lt(__rhs.clone(), __lhs.clone()))
     }
 }
 #[derive(
@@ -50,9 +56,14 @@ pub struct Eq {
     #[offset(0)]
     pub v: i32,
 }
+impl Eq {
+    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Eq>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
+}
 impl CppEq for Eq {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        EqImpl::operator_eq(__lhs, __rhs.clone())
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        Eq::operator_eq(__lhs.clone(), __rhs.clone())
     }
 }
 #[derive(
@@ -72,14 +83,22 @@ pub struct Cmp {
     #[offset(0)]
     pub v: i32,
 }
+impl Cmp {
+    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Cmp>) -> std::cmp::Ordering {
+        return std::cmp::Ord::cmp(&(this.with(|__s| __s.v)), &(o.with(|__s| __s.v)));
+    }
+    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Cmp>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
+}
 impl CppLess for Cmp {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        CmpImpl::operator_cmp(__lhs, __rhs.clone()) == std::cmp::Ordering::Less
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        Cmp::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
     }
 }
 impl CppEq for Cmp {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        CmpImpl::operator_eq(__lhs, __rhs.clone())
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        Cmp::operator_eq(__lhs.clone(), __rhs.clone())
     }
 }
 #[derive(
@@ -100,12 +119,12 @@ pub struct Free {
     pub v: i32,
 }
 impl CppLess for Free {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_lt_0(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for Free {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_1(__lhs.clone(), __rhs.clone())
     }
 }
@@ -167,7 +186,7 @@ fn main_0() -> i32 {
             let mut __tmp_1 = { eqs.decay().begin() };
             let mut __tmp_2 = { eqs.decay().end() };
             let mut __it = (__tmp_1).clone();
-            while __it != __tmp_2 && !CppEq::equal(&__it.iter_deref(), &two.as_pointer()) {
+            while __it != __tmp_2 && !CppEq::equal(__it.iter_deref(), two.as_pointer().clone()) {
                 __it.iter_inc();
             }
             __it
@@ -181,7 +200,7 @@ fn main_0() -> i32 {
             let mut __tmp_3 = { eqs.decay().begin() };
             let mut __tmp_4 = { eqs.decay().end() };
             let mut __it = (__tmp_3).clone();
-            while __it != __tmp_4 && !CppEq::equal(&__it.iter_deref(), &nine.as_pointer()) {
+            while __it != __tmp_4 && !CppEq::equal(__it.iter_deref(), nine.as_pointer().clone()) {
                 __it.iter_inc();
             }
             __it
@@ -208,7 +227,7 @@ fn main_0() -> i32 {
             let mut __tmp_6 = { cmps.decay().begin() };
             let mut __tmp_7 = { cmps.decay().end() };
             let mut __it = (__tmp_6).clone();
-            while __it != __tmp_7 && !CppEq::equal(&__it.iter_deref(), &three.as_pointer()) {
+            while __it != __tmp_7 && !CppEq::equal(__it.iter_deref(), three.as_pointer().clone()) {
                 __it.iter_inc();
             }
             __it
@@ -232,7 +251,7 @@ fn main_0() -> i32 {
             let mut __tmp_9 = { frees.decay().begin() };
             let mut __tmp_10 = { frees.decay().end() };
             let mut __it = (__tmp_9).clone();
-            while __it != __tmp_10 && !CppEq::equal(&__it.iter_deref(), &ftwo.as_pointer()) {
+            while __it != __tmp_10 && !CppEq::equal(__it.iter_deref(), ftwo.as_pointer().clone()) {
                 __it.iter_inc();
             }
             __it
@@ -275,33 +294,5 @@ fn main_0() -> i32 {
             == 20)
     );
     return 0;
-}
-pub trait CmpImpl {
-    fn operator_cmp(&self, o: Ptr<Cmp>) -> std::cmp::Ordering;
-    fn operator_eq(&self, o: Ptr<Cmp>) -> bool;
-}
-impl CmpImpl for Ptr<Cmp> {
-    fn operator_cmp(&self, o: Ptr<Cmp>) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(&((*self).with(|__s| __s.v)), &(o.with(|__s| __s.v)));
-    }
-    fn operator_eq(&self, o: Ptr<Cmp>) -> bool {
-        return ({ (*self).with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
-}
-pub trait EqImpl {
-    fn operator_eq(&self, o: Ptr<Eq>) -> bool;
-}
-impl EqImpl for Ptr<Eq> {
-    fn operator_eq(&self, o: Ptr<Eq>) -> bool {
-        return ({ (*self).with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
-}
-pub trait LtImpl {
-    fn operator_lt(&self, o: Ptr<Lt>) -> bool;
-}
-impl LtImpl for Ptr<Lt> {
-    fn operator_lt(&self, o: Ptr<Lt>) -> bool {
-        return ({ (*self).with(|__s| __s.v) } < { o.with(|__s| __s.v) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

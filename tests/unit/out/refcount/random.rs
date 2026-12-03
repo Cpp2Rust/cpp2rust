@@ -40,6 +40,28 @@ pub struct Pair {
     #[array_len(2)]
     pub ap: Box<[Ptr<i32>]>,
 }
+impl Pair {
+    pub fn method(this: Ptr<Self>) {
+        field!(this, x).with_mut(|__v| __v.postfix_inc());
+        field!(this, y).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        array_elem!(this, a, 4).write(1);
+        this.with(|__s| __s.r.clone()).write(1);
+        field!(this, p).write(Ptr::<i32>::null());
+        field!(this, pair).write(Ptr::<Pair>::null());
+        array_elem!(this, ap, 0).write(Ptr::<i32>::null());
+    }
+    pub fn as_val(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.x);
+    }
+    pub fn as_ref(this: Ptr<Self>) -> Ptr<i32> {
+        return field_ptr!(this, x);
+    }
+    pub fn as_ptr(this: Ptr<Self>) -> Ptr<i32> {
+        return (field_ptr!(this, x));
+    }
+}
 impl Default for Pair {
     fn default() -> Self {
         {
@@ -245,10 +267,10 @@ fn main_0() -> i32 {
         x
     )
     .write(10);
-    ({ PairImpl::method(&y1.as_pointer()) });
+    ({ Pair::method(y1.as_pointer()) });
     (*y1.borrow_mut()).pair = (y2.as_pointer());
     (*y2.borrow_mut()).pair = (y3.as_pointer());
-    ({ PairImpl::method(&{ (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone())) });
+    ({ Pair::method({ (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone())) });
     let mut x: X1 = <X1>::default();
     let mut y: X1 = <X1>::default();
     let __rhs = (({ zero_0() }) + { (*y1.borrow()).x });
@@ -258,33 +280,5 @@ fn main_0() -> i32 {
     let mut ptr2ptr_1: Ptr<Ptr<i32>> = (px1.as_pointer());
     let mut ptr2ptr_2: Ptr<Ptr<Pair>> = (py1.as_pointer());
     return 0;
-}
-pub trait PairImpl {
-    fn method(&self);
-    fn as_val(&self) -> i32;
-    fn as_ref(&self) -> Ptr<i32>;
-    fn as_ptr(&self) -> Ptr<i32>;
-}
-impl PairImpl for Ptr<Pair> {
-    fn method(&self) {
-        field!((*self), x).with_mut(|__v| __v.postfix_inc());
-        field!((*self), y).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-        array_elem!((*self), a, 4).write(1);
-        (*self).with(|__s| __s.r.clone()).write(1);
-        field!((*self), p).write(Ptr::<i32>::null());
-        field!((*self), pair).write(Ptr::<Pair>::null());
-        array_elem!((*self), ap, 0).write(Ptr::<i32>::null());
-    }
-    fn as_val(&self) -> i32 {
-        return (*self).with(|__s| __s.x);
-    }
-    fn as_ref(&self) -> Ptr<i32> {
-        return field_ptr!((*self), x);
-    }
-    fn as_ptr(&self) -> Ptr<i32> {
-        return (field_ptr!((*self), x));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

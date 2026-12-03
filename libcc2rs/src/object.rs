@@ -68,7 +68,7 @@ pub struct DestroyGuard<'a, T: Destructible>(&'a Value<T>);
 impl<T: Destructible> Drop for DestroyGuard<'_, T> {
     #[inline(always)]
     fn drop(&mut self) {
-        T::destroy(&self.0.as_pointer())
+        T::destroy(self.0.as_pointer())
     }
 }
 
@@ -104,7 +104,7 @@ pub struct DestroyGuardUnsafe<T: DestructibleUnsafe>(*mut T);
 impl<T: DestructibleUnsafe> Drop for DestroyGuardUnsafe<T> {
     #[inline(always)]
     fn drop(&mut self) {
-        unsafe { DestructibleUnsafe::destroy(&mut *self.0) }
+        unsafe { DestructibleUnsafe::destroy(self.0) }
     }
 }
 
@@ -137,7 +137,7 @@ impl<T> GuardNoneUnsafe for LocalUnsafe<T> {}
 macro_rules! object {
     ($name:ident, $ty:ident :: $ctor:ident ($($arg:expr),* $(,)?)) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
-        <$crate::Ptr<$ty>>::$ctor(&$crate::AsPointer::<$ty>::as_pointer(&$name), $($arg),*);
+        $ty::$ctor($crate::AsPointer::<$ty>::as_pointer(&$name), $($arg),*);
         $crate::object!(@guard $name);
     };
     ($name:ident, $ty:ident ($($arg:expr),* $(,)?)) => {
@@ -146,7 +146,7 @@ macro_rules! object {
     ($name:ident, $ty:ty, |$this:ident| $init:expr) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
         {
-            let $this: &$crate::Ptr<$ty> = &$crate::AsPointer::<$ty>::as_pointer(&$name);
+            let $this: $crate::Ptr<$ty> = $crate::AsPointer::<$ty>::as_pointer(&$name);
             $init;
         }
         $crate::object!(@guard $name);
@@ -154,7 +154,7 @@ macro_rules! object {
     ($name:ident, $ty:ty, LvalueRef::bind($src:expr)) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
         $crate::CopyConstructible::copy_constructor(
-            &$crate::AsPointer::<$ty>::as_pointer(&$name),
+            $crate::AsPointer::<$ty>::as_pointer(&$name),
             $crate::LvalueRef::bind($src),
         );
         $crate::object!(@guard $name);
@@ -162,7 +162,7 @@ macro_rules! object {
     ($name:ident, $ty:ty, RvalueRef::bind($src:expr)) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
         $crate::MoveConstructible::move_constructor(
-            &$crate::AsPointer::<$ty>::as_pointer(&$name),
+            $crate::AsPointer::<$ty>::as_pointer(&$name),
             $crate::RvalueRef::bind($src),
         );
         $crate::object!(@guard $name);
@@ -170,7 +170,7 @@ macro_rules! object {
     ($name:ident, $ty:ty) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
         $crate::DefaultConstructible::default_constructor(
-            &$crate::AsPointer::<$ty>::as_pointer(&$name),
+            $crate::AsPointer::<$ty>::as_pointer(&$name),
         );
         $crate::object!(@guard $name);
     };
@@ -187,7 +187,7 @@ macro_rules! object_unsafe {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {
-            <$ty>::$ctor(&mut $name, $($arg),*)
+            <$ty>::$ctor(&raw mut $name, $($arg),*)
         };
         $crate::object_unsafe!(@guard $name);
     };
@@ -197,7 +197,7 @@ macro_rules! object_unsafe {
     ($name:ident, $ty:ty, |$this:ident| $init:expr) => {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         {
-            let $this: &mut $ty = &mut $name;
+            let $this: *mut $ty = &raw mut $name;
             $init;
         }
         $crate::object_unsafe!(@guard $name);
@@ -207,7 +207,7 @@ macro_rules! object_unsafe {
         #[allow(unused_unsafe)]
         unsafe {
             $crate::CopyConstructibleUnsafe::copy_constructor(
-                &mut $name,
+                &raw mut $name,
                 $crate::LvalueRefUnsafe::bind::<$ty>($src),
             )
         };
@@ -218,7 +218,7 @@ macro_rules! object_unsafe {
         #[allow(unused_unsafe)]
         unsafe {
             $crate::MoveConstructibleUnsafe::move_constructor(
-                &mut $name,
+                &raw mut $name,
                 $crate::RvalueRefUnsafe::bind::<$ty>($src),
             )
         };
@@ -228,7 +228,7 @@ macro_rules! object_unsafe {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {
-            $crate::DefaultConstructibleUnsafe::default_constructor(&mut $name)
+            $crate::DefaultConstructibleUnsafe::default_constructor(&raw mut $name)
         };
         $crate::object_unsafe!(@guard $name);
     };

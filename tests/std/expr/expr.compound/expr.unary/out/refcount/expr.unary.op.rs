@@ -58,8 +58,26 @@ pub struct p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMemb
     #[offset(0)]
     pub base: i32,
 }
+impl p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember {
+    pub fn add(
+        self_: Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+        mut amount: i32,
+    ) -> i32 {
+        return ({ self_.with(|__s| __s.base) } + { amount });
+    }
+}
 pub fn test_3() {
-    let mut function_pointer : FnPtr<fn(Ptr< p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember > ,i32 ,) -> i32 > = ( FnPtr::<fn(Ptr< p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember > ,i32 ,) -> i32 >::new(<Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember> as p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMemberImpl>::add) ) ;
+    let mut function_pointer: FnPtr<
+        fn(
+            Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+            i32,
+        ) -> i32,
+    > = (FnPtr::<
+        fn(
+            Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+            i32,
+        ) -> i32,
+    >::new(p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember::add));
     let object: Value<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember> =
         Rc::new(RefCell::new(
             p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember { base: 3 },
@@ -85,6 +103,14 @@ pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemb
     #[offset(0)]
     pub value: i32,
 }
+impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
+    pub fn parenthesized(this: Ptr<Self>) -> Ptr<i32> {
+        return (field_ptr!(this, value));
+    }
+    pub fn unqualified(this: Ptr<Self>) -> Ptr<i32> {
+        return (field_ptr!(this, value));
+    }
+}
 pub fn test_4() {
     let first: Value<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember> =
         Rc::new(RefCell::new(
@@ -95,8 +121,8 @@ pub fn test_4() {
             p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember { value: 4 },
         ));
     let mut p: Ptr<i32> = ({
-        p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemberImpl::parenthesized(
-            &first.as_pointer(),
+        p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::parenthesized(
+            first.as_pointer(),
         )
     });
     assert!(({ (p).clone() } == { (field_ptr!(first.as_pointer(), value)) }));
@@ -104,8 +130,8 @@ pub fn test_4() {
     assert!(({ (*first.borrow()).value } == 5));
     assert!(({ (*second.borrow()).value } == 4));
     let mut q: Ptr<i32> = ({
-        p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemberImpl::unqualified(
-            &second.as_pointer(),
+        p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::unqualified(
+            second.as_pointer(),
         )
     });
     assert!(({ (q).clone() } == { (field_ptr!(second.as_pointer(), value)) }));
@@ -122,36 +148,6 @@ fn main_0() -> i32 {
     ({ test_3() });
     ({ test_4() });
     return 0;
-}
-pub trait p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMemberImpl {
-    fn add(
-        self_: Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
-        amount: i32,
-    ) -> i32;
-}
-impl p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMemberImpl
-    for Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>
-{
-    fn add(
-        self_: Ptr<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
-        mut amount: i32,
-    ) -> i32 {
-        return ({ self_.with(|__s| __s.base) } + { amount });
-    }
-}
-pub trait p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemberImpl {
-    fn parenthesized(&self) -> Ptr<i32>;
-    fn unqualified(&self) -> Ptr<i32>;
-}
-impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemberImpl
-    for Ptr<p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember>
-{
-    fn parenthesized(&self) -> Ptr<i32> {
-        return (field_ptr!((*self), value));
-    }
-    fn unqualified(&self) -> Ptr<i32> {
-        return (field_ptr!((*self), value));
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = shared_0.with(|_| ());

@@ -28,8 +28,8 @@ pub struct NonTrivial {
     pub data: Vec<i32>,
 }
 impl DefaultConstructible for NonTrivial {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), data).write(Vec::new());
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, data).write(Vec::new());
     }
 }
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
@@ -69,8 +69,8 @@ pub struct NonCopyable {
     pub value: Option<Value<i32>>,
 }
 impl DefaultConstructible for NonCopyable {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), value).write(None);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, value).write(None);
     }
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}

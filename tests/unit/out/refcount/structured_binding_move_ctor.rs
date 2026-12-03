@@ -20,19 +20,23 @@ pub struct Movable {
     #[offset(4)]
     pub y: i32,
 }
+impl Movable {
+    pub fn construct(this: Ptr<Self>, mut x: i32, mut y: i32) {
+        field!(this, x).write(x);
+        field!(this, y).write(y);
+    }
+}
 impl CopyConstructible for Movable {
-    fn copy_constructor(this: &Ptr<Self>, other: LvalueRef<Const<Movable>>) {
-        let other = other.as_pointer();
-        field!((*this), x).write(other.with(|__s| __s.x));
-        field!((*this), y).write(other.with(|__s| __s.y));
+    fn copy_constructor(this: Ptr<Self>, other: Ptr<Movable>) {
+        field!(this, x).write(other.with(|__s| __s.x));
+        field!(this, y).write(other.with(|__s| __s.y));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl MoveConstructible for Movable {
-    fn move_constructor(this: &Ptr<Self>, other: RvalueRef<Movable>) {
-        let other = other.as_pointer();
-        field!((*this), x).write(other.with(|__s| __s.x));
-        field!((*this), y).write(other.with(|__s| __s.y));
+    fn move_constructor(this: Ptr<Self>, other: Ptr<Movable>) {
+        field!(this, x).write(other.with(|__s| __s.x));
+        field!(this, y).write(other.with(|__s| __s.y));
         field!(other, x).write(0);
         field!(other, y).write(0);
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
@@ -61,10 +65,19 @@ pub struct Holder {
     #[byte_size(24)]
     pub ys: Vec<i32>,
 }
+impl Holder {
+    pub fn extract(this: Ptr<Self>, __return: Ptr<Holder>) {
+        __return.write(Holder {
+            xs: field!(this, xs).with_mut(std::mem::take),
+            ys: field!(this, ys).with_mut(std::mem::take),
+        });
+        return;
+    }
+}
 impl DefaultConstructible for Holder {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), xs).write(Vec::new());
-        field!((*this), ys).write(Vec::new());
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, xs).write(Vec::new());
+        field!(this, ys).write(Vec::new());
     }
 }
 pub fn main() {
@@ -75,7 +88,7 @@ fn main_0() -> i32 {
     object!(m, Movable(3, 4));
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), RvalueRef::bind(m.as_pointer()));
+        ConstructFrom::construct_from(__v.as_pointer(), Moved(m.as_pointer()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));
@@ -90,7 +103,7 @@ fn main_0() -> i32 {
     }));
     let __decomp_3: Value<Holder> = Rc::new(RefCell::new({
         let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
-        ({ HolderImpl::extract(&h.as_pointer(), Ptr::clone(&__v.as_pointer())) });
+        ({ Holder::extract(h.as_pointer(), Ptr::clone(&__v.as_pointer())) });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!(({ ((*__decomp_3.borrow()).xs.len() == 3_usize) }));
@@ -100,27 +113,6 @@ fn main_0() -> i32 {
     assert!(({ (*h.borrow()).xs.is_empty() }));
     assert!(({ (*h.borrow()).ys.is_empty() }));
     return 0;
-}
-pub trait HolderImpl {
-    fn extract(&self, this: Ptr<Holder>);
-}
-impl HolderImpl for Ptr<Holder> {
-    fn extract(&self, this: Ptr<Holder>) {
-        this.write(Holder {
-            xs: field!((*self), xs).with_mut(std::mem::take),
-            ys: field!((*self), ys).with_mut(std::mem::take),
-        });
-        return;
-    }
-}
-pub trait MovableImpl {
-    fn construct(&self, x: i32, y: i32);
-}
-impl MovableImpl for Ptr<Movable> {
-    fn construct(&self, mut x: i32, mut y: i32) {
-        field!((*self), x).write(x);
-        field!((*self), y).write(y);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

@@ -27,8 +27,8 @@ thread_local!(
     static kX2_5: Value<i32> = Rc::new(RefCell::new(2));
 );
 pub fn from_local_class_6() -> i32 {
-    return (({ S_8Impl::get(&Rc::new(RefCell::new(<S_8>::default())).as_pointer()) })
-        + ({ S_8Impl::get(&Rc::new(RefCell::new(<S_8>::default())).as_pointer()) }));
+    return (({ S_8::get(Rc::new(RefCell::new(<S_8>::default())).as_pointer()) })
+        + ({ S_8::get(Rc::new(RefCell::new(<S_8>::default())).as_pointer()) }));
 }
 thread_local!(
     static x_7: Value<i32> = Rc::new(RefCell::new(3));
@@ -47,6 +47,11 @@ thread_local!(
 )]
 #[byte_size(1)]
 pub struct S_8 {}
+impl S_8 {
+    pub fn get(this: Ptr<Self>) -> i32 {
+        return (*(*x_7.with(Value::clone).borrow_mut()).prefix_inc());
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -56,13 +61,5 @@ fn main_0() -> i32 {
     assert!((({ from_local_class_6() }) == 9));
     assert!((({ from_local_class_6() }) == 13));
     return 0;
-}
-pub trait S_8Impl {
-    fn get(&self) -> i32;
-}
-impl S_8Impl for Ptr<S_8> {
-    fn get(&self) -> i32 {
-        return (*(*x_7.with(Value::clone).borrow_mut()).prefix_inc());
-    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -35,9 +35,15 @@ pub struct Holder {
     #[byte_size(8)]
     pub p: Pair,
 }
+impl Holder {
+    pub fn operator_assign_1(this: Ptr<Self>, o: Ptr<Pair>) -> Ptr<Holder> {
+        field!(this, p).write({ (*o.upgrade().deref()) });
+        return (this).clone();
+    }
+}
 impl DefaultConstructible for Holder {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), p).write(Pair { a: 0, b: 0 });
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, p).write(Pair { a: 0, b: 0 });
     }
 }
 impl Default for Holder {
@@ -59,8 +65,8 @@ pub struct Seven {
     pub v: i32,
 }
 impl DefaultConstructible for Seven {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), v).write(7);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(7);
     }
 }
 impl Default for Seven {
@@ -82,7 +88,7 @@ fn main_0() -> i32 {
     ({ f_0(Vec::from([1, 2, 3, 4])) });
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
     object!(h, Holder);
-    HolderImpl::operator_assign_1(&h.as_pointer(), p.as_pointer());
+    Holder::operator_assign_1(h.as_pointer(), p.as_pointer());
     assert!(({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2));
     assert!((({ sum_1(p.as_pointer(),) }) == 3));
     let mut sevens: [Seven; 4] = [<Seven>::default(); 4];
@@ -96,14 +102,5 @@ fn main_0() -> i32 {
         }
     }
     return 0;
-}
-pub trait HolderImpl {
-    fn operator_assign_1(&self, o: Ptr<Pair>) -> Ptr<Holder>;
-}
-impl HolderImpl for Ptr<Holder> {
-    fn operator_assign_1(&self, o: Ptr<Pair>) -> Ptr<Holder> {
-        field!((*self), p).write({ (*o.upgrade().deref()) });
-        return (*self).clone();
-    }
 }
 pub fn __cpp2rust_init_globals() {}

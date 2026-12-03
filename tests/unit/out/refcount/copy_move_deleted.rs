@@ -22,19 +22,22 @@ pub struct NoCopy {
     #[offset(0)]
     pub v: i32,
 }
+impl NoCopy {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
+    }
+}
 impl MoveConstructible for NoCopy {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<NoCopy>) {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
+    fn move_constructor(this: Ptr<Self>, o: Ptr<NoCopy>) {
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
 impl MoveAssignable for NoCopy {
-    fn move_assign(this: &Ptr<Self>, o: RvalueRef<NoCopy>) -> Ptr<NoCopy> {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
+    fn move_assign(this: Ptr<Self>, o: Ptr<NoCopy>) -> Ptr<NoCopy> {
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
-        return (*this).clone();
+        return (this).clone();
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable)]
@@ -44,23 +47,21 @@ pub struct PrivateCopy {
     pub v: i32,
 }
 impl DefaultConstructible for PrivateCopy {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), v).write(0);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(0);
     }
 }
 impl MoveConstructible for PrivateCopy {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<PrivateCopy>) {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
+    fn move_constructor(this: Ptr<Self>, o: Ptr<PrivateCopy>) {
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
 impl MoveAssignable for PrivateCopy {
-    fn move_assign(this: &Ptr<Self>, o: RvalueRef<PrivateCopy>) -> Ptr<PrivateCopy> {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
+    fn move_assign(this: Ptr<Self>, o: Ptr<PrivateCopy>) -> Ptr<PrivateCopy> {
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
-        return (*this).clone();
+        return (this).clone();
     }
 }
 impl Default for PrivateCopy {
@@ -68,7 +69,7 @@ impl Default for PrivateCopy {
         {
             {
                 let __v: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -81,8 +82,8 @@ pub struct Immovable {
     pub v: i32,
 }
 impl DefaultConstructible for Immovable {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), v).write(0);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(0);
     }
 }
 impl Default for Immovable {
@@ -90,7 +91,7 @@ impl Default for Immovable {
         {
             {
                 let __v: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -126,8 +127,8 @@ pub struct VecHolder {
     pub items: Vec<NoCopy>,
 }
 impl DefaultConstructible for VecHolder {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), items).write(Vec::new());
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, items).write(Vec::new());
     }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
@@ -142,17 +143,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(a, NoCopy(1));
-    object!(b, NoCopy, RvalueRef::bind(a.as_pointer()));
+    object!(b, NoCopy, Moved(a.as_pointer()));
     assert!(({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0));
-    assign!(a = RvalueRef(b));
+    assign!(a = Moved(b));
     assert!(({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0));
     ({ bump_0((a.as_pointer())) });
     assert!(({ (*a.borrow()).v } == 2));
     object!(p, PrivateCopy);
     (*p.borrow_mut()).v = 3;
-    object!(q, PrivateCopy, RvalueRef::bind(p.as_pointer()));
+    object!(q, PrivateCopy, Moved(p.as_pointer()));
     assert!(({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0));
-    assign!(p = RvalueRef(q));
+    assign!(p = Moved(q));
     assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
     object!(im, Immovable);
     (*im.borrow_mut()).v = 4;
@@ -162,37 +163,29 @@ fn main_0() -> i32 {
     let c: Value<Container> = Rc::new(RefCell::new(Container {
         inner: {
             let __v: Value<NoCopy> = Rc::new(RefCell::new(<NoCopy>::zero_init()));
-            NoCopyImpl::construct(&__v.as_pointer(), 6);
+            NoCopy::construct(__v.as_pointer(), 6);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         tag: 7,
     }));
-    object!(d, Container, RvalueRef::bind(c.as_pointer()));
+    object!(d, Container, Moved(c.as_pointer()));
     assert!(
         (({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
             && ({ (*c.borrow()).inner.v } == 0)
     );
     object!(h, VecHolder);
-    object!(h2, VecHolder, RvalueRef::bind(h.as_pointer()));
+    object!(h2, VecHolder, Moved(h.as_pointer()));
     assert!(({ ((*h2.borrow()).items.len() == 0_usize) }));
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
-    fn copy_assign(this: &Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self> {
+    fn copy_assign(this: Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }
 impl CopyConstructible for PrivateCopy {
-    fn copy_constructor(this: &Ptr<Self>, _: LvalueRef<Const<Self>>) {
+    fn copy_constructor(this: Ptr<Self>, _: Ptr<Self>) {
         unreachable!("PrivateCopy::copy_constructor is never defined")
-    }
-}
-pub trait NoCopyImpl {
-    fn construct(&self, v: i32);
-}
-impl NoCopyImpl for Ptr<NoCopy> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), v).write(v);
     }
 }
 pub fn __cpp2rust_init_globals() {}

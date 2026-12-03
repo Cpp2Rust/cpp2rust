@@ -21,8 +21,8 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub unsafe fn operator_eq(&self, o: *const P) -> bool {
-        return ((self.x) == ((*o).x));
+    pub unsafe fn operator_eq(this: *const Self, o: *const P) -> bool {
+        return (((*this).x) == ((*o).x));
     }
 }
 impl std::cmp::PartialEq for P {

@@ -39,9 +39,9 @@ pub struct Foo {
     pub b: Vec<i32>,
 }
 impl DefaultConstructibleUnsafe for Foo {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.a).write(Vec::new());
-        (&raw mut self.b).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).a).write(Vec::new());
+        (&raw mut (*this).b).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -61,8 +61,8 @@ pub struct Wrapped {
     pub v: i32,
 }
 impl Wrapped {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
     }
 }
 pub unsafe fn exchange_1(x: *mut Vec<i32>, y: *mut Vec<i32>) {

@@ -20,6 +20,14 @@ use std::rc::{Rc, Weak};
 )]
 #[byte_size(1)]
 pub struct TestAllocator_int_ {}
+impl TestAllocator_int_ {
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<i32> {
+        return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
+    }
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<i32>, mut _a1: usize) {
+        p.delete();
+    }
+}
 #[derive(
     Copy,
     Clone,
@@ -34,6 +42,14 @@ pub struct TestAllocator_int_ {}
 )]
 #[byte_size(1)]
 pub struct TestAllocator_double_ {}
+impl TestAllocator_double_ {
+    pub fn allocate(this: Ptr<Self>, mut n: usize) -> Ptr<f64> {
+        return Ptr::alloc_array((0..n).map(|_| 0_f64).collect::<Box<[f64]>>());
+    }
+    pub fn deallocate(this: Ptr<Self>, mut p: Ptr<f64>, mut _a1: usize) {
+        p.delete();
+    }
+}
 pub fn copy_0(mut copy_vector: Vec<i32>) {}
 pub fn fn_1(v: Ptr<Vec<i32>>, v3: Vec<i32>) {
     let v3: Value<Vec<i32>> = Rc::new(RefCell::new(v3));
@@ -460,29 +476,5 @@ fn main_0() -> i32 {
         })
     );
     return 0;
-}
-pub trait TestAllocator_double_Impl {
-    fn allocate(&self, n: usize) -> Ptr<f64>;
-    fn deallocate(&self, p: Ptr<f64>, _a1: usize);
-}
-impl TestAllocator_double_Impl for Ptr<TestAllocator_double_> {
-    fn allocate(&self, mut n: usize) -> Ptr<f64> {
-        return Ptr::alloc_array((0..n).map(|_| 0_f64).collect::<Box<[f64]>>());
-    }
-    fn deallocate(&self, mut p: Ptr<f64>, mut _a1: usize) {
-        p.delete();
-    }
-}
-pub trait TestAllocator_int_Impl {
-    fn allocate(&self, n: usize) -> Ptr<i32>;
-    fn deallocate(&self, p: Ptr<i32>, _a1: usize);
-}
-impl TestAllocator_int_Impl for Ptr<TestAllocator_int_> {
-    fn allocate(&self, mut n: usize) -> Ptr<i32> {
-        return Ptr::alloc_array((0..n).map(|_| 0_i32).collect::<Box<[i32]>>());
-    }
-    fn deallocate(&self, mut p: Ptr<i32>, mut _a1: usize) {
-        p.delete();
-    }
 }
 pub fn __cpp2rust_init_globals() {}

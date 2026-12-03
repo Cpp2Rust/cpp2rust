@@ -27,12 +27,12 @@ pub struct Outer {
     pub values: Vec<i32>,
 }
 impl DefaultConstructible for Outer {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), values).write(Vec::new());
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, values).write(Vec::new());
     }
 }
-pub fn make_0(this: Ptr<Outer>) {
-    this.write(Outer {
+pub fn make_0(__return: Ptr<Outer>) {
+    __return.write(Outer {
         values: Vec::from([1, 2, 3, 4]),
     });
     return;
@@ -56,6 +56,11 @@ pub struct H {
     #[offset(0)]
     pub last: i32,
 }
+impl H {
+    pub fn construct(this: Ptr<Self>, values: Ptr<Vec<i32>>) {
+        field!(this, last).write((index!(values, 3_usize).read()));
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -63,8 +68,8 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(h, H, |h| {
         let __tmp_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-        HImpl::construct(
-            h,
+        H::construct(
+            h.clone(),
             (match {
                 ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
                 __tmp_1.as_pointer()
@@ -75,13 +80,5 @@ fn main_0() -> i32 {
     });
     printf!(b"%d\n", { (*h.borrow()).last });
     return 0;
-}
-pub trait HImpl {
-    fn construct(&self, values: Ptr<Vec<i32>>);
-}
-impl HImpl for Ptr<H> {
-    fn construct(&self, values: Ptr<Vec<i32>>) {
-        field!((*self), last).write((index!(values, 3_usize).read()));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

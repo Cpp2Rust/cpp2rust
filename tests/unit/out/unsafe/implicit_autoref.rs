@@ -23,8 +23,8 @@ pub struct Holder {
     pub v: Vec<i32>,
 }
 impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.v).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).v).write(Vec::new());
     }
 }
 pub unsafe fn write_through_0(mut p: *mut i32) {

@@ -22,9 +22,9 @@ pub struct S {
     pub b: i32,
 }
 impl S {
-    pub unsafe fn construct(&mut self, mut a: i32, mut b: i32) {
-        (&raw mut self.a).write(a);
-        (&raw mut self.b).write(b);
+    pub unsafe fn construct(this: *mut Self, mut a: i32, mut b: i32) {
+        (&raw mut (*this).a).write(a);
+        (&raw mut (*this).b).write(b);
     }
 }
 pub fn main() {

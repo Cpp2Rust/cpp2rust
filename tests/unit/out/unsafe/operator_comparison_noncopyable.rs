@@ -27,8 +27,8 @@ pub struct S {
     data_: i32,
 }
 impl S {
-    pub unsafe fn construct(&mut self, mut data: i32) {
-        (&raw mut self.data_).write(data);
+    pub unsafe fn construct(this: *mut Self, mut data: i32) {
+        (&raw mut (*this).data_).write(data);
     }
 }
 impl std::cmp::Ord for S {

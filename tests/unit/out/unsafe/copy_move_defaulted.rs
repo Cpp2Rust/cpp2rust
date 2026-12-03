@@ -41,14 +41,14 @@ pub struct Explicit {
     pub arr: [i32; 2],
 }
 impl Explicit {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
-        (&raw mut self.inner).write(Inner { x: ((v) * (10)) });
-        (&raw mut self.arr).write([v, ((v) + (1))]);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
+        (&raw mut (*this).inner).write(Inner { x: ((v) * (10)) });
+        (&raw mut (*this).arr).write([v, ((v) + (1))]);
     }
 }
 impl DestructibleUnsafe for Explicit {
-    unsafe fn destroy(&mut self) {}
+    unsafe fn destroy(this: *mut Self) {}
 }
 #[repr(C)]
 #[derive(
@@ -86,26 +86,24 @@ pub struct DefaultCopyUserMove {
     pub v: i32,
 }
 impl DefaultCopyUserMove {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
     }
 }
 impl MoveConstructibleUnsafe for DefaultCopyUserMove {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<DefaultCopyUserMove>) {
-        let o = (o.as_ptr() as *mut DefaultCopyUserMove);
-        (&raw mut self.v).write((*o).v);
+    unsafe fn move_constructor(this: *mut Self, o: *mut DefaultCopyUserMove) {
+        (&raw mut (*this).v).write((*o).v);
         (*o).v = 0;
     }
 }
 impl MoveAssignableUnsafe for DefaultCopyUserMove {
     unsafe fn move_assign(
-        &mut self,
-        o: RvalueRefUnsafe<DefaultCopyUserMove>,
+        this: *mut Self,
+        o: *mut DefaultCopyUserMove,
     ) -> *mut DefaultCopyUserMove {
-        let o = (o.as_ptr() as *mut DefaultCopyUserMove);
-        self.v = (*o).v;
+        (*this).v = (*o).v;
         (*o).v = 0;
-        return &mut (*(self as *mut DefaultCopyUserMove));
+        return &mut (*this);
     }
 }
 #[repr(C)]
@@ -124,24 +122,22 @@ pub struct UserCopyDefaultMove {
     pub v: i32,
 }
 impl UserCopyDefaultMove {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
     }
 }
 impl CopyConstructibleUnsafe for UserCopyDefaultMove {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<UserCopyDefaultMove>>) {
-        let o = (o.as_ptr() as *const UserCopyDefaultMove);
-        (&raw mut self.v).write((((*o).v) + (100)));
+    unsafe fn copy_constructor(this: *mut Self, o: *const UserCopyDefaultMove) {
+        (&raw mut (*this).v).write((((*o).v) + (100)));
     }
 }
 impl CopyAssignableUnsafe for UserCopyDefaultMove {
     unsafe fn copy_assign(
-        &mut self,
-        o: LvalueRefUnsafe<Const<UserCopyDefaultMove>>,
+        this: *mut Self,
+        o: *const UserCopyDefaultMove,
     ) -> *mut UserCopyDefaultMove {
-        let o = (o.as_ptr() as *const UserCopyDefaultMove);
-        self.v = (((*o).v) + (100));
-        return &mut (*(self as *mut UserCopyDefaultMove));
+        (*this).v = (((*o).v) + (100));
+        return &mut (*this);
     }
 }
 #[repr(C)]
@@ -163,14 +159,14 @@ pub struct Buffer {
     pub arr: [i32; 2],
 }
 impl Buffer {
-    pub unsafe fn construct(&mut self, mut n: i32) {
-        (&raw mut self.data).write(Vec::from_fn((n as usize), |_| {
+    pub unsafe fn construct(this: *mut Self, mut n: i32) {
+        (&raw mut (*this).data).write(Vec::from_fn((n as usize), |_| {
             copy_constructed_unsafe(&mut n)
         }));
-        (&raw mut self.rows).write(Vec::new());
-        (&raw mut self.n).write(n);
-        (&raw mut self.arr).write([n, ((n) + (1))]);
-        self.rows.push_copied(&mut self.data);
+        (&raw mut (*this).rows).write(Vec::new());
+        (&raw mut (*this).n).write(n);
+        (&raw mut (*this).arr).write([n, ((n) + (1))]);
+        (*this).rows.push_copied(&mut (*this).data);
     }
 }
 #[repr(C)]
@@ -190,11 +186,11 @@ pub struct Owner {
     pub p: Option<Box<i32>>,
 }
 impl DefaultConstructibleUnsafe for Owner {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.data).write(Vec::new());
-        (&raw mut self.n).write(0_i32);
-        (&raw mut self.arr).write([0_i32; 2]);
-        (&raw mut self.p).write(None);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).data).write(Vec::new());
+        (&raw mut (*this).n).write(0_i32);
+        (&raw mut (*this).arr).write([0_i32; 2]);
+        (&raw mut (*this).p).write(None);
     }
 }
 #[repr(C)]
@@ -214,8 +210,8 @@ pub struct Copyable {
     pub data: Vec<i32>,
 }
 impl DefaultConstructibleUnsafe for Copyable {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.data).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).data).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -236,10 +232,10 @@ pub struct Holder {
     pub p: Option<Box<i32>>,
 }
 impl Holder {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.inner).write(Inner { x: v });
-        Explicit::construct(&mut self.e, v);
-        (&raw mut self.p).write(None);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).inner).write(Inner { x: v });
+        Explicit::construct(&raw mut (*this).e, v);
+        (&raw mut (*this).p).write(None);
     }
 }
 pub unsafe fn same_0(a: *const Explicit, b: *const Explicit) -> bool {
@@ -253,22 +249,20 @@ pub struct SeesThis {
     pub self_: *mut SeesThis,
 }
 impl CopyAssignableUnsafe for SeesThis {
-    unsafe fn copy_assign(&mut self, _a0: LvalueRefUnsafe<Const<SeesThis>>) -> *mut SeesThis {
-        let _a0 = (_a0.as_ptr() as *const SeesThis);
-        self.self_ = (self as *mut SeesThis);
-        return &mut (*(self as *mut SeesThis));
+    unsafe fn copy_assign(this: *mut Self, _a0: *const SeesThis) -> *mut SeesThis {
+        (*this).self_ = this;
+        return &mut (*this);
     }
 }
 impl MoveAssignableUnsafe for SeesThis {
-    unsafe fn move_assign(&mut self, _a0: RvalueRefUnsafe<SeesThis>) -> *mut SeesThis {
-        let _a0 = (_a0.as_ptr() as *mut SeesThis);
-        self.self_ = (self as *mut SeesThis);
-        return &mut (*(self as *mut SeesThis));
+    unsafe fn move_assign(this: *mut Self, _a0: *mut SeesThis) -> *mut SeesThis {
+        (*this).self_ = this;
+        return &mut (*this);
     }
 }
 impl DefaultConstructibleUnsafe for SeesThis {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.self_).write(std::ptr::null_mut());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).self_).write(std::ptr::null_mut());
     }
 }
 impl Default for SeesThis {
@@ -288,9 +282,9 @@ pub struct HasSeesThis {
     pub v: Vec<i32>,
 }
 impl DefaultConstructibleUnsafe for HasSeesThis {
-    unsafe fn default_constructor(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.s);
-        (&raw mut self.v).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).s);
+        (&raw mut (*this).v).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -300,24 +294,22 @@ pub struct Counted_int_ {
     pub moves: i32,
 }
 impl DefaultConstructibleUnsafe for Counted_int_ {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.v).write(0_i32);
-        (&raw mut self.moves).write(0);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).v).write(0_i32);
+        (&raw mut (*this).moves).write(0);
     }
 }
 impl MoveConstructibleUnsafe for Counted_int_ {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Counted_int_>) {
-        let o = (o.as_ptr() as *mut Counted_int_);
-        (&raw mut self.v).write((*o).v);
-        (&raw mut self.moves).write((((*o).moves) + (1)));
+    unsafe fn move_constructor(this: *mut Self, o: *mut Counted_int_) {
+        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*this).moves).write((((*o).moves) + (1)));
     }
 }
 impl MoveAssignableUnsafe for Counted_int_ {
-    unsafe fn move_assign(&mut self, o: RvalueRefUnsafe<Counted_int_>) -> *mut Counted_int_ {
-        let o = (o.as_ptr() as *mut Counted_int_);
-        self.v = (*o).v;
-        self.moves = (((*o).moves) + (1));
-        return &mut (*(self as *mut Counted_int_));
+    unsafe fn move_assign(this: *mut Self, o: *mut Counted_int_) -> *mut Counted_int_ {
+        (*this).v = (*o).v;
+        (*this).moves = (((*o).moves) + (1));
+        return &mut (*this);
     }
 }
 impl Default for Counted_int_ {
@@ -340,9 +332,9 @@ pub struct HasCounted {
     pub w: Vec<i32>,
 }
 impl DefaultConstructibleUnsafe for HasCounted {
-    unsafe fn default_constructor(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.c);
-        (&raw mut self.w).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).c);
+        (&raw mut (*this).w).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -355,44 +347,37 @@ pub struct CtorSeesThis {
     pub id: i32,
 }
 impl CtorSeesThis {
-    pub unsafe fn construct_1(&mut self, mut id: i32) {
-        DefaultConstructibleUnsafe::default_constructor(&mut *self);
-        self.id = id;
+    pub unsafe fn construct_1(this: *mut Self, mut id: i32) {
+        DefaultConstructibleUnsafe::default_constructor(this);
+        (*this).id = id;
     }
 }
 impl DefaultConstructibleUnsafe for CtorSeesThis {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.self_).write((self as *mut CtorSeesThis));
-        (&raw mut self.id).write(0);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).self_).write(this);
+        (&raw mut (*this).id).write(0);
     }
 }
 impl CopyConstructibleUnsafe for CtorSeesThis {
-    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<CtorSeesThis>>) {
-        let _a0 = (_a0.as_ptr() as *const CtorSeesThis);
-        (&raw mut self.self_).write((self as *mut CtorSeesThis));
-        (&raw mut self.id).write(0);
+    unsafe fn copy_constructor(this: *mut Self, _a0: *const CtorSeesThis) {
+        (&raw mut (*this).self_).write(this);
+        (&raw mut (*this).id).write(0);
     }
 }
 impl MoveConstructibleUnsafe for CtorSeesThis {
-    unsafe fn move_constructor(&mut self, _a0: RvalueRefUnsafe<CtorSeesThis>) {
-        let _a0 = (_a0.as_ptr() as *mut CtorSeesThis);
-        (&raw mut self.self_).write((self as *mut CtorSeesThis));
-        (&raw mut self.id).write(0);
+    unsafe fn move_constructor(this: *mut Self, _a0: *mut CtorSeesThis) {
+        (&raw mut (*this).self_).write(this);
+        (&raw mut (*this).id).write(0);
     }
 }
 impl CopyAssignableUnsafe for CtorSeesThis {
-    unsafe fn copy_assign(
-        &mut self,
-        _a0: LvalueRefUnsafe<Const<CtorSeesThis>>,
-    ) -> *mut CtorSeesThis {
-        let _a0 = (_a0.as_ptr() as *const CtorSeesThis);
-        return &mut (*(self as *mut CtorSeesThis));
+    unsafe fn copy_assign(this: *mut Self, _a0: *const CtorSeesThis) -> *mut CtorSeesThis {
+        return &mut (*this);
     }
 }
 impl MoveAssignableUnsafe for CtorSeesThis {
-    unsafe fn move_assign(&mut self, _a0: RvalueRefUnsafe<CtorSeesThis>) -> *mut CtorSeesThis {
-        let _a0 = (_a0.as_ptr() as *mut CtorSeesThis);
-        return &mut (*(self as *mut CtorSeesThis));
+    unsafe fn move_assign(this: *mut Self, _a0: *mut CtorSeesThis) -> *mut CtorSeesThis {
+        return &mut (*this);
     }
 }
 impl Default for CtorSeesThis {
@@ -400,7 +385,7 @@ impl Default for CtorSeesThis {
         unsafe {
             {
                 let mut __v: CtorSeesThis = <CtorSeesThis>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }
@@ -421,9 +406,9 @@ pub struct HasCtorSeesThis {
     pub v: Vec<i32>,
 }
 impl DefaultConstructibleUnsafe for HasCtorSeesThis {
-    unsafe fn default_constructor(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.x);
-        (&raw mut self.v).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).x);
+        (&raw mut (*this).v).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -436,9 +421,9 @@ pub struct InitsCtorSeesThis {
     pub y: CtorSeesThis,
 }
 impl DefaultConstructibleUnsafe for InitsCtorSeesThis {
-    unsafe fn default_constructor(&mut self) {
-        CtorSeesThis::construct_1(&mut self.x, 1);
-        CtorSeesThis::construct_1(&mut self.y, 2);
+    unsafe fn default_constructor(this: *mut Self) {
+        CtorSeesThis::construct_1(&raw mut (*this).x, 1);
+        CtorSeesThis::construct_1(&raw mut (*this).y, 2);
     }
 }
 impl Default for InitsCtorSeesThis {
@@ -446,7 +431,7 @@ impl Default for InitsCtorSeesThis {
         unsafe {
             {
                 let mut __v: InitsCtorSeesThis = <InitsCtorSeesThis>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }
@@ -468,22 +453,21 @@ pub struct OutOfLineDefaulted {
     pub v: i32,
 }
 impl OutOfLineDefaulted {
-    pub unsafe fn construct(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.x);
-        (&raw mut self.v).write(1);
+    pub unsafe fn construct(this: *mut Self) {
+        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).x);
+        (&raw mut (*this).v).write(1);
     }
 }
 impl CopyConstructibleUnsafe for OutOfLineDefaulted {
-    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<OutOfLineDefaulted>>) {
-        let _a0 = (_a0.as_ptr() as *const OutOfLineDefaulted);
-        CopyConstructibleUnsafe::copy_constructor(&mut self.x, LvalueRefUnsafe::bind(&(*_a0).x));
-        (&raw mut self.v).write((*_a0).v);
+    unsafe fn copy_constructor(this: *mut Self, _a0: *const OutOfLineDefaulted) {
+        ConstructFromUnsafe::construct_from(&raw mut (*this).x, &(*_a0).x);
+        (&raw mut (*this).v).write((*_a0).v);
     }
 }
 impl DefaultConstructibleUnsafe for OutOfLineDefaulted {
-    unsafe fn default_constructor(&mut self) {
+    unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            OutOfLineDefaulted::construct(&mut *self);
+            OutOfLineDefaulted::construct(this);
         }
     }
 }
@@ -492,7 +476,7 @@ impl Default for OutOfLineDefaulted {
         unsafe {
             {
                 let mut __v: OutOfLineDefaulted = <OutOfLineDefaulted>::zero_init();
-                OutOfLineDefaulted::construct(&mut __v);
+                OutOfLineDefaulted::construct(&raw mut __v);
                 __v
             }
         }
@@ -507,10 +491,10 @@ pub struct OutOfLineAssign {
     pub w: Vec<i32>,
 }
 impl DefaultConstructibleUnsafe for OutOfLineAssign {
-    unsafe fn default_constructor(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.s);
-        (&raw mut self.v).write(1);
-        (&raw mut self.w).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).s);
+        (&raw mut (*this).v).write(1);
+        (&raw mut (*this).w).write(Vec::new());
     }
 }
 impl Default for OutOfLineAssign {
@@ -525,37 +509,29 @@ impl Default for OutOfLineAssign {
     }
 }
 impl CopyAssignableUnsafe for OutOfLineAssign {
-    unsafe fn copy_assign(
-        &mut self,
-        _a0: LvalueRefUnsafe<Const<OutOfLineAssign>>,
-    ) -> *mut OutOfLineAssign {
-        let _a0 = (_a0.as_ptr() as *const OutOfLineAssign);
+    unsafe fn copy_assign(this: *mut Self, _a0: *const OutOfLineAssign) -> *mut OutOfLineAssign {
         (unsafe {
             let _arg0: *const SeesThis = &(*_a0).s;
-            assign_unsafe!(self.s = *_arg0)
+            assign_unsafe!((*this).s = *_arg0)
         });
-        self.v = (*_a0).v;
+        (*this).v = (*_a0).v;
         {
-            self.w.copy_assign(LvalueRefUnsafe::bind(&(*_a0).w));
+            AssignFromUnsafe::assign_from(&raw mut (*this).w, &(*_a0).w);
         };
-        return &mut (*(self as *mut OutOfLineAssign));
+        return &mut (*this);
     }
 }
 impl MoveAssignableUnsafe for OutOfLineAssign {
-    unsafe fn move_assign(
-        &mut self,
-        _a0: RvalueRefUnsafe<OutOfLineAssign>,
-    ) -> *mut OutOfLineAssign {
-        let _a0 = (_a0.as_ptr() as *mut OutOfLineAssign);
+    unsafe fn move_assign(this: *mut Self, _a0: *mut OutOfLineAssign) -> *mut OutOfLineAssign {
         (unsafe {
             let _arg0: *mut SeesThis = &mut (*_a0).s;
-            assign_unsafe!(self.s = RvalueRefUnsafe(*_arg0))
+            assign_unsafe!((*this).s = Moved(*_arg0))
         });
-        self.v = (*_a0).v;
+        (*this).v = (*_a0).v;
         {
-            self.w = std::mem::take(&mut (*_a0).w);
+            (*this).w = std::mem::take(&mut (*_a0).w);
         };
-        return &mut (*(self as *mut OutOfLineAssign));
+        return &mut (*this);
     }
 }
 pub fn main() {
@@ -568,15 +544,15 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(a, Explicit(1));
     let mut b: Explicit = a.clone();
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
-        DestructibleUnsafe::destroy(&mut *__p)
+        DestructibleUnsafe::destroy(__p)
     });
     let mut c: Explicit = a.clone();
     let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
-        DestructibleUnsafe::destroy(&mut *__p)
+        DestructibleUnsafe::destroy(__p)
     });
     let mut d: Explicit = a.clone();
     let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
-        DestructibleUnsafe::destroy(&mut *__p)
+        DestructibleUnsafe::destroy(__p)
     });
     assert!(
         ((unsafe { same_0(&b, &a,) }) && (unsafe { same_0(&c, &a,) }))
@@ -585,7 +561,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(e, Explicit(2));
     object_unsafe!(f, Explicit(3));
     assign_unsafe!(e = b);
-    assign_unsafe!(f = RvalueRefUnsafe(c));
+    assign_unsafe!(f = Moved(c));
     assert!((unsafe { same_0(&e, &b,) }) && (unsafe { same_0(&f, &c,) }));
     object_unsafe!(g, Explicit(4));
     assign_unsafe!(g = (*assign_unsafe!(e = f)));
@@ -610,7 +586,7 @@ unsafe fn main_0() -> i32 {
     vec_.push_copied(&mut b);
     match ((&mut {
         let mut __v: Explicit = <Explicit>::zero_init();
-        Explicit::construct(&mut __v, 9);
+        Explicit::construct(&raw mut __v, 9);
         __v
     } as *mut Explicit),)
     {
@@ -619,30 +595,30 @@ unsafe fn main_0() -> i32 {
     assert!(((vec_[(0_usize)].v) == (1)) && ((vec_[(1_usize)].v) == (9)));
     object_unsafe!(m, DefaultCopyUserMove(7));
     let mut m1: DefaultCopyUserMove = m;
-    object_unsafe!(m2, DefaultCopyUserMove, RvalueRefUnsafe::bind(&mut m));
+    object_unsafe!(m2, DefaultCopyUserMove, Moved(&mut m));
     assert!((((m1.v) == (7)) && ((m2.v) == (7))) && ((m.v) == (0)));
     object_unsafe!(m3, DefaultCopyUserMove(1));
     object_unsafe!(m4, DefaultCopyUserMove(1));
     assign_unsafe!(m3 = m1);
-    assign_unsafe!(m4 = RvalueRefUnsafe(m1));
+    assign_unsafe!(m4 = Moved(m1));
     assert!((((m3.v) == (7)) && ((m4.v) == (7))) && ((m1.v) == (0)));
     object_unsafe!(u, UserCopyDefaultMove(8));
-    object_unsafe!(u1, UserCopyDefaultMove, LvalueRefUnsafe::bind(&u));
-    object_unsafe!(u2, UserCopyDefaultMove, RvalueRefUnsafe::bind(&mut u));
+    object_unsafe!(u1, UserCopyDefaultMove, &u);
+    object_unsafe!(u2, UserCopyDefaultMove, Moved(&mut u));
     assert!((((u1.v) == (108)) && ((u2.v) == (8))) && ((u.v) == (8)));
     object_unsafe!(u3, UserCopyDefaultMove(1));
     object_unsafe!(u4, UserCopyDefaultMove(1));
     assign_unsafe!(u3 = u2);
-    assign_unsafe!(u4 = RvalueRefUnsafe(u2));
+    assign_unsafe!(u4 = Moved(u2));
     assert!(((u3.v) == (108)) && ((u4.v) == (8)));
     object_unsafe!(p, Buffer(3));
-    object_unsafe!(q, Buffer, RvalueRefUnsafe::bind(&mut p));
+    object_unsafe!(q, Buffer, Moved(&mut p));
     assert!(
         ((((q.n) == (3)) && ((q.data.len()) == (3_usize))) && ((q.data[(2_usize)]) == (3)))
             && (p.data.is_empty())
     );
     object_unsafe!(r, Buffer(1));
-    assign_unsafe!(r = RvalueRefUnsafe(q));
+    assign_unsafe!(r = Moved(q));
     assert!(
         ((((r.n) == (3)) && ((r.data.len()) == (3_usize))) && ((r.arr[(1) as usize]) == (4)))
             && (q.data.is_empty())
@@ -657,10 +633,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = {
             {
                 let mut __v: Buffer = <Buffer>::zero_init();
-                MoveConstructibleUnsafe::move_constructor(
-                    &mut __v,
-                    RvalueRefUnsafe::bind(&mut bufs[(0_usize)]),
-                );
+                ConstructFromUnsafe::construct_from(&raw mut __v, Moved(&mut bufs[(0_usize)]));
                 __v
             }
         };
@@ -686,7 +659,7 @@ unsafe fn main_0() -> i32 {
             Some(Box::from_raw(_a0))
         }
     };
-    object_unsafe!(o2, Owner, RvalueRefUnsafe::bind(&mut o1));
+    object_unsafe!(o2, Owner, Moved(&mut o1));
     assert!(
         ((((o2.n) == (5)) && ((o2.data.len()) == (1_usize))) && ((o2.arr[(1) as usize]) == (6)))
             && ((*o2
@@ -704,7 +677,7 @@ unsafe fn main_0() -> i32 {
             .is_null())
     );
     object_unsafe!(o3, Owner);
-    assign_unsafe!(o3 = RvalueRefUnsafe(o2));
+    assign_unsafe!(o3 = Moved(o2));
     assert!(
         ((((o3.n) == (5)) && ((o3.data[(0_usize)]) == (5))) && ((o3.arr[(0) as usize]) == (5)))
             && ((*o3
@@ -725,11 +698,11 @@ unsafe fn main_0() -> i32 {
         data: Vec::from([1, 2]),
     };
     let mut c2: Copyable = c1.clone();
-    object_unsafe!(c3, Copyable, RvalueRefUnsafe::bind(&mut c1));
+    object_unsafe!(c3, Copyable, Moved(&mut c1));
     assert!(((c2.data.len()) == (2_usize)) && ((c3.data.len()) == (2_usize)));
     assert!(c1.data.is_empty());
     object_unsafe!(c4, Copyable);
-    assign_unsafe!(c4 = RvalueRefUnsafe(c3));
+    assign_unsafe!(c4 = Moved(c3));
     assert!(((c4.data[(1_usize)]) == (2)) && (c3.data.is_empty()));
     object_unsafe!(h1, Holder(4));
     {
@@ -740,7 +713,7 @@ unsafe fn main_0() -> i32 {
             Some(Box::from_raw(_a0))
         }
     };
-    object_unsafe!(h2, Holder, RvalueRefUnsafe::bind(&mut h1));
+    object_unsafe!(h2, Holder, Moved(&mut h1));
     assert!(
         ((((h2.inner.x) == (4)) && ((h2.e.v) == (4)))
             && ((*h2
@@ -755,7 +728,7 @@ unsafe fn main_0() -> i32 {
             .is_null())
     );
     object_unsafe!(h3, Holder(1));
-    assign_unsafe!(h3 = RvalueRefUnsafe(h2));
+    assign_unsafe!(h3 = Moved(h2));
     assert!(
         ((((h3.inner.x) == (4)) && ((h3.e.arr[(1) as usize]) == (5)))
             && ((*h3
@@ -772,30 +745,30 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(t1, HasSeesThis);
     object_unsafe!(t2, HasSeesThis);
     object_unsafe!(t3, HasSeesThis);
-    assign_unsafe!(t2 = RvalueRefUnsafe(t1));
+    assign_unsafe!(t2 = Moved(t1));
     assert!(((t2.s.self_) == (&mut t2.s as *mut SeesThis)));
     assign_unsafe!(t3 = t2);
     assert!(((t3.s.self_) == (&mut t3.s as *mut SeesThis)));
     object_unsafe!(k1, HasCounted);
-    object_unsafe!(k2, HasCounted, RvalueRefUnsafe::bind(&mut k1));
+    object_unsafe!(k2, HasCounted, Moved(&mut k1));
     assert!(((k2.c.moves) == (1)));
     object_unsafe!(k3, HasCounted);
-    assign_unsafe!(k3 = RvalueRefUnsafe(k2));
+    assign_unsafe!(k3 = Moved(k2));
     assert!(((k3.c.moves) == (2)));
     {
         object_unsafe!(d, CtorSeesThis);
         assert!(((d.self_) == (&mut d as *mut CtorSeesThis)));
-        object_unsafe!(e, CtorSeesThis, LvalueRefUnsafe::bind(&d));
+        object_unsafe!(e, CtorSeesThis, &d);
         assert!(((e.self_) == (&mut e as *mut CtorSeesThis)));
         object_unsafe!(f, CtorSeesThis::construct_1(3));
         assert!(((f.self_) == (&mut f as *mut CtorSeesThis)) && ((f.id) == (3)));
         object_unsafe!(h1, HasCtorSeesThis);
         assert!(((h1.x.self_) == (&mut h1.x as *mut CtorSeesThis)));
-        object_unsafe!(h2, HasCtorSeesThis, LvalueRefUnsafe::bind(&h1));
+        object_unsafe!(h2, HasCtorSeesThis, &h1);
         assert!(((h2.x.self_) == (&mut h2.x as *mut CtorSeesThis)));
-        object_unsafe!(h3, HasCtorSeesThis, RvalueRefUnsafe::bind(&mut h1));
+        object_unsafe!(h3, HasCtorSeesThis, Moved(&mut h1));
         assert!(((h3.x.self_) == (&mut h3.x as *mut CtorSeesThis)));
-        assign_unsafe!(h2 = RvalueRefUnsafe(h3));
+        assign_unsafe!(h2 = Moved(h3));
         assert!(((h2.x.self_) == (&mut h2.x as *mut CtorSeesThis)));
         assign_unsafe!(h2 = h1);
         assert!(((h2.x.self_) == (&mut h2.x as *mut CtorSeesThis)));
@@ -804,7 +777,7 @@ unsafe fn main_0() -> i32 {
         assert!(((i.y.self_) == (&mut i.y as *mut CtorSeesThis)) && ((i.y.id) == (2)));
         let mut p: *mut CtorSeesThis = {
             let __p: *mut CtorSeesThis = Box::leak(Box::new(<CtorSeesThis>::zero_init()));
-            CtorSeesThis::construct_1(&mut *__p, 4);
+            CtorSeesThis::construct_1(__p, 4);
             __p
         };
         assert!((((*p).self_) == (p)) && (((*p).id) == (4)));
@@ -817,7 +790,7 @@ unsafe fn main_0() -> i32 {
         object_unsafe!(o1, OutOfLineDefaulted());
         assert!(((o1.v) == (1)) && ((o1.x.self_) == (&mut o1.x as *mut CtorSeesThis)));
         o1.v = 2;
-        object_unsafe!(o2, OutOfLineDefaulted, LvalueRefUnsafe::bind(&o1));
+        object_unsafe!(o2, OutOfLineDefaulted, &o1);
         assert!(((o2.v) == (2)) && ((o2.x.self_) == (&mut o2.x as *mut CtorSeesThis)));
         object_unsafe!(a1, OutOfLineAssign);
         object_unsafe!(a2, OutOfLineAssign);
@@ -830,7 +803,7 @@ unsafe fn main_0() -> i32 {
         assign_unsafe!(a2 = a1);
         assert!((((a2.v) == (3)) && ((a2.w.len()) == (1_usize))) && ((a1.w.len()) == (1_usize)));
         assert!(((a2.s.self_) == (&mut a2.s as *mut SeesThis)));
-        assign_unsafe!(a3 = RvalueRefUnsafe(a2));
+        assign_unsafe!(a3 = Moved(a2));
         assert!(
             (((a3.v) == (3)) && ((a3.w.len()) == (1_usize)))
                 && ((a3.s.self_) == (&mut a3.s as *mut SeesThis))

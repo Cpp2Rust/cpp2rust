@@ -23,9 +23,14 @@ pub struct P {
     #[offset(0)]
     pub x: i32,
 }
+impl P {
+    pub fn operator_eq(this: Ptr<Self>, o: Ptr<P>) -> bool {
+        return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
+    }
+}
 impl CppEq for P {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        PImpl::operator_eq(__lhs, __rhs.clone())
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        P::operator_eq(__lhs.clone(), __rhs.clone())
     }
 }
 pub fn main() {
@@ -54,7 +59,9 @@ fn main_0() -> i32 {
             {
                 let mut __tmp_3 = { (*v_end.borrow()).clone() };
                 let mut __it = ({ (*v_begin.borrow()).clone() });
-                while __it != __tmp_3 && !CppEq::equal(&__it.iter_deref(), &__tmp_4.as_pointer()) {
+                while __it != __tmp_3
+                    && !CppEq::equal(__it.iter_deref(), __tmp_4.as_pointer().clone())
+                {
                     __it.iter_inc();
                 }
                 __it
@@ -99,7 +106,7 @@ fn main_0() -> i32 {
                     let mut __tmp_9 = { v.decay().begin() };
                     let mut __it = (__tmp_8).clone();
                     while __it != __tmp_9
-                        && !CppEq::equal(&__it.iter_deref(), &__tmp_10.as_pointer())
+                        && !CppEq::equal(__it.iter_deref(), __tmp_10.as_pointer().clone())
                     {
                         __it.iter_inc();
                     }
@@ -115,7 +122,8 @@ fn main_0() -> i32 {
                 let mut __tmp_11 = { w.decay().begin().iter_add(2_isize) };
                 let mut __tmp_12 = { w.decay().end() };
                 let mut __it = (__tmp_11).clone();
-                while __it != __tmp_12 && !CppEq::equal(&__it.iter_deref(), &__tmp_13.as_pointer())
+                while __it != __tmp_12
+                    && !CppEq::equal(__it.iter_deref(), __tmp_13.as_pointer().clone())
                 {
                     __it.iter_inc();
                 }
@@ -130,7 +138,8 @@ fn main_0() -> i32 {
                 let mut __tmp_14 = { w.decay().begin().iter_add(2_isize) };
                 let mut __tmp_15 = { w.decay().end() };
                 let mut __it = (__tmp_14).clone();
-                while __it != __tmp_15 && !CppEq::equal(&__it.iter_deref(), &__tmp_16.as_pointer())
+                while __it != __tmp_15
+                    && !CppEq::equal(__it.iter_deref(), __tmp_16.as_pointer().clone())
                 {
                     __it.iter_inc();
                 }
@@ -145,7 +154,8 @@ fn main_0() -> i32 {
                 let mut __tmp_17 = { w.decay().begin().iter_add(2_isize) };
                 let mut __tmp_18 = { w.decay().begin().iter_add(4_isize) };
                 let mut __it = (__tmp_17).clone();
-                while __it != __tmp_18 && !CppEq::equal(&__it.iter_deref(), &__tmp_19.as_pointer())
+                while __it != __tmp_18
+                    && !CppEq::equal(__it.iter_deref(), __tmp_19.as_pointer().clone())
                 {
                     __it.iter_inc();
                 }
@@ -166,7 +176,7 @@ fn main_0() -> i32 {
                 let mut __tmp_21 = { p.decay().end() };
                 let mut __it = (__tmp_20).clone();
                 while __it != __tmp_21
-                    && !CppEq::equal(&__it.iter_deref(), &(__tmp_22.as_pointer()))
+                    && !CppEq::equal(__it.iter_deref(), (__tmp_22.as_pointer()).clone())
                 {
                     __it.iter_inc();
                 }
@@ -175,13 +185,5 @@ fn main_0() -> i32 {
         }) == p.decay().begin().iter_add(1_isize)
     );
     return 0;
-}
-pub trait PImpl {
-    fn operator_eq(&self, o: Ptr<P>) -> bool;
-}
-impl PImpl for Ptr<P> {
-    fn operator_eq(&self, o: Ptr<P>) -> bool {
-        return ({ (*self).with(|__s| __s.x) } == { o.with(|__s| __s.x) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

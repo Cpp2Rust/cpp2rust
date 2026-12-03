@@ -257,7 +257,7 @@ public:
 
   virtual std::string GetUFCSName(const clang::CXXMethodDecl *method) const;
 
-  virtual bool ThisIsRustPtr() const { return false; }
+  virtual bool ThisIsRustPtr() const;
 
   void ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl);
   // The object that decl constructs, before its body runs.
@@ -407,6 +407,8 @@ public:
   const char *GetCopyOrMoveTraitName(const RecordTrait &trait) const;
 
   virtual const char *GetObjectMacro() const;
+
+  virtual std::string GetStorageReceiver(std::string_view name) const;
 
   // The macro that calls the copy or the move operator= of a class.
   virtual const char *GetAssignMacro() const;
@@ -1222,13 +1224,6 @@ protected:
   clang::FunctionDecl *curr_function_ = nullptr;
   clang::Expr *return_value_ = nullptr;
   bool in_function_formals_ = false;
-  enum class MethodTarget : uint8_t {
-    ValueImpl,
-    TraitDecl,
-    TraitDefault,
-    PtrImpl,
-  };
-  MethodTarget method_target_ = MethodTarget::ValueImpl;
 
   std::string ufcs_receiver_;
   bool in_const_initializer_ = false;

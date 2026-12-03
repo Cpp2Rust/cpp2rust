@@ -30,7 +30,7 @@ pub struct Defaulted {
     pub b: i32,
 }
 impl CppEq for Defaulted {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_0(__lhs.clone(), __rhs.clone())
     }
 }
@@ -67,12 +67,12 @@ pub struct DefaultedOrd {
     pub a: i32,
 }
 impl CppLess for DefaultedOrd {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_cmp_1(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
     }
 }
 impl CppEq for DefaultedOrd {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_2(__lhs.clone(), __rhs.clone())
     }
 }
@@ -105,12 +105,12 @@ pub struct Inline {
     pub a: i32,
 }
 impl CppLess for Inline {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_lt_4(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for Inline {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_3(__lhs.clone(), __rhs.clone())
     }
 }
@@ -132,7 +132,7 @@ pub struct OutOfLine {
     pub a: i32,
 }
 impl CppEq for OutOfLine {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_6(__lhs.clone(), __rhs.clone())
     }
 }
@@ -169,12 +169,12 @@ pub struct Tmpl_int_ {
     pub v: i32,
 }
 impl CppLess for Tmpl_int_ {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_lt_9(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for Tmpl_int_ {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_8(__lhs.clone(), __rhs.clone())
     }
 }
@@ -216,7 +216,7 @@ pub struct TmplDefaulted_int_ {
     pub v: i32,
 }
 impl CppEq for TmplDefaulted_int_ {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_11(__lhs.clone(), __rhs.clone())
     }
 }

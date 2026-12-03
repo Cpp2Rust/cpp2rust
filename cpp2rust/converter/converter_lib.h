@@ -119,51 +119,54 @@ struct RecordTrait {
 
 inline constexpr RecordTrait kDefaultConstructible{
     "default_constructor",
-    {"DefaultConstructible", "fn default_constructor(this: &Ptr<Self>)",
-     "this"},
-    {"DefaultConstructibleUnsafe", "unsafe fn default_constructor(&mut self)",
-     "&mut *self"}};
+    {"DefaultConstructible", "fn default_constructor(this: Ptr<Self>)",
+     "this.clone()"},
+    {"DefaultConstructibleUnsafe",
+     "unsafe fn default_constructor(this: *mut Self)", "this"}};
 inline constexpr RecordTrait kCopyConstructible{
     "copy_constructor",
     {"CopyConstructible",
-     "fn copy_constructor(this: &Ptr<Self>, _: LvalueRef<Const<Self>>)",
-     "this"},
+     "fn copy_constructor(this: Ptr<Self>, _: LvalueRef<Const<Self>>)",
+     "this.clone()"},
     {"CopyConstructibleUnsafe",
-     "unsafe fn copy_constructor(&mut self, _: LvalueRefUnsafe<Const<Self>>)",
-     "&mut *self"}};
+     "unsafe fn copy_constructor(this: *mut Self, _: "
+     "LvalueRefUnsafe<Const<Self>>)",
+     "this"}};
 inline constexpr RecordTrait kMoveConstructible{
     "move_constructor",
     {"MoveConstructible",
-     "fn move_constructor(this: &Ptr<Self>, _: RvalueRef<Self>)", "this"},
+     "fn move_constructor(this: Ptr<Self>, _: RvalueRef<Self>)",
+     "this.clone()"},
     {"MoveConstructibleUnsafe",
-     "unsafe fn move_constructor(&mut self, _: RvalueRefUnsafe<Self>)",
-     "&mut *self"}};
+     "unsafe fn move_constructor(this: *mut Self, _: RvalueRefUnsafe<Self>)",
+     "this"}};
 inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
     {"CopyAssignable",
-     "fn copy_assign(this: &Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self>",
-     "this"},
+     "fn copy_assign(this: Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self>",
+     "this.clone()"},
     {"CopyAssignableUnsafe",
-     "unsafe fn copy_assign(&mut self, _: LvalueRefUnsafe<Const<Self>>) -> "
-     "*mut Self",
-     "&mut *self"}};
+     "unsafe fn copy_assign(this: *mut Self, _: LvalueRefUnsafe<Const<Self>>) "
+     "-> *mut Self",
+     "this"}};
 inline constexpr RecordTrait kMoveAssignable{
     "move_assign",
     {"MoveAssignable",
-     "fn move_assign(this: &Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self>",
-     "this"},
+     "fn move_assign(this: Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self>",
+     "this.clone()"},
     {"MoveAssignableUnsafe",
-     "unsafe fn move_assign(&mut self, _: RvalueRefUnsafe<Self>) -> *mut Self",
-     "&mut *self"}};
+     "unsafe fn move_assign(this: *mut Self, _: RvalueRefUnsafe<Self>) -> "
+     "*mut Self",
+     "this"}};
 inline constexpr RecordTrait kSwappable{
     "swap",
-    {"Swappable", "fn swap(this: &Ptr<Self>, _: Ptr<Self>)", "this"},
-    {"SwappableUnsafe", "unsafe fn swap(&mut self, _: *mut Self)",
-     "&mut *self"}};
+    {"Swappable", "fn swap(this: Ptr<Self>, _: Ptr<Self>)", "this.clone()"},
+    {"SwappableUnsafe", "unsafe fn swap(this: *mut Self, _: *mut Self)",
+     "this"}};
 inline constexpr RecordTrait kDestructible{
     "destroy",
-    {"Destructible", "fn destroy(this: &Ptr<Self>)", "this"},
-    {"DestructibleUnsafe", "unsafe fn destroy(&mut self)", "&mut *self"}};
+    {"Destructible", "fn destroy(this: Ptr<Self>)", "this.clone()"},
+    {"DestructibleUnsafe", "unsafe fn destroy(this: *mut Self)", "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},

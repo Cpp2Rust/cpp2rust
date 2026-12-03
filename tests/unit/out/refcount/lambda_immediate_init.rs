@@ -18,9 +18,9 @@ pub struct S {
     pub k: i32,
 }
 impl DefaultConstructible for S {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), j).write(10);
-        field!((*this), k).write(
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, j).write(10);
+        field!(this, k).write(
             (({
                 FnPtr::<fn() -> i32>::new(|| -> i32 {
                     {

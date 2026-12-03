@@ -106,9 +106,9 @@ pub struct Bag {
     pub items: Vec<i32>,
 }
 impl DefaultConstructible for Bag {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), n).write(0_i32);
-        field!((*this), items).write(Vec::new());
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, n).write(0_i32);
+        field!(this, items).write(Vec::new());
     }
 }
 pub fn adjacent_arrays_0() {

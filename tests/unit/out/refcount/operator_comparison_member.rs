@@ -23,14 +23,37 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
+impl S {
+    pub fn operator_eq(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
+    pub fn operator_ne(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } != { o.with(|__s| __s.v) });
+    }
+    pub fn operator_lt_3(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
+    }
+    pub fn operator_gt(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } > { o.with(|__s| __s.v) });
+    }
+    pub fn operator_le(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } <= { o.with(|__s| __s.v) });
+    }
+    pub fn operator_ge(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } >= { o.with(|__s| __s.v) });
+    }
+    pub fn operator_lt_7(this: Ptr<Self>, mut o: i32) -> bool {
+        return (this.with(|__s| __s.v) < o);
+    }
+}
 impl CppLess for S {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        SImpl::operator_lt_3(__lhs, __rhs.clone())
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        S::operator_lt_3(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for S {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        SImpl::operator_eq(__lhs, __rhs.clone())
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        S::operator_eq(__lhs.clone(), __rhs.clone())
     }
 }
 pub fn main() {
@@ -41,46 +64,14 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     let c: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
-    assert!(({ SImpl::operator_eq(&a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ SImpl::operator_ne(&a.as_pointer(), b.as_pointer(),) }));
-    assert!(({ SImpl::operator_lt_3(&a.as_pointer(), b.as_pointer(),) }));
-    assert!(({ SImpl::operator_gt(&b.as_pointer(), a.as_pointer(),) }));
-    assert!(({ SImpl::operator_le(&a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ SImpl::operator_ge(&a.as_pointer(), c.as_pointer(),) }));
-    assert!(!({ SImpl::operator_lt_3(&b.as_pointer(), a.as_pointer(),) }));
-    assert!(({ SImpl::operator_lt_7(&a.as_pointer(), 5,) }));
+    assert!(({ S::operator_eq(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ S::operator_ne(a.as_pointer(), b.as_pointer(),) }));
+    assert!(({ S::operator_lt_3(a.as_pointer(), b.as_pointer(),) }));
+    assert!(({ S::operator_gt(b.as_pointer(), a.as_pointer(),) }));
+    assert!(({ S::operator_le(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ S::operator_ge(a.as_pointer(), c.as_pointer(),) }));
+    assert!(!({ S::operator_lt_3(b.as_pointer(), a.as_pointer(),) }));
+    assert!(({ S::operator_lt_7(a.as_pointer(), 5,) }));
     return 0;
-}
-pub trait SImpl {
-    fn operator_eq(&self, o: Ptr<S>) -> bool;
-    fn operator_ne(&self, o: Ptr<S>) -> bool;
-    fn operator_lt_3(&self, o: Ptr<S>) -> bool;
-    fn operator_gt(&self, o: Ptr<S>) -> bool;
-    fn operator_le(&self, o: Ptr<S>) -> bool;
-    fn operator_ge(&self, o: Ptr<S>) -> bool;
-    fn operator_lt_7(&self, o: i32) -> bool;
-}
-impl SImpl for Ptr<S> {
-    fn operator_eq(&self, o: Ptr<S>) -> bool {
-        return ({ (*self).with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
-    fn operator_ne(&self, o: Ptr<S>) -> bool {
-        return ({ (*self).with(|__s| __s.v) } != { o.with(|__s| __s.v) });
-    }
-    fn operator_lt_3(&self, o: Ptr<S>) -> bool {
-        return ({ (*self).with(|__s| __s.v) } < { o.with(|__s| __s.v) });
-    }
-    fn operator_gt(&self, o: Ptr<S>) -> bool {
-        return ({ (*self).with(|__s| __s.v) } > { o.with(|__s| __s.v) });
-    }
-    fn operator_le(&self, o: Ptr<S>) -> bool {
-        return ({ (*self).with(|__s| __s.v) } <= { o.with(|__s| __s.v) });
-    }
-    fn operator_ge(&self, o: Ptr<S>) -> bool {
-        return ({ (*self).with(|__s| __s.v) } >= { o.with(|__s| __s.v) });
-    }
-    fn operator_lt_7(&self, mut o: i32) -> bool {
-        return ((*self).with(|__s| __s.v) < o);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -17,13 +17,13 @@ fn main_0() -> i32 {
     let pb: Value<Ptr<i32>> = Rc::new(RefCell::new((b.as_pointer())));
     let mut ppa: Ptr<Ptr<i32>> = (pa.as_pointer());
     let mut ppb: Ptr<Ptr<i32>> = (pb.as_pointer());
-    let mut r1: i32 = (if CppLess::less(&(ppa.read()), &(ppb.read())) {
+    let mut r1: i32 = (if CppLess::less((ppa.read()).clone(), (ppb.read()).clone()) {
         (ppb.read())
     } else {
         (ppa.read())
     }
     .read());
-    let mut r2: i32 = (if CppLess::less(&(ppb.read()), &(ppa.read())) {
+    let mut r2: i32 = (if CppLess::less((ppb.read()).clone(), (ppa.read()).clone()) {
         (ppb.read())
     } else {
         (ppa.read())
@@ -36,7 +36,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if CppLess::less(&high.as_pointer(), &low.as_pointer()) {
+                (if CppLess::less(high.as_pointer().clone(), low.as_pointer().clone()) {
                     high.as_pointer()
                 } else {
                     low.as_pointer()
@@ -48,7 +48,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if CppLess::less(&low.as_pointer(), &high.as_pointer()) {
+                (if CppLess::less(low.as_pointer().clone(), high.as_pointer().clone()) {
                     low.as_pointer()
                 } else {
                     high.as_pointer()
@@ -60,7 +60,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if CppLess::less(&low.as_pointer(), &high.as_pointer()) {
+                (if CppLess::less(low.as_pointer().clone(), high.as_pointer().clone()) {
                     high.as_pointer()
                 } else {
                     low.as_pointer()
@@ -72,7 +72,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if CppLess::less(&high.as_pointer(), &low.as_pointer()) {
+                (if CppLess::less(high.as_pointer().clone(), low.as_pointer().clone()) {
                     low.as_pointer()
                 } else {
                     high.as_pointer()

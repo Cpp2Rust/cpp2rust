@@ -46,8 +46,8 @@ pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
 }
 impl DefaultConstructible for Outer {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), runs).write(Vec::new());
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, runs).write(Vec::new());
     }
 }
 pub fn main() {

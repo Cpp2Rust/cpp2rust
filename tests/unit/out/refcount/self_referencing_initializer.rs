@@ -52,9 +52,9 @@ pub struct node_with_defaults {
     pub value: i32,
 }
 impl DefaultConstructible for node_with_defaults {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), next).write(Ptr::<node_with_defaults>::null());
-        field!((*this), value).write(3);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, next).write(Ptr::<node_with_defaults>::null());
+        field!(this, value).write(3);
     }
 }
 impl Default for node_with_defaults {

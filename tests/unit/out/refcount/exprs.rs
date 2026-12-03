@@ -43,6 +43,14 @@ pub struct Y {
     #[byte_size(8)]
     pub p: Ptr<X>,
 }
+impl Y {
+    pub fn foo(this: Ptr<Self>) -> Ptr<X> {
+        return field_ptr!(this, x);
+    }
+    pub fn ptr(this: Ptr<Self>) -> Ptr<X> {
+        return (field_ptr!(this, x));
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -74,25 +82,13 @@ fn main_0() -> i32 {
         p: (x.as_pointer()),
     }));
     (*y.borrow_mut()).x.x = 5;
-    field!(({ YImpl::foo(&y.as_pointer(),) }), x).write(1);
+    field!(({ Y::foo(y.as_pointer(),) }), x).write(1);
     field!({ (*y.borrow()).p.clone() }, x).write(10);
     let mut p3: Ptr<Y> = (y.as_pointer());
     field!(p3.with(|__s| __s.p.clone()), x).write(100);
-    field!(({ YImpl::ptr(&y.as_pointer(),) }), x).write(1);
-    field!(({ YImpl::ptr(&y.as_pointer(),) }), x).write(50);
+    field!(({ Y::ptr(y.as_pointer(),) }), x).write(1);
+    field!(({ Y::ptr(y.as_pointer(),) }), x).write(50);
     assert!(({ (*x.borrow()).x } == 100));
     return 0;
-}
-pub trait YImpl {
-    fn foo(&self) -> Ptr<X>;
-    fn ptr(&self) -> Ptr<X>;
-}
-impl YImpl for Ptr<Y> {
-    fn foo(&self) -> Ptr<X> {
-        return field_ptr!((*self), x);
-    }
-    fn ptr(&self) -> Ptr<X> {
-        return (field_ptr!((*self), x));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

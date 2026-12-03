@@ -36,8 +36,8 @@ pub struct Outer {
     pub inner: Option<Value<Inner>>,
 }
 impl DefaultConstructible for Outer {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), inner).write(None);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, inner).write(None);
     }
 }
 pub fn main() {

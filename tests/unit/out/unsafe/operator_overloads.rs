@@ -21,26 +21,26 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_eq_1(&self, mut o: i32) -> i32 {
-        return if ((self.v) == (o)) { 1 } else { 0 };
+    pub unsafe fn operator_eq_1(this: *const Self, mut o: i32) -> i32 {
+        return if (((*this).v) == (o)) { 1 } else { 0 };
     }
-    pub unsafe fn operator_eq_2(&self, mut o: i64) -> i32 {
-        return if ((self.v as i64) == (o)) { 2 } else { 0 };
+    pub unsafe fn operator_eq_2(this: *const Self, mut o: i64) -> i32 {
+        return if (((*this).v as i64) == (o)) { 2 } else { 0 };
     }
-    pub unsafe fn operator_eq_3(&self, mut o: f64) -> i32 {
-        return if ((self.v as f64) == (o)) { 3 } else { 0 };
+    pub unsafe fn operator_eq_3(this: *const Self, mut o: f64) -> i32 {
+        return if (((*this).v as f64) == (o)) { 3 } else { 0 };
     }
-    pub unsafe fn operator_add(&self, o: *const S) -> i32 {
-        return ((self.v) + ((*o).v));
+    pub unsafe fn operator_add(this: *const Self, o: *const S) -> i32 {
+        return (((*this).v) + ((*o).v));
     }
-    pub unsafe fn operator_sub(&self, mut o: S) -> i32 {
-        return ((self.v) - (o.v));
+    pub unsafe fn operator_sub(this: *const Self, mut o: S) -> i32 {
+        return (((*this).v) - (o.v));
     }
-    pub unsafe fn operator_mul_6(&self, o: *const S) -> i32 {
-        return ((self.v) * ((*o).v));
+    pub unsafe fn operator_mul_6(this: *const Self, o: *const S) -> i32 {
+        return (((*this).v) * ((*o).v));
     }
-    pub unsafe fn operator_mul_7(&self, mut o: i32) -> i32 {
-        return (((self.v) * (o)) + (1));
+    pub unsafe fn operator_mul_7(this: *const Self, mut o: i32) -> i32 {
+        return ((((*this).v) * (o)) + (1));
     }
 }
 pub unsafe fn operator_div_0(a: *const S, b: *const S) -> i32 {
@@ -70,14 +70,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 6 };
     let mut t: S = S { v: 4 };
-    assert!(((unsafe { S::operator_eq_1(&s, 6,) }) == (1)));
-    assert!(((unsafe { S::operator_eq_2(&s, 6_i64,) }) == (2)));
-    assert!(((unsafe { S::operator_eq_3(&s, 6_f64,) }) == (3)));
-    assert!(((unsafe { S::operator_eq_1(&s, 7,) }) == (0)));
-    assert!(((unsafe { S::operator_add(&s, &t,) }) == (10)));
-    assert!(((unsafe { S::operator_sub(&s, t,) }) == (2)));
-    assert!(((unsafe { S::operator_mul_6(&s, &t,) }) == (24)));
-    assert!(((unsafe { S::operator_mul_7(&s, 2,) }) == (13)));
+    assert!(((unsafe { S::operator_eq_1(&raw const s, 6,) }) == (1)));
+    assert!(((unsafe { S::operator_eq_2(&raw const s, 6_i64,) }) == (2)));
+    assert!(((unsafe { S::operator_eq_3(&raw const s, 6_f64,) }) == (3)));
+    assert!(((unsafe { S::operator_eq_1(&raw const s, 7,) }) == (0)));
+    assert!(((unsafe { S::operator_add(&raw const s, &t,) }) == (10)));
+    assert!(((unsafe { S::operator_sub(&raw const s, t,) }) == (2)));
+    assert!(((unsafe { S::operator_mul_6(&raw const s, &t,) }) == (24)));
+    assert!(((unsafe { S::operator_mul_7(&raw const s, 2,) }) == (13)));
     assert!(
         ((unsafe {
             let _a: *const S = &s;
