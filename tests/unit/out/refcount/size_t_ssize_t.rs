@@ -63,16 +63,14 @@ pub fn size_t_in_rules_3() {
             Rc::new(RefCell::new((0..3).map(|_| <u64>::zero_init()).collect()));
         let __p: Ptr<u64> = __v.decay();
         for __i in 0..3 {
-            MoveConstructible::move_constructor(
-                __p.offset(__i),
-                RvalueRef::bind(ar2.decay().offset(__i)),
-            );
+            __p.offset(__i)
+                .construct_from(Moved(ar2.decay().offset(__i)));
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     {
         for __i in 0..3 {
-            assign!(*ar3.as_pointer().decay().offset(__i) = RvalueRef(*ar.decay().offset(__i)));
+            assign!(*ar3.as_pointer().decay().offset(__i) = Moved(*ar.decay().offset(__i)));
         }
         ar3.as_pointer()
     };
@@ -196,10 +194,8 @@ pub fn size_t_in_rules_3() {
     ua.decay().offset(1_usize).write(4_u64);
     assert!(((ua.decay().offset(1_usize).read()) == 4_u64));
     let u: Value<Option<Value<u64>>> = Rc::new(RefCell::new(None));
-    {
-        let _p: Ptr<_> = Ptr::alloc((3_usize as u64));
-        u.as_pointer().write(_p.to_owned_opt())
-    };
+    u.as_pointer()
+        .write(Ptr::alloc((3_usize as u64)).to_owned_opt());
     let mut up: Ptr<usize> = ({ (*u.borrow()).as_pointer() }).reinterpret_cast::<usize>();
     assert!(((up.read()) == 3_usize) && ((({ (*u.borrow()).as_pointer() }).read()) == 3_u64));
     let v: Value<Vec<u64>> = Rc::new(RefCell::new(Vec::from_fn(3_usize, |_| 0_u64)));
