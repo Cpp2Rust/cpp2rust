@@ -33,35 +33,37 @@ fn main_0() -> i32 {
     let s1: Value<S> = Rc::new(RefCell::new(S { a: 1, b: 2 }));
     let s2: Value<S> = Rc::new(RefCell::new(S { a: 1, b: 2 }));
     let s3: Value<S> = Rc::new(RefCell::new(S { a: 1, b: 3 }));
-    assert!(({ operator_eq_0(s1.as_pointer(), s2.as_pointer(),) }));
-    assert!(({ operator_ne_1(s1.as_pointer(), s3.as_pointer(),) }));
-    assert!(!({ operator_eq_0(s1.as_pointer(), s3.as_pointer(),) }));
-    assert!(({ operator_lt_2(s1.as_pointer(), s3.as_pointer(),) }));
-    assert!(!({ operator_lt_2(s3.as_pointer(), s1.as_pointer(),) }));
-    assert!((({ compare_3(s1.as_pointer(), s3.as_pointer(),) }) == -1_i32));
-    assert!((({ compare_3(s3.as_pointer(), s1.as_pointer(),) }) == 1));
-    assert!((({ compare_3(s1.as_pointer(), s2.as_pointer(),) }) == 0));
+    assert!(({ WeaklyEqualityComparableWith::equal(s1.as_pointer(), s2.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::not_equal(s1.as_pointer(), s3.as_pointer(),) }));
+    assert!(!({ WeaklyEqualityComparableWith::equal(s1.as_pointer(), s3.as_pointer(),) }));
+    assert!(({ operator_lt_0(s1.as_pointer(), s3.as_pointer(),) }));
+    assert!(!({ operator_lt_0(s3.as_pointer(), s1.as_pointer(),) }));
+    assert!((({ compare_1(s1.as_pointer(), s3.as_pointer(),) }) == -1_i32));
+    assert!((({ compare_1(s3.as_pointer(), s1.as_pointer(),) }) == 1));
+    assert!((({ compare_1(s1.as_pointer(), s2.as_pointer(),) }) == 0));
     return 0;
 }
-pub fn operator_eq_0(x: Ptr<S>, y: Ptr<S>) -> bool {
-    return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) })
-        && ({ x.with(|__s| __s.b) } == { y.with(|__s| __s.b) });
-}
-pub fn operator_ne_1(x: Ptr<S>, y: Ptr<S>) -> bool {
-    return !({ operator_eq_0((x).clone(), (y).clone()) });
-}
-pub fn operator_lt_2(x: Ptr<S>, y: Ptr<S>) -> bool {
+pub fn operator_lt_0(x: Ptr<S>, y: Ptr<S>) -> bool {
     return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) })
         || (({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) })
             && ({ x.with(|__s| __s.b) } < { y.with(|__s| __s.b) }));
 }
-pub fn compare_3(x: Ptr<S>, y: Ptr<S>) -> i32 {
-    if ({ operator_lt_2((x).clone(), (y).clone()) }) {
+pub fn compare_1(x: Ptr<S>, y: Ptr<S>) -> i32 {
+    if ({ operator_lt_0((x).clone(), (y).clone()) }) {
         return -1_i32;
     }
-    if ({ operator_lt_2((y).clone(), (x).clone()) }) {
+    if ({ operator_lt_0((y).clone(), (x).clone()) }) {
         return 1;
     }
     return 0;
+}
+impl WeaklyEqualityComparableWith for S {
+    fn equal(x: Ptr<S>, y: Ptr<S>) -> bool {
+        return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) })
+            && ({ x.with(|__s| __s.b) } == { y.with(|__s| __s.b) });
+    }
+    fn not_equal(x: Ptr<S>, y: Ptr<S>) -> bool {
+        return !({ WeaklyEqualityComparableWith::equal((x).clone(), (y).clone()) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -28,12 +28,13 @@ fn main_0() -> i32 {
         {
             let mut __tmp_0 = { RandomAccessIterator::Vec(str.decay()) };
             let mut __tmp_1 = { RandomAccessIterator::Vec(str.decay().to_last()) };
-            let mut __it = (__tmp_0).clone();
+            let __it: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(__tmp_0));
+            let __last: Value<RandomAccessIterator<i8>> = Rc::new(RefCell::new(__tmp_1));
             let __out = &mut (*ofs.borrow_mut());
             let mut __bytes: Vec<u8> = Vec::new();
-            while __it != __tmp_1 {
-                __bytes.push(__it.iter_deref().read() as u8);
-                __it.iter_inc();
+            while <RandomAccessIterator<i8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+                __bytes.push(__it.borrow().iter_deref().read() as u8);
+                __it.borrow_mut().iter_inc();
             }
             __out.write_all(&__bytes);
             __out.try_clone().unwrap()

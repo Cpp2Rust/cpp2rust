@@ -139,8 +139,14 @@ pub unsafe fn test_4() {
     let mut a: (i32, i32) = (1, 2);
     let mut b: (i32, i32) = (1, 3);
     let mut c: (i32, i32) = (2, 0);
-    assert!(a != b);
-    assert!(!(a != a));
+    assert!(
+        !(WeaklyEqualityComparableWithUnsafe::equal(&a.0, &b.0)
+            && WeaklyEqualityComparableWithUnsafe::equal(&a.1, &b.1))
+    );
+    assert!(
+        !(!(WeaklyEqualityComparableWithUnsafe::equal(&a.0, &a.0)
+            && WeaklyEqualityComparableWithUnsafe::equal(&a.1, &a.1)))
+    );
     assert!(a < b);
     assert!(!(b < a));
     assert!(b < c);

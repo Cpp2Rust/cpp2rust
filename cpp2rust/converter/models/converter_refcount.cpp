@@ -665,27 +665,34 @@ ConverterRefCount::GetComparisonReceiver(const clang::CXXMethodDecl *,
 }
 
 // Records implement the comparisons of the standard library (CppLess and
-// CppEq) with their comparison operators, which get pointers to the values.
-// They don't implement Ord and PartialEq, which get references to the values,
-// as passing those to the operators would require copying the values.
+// WeaklyEqualityComparableWith) with their comparison operators, which get
+// pointers to the values. They don't implement Ord and PartialEq, which get
+// references to the values, as passing those to the operators would require
+// copying the values.
 void ConverterRefCount::ConvertOrdAndPartialOrdTraits(
     const clang::CXXRecordDecl *decl, const clang::FunctionDecl *eq,
     const clang::FunctionDecl *lt, const clang::FunctionDecl *cmp) {
   auto record_name = GetRecordName(decl);
-  auto emit = [&](std::string_view trait, std::string_view fn,
-                  std::string_view body) {
-    StrCat(std::format("impl {} for {} {{ fn {}(__lhs: Ptr<Self>, "
-                       "__rhs: Ptr<Self>) -> bool {{ {} }} }}",
-                       trait, record_name, fn, body));
-  };
-  if (lt) {
-    emit("CppLess", "less", GetComparisonBool(lt, decl, "__lhs", "__rhs"));
-  } else if (cmp) {
-    emit("CppLess", "less",
-         std::format("{} == std::cmp::Ordering::Less",
-                     GetComparisonCall(cmp, decl, "__lhs", "__rhs")));
+  if (auto *op = lt ? lt : cmp) {
+    auto [lhs, rhs] = GetComparisonOperandNames(op);
+    StrCat(std::format(
+        "impl CppLess for {} {{ fn less({}: Ptr<Self>, {}: Ptr<Self>) -> bool "
+        "{{ {} }} }}",
+        record_name, lhs, rhs,
+        lt ? GetComparisonBool(lt, decl, lhs, rhs)
+           : std::format("{} == std::cmp::Ordering::Less",
+                         GetComparisonCall(cmp, decl, lhs, rhs))));
   }
-  emit("CppEq", "equal", GetEqBody(decl, eq, lt, cmp, "__lhs", "__rhs"));
+  if (eq && !GetComparisonTrait(eq)) {
+    ConvertEqualityComparableImpl(decl, eq);
+  }
+}
+
+std::string ConverterRefCount::GetComparisonTraitSignature(
+    const RecordTrait &trait, std::string_view lhs, std::string_view rhs,
+    std::string_view rhs_type) const {
+  return std::format("fn {}({}: Ptr<Self>, {}: Ptr<{}>) -> bool", trait.method,
+                     lhs, rhs, rhs_type);
 }
 
 // Whether decl is copied by copying its bytes or the pointers it holds.

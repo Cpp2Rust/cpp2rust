@@ -25,17 +25,6 @@ pub struct Eq {
     #[offset(4)]
     pub b: i32,
 }
-impl Eq {
-    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Eq>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
-            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
-    }
-}
-impl CppEq for Eq {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Eq::operator_eq(__lhs.clone(), __rhs.clone())
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -77,19 +66,10 @@ impl Cmp {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Cmp>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
-            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
-    }
 }
 impl CppLess for Cmp {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
-    }
-}
-impl CppEq for Cmp {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Equal
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        Cmp::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -110,9 +90,6 @@ pub struct Both {
     pub a: i32,
 }
 impl Both {
-    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Both>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
-    }
     pub fn operator_cmp(this: Ptr<Self>, _a0: Ptr<Both>) -> std::cmp::Ordering {
         {
             let cmp: Value<std::cmp::Ordering> = Rc::new(RefCell::new(std::cmp::Ord::cmp(
@@ -127,13 +104,8 @@ impl Both {
     }
 }
 impl CppLess for Both {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Both::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
-    }
-}
-impl CppEq for Both {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Both::operator_eq(__lhs.clone(), __rhs.clone())
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        Both::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -168,13 +140,8 @@ impl OrdOnly {
     }
 }
 impl CppLess for OrdOnly {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        OrdOnly::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
-    }
-}
-impl CppEq for OrdOnly {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        OrdOnly::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Equal
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        OrdOnly::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -207,18 +174,10 @@ impl Inner {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Inner>) -> bool {
-        return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
-    }
 }
 impl CppLess for Inner {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Inner::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
-    }
-}
-impl CppEq for Inner {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Inner::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Equal
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        Inner::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -262,19 +221,10 @@ impl Outer {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Outer>) -> bool {
-        return ({ Inner::operator_eq(field_ptr!(this, i), field_ptr!(_a0, i)) })
-            && ({ this.with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
-    }
 }
 impl CppLess for Outer {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Outer::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
-    }
-}
-impl CppEq for Outer {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Outer::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Equal
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        Outer::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -295,12 +245,6 @@ pub struct Secondary {
     pub a: i32,
 }
 impl Secondary {
-    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
-        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
-    }
-    pub fn operator_ne(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
-        return !({ Secondary::operator_eq((this).clone(), (_a0).clone()) });
-    }
     pub fn operator_cmp(this: Ptr<Self>, _a0: Ptr<Secondary>) -> std::cmp::Ordering {
         {
             let cmp: Value<std::cmp::Ordering> = Rc::new(RefCell::new(std::cmp::Ord::cmp(
@@ -323,13 +267,8 @@ impl Secondary {
     }
 }
 impl CppLess for Secondary {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Secondary::operator_lt(__lhs.clone(), __rhs.clone())
-    }
-}
-impl CppEq for Secondary {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Secondary::operator_eq(__lhs.clone(), __rhs.clone())
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        Secondary::operator_lt(this.clone(), _a0.clone())
     }
 }
 #[derive(
@@ -362,18 +301,10 @@ impl PtrMember {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<PtrMember>) -> bool {
-        return ({ this.with(|__s| __s.p.clone()) } == { _a0.with(|__s| __s.p.clone()) });
-    }
 }
 impl CppLess for PtrMember {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        PtrMember::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
-    }
-}
-impl CppEq for PtrMember {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        PtrMember::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Equal
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        PtrMember::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 pub fn main() {
@@ -384,8 +315,8 @@ fn main_0() -> i32 {
     let e1: Value<Eq> = Rc::new(RefCell::new(Eq { a: 1, b: 2 }));
     let e2: Value<Eq> = Rc::new(RefCell::new(Eq { a: 1, b: 2 }));
     let e3: Value<Eq> = Rc::new(RefCell::new(Eq { a: 1, b: 3 }));
-    assert!(({ Eq::operator_eq(e1.as_pointer(), e2.as_pointer(),) }));
-    assert!(!({ Eq::operator_eq(e1.as_pointer(), e3.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::equal(e1.as_pointer(), e2.as_pointer(),) }));
+    assert!(!({ WeaklyEqualityComparableWith::equal(e1.as_pointer(), e3.as_pointer(),) }));
     let c1: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 1, b: 2 }));
     let c2: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 1, b: 3 }));
     let c3: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 2, b: 0 }));
@@ -394,7 +325,7 @@ fn main_0() -> i32 {
     assert!(
         ({ Cmp::operator_cmp(c3.as_pointer(), c4.as_pointer(),) }) == std::cmp::Ordering::Greater
     );
-    assert!(({ Cmp::operator_eq(c1.as_pointer(), c1.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::equal(c1.as_pointer(), c1.as_pointer(),) }));
     assert!(
         ({ Cmp::operator_cmp(c1.as_pointer(), c2.as_pointer(),) })
             == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
@@ -404,7 +335,7 @@ fn main_0() -> i32 {
     assert!(
         ({ Both::operator_cmp(b1.as_pointer(), b2.as_pointer(),) }) == std::cmp::Ordering::Less
     );
-    assert!(({ Both::operator_eq(b2.as_pointer(), b2.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::equal(b2.as_pointer(), b2.as_pointer(),) }));
     let o1: Value<OrdOnly> = Rc::new(RefCell::new(OrdOnly { a: 1 }));
     let o2: Value<OrdOnly> = Rc::new(RefCell::new(OrdOnly { a: 2 }));
     assert!(
@@ -429,14 +360,14 @@ fn main_0() -> i32 {
     assert!(
         ({ Outer::operator_cmp(x1.as_pointer(), x2.as_pointer(),) }) == std::cmp::Ordering::Less
     );
-    assert!(({ Outer::operator_eq(x1.as_pointer(), x3.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::equal(x1.as_pointer(), x3.as_pointer(),) }));
     assert!(
         ({ Outer::operator_cmp(x2.as_pointer(), x1.as_pointer(),) })
             == ({ (*libcc2rs::strong_ordering_greater().upgrade().deref()) })
     );
     let s1: Value<Secondary> = Rc::new(RefCell::new(Secondary { a: 1 }));
     let s2: Value<Secondary> = Rc::new(RefCell::new(Secondary { a: 2 }));
-    assert!(({ Secondary::operator_ne(s1.as_pointer(), s2.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::not_equal(s1.as_pointer(), s2.as_pointer(),) }));
     assert!(({ Secondary::operator_lt(s1.as_pointer(), s2.as_pointer(),) }));
     assert!(({ Secondary::operator_ge(s2.as_pointer(), s1.as_pointer(),) }));
     assert!(!({ Secondary::operator_lt(s2.as_pointer(), s1.as_pointer(),) }));
@@ -450,11 +381,52 @@ fn main_0() -> i32 {
         ({ PtrMember::operator_cmp(p1.as_pointer(), p2.as_pointer(),) })
             == std::cmp::Ordering::Less
     );
-    assert!(({ PtrMember::operator_eq(p1.as_pointer(), p3.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::equal(p1.as_pointer(), p3.as_pointer(),) }));
     assert!(
         ({ PtrMember::operator_cmp(p2.as_pointer(), p1.as_pointer(),) })
             == ({ (*libcc2rs::strong_ordering_greater().upgrade().deref()) })
     );
     return 0;
+}
+impl WeaklyEqualityComparableWith for Both {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Both>) -> bool {
+        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
+    }
+}
+impl WeaklyEqualityComparableWith for Cmp {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Cmp>) -> bool {
+        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
+            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
+    }
+}
+impl WeaklyEqualityComparableWith for Eq {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Eq>) -> bool {
+        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
+            && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
+    }
+}
+impl WeaklyEqualityComparableWith for Inner {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Inner>) -> bool {
+        return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
+    }
+}
+impl WeaklyEqualityComparableWith for Outer {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Outer>) -> bool {
+        return ({ WeaklyEqualityComparableWith::equal(field_ptr!(this, i), field_ptr!(_a0, i)) })
+            && ({ this.with(|__s| __s.y) } == { _a0.with(|__s| __s.y) });
+    }
+}
+impl WeaklyEqualityComparableWith for PtrMember {
+    fn equal(this: Ptr<Self>, _a0: Ptr<PtrMember>) -> bool {
+        return ({ this.with(|__s| __s.p.clone()) } == { _a0.with(|__s| __s.p.clone()) });
+    }
+}
+impl WeaklyEqualityComparableWith for Secondary {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
+        return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
+    }
+    fn not_equal(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
+        return !({ WeaklyEqualityComparableWith::equal((this).clone(), (_a0).clone()) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

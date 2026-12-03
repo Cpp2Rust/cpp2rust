@@ -51,14 +51,8 @@ impl MoveAssignable for Tracked {
     }
 }
 impl CppLess for Tracked {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_1(__lhs.clone(), __rhs.clone())
-    }
-}
-impl CppEq for Tracked {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        !(operator_lt_1(__lhs.clone(), __rhs.clone()))
-            && !(operator_lt_1(__rhs.clone(), __lhs.clone()))
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_1(a.clone(), b.clone())
     }
 }
 impl Default for Tracked {
@@ -102,14 +96,8 @@ impl MoveOnly {
     }
 }
 impl CppLess for MoveOnly {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_3(__lhs.clone(), __rhs.clone())
-    }
-}
-impl CppEq for MoveOnly {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        !(operator_lt_3(__lhs.clone(), __rhs.clone()))
-            && !(operator_lt_3(__rhs.clone(), __lhs.clone()))
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_3(a.clone(), b.clone())
     }
 }
 pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
@@ -131,20 +119,12 @@ impl DefaultConstructible for Bag {
     }
 }
 impl CppLess for Bag {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_4(__lhs.clone(), __rhs.clone())
-    }
-}
-impl CppEq for Bag {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_eq_5(__lhs.clone(), __rhs.clone())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_4(a.clone(), b.clone())
     }
 }
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ (*a.upgrade().deref()).items.len() } < { (*b.upgrade().deref()).items.len() });
-}
-pub fn operator_eq_5(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
-    return ({ (*a.upgrade().deref()).items.len() } == { (*b.upgrade().deref()).items.len() });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -441,37 +421,55 @@ fn main_0() -> i32 {
         })
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    assert!(
-        {
-            let mut __tmp_20 = { bag_vec.decay().begin() };
-            let mut __tmp_21 = { bag_vec.decay().end() };
-            let mut __it = (__tmp_20).clone();
-            while __it != __tmp_21
-                && !CppEq::equal(__it.iter_deref(), bags.decay().offset(1).clone())
+    assert!(match (
+        Rc::new(RefCell::new({
+            let __it: Value<RandomAccessIterator<Bag>> =
+                Rc::new(RefCell::new(bag_vec.decay().begin()));
+            let __last: Value<RandomAccessIterator<Bag>> =
+                Rc::new(RefCell::new(bag_vec.decay().end()));
+            while <RandomAccessIterator<Bag>>::not_equal(__it.as_pointer(), __last.as_pointer())
+                && !WeaklyEqualityComparableWith::equal(
+                    __it.borrow().iter_deref(),
+                    bags.decay().offset(1).clone(),
+                )
             {
-                __it.iter_inc();
+                __it.borrow_mut().iter_inc();
             }
-            __it
-        } == bag_vec.decay().begin().iter_add(1_isize)
-    );
-    assert!(
-        {
-            let mut __tmp_22 = { bag_vec.decay().begin() };
-            let mut __tmp_23 = { bag_vec.decay().end() };
-            let mut __best = __tmp_22.clone();
-            if __tmp_22 != __tmp_23 {
-                let mut __it = (__tmp_22).clone();
-                __it.iter_inc();
-                while __it != __tmp_23 {
-                    if CppLess::less(__best.iter_deref(), __it.iter_deref()) {
-                        __best = __it.clone();
+            __it.borrow().clone()
+        }))
+        .as_pointer(),
+        Rc::new(RefCell::new(bag_vec.decay().begin().iter_add(1_isize))).as_pointer(),
+    ) {
+        (__tmp_20, __tmp_21) => {
+            WeaklyEqualityComparableWith::equal((__tmp_20).clone(), (__tmp_21).clone())
+        }
+    });
+    assert!(match (
+        Rc::new(RefCell::new({
+            let __it: Value<RandomAccessIterator<Bag>> =
+                Rc::new(RefCell::new(bag_vec.decay().begin()));
+            let __last: Value<RandomAccessIterator<Bag>> =
+                Rc::new(RefCell::new(bag_vec.decay().end()));
+            let mut __best = __it.borrow().clone();
+            if <RandomAccessIterator<Bag>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+                __it.borrow_mut().iter_inc();
+                while <RandomAccessIterator<Bag>>::not_equal(__it.as_pointer(), __last.as_pointer())
+                {
+                    if CppLess::less(__best.iter_deref(), __it.borrow().iter_deref()) {
+                        __best = __it.borrow().clone();
                     }
-                    __it.iter_inc();
+                    __it.borrow_mut().iter_inc();
                 }
             }
             __best
-        } == bag_vec.decay().begin().iter_add(2_isize)
-    );
+        }))
+        .as_pointer(),
+        Rc::new(RefCell::new(bag_vec.decay().begin().iter_add(2_isize))).as_pointer(),
+    ) {
+        (__tmp_22, __tmp_23) => {
+            WeaklyEqualityComparableWith::equal((__tmp_22).clone(), (__tmp_23).clone())
+        }
+    });
     assert!(
         ((if CppLess::less(
             bags.decay().offset(2).clone(),
@@ -517,64 +515,72 @@ fn main_0() -> i32 {
         .borrow())
             == 2)
     );
-    assert!(
-        bag_map
-            .as_pointer()
-            .with(|__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.find(&bags.decay().offset(1)))
-            == bag_map
+    assert!(match (
+        Rc::new(RefCell::new(bag_map.as_pointer().with(
+            |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.find(&bags.decay().offset(1))
+        )))
+        .as_pointer(),
+        Rc::new(RefCell::new(
+            bag_map
                 .as_pointer()
                 .with(|__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.end())
-    );
+        ))
+        .as_pointer(),
+    ) {
+        (__tmp_26, __tmp_27) => {
+            WeaklyEqualityComparableWith::equal((__tmp_26).clone(), (__tmp_27).clone())
+        }
+    });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let moves: Value<Vec<MoveOnly>> = Rc::new(RefCell::new(Vec::new()));
     {
-        let mut __tmp_26 = {
+        let mut __tmp_28 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
                 MoveOnly::construct(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*moves.borrow_mut()).push(__tmp_26);
+        (*moves.borrow_mut()).push(__tmp_28);
     };
     {
-        let mut __tmp_27 = {
+        let mut __tmp_29 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
                 MoveOnly::construct(__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*moves.borrow_mut()).push(__tmp_27);
+        (*moves.borrow_mut()).push(__tmp_29);
     };
     {
-        let mut __tmp_28 = {
+        let mut __tmp_30 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
                 MoveOnly::construct(__v.as_pointer(), 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        (*moves.borrow_mut()).push(__tmp_28);
+        (*moves.borrow_mut()).push(__tmp_30);
     };
     {
-        let mut __tmp_29 = { moves.decay().begin() };
-        let __n = moves.decay().end().iter_distance(&__tmp_29);
+        let mut __tmp_31 = { moves.decay().begin() };
+        let __n = moves.decay().end().iter_distance(&__tmp_31);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_29.iter_at(__x), &__tmp_29.iter_at(__y)));
-        reorder(__order, |__i| __tmp_29.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_31.iter_at(__x), &__tmp_31.iter_at(__y)));
+        reorder(__order, |__i| __tmp_31.iter_at(__i));
     };
     assert!(
         (({ (*moves.borrow())[0_usize].v } == 1) && ({ (*moves.borrow())[1_usize].v } == 2))
             && ({ (*moves.borrow())[2_usize].v } == 3)
     );
     {
-        let mut __tmp_30 = { moves.decay().begin() };
-        let __n = moves.decay().end().iter_distance(&__tmp_30);
+        let mut __tmp_32 = { moves.decay().begin() };
+        let __n = moves.decay().end().iter_distance(&__tmp_32);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_30.iter_at(__x);
-            let __b = __tmp_30.iter_at(__y);
+            let __a = __tmp_32.iter_at(__x);
+            let __b = __tmp_32.iter_at(__y);
             if FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>) -> bool>::new(
                 |a: Ptr<MoveOnly>, b: Ptr<MoveOnly>| -> bool {
                     {
@@ -599,13 +605,18 @@ fn main_0() -> i32 {
                 std::cmp::Ordering::Equal
             }
         });
-        reorder(__order, |__i| __tmp_30.iter_at(__i));
+        reorder(__order, |__i| __tmp_32.iter_at(__i));
     };
     assert!(
         (({ (*moves.borrow())[0_usize].v } == 3) && ({ (*moves.borrow())[1_usize].v } == 2))
             && ({ (*moves.borrow())[2_usize].v } == 1)
     );
     return copies_0.with(|rc| *rc.borrow());
+}
+impl WeaklyEqualityComparableWith for Bag {
+    fn equal(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
+        return ({ (*a.upgrade().deref()).items.len() } == { (*b.upgrade().deref()).items.len() });
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());
