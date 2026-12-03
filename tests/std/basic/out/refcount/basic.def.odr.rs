@@ -35,7 +35,8 @@ impl HasConstexprCtor {
     }
 }
 impl CopyConstructible for HasConstexprCtor {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<HasConstexprCtor>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<HasConstexprCtor>>) {
+        let o = o.as_pointer();
         field!((*this), m).write(o.with(|__s| __s.m));
         (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -95,7 +96,8 @@ impl DefaultConstructible for LifetimeTracked {
     }
 }
 impl CopyConstructible for LifetimeTracked {
-    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
+    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+        let _a0 = _a0.as_pointer();
         field!((*this), uses).write(0);
         (*copyCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -379,8 +381,9 @@ pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
 impl CopyConstructible for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     fn copy_constructor(
         this: &Ptr<Self>,
-        o: Ptr<p5_2_mutable_subobject_is_odr_used_HasMutableMember>,
+        o: LvalueRef<Const<p5_2_mutable_subobject_is_odr_used_HasMutableMember>>,
     ) {
+        let o = o.as_pointer();
         field!((*this), value).write(o.with(|__s| __s.value));
         field!((*this), scratch).write(o.with(|__s| __s.scratch));
         (*copies_18.with(Value::clone).borrow_mut()).prefix_inc();
@@ -827,14 +830,14 @@ impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestruct
     }
 }
 impl CopyConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    fn copy_constructor(this: &Ptr<Self>, _: Ptr<Self>) {
+    fn copy_constructor(this: &Ptr<Self>, _: LvalueRef<Const<Self>>) {
         unreachable!(
             "p9_unused_copy_constructor_HasUndefinedCopyCtor::copy_constructor is never defined"
         )
     }
 }
 impl CopyAssignable for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    fn copy_assign(this: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self> {
+    fn copy_assign(this: &Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self> {
         unreachable!(
             "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
         )

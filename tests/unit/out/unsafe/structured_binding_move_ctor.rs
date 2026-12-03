@@ -21,14 +21,16 @@ impl Movable {
     }
 }
 impl CopyConstructibleUnsafe for Movable {
-    unsafe fn copy_constructor(&mut self, other: *const Movable) {
+    unsafe fn copy_constructor(&mut self, other: LvalueRefUnsafe<Const<Movable>>) {
+        let other = (other.as_ptr() as *const Movable);
         (&raw mut self.x).write((*other).x);
         (&raw mut self.y).write((*other).y);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 impl MoveConstructibleUnsafe for Movable {
-    unsafe fn move_constructor(&mut self, other: *mut Movable) {
+    unsafe fn move_constructor(&mut self, other: RvalueRefUnsafe<Movable>) {
+        let other = (other.as_ptr() as *mut Movable);
         (&raw mut self.x).write((*other).x);
         (&raw mut self.y).write((*other).y);
         (*other).x = 0;
@@ -78,7 +80,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(m, Movable(3, 4));
     let mut __decomp_2: Movable = {
         let mut __v: Movable = <Movable>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut __v, Moved(&mut m));
+        ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(&mut m));
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));

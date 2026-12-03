@@ -30,7 +30,8 @@ pub struct Counted {
     pub y: i32,
 }
 impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Counted>) {
+    fn copy_constructor(this: &Ptr<Self>, other: LvalueRef<Const<Counted>>) {
+        let other = other.as_pointer();
         field!((*this), x).write((other.with(|__s| __s.x) * 2));
         field!((*this), y).write((other.with(|__s| __s.y) * 2));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();

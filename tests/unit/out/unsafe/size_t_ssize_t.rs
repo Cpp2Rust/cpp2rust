@@ -54,7 +54,7 @@ pub unsafe fn size_t_in_rules_3() {
     let mut ar3: [u64; 3] = ar2.clone();
     {
         for __i in 0..3 {
-            assign_unsafe!(ar3[__i] = Moved(ar[__i]));
+            assign_unsafe!(ar3[__i] = RvalueRefUnsafe(ar[__i]));
         }
     };
     assert!(((ar3[1]) == (2_u64)));

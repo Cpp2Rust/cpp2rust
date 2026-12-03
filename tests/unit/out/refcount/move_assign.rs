@@ -23,13 +23,15 @@ pub struct MoveOnly {
     pub v: i32,
 }
 impl MoveConstructible for MoveOnly {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<MoveOnly>) {
+    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<MoveOnly>) {
+        let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
 impl MoveAssignable for MoveOnly {
-    fn move_assign(this: &Ptr<Self>, o: Ptr<MoveOnly>) -> Ptr<MoveOnly> {
+    fn move_assign(this: &Ptr<Self>, o: RvalueRef<MoveOnly>) -> Ptr<MoveOnly> {
+        let o = o.as_pointer();
         if ((*this) == (o)) {
             return (*this).clone();
         }
@@ -63,7 +65,7 @@ impl Default for ConstMoveAssign {
 }
 pub fn make_0(this: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly(v));
-    ConstructFrom::construct_from(&this, Moved(m.as_pointer()));
+    ConstructFrom::construct_from(&this, RvalueRef::bind(m.as_pointer()));
     return;
 }
 pub fn main() {
@@ -74,31 +76,31 @@ fn main_0() -> i32 {
     object!(a, MoveOnly(1));
     object!(b, MoveOnly(2));
     object!(c, MoveOnly(3));
-    assign!(a = Moved(b));
+    assign!(a = RvalueRef(b));
     assert!(({ (*a.borrow()).v } == 2));
     assert!(({ (*b.borrow()).v } == 0));
     ({
         let _o: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
         MoveOnlyImpl::construct(&_o.as_pointer(), 3);
-        assign!(b = Moved(_o))
+        assign!(b = RvalueRef(_o))
     });
-    assign!(c = Moved(*assign!(a = Moved(b))));
+    assign!(c = RvalueRef(*assign!(a = RvalueRef(b))));
     assert!(
         (({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3)
     );
     ({
         let _o: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
         MoveOnlyImpl::construct(&_o.as_pointer(), 5);
-        assign!(a = Moved(_o))
+        assign!(a = RvalueRef(_o))
     });
     assert!(({ (*a.borrow()).v } == 5));
     ({
         let _o: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
         ({ make_0(Ptr::clone(&_o.as_pointer()), 6) });
-        assign!(a = Moved(_o))
+        assign!(a = RvalueRef(_o))
     });
     assert!(({ (*a.borrow()).v } == 6));
-    assign!(a = Moved(a));
+    assign!(a = RvalueRef(a));
     assert!(({ (*a.borrow()).v } == 6));
     let vec_: Value<Vec<MoveOnly>> = Rc::new(RefCell::new(Vec::new()));
     {
@@ -112,7 +114,7 @@ fn main_0() -> i32 {
         }
     };
     object!(d, MoveOnly(8));
-    assign!(*vec_.decay().offset(0_usize) = Moved(d));
+    assign!(*vec_.decay().offset(0_usize) = RvalueRef(d));
     assert!(({ (*vec_.borrow())[0_usize].v } == 8));
     assert!(({ (*d.borrow()).v } == 0));
     object!(m, ConstMoveAssign);

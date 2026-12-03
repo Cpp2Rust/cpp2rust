@@ -27,14 +27,16 @@ impl Tracked {
     }
 }
 impl CopyConstructibleUnsafe for Tracked {
-    unsafe fn copy_constructor(&mut self, o: *const Tracked) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Tracked>>) {
+        let o = (o.as_ptr() as *const Tracked);
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((((*o).copies) + (1)));
         (&raw mut self.moves).write((*o).moves);
     }
 }
 impl MoveConstructibleUnsafe for Tracked {
-    unsafe fn move_constructor(&mut self, o: *mut Tracked) {
+    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Tracked>) {
+        let o = (o.as_ptr() as *mut Tracked);
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((*o).copies);
         (&raw mut self.moves).write((((*o).moves) + (1)));
@@ -54,7 +56,7 @@ impl Holder {
 }
 impl Holder {
     pub unsafe fn construct_2(&mut self, x: *mut Tracked) {
-        ConstructFromUnsafe::construct_from(&mut self.t, Moved(x));
+        ConstructFromUnsafe::construct_from(&mut self.t, RvalueRefUnsafe::bind(x));
     }
 }
 #[repr(C)]

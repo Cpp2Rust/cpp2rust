@@ -26,13 +26,15 @@ impl Key {
     }
 }
 impl CopyConstructibleUnsafe for Key {
-    unsafe fn copy_constructor(&mut self, o: *const Key) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Key>>) {
+        let o = (o.as_ptr() as *const Key);
         (&raw mut self.k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 impl MoveConstructibleUnsafe for Key {
-    unsafe fn move_constructor(&mut self, o: *mut Key) {
+    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Key>) {
+        let o = (o.as_ptr() as *mut Key);
         (&raw mut self.k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }

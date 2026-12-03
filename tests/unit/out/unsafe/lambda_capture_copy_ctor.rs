@@ -19,13 +19,15 @@ impl DefaultConstructibleUnsafe for Counted {
     }
 }
 impl CopyConstructibleUnsafe for Counted {
-    unsafe fn copy_constructor(&mut self, o: *const Counted) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Counted>>) {
+        let o = (o.as_ptr() as *const Counted);
         (&raw mut self.copies).write((((*o).copies) + (1)));
         (&raw mut self.moves).write((*o).moves);
     }
 }
 impl MoveConstructibleUnsafe for Counted {
-    unsafe fn move_constructor(&mut self, o: *mut Counted) {
+    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Counted>) {
+        let o = (o.as_ptr() as *mut Counted);
         (&raw mut self.copies).write((*o).copies);
         (&raw mut self.moves).write((((*o).moves) + (1)));
     }
@@ -49,10 +51,14 @@ impl DefaultConstructibleUnsafe for Dropped {
     unsafe fn default_constructor(&mut self) {}
 }
 impl CopyConstructibleUnsafe for Dropped {
-    unsafe fn copy_constructor(&mut self, _a0: *const Dropped) {}
+    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<Dropped>>) {
+        let _a0 = (_a0.as_ptr() as *const Dropped);
+    }
 }
 impl MoveConstructibleUnsafe for Dropped {
-    unsafe fn move_constructor(&mut self, _a0: *mut Dropped) {}
+    unsafe fn move_constructor(&mut self, _a0: RvalueRefUnsafe<Dropped>) {
+        let _a0 = (_a0.as_ptr() as *mut Dropped);
+    }
 }
 impl DestructibleUnsafe for Dropped {
     unsafe fn destroy(&mut self) {

@@ -30,7 +30,8 @@ impl Counted {
     }
 }
 impl CopyConstructibleUnsafe for Counted {
-    unsafe fn copy_constructor(&mut self, other: *const Counted) {
+    unsafe fn copy_constructor(&mut self, other: LvalueRefUnsafe<Const<Counted>>) {
+        let other = (other.as_ptr() as *const Counted);
         (&raw mut self.x).write((((*other).x) * (2)));
         (&raw mut self.y).write((((*other).y) * (2)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();

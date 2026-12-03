@@ -61,14 +61,19 @@ impl p10_move_constructor_A {
     }
 }
 impl MoveConstructibleUnsafe for p10_move_constructor_A {
-    unsafe fn move_constructor(&mut self, other: *mut p10_move_constructor_A) {
+    unsafe fn move_constructor(&mut self, other: RvalueRefUnsafe<p10_move_constructor_A>) {
+        let other = (other.as_ptr() as *mut p10_move_constructor_A);
         (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
 }
 pub unsafe fn test_2() {
     object_unsafe!(source, p10_move_constructor_A(1));
-    object_unsafe!(target, p10_move_constructor_A, Moved(&mut source));
+    object_unsafe!(
+        target,
+        p10_move_constructor_A,
+        RvalueRefUnsafe::bind(&mut source)
+    );
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();

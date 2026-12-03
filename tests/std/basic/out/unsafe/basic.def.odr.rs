@@ -33,7 +33,8 @@ impl HasConstexprCtor {
     }
 }
 impl CopyConstructibleUnsafe for HasConstexprCtor {
-    unsafe fn copy_constructor(&mut self, o: *const HasConstexprCtor) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<HasConstexprCtor>>) {
+        let o = (o.as_ptr() as *const HasConstexprCtor);
         (&raw mut self.m).write((*o).m);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)).prefix_inc();
     }
@@ -80,7 +81,8 @@ impl DefaultConstructibleUnsafe for LifetimeTracked {
     }
 }
 impl CopyConstructibleUnsafe for LifetimeTracked {
-    unsafe fn copy_constructor(&mut self, _a0: *const LifetimeTracked) {
+    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
+        let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)).prefix_inc();
     }
@@ -342,8 +344,9 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
 impl CopyConstructibleUnsafe for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     unsafe fn copy_constructor(
         &mut self,
-        o: *const p5_2_mutable_subobject_is_odr_used_HasMutableMember,
+        o: LvalueRefUnsafe<Const<p5_2_mutable_subobject_is_odr_used_HasMutableMember>>,
     ) {
+        let o = (o.as_ptr() as *const p5_2_mutable_subobject_is_odr_used_HasMutableMember);
         (&raw mut self.value).write((*o).value);
         (&raw mut self.scratch).write((*o).scratch);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)).prefix_inc();
@@ -772,14 +775,14 @@ impl DestructibleUnsafe for p9_destructor_not_potentially_invoked_HasUndefinedDe
     }
 }
 impl CopyConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    unsafe fn copy_constructor(&mut self, _: *const Self) {
+    unsafe fn copy_constructor(&mut self, _: LvalueRefUnsafe<Const<Self>>) {
         unreachable!(
             "p9_unused_copy_constructor_HasUndefinedCopyCtor::copy_constructor is never defined"
         )
     }
 }
 impl CopyAssignableUnsafe for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    unsafe fn copy_assign(&mut self, _: *const Self) -> *mut Self {
+    unsafe fn copy_assign(&mut self, _: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
         unreachable!(
             "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
         )

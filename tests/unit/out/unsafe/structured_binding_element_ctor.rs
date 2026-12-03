@@ -22,13 +22,15 @@ impl Elem {
     }
 }
 impl CopyConstructibleUnsafe for Elem {
-    unsafe fn copy_constructor(&mut self, other: *const Elem) {
+    unsafe fn copy_constructor(&mut self, other: LvalueRefUnsafe<Const<Elem>>) {
+        let other = (other.as_ptr() as *const Elem);
         (&raw mut self.v).write((((*other).v) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 impl MoveConstructibleUnsafe for Elem {
-    unsafe fn move_constructor(&mut self, other: *mut Elem) {
+    unsafe fn move_constructor(&mut self, other: RvalueRefUnsafe<Elem>) {
+        let other = (other.as_ptr() as *mut Elem);
         (&raw mut self.v).write((((*other).v) + (1000)));
         (*other).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
@@ -95,7 +97,7 @@ unsafe fn main_0() -> i32 {
     assert!(((t.a.v) == (50)));
     let mut __decomp_5: Two = {
         let mut __v: Two = <Two>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut __v, Moved(&mut t));
+        ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(&mut t));
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == ((base_moves) + (2))));
@@ -118,7 +120,7 @@ unsafe fn main_0() -> i32 {
             Elem::construct(&mut __tmp_0, 7);
             {
                 let mut __v: Elem = <Elem>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, Moved(&mut __tmp_0));
+                ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(&mut __tmp_0));
                 __v
             }
         },
@@ -127,7 +129,7 @@ unsafe fn main_0() -> i32 {
             Elem::construct(&mut __tmp_1, 8);
             {
                 let mut __v: Elem = <Elem>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, Moved(&mut __tmp_1));
+                ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(&mut __tmp_1));
                 __v
             }
         },

@@ -64,13 +64,13 @@ pub fn size_t_in_rules_3() {
         let __p: Ptr<u64> = __v.decay();
         for __i in 0..3 {
             __p.offset(__i)
-                .construct_from(Moved(ar2.decay().offset(__i)));
+                .construct_from(RvalueRef::bind(ar2.decay().offset(__i)));
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     {
         for __i in 0..3 {
-            assign!(*ar3.as_pointer().decay().offset(__i) = Moved(*ar.decay().offset(__i)));
+            assign!(*ar3.as_pointer().decay().offset(__i) = RvalueRef(*ar.decay().offset(__i)));
         }
         ar3.as_pointer()
     };

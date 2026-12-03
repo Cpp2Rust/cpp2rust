@@ -148,27 +148,31 @@ impl DefaultConstructibleUnsafe for Counted {
     }
 }
 impl CopyConstructibleUnsafe for Counted {
-    unsafe fn copy_constructor(&mut self, o: *const Counted) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Counted>>) {
+        let o = (o.as_ptr() as *const Counted);
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
 }
 impl MoveConstructibleUnsafe for Counted {
-    unsafe fn move_constructor(&mut self, o: *mut Counted) {
+    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Counted>) {
+        let o = (o.as_ptr() as *mut Counted);
         (&raw mut self.v).write((*o).v);
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
     }
 }
 impl CopyAssignableUnsafe for Counted {
-    unsafe fn copy_assign(&mut self, o: *const Counted) -> *mut Counted {
+    unsafe fn copy_assign(&mut self, o: LvalueRefUnsafe<Const<Counted>>) -> *mut Counted {
+        let o = (o.as_ptr() as *const Counted);
         self.v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_assigns_4)).prefix_inc();
         return &mut (*(self as *mut Counted));
     }
 }
 impl MoveAssignableUnsafe for Counted {
-    unsafe fn move_assign(&mut self, o: *mut Counted) -> *mut Counted {
+    unsafe fn move_assign(&mut self, o: RvalueRefUnsafe<Counted>) -> *mut Counted {
+        let o = (o.as_ptr() as *mut Counted);
         self.v = (*o).v;
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut move_assigns_5)).prefix_inc();
@@ -249,7 +253,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((elems[(1_usize)].hist[(2) as usize]) == (5)) && (((*first).hist[(2) as usize]) == (0))
     );
-    object_unsafe!(moved, State, Moved(&mut t));
+    object_unsafe!(moved, State, RvalueRefUnsafe::bind(&mut t));
     assert!(
         ((moved.grid[(0) as usize][(0) as usize]) == (100))
             && ((moved.grid[(1) as usize][(2) as usize]) == (5))
@@ -257,7 +261,7 @@ unsafe fn main_0() -> i32 {
     assert!((((moved.elems.len()) == (4_usize)) && (t.elems.is_empty())) && (t.rows.is_empty()));
     assert!(((moved.arr[(1_usize)]) == (7)) && ((t.arr[(1_usize)]) == (7)));
     let mut assigned: State = <State>::default();
-    assign_unsafe!(assigned = Moved(moved));
+    assign_unsafe!(assigned = RvalueRefUnsafe(moved));
     assert!(
         ((assigned.grid[(0) as usize][(0) as usize]) == (100))
             && ((assigned.grid[(1) as usize][(1) as usize]) == (4))
@@ -295,7 +299,7 @@ unsafe fn main_0() -> i32 {
     );
     {
         for __i in 0..3 {
-            assign_unsafe!(ca[__i] = Moved(cb[__i]));
+            assign_unsafe!(ca[__i] = RvalueRefUnsafe(cb[__i]));
         }
     };
     assert!(
@@ -319,7 +323,7 @@ unsafe fn main_0() -> i32 {
     let mut vc: [Vec<i32>; 2] = std::array::from_fn::<_, 2, _>(|_| Default::default());
     {
         for __i in 0..2 {
-            assign_unsafe!(vc[__i] = Moved(vb[__i]));
+            assign_unsafe!(vc[__i] = RvalueRefUnsafe(vb[__i]));
         }
     };
     assert!(((vc[(0_usize)].len()) == (1_usize)) && (vb[(0_usize)].is_empty()));

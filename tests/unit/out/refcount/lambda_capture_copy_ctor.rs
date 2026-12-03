@@ -21,13 +21,15 @@ impl DefaultConstructible for Counted {
     }
 }
 impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Counted>>) {
+        let o = o.as_pointer();
         field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
         field!((*this), moves).write(o.with(|__s| __s.moves));
     }
 }
 impl MoveConstructible for Counted {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
+    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Counted>) {
+        let o = o.as_pointer();
         field!((*this), copies).write(o.with(|__s| __s.copies));
         field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
     }
@@ -53,10 +55,14 @@ impl DefaultConstructible for Dropped {
     fn default_constructor(this: &Ptr<Self>) {}
 }
 impl CopyConstructible for Dropped {
-    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
+    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<Dropped>>) {
+        let _a0 = _a0.as_pointer();
+    }
 }
 impl MoveConstructible for Dropped {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<Dropped>) {}
+    fn move_constructor(this: &Ptr<Self>, _a0: RvalueRef<Dropped>) {
+        let _a0 = _a0.as_pointer();
+    }
 }
 impl Destructible for Dropped {
     fn destroy(this: &Ptr<Self>) {

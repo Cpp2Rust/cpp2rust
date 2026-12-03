@@ -1,0 +1,110 @@
+extern crate libc;
+use libc::*;
+extern crate libcc2rs;
+use libcc2rs::*;
+use std::collections::BTreeMap;
+use std::io::{Read, Seek, Write};
+use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
+use std::rc::Rc;
+pub unsafe fn test_0() {
+    let mut x: i32 = 1;
+    let plain: *mut i32 = &mut x;
+    let read_only: *const i32 = &x;
+    (*plain) = 2;
+    assert!(((*read_only) == (2)));
+    assert!(((read_only) == ((&mut x as *mut i32).cast_const())));
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+)]
+pub struct p5_3_reference_to_rvalue_Counter {
+    pub count: i32,
+}
+pub unsafe fn make_1(mut count: i32) -> p5_3_reference_to_rvalue_Counter {
+    return p5_3_reference_to_rvalue_Counter { count: count };
+}
+pub unsafe fn test_2() {
+    let mut __tmp_0: p5_3_reference_to_rvalue_Counter = (unsafe { make_1(3) });
+    let kept: *const p5_3_reference_to_rvalue_Counter = &mut __tmp_0;
+    let mut __tmp_1: p5_3_reference_to_rvalue_Counter = (unsafe { make_1(4) });
+    let owned: *mut p5_3_reference_to_rvalue_Counter = &mut __tmp_1;
+    (*owned).count += 1;
+    assert!((((*kept).count) == (3)));
+    assert!((((*owned).count) == (5)));
+    let mut __tmp_2: i32 = 7;
+    let number: *const i32 = &mut __tmp_2;
+    let mut __tmp_3: i32 = 8;
+    let temporary: *mut i32 = &mut __tmp_3;
+    (*temporary) += 1;
+    assert!(((*number) == (7)));
+    assert!(((*temporary) == (9)));
+}
+pub unsafe fn which_3(_a0: *mut i32) -> i32 {
+    return 1;
+}
+pub unsafe fn which_4(_a0: *const i32) -> i32 {
+    return 2;
+}
+pub unsafe fn which_5(_a0: *mut i32) -> i32 {
+    return 3;
+}
+pub unsafe fn test_6() {
+    let mut x: i32 = 0;
+    let y: i32 = 0;
+    assert!(((unsafe { which_3(&mut x,) }) == (1)));
+    assert!(((unsafe { which_4(&y,) }) == (2)));
+    assert!(
+        ((unsafe {
+            let mut _arg0: i32 = 5;
+            which_5(&mut _arg0)
+        }) == (3))
+    );
+    assert!(((unsafe { which_5(&mut x,) }) == (3)));
+}
+pub unsafe fn which_7(_a0: *const i32) -> i32 {
+    return 1;
+}
+pub unsafe fn which_8(_a0: *mut i32) -> i32 {
+    return 2;
+}
+pub unsafe fn test_9() {
+    let mut x: i32 = 0;
+    assert!(((unsafe { which_7(&x,) }) == (1)));
+    assert!(((unsafe { which_8(&mut x,) }) == (2)));
+    assert!(
+        ((unsafe {
+            let mut _arg0: i32 = 3;
+            which_8(&mut _arg0)
+        }) == (2))
+    );
+}
+pub unsafe fn test_10() {
+    let mut x: i32 = 1;
+    let moved: *mut i32 = &mut x;
+    (*moved) = 6;
+    assert!(((x) == (6)));
+    assert!(((moved) == (&mut x as *mut i32)));
+}
+pub fn main() {
+    unsafe {
+        __cpp2rust_init_globals();
+        libcc2rs::cpp2rust_exit(main_0() as i32);
+    }
+}
+unsafe fn main_0() -> i32 {
+    (unsafe { test_0() });
+    (unsafe { test_2() });
+    (unsafe { test_6() });
+    (unsafe { test_9() });
+    (unsafe { test_10() });
+    return 0;
+}
+pub unsafe fn __cpp2rust_init_globals() {}

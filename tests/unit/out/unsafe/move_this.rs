@@ -27,7 +27,10 @@ impl Chain {
         return &mut (*(self as *mut Chain));
     }
     pub unsafe fn take(&mut self, this: *mut Chain) {
-        ConstructFromUnsafe::construct_from(&mut *this, Moved(&mut (*(self as *mut Chain))));
+        ConstructFromUnsafe::construct_from(
+            &mut *this,
+            RvalueRefUnsafe::bind(&mut (*(self as *mut Chain))),
+        );
         return;
     }
     pub unsafe fn copy(&self, this: *mut Chain) {
@@ -39,12 +42,14 @@ impl Chain {
     }
 }
 impl CopyConstructibleUnsafe for Chain {
-    unsafe fn copy_constructor(&mut self, o: *const Chain) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Chain>>) {
+        let o = (o.as_ptr() as *const Chain);
         (&raw mut self.v).write((((*o).v) + (100)));
     }
 }
 impl MoveConstructibleUnsafe for Chain {
-    unsafe fn move_constructor(&mut self, o: *mut Chain) {
+    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Chain>) {
+        let o = (o.as_ptr() as *mut Chain);
         (&raw mut self.v).write((((*o).v) + (1)));
         (*o).v = 0;
     }
@@ -66,7 +71,9 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(
         b,
         Chain,
-        Moved((unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&mut b0, 1,) })), 1,) }))
+        RvalueRefUnsafe::bind(
+            (unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&mut b0, 1,) })), 1,) })
+        )
     );
     assert!(((b.v) == (8)) && ((b0.v) == (0)));
     object_unsafe!(c, Chain, |c| {
@@ -88,7 +95,10 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _c: Chain = <Chain>::zero_init();
-            ConstructFromUnsafe::construct_from(&mut _c, Moved((unsafe { Chain::self_(&mut g) })));
+            ConstructFromUnsafe::construct_from(
+                &mut _c,
+                RvalueRefUnsafe::bind((unsafe { Chain::self_(&mut g) })),
+            );
             consume_0(&mut _c)
         }) == (21))
     );

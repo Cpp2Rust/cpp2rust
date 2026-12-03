@@ -28,13 +28,15 @@ impl Partial {
     }
 }
 impl CopyConstructibleUnsafe for Partial {
-    unsafe fn copy_constructor(&mut self, o: *const Partial) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Partial>>) {
+        let o = (o.as_ptr() as *const Partial);
         (&raw mut self.v).write((*o).v);
         (&raw mut self.keep).write((*o).keep);
     }
 }
 impl CopyAssignableUnsafe for Partial {
-    unsafe fn copy_assign(&mut self, o: *const Partial) -> *mut Partial {
+    unsafe fn copy_assign(&mut self, o: LvalueRefUnsafe<Const<Partial>>) -> *mut Partial {
+        let o = (o.as_ptr() as *const Partial);
         if (((self as *mut Partial).cast_const()) == (o)) {
             return &mut (*(self as *mut Partial));
         }
@@ -96,7 +98,8 @@ impl DefaultConstructibleUnsafe for RefQualified {
     }
 }
 impl CopyAssignableUnsafe for RefQualified {
-    unsafe fn copy_assign(&mut self, o: *const RefQualified) -> *mut RefQualified {
+    unsafe fn copy_assign(&mut self, o: LvalueRefUnsafe<Const<RefQualified>>) -> *mut RefQualified {
+        let o = (o.as_ptr() as *const RefQualified);
         self.mark = (((*o).mark) + (1));
         return &mut (*(self as *mut RefQualified));
     }
@@ -150,7 +153,8 @@ impl CopyCounted {
     }
 }
 impl CopyConstructibleUnsafe for CopyCounted {
-    unsafe fn copy_constructor(&mut self, o: *const CopyCounted) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<CopyCounted>>) {
+        let o = (o.as_ptr() as *const CopyCounted);
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
     }
@@ -184,7 +188,11 @@ pub struct ExplicitOperatorCall {
     pub w: Vec<i32>,
 }
 impl CopyAssignableUnsafe for ExplicitOperatorCall {
-    unsafe fn copy_assign(&mut self, o: *const ExplicitOperatorCall) -> *mut ExplicitOperatorCall {
+    unsafe fn copy_assign(
+        &mut self,
+        o: LvalueRefUnsafe<Const<ExplicitOperatorCall>>,
+    ) -> *mut ExplicitOperatorCall {
+        let o = (o.as_ptr() as *const ExplicitOperatorCall);
         {
             self.w.assign_from(&(*o).w);
         };
@@ -223,21 +231,22 @@ impl Swapped {
     }
 }
 impl CopyConstructibleUnsafe for Swapped {
-    unsafe fn copy_constructor(&mut self, o: *const Swapped) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Swapped>>) {
+        let o = (o.as_ptr() as *const Swapped);
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)).prefix_inc();
     }
 }
 impl CopyAssignableUnsafe for Swapped {
-    unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self {
-        object_unsafe!(__o, Swapped, src);
+    unsafe fn copy_assign(&mut self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+        object_unsafe!(__o, Swapped, (src.as_ptr() as *const Swapped));
         Swapped::copy_assign(&mut *self, &mut __o);
         &mut *self
     }
 }
 impl MoveAssignableUnsafe for Swapped {
-    unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
-        object_unsafe!(__o, Swapped, Moved(src));
+    unsafe fn move_assign(&mut self, src: RvalueRefUnsafe<Self>) -> *mut Self {
+        object_unsafe!(__o, Swapped, src);
         Swapped::copy_assign(&mut *self, &mut __o);
         &mut *self
     }
@@ -281,14 +290,14 @@ impl DefaultConstructibleUnsafe for VoidAssign {
     }
 }
 impl CopyAssignableUnsafe for VoidAssign {
-    unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self {
-        VoidAssign::copy_assign(&mut *self, src);
+    unsafe fn copy_assign(&mut self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+        VoidAssign::copy_assign(&mut *self, (src.as_ptr() as *const VoidAssign));
         &mut *self
     }
 }
 impl MoveAssignableUnsafe for VoidAssign {
-    unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
-        VoidAssign::copy_assign(&mut *self, src);
+    unsafe fn move_assign(&mut self, src: RvalueRefUnsafe<Self>) -> *mut Self {
+        VoidAssign::copy_assign(&mut *self, (src.as_ptr() as *mut VoidAssign));
         &mut *self
     }
 }

@@ -25,14 +25,16 @@ pub struct Tracked {
     pub moves: i32,
 }
 impl CopyConstructible for Tracked {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+        let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
         field!((*this), moves).write(o.with(|__s| __s.moves));
     }
 }
 impl MoveConstructible for Tracked {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Tracked>) {
+        let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), copies).write(o.with(|__s| __s.copies));
         field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
@@ -156,7 +158,7 @@ pub trait PairImpl {
 impl PairImpl for Ptr<Pair> {
     fn construct(&self, x: Ptr<Tracked>, y: Ptr<Tracked>) {
         ConstructFrom::construct_from(&field_ptr!(self, a), (x).clone());
-        ConstructFrom::construct_from(&field_ptr!(self, b), Moved((y).clone()));
+        ConstructFrom::construct_from(&field_ptr!(self, b), RvalueRef::bind((y).clone()));
     }
 }
 pub trait TrackedImpl {

@@ -25,14 +25,16 @@ pub struct Tracked {
     pub moves: i32,
 }
 impl CopyConstructible for Tracked {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+        let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
         field!((*this), moves).write(o.with(|__s| __s.moves));
     }
 }
 impl MoveConstructible for Tracked {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Tracked>) {
+        let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), copies).write(o.with(|__s| __s.copies));
         field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
@@ -52,7 +54,7 @@ pub fn chosen_overload_3(_a0: Ptr<i32>) -> Overload {
     return Overload_kIntRvalueOverload;
 }
 pub fn copy_or_move_into_param_4(this: Ptr<Tracked>, t: Ptr<Tracked>) {
-    ConstructFrom::construct_from(&this, Moved((t).clone()));
+    ConstructFrom::construct_from(&this, RvalueRef::bind((t).clone()));
     return;
 }
 pub fn main() {
@@ -72,7 +74,7 @@ fn main_0() -> i32 {
     object!(b, Tracked(6));
     object!(moved, Tracked, |moved| ({
         let _t: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        ConstructFrom::construct_from(&_t.as_pointer(), Moved(b.as_pointer()));
+        ConstructFrom::construct_from(&_t.as_pointer(), RvalueRef::bind(b.as_pointer()));
         copy_or_move_into_param_4(Ptr::clone(moved), _t.as_pointer())
     }));
     assert!(({ (*moved.borrow()).v } == 6));

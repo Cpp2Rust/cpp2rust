@@ -45,7 +45,8 @@ impl DestructibleUnsafe for Buffer {
     }
 }
 impl CopyConstructibleUnsafe for Buffer {
-    unsafe fn copy_constructor(&mut self, o: *const Buffer) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Buffer>>) {
+        let o = (o.as_ptr() as *const Buffer);
         (&raw mut self.data).write([0_i32; 4]);
         (&raw mut self.size).write((*o).size);
         {
@@ -62,7 +63,8 @@ impl CopyConstructibleUnsafe for Buffer {
     }
 }
 impl CopyAssignableUnsafe for Buffer {
-    unsafe fn copy_assign(&mut self, o: *const Buffer) -> *mut Buffer {
+    unsafe fn copy_assign(&mut self, o: LvalueRefUnsafe<Const<Buffer>>) -> *mut Buffer {
+        let o = (o.as_ptr() as *const Buffer);
         if (((self as *mut Buffer).cast_const()) == (o)) {
             return &mut (*(self as *mut Buffer));
         }

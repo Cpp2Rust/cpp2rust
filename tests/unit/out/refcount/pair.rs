@@ -115,8 +115,8 @@ fn main_0() -> i32 {
     let mut pd: Ptr<i32> = ((*d.borrow()).0.as_pointer());
     let mut ps: Ptr<i32> = ((*s.borrow()).0.as_pointer());
     {
-        assign!((*d.borrow()).0 = Moved((*s.borrow()).0));
-        assign!((*d.borrow()).1 = Moved((*s.borrow()).1));
+        assign!((*d.borrow()).0 = RvalueRef((*s.borrow()).0));
+        assign!((*d.borrow()).1 = RvalueRef((*s.borrow()).1));
     };
     assert!(((pd.read()) == 3));
     ps.write(5);
@@ -160,8 +160,8 @@ fn main_0() -> i32 {
     .borrow_mut()) = 7;
     assert!(({ ((*(*p.borrow()).1.borrow()) == 7) && ((*(*q.borrow()).1.borrow()) == 4) }));
     (*(*{
-        assign!((*d.borrow()).0 = Moved((*q.borrow()).0));
-        assign!((*d.borrow()).1 = Moved((*q.borrow()).1));
+        assign!((*d.borrow()).0 = RvalueRef((*q.borrow()).0));
+        assign!((*d.borrow()).1 = RvalueRef((*q.borrow()).1));
         d.as_pointer()
     }
     .upgrade()

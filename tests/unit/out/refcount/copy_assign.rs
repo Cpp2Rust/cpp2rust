@@ -28,13 +28,15 @@ pub struct Partial {
     pub keep: i32,
 }
 impl CopyConstructible for Partial {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Partial>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Partial>>) {
+        let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), keep).write(o.with(|__s| __s.keep));
     }
 }
 impl CopyAssignable for Partial {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<Partial>) -> Ptr<Partial> {
+    fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Partial>>) -> Ptr<Partial> {
+        let o = o.as_pointer();
         if ((*this) == (o)) {
             return (*this).clone();
         }
@@ -91,7 +93,8 @@ impl DefaultConstructible for RefQualified {
     }
 }
 impl CopyAssignable for RefQualified {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<RefQualified>) -> Ptr<RefQualified> {
+    fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<RefQualified>>) -> Ptr<RefQualified> {
+        let o = o.as_pointer();
         field!((*this), mark).write((o.with(|__s| __s.mark) + 1));
         return (*this).clone();
     }
@@ -157,7 +160,8 @@ pub struct CopyCounted {
     pub v: i32,
 }
 impl CopyConstructible for CopyCounted {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<CopyCounted>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<CopyCounted>>) {
+        let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -207,7 +211,11 @@ pub struct ExplicitOperatorCall {
     pub w: Vec<i32>,
 }
 impl CopyAssignable for ExplicitOperatorCall {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<ExplicitOperatorCall>) -> Ptr<ExplicitOperatorCall> {
+    fn copy_assign(
+        this: &Ptr<Self>,
+        o: LvalueRef<Const<ExplicitOperatorCall>>,
+    ) -> Ptr<ExplicitOperatorCall> {
+        let o = o.as_pointer();
         match (field_ref!(o, w).as_pointer(),) {
             (__tmp_0,) => field!((*this), w).with_mut(|__b0| {
                 (*__b0) = copy_constructed(__tmp_0);
@@ -242,21 +250,22 @@ pub struct Swapped {
     pub v: i32,
 }
 impl CopyConstructible for Swapped {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Swapped>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Swapped>>) {
+        let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         (*swap_copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for Swapped {
-    fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        object!(__o, Swapped, src);
+    fn copy_assign(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        object!(__o, Swapped, src.as_pointer());
         SwappedImpl::copy_assign(this, Ptr::clone(&__o.as_pointer()));
         Ptr::clone(this)
     }
 }
 impl MoveAssignable for Swapped {
-    fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        object!(__o, Swapped, Moved(src));
+    fn move_assign(this: &Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+        object!(__o, Swapped, src);
         SwappedImpl::copy_assign(this, Ptr::clone(&__o.as_pointer()));
         Ptr::clone(this)
     }
@@ -302,14 +311,14 @@ impl DefaultConstructible for VoidAssign {
     }
 }
 impl CopyAssignable for VoidAssign {
-    fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        VoidAssignImpl::copy_assign(this, src);
+    fn copy_assign(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        VoidAssignImpl::copy_assign(this, src.as_pointer());
         Ptr::clone(this)
     }
 }
 impl MoveAssignable for VoidAssign {
-    fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        VoidAssignImpl::copy_assign(this, src);
+    fn move_assign(this: &Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+        VoidAssignImpl::copy_assign(this, src.as_pointer());
         Ptr::clone(this)
     }
 }

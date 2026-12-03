@@ -41,7 +41,8 @@ pub struct Bag {
     pub n: i32,
 }
 impl CopyConstructible for Bag {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Bag>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Bag>>) {
+        let o = o.as_pointer();
         field!((*this), n).write(o.with(|__s| __s.n));
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }

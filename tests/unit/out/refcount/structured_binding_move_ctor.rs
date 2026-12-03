@@ -21,14 +21,16 @@ pub struct Movable {
     pub y: i32,
 }
 impl CopyConstructible for Movable {
-    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Movable>) {
+    fn copy_constructor(this: &Ptr<Self>, other: LvalueRef<Const<Movable>>) {
+        let other = other.as_pointer();
         field!((*this), x).write(other.with(|__s| __s.x));
         field!((*this), y).write(other.with(|__s| __s.y));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl MoveConstructible for Movable {
-    fn move_constructor(this: &Ptr<Self>, other: Ptr<Movable>) {
+    fn move_constructor(this: &Ptr<Self>, other: RvalueRef<Movable>) {
+        let other = other.as_pointer();
         field!((*this), x).write(other.with(|__s| __s.x));
         field!((*this), y).write(other.with(|__s| __s.y));
         field!(other, x).write(0);
@@ -73,7 +75,7 @@ fn main_0() -> i32 {
     object!(m, Movable(3, 4));
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        ConstructFrom::construct_from(&__v.as_pointer(), Moved(m.as_pointer()));
+        ConstructFrom::construct_from(&__v.as_pointer(), RvalueRef::bind(m.as_pointer()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));

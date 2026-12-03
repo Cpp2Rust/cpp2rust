@@ -30,7 +30,8 @@ pub struct Counted {
     pub v: i32,
 }
 impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Counted>>) {
+        let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -81,7 +82,8 @@ pub struct Ignored {
     pub v: i32,
 }
 impl CopyConstructible for Ignored {
-    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<Ignored>) {
+    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<Ignored>>) {
+        let _a0 = _a0.as_pointer();
         field!((*this), v).write(-1_i32);
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -130,7 +132,8 @@ pub struct Box_int_ {
     pub val: i32,
 }
 impl CopyConstructible for Box_int_ {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Box_int_>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Box_int_>>) {
+        let o = o.as_pointer();
         field!((*this), val).write(o.with(|__s| __s.val));
     }
 }
@@ -165,7 +168,8 @@ pub struct OutOfLine {
     pub v: i32,
 }
 impl CopyConstructible for OutOfLine {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<OutOfLine>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<OutOfLine>>) {
+        let o = o.as_pointer();
         field!((*this), v).write((o.with(|__s| __s.v) + 100));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -191,7 +195,8 @@ impl DefaultConstructible for Tracked {
     }
 }
 impl CopyConstructible for Tracked {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Tracked>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+        let o = o.as_pointer();
         field!((*this), copied_from).write(0);
         field!(o, copied_from).with_mut(|__v| {
             __v.prefix_inc();
@@ -199,7 +204,8 @@ impl CopyConstructible for Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
+    fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
+        let o = o.as_pointer();
         field!(o, copied_from).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -237,12 +243,14 @@ impl DefaultConstructible for SelfPtr {
     }
 }
 impl CopyConstructible for SelfPtr {
-    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<SelfPtr>) {
+    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<SelfPtr>>) {
+        let _a0 = _a0.as_pointer();
         field!((*this), self_).write((*this).clone());
     }
 }
 impl MoveConstructible for SelfPtr {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<SelfPtr>) {
+    fn move_constructor(this: &Ptr<Self>, _a0: RvalueRef<SelfPtr>) {
+        let _a0 = _a0.as_pointer();
         field!((*this), self_).write((*this).clone());
     }
 }
@@ -367,7 +375,7 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     }));
-    object!(o2, Owner, Moved(o.as_pointer()));
+    object!(o2, Owner, RvalueRef::bind(o.as_pointer()));
     assert!(({ (*o2.borrow()).box_.val } == 3));
     object!(ol1, OutOfLine(5));
     object!(ol2, OutOfLine, ol1.as_pointer());

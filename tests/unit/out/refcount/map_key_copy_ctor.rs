@@ -25,13 +25,15 @@ pub struct Key {
     pub k: i32,
 }
 impl CopyConstructible for Key {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Key>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Key>>) {
+        let o = o.as_pointer();
         field!((*this), k).write(o.with(|__s| __s.k));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl MoveConstructible for Key {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Key>) {
+    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Key>) {
+        let o = o.as_pointer();
         field!((*this), k).write(o.with(|__s| __s.k));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }

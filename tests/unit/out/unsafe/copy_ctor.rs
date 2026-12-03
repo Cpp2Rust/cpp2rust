@@ -30,7 +30,8 @@ impl Counted {
     }
 }
 impl CopyConstructibleUnsafe for Counted {
-    unsafe fn copy_constructor(&mut self, o: *const Counted) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Counted>>) {
+        let o = (o.as_ptr() as *const Counted);
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
@@ -90,7 +91,8 @@ impl Ignored {
     }
 }
 impl CopyConstructibleUnsafe for Ignored {
-    unsafe fn copy_constructor(&mut self, _a0: *const Ignored) {
+    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<Ignored>>) {
+        let _a0 = (_a0.as_ptr() as *const Ignored);
         (&raw mut self.v).write(-1_i32);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
@@ -129,7 +131,8 @@ impl Box_int_ {
     }
 }
 impl CopyConstructibleUnsafe for Box_int_ {
-    unsafe fn copy_constructor(&mut self, o: *const Box_int_) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Box_int_>>) {
+        let o = (o.as_ptr() as *const Box_int_);
         (&raw mut self.val).write((*o).val);
     }
 }
@@ -164,7 +167,8 @@ impl OutOfLine {
     }
 }
 impl CopyConstructibleUnsafe for OutOfLine {
-    unsafe fn copy_constructor(&mut self, o: *const OutOfLine) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<OutOfLine>>) {
+        let o = (o.as_ptr() as *const OutOfLine);
         (&raw mut self.v).write((((*o).v) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
@@ -187,13 +191,15 @@ impl DefaultConstructibleUnsafe for Tracked {
     }
 }
 impl CopyConstructibleUnsafe for Tracked {
-    unsafe fn copy_constructor(&mut self, o: *const Tracked) {
+    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Tracked>>) {
+        let o = (o.as_ptr() as *const Tracked);
         (&raw mut self.copied_from).write(0);
         (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
     }
 }
 impl CopyAssignableUnsafe for Tracked {
-    unsafe fn copy_assign(&mut self, o: *const Tracked) -> *mut Tracked {
+    unsafe fn copy_assign(&mut self, o: LvalueRefUnsafe<Const<Tracked>>) -> *mut Tracked {
+        let o = (o.as_ptr() as *const Tracked);
         (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
         return &mut (*(self as *mut Tracked));
     }
@@ -225,12 +231,14 @@ impl DefaultConstructibleUnsafe for SelfPtr {
     }
 }
 impl CopyConstructibleUnsafe for SelfPtr {
-    unsafe fn copy_constructor(&mut self, _a0: *const SelfPtr) {
+    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<SelfPtr>>) {
+        let _a0 = (_a0.as_ptr() as *const SelfPtr);
         (&raw mut self.self_).write((self as *mut SelfPtr));
     }
 }
 impl MoveConstructibleUnsafe for SelfPtr {
-    unsafe fn move_constructor(&mut self, _a0: *mut SelfPtr) {
+    unsafe fn move_constructor(&mut self, _a0: RvalueRefUnsafe<SelfPtr>) {
+        let _a0 = (_a0.as_ptr() as *mut SelfPtr);
         (&raw mut self.self_).write((self as *mut SelfPtr));
     }
 }
@@ -352,7 +360,7 @@ unsafe fn main_0() -> i32 {
             __v
         },
     };
-    object_unsafe!(o2, Owner, Moved(&mut o));
+    object_unsafe!(o2, Owner, RvalueRefUnsafe::bind(&mut o));
     assert!(((o2.box_.val) == (3)));
     object_unsafe!(ol1, OutOfLine(5));
     object_unsafe!(ol2, OutOfLine, &ol1);

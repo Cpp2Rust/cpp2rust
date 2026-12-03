@@ -39,7 +39,8 @@ impl Destructible for Buffer {
     }
 }
 impl CopyConstructible for Buffer {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Buffer>) {
+    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
+        let o = o.as_pointer();
         field!((*this), data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!((*this), size).write(o.with(|__s| __s.size));
         {
@@ -56,7 +57,8 @@ impl CopyConstructible for Buffer {
     }
 }
 impl CopyAssignable for Buffer {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<Buffer>) -> Ptr<Buffer> {
+    fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Buffer>>) -> Ptr<Buffer> {
+        let o = o.as_pointer();
         if ((*this) == (o)) {
             return (*this).clone();
         }
