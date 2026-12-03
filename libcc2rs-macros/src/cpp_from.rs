@@ -179,8 +179,6 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         let src = pointer(&syn::parse_quote!(#self_ty), false);
         let body = if is_unsafe && matches!(conversion.kind, Kind::MutPtr) {
             quote!(#name::#op(src.cast_mut()))
-        } else if is_unsafe {
-            quote!(#name::#op(src))
         } else {
             quote!(#name::#op(src))
         };
