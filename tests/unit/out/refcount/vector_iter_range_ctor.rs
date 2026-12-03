@@ -61,36 +61,36 @@ pub fn main() {
 fn main_0() -> i32 {
     let src: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
     let mut v1: Vec<u32> = {
-        let mut __tmp_0 = { src.decay().offset((3) as isize) };
         let mut __v = Vec::new();
-        let mut __it = src.decay();
-        while __it != __tmp_0 {
-            __v.push((__it.iter_deref().read()));
-            __it.iter_inc();
+        let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
+        let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+            __v.push((__it.borrow().iter_deref().read()));
+            __it.borrow_mut().iter_inc();
         }
         __v
     };
     assert!((v1.len() == 3_usize));
     assert!(((v1[0_usize] == 1_u32) && (v1[1_usize] == 2_u32)) && (v1[2_usize] == 3_u32));
     let mut v2: Vec<u64> = {
-        let mut __tmp_1 = { src.decay().offset((3) as isize) };
         let mut __v = Vec::new();
-        let mut __it = src.decay();
-        while __it != __tmp_1 {
-            __v.push(((__it.iter_deref().read()) as u64));
-            __it.iter_inc();
+        let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
+        let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+            __v.push(((__it.borrow().iter_deref().read()) as u64));
+            __it.borrow_mut().iter_inc();
         }
         __v
     };
     assert!((v2.len() == 3_usize));
     assert!(((v2[0_usize] == 1_u64) && (v2[1_usize] == 2_u64)) && (v2[2_usize] == 3_u64));
     let mut v3: Vec<i32> = {
-        let mut __tmp_2 = { src.decay().offset((3) as isize) };
         let mut __v = Vec::new();
-        let mut __it = src.decay();
-        while __it != __tmp_2 {
-            __v.push(((__it.iter_deref().read()) as i32));
-            __it.iter_inc();
+        let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
+        let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+            __v.push(((__it.borrow().iter_deref().read()) as i32));
+            __it.borrow_mut().iter_inc();
         }
         __v
     };
@@ -98,12 +98,12 @@ fn main_0() -> i32 {
     assert!(((v3[0_usize] == 1) && (v3[1_usize] == 2)) && (v3[2_usize] == 3));
     let src1: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
     let mut v4: Vec<u32> = {
-        let mut __tmp_3 = { src1.decay().to_end() };
         let mut __v = Vec::new();
-        let mut __it = src1.decay();
-        while __it != __tmp_3 {
-            __v.push((__it.iter_deref().read()));
-            __it.iter_inc();
+        let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay()));
+        let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay().to_end()));
+        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+            __v.push((__it.borrow().iter_deref().read()));
+            __it.borrow_mut().iter_inc();
         }
         __v
     };
@@ -117,12 +117,12 @@ fn main_0() -> i32 {
     let mut start: Ptr<u8> = buf.decay();
     let mut len: usize = 5_usize;
     let mut v5: Vec<u8> = {
-        let mut __tmp_4 = { start.offset((len) as isize) };
         let mut __v = Vec::new();
-        let mut __it = (start).clone();
-        while __it != __tmp_4 {
-            __v.push((__it.iter_deref().read()));
-            __it.iter_inc();
+        let __it: Value<Ptr<u8>> = Rc::new(RefCell::new((start).clone()));
+        let __last: Value<Ptr<u8>> = Rc::new(RefCell::new(start.offset((len) as isize)));
+        while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+            __v.push((__it.borrow().iter_deref().read()));
+            __it.borrow_mut().iter_inc();
         }
         __v
     };
@@ -130,40 +130,42 @@ fn main_0() -> i32 {
     assert!(((v5[0_usize] as i32) == 10) && ((v5[4_usize] as i32) == 50));
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(1)).as_pointer(),) {
-        (__tmp_5,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_5, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_0,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_0, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(10);
     match (Rc::new(RefCell::new(2)).as_pointer(),) {
-        (__tmp_6,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_6, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_1,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_1, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(20);
     match (Rc::new(RefCell::new(3)).as_pointer(),) {
-        (__tmp_7,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_7, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_2,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_2, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(30);
     let v6: Value<Vec<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new({
-        let mut __tmp_8 = {
-            m.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
-        };
-        let mut __tmp_9 = {
-            m.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
-        };
         let mut __v = Vec::new();
-        let mut __it = (__tmp_8).clone();
-        while __it != __tmp_9 {
+        let __it: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
+            m.as_pointer()
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
+        ));
+        let __last: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
+            m.as_pointer()
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
+        ));
+        while <BidirectionalIterator<(Value<i32>, Value<i32>)>>::not_equal(
+            __it.as_pointer(),
+            __last.as_pointer(),
+        ) {
             __v.push(<(Value<i32>, Value<i32>) as CppFrom<(
                 Value<i32>,
                 Value<i32>,
-            )>>::cpp_from(__it.iter_deref()));
-            __it.iter_inc();
+            )>>::cpp_from(__it.borrow().iter_deref()));
+            __it.borrow_mut().iter_inc();
         }
         __v
     }));
@@ -181,34 +183,36 @@ fn main_0() -> i32 {
         })
     );
     {
-        let mut __tmp_10 = {
+        let mut __tmp_3 = {
             <RandomAccessIterator<(Value<i32>, Value<i32>)>>::from(
                 v6.decay().begin().iter_add(1_isize),
             )
         };
-        let mut __tmp_11 = {
-            m.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
-        };
-        let mut __tmp_12 = {
-            m.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
-        };
-        let start_idx = __tmp_10.index();
+        let start_idx = __tmp_3.index();
         let mut temp_vec: Vec<(Value<i32>, Value<i32>)> = Vec::new();
-        let mut __it = (__tmp_11).clone();
-        while __it != __tmp_12 {
+        let __it: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
+            m.as_pointer()
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()),
+        ));
+        let __last: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
+            m.as_pointer()
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
+        ));
+        while <BidirectionalIterator<(Value<i32>, Value<i32>)>>::not_equal(
+            __it.as_pointer(),
+            __last.as_pointer(),
+        ) {
             temp_vec.push(<(Value<i32>, Value<i32>) as CppFrom<(
                 Value<i32>,
                 Value<i32>,
-            )>>::cpp_from(__it.iter_deref()));
-            __it.iter_inc();
+            )>>::cpp_from(__it.borrow().iter_deref()));
+            __it.borrow_mut().iter_inc();
         }
         v6.as_pointer()
             .with_mut(|v: &mut Vec<(Value<i32>, Value<i32>)>| {
                 v.splice(start_idx..start_idx, temp_vec);
             });
-        (__tmp_10).clone()
+        (__tmp_3).clone()
     };
     assert!(({ ((*v6.borrow()).len() == 6_usize) }));
     assert!(
@@ -220,12 +224,14 @@ fn main_0() -> i32 {
     );
     let ints: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([4, 5, 6])));
     let mut v7: Vec<Degrees> = {
-        let mut __tmp_13 = { ints.decay().offset((3) as isize) };
         let mut __v = Vec::new();
-        let mut __it = ints.decay();
-        while __it != __tmp_13 {
-            __v.push(<Degrees as CppFrom<i32>>::cpp_from(__it.iter_deref()));
-            __it.iter_inc();
+        let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
+        let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
+        while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+            __v.push(<Degrees as CppFrom<i32>>::cpp_from(
+                __it.borrow().iter_deref(),
+            ));
+            __it.borrow_mut().iter_inc();
         }
         __v
     };
@@ -235,12 +241,15 @@ fn main_0() -> i32 {
         Reading { raw_: 5 },
     ])));
     let mut v8: Vec<i64> = {
-        let mut __tmp_14 = { readings.decay().offset((2) as isize) };
         let mut __v = Vec::new();
-        let mut __it = readings.decay();
-        while __it != __tmp_14 {
-            __v.push(<i64 as CppFrom<Reading>>::cpp_from(__it.iter_deref()));
-            __it.iter_inc();
+        let __it: Value<Ptr<Reading>> = Rc::new(RefCell::new(readings.decay()));
+        let __last: Value<Ptr<Reading>> =
+            Rc::new(RefCell::new(readings.decay().offset((2) as isize)));
+        while <Ptr<Reading>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+            __v.push(<i64 as CppFrom<Reading>>::cpp_from(
+                __it.borrow().iter_deref(),
+            ));
+            __it.borrow_mut().iter_inc();
         }
         __v
     };

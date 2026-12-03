@@ -26,9 +26,9 @@ pub struct Key {
 impl std::cmp::Ord for Key {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_1(self as *const Key, other as *const Key) {
+            if operator_lt_1((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_1(other as *const Key, self as *const Key) {
+            } else if operator_lt_1((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -43,15 +43,14 @@ impl std::cmp::PartialOrd for Key {
 }
 impl std::cmp::PartialEq for Key {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { operator_eq_2(self as *const Key, other as *const Key) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for Key {}
 pub unsafe fn operator_lt_1(a: *const Key, b: *const Key) -> bool {
     return (((*a).order) < ((*b).order));
-}
-pub unsafe fn operator_eq_2(a: *const Key, b: *const Key) -> bool {
-    return (((*a).identity) == ((*b).identity));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
@@ -94,7 +93,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & ((unsafe {
             let _a: *const Key = &distinct_a;
-            operator_eq_2(_a, &distinct_b)
+            WeaklyEqualityComparableWithUnsafe::equal(_a, &distinct_b)
         }) as i32))
         != 0;
     let mut distinct: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
@@ -116,15 +115,21 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((distinct.len()) == (2_usize)) as i32)) != 0;
     ok = ((ok as i32) & (((a) != (b)) as i32)) != 0;
     ok = ((ok as i32) & (((((*a).value) == (11)) && (((*b).value) == (22))) as i32)) != 0;
-    ok = ((ok as i32) & ((a_it == distinct.find(&distinct_a)) as i32)) != 0;
-    ok = ((ok as i32) & ((b_it == distinct.find(&distinct_b)) as i32)) != 0;
-    ok = ((ok as i32) & ((b_it != distinct.end()) as i32)) != 0;
+    ok = ((ok as i32)
+        & ((WeaklyEqualityComparableWithUnsafe::equal(&a_it, &distinct.find(&distinct_a))) as i32))
+        != 0;
+    ok = ((ok as i32)
+        & ((WeaklyEqualityComparableWithUnsafe::equal(&b_it, &distinct.find(&distinct_b))) as i32))
+        != 0;
+    ok = ((ok as i32)
+        & ((WeaklyEqualityComparableWithUnsafe::not_equal(&b_it, &distinct.end())) as i32))
+        != 0;
     ok = ((ok as i32) & (((&mut (*a_it.iter_deref()).1 as *mut Mapped) == (a_value)) as i32)) != 0;
     ok = ((ok as i32) & ((((*a_it.iter_deref()).1.value) == (11)) as i32)) != 0;
     ok = ((ok as i32)
         & ((unsafe {
             let _a: *const Key = &distinct_a;
-            operator_eq_2(_a, &distinct_b)
+            WeaklyEqualityComparableWithUnsafe::equal(_a, &distinct_b)
         }) as i32))
         != 0;
     let mut distinct_count: usize = 0_usize;
@@ -153,7 +158,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!(unsafe {
             let _a: *const Key = &equivalent_a;
-            operator_eq_2(_a, &equivalent_b)
+            WeaklyEqualityComparableWithUnsafe::equal(_a, &equivalent_b)
         }) as i32))
         != 0;
     let mut equivalent: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
@@ -173,10 +178,23 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (reused as i32)) != 0;
     ok = ((ok as i32) & (((equivalent.len()) == (1_usize)) as i32)) != 0;
     if reused {
-        ok = ((ok as i32) & ((first_it != equivalent.end()) as i32)) != 0;
+        ok = ((ok as i32)
+            & ((WeaklyEqualityComparableWithUnsafe::not_equal(&first_it, &equivalent.end()))
+                as i32))
+            != 0;
         ok = ((ok as i32) & (((first) == (second)) as i32)) != 0;
-        ok = ((ok as i32) & ((first_it == equivalent.find(&equivalent_a)) as i32)) != 0;
-        ok = ((ok as i32) & ((first_it == equivalent.find(&equivalent_b)) as i32)) != 0;
+        ok = ((ok as i32)
+            & ((WeaklyEqualityComparableWithUnsafe::equal(
+                &first_it,
+                &equivalent.find(&equivalent_a),
+            )) as i32))
+            != 0;
+        ok = ((ok as i32)
+            & ((WeaklyEqualityComparableWithUnsafe::equal(
+                &first_it,
+                &equivalent.find(&equivalent_b),
+            )) as i32))
+            != 0;
         ok = ((ok as i32)
             & (((&mut (*first_it.iter_deref()).1 as *mut Mapped) == (first_value)) as i32))
             != 0;
@@ -197,7 +215,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!(unsafe {
             let _a: *const Key = &equivalent_a;
-            operator_eq_2(_a, &equivalent_b)
+            WeaklyEqualityComparableWithUnsafe::equal(_a, &equivalent_b)
         }) as i32))
         != 0;
     let later_key: Key = Key {
@@ -212,7 +230,12 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((equivalent.len()) == (2_usize)) as i32)) != 0;
     if reused {
-        ok = ((ok as i32) & ((first_it == equivalent.find(&equivalent_a)) as i32)) != 0;
+        ok = ((ok as i32)
+            & ((WeaklyEqualityComparableWithUnsafe::equal(
+                &first_it,
+                &equivalent.find(&equivalent_a),
+            )) as i32))
+            != 0;
         ok = ((ok as i32)
             & (((&mut (*first_it.iter_deref()).1 as *mut Mapped) == (first_value)) as i32))
             != 0;
@@ -249,7 +272,10 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((matching.len()) == (1_usize)) as i32)) != 0;
     ok = ((ok as i32) & (((matched) == (matched_again)) as i32)) != 0;
-    ok = ((ok as i32) & ((matched_it == matching.find(&matching_b)) as i32)) != 0;
+    ok = ((ok as i32)
+        & ((WeaklyEqualityComparableWithUnsafe::equal(&matched_it, &matching.find(&matching_b)))
+            as i32))
+        != 0;
     ok = ((ok as i32)
         & (((&mut (*matched_it.iter_deref()).1 as *mut Mapped) == (matched_value)) as i32))
         != 0;
@@ -261,12 +287,20 @@ unsafe fn main_0() -> i32 {
             == ((before_matching) + (2))) as i32))
         != 0;
     ok = ((ok as i32) & (((matching.len()) == (2_usize)) as i32)) != 0;
-    ok = ((ok as i32) & ((matched_it == matching.find(&matching_a)) as i32)) != 0;
+    ok = ((ok as i32)
+        & ((WeaklyEqualityComparableWithUnsafe::equal(&matched_it, &matching.find(&matching_a)))
+            as i32))
+        != 0;
     ok = ((ok as i32)
         & (((&mut (*matched_it.iter_deref()).1 as *mut Mapped) == (matched_value)) as i32))
         != 0;
     ok = ((ok as i32) & ((((*matched_it.iter_deref()).1.value) == (51)) as i32)) != 0;
     return if ok { 0 } else { 1 };
+}
+impl WeaklyEqualityComparableWithUnsafe for Key {
+    unsafe fn equal(a: *const Key, b: *const Key) -> bool {
+        return (((*a).identity) == ((*b).identity));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const default_constructions_0);

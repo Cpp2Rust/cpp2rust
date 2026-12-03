@@ -6,10 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn operator_eq_0(x: Ptr<S>, y: Ptr<S>) -> bool {
-    return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
-}
-pub fn operator_lt_1(x: Ptr<S>, y: Ptr<S>) -> bool {
+pub fn operator_lt_0(x: Ptr<S>, y: Ptr<S>) -> bool {
     return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
 }
 #[derive(
@@ -35,13 +32,8 @@ impl S {
     }
 }
 impl CppLess for S {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_1(__lhs.clone(), __rhs.clone())
-    }
-}
-impl CppEq for S {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_eq_0(__lhs.clone(), __rhs.clone())
+    fn less(x: Ptr<Self>, y: Ptr<Self>) -> bool {
+        operator_lt_0(x.clone(), y.clone())
     }
 }
 pub fn main() {
@@ -52,9 +44,14 @@ fn main_0() -> i32 {
     object!(a, S(1));
     object!(b, S(2));
     object!(c, S(1));
-    assert!(({ operator_eq_0(a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ operator_lt_1(a.as_pointer(), b.as_pointer(),) }));
-    assert!(!({ operator_lt_1(b.as_pointer(), a.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::equal(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ operator_lt_0(a.as_pointer(), b.as_pointer(),) }));
+    assert!(!({ operator_lt_0(b.as_pointer(), a.as_pointer(),) }));
     return 0;
+}
+impl WeaklyEqualityComparableWith for S {
+    fn equal(x: Ptr<S>, y: Ptr<S>) -> bool {
+        return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
+    }
 }
 pub fn __cpp2rust_init_globals() {}
