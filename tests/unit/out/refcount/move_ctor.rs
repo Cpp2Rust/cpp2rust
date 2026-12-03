@@ -109,7 +109,7 @@ pub fn by_value_0(m: Ptr<MoveOnly>) -> i32 {
 }
 pub fn make_1(this: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly(v));
-    ConstructFrom::construct_from(&this, RvalueRef::bind(m.as_pointer()));
+    MoveConstructible::move_constructor(&this, RvalueRef::bind(m.as_pointer()));
     return;
 }
 pub fn main() {
@@ -139,7 +139,7 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _m: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            ConstructFrom::construct_from(&_m.as_pointer(), RvalueRef::bind(e.as_pointer()));
+            MoveConstructible::move_constructor(&_m.as_pointer(), RvalueRef::bind(e.as_pointer()));
             by_value_0(_m.as_pointer())
         }) == 5)
     );
@@ -166,7 +166,7 @@ fn main_0() -> i32 {
     assert!(({ (*m1.borrow()).mark } == 1));
     assert!(({ (*m2.borrow()).mark } == 10));
     object!(t, ThrowingMove(1));
-    object!(t1, ThrowingMove, t.as_pointer());
+    object!(t1, ThrowingMove, LvalueRef::bind(t.as_pointer()));
     assert!(({ (*t1.borrow()).v } == 1));
     assert!(({ (*t1.borrow()).copies } == 1));
     assert!(({ (*t1.borrow()).moves } == 0));

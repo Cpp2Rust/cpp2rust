@@ -85,7 +85,7 @@ fn main_0() -> i32 {
     object!(m, M(2));
     object!(n, M, RvalueRef::bind(m.as_pointer()));
     assert!(({ (*n.borrow()).v } == 2));
-    object!(c, M, n.as_pointer());
+    object!(c, M, LvalueRef::bind(n.as_pointer()));
     assert!(({ (*c.borrow()).v } == 3));
     assert!((({ move_m_1(5,) }) == 5));
     object!(derived, Derived(3));

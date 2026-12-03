@@ -194,7 +194,7 @@ impl CopyAssignableUnsafe for ExplicitOperatorCall {
     ) -> *mut ExplicitOperatorCall {
         let o = (o.as_ptr() as *const ExplicitOperatorCall);
         {
-            self.w.assign_from(&(*o).w);
+            self.w.copy_assign(LvalueRefUnsafe::bind(&(*o).w));
         };
         return &mut (*(self as *mut ExplicitOperatorCall));
     }
@@ -239,14 +239,22 @@ impl CopyConstructibleUnsafe for Swapped {
 }
 impl CopyAssignableUnsafe for Swapped {
     unsafe fn copy_assign(&mut self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
-        object_unsafe!(__o, Swapped, (src.as_ptr() as *const Swapped));
+        object_unsafe!(
+            __o,
+            Swapped,
+            LvalueRefUnsafe::bind((src.as_ptr() as *const Swapped))
+        );
         Swapped::copy_assign(&mut *self, &mut __o);
         &mut *self
     }
 }
 impl MoveAssignableUnsafe for Swapped {
     unsafe fn move_assign(&mut self, src: RvalueRefUnsafe<Self>) -> *mut Self {
-        object_unsafe!(__o, Swapped, src);
+        object_unsafe!(
+            __o,
+            Swapped,
+            RvalueRefUnsafe::bind((src.as_ptr() as *mut Swapped))
+        );
         Swapped::copy_assign(&mut *self, &mut __o);
         &mut *self
     }
@@ -490,7 +498,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(sw2, Swapped(2));
     (unsafe {
         let mut _o: Swapped = <Swapped>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut _o, &sw2);
+        CopyConstructibleUnsafe::copy_constructor(&mut _o, LvalueRefUnsafe::bind(&sw2));
         Swapped::copy_assign(&mut sw1, &mut _o)
     });
     assert!(

@@ -27,14 +27,17 @@ impl Chain {
         return &mut (*(self as *mut Chain));
     }
     pub unsafe fn take(&mut self, this: *mut Chain) {
-        ConstructFromUnsafe::construct_from(
+        MoveConstructibleUnsafe::move_constructor(
             &mut *this,
             RvalueRefUnsafe::bind(&mut (*(self as *mut Chain))),
         );
         return;
     }
     pub unsafe fn copy(&self, this: *mut Chain) {
-        ConstructFromUnsafe::construct_from(&mut *this, &(*(self as *const Chain)));
+        CopyConstructibleUnsafe::copy_constructor(
+            &mut *this,
+            LvalueRefUnsafe::bind(&(*(self as *const Chain))),
+        );
         return;
     }
     pub unsafe fn self_(&mut self) -> *mut Chain {
@@ -95,7 +98,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _c: Chain = <Chain>::zero_init();
-            ConstructFromUnsafe::construct_from(
+            MoveConstructibleUnsafe::move_constructor(
                 &mut _c,
                 RvalueRefUnsafe::bind((unsafe { Chain::self_(&mut g) })),
             );

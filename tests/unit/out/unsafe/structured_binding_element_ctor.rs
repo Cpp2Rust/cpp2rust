@@ -83,7 +83,7 @@ unsafe fn main_0() -> i32 {
     let mut base_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
     let mut __decomp_3: Two = {
         let mut __v: Two = <Two>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut __v, &t);
+        CopyConstructibleUnsafe::copy_constructor(&mut __v, LvalueRefUnsafe::bind(&t));
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((base_copies) + (2))));
@@ -97,7 +97,7 @@ unsafe fn main_0() -> i32 {
     assert!(((t.a.v) == (50)));
     let mut __decomp_5: Two = {
         let mut __v: Two = <Two>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(&mut t));
+        MoveConstructibleUnsafe::move_constructor(&mut __v, RvalueRefUnsafe::bind(&mut t));
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == ((base_moves) + (2))));
@@ -120,7 +120,10 @@ unsafe fn main_0() -> i32 {
             Elem::construct(&mut __tmp_0, 7);
             {
                 let mut __v: Elem = <Elem>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(&mut __tmp_0));
+                MoveConstructibleUnsafe::move_constructor(
+                    &mut __v,
+                    RvalueRefUnsafe::bind(&mut __tmp_0),
+                );
                 __v
             }
         },
@@ -129,7 +132,10 @@ unsafe fn main_0() -> i32 {
             Elem::construct(&mut __tmp_1, 8);
             {
                 let mut __v: Elem = <Elem>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(&mut __tmp_1));
+                MoveConstructibleUnsafe::move_constructor(
+                    &mut __v,
+                    RvalueRefUnsafe::bind(&mut __tmp_1),
+                );
                 __v
             }
         },

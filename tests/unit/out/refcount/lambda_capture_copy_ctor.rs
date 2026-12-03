@@ -79,7 +79,10 @@ fn main_0() -> i32 {
         {
             let c: Value<Counted> = Rc::new(RefCell::new({
                 let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), c.as_pointer());
+                CopyConstructible::copy_constructor(
+                    &__v.as_pointer(),
+                    LvalueRef::bind(c.as_pointer()),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
@@ -101,12 +104,15 @@ fn main_0() -> i32 {
                     {
                         let c: Value<Counted> = Rc::new(RefCell::new({
                             let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                            ConstructFrom::construct_from(&__v.as_pointer(), c.as_pointer());
+                            CopyConstructible::copy_constructor(
+                                &__v.as_pointer(),
+                                LvalueRef::bind(c.as_pointer()),
+                            );
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         }));
                     },
                     |this: Ptr<Counted>| {
-                        ConstructFrom::construct_from(&this, c.as_pointer());
+                        CopyConstructible::copy_constructor(&this, LvalueRef::bind(c.as_pointer()));
                         return;
                     }
                 )
@@ -129,7 +135,10 @@ fn main_0() -> i32 {
             let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new(Box::new(
                 std::array::from_fn::<_, 2, _>(|__i: usize| {
                     let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                    ConstructFrom::construct_from(&__v.as_pointer(), arr.decay().offset(__i));
+                    CopyConstructible::copy_constructor(
+                        &__v.as_pointer(),
+                        LvalueRef::bind(arr.decay().offset(__i)),
+                    );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }),
             )));

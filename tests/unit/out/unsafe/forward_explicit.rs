@@ -58,7 +58,7 @@ pub unsafe fn chosen_overload_3(_a0: *mut i32) -> Overload {
     return Overload_kIntRvalueOverload;
 }
 pub unsafe fn copy_or_move_into_param_4(this: *mut Tracked, t: *mut Tracked) {
-    ConstructFromUnsafe::construct_from(&mut *this, RvalueRefUnsafe::bind(t));
+    MoveConstructibleUnsafe::move_constructor(&mut *this, RvalueRefUnsafe::bind(t));
     return;
 }
 pub fn main() {
@@ -78,7 +78,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(b, Tracked(6));
     object_unsafe!(moved, Tracked, |moved| (unsafe {
         let mut _t: Tracked = <Tracked>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut _t, RvalueRefUnsafe::bind(&mut b));
+        MoveConstructibleUnsafe::move_constructor(&mut _t, RvalueRefUnsafe::bind(&mut b));
         copy_or_move_into_param_4(moved, &mut _t)
     }));
     assert!(((moved.v) == (6)));
@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(c, Tracked(7));
     object_unsafe!(copied, Tracked, |copied| (unsafe {
         let mut _t: Tracked = <Tracked>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut _t, &c);
+        CopyConstructibleUnsafe::copy_constructor(&mut _t, LvalueRefUnsafe::bind(&c));
         copy_or_move_into_param_4(copied, &mut _t)
     }));
     assert!(((copied.v) == (7)));

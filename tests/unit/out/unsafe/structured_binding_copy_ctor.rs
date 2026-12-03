@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(s, Counted(1, 2));
     let mut __decomp_2: Counted = {
         let mut __v: Counted = <Counted>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut __v, &s);
+        CopyConstructibleUnsafe::copy_constructor(&mut __v, LvalueRefUnsafe::bind(&s));
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));

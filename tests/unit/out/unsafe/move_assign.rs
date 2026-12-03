@@ -75,7 +75,7 @@ impl Default for ConstMoveAssign {
 }
 pub unsafe fn make_0(this: *mut MoveOnly, mut v: i32) {
     object_unsafe!(m, MoveOnly(v));
-    ConstructFromUnsafe::construct_from(&mut *this, RvalueRefUnsafe::bind(&mut m));
+    MoveConstructibleUnsafe::move_constructor(&mut *this, RvalueRefUnsafe::bind(&mut m));
     return;
 }
 pub fn main() {

@@ -382,7 +382,10 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ConstructFrom::construct_from(&__v.as_pointer(), (__tmp_6).clone());
+                                CopyConstructible::copy_constructor(
+                                    &__v.as_pointer(),
+                                    LvalueRef::bind((__tmp_6).clone()),
+                                );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
@@ -421,7 +424,7 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ConstructFrom::construct_from(
+                                MoveConstructible::move_constructor(
                                     &__v.as_pointer(),
                                     RvalueRef::bind((__tmp_7).clone()),
                                 );
@@ -462,7 +465,10 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ConstructFrom::construct_from(&__v.as_pointer(), (__tmp_8).clone());
+                                CopyConstructible::copy_constructor(
+                                    &__v.as_pointer(),
+                                    LvalueRef::bind((__tmp_8).clone()),
+                                );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })),
                         )
@@ -502,7 +508,7 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ConstructFrom::construct_from(
+                                MoveConstructible::move_constructor(
                                     &__v.as_pointer(),
                                     RvalueRef::bind((__tmp_9).clone()),
                                 );
@@ -653,7 +659,7 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ConstructFrom::construct_from(
+                                MoveConstructible::move_constructor(
                                     &__v.as_pointer(),
                                     RvalueRef::bind((__tmp_12).clone()),
                                 );
@@ -696,7 +702,7 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(copy_constructed(key.as_pointer().clone()))),
                             Rc::new(RefCell::new({
                                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                                ConstructFrom::construct_from(
+                                MoveConstructible::move_constructor(
                                     &__v.as_pointer(),
                                     RvalueRef::bind((__tmp_14).clone()),
                                 );

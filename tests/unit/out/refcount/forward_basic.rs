@@ -140,10 +140,10 @@ pub trait HolderImpl {
 }
 impl HolderImpl for Ptr<Holder> {
     fn construct_1(&self, x: Ptr<Tracked>) {
-        ConstructFrom::construct_from(&field_ptr!(self, t), (x).clone());
+        CopyConstructible::copy_constructor(&field_ptr!(self, t), LvalueRef::bind((x).clone()));
     }
     fn construct_2(&self, x: Ptr<Tracked>) {
-        ConstructFrom::construct_from(&field_ptr!(self, t), RvalueRef::bind((x).clone()));
+        MoveConstructible::move_constructor(&field_ptr!(self, t), RvalueRef::bind((x).clone()));
     }
 }
 pub trait TrackedImpl {

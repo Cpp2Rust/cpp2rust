@@ -65,11 +65,14 @@ impl Default for p6_forward_like_Holder {
     }
 }
 pub unsafe fn take_1(this: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
-    ConstructFromUnsafe::construct_from(&mut *this, &(*self_).member);
+    CopyConstructibleUnsafe::copy_constructor(&mut *this, LvalueRefUnsafe::bind(&(*self_).member));
     return;
 }
 pub unsafe fn take_2(this: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
-    ConstructFromUnsafe::construct_from(&mut *this, RvalueRefUnsafe::bind(&mut (*self_).member));
+    MoveConstructibleUnsafe::move_constructor(
+        &mut *this,
+        RvalueRefUnsafe::bind(&mut (*self_).member),
+    );
     return;
 }
 pub unsafe fn test_3() {
@@ -178,11 +181,11 @@ impl Default for p10_forward_in_template_A {
     }
 }
 pub unsafe fn make_5(this: *mut p10_forward_in_template_A, source: *mut p10_forward_in_template_A) {
-    ConstructFromUnsafe::construct_from(&mut *this, source);
+    CopyConstructibleUnsafe::copy_constructor(&mut *this, LvalueRefUnsafe::bind(source));
     return;
 }
 pub unsafe fn make_6(this: *mut p10_forward_in_template_A, source: *mut p10_forward_in_template_A) {
-    ConstructFromUnsafe::construct_from(&mut *this, RvalueRefUnsafe::bind(source));
+    MoveConstructibleUnsafe::move_constructor(&mut *this, RvalueRefUnsafe::bind(source));
     return;
 }
 pub unsafe fn test_7() {
@@ -271,7 +274,11 @@ pub unsafe fn test_8() {
     );
     assert!(((moved.value) == (1)) && ((moved_from.value) == (0)));
     object_unsafe!(copied_from, p11_move_if_noexcept_ThrowingMove(2));
-    object_unsafe!(copied, p11_move_if_noexcept_ThrowingMove, &copied_from);
+    object_unsafe!(
+        copied,
+        p11_move_if_noexcept_ThrowingMove,
+        LvalueRefUnsafe::bind(&copied_from)
+    );
     assert!(((copied.value) == (2)) && ((copied_from.value) == (2)));
 }
 pub fn main() {

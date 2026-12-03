@@ -104,7 +104,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         object_unsafe!(a, Buffer(4));
-        object_unsafe!(b, Buffer, &a);
+        object_unsafe!(b, Buffer, LvalueRefUnsafe::bind(&a));
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1))
@@ -125,7 +125,7 @@ unsafe fn main_0() -> i32 {
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2)));
         assert!(((unsafe { sum_2(&a,) }) == (6)));
         assert!(((unsafe { sum_2(&b,) }) == (106)));
-        object_unsafe!(d, Buffer, &a);
+        object_unsafe!(d, Buffer, LvalueRefUnsafe::bind(&a));
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (4))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (3))

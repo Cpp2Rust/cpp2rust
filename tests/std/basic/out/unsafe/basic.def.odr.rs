@@ -257,7 +257,7 @@ pub unsafe fn test_14() {
         {
             let r: LifetimeTracked = {
                 let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, r);
+                CopyConstructibleUnsafe::copy_constructor(&mut __v, LvalueRefUnsafe::bind(r));
                 __v
             };
         },
@@ -294,12 +294,12 @@ pub unsafe fn test_16() {
         {
             let k: HasConstexprCtor = {
                 let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, &k);
+                CopyConstructibleUnsafe::copy_constructor(&mut __v, LvalueRefUnsafe::bind(&k));
                 __v
             };
         },
         || -> i32 {
-            object_unsafe!(c, HasConstexprCtor, &k);
+            object_unsafe!(c, HasConstexprCtor, LvalueRefUnsafe::bind(&k));
             return c.m;
         }
     );
@@ -359,7 +359,7 @@ pub unsafe fn test_19() {
             let k: p5_2_mutable_subobject_is_odr_used_HasMutableMember = {
                 let mut __v: p5_2_mutable_subobject_is_odr_used_HasMutableMember =
                     <p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, &k);
+                CopyConstructibleUnsafe::copy_constructor(&mut __v, LvalueRefUnsafe::bind(&k));
                 __v
             };
         },

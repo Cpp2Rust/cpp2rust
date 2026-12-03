@@ -186,7 +186,10 @@ pub fn test_11() {
     object!(
         from_lvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
-        (holder.as_pointer()).member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
+        LvalueRef::bind(
+            (holder.as_pointer())
+                .member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
+        )
     );
     assert!((copyCount_9.with(|rc| *rc.borrow()) == 1));
     assert!((moveCount_10.with(|rc| *rc.borrow()) == 0));

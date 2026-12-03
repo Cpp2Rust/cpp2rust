@@ -49,7 +49,7 @@ fn main_0() -> i32 {
     object!(s, Counted(1, 2));
     let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        ConstructFrom::construct_from(&__v.as_pointer(), s.as_pointer());
+        CopyConstructible::copy_constructor(&__v.as_pointer(), LvalueRef::bind(s.as_pointer()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));

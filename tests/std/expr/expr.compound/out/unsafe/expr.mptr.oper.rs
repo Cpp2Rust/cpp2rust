@@ -168,9 +168,11 @@ pub unsafe fn test_11() {
     object_unsafe!(
         from_lvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
-        &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-            .wrapping_byte_offset(pm)
-            .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
+        LvalueRefUnsafe::bind(
+            &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
+                .wrapping_byte_offset(pm)
+                .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
+        )
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (0)));

@@ -75,7 +75,7 @@ fn main_0() -> i32 {
     object!(m, Movable(3, 4));
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        ConstructFrom::construct_from(&__v.as_pointer(), RvalueRef::bind(m.as_pointer()));
+        MoveConstructible::move_constructor(&__v.as_pointer(), RvalueRef::bind(m.as_pointer()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));

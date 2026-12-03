@@ -118,7 +118,7 @@ unsafe fn main_0() -> i32 {
     let mut sc: Option<unsafe fn(*mut MoveOnly, *mut MoveOnly)> = Some(scale_move_only_3);
     object_unsafe!(n, MoveOnly, |n| (unsafe {
         let mut _arg0: MoveOnly = <MoveOnly>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut _arg0, RvalueRefUnsafe::bind(&mut m));
+        MoveConstructibleUnsafe::move_constructor(&mut _arg0, RvalueRefUnsafe::bind(&mut m));
         (sc).unwrap()(n, &mut _arg0)
     }));
     assert!(((unsafe { MoveOnly::get(&n,) }) == (40)));

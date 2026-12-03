@@ -83,7 +83,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(m, M(2));
     object_unsafe!(n, M, RvalueRefUnsafe::bind(&mut m));
     assert!(((n.v) == (2)));
-    object_unsafe!(c, M, &n);
+    object_unsafe!(c, M, LvalueRefUnsafe::bind(&n));
     assert!(((c.v) == (3)));
     assert!(((unsafe { move_m_1(5,) }) == (5)));
     object_unsafe!(derived, Derived(3));

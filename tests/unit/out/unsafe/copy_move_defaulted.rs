@@ -476,7 +476,7 @@ impl OutOfLineDefaulted {
 impl CopyConstructibleUnsafe for OutOfLineDefaulted {
     unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<OutOfLineDefaulted>>) {
         let _a0 = (_a0.as_ptr() as *const OutOfLineDefaulted);
-        ConstructFromUnsafe::construct_from(&mut self.x, &(*_a0).x);
+        CopyConstructibleUnsafe::copy_constructor(&mut self.x, LvalueRefUnsafe::bind(&(*_a0).x));
         (&raw mut self.v).write((*_a0).v);
     }
 }
@@ -536,7 +536,7 @@ impl CopyAssignableUnsafe for OutOfLineAssign {
         });
         self.v = (*_a0).v;
         {
-            self.w.assign_from(&(*_a0).w);
+            self.w.copy_assign(LvalueRefUnsafe::bind(&(*_a0).w));
         };
         return &mut (*(self as *mut OutOfLineAssign));
     }
@@ -627,7 +627,7 @@ unsafe fn main_0() -> i32 {
     assign_unsafe!(m4 = RvalueRefUnsafe(m1));
     assert!((((m3.v) == (7)) && ((m4.v) == (7))) && ((m1.v) == (0)));
     object_unsafe!(u, UserCopyDefaultMove(8));
-    object_unsafe!(u1, UserCopyDefaultMove, &u);
+    object_unsafe!(u1, UserCopyDefaultMove, LvalueRefUnsafe::bind(&u));
     object_unsafe!(u2, UserCopyDefaultMove, RvalueRefUnsafe::bind(&mut u));
     assert!((((u1.v) == (108)) && ((u2.v) == (8))) && ((u.v) == (8)));
     object_unsafe!(u3, UserCopyDefaultMove(1));
@@ -657,7 +657,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = {
             {
                 let mut __v: Buffer = <Buffer>::zero_init();
-                ConstructFromUnsafe::construct_from(
+                MoveConstructibleUnsafe::move_constructor(
                     &mut __v,
                     RvalueRefUnsafe::bind(&mut bufs[(0_usize)]),
                 );
@@ -785,13 +785,13 @@ unsafe fn main_0() -> i32 {
     {
         object_unsafe!(d, CtorSeesThis);
         assert!(((d.self_) == (&mut d as *mut CtorSeesThis)));
-        object_unsafe!(e, CtorSeesThis, &d);
+        object_unsafe!(e, CtorSeesThis, LvalueRefUnsafe::bind(&d));
         assert!(((e.self_) == (&mut e as *mut CtorSeesThis)));
         object_unsafe!(f, CtorSeesThis::construct_1(3));
         assert!(((f.self_) == (&mut f as *mut CtorSeesThis)) && ((f.id) == (3)));
         object_unsafe!(h1, HasCtorSeesThis);
         assert!(((h1.x.self_) == (&mut h1.x as *mut CtorSeesThis)));
-        object_unsafe!(h2, HasCtorSeesThis, &h1);
+        object_unsafe!(h2, HasCtorSeesThis, LvalueRefUnsafe::bind(&h1));
         assert!(((h2.x.self_) == (&mut h2.x as *mut CtorSeesThis)));
         object_unsafe!(h3, HasCtorSeesThis, RvalueRefUnsafe::bind(&mut h1));
         assert!(((h3.x.self_) == (&mut h3.x as *mut CtorSeesThis)));
@@ -817,7 +817,7 @@ unsafe fn main_0() -> i32 {
         object_unsafe!(o1, OutOfLineDefaulted());
         assert!(((o1.v) == (1)) && ((o1.x.self_) == (&mut o1.x as *mut CtorSeesThis)));
         o1.v = 2;
-        object_unsafe!(o2, OutOfLineDefaulted, &o1);
+        object_unsafe!(o2, OutOfLineDefaulted, LvalueRefUnsafe::bind(&o1));
         assert!(((o2.v) == (2)) && ((o2.x.self_) == (&mut o2.x as *mut CtorSeesThis)));
         object_unsafe!(a1, OutOfLineAssign);
         object_unsafe!(a2, OutOfLineAssign);

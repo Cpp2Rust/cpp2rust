@@ -65,7 +65,7 @@ impl Default for ConstMoveAssign {
 }
 pub fn make_0(this: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly(v));
-    ConstructFrom::construct_from(&this, RvalueRef::bind(m.as_pointer()));
+    MoveConstructible::move_constructor(&this, RvalueRef::bind(m.as_pointer()));
     return;
 }
 pub fn main() {

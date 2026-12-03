@@ -93,8 +93,8 @@ pub unsafe fn forward_pack_7(
 }
 impl Pair {
     pub unsafe fn construct(&mut self, x: *mut Tracked, y: *mut Tracked) {
-        ConstructFromUnsafe::construct_from(&mut self.a, x);
-        ConstructFromUnsafe::construct_from(&mut self.b, RvalueRefUnsafe::bind(y));
+        CopyConstructibleUnsafe::copy_constructor(&mut self.a, LvalueRefUnsafe::bind(x));
+        MoveConstructibleUnsafe::move_constructor(&mut self.b, RvalueRefUnsafe::bind(y));
     }
 }
 #[repr(C)]

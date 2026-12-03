@@ -51,12 +51,12 @@ pub unsafe fn chosen_overload_1(_a0: *mut Tracked) -> Overload {
 }
 impl Holder {
     pub unsafe fn construct_1(&mut self, x: *mut Tracked) {
-        ConstructFromUnsafe::construct_from(&mut self.t, x);
+        CopyConstructibleUnsafe::copy_constructor(&mut self.t, LvalueRefUnsafe::bind(x));
     }
 }
 impl Holder {
     pub unsafe fn construct_2(&mut self, x: *mut Tracked) {
-        ConstructFromUnsafe::construct_from(&mut self.t, RvalueRefUnsafe::bind(x));
+        MoveConstructibleUnsafe::move_constructor(&mut self.t, RvalueRefUnsafe::bind(x));
     }
 }
 #[repr(C)]

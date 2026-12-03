@@ -36,7 +36,10 @@ fn main_0() -> i32 {
         {
             let h: Value<Owner> = Rc::new(RefCell::new({
                 let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), RvalueRef::bind(o.as_pointer()));
+                MoveConstructible::move_constructor(
+                    &__v.as_pointer(),
+                    RvalueRef::bind(o.as_pointer()),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
@@ -98,7 +101,7 @@ impl OwnerImpl for Ptr<Owner> {
             {
                 let self_: Value<Owner> = Rc::new(RefCell::new({
                     let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-                    ConstructFrom::construct_from(
+                    MoveConstructible::move_constructor(
                         &__v.as_pointer(),
                         RvalueRef::bind((*self).clone()),
                     );

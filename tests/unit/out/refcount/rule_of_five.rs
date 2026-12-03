@@ -115,7 +115,7 @@ impl MoveAssignable for Buffer {
 }
 pub fn make_3(this: Ptr<Buffer>, mut size: i32) {
     object!(b, Buffer(size));
-    ConstructFrom::construct_from(&this, RvalueRef::bind(b.as_pointer()));
+    MoveConstructible::move_constructor(&this, RvalueRef::bind(b.as_pointer()));
     return;
 }
 pub fn main() {
@@ -125,7 +125,7 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         object!(a, Buffer(4));
-        object!(b, Buffer, a.as_pointer());
+        object!(b, Buffer, LvalueRef::bind(a.as_pointer()));
         assert!(
             ((alive_0.with(|rc| *rc.borrow()) == 2) && (copies_1.with(|rc| *rc.borrow()) == 1))
                 && (moves_2.with(|rc| *rc.borrow()) == 0)

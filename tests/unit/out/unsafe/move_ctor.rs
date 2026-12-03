@@ -128,7 +128,7 @@ pub unsafe fn by_value_0(m: *mut MoveOnly) -> i32 {
 }
 pub unsafe fn make_1(this: *mut MoveOnly, mut v: i32) {
     object_unsafe!(m, MoveOnly(v));
-    ConstructFromUnsafe::construct_from(&mut *this, RvalueRefUnsafe::bind(&mut m));
+    MoveConstructibleUnsafe::move_constructor(&mut *this, RvalueRefUnsafe::bind(&mut m));
     return;
 }
 pub fn main() {
@@ -160,7 +160,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _m: MoveOnly = <MoveOnly>::zero_init();
-            ConstructFromUnsafe::construct_from(&mut _m, RvalueRefUnsafe::bind(&mut e));
+            MoveConstructibleUnsafe::move_constructor(&mut _m, RvalueRefUnsafe::bind(&mut e));
             by_value_0(&mut _m)
         }) == (5))
     );
@@ -187,7 +187,7 @@ unsafe fn main_0() -> i32 {
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));
     object_unsafe!(t, ThrowingMove(1));
-    object_unsafe!(t1, ThrowingMove, &t);
+    object_unsafe!(t1, ThrowingMove, LvalueRefUnsafe::bind(&t));
     assert!(((t1.v) == (1)));
     assert!(((t1.copies) == (1)));
     assert!(((t1.moves) == (0)));

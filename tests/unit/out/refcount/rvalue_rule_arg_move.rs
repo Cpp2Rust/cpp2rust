@@ -62,7 +62,7 @@ fn main_0() -> i32 {
         let mut __tmp_0 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
         let __a2 = {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            ConstructFrom::construct_from(&__v.as_pointer(), RvalueRef::bind(a.as_pointer()));
+            MoveConstructible::move_constructor(&__v.as_pointer(), RvalueRef::bind(a.as_pointer()));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         (*v.borrow_mut()).insert(__tmp_0.index(), __a2);

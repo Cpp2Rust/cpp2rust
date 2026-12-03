@@ -403,8 +403,7 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Counted> = __v.decay();
         for __i in 0..3 {
-            __p.offset(__i)
-                .construct_from(RvalueRef::bind(ca.decay().offset(__i)));
+            <Counted>::move_constructor(&__p.offset(__i), RvalueRef::bind(ca.decay().offset(__i)));
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
@@ -462,8 +461,7 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Vec<i32>> = __v.decay();
         for __i in 0..2 {
-            __p.offset(__i)
-                .construct_from(RvalueRef::bind(va.decay().offset(__i)));
+            <Vec<i32>>::move_constructor(&__p.offset(__i), RvalueRef::bind(va.decay().offset(__i)));
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));

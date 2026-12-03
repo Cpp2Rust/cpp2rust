@@ -80,7 +80,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(m, Movable(3, 4));
     let mut __decomp_2: Movable = {
         let mut __v: Movable = <Movable>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(&mut m));
+        MoveConstructibleUnsafe::move_constructor(&mut __v, RvalueRefUnsafe::bind(&mut m));
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));

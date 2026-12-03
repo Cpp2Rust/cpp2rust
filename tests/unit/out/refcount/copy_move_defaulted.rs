@@ -515,7 +515,10 @@ pub struct OutOfLineDefaulted {
 impl CopyConstructible for OutOfLineDefaulted {
     fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<OutOfLineDefaulted>>) {
         let _a0 = _a0.as_pointer();
-        ConstructFrom::construct_from(&field_ptr!(this, x), field_ptr!(_a0, x));
+        CopyConstructible::copy_constructor(
+            &field_ptr!(this, x),
+            LvalueRef::bind(field_ptr!(_a0, x)),
+        );
         field!((*this), v).write(_a0.with(|__s| __s.v));
     }
 }
@@ -672,7 +675,7 @@ fn main_0() -> i32 {
         (({ (*m3.borrow()).v } == 7) && ({ (*m4.borrow()).v } == 7)) && ({ (*m1.borrow()).v } == 0)
     );
     object!(u, UserCopyDefaultMove(8));
-    object!(u1, UserCopyDefaultMove, u.as_pointer());
+    object!(u1, UserCopyDefaultMove, LvalueRef::bind(u.as_pointer()));
     object!(u2, UserCopyDefaultMove, RvalueRef::bind(u.as_pointer()));
     assert!(
         (({ (*u1.borrow()).v } == 108) && ({ (*u2.borrow()).v } == 8))
@@ -720,7 +723,7 @@ fn main_0() -> i32 {
         let mut __tmp_2 = {
             {
                 let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-                ConstructFrom::construct_from(
+                MoveConstructible::move_constructor(
                     &__v.as_pointer(),
                     RvalueRef::bind(bufs.decay().offset(0_usize)),
                 );
@@ -829,7 +832,7 @@ fn main_0() -> i32 {
     {
         object!(d, CtorSeesThis);
         assert!(({ { (*d.borrow()).self_.clone() } } == { (d.as_pointer()) }));
-        object!(e, CtorSeesThis, d.as_pointer());
+        object!(e, CtorSeesThis, LvalueRef::bind(d.as_pointer()));
         assert!(({ { (*e.borrow()).self_.clone() } } == { (e.as_pointer()) }));
         object!(f, CtorSeesThis::construct_1(3));
         assert!(
@@ -838,7 +841,7 @@ fn main_0() -> i32 {
         );
         object!(h1, HasCtorSeesThis);
         assert!(({ { (*h1.borrow()).x.self_.clone() } } == { (field_ptr!(h1.as_pointer(), x)) }));
-        object!(h2, HasCtorSeesThis, h1.as_pointer());
+        object!(h2, HasCtorSeesThis, LvalueRef::bind(h1.as_pointer()));
         assert!(({ { (*h2.borrow()).x.self_.clone() } } == { (field_ptr!(h2.as_pointer(), x)) }));
         object!(h3, HasCtorSeesThis, RvalueRef::bind(h1.as_pointer()));
         assert!(({ { (*h3.borrow()).x.self_.clone() } } == { (field_ptr!(h3.as_pointer(), x)) }));
@@ -870,7 +873,7 @@ fn main_0() -> i32 {
                 && ({ { (*o1.borrow()).x.self_.clone() } } == { (field_ptr!(o1.as_pointer(), x)) })
         );
         (*o1.borrow_mut()).v = 2;
-        object!(o2, OutOfLineDefaulted, o1.as_pointer());
+        object!(o2, OutOfLineDefaulted, LvalueRef::bind(o1.as_pointer()));
         assert!(
             ({ (*o2.borrow()).v } == 2)
                 && ({ { (*o2.borrow()).x.self_.clone() } } == { (field_ptr!(o2.as_pointer(), x)) })

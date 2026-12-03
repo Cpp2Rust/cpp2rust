@@ -116,7 +116,7 @@ fn main_0() -> i32 {
         FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>)>::new(scale_move_only_3);
     object!(n, MoveOnly, |n| ({
         let _arg0: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        ConstructFrom::construct_from(&_arg0.as_pointer(), RvalueRef::bind(m.as_pointer()));
+        MoveConstructible::move_constructor(&_arg0.as_pointer(), RvalueRef::bind(m.as_pointer()));
         sc.call(Ptr::clone(n), _arg0.as_pointer())
     }));
     assert!((({ MoveOnlyImpl::get(&n.as_pointer(),) }) == 40));

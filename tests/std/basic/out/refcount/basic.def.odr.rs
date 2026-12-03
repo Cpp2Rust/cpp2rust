@@ -293,7 +293,10 @@ pub fn test_14() {
             let r: Value<LifetimeTracked> = Rc::new(RefCell::new({
                 let __v: Value<LifetimeTracked> =
                     Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), (r).clone());
+                CopyConstructible::copy_constructor(
+                    &__v.as_pointer(),
+                    LvalueRef::bind((r).clone()),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
@@ -330,12 +333,15 @@ pub fn test_16() {
             let k: Value<HasConstexprCtor> = Rc::new(RefCell::new({
                 let __v: Value<HasConstexprCtor> =
                     Rc::new(RefCell::new(<HasConstexprCtor>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), k.as_pointer());
+                CopyConstructible::copy_constructor(
+                    &__v.as_pointer(),
+                    LvalueRef::bind(k.as_pointer()),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },
         || -> i32 {
-            object!(c, HasConstexprCtor, k.as_pointer());
+            object!(c, HasConstexprCtor, LvalueRef::bind(k.as_pointer()));
             return { (*c.borrow()).m };
         }
     )));
@@ -399,7 +405,10 @@ pub fn test_19() {
                         Rc::new(RefCell::new(
                             <p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init(),
                         ));
-                    ConstructFrom::construct_from(&__v.as_pointer(), k.as_pointer());
+                    CopyConstructible::copy_constructor(
+                        &__v.as_pointer(),
+                        LvalueRef::bind(k.as_pointer()),
+                    );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
         },

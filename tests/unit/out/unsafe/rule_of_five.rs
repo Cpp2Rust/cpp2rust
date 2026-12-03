@@ -121,7 +121,7 @@ impl MoveAssignableUnsafe for Buffer {
 }
 pub unsafe fn make_3(this: *mut Buffer, mut size: i32) {
     object_unsafe!(b, Buffer(size));
-    ConstructFromUnsafe::construct_from(&mut *this, RvalueRefUnsafe::bind(&mut b));
+    MoveConstructibleUnsafe::move_constructor(&mut *this, RvalueRefUnsafe::bind(&mut b));
     return;
 }
 pub fn main() {
@@ -133,7 +133,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         object_unsafe!(a, Buffer(4));
-        object_unsafe!(b, Buffer, &a);
+        object_unsafe!(b, Buffer, LvalueRefUnsafe::bind(&a));
         assert!(
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1)))

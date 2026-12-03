@@ -77,7 +77,7 @@ unsafe fn main_0() -> i32 {
         {
             let c: Counted = {
                 let mut __v: Counted = <Counted>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, &c);
+                CopyConstructibleUnsafe::copy_constructor(&mut __v, LvalueRefUnsafe::bind(&c));
                 __v
             };
         },
@@ -99,12 +99,18 @@ unsafe fn main_0() -> i32 {
                     {
                         let c: Counted = {
                             let mut __v: Counted = <Counted>::zero_init();
-                            ConstructFromUnsafe::construct_from(&mut __v, &c);
+                            CopyConstructibleUnsafe::copy_constructor(
+                                &mut __v,
+                                LvalueRefUnsafe::bind(&c),
+                            );
                             __v
                         };
                     },
                     |this: *mut Counted| {
-                        ConstructFromUnsafe::construct_from(&mut *this, &c);
+                        CopyConstructibleUnsafe::copy_constructor(
+                            &mut *this,
+                            LvalueRefUnsafe::bind(&c),
+                        );
                         return;
                     }
                 )
@@ -124,7 +130,10 @@ unsafe fn main_0() -> i32 {
         {
             let arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|__i: usize| {
                 let mut __v: Counted = <Counted>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, &arr[(__i)]);
+                CopyConstructibleUnsafe::copy_constructor(
+                    &mut __v,
+                    LvalueRefUnsafe::bind(&arr[(__i)]),
+                );
                 __v
             });
         },

@@ -67,7 +67,7 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _c: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-            ConstructFrom::construct_from(
+            MoveConstructible::move_constructor(
                 &_c.as_pointer(),
                 RvalueRef::bind(({ ChainImpl::self_(&g.as_pointer()) })),
             );
@@ -106,11 +106,11 @@ impl ChainImpl for Ptr<Chain> {
         return (*self).clone();
     }
     fn take(&self, this: Ptr<Chain>) {
-        ConstructFrom::construct_from(&this, RvalueRef::bind((*self).clone()));
+        MoveConstructible::move_constructor(&this, RvalueRef::bind((*self).clone()));
         return;
     }
     fn copy(&self, this: Ptr<Chain>) {
-        ConstructFrom::construct_from(&this, (*self).clone());
+        CopyConstructible::copy_constructor(&this, LvalueRef::bind((*self).clone()));
         return;
     }
     fn self_(&self) -> Ptr<Chain> {

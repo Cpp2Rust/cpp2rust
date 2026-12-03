@@ -96,7 +96,7 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         object!(a, Buffer(4));
-        object!(b, Buffer, a.as_pointer());
+        object!(b, Buffer, LvalueRef::bind(a.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 2) && (copies_1.with(|rc| *rc.borrow()) == 1));
         array_elem!(b.as_pointer(), data, 0).write(100);
         assert!(((array_elem!(a.as_pointer(), data, 0).read()) == 0));
@@ -110,7 +110,7 @@ fn main_0() -> i32 {
         assert!((copies_1.with(|rc| *rc.borrow()) == 2));
         assert!((({ sum_2(a.as_pointer(),) }) == 6));
         assert!((({ sum_2(b.as_pointer(),) }) == 106));
-        object!(d, Buffer, a.as_pointer());
+        object!(d, Buffer, LvalueRef::bind(a.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 4) && (copies_1.with(|rc| *rc.borrow()) == 3));
         assert!(
             ({ (*a.borrow()).size } == 4) && ((array_elem!(a.as_pointer(), data, 3).read()) == 3)

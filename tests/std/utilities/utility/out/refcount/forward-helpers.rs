@@ -64,11 +64,11 @@ impl Default for p6_forward_like_Holder {
     }
 }
 pub fn take_1(this: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like_Holder>) {
-    ConstructFrom::construct_from(&this, field_ptr!(self_, member));
+    CopyConstructible::copy_constructor(&this, LvalueRef::bind(field_ptr!(self_, member)));
     return;
 }
 pub fn take_2(this: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like_Holder>) {
-    ConstructFrom::construct_from(&this, RvalueRef::bind(field_ptr!(self_, member)));
+    MoveConstructible::move_constructor(&this, RvalueRef::bind(field_ptr!(self_, member)));
     return;
 }
 pub fn test_3() {
@@ -169,11 +169,11 @@ impl Default for p10_forward_in_template_A {
     }
 }
 pub fn make_5(this: Ptr<p10_forward_in_template_A>, source: Ptr<p10_forward_in_template_A>) {
-    ConstructFrom::construct_from(&this, (source).clone());
+    CopyConstructible::copy_constructor(&this, LvalueRef::bind((source).clone()));
     return;
 }
 pub fn make_6(this: Ptr<p10_forward_in_template_A>, source: Ptr<p10_forward_in_template_A>) {
-    ConstructFrom::construct_from(&this, RvalueRef::bind((source).clone()));
+    MoveConstructible::move_constructor(&this, RvalueRef::bind((source).clone()));
     return;
 }
 pub fn test_7() {
@@ -257,7 +257,7 @@ pub fn test_8() {
     object!(
         copied,
         p11_move_if_noexcept_ThrowingMove,
-        copied_from.as_pointer()
+        LvalueRef::bind(copied_from.as_pointer())
     );
     assert!(({ (*copied.borrow()).value } == 2) && ({ (*copied_from.borrow()).value } == 2));
 }

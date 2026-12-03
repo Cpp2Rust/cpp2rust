@@ -258,14 +258,14 @@ impl CopyConstructible for Swapped {
 }
 impl CopyAssignable for Swapped {
     fn copy_assign(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
-        object!(__o, Swapped, src.as_pointer());
+        object!(__o, Swapped, LvalueRef::bind(src.as_pointer()));
         SwappedImpl::copy_assign(this, Ptr::clone(&__o.as_pointer()));
         Ptr::clone(this)
     }
 }
 impl MoveAssignable for Swapped {
     fn move_assign(this: &Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
-        object!(__o, Swapped, src);
+        object!(__o, Swapped, RvalueRef::bind(src.as_pointer()));
         SwappedImpl::copy_assign(this, Ptr::clone(&__o.as_pointer()));
         Ptr::clone(this)
     }
@@ -524,7 +524,7 @@ fn main_0() -> i32 {
     object!(sw2, Swapped(2));
     ({
         let _o: Value<Swapped> = Rc::new(RefCell::new(<Swapped>::zero_init()));
-        ConstructFrom::construct_from(&_o.as_pointer(), sw2.as_pointer());
+        CopyConstructible::copy_constructor(&_o.as_pointer(), LvalueRef::bind(sw2.as_pointer()));
         SwappedImpl::copy_assign(&sw1.as_pointer(), _o.as_pointer())
     });
     assert!(({ (*sw1.borrow()).v } == 2) && (swap_copies_2.with(|rc| *rc.borrow()) == 1));

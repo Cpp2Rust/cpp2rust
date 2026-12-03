@@ -268,7 +268,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_6,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, __tmp_6);
+                CopyConstructibleUnsafe::copy_constructor(&mut __v, LvalueRefUnsafe::bind(__tmp_6));
                 __v
             }),
         };
@@ -284,7 +284,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_7,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(__tmp_7));
+                MoveConstructibleUnsafe::move_constructor(&mut __v, RvalueRefUnsafe::bind(__tmp_7));
                 __v
             }),
         };
@@ -301,7 +301,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_8,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, __tmp_8);
+                CopyConstructibleUnsafe::copy_constructor(&mut __v, LvalueRefUnsafe::bind(__tmp_8));
                 __v
             }),
         };
@@ -318,7 +318,7 @@ unsafe fn main_0() -> i32 {
         match (((unsafe { argument_4(&mut source) }) as *mut Item),) {
             (__tmp_9,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(__tmp_9));
+                MoveConstructibleUnsafe::move_constructor(&mut __v, RvalueRefUnsafe::bind(__tmp_9));
                 __v
             }),
         };
@@ -392,7 +392,10 @@ unsafe fn main_0() -> i32 {
         {
             (__tmp_12,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(__tmp_12));
+                MoveConstructibleUnsafe::move_constructor(
+                    &mut __v,
+                    RvalueRefUnsafe::bind(__tmp_12),
+                );
                 __v
             }),
         }
@@ -415,7 +418,10 @@ unsafe fn main_0() -> i32 {
         {
             (__tmp_14,) => items.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(__tmp_14));
+                MoveConstructibleUnsafe::move_constructor(
+                    &mut __v,
+                    RvalueRefUnsafe::bind(__tmp_14),
+                );
                 __v
             }),
         }

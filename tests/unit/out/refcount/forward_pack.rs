@@ -157,8 +157,8 @@ pub trait PairImpl {
 }
 impl PairImpl for Ptr<Pair> {
     fn construct(&self, x: Ptr<Tracked>, y: Ptr<Tracked>) {
-        ConstructFrom::construct_from(&field_ptr!(self, a), (x).clone());
-        ConstructFrom::construct_from(&field_ptr!(self, b), RvalueRef::bind((y).clone()));
+        CopyConstructible::copy_constructor(&field_ptr!(self, a), LvalueRef::bind((x).clone()));
+        MoveConstructible::move_constructor(&field_ptr!(self, b), RvalueRef::bind((y).clone()));
     }
 }
 pub trait TrackedImpl {

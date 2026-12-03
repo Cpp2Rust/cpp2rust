@@ -21,7 +21,7 @@ impl Owner {
             {
                 let self_: Owner = {
                     let mut __v: Owner = <Owner>::zero_init();
-                    ConstructFromUnsafe::construct_from(
+                    MoveConstructibleUnsafe::move_constructor(
                         &mut __v,
                         RvalueRefUnsafe::bind(&mut (*(self as *mut Owner))),
                     );
@@ -63,7 +63,7 @@ unsafe fn main_0() -> i32 {
         {
             let h: Owner = {
                 let mut __v: Owner = <Owner>::zero_init();
-                ConstructFromUnsafe::construct_from(&mut __v, RvalueRefUnsafe::bind(&mut o));
+                MoveConstructibleUnsafe::move_constructor(&mut __v, RvalueRefUnsafe::bind(&mut o));
                 __v
             };
         },
