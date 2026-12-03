@@ -87,43 +87,68 @@ where
     a0.get_value::<T1>().as_pointer()
 }
 
-fn f23<T1: CppFrom<T3>, T2: CppFrom<T4>, T3, T4>(
+fn f23<
+    T1: ConstructibleFrom<(RvalueRef<T3>,)> + MoveConstructible + ZeroInitialization,
+    T2: ConstructibleFrom<(RvalueRef<T4>,)> + MoveConstructible + ZeroInitialization,
+    T3: ByteRepr,
+    T4: ByteRepr,
+>(
     a0: &mut (Value<T3>, Value<T4>),
 ) -> (Value<T1>, Value<T2>) {
+    object!(__first, T1, (RvalueRef<T3>,), (RvalueRef::<T3>::bind(a0.0.as_pointer()),));
+    object!(__second, T2, (RvalueRef<T4>,), (RvalueRef::<T4>::bind(a0.1.as_pointer()),));
     (
-        Rc::new(RefCell::new(T1::cpp_from_move(a0.0.as_pointer()))),
-        Rc::new(RefCell::new(T2::cpp_from_move(a0.1.as_pointer()))),
+        Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
+        Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
     )
 }
 
-fn f24<T1: CppFrom<T3>, T2: CppFrom<T4>, T3, T4>(
+fn f24<
+    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + MoveConstructible + ZeroInitialization,
+    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + MoveConstructible + ZeroInitialization,
+    T3: ByteRepr,
+    T4: ByteRepr,
+>(
     a0: (Value<T3>, Value<T4>),
 ) -> (Value<T1>, Value<T2>) {
+    object!(__first, T1, (LvalueRef<Const<T3>>,), (LvalueRef::<Const<T3>>::bind(a0.0.as_pointer()),));
+    object!(__second, T2, (LvalueRef<Const<T4>>,), (LvalueRef::<Const<T4>>::bind(a0.1.as_pointer()),));
     (
-        Rc::new(RefCell::new(T1::cpp_from(a0.0.as_pointer()))),
-        Rc::new(RefCell::new(T2::cpp_from(a0.1.as_pointer()))),
+        Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
+        Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
     )
 }
 
-fn f25<T1: CppFrom<T3> + ByteRepr, T2: CppFrom<T4> + ByteRepr, T3, T4>(
+fn f25<
+    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + MoveConstructible + MoveAssignable + ZeroInitialization,
+    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + MoveConstructible + MoveAssignable + ZeroInitialization,
+    T3: ByteRepr,
+    T4: ByteRepr,
+>(
     a0: &mut (Value<T1>, Value<T2>),
     a1: (Value<T3>, Value<T4>),
 ) -> &mut (Value<T1>, Value<T2>) {
-    let __first = T1::cpp_from(a1.0.as_pointer());
-    let __second = T2::cpp_from(a1.1.as_pointer());
-    *a0.0.borrow_mut() = __first;
-    *a0.1.borrow_mut() = __second;
+    object!(__first, T1, (LvalueRef<Const<T3>>,), (LvalueRef::<Const<T3>>::bind(a1.0.as_pointer()),));
+    object!(__second, T2, (LvalueRef<Const<T4>>,), (LvalueRef::<Const<T4>>::bind(a1.1.as_pointer()),));
+    MoveAssignable::move_assign(a0.0.as_pointer(), RvalueRef::<T1>::bind(__first.as_pointer()));
+    MoveAssignable::move_assign(a0.1.as_pointer(), RvalueRef::<T2>::bind(__second.as_pointer()));
     a0
 }
 
-fn f26<'a, T1: CppFrom<T3> + ByteRepr, T2: CppFrom<T4> + ByteRepr, T3, T4>(
+fn f26<
+    'a,
+    T1: ConstructibleFrom<(RvalueRef<T3>,)> + MoveConstructible + MoveAssignable + ZeroInitialization,
+    T2: ConstructibleFrom<(RvalueRef<T4>,)> + MoveConstructible + MoveAssignable + ZeroInitialization,
+    T3: ByteRepr,
+    T4: ByteRepr,
+>(
     a0: &'a mut (Value<T1>, Value<T2>),
     a1: &mut (Value<T3>, Value<T4>),
 ) -> &'a mut (Value<T1>, Value<T2>) {
-    let __first = T1::cpp_from_move(a1.0.as_pointer());
-    let __second = T2::cpp_from_move(a1.1.as_pointer());
-    *a0.0.borrow_mut() = __first;
-    *a0.1.borrow_mut() = __second;
+    object!(__first, T1, (RvalueRef<T3>,), (RvalueRef::<T3>::bind(a1.0.as_pointer()),));
+    object!(__second, T2, (RvalueRef<T4>,), (RvalueRef::<T4>::bind(a1.1.as_pointer()),));
+    MoveAssignable::move_assign(a0.0.as_pointer(), RvalueRef::<T1>::bind(__first.as_pointer()));
+    MoveAssignable::move_assign(a0.1.as_pointer(), RvalueRef::<T2>::bind(__second.as_pointer()));
     a0
 }
 
@@ -136,4 +161,20 @@ where
 
 fn f28<T1: WeaklyEqualityComparableWith<T1>, T2: WeaklyEqualityComparableWith<T2>>(a0: (Value<T1>, Value<T2>), a1: (Value<T1>, Value<T2>)) -> bool {
     !(WeaklyEqualityComparableWith::equal(a0.0.as_pointer(), a1.0.as_pointer()) && WeaklyEqualityComparableWith::equal(a0.1.as_pointer(), a1.1.as_pointer()))
+}
+
+fn f34<
+    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + MoveConstructible + ZeroInitialization,
+    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + MoveConstructible + ZeroInitialization,
+    T3: ByteRepr,
+    T4: ByteRepr,
+>(
+    a0: &mut (Value<T3>, Value<T4>),
+) -> (Value<T1>, Value<T2>) {
+    object!(__first, T1, (LvalueRef<Const<T3>>,), (LvalueRef::<Const<T3>>::bind(a0.0.as_pointer()),));
+    object!(__second, T2, (LvalueRef<Const<T4>>,), (LvalueRef::<Const<T4>>::bind(a0.1.as_pointer()),));
+    (
+        Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
+        Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
+    )
 }

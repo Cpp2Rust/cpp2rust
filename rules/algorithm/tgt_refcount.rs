@@ -17,7 +17,7 @@ fn f2<
     T1: CppInputIterator<T3>,
     T2: CppIterator<T4>,
     T3: ByteRepr,
-    T4: CppFrom<T3> + ByteRepr,
+    T4: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + MoveAssignable + ZeroInitialization,
 >(
     a0: T1,
     a1: T1,
@@ -27,7 +27,8 @@ fn f2<
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __out = a2;
     while <T1 as WeaklyEqualityComparableWith>::not_equal(__first.as_pointer(), __last.as_pointer()) {
-        __out.iter_deref().write(T4::cpp_from(__first.borrow().iter_deref()));
+        object!(__value, T4, (LvalueRef<Const<T3>>,), (LvalueRef::<Const<T3>>::bind(__first.borrow().iter_deref()),));
+        MoveAssignable::move_assign(__out.iter_deref(), RvalueRef::<T4>::bind(__value.as_pointer()));
         __first.borrow_mut().iter_inc();
         __out.iter_inc();
     }

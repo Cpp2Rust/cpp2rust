@@ -17,7 +17,7 @@ unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: Ord>(a0: T1, a1: T1) {
     }
 }
 
-unsafe fn f2<T1: UnsafeCppInputIterator<T3>, T2: UnsafeCppIterator<T4>, T3, T4: CppFromUnsafe<T3>>(
+unsafe fn f2<T1: UnsafeCppInputIterator<T3>, T2: UnsafeCppIterator<T4>, T3, T4: ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<T3>>,)> + ZeroInitializationUnsafe + MoveAssignableUnsafe>(
     a0: T1,
     a1: T1,
     a2: T2,
@@ -25,7 +25,8 @@ unsafe fn f2<T1: UnsafeCppInputIterator<T3>, T2: UnsafeCppIterator<T4>, T3, T4: 
     let mut __first = a0;
     let mut __out = a2;
     while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &a1) {
-        *__out.iter_deref() = T4::cpp_from(__first.iter_deref());
+        object_unsafe!(__value, T4, (LvalueRefUnsafe<Const<T3>>,), (LvalueRefUnsafe::<Const<T3>>::bind(__first.iter_deref()),));
+        MoveAssignableUnsafe::move_assign(__out.iter_deref(), RvalueRefUnsafe::<T4>::bind(&raw mut __value));
         __first.iter_inc();
         __out.iter_inc();
     }

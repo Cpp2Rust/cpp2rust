@@ -149,11 +149,12 @@ fn f91<T1>(a0: Vec<T1>) -> Vec<T1> {
     a0
 }
 
-unsafe fn f92<T1: CppFromUnsafe<T4>, T2, T3: UnsafeCppInputIterator<T4>, T4>(a0: T3, a1: T3) -> Vec<T1> {
-    let mut __v = Vec::new();
+unsafe fn f92<T1: ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<T4>>,)> + ZeroInitializationUnsafe, T2, T3: UnsafeCppInputIterator<T4>, T4>(a0: T3, a1: T3) -> Vec<T1> {
+    let mut __v: Vec<T1> = Vec::new();
     let mut __it = a0;
     while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) {
-        __v.push(T1::cpp_from(__it.iter_deref()));
+        __v.push(ZeroInitializationUnsafe::zero_init());
+        ConstructibleFromUnsafe::constructor(__v.as_mut_ptr().add(__v.len() - 1), (LvalueRefUnsafe::<Const<T4>>::bind(__it.iter_deref()),));
         __it.iter_inc();
     }
     __v
@@ -184,17 +185,18 @@ fn f99<T1>(a0: &Vec<T1>) -> &T1 {
     &a0[__n]
 }
 
-unsafe fn f101<T1: CppFromUnsafe<T4>, T2, T3: UnsafeCppInputIterator<T4>, T4>(
+unsafe fn f101<T1: ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<T4>>,)> + ZeroInitializationUnsafe, T2, T3: UnsafeCppInputIterator<T4>, T4>(
     a0: &mut Vec<T1>,
     a1: UnsafeRandomAccessIterator<T1>,
     a2: T3,
     a3: T3,
 ) -> UnsafeRandomAccessIterator<T1> {
     let __off = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
-    let mut __tmp = Vec::new();
+    let mut __tmp: Vec<T1> = Vec::new();
     let mut __it = a2;
     while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a3) {
-        __tmp.push(T1::cpp_from(__it.iter_deref()));
+        __tmp.push(ZeroInitializationUnsafe::zero_init());
+        ConstructibleFromUnsafe::constructor(__tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<T4>>::bind(__it.iter_deref()),));
         __it.iter_inc();
     }
     a0.splice(__off..__off, __tmp);
@@ -222,7 +224,7 @@ fn f104<T1>(a0: Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
 }
 
 unsafe fn f105<'a, T1: CopyConstructibleUnsafe>(a0: &'a mut Vec<T1>, a1: *const Vec<T1>) -> &'a mut Vec<T1> {
-    a0.copy_assign(LvalueRefUnsafe::bind(a1));
+    CopyAssignableUnsafe::copy_assign(&raw mut *a0, LvalueRefUnsafe::bind(a1));
     a0
 }
 

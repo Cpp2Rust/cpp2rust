@@ -176,28 +176,51 @@ macro_rules! uninhabited_iterator {
             }
         }
 
-        impl<T: 'static> crate::MoveConstructible for $name<T> {
-            fn move_constructor(_: Ptr<Self>, src: Ptr<Self>) {
-                src.with(|it| it.never())
+        impl<T: 'static> crate::ConstructibleFrom<(crate::RvalueRef<Self>,)> for $name<T> {
+            fn constructor(_: Ptr<Self>, (src,): (crate::RvalueRef<Self>,)) {
+                src.as_pointer().with(|it| it.never())
             }
         }
 
-        impl<T: 'static> crate::CopyConstructible for $name<T> {
-            fn copy_constructor(_: Ptr<Self>, src: Ptr<Self>) {
-                src.with(|it| it.never())
+        impl<T: 'static> crate::MoveConstructible for $name<T> {}
+
+        impl<T: 'static> crate::ConstructibleFrom<(crate::LvalueRef<crate::Const<Self>>,)>
+            for $name<T>
+        {
+            fn constructor(_: Ptr<Self>, (src,): (crate::LvalueRef<crate::Const<Self>>,)) {
+                src.as_pointer().with(|it| it.never())
             }
         }
 
-        impl<T> crate::MoveConstructibleUnsafe for $name<T> {
-            unsafe fn move_constructor(_: *mut Self, src: *mut Self) {
-                unsafe { (*src).never() }
+        impl<T: 'static> crate::CopyConstructible for $name<T> {}
+
+        impl<T> crate::ConstructibleFromUnsafe<(crate::RvalueRefUnsafe<Self>,)> for $name<T> {
+            unsafe fn constructor(_: *mut Self, (src,): (crate::RvalueRefUnsafe<Self>,)) {
+                unsafe { (*src.as_ptr()).never() }
             }
         }
 
-        impl<T> crate::CopyConstructibleUnsafe for $name<T> {
-            unsafe fn copy_constructor(_: *mut Self, src: *const Self) {
-                unsafe { (*src).never() }
+        impl<T> crate::MoveConstructibleUnsafe for $name<T> {}
+
+        impl<T> crate::ConstructibleFromUnsafe<(crate::LvalueRefUnsafe<crate::Const<Self>>,)>
+            for $name<T>
+        {
+            unsafe fn constructor(
+                _: *mut Self,
+                (src,): (crate::LvalueRefUnsafe<crate::Const<Self>>,),
+            ) {
+                unsafe { (*src.as_const_ptr()).never() }
             }
+        }
+
+        impl<T> crate::CopyConstructibleUnsafe for $name<T> {}
+
+        impl<T> crate::Destructible for $name<T> {
+            fn destroy(_: Ptr<Self>) {}
+        }
+
+        impl<T> crate::DestructibleUnsafe for $name<T> {
+            unsafe fn destroy(_: *mut Self) {}
         }
     };
 }

@@ -8,10 +8,10 @@ use std::ops::Bound;
 use std::rc::{Rc, Weak};
 
 use crate::{
-    AsPointer, BidirectionalIterator, ByteRepr, Const, CopyAssignable, CopyAssignableUnsafe,
-    CopyConstructible, CopyConstructibleUnsafe, CppIterator, CppLess, LvalueRef, LvalueRefUnsafe,
-    Ptr, UnsafeBidirectionalIterator, UnsafeCppIterator, Value, ZeroInitialization,
-    copy_constructed, copy_constructed_unsafe, cpp_cmp,
+    AsPointer, BidirectionalIterator, ByteRepr, Const, ConstructibleFrom, ConstructibleFromUnsafe,
+    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, CppIterator,
+    CppLess, LvalueRef, LvalueRefUnsafe, Ptr, UnsafeBidirectionalIterator, UnsafeCppIterator,
+    Value, ZeroInitialization, copy_constructed, copy_constructed_unsafe, cpp_cmp,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
@@ -110,15 +110,21 @@ impl<K: 'static, T: 'static> ByteRepr for Map<K, T> {}
 
 // A map is copied by copying its keys and values, each with its copy
 // constructor.
+impl<K, V> ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Map<K, (Value<K>, Value<V>)>
+where
+    K: CppLess + CopyConstructible + ZeroInitialization + 'static,
+    V: CopyConstructible + ZeroInitialization + 'static,
+{
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
+        this.write(Self::copied(src.as_pointer()));
+    }
+}
+
 impl<K, V> CopyConstructible for Map<K, (Value<K>, Value<V>)>
 where
     K: CppLess + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
 {
-    fn copy_constructor(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) {
-        this.write(Self::copied(src.as_pointer()));
-    }
-
     fn copied(src: Ptr<Self>) -> Self {
         let mut map = Self::default();
         let mut prev = map.header.clone();
@@ -147,7 +153,7 @@ where
     K: CppLess + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
 {
-    fn copy_assign(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         let map = Self::copied(src.as_pointer());
         this.write(map);
         this.clone()
@@ -465,22 +471,27 @@ impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> UnsafeMap<K, 
     }
 }
 
+impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
+    ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for UnsafeMap<K, (K, V)>
+{
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
+        let src = src.as_const_ptr();
+        unsafe { std::ptr::write(this, (*src).copied()) }
+    }
+}
+
 impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyConstructibleUnsafe
     for UnsafeMap<K, (K, V)>
 {
-    unsafe fn copy_constructor(&mut self, src: LvalueRefUnsafe<Const<Self>>) {
-        let src = src.as_const_ptr();
-        unsafe { std::ptr::write(self, (*src).copied()) }
-    }
 }
 
 impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyAssignableUnsafe
     for UnsafeMap<K, (K, V)>
 {
-    unsafe fn copy_assign(&mut self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+    unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
         let src = src.as_const_ptr();
-        unsafe { *self = (*src).copied() };
-        self
+        unsafe { *this = (*src).copied() };
+        this
     }
 }
 
@@ -698,8 +709,39 @@ impl<T> Iterator for UnsafeMapRange<T> {
 }
 
 crate::constructor::impl_copy_by_clone!(<K, V> BTreeMap<K, V>);
+crate::constructor::impl_copy_construct_by_clone!(<K, V> BTreeMap<K, V>);
 crate::constructor::impl_move_by_take!(
     <K, V> BTreeMap<K, V>,
     <K, T> Map<K, T>,
     <K, T> UnsafeMap<K, T>,
 );
+
+// TODO: destroy the elements; this destructor does nothing.
+impl<K, V> crate::Destructible for BTreeMap<K, V> {
+    fn destroy(_this: Ptr<Self>) {}
+}
+
+// TODO: destroy the elements; this destructor does nothing.
+impl<K, V> crate::DestructibleUnsafe for BTreeMap<K, V> {
+    unsafe fn destroy(_this: *mut Self) {}
+}
+
+// TODO: destroy the elements; this destructor does nothing.
+impl<K, T> crate::Destructible for Map<K, T> {
+    fn destroy(_this: Ptr<Self>) {}
+}
+
+// TODO: destroy the elements; this destructor does nothing.
+impl<K, T> crate::DestructibleUnsafe for Map<K, T> {
+    unsafe fn destroy(_this: *mut Self) {}
+}
+
+// TODO: destroy the elements; this destructor does nothing.
+impl<K, T> crate::Destructible for UnsafeMap<K, T> {
+    fn destroy(_this: Ptr<Self>) {}
+}
+
+// TODO: destroy the elements; this destructor does nothing.
+impl<K, T> crate::DestructibleUnsafe for UnsafeMap<K, T> {
+    unsafe fn destroy(_this: *mut Self) {}
+}
