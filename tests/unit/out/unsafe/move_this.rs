@@ -27,16 +27,16 @@ impl Chain {
         return &mut (*(self as *mut Chain));
     }
     pub unsafe fn take(&mut self, this: *mut Chain) {
-        MoveConstructibleUnsafe::move_constructor(
+        <Chain as ConstructibleFromUnsafe<(RvalueRefUnsafe<Chain>,)>>::constructor(
             &mut *this,
-            RvalueRefUnsafe::bind(&mut (*(self as *mut Chain))),
+            (RvalueRefUnsafe::bind(&mut (*(self as *mut Chain))),),
         );
         return;
     }
     pub unsafe fn copy(&self, this: *mut Chain) {
-        CopyConstructibleUnsafe::copy_constructor(
+        <Chain as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Chain>>,)>>::constructor(
             &mut *this,
-            LvalueRefUnsafe::bind(&(*(self as *const Chain))),
+            (LvalueRefUnsafe::bind(&(*(self as *const Chain))),),
         );
         return;
     }
@@ -44,19 +44,21 @@ impl Chain {
         return &mut (*(self as *mut Chain));
     }
 }
-impl CopyConstructibleUnsafe for Chain {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Chain>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Chain {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Chain>>,)) {
         let o = (o.as_ptr() as *const Chain);
         (&raw mut self.v).write((((*o).v) + (100)));
     }
 }
-impl MoveConstructibleUnsafe for Chain {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Chain>) {
+impl CopyConstructibleUnsafe for Chain {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Chain {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Chain>,)) {
         let o = (o.as_ptr() as *mut Chain);
         (&raw mut self.v).write((((*o).v) + (1)));
         (*o).v = 0;
     }
 }
+impl MoveConstructibleUnsafe for Chain {}
 pub unsafe fn consume_0(c: *mut Chain) -> i32 {
     return (*c).v;
 }
@@ -98,9 +100,9 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _c: Chain = <Chain>::zero_init();
-            MoveConstructibleUnsafe::move_constructor(
+            <Chain as ConstructibleFromUnsafe<(RvalueRefUnsafe<Chain>,)>>::constructor(
                 &mut _c,
-                RvalueRefUnsafe::bind((unsafe { Chain::self_(&mut g) })),
+                (RvalueRefUnsafe::bind((unsafe { Chain::self_(&mut g) })),),
             );
             consume_0(&mut _c)
         }) == (21))

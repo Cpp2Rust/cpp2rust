@@ -85,19 +85,20 @@ pub const anon_4_above: anon_4 = 14;
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: *const libc::c_char,
 }
-impl DefaultConstructibleUnsafe for p9_func_declared_before_function_body_RecordsConstructorName {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for p9_func_declared_before_function_body_RecordsConstructorName {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.name).write(c"RecordsConstructorName".as_ptr());
         assert!(((self.name) == (c"RecordsConstructorName".as_ptr())));
     }
 }
+impl DefaultConstructibleUnsafe for p9_func_declared_before_function_body_RecordsConstructorName {}
 impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: p9_func_declared_before_function_body_RecordsConstructorName =
                     <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <p9_func_declared_before_function_body_RecordsConstructorName as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ()) ;
                 __v
             }
         }

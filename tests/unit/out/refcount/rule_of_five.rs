@@ -33,8 +33,8 @@ impl Destructible for Buffer {
         (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
-impl CopyConstructible for Buffer {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Buffer {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Buffer>>,)) {
         let o = o.as_pointer();
         field!((*this), data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!((*this), size).write(o.with(|__s| __s.size));
@@ -51,8 +51,9 @@ impl CopyConstructible for Buffer {
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Buffer {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Buffer>) {
+impl CopyConstructible for Buffer {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Buffer {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Buffer>,)) {
         let o = o.as_pointer();
         field!((*this), data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!((*this), size).write(o.with(|__s| __s.size));
@@ -71,6 +72,7 @@ impl MoveConstructible for Buffer {
         (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl MoveConstructible for Buffer {}
 impl CopyAssignable for Buffer {
     fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Buffer>>) -> Ptr<Buffer> {
         let o = o.as_pointer();
@@ -115,7 +117,10 @@ impl MoveAssignable for Buffer {
 }
 pub fn make_3(this: Ptr<Buffer>, mut size: i32) {
     object!(b, Buffer(size));
-    MoveConstructible::move_constructor(&this, RvalueRef::bind(b.as_pointer()));
+    <Buffer as ConstructibleFrom<(RvalueRef<Buffer>,)>>::constructor(
+        &this,
+        (RvalueRef::bind(b.as_pointer()),),
+    );
     return;
 }
 pub fn main() {

@@ -66,13 +66,14 @@ pub struct p10_move_constructor_A {
     #[offset(0)]
     pub value: i32,
 }
-impl MoveConstructible for p10_move_constructor_A {
-    fn move_constructor(this: &Ptr<Self>, other: RvalueRef<p10_move_constructor_A>) {
+impl ConstructibleFrom<(RvalueRef<Self>,)> for p10_move_constructor_A {
+    fn constructor(this: &Ptr<Self>, (other,): (RvalueRef<p10_move_constructor_A>,)) {
         let other = other.as_pointer();
         field!((*this), value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }
+impl MoveConstructible for p10_move_constructor_A {}
 pub fn test_2() {
     object!(source, p10_move_constructor_A(1));
     object!(

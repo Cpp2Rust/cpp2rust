@@ -90,13 +90,14 @@ impl DefaultCopyUserMove {
         (&raw mut self.v).write(v);
     }
 }
-impl MoveConstructibleUnsafe for DefaultCopyUserMove {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<DefaultCopyUserMove>) {
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for DefaultCopyUserMove {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<DefaultCopyUserMove>,)) {
         let o = (o.as_ptr() as *mut DefaultCopyUserMove);
         (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
 }
+impl MoveConstructibleUnsafe for DefaultCopyUserMove {}
 impl MoveAssignableUnsafe for DefaultCopyUserMove {
     unsafe fn move_assign(
         &mut self,
@@ -128,12 +129,13 @@ impl UserCopyDefaultMove {
         (&raw mut self.v).write(v);
     }
 }
-impl CopyConstructibleUnsafe for UserCopyDefaultMove {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<UserCopyDefaultMove>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for UserCopyDefaultMove {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<UserCopyDefaultMove>>,)) {
         let o = (o.as_ptr() as *const UserCopyDefaultMove);
         (&raw mut self.v).write((((*o).v) + (100)));
     }
 }
+impl CopyConstructibleUnsafe for UserCopyDefaultMove {}
 impl CopyAssignableUnsafe for UserCopyDefaultMove {
     unsafe fn copy_assign(
         &mut self,
@@ -189,14 +191,15 @@ pub struct Owner {
     pub arr: [i32; 2],
     pub p: Option<Box<i32>>,
 }
-impl DefaultConstructibleUnsafe for Owner {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Owner {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.data).write(Vec::new());
         (&raw mut self.n).write(0_i32);
         (&raw mut self.arr).write([0_i32; 2]);
         (&raw mut self.p).write(None);
     }
 }
+impl DefaultConstructibleUnsafe for Owner {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -213,11 +216,12 @@ impl DefaultConstructibleUnsafe for Owner {
 pub struct Copyable {
     pub data: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for Copyable {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Copyable {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.data).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for Copyable {}
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -266,11 +270,12 @@ impl MoveAssignableUnsafe for SeesThis {
         return &mut (*(self as *mut SeesThis));
     }
 }
-impl DefaultConstructibleUnsafe for SeesThis {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for SeesThis {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.self_).write(std::ptr::null_mut());
     }
 }
+impl DefaultConstructibleUnsafe for SeesThis {}
 impl Default for SeesThis {
     fn default() -> Self {
         unsafe {
@@ -287,31 +292,34 @@ pub struct HasSeesThis {
     pub s: SeesThis,
     pub v: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for HasSeesThis {
-    unsafe fn default_constructor(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.s);
+impl ConstructibleFromUnsafe<()> for HasSeesThis {
+    unsafe fn constructor(&mut self, (): ()) {
+        <SeesThis as ConstructibleFromUnsafe<()>>::constructor(&mut self.s, ());
         (&raw mut self.v).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for HasSeesThis {}
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe)]
 pub struct Counted_int_ {
     pub v: i32,
     pub moves: i32,
 }
-impl DefaultConstructibleUnsafe for Counted_int_ {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Counted_int_ {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write(0_i32);
         (&raw mut self.moves).write(0);
     }
 }
-impl MoveConstructibleUnsafe for Counted_int_ {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Counted_int_>) {
+impl DefaultConstructibleUnsafe for Counted_int_ {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Counted_int_ {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Counted_int_>,)) {
         let o = (o.as_ptr() as *mut Counted_int_);
         (&raw mut self.v).write((*o).v);
         (&raw mut self.moves).write((((*o).moves) + (1)));
     }
 }
+impl MoveConstructibleUnsafe for Counted_int_ {}
 impl MoveAssignableUnsafe for Counted_int_ {
     unsafe fn move_assign(&mut self, o: RvalueRefUnsafe<Counted_int_>) -> *mut Counted_int_ {
         let o = (o.as_ptr() as *mut Counted_int_);
@@ -339,12 +347,13 @@ pub struct HasCounted {
     pub c: Counted_int_,
     pub w: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for HasCounted {
-    unsafe fn default_constructor(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.c);
+impl ConstructibleFromUnsafe<()> for HasCounted {
+    unsafe fn constructor(&mut self, (): ()) {
+        <Counted_int_ as ConstructibleFromUnsafe<()>>::constructor(&mut self.c, ());
         (&raw mut self.w).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for HasCounted {}
 #[repr(C)]
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe,
@@ -356,30 +365,33 @@ pub struct CtorSeesThis {
 }
 impl CtorSeesThis {
     pub unsafe fn construct_1(&mut self, mut id: i32) {
-        DefaultConstructibleUnsafe::default_constructor(&mut *self);
+        <CtorSeesThis as ConstructibleFromUnsafe<()>>::constructor(&mut *self, ());
         self.id = id;
     }
 }
-impl DefaultConstructibleUnsafe for CtorSeesThis {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for CtorSeesThis {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.self_).write((self as *mut CtorSeesThis));
         (&raw mut self.id).write(0);
     }
 }
-impl CopyConstructibleUnsafe for CtorSeesThis {
-    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<CtorSeesThis>>) {
+impl DefaultConstructibleUnsafe for CtorSeesThis {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for CtorSeesThis {
+    unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<CtorSeesThis>>,)) {
         let _a0 = (_a0.as_ptr() as *const CtorSeesThis);
         (&raw mut self.self_).write((self as *mut CtorSeesThis));
         (&raw mut self.id).write(0);
     }
 }
-impl MoveConstructibleUnsafe for CtorSeesThis {
-    unsafe fn move_constructor(&mut self, _a0: RvalueRefUnsafe<CtorSeesThis>) {
+impl CopyConstructibleUnsafe for CtorSeesThis {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for CtorSeesThis {
+    unsafe fn constructor(&mut self, (_a0,): (RvalueRefUnsafe<CtorSeesThis>,)) {
         let _a0 = (_a0.as_ptr() as *mut CtorSeesThis);
         (&raw mut self.self_).write((self as *mut CtorSeesThis));
         (&raw mut self.id).write(0);
     }
 }
+impl MoveConstructibleUnsafe for CtorSeesThis {}
 impl CopyAssignableUnsafe for CtorSeesThis {
     unsafe fn copy_assign(
         &mut self,
@@ -400,7 +412,7 @@ impl Default for CtorSeesThis {
         unsafe {
             {
                 let mut __v: CtorSeesThis = <CtorSeesThis>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <CtorSeesThis as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -420,12 +432,13 @@ pub struct HasCtorSeesThis {
     pub x: CtorSeesThis,
     pub v: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for HasCtorSeesThis {
-    unsafe fn default_constructor(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.x);
+impl ConstructibleFromUnsafe<()> for HasCtorSeesThis {
+    unsafe fn constructor(&mut self, (): ()) {
+        <CtorSeesThis as ConstructibleFromUnsafe<()>>::constructor(&mut self.x, ());
         (&raw mut self.v).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for HasCtorSeesThis {}
 #[repr(C)]
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
@@ -435,18 +448,19 @@ pub struct InitsCtorSeesThis {
     pub x: CtorSeesThis,
     pub y: CtorSeesThis,
 }
-impl DefaultConstructibleUnsafe for InitsCtorSeesThis {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for InitsCtorSeesThis {
+    unsafe fn constructor(&mut self, (): ()) {
         CtorSeesThis::construct_1(&mut self.x, 1);
         CtorSeesThis::construct_1(&mut self.y, 2);
     }
 }
+impl DefaultConstructibleUnsafe for InitsCtorSeesThis {}
 impl Default for InitsCtorSeesThis {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: InitsCtorSeesThis = <InitsCtorSeesThis>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <InitsCtorSeesThis as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -469,24 +483,26 @@ pub struct OutOfLineDefaulted {
 }
 impl OutOfLineDefaulted {
     pub unsafe fn construct(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.x);
+        <CtorSeesThis as ConstructibleFromUnsafe<()>>::constructor(&mut self.x, ());
         (&raw mut self.v).write(1);
     }
 }
-impl CopyConstructibleUnsafe for OutOfLineDefaulted {
-    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<OutOfLineDefaulted>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for OutOfLineDefaulted {
+    unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<OutOfLineDefaulted>>,)) {
         let _a0 = (_a0.as_ptr() as *const OutOfLineDefaulted);
-        CopyConstructibleUnsafe::copy_constructor(&mut self.x, LvalueRefUnsafe::bind(&(*_a0).x));
+        <CtorSeesThis as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<CtorSeesThis>>,)>>::constructor(&mut self.x, (LvalueRefUnsafe::bind(& ( * _a0 ) . x ),)) ;
         (&raw mut self.v).write((*_a0).v);
     }
 }
-impl DefaultConstructibleUnsafe for OutOfLineDefaulted {
-    unsafe fn default_constructor(&mut self) {
+impl CopyConstructibleUnsafe for OutOfLineDefaulted {}
+impl ConstructibleFromUnsafe<()> for OutOfLineDefaulted {
+    unsafe fn constructor(&mut self, (): ()) {
         unsafe {
             OutOfLineDefaulted::construct(&mut *self);
         }
     }
 }
+impl DefaultConstructibleUnsafe for OutOfLineDefaulted {}
 impl Default for OutOfLineDefaulted {
     fn default() -> Self {
         unsafe {
@@ -506,13 +522,14 @@ pub struct OutOfLineAssign {
     pub v: i32,
     pub w: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for OutOfLineAssign {
-    unsafe fn default_constructor(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.s);
+impl ConstructibleFromUnsafe<()> for OutOfLineAssign {
+    unsafe fn constructor(&mut self, (): ()) {
+        <SeesThis as ConstructibleFromUnsafe<()>>::constructor(&mut self.s, ());
         (&raw mut self.v).write(1);
         (&raw mut self.w).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for OutOfLineAssign {}
 impl Default for OutOfLineAssign {
     fn default() -> Self {
         unsafe {
@@ -657,9 +674,9 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = {
             {
                 let mut __v: Buffer = <Buffer>::zero_init();
-                MoveConstructibleUnsafe::move_constructor(
+                <Buffer as ConstructibleFromUnsafe<(RvalueRefUnsafe<Buffer>,)>>::constructor(
                     &mut __v,
-                    RvalueRefUnsafe::bind(&mut bufs[(0_usize)]),
+                    (RvalueRefUnsafe::bind(&mut bufs[(0_usize)]),),
                 );
                 __v
             }

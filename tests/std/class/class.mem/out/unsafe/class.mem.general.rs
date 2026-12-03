@@ -28,11 +28,12 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
         return 2;
     }
 }
-impl DefaultConstructibleUnsafe for p7_1_function_body_names_later_member_HasLaterMembers {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for p7_1_function_body_names_later_member_HasLaterMembers {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.stock).write(9);
     }
 }
+impl DefaultConstructibleUnsafe for p7_1_function_body_names_later_member_HasLaterMembers {}
 impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
     fn default() -> Self {
         unsafe { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
@@ -63,11 +64,12 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         return self.total;
     }
 }
-impl DefaultConstructibleUnsafe for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.total).write(1);
     }
 }
+impl DefaultConstructibleUnsafe for p7_2_default_argument_names_later_member_HasLaterStaticStep {}
 impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     fn default() -> Self {
         unsafe { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }

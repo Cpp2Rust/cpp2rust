@@ -2361,11 +2361,12 @@ pub struct Counts_59 {
     #[byte_size(24)]
     pub counts: Vec<u32>,
 }
-impl DefaultConstructible for Counts_59 {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Counts_59 {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), counts).write(Vec::new());
     }
 }
+impl DefaultConstructible for Counts_59 {}
 #[derive(
     Copy,
     Clone,

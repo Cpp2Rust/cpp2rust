@@ -23,18 +23,19 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-impl DefaultConstructible for Point {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Point {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), x).write(0);
         field!((*this), y).write(0);
     }
 }
+impl DefaultConstructible for Point {}
 impl Default for Point {
     fn default() -> Self {
         {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Point as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }

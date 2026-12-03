@@ -109,13 +109,14 @@ pub struct DefaultCopyUserMove {
     #[offset(0)]
     pub v: i32,
 }
-impl MoveConstructible for DefaultCopyUserMove {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<DefaultCopyUserMove>) {
+impl ConstructibleFrom<(RvalueRef<Self>,)> for DefaultCopyUserMove {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<DefaultCopyUserMove>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
+impl MoveConstructible for DefaultCopyUserMove {}
 impl MoveAssignable for DefaultCopyUserMove {
     fn move_assign(
         this: &Ptr<Self>,
@@ -145,12 +146,13 @@ pub struct UserCopyDefaultMove {
     #[offset(0)]
     pub v: i32,
 }
-impl CopyConstructible for UserCopyDefaultMove {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<UserCopyDefaultMove>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for UserCopyDefaultMove {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<UserCopyDefaultMove>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write((o.with(|__s| __s.v) + 100));
     }
 }
+impl CopyConstructible for UserCopyDefaultMove {}
 impl CopyAssignable for UserCopyDefaultMove {
     fn copy_assign(
         this: &Ptr<Self>,
@@ -210,14 +212,15 @@ pub struct Owner {
     #[byte_size(8)]
     pub p: Option<Value<i32>>,
 }
-impl DefaultConstructible for Owner {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Owner {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), data).write(Vec::new());
         field!((*this), n).write(0_i32);
         field!((*this), arr).write((0..2).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!((*this), p).write(None);
     }
 }
+impl DefaultConstructible for Owner {}
 impl Default for Owner {
     fn default() -> Self {
         {
@@ -250,11 +253,12 @@ pub struct Copyable {
     #[byte_size(24)]
     pub data: Vec<i32>,
 }
-impl DefaultConstructible for Copyable {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Copyable {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), data).write(Vec::new());
     }
 }
+impl DefaultConstructible for Copyable {}
 #[derive(
     Record,
     ByteRepr,
@@ -307,11 +311,12 @@ impl MoveAssignable for SeesThis {
         return (*this).clone();
     }
 }
-impl DefaultConstructible for SeesThis {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for SeesThis {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), self_).write(Ptr::<SeesThis>::null());
     }
 }
+impl DefaultConstructible for SeesThis {}
 impl Default for SeesThis {
     fn default() -> Self {
         {
@@ -332,12 +337,13 @@ pub struct HasSeesThis {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl DefaultConstructible for HasSeesThis {
-    fn default_constructor(this: &Ptr<Self>) {
-        DefaultConstructible::default_constructor(&field_ptr!(this, s));
+impl ConstructibleFrom<()> for HasSeesThis {
+    fn constructor(this: &Ptr<Self>, (): ()) {
+        <SeesThis as ConstructibleFrom<()>>::constructor(&field_ptr!(this, s), ());
         field!((*this), v).write(Vec::new());
     }
 }
+impl DefaultConstructible for HasSeesThis {}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable)]
 #[byte_size(8)]
 pub struct Counted_int_ {
@@ -346,19 +352,21 @@ pub struct Counted_int_ {
     #[offset(4)]
     pub moves: i32,
 }
-impl DefaultConstructible for Counted_int_ {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Counted_int_ {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), v).write(0_i32);
         field!((*this), moves).write(0);
     }
 }
-impl MoveConstructible for Counted_int_ {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Counted_int_>) {
+impl DefaultConstructible for Counted_int_ {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Counted_int_ {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Counted_int_>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
+impl MoveConstructible for Counted_int_ {}
 impl MoveAssignable for Counted_int_ {
     fn move_assign(this: &Ptr<Self>, o: RvalueRef<Counted_int_>) -> Ptr<Counted_int_> {
         let o = o.as_pointer();
@@ -385,12 +393,13 @@ pub struct HasCounted {
     #[byte_size(24)]
     pub w: Vec<i32>,
 }
-impl DefaultConstructible for HasCounted {
-    fn default_constructor(this: &Ptr<Self>) {
-        DefaultConstructible::default_constructor(&field_ptr!(this, c));
+impl ConstructibleFrom<()> for HasCounted {
+    fn constructor(this: &Ptr<Self>, (): ()) {
+        <Counted_int_ as ConstructibleFrom<()>>::constructor(&field_ptr!(this, c), ());
         field!((*this), w).write(Vec::new());
     }
 }
+impl DefaultConstructible for HasCounted {}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable)]
 #[cpp_from(i32, construct_1, value)]
 #[byte_size(16)]
@@ -401,26 +410,29 @@ pub struct CtorSeesThis {
     #[offset(8)]
     pub id: i32,
 }
-impl DefaultConstructible for CtorSeesThis {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for CtorSeesThis {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), self_).write((*this).clone());
         field!((*this), id).write(0);
     }
 }
-impl CopyConstructible for CtorSeesThis {
-    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<CtorSeesThis>>) {
+impl DefaultConstructible for CtorSeesThis {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for CtorSeesThis {
+    fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<CtorSeesThis>>,)) {
         let _a0 = _a0.as_pointer();
         field!((*this), self_).write((*this).clone());
         field!((*this), id).write(0);
     }
 }
-impl MoveConstructible for CtorSeesThis {
-    fn move_constructor(this: &Ptr<Self>, _a0: RvalueRef<CtorSeesThis>) {
+impl CopyConstructible for CtorSeesThis {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for CtorSeesThis {
+    fn constructor(this: &Ptr<Self>, (_a0,): (RvalueRef<CtorSeesThis>,)) {
         let _a0 = _a0.as_pointer();
         field!((*this), self_).write((*this).clone());
         field!((*this), id).write(0);
     }
 }
+impl MoveConstructible for CtorSeesThis {}
 impl CopyAssignable for CtorSeesThis {
     fn copy_assign(this: &Ptr<Self>, _a0: LvalueRef<Const<CtorSeesThis>>) -> Ptr<CtorSeesThis> {
         let _a0 = _a0.as_pointer();
@@ -438,7 +450,7 @@ impl Default for CtorSeesThis {
         {
             {
                 let __v: Value<CtorSeesThis> = Rc::new(RefCell::new(<CtorSeesThis>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <CtorSeesThis as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -457,12 +469,13 @@ pub struct HasCtorSeesThis {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl DefaultConstructible for HasCtorSeesThis {
-    fn default_constructor(this: &Ptr<Self>) {
-        DefaultConstructible::default_constructor(&field_ptr!(this, x));
+impl ConstructibleFrom<()> for HasCtorSeesThis {
+    fn constructor(this: &Ptr<Self>, (): ()) {
+        <CtorSeesThis as ConstructibleFrom<()>>::constructor(&field_ptr!(this, x), ());
         field!((*this), v).write(Vec::new());
     }
 }
+impl DefaultConstructible for HasCtorSeesThis {}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(32)]
@@ -474,19 +487,20 @@ pub struct InitsCtorSeesThis {
     #[byte_size(16)]
     pub y: CtorSeesThis,
 }
-impl DefaultConstructible for InitsCtorSeesThis {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for InitsCtorSeesThis {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         CtorSeesThisImpl::construct_1(&field_ptr!(this, x), 1);
         CtorSeesThisImpl::construct_1(&field_ptr!(this, y), 2);
     }
 }
+impl DefaultConstructible for InitsCtorSeesThis {}
 impl Default for InitsCtorSeesThis {
     fn default() -> Self {
         {
             {
                 let __v: Value<InitsCtorSeesThis> =
                     Rc::new(RefCell::new(<InitsCtorSeesThis>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <InitsCtorSeesThis as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -512,23 +526,25 @@ pub struct OutOfLineDefaulted {
     #[offset(16)]
     pub v: i32,
 }
-impl CopyConstructible for OutOfLineDefaulted {
-    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<OutOfLineDefaulted>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for OutOfLineDefaulted {
+    fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<OutOfLineDefaulted>>,)) {
         let _a0 = _a0.as_pointer();
-        CopyConstructible::copy_constructor(
+        <CtorSeesThis as ConstructibleFrom<(LvalueRef<Const<CtorSeesThis>>,)>>::constructor(
             &field_ptr!(this, x),
-            LvalueRef::bind(field_ptr!(_a0, x)),
+            (LvalueRef::bind(field_ptr!(_a0, x)),),
         );
         field!((*this), v).write(_a0.with(|__s| __s.v));
     }
 }
-impl DefaultConstructible for OutOfLineDefaulted {
-    fn default_constructor(this: &Ptr<Self>) {
+impl CopyConstructible for OutOfLineDefaulted {}
+impl ConstructibleFrom<()> for OutOfLineDefaulted {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         {
             OutOfLineDefaultedImpl::construct(this);
         }
     }
 }
+impl DefaultConstructible for OutOfLineDefaulted {}
 impl Default for OutOfLineDefaulted {
     fn default() -> Self {
         {
@@ -554,13 +570,14 @@ pub struct OutOfLineAssign {
     #[byte_size(24)]
     pub w: Vec<i32>,
 }
-impl DefaultConstructible for OutOfLineAssign {
-    fn default_constructor(this: &Ptr<Self>) {
-        DefaultConstructible::default_constructor(&field_ptr!(this, s));
+impl ConstructibleFrom<()> for OutOfLineAssign {
+    fn constructor(this: &Ptr<Self>, (): ()) {
+        <SeesThis as ConstructibleFrom<()>>::constructor(&field_ptr!(this, s), ());
         field!((*this), v).write(1);
         field!((*this), w).write(Vec::new());
     }
 }
+impl DefaultConstructible for OutOfLineAssign {}
 impl Default for OutOfLineAssign {
     fn default() -> Self {
         {
@@ -723,9 +740,9 @@ fn main_0() -> i32 {
         let mut __tmp_2 = {
             {
                 let __v: Value<Buffer> = Rc::new(RefCell::new(<Buffer>::zero_init()));
-                MoveConstructible::move_constructor(
+                <Buffer as ConstructibleFrom<(RvalueRef<Buffer>,)>>::constructor(
                     &__v.as_pointer(),
-                    RvalueRef::bind(bufs.decay().offset(0_usize)),
+                    (RvalueRef::bind(bufs.decay().offset(0_usize)),),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
@@ -936,7 +953,7 @@ pub trait CtorSeesThisImpl {
 }
 impl CtorSeesThisImpl for Ptr<CtorSeesThis> {
     fn construct_1(&self, mut id: i32) {
-        DefaultConstructible::default_constructor(self);
+        <CtorSeesThis as ConstructibleFrom<()>>::constructor(self, ());
         field!((*self), id).write(id);
     }
 }
@@ -973,7 +990,7 @@ pub trait OutOfLineDefaultedImpl {
 }
 impl OutOfLineDefaultedImpl for Ptr<OutOfLineDefaulted> {
     fn construct(&self) {
-        DefaultConstructible::default_constructor(&field_ptr!(self, x));
+        <CtorSeesThis as ConstructibleFrom<()>>::constructor(&field_ptr!(self, x), ());
         field!((*self), v).write(1);
     }
 }

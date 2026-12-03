@@ -104,16 +104,19 @@ impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
         (&raw mut self.moves).write(0);
     }
 }
-impl MoveConstructibleUnsafe for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    unsafe fn move_constructor(
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)>
+    for Moving__lambda_at_lambda_as_field_cpp_64_12__
+{
+    unsafe fn constructor(
         &mut self,
-        o: RvalueRefUnsafe<Moving__lambda_at_lambda_as_field_cpp_64_12__>,
+        (o,): (RvalueRefUnsafe<Moving__lambda_at_lambda_as_field_cpp_64_12__>,),
     ) {
         let o = (o.as_ptr() as *mut Moving__lambda_at_lambda_as_field_cpp_64_12__);
         (&raw mut self.f).write((*o).f.move_from());
         (&raw mut self.moves).write((((*o).moves) + (1)));
     }
 }
+impl MoveConstructibleUnsafe for Moving__lambda_at_lambda_as_field_cpp_64_12__ {}
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     fn default() -> Self {
         unsafe { <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init() }

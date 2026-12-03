@@ -45,11 +45,12 @@ pub struct Outer {
     #[byte_size(24)]
     pub runs: Vec<Outer_RunInfo>,
 }
-impl DefaultConstructible for Outer {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Outer {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), runs).write(Vec::new());
     }
 }
+impl DefaultConstructible for Outer {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

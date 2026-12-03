@@ -39,15 +39,17 @@ impl Degrees {
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_into(i64, to_i64)]
 pub struct Reading {
     pub raw_: i32,
 }
-impl Reading {
-    pub unsafe fn to_i64(&self) -> i64 {
-        return ((self.raw_ as i64) * (10_i64));
+impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Reading>>> for Reading {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Reading>>, to: *mut i64) {
+        let this = unsafe { &*(this.as_ptr() as *const Reading) };
+        to.write(((this.raw_ as i64) * (10_i64)));
+        return;
     }
 }
+impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Reading>>> for Reading {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -22,12 +22,13 @@ pub struct UserDefined {
     pub a: [i32; 1],
     pub v: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for UserDefined {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for UserDefined {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.a).write(std::array::from_fn::<_, 1, _>(|_| 0_i32));
         (&raw mut self.v).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for UserDefined {}
 impl Default for UserDefined {
     fn default() -> Self {
         unsafe {

@@ -22,13 +22,14 @@ pub struct MoveOnly {
     #[offset(0)]
     pub v: i32,
 }
-impl MoveConstructible for MoveOnly {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<MoveOnly>) {
+impl ConstructibleFrom<(RvalueRef<Self>,)> for MoveOnly {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<MoveOnly>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
+impl MoveConstructible for MoveOnly {}
 impl MoveAssignable for MoveOnly {
     fn move_assign(this: &Ptr<Self>, o: RvalueRef<MoveOnly>) -> Ptr<MoveOnly> {
         let o = o.as_pointer();
@@ -46,18 +47,19 @@ pub struct ConstMoveAssign {
     #[offset(0)]
     pub mark: i32,
 }
-impl DefaultConstructible for ConstMoveAssign {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for ConstMoveAssign {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), mark).write(0);
     }
 }
+impl DefaultConstructible for ConstMoveAssign {}
 impl Default for ConstMoveAssign {
     fn default() -> Self {
         {
             {
                 let __v: Value<ConstMoveAssign> =
                     Rc::new(RefCell::new(<ConstMoveAssign>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <ConstMoveAssign as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -65,7 +67,10 @@ impl Default for ConstMoveAssign {
 }
 pub fn make_0(this: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly(v));
-    MoveConstructible::move_constructor(&this, RvalueRef::bind(m.as_pointer()));
+    <MoveOnly as ConstructibleFrom<(RvalueRef<MoveOnly>,)>>::constructor(
+        &this,
+        (RvalueRef::bind(m.as_pointer()),),
+    );
     return;
 }
 pub fn main() {

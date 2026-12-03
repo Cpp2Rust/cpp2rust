@@ -12,11 +12,12 @@ pub struct p2_reference_does_not_instantiate_Member {
     #[offset(0)]
     pub value: i32,
 }
-impl DefaultConstructible for p2_reference_does_not_instantiate_Member {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for p2_reference_does_not_instantiate_Member {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), value).write(1);
     }
 }
+impl DefaultConstructible for p2_reference_does_not_instantiate_Member {}
 impl Default for p2_reference_does_not_instantiate_Member {
     fn default() -> Self {
         { p2_reference_does_not_instantiate_Member { value: 1 } }
@@ -30,11 +31,15 @@ pub struct p2_reference_does_not_instantiate_Holder {
     #[byte_size(4)]
     pub member: p2_reference_does_not_instantiate_Member,
 }
-impl DefaultConstructible for p2_reference_does_not_instantiate_Holder {
-    fn default_constructor(this: &Ptr<Self>) {
-        DefaultConstructible::default_constructor(&field_ptr!(this, member));
+impl ConstructibleFrom<()> for p2_reference_does_not_instantiate_Holder {
+    fn constructor(this: &Ptr<Self>, (): ()) {
+        <p2_reference_does_not_instantiate_Member as ConstructibleFrom<()>>::constructor(
+            &field_ptr!(this, member),
+            (),
+        );
     }
 }
+impl DefaultConstructible for p2_reference_does_not_instantiate_Holder {}
 pub fn test_0() {
     object!(holder, p2_reference_does_not_instantiate_Holder);
     assert!(({ (*holder.borrow()).member.value } == 1));

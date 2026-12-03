@@ -37,17 +37,18 @@ impl Ctor {
         (&raw mut self.v).write(x);
     }
 }
-impl DefaultConstructibleUnsafe for Ctor {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Ctor {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write((unsafe { next_0() }));
     }
 }
+impl DefaultConstructibleUnsafe for Ctor {}
 impl Default for Ctor {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Ctor = <Ctor>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Ctor as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -56,7 +57,7 @@ impl Default for Ctor {
 pub static mut default_ctor_7: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Ctor = <Ctor>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut __v);
+        <Ctor as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
         __v
     }
 });
@@ -119,17 +120,18 @@ impl Singleton {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15));
     }
 }
-impl DefaultConstructibleUnsafe for Singleton {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Singleton {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.hits).write(0);
     }
 }
+impl DefaultConstructibleUnsafe for Singleton {}
 impl Default for Singleton {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Singleton = <Singleton>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Singleton as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -138,7 +140,7 @@ impl Default for Singleton {
 static mut s_15: std::cell::LazyCell<Singleton> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Singleton = <Singleton>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut __v);
+        <Singleton as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
         __v
     }
 });

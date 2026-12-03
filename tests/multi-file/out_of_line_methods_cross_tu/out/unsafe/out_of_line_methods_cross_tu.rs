@@ -107,18 +107,20 @@ impl M {
         (&raw mut self.v).write(x);
     }
 }
-impl MoveConstructibleUnsafe for M {
-    unsafe fn move_constructor(&mut self, _a0: RvalueRefUnsafe<M>) {
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for M {
+    unsafe fn constructor(&mut self, (_a0,): (RvalueRefUnsafe<M>,)) {
         let _a0 = (_a0.as_ptr() as *mut M);
         (&raw mut self.v).write((*_a0).v);
     }
 }
-impl CopyConstructibleUnsafe for M {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<M>>) {
+impl MoveConstructibleUnsafe for M {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for M {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<M>>,)) {
         let o = (o.as_ptr() as *const M);
         (&raw mut self.v).write((((*o).v) + (1)));
     }
 }
+impl CopyConstructibleUnsafe for M {}
 impl Derived {
     pub unsafe fn construct(&mut self, mut factor: i32) {
         (&raw mut self.factor).write(factor);

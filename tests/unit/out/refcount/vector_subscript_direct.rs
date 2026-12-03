@@ -48,12 +48,13 @@ pub struct Holder {
     #[byte_size(24)]
     pub points: Vec<Point>,
 }
-impl DefaultConstructible for Holder {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Holder {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), values).write(Vec::new());
         field!((*this), points).write(Vec::new());
     }
 }
+impl DefaultConstructible for Holder {}
 pub fn push_and_index_0(v: Ptr<Vec<i32>>) -> i32 {
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(42));

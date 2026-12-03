@@ -26,11 +26,12 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     #[offset(0)]
     pub id: i32,
 }
-impl DefaultConstructible for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), id).write(0);
     }
 }
+impl DefaultConstructible for p16_rebind_member_Alloc_std_pair_const_int__int__ {}
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
         { p16_rebind_member_Alloc_std_pair_const_int__int__ { id: 0 } }

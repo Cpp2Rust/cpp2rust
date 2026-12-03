@@ -64,11 +64,12 @@ impl p9_static_member_hides_namespace_variable_HasStaticStep {
         return self.total;
     }
 }
-impl DefaultConstructibleUnsafe for p9_static_member_hides_namespace_variable_HasStaticStep {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for p9_static_member_hides_namespace_variable_HasStaticStep {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.total).write(1);
     }
 }
+impl DefaultConstructibleUnsafe for p9_static_member_hides_namespace_variable_HasStaticStep {}
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
     fn default() -> Self {
         unsafe { p9_static_member_hides_namespace_variable_HasStaticStep { total: 1 } }
@@ -124,8 +125,8 @@ impl p9_evaluated_each_time_called_Widget {
         (&raw mut self.id).write(id);
     }
 }
-impl DefaultConstructibleUnsafe for p9_evaluated_each_time_called_Widget {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for p9_evaluated_each_time_called_Widget {
+    unsafe fn constructor(&mut self, (): ()) {
         unsafe {
             p9_evaluated_each_time_called_Widget::construct(
                 &mut *self,
@@ -134,6 +135,7 @@ impl DefaultConstructibleUnsafe for p9_evaluated_each_time_called_Widget {
         }
     }
 }
+impl DefaultConstructibleUnsafe for p9_evaluated_each_time_called_Widget {}
 impl Default for p9_evaluated_each_time_called_Widget {
     fn default() -> Self {
         unsafe {
@@ -169,11 +171,12 @@ impl p9_evaluated_each_time_called_Account {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)) = value;
     }
 }
-impl DefaultConstructibleUnsafe for p9_evaluated_each_time_called_Account {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for p9_evaluated_each_time_called_Account {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.balance).write(0);
     }
 }
+impl DefaultConstructibleUnsafe for p9_evaluated_each_time_called_Account {}
 impl Default for p9_evaluated_each_time_called_Account {
     fn default() -> Self {
         unsafe { p9_evaluated_each_time_called_Account { balance: 0 } }

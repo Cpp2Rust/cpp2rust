@@ -38,9 +38,23 @@ pub struct Flag {
     #[offset(0)]
     pub v: i32,
 }
+impl ConversionFunction<bool, LvalueRef<Const<Flag>>> for Flag {
+    fn conversion_function(this: LvalueRef<Const<Flag>>, to: Ptr<bool>) {
+        let this = &this.as_pointer();
+        to.write(((*this).with(|__s| __s.v) != 0));
+        return;
+    }
+}
 pub fn use_4(f: Flag) -> i32 {
     let f: Value<Flag> = Rc::new(RefCell::new(f));
-    assert!(({ FlagImpl::to_bool(&f.as_pointer(),) }));
+    assert!({
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        <Flag as ConversionFunction<bool, LvalueRef<Const<Flag>>>>::conversion_function(
+            <LvalueRef<Const<Flag>>>::bind(f.as_pointer()),
+            Ptr::clone(&__v.as_pointer()),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     return { (*f.borrow()).v };
 }
 pub fn checked_5(mut x: i32) -> i32 {
@@ -111,14 +125,6 @@ fn main_0() -> i32 {
 thread_local!(
     static s_8: Value<bool> = Rc::new(RefCell::new(true));
 );
-pub trait FlagImpl {
-    fn to_bool(&self) -> bool;
-}
-impl FlagImpl for Ptr<Flag> {
-    fn to_bool(&self) -> bool {
-        return ((*self).with(|__s| __s.v) != 0);
-    }
-}
 pub trait PImpl {
     fn get(&self) -> i32;
 }

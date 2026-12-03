@@ -24,13 +24,14 @@ impl NoCopy {
         (&raw mut self.v).write(v);
     }
 }
-impl MoveConstructibleUnsafe for NoCopy {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<NoCopy>) {
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for NoCopy {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<NoCopy>,)) {
         let o = (o.as_ptr() as *mut NoCopy);
         (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
 }
+impl MoveConstructibleUnsafe for NoCopy {}
 impl MoveAssignableUnsafe for NoCopy {
     unsafe fn move_assign(&mut self, o: RvalueRefUnsafe<NoCopy>) -> *mut NoCopy {
         let o = (o.as_ptr() as *mut NoCopy);
@@ -44,18 +45,20 @@ impl MoveAssignableUnsafe for NoCopy {
 pub struct PrivateCopy {
     pub v: i32,
 }
-impl DefaultConstructibleUnsafe for PrivateCopy {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for PrivateCopy {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write(0);
     }
 }
-impl MoveConstructibleUnsafe for PrivateCopy {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<PrivateCopy>) {
+impl DefaultConstructibleUnsafe for PrivateCopy {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for PrivateCopy {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<PrivateCopy>,)) {
         let o = (o.as_ptr() as *mut PrivateCopy);
         (&raw mut self.v).write((*o).v);
         (*o).v = 0;
     }
 }
+impl MoveConstructibleUnsafe for PrivateCopy {}
 impl MoveAssignableUnsafe for PrivateCopy {
     unsafe fn move_assign(&mut self, o: RvalueRefUnsafe<PrivateCopy>) -> *mut PrivateCopy {
         let o = (o.as_ptr() as *mut PrivateCopy);
@@ -69,7 +72,7 @@ impl Default for PrivateCopy {
         unsafe {
             {
                 let mut __v: PrivateCopy = <PrivateCopy>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <PrivateCopy as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -80,17 +83,18 @@ impl Default for PrivateCopy {
 pub struct Immovable {
     pub v: i32,
 }
-impl DefaultConstructibleUnsafe for Immovable {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Immovable {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write(0);
     }
 }
+impl DefaultConstructibleUnsafe for Immovable {}
 impl Default for Immovable {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Immovable = <Immovable>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Immovable as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -123,11 +127,12 @@ pub struct Container {
 pub struct VecHolder {
     pub items: Vec<NoCopy>,
 }
-impl DefaultConstructibleUnsafe for VecHolder {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for VecHolder {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.items).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for VecHolder {}
 pub unsafe fn bump_0(mut p: *mut NoCopy) {
     (*p).v.postfix_inc();
 }
@@ -179,9 +184,10 @@ impl CopyAssignableUnsafe for PrivateCopy {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }
-impl CopyConstructibleUnsafe for PrivateCopy {
-    unsafe fn copy_constructor(&mut self, _: LvalueRefUnsafe<Const<Self>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for PrivateCopy {
+    unsafe fn constructor(&mut self, _: (LvalueRefUnsafe<Const<Self>>,)) {
         unreachable!("PrivateCopy::copy_constructor is never defined")
     }
 }
+impl CopyConstructibleUnsafe for PrivateCopy {}
 pub unsafe fn __cpp2rust_init_globals() {}

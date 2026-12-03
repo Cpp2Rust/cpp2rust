@@ -39,15 +39,17 @@ impl Celsius {
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_into(i32, to_i32)]
 pub struct Meters {
     pub value: i32,
 }
-impl Meters {
-    pub unsafe fn to_i32(&self) -> i32 {
-        return self.value;
+impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<Meters>>> for Meters {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut i32) {
+        let this = unsafe { &*(this.as_ptr() as *const Meters) };
+        to.write(this.value);
+        return;
     }
 }
+impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<Meters>>> for Meters {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -131,13 +133,14 @@ impl Fallback {
         (&raw mut self.value).write(v);
     }
 }
-impl DefaultConstructibleUnsafe for Fallback {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Fallback {
+    unsafe fn constructor(&mut self, (): ()) {
         unsafe {
             Fallback::construct(&mut *self, -1_i32);
         }
     }
 }
+impl DefaultConstructibleUnsafe for Fallback {}
 impl Default for Fallback {
     fn default() -> Self {
         unsafe {
@@ -256,8 +259,16 @@ unsafe fn main_0() -> i32 {
     assert!(((from_ints.1.degrees) == (2)));
     let mut m: Meters = Meters { value: 7 };
     let mut from_operators: (i32, i64) = (
-        (unsafe { Meters::to_i32(&m) }),
-        ((unsafe { Meters::to_i32(&m) }) as i64),
+        {
+            let mut __v: i32 = 0_i32;
+            <Meters as ConversionFunctionUnsafe<i32 , LvalueRefUnsafe<Const<Meters >>>>::conversion_function(<LvalueRefUnsafe<Const<Meters >>>::bind(& mut m ), &mut __v);
+            __v
+        },
+        ({
+            let mut __v: i32 = 0_i32;
+            <Meters as ConversionFunctionUnsafe<i32 , LvalueRefUnsafe<Const<Meters >>>>::conversion_function(<LvalueRefUnsafe<Const<Meters >>>::bind(& mut m ), &mut __v);
+            __v
+        } as i64),
     );
     assert!(((from_operators.0) == (7)));
     assert!(((from_operators.1) == (7_i64)));

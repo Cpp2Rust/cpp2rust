@@ -24,16 +24,17 @@ pub struct Tracked {
     #[offset(8)]
     pub moves: i32,
 }
-impl CopyConstructible for Tracked {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Tracked {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Tracked>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
         field!((*this), moves).write(o.with(|__s| __s.moves));
     }
 }
-impl MoveConstructible for Tracked {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Tracked>) {
+impl CopyConstructible for Tracked {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Tracked {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Tracked>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), copies).write(o.with(|__s| __s.copies));
@@ -41,6 +42,7 @@ impl MoveConstructible for Tracked {
         field!(o, v).write(0);
     }
 }
+impl MoveConstructible for Tracked {}
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -157,8 +159,14 @@ pub trait PairImpl {
 }
 impl PairImpl for Ptr<Pair> {
     fn construct(&self, x: Ptr<Tracked>, y: Ptr<Tracked>) {
-        CopyConstructible::copy_constructor(&field_ptr!(self, a), LvalueRef::bind((x).clone()));
-        MoveConstructible::move_constructor(&field_ptr!(self, b), RvalueRef::bind((y).clone()));
+        <Tracked as ConstructibleFrom<(LvalueRef<Const<Tracked>>,)>>::constructor(
+            &field_ptr!(self, a),
+            (LvalueRef::bind((x).clone()),),
+        );
+        <Tracked as ConstructibleFrom<(RvalueRef<Tracked>,)>>::constructor(
+            &field_ptr!(self, b),
+            (RvalueRef::bind((y).clone()),),
+        );
     }
 }
 pub trait TrackedImpl {

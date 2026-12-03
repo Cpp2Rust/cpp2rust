@@ -29,13 +29,14 @@ pub struct Counted {
     #[offset(0)]
     pub v: i32,
 }
-impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Counted>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Counted {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Counted>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for Counted {}
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, MoveAssignable,
 )]
@@ -45,17 +46,18 @@ pub struct NonConst {
     #[offset(0)]
     pub mark: i32,
 }
-impl DefaultConstructible for NonConst {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for NonConst {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), mark).write(0);
     }
 }
+impl DefaultConstructible for NonConst {}
 impl Default for NonConst {
     fn default() -> Self {
         {
             {
                 let __v: Value<NonConst> = Rc::new(RefCell::new(<NonConst>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <NonConst as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -81,13 +83,14 @@ pub struct Ignored {
     #[offset(0)]
     pub v: i32,
 }
-impl CopyConstructible for Ignored {
-    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<Ignored>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Ignored {
+    fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<Ignored>>,)) {
         let _a0 = _a0.as_pointer();
         field!((*this), v).write(-1_i32);
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for Ignored {}
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
@@ -131,12 +134,13 @@ pub struct Box_int_ {
     #[offset(0)]
     pub val: i32,
 }
-impl CopyConstructible for Box_int_ {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Box_int_>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Box_int_ {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Box_int_>>,)) {
         let o = o.as_pointer();
         field!((*this), val).write(o.with(|__s| __s.val));
     }
 }
+impl CopyConstructible for Box_int_ {}
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
 )]
@@ -167,13 +171,14 @@ pub struct OutOfLine {
     #[offset(0)]
     pub v: i32,
 }
-impl CopyConstructible for OutOfLine {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<OutOfLine>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for OutOfLine {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<OutOfLine>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write((o.with(|__s| __s.v) + 100));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for OutOfLine {}
 #[derive(
     Record,
     ByteRepr,
@@ -189,13 +194,14 @@ pub struct Tracked {
     #[offset(0)]
     pub copied_from: i32,
 }
-impl DefaultConstructible for Tracked {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Tracked {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), copied_from).write(0);
     }
 }
-impl CopyConstructible for Tracked {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+impl DefaultConstructible for Tracked {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Tracked {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Tracked>>,)) {
         let o = o.as_pointer();
         field!((*this), copied_from).write(0);
         field!(o, copied_from).with_mut(|__v| {
@@ -203,6 +209,7 @@ impl CopyConstructible for Tracked {
         });
     }
 }
+impl CopyConstructible for Tracked {}
 impl CopyAssignable for Tracked {
     fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
         let o = o.as_pointer();
@@ -227,7 +234,10 @@ pub fn by_value_2(c: Ptr<Counted>) -> i32 {
 }
 pub fn make_3(this: Ptr<Counted>, mut v: i32) {
     object!(c, Counted(v));
-    CopyConstructible::copy_constructor(&this, LvalueRef::bind(c.as_pointer()));
+    <Counted as ConstructibleFrom<(LvalueRef<Const<Counted>>,)>>::constructor(
+        &this,
+        (LvalueRef::bind(c.as_pointer()),),
+    );
     return;
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
@@ -237,29 +247,32 @@ pub struct SelfPtr {
     #[byte_size(8)]
     pub self_: Ptr<SelfPtr>,
 }
-impl DefaultConstructible for SelfPtr {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for SelfPtr {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), self_).write((*this).clone());
     }
 }
-impl CopyConstructible for SelfPtr {
-    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<SelfPtr>>) {
+impl DefaultConstructible for SelfPtr {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for SelfPtr {
+    fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<SelfPtr>>,)) {
         let _a0 = _a0.as_pointer();
         field!((*this), self_).write((*this).clone());
     }
 }
-impl MoveConstructible for SelfPtr {
-    fn move_constructor(this: &Ptr<Self>, _a0: RvalueRef<SelfPtr>) {
+impl CopyConstructible for SelfPtr {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for SelfPtr {
+    fn constructor(this: &Ptr<Self>, (_a0,): (RvalueRef<SelfPtr>,)) {
         let _a0 = _a0.as_pointer();
         field!((*this), self_).write((*this).clone());
     }
 }
+impl MoveConstructible for SelfPtr {}
 impl Default for SelfPtr {
     fn default() -> Self {
         {
             {
                 let __v: Value<SelfPtr> = Rc::new(RefCell::new(<SelfPtr>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <SelfPtr as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -287,17 +300,18 @@ pub struct Derived {
     #[byte_size(4)]
     pub c: Counted,
 }
-impl DefaultConstructible for Derived {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Derived {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         CountedImpl::construct(&field_ptr!(this, c), 20);
     }
 }
+impl DefaultConstructible for Derived {}
 impl Default for Derived {
     fn default() -> Self {
         {
             {
                 let __v: Value<Derived> = Rc::new(RefCell::new(<Derived>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Derived as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -319,7 +333,10 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _c: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-            CopyConstructible::copy_constructor(&_c.as_pointer(), LvalueRef::bind(a.as_pointer()));
+            <Counted as ConstructibleFrom<(LvalueRef<Const<Counted>>,)>>::constructor(
+                &_c.as_pointer(),
+                (LvalueRef::bind(a.as_pointer()),),
+            );
             by_value_2(_c.as_pointer())
         }) == 1)
     );
@@ -421,7 +438,7 @@ fn main_0() -> i32 {
     {
         let __tmp_3: Value<SelfPtr> = Rc::new(RefCell::new(<SelfPtr>::zero_init()));
         match ({
-            DefaultConstructible::default_constructor(&__tmp_3.as_pointer());
+            <SelfPtr as ConstructibleFrom<()>>::constructor(&__tmp_3.as_pointer(), ());
             __tmp_3.as_pointer()
         },)
         {

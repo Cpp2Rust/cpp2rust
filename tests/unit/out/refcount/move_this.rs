@@ -15,19 +15,21 @@ pub struct Chain {
     #[offset(0)]
     pub v: i32,
 }
-impl CopyConstructible for Chain {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Chain>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Chain {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Chain>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write((o.with(|__s| __s.v) + 100));
     }
 }
-impl MoveConstructible for Chain {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Chain>) {
+impl CopyConstructible for Chain {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Chain {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Chain>,)) {
         let o = o.as_pointer();
         field!((*this), v).write((o.with(|__s| __s.v) + 1));
         field!(o, v).write(0);
     }
 }
+impl MoveConstructible for Chain {}
 pub fn consume_0(c: Ptr<Chain>) -> i32 {
     return c.with(|__s| __s.v);
 }
@@ -67,9 +69,9 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _c: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-            MoveConstructible::move_constructor(
+            <Chain as ConstructibleFrom<(RvalueRef<Chain>,)>>::constructor(
                 &_c.as_pointer(),
-                RvalueRef::bind(({ ChainImpl::self_(&g.as_pointer()) })),
+                (RvalueRef::bind(({ ChainImpl::self_(&g.as_pointer()) })),),
             );
             consume_0(_c.as_pointer())
         }) == 21)
@@ -106,11 +108,17 @@ impl ChainImpl for Ptr<Chain> {
         return (*self).clone();
     }
     fn take(&self, this: Ptr<Chain>) {
-        MoveConstructible::move_constructor(&this, RvalueRef::bind((*self).clone()));
+        <Chain as ConstructibleFrom<(RvalueRef<Chain>,)>>::constructor(
+            &this,
+            (RvalueRef::bind((*self).clone()),),
+        );
         return;
     }
     fn copy(&self, this: Ptr<Chain>) {
-        CopyConstructible::copy_constructor(&this, LvalueRef::bind((*self).clone()));
+        <Chain as ConstructibleFrom<(LvalueRef<Const<Chain>>,)>>::constructor(
+            &this,
+            (LvalueRef::bind((*self).clone()),),
+        );
         return;
     }
     fn self_(&self) -> Ptr<Chain> {

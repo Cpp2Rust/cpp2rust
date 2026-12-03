@@ -57,18 +57,19 @@ pub struct Ptr_ {
     #[byte_size(4)]
     pub v2: Value_,
 }
-impl DefaultConstructible for Ptr_ {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Ptr_ {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         Value_Impl::construct(&field_ptr!(this, v1), 11);
         Value_Impl::construct(&field_ptr!(this, v2), 22);
     }
 }
+impl DefaultConstructible for Ptr_ {}
 impl Default for Ptr_ {
     fn default() -> Self {
         {
             {
                 let __v: Value<Ptr_> = Rc::new(RefCell::new(<Ptr_>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Ptr_ as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }

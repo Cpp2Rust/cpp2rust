@@ -52,12 +52,13 @@ pub struct JPEGData {
     pub com_data: Vec<Vec<u8>>,
     pub app_data: Vec<Vec<u8>>,
 }
-impl DefaultConstructibleUnsafe for JPEGData {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for JPEGData {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.com_data).write(Vec::new());
         (&raw mut self.app_data).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for JPEGData {}
 pub unsafe fn push_param_0(mut dest: *mut Vec<Vec<u8>>) {
     match ((&mut Vec::new() as *mut Vec<u8>),) {
         (__tmp_0,) => (*dest).push_moved(__tmp_0),
@@ -135,18 +136,19 @@ impl Pair {
         (&raw mut self.second).write(((b) * (2)));
     }
 }
-impl DefaultConstructibleUnsafe for Pair {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Pair {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.first).write(-1_i32);
         (&raw mut self.second).write(-1_i32);
     }
 }
+impl DefaultConstructibleUnsafe for Pair {}
 impl Default for Pair {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Pair = <Pair>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Pair as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -155,7 +157,7 @@ impl Default for Pair {
 pub unsafe fn emplace_ctor_args_7(mut pairs: *mut Vec<Pair>) {
     (*pairs).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut __v);
+        <Pair as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
         __v
     });
     (*pairs).push_mut({
@@ -177,7 +179,7 @@ pub unsafe fn emplace_deque_8(mut queue: *mut Vec<Pair>) {
     });
     (*queue).push_mut({
         let mut __v: Pair = <Pair>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut __v);
+        <Pair as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
         __v
     });
 }
@@ -239,12 +241,13 @@ pub struct Bytes {
     pub v: Vec<Vec<u8>>,
     pub b: [u8; 3],
 }
-impl DefaultConstructibleUnsafe for Bytes {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Bytes {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write(Vec::new());
         (&raw mut self.b).write([0_u8; 3]);
     }
 }
+impl DefaultConstructibleUnsafe for Bytes {}
 pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     let mut p: *mut u8 = (&mut (*v))[(0_usize)].as_mut_ptr();
     (*v).push_mut({

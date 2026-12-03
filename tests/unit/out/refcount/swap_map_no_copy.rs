@@ -16,24 +16,27 @@ pub struct Tracked {
     #[offset(0)]
     pub v: i32,
 }
-impl DefaultConstructible for Tracked {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Tracked {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), v).write(0);
     }
 }
-impl CopyConstructible for Tracked {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+impl DefaultConstructible for Tracked {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Tracked {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Tracked>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Tracked {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Tracked>) {
+impl CopyConstructible for Tracked {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Tracked {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Tracked>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
     }
 }
+impl MoveConstructible for Tracked {}
 impl CopyAssignable for Tracked {
     fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
         let o = o.as_pointer();
@@ -54,7 +57,7 @@ impl Default for Tracked {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Tracked as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -73,12 +76,13 @@ pub struct Pair {
     #[byte_size(4)]
     pub y: Tracked,
 }
-impl DefaultConstructible for Pair {
-    fn default_constructor(this: &Ptr<Self>) {
-        DefaultConstructible::default_constructor(&field_ptr!(this, x));
-        DefaultConstructible::default_constructor(&field_ptr!(this, y));
+impl ConstructibleFrom<()> for Pair {
+    fn constructor(this: &Ptr<Self>, (): ()) {
+        <Tracked as ConstructibleFrom<()>>::constructor(&field_ptr!(this, x), ());
+        <Tracked as ConstructibleFrom<()>>::constructor(&field_ptr!(this, y), ());
     }
 }
+impl DefaultConstructible for Pair {}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(16)]
@@ -92,20 +96,21 @@ pub struct Arrays {
     #[array_len(2)]
     pub b: Box<[Tracked]>,
 }
-impl DefaultConstructible for Arrays {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Arrays {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), a).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            DefaultConstructible::default_constructor(&__v.as_pointer());
+            <Tracked as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })));
         field!((*this), b).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            DefaultConstructible::default_constructor(&__v.as_pointer());
+            <Tracked as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })));
     }
 }
+impl DefaultConstructible for Arrays {}
 impl Default for Arrays {
     fn default() -> Self {
         {
@@ -143,13 +148,14 @@ pub struct CopyOnly {
     #[offset(0)]
     pub v: i32,
 }
-impl CopyConstructible for CopyOnly {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<CopyOnly>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for CopyOnly {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<CopyOnly>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         (*copy_only_copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for CopyOnly {}
 impl Destructible for CopyOnly {
     fn destroy(this: &Ptr<Self>) {
         (*copy_only_dtors_2.with(Value::clone).borrow_mut()).prefix_inc();
@@ -196,21 +202,23 @@ pub struct Moved {
     #[offset(0)]
     pub v: i32,
 }
-impl CopyConstructible for Moved {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Moved>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Moved {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Moved>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Moved {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Moved>) {
+impl CopyConstructible for Moved {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Moved {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Moved>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl MoveConstructible for Moved {}
 impl CopyAssignable for Moved {
     fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Moved>>) -> Ptr<Moved> {
         let o = o.as_pointer();
@@ -275,11 +283,12 @@ pub struct Owner {
     #[byte_size(8)]
     pub p: Option<Value<i32>>,
 }
-impl DefaultConstructible for Owner {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Owner {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), p).write(None);
     }
 }
+impl DefaultConstructible for Owner {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

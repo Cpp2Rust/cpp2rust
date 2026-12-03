@@ -54,19 +54,21 @@ impl LifetimeTracked {
         });
     }
 }
-impl DefaultConstructible for LifetimeTracked {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for LifetimeTracked {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CopyConstructible for LifetimeTracked {
-    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+impl DefaultConstructible for LifetimeTracked {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
+    fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
         let _a0 = _a0.as_pointer();
         field!((*this), uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for LifetimeTracked {}
 impl Destructible for LifetimeTracked {
     fn destroy(this: &Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
@@ -113,7 +115,7 @@ thread_local!(
     static local_5: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            DefaultConstructible::default_constructor(&__v.as_pointer());
+            <LifetimeTracked as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {

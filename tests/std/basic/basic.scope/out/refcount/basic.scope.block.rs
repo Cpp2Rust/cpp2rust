@@ -54,19 +54,21 @@ impl LifetimeTracked {
         });
     }
 }
-impl DefaultConstructible for LifetimeTracked {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for LifetimeTracked {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CopyConstructible for LifetimeTracked {
-    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+impl DefaultConstructible for LifetimeTracked {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
+    fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
         let _a0 = _a0.as_pointer();
         field!((*this), uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for LifetimeTracked {}
 impl Destructible for LifetimeTracked {
     fn destroy(this: &Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
@@ -99,6 +101,21 @@ pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
+impl
+    ConversionFunction<
+        bool,
+        LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: Ptr<bool>,
+    ) {
+        let this = &this.as_pointer();
+        to.write(((*this).with(|__s| __s.value) != 0));
+        return;
+    }
+}
 impl Destructible for p1_1_condition_variable_visible_in_else_ConvertsToBool {
     fn destroy(this: &Ptr<Self>) {
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
@@ -112,11 +129,19 @@ pub fn test_7() {
         let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
             Destructible::destroy(&__p.as_pointer())
         });
-        if ({
-            p1_1_condition_variable_visible_in_else_ConvertsToBoolImpl::to_bool(
-                &condition.as_pointer(),
-            )
-        }) {
+        if {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            <p1_1_condition_variable_visible_in_else_ConvertsToBool as ConversionFunction<
+                bool,
+                LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+            >>::conversion_function(
+                <LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>>::bind(
+                    condition.as_pointer(),
+                ),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        } {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
         } else {
             (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
@@ -134,11 +159,19 @@ pub fn test_7() {
         let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
             Destructible::destroy(&__p.as_pointer())
         });
-        if ({
-            p1_1_condition_variable_visible_in_else_ConvertsToBoolImpl::to_bool(
-                &condition.as_pointer(),
-            )
-        }) {
+        if {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            <p1_1_condition_variable_visible_in_else_ConvertsToBool as ConversionFunction<
+                bool,
+                LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+            >>::conversion_function(
+                <LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>>::bind(
+                    condition.as_pointer(),
+                ),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        } {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
             assert!(({ (*condition.borrow()).value } == 6));
             assert!((dtorCount_6.with(|rc| *rc.borrow()) == 1));
@@ -316,16 +349,6 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
             __v.prefix_inc();
         });
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-pub trait p1_1_condition_variable_visible_in_else_ConvertsToBoolImpl {
-    fn to_bool(&self) -> bool;
-}
-impl p1_1_condition_variable_visible_in_else_ConvertsToBoolImpl
-    for Ptr<p1_1_condition_variable_visible_in_else_ConvertsToBool>
-{
-    fn to_bool(&self) -> bool {
-        return ((*self).with(|__s| __s.value) != 0);
     }
 }
 pub fn __cpp2rust_init_globals() {

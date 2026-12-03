@@ -65,13 +65,14 @@ pub struct MoveOnly {
     #[offset(0)]
     pub data_: i32,
 }
-impl MoveConstructible for MoveOnly {
-    fn move_constructor(this: &Ptr<Self>, x: RvalueRef<MoveOnly>) {
+impl ConstructibleFrom<(RvalueRef<Self>,)> for MoveOnly {
+    fn constructor(this: &Ptr<Self>, (x,): (RvalueRef<MoveOnly>,)) {
         let x = x.as_pointer();
         field!((*this), data_).write(x.with(|__s| __s.data_));
         field!(x, data_).write(0);
     }
 }
+impl MoveConstructible for MoveOnly {}
 pub fn make_move_only_2(this: Ptr<MoveOnly>) {
     MoveOnlyImpl::construct(&this, 4);
     return;
@@ -116,7 +117,10 @@ fn main_0() -> i32 {
         FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>)>::new(scale_move_only_3);
     object!(n, MoveOnly, |n| ({
         let _arg0: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        MoveConstructible::move_constructor(&_arg0.as_pointer(), RvalueRef::bind(m.as_pointer()));
+        <MoveOnly as ConstructibleFrom<(RvalueRef<MoveOnly>,)>>::constructor(
+            &_arg0.as_pointer(),
+            (RvalueRef::bind(m.as_pointer()),),
+        );
         sc.call(Ptr::clone(n), _arg0.as_pointer())
     }));
     assert!((({ MoveOnlyImpl::get(&n.as_pointer(),) }) == 40));

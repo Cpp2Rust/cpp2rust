@@ -29,13 +29,14 @@ impl Counted {
         (&raw mut self.v).write(v);
     }
 }
-impl CopyConstructibleUnsafe for Counted {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Counted>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Counted {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Counted>>,)) {
         let o = (o.as_ptr() as *const Counted);
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
+impl CopyConstructibleUnsafe for Counted {}
 #[repr(C)]
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, MoveAssignableUnsafe,
@@ -52,17 +53,18 @@ impl NonConst {
         (&raw mut self.mark).write((((*o).mark) + (10)));
     }
 }
-impl DefaultConstructibleUnsafe for NonConst {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for NonConst {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.mark).write(0);
     }
 }
+impl DefaultConstructibleUnsafe for NonConst {}
 impl Default for NonConst {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: NonConst = <NonConst>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <NonConst as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -90,13 +92,14 @@ impl Ignored {
         (&raw mut self.v).write(v);
     }
 }
-impl CopyConstructibleUnsafe for Ignored {
-    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<Ignored>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Ignored {
+    unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<Ignored>>,)) {
         let _a0 = (_a0.as_ptr() as *const Ignored);
         (&raw mut self.v).write(-1_i32);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
+impl CopyConstructibleUnsafe for Ignored {}
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -130,12 +133,13 @@ impl Box_int_ {
         (&raw mut self.val).write(v);
     }
 }
-impl CopyConstructibleUnsafe for Box_int_ {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Box_int_>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Box_int_ {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Box_int_>>,)) {
         let o = (o.as_ptr() as *const Box_int_);
         (&raw mut self.val).write((*o).val);
     }
 }
+impl CopyConstructibleUnsafe for Box_int_ {}
 #[repr(C)]
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
@@ -166,13 +170,14 @@ impl OutOfLine {
         (&raw mut self.v).write(v);
     }
 }
-impl CopyConstructibleUnsafe for OutOfLine {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<OutOfLine>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for OutOfLine {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<OutOfLine>>,)) {
         let o = (o.as_ptr() as *const OutOfLine);
         (&raw mut self.v).write((((*o).v) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
+impl CopyConstructibleUnsafe for OutOfLine {}
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -185,18 +190,20 @@ impl CopyConstructibleUnsafe for OutOfLine {
 pub struct Tracked {
     pub copied_from: i32,
 }
-impl DefaultConstructibleUnsafe for Tracked {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Tracked {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.copied_from).write(0);
     }
 }
-impl CopyConstructibleUnsafe for Tracked {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Tracked>>) {
+impl DefaultConstructibleUnsafe for Tracked {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Tracked {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Tracked>>,)) {
         let o = (o.as_ptr() as *const Tracked);
         (&raw mut self.copied_from).write(0);
         (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
     }
 }
+impl CopyConstructibleUnsafe for Tracked {}
 impl CopyAssignableUnsafe for Tracked {
     unsafe fn copy_assign(&mut self, o: LvalueRefUnsafe<Const<Tracked>>) -> *mut Tracked {
         let o = (o.as_ptr() as *const Tracked);
@@ -217,7 +224,10 @@ pub unsafe fn by_value_2(c: *mut Counted) -> i32 {
 }
 pub unsafe fn make_3(this: *mut Counted, mut v: i32) {
     object_unsafe!(c, Counted(v));
-    CopyConstructibleUnsafe::copy_constructor(&mut *this, LvalueRefUnsafe::bind(&c));
+    <Counted as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Counted>>,)>>::constructor(
+        &mut *this,
+        (LvalueRefUnsafe::bind(&c),),
+    );
     return;
 }
 #[repr(C)]
@@ -225,29 +235,32 @@ pub unsafe fn make_3(this: *mut Counted, mut v: i32) {
 pub struct SelfPtr {
     pub self_: *mut SelfPtr,
 }
-impl DefaultConstructibleUnsafe for SelfPtr {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for SelfPtr {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.self_).write((self as *mut SelfPtr));
     }
 }
-impl CopyConstructibleUnsafe for SelfPtr {
-    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<SelfPtr>>) {
+impl DefaultConstructibleUnsafe for SelfPtr {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for SelfPtr {
+    unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<SelfPtr>>,)) {
         let _a0 = (_a0.as_ptr() as *const SelfPtr);
         (&raw mut self.self_).write((self as *mut SelfPtr));
     }
 }
-impl MoveConstructibleUnsafe for SelfPtr {
-    unsafe fn move_constructor(&mut self, _a0: RvalueRefUnsafe<SelfPtr>) {
+impl CopyConstructibleUnsafe for SelfPtr {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for SelfPtr {
+    unsafe fn constructor(&mut self, (_a0,): (RvalueRefUnsafe<SelfPtr>,)) {
         let _a0 = (_a0.as_ptr() as *mut SelfPtr);
         (&raw mut self.self_).write((self as *mut SelfPtr));
     }
 }
+impl MoveConstructibleUnsafe for SelfPtr {}
 impl Default for SelfPtr {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: SelfPtr = <SelfPtr>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <SelfPtr as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -273,17 +286,18 @@ pub struct EmptyBase {}
 pub struct Derived {
     pub c: Counted,
 }
-impl DefaultConstructibleUnsafe for Derived {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Derived {
+    unsafe fn constructor(&mut self, (): ()) {
         Counted::construct(&mut self.c, 20);
     }
 }
+impl DefaultConstructibleUnsafe for Derived {}
 impl Default for Derived {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Derived = <Derived>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Derived as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -305,7 +319,10 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _c: Counted = <Counted>::zero_init();
-            CopyConstructibleUnsafe::copy_constructor(&mut _c, LvalueRefUnsafe::bind(&a));
+            <Counted as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Counted>>,)>>::constructor(
+                &mut _c,
+                (LvalueRefUnsafe::bind(&a),),
+            );
             by_value_2(&mut _c)
         }) == (1))
     );
@@ -412,7 +429,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_3: SelfPtr = <SelfPtr>::zero_init();
         match (({
-            DefaultConstructibleUnsafe::default_constructor(&mut __tmp_3);
+            <SelfPtr as ConstructibleFromUnsafe<()>>::constructor(&mut __tmp_3, ());
             &mut __tmp_3
         } as *mut SelfPtr),)
         {

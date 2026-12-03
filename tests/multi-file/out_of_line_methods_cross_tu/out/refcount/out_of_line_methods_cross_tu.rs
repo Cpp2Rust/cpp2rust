@@ -99,18 +99,20 @@ fn main_0() -> i32 {
     assert!((({ pair_diff_0((pair.as_pointer()),) }) == 4));
     return 0;
 }
-impl MoveConstructible for M {
-    fn move_constructor(this: &Ptr<Self>, _a0: RvalueRef<M>) {
+impl ConstructibleFrom<(RvalueRef<Self>,)> for M {
+    fn constructor(this: &Ptr<Self>, (_a0,): (RvalueRef<M>,)) {
         let _a0 = _a0.as_pointer();
         field!((*this), v).write({ (*_a0.upgrade().deref()).v });
     }
 }
-impl CopyConstructible for M {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<M>>) {
+impl MoveConstructible for M {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for M {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<M>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write((o.with(|__s| __s.v) + 1));
     }
 }
+impl CopyConstructible for M {}
 impl S {}
 impl Destructible for S {
     fn destroy(this: &Ptr<Self>) {}

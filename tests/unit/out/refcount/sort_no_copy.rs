@@ -16,24 +16,27 @@ pub struct Tracked {
     #[offset(0)]
     pub v: i32,
 }
-impl DefaultConstructible for Tracked {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Tracked {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), v).write(0);
     }
 }
-impl CopyConstructible for Tracked {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+impl DefaultConstructible for Tracked {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Tracked {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Tracked>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Tracked {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Tracked>) {
+impl CopyConstructible for Tracked {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Tracked {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Tracked>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
     }
 }
+impl MoveConstructible for Tracked {}
 impl CopyAssignable for Tracked {
     fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
         let o = o.as_pointer();
@@ -65,7 +68,7 @@ impl Default for Tracked {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Tracked as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -119,11 +122,12 @@ pub struct Bag {
     #[byte_size(24)]
     pub items: Vec<Tracked>,
 }
-impl DefaultConstructible for Bag {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Bag {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), items).write(Vec::new());
     }
 }
+impl DefaultConstructible for Bag {}
 impl CppLess for Bag {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_lt_4(__lhs.clone(), __rhs.clone())
@@ -326,7 +330,7 @@ fn main_0() -> i32 {
     let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(Box::new(std::array::from_fn::<_, 3, _>(
         |_| {
             let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-            DefaultConstructible::default_constructor(&__v.as_pointer());
+            <Bag as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     ))));

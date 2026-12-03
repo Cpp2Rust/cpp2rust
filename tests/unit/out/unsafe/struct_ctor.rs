@@ -65,18 +65,19 @@ pub struct Ptr_ {
     pub v1: Value_,
     pub v2: Value_,
 }
-impl DefaultConstructibleUnsafe for Ptr_ {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Ptr_ {
+    unsafe fn constructor(&mut self, (): ()) {
         Value_::construct(&mut self.v1, 11);
         Value_::construct(&mut self.v2, 22);
     }
 }
+impl DefaultConstructibleUnsafe for Ptr_ {}
 impl Default for Ptr_ {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Ptr_ = <Ptr_>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Ptr_ as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }

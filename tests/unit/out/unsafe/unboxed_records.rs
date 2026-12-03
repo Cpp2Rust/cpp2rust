@@ -49,11 +49,12 @@ impl Counter {
         self.n.prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for Counter {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Counter {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.n).write(0);
     }
 }
+impl DefaultConstructibleUnsafe for Counter {}
 impl Default for Counter {
     fn default() -> Self {
         unsafe { Counter { n: 0 } }

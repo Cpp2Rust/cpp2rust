@@ -53,11 +53,12 @@ pub struct T {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl DefaultConstructible for T {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for T {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), v).write(Vec::new());
     }
 }
+impl DefaultConstructible for T {}
 pub fn sum_0(s: Ptr<S>) -> i32 {
     return ({
         ({ (((*s.upgrade().deref()).v.len()) as i32) } + { (array_elem!(s, n, 0).read()) })

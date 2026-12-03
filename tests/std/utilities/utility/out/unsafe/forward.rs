@@ -60,13 +60,14 @@ impl p10_move_constructor_A {
         (&raw mut self.value).write(value);
     }
 }
-impl MoveConstructibleUnsafe for p10_move_constructor_A {
-    unsafe fn move_constructor(&mut self, other: RvalueRefUnsafe<p10_move_constructor_A>) {
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for p10_move_constructor_A {
+    unsafe fn constructor(&mut self, (other,): (RvalueRefUnsafe<p10_move_constructor_A>,)) {
         let other = (other.as_ptr() as *mut p10_move_constructor_A);
         (&raw mut self.value).write((*other).value);
         (*other).value = 0;
     }
 }
+impl MoveConstructibleUnsafe for p10_move_constructor_A {}
 pub unsafe fn test_2() {
     object_unsafe!(source, p10_move_constructor_A(1));
     object_unsafe!(

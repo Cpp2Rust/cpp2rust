@@ -29,6 +29,13 @@ impl Destructible for Guard {
         printf!(b"%d ", (*this).with(|__s| __s.digit));
     }
 }
+impl ConversionFunction<bool, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<bool>) {
+        let this = &this.as_pointer();
+        to.write(((*this).with(|__s| __s.digit) != 0));
+        return;
+    }
+}
 pub fn step_0(i: Ptr<i32>) {
     printf!(b"9 ");
     i.with_mut(|__v| {
@@ -160,7 +167,14 @@ fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
                 Destructible::destroy(&__p.as_pointer())
             });
-            if !({ GuardImpl::to_bool(&condition.as_pointer()) }) {
+            if !({
+                let __v: Value<bool> = Rc::new(RefCell::new(false));
+                <Guard as ConversionFunction<bool, LvalueRef<Const<Guard>>>>::conversion_function(
+                    <LvalueRef<Const<Guard>>>::bind(condition.as_pointer()),
+                    Ptr::clone(&__v.as_pointer()),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }) {
                 break;
             }
             'for_body: {
@@ -208,13 +222,5 @@ fn main_0() -> i32 {
     }
     printf!(b"\n");
     return 0;
-}
-pub trait GuardImpl {
-    fn to_bool(&self) -> bool;
-}
-impl GuardImpl for Ptr<Guard> {
-    fn to_bool(&self) -> bool {
-        return ((*self).with(|__s| __s.digit) != 0);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

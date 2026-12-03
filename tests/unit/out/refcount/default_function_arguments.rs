@@ -21,13 +21,14 @@ pub struct Bar {
     #[offset(0)]
     pub v: i32,
 }
-impl DefaultConstructible for Bar {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Bar {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         {
             BarImpl::construct(this, 1);
         }
     }
 }
+impl DefaultConstructible for Bar {}
 impl Default for Bar {
     fn default() -> Self {
         {

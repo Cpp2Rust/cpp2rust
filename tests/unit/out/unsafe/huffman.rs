@@ -252,8 +252,8 @@ impl MinHeap {
         }
     }
 }
-impl DefaultConstructibleUnsafe for MinHeap {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for MinHeap {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.size).write(0_i32);
         (&raw mut self.capacity).write(0_i32);
         (&raw mut self.arr).write(None);
@@ -261,6 +261,7 @@ impl DefaultConstructibleUnsafe for MinHeap {
         (&raw mut self.alloc).write(None);
     }
 }
+impl DefaultConstructibleUnsafe for MinHeap {}
 pub unsafe fn AllocMinHeap_1(mut capacity: i32) -> Option<Box<MinHeap>> {
     let mut minHeap: Option<Box<MinHeap>> = Some(Box::new(MinHeap {
         size: 0,

@@ -129,24 +129,30 @@ pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new
     Default,
 )]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
-impl CopyConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
-    unsafe fn copy_constructor(
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
+    for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves
+{
+    unsafe fn constructor(
         &mut self,
-        _a0: LvalueRefUnsafe<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
+        (_a0,): (LvalueRefUnsafe<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,),
     ) {
         let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)).prefix_inc();
     }
 }
-impl MoveConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
-    unsafe fn move_constructor(
+impl CopyConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)>
+    for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves
+{
+    unsafe fn constructor(
         &mut self,
-        _a0: RvalueRefUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
+        (_a0,): (RvalueRefUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,),
     ) {
         let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();
     }
 }
+impl MoveConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 #[repr(C)]
 #[derive(
     FnPtrArg,

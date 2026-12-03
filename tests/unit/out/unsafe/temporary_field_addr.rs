@@ -22,11 +22,12 @@ use std::rc::Rc;
 pub struct Inner {
     pub values: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for Inner {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Inner {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.values).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for Inner {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -45,13 +46,14 @@ pub struct Outer {
     pub inner: Inner,
     pub name: [libc::c_char; 8],
 }
-impl DefaultConstructibleUnsafe for Outer {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Outer {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.values).write(Vec::new());
-        DefaultConstructibleUnsafe::default_constructor(&mut self.inner);
+        <Inner as ConstructibleFromUnsafe<()>>::constructor(&mut self.inner, ());
         (&raw mut self.name).write([(0 as libc::c_char); 8]);
     }
 }
+impl DefaultConstructibleUnsafe for Outer {}
 pub unsafe fn make_0(this: *mut Outer, calls: *mut i32) {
     (*calls).prefix_inc();
     this.write(Outer {

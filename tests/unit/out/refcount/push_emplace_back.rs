@@ -66,12 +66,13 @@ pub struct JPEGData {
     #[byte_size(24)]
     pub app_data: Vec<Vec<u8>>,
 }
-impl DefaultConstructible for JPEGData {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for JPEGData {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), com_data).write(Vec::new());
         field!((*this), app_data).write(Vec::new());
     }
 }
+impl DefaultConstructible for JPEGData {}
 pub fn push_param_0(mut dest: Ptr<Vec<Vec<u8>>>) {
     match (Rc::new(RefCell::new(Vec::new())).as_pointer(),) {
         (__tmp_0,) => MoveConstructible::push_moved(&dest, (__tmp_0).clone()),
@@ -150,18 +151,19 @@ pub struct Pair {
     #[offset(4)]
     pub second: i32,
 }
-impl DefaultConstructible for Pair {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Pair {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), first).write(-1_i32);
         field!((*this), second).write(-1_i32);
     }
 }
+impl DefaultConstructible for Pair {}
 impl Default for Pair {
     fn default() -> Self {
         {
             {
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Pair as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -172,7 +174,7 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<Vec<Pair>>) {
         pairs.with_mut(|__v: &mut Vec<Pair>| {
             __v.push({
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Pair as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         });
@@ -213,7 +215,7 @@ pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
         queue.with_mut(|__v: &mut Vec<Pair>| {
             __v.push({
                 let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Pair as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         });
@@ -339,12 +341,13 @@ pub struct Bytes {
     #[array_len(3)]
     pub b: Box<[u8]>,
 }
-impl DefaultConstructible for Bytes {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Bytes {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), v).write(Vec::new());
         field!((*this), b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
     }
 }
+impl DefaultConstructible for Bytes {}
 impl Default for Bytes {
     fn default() -> Self {
         {

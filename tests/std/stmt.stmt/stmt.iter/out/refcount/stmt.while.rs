@@ -37,6 +37,21 @@ impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBoo
         (*dtorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl
+    ConversionFunction<
+        bool,
+        LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
+    > for p2_condition_variable_created_each_iteration_ConvertsToBool
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
+        to: Ptr<bool>,
+    ) {
+        let this = &this.as_pointer();
+        to.write(((*this).with(|__s| __s.value) != 0));
+        return;
+    }
+}
 pub fn test_2() {
     let mut remaining: i32 = 2;
     let mut iterations: i32 = 0;
@@ -46,9 +61,9 @@ pub fn test_2() {
             p2_condition_variable_created_each_iteration_ConvertsToBool(remaining)
         );
         if !({
-            p2_condition_variable_created_each_iteration_ConvertsToBoolImpl::to_bool(
-                &condition.as_pointer(),
-            )
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            <p2_condition_variable_created_each_iteration_ConvertsToBool as ConversionFunction<bool , LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>>>::conversion_function(<LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>>::bind(condition .as_pointer() ), Ptr::clone(&__v.as_pointer()));
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }) {
             break;
         }
@@ -93,6 +108,21 @@ impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
         (*dtorCount_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl
+    ConversionFunction<
+        bool,
+        LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
+    > for p2_continue_destroys_condition_variable_ConvertsToBool
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
+        to: Ptr<bool>,
+    ) {
+        let this = &this.as_pointer();
+        to.write(((*this).with(|__s| __s.value) != 0));
+        return;
+    }
+}
 pub fn test_5() {
     let mut remaining: i32 = 3;
     let mut continued: i32 = 0;
@@ -103,9 +133,17 @@ pub fn test_5() {
             p2_continue_destroys_condition_variable_ConvertsToBool(remaining)
         );
         if !({
-            p2_continue_destroys_condition_variable_ConvertsToBoolImpl::to_bool(
-                &condition.as_pointer(),
-            )
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            <p2_continue_destroys_condition_variable_ConvertsToBool as ConversionFunction<
+                bool,
+                LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
+            >>::conversion_function(
+                <LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>>::bind(
+                    condition.as_pointer(),
+                ),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }) {
             break;
         }
@@ -136,7 +174,6 @@ fn main_0() -> i32 {
 }
 pub trait p2_condition_variable_created_each_iteration_ConvertsToBoolImpl {
     fn construct(&self, value: i32);
-    fn to_bool(&self) -> bool;
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBoolImpl
     for Ptr<p2_condition_variable_created_each_iteration_ConvertsToBool>
@@ -145,13 +182,9 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBoolImpl
         field!((*self), value).write(value);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    fn to_bool(&self) -> bool {
-        return ((*self).with(|__s| __s.value) != 0);
-    }
 }
 pub trait p2_continue_destroys_condition_variable_ConvertsToBoolImpl {
     fn construct(&self, value: i32);
-    fn to_bool(&self) -> bool;
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBoolImpl
     for Ptr<p2_continue_destroys_condition_variable_ConvertsToBool>
@@ -159,9 +192,6 @@ impl p2_continue_destroys_condition_variable_ConvertsToBoolImpl
     fn construct(&self, mut value: i32) {
         field!((*self), value).write(value);
         (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-    fn to_bool(&self) -> bool {
-        return ((*self).with(|__s| __s.value) != 0);
     }
 }
 pub fn __cpp2rust_init_globals() {

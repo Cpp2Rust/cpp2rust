@@ -38,12 +38,19 @@ pub struct Celsius {
     TriviallyCopyable,
     Default,
 )]
-#[cpp_into(i32, to_i32)]
 #[byte_size(4)]
 pub struct Meters {
     #[offset(0)]
     pub value: i32,
 }
+impl ConversionFunction<i32, LvalueRef<Const<Meters>>> for Meters {
+    fn conversion_function(this: LvalueRef<Const<Meters>>, to: Ptr<i32>) {
+        let this = &this.as_pointer();
+        to.write((*this).with(|__s| __s.value));
+        return;
+    }
+}
+impl ImplicitConversionFunction<i32, LvalueRef<Const<Meters>>> for Meters {}
 #[derive(
     Copy,
     Clone,
@@ -113,13 +120,14 @@ pub struct Fallback {
     #[offset(0)]
     pub value: i32,
 }
-impl DefaultConstructible for Fallback {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Fallback {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         {
             FallbackImpl::construct(this, -1_i32);
         }
     }
 }
+impl DefaultConstructible for Fallback {}
 impl Default for Fallback {
     fn default() -> Self {
         {
@@ -232,9 +240,23 @@ fn main_0() -> i32 {
     assert!(({ (*(*from_ints.borrow()).1.borrow()).degrees } == 2));
     let m: Value<Meters> = Rc::new(RefCell::new(Meters { value: 7 }));
     let from_operators: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(({ MetersImpl::to_i32(&m.as_pointer()) }))),
+        Rc::new(RefCell::new({
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            <Meters as ConversionFunction<i32, LvalueRef<Const<Meters>>>>::conversion_function(
+                <LvalueRef<Const<Meters>>>::bind(m.as_pointer()),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })),
         Rc::new(RefCell::new(
-            (({ MetersImpl::to_i32(&m.as_pointer()) }) as i64),
+            ({
+                let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+                <Meters as ConversionFunction<i32, LvalueRef<Const<Meters>>>>::conversion_function(
+                    <LvalueRef<Const<Meters>>>::bind(m.as_pointer()),
+                    Ptr::clone(&__v.as_pointer()),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            } as i64),
         )),
     )));
     assert!(({ ((*(*from_operators.borrow()).0.borrow()) == 7) }));
@@ -470,14 +492,6 @@ pub trait LabelImpl {
 impl LabelImpl for Ptr<Label> {
     fn construct(&self, c: Ptr<Celsius>) {
         field!((*self), id).write(c.with(|__s| __s.degrees));
-    }
-}
-pub trait MetersImpl {
-    fn to_i32(&self) -> i32;
-}
-impl MetersImpl for Ptr<Meters> {
-    fn to_i32(&self) -> i32 {
-        return (*self).with(|__s| __s.value);
     }
 }
 pub trait NameImpl {

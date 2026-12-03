@@ -72,11 +72,12 @@ pub struct Counter {
     #[offset(0)]
     pub n: i32,
 }
-impl DefaultConstructible for Counter {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Counter {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), n).write(0);
     }
 }
+impl DefaultConstructible for Counter {}
 impl Default for Counter {
     fn default() -> Self {
         { Counter { n: 0 } }

@@ -51,11 +51,12 @@ impl T {
         return ((self.v.len()) as i32);
     }
 }
-impl DefaultConstructibleUnsafe for T {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for T {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for T {}
 pub unsafe fn sum_0(s: *const S) -> i32 {
     return (((((*s).v.len()) as i32) + ((*s).n[(0) as usize])) + ((*s).n[(1) as usize]));
 }

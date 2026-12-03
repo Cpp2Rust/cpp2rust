@@ -38,12 +38,19 @@ pub struct Degrees {
     TriviallyCopyable,
     Default,
 )]
-#[cpp_into(i64, to_i64)]
 #[byte_size(4)]
 pub struct Reading {
     #[offset(0)]
     pub raw_: i32,
 }
+impl ConversionFunction<i64, LvalueRef<Const<Reading>>> for Reading {
+    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<i64>) {
+        let this = &this.as_pointer();
+        to.write((((*this).with(|__s| __s.raw_) as i64) * 10_i64));
+        return;
+    }
+}
+impl ImplicitConversionFunction<i64, LvalueRef<Const<Reading>>> for Reading {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -243,14 +250,6 @@ pub trait DegreesImpl {
 impl DegreesImpl for Ptr<Degrees> {
     fn construct(&self, mut v: i32) {
         field!((*self), value).write(v);
-    }
-}
-pub trait ReadingImpl {
-    fn to_i64(&self) -> i64;
-}
-impl ReadingImpl for Ptr<Reading> {
-    fn to_i64(&self) -> i64 {
-        return (((*self).with(|__s| __s.raw_) as i64) * 10_i64);
     }
 }
 pub fn __cpp2rust_init_globals() {}

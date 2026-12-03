@@ -15,30 +15,32 @@ pub struct MoveOnly {
     #[offset(0)]
     pub v: i32,
 }
-impl MoveConstructible for MoveOnly {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<MoveOnly>) {
+impl ConstructibleFrom<(RvalueRef<Self>,)> for MoveOnly {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<MoveOnly>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
+impl MoveConstructible for MoveOnly {}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
 #[byte_size(4)]
 pub struct ConstMove {
     #[offset(0)]
     pub mark: i32,
 }
-impl DefaultConstructible for ConstMove {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for ConstMove {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), mark).write(0);
     }
 }
+impl DefaultConstructible for ConstMove {}
 impl Default for ConstMove {
     fn default() -> Self {
         {
             {
                 let __v: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <ConstMove as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -57,16 +59,17 @@ pub struct ThrowingMove {
     #[offset(8)]
     pub moves: i32,
 }
-impl CopyConstructible for ThrowingMove {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<ThrowingMove>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for ThrowingMove {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<ThrowingMove>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
         field!((*this), moves).write(o.with(|__s| __s.moves));
     }
 }
-impl MoveConstructible for ThrowingMove {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<ThrowingMove>) {
+impl CopyConstructible for ThrowingMove {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for ThrowingMove {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<ThrowingMove>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), copies).write(o.with(|__s| __s.copies));
@@ -74,6 +77,7 @@ impl MoveConstructible for ThrowingMove {
         field!(o, v).write(0);
     }
 }
+impl MoveConstructible for ThrowingMove {}
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
@@ -87,16 +91,17 @@ pub struct NoexceptMove {
     #[offset(8)]
     pub moves: i32,
 }
-impl CopyConstructible for NoexceptMove {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<NoexceptMove>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for NoexceptMove {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<NoexceptMove>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
         field!((*this), moves).write(o.with(|__s| __s.moves));
     }
 }
-impl MoveConstructible for NoexceptMove {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<NoexceptMove>) {
+impl CopyConstructible for NoexceptMove {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for NoexceptMove {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<NoexceptMove>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!((*this), copies).write(o.with(|__s| __s.copies));
@@ -104,12 +109,16 @@ impl MoveConstructible for NoexceptMove {
         field!(o, v).write(0);
     }
 }
+impl MoveConstructible for NoexceptMove {}
 pub fn by_value_0(m: Ptr<MoveOnly>) -> i32 {
     return m.with(|__s| __s.v);
 }
 pub fn make_1(this: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly(v));
-    MoveConstructible::move_constructor(&this, RvalueRef::bind(m.as_pointer()));
+    <MoveOnly as ConstructibleFrom<(RvalueRef<MoveOnly>,)>>::constructor(
+        &this,
+        (RvalueRef::bind(m.as_pointer()),),
+    );
     return;
 }
 pub fn main() {
@@ -139,7 +148,10 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _m: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            MoveConstructible::move_constructor(&_m.as_pointer(), RvalueRef::bind(e.as_pointer()));
+            <MoveOnly as ConstructibleFrom<(RvalueRef<MoveOnly>,)>>::constructor(
+                &_m.as_pointer(),
+                (RvalueRef::bind(e.as_pointer()),),
+            );
             by_value_0(_m.as_pointer())
         }) == 5)
     );

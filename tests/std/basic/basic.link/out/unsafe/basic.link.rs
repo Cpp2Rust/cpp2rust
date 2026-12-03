@@ -72,11 +72,12 @@ pub unsafe fn bump_18() -> i32 {
 pub struct Record_19 {
     pub id: i32,
 }
-impl DefaultConstructibleUnsafe for Record_19 {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Record_19 {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.id).write(100);
     }
 }
+impl DefaultConstructibleUnsafe for Record_19 {}
 impl Default for Record_19 {
     fn default() -> Self {
         unsafe { Record_19 { id: 100 } }
@@ -206,11 +207,12 @@ pub unsafe fn test_55() {
 pub struct Entry_52 {
     pub key: i32,
 }
-impl DefaultConstructibleUnsafe for Entry_52 {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Entry_52 {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.key).write(1);
     }
 }
+impl DefaultConstructibleUnsafe for Entry_52 {}
 impl Default for Entry_52 {
     fn default() -> Self {
         unsafe { Entry_52 { key: 1 } }
@@ -222,12 +224,13 @@ pub struct Entry_54 {
     pub key: i32,
     pub value: i32,
 }
-impl DefaultConstructibleUnsafe for Entry_54 {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Entry_54 {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.key).write(2);
         (&raw mut self.value).write(30);
     }
 }
+impl DefaultConstructibleUnsafe for Entry_54 {}
 impl Default for Entry_54 {
     fn default() -> Self {
         unsafe { Entry_54 { key: 2, value: 30 } }
@@ -321,12 +324,13 @@ pub struct Record_65 {
     pub id: i64,
     pub extra: i32,
 }
-impl DefaultConstructibleUnsafe for Record_65 {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Record_65 {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.id).write(200_i64);
         (&raw mut self.extra).write(1);
     }
 }
+impl DefaultConstructibleUnsafe for Record_65 {}
 impl Default for Record_65 {
     fn default() -> Self {
         unsafe {
@@ -410,11 +414,12 @@ pub unsafe fn key_in_b_56() -> i32 {
 pub struct Entry_71 {
     pub key: i64,
 }
-impl DefaultConstructibleUnsafe for Entry_71 {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Entry_71 {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.key).write(400_i64);
     }
 }
+impl DefaultConstructibleUnsafe for Entry_71 {}
 impl Default for Entry_71 {
     fn default() -> Self {
         unsafe { Entry_71 { key: 400_i64 } }

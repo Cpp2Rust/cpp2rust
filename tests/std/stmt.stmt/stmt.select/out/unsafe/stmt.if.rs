@@ -41,19 +41,21 @@ impl LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for LifetimeTracked {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for LifetimeTracked {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
-impl CopyConstructibleUnsafe for LifetimeTracked {
-    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
+impl DefaultConstructibleUnsafe for LifetimeTracked {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for LifetimeTracked {
+    unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
 }
+impl CopyConstructibleUnsafe for LifetimeTracked {}
 impl DestructibleUnsafe for LifetimeTracked {
     unsafe fn destroy(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();

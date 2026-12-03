@@ -142,24 +142,30 @@ thread_local!(
 )]
 #[byte_size(1)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
-impl CopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
-    fn copy_constructor(
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)>
+    for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves
+{
+    fn constructor(
         this: &Ptr<Self>,
-        _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
+        (_a0,): (LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,),
     ) {
         let _a0 = _a0.as_pointer();
         (*copyCount_9.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
-    fn move_constructor(
+impl CopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
+impl ConstructibleFrom<(RvalueRef<Self>,)>
+    for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves
+{
+    fn constructor(
         this: &Ptr<Self>,
-        _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
+        (_a0,): (RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,),
     ) {
         let _a0 = _a0.as_pointer();
         (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl MoveConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 #[derive(
     Record,
     ByteRepr,

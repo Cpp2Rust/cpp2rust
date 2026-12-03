@@ -58,18 +58,19 @@ pub unsafe fn operator_eq_2(a: *const Key, b: *const Key) -> bool {
 pub struct Mapped {
     pub value: i32,
 }
-impl DefaultConstructibleUnsafe for Mapped {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Mapped {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
 }
+impl DefaultConstructibleUnsafe for Mapped {}
 impl Default for Mapped {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Mapped = <Mapped>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Mapped as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }

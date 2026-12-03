@@ -29,14 +29,15 @@ pub struct Counted {
     #[offset(4)]
     pub y: i32,
 }
-impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, other: LvalueRef<Const<Counted>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Counted {
+    fn constructor(this: &Ptr<Self>, (other,): (LvalueRef<Const<Counted>>,)) {
         let other = other.as_pointer();
         field!((*this), x).write((other.with(|__s| __s.x) * 2));
         field!((*this), y).write((other.with(|__s| __s.y) * 2));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for Counted {}
 pub fn make_counted_1(this: Ptr<Counted>) {
     CountedImpl::construct(&this, 5, 6);
     return;
@@ -49,7 +50,10 @@ fn main_0() -> i32 {
     object!(s, Counted(1, 2));
     let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        CopyConstructible::copy_constructor(&__v.as_pointer(), LvalueRef::bind(s.as_pointer()));
+        <Counted as ConstructibleFrom<(LvalueRef<Const<Counted>>,)>>::constructor(
+            &__v.as_pointer(),
+            (LvalueRef::bind(s.as_pointer()),),
+        );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));

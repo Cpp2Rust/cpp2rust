@@ -18,17 +18,18 @@ pub struct Item {
     #[offset(0)]
     pub value: i32,
 }
-impl DefaultConstructible for Item {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Item {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), value).write(0);
     }
 }
+impl DefaultConstructible for Item {}
 impl Default for Item {
     fn default() -> Self {
         {
             {
                 let __v: Value<Item> = Rc::new(RefCell::new(<Item>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Item as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -57,19 +58,20 @@ pub struct Temporary {
     #[array_len(2)]
     pub data: Box<[i32]>,
 }
-impl DefaultConstructible for Temporary {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Temporary {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), n).write(5);
         field!((*this), data).write(Box::new([6, 7]));
         (*temporary_calls_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl DefaultConstructible for Temporary {}
 impl Default for Temporary {
     fn default() -> Self {
         {
             {
                 let __v: Value<Temporary> = Rc::new(RefCell::new(<Temporary>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Temporary as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -84,22 +86,23 @@ pub struct Nested {
     #[byte_size(12)]
     pub inner: Temporary,
 }
-impl DefaultConstructible for Nested {
-    fn default_constructor(this: &Ptr<Self>) {
-        DefaultConstructible::default_constructor(&field_ptr!(this, inner));
+impl ConstructibleFrom<()> for Nested {
+    fn constructor(this: &Ptr<Self>, (): ()) {
+        <Temporary as ConstructibleFrom<()>>::constructor(&field_ptr!(this, inner), ());
     }
 }
+impl DefaultConstructible for Nested {}
 pub fn make_temporary_5() -> Temporary {
     return {
         let __v: Value<Temporary> = Rc::new(RefCell::new(<Temporary>::zero_init()));
-        DefaultConstructible::default_constructor(&__v.as_pointer());
+        <Temporary as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn make_nested_6() -> Nested {
     return {
         let __v: Value<Nested> = Rc::new(RefCell::new(<Nested>::zero_init()));
-        DefaultConstructible::default_constructor(&__v.as_pointer());
+        <Nested as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -111,21 +114,22 @@ pub struct Owner {
     #[byte_size(8)]
     pub ptr: Option<Value<Temporary>>,
 }
-impl DefaultConstructible for Owner {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Owner {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), ptr).write(Some(Rc::new(RefCell::new({
             let __v: Value<Temporary> = Rc::new(RefCell::new(<Temporary>::zero_init()));
-            DefaultConstructible::default_constructor(&__v.as_pointer());
+            <Temporary as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
     }
 }
+impl DefaultConstructible for Owner {}
 impl Default for Owner {
     fn default() -> Self {
         {
             {
                 let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Owner as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -137,11 +141,12 @@ pub struct Noncopy {
     #[offset(0)]
     pub n: i32,
 }
-impl DefaultConstructible for Noncopy {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Noncopy {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), n).write(5);
     }
 }
+impl DefaultConstructible for Noncopy {}
 impl Default for Noncopy {
     fn default() -> Self {
         { Noncopy { n: 5 } }
@@ -157,17 +162,18 @@ pub struct Held {
     #[byte_size(8)]
     pub ptr: Ptr<i32>,
 }
-impl DefaultConstructible for Held {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Held {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), ptr).write(Ptr::<i32>::null());
     }
 }
+impl DefaultConstructible for Held {}
 impl Default for Held {
     fn default() -> Self {
         {
             {
                 let __v: Value<Held> = Rc::new(RefCell::new(<Held>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Held as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -283,7 +289,7 @@ thread_local!(
             (*{
                 __tmp_7 = Some(Rc::new(RefCell::new({
                     let __v: Value<Temporary> = Rc::new(RefCell::new(<Temporary>::zero_init()));
-                    DefaultConstructible::default_constructor(&__v.as_pointer());
+                    <Temporary as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })));
                 &mut __tmp_7
@@ -1846,7 +1852,10 @@ fn main_0() -> i32 {
                             __tmp_94 = Some(Rc::new(RefCell::new({
                                 let __v: Value<Temporary> =
                                     Rc::new(RefCell::new(<Temporary>::zero_init()));
-                                DefaultConstructible::default_constructor(&__v.as_pointer());
+                                <Temporary as ConstructibleFrom<()>>::constructor(
+                                    &__v.as_pointer(),
+                                    (),
+                                );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })));
                             &mut __tmp_94
@@ -1883,7 +1892,10 @@ fn main_0() -> i32 {
                                 __tmp_96 = Some(Rc::new(RefCell::new({
                                     let __v: Value<Nested> =
                                         Rc::new(RefCell::new(<Nested>::zero_init()));
-                                    DefaultConstructible::default_constructor(&__v.as_pointer());
+                                    <Nested as ConstructibleFrom<()>>::constructor(
+                                        &__v.as_pointer(),
+                                        (),
+                                    );
                                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                                 })));
                                 &mut __tmp_96
@@ -1921,7 +1933,10 @@ fn main_0() -> i32 {
                             __tmp_98 = Some(Rc::new(RefCell::new({
                                 let __v: Value<Temporary> =
                                     Rc::new(RefCell::new(<Temporary>::zero_init()));
-                                DefaultConstructible::default_constructor(&__v.as_pointer());
+                                <Temporary as ConstructibleFrom<()>>::constructor(
+                                    &__v.as_pointer(),
+                                    (),
+                                );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })));
                             &mut __tmp_98
@@ -1958,7 +1973,10 @@ fn main_0() -> i32 {
                             __tmp_100 = Some(Rc::new(RefCell::new({
                                 let __v: Value<Temporary> =
                                     Rc::new(RefCell::new(<Temporary>::zero_init()));
-                                DefaultConstructible::default_constructor(&__v.as_pointer());
+                                <Temporary as ConstructibleFrom<()>>::constructor(
+                                    &__v.as_pointer(),
+                                    (),
+                                );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })));
                             &mut __tmp_100
@@ -1994,7 +2012,10 @@ fn main_0() -> i32 {
                             __tmp_102 = Some(Rc::new(RefCell::new({
                                 let __v: Value<Temporary> =
                                     Rc::new(RefCell::new(<Temporary>::zero_init()));
-                                DefaultConstructible::default_constructor(&__v.as_pointer());
+                                <Temporary as ConstructibleFrom<()>>::constructor(
+                                    &__v.as_pointer(),
+                                    (),
+                                );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             })));
                             &mut __tmp_102
@@ -2030,7 +2051,10 @@ fn main_0() -> i32 {
                             __tmp_104 = Some(Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
                                 let __v: Value<Temporary> =
                                     Rc::new(RefCell::new(<Temporary>::zero_init()));
-                                DefaultConstructible::default_constructor(&__v.as_pointer());
+                                <Temporary as ConstructibleFrom<()>>::constructor(
+                                    &__v.as_pointer(),
+                                    (),
+                                );
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             }))))));
                             &mut __tmp_104
@@ -2129,40 +2153,11 @@ fn main_0() -> i32 {
                                 let mut __tmp_107: Option<Value<Temporary>>;
                                 {
                                     match (if (choose != 0) {
-                                        field_ptr!(
-                                            (*{
-                                                __tmp_106 = Some(Rc::new(RefCell::new({
-                                                    let __v: Value<Temporary> = Rc::new(
-                                                        RefCell::new(<Temporary>::zero_init()),
-                                                    );
-                                                    DefaultConstructible::default_constructor(
-                                                        &__v.as_pointer(),
-                                                    );
-                                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                                })));
-                                                &mut __tmp_106
-                                            })
-                                            .as_pointer(),
-                                            n
-                                        )
+                                        field_ptr!(( *{ __tmp_106 = Some(Rc::new(RefCell::new({ let __v: Value<Temporary> = Rc::new(RefCell::new(<Temporary>::zero_init())); <Temporary as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ()) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } ))) ; & mut __tmp_106 } ) .as_pointer() , n)
                                     } else {
-                                        array_field_ptr!(
-                                            (*{
-                                                __tmp_107 = Some(Rc::new(RefCell::new({
-                                                    let __v: Value<Temporary> = Rc::new(
-                                                        RefCell::new(<Temporary>::zero_init()),
-                                                    );
-                                                    DefaultConstructible::default_constructor(
-                                                        &__v.as_pointer(),
-                                                    );
-                                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                                })));
-                                                &mut __tmp_107
-                                            })
-                                            .as_pointer(),
-                                            data
-                                        )
-                                        .offset((index.postfix_inc()) as isize)
+                                        array_field_ptr!(( *{ __tmp_107 = Some(Rc::new(RefCell::new({ let __v: Value<Temporary> = Rc::new(RefCell::new(<Temporary>::zero_init())); <Temporary as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ()) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } ))) ; & mut __tmp_107 } ) .as_pointer() , data) . offset ( ( index . postfix_inc () ) as isize )
                                     },)
                                     {
                                         (__tmp_105,) => {
@@ -2224,8 +2219,9 @@ fn main_0() -> i32 {
                                 {
                                     match (({
                                         OwnerImpl::value(&{
-                                            DefaultConstructible::default_constructor(
+                                            <Owner as ConstructibleFrom<()>>::constructor(
                                                 &__tmp_109.as_pointer(),
+                                                (),
                                             );
                                             __tmp_109.as_pointer()
                                         })
@@ -2301,7 +2297,7 @@ fn main_0() -> i32 {
         match ({
             __tmp_111 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
                 let __v: Value<Noncopy> = Rc::new(RefCell::new(<Noncopy>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Noncopy as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })))));
             __tmp_111.as_pointer()
@@ -2341,7 +2337,7 @@ fn main_0() -> i32 {
         match ({
             __tmp_113 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
                 let __v: Value<Noncopy> = Rc::new(RefCell::new(<Noncopy>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Noncopy as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })))));
             __tmp_113.as_pointer()

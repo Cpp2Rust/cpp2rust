@@ -25,13 +25,14 @@ impl Bar {
         (&raw mut self.v).write(v);
     }
 }
-impl DefaultConstructibleUnsafe for Bar {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Bar {
+    unsafe fn constructor(&mut self, (): ()) {
         unsafe {
             Bar::construct(&mut *self, 1);
         }
     }
 }
+impl DefaultConstructibleUnsafe for Bar {}
 impl Default for Bar {
     fn default() -> Self {
         unsafe {

@@ -38,12 +38,13 @@ pub struct Foo {
     pub a: Vec<i32>,
     pub b: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for Foo {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Foo {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.a).write(Vec::new());
         (&raw mut self.b).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for Foo {}
 #[repr(C)]
 #[derive(
     Copy,

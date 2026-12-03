@@ -15,17 +15,18 @@ pub struct A {
     #[offset(0)]
     pub v: i32,
 }
-impl DefaultConstructible for A {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for A {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), v).write(1);
     }
 }
+impl DefaultConstructible for A {}
 impl Default for A {
     fn default() -> Self {
         {
             {
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <A as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -37,17 +38,18 @@ pub struct B {
     #[offset(0)]
     pub v: i32,
 }
-impl DefaultConstructible for B {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for B {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), v).write(2);
     }
 }
+impl DefaultConstructible for B {}
 impl Default for B {
     fn default() -> Self {
         {
             {
                 let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <B as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -112,7 +114,7 @@ fn main_0() -> i32 {
         (({
             used_0({
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <A as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 1)
@@ -130,7 +132,7 @@ fn main_0() -> i32 {
         (({
             used_1({
                 let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <B as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 2)

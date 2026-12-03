@@ -21,14 +21,16 @@ use std::rc::Rc;
 pub struct Guard {
     pub digit: i32,
 }
-impl Guard {
-    pub unsafe fn to_bool(&self) -> bool {
-        return ((self.digit) != (0));
-    }
-}
 impl DestructibleUnsafe for Guard {
     unsafe fn destroy(&mut self) {
         (unsafe { libc::printf(c"%d ".as_ptr() as *const libc::c_char, (self.digit)) });
+    }
+}
+impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<Guard>>> for Guard {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Guard>>, to: *mut bool) {
+        let this = unsafe { &*(this.as_ptr() as *const Guard) };
+        to.write(((this.digit) != (0)));
+        return;
     }
 }
 pub unsafe fn step_0(i: *mut i32) {
@@ -164,7 +166,11 @@ unsafe fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
                 DestructibleUnsafe::destroy(&mut *__p)
             });
-            if !(unsafe { Guard::to_bool(&condition) }) {
+            if !({
+                let mut __v: bool = false;
+                <Guard as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<Guard >>>>::conversion_function(<LvalueRefUnsafe<Const<Guard >>>::bind(& mut condition ), &mut __v);
+                __v
+            }) {
                 break;
             }
             'for_body: {

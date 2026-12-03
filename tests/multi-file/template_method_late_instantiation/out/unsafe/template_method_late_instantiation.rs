@@ -16,11 +16,12 @@ impl S_int_ {
         self.x = v;
     }
 }
-impl DefaultConstructibleUnsafe for S_int_ {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for S_int_ {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.x).write(0);
     }
 }
+impl DefaultConstructibleUnsafe for S_int_ {}
 impl Default for S_int_ {
     fn default() -> Self {
         unsafe { S_int_ { x: 0 } }

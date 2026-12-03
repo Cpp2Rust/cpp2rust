@@ -22,17 +22,18 @@ impl Item {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for Item {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Item {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.value).write(0);
     }
 }
+impl DefaultConstructibleUnsafe for Item {}
 impl Default for Item {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Item = <Item>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Item as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -54,19 +55,20 @@ pub struct Temporary {
     pub n: i32,
     pub data: [i32; 2],
 }
-impl DefaultConstructibleUnsafe for Temporary {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Temporary {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.n).write(5);
         (&raw mut self.data).write([6, 7]);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
     }
 }
+impl DefaultConstructibleUnsafe for Temporary {}
 impl Default for Temporary {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Temporary = <Temporary>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -79,22 +81,23 @@ impl Default for Temporary {
 pub struct Nested {
     pub inner: Temporary,
 }
-impl DefaultConstructibleUnsafe for Nested {
-    unsafe fn default_constructor(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.inner);
+impl ConstructibleFromUnsafe<()> for Nested {
+    unsafe fn constructor(&mut self, (): ()) {
+        <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut self.inner, ());
     }
 }
+impl DefaultConstructibleUnsafe for Nested {}
 pub unsafe fn make_temporary_5() -> Temporary {
     return {
         let mut __v: Temporary = <Temporary>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut __v);
+        <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
         __v
     };
 }
 pub unsafe fn make_nested_6() -> Nested {
     return {
         let mut __v: Nested = <Nested>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut __v);
+        <Nested as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
         __v
     };
 }
@@ -114,21 +117,22 @@ impl Owner {
         .n;
     }
 }
-impl DefaultConstructibleUnsafe for Owner {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Owner {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.ptr).write(Some(Box::new({
             let mut __v: Temporary = <Temporary>::zero_init();
-            DefaultConstructibleUnsafe::default_constructor(&mut __v);
+            <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
             __v
         })));
     }
 }
+impl DefaultConstructibleUnsafe for Owner {}
 impl Default for Owner {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Owner = <Owner>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Owner as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -139,11 +143,12 @@ impl Default for Owner {
 pub struct Noncopy {
     pub n: i32,
 }
-impl DefaultConstructibleUnsafe for Noncopy {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Noncopy {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.n).write(5);
     }
 }
+impl DefaultConstructibleUnsafe for Noncopy {}
 impl Default for Noncopy {
     fn default() -> Self {
         unsafe { Noncopy { n: 5 } }
@@ -165,17 +170,18 @@ impl Held {
         (&raw mut self.ptr).write((*n).as_ptr());
     }
 }
-impl DefaultConstructibleUnsafe for Held {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Held {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.ptr).write(std::ptr::null());
     }
 }
+impl DefaultConstructibleUnsafe for Held {}
 impl Default for Held {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Held = <Held>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Held as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -246,7 +252,7 @@ pub static mut global_owned_16: std::cell::LazyCell<(
         match ((&mut (*(*{
             __tmp_6 = Some(Box::new({
                 let mut __v: Temporary = <Temporary>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }));
             &mut __tmp_6
@@ -1045,7 +1051,7 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*(*{
                         __tmp_86 = Some(Box::new({
                             let mut __v: Temporary = <Temporary>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                            <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                             __v
                         }));
                         &mut __tmp_86
@@ -1064,7 +1070,7 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*&mut (*(*{
                         __tmp_88 = Some(Box::new({
                             let mut __v: Nested = <Nested>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                            <Nested as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                             __v
                         }));
                         &mut __tmp_88
@@ -1084,7 +1090,7 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*(*{
                         __tmp_90 = Some(Box::new({
                             let mut __v: Temporary = <Temporary>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                            <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                             __v
                         }));
                         &mut __tmp_90
@@ -1103,7 +1109,7 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*(*{
                         __tmp_92 = Some(Box::new({
                             let mut __v: Temporary = <Temporary>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                            <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                             __v
                         }));
                         &mut __tmp_92
@@ -1120,7 +1126,7 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*((*{
                         __tmp_94 = Some(Box::new({
                             let mut __v: Temporary = <Temporary>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                            <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                             __v
                         }));
                         &mut __tmp_94
@@ -1139,7 +1145,7 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*((*(*{
                         __tmp_96 = Some(Box::new(Some(Box::new({
                             let mut __v: Temporary = <Temporary>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                            <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                             __v
                         }))));
                         &mut __tmp_96
@@ -1205,39 +1211,11 @@ unsafe fn main_0() -> i32 {
                                 let mut __tmp_99: Option<Box<Temporary>>;
                                 {
                                     match ((if (choose != 0) {
-                                        (&mut (*(*{
-                                            __tmp_98 = Some(Box::new({
-                                                let mut __v: Temporary = <Temporary>::zero_init();
-                                                DefaultConstructibleUnsafe::default_constructor(
-                                                    &mut __v,
-                                                );
-                                                __v
-                                            }));
-                                            &mut __tmp_98
-                                        })
-                                        .as_deref()
-                                        .map_or(::std::ptr::null_mut(), |v| {
-                                            v as *const Temporary as *mut Temporary
-                                        }))
-                                        .n as *mut i32)
+                                        (& mut ( * ( *{ __tmp_98 = Some(Box::new({ let mut __v: Temporary = <Temporary>::zero_init(); <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ()) ;
+__v } )) ; & mut __tmp_98 } ) .as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Temporary  as *mut Temporary ) ) . n  as *mut i32 )
                                     } else {
-                                        (&mut (*(*{
-                                            __tmp_99 = Some(Box::new({
-                                                let mut __v: Temporary = <Temporary>::zero_init();
-                                                DefaultConstructibleUnsafe::default_constructor(
-                                                    &mut __v,
-                                                );
-                                                __v
-                                            }));
-                                            &mut __tmp_99
-                                        })
-                                        .as_deref()
-                                        .map_or(::std::ptr::null_mut(), |v| {
-                                            v as *const Temporary as *mut Temporary
-                                        }))
-                                        .data
-                                            [(index.postfix_inc()) as usize]
-                                            as *mut i32)
+                                        (& mut ( * ( *{ __tmp_99 = Some(Box::new({ let mut __v: Temporary = <Temporary>::zero_init(); <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ()) ;
+__v } )) ; & mut __tmp_99 } ) .as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Temporary  as *mut Temporary ) ) . data [ ( index .postfix_inc() ) as usize ]  as *mut i32 )
                                     } as *mut i32),)
                                     {
                                         (__tmp_97,) => references.try_emplace(key, || {
@@ -1271,8 +1249,9 @@ unsafe fn main_0() -> i32 {
                                     match (((unsafe {
                                         Owner::value(
                                             &mut (*{
-                                                DefaultConstructibleUnsafe::default_constructor(
+                                                <Owner as ConstructibleFromUnsafe<()>>::constructor(
                                                     &mut __tmp_101,
+                                                    (),
                                                 );
                                                 &mut __tmp_101
                                             }),
@@ -1306,7 +1285,7 @@ unsafe fn main_0() -> i32 {
         match (({
             __tmp_103 = Some(Box::new({
                 let mut __v: Noncopy = <Noncopy>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Noncopy as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }));
             &mut __tmp_103
@@ -1323,7 +1302,7 @@ unsafe fn main_0() -> i32 {
         match (({
             __tmp_105 = Some(Box::new({
                 let mut __v: Noncopy = <Noncopy>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Noncopy as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }));
             &mut __tmp_105

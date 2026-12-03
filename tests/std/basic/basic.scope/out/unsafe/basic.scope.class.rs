@@ -22,11 +22,12 @@ impl p1_member_hides_namespace_variable_HasBalance {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0));
     }
 }
-impl DefaultConstructibleUnsafe for p1_member_hides_namespace_variable_HasBalance {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for p1_member_hides_namespace_variable_HasBalance {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.balance).write(7);
     }
 }
+impl DefaultConstructibleUnsafe for p1_member_hides_namespace_variable_HasBalance {}
 impl Default for p1_member_hides_namespace_variable_HasBalance {
     fn default() -> Self {
         unsafe { p1_member_hides_namespace_variable_HasBalance { balance: 7 } }
@@ -54,11 +55,12 @@ pub static mut initial_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
 pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub held: i32,
 }
-impl DefaultConstructibleUnsafe for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.held).write(1);
     }
 }
+impl DefaultConstructibleUnsafe for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {}
 impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     fn default() -> Self {
         unsafe { p1_out_of_class_definition_is_in_class_scope_HasStaticTotal { held: 1 } }

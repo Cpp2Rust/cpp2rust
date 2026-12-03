@@ -54,19 +54,21 @@ impl LifetimeTracked {
         });
     }
 }
-impl DefaultConstructible for LifetimeTracked {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for LifetimeTracked {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CopyConstructible for LifetimeTracked {
-    fn copy_constructor(this: &Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+impl DefaultConstructible for LifetimeTracked {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
+    fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
         let _a0 = _a0.as_pointer();
         field!((*this), uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for LifetimeTracked {}
 impl Destructible for LifetimeTracked {
     fn destroy(this: &Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
@@ -95,11 +97,32 @@ thread_local!(
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[cpp_into(i32, to_i32)]
 #[byte_size(4)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     #[offset(0)]
     pub value: i32,
+}
+impl
+    ConversionFunction<
+        i32,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<i32>,
+    ) {
+        let this = &this.as_pointer();
+        to.write((*this).with(|__s| __s.value));
+        return;
+    }
+}
+impl
+    ImplicitConversionFunction<
+        i32,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     fn destroy(this: &Ptr<Self>) {
@@ -117,11 +140,11 @@ pub fn test_7() {
         });
         'switch: {
             match {
-                ({
-                    p2_condition_variable_lives_for_whole_statement_ConvertsToIntImpl::to_i32(
-                        &selector.as_pointer(),
-                    )
-                })
+                {
+                    let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+                    <p2_condition_variable_lives_for_whole_statement_ConvertsToInt as ConversionFunction<i32 , LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>>>::conversion_function(<LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>>::bind(selector .as_pointer() ), Ptr::clone(&__v.as_pointer()));
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }
             } {
                 __v if __v == 2 => {
                     (*matching_case_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
@@ -230,16 +253,6 @@ impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
             __v.prefix_inc();
         });
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-pub trait p2_condition_variable_lives_for_whole_statement_ConvertsToIntImpl {
-    fn to_i32(&self) -> i32;
-}
-impl p2_condition_variable_lives_for_whole_statement_ConvertsToIntImpl
-    for Ptr<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>
-{
-    fn to_i32(&self) -> i32 {
-        return (*self).with(|__s| __s.value);
     }
 }
 pub fn __cpp2rust_init_globals() {

@@ -41,19 +41,21 @@ impl LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for LifetimeTracked {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for LifetimeTracked {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
-impl CopyConstructibleUnsafe for LifetimeTracked {
-    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
+impl DefaultConstructibleUnsafe for LifetimeTracked {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for LifetimeTracked {
+    unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
 }
+impl CopyConstructibleUnsafe for LifetimeTracked {}
 impl DestructibleUnsafe for LifetimeTracked {
     unsafe fn destroy(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
@@ -79,9 +81,21 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {
     pub value: i32,
 }
-impl p1_1_condition_variable_visible_in_else_ConvertsToBool {
-    pub unsafe fn to_bool(&self) -> bool {
-        return ((self.value) != (0));
+impl
+    ConversionFunctionUnsafe<
+        bool,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut bool,
+    ) {
+        let this = unsafe {
+            &*(this.as_ptr() as *const p1_1_condition_variable_visible_in_else_ConvertsToBool)
+        };
+        to.write(((this.value) != (0)));
+        return;
     }
 }
 impl DestructibleUnsafe for p1_1_condition_variable_visible_in_else_ConvertsToBool {
@@ -96,8 +110,11 @@ pub unsafe fn test_7() {
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
-        if (unsafe { p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&condition) })
-        {
+        if {
+            let mut __v: bool = false;
+            <p1_1_condition_variable_visible_in_else_ConvertsToBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool >>>>::conversion_function(<LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool >>>::bind(& mut condition ), &mut __v);
+            __v
+        } {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
         } else {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)).prefix_inc();
@@ -114,8 +131,11 @@ pub unsafe fn test_7() {
         let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
             DestructibleUnsafe::destroy(&mut *__p)
         });
-        if (unsafe { p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(&condition) })
-        {
+        if {
+            let mut __v: bool = false;
+            <p1_1_condition_variable_visible_in_else_ConvertsToBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool >>>>::conversion_function(<LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool >>>::bind(& mut condition ), &mut __v);
+            __v
+        } {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
             assert!(((condition.value) == (6)));
             assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)) == (1)));

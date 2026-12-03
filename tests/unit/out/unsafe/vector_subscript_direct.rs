@@ -43,12 +43,13 @@ pub struct Holder {
     pub values: Vec<i32>,
     pub points: Vec<Point>,
 }
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Holder {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.values).write(Vec::new());
         (&raw mut self.points).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for Holder {}
 pub unsafe fn push_and_index_0(v: *mut Vec<i32>) -> i32 {
     {
         let mut __tmp_0: i32 = 42;

@@ -105,16 +105,17 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     #[offset(4)]
     pub moves: i32,
 }
-impl MoveConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    fn move_constructor(
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+    fn constructor(
         this: &Ptr<Self>,
-        o: RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__>,
+        (o,): (RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__>,),
     ) {
         let o = o.as_pointer();
         field!((*this), f).write((*o.upgrade().deref()).f.move_from());
         field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
+impl MoveConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {}
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     fn default() -> Self {
         { <Moving__lambda_at_lambda_as_field_cpp_64_12__>::zero_init() }

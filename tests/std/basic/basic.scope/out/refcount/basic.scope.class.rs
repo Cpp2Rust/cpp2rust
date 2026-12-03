@@ -15,11 +15,12 @@ pub struct p1_member_hides_namespace_variable_HasBalance {
     #[offset(0)]
     pub balance: i32,
 }
-impl DefaultConstructible for p1_member_hides_namespace_variable_HasBalance {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for p1_member_hides_namespace_variable_HasBalance {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), balance).write(7);
     }
 }
+impl DefaultConstructible for p1_member_hides_namespace_variable_HasBalance {}
 impl Default for p1_member_hides_namespace_variable_HasBalance {
     fn default() -> Self {
         { p1_member_hides_namespace_variable_HasBalance { balance: 7 } }
@@ -54,11 +55,12 @@ pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     #[offset(0)]
     pub held: i32,
 }
-impl DefaultConstructible for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), held).write(1);
     }
 }
+impl DefaultConstructible for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {}
 impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     fn default() -> Self {
         { p1_out_of_class_definition_is_in_class_scope_HasStaticTotal { held: 1 } }

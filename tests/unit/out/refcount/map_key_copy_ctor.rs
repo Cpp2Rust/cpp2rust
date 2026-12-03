@@ -24,20 +24,22 @@ pub struct Key {
     #[offset(0)]
     pub k: i32,
 }
-impl CopyConstructible for Key {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Key>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Key {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Key>>,)) {
         let o = o.as_pointer();
         field!((*this), k).write(o.with(|__s| __s.k));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Key {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Key>) {
+impl CopyConstructible for Key {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Key {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Key>,)) {
         let o = o.as_pointer();
         field!((*this), k).write(o.with(|__s| __s.k));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl MoveConstructible for Key {}
 impl CppLess for Key {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         KeyImpl::operator_lt(__lhs, __rhs.clone())

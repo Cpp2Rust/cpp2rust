@@ -26,16 +26,17 @@ impl Tracked {
         (&raw mut self.moves).write(0);
     }
 }
-impl CopyConstructibleUnsafe for Tracked {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Tracked>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Tracked {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Tracked>>,)) {
         let o = (o.as_ptr() as *const Tracked);
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((((*o).copies) + (1)));
         (&raw mut self.moves).write((*o).moves);
     }
 }
-impl MoveConstructibleUnsafe for Tracked {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Tracked>) {
+impl CopyConstructibleUnsafe for Tracked {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Tracked {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Tracked>,)) {
         let o = (o.as_ptr() as *mut Tracked);
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((*o).copies);
@@ -43,6 +44,7 @@ impl MoveConstructibleUnsafe for Tracked {
         (*o).v = 0;
     }
 }
+impl MoveConstructibleUnsafe for Tracked {}
 pub unsafe fn chosen_overload_0(_a0: *const Tracked) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -51,12 +53,18 @@ pub unsafe fn chosen_overload_1(_a0: *mut Tracked) -> Overload {
 }
 impl Holder {
     pub unsafe fn construct_1(&mut self, x: *mut Tracked) {
-        CopyConstructibleUnsafe::copy_constructor(&mut self.t, LvalueRefUnsafe::bind(x));
+        <Tracked as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Tracked>>,)>>::constructor(
+            &mut self.t,
+            (LvalueRefUnsafe::bind(x),),
+        );
     }
 }
 impl Holder {
     pub unsafe fn construct_2(&mut self, x: *mut Tracked) {
-        MoveConstructibleUnsafe::move_constructor(&mut self.t, RvalueRefUnsafe::bind(x));
+        <Tracked as ConstructibleFromUnsafe<(RvalueRefUnsafe<Tracked>,)>>::constructor(
+            &mut self.t,
+            (RvalueRefUnsafe::bind(x),),
+        );
     }
 }
 #[repr(C)]

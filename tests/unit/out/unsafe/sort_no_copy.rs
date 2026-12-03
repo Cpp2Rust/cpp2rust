@@ -20,24 +20,27 @@ impl Tracked {
         (&raw mut self.v).write(v);
     }
 }
-impl DefaultConstructibleUnsafe for Tracked {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Tracked {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write(0);
     }
 }
-impl CopyConstructibleUnsafe for Tracked {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Tracked>>) {
+impl DefaultConstructibleUnsafe for Tracked {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Tracked {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Tracked>>,)) {
         let o = (o.as_ptr() as *const Tracked);
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl MoveConstructibleUnsafe for Tracked {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Tracked>) {
+impl CopyConstructibleUnsafe for Tracked {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Tracked {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Tracked>,)) {
         let o = (o.as_ptr() as *mut Tracked);
         (&raw mut self.v).write((*o).v);
     }
 }
+impl MoveConstructibleUnsafe for Tracked {}
 impl CopyAssignableUnsafe for Tracked {
     unsafe fn copy_assign(&mut self, o: LvalueRefUnsafe<Const<Tracked>>) -> *mut Tracked {
         let o = (o.as_ptr() as *const Tracked);
@@ -85,7 +88,7 @@ impl Default for Tracked {
         unsafe {
             {
                 let mut __v: Tracked = <Tracked>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Tracked as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -160,11 +163,12 @@ pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
 pub struct Bag {
     pub items: Vec<Tracked>,
 }
-impl DefaultConstructibleUnsafe for Bag {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Bag {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.items).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for Bag {}
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
@@ -396,7 +400,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| {
         let mut __v: Bag = <Bag>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&mut __v);
+        <Bag as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
         __v
     });
     bags[(0) as usize].items.push_mut({

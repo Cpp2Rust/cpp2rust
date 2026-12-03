@@ -28,20 +28,22 @@ impl Elem {
         (&raw mut self.v).write(v);
     }
 }
-impl CopyConstructibleUnsafe for Elem {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Elem>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Elem {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Elem>>,)) {
         let o = (o.as_ptr() as *const Elem);
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl MoveConstructibleUnsafe for Elem {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Elem>) {
+impl CopyConstructibleUnsafe for Elem {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Elem {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Elem>,)) {
         let o = (o.as_ptr() as *mut Elem);
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
+impl MoveConstructibleUnsafe for Elem {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

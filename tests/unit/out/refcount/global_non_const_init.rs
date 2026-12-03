@@ -38,17 +38,18 @@ pub struct Ctor {
     #[offset(0)]
     pub v: i32,
 }
-impl DefaultConstructible for Ctor {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Ctor {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), v).write(({ next_0() }));
     }
 }
+impl DefaultConstructible for Ctor {}
 impl Default for Ctor {
     fn default() -> Self {
         {
             {
                 let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Ctor as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -57,7 +58,7 @@ impl Default for Ctor {
 thread_local!(
     pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        DefaultConstructible::default_constructor(&__v.as_pointer());
+        <Ctor as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -123,17 +124,18 @@ impl Singleton {
         return s_15.with(|v| v.as_pointer());
     }
 }
-impl DefaultConstructible for Singleton {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Singleton {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), hits).write(0);
     }
 }
+impl DefaultConstructible for Singleton {}
 impl Default for Singleton {
     fn default() -> Self {
         {
             {
                 let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                <Singleton as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -142,7 +144,7 @@ impl Default for Singleton {
 thread_local!(
     static s_15: Value<Singleton> = Rc::new(RefCell::new({
         let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
-        DefaultConstructible::default_constructor(&__v.as_pointer());
+        <Singleton as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );

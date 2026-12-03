@@ -23,11 +23,12 @@ pub unsafe fn unused_param_0(mut x: i32) {}
 pub struct NonTrivial {
     pub data: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for NonTrivial {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for NonTrivial {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.data).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for NonTrivial {}
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}
 pub unsafe fn unused_ptr_param_2(mut p: *const NonTrivial) {}
 pub static mut side_effect_counter_3: std::cell::LazyCell<i32> =
@@ -63,11 +64,12 @@ pub struct Holder {
 pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }
-impl DefaultConstructibleUnsafe for NonCopyable {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for NonCopyable {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.value).write(None);
     }
 }
+impl DefaultConstructibleUnsafe for NonCopyable {}
 pub unsafe fn unused_noncopyable_param_5(x: *const NonCopyable) {}
 pub fn main() {
     unsafe {

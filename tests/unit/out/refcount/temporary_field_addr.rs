@@ -26,11 +26,12 @@ pub struct Inner {
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
-impl DefaultConstructible for Inner {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Inner {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), values).write(Vec::new());
     }
 }
+impl DefaultConstructible for Inner {}
 #[derive(
     Clone,
     Record,
@@ -57,13 +58,14 @@ pub struct Outer {
     #[array_len(8)]
     pub name: Box<[i8]>,
 }
-impl DefaultConstructible for Outer {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Outer {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), values).write(Vec::new());
-        DefaultConstructible::default_constructor(&field_ptr!(this, inner));
+        <Inner as ConstructibleFrom<()>>::constructor(&field_ptr!(this, inner), ());
         field!((*this), name).write((0..8).map(|_| 0_i8).collect::<Box<[i8]>>());
     }
 }
+impl DefaultConstructible for Outer {}
 impl Default for Outer {
     fn default() -> Self {
         {

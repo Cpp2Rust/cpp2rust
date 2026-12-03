@@ -51,11 +51,12 @@ pub struct Partial {
     #[byte_size(8)]
     pub p: Ptr<i32>,
 }
-impl DefaultConstructible for Partial {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Partial {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), p).write(Ptr::<i32>::null());
     }
 }
+impl DefaultConstructible for Partial {}
 impl Default for Partial {
     fn default() -> Self {
         {

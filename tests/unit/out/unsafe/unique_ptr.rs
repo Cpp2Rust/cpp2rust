@@ -28,11 +28,12 @@ impl SafePointer {
         .prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for SafePointer {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for SafePointer {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.ptr).write(None);
     }
 }
+impl DefaultConstructibleUnsafe for SafePointer {}
 #[repr(C)]
 #[derive(
     Copy,

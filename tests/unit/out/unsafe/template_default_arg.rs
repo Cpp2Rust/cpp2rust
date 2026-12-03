@@ -19,17 +19,18 @@ impl A {
         (&raw mut self.v).write(v);
     }
 }
-impl DefaultConstructibleUnsafe for A {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for A {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write(1);
     }
 }
+impl DefaultConstructibleUnsafe for A {}
 impl Default for A {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: A = <A>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <A as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -40,17 +41,18 @@ impl Default for A {
 pub struct B {
     pub v: i32,
 }
-impl DefaultConstructibleUnsafe for B {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for B {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write(2);
     }
 }
+impl DefaultConstructibleUnsafe for B {}
 impl Default for B {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: B = <B>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <B as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }
@@ -124,7 +126,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_0({
                 let mut __v: A = <A>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <A as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             })
         }) == (1))
@@ -142,7 +144,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_1({
                 let mut __v: B = <B>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <B as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             })
         }) == (2))

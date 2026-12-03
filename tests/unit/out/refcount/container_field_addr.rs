@@ -28,12 +28,13 @@ pub struct S {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl DefaultConstructible for S {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for S {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), tag).write(0_i32);
         field!((*this), v).write(Vec::new());
     }
 }
+impl DefaultConstructible for S {}
 pub fn add_0(mut v: Ptr<Vec<i32>>, k: i32) {
     let k: Value<i32> = Rc::new(RefCell::new(k));
     CopyConstructible::push_copied(&v, k.as_pointer());
@@ -63,7 +64,7 @@ fn main_0() -> i32 {
     ({ run_1((local.as_pointer())) });
     let mut heap: Ptr<S> = {
         let __p = Ptr::alloc(<S>::zero_init());
-        DefaultConstructible::default_constructor(&__p);
+        <S as ConstructibleFrom<()>>::constructor(&__p, ());
         __p
     };
     field!(heap, tag).write(7);

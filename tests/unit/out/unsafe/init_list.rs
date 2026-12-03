@@ -33,11 +33,12 @@ impl Holder {
         return &mut (*(self as *mut Holder));
     }
 }
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Holder {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.p).write(Pair { a: 0, b: 0 });
     }
 }
+impl DefaultConstructibleUnsafe for Holder {}
 impl Default for Holder {
     fn default() -> Self {
         unsafe {
@@ -55,11 +56,12 @@ pub unsafe fn sum_1(p: *const Pair) -> i32 {
 pub struct Seven {
     pub v: i32,
 }
-impl DefaultConstructibleUnsafe for Seven {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Seven {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write(7);
     }
 }
+impl DefaultConstructibleUnsafe for Seven {}
 impl Default for Seven {
     fn default() -> Self {
         unsafe { Seven { v: 7 } }

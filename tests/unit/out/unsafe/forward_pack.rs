@@ -28,16 +28,17 @@ impl Tracked {
         (&raw mut self.moves).write(0);
     }
 }
-impl CopyConstructibleUnsafe for Tracked {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Tracked>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Tracked {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Tracked>>,)) {
         let o = (o.as_ptr() as *const Tracked);
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((((*o).copies) + (1)));
         (&raw mut self.moves).write((*o).moves);
     }
 }
-impl MoveConstructibleUnsafe for Tracked {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Tracked>) {
+impl CopyConstructibleUnsafe for Tracked {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Tracked {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Tracked>,)) {
         let o = (o.as_ptr() as *mut Tracked);
         (&raw mut self.v).write((*o).v);
         (&raw mut self.copies).write((*o).copies);
@@ -45,6 +46,7 @@ impl MoveConstructibleUnsafe for Tracked {
         (*o).v = 0;
     }
 }
+impl MoveConstructibleUnsafe for Tracked {}
 pub unsafe fn chosen_overload_0(_a0: *const Tracked) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -93,8 +95,14 @@ pub unsafe fn forward_pack_7(
 }
 impl Pair {
     pub unsafe fn construct(&mut self, x: *mut Tracked, y: *mut Tracked) {
-        CopyConstructibleUnsafe::copy_constructor(&mut self.a, LvalueRefUnsafe::bind(x));
-        MoveConstructibleUnsafe::move_constructor(&mut self.b, RvalueRefUnsafe::bind(y));
+        <Tracked as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Tracked>>,)>>::constructor(
+            &mut self.a,
+            (LvalueRefUnsafe::bind(x),),
+        );
+        <Tracked as ConstructibleFromUnsafe<(RvalueRefUnsafe<Tracked>,)>>::constructor(
+            &mut self.b,
+            (RvalueRefUnsafe::bind(y),),
+        );
     }
 }
 #[repr(C)]

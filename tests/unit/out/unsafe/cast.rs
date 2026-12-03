@@ -72,12 +72,13 @@ pub struct Bag {
     pub n: i32,
     pub items: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for Bag {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Bag {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.n).write(0_i32);
         (&raw mut self.items).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for Bag {}
 pub unsafe fn adjacent_arrays_0() {
     let mut a: [i32; 4] = [1, 2, 3, 4];
     let mut b: [i32; 4] = [5, 6, 7, 8];

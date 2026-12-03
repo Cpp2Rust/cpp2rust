@@ -89,8 +89,8 @@ pub struct Outer {
     #[array_len(4)]
     pub buf: Box<[i32]>,
 }
-impl DefaultConstructible for Outer {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Outer {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), x).write(0_i32);
         field!((*this), inner).write(<Inner>::default());
         field!((*this), items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
@@ -99,6 +99,7 @@ impl DefaultConstructible for Outer {
         field!((*this), buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
 }
+impl DefaultConstructible for Outer {}
 impl Default for Outer {
     fn default() -> Self {
         {

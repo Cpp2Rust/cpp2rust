@@ -24,13 +24,14 @@ pub struct Elem {
     pub hist: [i32; 4],
     pub coeffs: Vec<i16>,
 }
-impl DefaultConstructibleUnsafe for Elem {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Elem {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.id).write(0_i32);
         (&raw mut self.hist).write([0_i32; 4]);
         (&raw mut self.coeffs).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for Elem {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -50,8 +51,8 @@ pub struct State {
     pub elems: Vec<Elem>,
     pub rows: Vec<Vec<i32>>,
 }
-impl DefaultConstructibleUnsafe for State {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for State {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.count).write(0_i32);
         (&raw mut self.grid).write([[0_i32; 3]; 2]);
         (&raw mut self.arr).write(std::array::from_fn::<_, 3, _>(|_| 0_i32));
@@ -59,6 +60,7 @@ impl DefaultConstructibleUnsafe for State {
         (&raw mut self.rows).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for State {}
 impl Default for State {
     fn default() -> Self {
         unsafe {
@@ -142,26 +144,29 @@ pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::n
 pub struct Counted {
     pub v: i32,
 }
-impl DefaultConstructibleUnsafe for Counted {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Counted {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.v).write(0);
     }
 }
-impl CopyConstructibleUnsafe for Counted {
-    unsafe fn copy_constructor(&mut self, o: LvalueRefUnsafe<Const<Counted>>) {
+impl DefaultConstructibleUnsafe for Counted {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Counted {
+    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Counted>>,)) {
         let o = (o.as_ptr() as *const Counted);
         (&raw mut self.v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
 }
-impl MoveConstructibleUnsafe for Counted {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Counted>) {
+impl CopyConstructibleUnsafe for Counted {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Counted {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Counted>,)) {
         let o = (o.as_ptr() as *mut Counted);
         (&raw mut self.v).write((*o).v);
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
     }
 }
+impl MoveConstructibleUnsafe for Counted {}
 impl CopyAssignableUnsafe for Counted {
     unsafe fn copy_assign(&mut self, o: LvalueRefUnsafe<Const<Counted>>) -> *mut Counted {
         let o = (o.as_ptr() as *const Counted);

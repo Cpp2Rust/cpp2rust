@@ -27,18 +27,19 @@ impl Point {
         (&raw mut self.y).write(y);
     }
 }
-impl DefaultConstructibleUnsafe for Point {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Point {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.x).write(0);
         (&raw mut self.y).write(0);
     }
 }
+impl DefaultConstructibleUnsafe for Point {}
 impl Default for Point {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Point = <Point>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                <Point as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
                 __v
             }
         }

@@ -125,12 +125,19 @@ impl CppEq for Mixed {
     TriviallyCopyable,
     Default,
 )]
-#[cpp_into(bool, to_bool)]
 #[byte_size(1)]
 pub struct MyBool {
     #[offset(0)]
     pub value: bool,
 }
+impl ConversionFunction<bool, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<bool>) {
+        let this = &this.as_pointer();
+        to.write((*this).with(|__s| __s.value));
+        return;
+    }
+}
+impl ImplicitConversionFunction<bool, LvalueRef<Const<MyBool>>> for MyBool {}
 #[derive(
     Copy,
     Clone,
@@ -152,7 +159,12 @@ impl CppLess for Boolish {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         {
             let __cmp = operator_lt_6(__lhs.read(), __rhs.read());
-            MyBoolImpl::to_bool(&Rc::new(RefCell::new(__cmp)).as_pointer())
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            <MyBool as ConversionFunction<bool, LvalueRef<Const<MyBool>>>>::conversion_function(
+                <LvalueRef<Const<MyBool>>>::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     }
 }
@@ -160,7 +172,12 @@ impl CppEq for Boolish {
     fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         {
             let __cmp = operator_eq_7(__lhs.read(), __rhs.read());
-            MyBoolImpl::to_bool(&Rc::new(RefCell::new(__cmp)).as_pointer())
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            <MyBool as ConversionFunction<bool, LvalueRef<Const<MyBool>>>>::conversion_function(
+                <LvalueRef<Const<MyBool>>>::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     }
 }
@@ -190,12 +207,19 @@ pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_into(bool, to_bool)]
 #[byte_size(1)]
 pub struct RefBool {
     #[offset(0)]
     pub value: bool,
 }
+impl ConversionFunction<bool, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<bool>) {
+        let this = &this.as_pointer();
+        to.write((*this).with(|__s| __s.value));
+        return;
+    }
+}
+impl ImplicitConversionFunction<bool, LvalueRef<Const<RefBool>>> for RefBool {}
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
         let __v: Value<RefBool> = Rc::new(RefCell::new(<RefBool>::zero_init()));
@@ -224,7 +248,12 @@ impl CppEq for RefInt {
     fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         {
             let __cmp = RefIntImpl::operator_eq(__lhs, __rhs.clone());
-            RefBoolImpl::to_bool(&__cmp)
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            <RefBool as ConversionFunction<bool, LvalueRef<Const<RefBool>>>>::conversion_function(
+                <LvalueRef<Const<RefBool>>>::bind(__cmp.clone()),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     }
 }
@@ -282,16 +311,26 @@ fn main_0() -> i32 {
     assert!((({ MixedImpl::operator_lt(&ms.decay().offset(0), ms.decay().offset(1),) }) == 8));
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
-    assert!(
-        ({
-            MyBoolImpl::to_bool(
-                &Rc::new(RefCell::new(({ operator_eq_7(b1, Boolish { v: 1 }) }))).as_pointer(),
-            )
-        })
-    );
+    assert!({
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        <MyBool as ConversionFunction<bool, LvalueRef<Const<MyBool>>>>::conversion_function(
+            <LvalueRef<Const<MyBool>>>::bind(
+                Rc::new(RefCell::new(({ operator_eq_7(b1, Boolish { v: 1 }) }))).as_pointer(),
+            ),
+            Ptr::clone(&__v.as_pointer()),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     assert!(
         !({
-            MyBoolImpl::to_bool(&Rc::new(RefCell::new(({ operator_lt_6(b2, b1) }))).as_pointer())
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            <MyBool as ConversionFunction<bool, LvalueRef<Const<MyBool>>>>::conversion_function(
+                <LvalueRef<Const<MyBool>>>::bind(
+                    Rc::new(RefCell::new(({ operator_lt_6(b2, b1) }))).as_pointer(),
+                ),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })
     );
     let mut lt: MyBool = ({ operator_lt_6(b1, b2) });
@@ -314,13 +353,16 @@ fn main_0() -> i32 {
     );
     let ri1: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 1 }));
     let ri2: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 2 }));
-    assert!(
-        ({
-            RefBoolImpl::to_bool(
-                &({ RefIntImpl::operator_eq(&ri1.as_pointer(), ri2.as_pointer()) }),
-            )
-        })
-    );
+    assert!({
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        <RefBool as ConversionFunction<bool, LvalueRef<Const<RefBool>>>>::conversion_function(
+            <LvalueRef<Const<RefBool>>>::bind(
+                ({ RefIntImpl::operator_eq(&ri1.as_pointer(), ri2.as_pointer()) }),
+            ),
+            Ptr::clone(&__v.as_pointer()),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     let ris: Value<Box<[RefInt]>> =
         Rc::new(RefCell::new(Box::new([RefInt { v: 1 }, RefInt { v: 2 }])));
     assert!(
@@ -373,26 +415,18 @@ impl MixedImpl for Ptr<Mixed> {
 }
 pub trait MyBoolImpl {
     fn construct(&self, v: bool);
-    fn to_bool(&self) -> bool;
 }
 impl MyBoolImpl for Ptr<MyBool> {
     fn construct(&self, mut v: bool) {
         field!((*self), value).write(v);
     }
-    fn to_bool(&self) -> bool {
-        return (*self).with(|__s| __s.value);
-    }
 }
 pub trait RefBoolImpl {
     fn construct(&self, v: bool);
-    fn to_bool(&self) -> bool;
 }
 impl RefBoolImpl for Ptr<RefBool> {
     fn construct(&self, mut v: bool) {
         field!((*self), value).write(v);
-    }
-    fn to_bool(&self) -> bool {
-        return (*self).with(|__s| __s.value);
     }
 }
 pub trait RefIntImpl {

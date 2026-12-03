@@ -47,12 +47,13 @@ pub struct Foo {
     #[byte_size(24)]
     pub b: Vec<i32>,
 }
-impl DefaultConstructible for Foo {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Foo {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), a).write(Vec::new());
         field!((*this), b).write(Vec::new());
     }
 }
+impl DefaultConstructible for Foo {}
 #[derive(
     Copy,
     Clone,

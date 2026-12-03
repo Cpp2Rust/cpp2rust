@@ -20,16 +20,17 @@ pub struct Movable {
     #[offset(4)]
     pub y: i32,
 }
-impl CopyConstructible for Movable {
-    fn copy_constructor(this: &Ptr<Self>, other: LvalueRef<Const<Movable>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Movable {
+    fn constructor(this: &Ptr<Self>, (other,): (LvalueRef<Const<Movable>>,)) {
         let other = other.as_pointer();
         field!((*this), x).write(other.with(|__s| __s.x));
         field!((*this), y).write(other.with(|__s| __s.y));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Movable {
-    fn move_constructor(this: &Ptr<Self>, other: RvalueRef<Movable>) {
+impl CopyConstructible for Movable {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Movable {
+    fn constructor(this: &Ptr<Self>, (other,): (RvalueRef<Movable>,)) {
         let other = other.as_pointer();
         field!((*this), x).write(other.with(|__s| __s.x));
         field!((*this), y).write(other.with(|__s| __s.y));
@@ -38,6 +39,7 @@ impl MoveConstructible for Movable {
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl MoveConstructible for Movable {}
 #[derive(
     Clone,
     Record,
@@ -61,12 +63,13 @@ pub struct Holder {
     #[byte_size(24)]
     pub ys: Vec<i32>,
 }
-impl DefaultConstructible for Holder {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Holder {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), xs).write(Vec::new());
         field!((*this), ys).write(Vec::new());
     }
 }
+impl DefaultConstructible for Holder {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -75,7 +78,10 @@ fn main_0() -> i32 {
     object!(m, Movable(3, 4));
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
         let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        MoveConstructible::move_constructor(&__v.as_pointer(), RvalueRef::bind(m.as_pointer()));
+        <Movable as ConstructibleFrom<(RvalueRef<Movable>,)>>::constructor(
+            &__v.as_pointer(),
+            (RvalueRef::bind(m.as_pointer()),),
+        );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));

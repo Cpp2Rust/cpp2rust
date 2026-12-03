@@ -21,9 +21,9 @@ impl Owner {
             {
                 let self_: Owner = {
                     let mut __v: Owner = <Owner>::zero_init();
-                    MoveConstructibleUnsafe::move_constructor(
+                    <Owner as ConstructibleFromUnsafe<(RvalueRefUnsafe<Owner>,)>>::constructor(
                         &mut __v,
-                        RvalueRefUnsafe::bind(&mut (*(self as *mut Owner))),
+                        (RvalueRefUnsafe::bind(&mut (*(self as *mut Owner))),),
                     );
                     __v
                 };
@@ -34,13 +34,14 @@ impl Owner {
         );
     }
 }
-impl MoveConstructibleUnsafe for Owner {
-    unsafe fn move_constructor(&mut self, o: RvalueRefUnsafe<Owner>) {
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Owner {
+    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Owner>,)) {
         let o = (o.as_ptr() as *mut Owner);
         (&raw mut self.p).write((*o).p);
         (*o).p = std::ptr::null_mut();
     }
 }
+impl MoveConstructibleUnsafe for Owner {}
 impl DestructibleUnsafe for Owner {
     unsafe fn destroy(&mut self) {
         {
@@ -63,7 +64,10 @@ unsafe fn main_0() -> i32 {
         {
             let h: Owner = {
                 let mut __v: Owner = <Owner>::zero_init();
-                MoveConstructibleUnsafe::move_constructor(&mut __v, RvalueRefUnsafe::bind(&mut o));
+                <Owner as ConstructibleFromUnsafe<(RvalueRefUnsafe<Owner>,)>>::constructor(
+                    &mut __v,
+                    (RvalueRefUnsafe::bind(&mut o),),
+                );
                 __v
             };
         },

@@ -58,11 +58,12 @@ impl Partial {
         (&raw mut self.p).write(q);
     }
 }
-impl DefaultConstructibleUnsafe for Partial {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Partial {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.p).write(std::ptr::null_mut());
     }
 }
+impl DefaultConstructibleUnsafe for Partial {}
 impl Default for Partial {
     fn default() -> Self {
         unsafe {

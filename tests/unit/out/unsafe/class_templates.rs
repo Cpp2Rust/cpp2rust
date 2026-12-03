@@ -43,11 +43,12 @@ impl MyContainer_int_ {
         self.vec_.push_copied(item);
     }
 }
-impl DefaultConstructibleUnsafe for MyContainer_int_ {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for MyContainer_int_ {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.vec_).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for MyContainer_int_ {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -85,11 +86,12 @@ impl MyContainer_char_ {
         self.vec_.push_copied(item);
     }
 }
-impl DefaultConstructibleUnsafe for MyContainer_char_ {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for MyContainer_char_ {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.vec_).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for MyContainer_char_ {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -127,11 +129,12 @@ impl MyContainer_float_ {
         self.vec_.push_copied(item);
     }
 }
-impl DefaultConstructibleUnsafe for MyContainer_float_ {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for MyContainer_float_ {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.vec_).write(Vec::new());
     }
 }
+impl DefaultConstructibleUnsafe for MyContainer_float_ {}
 #[repr(C)]
 #[derive(
     Copy,

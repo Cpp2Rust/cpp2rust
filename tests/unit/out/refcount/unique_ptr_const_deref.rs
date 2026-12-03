@@ -16,11 +16,12 @@ pub struct Holder {
     #[byte_size(8)]
     pub val: Option<Value<i32>>,
 }
-impl DefaultConstructible for Holder {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Holder {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), val).write(None);
     }
 }
+impl DefaultConstructible for Holder {}
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
     return (h.with(|__s| __s.val.clone()).as_pointer().read());
 }

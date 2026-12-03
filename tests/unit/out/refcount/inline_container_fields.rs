@@ -31,13 +31,14 @@ pub struct Elem {
     #[byte_size(24)]
     pub coeffs: Vec<i16>,
 }
-impl DefaultConstructible for Elem {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Elem {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), id).write(0_i32);
         field!((*this), hist).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!((*this), coeffs).write(Vec::new());
     }
 }
+impl DefaultConstructible for Elem {}
 impl Default for Elem {
     fn default() -> Self {
         {
@@ -81,8 +82,8 @@ pub struct State {
     #[byte_size(24)]
     pub rows: Vec<Vec<i32>>,
 }
-impl DefaultConstructible for State {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for State {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), count).write(0_i32);
         field!((*this), grid).write(
             (0..2)
@@ -96,6 +97,7 @@ impl DefaultConstructible for State {
         field!((*this), rows).write(Vec::new());
     }
 }
+impl DefaultConstructible for State {}
 impl Default for State {
     fn default() -> Self {
         {
@@ -188,26 +190,29 @@ pub struct Counted {
     #[offset(0)]
     pub v: i32,
 }
-impl DefaultConstructible for Counted {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Counted {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), v).write(0);
     }
 }
-impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, o: LvalueRef<Const<Counted>>) {
+impl DefaultConstructible for Counted {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Counted {
+    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Counted>>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Counted {
-    fn move_constructor(this: &Ptr<Self>, o: RvalueRef<Counted>) {
+impl CopyConstructible for Counted {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Counted {
+    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Counted>,)) {
         let o = o.as_pointer();
         field!((*this), v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl MoveConstructible for Counted {}
 impl CopyAssignable for Counted {
     fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Counted>>) -> Ptr<Counted> {
         let o = o.as_pointer();
@@ -403,10 +408,7 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Counted> = __v.decay();
         for __i in 0..3 {
-            MoveConstructible::move_constructor(
-                &__p.offset(__i),
-                RvalueRef::bind(ca.decay().offset(__i)),
-            );
+            <Counted>::constructor(&__p.offset(__i), (RvalueRef::bind(ca.decay().offset(__i)),));
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
@@ -464,10 +466,7 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Vec<i32>> = __v.decay();
         for __i in 0..2 {
-            MoveConstructible::move_constructor(
-                &__p.offset(__i),
-                RvalueRef::bind(va.decay().offset(__i)),
-            );
+            <Vec<i32>>::constructor(&__p.offset(__i), (RvalueRef::bind(va.decay().offset(__i)),));
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));

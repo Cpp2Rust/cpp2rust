@@ -125,13 +125,14 @@ pub struct DisjointSet {
     #[offset(16)]
     pub n: i32,
 }
-impl DefaultConstructible for DisjointSet {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for DisjointSet {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), rank).write(None);
         field!((*this), parent).write(None);
         field!((*this), n).write(0_i32);
     }
 }
+impl DefaultConstructible for DisjointSet {}
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
@@ -146,13 +147,14 @@ pub struct Graph {
     #[offset(12)]
     pub E: i32,
 }
-impl DefaultConstructible for Graph {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Graph {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), edges).write(None);
         field!((*this), V).write(0_i32);
         field!((*this), E).write(0_i32);
     }
 }
+impl DefaultConstructible for Graph {}
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
     ({ quicksort_1(field_ptr!(graph, edges), 0, (graph.with(|__s| __s.E) - 1)) });
     let set: Value<DisjointSet> = Rc::new(RefCell::new(DisjointSet {

@@ -60,11 +60,12 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     #[offset(0)]
     pub total: i32,
 }
-impl DefaultConstructible for p9_static_member_hides_namespace_variable_HasStaticStep {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for p9_static_member_hides_namespace_variable_HasStaticStep {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), total).write(1);
     }
 }
+impl DefaultConstructible for p9_static_member_hides_namespace_variable_HasStaticStep {}
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
     fn default() -> Self {
         { p9_static_member_hides_namespace_variable_HasStaticStep { total: 1 } }
@@ -120,13 +121,14 @@ pub struct p9_evaluated_each_time_called_Widget {
     #[offset(0)]
     pub id: i32,
 }
-impl DefaultConstructible for p9_evaluated_each_time_called_Widget {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for p9_evaluated_each_time_called_Widget {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         {
             p9_evaluated_each_time_called_WidgetImpl::construct(this, ({ count_default_13() }));
         }
     }
 }
+impl DefaultConstructible for p9_evaluated_each_time_called_Widget {}
 impl Default for p9_evaluated_each_time_called_Widget {
     fn default() -> Self {
         {
@@ -162,11 +164,12 @@ impl p9_evaluated_each_time_called_Account {
         base_15.with(|rc| *rc.borrow_mut() = value);
     }
 }
-impl DefaultConstructible for p9_evaluated_each_time_called_Account {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for p9_evaluated_each_time_called_Account {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), balance).write(0);
     }
 }
+impl DefaultConstructible for p9_evaluated_each_time_called_Account {}
 impl Default for p9_evaluated_each_time_called_Account {
     fn default() -> Self {
         { p9_evaluated_each_time_called_Account { balance: 0 } }

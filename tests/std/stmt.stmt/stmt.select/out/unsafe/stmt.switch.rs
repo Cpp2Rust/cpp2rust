@@ -41,19 +41,21 @@ impl LifetimeTracked {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for LifetimeTracked {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for LifetimeTracked {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
-impl CopyConstructibleUnsafe for LifetimeTracked {
-    unsafe fn copy_constructor(&mut self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
+impl DefaultConstructibleUnsafe for LifetimeTracked {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for LifetimeTracked {
+    unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
 }
+impl CopyConstructibleUnsafe for LifetimeTracked {}
 impl DestructibleUnsafe for LifetimeTracked {
     unsafe fn destroy(&mut self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
@@ -77,14 +79,33 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
-#[cpp_into(i32, to_i32)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     pub value: i32,
 }
-impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    pub unsafe fn to_i32(&self) -> i32 {
-        return self.value;
+impl
+    ConversionFunctionUnsafe<
+        i32,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut i32,
+    ) {
+        let this = unsafe {
+            &*(this.as_ptr()
+                as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt)
+        };
+        to.write(this.value);
+        return;
     }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        i32,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
 }
 impl DestructibleUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     unsafe fn destroy(&mut self) {
@@ -100,9 +121,11 @@ pub unsafe fn test_7() {
         });
         'switch: {
             match {
-                (unsafe {
-                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(&selector)
-                })
+                {
+                    let mut __v: i32 = 0_i32;
+                    <p2_condition_variable_lives_for_whole_statement_ConvertsToInt as ConversionFunctionUnsafe<i32 , LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>>>::conversion_function(<LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>>::bind(& mut selector ), &mut __v);
+                    __v
+                }
             } {
                 __v if __v == 2 => {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut matching_case_runs_4))

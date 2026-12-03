@@ -29,8 +29,8 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         self.size.postfix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.items).write([0_i32; 4]);
         (&raw mut self.size).write(0);
         (&raw mut self.cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
@@ -42,6 +42,7 @@ impl DefaultConstructibleUnsafe for Sorted__lambda_at_lambda_decltype_type_cpp_2
         ));
     }
 }
+impl DefaultConstructibleUnsafe for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {}
 impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     fn default() -> Self {
         unsafe {
@@ -80,8 +81,8 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
         self.size.postfix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.items).write([0_i32; 4]);
         (&raw mut self.size).write(0);
         (&raw mut self.cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
@@ -93,6 +94,7 @@ impl DefaultConstructibleUnsafe for Sorted__lambda_at_lambda_decltype_type_cpp_1
         ));
     }
 }
+impl DefaultConstructibleUnsafe for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {}
 impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     fn default() -> Self {
         unsafe {

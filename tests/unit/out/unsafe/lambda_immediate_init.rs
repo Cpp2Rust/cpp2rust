@@ -15,8 +15,8 @@ pub struct S {
     pub j: i32,
     pub k: i32,
 }
-impl DefaultConstructibleUnsafe for S {
-    unsafe fn default_constructor(&mut self) {
+impl ConstructibleFromUnsafe<()> for S {
+    unsafe fn constructor(&mut self, (): ()) {
         (&raw mut self.j).write(10);
         (&raw mut self.k).write(
             ((unsafe {
@@ -30,6 +30,7 @@ impl DefaultConstructibleUnsafe for S {
         );
     }
 }
+impl DefaultConstructibleUnsafe for S {}
 impl Default for S {
     fn default() -> Self {
         unsafe {

@@ -29,14 +29,15 @@ impl Counted {
         (&raw mut self.y).write(y);
     }
 }
-impl CopyConstructibleUnsafe for Counted {
-    unsafe fn copy_constructor(&mut self, other: LvalueRefUnsafe<Const<Counted>>) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Counted {
+    unsafe fn constructor(&mut self, (other,): (LvalueRefUnsafe<Const<Counted>>,)) {
         let other = (other.as_ptr() as *const Counted);
         (&raw mut self.x).write((((*other).x) * (2)));
         (&raw mut self.y).write((((*other).y) * (2)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
+impl CopyConstructibleUnsafe for Counted {}
 pub unsafe fn make_counted_1(this: *mut Counted) {
     Counted::construct(&mut *this, 5, 6);
     return;
@@ -51,7 +52,10 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(s, Counted(1, 2));
     let mut __decomp_2: Counted = {
         let mut __v: Counted = <Counted>::zero_init();
-        CopyConstructibleUnsafe::copy_constructor(&mut __v, LvalueRefUnsafe::bind(&s));
+        <Counted as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Counted>>,)>>::constructor(
+            &mut __v,
+            (LvalueRefUnsafe::bind(&s),),
+        );
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)));

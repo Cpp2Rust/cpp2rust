@@ -35,7 +35,6 @@ impl Static {
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_into(i32, to_i32)]
 pub struct S {
     pub v: i32,
 }
@@ -54,11 +53,20 @@ impl S {
             v: (((self.v) * (10)) + ((*o).v)),
         };
     }
-    pub unsafe fn to_i32(&self) -> i32 {
-        return self.v;
+}
+impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<S>>> for S {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<S>>, to: *mut i32) {
+        let this = unsafe { &*(this.as_ptr() as *const S) };
+        to.write(this.v);
+        return;
     }
-    pub unsafe fn to_bool(&self) -> bool {
-        return ((self.v) != (0));
+}
+impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<S>>> for S {}
+impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<S>>> for S {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<S>>, to: *mut bool) {
+        let this = unsafe { &*(this.as_ptr() as *const S) };
+        to.write(((this.v) != (0)));
+        return;
     }
 }
 pub fn main() {
@@ -74,18 +82,81 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { S::operator_call_2(&s, 1,) }) == (4)));
     assert!(((unsafe { S::operator_call_3(&s, 1, 2,) }) == (6)));
     assert!((((unsafe { S::operator_comma(&s, &t,) }).v) == (34)));
-    let mut i: i32 = (unsafe { S::to_i32(&s) });
+    let mut i: i32 = {
+        let mut __v: i32 = 0_i32;
+        <S as ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<S>>>>::conversion_function(
+            <LvalueRefUnsafe<Const<S>>>::bind(&mut s),
+            &mut __v,
+        );
+        __v
+    };
     assert!(((i) == (3)));
-    assert!((((unsafe { S::to_i32(&s,) }) + (1)) == (4)));
-    if (unsafe { S::to_bool(&s) }) {
-        assert!((unsafe { S::to_bool(&s,) }));
+    assert!(
+        ((({
+            let mut __v: i32 = 0_i32;
+            <S as ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<S>>>>::conversion_function(
+                <LvalueRefUnsafe<Const<S>>>::bind(&mut s),
+                &mut __v,
+            );
+            __v
+        }) + (1))
+            == (4))
+    );
+    if {
+        let mut __v: bool = false;
+        <S as ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<S>>>>::conversion_function(
+            <LvalueRefUnsafe<Const<S>>>::bind(&mut s),
+            &mut __v,
+        );
+        __v
+    } {
+        assert!({
+            let mut __v: bool = false;
+            <S as ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<S>>>>::conversion_function(
+                <LvalueRefUnsafe<Const<S>>>::bind(&mut s),
+                &mut __v,
+            );
+            __v
+        });
     } else {
         assert!(false);
     }
     let mut z: S = S { v: 0 };
-    assert!((unsafe { S::to_bool(&s,) }));
-    assert!(!(unsafe { S::to_bool(&z,) }));
-    assert!((unsafe { S::to_bool(&s,) }) && (!(unsafe { S::to_bool(&z,) })));
+    assert!({
+        let mut __v: bool = false;
+        <S as ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<S>>>>::conversion_function(
+            <LvalueRefUnsafe<Const<S>>>::bind(&mut s),
+            &mut __v,
+        );
+        __v
+    });
+    assert!(
+        !({
+            let mut __v: bool = false;
+            <S as ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<S>>>>::conversion_function(
+                <LvalueRefUnsafe<Const<S>>>::bind(&mut z),
+                &mut __v,
+            );
+            __v
+        })
+    );
+    assert!(
+        ({
+            let mut __v: bool = false;
+            <S as ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<S>>>>::conversion_function(
+                <LvalueRefUnsafe<Const<S>>>::bind(&mut s),
+                &mut __v,
+            );
+            __v
+        }) && (!({
+            let mut __v: bool = false;
+            <S as ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<S>>>>::conversion_function(
+                <LvalueRefUnsafe<Const<S>>>::bind(&mut z),
+                &mut __v,
+            );
+            __v
+        }))
+    );
     let mut st: Static = <Static>::default();
     assert!(((unsafe { Static::operator_call(6, 7,) }) == (42)));
     assert!(((unsafe { S::operator_call_1(&S { v: 5 },) }) == (5)));

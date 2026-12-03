@@ -18,20 +18,39 @@ use std::rc::Rc;
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_into(i64, to_i64, mut_ptr)]
 pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,
 }
-impl p2_non_const_conversion_function_Gauge {
-    pub unsafe fn to_i64(&mut self) -> i64 {
-        return (*self.value.prefix_inc());
+impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut i64,
+    ) {
+        let this = unsafe { &mut *(this.as_ptr() as *mut p2_non_const_conversion_function_Gauge) };
+        to.write((*this.value.prefix_inc()));
+        return;
     }
+}
+impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
 }
 pub unsafe fn test_0() {
     let mut gauge: p2_non_const_conversion_function_Gauge =
         p2_non_const_conversion_function_Gauge { value: 20_i64 };
-    let mut converted: i64 =
-        (unsafe { p2_non_const_conversion_function_Gauge::to_i64(&mut gauge) });
+    let mut converted: i64 = {
+        let mut __v: i64 = 0_i64;
+        <p2_non_const_conversion_function_Gauge as ConversionFunctionUnsafe<
+            i64,
+            LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        >>::conversion_function(
+            <LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>::bind(&mut gauge),
+            &mut __v,
+        );
+        __v
+    };
     assert!(((converted) == (21_i64)));
     assert!(((gauge.value) == (21_i64)));
 }

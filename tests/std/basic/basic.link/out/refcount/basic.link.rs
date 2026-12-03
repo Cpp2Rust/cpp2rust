@@ -81,11 +81,12 @@ pub struct Record_19 {
     #[offset(0)]
     pub id: i32,
 }
-impl DefaultConstructible for Record_19 {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Record_19 {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), id).write(100);
     }
 }
+impl DefaultConstructible for Record_19 {}
 impl Default for Record_19 {
     fn default() -> Self {
         { Record_19 { id: 100 } }
@@ -224,11 +225,12 @@ pub struct Entry_52 {
     #[offset(0)]
     pub key: i32,
 }
-impl DefaultConstructible for Entry_52 {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Entry_52 {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), key).write(1);
     }
 }
+impl DefaultConstructible for Entry_52 {}
 impl Default for Entry_52 {
     fn default() -> Self {
         { Entry_52 { key: 1 } }
@@ -242,12 +244,13 @@ pub struct Entry_54 {
     #[offset(4)]
     pub value: i32,
 }
-impl DefaultConstructible for Entry_54 {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Entry_54 {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), key).write(2);
         field!((*this), value).write(30);
     }
 }
+impl DefaultConstructible for Entry_54 {}
 impl Default for Entry_54 {
     fn default() -> Self {
         { Entry_54 { key: 2, value: 30 } }
@@ -366,12 +369,13 @@ pub struct Record_65 {
     #[offset(8)]
     pub extra: i32,
 }
-impl DefaultConstructible for Record_65 {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Record_65 {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), id).write(200_i64);
         field!((*this), extra).write(1);
     }
 }
+impl DefaultConstructible for Record_65 {}
 impl Default for Record_65 {
     fn default() -> Self {
         {
@@ -467,11 +471,12 @@ pub struct Entry_71 {
     #[offset(0)]
     pub key: i64,
 }
-impl DefaultConstructible for Entry_71 {
-    fn default_constructor(this: &Ptr<Self>) {
+impl ConstructibleFrom<()> for Entry_71 {
+    fn constructor(this: &Ptr<Self>, (): ()) {
         field!((*this), key).write(400_i64);
     }
 }
+impl DefaultConstructible for Entry_71 {}
 impl Default for Entry_71 {
     fn default() -> Self {
         { Entry_71 { key: 400_i64 } }

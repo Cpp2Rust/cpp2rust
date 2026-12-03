@@ -63,9 +63,9 @@ pub fn size_t_in_rules_3() {
             Rc::new(RefCell::new((0..3).map(|_| <u64>::zero_init()).collect()));
         let __p: Ptr<u64> = __v.decay();
         for __i in 0..3 {
-            MoveConstructible::move_constructor(
+            <u64>::constructor(
                 &__p.offset(__i),
-                RvalueRef::bind(ar2.decay().offset(__i)),
+                (RvalueRef::bind(ar2.decay().offset(__i)),),
             );
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
