@@ -58,12 +58,12 @@ fn f8<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1) -> *mut T2 {
     a0.iter_deref()
 }
 
-fn f9<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    a0 == a1
+unsafe fn f9<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
+    WeaklyEqualityComparableWithUnsafe::equal(&a0, &a1)
 }
 
-fn f10<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    a0 != a1
+unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
+    !WeaklyEqualityComparableWithUnsafe::equal(&a0, &a1)
 }
 
 fn f11<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
@@ -135,6 +135,6 @@ fn f26<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
     a0
 }
 
-fn f27<T1: UnsafeCppInputIterator<T3> + PartialEq<T2>, T2: UnsafeCppInputIterator<T3>, T3>(a0: T1, a1: T2) -> bool {
-    a0 == a1
+unsafe fn f27<T1: UnsafeCppInputIterator<T3> + WeaklyEqualityComparableWithUnsafe<T2>, T2: UnsafeCppInputIterator<T3>, T3>(a0: T1, a1: T2) -> bool {
+    WeaklyEqualityComparableWithUnsafe::equal(&a0, &a1)
 }

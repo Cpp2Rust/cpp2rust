@@ -93,10 +93,11 @@ fn f80<T1: CopyConstructible + ZeroInitialization + ByteRepr>(a0: Ptr<Vec<T1>>, 
 
 fn f92<T1: CppFrom<T4>, T2, T3: CppInputIterator<T4>, T4: ByteRepr>(a0: T3, a1: T3) -> Vec<T1> {
     let mut __v = Vec::new();
-    let mut __it = a0;
-    while __it != a1 {
-        __v.push(T1::cpp_from(__it.iter_deref()));
-        __it.iter_inc();
+    let __it: Value<T3> = Rc::new(RefCell::new(a0));
+    let __last: Value<T3> = Rc::new(RefCell::new(a1));
+    while !<T3 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer()) {
+        __v.push(T1::cpp_from(__it.borrow().iter_deref()));
+        __it.borrow_mut().iter_inc();
     }
     __v
 }
@@ -137,10 +138,11 @@ fn f101<T1: CppFrom<T4> + ByteRepr, T2, T3: CppInputIterator<T4>, T4: ByteRepr>(
 ) -> RandomAccessIterator<T1> {
     let start_idx = a1.index();
     let mut temp_vec: Vec<T1> = Vec::new();
-    let mut __it = a2;
-    while __it != a3 {
-        temp_vec.push(T1::cpp_from(__it.iter_deref()));
-        __it.iter_inc();
+    let __it: Value<T3> = Rc::new(RefCell::new(a2));
+    let __last: Value<T3> = Rc::new(RefCell::new(a3));
+    while !<T3 as WeaklyEqualityComparableWith>::equal(__it.as_pointer(), __last.as_pointer()) {
+        temp_vec.push(T1::cpp_from(__it.borrow().iter_deref()));
+        __it.borrow_mut().iter_inc();
     }
     a0.with_mut(|v: &mut Vec<T1>| {
         v.splice(start_idx..start_idx, temp_vec);

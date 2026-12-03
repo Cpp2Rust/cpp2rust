@@ -384,7 +384,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { vec_.end() };
         let mut __v = Vec::new();
         let mut __it = (__tmp_0).clone();
-        while __it != __tmp_1 {
+        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_1) {
             __v.push(<Counted as CppFromUnsafe<Counted>>::cpp_from(
                 __it.iter_deref(),
             ));

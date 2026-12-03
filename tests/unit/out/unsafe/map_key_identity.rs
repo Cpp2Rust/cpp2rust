@@ -120,9 +120,15 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((distinct.len()) == (2_usize)) as i32)) != 0;
     ok = ((ok as i32) & (((a) != (b)) as i32)) != 0;
     ok = ((ok as i32) & (((((*a).value) == (11)) && (((*b).value) == (22))) as i32)) != 0;
-    ok = ((ok as i32) & ((a_it == distinct.find(&distinct_a)) as i32)) != 0;
-    ok = ((ok as i32) & ((b_it == distinct.find(&distinct_b)) as i32)) != 0;
-    ok = ((ok as i32) & ((b_it != distinct.end()) as i32)) != 0;
+    ok = ((ok as i32)
+        & ((WeaklyEqualityComparableWithUnsafe::equal(&a_it, &distinct.find(&distinct_a))) as i32))
+        != 0;
+    ok = ((ok as i32)
+        & ((WeaklyEqualityComparableWithUnsafe::equal(&b_it, &distinct.find(&distinct_b))) as i32))
+        != 0;
+    ok = ((ok as i32)
+        & ((!WeaklyEqualityComparableWithUnsafe::equal(&b_it, &distinct.end())) as i32))
+        != 0;
     ok = ((ok as i32) & (((&mut (*a_it.iter_deref()).1 as *mut Mapped) == (a_value)) as i32)) != 0;
     ok = ((ok as i32) & ((((*a_it.iter_deref()).1.value) == (11)) as i32)) != 0;
     ok = ((ok as i32)
@@ -177,10 +183,22 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (reused as i32)) != 0;
     ok = ((ok as i32) & (((equivalent.len()) == (1_usize)) as i32)) != 0;
     if reused {
-        ok = ((ok as i32) & ((first_it != equivalent.end()) as i32)) != 0;
+        ok = ((ok as i32)
+            & ((!WeaklyEqualityComparableWithUnsafe::equal(&first_it, &equivalent.end())) as i32))
+            != 0;
         ok = ((ok as i32) & (((first) == (second)) as i32)) != 0;
-        ok = ((ok as i32) & ((first_it == equivalent.find(&equivalent_a)) as i32)) != 0;
-        ok = ((ok as i32) & ((first_it == equivalent.find(&equivalent_b)) as i32)) != 0;
+        ok = ((ok as i32)
+            & ((WeaklyEqualityComparableWithUnsafe::equal(
+                &first_it,
+                &equivalent.find(&equivalent_a),
+            )) as i32))
+            != 0;
+        ok = ((ok as i32)
+            & ((WeaklyEqualityComparableWithUnsafe::equal(
+                &first_it,
+                &equivalent.find(&equivalent_b),
+            )) as i32))
+            != 0;
         ok = ((ok as i32)
             & (((&mut (*first_it.iter_deref()).1 as *mut Mapped) == (first_value)) as i32))
             != 0;
@@ -216,7 +234,12 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((equivalent.len()) == (2_usize)) as i32)) != 0;
     if reused {
-        ok = ((ok as i32) & ((first_it == equivalent.find(&equivalent_a)) as i32)) != 0;
+        ok = ((ok as i32)
+            & ((WeaklyEqualityComparableWithUnsafe::equal(
+                &first_it,
+                &equivalent.find(&equivalent_a),
+            )) as i32))
+            != 0;
         ok = ((ok as i32)
             & (((&mut (*first_it.iter_deref()).1 as *mut Mapped) == (first_value)) as i32))
             != 0;
@@ -253,7 +276,10 @@ unsafe fn main_0() -> i32 {
         != 0;
     ok = ((ok as i32) & (((matching.len()) == (1_usize)) as i32)) != 0;
     ok = ((ok as i32) & (((matched) == (matched_again)) as i32)) != 0;
-    ok = ((ok as i32) & ((matched_it == matching.find(&matching_b)) as i32)) != 0;
+    ok = ((ok as i32)
+        & ((WeaklyEqualityComparableWithUnsafe::equal(&matched_it, &matching.find(&matching_b)))
+            as i32))
+        != 0;
     ok = ((ok as i32)
         & (((&mut (*matched_it.iter_deref()).1 as *mut Mapped) == (matched_value)) as i32))
         != 0;
@@ -265,7 +291,10 @@ unsafe fn main_0() -> i32 {
             == ((before_matching) + (2))) as i32))
         != 0;
     ok = ((ok as i32) & (((matching.len()) == (2_usize)) as i32)) != 0;
-    ok = ((ok as i32) & ((matched_it == matching.find(&matching_a)) as i32)) != 0;
+    ok = ((ok as i32)
+        & ((WeaklyEqualityComparableWithUnsafe::equal(&matched_it, &matching.find(&matching_a)))
+            as i32))
+        != 0;
     ok = ((ok as i32)
         & (((&mut (*matched_it.iter_deref()).1 as *mut Mapped) == (matched_value)) as i32))
         != 0;

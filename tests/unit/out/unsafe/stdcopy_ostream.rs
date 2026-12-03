@@ -37,7 +37,7 @@ unsafe fn main_0() -> i32 {
             let mut __it = (__tmp_0).clone();
             let __out = &mut ofs;
             let mut __bytes: Vec<u8> = Vec::new();
-            while __it != __tmp_1 {
+            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_1) {
                 __bytes.push(*__it.iter_deref() as u8);
                 __it.iter_inc();
             }

@@ -115,31 +115,43 @@ fn main_0() -> i32 {
     };
     ok = {
         ((ok as i32)
-            & (((*a_it.borrow())
-                == distinct
-                    .as_pointer()
-                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                        __m.find(&distinct_a.as_pointer())
-                    })) as i32))
+            & ((match (Rc::new(RefCell::new(distinct.as_pointer().with(
+                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_a.as_pointer()),
+            )))
+            .as_pointer(),)
+            {
+                (__tmp_0,) => {
+                    WeaklyEqualityComparableWith::equal(a_it.as_pointer(), (__tmp_0).clone())
+                }
+            }) as i32))
             != 0
     };
     ok = {
         ((ok as i32)
-            & (((*b_it.borrow())
-                == distinct
-                    .as_pointer()
-                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                        __m.find(&distinct_b.as_pointer())
-                    })) as i32))
+            & ((match (Rc::new(RefCell::new(distinct.as_pointer().with(
+                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&distinct_b.as_pointer()),
+            )))
+            .as_pointer(),)
+            {
+                (__tmp_1,) => {
+                    WeaklyEqualityComparableWith::equal(b_it.as_pointer(), (__tmp_1).clone())
+                }
+            }) as i32))
             != 0
     };
     ok = {
         ((ok as i32)
-            & (((*b_it.borrow())
-                != distinct
+            & ((match (Rc::new(RefCell::new(
+                distinct
                     .as_pointer()
-                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()))
-                as i32))
+                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
+            ))
+            .as_pointer(),)
+            {
+                (__tmp_2,) => {
+                    !WeaklyEqualityComparableWith::equal(b_it.as_pointer(), (__tmp_2).clone())
+                }
+            }) as i32))
             != 0
     };
     ok = {
@@ -243,32 +255,51 @@ fn main_0() -> i32 {
     if reused {
         ok = {
             ((ok as i32)
-                & (((*first_it.borrow())
-                    != equivalent
+                & ((match (Rc::new(RefCell::new(
+                    equivalent
                         .as_pointer()
-                        .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()))
-                    as i32))
+                        .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
+                ))
+                .as_pointer(),)
+                {
+                    (__tmp_3,) => !WeaklyEqualityComparableWith::equal(
+                        first_it.as_pointer(),
+                        (__tmp_3).clone(),
+                    ),
+                }) as i32))
                 != 0
         };
         ok = { ((ok as i32) & (({ (first).clone() } == { (second).clone() }) as i32)) != 0 };
         ok = {
             ((ok as i32)
-                & (((*first_it.borrow())
-                    == equivalent.as_pointer().with(
-                        |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                            __m.find(&equivalent_a.as_pointer())
-                        },
-                    )) as i32))
+                & ((match (Rc::new(RefCell::new(equivalent.as_pointer().with(
+                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                        __m.find(&equivalent_a.as_pointer())
+                    },
+                )))
+                .as_pointer(),)
+                {
+                    (__tmp_4,) => WeaklyEqualityComparableWith::equal(
+                        first_it.as_pointer(),
+                        (__tmp_4).clone(),
+                    ),
+                }) as i32))
                 != 0
         };
         ok = {
             ((ok as i32)
-                & (((*first_it.borrow())
-                    == equivalent.as_pointer().with(
-                        |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                            __m.find(&equivalent_b.as_pointer())
-                        },
-                    )) as i32))
+                & ((match (Rc::new(RefCell::new(equivalent.as_pointer().with(
+                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                        __m.find(&equivalent_b.as_pointer())
+                    },
+                )))
+                .as_pointer(),)
+                {
+                    (__tmp_5,) => WeaklyEqualityComparableWith::equal(
+                        first_it.as_pointer(),
+                        (__tmp_5).clone(),
+                    ),
+                }) as i32))
                 != 0
         };
         ok = {
@@ -334,12 +365,18 @@ fn main_0() -> i32 {
     if reused {
         ok = {
             ((ok as i32)
-                & (((*first_it.borrow())
-                    == equivalent.as_pointer().with(
-                        |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                            __m.find(&equivalent_a.as_pointer())
-                        },
-                    )) as i32))
+                & ((match (Rc::new(RefCell::new(equivalent.as_pointer().with(
+                    |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
+                        __m.find(&equivalent_a.as_pointer())
+                    },
+                )))
+                .as_pointer(),)
+                {
+                    (__tmp_6,) => WeaklyEqualityComparableWith::equal(
+                        first_it.as_pointer(),
+                        (__tmp_6).clone(),
+                    ),
+                }) as i32))
                 != 0
         };
         ok = {
@@ -399,12 +436,15 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & (({ (matched).clone() } == { (matched_again).clone() }) as i32)) != 0 };
     ok = {
         ((ok as i32)
-            & (((*matched_it.borrow())
-                == matching
-                    .as_pointer()
-                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                        __m.find(&matching_b.as_pointer())
-                    })) as i32))
+            & ((match (Rc::new(RefCell::new(matching.as_pointer().with(
+                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&matching_b.as_pointer()),
+            )))
+            .as_pointer(),)
+            {
+                (__tmp_7,) => {
+                    WeaklyEqualityComparableWith::equal(matched_it.as_pointer(), (__tmp_7).clone())
+                }
+            }) as i32))
             != 0
     };
     ok = {
@@ -433,12 +473,15 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & (((*matching.borrow()).len() == 2_usize) as i32)) != 0 };
     ok = {
         ((ok as i32)
-            & (((*matched_it.borrow())
-                == matching
-                    .as_pointer()
-                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                        __m.find(&matching_a.as_pointer())
-                    })) as i32))
+            & ((match (Rc::new(RefCell::new(matching.as_pointer().with(
+                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&matching_a.as_pointer()),
+            )))
+            .as_pointer(),)
+            {
+                (__tmp_8,) => {
+                    WeaklyEqualityComparableWith::equal(matched_it.as_pointer(), (__tmp_8).clone())
+                }
+            }) as i32))
             != 0
     };
     ok = {

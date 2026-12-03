@@ -469,12 +469,12 @@ unsafe fn main_0() -> i32 {
             && ((bag_vec[(2_usize)].items[(1_usize)].v) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    assert!(
-        {
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &{
             let mut __tmp_7 = { bag_vec.begin() };
             let mut __tmp_8 = { bag_vec.end() };
             let mut __it = (__tmp_7).clone();
-            while __it != __tmp_8
+            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_8)
                 && !WeaklyEqualityComparableWithUnsafe::equal(
                     &*__it.iter_deref(),
                     &bags[(1) as usize],
@@ -483,17 +483,18 @@ unsafe fn main_0() -> i32 {
                 __it.iter_inc();
             }
             __it
-        } == bag_vec.begin().iter_add(1_isize)
-    );
-    assert!(
-        {
+        },
+        &bag_vec.begin().iter_add(1_isize)
+    ));
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &{
             let mut __tmp_9 = { bag_vec.begin() };
             let mut __tmp_10 = { bag_vec.end() };
             let mut __best = __tmp_9.clone();
-            if __tmp_9 != __tmp_10 {
+            if !WeaklyEqualityComparableWithUnsafe::equal(&__tmp_9, &__tmp_10) {
                 let mut __it = (__tmp_9).clone();
                 __it.iter_inc();
-                while __it != __tmp_10 {
+                while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_10) {
                     if *__best.iter_deref() < *__it.iter_deref() {
                         __best = __it.clone();
                     }
@@ -501,8 +502,9 @@ unsafe fn main_0() -> i32 {
                 }
             }
             __best
-        } == bag_vec.begin().iter_add(2_isize)
-    );
+        },
+        &bag_vec.begin().iter_add(2_isize)
+    ));
     assert!(
         (({
             let __a: *const _ = &mut bags[(0) as usize];
@@ -530,7 +532,10 @@ unsafe fn main_0() -> i32 {
         || 0_i32,
     )) = 0;
     assert!((((*bag_map.find(&bags[(2) as usize]).iter_deref()).1) == (2)));
-    assert!(bag_map.find(&bags[(1) as usize]) == bag_map.end());
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &bag_map.find(&bags[(1) as usize]),
+        &bag_map.end()
+    ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut moves: Vec<MoveOnly> = Vec::new();
     moves.push_mut({

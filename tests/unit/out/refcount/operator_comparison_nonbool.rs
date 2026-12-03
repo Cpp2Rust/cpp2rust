@@ -368,14 +368,18 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(Box::new([RefInt { v: 1 }, RefInt { v: 2 }])));
     assert!(
         ({
-            let mut __tmp_3 = { ris.decay().offset((2) as isize) };
-            let mut __it = ris.decay();
-            while __it != __tmp_3
-                && !WeaklyEqualityComparableWith::equal(__it.iter_deref(), ri2.as_pointer().clone())
+            let __it: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ris.decay()));
+            let __last: Value<Ptr<RefInt>> =
+                Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
+            while !<Ptr<RefInt>>::equal(__it.as_pointer(), __last.as_pointer())
+                && !WeaklyEqualityComparableWith::equal(
+                    __it.borrow().iter_deref(),
+                    ri2.as_pointer().clone(),
+                )
             {
-                __it.iter_inc();
+                __it.borrow_mut().iter_inc();
             }
-            __it
+            __it.borrow().clone()
         } == ris.decay())
     );
     return 0;

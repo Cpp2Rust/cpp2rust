@@ -126,10 +126,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { values.as_mut_ptr() };
         let mut __tmp_3 = { values.as_mut_ptr().offset((4) as isize) };
         let mut __best = __tmp_2.clone();
-        if __tmp_2 != __tmp_3 {
+        if !WeaklyEqualityComparableWithUnsafe::equal(&__tmp_2, &__tmp_3) {
             let mut __it = __tmp_2;
             __it.iter_inc();
-            while __it != __tmp_3 {
+            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_3) {
                 if *__best.iter_deref() < *__it.iter_deref() {
                     __best = __it.clone();
                 }

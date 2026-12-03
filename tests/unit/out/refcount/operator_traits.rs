@@ -166,47 +166,54 @@ fn main_0() -> i32 {
     let nine: Value<Eq> = Rc::new(RefCell::new(Eq { v: 9 }));
     assert!(
         ({
-            let mut __tmp_1 = { eqs.decay().begin() };
-            let mut __tmp_2 = { eqs.decay().end() };
-            let mut __it = (__tmp_1).clone();
-            while __it != __tmp_2
-                && !WeaklyEqualityComparableWith::equal(__it.iter_deref(), two.as_pointer().clone())
+            let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
+            let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
+            while !<RandomAccessIterator<Eq>>::equal(__it.as_pointer(), __last.as_pointer())
+                && !WeaklyEqualityComparableWith::equal(
+                    __it.borrow().iter_deref(),
+                    two.as_pointer().clone(),
+                )
             {
-                __it.iter_inc();
+                __it.borrow_mut().iter_inc();
             }
-            __it
+            __it.borrow().clone()
         }
         .iter_deref()
         .with(|__s| __s.v)
             == 2)
     );
-    assert!(
-        {
-            let mut __tmp_3 = { eqs.decay().begin() };
-            let mut __tmp_4 = { eqs.decay().end() };
-            let mut __it = (__tmp_3).clone();
-            while __it != __tmp_4
+    assert!(match (
+        Rc::new(RefCell::new({
+            let __it: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().begin()));
+            let __last: Value<RandomAccessIterator<Eq>> = Rc::new(RefCell::new(eqs.decay().end()));
+            while !<RandomAccessIterator<Eq>>::equal(__it.as_pointer(), __last.as_pointer())
                 && !WeaklyEqualityComparableWith::equal(
-                    __it.iter_deref(),
+                    __it.borrow().iter_deref(),
                     nine.as_pointer().clone(),
                 )
             {
-                __it.iter_inc();
+                __it.borrow_mut().iter_inc();
             }
-            __it
-        } == eqs.decay().end()
-    );
+            __it.borrow().clone()
+        }))
+        .as_pointer(),
+        Rc::new(RefCell::new(eqs.decay().end())).as_pointer(),
+    ) {
+        (__tmp_1, __tmp_2) => {
+            WeaklyEqualityComparableWith::equal((__tmp_1).clone(), (__tmp_2).clone())
+        }
+    });
     let cmps: Value<Vec<Cmp>> = Rc::new(RefCell::new(Vec::from([
         Cmp { v: 3 },
         Cmp { v: 1 },
         Cmp { v: 2 },
     ])));
     {
-        let mut __tmp_5 = { cmps.decay().begin() };
-        let __n = cmps.decay().end().iter_distance(&__tmp_5);
+        let mut __tmp_3 = { cmps.decay().begin() };
+        let __n = cmps.decay().end().iter_distance(&__tmp_3);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_5.iter_at(__x), &__tmp_5.iter_at(__y)));
-        reorder(__order, |__i| __tmp_5.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_3.iter_at(__x), &__tmp_3.iter_at(__y)));
+        reorder(__order, |__i| __tmp_3.iter_at(__i));
     };
     assert!(
         ({ { (*cmps.borrow())[0_usize] }.v } == 1) && ({ { (*cmps.borrow())[2_usize] }.v } == 3)
@@ -214,18 +221,19 @@ fn main_0() -> i32 {
     let three: Value<Cmp> = Rc::new(RefCell::new(Cmp { v: 3 }));
     assert!(
         ({
-            let mut __tmp_6 = { cmps.decay().begin() };
-            let mut __tmp_7 = { cmps.decay().end() };
-            let mut __it = (__tmp_6).clone();
-            while __it != __tmp_7
+            let __it: Value<RandomAccessIterator<Cmp>> =
+                Rc::new(RefCell::new(cmps.decay().begin()));
+            let __last: Value<RandomAccessIterator<Cmp>> =
+                Rc::new(RefCell::new(cmps.decay().end()));
+            while !<RandomAccessIterator<Cmp>>::equal(__it.as_pointer(), __last.as_pointer())
                 && !WeaklyEqualityComparableWith::equal(
-                    __it.iter_deref(),
+                    __it.borrow().iter_deref(),
                     three.as_pointer().clone(),
                 )
             {
-                __it.iter_inc();
+                __it.borrow_mut().iter_inc();
             }
-            __it
+            __it.borrow().clone()
         }
         .iter_deref()
         .with(|__s| __s.v)
@@ -233,28 +241,29 @@ fn main_0() -> i32 {
     );
     let frees: Value<Vec<Free>> = Rc::new(RefCell::new(Vec::from([Free { v: 2 }, Free { v: 1 }])));
     {
-        let mut __tmp_8 = { frees.decay().begin() };
-        let __n = frees.decay().end().iter_distance(&__tmp_8);
+        let mut __tmp_4 = { frees.decay().begin() };
+        let __n = frees.decay().end().iter_distance(&__tmp_4);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_8.iter_at(__x), &__tmp_8.iter_at(__y)));
-        reorder(__order, |__i| __tmp_8.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_4.iter_at(__x), &__tmp_4.iter_at(__y)));
+        reorder(__order, |__i| __tmp_4.iter_at(__i));
     };
     assert!(({ { (*frees.borrow())[0_usize] }.v } == 1));
     let ftwo: Value<Free> = Rc::new(RefCell::new(Free { v: 2 }));
     assert!(
         ({
-            let mut __tmp_9 = { frees.decay().begin() };
-            let mut __tmp_10 = { frees.decay().end() };
-            let mut __it = (__tmp_9).clone();
-            while __it != __tmp_10
+            let __it: Value<RandomAccessIterator<Free>> =
+                Rc::new(RefCell::new(frees.decay().begin()));
+            let __last: Value<RandomAccessIterator<Free>> =
+                Rc::new(RefCell::new(frees.decay().end()));
+            while !<RandomAccessIterator<Free>>::equal(__it.as_pointer(), __last.as_pointer())
                 && !WeaklyEqualityComparableWith::equal(
-                    __it.iter_deref(),
+                    __it.borrow().iter_deref(),
                     ftwo.as_pointer().clone(),
                 )
             {
-                __it.iter_inc();
+                __it.borrow_mut().iter_inc();
             }
-            __it
+            __it.borrow().clone()
         }
         .iter_deref()
         .with(|__s| __s.v)
@@ -262,14 +271,14 @@ fn main_0() -> i32 {
     );
     let m: Value<Map<Lt, (Value<Lt>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(Lt { v: 2 })).as_pointer(),) {
-        (__tmp_11,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_11, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_5,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_5, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(20);
     match (Rc::new(RefCell::new(Lt { v: 1 })).as_pointer(),) {
-        (__tmp_12,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_12, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_6,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_6, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(10);
@@ -286,8 +295,8 @@ fn main_0() -> i32 {
     );
     assert!(
         ((match (Rc::new(RefCell::new(Lt { v: 2 })).as_pointer(),) {
-            (__tmp_13,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_13, |__k| cpp_move!(__k), || 0_i32) })
+            (__tmp_7,) => {
+                ({ (*m.borrow_mut()).subscript_move(__tmp_7, |__k| cpp_move!(__k), || 0_i32) })
             }
         }
         .read())

@@ -38,7 +38,9 @@ pub fn sum_1(v: Ptr<Vec<i32>>) -> i32 {
     let mut total: i32 = 0;
     {
         let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().begin()));
-        'loop_: while (*it.borrow()) != v.decay().end() {
+        'loop_: while match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
+            (__tmp_0,) => !WeaklyEqualityComparableWith::equal(it.as_pointer(), (__tmp_0).clone()),
+        } {
             'for_body: {
                 total += (({ (*it.borrow()).iter_deref() }).read());
             }
@@ -93,34 +95,34 @@ fn main_0() -> i32 {
         )
     }),)
     {
-        (__tmp_0,) => __tmp_0.decay(),
+        (__tmp_1,) => __tmp_1.decay(),
     }
     .write(7);
     assert!(((vec_elem!(h.as_pointer(), vec_, 0_usize).read()) == 7));
     let m: Value<Map<i32, (Value<i32>, Value<Vec<i32>>)>> = Rc::new(RefCell::new(Map::new()));
     ({
-        let __tmp_2: Value<i32> = Rc::new(RefCell::new(8));
+        let __tmp_3: Value<i32> = Rc::new(RefCell::new(8));
         MoveConstructible::push_moved(
             &match (Rc::new(RefCell::new(1)).as_pointer(),) {
-                (__tmp_1,) => {
+                (__tmp_2,) => {
                     ({
                         (*m.borrow_mut()).subscript_move(
-                            __tmp_1,
+                            __tmp_2,
                             |__k| cpp_move!(__k),
                             || Default::default(),
                         )
                     })
                 }
             },
-            __tmp_2.as_pointer(),
+            __tmp_3.as_pointer(),
         )
     });
     assert!(
         ((match (Rc::new(RefCell::new(1)).as_pointer(),) {
-            (__tmp_3,) => {
+            (__tmp_4,) => {
                 ({
                     (*m.borrow_mut()).subscript_move(
-                        __tmp_3,
+                        __tmp_4,
                         |__k| cpp_move!(__k),
                         || Default::default(),
                     )

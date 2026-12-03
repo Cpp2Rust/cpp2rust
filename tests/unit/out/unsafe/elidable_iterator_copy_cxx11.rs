@@ -26,13 +26,14 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { v.begin() };
         let mut __tmp_3 = { v.end() };
         let mut __it = (__tmp_2).clone();
-        while __it != __tmp_3 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &7)
+        while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_3)
+            && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &7)
         {
             __it.iter_inc();
         }
         __it
     };
-    assert!(it != v.end());
+    assert!(!WeaklyEqualityComparableWithUnsafe::equal(&it, &v.end()));
     assert!(((*it.iter_deref()) == (7)));
     {
         let mut __tmp_4 = { v.begin() };

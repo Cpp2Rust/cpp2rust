@@ -216,26 +216,31 @@ unsafe fn main_0() -> i32 {
     let mut it: UnsafeBidirectionalIterator<(i16, u32)> = m.find(&1_i16);
     let mut const_it: UnsafeBidirectionalIterator<(i16, u32)> =
         <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.find(&10_i16));
-    let mut x1: u32 = if it == end {
+    let mut x1: u32 = if WeaklyEqualityComparableWithUnsafe::equal(&it, &end) {
         0_u32
     } else {
         (*it.iter_deref()).1
     };
     assert!(((x1) == (4_u32)));
-    let mut x2: u32 = if const_it == <UnsafeBidirectionalIterator<(i16, u32)>>::from((end).clone())
-    {
+    let mut x2: u32 = if WeaklyEqualityComparableWithUnsafe::equal(
+        &const_it,
+        &<UnsafeBidirectionalIterator<(i16, u32)>>::from((end).clone()),
+    ) {
         0_u32
     } else {
         (*const_it.iter_deref()).1
     };
     assert!(((x2) == (0_u32)));
-    let mut x3: u32 = if it == m.end() {
+    let mut x3: u32 = if WeaklyEqualityComparableWithUnsafe::equal(&it, &m.end()) {
         0_u32
     } else {
         (*it.iter_deref()).1
     };
     assert!(((x3) == (4_u32)));
-    let mut x4: u32 = if const_it == <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.end()) {
+    let mut x4: u32 = if WeaklyEqualityComparableWithUnsafe::equal(
+        &const_it,
+        &<UnsafeBidirectionalIterator<(i16, u32)>>::from(m.end()),
+    ) {
         0_u32
     } else {
         (*const_it.iter_deref()).1
@@ -281,10 +286,16 @@ unsafe fn main_0() -> i32 {
     assert!((((*const_it4.iter_deref()).1) == (6_u32)));
     let r: *mut UnsafeMap<i16, (i16, u32)> = &mut m;
     assert!((((*r).len()) == (4_usize)));
-    assert!(m.find(&4_i16) != m.end());
+    assert!(!WeaklyEqualityComparableWithUnsafe::equal(
+        &m.find(&4_i16),
+        &m.end()
+    ));
     (*r).erase(&(it4).clone());
     assert!((((*r).len()) == (3_usize)));
-    assert!(m.find(&4_i16) == m.end());
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &m.find(&4_i16),
+        &m.end()
+    ));
     {
         let mut __tmp_21: i16;
         (*{
@@ -314,13 +325,19 @@ unsafe fn main_0() -> i32 {
     let mut cit: UnsafeBidirectionalIterator<(i16, u32)> =
         <UnsafeBidirectionalIterator<(i16, u32)>>::from(m.find(&7_i16));
     let mut next: UnsafeBidirectionalIterator<(i16, u32)> = m.erase(&(cit).clone());
-    assert!(next == m.find(&8_i16));
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &next,
+        &m.find(&8_i16)
+    ));
     {
         next = m.erase(&(next).clone());
     };
-    assert!(next == m.end());
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(&next, &m.end()));
     assert!((((*r).len()) == (3_usize)));
-    assert!(m.find(&8_i16) == m.end());
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &m.find(&8_i16),
+        &m.end()
+    ));
     let mut other_map: UnsafeMap<(i32, i64), ((i32, i64), f64)> = UnsafeMap::new();
     assert!(((other_map.len()) == (0_usize)));
     let mut key0: (i32, i64) = (1, (1 as i64));

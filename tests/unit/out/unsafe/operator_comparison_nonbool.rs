@@ -502,7 +502,7 @@ unsafe fn main_0() -> i32 {
         (({
             let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
-            while __it != __tmp_3
+            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_3)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &ri2)
             {
                 __it.iter_inc();

@@ -217,7 +217,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_1 = { eqs.begin() };
             let mut __tmp_2 = { eqs.end() };
             let mut __it = (__tmp_1).clone();
-            while __it != __tmp_2
+            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_2)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &two)
             {
                 __it.iter_inc();
@@ -227,19 +227,20 @@ unsafe fn main_0() -> i32 {
         .iter_deref())
         .v) == (2))
     );
-    assert!(
-        {
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &{
             let mut __tmp_3 = { eqs.begin() };
             let mut __tmp_4 = { eqs.end() };
             let mut __it = (__tmp_3).clone();
-            while __it != __tmp_4
+            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_4)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &nine)
             {
                 __it.iter_inc();
             }
             __it
-        } == eqs.end()
-    );
+        },
+        &eqs.end()
+    ));
     let mut cmps: Vec<Cmp> = Vec::from([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 }]);
     {
         let mut __tmp_5 = { cmps.begin() };
@@ -261,7 +262,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_6 = { cmps.begin() };
             let mut __tmp_7 = { cmps.end() };
             let mut __it = (__tmp_6).clone();
-            while __it != __tmp_7
+            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_7)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &three)
             {
                 __it.iter_inc();
@@ -292,7 +293,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_9 = { frees.begin() };
             let mut __tmp_10 = { frees.end() };
             let mut __it = (__tmp_9).clone();
-            while __it != __tmp_10
+            while !WeaklyEqualityComparableWithUnsafe::equal(&__it, &__tmp_10)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &ftwo)
             {
                 __it.iter_inc();

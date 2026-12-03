@@ -58,12 +58,12 @@ fn f8<T1: CppInputIterator<T2>, T2>(a0: T1) -> Ptr<T2> {
     a0.iter_deref()
 }
 
-fn f9<T1: CppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    a0 == a1
+fn f9<T1: CppInputIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
+    WeaklyEqualityComparableWith::equal(a0, a1)
 }
 
-fn f10<T1: CppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    a0 != a1
+fn f10<T1: CppInputIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
+    !WeaklyEqualityComparableWith::equal(a0, a1)
 }
 
 fn f11<T1: CppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
@@ -135,6 +135,6 @@ fn f26<T1: CppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
     a0
 }
 
-fn f27<T1: CppInputIterator<T3> + PartialEq<T2>, T2: CppInputIterator<T3>, T3>(a0: T1, a1: T2) -> bool {
-    a0 == a1
+fn f27<T1: CppInputIterator<T3> + WeaklyEqualityComparableWith<T2>, T2: CppInputIterator<T3>, T3>(a0: Ptr<T1>, a1: Ptr<T2>) -> bool {
+    WeaklyEqualityComparableWith::equal(a0, a1)
 }
