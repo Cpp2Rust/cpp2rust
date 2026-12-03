@@ -493,6 +493,18 @@ impl<T: FnSig> PartialEq for FnPtr<T> {
 
 impl<T: FnSig> Eq for FnPtr<T> {}
 
+impl<T: FnSig> crate::WeaklyEqualityComparableWith for FnPtr<T> {
+    fn equal(this: crate::Ptr<Self>, rhs: crate::Ptr<Self>) -> bool {
+        this.with(|a| rhs.with(|b| a.addr == b.addr))
+    }
+}
+
+impl<T: FnSig> crate::WeaklyEqualityComparableWithUnsafe for FnPtr<T> {
+    unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+        unsafe { (*this).addr == (*rhs).addr }
+    }
+}
+
 impl<T: FnSig> ByteRepr for FnPtr<T> {}
 
 impl<T: FnSig> crate::ZeroInitialization for FnPtr<T> {

@@ -20,7 +20,7 @@ static mut inner_const_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
 )]
 pub struct C {}
 impl C {
-    pub unsafe fn get(&mut self) -> i32 {
+    pub unsafe fn get(this: *mut Self) -> i32 {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_0));
     }
 }
@@ -53,7 +53,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut c: C = <C>::default();
-    assert!(((unsafe { C::get(&mut c,) }) == (1)));
+    assert!(((unsafe { C::get(&raw mut c,) }) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));
     let mut s: S = <S>::default();
     let mut p: *mut S = (&mut s as *mut S);

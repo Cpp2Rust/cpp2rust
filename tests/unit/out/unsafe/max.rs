@@ -20,7 +20,7 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     MoveConstructibleUnsafe,
@@ -29,29 +29,27 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     Default,
 )]
 #[memberwise(copy_assign)]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Bag {
     pub n: i32,
 }
 impl Bag {
-    pub unsafe fn construct(&mut self, mut n: i32) {
-        (&raw mut self.n).write(n);
+    pub unsafe fn construct(this: *mut Self, mut n: i32) {
+        (&raw mut (*this).n).write(n);
     }
 }
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Bag {
-    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Bag>>,)) {
-        let o = (o.as_ptr() as *const Bag);
-        (&raw mut self.n).write((*o).n);
+impl CopyConstructibleUnsafe for Bag {
+    unsafe fn copy_constructor(this: *mut Self, o: *const Bag) {
+        (&raw mut (*this).n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
-impl CopyConstructibleUnsafe for Bag {}
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_4(self as *const Bag, other as *const Bag) {
+            if operator_lt_4((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_4(other as *const Bag, self as *const Bag) {
+            } else if operator_lt_4((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -67,8 +65,8 @@ impl std::cmp::PartialOrd for Bag {
 impl std::cmp::PartialEq for Bag {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(operator_lt_4(self as *const Bag, other as *const Bag))
-                && !(operator_lt_4(other as *const Bag, self as *const Bag))
+            !(operator_lt_4((self as *const Self), (other as *const Self)))
+                && !(operator_lt_4((other as *const Self), (self as *const Self)))
         }
     }
 }
@@ -76,8 +74,8 @@ impl std::cmp::Eq for Bag {}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }
-pub unsafe fn make_5(this: *mut Bag, mut n: i32) {
-    Bag::construct(&mut *this, n);
+pub unsafe fn make_5(__return: *mut Bag, mut n: i32) {
+    Bag::construct(__return, n);
     return;
 }
 pub fn main() {
@@ -128,10 +126,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { values.as_mut_ptr() };
         let mut __tmp_3 = { values.as_mut_ptr().offset((4) as isize) };
         let mut __best = __tmp_2.clone();
-        if __tmp_2 != __tmp_3 {
+        if WeaklyEqualityComparableWithUnsafe::not_equal(&__tmp_2, &__tmp_3) {
             let mut __it = __tmp_2;
             __it.iter_inc();
-            while __it != __tmp_3 {
+            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_3) {
                 if *__best.iter_deref() < *__it.iter_deref() {
                     __best = __it.clone();
                 }
@@ -164,11 +162,11 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_7: Bag = <Bag>::zero_init();
             (((*match (
                 ({
-                    (unsafe { make_5(&mut __tmp_5, 1) });
+                    (unsafe { make_5(&raw mut __tmp_5, 1) });
                     &mut __tmp_5
                 } as *const Bag),
                 ({
-                    (unsafe { make_5(&mut __tmp_7, 2) });
+                    (unsafe { make_5(&raw mut __tmp_7, 2) });
                     &mut __tmp_7
                 } as *const Bag),
             ) {
@@ -184,11 +182,11 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_11: Bag = <Bag>::zero_init();
             (((*match (
                 ({
-                    (unsafe { make_5(&mut __tmp_9, 1) });
+                    (unsafe { make_5(&raw mut __tmp_9, 1) });
                     &mut __tmp_9
                 } as *const Bag),
                 ({
-                    (unsafe { make_5(&mut __tmp_11, 2) });
+                    (unsafe { make_5(&raw mut __tmp_11, 2) });
                     &mut __tmp_11
                 } as *const Bag),
             ) {

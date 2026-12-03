@@ -18,16 +18,21 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
+    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[constructible_from(Ptr< u64 > , construct, value)]
+#[cpp_from(Ptr< u64 > , construct, value)]
 #[byte_size(8)]
 pub struct PtrCtor_unsigned_long_ {
     #[offset(0)]
     pub v: u64,
+}
+impl PtrCtor_unsigned_long_ {
+    pub fn construct(this: Ptr<Self>, mut p: Ptr<u64>) {
+        field!(this, v).write((elem!(p, 1).read()));
+    }
 }
 #[derive(
     Copy,
@@ -37,16 +42,21 @@ pub struct PtrCtor_unsigned_long_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
+    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[constructible_from(u64, construct, ptr)]
+#[cpp_from(u64, construct, ptr)]
 #[byte_size(8)]
 pub struct RefCtor_unsigned_long_ {
     #[offset(0)]
     pub v: u64,
+}
+impl RefCtor_unsigned_long_ {
+    pub fn construct(this: Ptr<Self>, x: Ptr<u64>) {
+        field!(this, v).write((x.read()).wrapping_add(1_u64));
+    }
 }
 pub fn neg_ll_1() -> i64 {
     return -9000000_i64;
@@ -81,21 +91,5 @@ fn main_0() -> i32 {
     assert!(((({ neg_char_2() }) as i32) == ((b'\x80' as i8) as i32)));
     assert!((({ neg_int_3() }) == -1_i32));
     return 0;
-}
-pub trait PtrCtor_unsigned_long_Impl {
-    fn construct(&self, p: Ptr<u64>);
-}
-impl PtrCtor_unsigned_long_Impl for Ptr<PtrCtor_unsigned_long_> {
-    fn construct(&self, mut p: Ptr<u64>) {
-        field!((*self), v).write((elem!(p, 1).read()));
-    }
-}
-pub trait RefCtor_unsigned_long_Impl {
-    fn construct(&self, x: Ptr<u64>);
-}
-impl RefCtor_unsigned_long_Impl for Ptr<RefCtor_unsigned_long_> {
-    fn construct(&self, x: Ptr<u64>) {
-        field!((*self), v).write((x.read()).wrapping_add(1_u64));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

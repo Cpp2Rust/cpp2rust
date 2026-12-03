@@ -12,38 +12,34 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
     Default,
 )]
 #[memberwise(copy_assign, move_assign)]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Elem {
     pub v: i32,
 }
 impl Elem {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
     }
 }
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Elem {
-    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Elem>>,)) {
-        let o = (o.as_ptr() as *const Elem);
-        (&raw mut self.v).write((*o).v);
+impl CopyConstructibleUnsafe for Elem {
+    unsafe fn copy_constructor(this: *mut Self, o: *const Elem) {
+        (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl CopyConstructibleUnsafe for Elem {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Elem {
-    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Elem>,)) {
-        let o = (o.as_ptr() as *mut Elem);
-        (&raw mut self.v).write((*o).v);
+impl MoveConstructibleUnsafe for Elem {
+    unsafe fn move_constructor(this: *mut Self, o: *mut Elem) {
+        (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
-impl MoveConstructibleUnsafe for Elem {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

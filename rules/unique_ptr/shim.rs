@@ -48,13 +48,13 @@ impl<T> Swappable for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn swap(this: &Ptr<Self>, other: Ptr<Self>) {
+    fn swap(this: Ptr<Self>, other: Ptr<Self>) {
         this.swap_with(&other, |p| p.with_mut(Option::take));
     }
 }
 
 impl<T: ?Sized> SwappableUnsafe for Option<Box<T>> {
-    unsafe fn swap(&mut self, other: *mut Self) {
-        unsafe { std::ptr::swap(self, other) }
+    unsafe fn swap(this: *mut Self, other: *mut Self) {
+        unsafe { std::ptr::swap(this, other) }
     }
 }

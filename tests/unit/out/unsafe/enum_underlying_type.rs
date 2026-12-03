@@ -30,9 +30,9 @@ pub type Empty = bool;
 pub struct HoldsEmpty {
     pub e: Empty,
 }
-impl ConstructibleFromUnsafe<()> for HoldsEmpty {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.e).write(false);
+impl DefaultConstructibleUnsafe for HoldsEmpty {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).e).write(false);
     }
 }
 impl Default for HoldsEmpty {

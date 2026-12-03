@@ -37,39 +37,30 @@ pub struct Graph {
     pub adj: *mut *mut GraphNode,
 }
 impl Graph {
-    pub unsafe fn push(&self, mut src: u32, mut dst: u32) {
-        (*self.adj.offset((src) as isize)) = (Box::leak(Box::new(GraphNode {
+    pub unsafe fn push(this: *const Self, mut src: u32, mut dst: u32) {
+        (*(*this).adj.offset((src) as isize)) = (Box::leak(Box::new(GraphNode {
             dst: dst,
-            next: (*self.adj.offset((src) as isize)),
+            next: (*(*this).adj.offset((src) as isize)),
         })) as *mut GraphNode);
-        (*self.adj.offset((dst) as isize)) = (Box::leak(Box::new(GraphNode {
+        (*(*this).adj.offset((dst) as isize)) = (Box::leak(Box::new(GraphNode {
             dst: src,
-            next: (*self.adj.offset((dst) as isize)),
+            next: (*(*this).adj.offset((dst) as isize)),
         })) as *mut GraphNode);
     }
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
-    TriviallyCopyableUnsafe,
-)]
-#[constructible_from(*mut i32 , construct_1, value, explicit)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct Partial {
     pub p: *mut i32,
 }
 impl Partial {
-    pub unsafe fn construct_1(&mut self, mut q: *mut i32) {
-        (&raw mut self.p).write(q);
+    pub unsafe fn construct_1(this: *mut Self, mut q: *mut i32) {
+        (&raw mut (*this).p).write(q);
     }
 }
-impl ConstructibleFromUnsafe<()> for Partial {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.p).write(std::ptr::null_mut());
+impl DefaultConstructibleUnsafe for Partial {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).p).write(std::ptr::null_mut());
     }
 }
 impl Default for Partial {

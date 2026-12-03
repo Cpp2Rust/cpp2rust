@@ -89,14 +89,28 @@ pub struct Outer {
     #[array_len(4)]
     pub buf: Box<[i32]>,
 }
-impl ConstructibleFrom<()> for Outer {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), x).write(0_i32);
-        field!((*this), inner).write(<Inner>::default());
-        field!((*this), items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
-        field!((*this), v).write(Vec::new());
-        field!((*this), cursor).write(Ptr::<i32>::null());
-        field!((*this), buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+impl Outer {
+    pub fn next(this: Ptr<Self>) -> i32 {
+        return (array_elem!(this, buf, field!(this, x).with_mut(|__v| __v.postfix_inc())).read());
+    }
+    pub fn sum(this: Ptr<Self>) -> i32 {
+        return (this.with(|__s| __s.x) + this.with(|__s| __s.inner.a));
+    }
+    pub fn push(this: Ptr<Self>, mut k: i32) {
+        ({
+            let __tmp_0: Value<i32> = Rc::new(RefCell::new((k + this.with(|__s| __s.x))));
+            MoveConstructible::push_moved(&field_ref!(this, v).as_pointer(), __tmp_0.as_pointer())
+        });
+    }
+}
+impl DefaultConstructible for Outer {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, x).write(0_i32);
+        field!(this, inner).write(<Inner>::default());
+        field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
+        field!(this, v).write(Vec::new());
+        field!(this, cursor).write(Ptr::<i32>::null());
+        field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
 }
 impl Default for Outer {
@@ -180,19 +194,19 @@ fn main_0() -> i32 {
             })
     );
     (*o.borrow_mut()).x = 0;
-    let mut first: i32 = ({ OuterImpl::next(&o.as_pointer()) });
+    let mut first: i32 = ({ Outer::next(o.as_pointer()) });
     assert!((first == 0) && ({ (*o.borrow()).x } == 1));
     let __rhs = ({ (*o.borrow()).inner.a } + ({ bump_1((o.as_pointer())) }));
     (*o.borrow_mut()).x = __rhs;
     assert!(({ (*o.borrow()).x } == 4));
-    ({ OuterImpl::push(&o.as_pointer(), { (*o.borrow()).inner.a }) });
+    ({ Outer::push(o.as_pointer(), { (*o.borrow()).inner.a }) });
     assert!(
         ({
             ((*o.borrow()).v.len() == 1_usize)
                 && ((vec_elem!(o.as_pointer(), v, 0_usize).read()) == 7)
         })
     );
-    assert!((({ OuterImpl::sum(&o.as_pointer(),) }) == 7));
+    assert!((({ Outer::sum(o.as_pointer(),) }) == 7));
     let y: Value<i32> = Rc::new(RefCell::new(0));
     {
         let mut __tmp_1 = {
@@ -249,32 +263,5 @@ fn main_0() -> i32 {
         })
     );
     return 0;
-}
-pub trait OuterImpl {
-    fn next(&self) -> i32;
-    fn sum(&self) -> i32;
-    fn push(&self, k: i32);
-}
-impl OuterImpl for Ptr<Outer> {
-    fn next(&self) -> i32 {
-        return (array_elem!(
-            (*self),
-            buf,
-            field!((*self), x).with_mut(|__v| __v.postfix_inc())
-        )
-        .read());
-    }
-    fn sum(&self) -> i32 {
-        return ((*self).with(|__s| __s.x) + (*self).with(|__s| __s.inner.a));
-    }
-    fn push(&self, mut k: i32) {
-        ({
-            let __tmp_0: Value<i32> = Rc::new(RefCell::new((k + (*self).with(|__s| __s.x))));
-            MoveConstructible::push_moved(
-                &field_ref!((*self), v).as_pointer(),
-                __tmp_0.as_pointer(),
-            )
-        });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

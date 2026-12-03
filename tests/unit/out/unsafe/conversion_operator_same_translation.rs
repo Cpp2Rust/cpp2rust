@@ -13,30 +13,24 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[cpp_into(libc::c_char, to_libcc_char)]
+#[cpp_into(u8, to_u8)]
 pub struct S {
     pub v: i32,
 }
-impl ConversionFunctionUnsafe<libc::c_char, LvalueRefUnsafe<Const<S>>> for S {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<S>>, to: *mut libc::c_char) {
-        let this = unsafe { &*(this.as_ptr() as *const S) };
-        to.write((this.v as libc::c_char));
-        return;
+impl S {
+    pub unsafe fn to_libcc_char(this: *const Self) -> libc::c_char {
+        return ((*this).v as libc::c_char);
+    }
+    pub unsafe fn to_u8(this: *const Self) -> u8 {
+        return ((((*this).v) + (1)) as u8);
     }
 }
-impl ImplicitConversionFunctionUnsafe<libc::c_char, LvalueRefUnsafe<Const<S>>> for S {}
-impl ConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<S>>> for S {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<S>>, to: *mut u8) {
-        let this = unsafe { &*(this.as_ptr() as *const S) };
-        to.write((((this.v) + (1)) as u8));
-        return;
-    }
-}
-impl ImplicitConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<S>>> for S {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -44,27 +38,23 @@ impl ImplicitConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<S>>> for S {}
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[cpp_into(i64, to_i64_1)]
 pub struct T {
     pub v: i32,
 }
 impl T {
-    pub unsafe fn to_i64_2(&self) -> i64 {
-        return (((self.v) + (1)) as i64);
+    pub unsafe fn to_i64_1(this: *const Self) -> i64 {
+        return ((*this).v as i64);
+    }
+    pub unsafe fn to_i64_2(this: *const Self) -> i64 {
+        return ((((*this).v) + (1)) as i64);
     }
 }
-impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<T>>> for T {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<T>>, to: *mut i64) {
-        let this = unsafe { &*(this.as_ptr() as *const T) };
-        to.write((this.v as i64));
-        return;
-    }
-}
-impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<T>>> for T {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -73,38 +63,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 65 };
-    let mut a: libc::c_char = {
-        let mut __v: libc::c_char = (0 as libc::c_char);
-        S::conversion_function(LvalueRefUnsafe::bind(&mut s), &mut __v);
-        __v
-    };
-    let mut b: u8 = {
-        let mut __v: u8 = 0_u8;
-        S::conversion_function(LvalueRefUnsafe::bind(&mut s), &mut __v);
-        __v
-    };
+    let mut a: libc::c_char = (unsafe { S::to_libcc_char(&raw const s) });
+    let mut b: u8 = (unsafe { S::to_u8(&raw const s) });
     assert!(((a as i32) == (('A' as libc::c_char) as i32)));
     assert!(((b as i32) == ((66 as u8) as i32)));
     assert!(
-        ((({
-            let mut __v: libc::c_char = (0 as libc::c_char);
-            S::conversion_function(LvalueRefUnsafe::bind(&mut s), &mut __v);
-            __v
-        } as i32)
-            + ({
-                let mut __v: u8 = 0_u8;
-                S::conversion_function(LvalueRefUnsafe::bind(&mut s), &mut __v);
-                __v
-            } as i32))
+        ((((unsafe { S::to_libcc_char(&raw const s,) }) as i32)
+            + ((unsafe { S::to_u8(&raw const s,) }) as i32))
             == (131))
     );
     let mut t: T = T { v: 3 };
-    let mut c: i64 = {
-        let mut __v: i64 = 0_i64;
-        T::conversion_function(LvalueRefUnsafe::bind(&mut t), &mut __v);
-        __v
-    };
-    let mut d: i64 = (unsafe { T::to_i64_2(&t) });
+    let mut c: i64 = (unsafe { T::to_i64_1(&raw const t) });
+    let mut d: i64 = (unsafe { T::to_i64_2(&raw const t) });
     assert!(((c) == (3_i64)));
     assert!(((d) == (4_i64)));
     return 0;

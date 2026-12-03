@@ -32,8 +32,17 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
+impl p2_condition_variable_created_each_iteration_ConvertsToBool {
+    pub fn construct(this: Ptr<Self>, mut value: i32) {
+        field!(this, value).write(value);
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    pub fn to_bool(this: Ptr<Self>) -> bool {
+        return (this.with(|__s| __s.value) != 0);
+    }
+}
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -106,8 +115,17 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
+impl p2_continue_destroys_condition_variable_ConvertsToBool {
+    pub fn construct(this: Ptr<Self>, mut value: i32) {
+        field!(this, value).write(value);
+        (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    pub fn to_bool(this: Ptr<Self>) -> bool {
+        return (this.with(|__s| __s.value) != 0);
+    }
+}
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

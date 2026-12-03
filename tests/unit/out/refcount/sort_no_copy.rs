@@ -9,59 +9,50 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, Destructible, Swappable,
-)]
-#[constructible_from(i32, construct_1, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable)]
+#[cpp_from(i32, construct_1, value)]
 #[byte_size(4)]
 pub struct Tracked {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<()> for Tracked {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), v).write(0);
+impl Tracked {
+    pub fn construct_1(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
     }
 }
-impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Tracked {
-    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Tracked>>,)) {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
+impl DefaultConstructible for Tracked {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(0);
+    }
+}
+impl CopyConstructible for Tracked {
+    fn copy_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+        field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CopyConstructible for Tracked {}
-impl ConstructibleFrom<(RvalueRef<Self>,)> for Tracked {
-    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Tracked>,)) {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
+impl MoveConstructible for Tracked {
+    fn move_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+        field!(this, v).write(o.with(|__s| __s.v));
     }
 }
-impl MoveConstructible for Tracked {}
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
+    fn copy_assign(this: Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
+        field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return (*this).clone();
+        return (this).clone();
     }
 }
 impl MoveAssignable for Tracked {
-    fn move_assign(this: &Ptr<Self>, o: RvalueRef<Tracked>) -> Ptr<Tracked> {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
-        return (*this).clone();
+    fn move_assign(this: Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
+        field!(this, v).write(o.with(|__s| __s.v));
+        return (this).clone();
     }
 }
 impl CppLess for Tracked {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        operator_lt_1(__lhs.clone(), __rhs.clone())
-    }
-}
-impl CppEq for Tracked {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        !(operator_lt_1(__lhs.clone(), __rhs.clone()))
-            && !(operator_lt_1(__rhs.clone(), __lhs.clone()))
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_1(a.clone(), b.clone())
     }
 }
 impl Default for Tracked {
@@ -69,7 +60,7 @@ impl Default for Tracked {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                <Tracked as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -86,28 +77,27 @@ pub fn greater_2(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    ConstructibleFrom,
+    CppFrom,
     DefaultInitializable,
     Memberwise,
     Swappable,
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
     pub v: i32,
 }
-impl CppLess for MoveOnly {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        operator_lt_3(__lhs.clone(), __rhs.clone())
+impl MoveOnly {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
     }
 }
-impl CppEq for MoveOnly {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        !(operator_lt_3(__lhs.clone(), __rhs.clone()))
-            && !(operator_lt_3(__rhs.clone(), __lhs.clone()))
+impl CppLess for MoveOnly {
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_3(a.clone(), b.clone())
     }
 }
 pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
@@ -123,26 +113,18 @@ pub struct Bag {
     #[byte_size(24)]
     pub items: Vec<Tracked>,
 }
-impl ConstructibleFrom<()> for Bag {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), items).write(Vec::new());
+impl DefaultConstructible for Bag {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, items).write(Vec::new());
     }
 }
 impl CppLess for Bag {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        operator_lt_4(__lhs.clone(), __rhs.clone())
-    }
-}
-impl CppEq for Bag {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        operator_eq_5(__lhs.clone(), __rhs.clone())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_4(a.clone(), b.clone())
     }
 }
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ (*a.upgrade().deref()).items.len() } < { (*b.upgrade().deref()).items.len() });
-}
-pub fn operator_eq_5(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
-    return ({ (*a.upgrade().deref()).items.len() } == { (*b.upgrade().deref()).items.len() });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -152,27 +134,27 @@ fn main_0() -> i32 {
     let arr: Value<Box<[Tracked]>> = Rc::new(RefCell::new(Box::new([
         {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), 3);
+            Tracked::construct_1(__v.as_pointer(), 3);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), 1);
+            Tracked::construct_1(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), 4);
+            Tracked::construct_1(__v.as_pointer(), 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), 1);
+            Tracked::construct_1(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            TrackedImpl::construct_1(&__v.as_pointer(), 5);
+            Tracked::construct_1(__v.as_pointer(), 5);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     ])));
@@ -202,7 +184,7 @@ fn main_0() -> i32 {
         let mut __tmp_1 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), 2);
+                Tracked::construct_1(__v.as_pointer(), 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -212,7 +194,7 @@ fn main_0() -> i32 {
         let mut __tmp_2 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), 7);
+                Tracked::construct_1(__v.as_pointer(), 7);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -222,7 +204,7 @@ fn main_0() -> i32 {
         let mut __tmp_3 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), 1);
+                Tracked::construct_1(__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -232,7 +214,7 @@ fn main_0() -> i32 {
         let mut __tmp_4 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), 8);
+                Tracked::construct_1(__v.as_pointer(), 8);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -330,7 +312,7 @@ fn main_0() -> i32 {
     let bags: Value<Box<[Bag]>> = Rc::new(RefCell::new(Box::new(std::array::from_fn::<_, 3, _>(
         |_| {
             let __v: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-            <Bag as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+            DefaultConstructible::default_constructor(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     ))));
@@ -338,7 +320,7 @@ fn main_0() -> i32 {
         let mut __tmp_9 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), 1);
+                Tracked::construct_1(__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -348,7 +330,7 @@ fn main_0() -> i32 {
         let mut __tmp_10 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), 2);
+                Tracked::construct_1(__v.as_pointer(), 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -358,7 +340,7 @@ fn main_0() -> i32 {
         let mut __tmp_11 = {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), 3);
+                Tracked::construct_1(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -386,7 +368,7 @@ fn main_0() -> i32 {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), 4);
+                Tracked::construct_1(__v.as_pointer(), 4);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         },
@@ -400,7 +382,7 @@ fn main_0() -> i32 {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), 5);
+                Tracked::construct_1(__v.as_pointer(), 5);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         },
@@ -414,7 +396,7 @@ fn main_0() -> i32 {
         {
             {
                 let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-                TrackedImpl::construct_1(&__v.as_pointer(), 6);
+                Tracked::construct_1(__v.as_pointer(), 6);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         },
@@ -439,44 +421,70 @@ fn main_0() -> i32 {
         })
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    assert!(
-        {
-            let mut __tmp_20 = { bag_vec.decay().begin() };
-            let mut __tmp_21 = { bag_vec.decay().end() };
-            let mut __it = (__tmp_20).clone();
-            while __it != __tmp_21 && !CppEq::equal(&__it.iter_deref(), &bags.decay().offset(1)) {
-                __it.iter_inc();
+    assert!(match (
+        Rc::new(RefCell::new({
+            let __it: Value<RandomAccessIterator<Bag>> =
+                Rc::new(RefCell::new(bag_vec.decay().begin()));
+            let __last: Value<RandomAccessIterator<Bag>> =
+                Rc::new(RefCell::new(bag_vec.decay().end()));
+            while <RandomAccessIterator<Bag>>::not_equal(__it.as_pointer(), __last.as_pointer())
+                && !WeaklyEqualityComparableWith::equal(
+                    __it.borrow().iter_deref(),
+                    bags.decay().offset(1).clone(),
+                )
+            {
+                __it.borrow_mut().iter_inc();
             }
-            __it
-        } == bag_vec.decay().begin().iter_add(1_isize)
-    );
-    assert!(
-        {
-            let mut __tmp_22 = { bag_vec.decay().begin() };
-            let mut __tmp_23 = { bag_vec.decay().end() };
-            let mut __best = __tmp_22.clone();
-            if __tmp_22 != __tmp_23 {
-                let mut __it = (__tmp_22).clone();
-                __it.iter_inc();
-                while __it != __tmp_23 {
-                    if CppLess::less(&__best.iter_deref(), &__it.iter_deref()) {
-                        __best = __it.clone();
+            __it.borrow().clone()
+        }))
+        .as_pointer(),
+        Rc::new(RefCell::new(bag_vec.decay().begin().iter_add(1_isize))).as_pointer(),
+    ) {
+        (__tmp_20, __tmp_21) => {
+            WeaklyEqualityComparableWith::equal((__tmp_20).clone(), (__tmp_21).clone())
+        }
+    });
+    assert!(match (
+        Rc::new(RefCell::new({
+            let __it: Value<RandomAccessIterator<Bag>> =
+                Rc::new(RefCell::new(bag_vec.decay().begin()));
+            let __last: Value<RandomAccessIterator<Bag>> =
+                Rc::new(RefCell::new(bag_vec.decay().end()));
+            let mut __best = __it.borrow().clone();
+            if <RandomAccessIterator<Bag>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+                __it.borrow_mut().iter_inc();
+                while <RandomAccessIterator<Bag>>::not_equal(__it.as_pointer(), __last.as_pointer())
+                {
+                    if CppLess::less(__best.iter_deref(), __it.borrow().iter_deref()) {
+                        __best = __it.borrow().clone();
                     }
-                    __it.iter_inc();
+                    __it.borrow_mut().iter_inc();
                 }
             }
             __best
-        } == bag_vec.decay().begin().iter_add(2_isize)
-    );
+        }))
+        .as_pointer(),
+        Rc::new(RefCell::new(bag_vec.decay().begin().iter_add(2_isize))).as_pointer(),
+    ) {
+        (__tmp_22, __tmp_23) => {
+            WeaklyEqualityComparableWith::equal((__tmp_22).clone(), (__tmp_23).clone())
+        }
+    });
     assert!(
-        ((if CppLess::less(&bags.decay().offset(2), &bags.decay().offset(0)) {
+        ((if CppLess::less(
+            bags.decay().offset(2).clone(),
+            bags.decay().offset(0).clone()
+        ) {
             bags.decay().offset(2)
         } else {
             bags.decay().offset(0)
         }) == (bags.decay().offset(0)))
     );
     assert!(
-        ((if CppLess::less(&bags.decay().offset(0), &bags.decay().offset(2)) {
+        ((if CppLess::less(
+            bags.decay().offset(0).clone(),
+            bags.decay().offset(2).clone()
+        ) {
             bags.decay().offset(2)
         } else {
             bags.decay().offset(0)
@@ -507,64 +515,72 @@ fn main_0() -> i32 {
         .borrow())
             == 2)
     );
-    assert!(
-        bag_map
-            .as_pointer()
-            .with(|__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.find(&bags.decay().offset(1)))
-            == bag_map
+    assert!(match (
+        Rc::new(RefCell::new(bag_map.as_pointer().with(
+            |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.find(&bags.decay().offset(1))
+        )))
+        .as_pointer(),
+        Rc::new(RefCell::new(
+            bag_map
                 .as_pointer()
                 .with(|__m: &Map<Bag, (Value<Bag>, Value<i32>)>| __m.end())
-    );
+        ))
+        .as_pointer(),
+    ) {
+        (__tmp_26, __tmp_27) => {
+            WeaklyEqualityComparableWith::equal((__tmp_26).clone(), (__tmp_27).clone())
+        }
+    });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let moves: Value<Vec<MoveOnly>> = Rc::new(RefCell::new(Vec::new()));
-    {
-        let mut __tmp_26 = {
-            {
-                let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveOnlyImpl::construct(&__v.as_pointer(), 3);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        };
-        (*moves.borrow_mut()).push(__tmp_26);
-    };
-    {
-        let mut __tmp_27 = {
-            {
-                let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveOnlyImpl::construct(&__v.as_pointer(), 1);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        };
-        (*moves.borrow_mut()).push(__tmp_27);
-    };
     {
         let mut __tmp_28 = {
             {
                 let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-                MoveOnlyImpl::construct(&__v.as_pointer(), 2);
+                MoveOnly::construct(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         (*moves.borrow_mut()).push(__tmp_28);
     };
     {
-        let mut __tmp_29 = { moves.decay().begin() };
-        let __n = moves.decay().end().iter_distance(&__tmp_29);
+        let mut __tmp_29 = {
+            {
+                let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+                MoveOnly::construct(__v.as_pointer(), 1);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
+        (*moves.borrow_mut()).push(__tmp_29);
+    };
+    {
+        let mut __tmp_30 = {
+            {
+                let __v: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
+                MoveOnly::construct(__v.as_pointer(), 2);
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
+        (*moves.borrow_mut()).push(__tmp_30);
+    };
+    {
+        let mut __tmp_31 = { moves.decay().begin() };
+        let __n = moves.decay().end().iter_distance(&__tmp_31);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_29.iter_at(__x), &__tmp_29.iter_at(__y)));
-        reorder(__order, |__i| __tmp_29.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_31.iter_at(__x), &__tmp_31.iter_at(__y)));
+        reorder(__order, |__i| __tmp_31.iter_at(__i));
     };
     assert!(
         (({ (*moves.borrow())[0_usize].v } == 1) && ({ (*moves.borrow())[1_usize].v } == 2))
             && ({ (*moves.borrow())[2_usize].v } == 3)
     );
     {
-        let mut __tmp_30 = { moves.decay().begin() };
-        let __n = moves.decay().end().iter_distance(&__tmp_30);
+        let mut __tmp_32 = { moves.decay().begin() };
+        let __n = moves.decay().end().iter_distance(&__tmp_32);
         let mut __order: Vec<isize> = (0..__n).collect();
         __order.sort_by(|&__x, &__y| {
-            let __a = __tmp_30.iter_at(__x);
-            let __b = __tmp_30.iter_at(__y);
+            let __a = __tmp_32.iter_at(__x);
+            let __b = __tmp_32.iter_at(__y);
             if FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>) -> bool>::new(
                 |a: Ptr<MoveOnly>, b: Ptr<MoveOnly>| -> bool {
                     {
@@ -589,7 +605,7 @@ fn main_0() -> i32 {
                 std::cmp::Ordering::Equal
             }
         });
-        reorder(__order, |__i| __tmp_30.iter_at(__i));
+        reorder(__order, |__i| __tmp_32.iter_at(__i));
     };
     assert!(
         (({ (*moves.borrow())[0_usize].v } == 3) && ({ (*moves.borrow())[1_usize].v } == 2))
@@ -597,20 +613,9 @@ fn main_0() -> i32 {
     );
     return copies_0.with(|rc| *rc.borrow());
 }
-pub trait MoveOnlyImpl {
-    fn construct(&self, v: i32);
-}
-impl MoveOnlyImpl for Ptr<MoveOnly> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), v).write(v);
-    }
-}
-pub trait TrackedImpl {
-    fn construct_1(&self, v: i32);
-}
-impl TrackedImpl for Ptr<Tracked> {
-    fn construct_1(&self, mut v: i32) {
-        field!((*self), v).write(v);
+impl WeaklyEqualityComparableWith for Bag {
+    fn equal(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
+        return ({ (*a.upgrade().deref()).items.len() } == { (*b.upgrade().deref()).items.len() });
     }
 }
 pub fn __cpp2rust_init_globals() {

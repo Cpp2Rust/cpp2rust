@@ -25,7 +25,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct S {}
 impl Destructible for S {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
@@ -137,8 +137,8 @@ pub struct EmptyBody {
     pub s: S,
 }
 impl Destructible for EmptyBody {
-    fn destroy(this: &Ptr<Self>) {
-        Destructible::destroy(&field_ptr!(this, s));
+    fn destroy(this: Ptr<Self>) {
+        Destructible::destroy(field_ptr!(this, s));
     }
 }
 #[derive(
@@ -160,7 +160,7 @@ pub struct Templated_char_ {
     pub v: i8,
 }
 impl Destructible for Templated_char_ {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         global_0.with(|rc| {
             *rc.borrow_mut() = {
                 ((global_0.with(|rc| *rc.borrow()) as usize)
@@ -188,7 +188,7 @@ pub struct Templated_int_ {
     pub v: i32,
 }
 impl Destructible for Templated_int_ {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         global_0.with(|rc| {
             *rc.borrow_mut() = {
                 ((global_0.with(|rc| *rc.borrow()) as usize)
@@ -216,7 +216,7 @@ pub struct Copied {
     pub v: i32,
 }
 impl Destructible for Copied {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
@@ -246,10 +246,10 @@ pub struct Tagged {
     pub tag: i32,
 }
 impl Destructible for Tagged {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*order_1.with(Value::clone).borrow_mut())
             [((*order_count_2.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            (*this).with(|__s| __s.tag);
+            this.with(|__s| __s.tag);
     }
 }
 #[derive(
@@ -294,57 +294,57 @@ fn main_0() -> i32 {
     {
         let s: Value<S> = Rc::new(RefCell::new(<S>::default_constructed()));
         let _dtor_s =
-            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 1));
     {
         let s: Value<S> = Rc::new(RefCell::new(<S>::default_constructed()));
         let _dtor_s =
-            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 2));
     {
         let d: Value<Defaulted> = Rc::new(RefCell::new(<Defaulted>::default_constructed()));
         let _dtor_d =
-            std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 3));
     {
         let o: Value<Outer> = Rc::new(RefCell::new(<Outer>::default_constructed()));
         let _dtor_o =
-            std::mem::DropGuard::new(o.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(o.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 4));
     {
         let am: Value<ArrayMember> = Rc::new(RefCell::new(<ArrayMember>::default_constructed()));
         let _dtor_am =
-            std::mem::DropGuard::new(am.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(am.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 7));
     {
         let e: Value<EmptyBody> = Rc::new(RefCell::new(<EmptyBody>::default_constructed()));
         let _dtor_e =
-            std::mem::DropGuard::new(e.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(e.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 8));
     {
         let tc: Value<Templated_char_> =
             Rc::new(RefCell::new(<Templated_char_>::default_constructed()));
         let _dtor_tc =
-            std::mem::DropGuard::new(tc.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(tc.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let ti: Value<Templated_int_> =
             Rc::new(RefCell::new(<Templated_int_>::default_constructed()));
         let _dtor_ti =
-            std::mem::DropGuard::new(ti.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(ti.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 13));
     {
         let a: Value<Copied> = Rc::new(RefCell::new(Copied { v: 5 }));
         let _dtor_a =
-            std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(a.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         let b: Value<Copied> = Rc::new(RefCell::new((*a.borrow()).clone()));
         let _dtor_b =
-            std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!(({ (*b.borrow()).v } == 5));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == 15));
@@ -357,7 +357,7 @@ fn main_0() -> i32 {
             third: Tagged { tag: 3 },
         }));
         let _dtor_o =
-            std::mem::DropGuard::new(o.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(o.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((order_count_2.with(|rc| *rc.borrow()) == 3));
     assert!(
@@ -382,7 +382,7 @@ fn main_0() -> i32 {
     {
         let cs: Value<S> = Rc::new(RefCell::new(<S>::default_constructed()));
         let _dtor_cs =
-            std::mem::DropGuard::new(cs.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(cs.clone(), |__p| Destructible::destroy(__p.as_pointer()));
     }
     assert!((global_0.with(|rc| *rc.borrow()) == (before + 1)));
     return 0;

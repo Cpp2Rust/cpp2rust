@@ -38,18 +38,18 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[constructible_from(Option<unsafe fn(bool ,) -> u64 > , construct, ptr)]
+#[cpp_from(Option<unsafe fn(bool ,) -> u64 > , construct, ptr)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: Option<unsafe fn(bool) -> u64>,
 }
 impl HashHolder_unsigned_long__ptr__bool__ {
-    pub unsafe fn construct(&mut self, h: *const Option<unsafe fn(bool) -> u64>) {
-        (&raw mut self.h).write((*h));
+    pub unsafe fn construct(this: *mut Self, h: *const Option<unsafe fn(bool) -> u64>) {
+        (&raw mut (*this).h).write((*h));
     }
 }
 pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });

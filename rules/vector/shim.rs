@@ -41,7 +41,7 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyAssignable for Ve
 
 // Pushes to v an element that construct constructs in place from src, which
 // may point into v, and so into the storage that the push reallocates.
-unsafe fn push_constructed<T>(v: &mut Vec<T>, src: *mut T, construct: impl FnOnce(&mut T, *mut T)) {
+unsafe fn push_constructed<T>(v: &mut Vec<T>, src: *mut T, construct: impl FnOnce(*mut T, *mut T)) {
     let len = v.len();
     let size = std::mem::size_of::<T>();
     let offset = (src as usize).wrapping_sub(v.as_ptr() as usize);
@@ -52,7 +52,7 @@ unsafe fn push_constructed<T>(v: &mut Vec<T>, src: *mut T, construct: impl FnOnc
         None => src,
     };
     unsafe {
-        construct(&mut *v.as_mut_ptr().add(len), src);
+        construct(v.as_mut_ptr().add(len), src);
         v.set_len(len + 1);
     }
 }

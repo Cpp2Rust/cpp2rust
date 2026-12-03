@@ -35,41 +35,45 @@ fn main_0() -> i32 {
                     let mut receiver: Ptr<Vec<Vec<i32>>> =
                         ({ select_rows_0((rows.as_pointer()), (calls.as_pointer())) });
                     {
-                        let mut __tmp_2 = {
+                        let mut __tmp_0 = {
                             {
-                                let mut __tmp_0 = { rows.decay().offset(0_usize).decay() };
-                                let mut __tmp_1 =
-                                    { rows.decay().offset(0_usize).decay().offset((3) as isize) };
                                 let mut __v = Vec::new();
-                                let mut __it = (__tmp_0).clone();
-                                while __it != __tmp_1 {
-                                    __v.push((__it.iter_deref().read()));
-                                    __it.iter_inc();
+                                let __it: Value<Ptr<i32>> =
+                                    Rc::new(RefCell::new(rows.decay().offset(0_usize).decay()));
+                                let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(
+                                    rows.decay().offset(0_usize).decay().offset((3) as isize),
+                                ));
+                                while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer())
+                                {
+                                    __v.push((__it.borrow().iter_deref().read()));
+                                    __it.borrow_mut().iter_inc();
                                 }
                                 __v
                             }
                         };
-                        receiver.with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__tmp_2))
+                        receiver.with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__tmp_0))
                     };
                 } else {
                     {
-                        let mut __tmp_3 =
+                        let mut __tmp_1 =
                             { ({ select_rows_0((rows.as_pointer()), (calls.as_pointer())) }) };
-                        let mut __tmp_6 = {
+                        let mut __tmp_2 = {
                             {
-                                let mut __tmp_4 = { rows.decay().offset(0_usize).decay() };
-                                let mut __tmp_5 =
-                                    { rows.decay().offset(0_usize).decay().offset((3) as isize) };
                                 let mut __v = Vec::new();
-                                let mut __it = (__tmp_4).clone();
-                                while __it != __tmp_5 {
-                                    __v.push((__it.iter_deref().read()));
-                                    __it.iter_inc();
+                                let __it: Value<Ptr<i32>> =
+                                    Rc::new(RefCell::new(rows.decay().offset(0_usize).decay()));
+                                let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(
+                                    rows.decay().offset(0_usize).decay().offset((3) as isize),
+                                ));
+                                while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer())
+                                {
+                                    __v.push((__it.borrow().iter_deref().read()));
+                                    __it.borrow_mut().iter_inc();
                                 }
                                 __v
                             }
                         };
-                        __tmp_3.with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__tmp_6))
+                        __tmp_1.with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__tmp_2))
                     };
                 }
                 printf!(

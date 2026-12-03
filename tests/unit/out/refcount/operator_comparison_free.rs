@@ -24,37 +24,26 @@ pub struct S {
     pub v: i32,
 }
 impl CppLess for S {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        operator_lt_0(__lhs.clone(), __rhs.clone())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_0(a.clone(), b.clone())
     }
-}
-impl CppEq for S {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        operator_eq_1(__lhs.clone(), __rhs.clone())
-    }
-}
-pub fn operator_eq_1(a: Ptr<S>, b: Ptr<S>) -> bool {
-    return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
-}
-pub fn operator_ne_2(a: Ptr<S>, b: Ptr<S>) -> bool {
-    return ({ a.with(|__s| __s.v) } != { b.with(|__s| __s.v) });
 }
 pub fn operator_lt_0(a: Ptr<S>, b: Ptr<S>) -> bool {
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
-pub fn operator_gt_3(a: Ptr<S>, b: Ptr<S>) -> bool {
+pub fn operator_gt_1(a: Ptr<S>, b: Ptr<S>) -> bool {
     return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
-pub fn operator_le_4(a: Ptr<S>, b: Ptr<S>) -> bool {
+pub fn operator_le_2(a: Ptr<S>, b: Ptr<S>) -> bool {
     return ({ a.with(|__s| __s.v) } <= { b.with(|__s| __s.v) });
 }
-pub fn operator_ge_5(a: Ptr<S>, b: Ptr<S>) -> bool {
+pub fn operator_ge_3(a: Ptr<S>, b: Ptr<S>) -> bool {
     return ({ a.with(|__s| __s.v) } >= { b.with(|__s| __s.v) });
 }
-pub fn operator_lt_6(a: Ptr<S>, mut b: i32) -> bool {
+pub fn operator_lt_4(a: Ptr<S>, mut b: i32) -> bool {
     return ({ a.with(|__s| __s.v) } < { b });
 }
-pub fn operator_lt_7(mut a: i32, b: Ptr<S>) -> bool {
+pub fn operator_lt_5(mut a: i32, b: Ptr<S>) -> bool {
     return ({ a } < { b.with(|__s| __s.v) });
 }
 #[derive(
@@ -75,25 +64,20 @@ pub struct V {
     pub v: i32,
 }
 impl CppLess for V {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        operator_lt_8(__lhs.read(), __rhs.read())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_7(a.read(), b.read())
     }
 }
-impl CppEq for V {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
-        operator_eq_9(__lhs.read(), __rhs.read())
-    }
-}
-pub fn operator_eq_9(mut a: V, mut b: V) -> bool {
+pub fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return (a.v == b.v);
 }
-pub fn operator_ne_10(mut a: V, mut b: V) -> bool {
+pub fn operator_ne_6(mut a: V, mut b: V) -> bool {
     return (a.v != b.v);
 }
-pub fn operator_lt_8(mut a: V, mut b: V) -> bool {
+pub fn operator_lt_7(mut a: V, mut b: V) -> bool {
     return (a.v < b.v);
 }
-pub fn operator_gt_11(mut a: V, mut b: V) -> bool {
+pub fn operator_gt_9(mut a: V, mut b: V) -> bool {
     return (a.v > b.v);
 }
 pub fn main() {
@@ -104,23 +88,39 @@ fn main_0() -> i32 {
     let mut x: V = V { v: 1 };
     let mut y: V = V { v: 2 };
     let mut z: V = V { v: 1 };
-    assert!(({ operator_eq_9(x, z,) }));
-    assert!(({ operator_ne_10(x, y,) }));
-    assert!(({ operator_lt_8(x, y,) }));
-    assert!(({ operator_gt_11(y, x,) }));
-    assert!(!({ operator_lt_8(y, x,) }));
+    assert!(({ operator_eq_8(x, z,) }));
+    assert!(({ operator_ne_6(x, y,) }));
+    assert!(({ operator_lt_7(x, y,) }));
+    assert!(({ operator_gt_9(y, x,) }));
+    assert!(!({ operator_lt_7(y, x,) }));
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     let c: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
-    assert!(({ operator_eq_1(a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ operator_ne_2(a.as_pointer(), b.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::equal(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ WeaklyEqualityComparableWith::not_equal(a.as_pointer(), b.as_pointer(),) }));
     assert!(({ operator_lt_0(a.as_pointer(), b.as_pointer(),) }));
-    assert!(({ operator_gt_3(b.as_pointer(), a.as_pointer(),) }));
-    assert!(({ operator_le_4(a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ operator_ge_5(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ operator_gt_1(b.as_pointer(), a.as_pointer(),) }));
+    assert!(({ operator_le_2(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ operator_ge_3(a.as_pointer(), c.as_pointer(),) }));
     assert!(!({ operator_lt_0(b.as_pointer(), a.as_pointer(),) }));
-    assert!(({ operator_lt_6(a.as_pointer(), 5,) }));
-    assert!(({ operator_lt_7(0, a.as_pointer(),) }));
+    assert!(({ operator_lt_4(a.as_pointer(), 5,) }));
+    assert!(({ operator_lt_5(0, a.as_pointer(),) }));
     return 0;
+}
+impl WeaklyEqualityComparableWith for S {
+    fn equal(a: Ptr<S>, b: Ptr<S>) -> bool {
+        return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
+    }
+    fn not_equal(a: Ptr<S>, b: Ptr<S>) -> bool {
+        return ({ a.with(|__s| __s.v) } != { b.with(|__s| __s.v) });
+    }
+}
+impl WeaklyEqualityComparableWith for V {
+    fn not_equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_ne_6(a.read(), b.read())
+    }
+    fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_eq_8(a.read(), b.read())
+    }
 }
 pub fn __cpp2rust_init_globals() {}

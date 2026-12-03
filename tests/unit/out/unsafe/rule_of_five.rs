@@ -11,26 +11,22 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
-    DefaultConstructibleUnsafe,
-    SwappableUnsafe,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultConstructibleUnsafe, SwappableUnsafe,
 )]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 pub struct Buffer {
     pub data: [i32; 4],
     pub size: i32,
 }
 impl Buffer {
-    pub unsafe fn construct(&mut self, mut size: i32) {
-        (&raw mut self.data).write([0_i32; 4]);
-        (&raw mut self.size).write(size);
+    pub unsafe fn construct(this: *mut Self, mut size: i32) {
+        (&raw mut (*this).data).write([0_i32; 4]);
+        (&raw mut (*this).size).write(size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    self.data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
+                    (*this).data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
                 }
                 i.prefix_inc();
             }
@@ -39,20 +35,19 @@ impl Buffer {
     }
 }
 impl DestructibleUnsafe for Buffer {
-    unsafe fn destroy(&mut self) {
+    unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
     }
 }
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Buffer {
-    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Buffer>>,)) {
-        let o = (o.as_ptr() as *const Buffer);
-        (&raw mut self.data).write([0_i32; 4]);
-        (&raw mut self.size).write((*o).size);
+impl CopyConstructibleUnsafe for Buffer {
+    unsafe fn copy_constructor(this: *mut Self, o: *const Buffer) {
+        (&raw mut (*this).data).write([0_i32; 4]);
+        (&raw mut (*this).size).write((*o).size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    self.data[(i) as usize] = (*o).data[(i) as usize];
+                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
                 }
                 i.prefix_inc();
             }
@@ -61,17 +56,15 @@ impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Buffer {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
     }
 }
-impl CopyConstructibleUnsafe for Buffer {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Buffer {
-    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Buffer>,)) {
-        let o = (o.as_ptr() as *mut Buffer);
-        (&raw mut self.data).write([0_i32; 4]);
-        (&raw mut self.size).write((*o).size);
+impl MoveConstructibleUnsafe for Buffer {
+    unsafe fn move_constructor(this: *mut Self, o: *mut Buffer) {
+        (&raw mut (*this).data).write([0_i32; 4]);
+        (&raw mut (*this).size).write((*o).size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    self.data[(i) as usize] = (*o).data[(i) as usize];
+                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
                     (*o).data[(i) as usize] = -1_i32;
                 }
                 i.prefix_inc();
@@ -82,39 +75,36 @@ impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Buffer {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)).prefix_inc();
     }
 }
-impl MoveConstructibleUnsafe for Buffer {}
 impl CopyAssignableUnsafe for Buffer {
-    unsafe fn copy_assign(&mut self, o: LvalueRefUnsafe<Const<Buffer>>) -> *mut Buffer {
-        let o = (o.as_ptr() as *const Buffer);
-        if (((self as *mut Buffer).cast_const()) == (o)) {
-            return &mut (*(self as *mut Buffer));
+    unsafe fn copy_assign(this: *mut Self, o: *const Buffer) -> *mut Buffer {
+        if (((this).cast_const()) == (o)) {
+            return &mut (*this);
         }
-        self.size = (*o).size;
+        (*this).size = (*o).size;
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    self.data[(i) as usize] = (*o).data[(i) as usize];
+                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
                 }
                 i.prefix_inc();
             }
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
-        return &mut (*(self as *mut Buffer));
+        return &mut (*this);
     }
 }
 impl MoveAssignableUnsafe for Buffer {
-    unsafe fn move_assign(&mut self, o: RvalueRefUnsafe<Buffer>) -> *mut Buffer {
-        let o = (o.as_ptr() as *mut Buffer);
-        if ((self as *mut Buffer) == (o)) {
-            return &mut (*(self as *mut Buffer));
+    unsafe fn move_assign(this: *mut Self, o: *mut Buffer) -> *mut Buffer {
+        if ((this) == (o)) {
+            return &mut (*this);
         }
-        self.size = (*o).size;
+        (*this).size = (*o).size;
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    self.data[(i) as usize] = (*o).data[(i) as usize];
+                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
                     (*o).data[(i) as usize] = -1_i32;
                 }
                 i.prefix_inc();
@@ -122,15 +112,12 @@ impl MoveAssignableUnsafe for Buffer {
         }
         (*o).size = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)).prefix_inc();
-        return &mut (*(self as *mut Buffer));
+        return &mut (*this);
     }
 }
-pub unsafe fn make_3(this: *mut Buffer, mut size: i32) {
+pub unsafe fn make_3(__return: *mut Buffer, mut size: i32) {
     object_unsafe!(b, Buffer(size));
-    <Buffer as ConstructibleFromUnsafe<(RvalueRefUnsafe<Buffer>,)>>::constructor(
-        &mut *this,
-        (RvalueRefUnsafe::bind(&mut b),),
-    );
+    ConstructFromUnsafe::construct_from(__return, Moved(&mut b));
     return;
 }
 pub fn main() {
@@ -142,7 +129,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         object_unsafe!(a, Buffer(4));
-        object_unsafe!(b, Buffer, LvalueRefUnsafe::bind(&a));
+        object_unsafe!(b, Buffer, &a);
         assert!(
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1)))
@@ -150,7 +137,7 @@ unsafe fn main_0() -> i32 {
         );
         b.data[(0) as usize] = 100;
         assert!(((a.data[(0) as usize]) == (0)));
-        object_unsafe!(c, Buffer, RvalueRefUnsafe::bind(&mut a));
+        object_unsafe!(c, Buffer, Moved(&mut a));
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (1))
@@ -166,14 +153,14 @@ unsafe fn main_0() -> i32 {
             (((d.size) == (4)) && ((d.data[(0) as usize]) == (100)))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2))
         );
-        assign_unsafe!(d = RvalueRefUnsafe(c));
+        assign_unsafe!(d = Moved(c));
         assert!(
             (((d.data[(0) as usize]) == (0)) && ((c.size) == (0)))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3))
         );
         (unsafe {
             let _o: *mut Buffer = &mut d;
-            assign_unsafe!(d = RvalueRefUnsafe(*_o))
+            assign_unsafe!(d = Moved(*_o))
         });
         assert!(
             ((d.size) == (4)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3))

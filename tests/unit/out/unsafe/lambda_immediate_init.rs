@@ -15,10 +15,10 @@ pub struct S {
     pub j: i32,
     pub k: i32,
 }
-impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.j).write(10);
-        (&raw mut self.k).write(
+impl DefaultConstructibleUnsafe for S {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).j).write(10);
+        (&raw mut (*this).k).write(
             ((unsafe {
                 FnPtr::<fn() -> i32>::new(|| -> i32 {
                     unsafe {

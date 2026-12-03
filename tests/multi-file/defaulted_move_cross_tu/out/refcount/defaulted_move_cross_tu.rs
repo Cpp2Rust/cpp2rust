@@ -28,6 +28,17 @@ pub struct S {
     #[array_len(2)]
     pub n: Box<[i32]>,
 }
+impl S {
+    pub fn construct(this: Ptr<Self>, x: i32) {
+        let x: Value<i32> = Rc::new(RefCell::new(x));
+        field!(this, v).write(
+            (0..({ ((*x.borrow()) as usize) }))
+                .map(|_| copy_constructed(x.as_pointer().clone()))
+                .collect(),
+        );
+        field!(this, n).write(Box::new([(*x.borrow()), ((*x.borrow()) + 1)]));
+    }
+}
 impl Default for S {
     fn default() -> Self {
         { <S>::zero_init() }
@@ -74,7 +85,7 @@ fn main_0() -> i32 {
     let t: Value<T> = Rc::new(RefCell::new(T {
         v: Vec::from([1, 2]),
     }));
-    assert!((({ TImpl::size(&t.as_pointer(),) }) == 2));
+    assert!((({ T::size(t.as_pointer(),) }) == 2));
     return 0;
 }
 pub fn shuffle_1(mut x: i32) -> i32 {
@@ -89,31 +100,9 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     object!(w, T);
     assign!(w = RvalueRef(u));
     assert!(
-        ((({ TImpl::size(&t.as_pointer(),) }) == 0) && (({ TImpl::size(&u.as_pointer(),) }) == 0))
-            && (({ TImpl::size(&w.as_pointer(),) }) == 1)
+        ((({ T::size(t.as_pointer(),) }) == 0) && (({ T::size(u.as_pointer(),) }) == 0))
+            && (({ T::size(w.as_pointer(),) }) == 1)
     );
     return ({ sum_0(c.as_pointer()) });
-}
-pub trait SImpl {
-    fn construct(&self, x: i32);
-}
-impl SImpl for Ptr<S> {
-    fn construct(&self, x: i32) {
-        let x: Value<i32> = Rc::new(RefCell::new(x));
-        field!((*self), v).write(
-            (0..({ ((*x.borrow()) as usize) }))
-                .map(|_| copy_constructed(x.as_pointer().clone()))
-                .collect(),
-        );
-        field!((*self), n).write(Box::new([(*x.borrow()), ((*x.borrow()) + 1)]));
-    }
-}
-pub trait TImpl {
-    fn size(&self) -> i32;
-}
-impl TImpl for Ptr<T> {
-    fn size(&self) -> i32 {
-        return (((*(*self).upgrade().deref()).v.len()) as i32);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

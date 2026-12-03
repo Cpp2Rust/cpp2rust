@@ -23,8 +23,8 @@ pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.value).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).value).write(v);
     }
 }
 #[repr(C)]
@@ -39,17 +39,15 @@ impl Degrees {
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[cpp_into(i64, to_i64)]
 pub struct Reading {
     pub raw_: i32,
 }
-impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Reading>>> for Reading {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Reading>>, to: *mut i64) {
-        let this = unsafe { &*(this.as_ptr() as *const Reading) };
-        to.write(((this.raw_ as i64) * (10_i64)));
-        return;
+impl Reading {
+    pub unsafe fn to_i64(this: *const Self) -> i64 {
+        return (((*this).raw_ as i64) * (10_i64));
     }
 }
-impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Reading>>> for Reading {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -62,7 +60,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while __it != __tmp_0 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_0) {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -77,7 +75,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while __it != __tmp_1 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1) {
             __v.push(((*__it.iter_deref()) as u64));
             __it.iter_inc();
         }
@@ -92,7 +90,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while __it != __tmp_2 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_2) {
             __v.push(((*__it.iter_deref()) as i32));
             __it.iter_inc();
         }
@@ -105,7 +103,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_3 = { src1.as_ptr().add(src1.len()) };
         let mut __v = Vec::new();
         let mut __it = src1.as_ptr();
-        while __it != __tmp_3 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_3) {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -129,7 +127,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_5 = { start.offset((len) as isize) };
         let mut __v = Vec::new();
         let mut __it = start;
-        while __it != __tmp_5 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_5) {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -164,7 +162,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_10 = { m.end() };
         let mut __v = Vec::new();
         let mut __it = (__tmp_9).clone();
-        while __it != __tmp_10 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_10) {
             __v.push(<(i32, i32) as CppFromUnsafe<(i32, i32)>>::cpp_from(
                 __it.iter_deref(),
             ));
@@ -184,7 +182,7 @@ unsafe fn main_0() -> i32 {
             __tmp_11.iter_distance(&UnsafeRandomAccessIterator::Vec(v6.as_mut_ptr())) as usize;
         let mut __tmp = Vec::new();
         let mut __it = (__tmp_12).clone();
-        while __it != __tmp_13 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_13) {
             __tmp.push(<(i32, i32) as CppFromUnsafe<(i32, i32)>>::cpp_from(
                 __it.iter_deref(),
             ));
@@ -202,7 +200,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_14 = { ints.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = ints.as_mut_ptr();
-        while __it != __tmp_14 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_14) {
             __v.push(<Degrees as CppFromUnsafe<i32>>::cpp_from(__it.iter_deref()));
             __it.iter_inc();
         }
@@ -214,7 +212,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_15 = { readings.as_mut_ptr().offset((2) as isize) };
         let mut __v = Vec::new();
         let mut __it = readings.as_mut_ptr();
-        while __it != __tmp_15 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_15) {
             __v.push(<i64 as CppFromUnsafe<Reading>>::cpp_from(__it.iter_deref()));
             __it.iter_inc();
         }

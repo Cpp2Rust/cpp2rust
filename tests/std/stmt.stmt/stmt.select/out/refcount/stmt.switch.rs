@@ -53,6 +53,12 @@ impl LifetimeTracked {
             }
         });
     }
+    pub fn use_(this: Ptr<Self>) {
+        field!(this, uses).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+    }
 }
 impl ConstructibleFrom<()> for LifetimeTracked {
     fn constructor(this: &Ptr<Self>, _: ()) {
@@ -69,7 +75,7 @@ impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
 }
 impl CopyConstructible for LifetimeTracked {}
 impl Destructible for LifetimeTracked {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -124,7 +130,7 @@ impl
 {
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -135,7 +141,7 @@ pub fn test_7() {
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt { value: 2 },
             ));
         let _dtor_selector = std::mem::DropGuard::new(selector.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
+            Destructible::destroy(__p.as_pointer())
         });
         'switch: {
             match {
@@ -178,7 +184,7 @@ pub fn test_10() {
             match { selector } {
                 __v if __v == 2 => {
                     (*matching_case_runs_8.with(Value::clone).borrow_mut()).prefix_inc();
-                    ({ LifetimeTrackedImpl::use_(&guard.as_pointer()) });
+                    ({ LifetimeTracked::use_(guard.as_pointer()) });
                     assert!(({ (*guard.borrow()).uses } == 1));
                     assert!((selector == 2));
                     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));

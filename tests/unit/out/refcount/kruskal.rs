@@ -125,11 +125,114 @@ pub struct DisjointSet {
     #[offset(16)]
     pub n: i32,
 }
-impl ConstructibleFrom<()> for DisjointSet {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), rank).write(None);
-        field!((*this), parent).write(None);
-        field!((*this), n).write(0_i32);
+impl DisjointSet {
+    pub fn makeSet(this: Ptr<Self>) {
+        {
+            let mut i: i32 = 0;
+            'loop_: while (i < this.with(|__s| __s.n)) {
+                'for_body: {
+                    this.with(|__s| __s.parent.clone())
+                        .decay()
+                        .offset((i as usize))
+                        .write(i);
+                    this.with(|__s| __s.rank.clone())
+                        .decay()
+                        .offset((i as usize))
+                        .write(1);
+                }
+                i.postfix_inc();
+            }
+        }
+    }
+    pub fn find(this: Ptr<Self>, mut x: i32) -> i32 {
+        if ((this
+            .with(|__s| __s.parent.clone())
+            .decay()
+            .offset((x as usize))
+            .read())
+            != x)
+        {
+            let __rhs = ({
+                DisjointSet::find(
+                    this.clone(),
+                    (this
+                        .with(|__s| __s.parent.clone())
+                        .decay()
+                        .offset((x as usize))
+                        .read()),
+                )
+            });
+            this.with(|__s| __s.parent.clone())
+                .decay()
+                .offset((x as usize))
+                .write(__rhs);
+        }
+        return (this
+            .with(|__s| __s.parent.clone())
+            .decay()
+            .offset((x as usize))
+            .read());
+    }
+    pub fn merge(this: Ptr<Self>, mut x: i32, mut y: i32) {
+        let mut xset: i32 = ({ DisjointSet::find(this.clone(), x) });
+        let mut yset: i32 = ({ DisjointSet::find(this.clone(), y) });
+        if (xset == yset) {
+            return;
+        }
+        if ((this
+            .with(|__s| __s.rank.clone())
+            .decay()
+            .offset((xset as usize))
+            .read())
+            < (this
+                .with(|__s| __s.rank.clone())
+                .decay()
+                .offset((yset as usize))
+                .read()))
+        {
+            this.with(|__s| __s.parent.clone())
+                .decay()
+                .offset((xset as usize))
+                .write(yset);
+        } else if ((this
+            .with(|__s| __s.rank.clone())
+            .decay()
+            .offset((xset as usize))
+            .read())
+            > (this
+                .with(|__s| __s.rank.clone())
+                .decay()
+                .offset((yset as usize))
+                .read()))
+        {
+            this.with(|__s| __s.parent.clone())
+                .decay()
+                .offset((yset as usize))
+                .write(xset);
+        } else {
+            this.with(|__s| __s.parent.clone())
+                .decay()
+                .offset((yset as usize))
+                .write(xset);
+            this.with(|__s| __s.rank.clone())
+                .decay()
+                .offset((xset as usize))
+                .write(
+                    ((this
+                        .with(|__s| __s.rank.clone())
+                        .decay()
+                        .offset((xset as usize))
+                        .read())
+                        + 1),
+                );
+        }
+    }
+}
+impl DefaultConstructible for DisjointSet {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, rank).write(None);
+        field!(this, parent).write(None);
+        field!(this, n).write(0_i32);
     }
 }
 #[derive(
@@ -146,11 +249,11 @@ pub struct Graph {
     #[offset(12)]
     pub E: i32,
 }
-impl ConstructibleFrom<()> for Graph {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), edges).write(None);
-        field!((*this), V).write(0_i32);
-        field!((*this), E).write(0_i32);
+impl DefaultConstructible for Graph {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, edges).write(None);
+        field!(this, V).write(0_i32);
+        field!(this, E).write(0_i32);
     }
 }
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
@@ -168,7 +271,7 @@ pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
         ))),
         n: graph.with(|__s| __s.V),
     }));
-    ({ DisjointSetImpl::makeSet(&set.as_pointer()) });
+    ({ DisjointSet::makeSet(set.as_pointer()) });
     let mut total_weight: f64 = 0_f64;
     {
         let mut i: i32 = 0;
@@ -189,10 +292,10 @@ pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
                     .decay()
                     .offset((i as usize))
                     .with(|__s| __s.weight);
-                if (({ DisjointSetImpl::find(&set.as_pointer(), x) })
-                    != ({ DisjointSetImpl::find(&set.as_pointer(), y) }))
+                if (({ DisjointSet::find(set.as_pointer(), x) })
+                    != ({ DisjointSet::find(set.as_pointer(), y) }))
                 {
-                    ({ DisjointSetImpl::merge(&set.as_pointer(), x, y) });
+                    ({ DisjointSet::merge(set.as_pointer(), x, y) });
                     total_weight += w;
                 }
             }
@@ -260,120 +363,5 @@ fn main_0() -> i32 {
     let mut total_weight: f64 = ({ MSTKruskal_2(graph.as_pointer()) });
     assert!((total_weight == 19_f64));
     return 0;
-}
-pub trait DisjointSetImpl {
-    fn makeSet(&self);
-    fn find(&self, x: i32) -> i32;
-    fn merge(&self, x: i32, y: i32);
-}
-impl DisjointSetImpl for Ptr<DisjointSet> {
-    fn makeSet(&self) {
-        {
-            let mut i: i32 = 0;
-            'loop_: while (i < (*self).with(|__s| __s.n)) {
-                'for_body: {
-                    (*self)
-                        .with(|__s| __s.parent.clone())
-                        .decay()
-                        .offset((i as usize))
-                        .write(i);
-                    (*self)
-                        .with(|__s| __s.rank.clone())
-                        .decay()
-                        .offset((i as usize))
-                        .write(1);
-                }
-                i.postfix_inc();
-            }
-        }
-    }
-    fn find(&self, mut x: i32) -> i32 {
-        if (((*self)
-            .with(|__s| __s.parent.clone())
-            .decay()
-            .offset((x as usize))
-            .read())
-            != x)
-        {
-            let __rhs = ({
-                DisjointSetImpl::find(
-                    self,
-                    ((*self)
-                        .with(|__s| __s.parent.clone())
-                        .decay()
-                        .offset((x as usize))
-                        .read()),
-                )
-            });
-            (*self)
-                .with(|__s| __s.parent.clone())
-                .decay()
-                .offset((x as usize))
-                .write(__rhs);
-        }
-        return ((*self)
-            .with(|__s| __s.parent.clone())
-            .decay()
-            .offset((x as usize))
-            .read());
-    }
-    fn merge(&self, mut x: i32, mut y: i32) {
-        let mut xset: i32 = ({ DisjointSetImpl::find(self, x) });
-        let mut yset: i32 = ({ DisjointSetImpl::find(self, y) });
-        if (xset == yset) {
-            return;
-        }
-        if (((*self)
-            .with(|__s| __s.rank.clone())
-            .decay()
-            .offset((xset as usize))
-            .read())
-            < ((*self)
-                .with(|__s| __s.rank.clone())
-                .decay()
-                .offset((yset as usize))
-                .read()))
-        {
-            (*self)
-                .with(|__s| __s.parent.clone())
-                .decay()
-                .offset((xset as usize))
-                .write(yset);
-        } else if (((*self)
-            .with(|__s| __s.rank.clone())
-            .decay()
-            .offset((xset as usize))
-            .read())
-            > ((*self)
-                .with(|__s| __s.rank.clone())
-                .decay()
-                .offset((yset as usize))
-                .read()))
-        {
-            (*self)
-                .with(|__s| __s.parent.clone())
-                .decay()
-                .offset((yset as usize))
-                .write(xset);
-        } else {
-            (*self)
-                .with(|__s| __s.parent.clone())
-                .decay()
-                .offset((yset as usize))
-                .write(xset);
-            (*self)
-                .with(|__s| __s.rank.clone())
-                .decay()
-                .offset((xset as usize))
-                .write(
-                    (((*self)
-                        .with(|__s| __s.rank.clone())
-                        .decay()
-                        .offset((xset as usize))
-                        .read())
-                        + 1),
-                );
-        }
-    }
 }
 pub fn __cpp2rust_init_globals() {}

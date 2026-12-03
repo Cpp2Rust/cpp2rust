@@ -24,9 +24,9 @@ pub struct p13_3_member_reads_earlier_member_Pair {
     pub second: i32,
 }
 impl p13_3_member_reads_earlier_member_Pair {
-    pub unsafe fn construct(&mut self, mut first: i32) {
-        (&raw mut self.first).write(first);
-        (&raw mut self.second).write(((self.first) + (1)));
+    pub unsafe fn construct(this: *mut Self, mut first: i32) {
+        (&raw mut (*this).first).write(first);
+        (&raw mut (*this).second).write((((*this).first) + (1)));
     }
 }
 pub unsafe fn test_0() {

@@ -130,12 +130,18 @@ pub fn test_29() {
 )]
 #[byte_size(1)]
 pub struct Tally_31 {}
+impl Tally_31 {
+    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
+        total_32.with(|rc| *rc.borrow_mut() += amount);
+        return total_32.with(|rc| *rc.borrow());
+    }
+}
 thread_local!(
     pub static total_32: Value<i32> = Rc::new(RefCell::new(10));
 );
 pub fn test_33() {
     let tally: Value<Tally_31> = Rc::new(RefCell::new(<Tally_31>::default()));
-    assert!((({ Tally_31Impl::add(&tally.as_pointer(), 1,) }) == 11));
+    assert!((({ Tally_31::add(tally.as_pointer(), 1,) }) == 11));
     assert!((({ add_in_b_34(1,) }) == 102));
     assert!((total_32.with(|rc| *rc.borrow()) == 11));
 }
@@ -422,12 +428,18 @@ pub fn raise_30(mut by: i32) -> i32 {
 )]
 #[byte_size(1)]
 pub struct Tally_67 {}
+impl Tally_67 {
+    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
+        total_68.with(|rc| *rc.borrow_mut() += (amount * 2));
+        return total_68.with(|rc| *rc.borrow());
+    }
+}
 thread_local!(
     pub static total_68: Value<i32> = Rc::new(RefCell::new(100));
 );
 pub fn add_in_b_34(mut amount: i32) -> i32 {
     let tally: Value<Tally_67> = Rc::new(RefCell::new(<Tally_67>::default()));
-    return ({ Tally_67Impl::add(&tally.as_pointer(), amount) });
+    return ({ Tally_67::add(tally.as_pointer(), amount) });
 }
 thread_local!(
     pub static balance_35: Value<i32> = Rc::new(RefCell::new(50));
@@ -491,24 +503,6 @@ pub fn table_sum_in_b_59() -> i32 {
         let __idx0 = (2) as usize;
         table_57.with(|rc| rc.borrow()[__idx0])
     }));
-}
-pub trait Tally_31Impl {
-    fn add(&self, amount: i32) -> i32;
-}
-impl Tally_31Impl for Ptr<Tally_31> {
-    fn add(&self, mut amount: i32) -> i32 {
-        total_32.with(|rc| *rc.borrow_mut() += amount);
-        return total_32.with(|rc| *rc.borrow());
-    }
-}
-pub trait Tally_67Impl {
-    fn add(&self, amount: i32) -> i32;
-}
-impl Tally_67Impl for Ptr<Tally_67> {
-    fn add(&self, mut amount: i32) -> i32 {
-        total_68.with(|rc| *rc.borrow_mut() += (amount * 2));
-        return total_68.with(|rc| *rc.borrow());
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = limit_3.with(|_| ());

@@ -38,6 +38,11 @@ pub struct Holder {
     #[byte_size(8)]
     pub f: FnPtr<fn(i32) -> i32>,
 }
+impl Holder {
+    pub fn run(this: Ptr<Self>, mut x: i32) -> i32 {
+        return ({ this.with(|__s| __s.f.clone()).call(x) });
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -53,15 +58,7 @@ fn main_0() -> i32 {
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
         f: FnPtr::<fn(i32) -> i32>::new(twice_1),
     }));
-    assert!((({ HolderImpl::run(&h.as_pointer(), 8,) }) == 16));
+    assert!((({ Holder::run(h.as_pointer(), 8,) }) == 16));
     return 0;
-}
-pub trait HolderImpl {
-    fn run(&self, x: i32) -> i32;
-}
-impl HolderImpl for Ptr<Holder> {
-    fn run(&self, mut x: i32) -> i32 {
-        return ({ (*self).with(|__s| __s.f.clone()).call(x) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

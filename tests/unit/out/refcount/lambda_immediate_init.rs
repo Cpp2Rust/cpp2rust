@@ -17,10 +17,10 @@ pub struct S {
     #[offset(4)]
     pub k: i32,
 }
-impl ConstructibleFrom<()> for S {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), j).write(10);
-        field!((*this), k).write(
+impl DefaultConstructible for S {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, j).write(10);
+        field!(this, k).write(
             (({
                 FnPtr::<fn() -> i32>::new(|| -> i32 {
                     {

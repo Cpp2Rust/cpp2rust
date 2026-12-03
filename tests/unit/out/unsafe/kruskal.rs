@@ -188,17 +188,17 @@ pub struct DisjointSet {
     pub n: i32,
 }
 impl DisjointSet {
-    pub unsafe fn makeSet(&mut self) {
+    pub unsafe fn makeSet(this: *mut Self) {
         {
             let mut i: i32 = 0;
-            'loop_: while ((i) < (self.n)) {
+            'loop_: while ((i) < ((*this).n)) {
                 'for_body: {
-                    (*self
+                    (*(*this)
                         .parent
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                         .add((i as usize))) = i;
-                    (*self
+                    (*(*this)
                         .rank
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
@@ -208,82 +208,82 @@ impl DisjointSet {
             }
         }
     }
-    pub unsafe fn find(&mut self, mut x: i32) -> i32 {
-        if ((*self
+    pub unsafe fn find(this: *mut Self, mut x: i32) -> i32 {
+        if ((*(*this)
             .parent
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((x as usize)))
             != (x))
         {
-            (*self
+            (*(*this)
                 .parent
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((x as usize))) = (unsafe {
-                let _x: i32 = (*self
+                let _x: i32 = (*(*this)
                     .parent
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                     .add((x as usize)));
-                DisjointSet::find(self, _x)
+                DisjointSet::find(this, _x)
             });
         }
-        return (*self
+        return (*(*this)
             .parent
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((x as usize)));
     }
-    pub unsafe fn merge(&mut self, mut x: i32, mut y: i32) {
-        let mut xset: i32 = (unsafe { DisjointSet::find(self, x) });
-        let mut yset: i32 = (unsafe { DisjointSet::find(self, y) });
+    pub unsafe fn merge(this: *mut Self, mut x: i32, mut y: i32) {
+        let mut xset: i32 = (unsafe { DisjointSet::find(this, x) });
+        let mut yset: i32 = (unsafe { DisjointSet::find(this, y) });
         if ((xset) == (yset)) {
             return;
         }
-        if ((*self
+        if ((*(*this)
             .rank
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((xset as usize)))
-            < (*self
+            < (*(*this)
                 .rank
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((yset as usize))))
         {
-            (*self
+            (*(*this)
                 .parent
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((xset as usize))) = yset;
-        } else if ((*self
+        } else if ((*(*this)
             .rank
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((xset as usize)))
-            > (*self
+            > (*(*this)
                 .rank
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((yset as usize))))
         {
-            (*self
+            (*(*this)
                 .parent
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((yset as usize))) = xset;
         } else {
-            (*self
+            (*(*this)
                 .parent
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((yset as usize))) = xset;
-            (*self
+            (*(*this)
                 .rank
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add((xset as usize))) = ((*self
+                .add((xset as usize))) = ((*(*this)
                 .rank
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
@@ -292,11 +292,11 @@ impl DisjointSet {
         }
     }
 }
-impl ConstructibleFromUnsafe<()> for DisjointSet {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.rank).write(None);
-        (&raw mut self.parent).write(None);
-        (&raw mut self.n).write(0_i32);
+impl DefaultConstructibleUnsafe for DisjointSet {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).rank).write(None);
+        (&raw mut (*this).parent).write(None);
+        (&raw mut (*this).n).write(0_i32);
     }
 }
 #[repr(C)]
@@ -314,11 +314,11 @@ pub struct Graph {
     pub V: i32,
     pub E: i32,
 }
-impl ConstructibleFromUnsafe<()> for Graph {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.edges).write(None);
-        (&raw mut self.V).write(0_i32);
-        (&raw mut self.E).write(0_i32);
+impl DefaultConstructibleUnsafe for Graph {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).edges).write(None);
+        (&raw mut (*this).V).write(0_i32);
+        (&raw mut (*this).E).write(0_i32);
     }
 }
 pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
@@ -340,7 +340,7 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
         ),
         n: (*graph).V,
     };
-    (unsafe { DisjointSet::makeSet(&mut set) });
+    (unsafe { DisjointSet::makeSet(&raw mut set) });
     let mut total_weight: f64 = 0_f64;
     {
         let mut i: i32 = 0;
@@ -364,10 +364,10 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Edge)
                     .add((i as usize)))
                 .weight;
-                if ((unsafe { DisjointSet::find(&mut set, x) })
-                    != (unsafe { DisjointSet::find(&mut set, y) }))
+                if ((unsafe { DisjointSet::find(&raw mut set, x) })
+                    != (unsafe { DisjointSet::find(&raw mut set, y) }))
                 {
-                    (unsafe { DisjointSet::merge(&mut set, x, y) });
+                    (unsafe { DisjointSet::merge(&raw mut set, x, y) });
                     total_weight += w;
                 }
             }

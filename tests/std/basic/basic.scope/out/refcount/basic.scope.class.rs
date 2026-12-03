@@ -28,18 +28,14 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
 pub fn test_1() {
     object!(object, p1_member_hides_namespace_variable_HasBalance);
     assert!(
-        (({
-            p1_member_hides_namespace_variable_HasBalanceImpl::deposit(&object.as_pointer(), 3)
-        }) == 10)
+        (({ p1_member_hides_namespace_variable_HasBalance::deposit(object.as_pointer(), 3,) })
+            == 10)
     );
     assert!(({ (*object.borrow()).balance } == 10));
     assert!((balance_0.with(|rc| *rc.borrow()) == 50));
     assert!(
         (({
-            p1_member_hides_namespace_variable_HasBalanceImpl::deposit_globally(
-                &object.as_pointer(),
-                4,
-            )
+            p1_member_hides_namespace_variable_HasBalance::deposit_globally(object.as_pointer(), 4)
         }) == 54)
     );
     assert!(({ (*object.borrow()).balance } == 10));
@@ -70,6 +66,15 @@ thread_local!(
 thread_local!(
     pub static total_4: Value<i32> = Rc::new(RefCell::new((initial_3.with(|rc| *rc.borrow()) + 1)));
 );
+impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
+        {
+            field!(this, held).with_mut(|__v| *__v = *__v + amount)
+        };
+        total_4.with(|rc| *rc.borrow_mut() += initial_3.with(|rc| *rc.borrow()));
+        return this.with(|__s| __s.held);
+    }
+}
 pub fn test_5() {
     assert!((total_4.with(|rc| *rc.borrow()) == 7));
     object!(
@@ -78,10 +83,7 @@ pub fn test_5() {
     );
     assert!(
         (({
-            p1_out_of_class_definition_is_in_class_scope_HasStaticTotalImpl::add(
-                &object.as_pointer(),
-                4,
-            )
+            p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(object.as_pointer(), 4)
         }) == 5)
     );
     assert!((total_4.with(|rc| *rc.borrow()) == 13));
@@ -96,38 +98,6 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_5() });
     return 0;
-}
-pub trait p1_member_hides_namespace_variable_HasBalanceImpl {
-    fn deposit(&self, amount: i32) -> i32;
-    fn deposit_globally(&self, amount: i32) -> i32;
-}
-impl p1_member_hides_namespace_variable_HasBalanceImpl
-    for Ptr<p1_member_hides_namespace_variable_HasBalance>
-{
-    fn deposit(&self, mut amount: i32) -> i32 {
-        {
-            field!((*self), balance).with_mut(|__v| *__v = *__v + amount)
-        };
-        return (*self).with(|__s| __s.balance);
-    }
-    fn deposit_globally(&self, mut amount: i32) -> i32 {
-        balance_0.with(|rc| *rc.borrow_mut() += amount);
-        return balance_0.with(|rc| *rc.borrow());
-    }
-}
-pub trait p1_out_of_class_definition_is_in_class_scope_HasStaticTotalImpl {
-    fn add(&self, amount: i32) -> i32;
-}
-impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotalImpl
-    for Ptr<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>
-{
-    fn add(&self, mut amount: i32) -> i32 {
-        {
-            field!((*self), held).with_mut(|__v| *__v = *__v + amount)
-        };
-        total_4.with(|rc| *rc.borrow_mut() += initial_3.with(|rc| *rc.borrow()));
-        return (*self).with(|__s| __s.held);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = balance_0.with(|_| ());

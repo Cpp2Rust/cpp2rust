@@ -23,11 +23,11 @@ pub struct S {
     pub n: [i32; 2],
 }
 impl S {
-    pub unsafe fn construct(&mut self, mut x: i32) {
-        (&raw mut self.v).write(Vec::from_fn((x as usize), |_| {
+    pub unsafe fn construct(this: *mut Self, mut x: i32) {
+        (&raw mut (*this).v).write(Vec::from_fn((x as usize), |_| {
             copy_constructed_unsafe(&mut x)
         }));
-        (&raw mut self.n).write([x, ((x) + (1))]);
+        (&raw mut (*this).n).write([x, ((x) + (1))]);
     }
 }
 #[repr(C)]
@@ -47,8 +47,8 @@ pub struct T {
     pub v: Vec<i32>,
 }
 impl T {
-    pub unsafe fn size(&self) -> i32 {
-        return ((self.v.len()) as i32);
+    pub unsafe fn size(this: *const Self) -> i32 {
+        return (((*this).v.len()) as i32);
     }
 }
 impl ConstructibleFromUnsafe<()> for T {
@@ -72,7 +72,7 @@ unsafe fn main_0() -> i32 {
     let mut t: T = T {
         v: Vec::from([1, 2]),
     };
-    assert!(((unsafe { T::size(&t,) }) == (2)));
+    assert!(((unsafe { T::size(&raw const t,) }) == (2)));
     return 0;
 }
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
@@ -87,8 +87,9 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     object_unsafe!(w, T);
     assign_unsafe!(w = RvalueRefUnsafe(u));
     assert!(
-        (((unsafe { T::size(&t,) }) == (0)) && ((unsafe { T::size(&u,) }) == (0)))
-            && ((unsafe { T::size(&w,) }) == (1))
+        (((unsafe { T::size(&raw const t,) }) == (0))
+            && ((unsafe { T::size(&raw const u,) }) == (0)))
+            && ((unsafe { T::size(&raw const w,) }) == (1))
     );
     return (unsafe { sum_0(&c) });
 }

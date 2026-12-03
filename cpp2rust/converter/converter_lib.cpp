@@ -662,8 +662,106 @@ bool HasUserCopyConstructor(const clang::RecordDecl *decl) {
          });
 }
 
+const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn) {
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn)) {
+    return method->getParent();
+  }
+  return fn->getNumParams() == 2 ? fn->getParamDecl(0)
+                                       ->getType()
+                                       .getNonReferenceType()
+                                       ->getAsCXXRecordDecl()
+                                 : nullptr;
+}
+
+clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn) {
+  return fn->getParamDecl(fn->getNumParams() - 1)
+      ->getType()
+      .getNonReferenceType()
+      .getUnqualifiedType()
+      .getCanonicalType();
+}
+
+bool HasEqualityOperator(clang::ASTContext &ctx, clang::QualType lhs,
+                         clang::QualType rhs) {
+  auto same = [](clang::QualType type, clang::QualType expected) {
+    return type.getNonReferenceType().getUnqualifiedType().getCanonicalType() ==
+           expected;
+  };
+  auto is_equality = [&](const clang::NamedDecl *found) {
+    auto *fn = clang::dyn_cast_or_null<clang::FunctionDecl>(found);
+    if (!fn || fn->getOverloadedOperator() != clang::OO_EqualEqual ||
+        fn->isDeleted()) {
+      return false;
+    }
+    if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn)) {
+      return method->isInstance() && method->getNumParams() == 1 &&
+             same(ctx.getCanonicalTagType(method->getParent()), lhs) &&
+             same(method->getParamDecl(0)->getType(), rhs);
+    }
+    return fn->getNumParams() == 2 &&
+           same(fn->getParamDecl(0)->getType(), lhs) &&
+           same(fn->getParamDecl(1)->getType(), rhs);
+  };
+  auto name = ctx.DeclarationNames.getCXXOperatorName(clang::OO_EqualEqual);
+  for (auto type : {lhs, rhs}) {
+    auto *record = type->getAsCXXRecordDecl();
+    if (!record || !record->hasDefinition()) {
+      continue;
+    }
+    if (llvm::any_of(record->methods(), is_equality) ||
+        llvm::any_of(record->getDeclContext()->lookup(name), is_equality) ||
+        llvm::any_of(record->friends(), [&](const clang::FriendDecl *decl) {
+          return is_equality(decl->getFriendDecl());
+        })) {
+      return true;
+    }
+  }
+  return false;
+}
+
+const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
+  auto op = fn->getOverloadedOperator();
+  if (op != clang::OO_EqualEqual && op != clang::OO_ExclaimEqual) {
+    return nullptr;
+  }
+  auto *record = GetComparisonRecord(fn);
+  if (!record || !IsUserDefinedDecl(record) || fn->isDeleted() ||
+      fn->getDescribedFunctionTemplate() ||
+      !fn->getReturnType()->isBooleanType()) {
+    return nullptr;
+  }
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
+      method ? method->getNumParams() != 1 : fn->getNumParams() != 2) {
+    return nullptr;
+  }
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
+      method && (method->isVirtual() || !method->isConst() ||
+                 !method->isImplicitObjectMemberFunction() ||
+                 method->getRefQualifier() == clang::RQ_RValue)) {
+    return nullptr;
+  }
+  for (auto *param : fn->parameters()) {
+    auto type = param->getType();
+    if (!type->isLValueReferenceType() ||
+        !type.getNonReferenceType().isConstQualified()) {
+      return nullptr;
+    }
+  }
+  if (op == clang::OO_EqualEqual) {
+    return &kWeaklyEqualityComparableWith;
+  }
+  auto &ctx = fn->getASTContext();
+  return HasEqualityOperator(ctx, ctx.getCanonicalTagType(record),
+                             GetComparisonRhsType(fn))
+             ? &kWeaklyEqualityComparableWithNotEqual
+             : nullptr;
+}
+
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   method = method->getCanonicalDecl();
+  if (auto *trait = GetComparisonTrait(method)) {
+    return trait;
+  }
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(method)) {
     return IsConvertedDestructor(dtor) && !dtor->getParent()->isAbstract()
                ? &kDestructible
@@ -710,7 +808,8 @@ bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method) {
       ctor && ctor->isDefaultConstructor()) {
     return false;
   }
-  return !method->isUserProvided() && GetRecordTrait(method);
+  return !method->isUserProvided() && !GetComparisonTrait(method) &&
+         GetRecordTrait(method);
 }
 
 std::vector<const char *> GetDerivedCopyOrMoves(const clang::RecordDecl *decl) {

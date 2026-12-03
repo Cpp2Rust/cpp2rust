@@ -57,28 +57,34 @@ impl S {
     }
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
     pub data_: i32,
 }
-impl ConstructibleFrom<(RvalueRef<Self>,)> for MoveOnly {
-    fn constructor(this: &Ptr<Self>, (x,): (RvalueRef<MoveOnly>,)) {
-        let x = x.as_pointer();
-        field!((*this), data_).write(x.with(|__s| __s.data_));
+impl MoveOnly {
+    pub fn construct(this: Ptr<Self>, mut data: i32) {
+        field!(this, data_).write(data);
+    }
+    pub fn get(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.data_);
+    }
+}
+impl MoveConstructible for MoveOnly {
+    fn move_constructor(this: Ptr<Self>, x: Ptr<MoveOnly>) {
+        field!(this, data_).write(x.with(|__s| __s.data_));
         field!(x, data_).write(0);
     }
 }
-impl MoveConstructible for MoveOnly {}
-pub fn make_move_only_2(this: Ptr<MoveOnly>) {
-    MoveOnlyImpl::construct(&this, 4);
+pub fn make_move_only_2(__return: Ptr<MoveOnly>) {
+    MoveOnly::construct(__return.clone(), 4);
     return;
 }
-pub fn scale_move_only_3(this: Ptr<MoveOnly>, x: Ptr<MoveOnly>) {
-    MoveOnlyImpl::construct(&this, (({ MoveOnlyImpl::get(&x) }) * 10));
+pub fn scale_move_only_3(__return: Ptr<MoveOnly>, x: Ptr<MoveOnly>) {
+    MoveOnly::construct(__return.clone(), (({ MoveOnly::get((x).clone()) }) * 10));
     return;
 }
 pub fn main() {
@@ -111,32 +117,17 @@ fn main_0() -> i32 {
     assert!((({ h1.cb.call(3,) }) == -3_i32));
     assert!(({ (h1.cb).clone() } == { (h2.cb).clone() }));
     let mut mk: FnPtr<fn(Ptr<MoveOnly>)> = FnPtr::<fn(Ptr<MoveOnly>)>::new(make_move_only_2);
-    object!(m, MoveOnly, |m| ({ mk.call(Ptr::clone(m),) }));
-    assert!((({ MoveOnlyImpl::get(&m.as_pointer(),) }) == 4));
+    object!(m, MoveOnly, |m| ({ mk.call(Ptr::clone(&m.clone()),) }));
+    assert!((({ MoveOnly::get(m.as_pointer(),) }) == 4));
     let mut sc: FnPtr<fn(Ptr<MoveOnly>, Ptr<MoveOnly>)> =
         FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>)>::new(scale_move_only_3);
     object!(n, MoveOnly, |n| ({
         let _arg0: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        <MoveOnly as ConstructibleFrom<(RvalueRef<MoveOnly>,)>>::constructor(
-            &_arg0.as_pointer(),
-            (RvalueRef::bind(m.as_pointer()),),
-        );
-        sc.call(Ptr::clone(n), _arg0.as_pointer())
+        ConstructFrom::construct_from(_arg0.as_pointer(), Moved(m.as_pointer()));
+        sc.call(Ptr::clone(&n.clone()), _arg0.as_pointer())
     }));
-    assert!((({ MoveOnlyImpl::get(&n.as_pointer(),) }) == 40));
-    assert!((({ MoveOnlyImpl::get(&m.as_pointer(),) }) == 0));
+    assert!((({ MoveOnly::get(n.as_pointer(),) }) == 40));
+    assert!((({ MoveOnly::get(m.as_pointer(),) }) == 0));
     return 0;
-}
-pub trait MoveOnlyImpl {
-    fn construct(&self, data: i32);
-    fn get(&self) -> i32;
-}
-impl MoveOnlyImpl for Ptr<MoveOnly> {
-    fn construct(&self, mut data: i32) {
-        field!((*self), data_).write(data);
-    }
-    fn get(&self) -> i32 {
-        return (*self).with(|__s| __s.data_);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

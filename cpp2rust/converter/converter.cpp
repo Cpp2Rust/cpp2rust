@@ -33,7 +33,7 @@ std::unordered_set<std::string> Converter::decl_ids_;
 std::unordered_set<std::string> Converter::globals_;
 std::vector<std::string> Converter::global_inits_;
 Converter::RecordIndex Converter::record_decls_;
-std::map<std::string, Converter::DeferredBlock> Converter::virtual_methods_;
+std::map<std::string, Converter::DeferredBlock> Converter::deferred_impls_;
 std::map<std::string, std::map<std::string, const RecordTrait *>>
     Converter::declared_record_traits_;
 std::set<std::pair<std::string, std::string>>
@@ -60,10 +60,54 @@ void Converter::EmitDeferredBlock(const DeferredBlock &block,
   out += "}\n";
 }
 
-void Converter::EmitVirtualMethods(std::string &out) {
-  for (const auto &[name, impl] : virtual_methods_) {
+void Converter::EmitDeferredImpls(std::string &out) {
+  for (const auto &[header, impl] : deferred_impls_) {
     EmitDeferredBlock(impl, out);
   }
+}
+
+Converter::DeferredBlock &Converter::DeferredImpl(std::string header) {
+  auto [it, inserted] = deferred_impls_.try_emplace(header);
+  if (inserted) {
+    it->second.header = std::move(header);
+  }
+  return it->second;
+}
+
+void Converter::AddEqualityComparableMethod(const clang::FunctionDecl *op,
+                                            const RecordTrait &trait,
+                                            std::string_view method) {
+  auto *record = GetComparisonRecord(op);
+  auto name = GetRecordName(record);
+  clang::QualType lhs = ctx_.getCanonicalTagType(record);
+  auto rhs = GetComparisonRhsType(op);
+  if (lhs == rhs) {
+    EqualityComparableImpl(name, "").body += method;
+    if (&trait == &kWeaklyEqualityComparableWith) {
+      converted_record_traits_.emplace(name, trait.refcount.name);
+    }
+    return;
+  }
+  auto other = GetUnboxedTypeAsString(rhs);
+  EqualityComparableImpl(name, other).body += method;
+  if (&trait != &kWeaklyEqualityComparableWith ||
+      HasEqualityOperator(ctx_, rhs, lhs)) {
+    return;
+  }
+  EqualityComparableImpl(other, name).body +=
+      std::format("{} {{ <{} as {}<{}>>::{}(rhs, lhs) }}\n",
+                  GetComparisonTraitSignature(trait, "lhs", "rhs", name), name,
+                  GetRecordTraitSpelling(trait).name, other, trait.method);
+}
+
+Converter::DeferredBlock &
+Converter::EqualityComparableImpl(std::string_view self,
+                                  std::string_view other) {
+  const char *name = GetRecordTraitSpelling(kWeaklyEqualityComparableWith).name;
+  if (other.empty()) {
+    return DeferredImpl(std::format("impl {} for {}", name, self));
+  }
+  return DeferredImpl(std::format("impl {}<{}> for {}", name, other, self));
 }
 
 void Converter::EmitUndefinedRecordTraits(Model model, std::string &out) {
@@ -74,6 +118,13 @@ void Converter::EmitUndefinedRecordTraits(Model model, std::string &out) {
         continue;
       }
       const auto &spelling = is_unsafe ? trait->unsafe : trait->refcount;
+      if (trait == &kWeaklyEqualityComparableWith) {
+        DeferredImpl(std::format("impl {} for {}", spelling.name, record))
+            .body +=
+            std::format("{} {{ unreachable!(\"{}::{} is never defined\") }}\n",
+                        spelling.signature, record, trait->method);
+        continue;
+      }
       out += std::format(
           "impl {} for {} {{ {} {{ unreachable!(\"{}::{} is never defined\") "
           "}} }}\n",
@@ -85,8 +136,13 @@ void Converter::EmitUndefinedRecordTraits(Model model, std::string &out) {
 void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
   auto &traits = declared_record_traits_[GetRecordName(decl)];
   for (auto *method : decl->methods()) {
-    if (auto *trait = GetRecordTrait(method);
-        trait && !IsDerivedCopyOrMove(method)) {
+    if (GetComparisonTrait(method)) {
+      if (IsSameTypeComparison(method, decl)) {
+        traits.emplace(kWeaklyEqualityComparableWith.refcount.name,
+                       &kWeaklyEqualityComparableWith);
+      }
+    } else if (auto *trait = GetRecordTrait(method);
+               trait && !IsDerivedCopyOrMove(method)) {
       traits.emplace(trait->refcount.name, trait);
     }
   }
@@ -492,6 +548,10 @@ bool Converter::VisitFunctionDecl(clang::FunctionDecl *decl) {
   }
   DumpVerbose(decl);
   ScopedValue push_fn(curr_function_, decl);
+  if (auto *trait = GetComparisonTrait(decl)) {
+    ConvertComparisonTraitImpl(decl, *trait);
+    return false;
+  }
   std::string function_name;
   if (decl->isMain()) {
     // main_0 is private.
@@ -513,6 +573,27 @@ bool Converter::VisitFunctionDecl(clang::FunctionDecl *decl) {
     ConvertFunctionBody(decl);
   }
   return false;
+}
+
+void Converter::ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
+                                           const RecordTrait &trait) {
+  std::string method;
+  {
+    Buffer buf(*this);
+    StrCat(keyword_unsafe_, keyword::kFn, trait.method);
+    {
+      PushParen paren(*this);
+      ConvertFunctionParameters(decl);
+    }
+    ConvertFunctionReturnType(decl);
+    {
+      PushBrace body(*this);
+      EmitFunctionPreamble(decl);
+      ConvertFunctionBody(decl);
+    }
+    method = std::move(buf).str();
+  }
+  AddEqualityComparableMethod(decl, trait, method);
 }
 
 void Converter::EmitHoistedDecls(clang::CompoundStmt *body) {
@@ -819,11 +900,10 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
   if (!NeedsScopedDestructor(decl)) {
     return;
   }
-  StrCat(
-      token::kSemiColon,
-      std::format("let _dtor_{0} = std::mem::DropGuard::new(&raw mut {0}, "
-                  "|__p| unsafe {{ DestructibleUnsafe::destroy(&mut *__p) }})",
-                  GetNamedDeclAsString(decl)));
+  StrCat(token::kSemiColon,
+         std::format("let _dtor_{0} = std::mem::DropGuard::new(&raw mut {0}, "
+                     "|__p| unsafe {{ DestructibleUnsafe::destroy(__p) }})",
+                     GetNamedDeclAsString(decl)));
 }
 
 bool Converter::RecordDerivesDefault(const clang::RecordDecl *decl) {
@@ -1150,6 +1230,10 @@ void Converter::ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
   if (body.empty()) {
     return;
   }
+  if (GetComparisonTrait(method)) {
+    AddEqualityComparableMethod(method, trait, body);
+    return;
+  }
   converted_record_traits_.emplace(GetRecordName(method->getParent()),
                                    trait.refcount.name);
   StrCat(keyword::kImpl, GetCopyOrMoveTraitName(trait), "for",
@@ -1169,7 +1253,8 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
     auto name = GetNamedDeclAsString(field);
-    out += std::format("DestructibleUnsafe::destroy(&mut self.{});\n", name);
+    out += std::format("DestructibleUnsafe::destroy(&raw mut (*this).{});\n",
+                       name);
   }
   return out;
 }
@@ -1374,7 +1459,7 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
     return VisitCXXConstructorDecl(ctor);
   }
 
-  if (method_target_ == MethodTarget::ValueImpl && !GetRecordTrait(decl) &&
+  if (!GetRecordTrait(decl) &&
       (decl->isStatic() ||
        (!decl->isVirtual() && !decl->getParent()->isAbstract()))) {
     StrCat(AccessSpecifierAsString(decl->getAccess()));
@@ -1389,11 +1474,8 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
     ConvertFunctionParameters(decl);
   }
   ConvertFunctionReturnType(decl);
-  if (decl->isPureVirtual() || method_target_ == MethodTarget::TraitDecl) {
+  if (decl->isPureVirtual()) {
     StrCat(token::kSemiColon);
-  } else if (method_target_ == MethodTarget::TraitDefault) {
-    PushBrace body(*this);
-    StrCat("unimplemented!()");
   } else {
     PushBrace body(*this);
     EmitFunctionPreamble(decl);
@@ -1403,7 +1485,11 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
 }
 
 std::string Converter::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
-  return MethodNeedsMutableReceiver(decl) ? "&mut self" : "&self";
+  bool is_mut = MethodNeedsMutableReceiver(decl);
+  if (GetRecordTrait(decl) || IsMethodOnPtr(decl)) {
+    return is_mut ? "this: *mut Self" : "this: *const Self";
+  }
+  return is_mut ? "&mut self" : "&self";
 }
 
 std::string Converter::GetCtorName(clang::CXXConstructorDecl *decl) {
@@ -1428,7 +1514,7 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
   }
   ScopedValue push_fn(curr_function_, decl);
 
-  if (method_target_ == MethodTarget::ValueImpl && !GetRecordTrait(decl)) {
+  if (!GetRecordTrait(decl)) {
     StrCat(AccessSpecifierAsString(decl->getAccess()));
   }
   StrCat(keyword_unsafe_, keyword::kFn, GetCtorName(decl));
@@ -1437,17 +1523,9 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
     StrCat(GetConstructorSelf(), token::kComma);
     ConvertFunctionParameters(decl);
   }
-  if (method_target_ == MethodTarget::TraitDecl) {
-    StrCat(token::kSemiColon);
-    return false;
-  }
   {
     PushBrace brace(*this);
-    if (method_target_ == MethodTarget::TraitDefault) {
-      StrCat("unimplemented!()");
-    } else {
-      ConvertCXXConstructorBody(decl);
-    }
+    ConvertCXXConstructorBody(decl);
   }
 
   return false;
@@ -1512,7 +1590,7 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
 std::string
 Converter::ConvertConstructorFieldWrite(const std::string &field_name,
                                         const std::string &value) {
-  return std::format("(&raw mut self.{}).write({});", field_name, value);
+  return std::format("(&raw mut (*this).{}).write({});", field_name, value);
 }
 
 bool Converter::VisitFieldDecl(clang::FieldDecl *decl) {
@@ -1675,7 +1753,7 @@ bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
       ConstructInPlace(value, construct, GetReturnSlotReceiver());
     } else {
       HoistMaterializedTempBindings hoist_temps(*this);
-      StrCat("this.write");
+      StrCat("__return.write");
       {
         PushParen paren(*this);
         ConvertVarInit(return_type, value);
@@ -2706,12 +2784,25 @@ void Converter::EmitCall(CallInfo &&info) {
     auto *direct_callee = info.expr->getDirectCallee();
     assert(direct_callee);
     StrCat("libc::", direct_callee->getName());
-  } else {
+  } else if (!EmitComparisonTraitCallee(info)) {
     PushExprKind push(*this, ExprKind::Callee);
     Convert(GetCallee(info.expr));
   }
 
   EmitArgList(info);
+}
+
+bool Converter::EmitComparisonTraitCallee(const CallInfo &info) {
+  auto *callee = info.expr->getDirectCallee();
+  if (!callee || clang::isa<clang::CXXMethodDecl>(callee)) {
+    return false;
+  }
+  auto *trait = GetComparisonTrait(callee);
+  if (!trait) {
+    return false;
+  }
+  StrCat(GetCopyOrMoveTraitName(*trait), token::kDoubleColon, trait->method);
+  return true;
 }
 
 void Converter::ConvertGenericCallExpr(clang::CallExpr *expr) {
@@ -2757,7 +2848,7 @@ void Converter::ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr) {
       SetUFCSReceiver(expr->getArg(0), false, method);
     }
     StrCat(GetUFCSName(method), token::kDoubleColon, GetMethodName(method));
-  } else {
+  } else if (!EmitComparisonTraitCallee(info)) {
     StrCat(GetNamedDeclAsString(callee->getCanonicalDecl()));
   }
   EmitArgList(info);
@@ -4180,6 +4271,7 @@ bool Converter::ConvertCXXOperatorCallExpr(clang::CXXOperatorCallExpr *expr) {
       Convert(retain_bound_temporaries_ ? base->IgnoreImpCasts()
                                         : base->IgnoreImplicit());
       StrCat("[__idx]");
+      SetValueFreshness(expr->getType());
       break;
     }
 
@@ -4308,14 +4400,26 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
 
 void Converter::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
                                 const clang::CXXMethodDecl *method) {
+  bool is_mut = MethodNeedsMutableReceiver(method);
+  bool takes_pointer = GetRecordTrait(method) || IsMethodOnPtr(method);
   if (clang::isa<clang::CXXThisExpr>(base->IgnoreParenImpCasts()) &&
       !AsLambdaOperatorCall(curr_function_)) {
-    ufcs_receiver_ = keyword::kSelfValue;
-    return;
+    if (takes_pointer) {
+      ufcs_receiver_ = ConvertFreshRValue(base);
+      return;
+    }
+    if (!ThisIsRustPtr()) {
+      ufcs_receiver_ = keyword::kSelfValue;
+      return;
+    }
   }
   Buffer buf(*this);
   PushExprKind push(*this, ExprKind::LValue);
-  StrCat(MethodNeedsMutableReceiver(method) ? "&mut" : "&");
+  if (takes_pointer && (is_arrow || !IsTemporaryObject(ctx_, base))) {
+    StrCat(is_mut ? "&raw mut" : "&raw const");
+  } else {
+    StrCat(is_mut ? "&mut" : "&");
+  }
   if (is_arrow) {
     ConvertArrow(base);
   } else {
@@ -4409,6 +4513,12 @@ const clang::Expr *Converter::GetFieldReadCall(const clang::MemberExpr *expr) {
   return clang::isa<clang::CallExpr>(base) ? base : nullptr;
 }
 
+bool Converter::ThisIsRustPtr() const {
+  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(curr_function_);
+  return method && (GetRecordTrait(method) || IsMethodOnPtr(method) ||
+                    clang::isa<clang::CXXConstructorDecl>(method));
+}
+
 bool Converter::VisitCXXThisExpr(clang::CXXThisExpr *expr) {
   if (auto field = AsLambdaCaptureThis(curr_function_)) {
     auto name = GetNamedDeclAsString(field);
@@ -4417,7 +4527,9 @@ bool Converter::VisitCXXThisExpr(clang::CXXThisExpr *expr) {
                   : std::format("(&raw mut {})", name));
     return false;
   }
-  {
+  if (ThisIsRustPtr()) {
+    StrCat("this");
+  } else {
     PushParen paren(*this);
     StrCat(keyword::kSelfValue, keyword::kAs, ToString(expr->getType()));
   }
@@ -4692,7 +4804,7 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
         std::format("let __p: *mut {0} = Box::leak(Box::new(<{0}>::"
                     "zero_init()));",
                     GetRecordName(construct->getType()->getAsCXXRecordDecl())));
-    ConstructInPlace(expr->getInitializer(), construct, "&mut *__p");
+    ConstructInPlace(expr->getInitializer(), construct, "__p");
     StrCat("__p");
   } else if (pointee) {
     StrCat(
@@ -4732,10 +4844,10 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
     StrCat(
         std::format("for __i in (0..libcc2rs::malloc_usable_size(__p as *mut "
                     "::libc::c_void) / ::std::mem::size_of::<{0}>()).rev() {{ "
-                    "DestructibleUnsafe::destroy(&mut *__p.add(__i)); }}",
+                    "DestructibleUnsafe::destroy(__p.add(__i)); }}",
                     record_name));
   } else {
-    StrCat("DestructibleUnsafe::destroy(&mut *__p)", token::kSemiColon);
+    StrCat("DestructibleUnsafe::destroy(__p)", token::kSemiColon);
   }
   EmitDeallocation(expr, "__p");
   return false;
@@ -4858,7 +4970,8 @@ void Converter::EmitLocalObject(clang::VarDecl *decl,
     // call (parentheses, casts to its type) emit nothing else.
     ScopedValue scope(full_expression_temporaries_, &declarations);
     // Any other construction gets the storage as a reference named name.
-    ScopedValue in_place(in_place_, {construct, name, &tail});
+    ScopedValue in_place(in_place_,
+                         {construct, GetStorageReceiver(name), &tail});
     auto *init_expr = clang::isa<clang::CXXConstructExpr>(construct)
                           ? const_cast<clang::Expr *>(construct)
                           : decl->getInit();
@@ -4877,6 +4990,10 @@ void Converter::EmitLocalObject(clang::VarDecl *decl,
 
 const char *Converter::GetObjectMacro() const { return "object_unsafe!"; }
 
+std::string Converter::GetStorageReceiver(std::string_view name) const {
+  return std::string(name);
+}
+
 const char *Converter::GetAssignMacro() const { return "assign_unsafe!"; }
 
 std::string Converter::ConvertObjectOperand(clang::Expr *expr, bool is_arrow) {
@@ -4890,11 +5007,9 @@ std::string Converter::ConvertObjectOperand(clang::Expr *expr, bool is_arrow) {
   return std::move(buf).str();
 }
 
-const char *Converter::GetConstructorSelf() const { return "&mut self"; }
+const char *Converter::GetConstructorSelf() const { return "this: *mut Self"; }
 
-const char *Converter::GetConstructorWrite() const {
-  return "(self as *mut Self).write";
-}
+const char *Converter::GetConstructorWrite() const { return "this.write"; }
 
 std::string
 Converter::GetConstructorPath(const clang::CXXConstructorDecl *ctor) const {
@@ -4911,14 +5026,14 @@ std::string Converter::CreatePlacementStorage(const std::string &record_name,
 }
 
 std::string Converter::GetPlacementReceiver(std::string_view name) const {
-  return std::format("&mut {}", name);
+  return std::format("&raw mut {}", name);
 }
 
 std::string Converter::GetFieldPlacementReceiver(std::string_view field) const {
-  return std::format("&mut self.{}", field);
+  return std::format("&raw mut (*this).{}", field);
 }
 
-const char *Converter::GetDelegatingReceiver() const { return "&mut *self"; }
+const char *Converter::GetDelegatingReceiver() const { return "this"; }
 
 bool Converter::CanConstructVarInPlace(const clang::VarDecl *decl) const {
   return true;
@@ -4926,14 +5041,14 @@ bool Converter::CanConstructVarInPlace(const clang::VarDecl *decl) const {
 
 const char *Converter::TakePlacementValue() const { return "__v"; }
 
-const char *Converter::GetReturnSlotReceiver() const { return "&mut *this"; }
+const char *Converter::GetReturnSlotReceiver() const { return "__return"; }
 
 std::string Converter::GetReturnSlotArg(std::string_view receiver) const {
   return std::string(receiver);
 }
 
 std::string Converter::GetReturnSlotParam(clang::QualType type) {
-  return std::format("this: {},",
+  return std::format("__return: {},",
                      ToString(ctx_.getPointerType(type.getUnqualifiedType())));
 }
 
@@ -5669,6 +5784,8 @@ void Converter::ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
   if (Mapper::Map(*this, idx->getType()) != "usize") {
     StrCat(keyword::kAs, "usize");
   }
+  // The element is a place, whatever the index is.
+  SetValueFreshness(type);
 }
 
 void Converter::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
@@ -5787,14 +5904,10 @@ void Converter::ConvertCXXMethodDecls(
 
 Converter::DeferredBlock &
 Converter::VirtualMethodsFor(const clang::CXXRecordDecl *decl) {
-  auto name = GetRecordName(decl);
-  auto [it, inserted] = virtual_methods_.try_emplace(name);
-  if (inserted) {
-    it->second.header = std::format(
-        "{} impl {} for {}", keyword_unsafe_,
-        GetUnsafeTypeAsString(decl->bases_begin()->getType()), name);
-  }
-  return it->second;
+  return DeferredImpl(
+      std::format("{} impl {} for {}", keyword_unsafe_,
+                  GetUnsafeTypeAsString(decl->bases_begin()->getType()),
+                  GetRecordName(decl)));
 }
 
 void Converter::ConvertVirtualMethods(clang::CXXRecordDecl *decl) {
@@ -5831,20 +5944,21 @@ bool Converter::ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl) {
 void Converter::ConvertOrdAndPartialOrdTraitsBase(
     std::string_view cmp_body, std::string_view eq_body,
     std::string_view record_name) {
-  if (!cmp_body.empty()) {
-    StrCat(keyword::kImpl, "std::cmp::Ord for ", record_name, '{');
-    StrCat("fn cmp(&self, other: &Self) -> std::cmp::Ordering {");
-    StrCat(std::format("{} {{", keyword_unsafe_));
-    StrCat(cmp_body);
-    StrCat("}}}");
+  if (cmp_body.empty()) {
+    return;
+  }
+  StrCat(keyword::kImpl, "std::cmp::Ord for ", record_name, '{');
+  StrCat("fn cmp(&self, other: &Self) -> std::cmp::Ordering {");
+  StrCat(std::format("{} {{", keyword_unsafe_));
+  StrCat(cmp_body);
+  StrCat("}}}");
 
-    StrCat(keyword::kImpl, "std::cmp::PartialOrd for", record_name, '{');
-    StrCat(R"(
+  StrCat(keyword::kImpl, "std::cmp::PartialOrd for", record_name, '{');
+  StrCat(R"(
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
       Some(self.cmp(other))
     }
   })");
-  }
 
   StrCat(keyword::kImpl, "std::cmp::PartialEq for", record_name, '{');
   StrCat("fn eq(&self, other: &Self) -> bool {");
@@ -5864,6 +5978,11 @@ std::string Converter::GetComparisonCall(const clang::FunctionDecl *op,
                        GetMethodName(method),
                        GetComparisonReceiver(method, lhs),
                        GetComparisonArg(op->getParamDecl(0), decl, rhs));
+  }
+  if (auto *trait = GetComparisonTrait(op)) {
+    return std::format("{}::{}({}, {})", GetCopyOrMoveTraitName(*trait),
+                       trait->method, lhs,
+                       GetComparisonArg(op->getParamDecl(1), decl, rhs));
   }
   return std::format("{}({}, {})", GetNamedDeclAsString(op->getCanonicalDecl()),
                      GetComparisonArg(op->getParamDecl(0), decl, lhs),
@@ -5899,12 +6018,16 @@ std::string Converter::GetComparisonBool(const clang::FunctionDecl *op,
 }
 
 std::string Converter::GetComparisonArg(const clang::ParmVarDecl *param,
-                                        const clang::CXXRecordDecl *decl,
+                                        const clang::CXXRecordDecl *,
                                         std::string_view value) {
-  if (param->getType()->isReferenceType()) {
-    return std::format("{} as *const {}", value, GetRecordName(decl));
+  auto type = param->getType();
+  if (!type->isReferenceType()) {
+    return std::format("(*{}).clone()", value);
   }
-  return std::format("{}.clone()", value);
+  if (type.getNonReferenceType().isConstQualified()) {
+    return std::string(value);
+  }
+  return std::format("{}.cast_mut()", value);
 }
 
 std::string
@@ -5912,15 +6035,18 @@ Converter::GetComparisonResultReceiver(const clang::CXXMethodDecl *method,
                                        bool returns_ref,
                                        std::string_view result) {
   return GetComparisonReceiver(
-      method, std::format("{}{}", returns_ref ? "&*" : "&", result));
+      method, returns_ref ? std::format("({} as *const _)", result)
+                          : std::format("(&raw const {})", result));
 }
 
 std::string Converter::GetComparisonReceiver(const clang::CXXMethodDecl *method,
                                              std::string_view lhs) {
-  if (!MethodNeedsMutableReceiver(method)) {
-    return std::string(lhs);
+  bool is_mut = MethodNeedsMutableReceiver(method);
+  if (!IsMethodOnPtr(method)) {
+    return is_mut ? std::format("&mut *{}.cast_mut()", lhs)
+                  : std::format("&*{}", lhs);
   }
-  return std::format("&mut *(&raw const *{}).cast_mut()", lhs);
+  return is_mut ? std::format("{}.cast_mut()", lhs) : std::string(lhs);
 }
 
 std::string Converter::GetEqBody(const clang::CXXRecordDecl *decl,
@@ -5943,23 +6069,58 @@ void Converter::ConvertOrdAndPartialOrdTraits(const clang::CXXRecordDecl *decl,
                                               const clang::FunctionDecl *eq,
                                               const clang::FunctionDecl *lt,
                                               const clang::FunctionDecl *cmp) {
+  const char *kSelfPtr = "(self as *const Self)";
+  const char *kOtherPtr = "(other as *const Self)";
   std::string cmp_body;
   if (cmp) {
-    cmp_body = GetComparisonCall(cmp, decl, "self", "other");
+    cmp_body = GetComparisonCall(cmp, decl, kSelfPtr, kOtherPtr);
   } else if (lt) {
     cmp_body = std::format("if {} {{ std::cmp::Ordering::Less }} else if {} {{ "
                            "std::cmp::Ordering::Greater }} else {{ "
                            "std::cmp::Ordering::Equal }}",
-                           GetComparisonBool(lt, decl, "self", "other"),
-                           GetComparisonBool(lt, decl, "other", "self"));
+                           GetComparisonBool(lt, decl, kSelfPtr, kOtherPtr),
+                           GetComparisonBool(lt, decl, kOtherPtr, kSelfPtr));
   }
   ConvertOrdAndPartialOrdTraitsBase(
-      cmp_body, GetEqBody(decl, eq, lt, cmp, "self", "other"),
+      cmp_body, GetEqBody(decl, eq, lt, cmp, kSelfPtr, kOtherPtr),
       GetRecordName(decl));
+  if (eq && !GetComparisonTrait(eq)) {
+    ConvertEqualityComparableImpl(decl, eq);
+  }
+}
+
+std::pair<std::string, std::string>
+Converter::GetComparisonOperandNames(const clang::FunctionDecl *op) {
+  auto params = DefinitionParameters(op);
+  return {clang::isa<clang::CXXMethodDecl>(op)
+              ? "this"
+              : GetNamedDeclAsString(params.front()),
+          GetNamedDeclAsString(params.back())};
+}
+
+void Converter::ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
+                                              const clang::FunctionDecl *op) {
+  const auto &trait = op->getOverloadedOperator() == clang::OO_ExclaimEqual
+                          ? kWeaklyEqualityComparableWithNotEqual
+                          : kWeaklyEqualityComparableWith;
+  auto [lhs, rhs] = GetComparisonOperandNames(op);
+  AddEqualityComparableMethod(
+      op, trait,
+      std::format("{} {{ {} }}\n",
+                  GetComparisonTraitSignature(trait, lhs, rhs, "Self"),
+                  GetComparisonBool(op, decl, lhs, rhs)));
+}
+
+std::string Converter::GetComparisonTraitSignature(
+    const RecordTrait &trait, std::string_view lhs, std::string_view rhs,
+    std::string_view rhs_type) const {
+  return std::format("unsafe fn {}({}: *const Self, {}: *const {}) -> bool",
+                     trait.method, lhs, rhs, rhs_type);
 }
 
 void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {
   const clang::FunctionDecl *eq = nullptr;
+  const clang::FunctionDecl *ne = nullptr;
   const clang::FunctionDecl *lt = nullptr;
   const clang::FunctionDecl *cmp = nullptr;
   auto consider = [&](const clang::FunctionDecl *fn) {
@@ -5974,6 +6135,9 @@ void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {
     switch (fn->getOverloadedOperator()) {
     case clang::OO_EqualEqual:
       eq = fn;
+      break;
+    case clang::OO_ExclaimEqual:
+      ne = fn;
       break;
     case clang::OO_Less:
       lt = fn;
@@ -5998,7 +6162,8 @@ void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {
   for (const auto *method : decl->methods()) {
     consider(method);
   }
-  for (auto op : {clang::OO_EqualEqual, clang::OO_Less, clang::OO_Spaceship}) {
+  for (auto op : {clang::OO_EqualEqual, clang::OO_ExclaimEqual, clang::OO_Less,
+                  clang::OO_Spaceship}) {
     auto name = ctx_.DeclarationNames.getCXXOperatorName(op);
     for (const auto *found : decl->getDeclContext()->lookup(name)) {
       consider_decl(found);
@@ -6008,6 +6173,10 @@ void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {
     if (const auto *found = friend_decl->getFriendDecl()) {
       consider_decl(found);
     }
+  }
+
+  if (eq && ne && !GetComparisonTrait(ne)) {
+    ConvertEqualityComparableImpl(decl, ne);
   }
 
   if (!eq && !lt && !cmp) {
@@ -6805,6 +6974,11 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     if (clang::isa<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts())) {
       convert_to = GetParamImplicitConvertTarget(expr, i);
       type = convert_to.value_or(type);
+    } else if (auto param = GetParamImplicitConvertTarget(expr, i);
+               by_value && param && ctx_.hasSameUnqualifiedType(*param, type)) {
+      // So is a value, whose Rust type may differ, e.g., size_t * and
+      // unsigned long *.
+      type = param->getUnqualifiedType();
     }
 
     auto var_type = by_value ? type : ctx_.getLValueReferenceType(type);

@@ -24,12 +24,18 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
+impl S {
+    pub fn get(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.v);
+    }
+}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]
     pub v: i32,
 }
+impl M {}
 pub trait Base {
     fn apply(&mut self, x: i32) -> i32;
 }
@@ -50,6 +56,7 @@ pub struct Derived {
     #[offset(8)]
     pub factor: i32,
 }
+impl Derived {}
 #[derive(
     Copy,
     Clone,
@@ -78,10 +85,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S(1));
-    assert!((({ SImpl::get(&s.as_pointer(),) }) == 1));
-    ({ SImpl::set(&s.as_pointer(), 4) });
-    assert!((({ SImpl::get(&s.as_pointer(),) }) == 4));
-    assert!((({ SImpl::add(&s.as_pointer(), 2,) }) == 6));
+    assert!((({ S::get(s.as_pointer(),) }) == 1));
+    ({ S::set(s.as_pointer(), 4) });
+    assert!((({ S::get(s.as_pointer(),) }) == 4));
+    assert!((({ S::add(s.as_pointer(), 2,) }) == 6));
     object!(m, M(2));
     object!(n, M, RvalueRef::bind(m.as_pointer()));
     assert!(({ (*n.borrow()).v } == 2));
@@ -115,7 +122,20 @@ impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for M {
 impl CopyConstructible for M {}
 impl S {}
 impl Destructible for S {
-    fn destroy(this: &Ptr<Self>) {}
+    fn destroy(this: Ptr<Self>) {}
+}
+impl S {
+    pub fn set(this: Ptr<Self>, mut x: i32) {
+        field!(this, v).write(x);
+    }
+}
+impl S {
+    pub fn add(this: Ptr<Self>, mut x: i32) -> i32 {
+        {
+            field!(this, v).with_mut(|__v| *__v = *__v + x)
+        };
+        return this.with(|__s| __s.v);
+    }
 }
 impl M {}
 pub fn move_m_1(mut x: i32) -> i32 {
@@ -130,55 +150,6 @@ pub fn pair_sum_2(mut p: Ptr<Pair>) -> i32 {
 impl Base for Derived {
     fn apply(&mut self, mut x: i32) -> i32 {
         return ({ self.factor } * x);
-    }
-}
-pub trait DerivedImpl {
-    fn construct(&self, mut factor: i32) {
-        unimplemented!()
-    }
-}
-impl DerivedImpl for Ptr<Derived> {
-    fn construct(&self, mut factor: i32) {
-        field!((*self), factor).write(factor);
-    }
-}
-pub trait MImpl {
-    fn construct(&self, mut x: i32) {
-        unimplemented!()
-    }
-}
-impl MImpl for Ptr<M> {
-    fn construct(&self, mut x: i32) {
-        field!((*self), v).write(x);
-    }
-}
-pub trait SImpl {
-    fn construct(&self, mut x: i32) {
-        unimplemented!()
-    }
-    fn get(&self) -> i32;
-    fn set(&self, mut x: i32) {
-        unimplemented!()
-    }
-    fn add(&self, mut x: i32) -> i32 {
-        unimplemented!()
-    }
-}
-impl SImpl for Ptr<S> {
-    fn get(&self) -> i32 {
-        return (*self).with(|__s| __s.v);
-    }
-    fn construct(&self, mut x: i32) {
-        field!((*self), v).write(x);
-    }
-    fn set(&self, mut x: i32) {
-        field!((*self), v).write(x);
-    }
-    fn add(&self, mut x: i32) -> i32 {
-        {
-            field!((*self), v).with_mut(|__v| *__v = *__v + x)
-        };
-        return (*self).with(|__s| __s.v);
     }
 }
 pub fn __cpp2rust_init_globals() {}

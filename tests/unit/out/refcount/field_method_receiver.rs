@@ -23,6 +23,26 @@ pub struct Counter {
     #[offset(0)]
     pub n: i32,
 }
+impl Counter {
+    pub fn get(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.n);
+    }
+    pub fn add(this: Ptr<Self>, mut k: i32) {
+        {
+            field!(this, n).with_mut(|__v| *__v = *__v + k)
+        };
+    }
+    pub fn self_(this: Ptr<Self>) -> Ptr<Counter> {
+        return (this).clone();
+    }
+    pub fn take(this: Ptr<Self>, mut other: Ptr<Counter>) {
+        {
+            let __rhs = other.with(|__s| __s.n);
+            field!(this, n).with_mut(|__v| *__v = *__v + __rhs)
+        };
+        field!(other, n).write(0);
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -51,16 +71,21 @@ pub struct S {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl ConstructibleFrom<()> for S {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), tag).write(0_i32);
-        field!((*this), c).write(<Counter>::default());
-        field!((*this), arr).write(
+impl S {
+    pub fn bump(this: Ptr<Self>) {
+        ({ Counter::add(field_ptr!(this, c), this.with(|__s| __s.tag)) });
+    }
+}
+impl DefaultConstructible for S {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, tag).write(0_i32);
+        field!(this, c).write(<Counter>::default());
+        field!(this, arr).write(
             (0..2)
                 .map(|_| <Counter>::default())
                 .collect::<Box<[Counter]>>(),
         );
-        field!((*this), v).write(Vec::new());
+        field!(this, v).write(Vec::new());
     }
 }
 impl Default for S {
@@ -78,28 +103,28 @@ impl Default for S {
     }
 }
 pub fn run_0(mut o: Ptr<S>) {
-    ({ CounterImpl::add(&field_ptr!(o, c), 2) });
-    assert!((({ CounterImpl::get(&field_ptr!(o, c),) }) == 2));
-    ({ CounterImpl::add(&array_field_ptr!(o, arr).offset((1) as isize), 5) });
-    assert!((({ CounterImpl::get(&array_field_ptr!(o, arr).offset((1) as isize),) }) == 5));
-    ({ CounterImpl::add(&({ CounterImpl::self_(&field_ptr!(o, c)) }), 1) });
-    assert!((({ CounterImpl::get(&field_ptr!(o, c),) }) == 3));
-    assert!(({ ({ CounterImpl::self_(&field_ptr!(o, c),) }) } == { (field_ptr!(o, c)) }));
+    ({ Counter::add(field_ptr!(o, c), 2) });
+    assert!((({ Counter::get(field_ptr!(o, c),) }) == 2));
+    ({ Counter::add(array_field_ptr!(o, arr).offset((1) as isize), 5) });
+    assert!((({ Counter::get(array_field_ptr!(o, arr).offset((1) as isize),) }) == 5));
+    ({ Counter::add(({ Counter::self_(field_ptr!(o, c)) }), 1) });
+    assert!((({ Counter::get(field_ptr!(o, c),) }) == 3));
+    assert!(({ ({ Counter::self_(field_ptr!(o, c),) }) } == { (field_ptr!(o, c)) }));
     ({
-        CounterImpl::take(
-            &array_field_ptr!(o, arr).offset((0) as isize),
+        Counter::take(
+            array_field_ptr!(o, arr).offset((0) as isize),
             (array_field_ptr!(o, arr).offset((1) as isize)),
         )
     });
     assert!(
-        (({ CounterImpl::get(&array_field_ptr!(o, arr).offset((0) as isize),) }) == 5)
-            && (({ CounterImpl::get(&array_field_ptr!(o, arr).offset((1) as isize),) }) == 0)
+        (({ Counter::get(array_field_ptr!(o, arr).offset((0) as isize),) }) == 5)
+            && (({ Counter::get(array_field_ptr!(o, arr).offset((1) as isize),) }) == 0)
     );
-    ({ CounterImpl::take(&field_ptr!(o, c), (field_ptr!(o, c))) });
-    assert!((({ CounterImpl::get(&field_ptr!(o, c),) }) == 0));
-    ({ SImpl::bump(&o) });
-    assert!((({ CounterImpl::get(&field_ptr!(o, c),) }) == 1));
-    match (Rc::new(RefCell::new(({ CounterImpl::get(&field_ptr!(o, c)) }))).as_pointer(),) {
+    ({ Counter::take(field_ptr!(o, c), (field_ptr!(o, c))) });
+    assert!((({ Counter::get(field_ptr!(o, c),) }) == 0));
+    ({ S::bump((o).clone()) });
+    assert!((({ Counter::get(field_ptr!(o, c),) }) == 1));
+    match (Rc::new(RefCell::new(({ Counter::get(field_ptr!(o, c)) }))).as_pointer(),) {
         (__tmp_0,) => {
             MoveConstructible::push_moved(&field_ref!(o, v).as_pointer(), (__tmp_0).clone())
         }
@@ -124,39 +149,5 @@ fn main_0() -> i32 {
     ({ run_0((heap).clone()) });
     heap.delete();
     return 0;
-}
-pub trait CounterImpl {
-    fn get(&self) -> i32;
-    fn add(&self, k: i32);
-    fn self_(&self) -> Ptr<Counter>;
-    fn take(&self, other: Ptr<Counter>);
-}
-impl CounterImpl for Ptr<Counter> {
-    fn get(&self) -> i32 {
-        return (*self).with(|__s| __s.n);
-    }
-    fn add(&self, mut k: i32) {
-        {
-            field!((*self), n).with_mut(|__v| *__v = *__v + k)
-        };
-    }
-    fn self_(&self) -> Ptr<Counter> {
-        return (*self).clone();
-    }
-    fn take(&self, mut other: Ptr<Counter>) {
-        {
-            let __rhs = other.with(|__s| __s.n);
-            field!((*self), n).with_mut(|__v| *__v = *__v + __rhs)
-        };
-        field!(other, n).write(0);
-    }
-}
-pub trait SImpl {
-    fn bump(&self);
-}
-impl SImpl for Ptr<S> {
-    fn bump(&self) {
-        ({ CounterImpl::add(&field_ptr!((*self), c), (*self).with(|__s| __s.tag)) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

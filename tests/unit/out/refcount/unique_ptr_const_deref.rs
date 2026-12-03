@@ -16,9 +16,9 @@ pub struct Holder {
     #[byte_size(8)]
     pub val: Option<Value<i32>>,
 }
-impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), val).write(None);
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, val).write(None);
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {

@@ -27,10 +27,10 @@ pub struct NonCopy {
     #[offset(24)]
     pub tag: i32,
 }
-impl ConstructibleFrom<()> for NonCopy {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), data).write(Vec::new());
-        field!((*this), tag).write(0);
+impl DefaultConstructible for NonCopy {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, data).write(Vec::new());
+        field!(this, tag).write(0);
     }
 }
 impl Default for NonCopy {
@@ -51,7 +51,7 @@ fn main_0() -> i32 {
     let arr: Value<Box<[NonCopy]>> = Rc::new(RefCell::new(Box::new(
         std::array::from_fn::<_, 3, _>(|_| {
             let __v: Value<NonCopy> = Rc::new(RefCell::new(<NonCopy>::zero_init()));
-            <NonCopy as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+            DefaultConstructible::default_constructor(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }),
     )));

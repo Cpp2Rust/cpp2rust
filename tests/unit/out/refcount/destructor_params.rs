@@ -31,9 +31,9 @@ pub struct S {
     pub v: i32,
 }
 impl Destructible for S {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
-        last_1.with(|rc| *rc.borrow_mut() = (*this).with(|__s| __s.v));
+        last_1.with(|rc| *rc.borrow_mut() = this.with(|__s| __s.v));
     }
 }
 pub fn by_value_2(s: Ptr<S>) -> i32 {
@@ -51,16 +51,22 @@ pub fn with_default_3(s: Ptr<S>) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[constructible_from(S, construct, value, explicit)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
     pub v: i32,
+}
+impl Holder {
+    pub fn construct(this: Ptr<Self>, s: Ptr<S>) {
+        field!(this, v).write(s.with(|__s| __s.v));
+    }
+    pub fn add(this: Ptr<Self>, s: Ptr<S>) -> i32 {
+        return (this.with(|__s| __s.v) + s.with(|__s| __s.v));
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -70,7 +76,7 @@ fn main_0() -> i32 {
     {
         let s: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
         let _dtor_s =
-            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!(
             ({
                 (({
@@ -104,7 +110,7 @@ fn main_0() -> i32 {
     {
         object!(h, Holder, |h| {
             let __tmp_0: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
-            HolderImpl::construct(h, __tmp_0.as_pointer())
+            Holder::construct(h.clone(), __tmp_0.as_pointer())
         });
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 3)
@@ -112,7 +118,7 @@ fn main_0() -> i32 {
         assert!(
             (({
                 let _s: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-                HolderImpl::add(&h.as_pointer(), _s.as_pointer())
+                Holder::add(h.as_pointer(), _s.as_pointer())
             }) == 7)
         );
         assert!(
@@ -121,18 +127,6 @@ fn main_0() -> i32 {
     }
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 2));
     return 0;
-}
-pub trait HolderImpl {
-    fn construct(&self, s: Ptr<S>);
-    fn add(&self, s: Ptr<S>) -> i32;
-}
-impl HolderImpl for Ptr<Holder> {
-    fn construct(&self, s: Ptr<S>) {
-        field!((*self), v).write(s.with(|__s| __s.v));
-    }
-    fn add(&self, s: Ptr<S>) -> i32 {
-        return ((*self).with(|__s| __s.v) + s.with(|__s| __s.v));
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = destroyed_0.with(|_| ());

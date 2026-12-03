@@ -25,6 +25,11 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
+impl Point {
+    pub fn sum(this: Ptr<Self>) -> i32 {
+        return (this.with(|__s| __s.x) + this.with(|__s| __s.y));
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -48,10 +53,10 @@ pub struct Holder {
     #[byte_size(24)]
     pub points: Vec<Point>,
 }
-impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), values).write(Vec::new());
-        field!((*this), points).write(Vec::new());
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, values).write(Vec::new());
+        field!(this, points).write(Vec::new());
     }
 }
 pub fn push_and_index_0(v: Ptr<Vec<i32>>) -> i32 {
@@ -122,9 +127,7 @@ fn main_0() -> i32 {
     });
     field!(vec_elem!(h.as_pointer(), points, 0_usize), y).write(5);
     assert!(((vec_elem!(h.as_pointer(), values, 1_usize).read()) == 6));
-    assert!(
-        (({ PointImpl::sum(&field_ref!(h.as_pointer(), points).decay().offset(0_usize),) }) == 6)
-    );
+    assert!((({ Point::sum(field_ref!(h.as_pointer(), points).decay().offset(0_usize),) }) == 6));
     let mut hp: Ptr<Holder> = (h.as_pointer());
     vec_elem!(hp, values, 0_usize).write(((vec_elem!(hp, values, 1_usize).read()) + 1));
     field!(vec_elem!(hp, points, 0_usize), x).write((vec_elem!(hp, values, 0_usize).read()));
@@ -173,13 +176,5 @@ fn main_0() -> i32 {
     (*a.borrow_mut())[1_usize] = ({ (*a.borrow())[0_usize] } + { (*a.borrow())[2_usize] });
     assert!(({ (*a.borrow())[1_usize] } == 10));
     return 0;
-}
-pub trait PointImpl {
-    fn sum(&self) -> i32;
-}
-impl PointImpl for Ptr<Point> {
-    fn sum(&self) -> i32 {
-        return ((*self).with(|__s| __s.x) + (*self).with(|__s| __s.y));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

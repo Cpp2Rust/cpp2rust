@@ -12,9 +12,9 @@ pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
 )]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct Tracked {
     #[offset(0)]
@@ -24,25 +24,28 @@ pub struct Tracked {
     #[offset(8)]
     pub moves: i32,
 }
-impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Tracked {
-    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Tracked>>,)) {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!((*this), copies).write((o.with(|__s| __s.copies) + 1));
-        field!((*this), moves).write(o.with(|__s| __s.moves));
+impl Tracked {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
+        field!(this, copies).write(0);
+        field!(this, moves).write(0);
     }
 }
-impl CopyConstructible for Tracked {}
-impl ConstructibleFrom<(RvalueRef<Self>,)> for Tracked {
-    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Tracked>,)) {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
-        field!((*this), copies).write(o.with(|__s| __s.copies));
-        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
+impl CopyConstructible for Tracked {
+    fn copy_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
+        field!(this, moves).write(o.with(|__s| __s.moves));
+    }
+}
+impl MoveConstructible for Tracked {
+    fn move_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+        field!(this, v).write(o.with(|__s| __s.v));
+        field!(this, copies).write(o.with(|__s| __s.copies));
+        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
         field!(o, v).write(0);
     }
 }
-impl MoveConstructible for Tracked {}
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -55,11 +58,8 @@ pub fn chosen_overload_2(_a0: Ptr<i32>) -> Overload {
 pub fn chosen_overload_3(_a0: Ptr<i32>) -> Overload {
     return Overload_kIntRvalueOverload;
 }
-pub fn copy_or_move_into_param_4(this: Ptr<Tracked>, t: Ptr<Tracked>) {
-    <Tracked as ConstructibleFrom<(RvalueRef<Tracked>,)>>::constructor(
-        &this,
-        (RvalueRef::bind((t).clone()),),
-    );
+pub fn copy_or_move_into_param_4(__return: Ptr<Tracked>, t: Ptr<Tracked>) {
+    ConstructFrom::construct_from(__return.clone(), Moved((t).clone()));
     return;
 }
 pub fn main() {
@@ -79,11 +79,8 @@ fn main_0() -> i32 {
     object!(b, Tracked(6));
     object!(moved, Tracked, |moved| ({
         let _t: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        <Tracked as ConstructibleFrom<(RvalueRef<Tracked>,)>>::constructor(
-            &_t.as_pointer(),
-            (RvalueRef::bind(b.as_pointer()),),
-        );
-        copy_or_move_into_param_4(Ptr::clone(moved), _t.as_pointer())
+        ConstructFrom::construct_from(_t.as_pointer(), Moved(b.as_pointer()));
+        copy_or_move_into_param_4(Ptr::clone(&moved.clone()), _t.as_pointer())
     }));
     assert!(({ (*moved.borrow()).v } == 6));
     assert!(({ (*moved.borrow()).copies } == 0));
@@ -92,11 +89,8 @@ fn main_0() -> i32 {
     object!(c, Tracked(7));
     object!(copied, Tracked, |copied| ({
         let _t: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        <Tracked as ConstructibleFrom<(LvalueRef<Const<Tracked>>,)>>::constructor(
-            &_t.as_pointer(),
-            (LvalueRef::bind(c.as_pointer()),),
-        );
-        copy_or_move_into_param_4(Ptr::clone(copied), _t.as_pointer())
+        ConstructFrom::construct_from(_t.as_pointer(), c.as_pointer());
+        copy_or_move_into_param_4(Ptr::clone(&copied.clone()), _t.as_pointer())
     }));
     assert!(({ (*copied.borrow()).v } == 7));
     assert!(({ (*copied.borrow()).copies } == 1));
@@ -114,15 +108,5 @@ fn main_0() -> i32 {
     );
     assert!(({ ((*i.borrow()) == 8) }));
     return 0;
-}
-pub trait TrackedImpl {
-    fn construct(&self, v: i32);
-}
-impl TrackedImpl for Ptr<Tracked> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), v).write(v);
-        field!((*self), copies).write(0);
-        field!((*self), moves).write(0);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

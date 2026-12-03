@@ -36,8 +36,8 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
         };
     }
-    pub unsafe fn use_(&self) {
-        (*(&raw const self.uses).cast_mut()).prefix_inc();
+    pub unsafe fn use_(this: *const Self) {
+        (*(&raw const (*this).uses).cast_mut()).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
 }
@@ -56,7 +56,7 @@ impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for LifetimeTracke
 }
 impl CopyConstructibleUnsafe for LifetimeTracked {}
 impl DestructibleUnsafe for LifetimeTracked {
-    unsafe fn destroy(&mut self) {
+    unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
     }
 }
@@ -76,8 +76,10 @@ pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }
 impl DestructibleUnsafe for AssertsDtorCountAtExit {
-    unsafe fn destroy(&mut self) {
-        assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (self.expected)));
+    unsafe fn destroy(this: *mut Self) {
+        assert!(
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == ((*this).expected))
+        );
     }
 }
 pub static mut check_4: std::cell::LazyCell<AssertsDtorCountAtExit> =
@@ -111,7 +113,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (unsafe { LifetimeTracked::use_(&(*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5))) });
+    (unsafe {
+        LifetimeTracked::use_(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)))
+    });
     (unsafe { b_use_6() });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)) == (2)));
@@ -125,7 +129,9 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn b_use_6() {
-    (unsafe { LifetimeTracked::use_(&(*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5))) });
+    (unsafe {
+        LifetimeTracked::use_(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5)))
+    });
 }
 pub unsafe fn b_address_7() -> *mut LifetimeTracked {
     return (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut shared_5))

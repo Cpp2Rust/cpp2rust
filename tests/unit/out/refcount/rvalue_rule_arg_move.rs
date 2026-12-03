@@ -17,35 +17,36 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    ConstructibleFrom,
+    CppFrom,
     DefaultInitializable,
     Memberwise,
     Swappable,
     Default,
 )]
 #[memberwise(copy_assign, move_assign)]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Elem {
-    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Elem>>,)) {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
+impl Elem {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
+    }
+}
+impl CopyConstructible for Elem {
+    fn copy_constructor(this: Ptr<Self>, o: Ptr<Elem>) {
+        field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CopyConstructible for Elem {}
-impl ConstructibleFrom<(RvalueRef<Self>,)> for Elem {
-    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Elem>,)) {
-        let o = o.as_pointer();
-        field!((*this), v).write(o.with(|__s| __s.v));
+impl MoveConstructible for Elem {
+    fn move_constructor(this: Ptr<Self>, o: Ptr<Elem>) {
+        field!(this, v).write(o.with(|__s| __s.v));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Elem {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -64,10 +65,7 @@ fn main_0() -> i32 {
         let mut __tmp_0 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
         let __a2 = {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            <Elem as ConstructibleFrom<(RvalueRef<Elem>,)>>::constructor(
-                &__v.as_pointer(),
-                (RvalueRef::bind(a.as_pointer()),),
-            );
+            ConstructFrom::construct_from(__v.as_pointer(), Moved(a.as_pointer()));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         (*v.borrow_mut()).insert(__tmp_0.index(), __a2);
@@ -95,14 +93,6 @@ fn main_0() -> i32 {
         pa.with(|__s| __s.v)
     );
     return if ok { 0 } else { 1 };
-}
-pub trait ElemImpl {
-    fn construct(&self, v: i32);
-}
-impl ElemImpl for Ptr<Elem> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), v).write(v);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

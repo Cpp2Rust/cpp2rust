@@ -21,7 +21,7 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub unsafe fn foo(&mut self, mut other: *mut Item) {
+    pub unsafe fn foo(this: *mut Self, mut other: *mut Item) {
         (*other).value = 10;
     }
 }
@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
     (*arr.offset((1) as isize)).value = 2;
     (unsafe {
         let _other: *mut Item = (&mut (*arr.offset((1) as isize)) as *mut Item);
-        Item::foo(&mut (*arr.offset((0) as isize)), _other)
+        Item::foo(&raw mut (*arr.offset((0) as isize)), _other)
     });
     let mut result: i32 =
         (((*arr.offset((0) as isize)).value) + ((*arr.offset((1) as isize)).value));

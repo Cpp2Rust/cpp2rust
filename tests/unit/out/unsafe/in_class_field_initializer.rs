@@ -12,10 +12,10 @@ pub struct Inner {
     pub x: i32,
     pub y: i32,
 }
-impl ConstructibleFromUnsafe<()> for Inner {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.x).write(3);
-        (&raw mut self.y).write(4);
+impl DefaultConstructibleUnsafe for Inner {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).x).write(3);
+        (&raw mut (*this).y).write(4);
     }
 }
 impl Default for Inner {
@@ -31,12 +31,12 @@ pub struct S {
     pub c: Inner,
     pub d: Inner,
 }
-impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.a).write(1);
-        (&raw mut self.b).write((2 as libc::c_char));
-        (&raw mut self.c).write(<Inner>::default());
-        <Inner as ConstructibleFromUnsafe<()>>::constructor(&mut self.d, ());
+impl DefaultConstructibleUnsafe for S {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).a).write(1);
+        (&raw mut (*this).b).write((2 as libc::c_char));
+        (&raw mut (*this).c).write(<Inner>::default());
+        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).d);
     }
 }
 impl Default for S {
@@ -66,9 +66,9 @@ pub struct Boxed_int_ {
     pub tag: i32,
 }
 impl Boxed_int_ {
-    pub unsafe fn construct(&mut self, mut x: i32, mut t: i32) {
-        (&raw mut self.v).write(x);
-        (&raw mut self.tag).write(t);
+    pub unsafe fn construct(this: *mut Self, mut x: i32, mut t: i32) {
+        (&raw mut (*this).v).write(x);
+        (&raw mut (*this).tag).write(t);
     }
 }
 impl Default for Boxed_int_ {

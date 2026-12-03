@@ -7,7 +7,10 @@ use std::marker::PhantomData;
 
 use std::rc::Rc;
 
-use crate::{ByteRepr, MapNode, PostfixDec, PostfixInc, PrefixDec, PrefixInc, Ptr, UnsafeMapNode, Value};
+use crate::{
+    ByteRepr, EqualityComparable, EqualityComparableUnsafe, MapNode, PostfixDec, PostfixInc,
+    PrefixDec, PrefixInc, Ptr, UnsafeMapNode, Value,
+};
 
 pub trait CppIterator<T>: Clone {
     fn iter_deref(&self) -> Ptr<T>;
@@ -15,7 +18,7 @@ pub trait CppIterator<T>: Clone {
     fn iter_post_inc(&mut self) -> Self;
 }
 
-pub trait CppInputIterator<T>: CppIterator<T> + PartialEq {}
+pub trait CppInputIterator<T>: CppIterator<T> + EqualityComparable {}
 
 pub trait CppBidirectionalIterator<T>: CppInputIterator<T> {
     fn iter_dec(&mut self) -> &mut Self;
@@ -35,16 +38,14 @@ pub trait UnsafeCppIterator<T>: Clone {
     fn iter_post_inc(&mut self) -> Self;
 }
 
-pub trait UnsafeCppInputIterator<T>: UnsafeCppIterator<T> + PartialEq {}
+pub trait UnsafeCppInputIterator<T>: UnsafeCppIterator<T> + EqualityComparableUnsafe {}
 
 pub trait UnsafeCppBidirectionalIterator<T>: UnsafeCppInputIterator<T> {
     fn iter_dec(&mut self) -> &mut Self;
     fn iter_post_dec(&mut self) -> Self;
 }
 
-pub trait UnsafeCppRandomAccessIterator<T>:
-    UnsafeCppBidirectionalIterator<T> + PartialOrd
-{
+pub trait UnsafeCppRandomAccessIterator<T>: UnsafeCppBidirectionalIterator<T> + PartialOrd {
     fn iter_add(&self, n: isize) -> Self;
     fn iter_add_assign(&mut self, n: isize) -> Self;
     fn iter_distance(&self, from: &Self) -> isize;
@@ -174,6 +175,30 @@ macro_rules! uninhabited_iterator {
                 self.never()
             }
         }
+
+        impl<T: 'static> crate::MoveConstructible for $name<T> {
+            fn move_constructor(_: Ptr<Self>, src: Ptr<Self>) {
+                src.with(|it| it.never())
+            }
+        }
+
+        impl<T: 'static> crate::CopyConstructible for $name<T> {
+            fn copy_constructor(_: Ptr<Self>, src: Ptr<Self>) {
+                src.with(|it| it.never())
+            }
+        }
+
+        impl<T> crate::MoveConstructibleUnsafe for $name<T> {
+            unsafe fn move_constructor(_: *mut Self, src: *mut Self) {
+                unsafe { (*src).never() }
+            }
+        }
+
+        impl<T> crate::CopyConstructibleUnsafe for $name<T> {
+            unsafe fn copy_constructor(_: *mut Self, src: *const Self) {
+                unsafe { (*src).never() }
+            }
+        }
     };
 }
 
@@ -207,8 +232,8 @@ uninhabited_iterator_ops!(UnsafeInputIterator, UnsafeCppIterator, *mut T);
 uninhabited_iterator_ops!(UnsafeOutputIterator, UnsafeCppIterator, *mut T);
 uninhabited_iterator_ops!(UnsafeForwardIterator, UnsafeCppIterator, *mut T);
 
-impl<T> CppInputIterator<T> for InputIterator<T> {}
-impl<T> CppInputIterator<T> for ForwardIterator<T> {}
+impl<T: 'static> CppInputIterator<T> for InputIterator<T> {}
+impl<T: 'static> CppInputIterator<T> for ForwardIterator<T> {}
 impl<T> UnsafeCppInputIterator<T> for UnsafeInputIterator<T> {}
 impl<T> UnsafeCppInputIterator<T> for UnsafeForwardIterator<T> {}
 
@@ -265,9 +290,9 @@ impl<T> CppIterator<T> for BidirectionalIterator<T> {
     }
 }
 
-impl<T> CppInputIterator<T> for BidirectionalIterator<T> {}
+impl<T: 'static> CppInputIterator<T> for BidirectionalIterator<T> {}
 
-impl<T> CppBidirectionalIterator<T> for BidirectionalIterator<T> {
+impl<T: 'static> CppBidirectionalIterator<T> for BidirectionalIterator<T> {
     fn iter_dec(&mut self) -> &mut Self {
         match self {
             Self::Map(node) => *node = MapNode::prev(node),
@@ -343,7 +368,7 @@ impl<T> UnsafeCppBidirectionalIterator<T> for UnsafeBidirectionalIterator<T> {
 }
 
 macro_rules! random_access_iterator {
-    ($name:ident, $ptr:ty, $iter:ident, $input:ident, $bidi:ident, $random:ident, $null:expr) => {
+    ($name:ident, $ptr:ty, $iter:ident, $input:ident, $bidi:ident, $random:ident, $eq:ident, $null:expr) => {
         pub enum $name<T> {
             Vec($ptr),
         }
@@ -413,11 +438,17 @@ macro_rules! random_access_iterator {
             }
         }
 
-        impl<T> $input<T> for $name<T> where $ptr: $input<T> {}
+        impl<T> $input<T> for $name<T>
+        where
+            $ptr: $input<T>,
+            Self: $eq,
+        {
+        }
 
         impl<T> $bidi<T> for $name<T>
         where
             $ptr: $bidi<T>,
+            Self: $eq,
         {
             fn iter_dec(&mut self) -> &mut Self {
                 match self {
@@ -437,6 +468,7 @@ macro_rules! random_access_iterator {
         impl<T> $random<T> for $name<T>
         where
             $ptr: $random<T>,
+            Self: $eq,
         {
             fn iter_add(&self, n: isize) -> Self {
                 match self {
@@ -469,6 +501,7 @@ random_access_iterator!(
     CppInputIterator,
     CppBidirectionalIterator,
     CppRandomAccessIterator,
+    EqualityComparable,
     Ptr::null()
 );
 
@@ -487,7 +520,23 @@ random_access_iterator!(
     UnsafeCppInputIterator,
     UnsafeCppBidirectionalIterator,
     UnsafeCppRandomAccessIterator,
+    EqualityComparableUnsafe,
     std::ptr::null_mut()
+);
+
+crate::constructor::impl_trivial_copy_move!(
+    <T> BidirectionalIterator<T>, <T> RandomAccessIterator<T>,
+    <T> UnsafeBidirectionalIterator<T>, <T> UnsafeRandomAccessIterator<T>,
+);
+
+crate::cmp::impl_weakly_equality_comparable_with!(
+    <T> InputIterator<T>, <T> OutputIterator<T>, <T> ForwardIterator<T>,
+    <T> BidirectionalIterator<T>, <T> RandomAccessIterator<T>,
+);
+
+crate::cmp::impl_weakly_equality_comparable_with_unsafe!(
+    <T> UnsafeInputIterator<T>, <T> UnsafeOutputIterator<T>, <T> UnsafeForwardIterator<T>,
+    <T> UnsafeBidirectionalIterator<T>, <T> UnsafeRandomAccessIterator<T>,
 );
 
 pub trait IterStep: Clone + PartialEq {

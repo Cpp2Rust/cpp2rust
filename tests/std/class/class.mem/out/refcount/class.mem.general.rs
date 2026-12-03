@@ -37,7 +37,7 @@ pub fn test_3() {
     );
     assert!(
         (({
-            p7_1_function_body_names_later_member_HasLaterMembersImpl::take(&object.as_pointer(), 3)
+            p7_1_function_body_names_later_member_HasLaterMembers::take(object.as_pointer(), 3)
         }) == 38)
     );
     assert!(({ (*object.borrow()).stock } == 6));
@@ -72,16 +72,16 @@ pub fn test_6() {
     );
     assert!(
         (({
-            p7_2_default_argument_names_later_member_HasLaterStaticStepImpl::advance(
-                &object.as_pointer(),
+            p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
+                object.as_pointer(),
                 step_5.with(|rc| *rc.borrow()),
             )
         }) == 5)
     );
     assert!(
         (({
-            p7_2_default_argument_names_later_member_HasLaterStaticStepImpl::advance(
-                &object.as_pointer(),
+            p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
+                object.as_pointer(),
                 2,
             )
         }) == 7)
@@ -96,38 +96,6 @@ fn main_0() -> i32 {
     ({ test_3() });
     ({ test_6() });
     return 0;
-}
-pub trait p7_1_function_body_names_later_member_HasLaterMembersImpl {
-    fn take(&self, amount: i32) -> i32;
-    fn minimum(&self) -> i32;
-}
-impl p7_1_function_body_names_later_member_HasLaterMembersImpl
-    for Ptr<p7_1_function_body_names_later_member_HasLaterMembers>
-{
-    fn take(&self, mut amount: i32) -> i32 {
-        {
-            field!((*self), stock).with_mut(|__v| *__v = *__v - amount)
-        };
-        return (((*self).with(|__s| __s.stock)
-            + ({ p7_1_function_body_names_later_member_HasLaterMembersImpl::minimum(self) }))
-            + (anon_2_reserve as i32));
-    }
-    fn minimum(&self) -> i32 {
-        return 2;
-    }
-}
-pub trait p7_2_default_argument_names_later_member_HasLaterStaticStepImpl {
-    fn advance(&self, amount: i32) -> i32;
-}
-impl p7_2_default_argument_names_later_member_HasLaterStaticStepImpl
-    for Ptr<p7_2_default_argument_names_later_member_HasLaterStaticStep>
-{
-    fn advance(&self, mut amount: i32) -> i32 {
-        {
-            field!((*self), total).with_mut(|__v| *__v = *__v + amount)
-        };
-        return (*self).with(|__s| __s.total);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = stock_0.with(|_| ());

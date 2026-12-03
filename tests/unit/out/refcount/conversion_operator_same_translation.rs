@@ -14,32 +14,26 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
+    CppFrom,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
+#[cpp_into(i8, to_i8)]
+#[cpp_into(u8, to_u8)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-impl ConversionFunction<i8, LvalueRef<Const<S>>> for S {
-    fn conversion_function(this: LvalueRef<Const<S>>, to: Ptr<i8>) {
-        let this = &this.as_pointer();
-        to.write(((*this).with(|__s| __s.v) as i8));
-        return;
+impl S {
+    pub fn to_i8(this: Ptr<Self>) -> i8 {
+        return (this.with(|__s| __s.v) as i8);
+    }
+    pub fn to_u8(this: Ptr<Self>) -> u8 {
+        return ((this.with(|__s| __s.v) + 1) as u8);
     }
 }
-impl ImplicitConversionFunction<i8, LvalueRef<Const<S>>> for S {}
-impl ConversionFunction<u8, LvalueRef<Const<S>>> for S {
-    fn conversion_function(this: LvalueRef<Const<S>>, to: Ptr<u8>) {
-        let this = &this.as_pointer();
-        to.write((((*this).with(|__s| __s.v) + 1) as u8));
-        return;
-    }
-}
-impl ImplicitConversionFunction<u8, LvalueRef<Const<S>>> for S {}
 #[derive(
     Copy,
     Clone,
@@ -48,87 +42,44 @@ impl ImplicitConversionFunction<u8, LvalueRef<Const<S>>> for S {}
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
+    CppFrom,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
+#[cpp_into(i64, to_i64_1)]
 #[byte_size(4)]
 pub struct T {
     #[offset(0)]
     pub v: i32,
 }
-impl ConversionFunction<i64, LvalueRef<Const<T>>> for T {
-    fn conversion_function(this: LvalueRef<Const<T>>, to: Ptr<i64>) {
-        let this = &this.as_pointer();
-        to.write(((*this).with(|__s| __s.v) as i64));
-        return;
+impl T {
+    pub fn to_i64_1(this: Ptr<Self>) -> i64 {
+        return (this.with(|__s| __s.v) as i64);
+    }
+    pub fn to_i64_2(this: Ptr<Self>) -> i64 {
+        return ((this.with(|__s| __s.v) + 1) as i64);
     }
 }
-impl ImplicitConversionFunction<i64, LvalueRef<Const<T>>> for T {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 65 }));
-    let mut a: i8 = {
-        let __v: Value<i8> = Rc::new(RefCell::new(0_i8));
-        S::conversion_function(
-            LvalueRef::bind(s.as_pointer()),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    let mut b: u8 = {
-        let __v: Value<u8> = Rc::new(RefCell::new(0_u8));
-        S::conversion_function(
-            LvalueRef::bind(s.as_pointer()),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    let mut a: i8 = ({ S::to_i8(s.as_pointer()) });
+    let mut b: u8 = ({ S::to_u8(s.as_pointer()) });
     assert!(((a as i32) == (('A' as i8) as i32)));
     assert!(((b as i32) == ((66 as u8) as i32)));
     assert!(
-        ((({
-            let __v: Value<i8> = Rc::new(RefCell::new(0_i8));
-            S::conversion_function(
-                LvalueRef::bind(s.as_pointer()),
-                Ptr::clone(&__v.as_pointer()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        } as i32)
-            + ({
-                let __v: Value<u8> = Rc::new(RefCell::new(0_u8));
-                S::conversion_function(
-                    LvalueRef::bind(s.as_pointer()),
-                    Ptr::clone(&__v.as_pointer()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            } as i32))
+        (((({ S::to_i8(s.as_pointer(),) }) as i32) + (({ S::to_u8(s.as_pointer(),) }) as i32))
             == 131)
     );
     let t: Value<T> = Rc::new(RefCell::new(T { v: 3 }));
-    let mut c: i64 = {
-        let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-        T::conversion_function(
-            LvalueRef::bind(t.as_pointer()),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
-    let mut d: i64 = ({ TImpl::to_i64_2(&t.as_pointer()) });
+    let mut c: i64 = ({ T::to_i64_1(t.as_pointer()) });
+    let mut d: i64 = ({ T::to_i64_2(t.as_pointer()) });
     assert!((c == 3_i64));
     assert!((d == 4_i64));
     return 0;
-}
-pub trait TImpl {
-    fn to_i64_2(&self) -> i64;
-}
-impl TImpl for Ptr<T> {
-    fn to_i64_2(&self) -> i64 {
-        return (((*self).with(|__s| __s.v) + 1) as i64);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

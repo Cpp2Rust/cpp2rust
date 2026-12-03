@@ -120,7 +120,7 @@ public:
   static void EmitOpaqueRecords(Model model, std::string &out);
   static void EmitGlobalInits(Model model, std::string &out);
 
-  static void EmitVirtualMethods(std::string &out);
+  static void EmitDeferredImpls(std::string &out);
   static void EmitUndefinedRecordTraits(Model model, std::string &out);
 
   virtual bool VisitBuiltinType(clang::BuiltinType *type);
@@ -257,7 +257,7 @@ public:
 
   virtual std::string GetUFCSName(const clang::CXXMethodDecl *method) const;
 
-  virtual bool ThisIsRustPtr() const { return false; }
+  virtual bool ThisIsRustPtr() const;
 
   void ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl);
   // The object that decl constructs, before its body runs.
@@ -408,6 +408,8 @@ public:
 
   virtual const char *GetObjectMacro() const;
 
+  virtual std::string GetStorageReceiver(std::string_view name) const;
+
   // The macro that calls the copy or the move operator= of a class.
   virtual const char *GetAssignMacro() const;
 
@@ -495,6 +497,22 @@ public:
   };
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);
+
+  bool EmitComparisonTraitCallee(const CallInfo &info);
+
+  void ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
+                                  const RecordTrait &trait);
+
+  virtual std::string
+  GetComparisonTraitSignature(const RecordTrait &trait, std::string_view lhs,
+                              std::string_view rhs,
+                              std::string_view rhs_type) const;
+
+  std::pair<std::string, std::string>
+  GetComparisonOperandNames(const clang::FunctionDecl *op);
+
+  void ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
+                                     const clang::FunctionDecl *op);
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
@@ -1222,13 +1240,6 @@ protected:
   clang::FunctionDecl *curr_function_ = nullptr;
   clang::Expr *return_value_ = nullptr;
   bool in_function_formals_ = false;
-  enum class MethodTarget : uint8_t {
-    ValueImpl,
-    TraitDecl,
-    TraitDefault,
-    PtrImpl,
-  };
-  MethodTarget method_target_ = MethodTarget::ValueImpl;
 
   std::string ufcs_receiver_;
   bool in_const_initializer_ = false;
@@ -1394,7 +1405,16 @@ protected:
     std::string header;
     std::string body;
   };
-  static std::map<std::string, DeferredBlock> virtual_methods_;
+  static std::map<std::string, DeferredBlock> deferred_impls_;
+
+  static DeferredBlock &DeferredImpl(std::string header);
+
+  DeferredBlock &EqualityComparableImpl(std::string_view self,
+                                        std::string_view other);
+
+  void AddEqualityComparableMethod(const clang::FunctionDecl *op,
+                                   const RecordTrait &trait,
+                                   std::string_view method);
   static std::map<std::string, std::map<std::string, const RecordTrait *>>
       declared_record_traits_;
   static std::set<std::pair<std::string, std::string>> converted_record_traits_;

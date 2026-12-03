@@ -13,26 +13,23 @@ pub fn baz_1(mut a: Ptr<i32>, mut b: Ptr<i32>) -> bool {
     return ({ a } == { b });
 }
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    ConstructibleFrom,
-    TriviallyCopyable,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
 )]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Bar {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<()> for Bar {
-    fn constructor(this: &Ptr<Self>, _: ()) {
+impl Bar {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
+    }
+}
+impl DefaultConstructible for Bar {
+    fn default_constructor(this: Ptr<Self>) {
         {
-            BarImpl::construct(this, 1);
+            Bar::construct(this.clone(), 1);
         }
     }
 }
@@ -41,7 +38,7 @@ impl Default for Bar {
         {
             {
                 let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-                BarImpl::construct(&__v.as_pointer(), 1);
+                Bar::construct(__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -62,7 +59,7 @@ pub fn by_ref_5(b: Ptr<Bar>) -> i32 {
 thread_local!(
     pub static global_bar_6: Value<Bar> = Rc::new(RefCell::new({
         let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-        BarImpl::construct(&__v.as_pointer(), 9);
+        Bar::construct(__v.as_pointer(), 9);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -83,16 +80,19 @@ pub fn first_9(r: Ptr<i32>) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[constructible_from(i32, construct, value, explicit)]
 #[byte_size(4)]
 pub struct Holder_int_ {
     #[offset(0)]
     pub v: i32,
+}
+impl Holder_int_ {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -110,7 +110,7 @@ fn main_0() -> i32 {
         let __tmp_0: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
         assert!(
             ({
-                BarImpl::construct(&__tmp_0.as_pointer(), 2);
+                Bar::construct(__tmp_0.as_pointer(), 2);
                 __tmp_0.as_pointer()
             }
             .with(|__s| __s.v)
@@ -120,17 +120,17 @@ fn main_0() -> i32 {
     let mut arr: [Bar; 3] = [
         {
             let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&__v.as_pointer(), 1);
+            Bar::construct(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&__v.as_pointer(), 1);
+            Bar::construct(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         {
             let __v: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&__v.as_pointer(), 1);
+            Bar::construct(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     ];
@@ -143,14 +143,14 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&_b.as_pointer(), 7);
+            Bar::construct(_b.as_pointer(), 7);
             by_ref_5(_b.as_pointer())
         }) == 7)
     );
     assert!(
         (({
             let _b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&_b.as_pointer(), 3);
+            Bar::construct(_b.as_pointer(), 3);
             by_ref_5(_b.as_pointer())
         }) == 3)
     );
@@ -158,7 +158,7 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _b: Value<Bar> = Rc::new(RefCell::new(<Bar>::zero_init()));
-            BarImpl::construct(&_b.as_pointer(), 4);
+            Bar::construct(_b.as_pointer(), 4);
             by_global_ref_7(_b.as_pointer())
         }) == 4)
     );
@@ -173,22 +173,6 @@ fn main_0() -> i32 {
         }) == 4)
     );
     return 0;
-}
-pub trait BarImpl {
-    fn construct(&self, v: i32);
-}
-impl BarImpl for Ptr<Bar> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), v).write(v);
-    }
-}
-pub trait Holder_int_Impl {
-    fn construct(&self, v: i32);
-}
-impl Holder_int_Impl for Ptr<Holder_int_> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), v).write(v);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = counter_2.with(|_| ());

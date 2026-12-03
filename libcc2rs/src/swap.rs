@@ -150,7 +150,7 @@ impl<T> ConstructNoneUnsafe<T> for &ConstructUnsafe<T> {
     }
 }
 
-pub fn swap_by_move<T>(this: &Ptr<T>, other: Ptr<T>)
+pub fn swap_by_move<T>(this: Ptr<T>, other: Ptr<T>)
 where
     T: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization,
 {
@@ -164,11 +164,10 @@ where
 
 /// # Safety
 /// `other` must point to a live value.
-pub unsafe fn swap_by_move_unsafe<T>(this: &mut T, other: *mut T)
+pub unsafe fn swap_by_move_unsafe<T>(this: *mut T, other: *mut T)
 where
     T: MoveConstructibleUnsafe + MoveAssignableUnsafe + DestructibleUnsafe,
 {
-    let this: *mut T = this;
     let mut tmp = MaybeUninit::<T>::uninit();
     unsafe {
         MoveConstructibleUnsafe::move_constructor(

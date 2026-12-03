@@ -27,10 +27,10 @@ pub struct p2_reference_does_not_instantiate_Member {
 }
 impl p2_reference_does_not_instantiate_Member {
     pub unsafe fn construct_1(
-        &mut self,
+        this: *mut Self,
         _a0: *const p2_reference_does_not_instantiate_Wrapper_int_,
     ) {
-        (&raw mut self.value).write(2);
+        (&raw mut (*this).value).write(2);
     }
 }
 impl ConstructibleFromUnsafe<()> for p2_reference_does_not_instantiate_Member {

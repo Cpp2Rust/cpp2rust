@@ -23,8 +23,8 @@ pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.value).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).value).write(v);
     }
 }
 pub fn main() {
@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = output.as_mut_ptr();
-        while __first != __tmp_0 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_0) {
             *__out.iter_deref() = (*__first.iter_deref());
             __first.iter_inc();
             __out.iter_inc();
@@ -52,7 +52,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = widened.begin();
-        while __first != __tmp_1 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_1) {
             *__out.iter_deref() = ((*__first.iter_deref()) as i64);
             __first.iter_inc();
             __out.iter_inc();
@@ -63,7 +63,7 @@ unsafe fn main_0() -> i32 {
     let mut constructed: Vec<Degrees> = {
         let mut __tmp_3: Degrees = <Degrees>::zero_init();
         match (({
-            Degrees::construct(&mut __tmp_3, 0);
+            Degrees::construct(&raw mut __tmp_3, 0);
             &mut __tmp_3
         } as *const Degrees),)
         {
@@ -74,7 +74,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_4 = { input.as_mut_ptr().offset((3) as isize) };
         let mut __first = input.as_mut_ptr();
         let mut __out = constructed.begin();
-        while __first != __tmp_4 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_4) {
             *__out.iter_deref() = <Degrees as CppFromUnsafe<i32>>::cpp_from(__first.iter_deref());
             __first.iter_inc();
             __out.iter_inc();
@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_5 = { wide.as_mut_ptr().offset((2) as isize) };
         let mut __first = wide.as_mut_ptr();
         let mut __out = floating.begin();
-        while __first != __tmp_5 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_5) {
             *__out.iter_deref() = ((*__first.iter_deref()) as f64);
             __first.iter_inc();
             __out.iter_inc();

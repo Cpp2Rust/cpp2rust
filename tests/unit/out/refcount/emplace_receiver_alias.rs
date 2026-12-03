@@ -28,20 +28,22 @@ fn main_0() -> i32 {
     let mut alias: Ptr<Vec<Vec<i32>>> = (rows.as_pointer());
     {
         let mut __tmp_0 = { ({ select_rows_0((alias).clone(), (calls.as_pointer())) }) };
-        let mut __tmp_3 = {
+        let mut __tmp_1 = {
             {
-                let mut __tmp_1 = { (alias).decay().offset(0_usize).decay() };
-                let mut __tmp_2 = { (alias).decay().offset(0_usize).decay().offset((3) as isize) };
                 let mut __v = Vec::new();
-                let mut __it = (__tmp_1).clone();
-                while __it != __tmp_2 {
-                    __v.push((__it.iter_deref().read()));
-                    __it.iter_inc();
+                let __it: Value<Ptr<i32>> =
+                    Rc::new(RefCell::new((alias).decay().offset(0_usize).decay()));
+                let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(
+                    (alias).decay().offset(0_usize).decay().offset((3) as isize),
+                ));
+                while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+                    __v.push((__it.borrow().iter_deref().read()));
+                    __it.borrow_mut().iter_inc();
                 }
                 __v
             }
         };
-        __tmp_0.with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__tmp_3))
+        __tmp_0.with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__tmp_1))
     };
     printf!(
         b"calls=%d size=%zu last=%d\n",

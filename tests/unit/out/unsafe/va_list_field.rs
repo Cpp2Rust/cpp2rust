@@ -28,24 +28,24 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     CopyableUnsafe,
 )]
-#[constructible_from(*const VaArg , construct, mut_ptr)]
+#[cpp_from(*const VaArg , construct, mut_ptr)]
 pub struct Guard_1 {
     pub ap: *mut *const VaArg,
     pub active: bool,
 }
 impl Guard_1 {
-    pub unsafe fn construct(&mut self, val: *mut *const VaArg) {
-        (&raw mut self.ap).write(val);
-        (&raw mut self.active).write(true);
+    pub unsafe fn construct(this: *mut Self, val: *mut *const VaArg) {
+        (&raw mut (*this).ap).write(val);
+        (&raw mut (*this).active).write(true);
     }
 }
 impl DestructibleUnsafe for Guard_1 {
-    unsafe fn destroy(&mut self) {
-        if self.active {}
+    unsafe fn destroy(this: *mut Self) {
+        if (*this).active {}
     }
 }
 pub unsafe fn sum_ptr_2(mut n: i32, __args: Box<[VaArg]>) -> i32 {

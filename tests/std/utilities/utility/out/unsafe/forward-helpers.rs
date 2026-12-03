@@ -23,8 +23,8 @@ pub struct p6_forward_like_Movable {
     pub value: i32,
 }
 impl p6_forward_like_Movable {
-    pub unsafe fn construct(&mut self, mut value: i32) {
-        (&raw mut self.value).write(value);
+    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value).write(value);
     }
 }
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for p6_forward_like_Movable {
@@ -59,7 +59,7 @@ impl Default for p6_forward_like_Holder {
             p6_forward_like_Holder {
                 member: {
                     let mut __v: p6_forward_like_Movable = <p6_forward_like_Movable>::zero_init();
-                    p6_forward_like_Movable::construct(&mut __v, 1);
+                    p6_forward_like_Movable::construct(&raw mut __v, 1);
                     __v
                 },
             }
@@ -98,8 +98,8 @@ pub struct p9_move_Movable {
     pub value: i32,
 }
 impl p9_move_Movable {
-    pub unsafe fn construct(&mut self, mut value: i32) {
-        (&raw mut self.value).write(value);
+    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value).write(value);
     }
 }
 impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for p9_move_Movable {
@@ -155,10 +155,10 @@ pub struct p10_forward_in_template_A {
     pub moves: i32,
 }
 impl p10_forward_in_template_A {
-    pub unsafe fn construct(&mut self, mut value: i32) {
-        (&raw mut self.value).write(value);
-        (&raw mut self.copies).write(0);
-        (&raw mut self.moves).write(0);
+    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value).write(value);
+        (&raw mut (*this).copies).write(0);
+        (&raw mut (*this).moves).write(0);
     }
 }
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for p10_forward_in_template_A {
@@ -222,8 +222,8 @@ pub struct p11_move_if_noexcept_NoexceptMove {
     pub value: i32,
 }
 impl p11_move_if_noexcept_NoexceptMove {
-    pub unsafe fn construct(&mut self, mut value: i32) {
-        (&raw mut self.value).write(value);
+    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value).write(value);
     }
 }
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
@@ -258,8 +258,8 @@ pub struct p11_move_if_noexcept_ThrowingMove {
     pub value: i32,
 }
 impl p11_move_if_noexcept_ThrowingMove {
-    pub unsafe fn construct(&mut self, mut value: i32) {
-        (&raw mut self.value).write(value);
+    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value).write(value);
     }
 }
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)>

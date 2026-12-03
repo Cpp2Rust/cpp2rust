@@ -17,18 +17,18 @@ pub unsafe fn array_ref_0(a: *mut [u64; 3]) -> u64 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[constructible_from(*const u64 , construct, value)]
+#[cpp_from(*const u64 , construct, value)]
 pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
 impl PtrCtor_unsigned_long_ {
-    pub unsafe fn construct(&mut self, mut p: *const u64) {
-        (&raw mut self.v).write((*p.offset((1) as isize)));
+    pub unsafe fn construct(this: *mut Self, mut p: *const u64) {
+        (&raw mut (*this).v).write((*p.offset((1) as isize)));
     }
 }
 #[repr(C)]
@@ -38,18 +38,18 @@ impl PtrCtor_unsigned_long_ {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[constructible_from(u64, construct, ptr)]
+#[cpp_from(u64, construct, ptr)]
 pub struct RefCtor_unsigned_long_ {
     pub v: u64,
 }
 impl RefCtor_unsigned_long_ {
-    pub unsafe fn construct(&mut self, x: *const u64) {
-        (&raw mut self.v).write((*x).wrapping_add(1_u64));
+    pub unsafe fn construct(this: *mut Self, x: *const u64) {
+        (&raw mut (*this).v).write((*x).wrapping_add(1_u64));
     }
 }
 pub unsafe fn neg_ll_1() -> i64 {

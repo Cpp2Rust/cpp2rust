@@ -27,23 +27,23 @@ pub struct Pair {
     pub ap: [*mut i32; 2],
 }
 impl Pair {
-    pub unsafe fn method(&mut self) {
-        self.x.postfix_inc();
-        self.y.prefix_inc();
-        self.a[(4) as usize] = 1;
-        (*self.r) = 1;
-        self.p = std::ptr::null_mut();
-        self.pair = std::ptr::null_mut();
-        self.ap[(0) as usize] = std::ptr::null_mut();
+    pub unsafe fn method(this: *mut Self) {
+        (*this).x.postfix_inc();
+        (*this).y.prefix_inc();
+        (*this).a[(4) as usize] = 1;
+        (*(*this).r) = 1;
+        (*this).p = std::ptr::null_mut();
+        (*this).pair = std::ptr::null_mut();
+        (*this).ap[(0) as usize] = std::ptr::null_mut();
     }
-    pub unsafe fn as_val(&mut self) -> i32 {
-        return self.x;
+    pub unsafe fn as_val(this: *mut Self) -> i32 {
+        return (*this).x;
     }
-    pub unsafe fn as_ref(&mut self) -> *mut i32 {
-        return &mut self.x;
+    pub unsafe fn as_ref(this: *mut Self) -> *mut i32 {
+        return &mut (*this).x;
     }
-    pub unsafe fn as_ptr(&mut self) -> *mut i32 {
-        return (&mut self.x as *mut i32);
+    pub unsafe fn as_ptr(this: *mut Self) -> *mut i32 {
+        return (&mut (*this).x as *mut i32);
     }
 }
 pub unsafe fn zero_0() -> i32 {
@@ -215,10 +215,10 @@ unsafe fn main_0() -> i32 {
     y1.x.postfix_inc();
     (*y1.pair).pair = (&mut y2 as *mut Pair);
     (*(*y1.pair).pair).x = 10;
-    (unsafe { Pair::method(&mut y1) });
+    (unsafe { Pair::method(&raw mut y1) });
     y1.pair = (&mut y2 as *mut Pair);
     y2.pair = (&mut y3 as *mut Pair);
-    (unsafe { Pair::method(&mut (*(*y1.pair).pair)) });
+    (unsafe { Pair::method(&raw mut (*(*y1.pair).pair)) });
     let mut x: X1 = <X1>::default();
     let mut y: X1 = <X1>::default();
     x1 = ((unsafe { zero_0() }) + (y1.x));

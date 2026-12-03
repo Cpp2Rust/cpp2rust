@@ -21,23 +21,23 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_eq(&self, mut o: i32) -> bool {
-        return ((self.v) == (o));
+    pub unsafe fn operator_eq(this: *const Self, mut o: i32) -> bool {
+        return (((*this).v) == (o));
     }
-    pub unsafe fn operator_ne(&self, mut o: i32) -> bool {
-        return ((self.v) != (o));
+    pub unsafe fn operator_ne(this: *const Self, mut o: i32) -> bool {
+        return (((*this).v) != (o));
     }
-    pub unsafe fn operator_lt(&self, mut o: i32) -> bool {
-        return ((self.v) < (o));
+    pub unsafe fn operator_lt(this: *const Self, mut o: i32) -> bool {
+        return (((*this).v) < (o));
     }
-    pub unsafe fn operator_gt(&self, mut o: f64) -> bool {
-        return ((self.v as f64) > (o));
+    pub unsafe fn operator_gt(this: *const Self, mut o: f64) -> bool {
+        return (((*this).v as f64) > (o));
     }
-    pub unsafe fn operator_le(&self, mut o: i64) -> bool {
-        return ((self.v as i64) <= (o));
+    pub unsafe fn operator_le(this: *const Self, mut o: i64) -> bool {
+        return (((*this).v as i64) <= (o));
     }
-    pub unsafe fn operator_ge(&self, mut o: *const libc::c_char) -> bool {
-        return ((self.v) >= (((*o) as i32) - (('0' as libc::c_char) as i32)));
+    pub unsafe fn operator_ge(this: *const Self, mut o: *const libc::c_char) -> bool {
+        return (((*this).v) >= (((*o) as i32) - (('0' as libc::c_char) as i32)));
     }
 }
 pub unsafe fn operator_eq_0(mut a: i32, b: *const S) -> bool {
@@ -70,12 +70,12 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 5 };
     let cs: *const S = &s;
-    assert!((unsafe { S::operator_eq(&(*cs), 5,) }));
-    assert!((unsafe { S::operator_ne(&(*cs), 4,) }));
-    assert!((unsafe { S::operator_lt(&(*cs), 6,) }));
-    assert!((unsafe { S::operator_gt(&(*cs), 4.5_f64,) }));
-    assert!((unsafe { S::operator_le(&(*cs), 5_i64,) }));
-    assert!((unsafe { S::operator_ge(&(*cs), c"3".as_ptr(),) }));
+    assert!((unsafe { S::operator_eq(&raw const (*cs), 5,) }));
+    assert!((unsafe { S::operator_ne(&raw const (*cs), 4,) }));
+    assert!((unsafe { S::operator_lt(&raw const (*cs), 6,) }));
+    assert!((unsafe { S::operator_gt(&raw const (*cs), 4.5_f64,) }));
+    assert!((unsafe { S::operator_le(&raw const (*cs), 5_i64,) }));
+    assert!((unsafe { S::operator_ge(&raw const (*cs), c"3".as_ptr(),) }));
     assert!((unsafe { operator_eq_0(5, &s,) }));
     assert!((unsafe { operator_ne_1(4, &s,) }));
     assert!((unsafe { operator_lt_2(4, &s,) }));

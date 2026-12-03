@@ -79,7 +79,7 @@ pub fn test_getpwuid_r_2() {
                             __off += __end + 1;
                         }
                         __tmp_1.with_mut(|__pw| *__pw = Passwd::from_user_in(&__u, &__ptrs));
-                        __tmp_3.write(__tmp_1.clone());
+                        __tmp_3.write((__tmp_1).clone());
                         0
                     }
                 }
@@ -166,7 +166,7 @@ pub fn test_getpwuid_r_erange_3() {
                             __off += __end + 1;
                         }
                         __tmp_5.with_mut(|__pw| *__pw = Passwd::from_user_in(&__u, &__ptrs));
-                        __tmp_7.write(__tmp_5.clone());
+                        __tmp_7.write((__tmp_5).clone());
                         0
                     }
                 }

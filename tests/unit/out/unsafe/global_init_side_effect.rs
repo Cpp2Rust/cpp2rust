@@ -14,29 +14,29 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 pub struct S {}
 impl S {
-    pub unsafe fn construct(&mut self, mut x: i32) {
+    pub unsafe fn construct(this: *mut Self, mut x: i32) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) += x;
     }
 }
 pub static mut a_1: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, 1);
+        S::construct(&raw mut __v, 1);
         __v
     }
 });
 pub static mut b_2: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: S = <S>::zero_init();
-        S::construct(&mut __v, 10);
+        S::construct(&raw mut __v, 10);
         __v
     }
 });

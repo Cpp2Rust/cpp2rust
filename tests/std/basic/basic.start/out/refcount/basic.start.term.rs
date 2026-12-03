@@ -26,9 +26,18 @@ pub struct Tracker {
     #[offset(0)]
     pub tag: i32,
 }
+impl Tracker {
+    pub fn construct(this: Ptr<Self>, mut tag: i32) {
+        field!(this, tag).write(tag);
+        printf!(b"construct %d\n", tag);
+    }
+    pub fn touch(this: Ptr<Self>) {
+        printf!(b"touch %d\n", this.with(|__s| __s.tag));
+    }
+}
 impl Destructible for Tracker {
-    fn destroy(this: &Ptr<Self>) {
-        printf!(b"destroy %d\n", (*this).with(|__s| __s.tag));
+    fn destroy(this: Ptr<Self>) {
+        printf!(b"destroy %d\n", this.with(|__s| __s.tag));
     }
 }
 #[derive(
@@ -73,30 +82,30 @@ thread_local!(
     pub static global_0: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::construct(&__v.as_pointer(), 1);
+            Tracker::construct(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(&global_0.with(Value::clone).as_pointer())
+            Destructible::destroy(global_0.with(Value::clone).as_pointer())
         });
         __static
     };
 );
 pub fn never_called_1() {
-    ({ TrackerImpl::touch(&never_constructed_2.with(|v| v.as_pointer())) });
+    ({ Tracker::touch(never_constructed_2.with(|v| v.as_pointer())) });
 }
 pub fn test_3() {
-    ({ TrackerImpl::touch(&global_0.with(|v| v.as_pointer())) });
+    ({ Tracker::touch(global_0.with(|v| v.as_pointer())) });
 }
 thread_local!(
     static never_constructed_2: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::construct(&__v.as_pointer(), 100);
+            Tracker::construct(__v.as_pointer(), 100);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(&never_constructed_2.with(Value::clone).as_pointer())
+            Destructible::destroy(never_constructed_2.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -108,11 +117,11 @@ thread_local!(
     pub static before_6: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::construct(&__v.as_pointer(), 2);
+            Tracker::construct(__v.as_pointer(), 2);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(&before_6.with(Value::clone).as_pointer())
+            Destructible::destroy(before_6.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -121,14 +130,14 @@ thread_local!(
     pub static after_7: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::construct(
-                &__v.as_pointer(),
+            Tracker::construct(
+                __v.as_pointer(),
                 (({ local_static_during_global_init_4() }).with(|__s| __s.tag) + 1),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(&after_7.with(Value::clone).as_pointer())
+            Destructible::destroy(after_7.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -138,12 +147,12 @@ thread_local!(
         let __static = Rc::new(RefCell::new(HoldsTracker {
             member: {
                 let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-                TrackerImpl::construct(&__v.as_pointer(), 5);
+                Tracker::construct(__v.as_pointer(), 5);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(&holder_8.with(Value::clone).as_pointer())
+            Destructible::destroy(holder_8.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -170,11 +179,11 @@ thread_local!(
     pub static member_10: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::construct(&__v.as_pointer(), 7);
+            Tracker::construct(__v.as_pointer(), 7);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(&member_10.with(Value::clone).as_pointer())
+            Destructible::destroy(member_10.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -185,7 +194,7 @@ thread_local!(
             {
                 let captured: Value<Tracker> = Rc::new(RefCell::new({
                     let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-                    TrackerImpl::construct(&__v.as_pointer(), 8);
+                    Tracker::construct(__v.as_pointer(), 8);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }));
             },
@@ -194,20 +203,20 @@ thread_local!(
             }
         )));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(&capturing_11.with(Value::clone).as_pointer())
+            Destructible::destroy(capturing_11.with(Value::clone).as_pointer())
         });
         __static
     };
 );
 pub fn run_local_static_12() {
-    ({ TrackerImpl::touch(&during_main_13.with(|v| v.as_pointer())) });
+    ({ Tracker::touch(during_main_13.with(|v| v.as_pointer())) });
 }
 pub fn test_14() {
     ({ run_local_static_12() });
     ({ run_local_static_12() });
-    ({ TrackerImpl::touch(&({ local_static_during_global_init_4() })) });
+    ({ Tracker::touch(({ local_static_during_global_init_4() })) });
     printf!(b"trivial %d\n", { trivial_9.with(|rc| *rc.borrow()).value });
-    ({ TrackerImpl::touch(&member_10.with(|v| v.as_pointer())) });
+    ({ Tracker::touch(member_10.with(|v| v.as_pointer())) });
     printf!(
         b"captured %d\n",
         ({ (*capturing_11.with(Value::clone).borrow()).call() })
@@ -217,11 +226,11 @@ thread_local!(
     static during_init_5: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::construct(&__v.as_pointer(), 3);
+            Tracker::construct(__v.as_pointer(), 3);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(&during_init_5.with(Value::clone).as_pointer())
+            Destructible::destroy(during_init_5.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -230,11 +239,11 @@ thread_local!(
     static during_main_13: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            TrackerImpl::construct(&__v.as_pointer(), 9);
+            Tracker::construct(__v.as_pointer(), 9);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(&during_main_13.with(Value::clone).as_pointer())
+            Destructible::destroy(during_main_13.with(Value::clone).as_pointer())
         });
         __static
     };
@@ -248,19 +257,6 @@ fn main_0() -> i32 {
     ({ test_14() });
     printf!(b"return from main\n");
     return 0;
-}
-pub trait TrackerImpl {
-    fn construct(&self, tag: i32);
-    fn touch(&self);
-}
-impl TrackerImpl for Ptr<Tracker> {
-    fn construct(&self, mut tag: i32) {
-        field!((*self), tag).write(tag);
-        printf!(b"construct %d\n", tag);
-    }
-    fn touch(&self) {
-        printf!(b"touch %d\n", (*self).with(|__s| __s.tag));
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = global_0.with(|_| ());

@@ -53,6 +53,12 @@ impl LifetimeTracked {
             }
         });
     }
+    pub fn use_(this: Ptr<Self>) {
+        field!(this, uses).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+    }
 }
 impl ConstructibleFrom<()> for LifetimeTracked {
     fn constructor(this: &Ptr<Self>, _: ()) {
@@ -69,7 +75,7 @@ impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
 }
 impl CopyConstructible for LifetimeTracked {}
 impl Destructible for LifetimeTracked {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -116,7 +122,7 @@ impl
     }
 }
 impl Destructible for p1_1_condition_variable_visible_in_else_ConvertsToBool {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -126,7 +132,7 @@ pub fn test_7() {
             RefCell::new(p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 0 }),
         );
         let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
+            Destructible::destroy(__p.as_pointer())
         });
         if {
             let __v: Value<bool> = Rc::new(RefCell::new(false));
@@ -151,7 +157,7 @@ pub fn test_7() {
             RefCell::new(p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 6 }),
         );
         let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
-            Destructible::destroy(&__p.as_pointer())
+            Destructible::destroy(__p.as_pointer())
         });
         if {
             let __v: Value<bool> = Rc::new(RefCell::new(false));
@@ -216,7 +222,7 @@ pub fn test_9() {
     }
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 6));
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 5));
-    ({ LifetimeTrackedImpl::use_(&scoped.as_pointer()) });
+    ({ LifetimeTracked::use_(scoped.as_pointer()) });
     assert!(({ (*scoped.borrow()).uses } == 1));
 }
 pub fn test_10() {
@@ -245,13 +251,13 @@ pub fn test_11() {
     {
         object!(tracked, LifetimeTracked);
         assert!((ctorCount_0.with(|rc| *rc.borrow()) == 2));
-        ({ LifetimeTrackedImpl::use_(&tracked.as_pointer()) });
+        ({ LifetimeTracked::use_(tracked.as_pointer()) });
         assert!(({ (*tracked.borrow()).uses } == 1));
         assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
     }
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
     assert!(({ (*tracked.borrow()).uses } == 0));
-    ({ LifetimeTrackedImpl::use_(&tracked.as_pointer()) });
+    ({ LifetimeTracked::use_(tracked.as_pointer()) });
     assert!(({ (*tracked.borrow()).uses } == 1));
     assert!((useCount_3.with(|rc| *rc.borrow()) == 2));
 }

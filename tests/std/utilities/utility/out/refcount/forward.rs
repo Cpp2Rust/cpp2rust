@@ -99,12 +99,4 @@ fn main_0() -> i32 {
     ({ test_2() });
     return 0;
 }
-pub trait p10_move_constructor_AImpl {
-    fn construct(&self, value: i32);
-}
-impl p10_move_constructor_AImpl for Ptr<p10_move_constructor_A> {
-    fn construct(&self, mut value: i32) {
-        field!((*self), value).write(value);
-    }
-}
 pub fn __cpp2rust_init_globals() {}

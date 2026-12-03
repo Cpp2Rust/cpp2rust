@@ -35,6 +35,14 @@ pub fn bar_4(x: Ptr<i32>) -> i32 {
 )]
 #[byte_size(1)]
 pub struct Foo {}
+impl Foo {
+    pub fn foo_1(this: Ptr<Self>) {}
+    pub fn foo_2(this: Ptr<Self>) {}
+    pub fn method_3(this: Ptr<Self>, mut x: i32) {}
+    pub fn method_4(this: Ptr<Self>, mut x: i32) {}
+    pub fn method2_5(this: Ptr<Self>, mut x: i32, mut y: i32) {}
+    pub fn method2_6(this: Ptr<Self>, mut x: f64, mut y: f64) {}
+}
 pub fn func_5(mut x: i32) -> i32 {
     return 1;
 }
@@ -57,27 +65,11 @@ fn main_0() -> i32 {
     out += ((bar + ({ foo_0(0) })) + ({ foo_1((x.as_pointer())) }));
     let foo1: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
     let foo2: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
-    ({ FooImpl::foo_2(&foo1.as_pointer()) });
-    ({ FooImpl::method_3(&foo1.as_pointer(), 1) });
-    ({ FooImpl::foo_1(&foo2.as_pointer()) });
-    ({ FooImpl::method_4(&foo2.as_pointer(), 2) });
+    ({ Foo::foo_2(foo1.as_pointer()) });
+    ({ Foo::method_3(foo1.as_pointer(), 1) });
+    ({ Foo::foo_1(foo2.as_pointer()) });
+    ({ Foo::method_4(foo2.as_pointer(), 2) });
     assert!((out == 13));
     return 0;
-}
-pub trait FooImpl {
-    fn foo_1(&self);
-    fn foo_2(&self);
-    fn method_3(&self, x: i32);
-    fn method_4(&self, x: i32);
-    fn method2_5(&self, x: i32, y: i32);
-    fn method2_6(&self, x: f64, y: f64);
-}
-impl FooImpl for Ptr<Foo> {
-    fn foo_1(&self) {}
-    fn foo_2(&self) {}
-    fn method_3(&self, mut x: i32) {}
-    fn method_4(&self, mut x: i32) {}
-    fn method2_5(&self, mut x: i32, mut y: i32) {}
-    fn method2_6(&self, mut x: f64, mut y: f64) {}
 }
 pub fn __cpp2rust_init_globals() {}

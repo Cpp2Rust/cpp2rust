@@ -71,14 +71,4 @@ fn main_0() -> i32 {
 #[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg)]
 #[byte_size(1)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;
-pub trait p2_reference_does_not_instantiate_MemberImpl {
-    fn construct_1(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>);
-}
-impl p2_reference_does_not_instantiate_MemberImpl
-    for Ptr<p2_reference_does_not_instantiate_Member>
-{
-    fn construct_1(&self, _a0: Ptr<p2_reference_does_not_instantiate_Wrapper_int_>) {
-        field!((*self), value).write(2);
-    }
-}
 pub fn __cpp2rust_init_globals() {}

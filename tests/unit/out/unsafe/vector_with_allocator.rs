@@ -19,10 +19,10 @@ use std::rc::Rc;
 )]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
-    pub unsafe fn allocate(&mut self, mut n: usize) -> *mut i32 {
+    pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
         return Box::leak((0..n).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(&mut self, mut p: *mut i32, mut _a1: usize) {
+    pub unsafe fn deallocate(this: *mut Self, mut p: *mut i32, mut _a1: usize) {
         {
             let __p = p;
             if !__p.is_null() {
@@ -48,10 +48,10 @@ impl TestAllocator_int_ {
 )]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
-    pub unsafe fn allocate(&mut self, mut n: usize) -> *mut f64 {
+    pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut f64 {
         return Box::leak((0..n).map(|_| 0_f64).collect::<Box<[f64]>>()).as_mut_ptr();
     }
-    pub unsafe fn deallocate(&mut self, mut p: *mut f64, mut _a1: usize) {
+    pub unsafe fn deallocate(this: *mut Self, mut p: *mut f64, mut _a1: usize) {
         {
             let __p = p;
             if !__p.is_null() {
@@ -317,7 +317,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_16 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while __it != __tmp_16 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_16) {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -332,7 +332,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_17 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while __it != __tmp_17 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_17) {
             __v.push(((*__it.iter_deref()) as u64));
             __it.iter_inc();
         }
@@ -347,7 +347,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_18 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while __it != __tmp_18 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_18) {
             __v.push(((*__it.iter_deref()) as i32));
             __it.iter_inc();
         }
@@ -360,7 +360,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_19 = { src1.as_ptr().add(src1.len()) };
         let mut __v = Vec::new();
         let mut __it = src1.as_ptr();
-        while __it != __tmp_19 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_19) {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }
@@ -378,7 +378,7 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_20 = { start.offset((len) as isize) };
         let mut __v = Vec::new();
         let mut __it = start;
-        while __it != __tmp_20 {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_20) {
             __v.push((*__it.iter_deref()));
             __it.iter_inc();
         }

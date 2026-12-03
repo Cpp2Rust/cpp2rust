@@ -37,9 +37,9 @@ pub struct Outer_RunInfo {
 pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
 }
-impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.runs).write(Vec::new());
+impl DefaultConstructibleUnsafe for Outer {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).runs).write(Vec::new());
     }
 }
 pub fn main() {

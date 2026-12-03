@@ -16,9 +16,18 @@ pub struct SafePointer {
     #[byte_size(8)]
     pub ptr: Option<Value<i32>>,
 }
-impl ConstructibleFrom<()> for SafePointer {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), ptr).write(None);
+impl SafePointer {
+    pub fn inc(this: Ptr<Self>) {
+        this.with(|__s| __s.ptr.clone())
+            .as_pointer()
+            .with_mut(|__v| {
+                __v.prefix_inc();
+            });
+    }
+}
+impl DefaultConstructible for SafePointer {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, ptr).write(None);
     }
 }
 #[derive(
@@ -40,6 +49,16 @@ pub struct Pair {
     #[offset(4)]
     pub y: i32,
 }
+impl Pair {
+    pub fn inc(this: Ptr<Self>, mut k: i32) {
+        {
+            field!(this, x).with_mut(|__v| *__v = *__v + k)
+        };
+        {
+            field!(this, y).with_mut(|__v| *__v = *__v + k)
+        };
+    }
+}
 pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     let mut x1: Option<Value<i32>> = Some(Rc::new(RefCell::new(0)));
     let mut x2: Option<Value<i32>> = Some(Rc::new(RefCell::new(0)));
@@ -60,8 +79,8 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
             (*__b0) = x1.take();
         }),
     };
-    ({ SafePointerImpl::inc(&({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
-    ({ SafePointerImpl::inc(&({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
+    ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
+    ({ SafePointer::inc(({ (*safe_ptr.upgrade().deref()).as_pointer() })) });
     let mut x3: Option<Value<i32>> = Some(Rc::new(RefCell::new(10)));
     let mut x4: Option<Value<i32>> = Some(Rc::new(RefCell::new(20)));
     x3.as_pointer()
@@ -77,7 +96,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
         x: (raw_ptr2.read()),
         y: 5,
     })));
-    ({ PairImpl::inc(&(pair.as_pointer()), 10) });
+    ({ Pair::inc((pair.as_pointer()), 10) });
     ({ (*safe_ptr.upgrade().deref()).as_pointer() })
         .with(|__s| (__s).ptr.clone())
         .as_pointer()
@@ -159,7 +178,7 @@ pub fn RndStuff_2() {
             'for_body: {
                 assert!((elem!(p3_0, i).with(|__s| __s.x) == 1));
                 assert!((elem!(p3_0, i).with(|__s| __s.y) == 2));
-                ({ PairImpl::inc(&({ (*x3.borrow()).decay().offset((i as usize)) }), 10) });
+                ({ Pair::inc(({ (*x3.borrow()).decay().offset((i as usize)) }), 10) });
                 assert!((elem!(p3_0, i).with(|__s| __s.x) == 11));
                 assert!((elem!(p3_0, i).with(|__s| __s.y) == 12));
             }
@@ -194,7 +213,7 @@ pub fn RndStuff_2() {
             'for_body: {
                 assert!((elem!(p3_1, i).with(|__s| __s.x) == -1_i32));
                 assert!((elem!(p3_1, i).with(|__s| __s.y) == -2_i32));
-                ({ PairImpl::inc(&({ (*x3.borrow()).decay().offset((i as usize)) }), -10_i32) });
+                ({ Pair::inc(({ (*x3.borrow()).decay().offset((i as usize)) }), -10_i32) });
                 assert!((elem!(p3_1, i).with(|__s| __s.x) == -11_i32));
                 assert!((elem!(p3_1, i).with(|__s| __s.y) == -12_i32));
             }
@@ -222,40 +241,11 @@ fn main_0() -> i32 {
     ({ DoStuffWithSafePointer_0(safe_ptr.as_pointer()) });
     assert!((({ Consume_1({ (*safe_ptr.borrow_mut()).take() },) }) == 60));
     let p: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Ptr::alloc(1).to_owned_opt()));
-    {
-        let _p: Ptr<_> = Ptr::alloc(2);
-        p.as_pointer().write(_p.to_owned_opt())
-    };
+    p.as_pointer().write(Ptr::alloc(2).to_owned_opt());
     assert!(((({ (*p.borrow()).as_pointer() }).read()) == 2));
     p.as_pointer().write(None);
     assert!(({ (*p.borrow()).is_none() }));
     ({ unique_ptr_that_wraps_container_3() });
     return 0;
-}
-pub trait PairImpl {
-    fn inc(&self, k: i32);
-}
-impl PairImpl for Ptr<Pair> {
-    fn inc(&self, mut k: i32) {
-        {
-            field!((*self), x).with_mut(|__v| *__v = *__v + k)
-        };
-        {
-            field!((*self), y).with_mut(|__v| *__v = *__v + k)
-        };
-    }
-}
-pub trait SafePointerImpl {
-    fn inc(&self);
-}
-impl SafePointerImpl for Ptr<SafePointer> {
-    fn inc(&self) {
-        (*self)
-            .with(|__s| __s.ptr.clone())
-            .as_pointer()
-            .with_mut(|__v| {
-                __v.prefix_inc();
-            });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -22,8 +22,8 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn get(&self) -> i32 {
-        return self.v;
+    pub unsafe fn get(this: *const Self) -> i32 {
+        return (*this).v;
     }
 }
 #[repr(C)]
@@ -76,10 +76,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object_unsafe!(s, S(1));
-    assert!(((unsafe { S::get(&s,) }) == (1)));
-    (unsafe { S::set(&mut s, 4) });
-    assert!(((unsafe { S::get(&s,) }) == (4)));
-    assert!(((unsafe { S::add(&mut s, 2,) }) == (6)));
+    assert!(((unsafe { S::get(&raw const s,) }) == (1)));
+    (unsafe { S::set(&raw mut s, 4) });
+    assert!(((unsafe { S::get(&raw const s,) }) == (4)));
+    assert!(((unsafe { S::add(&raw mut s, 2,) }) == (6)));
     object_unsafe!(m, M(2));
     object_unsafe!(n, M, RvalueRefUnsafe::bind(&mut m));
     assert!(((n.v) == (2)));
@@ -98,13 +98,13 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl S {
-    pub unsafe fn construct(&mut self, mut x: i32) {
-        (&raw mut self.v).write(x);
+    pub unsafe fn construct(this: *mut Self, mut x: i32) {
+        (&raw mut (*this).v).write(x);
     }
 }
 impl M {
-    pub unsafe fn construct(&mut self, mut x: i32) {
-        (&raw mut self.v).write(x);
+    pub unsafe fn construct(this: *mut Self, mut x: i32) {
+        (&raw mut (*this).v).write(x);
     }
 }
 impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for M {
@@ -122,23 +122,23 @@ impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for M {
 }
 impl CopyConstructibleUnsafe for M {}
 impl Derived {
-    pub unsafe fn construct(&mut self, mut factor: i32) {
-        (&raw mut self.factor).write(factor);
+    pub unsafe fn construct(this: *mut Self, mut factor: i32) {
+        (&raw mut (*this).factor).write(factor);
     }
 }
 impl S {}
 impl DestructibleUnsafe for S {
-    unsafe fn destroy(&mut self) {}
+    unsafe fn destroy(this: *mut Self) {}
 }
 impl S {
-    pub unsafe fn set(&mut self, mut x: i32) {
-        self.v = x;
+    pub unsafe fn set(this: *mut Self, mut x: i32) {
+        (*this).v = x;
     }
 }
 impl S {
-    pub unsafe fn add(&mut self, mut x: i32) -> i32 {
-        self.v += x;
-        return self.v;
+    pub unsafe fn add(this: *mut Self, mut x: i32) -> i32 {
+        (*this).v += x;
+        return (*this).v;
     }
 }
 impl M {}

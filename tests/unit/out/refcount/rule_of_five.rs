@@ -16,15 +16,9 @@ thread_local!(
     pub static moves_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    ConstructibleFrom,
-    DefaultConstructible,
-    Swappable,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultConstructible, Swappable,
 )]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(20)]
 pub struct Buffer {
     #[offset(0)]
@@ -34,21 +28,36 @@ pub struct Buffer {
     #[offset(16)]
     pub size: i32,
 }
+impl Buffer {
+    pub fn construct(this: Ptr<Self>, mut size: i32) {
+        field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(this, size).write(size);
+        {
+            let mut i: i32 = 0;
+            'loop_: while (i < 4) {
+                'for_body: {
+                    array_elem!(this, data, i).write(if (i < size) { i } else { -1_i32 });
+                }
+                i.prefix_inc();
+            }
+        }
+        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+}
 impl Destructible for Buffer {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
-impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Buffer {
-    fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Buffer>>,)) {
-        let o = o.as_pointer();
-        field!((*this), data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!((*this), size).write(o.with(|__s| __s.size));
+impl CopyConstructible for Buffer {
+    fn copy_constructor(this: Ptr<Self>, o: Ptr<Buffer>) {
+        field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(this, size).write(o.with(|__s| __s.size));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!((*this), data, i).write((array_elem!(o, data, i).read()));
+                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                 }
                 i.prefix_inc();
             }
@@ -57,17 +66,15 @@ impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Buffer {
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CopyConstructible for Buffer {}
-impl ConstructibleFrom<(RvalueRef<Self>,)> for Buffer {
-    fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<Buffer>,)) {
-        let o = o.as_pointer();
-        field!((*this), data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!((*this), size).write(o.with(|__s| __s.size));
+impl MoveConstructible for Buffer {
+    fn move_constructor(this: Ptr<Self>, o: Ptr<Buffer>) {
+        field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(this, size).write(o.with(|__s| __s.size));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!((*this), data, i).write((array_elem!(o, data, i).read()));
+                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                     array_elem!(o, data, i).write(-1_i32);
                 }
                 i.prefix_inc();
@@ -78,39 +85,36 @@ impl ConstructibleFrom<(RvalueRef<Self>,)> for Buffer {
         (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Buffer {}
 impl CopyAssignable for Buffer {
-    fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<Buffer>>) -> Ptr<Buffer> {
-        let o = o.as_pointer();
-        if ((*this) == (o)) {
-            return (*this).clone();
+    fn copy_assign(this: Ptr<Self>, o: Ptr<Buffer>) -> Ptr<Buffer> {
+        if (this == (o)) {
+            return (this).clone();
         }
-        field!((*this), size).write(o.with(|__s| __s.size));
+        field!(this, size).write(o.with(|__s| __s.size));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!((*this), data, i).write((array_elem!(o, data, i).read()));
+                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                 }
                 i.prefix_inc();
             }
         }
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
-        return (*this).clone();
+        return (this).clone();
     }
 }
 impl MoveAssignable for Buffer {
-    fn move_assign(this: &Ptr<Self>, o: RvalueRef<Buffer>) -> Ptr<Buffer> {
-        let o = o.as_pointer();
-        if ((*this) == (o)) {
-            return (*this).clone();
+    fn move_assign(this: Ptr<Self>, o: Ptr<Buffer>) -> Ptr<Buffer> {
+        if (this == (o)) {
+            return (this).clone();
         }
-        field!((*this), size).write(o.with(|__s| __s.size));
+        field!(this, size).write(o.with(|__s| __s.size));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!((*this), data, i).write((array_elem!(o, data, i).read()));
+                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
                     array_elem!(o, data, i).write(-1_i32);
                 }
                 i.prefix_inc();
@@ -118,15 +122,12 @@ impl MoveAssignable for Buffer {
         }
         field!(o, size).write(0);
         (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
-        return (*this).clone();
+        return (this).clone();
     }
 }
-pub fn make_3(this: Ptr<Buffer>, mut size: i32) {
+pub fn make_3(__return: Ptr<Buffer>, mut size: i32) {
     object!(b, Buffer(size));
-    <Buffer as ConstructibleFrom<(RvalueRef<Buffer>,)>>::constructor(
-        &this,
-        (RvalueRef::bind(b.as_pointer()),),
-    );
+    ConstructFrom::construct_from(__return.clone(), Moved(b.as_pointer()));
     return;
 }
 pub fn main() {
@@ -136,14 +137,14 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         object!(a, Buffer(4));
-        object!(b, Buffer, LvalueRef::bind(a.as_pointer()));
+        object!(b, Buffer, a.as_pointer());
         assert!(
             ((alive_0.with(|rc| *rc.borrow()) == 2) && (copies_1.with(|rc| *rc.borrow()) == 1))
                 && (moves_2.with(|rc| *rc.borrow()) == 0)
         );
         array_elem!(b.as_pointer(), data, 0).write(100);
         assert!(((array_elem!(a.as_pointer(), data, 0).read()) == 0));
-        object!(c, Buffer, RvalueRef::bind(a.as_pointer()));
+        object!(c, Buffer, Moved(a.as_pointer()));
         assert!((alive_0.with(|rc| *rc.borrow()) == 3) && (moves_2.with(|rc| *rc.borrow()) == 1));
         assert!(
             ({ (*a.borrow()).size } == 0)
@@ -152,7 +153,7 @@ fn main_0() -> i32 {
         assert!(
             ({ (*c.borrow()).size } == 4) && ((array_elem!(c.as_pointer(), data, 3).read()) == 3)
         );
-        object!(d, Buffer, |d| ({ make_3(Ptr::clone(d), 2,) }));
+        object!(d, Buffer, |d| ({ make_3(Ptr::clone(&d.clone()), 2,) }));
         assert!(({ (*d.borrow()).size } == 2) && (moves_2.with(|rc| *rc.borrow()) == 2));
         assign!(d = b);
         assert!(
@@ -160,35 +161,16 @@ fn main_0() -> i32 {
                 && ((array_elem!(d.as_pointer(), data, 0).read()) == 100))
                 && (copies_1.with(|rc| *rc.borrow()) == 2)
         );
-        assign!(d = RvalueRef(c));
+        assign!(d = Moved(c));
         assert!(
             (((array_elem!(d.as_pointer(), data, 0).read()) == 0) && ({ (*c.borrow()).size } == 0))
                 && (moves_2.with(|rc| *rc.borrow()) == 3)
         );
-        assign!(d = RvalueRef(d));
+        assign!(d = Moved(d));
         assert!(({ (*d.borrow()).size } == 4) && (moves_2.with(|rc| *rc.borrow()) == 3));
     }
     assert!((alive_0.with(|rc| *rc.borrow()) == 0));
     return 0;
-}
-pub trait BufferImpl {
-    fn construct(&self, size: i32);
-}
-impl BufferImpl for Ptr<Buffer> {
-    fn construct(&self, mut size: i32) {
-        field!((*self), data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!((*self), size).write(size);
-        {
-            let mut i: i32 = 0;
-            'loop_: while (i < 4) {
-                'for_body: {
-                    array_elem!((*self), data, i).write(if (i < size) { i } else { -1_i32 });
-                }
-                i.prefix_inc();
-            }
-        }
-        (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = alive_0.with(|_| ());

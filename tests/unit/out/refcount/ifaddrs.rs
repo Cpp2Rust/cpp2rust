@@ -22,7 +22,7 @@ fn main_0() -> i32 {
                     let mut __next = Ptr::<Ifaddrs>::null();
                     for __ifa in __list.iter().rev() {
                         let mut __node = Ifaddrs::from_interface_address(__ifa);
-                        __node.ifa_next = __next.clone();
+                        __node.ifa_next = __next;
                         __next = Ptr::alloc(__node);
                     }
                     __tmp_0.write(__next);

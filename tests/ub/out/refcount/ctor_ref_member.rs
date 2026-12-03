@@ -13,17 +13,22 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
+    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[constructible_from(i32, construct, ptr)]
+#[cpp_from(i32, construct, ptr)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
     #[byte_size(8)]
     pub r: Ptr<i32>,
+}
+impl S {
+    pub fn construct(this: Ptr<Self>, x: Ptr<i32>) {
+        field!(this, r).write((x).clone());
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -32,17 +37,9 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(s, S, |s| {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
-        SImpl::construct(s, __tmp_0.as_pointer())
+        S::construct(s.clone(), __tmp_0.as_pointer())
     });
     assert!((({ (*s.borrow()).r.clone() }.read()) == 5));
     return 0;
-}
-pub trait SImpl {
-    fn construct(&self, x: Ptr<i32>);
-}
-impl SImpl for Ptr<S> {
-    fn construct(&self, x: Ptr<i32>) {
-        field!((*self), r).write((x).clone());
-    }
 }
 pub fn __cpp2rust_init_globals() {}

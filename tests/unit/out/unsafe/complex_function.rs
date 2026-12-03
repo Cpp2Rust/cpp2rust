@@ -44,8 +44,8 @@ pub struct X2 {
     pub v: *mut X1,
 }
 impl X2 {
-    pub unsafe fn get(&mut self) -> *mut X1 {
-        return self.v;
+    pub unsafe fn get(this: *mut Self) -> *mut X1 {
+        return (*this).v;
     }
 }
 #[repr(C)]
@@ -63,8 +63,8 @@ pub struct X3 {
     pub v: *mut X2,
 }
 impl X3 {
-    pub unsafe fn get(&mut self) -> *mut X2 {
-        return self.v;
+    pub unsafe fn get(this: *mut Self) -> *mut X2 {
+        return (*this).v;
     }
 }
 #[repr(C)]
@@ -82,8 +82,8 @@ pub struct X4 {
     pub v: X3,
 }
 impl X4 {
-    pub unsafe fn get(&mut self) -> *mut X3 {
-        return &mut self.v;
+    pub unsafe fn get(this: *mut Self) -> *mut X3 {
+        return &mut (*this).v;
     }
 }
 pub fn main() {
@@ -117,28 +117,35 @@ unsafe fn main_0() -> i32 {
     };
     let mut d: X4 = X4 { v: c };
     (*(*d.v.v).v).v = 0;
-    (*(unsafe { X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) }))) })).v =
-        0;
+    (*(unsafe {
+        X2::get(&raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })))
+    }))
+    .v = 0;
     d.v.v = (&mut b as *mut X2);
     let r4: *const i32 = &(*(unsafe {
-        X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+        X2::get(&raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })))
     }))
     .v;
-    let r5: *mut X1 =
-        (unsafe { X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) }))) });
-    let mut p: *mut X2 = (unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) });
-    let r6: *mut X3 = (unsafe { X4::get(&mut d) });
+    let r5: *mut X1 = (unsafe {
+        X2::get(&raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })))
+    });
+    let mut p: *mut X2 = (unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) });
+    let r6: *mut X3 = (unsafe { X4::get(&raw mut d) });
     let r7: *mut X3 = &mut d.v;
-    let r8: *mut i32 = &mut (*(unsafe { X2::get(&mut (*(unsafe { X3::get(&mut d.v) }))) })).v;
-    let mut x5: i32 =
-        (*(unsafe { X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) }))) }))
-            .v;
+    let r8: *mut i32 =
+        &mut (*(unsafe { X2::get(&raw mut (*(unsafe { X3::get(&raw mut d.v) }))) })).v;
+    let mut x5: i32 = (*(unsafe {
+        X2::get(&raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })))
+    }))
+    .v;
     (*(unsafe { bar_2(&mut x1) })) += 10;
     (*(unsafe { bar_2(&mut x1) })).postfix_inc();
     let mut bar_out: i32 = (*(unsafe {
         bar_2(
             &mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v,
         )
@@ -149,7 +156,9 @@ unsafe fn main_0() -> i32 {
     (*(unsafe {
         bar_2(
             &mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v,
         )
@@ -157,7 +166,9 @@ unsafe fn main_0() -> i32 {
     (*(unsafe {
         bar_2(
             &mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v,
         )
@@ -166,7 +177,9 @@ unsafe fn main_0() -> i32 {
     let mut bar_inc2: i32 = (*(*(unsafe {
         bar_2(
             &mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v,
         )
@@ -175,7 +188,9 @@ unsafe fn main_0() -> i32 {
     bar_inc2 = (*(unsafe {
         bar_2(
             &mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v,
         )
@@ -186,7 +201,9 @@ unsafe fn main_0() -> i32 {
     (*(unsafe {
         ptr_1(
             (&mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v as *mut i32),
         )
@@ -195,7 +212,9 @@ unsafe fn main_0() -> i32 {
     (*(unsafe {
         ptr_1(
             (&mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v as *mut i32),
         )
@@ -203,7 +222,9 @@ unsafe fn main_0() -> i32 {
     (*(&mut (*(unsafe {
         ptr_1(
             (&mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v as *mut i32),
         )
@@ -211,7 +232,9 @@ unsafe fn main_0() -> i32 {
     let mut ptr1: i32 = (*(unsafe {
         ptr_1(
             (&mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v as *mut i32),
         )
@@ -220,7 +243,9 @@ unsafe fn main_0() -> i32 {
     let ptr2: *mut i32 = &mut (*(unsafe {
         ptr_1(
             (&mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v as *mut i32),
         )
@@ -228,7 +253,9 @@ unsafe fn main_0() -> i32 {
     let mut ptr3: *mut i32 = (&mut (*(unsafe {
         ptr_1(
             (&mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v as *mut i32),
         )
@@ -236,7 +263,9 @@ unsafe fn main_0() -> i32 {
     let mut vptr: i32 = (*(unsafe {
         ptr_1(
             (&mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v as *mut i32),
         )
@@ -244,7 +273,9 @@ unsafe fn main_0() -> i32 {
     let mut pref: *mut i32 = (unsafe {
         bar_2(
             &mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v,
         )
@@ -252,7 +283,9 @@ unsafe fn main_0() -> i32 {
     (*(unsafe {
         bar_2(
             &mut (*(unsafe {
-                X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                X2::get(
+                    &raw mut (*(unsafe { X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) }))) })),
+                )
             }))
             .v,
         )
@@ -262,21 +295,33 @@ unsafe fn main_0() -> i32 {
         ((((*(unsafe {
             ptr_1(
                 (&mut (*(unsafe {
-                    X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                    X2::get(
+                        &raw mut (*(unsafe {
+                            X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) })))
+                        })),
+                    )
                 }))
                 .v as *mut i32),
             )
         })) + (*(unsafe {
             bar_2(
                 &mut (*(unsafe {
-                    X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                    X2::get(
+                        &raw mut (*(unsafe {
+                            X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) })))
+                        })),
+                    )
                 }))
                 .v,
             )
         }))) + (unsafe {
             foo_0(
                 (*(unsafe {
-                    X2::get(&mut (*(unsafe { X3::get(&mut (*(unsafe { X4::get(&mut d) }))) })))
+                    X2::get(
+                        &raw mut (*(unsafe {
+                            X3::get(&raw mut (*(unsafe { X4::get(&raw mut d) })))
+                        })),
+                    )
                 }))
                 .v,
             )

@@ -23,29 +23,29 @@ pub struct MyContainer_int_ {
     vec_: Vec<i32>,
 }
 impl MyContainer_int_ {
-    pub unsafe fn empty(&self) -> bool {
-        return self.vec_.is_empty();
+    pub unsafe fn empty(this: *const Self) -> bool {
+        return (*this).vec_.is_empty();
     }
-    pub unsafe fn size(&self) -> usize {
-        return self.vec_.len();
+    pub unsafe fn size(this: *const Self) -> usize {
+        return (*this).vec_.len();
     }
-    pub unsafe fn back_4(&mut self) -> *mut i32 {
+    pub unsafe fn back_4(this: *mut Self) -> *mut i32 {
         return {
-            let __n = self.vec_.len() - 1;
-            &raw mut self.vec_[__n]
+            let __n = (*this).vec_.len() - 1;
+            &raw mut (&mut (*this)).vec_[__n]
         };
     }
-    pub unsafe fn pop_back(&mut self) {
-        self.vec_.pop();
+    pub unsafe fn pop_back(this: *mut Self) {
+        (*this).vec_.pop();
         return;
     }
-    pub unsafe fn push_back(&mut self, item: *const i32) {
-        self.vec_.push_copied(item);
+    pub unsafe fn push_back(this: *mut Self, item: *const i32) {
+        (*this).vec_.push_copied(item);
     }
 }
-impl ConstructibleFromUnsafe<()> for MyContainer_int_ {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.vec_).write(Vec::new());
+impl DefaultConstructibleUnsafe for MyContainer_int_ {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).vec_).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -65,29 +65,29 @@ pub struct MyContainer_char_ {
     vec_: Vec<libc::c_char>,
 }
 impl MyContainer_char_ {
-    pub unsafe fn empty(&self) -> bool {
-        return self.vec_.is_empty();
+    pub unsafe fn empty(this: *const Self) -> bool {
+        return (*this).vec_.is_empty();
     }
-    pub unsafe fn size(&self) -> usize {
-        return self.vec_.len();
+    pub unsafe fn size(this: *const Self) -> usize {
+        return (*this).vec_.len();
     }
-    pub unsafe fn back_4(&mut self) -> *mut libc::c_char {
+    pub unsafe fn back_4(this: *mut Self) -> *mut libc::c_char {
         return {
-            let __n = self.vec_.len() - 1;
-            &raw mut self.vec_[__n]
+            let __n = (*this).vec_.len() - 1;
+            &raw mut (&mut (*this)).vec_[__n]
         };
     }
-    pub unsafe fn pop_back(&mut self) {
-        self.vec_.pop();
+    pub unsafe fn pop_back(this: *mut Self) {
+        (*this).vec_.pop();
         return;
     }
-    pub unsafe fn push_back(&mut self, item: *const libc::c_char) {
-        self.vec_.push_copied(item);
+    pub unsafe fn push_back(this: *mut Self, item: *const libc::c_char) {
+        (*this).vec_.push_copied(item);
     }
 }
-impl ConstructibleFromUnsafe<()> for MyContainer_char_ {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.vec_).write(Vec::new());
+impl DefaultConstructibleUnsafe for MyContainer_char_ {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).vec_).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -107,29 +107,29 @@ pub struct MyContainer_float_ {
     vec_: Vec<f32>,
 }
 impl MyContainer_float_ {
-    pub unsafe fn empty(&self) -> bool {
-        return self.vec_.is_empty();
+    pub unsafe fn empty(this: *const Self) -> bool {
+        return (*this).vec_.is_empty();
     }
-    pub unsafe fn size(&self) -> usize {
-        return self.vec_.len();
+    pub unsafe fn size(this: *const Self) -> usize {
+        return (*this).vec_.len();
     }
-    pub unsafe fn back_4(&mut self) -> *mut f32 {
+    pub unsafe fn back_4(this: *mut Self) -> *mut f32 {
         return {
-            let __n = self.vec_.len() - 1;
-            &raw mut self.vec_[__n]
+            let __n = (*this).vec_.len() - 1;
+            &raw mut (&mut (*this)).vec_[__n]
         };
     }
-    pub unsafe fn pop_back(&mut self) {
-        self.vec_.pop();
+    pub unsafe fn pop_back(this: *mut Self) {
+        (*this).vec_.pop();
         return;
     }
-    pub unsafe fn push_back(&mut self, item: *const f32) {
-        self.vec_.push_copied(item);
+    pub unsafe fn push_back(this: *mut Self, item: *const f32) {
+        (*this).vec_.push_copied(item);
     }
 }
-impl ConstructibleFromUnsafe<()> for MyContainer_float_ {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.vec_).write(Vec::new());
+impl DefaultConstructibleUnsafe for MyContainer_float_ {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).vec_).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -150,8 +150,8 @@ impl Boxed_short_ {
     pub unsafe fn twice(mut v: i16) -> i16 {
         return (((v as i32) + (v as i32)) as i16);
     }
-    pub unsafe fn plus(&self, mut other: i16) -> i16 {
-        return (((self.value as i32) + (other as i32)) as i16);
+    pub unsafe fn plus(this: *const Self, mut other: i16) -> i16 {
+        return ((((*this).value as i32) + (other as i32)) as i16);
     }
 }
 #[repr(C)]
@@ -172,8 +172,8 @@ impl Boxed_int_ {
     pub unsafe fn twice(mut v: i32) -> i32 {
         return ((v) + (v));
     }
-    pub unsafe fn plus(&self, mut other: i32) -> i32 {
-        return ((self.value) + (other));
+    pub unsafe fn plus(this: *const Self, mut other: i32) -> i32 {
+        return (((*this).value) + (other));
     }
 }
 #[repr(C)]
@@ -194,8 +194,8 @@ impl Boxed_long_ {
     pub unsafe fn twice(mut v: i64) -> i64 {
         return ((v) + (v));
     }
-    pub unsafe fn plus(&self, mut other: i64) -> i64 {
-        return ((self.value) + (other));
+    pub unsafe fn plus(this: *const Self, mut other: i64) -> i64 {
+        return (((*this).value) + (other));
     }
 }
 #[repr(C)]
@@ -214,8 +214,8 @@ pub struct Outer_int__Inner_int_ {
     pub u: i32,
 }
 impl Outer_int__Inner_int_ {
-    pub unsafe fn sum(&self) -> i32 {
-        return ((self.t as i32) + (self.u as i32));
+    pub unsafe fn sum(this: *const Self) -> i32 {
+        return (((*this).t as i32) + ((*this).u as i32));
     }
 }
 #[repr(C)]
@@ -233,8 +233,8 @@ pub struct Outer_int_ {
     pub v: i32,
 }
 impl Outer_int_ {
-    pub unsafe fn with(&self, mut n: i32) -> Outer_int__Inner_int_ {
-        return Outer_int__Inner_int_ { t: self.v, u: n };
+    pub unsafe fn with(this: *const Self, mut n: i32) -> Outer_int__Inner_int_ {
+        return Outer_int__Inner_int_ { t: (*this).v, u: n };
     }
 }
 #[repr(C)]
@@ -253,8 +253,8 @@ pub struct Outer_long__Inner_int_ {
     pub u: i32,
 }
 impl Outer_long__Inner_int_ {
-    pub unsafe fn sum(&self) -> i32 {
-        return ((self.t as i32) + (self.u as i32));
+    pub unsafe fn sum(this: *const Self) -> i32 {
+        return (((*this).t as i32) + ((*this).u as i32));
     }
 }
 #[repr(C)]
@@ -273,8 +273,8 @@ pub struct Outer_long__Inner_char_ {
     pub u: libc::c_char,
 }
 impl Outer_long__Inner_char_ {
-    pub unsafe fn sum(&self) -> i32 {
-        return ((self.t as i32) + (self.u as i32));
+    pub unsafe fn sum(this: *const Self) -> i32 {
+        return (((*this).t as i32) + ((*this).u as i32));
     }
 }
 #[repr(C)]
@@ -292,8 +292,8 @@ pub struct Outer_long_ {
     pub v: i64,
 }
 impl Outer_long_ {
-    pub unsafe fn with(&self, mut n: i32) -> Outer_long__Inner_int_ {
-        return Outer_long__Inner_int_ { t: self.v, u: n };
+    pub unsafe fn with(this: *const Self, mut n: i32) -> Outer_long__Inner_int_ {
+        return Outer_long__Inner_int_ { t: (*this).v, u: n };
     }
 }
 #[repr(C)]
@@ -326,7 +326,9 @@ unsafe fn main_0() -> i32 {
     assert!((((unsafe { Boxed_short_::twice(2_i16,) }) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
     assert!(
-        ((unsafe { Outer_int__Inner_int_::sum(&(unsafe { Outer_int_::with(&oi, 4,) }),) }) == (7))
+        ((unsafe {
+            Outer_int__Inner_int_::sum(&(unsafe { Outer_int_::with(&raw const oi, 4) }))
+        }) == (7))
     );
     let mut ol: Outer_long_ = Outer_long_ { v: 5_i64 };
     let mut ic: Outer_long__Inner_char_ = Outer_long__Inner_char_ {
@@ -334,55 +336,57 @@ unsafe fn main_0() -> i32 {
         u: ('a' as libc::c_char),
     };
     assert!(
-        ((unsafe { Outer_long__Inner_int_::sum(&(unsafe { Outer_long_::with(&ol, 2,) }),) })
-            == (7))
+        ((unsafe {
+            Outer_long__Inner_int_::sum(&(unsafe { Outer_long_::with(&raw const ol, 2) }))
+        }) == (7))
     );
     assert!(
-        ((unsafe { Outer_long__Inner_char_::sum(&ic,) }) == ((6) + (('a' as libc::c_char) as i32)))
+        ((unsafe { Outer_long__Inner_char_::sum(&raw const ic,) })
+            == ((6) + (('a' as libc::c_char) as i32)))
     );
     assert!(((unsafe { Boxed_int_::twice(3,) }) == (6)));
     let mut bi: Boxed_int_ = Boxed_int_ { value: 4 };
-    assert!(((unsafe { Boxed_int_::plus(&bi, 5,) }) == (9)));
+    assert!(((unsafe { Boxed_int_::plus(&raw const bi, 5,) }) == (9)));
     assert!(((unsafe { Boxed_long_::twice(10_i64,) }) == (20_i64)));
     let mut bl: Boxed_long_ = Boxed_long_ { value: 7_i64 };
-    assert!(((unsafe { Boxed_long_::plus(&bl, 1_i64,) }) == (8_i64)));
+    assert!(((unsafe { Boxed_long_::plus(&raw const bl, 1_i64,) }) == (8_i64)));
     object_unsafe!(imc, MyContainer_int_);
-    assert!((unsafe { MyContainer_int_::empty(&imc,) }));
+    assert!((unsafe { MyContainer_int_::empty(&raw const imc,) }));
     (unsafe {
         let mut _item: i32 = 1;
-        MyContainer_int_::push_back(&mut imc, &mut _item)
+        MyContainer_int_::push_back(&raw mut imc, &mut _item)
     });
     assert!(
-        ((unsafe { MyContainer_int_::size(&imc,) }) == (1_usize))
-            && ((*(unsafe { MyContainer_int_::back_4(&mut imc,) })) == (1))
+        ((unsafe { MyContainer_int_::size(&raw const imc,) }) == (1_usize))
+            && ((*(unsafe { MyContainer_int_::back_4(&raw mut imc,) })) == (1))
     );
-    (unsafe { MyContainer_int_::pop_back(&mut imc) });
-    assert!((unsafe { MyContainer_int_::empty(&imc,) }));
+    (unsafe { MyContainer_int_::pop_back(&raw mut imc) });
+    assert!((unsafe { MyContainer_int_::empty(&raw const imc,) }));
     object_unsafe!(cmc, MyContainer_char_);
-    assert!((unsafe { MyContainer_char_::empty(&cmc,) }));
+    assert!((unsafe { MyContainer_char_::empty(&raw const cmc,) }));
     (unsafe {
         let mut _item: libc::c_char = ('a' as libc::c_char);
-        MyContainer_char_::push_back(&mut cmc, &mut _item)
+        MyContainer_char_::push_back(&raw mut cmc, &mut _item)
     });
     assert!(
-        ((unsafe { MyContainer_char_::size(&cmc,) }) == (1_usize))
-            && (((*(unsafe { MyContainer_char_::back_4(&mut cmc,) })) as i32)
+        ((unsafe { MyContainer_char_::size(&raw const cmc,) }) == (1_usize))
+            && (((*(unsafe { MyContainer_char_::back_4(&raw mut cmc,) })) as i32)
                 == (('a' as libc::c_char) as i32))
     );
-    (unsafe { MyContainer_char_::pop_back(&mut cmc) });
-    assert!((unsafe { MyContainer_char_::empty(&cmc,) }));
+    (unsafe { MyContainer_char_::pop_back(&raw mut cmc) });
+    assert!((unsafe { MyContainer_char_::empty(&raw const cmc,) }));
     object_unsafe!(fmc, MyContainer_float_);
-    assert!((unsafe { MyContainer_float_::empty(&fmc,) }));
+    assert!((unsafe { MyContainer_float_::empty(&raw const fmc,) }));
     (unsafe {
         let mut _item: f32 = (1_f64 as f32);
-        MyContainer_float_::push_back(&mut fmc, &mut _item)
+        MyContainer_float_::push_back(&raw mut fmc, &mut _item)
     });
     assert!(
-        ((unsafe { MyContainer_float_::size(&fmc,) }) == (1_usize))
-            && (((*(unsafe { MyContainer_float_::back_4(&mut fmc,) })) as f64) == (1_f64))
+        ((unsafe { MyContainer_float_::size(&raw const fmc,) }) == (1_usize))
+            && (((*(unsafe { MyContainer_float_::back_4(&raw mut fmc,) })) as f64) == (1_f64))
     );
-    (unsafe { MyContainer_float_::pop_back(&mut fmc) });
-    assert!((unsafe { MyContainer_float_::empty(&fmc,) }));
+    (unsafe { MyContainer_float_::pop_back(&raw mut fmc) });
+    assert!((unsafe { MyContainer_float_::empty(&raw const fmc,) }));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

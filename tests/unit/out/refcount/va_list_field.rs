@@ -31,11 +31,11 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
+    CppFrom,
     DefaultConstructible,
     Copyable,
 )]
-#[constructible_from(Ptr<VaArg> , construct, mut_ptr)]
+#[cpp_from(Ptr<VaArg> , construct, mut_ptr)]
 #[byte_size(16)]
 pub struct Guard_1 {
     #[offset(0)]
@@ -44,9 +44,15 @@ pub struct Guard_1 {
     #[offset(8)]
     pub active: bool,
 }
+impl Guard_1 {
+    pub fn construct(this: Ptr<Self>, val: Ptr<Ptr<VaArg>>) {
+        field!(this, ap).write((val).clone());
+        field!(this, active).write(true);
+    }
+}
 impl Destructible for Guard_1 {
-    fn destroy(this: &Ptr<Self>) {
-        if (*this).with(|__s| __s.active) {}
+    fn destroy(this: Ptr<Self>) {
+        if this.with(|__s| __s.active) {}
     }
 }
 pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
@@ -94,14 +100,5 @@ fn main_0() -> i32 {
     assert!((({ sum_0(3, Box::new([(1).into(), (2).into(), (3).into(),])) }) == 6));
     assert!((({ sum_ptr_2(2, Box::new([(4).into(), (5).into(),])) }) == 9));
     return 0;
-}
-pub trait Guard_1Impl {
-    fn construct(&self, val: Ptr<Ptr<VaArg>>);
-}
-impl Guard_1Impl for Ptr<Guard_1> {
-    fn construct(&self, val: Ptr<Ptr<VaArg>>) {
-        field!((*self), ap).write((val).clone());
-        field!((*self), active).write(true);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

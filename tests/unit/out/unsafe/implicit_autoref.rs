@@ -22,9 +22,9 @@ use std::rc::Rc;
 pub struct Holder {
     pub v: Vec<i32>,
 }
-impl ConstructibleFromUnsafe<()> for Holder {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.v).write(Vec::new());
+impl DefaultConstructibleUnsafe for Holder {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).v).write(Vec::new());
     }
 }
 pub unsafe fn write_through_0(mut p: *mut i32) {

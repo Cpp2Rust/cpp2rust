@@ -13,18 +13,18 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[constructible_from(i32, construct, ptr)]
+#[cpp_from(i32, construct, ptr)]
 pub struct S {
     pub r: *const i32,
 }
 impl S {
-    pub unsafe fn construct(&mut self, x: *const i32) {
-        (&raw mut self.r).write(x);
+    pub unsafe fn construct(this: *mut Self, x: *const i32) {
+        (&raw mut (*this).r).write(x);
     }
 }
 pub fn main() {

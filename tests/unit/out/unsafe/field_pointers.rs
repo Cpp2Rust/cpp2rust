@@ -58,27 +58,27 @@ pub struct Outer {
     pub buf: [i32; 4],
 }
 impl Outer {
-    pub unsafe fn next(&mut self) -> i32 {
-        return self.buf[(self.x.postfix_inc()) as usize];
+    pub unsafe fn next(this: *mut Self) -> i32 {
+        return (*this).buf[((*this).x.postfix_inc()) as usize];
     }
-    pub unsafe fn sum(&self) -> i32 {
-        return ((self.x) + (self.inner.a));
+    pub unsafe fn sum(this: *const Self) -> i32 {
+        return (((*this).x) + ((*this).inner.a));
     }
-    pub unsafe fn push(&mut self, mut k: i32) {
+    pub unsafe fn push(this: *mut Self, mut k: i32) {
         {
-            let mut __tmp_0: i32 = ((k) + (self.x));
-            self.v.push_moved(&mut __tmp_0)
+            let mut __tmp_0: i32 = ((k) + ((*this).x));
+            (*this).v.push_moved(&mut __tmp_0)
         };
     }
 }
-impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.x).write(0_i32);
-        (&raw mut self.inner).write(<Inner>::default());
-        (&raw mut self.items).write([<Inner>::default(); 3]);
-        (&raw mut self.v).write(Vec::new());
-        (&raw mut self.cursor).write(std::ptr::null_mut());
-        (&raw mut self.buf).write([0_i32; 4]);
+impl DefaultConstructibleUnsafe for Outer {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).x).write(0_i32);
+        (&raw mut (*this).inner).write(<Inner>::default());
+        (&raw mut (*this).items).write([<Inner>::default(); 3]);
+        (&raw mut (*this).v).write(Vec::new());
+        (&raw mut (*this).cursor).write(std::ptr::null_mut());
+        (&raw mut (*this).buf).write([0_i32; 4]);
     }
 }
 pub unsafe fn set_0(mut p: *mut i32, mut value: i32) {
@@ -129,16 +129,16 @@ unsafe fn main_0() -> i32 {
         ((o.buf[(1) as usize]) == (6)) && ((o.cursor) == (&mut o.buf[(2) as usize] as *mut i32))
     );
     o.x = 0;
-    let mut first: i32 = (unsafe { Outer::next(&mut o) });
+    let mut first: i32 = (unsafe { Outer::next(&raw mut o) });
     assert!(((first) == (0)) && ((o.x) == (1)));
     o.x = ((o.inner.a) + (unsafe { bump_1((&mut o as *mut Outer)) }));
     assert!(((o.x) == (4)));
     (unsafe {
         let _k: i32 = o.inner.a;
-        Outer::push(&mut o, _k)
+        Outer::push(&raw mut o, _k)
     });
     assert!(((o.v.len()) == (1_usize)) && ((o.v[(0_usize)]) == (7)));
-    assert!(((unsafe { Outer::sum(&o,) }) == (7)));
+    assert!(((unsafe { Outer::sum(&raw const o,) }) == (7)));
     let mut y: i32 = 0;
     {
         let mut __tmp_1 = { ((&mut o.items[(2) as usize].a as *mut i32) as *mut ::libc::c_void) };

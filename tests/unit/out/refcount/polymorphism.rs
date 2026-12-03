@@ -37,6 +37,11 @@ pub struct Dog {}
 )]
 #[byte_size(8)]
 pub struct Cat {}
+impl Cat {
+    fn meow(this: Ptr<Self>) -> bool {
+        return true;
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -58,14 +63,6 @@ impl Animal for Cat {
 }
 impl Animal for Dog {
     fn bark(&self) -> bool {
-        return true;
-    }
-}
-pub trait CatImpl {
-    fn meow(&self) -> bool;
-}
-impl CatImpl for Ptr<Cat> {
-    fn meow(&self) -> bool {
         return true;
     }
 }

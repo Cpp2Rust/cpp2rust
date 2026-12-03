@@ -58,7 +58,7 @@ impl Default for p6_forward_like_Holder {
                 member: {
                     let __v: Value<p6_forward_like_Movable> =
                         Rc::new(RefCell::new(<p6_forward_like_Movable>::zero_init()));
-                    p6_forward_like_MovableImpl::construct(&__v.as_pointer(), 1);
+                    p6_forward_like_Movable::construct(__v.as_pointer(), 1);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
             }
@@ -76,11 +76,11 @@ pub fn take_2(this: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like_Hol
 pub fn test_3() {
     object!(holder, p6_forward_like_Holder);
     object!(copied, p6_forward_like_Movable, |copied| ({
-        take_1(Ptr::clone(copied), holder.as_pointer())
+        take_1(Ptr::clone(&copied.clone()), holder.as_pointer())
     }));
     assert!(({ (*copied.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 1));
     object!(moved, p6_forward_like_Movable, |moved| ({
-        take_2(Ptr::clone(moved), holder.as_pointer())
+        take_2(Ptr::clone(&moved.clone()), holder.as_pointer())
     }));
     assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
@@ -188,7 +188,7 @@ pub fn make_6(this: Ptr<p10_forward_in_template_A>, source: Ptr<p10_forward_in_t
 pub fn test_7() {
     object!(a, p10_forward_in_template_A(1));
     object!(copied, p10_forward_in_template_A, |copied| ({
-        make_5(Ptr::clone(copied), a.as_pointer())
+        make_5(Ptr::clone(&copied.clone()), a.as_pointer())
     }));
     assert!(
         (({ (*copied.borrow()).value } == 1) && ({ (*copied.borrow()).copies } == 1))
@@ -196,7 +196,7 @@ pub fn test_7() {
     );
     assert!(({ (*a.borrow()).value } == 1));
     object!(moved, p10_forward_in_template_A, |moved| ({
-        make_6(Ptr::clone(moved), a.as_pointer())
+        make_6(Ptr::clone(&moved.clone()), a.as_pointer())
     }));
     assert!(
         (({ (*moved.borrow()).value } == 1) && ({ (*moved.borrow()).copies } == 0))
@@ -285,47 +285,5 @@ fn main_0() -> i32 {
     ({ test_7() });
     ({ test_8() });
     return 0;
-}
-pub trait p10_forward_in_template_AImpl {
-    fn construct(&self, value: i32);
-}
-impl p10_forward_in_template_AImpl for Ptr<p10_forward_in_template_A> {
-    fn construct(&self, mut value: i32) {
-        field!((*self), value).write(value);
-        field!((*self), copies).write(0);
-        field!((*self), moves).write(0);
-    }
-}
-pub trait p11_move_if_noexcept_NoexceptMoveImpl {
-    fn construct(&self, value: i32);
-}
-impl p11_move_if_noexcept_NoexceptMoveImpl for Ptr<p11_move_if_noexcept_NoexceptMove> {
-    fn construct(&self, mut value: i32) {
-        field!((*self), value).write(value);
-    }
-}
-pub trait p11_move_if_noexcept_ThrowingMoveImpl {
-    fn construct(&self, value: i32);
-}
-impl p11_move_if_noexcept_ThrowingMoveImpl for Ptr<p11_move_if_noexcept_ThrowingMove> {
-    fn construct(&self, mut value: i32) {
-        field!((*self), value).write(value);
-    }
-}
-pub trait p6_forward_like_MovableImpl {
-    fn construct(&self, value: i32);
-}
-impl p6_forward_like_MovableImpl for Ptr<p6_forward_like_Movable> {
-    fn construct(&self, mut value: i32) {
-        field!((*self), value).write(value);
-    }
-}
-pub trait p9_move_MovableImpl {
-    fn construct(&self, value: i32);
-}
-impl p9_move_MovableImpl for Ptr<p9_move_Movable> {
-    fn construct(&self, mut value: i32) {
-        field!((*self), value).write(value);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

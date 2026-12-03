@@ -26,9 +26,9 @@ pub struct Holder {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), v).write(Vec::new());
+impl DefaultConstructible for Holder {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(Vec::new());
     }
 }
 pub fn write_through_0(mut p: Ptr<i32>) {

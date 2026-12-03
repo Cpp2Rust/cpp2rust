@@ -26,13 +26,13 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
-    pub unsafe fn construct(&mut self, mut value: i32) {
-        (&raw mut self.value).write(value);
+    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
 impl DestructibleUnsafe for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    unsafe fn destroy(&mut self) {
+    unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
     }
 }
@@ -103,13 +103,13 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
-    pub unsafe fn construct(&mut self, mut value: i32) {
-        (&raw mut self.value).write(value);
+    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)).prefix_inc();
     }
 }
 impl DestructibleUnsafe for p2_continue_destroys_condition_variable_ConvertsToBool {
-    unsafe fn destroy(&mut self) {
+    unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)).prefix_inc();
     }
 }

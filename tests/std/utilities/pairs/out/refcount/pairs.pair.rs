@@ -156,8 +156,26 @@ pub fn test_4() {
         Rc::new(RefCell::new(2)),
         Rc::new(RefCell::new(0)),
     )));
-    assert!((*a.borrow()) != (*b.borrow()));
-    assert!(({ !((*a.borrow()) != (*a.borrow())) }));
+    assert!(
+        !(WeaklyEqualityComparableWith::equal(
+            (*a.borrow()).0.as_pointer(),
+            (*b.borrow()).0.as_pointer()
+        ) && WeaklyEqualityComparableWith::equal(
+            (*a.borrow()).1.as_pointer(),
+            (*b.borrow()).1.as_pointer()
+        ))
+    );
+    assert!(
+        ({
+            !(!(WeaklyEqualityComparableWith::equal(
+                (*a.borrow()).0.as_pointer(),
+                (*a.borrow()).0.as_pointer(),
+            ) && WeaklyEqualityComparableWith::equal(
+                (*a.borrow()).1.as_pointer(),
+                (*a.borrow()).1.as_pointer(),
+            )))
+        })
+    );
     assert!((*a.borrow()) < (*b.borrow()));
     assert!(({ !((*b.borrow()) < (*a.borrow())) }));
     assert!((*b.borrow()) < (*c.borrow()));

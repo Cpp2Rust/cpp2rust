@@ -28,16 +28,16 @@ pub unsafe fn twice_2(mut n: i32) -> i32 {
 )]
 pub struct Access_S_ {}
 impl Access_S_ {
-    pub unsafe fn get_1(&mut self, mut p: *mut S) -> i32 {
+    pub unsafe fn get_1(this: *mut Self, mut p: *mut S) -> i32 {
         return (*p).base;
     }
-    pub unsafe fn get_2(&mut self, mut p: *const S) -> i32 {
+    pub unsafe fn get_2(this: *mut Self, mut p: *const S) -> i32 {
         return (((*p).base) + (1));
     }
-    pub unsafe fn ref_3(&mut self, r: *mut S) -> i32 {
+    pub unsafe fn ref_3(this: *mut Self, r: *mut S) -> i32 {
         return (((*r).base) + (2));
     }
-    pub unsafe fn ref_4(&mut self, r: *const S) -> i32 {
+    pub unsafe fn ref_4(this: *mut Self, r: *const S) -> i32 {
         return (((*r).base) + (3));
     }
 }
@@ -56,72 +56,84 @@ pub struct S {
     pub base: i32,
 }
 impl S {
-    pub unsafe fn plain_4(&self, mut x: i32) -> i32 {
-        return ((self.base) + (x));
+    pub unsafe fn plain_4(this: *const Self, mut x: i32) -> i32 {
+        return (((*this).base) + (x));
     }
-    pub unsafe fn plain_5(&self, mut x: i64) -> i32 {
-        return (((self.base) + (x as i32)) + (1));
+    pub unsafe fn plain_5(this: *const Self, mut x: i64) -> i32 {
+        return ((((*this).base) + (x as i32)) + (1));
     }
-    pub unsafe fn take_6(&self, x: *mut i32) -> i32 {
-        return (((self.base) + (*x)) + (1));
+    pub unsafe fn take_6(this: *const Self, x: *mut i32) -> i32 {
+        return ((((*this).base) + (*x)) + (1));
     }
-    pub unsafe fn take_7(&self, x: *mut i32) -> i32 {
-        return (((self.base) + (*x)) + (2));
+    pub unsafe fn take_7(this: *const Self, x: *mut i32) -> i32 {
+        return ((((*this).base) + (*x)) + (2));
     }
-    pub unsafe fn pick_8(&self, mut p: (i32, i32)) -> i32 {
-        return ((self.base) + (p.0));
+    pub unsafe fn pick_8(this: *const Self, mut p: (i32, i32)) -> i32 {
+        return (((*this).base) + (p.0));
     }
-    pub unsafe fn pick_9(&self, mut p: (i32, i64)) -> i32 {
-        return ((self.base) + ((p.1) as i32));
+    pub unsafe fn pick_9(this: *const Self, mut p: (i32, i64)) -> i32 {
+        return (((*this).base) + ((p.1) as i32));
     }
-    pub unsafe fn apply_10(&self, mut f: Option<unsafe fn(*mut i32)>, mut x: i32) -> i32 {
+    pub unsafe fn apply_10(
+        this: *const Self,
+        mut f: Option<unsafe fn(*mut i32)>,
+        mut x: i32,
+    ) -> i32 {
         (unsafe { (f).unwrap()((&mut x as *mut i32)) });
-        return ((self.base) + (x));
+        return (((*this).base) + (x));
     }
-    pub unsafe fn apply_11(&self, mut f: Option<unsafe fn(*mut i32, i32)>, mut x: i32) -> i32 {
+    pub unsafe fn apply_11(
+        this: *const Self,
+        mut f: Option<unsafe fn(*mut i32, i32)>,
+        mut x: i32,
+    ) -> i32 {
         (unsafe { (f).unwrap()((&mut x as *mut i32), 10) });
-        return ((self.base) + (x));
+        return (((*this).base) + (x));
     }
-    pub unsafe fn apply_12(&self, mut f: Option<unsafe fn(i32) -> i32>, mut x: i32) -> i32 {
-        return ((self.base) + (unsafe { (f).unwrap()(x) }));
+    pub unsafe fn apply_12(
+        this: *const Self,
+        mut f: Option<unsafe fn(i32) -> i32>,
+        mut x: i32,
+    ) -> i32 {
+        return (((*this).base) + (unsafe { (f).unwrap()(x) }));
     }
     pub unsafe fn combine_13(
-        &self,
+        this: *const Self,
         p: *const (i32, i64),
         mut f: Option<unsafe fn(i32) -> i32>,
         mut q: *const i32,
         mut n: u64,
     ) -> i32 {
-        return ((((self.base) + (((*p).1) as i32)) + (unsafe { (f).unwrap()((*q)) }))
+        return (((((*this).base) + (((*p).1) as i32)) + (unsafe { (f).unwrap()((*q)) }))
             + (n as i32));
     }
     pub unsafe fn combine_14(
-        &self,
+        this: *const Self,
         p: *const (i32, i32),
         mut f: Option<unsafe fn(*mut i32, i32)>,
         mut q: *mut i32,
         mut n: u64,
     ) -> i32 {
         (unsafe { (f).unwrap()(q, (n as i32)) });
-        return (((self.base) + ((*p).0)) + (*q));
+        return ((((*this).base) + ((*p).0)) + (*q));
     }
-    pub unsafe fn width_1_char(&self, mut x: i32) -> i32 {
-        return ((self.base) + ((x) * (::std::mem::size_of::<libc::c_char>() as i32)));
+    pub unsafe fn width_1_char(this: *const Self, mut x: i32) -> i32 {
+        return (((*this).base) + ((x) * (::std::mem::size_of::<libc::c_char>() as i32)));
     }
-    pub unsafe fn width_1_int(&self, mut x: i32) -> i32 {
-        return ((self.base) + ((x) * (::std::mem::size_of::<i32>() as i32)));
+    pub unsafe fn width_1_int(this: *const Self, mut x: i32) -> i32 {
+        return (((*this).base) + ((x) * (::std::mem::size_of::<i32>() as i32)));
     }
-    pub unsafe fn scale_2_2(&self, mut x: i32) -> i32 {
-        return ((self.base) + ((x) * (2)));
+    pub unsafe fn scale_2_2(this: *const Self, mut x: i32) -> i32 {
+        return (((*this).base) + ((x) * (2)));
     }
-    pub unsafe fn scale_2_3(&self, mut x: i32) -> i32 {
-        return ((self.base) + ((x) * (3)));
+    pub unsafe fn scale_2_3(this: *const Self, mut x: i32) -> i32 {
+        return (((*this).base) + ((x) * (3)));
     }
-    pub unsafe fn count_3(&self, mut x: i32) -> i32 {
-        return (((self.base) + (x)) + (0 as i32));
+    pub unsafe fn count_3(this: *const Self, mut x: i32) -> i32 {
+        return ((((*this).base) + (x)) + (0 as i32));
     }
-    pub unsafe fn count_3_int_long(&self, mut x: i32) -> i32 {
-        return (((self.base) + (x)) + (2 as i32));
+    pub unsafe fn count_3_int_long(this: *const Self, mut x: i32) -> i32 {
+        return ((((*this).base) + (x)) + (2 as i32));
     }
 }
 #[repr(C)]
@@ -146,49 +158,61 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { base: 100 };
-    assert!(((unsafe { S::width_1_char(&s, 3,) }) == (103)));
-    assert!(((unsafe { S::width_1_int(&s, 3,) }) == (112)));
-    assert!(((unsafe { S::scale_2_2(&s, 5,) }) == (110)));
-    assert!(((unsafe { S::scale_2_3(&s, 5,) }) == (115)));
-    assert!(((unsafe { S::count_3(&s, 1,) }) == (101)));
-    assert!(((unsafe { S::count_3_int_long(&s, 1,) }) == (103)));
-    assert!(((unsafe { S::plain_4(&s, 1,) }) == (101)));
-    assert!(((unsafe { S::plain_5(&s, 1_i64,) }) == (102)));
+    assert!(((unsafe { S::width_1_char(&raw const s, 3,) }) == (103)));
+    assert!(((unsafe { S::width_1_int(&raw const s, 3,) }) == (112)));
+    assert!(((unsafe { S::scale_2_2(&raw const s, 5,) }) == (110)));
+    assert!(((unsafe { S::scale_2_3(&raw const s, 5,) }) == (115)));
+    assert!(((unsafe { S::count_3(&raw const s, 1,) }) == (101)));
+    assert!(((unsafe { S::count_3_int_long(&raw const s, 1,) }) == (103)));
+    assert!(((unsafe { S::plain_4(&raw const s, 1,) }) == (101)));
+    assert!(((unsafe { S::plain_5(&raw const s, 1_i64,) }) == (102)));
     let mut y: i32 = 1;
-    assert!(((unsafe { S::take_6(&s, &mut y,) }) == (102)));
+    assert!(((unsafe { S::take_6(&raw const s, &mut y,) }) == (102)));
     assert!(
         ((unsafe {
             let mut _x: i32 = 5;
-            S::take_7(&s, &mut _x)
+            S::take_7(&raw const s, &mut _x)
         }) == (107))
     );
-    assert!(((unsafe { S::pick_8(&s, (1, 2),) }) == (101)));
-    assert!(((unsafe { S::pick_9(&s, (1, 2_i64),) }) == (102)));
-    assert!(((unsafe { S::apply_10(&s, Some(inc_0), 1,) }) == (102)));
-    assert!(((unsafe { S::apply_11(&s, Some(add_1), 1,) }) == (111)));
-    assert!(((unsafe { S::apply_12(&s, Some(twice_2), 3,) }) == (106)));
+    assert!(((unsafe { S::pick_8(&raw const s, (1, 2),) }) == (101)));
+    assert!(((unsafe { S::pick_9(&raw const s, (1, 2_i64),) }) == (102)));
+    assert!(((unsafe { S::apply_10(&raw const s, Some(inc_0), 1,) }) == (102)));
+    assert!(((unsafe { S::apply_11(&raw const s, Some(add_1), 1,) }) == (111)));
+    assert!(((unsafe { S::apply_12(&raw const s, Some(twice_2), 3,) }) == (106)));
     let c: i32 = 3;
     assert!(
         ((unsafe {
             let mut _p: (i32, i64) = (1, 2_i64);
-            S::combine_13(&s, &mut _p, Some(twice_2), (&c as *const i32), 4_u64)
+            S::combine_13(
+                &raw const s,
+                &mut _p,
+                Some(twice_2),
+                (&c as *const i32),
+                4_u64,
+            )
         }) == (112))
     );
     let mut z: i32 = 1;
     assert!(
         ((unsafe {
             let mut _p: (i32, i32) = (1, 2);
-            S::combine_14(&s, &mut _p, Some(add_1), (&mut z as *mut i32), 5_u64)
+            S::combine_14(
+                &raw const s,
+                &mut _p,
+                Some(add_1),
+                (&mut z as *mut i32),
+                5_u64,
+            )
         }) == (107))
     );
     assert!(((z) == (6)));
     let mut a: Access_S_ = <Access_S_>::default();
     let mut cs: *const S = (&mut s as *mut S).cast_const();
     let cr: *const S = &s;
-    assert!(((unsafe { Access_S_::get_1(&mut a, (&mut s as *mut S),) }) == (100)));
-    assert!(((unsafe { Access_S_::get_2(&mut a, cs,) }) == (101)));
-    assert!(((unsafe { Access_S_::ref_3(&mut a, &mut s,) }) == (102)));
-    assert!(((unsafe { Access_S_::ref_4(&mut a, cr,) }) == (103)));
+    assert!(((unsafe { Access_S_::get_1(&raw mut a, (&mut s as *mut S),) }) == (100)));
+    assert!(((unsafe { Access_S_::get_2(&raw mut a, cs,) }) == (101)));
+    assert!(((unsafe { Access_S_::ref_3(&raw mut a, &mut s,) }) == (102)));
+    assert!(((unsafe { Access_S_::ref_4(&raw mut a, cr,) }) == (103)));
     let mut b: Box_ = Box_ { v: 4 };
     assert!(((b.v) == (4)));
     return 0;

@@ -28,14 +28,14 @@ pub struct Holder {
     pub p: Pair,
 }
 impl Holder {
-    pub unsafe fn operator_assign_1(&mut self, o: *mut Pair) -> *mut Holder {
-        self.p = (*o);
-        return &mut (*(self as *mut Holder));
+    pub unsafe fn operator_assign_1(this: *mut Self, o: *mut Pair) -> *mut Holder {
+        (*this).p = (*o);
+        return &mut (*this);
     }
 }
-impl ConstructibleFromUnsafe<()> for Holder {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.p).write(Pair { a: 0, b: 0 });
+impl DefaultConstructibleUnsafe for Holder {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).p).write(Pair { a: 0, b: 0 });
     }
 }
 impl Default for Holder {
@@ -55,9 +55,9 @@ pub unsafe fn sum_1(p: *const Pair) -> i32 {
 pub struct Seven {
     pub v: i32,
 }
-impl ConstructibleFromUnsafe<()> for Seven {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.v).write(7);
+impl DefaultConstructibleUnsafe for Seven {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).v).write(7);
     }
 }
 impl Default for Seven {
@@ -81,7 +81,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { f_0(Vec::from([1, 2, 3, 4])) });
     let mut p: Pair = Pair { a: 1, b: 2 };
     object_unsafe!(h, Holder);
-    (unsafe { Holder::operator_assign_1(&mut h, &mut p) });
+    (unsafe { Holder::operator_assign_1(&raw mut h, &mut p) });
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
     assert!(((unsafe { sum_1(&p,) }) == (3)));
     let mut sevens: [Seven; 4] = [<Seven>::default(); 4];

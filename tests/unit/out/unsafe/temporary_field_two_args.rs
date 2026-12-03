@@ -22,9 +22,9 @@ use std::rc::Rc;
 pub struct Inner {
     pub values: Vec<i32>,
 }
-impl ConstructibleFromUnsafe<()> for Inner {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.values).write(Vec::new());
+impl DefaultConstructibleUnsafe for Inner {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).values).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -44,14 +44,14 @@ pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,
 }
-impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.values).write(Vec::new());
-        <Inner as ConstructibleFromUnsafe<()>>::constructor(&mut self.inner, ());
+impl DefaultConstructibleUnsafe for Outer {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).values).write(Vec::new());
+        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).inner);
     }
 }
-pub unsafe fn make_0(this: *mut Outer) {
-    this.write(Outer {
+pub unsafe fn make_0(__return: *mut Outer) {
+    __return.write(Outer {
         values: Vec::from([1, 2, 3]),
         inner: Inner {
             values: Vec::from([4, 5, 6]),
@@ -77,12 +77,12 @@ unsafe fn main_0() -> i32 {
                 c"%d\n".as_ptr() as *const libc::c_char,
                 (unsafe {
                     let _a: *const Vec<i32> = &(*{
-                        (unsafe { make_0(&mut __tmp_0) });
+                        (unsafe { make_0(&raw mut __tmp_0) });
                         &mut __tmp_0
                     })
                     .values;
                     let _b: *const Vec<i32> = &(*{
-                        (unsafe { make_0(&mut __tmp_1) });
+                        (unsafe { make_0(&raw mut __tmp_1) });
                         &mut __tmp_1
                     })
                     .inner

@@ -88,7 +88,7 @@ fn f1(a0: Ptr<i8>, a1: Ptr<i8>, a2: Ptr<Addrinfo>, a3: Ptr<Ptr<Addrinfo>>) -> i3
                 }
             }
             __ai.ai_addr = __storage.reinterpret_cast::<Sockaddr>();
-            __ai.ai_next = __next.clone();
+            __ai.ai_next = __next;
             __next = Ptr::alloc(__ai);
         }
         a3.write(__next);

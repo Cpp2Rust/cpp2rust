@@ -119,10 +119,10 @@ struct RecordTrait {
 
 inline constexpr RecordTrait kDefaultConstructible{
     "default_constructor",
-    {"DefaultConstructible", "fn default_constructor(this: &Ptr<Self>)",
-     "this"},
-    {"DefaultConstructibleUnsafe", "unsafe fn default_constructor(&mut self)",
-     "&mut *self"}};
+    {"DefaultConstructible", "fn default_constructor(this: Ptr<Self>)",
+     "this.clone()"},
+    {"DefaultConstructibleUnsafe",
+     "unsafe fn default_constructor(this: *mut Self)", "this"}};
 inline constexpr RecordTrait kCopyConstructible{
     "copy_constructor",
     {"CopyConstructible",
@@ -157,13 +157,25 @@ inline constexpr RecordTrait kMoveAssignable{
      "&mut *self"}};
 inline constexpr RecordTrait kSwappable{
     "swap",
-    {"Swappable", "fn swap(this: &Ptr<Self>, _: Ptr<Self>)", "this"},
-    {"SwappableUnsafe", "unsafe fn swap(&mut self, _: *mut Self)",
-     "&mut *self"}};
+    {"Swappable", "fn swap(this: Ptr<Self>, _: Ptr<Self>)", "this.clone()"},
+    {"SwappableUnsafe", "unsafe fn swap(this: *mut Self, _: *mut Self)",
+     "this"}};
 inline constexpr RecordTrait kDestructible{
     "destroy",
-    {"Destructible", "fn destroy(this: &Ptr<Self>)", "this"},
-    {"DestructibleUnsafe", "unsafe fn destroy(&mut self)", "&mut *self"}};
+    {"Destructible", "fn destroy(this: Ptr<Self>)", "this.clone()"},
+    {"DestructibleUnsafe", "unsafe fn destroy(this: *mut Self)", "this"}};
+inline constexpr RecordTrait kWeaklyEqualityComparableWith{
+    "equal",
+    {"WeaklyEqualityComparableWith",
+     "fn equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"WeaklyEqualityComparableWithUnsafe",
+     "unsafe fn equal(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kWeaklyEqualityComparableWithNotEqual{
+    "not_equal",
+    {"WeaklyEqualityComparableWith",
+     "fn not_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"WeaklyEqualityComparableWithUnsafe",
+     "unsafe fn not_equal(this: *const Self, _: *const Self) -> bool", "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},

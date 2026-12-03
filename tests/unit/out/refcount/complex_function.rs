@@ -49,6 +49,11 @@ pub struct X2 {
     #[byte_size(8)]
     pub v: Ptr<X1>,
 }
+impl X2 {
+    pub fn get(this: Ptr<Self>) -> Ptr<X1> {
+        return (this.with(|__s| __s.v.clone())).clone();
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -66,6 +71,11 @@ pub struct X3 {
     #[byte_size(8)]
     pub v: Ptr<X2>,
 }
+impl X3 {
+    pub fn get(this: Ptr<Self>) -> Ptr<X2> {
+        return this.with(|__s| __s.v.clone());
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -82,6 +92,11 @@ pub struct X4 {
     #[offset(0)]
     #[byte_size(8)]
     pub v: X3,
+}
+impl X4 {
+    pub fn get(this: Ptr<Self>) -> Ptr<X3> {
+        return field_ptr!(this, v);
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -123,32 +138,31 @@ fn main_0() -> i32 {
     let d: Value<X4> = Rc::new(RefCell::new(X4 { v: (c).clone() }));
     field!({ (*d.borrow()).v.v.clone() }.with(|__s| __s.v.clone()), v).write(0);
     field!(
-        ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+        ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
         v
     )
     .write(0);
     (*d.borrow_mut()).v.v = (b.as_pointer());
     let r4: Ptr<i32> = field_ptr!(
-        ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+        ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
         v
     );
-    let r5: Ptr<X1> = ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer()) })) })) });
-    let mut p: Ptr<X2> = ({ X3Impl::get(&({ X4Impl::get(&d.as_pointer()) })) });
-    let r6: Ptr<X3> = ({ X4Impl::get(&d.as_pointer()) });
+    let r5: Ptr<X1> = ({ X2::get(({ X3::get(({ X4::get(d.as_pointer()) })) })) });
+    let mut p: Ptr<X2> = ({ X3::get(({ X4::get(d.as_pointer()) })) });
+    let r6: Ptr<X3> = ({ X4::get(d.as_pointer()) });
     let r7: Ptr<X3> = field_ptr!(d.as_pointer(), v);
     let r8: Ptr<i32> = field_ptr!(
-        ({ X2Impl::get(&({ X3Impl::get(&field_ptr!(d.as_pointer(), v),) }),) }),
+        ({ X2::get(({ X3::get(field_ptr!(d.as_pointer(), v),) }),) }),
         v
     );
-    let mut x5: i32 = ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer()) })) })) })
-        .with(|__s| __s.v);
+    let mut x5: i32 = ({ X2::get(({ X3::get(({ X4::get(d.as_pointer()) })) })) }).with(|__s| __s.v);
     {
         ({ bar_2(x1.as_pointer()) }).with_mut(|__v| *__v = *__v + 10)
     };
     ({ bar_2(x1.as_pointer()) }).with_mut(|__v| __v.postfix_inc());
     let mut bar_out: i32 = (({
         bar_2(field_ptr!(
-            ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+            ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
             v
         ))
     })
@@ -159,7 +173,7 @@ fn main_0() -> i32 {
     {
         ({
             bar_2(field_ptr!(
-                ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
                 v
             ))
         })
@@ -167,21 +181,21 @@ fn main_0() -> i32 {
     };
     ({
         bar_2(field_ptr!(
-            ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+            ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
             v
         ))
     })
     .with_mut(|__v| __v.postfix_inc());
     let mut bar_inc2: i32 = ({
         bar_2(field_ptr!(
-            ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+            ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
             v
         ))
     })
     .with_mut(|__v| __v.prefix_inc().clone());
     bar_inc2 = ({
         bar_2(field_ptr!(
-            ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+            ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
             v
         ))
     })
@@ -195,7 +209,7 @@ fn main_0() -> i32 {
     ({
         ptr_1(
             (field_ptr!(
-                ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
                 v
             )),
         )
@@ -207,7 +221,7 @@ fn main_0() -> i32 {
         ({
             ptr_1(
                 (field_ptr!(
-                    ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+                    ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
                     v
                 )),
             )
@@ -218,7 +232,7 @@ fn main_0() -> i32 {
         ({
             ptr_1(
                 (field_ptr!(
-                    ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+                    ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
                     v
                 )),
             )
@@ -228,7 +242,7 @@ fn main_0() -> i32 {
     let mut ptr1: i32 = ({
         ptr_1(
             (field_ptr!(
-                ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
                 v
             )),
         )
@@ -237,7 +251,7 @@ fn main_0() -> i32 {
     let ptr2: Ptr<i32> = ({
         ptr_1(
             (field_ptr!(
-                ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
                 v
             )),
         )
@@ -245,7 +259,7 @@ fn main_0() -> i32 {
     let mut ptr3: Ptr<i32> = ({
         ptr_1(
             (field_ptr!(
-                ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
                 v
             )),
         )
@@ -253,7 +267,7 @@ fn main_0() -> i32 {
     let mut vptr: i32 = (({
         ptr_1(
             (field_ptr!(
-                ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+                ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
                 v
             )),
         )
@@ -261,13 +275,13 @@ fn main_0() -> i32 {
     .read());
     let mut pref: Ptr<i32> = ({
         bar_2(field_ptr!(
-            ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+            ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
             v
         ))
     });
     ({
         bar_2(field_ptr!(
-            ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+            ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
             v
         ))
     })
@@ -276,7 +290,7 @@ fn main_0() -> i32 {
         ((((({
             ptr_1(
                 (field_ptr!(
-                    ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+                    ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
                     v
                 )),
             )
@@ -284,43 +298,16 @@ fn main_0() -> i32 {
         .read())
             + (({
                 bar_2(field_ptr!(
-                    ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer(),) }),) }),) }),
+                    ({ X2::get(({ X3::get(({ X4::get(d.as_pointer(),) }),) }),) }),
                     v
                 ))
             })
             .read()))
             + ({
-                foo_0(
-                    ({ X2Impl::get(&({ X3Impl::get(&({ X4Impl::get(&d.as_pointer()) })) })) })
-                        .with(|__s| __s.v),
-                )
+                foo_0(({ X2::get(({ X3::get(({ X4::get(d.as_pointer()) })) })) }).with(|__s| __s.v))
             }))
             == 54)
     );
     return 0;
-}
-pub trait X2Impl {
-    fn get(&self) -> Ptr<X1>;
-}
-impl X2Impl for Ptr<X2> {
-    fn get(&self) -> Ptr<X1> {
-        return ((*self).with(|__s| __s.v.clone())).clone();
-    }
-}
-pub trait X3Impl {
-    fn get(&self) -> Ptr<X2>;
-}
-impl X3Impl for Ptr<X3> {
-    fn get(&self) -> Ptr<X2> {
-        return (*self).with(|__s| __s.v.clone());
-    }
-}
-pub trait X4Impl {
-    fn get(&self) -> Ptr<X3>;
-}
-impl X4Impl for Ptr<X4> {
-    fn get(&self) -> Ptr<X3> {
-        return field_ptr!((*self), v);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

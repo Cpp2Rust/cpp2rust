@@ -32,26 +32,20 @@ thread_local!(
     pub static depends_on_call_6: Value<i32> =
         Rc::new(RefCell::new((from_call_5.with(|rc| *rc.borrow()) + 1)));
 );
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    ConstructibleFrom,
-    TriviallyCopyable,
-)]
-#[constructible_from(i32, construct_1, value, explicit)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Ctor {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<()> for Ctor {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), v).write(({ next_0() }));
+impl Ctor {
+    pub fn construct_1(this: Ptr<Self>, mut x: i32) {
+        field!(this, v).write(x);
+    }
+}
+impl DefaultConstructible for Ctor {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(({ next_0() }));
     }
 }
 impl Default for Ctor {
@@ -59,7 +53,7 @@ impl Default for Ctor {
         {
             {
                 let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-                <Ctor as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -68,14 +62,14 @@ impl Default for Ctor {
 thread_local!(
     pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        <Ctor as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+        DefaultConstructible::default_constructor(__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 thread_local!(
     pub static arg_ctor_8: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_1(&__v.as_pointer(), 7);
+        Ctor::construct_1(__v.as_pointer(), 7);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -89,7 +83,7 @@ thread_local!(
 thread_local!(
     pub static inline_member_11: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_1(&__v.as_pointer(), 5);
+        Ctor::construct_1(__v.as_pointer(), 5);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -119,7 +113,7 @@ thread_local!(
 thread_local!(
     static local_ctor_14: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(<Ctor>::zero_init()));
-        CtorImpl::construct_1(&__v.as_pointer(), 3);
+        Ctor::construct_1(__v.as_pointer(), 3);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -134,9 +128,9 @@ impl Singleton {
         return s_15.with(|v| v.as_pointer());
     }
 }
-impl ConstructibleFrom<()> for Singleton {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), hits).write(0);
+impl DefaultConstructible for Singleton {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, hits).write(0);
     }
 }
 impl Default for Singleton {
@@ -144,7 +138,7 @@ impl Default for Singleton {
         {
             {
                 let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
-                <Singleton as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -153,7 +147,7 @@ impl Default for Singleton {
 thread_local!(
     static s_15: Value<Singleton> = Rc::new(RefCell::new({
         let __v: Value<Singleton> = Rc::new(RefCell::new(<Singleton>::zero_init()));
-        <Singleton as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+        DefaultConstructible::default_constructor(__v.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -199,14 +193,6 @@ fn main_0() -> i32 {
     assert!((({ Singleton::instance() }).with(|__s| __s.hits) == 2));
     assert!((({ Singleton::instance() }) == ({ Singleton::instance() })));
     return 0;
-}
-pub trait CtorImpl {
-    fn construct_1(&self, x: i32);
-}
-impl CtorImpl for Ptr<Ctor> {
-    fn construct_1(&self, mut x: i32) {
-        field!((*self), v).write(x);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = signature_3.with(|_| ());

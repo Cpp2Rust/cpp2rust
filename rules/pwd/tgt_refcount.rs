@@ -32,7 +32,7 @@ fn f2(a0: u32, a1: Ptr<Passwd>, a2: Ptr<i8>, a3: usize, a4: Ptr<Ptr<Passwd>>) ->
                     __off += __end + 1;
                 }
                 a1.with_mut(|__pw| *__pw = Passwd::from_user_in(&__u, &__ptrs));
-                a4.write(a1.clone());
+                a4.write(a1);
                 0
             }
         }

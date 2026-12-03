@@ -28,10 +28,10 @@ pub struct S {
     #[offset(24)]
     pub a: i32,
 }
-impl ConstructibleFrom<()> for S {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), v).write(Vec::new());
-        field!((*this), a).write(0_i32);
+impl DefaultConstructible for S {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(Vec::new());
+        field!(this, a).write(0_i32);
     }
 }
 pub fn main() {

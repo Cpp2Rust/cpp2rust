@@ -55,10 +55,10 @@ pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> Toke
     if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DefaultConstructibleUnsafe for #name #ty_generics #where_clause {
-                unsafe fn default_constructor(&mut self) {
+                unsafe fn default_constructor(this: *mut Self) {
                     unsafe {
                         ::std::ptr::write(
-                            self,
+                            this,
                             <Self as ::libcc2rs::ZeroInitializationUnsafe>::zero_init(),
                         )
                     }
@@ -68,7 +68,7 @@ pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> Toke
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::DefaultConstructible for #name #ty_generics #where_clause {
-                fn default_constructor(this: &::libcc2rs::Ptr<Self>) {
+                fn default_constructor(this: ::libcc2rs::Ptr<Self>) {
                     this.write(<Self as ::libcc2rs::ZeroInitialization>::zero_init());
                 }
             }
@@ -88,15 +88,15 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
     if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::SwappableUnsafe for #name #ty_generics #where_clause {
-                unsafe fn swap(&mut self, other: *mut Self) {
-                    unsafe { ::libcc2rs::swap_by_move_unsafe(self, other) }
+                unsafe fn swap(this: *mut Self, other: *mut Self) {
+                    unsafe { ::libcc2rs::swap_by_move_unsafe(this, other) }
                 }
             }
         }
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::Swappable for #name #ty_generics #where_clause {
-                fn swap(this: &::libcc2rs::Ptr<Self>, other: ::libcc2rs::Ptr<Self>) {
+                fn swap(this: ::libcc2rs::Ptr<Self>, other: ::libcc2rs::Ptr<Self>) {
                     ::libcc2rs::swap_by_move(this, other)
                 }
             }
@@ -165,7 +165,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         };
         quote! {
             impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
-                unsafe fn #method(&mut self, src: #src_ty) #ret {
+                unsafe fn #method(this: *mut Self, src: #src_ty) #ret {
                     #body
                 }
             }
@@ -198,7 +198,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         let copied = match (is_move, is_assign) {
             (false, false) => Some(quote! {
                 fn copied(src: ::libcc2rs::Ptr<Self>) -> Self {
-                    src.with(Self::clone)
+                    src.with(<Self as ::std::clone::Clone>::clone)
                 }
 
                 fn copied_elems(src: &::libcc2rs::Ptr<Vec<Self>>) -> Vec<Self> {
@@ -206,7 +206,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
                 }
 
                 fn push_copied(v: &::libcc2rs::Ptr<Vec<Self>>, src: ::libcc2rs::Ptr<Self>) {
-                    let value = src.with(Self::clone);
+                    let value = src.with(<Self as ::std::clone::Clone>::clone);
                     v.with_mut(|elems| elems.push(value));
                 }
             }),
@@ -282,13 +282,13 @@ pub fn expand_trivially_copyable(input: TokenStream, is_unsafe: bool) -> TokenSt
     let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
-                unsafe fn destroy(&mut self) {}
+                unsafe fn destroy(_: *mut Self) {}
             }
         }
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
-                fn destroy(_: &::libcc2rs::Ptr<Self>) {}
+                fn destroy(_: ::libcc2rs::Ptr<Self>) {}
             }
         }
     };
@@ -385,7 +385,7 @@ fn impl_memberwise(
             )
         };
         let (ret, tail) = if is_assign {
-            (quote!(-> *mut Self), quote!(self))
+            (quote!(-> *mut Self), quote!(this))
         } else {
             (quote!(), quote!())
         };

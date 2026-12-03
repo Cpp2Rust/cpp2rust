@@ -28,25 +28,16 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(p, S_int_);
-    ({ S_int_Impl::set(&p.as_pointer(), 3) });
+    ({ S_int_::set(p.as_pointer(), 3) });
     assert!((({ f_0((p.as_pointer()),) }) == 3));
     return 0;
 }
+impl S_int_ {
+    pub fn get(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.x);
+    }
+}
 pub fn f_0(mut p: Ptr<S_int_>) -> i32 {
-    return ({ S_int_Impl::get(&p) });
-}
-pub trait S_int_Impl {
-    fn set(&self, v: i32);
-    fn get(&self) -> i32 {
-        unimplemented!()
-    }
-}
-impl S_int_Impl for Ptr<S_int_> {
-    fn set(&self, mut v: i32) {
-        field!((*self), x).write(v);
-    }
-    fn get(&self) -> i32 {
-        return (*self).with(|__s| __s.x);
-    }
+    return ({ S_int_::get(p) });
 }
 pub fn __cpp2rust_init_globals() {}

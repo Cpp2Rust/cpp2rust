@@ -6,6 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+impl p1_template_constructor_from_own_type_Probe {
+    pub fn construct_1(this: Ptr<Self>, u: Ptr<p1_template_constructor_from_own_type_Probe>) {
+        field!(this, value).write((u.with(|__s| __s.value) + 1));
+    }
+}
 #[derive(
     Copy,
     Clone,
@@ -24,6 +29,11 @@ use std::rc::{Rc, Weak};
 pub struct p1_template_constructor_from_own_type_Probe {
     #[offset(0)]
     pub value: i32,
+}
+impl p1_template_constructor_from_own_type_Probe {
+    pub fn construct_2(this: Ptr<Self>, mut v: i32) {
+        field!(this, value).write(v);
+    }
 }
 pub fn test_0() {
     object!(

@@ -8,7 +8,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn fn_0(mut v: Vec<libc::c_char>) -> Vec<libc::c_char> {
     return {
-        let mut __tmp2 = v.clone();
+        let mut __tmp2 = (v).clone();
         __tmp2.pop();
         __tmp2.extend_from_slice(::std::slice::from_raw_parts(
             c" str".as_ptr(),

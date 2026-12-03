@@ -9,58 +9,52 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DestructibleUnsafe, SwappableUnsafe,
+    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe,
 )]
-#[constructible_from(i32, construct_1, value)]
+#[cpp_from(i32, construct_1, value)]
 pub struct Tracked {
     pub v: i32,
 }
 impl Tracked {
-    pub unsafe fn construct_1(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
+    pub unsafe fn construct_1(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
     }
 }
-impl ConstructibleFromUnsafe<()> for Tracked {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.v).write(0);
+impl DefaultConstructibleUnsafe for Tracked {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).v).write(0);
     }
 }
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Tracked {
-    unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Tracked>>,)) {
-        let o = (o.as_ptr() as *const Tracked);
-        (&raw mut self.v).write((*o).v);
+impl CopyConstructibleUnsafe for Tracked {
+    unsafe fn copy_constructor(this: *mut Self, o: *const Tracked) {
+        (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl CopyConstructibleUnsafe for Tracked {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Tracked {
-    unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<Tracked>,)) {
-        let o = (o.as_ptr() as *mut Tracked);
-        (&raw mut self.v).write((*o).v);
+impl MoveConstructibleUnsafe for Tracked {
+    unsafe fn move_constructor(this: *mut Self, o: *mut Tracked) {
+        (&raw mut (*this).v).write((*o).v);
     }
 }
-impl MoveConstructibleUnsafe for Tracked {}
 impl CopyAssignableUnsafe for Tracked {
-    unsafe fn copy_assign(&mut self, o: LvalueRefUnsafe<Const<Tracked>>) -> *mut Tracked {
-        let o = (o.as_ptr() as *const Tracked);
-        self.v = (*o).v;
+    unsafe fn copy_assign(this: *mut Self, o: *const Tracked) -> *mut Tracked {
+        (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
-        return &mut (*(self as *mut Tracked));
+        return &mut (*this);
     }
 }
 impl MoveAssignableUnsafe for Tracked {
-    unsafe fn move_assign(&mut self, o: RvalueRefUnsafe<Tracked>) -> *mut Tracked {
-        let o = (o.as_ptr() as *mut Tracked);
-        self.v = (*o).v;
-        return &mut (*(self as *mut Tracked));
+    unsafe fn move_assign(this: *mut Self, o: *mut Tracked) -> *mut Tracked {
+        (*this).v = (*o).v;
+        return &mut (*this);
     }
 }
 impl std::cmp::Ord for Tracked {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_1(self as *const Tracked, other as *const Tracked) {
+            if operator_lt_1((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_1(other as *const Tracked, self as *const Tracked) {
+            } else if operator_lt_1((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -76,8 +70,8 @@ impl std::cmp::PartialOrd for Tracked {
 impl std::cmp::PartialEq for Tracked {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(operator_lt_1(self as *const Tracked, other as *const Tracked))
-                && !(operator_lt_1(other as *const Tracked, self as *const Tracked))
+            !(operator_lt_1((self as *const Self), (other as *const Self)))
+                && !(operator_lt_1((other as *const Self), (self as *const Self)))
         }
     }
 }
@@ -87,7 +81,7 @@ impl Default for Tracked {
         unsafe {
             {
                 let mut __v: Tracked = <Tracked>::zero_init();
-                <Tracked as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }
@@ -103,28 +97,28 @@ pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
+    CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 pub struct MoveOnly {
     pub v: i32,
 }
 impl MoveOnly {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
     }
 }
 impl std::cmp::Ord for MoveOnly {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_3(self as *const MoveOnly, other as *const MoveOnly) {
+            if operator_lt_3((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_3(other as *const MoveOnly, self as *const MoveOnly) {
+            } else if operator_lt_3((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -140,8 +134,8 @@ impl std::cmp::PartialOrd for MoveOnly {
 impl std::cmp::PartialEq for MoveOnly {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(operator_lt_3(self as *const MoveOnly, other as *const MoveOnly))
-                && !(operator_lt_3(other as *const MoveOnly, self as *const MoveOnly))
+            !(operator_lt_3((self as *const Self), (other as *const Self)))
+                && !(operator_lt_3((other as *const Self), (self as *const Self)))
         }
     }
 }
@@ -162,17 +156,17 @@ pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
 pub struct Bag {
     pub items: Vec<Tracked>,
 }
-impl ConstructibleFromUnsafe<()> for Bag {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.items).write(Vec::new());
+impl DefaultConstructibleUnsafe for Bag {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).items).write(Vec::new());
     }
 }
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_4(self as *const Bag, other as *const Bag) {
+            if operator_lt_4((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_4(other as *const Bag, self as *const Bag) {
+            } else if operator_lt_4((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -187,15 +181,14 @@ impl std::cmp::PartialOrd for Bag {
 }
 impl std::cmp::PartialEq for Bag {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { operator_eq_5(self as *const Bag, other as *const Bag) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for Bag {}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).items.len()) < ((*b).items.len()));
-}
-pub unsafe fn operator_eq_5(a: *const Bag, b: *const Bag) -> bool {
-    return (((*a).items.len()) == ((*b).items.len()));
 }
 pub fn main() {
     unsafe {
@@ -207,27 +200,27 @@ unsafe fn main_0() -> i32 {
     let mut arr: [Tracked; 5] = [
         {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct_1(&mut __v, 3);
+            Tracked::construct_1(&raw mut __v, 3);
             __v
         },
         {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct_1(&mut __v, 1);
+            Tracked::construct_1(&raw mut __v, 1);
             __v
         },
         {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct_1(&mut __v, 4);
+            Tracked::construct_1(&raw mut __v, 4);
             __v
         },
         {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct_1(&mut __v, 1);
+            Tracked::construct_1(&raw mut __v, 1);
             __v
         },
         {
             let mut __v: Tracked = <Tracked>::zero_init();
-            Tracked::construct_1(&mut __v, 5);
+            Tracked::construct_1(&raw mut __v, 5);
             __v
         },
     ];
@@ -261,22 +254,22 @@ unsafe fn main_0() -> i32 {
     };
     vec_.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, 2);
+        Tracked::construct_1(&raw mut __v, 2);
         __v
     });
     vec_.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, 7);
+        Tracked::construct_1(&raw mut __v, 7);
         __v
     });
     vec_.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, 1);
+        Tracked::construct_1(&raw mut __v, 1);
         __v
     });
     vec_.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, 8);
+        Tracked::construct_1(&raw mut __v, 8);
         __v
     });
     {
@@ -398,22 +391,22 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut bags: [Bag; 3] = std::array::from_fn::<_, 3, _>(|_| {
         let mut __v: Bag = <Bag>::zero_init();
-        <Bag as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
+        DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
         __v
     });
     bags[(0) as usize].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, 1);
+        Tracked::construct_1(&raw mut __v, 1);
         __v
     });
     bags[(0) as usize].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, 2);
+        Tracked::construct_1(&raw mut __v, 2);
         __v
     });
     bags[(2) as usize].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, 3);
+        Tracked::construct_1(&raw mut __v, 3);
         __v
     });
     {
@@ -440,17 +433,17 @@ unsafe fn main_0() -> i32 {
     let mut bag_vec: Vec<Bag> = Vec::from_fn(3_usize, |_| <Bag>::default());
     bag_vec[(1_usize)].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, 4);
+        Tracked::construct_1(&raw mut __v, 4);
         __v
     });
     bag_vec[(1_usize)].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, 5);
+        Tracked::construct_1(&raw mut __v, 5);
         __v
     });
     bag_vec[(2_usize)].items.push_mut({
         let mut __v: Tracked = <Tracked>::zero_init();
-        Tracked::construct_1(&mut __v, 6);
+        Tracked::construct_1(&raw mut __v, 6);
         __v
     });
     {
@@ -471,26 +464,32 @@ unsafe fn main_0() -> i32 {
             && ((bag_vec[(2_usize)].items[(1_usize)].v) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    assert!(
-        {
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &{
             let mut __tmp_7 = { bag_vec.begin() };
             let mut __tmp_8 = { bag_vec.end() };
             let mut __it = (__tmp_7).clone();
-            while __it != __tmp_8 && *__it.iter_deref() != bags[(1) as usize] {
+            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_8)
+                && !WeaklyEqualityComparableWithUnsafe::equal(
+                    &*__it.iter_deref(),
+                    &bags[(1) as usize],
+                )
+            {
                 __it.iter_inc();
             }
             __it
-        } == bag_vec.begin().iter_add(1_isize)
-    );
-    assert!(
-        {
+        },
+        &bag_vec.begin().iter_add(1_isize)
+    ));
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &{
             let mut __tmp_9 = { bag_vec.begin() };
             let mut __tmp_10 = { bag_vec.end() };
             let mut __best = __tmp_9.clone();
-            if __tmp_9 != __tmp_10 {
+            if WeaklyEqualityComparableWithUnsafe::not_equal(&__tmp_9, &__tmp_10) {
                 let mut __it = (__tmp_9).clone();
                 __it.iter_inc();
-                while __it != __tmp_10 {
+                while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_10) {
                     if *__best.iter_deref() < *__it.iter_deref() {
                         __best = __it.clone();
                     }
@@ -498,8 +497,9 @@ unsafe fn main_0() -> i32 {
                 }
             }
             __best
-        } == bag_vec.begin().iter_add(2_isize)
-    );
+        },
+        &bag_vec.begin().iter_add(2_isize)
+    ));
     assert!(
         (({
             let __a: *const _ = &mut bags[(0) as usize];
@@ -527,22 +527,25 @@ unsafe fn main_0() -> i32 {
         || 0_i32,
     )) = 0;
     assert!((((*bag_map.find(&bags[(2) as usize]).iter_deref()).1) == (2)));
-    assert!(bag_map.find(&bags[(1) as usize]) == bag_map.end());
+    assert!(WeaklyEqualityComparableWithUnsafe::equal(
+        &bag_map.find(&bags[(1) as usize]),
+        &bag_map.end()
+    ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut moves: Vec<MoveOnly> = Vec::new();
     moves.push_mut({
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::construct(&mut __v, 3);
+        MoveOnly::construct(&raw mut __v, 3);
         __v
     });
     moves.push_mut({
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::construct(&mut __v, 1);
+        MoveOnly::construct(&raw mut __v, 1);
         __v
     });
     moves.push_mut({
         let mut __v: MoveOnly = <MoveOnly>::zero_init();
-        MoveOnly::construct(&mut __v, 2);
+        MoveOnly::construct(&raw mut __v, 2);
         __v
     });
     {
@@ -606,6 +609,11 @@ unsafe fn main_0() -> i32 {
             && ((moves[(2_usize)].v) == (1))
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
+}
+impl WeaklyEqualityComparableWithUnsafe for Bag {
+    unsafe fn equal(a: *const Bag, b: *const Bag) -> bool {
+        return (((*a).items.len()) == ((*b).items.len()));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

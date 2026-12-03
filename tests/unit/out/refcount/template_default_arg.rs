@@ -7,25 +7,22 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    ConstructibleFrom,
-    TriviallyCopyable,
+    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
 )]
-#[constructible_from(i32, construct_1, value)]
+#[cpp_from(i32, construct_1, value)]
 #[byte_size(4)]
 pub struct A {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<()> for A {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), v).write(1);
+impl A {
+    pub fn construct_1(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
+    }
+}
+impl DefaultConstructible for A {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(1);
     }
 }
 impl Default for A {
@@ -33,7 +30,7 @@ impl Default for A {
         {
             {
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                <A as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -45,9 +42,9 @@ pub struct B {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<()> for B {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), v).write(2);
+impl DefaultConstructible for B {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(2);
     }
 }
 impl Default for B {
@@ -55,7 +52,7 @@ impl Default for B {
         {
             {
                 let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                <B as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -69,16 +66,21 @@ impl Default for B {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
+    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct NoDefault {
     #[offset(0)]
     pub v: i32,
+}
+impl NoDefault {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
+    }
 }
 pub fn used_0(mut x: A) -> i32 {
     return x.v;
@@ -100,16 +102,24 @@ pub fn always_given_3(mut x: NoDefault) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
+    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[constructible_from(i32, construct, value)]
+#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct S_NoDefault_ {
     #[offset(0)]
     pub v: i32,
+}
+impl S_NoDefault_ {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
+    }
+    pub fn get(this: Ptr<Self>, mut t: NoDefault) -> i32 {
+        return (this.with(|__s| __s.v) + t.v);
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -120,7 +130,7 @@ fn main_0() -> i32 {
         (({
             used_0({
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                <A as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 1)
@@ -129,7 +139,7 @@ fn main_0() -> i32 {
         (({
             used_0({
                 let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                AImpl::construct_1(&__v.as_pointer(), 5);
+                A::construct_1(__v.as_pointer(), 5);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)
@@ -138,7 +148,7 @@ fn main_0() -> i32 {
         (({
             used_1({
                 let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                <B as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 2)
@@ -148,7 +158,7 @@ fn main_0() -> i32 {
             scaled_2(
                 {
                     let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                    AImpl::construct_1(&__v.as_pointer(), 3);
+                    A::construct_1(__v.as_pointer(), 3);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
                 (4usize as i32),
@@ -160,7 +170,7 @@ fn main_0() -> i32 {
             scaled_2(
                 {
                     let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                    AImpl::construct_1(&__v.as_pointer(), 3);
+                    A::construct_1(__v.as_pointer(), 3);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
                 2,
@@ -171,7 +181,7 @@ fn main_0() -> i32 {
         (({
             always_given_3({
                 let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
-                NoDefaultImpl::construct(&__v.as_pointer(), 3);
+                NoDefault::construct(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 3)
@@ -179,41 +189,13 @@ fn main_0() -> i32 {
     object!(s, S_NoDefault_(1));
     assert!(
         (({
-            S_NoDefault_Impl::get(&s.as_pointer(), {
+            S_NoDefault_::get(s.as_pointer(), {
                 let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
-                NoDefaultImpl::construct(&__v.as_pointer(), 4);
+                NoDefault::construct(__v.as_pointer(), 4);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)
     );
     return 0;
-}
-pub trait AImpl {
-    fn construct_1(&self, v: i32);
-}
-impl AImpl for Ptr<A> {
-    fn construct_1(&self, mut v: i32) {
-        field!((*self), v).write(v);
-    }
-}
-pub trait NoDefaultImpl {
-    fn construct(&self, v: i32);
-}
-impl NoDefaultImpl for Ptr<NoDefault> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), v).write(v);
-    }
-}
-pub trait S_NoDefault_Impl {
-    fn construct(&self, v: i32);
-    fn get(&self, t: NoDefault) -> i32;
-}
-impl S_NoDefault_Impl for Ptr<S_NoDefault_> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), v).write(v);
-    }
-    fn get(&self, mut t: NoDefault) -> i32 {
-        return ((*self).with(|__s| __s.v) + t.v);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

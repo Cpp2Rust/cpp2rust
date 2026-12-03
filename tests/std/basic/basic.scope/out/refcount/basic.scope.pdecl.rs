@@ -94,7 +94,7 @@ impl ConstructibleFrom<()> for p9_func_declared_before_function_body_RecordsCons
     fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
         assert!(
-            ((*this).with(|__s| __s.name.clone())
+            (this.with(|__s| __s.name.clone())
                 == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
         );
     }
