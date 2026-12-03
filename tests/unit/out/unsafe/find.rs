@@ -20,14 +20,6 @@ use std::rc::Rc;
 pub struct P {
     pub x: i32,
 }
-impl std::cmp::PartialEq for P {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for P {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

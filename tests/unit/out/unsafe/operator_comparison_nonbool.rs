@@ -306,17 +306,6 @@ impl RefInt {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8));
     }
 }
-impl std::cmp::PartialEq for RefInt {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            {
-                let __cmp = RefInt::operator_eq((self as *const Self), (other as *const Self));
-                RefBool::to_bool((__cmp as *const _))
-            }
-        }
-    }
-}
-impl std::cmp::Eq for RefInt {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

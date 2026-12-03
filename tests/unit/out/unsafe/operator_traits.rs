@@ -66,14 +66,6 @@ impl std::cmp::Eq for Lt {}
 pub struct Eq {
     pub v: i32,
 }
-impl std::cmp::PartialEq for Eq {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Eq {}
 #[repr(C)]
 #[derive(
     Copy,

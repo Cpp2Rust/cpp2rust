@@ -93,14 +93,6 @@ impl Counter {
         return (*this).v;
     }
 }
-impl std::cmp::PartialEq for Counter {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Counter {}
 #[repr(C)]
 #[derive(
     Copy,

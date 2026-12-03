@@ -29,14 +29,6 @@ pub unsafe fn scaled_2(v: *const V, mut k: f64) -> f64 {
 pub struct V {
     pub x: i32,
 }
-impl std::cmp::PartialEq for V {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for V {}
 pub unsafe fn get_3(w: *const W_int_) -> i32 {
     return (*w).x;
 }

@@ -21,14 +21,6 @@ pub struct Defaulted {
     pub a: i32,
     pub b: i32,
 }
-impl std::cmp::PartialEq for Defaulted {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Defaulted {}
 pub unsafe fn operator_cmp_0(
     _a0: *const DefaultedOrd,
     _a1: *const DefaultedOrd,
@@ -135,14 +127,6 @@ impl std::cmp::Eq for Inline {}
 pub struct OutOfLine {
     pub a: i32,
 }
-impl std::cmp::PartialEq for OutOfLine {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for OutOfLine {}
 pub unsafe fn operator_lt_3(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
     return (((*x).v) < ((*y).v));
 }
@@ -214,14 +198,6 @@ pub struct Tmpl_long_ {
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }
-impl std::cmp::PartialEq for TmplDefaulted_int_ {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for TmplDefaulted_int_ {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -22,14 +22,6 @@ pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
 pub struct p1_3_not_equal_Meters {
     pub value: i32,
 }
-impl std::cmp::PartialEq for p1_3_not_equal_Meters {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for p1_3_not_equal_Meters {}
 pub unsafe fn test_1() {
     let mut three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut also_three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
