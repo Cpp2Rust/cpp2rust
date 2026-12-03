@@ -52,9 +52,9 @@ impl MoveAssignableUnsafe for Tracked {
 impl std::cmp::Ord for Tracked {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_1((self as *const Self), (other as *const Self)) {
+            if operator_lt_1(self as *const Tracked, other as *const Tracked) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_1((other as *const Self), (self as *const Self)) {
+            } else if operator_lt_1(other as *const Tracked, self as *const Tracked) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -70,8 +70,8 @@ impl std::cmp::PartialOrd for Tracked {
 impl std::cmp::PartialEq for Tracked {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(operator_lt_1((self as *const Self), (other as *const Self)))
-                && !(operator_lt_1((other as *const Self), (self as *const Self)))
+            !(operator_lt_1(self as *const Tracked, other as *const Tracked))
+                && !(operator_lt_1(other as *const Tracked, self as *const Tracked))
         }
     }
 }
@@ -116,9 +116,9 @@ impl MoveOnly {
 impl std::cmp::Ord for MoveOnly {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_3((self as *const Self), (other as *const Self)) {
+            if operator_lt_3(self as *const MoveOnly, other as *const MoveOnly) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_3((other as *const Self), (self as *const Self)) {
+            } else if operator_lt_3(other as *const MoveOnly, self as *const MoveOnly) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -134,8 +134,8 @@ impl std::cmp::PartialOrd for MoveOnly {
 impl std::cmp::PartialEq for MoveOnly {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(operator_lt_3((self as *const Self), (other as *const Self)))
-                && !(operator_lt_3((other as *const Self), (self as *const Self)))
+            !(operator_lt_3(self as *const MoveOnly, other as *const MoveOnly))
+                && !(operator_lt_3(other as *const MoveOnly, self as *const MoveOnly))
         }
     }
 }
@@ -164,9 +164,9 @@ impl DefaultConstructibleUnsafe for Bag {
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_4((self as *const Self), (other as *const Self)) {
+            if operator_lt_4(self as *const Bag, other as *const Bag) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_4((other as *const Self), (self as *const Self)) {
+            } else if operator_lt_4(other as *const Bag, self as *const Bag) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -181,14 +181,15 @@ impl std::cmp::PartialOrd for Bag {
 }
 impl std::cmp::PartialEq for Bag {
     fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
+        unsafe { operator_eq_5(self as *const Bag, other as *const Bag) }
     }
 }
 impl std::cmp::Eq for Bag {}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).items.len()) < ((*b).items.len()));
+}
+pub unsafe fn operator_eq_5(a: *const Bag, b: *const Bag) -> bool {
+    return (((*a).items.len()) == ((*b).items.len()));
 }
 pub fn main() {
     unsafe {
@@ -464,32 +465,26 @@ unsafe fn main_0() -> i32 {
             && ((bag_vec[(2_usize)].items[(1_usize)].v) == (5))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    assert!(WeaklyEqualityComparableWithUnsafe::equal(
-        &{
+    assert!(
+        {
             let mut __tmp_7 = { bag_vec.begin() };
             let mut __tmp_8 = { bag_vec.end() };
             let mut __it = (__tmp_7).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_8)
-                && !WeaklyEqualityComparableWithUnsafe::equal(
-                    &*__it.iter_deref(),
-                    &bags[(1) as usize],
-                )
-            {
+            while __it != __tmp_8 && *__it.iter_deref() != bags[(1) as usize] {
                 __it.iter_inc();
             }
             __it
-        },
-        &bag_vec.begin().iter_add(1_isize)
-    ));
-    assert!(WeaklyEqualityComparableWithUnsafe::equal(
-        &{
+        } == bag_vec.begin().iter_add(1_isize)
+    );
+    assert!(
+        {
             let mut __tmp_9 = { bag_vec.begin() };
             let mut __tmp_10 = { bag_vec.end() };
             let mut __best = __tmp_9.clone();
-            if WeaklyEqualityComparableWithUnsafe::not_equal(&__tmp_9, &__tmp_10) {
+            if __tmp_9 != __tmp_10 {
                 let mut __it = (__tmp_9).clone();
                 __it.iter_inc();
-                while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_10) {
+                while __it != __tmp_10 {
                     if *__best.iter_deref() < *__it.iter_deref() {
                         __best = __it.clone();
                     }
@@ -497,9 +492,8 @@ unsafe fn main_0() -> i32 {
                 }
             }
             __best
-        },
-        &bag_vec.begin().iter_add(2_isize)
-    ));
+        } == bag_vec.begin().iter_add(2_isize)
+    );
     assert!(
         (({
             let __a: *const _ = &mut bags[(0) as usize];
@@ -527,10 +521,7 @@ unsafe fn main_0() -> i32 {
         || 0_i32,
     )) = 0;
     assert!((((*bag_map.find(&bags[(2) as usize]).iter_deref()).1) == (2)));
-    assert!(WeaklyEqualityComparableWithUnsafe::equal(
-        &bag_map.find(&bags[(1) as usize]),
-        &bag_map.end()
-    ));
+    assert!(bag_map.find(&bags[(1) as usize]) == bag_map.end());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut moves: Vec<MoveOnly> = Vec::new();
     moves.push_mut({
@@ -609,11 +600,6 @@ unsafe fn main_0() -> i32 {
             && ((moves[(2_usize)].v) == (1))
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
-}
-impl WeaklyEqualityComparableWithUnsafe for Bag {
-    unsafe fn equal(a: *const Bag, b: *const Bag) -> bool {
-        return (((*a).items.len()) == ((*b).items.len()));
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

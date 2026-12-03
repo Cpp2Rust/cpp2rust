@@ -20,6 +20,17 @@ use std::rc::Rc;
 pub struct P {
     pub x: i32,
 }
+impl P {
+    pub unsafe fn operator_eq(this: *const Self, o: *const P) -> bool {
+        return (((*this).x) == ((*o).x));
+    }
+}
+impl std::cmp::PartialEq for P {
+    fn eq(&self, other: &Self) -> bool {
+        unsafe { P::operator_eq(self, other as *const P) }
+    }
+}
+impl std::cmp::Eq for P {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -45,14 +56,12 @@ unsafe fn main_0() -> i32 {
     let mut it: UnsafeRandomAccessIterator<i32> = {
         let mut __tmp_3 = { (v_end).clone() };
         let mut __it = (v_begin).clone();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_3)
-            && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &2)
-        {
+        while __it != __tmp_3 && *__it.iter_deref() != 2 {
             __it.iter_inc();
         }
         __it
     };
-    let mut v_result_true: bool = WeaklyEqualityComparableWithUnsafe::not_equal(&it, &v.end());
+    let mut v_result_true: bool = it != v.end();
     let mut m: UnsafeMap<i32, (i32, f64)> = UnsafeMap::new();
     {
         let mut __tmp_4: i32;
@@ -77,87 +86,65 @@ unsafe fn main_0() -> i32 {
     };
     let mut m_begin: UnsafeBidirectionalIterator<(i32, f64)> = m.begin();
     let mut m_end: UnsafeBidirectionalIterator<(i32, f64)> = m.end();
-    let mut m_result_true: bool = WeaklyEqualityComparableWithUnsafe::not_equal(&m_begin, &m_end);
+    let mut m_result_true: bool = m_begin != m_end;
     assert!(
         ((v_result_true) && (m_result_true))
-            && (WeaklyEqualityComparableWithUnsafe::equal(
-                &{
-                    let mut __tmp_7 = { v.begin() };
-                    let mut __tmp_8 = { v.begin() };
-                    let mut __it = (__tmp_7).clone();
-                    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_8)
-                        && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &2)
-                    {
-                        __it.iter_inc();
-                    }
-                    __it
-                },
-                &v.begin()
-            ))
+            && ({
+                let mut __tmp_7 = { v.begin() };
+                let mut __tmp_8 = { v.begin() };
+                let mut __it = (__tmp_7).clone();
+                while __it != __tmp_8 && *__it.iter_deref() != 2 {
+                    __it.iter_inc();
+                }
+                __it
+            } == v.begin())
     );
     let mut w: Vec<i32> = Vec::from([1, 2, 3, 4, 5]);
-    assert!(WeaklyEqualityComparableWithUnsafe::equal(
-        &{
+    assert!(
+        {
             let mut __tmp_9 = { w.begin().iter_add(2_isize) };
             let mut __tmp_10 = { w.end() };
             let mut __it = (__tmp_9).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_10)
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &4)
-            {
+            while __it != __tmp_10 && *__it.iter_deref() != 4 {
                 __it.iter_inc();
             }
             __it
-        },
-        &w.begin().iter_add(3_isize)
-    ));
-    assert!(WeaklyEqualityComparableWithUnsafe::equal(
-        &{
+        } == w.begin().iter_add(3_isize)
+    );
+    assert!(
+        {
             let mut __tmp_11 = { w.begin().iter_add(2_isize) };
             let mut __tmp_12 = { w.end() };
             let mut __it = (__tmp_11).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_12)
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &1)
-            {
+            while __it != __tmp_12 && *__it.iter_deref() != 1 {
                 __it.iter_inc();
             }
             __it
-        },
-        &w.end()
-    ));
-    assert!(WeaklyEqualityComparableWithUnsafe::equal(
-        &{
+        } == w.end()
+    );
+    assert!(
+        {
             let mut __tmp_13 = { w.begin().iter_add(2_isize) };
             let mut __tmp_14 = { w.begin().iter_add(4_isize) };
             let mut __it = (__tmp_13).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_14)
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &5)
-            {
+            while __it != __tmp_14 && *__it.iter_deref() != 5 {
                 __it.iter_inc();
             }
             __it
-        },
-        &w.begin().iter_add(4_isize)
-    ));
+        } == w.begin().iter_add(4_isize)
+    );
     let mut p: Vec<P> = Vec::from([P { x: 0 }, P { x: 1 }, P { x: 2 }]);
-    assert!(WeaklyEqualityComparableWithUnsafe::equal(
-        &{
+    assert!(
+        {
             let mut __tmp_15 = { p.begin() };
             let mut __tmp_16 = { p.end() };
             let mut __it = (__tmp_15).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_16)
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &(P { x: 1 }))
-            {
+            while __it != __tmp_16 && *__it.iter_deref() != (P { x: 1 }) {
                 __it.iter_inc();
             }
             __it
-        },
-        &p.begin().iter_add(1_isize)
-    ));
+        } == p.begin().iter_add(1_isize)
+    );
     return 0;
-}
-impl WeaklyEqualityComparableWithUnsafe for P {
-    unsafe fn equal(this: *const Self, o: *const P) -> bool {
-        return (((*this).x) == ((*o).x));
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

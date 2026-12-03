@@ -40,9 +40,9 @@ impl MoveConstructibleUnsafe for Key {
 impl std::cmp::Ord for Key {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if Key::operator_lt((self as *const Self), (other as *const Self)) {
+            if Key::operator_lt(self, other as *const Key) {
                 std::cmp::Ordering::Less
-            } else if Key::operator_lt((other as *const Self), (self as *const Self)) {
+            } else if Key::operator_lt(other, self as *const Key) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -58,8 +58,8 @@ impl std::cmp::PartialOrd for Key {
 impl std::cmp::PartialEq for Key {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(Key::operator_lt((self as *const Self), (other as *const Self)))
-                && !(Key::operator_lt((other as *const Self), (self as *const Self)))
+            !(Key::operator_lt(self, other as *const Key))
+                && !(Key::operator_lt(other, self as *const Key))
         }
     }
 }

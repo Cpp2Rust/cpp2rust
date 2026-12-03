@@ -30,9 +30,9 @@ impl Pair {
 impl std::cmp::Ord for Pair {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if Pair::operator_lt((self as *const Self).cast_mut(), (other as *const Self)) {
+            if Pair::operator_lt((&raw const *self).cast_mut(), other as *const Pair) {
                 std::cmp::Ordering::Less
-            } else if Pair::operator_lt((other as *const Self).cast_mut(), (self as *const Self)) {
+            } else if Pair::operator_lt((&raw const *other).cast_mut(), self as *const Pair) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -48,8 +48,8 @@ impl std::cmp::PartialOrd for Pair {
 impl std::cmp::PartialEq for Pair {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(Pair::operator_lt((self as *const Self).cast_mut(), (other as *const Self)))
-                && !(Pair::operator_lt((other as *const Self).cast_mut(), (self as *const Self)))
+            !(Pair::operator_lt((&raw const *self).cast_mut(), other as *const Pair))
+                && !(Pair::operator_lt((&raw const *other).cast_mut(), self as *const Pair))
         }
     }
 }

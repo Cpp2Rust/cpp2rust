@@ -28,9 +28,9 @@ impl Lt {
 impl std::cmp::Ord for Lt {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if Lt::operator_lt((self as *const Self), (other as *const Self)) {
+            if Lt::operator_lt(self, other as *const Lt) {
                 std::cmp::Ordering::Less
-            } else if Lt::operator_lt((other as *const Self), (self as *const Self)) {
+            } else if Lt::operator_lt(other, self as *const Lt) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -46,8 +46,8 @@ impl std::cmp::PartialOrd for Lt {
 impl std::cmp::PartialEq for Lt {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(Lt::operator_lt((self as *const Self), (other as *const Self)))
-                && !(Lt::operator_lt((other as *const Self), (self as *const Self)))
+            !(Lt::operator_lt(self, other as *const Lt))
+                && !(Lt::operator_lt(other, self as *const Lt))
         }
     }
 }
@@ -66,6 +66,17 @@ impl std::cmp::Eq for Lt {}
 pub struct Eq {
     pub v: i32,
 }
+impl Eq {
+    pub unsafe fn operator_eq(this: *const Self, o: *const Eq) -> bool {
+        return (((*this).v) == ((*o).v));
+    }
+}
+impl std::cmp::PartialEq for Eq {
+    fn eq(&self, other: &Self) -> bool {
+        unsafe { Eq::operator_eq(self, other as *const Eq) }
+    }
+}
+impl std::cmp::Eq for Eq {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -84,10 +95,13 @@ impl Cmp {
     pub unsafe fn operator_cmp(this: *const Self, o: *const Cmp) -> std::cmp::Ordering {
         return std::cmp::Ord::cmp(&((*this).v), &((*o).v));
     }
+    pub unsafe fn operator_eq(this: *const Self, o: *const Cmp) -> bool {
+        return (((*this).v) == ((*o).v));
+    }
 }
 impl std::cmp::Ord for Cmp {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { Cmp::operator_cmp((self as *const Self), (other as *const Self)) }
+        unsafe { Cmp::operator_cmp(self, other as *const Cmp) }
     }
 }
 impl std::cmp::PartialOrd for Cmp {
@@ -97,9 +111,7 @@ impl std::cmp::PartialOrd for Cmp {
 }
 impl std::cmp::PartialEq for Cmp {
     fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
+        unsafe { Cmp::operator_eq(self, other as *const Cmp) }
     }
 }
 impl std::cmp::Eq for Cmp {}
@@ -120,9 +132,9 @@ pub struct Free {
 impl std::cmp::Ord for Free {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_0((self as *const Self), (other as *const Self)) {
+            if operator_lt_0(self as *const Free, other as *const Free) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_0((other as *const Self), (self as *const Self)) {
+            } else if operator_lt_0(other as *const Free, self as *const Free) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -137,14 +149,15 @@ impl std::cmp::PartialOrd for Free {
 }
 impl std::cmp::PartialEq for Free {
     fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
+        unsafe { operator_eq_1(self as *const Free, other as *const Free) }
     }
 }
 impl std::cmp::Eq for Free {}
 pub unsafe fn operator_lt_0(a: *const Free, b: *const Free) -> bool {
     return (((*a).v) < ((*b).v));
+}
+pub unsafe fn operator_eq_1(a: *const Free, b: *const Free) -> bool {
+    return (((*a).v) == ((*b).v));
 }
 #[repr(C)]
 #[derive(
@@ -194,9 +207,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_1 = { eqs.begin() };
             let mut __tmp_2 = { eqs.end() };
             let mut __it = (__tmp_1).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_2)
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &two)
-            {
+            while __it != __tmp_2 && *__it.iter_deref() != two {
                 __it.iter_inc();
             }
             __it
@@ -204,20 +215,17 @@ unsafe fn main_0() -> i32 {
         .iter_deref())
         .v) == (2))
     );
-    assert!(WeaklyEqualityComparableWithUnsafe::equal(
-        &{
+    assert!(
+        {
             let mut __tmp_3 = { eqs.begin() };
             let mut __tmp_4 = { eqs.end() };
             let mut __it = (__tmp_3).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_4)
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &nine)
-            {
+            while __it != __tmp_4 && *__it.iter_deref() != nine {
                 __it.iter_inc();
             }
             __it
-        },
-        &eqs.end()
-    ));
+        } == eqs.end()
+    );
     let mut cmps: Vec<Cmp> = Vec::from([Cmp { v: 3 }, Cmp { v: 1 }, Cmp { v: 2 }]);
     {
         let mut __tmp_5 = { cmps.begin() };
@@ -239,9 +247,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_6 = { cmps.begin() };
             let mut __tmp_7 = { cmps.end() };
             let mut __it = (__tmp_6).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_7)
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &three)
-            {
+            while __it != __tmp_7 && *__it.iter_deref() != three {
                 __it.iter_inc();
             }
             __it
@@ -270,9 +276,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_9 = { frees.begin() };
             let mut __tmp_10 = { frees.end() };
             let mut __it = (__tmp_9).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_10)
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &ftwo)
-            {
+            while __it != __tmp_10 && *__it.iter_deref() != ftwo {
                 __it.iter_inc();
             }
             __it
@@ -306,20 +310,5 @@ unsafe fn main_0() -> i32 {
         )
     };
     return 0;
-}
-impl WeaklyEqualityComparableWithUnsafe for Cmp {
-    unsafe fn equal(this: *const Self, o: *const Cmp) -> bool {
-        return (((*this).v) == ((*o).v));
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for Eq {
-    unsafe fn equal(this: *const Self, o: *const Eq) -> bool {
-        return (((*this).v) == ((*o).v));
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for Free {
-    unsafe fn equal(a: *const Free, b: *const Free) -> bool {
-        return (((*a).v) == ((*b).v));
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -24,17 +24,22 @@ pub struct X {
     pub v: i32,
 }
 impl CppLess for X {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        ((operator_lt_1(a.read(), b.read())) != 0)
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        ((operator_lt_0(__lhs.read(), __rhs.read())) != 0)
     }
 }
-pub fn operator_eq_2(mut a: X, mut b: X) -> i32 {
+impl CppEq for X {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        ((operator_eq_1(__lhs.read(), __rhs.read())) != 0)
+    }
+}
+pub fn operator_eq_1(mut a: X, mut b: X) -> i32 {
     return if (a.v == b.v) { 2 } else { 0 };
 }
-pub fn operator_ne_0(mut a: X, mut b: X) -> i32 {
+pub fn operator_ne_2(mut a: X, mut b: X) -> i32 {
     return if (a.v != b.v) { 3 } else { 0 };
 }
-pub fn operator_lt_1(mut a: X, mut b: X) -> i32 {
+pub fn operator_lt_0(mut a: X, mut b: X) -> i32 {
     return if (a.v < b.v) { 4 } else { 0 };
 }
 pub fn operator_gt_3(mut a: X, mut b: X) -> i32 {
@@ -126,8 +131,13 @@ impl Mixed {
     }
 }
 impl CppLess for Mixed {
-    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        ((Mixed::operator_lt(this.clone(), o.clone())) != 0)
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        ((Mixed::operator_lt(__lhs.clone(), __rhs.clone())) != 0)
+    }
+}
+impl CppEq for Mixed {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        ((Mixed::operator_eq(__lhs.clone(), __rhs.clone())) != 0)
     }
 }
 #[derive(
@@ -175,9 +185,17 @@ pub struct Boolish {
     pub v: i32,
 }
 impl CppLess for Boolish {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         {
-            let __cmp = operator_lt_6(a.read(), b.read());
+            let __cmp = operator_lt_6(__lhs.read(), __rhs.read());
+            MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
+        }
+    }
+}
+impl CppEq for Boolish {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        {
+            let __cmp = operator_eq_7(__lhs.read(), __rhs.read());
             MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
         }
     }
@@ -251,6 +269,14 @@ impl RefInt {
         return ref_true_8.with(|v| v.as_pointer());
     }
 }
+impl CppEq for RefInt {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        {
+            let __cmp = RefInt::operator_eq(__lhs.clone(), __rhs.clone());
+            RefBool::to_bool(__cmp.clone())
+        }
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -259,10 +285,10 @@ fn main_0() -> i32 {
     let mut a: X = X { v: 1 };
     let mut b: X = X { v: 2 };
     let mut c: X = X { v: 1 };
-    assert!((({ operator_eq_2(a, c,) }) == 2));
-    assert!((({ operator_eq_2(a, b,) }) == 0));
-    assert!((({ operator_ne_0(a, b,) }) == 3));
-    assert!((({ operator_lt_1(a, b,) }) == 4));
+    assert!((({ operator_eq_1(a, c,) }) == 2));
+    assert!((({ operator_eq_1(a, b,) }) == 0));
+    assert!((({ operator_ne_2(a, b,) }) == 3));
+    assert!((({ operator_lt_0(a, b,) }) == 4));
     assert!((({ operator_gt_3(b, a,) }) == 5));
     assert!((({ operator_le_4(a, c,) }) == 6));
     assert!((({ operator_ge_5(a, c,) }) == 7));
@@ -342,50 +368,15 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(Box::new([RefInt { v: 1 }, RefInt { v: 2 }])));
     assert!(
         ({
-            let __it: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ris.decay()));
-            let __last: Value<Ptr<RefInt>> =
-                Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
-            while <Ptr<RefInt>>::not_equal(__it.as_pointer(), __last.as_pointer())
-                && !WeaklyEqualityComparableWith::equal(
-                    __it.borrow().iter_deref(),
-                    ri2.as_pointer().clone(),
-                )
-            {
-                __it.borrow_mut().iter_inc();
+            let mut __tmp_3 = { ris.decay().offset((2) as isize) };
+            let mut __it = ris.decay();
+            while __it != __tmp_3 && !CppEq::equal(__it.iter_deref(), ri2.as_pointer().clone()) {
+                __it.iter_inc();
             }
-            __it.borrow().clone()
+            __it
         } == ris.decay())
     );
     return 0;
-}
-impl WeaklyEqualityComparableWith for Boolish {
-    fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        {
-            let __cmp = operator_eq_7(a.read(), b.read());
-            MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
-        }
-    }
-}
-impl WeaklyEqualityComparableWith for Mixed {
-    fn equal(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        ((Mixed::operator_eq(this.clone(), o.clone())) != 0)
-    }
-}
-impl WeaklyEqualityComparableWith for RefInt {
-    fn equal(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        {
-            let __cmp = RefInt::operator_eq(this.clone(), _a0.clone());
-            RefBool::to_bool(__cmp.clone())
-        }
-    }
-}
-impl WeaklyEqualityComparableWith for X {
-    fn not_equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        ((operator_ne_0(a.read(), b.read())) != 0)
-    }
-    fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        ((operator_eq_2(a.read(), b.read())) != 0)
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ref_true_8.with(|_| ());

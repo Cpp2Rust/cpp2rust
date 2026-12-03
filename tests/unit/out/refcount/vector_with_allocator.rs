@@ -398,36 +398,36 @@ fn main_0() -> i32 {
     ({ fn_1(v7.as_pointer(), copy_constructed(v8.as_pointer())) });
     let src: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
     let mut v9: Vec<u32> = {
+        let mut __tmp_22 = { src.decay().offset((3) as isize) };
         let mut __v = Vec::new();
-        let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
-        let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push((__it.borrow().iter_deref().read()));
-            __it.borrow_mut().iter_inc();
+        let mut __it = src.decay();
+        while __it != __tmp_22 {
+            __v.push((__it.iter_deref().read()));
+            __it.iter_inc();
         }
         __v
     };
     assert!((v9.len() == 3_usize));
     assert!(((v9[0_usize] == 1_u32) && (v9[1_usize] == 2_u32)) && (v9[2_usize] == 3_u32));
     let mut v10: Vec<u64> = {
+        let mut __tmp_23 = { src.decay().offset((3) as isize) };
         let mut __v = Vec::new();
-        let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
-        let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push(((__it.borrow().iter_deref().read()) as u64));
-            __it.borrow_mut().iter_inc();
+        let mut __it = src.decay();
+        while __it != __tmp_23 {
+            __v.push(((__it.iter_deref().read()) as u64));
+            __it.iter_inc();
         }
         __v
     };
     assert!((v10.len() == 3_usize));
     assert!(((v10[0_usize] == 1_u64) && (v10[1_usize] == 2_u64)) && (v10[2_usize] == 3_u64));
     let mut v11: Vec<i32> = {
+        let mut __tmp_24 = { src.decay().offset((3) as isize) };
         let mut __v = Vec::new();
-        let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
-        let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push(((__it.borrow().iter_deref().read()) as i32));
-            __it.borrow_mut().iter_inc();
+        let mut __it = src.decay();
+        while __it != __tmp_24 {
+            __v.push(((__it.iter_deref().read()) as i32));
+            __it.iter_inc();
         }
         __v
     };
@@ -435,12 +435,12 @@ fn main_0() -> i32 {
     assert!(((v11[0_usize] == 1) && (v11[1_usize] == 2)) && (v11[2_usize] == 3));
     let src1: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
     let mut v12: Vec<u32> = {
+        let mut __tmp_25 = { src1.decay().to_end() };
         let mut __v = Vec::new();
-        let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay()));
-        let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay().to_end()));
-        while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push((__it.borrow().iter_deref().read()));
-            __it.borrow_mut().iter_inc();
+        let mut __it = src1.decay();
+        while __it != __tmp_25 {
+            __v.push((__it.iter_deref().read()));
+            __it.iter_inc();
         }
         __v
     };
@@ -451,12 +451,12 @@ fn main_0() -> i32 {
     let mut start: Ptr<u8> = buf.decay();
     let mut len: usize = 5_usize;
     let mut v13: Vec<u8> = {
+        let mut __tmp_26 = { start.offset((len) as isize) };
         let mut __v = Vec::new();
-        let __it: Value<Ptr<u8>> = Rc::new(RefCell::new((start).clone()));
-        let __last: Value<Ptr<u8>> = Rc::new(RefCell::new(start.offset((len) as isize)));
-        while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push((__it.borrow().iter_deref().read()));
-            __it.borrow_mut().iter_inc();
+        let mut __it = (start).clone();
+        while __it != __tmp_26 {
+            __v.push((__it.iter_deref().read()));
+            __it.iter_inc();
         }
         __v
     };

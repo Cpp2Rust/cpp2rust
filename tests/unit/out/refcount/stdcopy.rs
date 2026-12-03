@@ -39,14 +39,12 @@ fn main_0() -> i32 {
     let output: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..3).map(|_| 0_i32).collect::<Box<[i32]>>()));
     {
-        let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
-        let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
+        let mut __tmp_0 = { input.decay().offset((3) as isize) };
+        let mut __first = input.decay();
         let mut __out = output.decay();
-        while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
-            __out
-                .iter_deref()
-                .write((__first.borrow().iter_deref().read()));
-            __first.borrow_mut().iter_inc();
+        while __first != __tmp_0 {
+            __out.iter_deref().write((__first.iter_deref().read()));
+            __first.iter_inc();
             __out.iter_inc();
         }
         __out
@@ -57,14 +55,14 @@ fn main_0() -> i32 {
             .collect(),
     ));
     {
-        let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
-        let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
+        let mut __tmp_1 = { input.decay().offset((3) as isize) };
+        let mut __first = input.decay();
         let mut __out = widened.decay().begin();
-        while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
+        while __first != __tmp_1 {
             __out
                 .iter_deref()
-                .write(((__first.borrow().iter_deref().read()) as i64));
-            __first.borrow_mut().iter_inc();
+                .write(((__first.iter_deref().read()) as i64));
+            __first.iter_inc();
             __out.iter_inc();
         }
         __out
@@ -73,28 +71,26 @@ fn main_0() -> i32 {
         ({ (*widened.borrow())[0_usize] } == 1_i64) && ({ (*widened.borrow())[2_usize] } == 3_i64)
     );
     let constructed: Value<Vec<Degrees>> = Rc::new(RefCell::new({
-        let __tmp_1: Value<Degrees> = Rc::new(RefCell::new(<Degrees>::zero_init()));
+        let __tmp_3: Value<Degrees> = Rc::new(RefCell::new(<Degrees>::zero_init()));
         match ({
-            Degrees::construct(__tmp_1.as_pointer(), 0);
-            __tmp_1.as_pointer()
+            Degrees::construct(__tmp_3.as_pointer(), 0);
+            __tmp_3.as_pointer()
         },)
         {
-            (__tmp_0,) => (0..3_usize)
-                .map(|_| copy_constructed((__tmp_0).clone().clone()))
+            (__tmp_2,) => (0..3_usize)
+                .map(|_| copy_constructed((__tmp_2).clone().clone()))
                 .collect(),
         }
     }));
     {
-        let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
-        let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
+        let mut __tmp_4 = { input.decay().offset((3) as isize) };
+        let mut __first = input.decay();
         let mut __out = constructed.decay().begin();
-        while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
+        while __first != __tmp_4 {
             __out
                 .iter_deref()
-                .write(<Degrees as CppFrom<i32>>::cpp_from(
-                    __first.borrow().iter_deref(),
-                ));
-            __first.borrow_mut().iter_inc();
+                .write(<Degrees as CppFrom<i32>>::cpp_from(__first.iter_deref()));
+            __first.iter_inc();
             __out.iter_inc();
         }
         __out
@@ -110,14 +106,14 @@ fn main_0() -> i32 {
             .collect(),
     ));
     {
-        let __first: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay()));
-        let __last: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));
+        let mut __tmp_5 = { wide.decay().offset((2) as isize) };
+        let mut __first = wide.decay();
         let mut __out = floating.decay().begin();
-        while <Ptr<i64>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
+        while __first != __tmp_5 {
             __out
                 .iter_deref()
-                .write(((__first.borrow().iter_deref().read()) as f64));
-            __first.borrow_mut().iter_inc();
+                .write(((__first.iter_deref().read()) as f64));
+            __first.iter_inc();
             __out.iter_inc();
         }
         __out

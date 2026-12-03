@@ -23,17 +23,9 @@ pub struct X {
 impl std::cmp::Ord for X {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if ((operator_lt_1(
-                (*(self as *const Self)).clone(),
-                (*(other as *const Self)).clone(),
-            )) != 0)
-            {
+            if ((operator_lt_0(self.clone(), other.clone())) != 0) {
                 std::cmp::Ordering::Less
-            } else if ((operator_lt_1(
-                (*(other as *const Self)).clone(),
-                (*(self as *const Self)).clone(),
-            )) != 0)
-            {
+            } else if ((operator_lt_0(other.clone(), self.clone())) != 0) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -48,22 +40,17 @@ impl std::cmp::PartialOrd for X {
 }
 impl std::cmp::PartialEq for X {
     fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            ((operator_eq_2(
-                (*(self as *const Self)).clone(),
-                (*(other as *const Self)).clone(),
-            )) != 0)
-        }
+        unsafe { ((operator_eq_1(self.clone(), other.clone())) != 0) }
     }
 }
 impl std::cmp::Eq for X {}
-pub unsafe fn operator_eq_2(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_eq_1(mut a: X, mut b: X) -> i32 {
     return if ((a.v) == (b.v)) { 2 } else { 0 };
 }
-pub unsafe fn operator_ne_0(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_ne_2(mut a: X, mut b: X) -> i32 {
     return if ((a.v) != (b.v)) { 3 } else { 0 };
 }
-pub unsafe fn operator_lt_1(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_lt_0(mut a: X, mut b: X) -> i32 {
     return if ((a.v) < (b.v)) { 4 } else { 0 };
 }
 pub unsafe fn operator_gt_3(mut a: X, mut b: X) -> i32 {
@@ -140,9 +127,9 @@ impl Mixed {
 impl std::cmp::Ord for Mixed {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if ((Mixed::operator_lt((self as *const Self), (other as *const Self))) != 0) {
+            if ((Mixed::operator_lt(self, other as *const Mixed)) != 0) {
                 std::cmp::Ordering::Less
-            } else if ((Mixed::operator_lt((other as *const Self), (self as *const Self))) != 0) {
+            } else if ((Mixed::operator_lt(other, self as *const Mixed)) != 0) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -157,7 +144,7 @@ impl std::cmp::PartialOrd for Mixed {
 }
 impl std::cmp::PartialEq for Mixed {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { ((Mixed::operator_eq((self as *const Self), (other as *const Self))) != 0) }
+        unsafe { ((Mixed::operator_eq(self, other as *const Mixed)) != 0) }
     }
 }
 impl std::cmp::Eq for Mixed {}
@@ -203,19 +190,13 @@ impl std::cmp::Ord for Boolish {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
             if {
-                let __cmp = operator_lt_6(
-                    (*(self as *const Self)).clone(),
-                    (*(other as *const Self)).clone(),
-                );
-                MyBool::to_bool((&raw const __cmp))
+                let __cmp = operator_lt_6(self.clone(), other.clone());
+                MyBool::to_bool(&__cmp)
             } {
                 std::cmp::Ordering::Less
             } else if {
-                let __cmp = operator_lt_6(
-                    (*(other as *const Self)).clone(),
-                    (*(self as *const Self)).clone(),
-                );
-                MyBool::to_bool((&raw const __cmp))
+                let __cmp = operator_lt_6(other.clone(), self.clone());
+                MyBool::to_bool(&__cmp)
             } {
                 std::cmp::Ordering::Greater
             } else {
@@ -233,11 +214,8 @@ impl std::cmp::PartialEq for Boolish {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
             {
-                let __cmp = operator_eq_7(
-                    (*(self as *const Self)).clone(),
-                    (*(other as *const Self)).clone(),
-                );
-                MyBool::to_bool((&raw const __cmp))
+                let __cmp = operator_eq_7(self.clone(), other.clone());
+                MyBool::to_bool(&__cmp)
             }
         }
     }
@@ -306,6 +284,17 @@ impl RefInt {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8));
     }
 }
+impl std::cmp::PartialEq for RefInt {
+    fn eq(&self, other: &Self) -> bool {
+        unsafe {
+            {
+                let __cmp = RefInt::operator_eq(self, other as *const RefInt);
+                RefBool::to_bool(&*__cmp)
+            }
+        }
+    }
+}
+impl std::cmp::Eq for RefInt {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -319,25 +308,25 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_eq_2(_a, c)
+            operator_eq_1(_a, c)
         }) == (2))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_eq_2(_a, b)
+            operator_eq_1(_a, b)
         }) == (0))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_ne_0(_a, b)
+            operator_ne_2(_a, b)
         }) == (3))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_lt_1(_a, b)
+            operator_lt_0(_a, b)
         }) == (4))
     );
     assert!(
@@ -465,44 +454,13 @@ unsafe fn main_0() -> i32 {
         (({
             let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_3)
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &ri2)
-            {
+            while __it != __tmp_3 && *__it.iter_deref() != ri2 {
                 __it.iter_inc();
             }
             __it
         }) == (ris.as_mut_ptr()))
     );
     return 0;
-}
-impl WeaklyEqualityComparableWithUnsafe for Boolish {
-    unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        {
-            let __cmp = operator_eq_7((*a).clone(), (*b).clone());
-            MyBool::to_bool((&raw const __cmp))
-        }
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for Mixed {
-    unsafe fn equal(this: *const Self, o: *const Self) -> bool {
-        ((Mixed::operator_eq(this, o)) != 0)
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for RefInt {
-    unsafe fn equal(this: *const Self, _a0: *const Self) -> bool {
-        {
-            let __cmp = RefInt::operator_eq(this, _a0);
-            RefBool::to_bool((__cmp as *const _))
-        }
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for X {
-    unsafe fn not_equal(a: *const Self, b: *const Self) -> bool {
-        ((operator_ne_0((*a).clone(), (*b).clone())) != 0)
-    }
-    unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        ((operator_eq_2((*a).clone(), (*b).clone())) != 0)
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ref_true_8);
