@@ -32,9 +32,9 @@ unsafe fn f2<T1: UnsafeCppInputIterator<T3>, T2: UnsafeCppIterator<T4>, T3, T4: 
     __out
 }
 
-unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: PartialEq<T2>>(a0: T1, a1: T1, a2: T2) -> T1 {
+unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: WeaklyEqualityComparableWithUnsafe<T2>>(a0: T1, a1: T1, a2: T2) -> T1 {
     let mut __it = a0;
-    while __it != a1 && *__it.iter_deref() != a2 {
+    while __it != a1 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &a2) {
         __it.iter_inc();
     }
     __it
@@ -87,7 +87,7 @@ unsafe fn f9<T1: SwappableUnsafe>(a0: *mut T1, a1: *mut T1) {
     SwappableUnsafe::swap(&mut *__a, __b)
 }
 
-unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: PartialEq + Clone>(a0: T1, a1: T1) -> T1 {
+unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: WeaklyEqualityComparableWithUnsafe<T2> + Clone>(a0: T1, a1: T1) -> T1 {
     if a0 == a1 {
         a1
     } else {
@@ -95,7 +95,7 @@ unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: PartialEq + Clone>(a0: T1, a1:
         let mut __it = a0;
         __it.iter_inc();
         while __it != a1 {
-            if *__write.iter_deref() != *__it.iter_deref() {
+            if !WeaklyEqualityComparableWithUnsafe::equal(&*__write.iter_deref(), __it.iter_deref()) {
                 __write.iter_inc();
                 *__write.iter_deref() = (*__it.iter_deref()).clone();
             }

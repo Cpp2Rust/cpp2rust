@@ -33,9 +33,9 @@ fn f2<
     __out
 }
 
-fn f3<T1: CppInputIterator<T3>, T2, T3: CppEq<T2>>(a0: T1, a1: T1, a2: Ptr<T2>) -> T1 {
+fn f3<T1: CppInputIterator<T3>, T2, T3: WeaklyEqualityComparableWith<T2>>(a0: T1, a1: T1, a2: Ptr<T2>) -> T1 {
     let mut __it = a0;
-    while __it != a1 && !CppEq::equal(__it.iter_deref(), a2.clone()) {
+    while __it != a1 && !WeaklyEqualityComparableWith::equal(__it.iter_deref(), a2.clone()) {
         __it.iter_inc();
     }
     __it
@@ -80,7 +80,7 @@ fn f9<T1: Swappable>(a0: Ptr<T1>, a1: Ptr<T1>) {
     Swappable::swap(a0, a1)
 }
 
-fn f10<T1: CppInputIterator<T2>, T2: CppEq + TriviallyCopyable + ByteRepr>(
+fn f10<T1: CppInputIterator<T2>, T2: WeaklyEqualityComparableWith<T2> + TriviallyCopyable + ByteRepr>(
     a0: T1,
     a1: T1,
 ) -> T1 {
@@ -91,7 +91,7 @@ fn f10<T1: CppInputIterator<T2>, T2: CppEq + TriviallyCopyable + ByteRepr>(
         let mut __it = a0;
         __it.iter_inc();
         while __it != a1 {
-            if !CppEq::equal(__write.iter_deref(), __it.iter_deref()) {
+            if !WeaklyEqualityComparableWith::equal(__write.iter_deref(), __it.iter_deref()) {
                 __write.iter_inc();
                 __write.iter_deref().write(__it.iter_deref().read());
             }

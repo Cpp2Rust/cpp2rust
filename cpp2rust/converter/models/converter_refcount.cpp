@@ -665,9 +665,10 @@ ConverterRefCount::GetComparisonReceiver(const clang::CXXMethodDecl *,
 }
 
 // Records implement the comparisons of the standard library (CppLess and
-// CppEq) with their comparison operators, which get pointers to the values.
-// They don't implement Ord and PartialEq, which get references to the values,
-// as passing those to the operators would require copying the values.
+// WeaklyEqualityComparableWith) with their comparison operators, which get
+// pointers to the values. They don't implement Ord and PartialEq, which get
+// references to the values, as passing those to the operators would require
+// copying the values.
 void ConverterRefCount::ConvertOrdAndPartialOrdTraits(
     const clang::CXXRecordDecl *decl, const clang::FunctionDecl *eq,
     const clang::FunctionDecl *lt, const clang::FunctionDecl *cmp) {
@@ -685,7 +686,20 @@ void ConverterRefCount::ConvertOrdAndPartialOrdTraits(
          std::format("{} == std::cmp::Ordering::Less",
                      GetComparisonCall(cmp, decl, "__lhs", "__rhs")));
   }
-  emit("CppEq", "equal", GetEqBody(decl, eq, lt, cmp, "__lhs", "__rhs"));
+  if (eq && !GetComparisonTrait(eq)) {
+    const auto &spelling =
+        GetRecordTraitSpelling(kWeaklyEqualityComparableWith);
+    StrCat(std::format(
+        "impl {} for {} {{ {} {{ {} }} }}", spelling.name, record_name,
+        spelling.signature,
+        GetComparisonBool(eq, decl, spelling.receiver, GetComparisonRhs())));
+  }
+}
+
+const char *ConverterRefCount::GetComparisonRhs() const { return "__rhs"; }
+
+std::string ConverterRefCount::GetTraitReceiverArg(std::string_view ptr) const {
+  return std::string(ptr);
 }
 
 // Whether decl is copied by copying its bytes or the pointers it holds.

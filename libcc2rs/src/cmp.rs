@@ -2,7 +2,7 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 // The comparisons that the C++ standard library does with operator< and
-// operator==, in the refcount model.
+// operator==.
 
 use std::cmp::Ordering;
 
@@ -14,9 +14,46 @@ pub trait CppLess: Sized {
     fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool;
 }
 
-// operator==. Records implement it with their comparison operators.
-pub trait CppEq<Rhs = Self>: Sized {
-    fn equal(lhs: Ptr<Self>, rhs: Ptr<Rhs>) -> bool;
+pub trait WeaklyEqualityComparableWith<U = Self>: Sized {
+    fn equal(this: Ptr<Self>, rhs: Ptr<U>) -> bool;
+}
+
+pub trait WeaklyEqualityComparableWithUnsafe<U = Self>: Sized {
+    /// # Safety
+    /// `rhs` must point to a live value.
+    unsafe fn equal(&self, rhs: *const U) -> bool;
+}
+
+pub trait EqualityComparable: WeaklyEqualityComparableWith<Self> {}
+
+impl<T: WeaklyEqualityComparableWith<T>> EqualityComparable for T {}
+
+pub trait EqualityComparableUnsafe: WeaklyEqualityComparableWithUnsafe<Self> {}
+
+impl<T: WeaklyEqualityComparableWithUnsafe<T>> EqualityComparableUnsafe for T {}
+
+pub trait EqualityComparableWith<U: EqualityComparable>:
+    EqualityComparable + WeaklyEqualityComparableWith<U>
+{
+}
+
+impl<T, U> EqualityComparableWith<U> for T
+where
+    T: EqualityComparable + WeaklyEqualityComparableWith<U>,
+    U: EqualityComparable,
+{
+}
+
+pub trait EqualityComparableWithUnsafe<U: EqualityComparableUnsafe>:
+    EqualityComparableUnsafe + WeaklyEqualityComparableWithUnsafe<U>
+{
+}
+
+impl<T, U> EqualityComparableWithUnsafe<U> for T
+where
+    T: EqualityComparableUnsafe + WeaklyEqualityComparableWithUnsafe<U>,
+    U: EqualityComparableUnsafe,
+{
 }
 
 impl<T: PartialOrd + ByteRepr> CppLess for T {
@@ -25,9 +62,51 @@ impl<T: PartialOrd + ByteRepr> CppLess for T {
     }
 }
 
-impl<T: PartialEq<U> + ByteRepr, U: ByteRepr> CppEq<U> for T {
-    fn equal(lhs: Ptr<Self>, rhs: Ptr<U>) -> bool {
-        lhs.with(|a| rhs.with(|b| a == b))
+macro_rules! impl_weakly_equality_comparable_with {
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::WeaklyEqualityComparableWith for $ty
+        where
+            $ty: PartialEq + $crate::ByteRepr,
+        {
+            fn equal(this: $crate::Ptr<Self>, rhs: $crate::Ptr<Self>) -> bool {
+                this.with(|a| rhs.with(|b| a == b))
+            }
+        }
+    )*};
+}
+pub(crate) use impl_weakly_equality_comparable_with;
+
+macro_rules! impl_weakly_equality_comparable_with_unsafe {
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::WeaklyEqualityComparableWithUnsafe for $ty
+        where
+            $ty: PartialEq,
+        {
+            unsafe fn equal(&self, rhs: *const Self) -> bool {
+                unsafe { *self == *rhs }
+            }
+        }
+    )*};
+}
+pub(crate) use impl_weakly_equality_comparable_with_unsafe;
+
+impl_weakly_equality_comparable_with!(
+    <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
+    <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
+    <T> Ptr<T>, <> crate::AnyPtr, <T: crate::fn_ptr::FnSig> crate::FnPtr<T>,
+    <T> Vec<T>, <T> Box<[T]>, <T> Option<T>, <A, B> (A, B),
+);
+
+impl_weakly_equality_comparable_with_unsafe!(
+    <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
+    <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
+    <T> *mut T, <T> *const T, <T: crate::fn_ptr::FnSig> crate::FnPtr<T>,
+    <T> Vec<T>, <T> Option<T>, <A, B> (A, B),
+);
+
+impl<T: PartialEq, const N: usize> WeaklyEqualityComparableWithUnsafe for [T; N] {
+    unsafe fn equal(&self, rhs: *const Self) -> bool {
+        unsafe { *self == *rhs }
     }
 }
 

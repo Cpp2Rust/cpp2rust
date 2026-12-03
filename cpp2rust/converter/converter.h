@@ -481,9 +481,19 @@ public:
     bool is_variadic;
     bool is_fn_ptr_call;
     bool is_libc_passthrough;
+    bool first_arg_is_receiver = false;
   };
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);
+
+  bool EmitComparisonTraitCallee(CallInfo &info);
+
+  void ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
+                                  const RecordTrait &trait);
+
+  virtual const char *GetComparisonRhs() const;
+
+  virtual std::string GetTraitReceiverArg(std::string_view ptr) const;
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 

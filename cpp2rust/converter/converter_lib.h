@@ -164,6 +164,12 @@ inline constexpr RecordTrait kDestructible{
     "destroy",
     {"Destructible", "fn destroy(this: Ptr<Self>)", "this.clone()"},
     {"DestructibleUnsafe", "unsafe fn destroy(&mut self)", "&mut *self"}};
+inline constexpr RecordTrait kWeaklyEqualityComparableWith{
+    "equal",
+    {"WeaklyEqualityComparableWith",
+     "fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool", "this.clone()"},
+    {"WeaklyEqualityComparableWithUnsafe",
+     "unsafe fn equal(&self, __rhs: *const Self) -> bool", "self"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},
@@ -179,6 +185,10 @@ inline constexpr RecordTrait kMemberwise{
     nullptr, {"Memberwise"}, {"MemberwiseUnsafe"}};
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
+
+const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn);
+
+const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn);
 
 // Whether method is a C++ defaulted copy or move member that is translated as
 // a memberwise derive of its trait, rather than from its body.

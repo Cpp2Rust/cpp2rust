@@ -662,8 +662,49 @@ bool HasUserCopyConstructor(const clang::RecordDecl *decl) {
          });
 }
 
+const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn) {
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn)) {
+    return method->getParent();
+  }
+  return fn->getNumParams() == 2 ? fn->getParamDecl(0)
+                                       ->getType()
+                                       .getNonReferenceType()
+                                       ->getAsCXXRecordDecl()
+                                 : nullptr;
+}
+
+const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
+  if (fn->getOverloadedOperator() != clang::OO_EqualEqual) {
+    return nullptr;
+  }
+  auto *record = GetComparisonRecord(fn);
+  if (!record || !IsUserDefinedDecl(record) || fn->isDeleted() ||
+      fn->getDescribedFunctionTemplate() ||
+      !fn->getReturnType()->isBooleanType() ||
+      !IsSameTypeComparison(fn, record)) {
+    return nullptr;
+  }
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
+      method && (method->isVirtual() || !method->isConst() ||
+                 !method->isImplicitObjectMemberFunction() ||
+                 method->getRefQualifier() == clang::RQ_RValue)) {
+    return nullptr;
+  }
+  for (auto *param : fn->parameters()) {
+    auto type = param->getType();
+    if (!type->isLValueReferenceType() ||
+        !type.getNonReferenceType().isConstQualified()) {
+      return nullptr;
+    }
+  }
+  return &kWeaklyEqualityComparableWith;
+}
+
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   method = method->getCanonicalDecl();
+  if (auto *trait = GetComparisonTrait(method)) {
+    return trait;
+  }
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(method)) {
     return IsConvertedDestructor(dtor) && !dtor->getParent()->isAbstract()
                ? &kDestructible
@@ -700,7 +741,8 @@ bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method) {
       ctor && ctor->isDefaultConstructor()) {
     return false;
   }
-  return !method->isUserProvided() && GetRecordTrait(method);
+  return !method->isUserProvided() && !GetComparisonTrait(method) &&
+         GetRecordTrait(method);
 }
 
 std::vector<const char *> GetDerivedCopyOrMoves(const clang::RecordDecl *decl) {

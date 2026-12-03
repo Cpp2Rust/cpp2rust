@@ -490,6 +490,16 @@ random_access_iterator!(
     std::ptr::null_mut()
 );
 
+crate::cmp::impl_weakly_equality_comparable_with!(
+    <T> InputIterator<T>, <T> OutputIterator<T>, <T> ForwardIterator<T>,
+    <T> BidirectionalIterator<T>, <T> RandomAccessIterator<T>,
+);
+
+crate::cmp::impl_weakly_equality_comparable_with_unsafe!(
+    <T> UnsafeInputIterator<T>, <T> UnsafeOutputIterator<T>, <T> UnsafeForwardIterator<T>,
+    <T> UnsafeBidirectionalIterator<T>, <T> UnsafeRandomAccessIterator<T>,
+);
+
 pub trait IterStep: Clone + PartialEq {
     fn iter_step(&mut self);
 }

@@ -489,6 +489,10 @@ bool Converter::VisitFunctionDecl(clang::FunctionDecl *decl) {
   }
   DumpVerbose(decl);
   ScopedValue push_fn(curr_function_, decl);
+  if (auto *trait = GetComparisonTrait(decl)) {
+    ConvertComparisonTraitImpl(decl, *trait);
+    return false;
+  }
   std::string function_name;
   if (decl->isMain()) {
     // main_0 is private.
@@ -510,6 +514,29 @@ bool Converter::VisitFunctionDecl(clang::FunctionDecl *decl) {
     ConvertFunctionBody(decl);
   }
   return false;
+}
+
+void Converter::ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
+                                           const RecordTrait &trait) {
+  const auto &spelling = GetRecordTraitSpelling(trait);
+  auto *record = GetComparisonRecord(decl);
+  StrCat(keyword::kImpl, spelling.name, "for", GetRecordName(record));
+  PushBrace impl_brace(*this);
+  StrCat(spelling.signature);
+  PushBrace body(*this);
+  auto params = DefinitionParameters(decl);
+  const char *operands[] = {spelling.receiver, GetComparisonRhs()};
+  for (unsigned i = 0; i < 2; ++i) {
+    StrCat(keyword::kLet);
+    {
+      ScopedValue in_formals(in_function_formals_, true);
+      ConvertVarDeclSkipInit(params[i]);
+    }
+    StrCat(token::kAssign, GetComparisonArg(params[i], record, operands[i]),
+           token::kSemiColon);
+  }
+  EmitFunctionPreamble(decl);
+  ConvertFunctionBody(decl);
 }
 
 void Converter::EmitHoistedDecls(clang::CompoundStmt *body) {
@@ -2626,22 +2653,36 @@ void Converter::EmitArgList(const CallInfo &info) {
       StrCat("Moved");
     }
     PushParen moved_paren(*this, moved);
-    switch (ca.kind) {
-    case Kind::Hoisted:
-      StrCat(ca.param_name);
-      break;
-    case Kind::Materialized:
-      StrCat(ca.ref_temp_name);
-      break;
-    case Kind::Inline: {
-      StrCat(ConvertArg(info.expr,
-                        [&] { ConvertParamTy(ca.param_type, ca.expr); }));
+    auto emit_arg = [&] {
+      switch (ca.kind) {
+      case Kind::Hoisted:
+        StrCat(ca.param_name);
+        break;
+      case Kind::Materialized:
+        StrCat(ca.ref_temp_name);
+        break;
+      case Kind::Inline: {
+        StrCat(ConvertArg(info.expr,
+                          [&] { ConvertParamTy(ca.param_type, ca.expr); }));
 
-      if (info.is_libc_passthrough) {
-        StrCat(std::format("as {}", Mapper::GetParamType(*this, info.expr, i)));
+        if (info.is_libc_passthrough) {
+          StrCat(
+              std::format("as {}", Mapper::GetParamType(*this, info.expr, i)));
+        }
+        break;
       }
-      break;
-    }
+      }
+    };
+    if (i == 0 && info.first_arg_is_receiver) {
+      std::string arg;
+      {
+        Buffer buf(*this);
+        emit_arg();
+        arg = std::move(buf).str();
+      }
+      StrCat(GetTraitReceiverArg(arg));
+    } else {
+      emit_arg();
     }
 
     StrCat(token::kComma);
@@ -2680,12 +2721,32 @@ void Converter::EmitCall(CallInfo &&info) {
     auto *direct_callee = info.expr->getDirectCallee();
     assert(direct_callee);
     StrCat("libc::", direct_callee->getName());
-  } else {
+  } else if (!EmitComparisonTraitCallee(info)) {
     PushExprKind push(*this, ExprKind::Callee);
     Convert(GetCallee(info.expr));
   }
 
   EmitArgList(info);
+}
+
+bool Converter::EmitComparisonTraitCallee(CallInfo &info) {
+  auto *callee = info.expr->getDirectCallee();
+  if (!callee || clang::isa<clang::CXXMethodDecl>(callee)) {
+    return false;
+  }
+  auto *trait = GetComparisonTrait(callee);
+  if (!trait) {
+    return false;
+  }
+  StrCat(GetCopyOrMoveTraitName(*trait), token::kDoubleColon, trait->method);
+  info.first_arg_is_receiver = true;
+  return true;
+}
+
+const char *Converter::GetComparisonRhs() const { return "(&*__rhs)"; }
+
+std::string Converter::GetTraitReceiverArg(std::string_view ptr) const {
+  return std::format("&*({})", ptr);
 }
 
 void Converter::ConvertGenericCallExpr(clang::CallExpr *expr) {
@@ -2731,7 +2792,7 @@ void Converter::ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr) {
       SetUFCSReceiver(expr->getArg(0), false, method);
     }
     StrCat(GetUFCSName(method), token::kDoubleColon, GetMethodName(method));
-  } else {
+  } else if (!EmitComparisonTraitCallee(info)) {
     StrCat(GetNamedDeclAsString(callee->getCanonicalDecl()));
   }
   EmitArgList(info);
@@ -5823,6 +5884,11 @@ std::string Converter::GetComparisonCall(const clang::FunctionDecl *op,
                        GetComparisonReceiver(method, lhs),
                        GetComparisonArg(op->getParamDecl(0), decl, rhs));
   }
+  if (auto *trait = GetComparisonTrait(op)) {
+    return std::format("{}::{}({}, {})", GetCopyOrMoveTraitName(*trait),
+                       trait->method, lhs,
+                       GetComparisonArg(op->getParamDecl(1), decl, rhs));
+  }
   return std::format("{}({}, {})", GetNamedDeclAsString(op->getCanonicalDecl()),
                      GetComparisonArg(op->getParamDecl(0), decl, lhs),
                      GetComparisonArg(op->getParamDecl(1), decl, rhs));
@@ -5914,6 +5980,14 @@ void Converter::ConvertOrdAndPartialOrdTraits(const clang::CXXRecordDecl *decl,
   ConvertOrdAndPartialOrdTraitsBase(
       cmp_body, GetEqBody(decl, eq, lt, cmp, "self", "other"),
       GetRecordName(decl));
+  if (eq && !GetComparisonTrait(eq)) {
+    const auto &spelling =
+        GetRecordTraitSpelling(kWeaklyEqualityComparableWith);
+    StrCat(std::format(
+        "impl {} for {} {{ {} {{ {} }} }}", spelling.name, GetRecordName(decl),
+        spelling.signature,
+        GetComparisonBool(eq, decl, spelling.receiver, GetComparisonRhs())));
+  }
 }
 
 void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {
