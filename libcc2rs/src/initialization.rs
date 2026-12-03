@@ -48,6 +48,59 @@ impl_zero_init!(
     f64,
 );
 
+macro_rules! impl_zero_init_unsafe_by_default {
+    ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param),*> ZeroInitializationUnsafe for $ty {
+            #[inline]
+            unsafe fn zero_init() -> Self {
+                Default::default()
+            }
+        }
+    )*};
+}
+
+impl_zero_init_unsafe_by_default!(
+    <> (),
+    <> bool,
+    <> u8,
+    <> i8,
+    <> u16,
+    <> i16,
+    <> u32,
+    <> i32,
+    <> u64,
+    <> i64,
+    <> u128,
+    <> i128,
+    <> usize,
+    <> isize,
+    <> f32,
+    <> f64,
+    <T> Vec<T>,
+    <T> Option<T>,
+);
+
+impl<A: ZeroInitializationUnsafe, B: ZeroInitializationUnsafe> ZeroInitializationUnsafe for (A, B) {
+    #[inline]
+    unsafe fn zero_init() -> Self {
+        unsafe { (A::zero_init(), B::zero_init()) }
+    }
+}
+
+impl<T> ZeroInitializationUnsafe for *mut T {
+    #[inline]
+    unsafe fn zero_init() -> Self {
+        std::ptr::null_mut()
+    }
+}
+
+impl<T> ZeroInitializationUnsafe for *const T {
+    #[inline]
+    unsafe fn zero_init() -> Self {
+        std::ptr::null()
+    }
+}
+
 impl ZeroInitialization for std::cmp::Ordering {
     #[inline]
     fn zero_init() -> Self {
