@@ -12,9 +12,14 @@ pub struct S_int_ {
     #[offset(0)]
     pub x: i32,
 }
+impl S_int_ {
+    pub fn set(this: Ptr<Self>, mut v: i32) {
+        field!(this, x).write(v);
+    }
+}
 impl ConstructibleFrom<()> for S_int_ {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), x).write(0);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, x).write(0);
     }
 }
 impl Default for S_int_ {

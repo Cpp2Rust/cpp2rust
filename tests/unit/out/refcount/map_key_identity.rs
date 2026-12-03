@@ -42,8 +42,8 @@ pub struct Mapped {
     #[offset(0)]
     pub value: i32,
 }
-impl DefaultConstructible for Mapped {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Mapped {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, value).write(0);
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -53,7 +53,7 @@ impl Default for Mapped {
         {
             {
                 let __v: Value<Mapped> = Rc::new(RefCell::new(<Mapped>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                <Mapped as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }

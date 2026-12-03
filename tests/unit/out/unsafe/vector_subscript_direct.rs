@@ -43,8 +43,8 @@ pub struct Holder {
     pub values: Vec<i32>,
     pub points: Vec<Point>,
 }
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Holder {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).values).write(Vec::new());
         (&raw mut (*this).points).write(Vec::new());
     }

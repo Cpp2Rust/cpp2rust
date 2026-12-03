@@ -61,11 +61,14 @@ pub struct Holder {
     pub v: i32,
 }
 impl Holder {
-    pub fn construct(this: Ptr<Self>, s: Ptr<S>) {
-        field!(this, v).write(s.with(|__s| __s.v));
-    }
     pub fn add(this: Ptr<Self>, s: Ptr<S>) -> i32 {
         return (this.with(|__s| __s.v) + s.with(|__s| __s.v));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<S>,)> for Holder {
+    fn constructor(this: Ptr<Self>, (s,): (LvalueRef<S>,)) {
+        let s = s.as_pointer();
+        field!(this, v).write(s.with(|__s| __s.v));
     }
 }
 pub fn main() {
@@ -110,7 +113,10 @@ fn main_0() -> i32 {
     {
         object!(h, Holder, |h| {
             let __tmp_0: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
-            Holder::construct(h.clone(), __tmp_0.as_pointer())
+            <Holder as ConstructibleFrom<(LvalueRef<S>,)>>::constructor(
+                h.clone(),
+                (LvalueRef::bind(__tmp_0.as_pointer()),),
+            )
         });
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 3)

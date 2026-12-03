@@ -20,7 +20,6 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     MoveConstructibleUnsafe,
@@ -29,21 +28,46 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
 pub struct Bag {
     pub n: i32,
 }
-impl Bag {
-    pub unsafe fn construct(this: *mut Self, mut n: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for Bag {
+    unsafe fn constructor(this: *mut Self, (mut n,): (i32,)) {
         (&raw mut (*this).n).write(n);
     }
 }
-impl CopyConstructibleUnsafe for Bag {
-    unsafe fn copy_constructor(this: *mut Self, o: *const Bag) {
+impl ConvertibleToUnsafe<Bag> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Bag {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <Bag as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<Bag> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Bag {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <Bag as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<Bag> for RvalueRefUnsafe<i32> {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Bag {
+    unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<Bag>>,)) {
+        let o = (o.as_ptr() as *const Bag);
         (&raw mut (*this).n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
+impl CopyConstructibleUnsafe for Bag {}
+impl ConvertibleToUnsafe<Bag> for LvalueRefUnsafe<Const<Bag>> {}
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
@@ -75,7 +99,7 @@ pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }
 pub unsafe fn make_5(__return: *mut Bag, mut n: i32) {
-    Bag::construct(__return, n);
+    <Bag as ConstructibleFromUnsafe<(i32,)>>::constructor(__return, (n,));
     return;
 }
 pub fn main() {

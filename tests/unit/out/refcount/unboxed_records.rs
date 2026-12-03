@@ -79,8 +79,8 @@ impl Counter {
         });
     }
 }
-impl DefaultConstructible for Counter {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Counter {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, n).write(0);
     }
 }

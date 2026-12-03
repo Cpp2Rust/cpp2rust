@@ -11,23 +11,40 @@ pub unsafe fn operator_lt_0(x: *const S, y: *const S) -> bool {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
 )]
 #[memberwise(move_constructor)]
-#[cpp_from(i32, construct, value)]
 pub struct S {
     data_: i32,
 }
-impl S {
-    pub unsafe fn construct(this: *mut Self, mut data: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for S {
+    unsafe fn constructor(this: *mut Self, (mut data,): (i32,)) {
         (&raw mut (*this).data_).write(data);
     }
 }
+impl ConvertibleToUnsafe<S> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for S {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <S as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<S> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for S {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <S as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<S> for RvalueRefUnsafe<i32> {}
 impl std::cmp::Ord for S {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
@@ -61,9 +78,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, S(1));
-    object_unsafe!(b, S(2));
-    object_unsafe!(c, S(1));
+    object_unsafe!(a, S, (i32,), (1,));
+    object_unsafe!(b, S, (i32,), (2,));
+    object_unsafe!(c, S, (i32,), (1,));
     assert!(
         (unsafe {
             let _x: *const S = &a;

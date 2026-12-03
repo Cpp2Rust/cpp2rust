@@ -76,8 +76,8 @@ impl S {
         ({ Counter::add(field_ptr!(this, c), this.with(|__s| __s.tag)) });
     }
 }
-impl DefaultConstructible for S {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for S {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, tag).write(0_i32);
         field!(this, c).write(<Counter>::default());
         field!(this, arr).write(

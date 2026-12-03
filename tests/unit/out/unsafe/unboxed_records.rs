@@ -49,8 +49,8 @@ impl Counter {
         (*this).n.prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for Counter {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Counter {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).n).write(0);
     }
 }

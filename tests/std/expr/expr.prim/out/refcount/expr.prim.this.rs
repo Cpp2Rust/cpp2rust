@@ -13,11 +13,9 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
 )]
-#[constructible_from(i32, construct, value)]
 #[byte_size(16)]
 pub struct p1_default_member_initializer_names_object_Holder {
     #[offset(0)]
@@ -26,21 +24,45 @@ pub struct p1_default_member_initializer_names_object_Holder {
     #[offset(8)]
     pub value: i32,
 }
-impl p1_default_member_initializer_names_object_Holder {
-    pub fn construct(this: Ptr<Self>, mut value: i32) {
+impl ConstructibleFrom<(i32,)> for p1_default_member_initializer_names_object_Holder {
+    fn constructor(this: Ptr<Self>, (mut value,): (i32,)) {
         field!(this, self_).write((this).clone());
         field!(this, value).write(value);
         assert!((this.with(|__s| __s.self_.clone()) == this));
         assert!(({ this.with(|__s| __s.self_.clone()).with(|__s| __s.value) } == { value }));
     }
 }
+impl ConvertibleTo<p1_default_member_initializer_names_object_Holder> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)>
+    for p1_default_member_initializer_names_object_Holder
+{
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <p1_default_member_initializer_names_object_Holder as ConstructibleFrom<(i32 ,)>>::constructor(this, (copy_constructed(src.as_pointer()),))
+        }
+    }
+}
+impl ConvertibleTo<p1_default_member_initializer_names_object_Holder> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_default_member_initializer_names_object_Holder {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <p1_default_member_initializer_names_object_Holder as ConstructibleFrom<(i32 ,)>>::constructor(this, (move_constructed(&src.as_pointer()),))
+        }
+    }
+}
+impl ConvertibleTo<p1_default_member_initializer_names_object_Holder> for RvalueRef<i32> {}
 impl Default for p1_default_member_initializer_names_object_Holder {
     fn default() -> Self {
         { <p1_default_member_initializer_names_object_Holder>::zero_init() }
     }
 }
 pub fn test_0() {
-    object!(holder, p1_default_member_initializer_names_object_Holder(4));
+    object!(
+        holder,
+        p1_default_member_initializer_names_object_Holder,
+        (i32,),
+        (4,)
+    );
     assert!(({ (*holder.borrow()).value } == 4));
 }
 #[derive(
@@ -50,12 +72,10 @@ pub fn test_0() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[constructible_from(i32, construct, value)]
 #[byte_size(16)]
 pub struct p1_mem_initializer_names_object_Holder {
     #[offset(0)]
@@ -64,8 +84,8 @@ pub struct p1_mem_initializer_names_object_Holder {
     #[offset(8)]
     pub value: i32,
 }
-impl p1_mem_initializer_names_object_Holder {
-    pub fn construct(this: Ptr<Self>, mut value: i32) {
+impl ConstructibleFrom<(i32,)> for p1_mem_initializer_names_object_Holder {
+    fn constructor(this: Ptr<Self>, (mut value,): (i32,)) {
         field!(this, self_).write((this).clone());
         field!(this, value).write(value);
         assert!((this.with(|__s| __s.self_.clone()) == this));
@@ -75,8 +95,31 @@ impl p1_mem_initializer_names_object_Holder {
         assert!((this.with(|__s| __s.value) == (value + 1)));
     }
 }
+impl ConvertibleTo<p1_mem_initializer_names_object_Holder> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p1_mem_initializer_names_object_Holder {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <p1_mem_initializer_names_object_Holder as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<p1_mem_initializer_names_object_Holder> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_mem_initializer_names_object_Holder {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <p1_mem_initializer_names_object_Holder as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<p1_mem_initializer_names_object_Holder> for RvalueRef<i32> {}
 pub fn test_1() {
-    object!(holder, p1_mem_initializer_names_object_Holder(4));
+    object!(holder, p1_mem_initializer_names_object_Holder, (i32,), (4,));
     assert!(({ (*holder.borrow()).value } == 5));
 }
 #[derive(

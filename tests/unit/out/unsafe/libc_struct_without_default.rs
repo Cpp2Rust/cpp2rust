@@ -22,8 +22,8 @@ pub struct UserDefined {
     pub a: [i32; 1],
     pub v: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for UserDefined {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for UserDefined {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).a).write(std::array::from_fn::<_, 1, _>(|_| 0_i32));
         (&raw mut (*this).v).write(Vec::new());
     }

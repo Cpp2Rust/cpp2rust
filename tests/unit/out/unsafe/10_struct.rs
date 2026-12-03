@@ -53,14 +53,34 @@ impl Graph {
 pub struct Partial {
     pub p: *mut i32,
 }
-impl Partial {
-    pub unsafe fn construct_1(this: *mut Self, mut q: *mut i32) {
+impl ConstructibleFromUnsafe<()> for Partial {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).p).write(std::ptr::null_mut());
+    }
+}
+impl ConstructibleFromUnsafe<(*mut i32,)> for Partial {
+    unsafe fn constructor(this: *mut Self, (mut q,): (*mut i32,)) {
         (&raw mut (*this).p).write(q);
     }
 }
-impl DefaultConstructibleUnsafe for Partial {
-    unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).p).write(std::ptr::null_mut());
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<*mut i32>>,)> for Partial {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<*mut i32>>,)) {
+        unsafe {
+            <Partial as ConstructibleFromUnsafe<(*mut i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<*mut i32>,)> for Partial {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<*mut i32>,)) {
+        unsafe {
+            <Partial as ConstructibleFromUnsafe<(*mut i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
     }
 }
 impl Default for Partial {
@@ -84,7 +104,6 @@ impl Default for Partial {
     Default,
 )]
 pub struct Declared {}
-impl Declared {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -112,7 +131,7 @@ unsafe fn main_0() -> i32 {
         adj: std::ptr::null_mut(),
     };
     let mut arr: [i32; 3] = [3, 1, 4];
-    object_unsafe!(it, Partial::construct_1(arr.as_mut_ptr()));
+    object_unsafe!(it, Partial, (*mut i32,), (arr.as_mut_ptr(),));
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }

@@ -30,12 +30,10 @@ impl Static {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_into(i32, to_i32)]
 pub struct S {
     pub v: i32,
 }
@@ -54,11 +52,20 @@ impl S {
             v: ((((*this).v) * (10)) + ((*o).v)),
         };
     }
-    pub unsafe fn to_i32(this: *const Self) -> i32 {
-        return (*this).v;
+}
+impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<S>>> for S {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<S>>, to: *mut i32) {
+        let this = this.as_ptr() as *mut S;
+        to.write((*this).v);
+        return;
     }
-    pub unsafe fn to_bool(this: *const Self) -> bool {
-        return (((*this).v) != (0));
+}
+impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<S>>> for S {}
+impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<S>>> for S {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<S>>, to: *mut bool) {
+        let this = this.as_ptr() as *mut S;
+        to.write((((*this).v) != (0)));
+        return;
     }
 }
 pub fn main() {
@@ -74,18 +81,57 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { S::operator_call_2(&raw const s, 1,) }) == (4)));
     assert!(((unsafe { S::operator_call_3(&raw const s, 1, 2,) }) == (6)));
     assert!((((unsafe { S::operator_comma(&raw const s, &t,) }).v) == (34)));
-    let mut i: i32 = (unsafe { S::to_i32(&raw const s) });
+    let mut i: i32 = {
+        let mut __v: i32 = 0_i32;
+        S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+        __v
+    };
     assert!(((i) == (3)));
-    assert!((((unsafe { S::to_i32(&raw const s,) }) + (1)) == (4)));
-    if (unsafe { S::to_bool(&raw const s) }) {
-        assert!((unsafe { S::to_bool(&raw const s,) }));
+    assert!(
+        ((({
+            let mut __v: i32 = 0_i32;
+            S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+            __v
+        }) + (1))
+            == (4))
+    );
+    if {
+        let mut __v: bool = false;
+        S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+        __v
+    } {
+        assert!({
+            let mut __v: bool = false;
+            S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+            __v
+        });
     } else {
         assert!(false);
     }
     let mut z: S = S { v: 0 };
-    assert!((unsafe { S::to_bool(&raw const s,) }));
-    assert!(!(unsafe { S::to_bool(&raw const z,) }));
-    assert!((unsafe { S::to_bool(&raw const s,) }) && (!(unsafe { S::to_bool(&raw const z,) })));
+    assert!({
+        let mut __v: bool = false;
+        S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+        __v
+    });
+    assert!(
+        !({
+            let mut __v: bool = false;
+            S::conversion_function(LvalueRefUnsafe::bind(&mut z), &raw mut __v);
+            __v
+        })
+    );
+    assert!(
+        ({
+            let mut __v: bool = false;
+            S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+            __v
+        }) && (!({
+            let mut __v: bool = false;
+            S::conversion_function(LvalueRefUnsafe::bind(&mut z), &raw mut __v);
+            __v
+        }))
+    );
     let mut st: Static = <Static>::default();
     assert!(((unsafe { Static::operator_call(6, 7,) }) == (42)));
     assert!(((unsafe { S::operator_call_1(&S { v: 5 },) }) == (5)));

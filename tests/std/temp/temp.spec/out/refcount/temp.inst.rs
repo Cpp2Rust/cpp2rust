@@ -6,31 +6,40 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    ConstructibleFrom,
-    TriviallyCopyable,
-)]
-#[constructible_from(
-    p2_reference_does_not_instantiate_Wrapper_int_,
-    construct_1,
-    ptr,
-    explicit
-)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Member {
     #[offset(0)]
     pub value: i32,
 }
 impl ConstructibleFrom<()> for p2_reference_does_not_instantiate_Member {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), value).write(1);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, value).write(1);
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,)>
+    for p2_reference_does_not_instantiate_Member
+{
+    fn constructor(
+        this: Ptr<Self>,
+        (_a0,): (LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,),
+    ) {
+        let _a0 = _a0.as_pointer();
+        field!(this, value).write(2);
+    }
+}
+impl ConstructibleFrom<(RvalueRef<p2_reference_does_not_instantiate_Wrapper_int_>,)>
+    for p2_reference_does_not_instantiate_Member
+{
+    fn constructor(
+        this: Ptr<Self>,
+        (src,): (RvalueRef<p2_reference_does_not_instantiate_Wrapper_int_>,),
+    ) {
+        {
+            <p2_reference_does_not_instantiate_Member as ConstructibleFrom<(
+                LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,
+            )>>::constructor(this, (src.into(),))
+        }
     }
 }
 impl Default for p2_reference_does_not_instantiate_Member {
@@ -47,9 +56,9 @@ pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
 }
 impl ConstructibleFrom<()> for p2_reference_does_not_instantiate_Holder {
-    fn constructor(this: &Ptr<Self>, _: ()) {
+    fn constructor(this: Ptr<Self>, _: ()) {
         <p2_reference_does_not_instantiate_Member as ConstructibleFrom<()>>::constructor(
-            &field_ptr!(this, member),
+            field_ptr!(this, member),
             (),
         );
     }

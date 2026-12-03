@@ -10,26 +10,47 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
-#[constructible_from(i32, construct, value)]
 pub struct S {
     pub v: Vec<i32>,
     pub n: [i32; 2],
 }
-impl S {
-    pub unsafe fn construct(this: *mut Self, mut x: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for S {
+    unsafe fn constructor(this: *mut Self, (mut x,): (i32,)) {
         (&raw mut (*this).v).write(Vec::from_fn((x as usize), |_| {
             copy_constructed_unsafe(&mut x)
         }));
         (&raw mut (*this).n).write([x, ((x) + (1))]);
     }
 }
+impl ConvertibleToUnsafe<S> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for S {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <S as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<S> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for S {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <S as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<S> for RvalueRefUnsafe<i32> {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -52,8 +73,8 @@ impl T {
     }
 }
 impl ConstructibleFromUnsafe<()> for T {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.v).write(Vec::new());
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).v).write(Vec::new());
     }
 }
 pub unsafe fn sum_0(s: *const S) -> i32 {
@@ -66,7 +87,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(s, S(2));
+    object_unsafe!(s, S, (i32,), (2,));
     assert!(((unsafe { sum_0(&s,) }) == (7)));
     assert!(((unsafe { shuffle_1(3,) }) == (10)));
     let mut t: T = T {
@@ -76,10 +97,10 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
-    object_unsafe!(a, S(x));
+    object_unsafe!(a, S, (i32,), (x,));
     object_unsafe!(b, S, RvalueRefUnsafe::bind(&mut a));
     assert!(a.v.is_empty());
-    object_unsafe!(c, S(1));
+    object_unsafe!(c, S, (i32,), (1,));
     assign_unsafe!(c = RvalueRefUnsafe(b));
     assert!(b.v.is_empty());
     let mut t: T = T { v: Vec::from([1]) };

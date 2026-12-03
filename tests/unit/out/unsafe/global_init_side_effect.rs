@@ -14,29 +14,50 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
 pub struct S {}
-impl S {
-    pub unsafe fn construct(this: *mut Self, mut x: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for S {
+    unsafe fn constructor(this: *mut Self, (mut x,): (i32,)) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) += x;
     }
 }
+impl ConvertibleToUnsafe<S> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for S {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <S as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<S> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for S {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <S as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<S> for RvalueRefUnsafe<i32> {}
 pub static mut a_1: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: S = <S>::zero_init();
-        S::construct(&raw mut __v, 1);
+        <S as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
         __v
     }
 });
 pub static mut b_2: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: S = <S>::zero_init();
-        S::construct(&raw mut __v, 10);
+        <S as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (10,));
         __v
     }
 });

@@ -13,20 +13,31 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, ptr)]
 pub struct S {
     pub r: *const i32,
 }
-impl S {
-    pub unsafe fn construct(this: *mut Self, x: *const i32) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for S {
+    unsafe fn constructor(this: *mut Self, (x,): (LvalueRefUnsafe<Const<i32>>,)) {
+        let x = (x.as_ptr() as *const i32);
         (&raw mut (*this).r).write(x);
     }
 }
+impl ConvertibleToUnsafe<S> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for S {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <S as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)>>::constructor(
+                this,
+                (src.into(),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<S> for RvalueRefUnsafe<i32> {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -36,7 +47,10 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object_unsafe!(s, S, |s| {
         let mut __tmp_0: i32 = 5;
-        S::construct(s, &mut __tmp_0)
+        <S as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)>>::constructor(
+            s,
+            (LvalueRefUnsafe::bind(&mut __tmp_0),),
+        )
     });
     assert!(((*s.r) == (5)));
     return 0;

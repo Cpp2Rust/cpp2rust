@@ -13,8 +13,14 @@ pub static mut visits_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub struct Item {
     pub value: i32,
 }
-impl Item {
-    pub unsafe fn construct_1(this: *mut Self, counter: *mut i32, mut amount: i32) {
+impl ConstructibleFromUnsafe<()> for Item {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).value).write(0);
+    }
+}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)> for Item {
+    unsafe fn constructor(this: *mut Self, (counter, mut amount): (LvalueRefUnsafe<i32>, i32)) {
+        let counter = (counter.as_ptr() as *mut i32);
         (&raw mut (*this).value).write({
             (*counter) += amount;
             (*counter)
@@ -22,17 +28,12 @@ impl Item {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for Item {
-    unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).value).write(0);
-    }
-}
 impl Default for Item {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: Item = <Item>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <Item as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             }
         }
@@ -54,8 +55,8 @@ pub struct Temporary {
     pub n: i32,
     pub data: [i32; 2],
 }
-impl DefaultConstructibleUnsafe for Temporary {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Temporary {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).n).write(5);
         (&raw mut (*this).data).write([6, 7]);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
@@ -66,7 +67,7 @@ impl Default for Temporary {
         unsafe {
             {
                 let mut __v: Temporary = <Temporary>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <Temporary as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             }
         }
@@ -79,22 +80,22 @@ impl Default for Temporary {
 pub struct Nested {
     pub inner: Temporary,
 }
-impl DefaultConstructibleUnsafe for Nested {
-    unsafe fn default_constructor(this: *mut Self) {
-        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).inner);
+impl ConstructibleFromUnsafe<()> for Nested {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        <Temporary as ConstructibleFromUnsafe<()>>::constructor(&raw mut (*this).inner, ());
     }
 }
 pub unsafe fn make_temporary_5() -> Temporary {
     return {
         let mut __v: Temporary = <Temporary>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+        <Temporary as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
         __v
     };
 }
 pub unsafe fn make_nested_6() -> Nested {
     return {
         let mut __v: Nested = <Nested>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+        <Nested as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
         __v
     };
 }
@@ -114,11 +115,11 @@ impl Owner {
         .n;
     }
 }
-impl DefaultConstructibleUnsafe for Owner {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Owner {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).ptr).write(Some(Box::new({
             let mut __v: Temporary = <Temporary>::zero_init();
-            DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+            <Temporary as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
             __v
         })));
     }
@@ -128,7 +129,7 @@ impl Default for Owner {
         unsafe {
             {
                 let mut __v: Owner = <Owner>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <Owner as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             }
         }
@@ -139,8 +140,8 @@ impl Default for Owner {
 pub struct Noncopy {
     pub n: i32,
 }
-impl DefaultConstructibleUnsafe for Noncopy {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Noncopy {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).n).write(5);
     }
 }
@@ -150,24 +151,36 @@ impl Default for Noncopy {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
-)]
-#[cpp_from(i32, construct_1, ptr)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct Held {
     pub ptr: *const i32,
 }
-impl Held {
-    pub unsafe fn construct_1(this: *mut Self, n: *const i32) {
-        (&raw mut (*this).ptr).write((n));
-    }
-    pub unsafe fn construct_2(this: *mut Self, n: *const [i32; 2], mut _a1: i32) {
-        (&raw mut (*this).ptr).write((*n).as_ptr());
+impl ConstructibleFromUnsafe<()> for Held {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).ptr).write(std::ptr::null());
     }
 }
-impl DefaultConstructibleUnsafe for Held {
-    unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).ptr).write(std::ptr::null());
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Held {
+    unsafe fn constructor(this: *mut Self, (n,): (LvalueRefUnsafe<Const<i32>>,)) {
+        let n = (n.as_ptr() as *const i32);
+        (&raw mut (*this).ptr).write((n));
+    }
+}
+impl ConvertibleToUnsafe<Held> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Held {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <Held as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)>>::constructor(
+                this,
+                (src.into(),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<Held> for RvalueRefUnsafe<i32> {}
+impl ConstructibleFromUnsafe<(*const [i32; 2], i32)> for Held {
+    unsafe fn constructor(this: *mut Self, (n, mut _a1): (*const [i32; 2], i32)) {
+        (&raw mut (*this).ptr).write((*n).as_ptr());
     }
 }
 impl Default for Held {
@@ -175,7 +188,7 @@ impl Default for Held {
         unsafe {
             {
                 let mut __v: Held = <Held>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <Held as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             }
         }
@@ -246,7 +259,7 @@ pub static mut global_owned_16: std::cell::LazyCell<(
         match ((&mut (*(*{
             __tmp_6 = Some(Box::new({
                 let mut __v: Temporary = <Temporary>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <Temporary as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             }));
             &mut __tmp_6
@@ -300,7 +313,10 @@ unsafe fn main_0() -> i32 {
     let mut counter: i32 = 0;
     m.try_emplace(key, || {
         let mut __v: Item = <Item>::zero_init();
-        Item::construct_1(&raw mut __v, &mut counter, 3);
+        <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+            &raw mut __v,
+            (LvalueRefUnsafe::bind(&mut counter), 3),
+        );
         __v
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) = 0;
@@ -314,7 +330,10 @@ unsafe fn main_0() -> i32 {
     ) {
         (__tmp_7, __tmp_8) => (*__tmp_7).try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&raw mut __v, __tmp_8, 2);
+            <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+                &raw mut __v,
+                (LvalueRefUnsafe::bind(__tmp_8), 2),
+            );
             __v
         }),
     };
@@ -332,7 +351,10 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_10,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&raw mut __v, __tmp_10, 2);
+            <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+                &raw mut __v,
+                (LvalueRefUnsafe::bind(__tmp_10), 2),
+            );
             __v
         }),
     };
@@ -350,7 +372,10 @@ unsafe fn main_0() -> i32 {
         {
             (__tmp_12,) => m.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                Item::construct_1(&raw mut __v, __tmp_12, 2);
+                <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+                    &raw mut __v,
+                    (LvalueRefUnsafe::bind(__tmp_12), 2),
+                );
                 __v
             }),
         };
@@ -369,7 +394,10 @@ unsafe fn main_0() -> i32 {
         {
             (__tmp_15,) => m.try_emplace(key, || {
                 let mut __v: Item = <Item>::zero_init();
-                Item::construct_1(&raw mut __v, __tmp_15, 2);
+                <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+                    &raw mut __v,
+                    (LvalueRefUnsafe::bind(__tmp_15), 2),
+                );
                 __v
             }),
         };
@@ -392,7 +420,10 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_18,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&raw mut __v, __tmp_18, 3);
+            <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+                &raw mut __v,
+                (LvalueRefUnsafe::bind(__tmp_18), 3),
+            );
             __v
         }),
     };
@@ -413,7 +444,10 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_20,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&raw mut __v, __tmp_20, 3);
+            <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+                &raw mut __v,
+                (LvalueRefUnsafe::bind(__tmp_20), 3),
+            );
             __v
         }),
     };
@@ -430,7 +464,10 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_23,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&raw mut __v, __tmp_23, 3);
+            <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+                &raw mut __v,
+                (LvalueRefUnsafe::bind(__tmp_23), 3),
+            );
             __v
         }),
     };
@@ -456,7 +493,10 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_26,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&raw mut __v, __tmp_26, 3);
+            <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+                &raw mut __v,
+                (LvalueRefUnsafe::bind(__tmp_26), 3),
+            );
             __v
         }),
     };
@@ -481,7 +521,10 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_29,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&raw mut __v, __tmp_29, 3);
+            <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+                &raw mut __v,
+                (LvalueRefUnsafe::bind(__tmp_29), 3),
+            );
             __v
         }),
     };
@@ -496,7 +539,10 @@ unsafe fn main_0() -> i32 {
     {
         (__tmp_32,) => m.try_emplace(key, || {
             let mut __v: Item = <Item>::zero_init();
-            Item::construct_1(&raw mut __v, __tmp_32, 3);
+            <Item as ConstructibleFromUnsafe<(LvalueRefUnsafe<i32>, i32)>>::constructor(
+                &raw mut __v,
+                (LvalueRefUnsafe::bind(__tmp_32), 3),
+            );
             __v
         }),
     };
@@ -727,7 +773,13 @@ unsafe fn main_0() -> i32 {
                                 {
                                     (__tmp_60,) => selected.try_emplace(keys[(0) as usize], || {
                                         let mut __v: Item = <Item>::zero_init();
-                                        Item::construct_1(&raw mut __v, __tmp_60, 2);
+                                        <Item as ConstructibleFromUnsafe<(
+                                            LvalueRefUnsafe<i32>,
+                                            i32,
+                                        )>>::constructor(
+                                            &raw mut __v,
+                                            (LvalueRefUnsafe::bind(__tmp_60), 2),
+                                        );
                                         __v
                                     }),
                                 };
@@ -750,7 +802,13 @@ unsafe fn main_0() -> i32 {
                                 {
                                     (__tmp_63,) => selected.try_emplace(keys[(1) as usize], || {
                                         let mut __v: Item = <Item>::zero_init();
-                                        Item::construct_1(&raw mut __v, __tmp_63, 2);
+                                        <Item as ConstructibleFromUnsafe<(
+                                            LvalueRefUnsafe<i32>,
+                                            i32,
+                                        )>>::constructor(
+                                            &raw mut __v,
+                                            (LvalueRefUnsafe::bind(__tmp_63), 2),
+                                        );
                                         __v
                                     }),
                                 };
@@ -773,7 +831,13 @@ unsafe fn main_0() -> i32 {
                                 {
                                     (__tmp_68,) => selected.try_emplace(keys[(2) as usize], || {
                                         let mut __v: Item = <Item>::zero_init();
-                                        Item::construct_1(&raw mut __v, __tmp_68, 2);
+                                        <Item as ConstructibleFromUnsafe<(
+                                            LvalueRefUnsafe<i32>,
+                                            i32,
+                                        )>>::constructor(
+                                            &raw mut __v,
+                                            (LvalueRefUnsafe::bind(__tmp_68), 2),
+                                        );
                                         __v
                                     }),
                                 };
@@ -913,7 +977,12 @@ unsafe fn main_0() -> i32 {
                             if (hit != 0) {
                                 references.try_emplace(key, || {
                                     let mut __v: Held = <Held>::zero_init();
-                                    Held::construct_1(&raw mut __v, &ordinary);
+                                    <Held as ConstructibleFromUnsafe<(
+                                        LvalueRefUnsafe<Const<i32>>,
+                                    )>>::constructor(
+                                        &raw mut __v,
+                                        (LvalueRefUnsafe::bind(&ordinary),),
+                                    );
                                     __v
                                 });
                             }
@@ -944,7 +1013,12 @@ unsafe fn main_0() -> i32 {
                                     {
                                         (__tmp_79,) => references.try_emplace(key, || {
                                             let mut __v: Held = <Held>::zero_init();
-                                            Held::construct_1(&raw mut __v, __tmp_79);
+                                            <Held as ConstructibleFromUnsafe<(
+                                                LvalueRefUnsafe<Const<i32>>,
+                                            )>>::constructor(
+                                                &raw mut __v,
+                                                (LvalueRefUnsafe::bind(__tmp_79),),
+                                            );
                                             __v
                                         }),
                                     };
@@ -969,11 +1043,8 @@ unsafe fn main_0() -> i32 {
                             let mut arrays: UnsafeMap<i32, (i32, Held)> = UnsafeMap::new();
                             let ordinary_array: [i32; 2] = [9, 10];
                             if (hit != 0) {
-                                arrays.try_emplace(key, || {
-                                    let mut __v: Held = <Held>::zero_init();
-                                    Held::construct_2(&raw mut __v, &ordinary_array, 0);
-                                    __v
-                                });
+                                arrays .try_emplace(key , || { let mut __v: Held = <Held>::zero_init(); <Held as ConstructibleFromUnsafe<(*const [ i32 ; 2] ,i32 ,)>>::constructor(&raw mut __v, (& ordinary_array , 0 ,)) ;
+__v } ) ;
                             }
                             before =
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4));
@@ -1000,7 +1071,12 @@ unsafe fn main_0() -> i32 {
                                     {
                                         (__tmp_82,) => arrays.try_emplace(key, || {
                                             let mut __v: Held = <Held>::zero_init();
-                                            Held::construct_2(&raw mut __v, __tmp_82, 0);
+                                            <Held as ConstructibleFromUnsafe<(
+                                                *const [i32; 2],
+                                                i32,
+                                            )>>::constructor(
+                                                &raw mut __v, (__tmp_82, 0)
+                                            );
                                             __v
                                         }),
                                     };
@@ -1045,7 +1121,10 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*(*{
                         __tmp_86 = Some(Box::new({
                             let mut __v: Temporary = <Temporary>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                            <Temporary as ConstructibleFromUnsafe<()>>::constructor(
+                                &raw mut __v,
+                                (),
+                            );
                             __v
                         }));
                         &mut __tmp_86
@@ -1064,7 +1143,7 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*&mut (*(*{
                         __tmp_88 = Some(Box::new({
                             let mut __v: Nested = <Nested>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                            <Nested as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                             __v
                         }));
                         &mut __tmp_88
@@ -1084,7 +1163,10 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*(*{
                         __tmp_90 = Some(Box::new({
                             let mut __v: Temporary = <Temporary>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                            <Temporary as ConstructibleFromUnsafe<()>>::constructor(
+                                &raw mut __v,
+                                (),
+                            );
                             __v
                         }));
                         &mut __tmp_90
@@ -1103,7 +1185,10 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*(*{
                         __tmp_92 = Some(Box::new({
                             let mut __v: Temporary = <Temporary>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                            <Temporary as ConstructibleFromUnsafe<()>>::constructor(
+                                &raw mut __v,
+                                (),
+                            );
                             __v
                         }));
                         &mut __tmp_92
@@ -1120,7 +1205,10 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*((*{
                         __tmp_94 = Some(Box::new({
                             let mut __v: Temporary = <Temporary>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                            <Temporary as ConstructibleFromUnsafe<()>>::constructor(
+                                &raw mut __v,
+                                (),
+                            );
                             __v
                         }));
                         &mut __tmp_94
@@ -1139,7 +1227,10 @@ unsafe fn main_0() -> i32 {
                     match ((&mut (*((*(*{
                         __tmp_96 = Some(Box::new(Some(Box::new({
                             let mut __v: Temporary = <Temporary>::zero_init();
-                            DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                            <Temporary as ConstructibleFromUnsafe<()>>::constructor(
+                                &raw mut __v,
+                                (),
+                            );
                             __v
                         }))));
                         &mut __tmp_96
@@ -1192,7 +1283,12 @@ unsafe fn main_0() -> i32 {
                             if (hit != 0) {
                                 references.try_emplace(key, || {
                                     let mut __v: Held = <Held>::zero_init();
-                                    Held::construct_1(&raw mut __v, &ordinary);
+                                    <Held as ConstructibleFromUnsafe<(
+                                        LvalueRefUnsafe<Const<i32>>,
+                                    )>>::constructor(
+                                        &raw mut __v,
+                                        (LvalueRefUnsafe::bind(&ordinary),),
+                                    );
                                     __v
                                 });
                             }
@@ -1205,44 +1301,21 @@ unsafe fn main_0() -> i32 {
                                 let mut __tmp_99: Option<Box<Temporary>>;
                                 {
                                     match ((if (choose != 0) {
-                                        (&mut (*(*{
-                                            __tmp_98 = Some(Box::new({
-                                                let mut __v: Temporary = <Temporary>::zero_init();
-                                                DefaultConstructibleUnsafe::default_constructor(
-                                                    &raw mut __v,
-                                                );
-                                                __v
-                                            }));
-                                            &mut __tmp_98
-                                        })
-                                        .as_deref()
-                                        .map_or(::std::ptr::null_mut(), |v| {
-                                            v as *const Temporary as *mut Temporary
-                                        }))
-                                        .n as *mut i32)
+                                        (& mut ( * ( *{ __tmp_98 = Some(Box::new({ let mut __v: Temporary = <Temporary>::zero_init(); <Temporary as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ()) ;
+__v } )) ; & mut __tmp_98 } ) .as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Temporary  as *mut Temporary ) ) . n  as *mut i32 )
                                     } else {
-                                        (&mut (*(*{
-                                            __tmp_99 = Some(Box::new({
-                                                let mut __v: Temporary = <Temporary>::zero_init();
-                                                DefaultConstructibleUnsafe::default_constructor(
-                                                    &raw mut __v,
-                                                );
-                                                __v
-                                            }));
-                                            &mut __tmp_99
-                                        })
-                                        .as_deref()
-                                        .map_or(::std::ptr::null_mut(), |v| {
-                                            v as *const Temporary as *mut Temporary
-                                        }))
-                                        .data
-                                            [(index.postfix_inc()) as usize]
-                                            as *mut i32)
+                                        (& mut ( * ( *{ __tmp_99 = Some(Box::new({ let mut __v: Temporary = <Temporary>::zero_init(); <Temporary as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ()) ;
+__v } )) ; & mut __tmp_99 } ) .as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Temporary  as *mut Temporary ) ) . data [ ( index .postfix_inc() ) as usize ]  as *mut i32 )
                                     } as *mut i32),)
                                     {
                                         (__tmp_97,) => references.try_emplace(key, || {
                                             let mut __v: Held = <Held>::zero_init();
-                                            Held::construct_1(&raw mut __v, __tmp_97);
+                                            <Held as ConstructibleFromUnsafe<(
+                                                LvalueRefUnsafe<Const<i32>>,
+                                            )>>::constructor(
+                                                &raw mut __v,
+                                                (LvalueRefUnsafe::bind(__tmp_97),),
+                                            );
                                             __v
                                         }),
                                     };
@@ -1271,8 +1344,9 @@ unsafe fn main_0() -> i32 {
                                     match (((unsafe {
                                         Owner::value(
                                             &mut (*{
-                                                DefaultConstructibleUnsafe::default_constructor(
+                                                <Owner as ConstructibleFromUnsafe<()>>::constructor(
                                                     &raw mut __tmp_101,
+                                                    (),
                                                 );
                                                 &mut __tmp_101
                                             }),
@@ -1281,7 +1355,12 @@ unsafe fn main_0() -> i32 {
                                     {
                                         (__tmp_100,) => owners.try_emplace(key, || {
                                             let mut __v: Held = <Held>::zero_init();
-                                            Held::construct_1(&raw mut __v, __tmp_100);
+                                            <Held as ConstructibleFromUnsafe<(
+                                                LvalueRefUnsafe<Const<i32>>,
+                                            )>>::constructor(
+                                                &raw mut __v,
+                                                (LvalueRefUnsafe::bind(__tmp_100),),
+                                            );
                                             __v
                                         }),
                                     };
@@ -1306,7 +1385,7 @@ unsafe fn main_0() -> i32 {
         match (({
             __tmp_103 = Some(Box::new({
                 let mut __v: Noncopy = <Noncopy>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <Noncopy as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             }));
             &mut __tmp_103
@@ -1323,7 +1402,7 @@ unsafe fn main_0() -> i32 {
         match (({
             __tmp_105 = Some(Box::new({
                 let mut __v: Noncopy = <Noncopy>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <Noncopy as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             }));
             &mut __tmp_105

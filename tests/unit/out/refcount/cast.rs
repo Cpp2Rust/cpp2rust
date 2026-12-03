@@ -105,8 +105,8 @@ pub struct Bag {
     #[byte_size(24)]
     pub items: Vec<i32>,
 }
-impl DefaultConstructible for Bag {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Bag {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, n).write(0_i32);
         field!(this, items).write(Vec::new());
     }

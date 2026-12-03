@@ -13,20 +13,41 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[constructible_from(i32, construct, value)]
 pub struct p1_convertible_to_Meters {
     pub value: i32,
 }
-impl p1_convertible_to_Meters {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.value).write(v);
+impl ConstructibleFromUnsafe<(i32,)> for p1_convertible_to_Meters {
+    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+        (&raw mut (*this).value).write(v);
     }
 }
+impl ConvertibleToUnsafe<p1_convertible_to_Meters> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for p1_convertible_to_Meters {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <p1_convertible_to_Meters as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<p1_convertible_to_Meters> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for p1_convertible_to_Meters {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <p1_convertible_to_Meters as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<p1_convertible_to_Meters> for RvalueRefUnsafe<i32> {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -34,18 +55,36 @@ impl p1_convertible_to_Meters {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[constructible_from(i32, construct, value, explicit)]
 pub struct p1_convertible_to_Celsius {
     pub degrees: i32,
 }
-impl p1_convertible_to_Celsius {
-    pub unsafe fn construct(&mut self, mut d: i32) {
-        (&raw mut self.degrees).write(d);
+impl ConstructibleFromUnsafe<(i32,)> for p1_convertible_to_Celsius {
+    unsafe fn constructor(this: *mut Self, (mut d,): (i32,)) {
+        (&raw mut (*this).degrees).write(d);
+    }
+}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for p1_convertible_to_Celsius {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <p1_convertible_to_Celsius as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for p1_convertible_to_Celsius {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <p1_convertible_to_Celsius as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
     }
 }
 #[repr(C)]
@@ -55,7 +94,6 @@ impl p1_convertible_to_Celsius {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
@@ -71,12 +109,306 @@ impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<p1_convertible_to_Ratio
         this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
         to: *mut i32,
     ) {
-        let this = unsafe { &*(this.as_ptr() as *const p1_convertible_to_Ratio) };
-        to.write(((this.numerator) / (this.denominator)));
+        let this = this.as_ptr() as *mut p1_convertible_to_Ratio;
+        to.write((((*this).numerator) / ((*this).denominator)));
         return;
     }
 }
 impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut bool,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<bool>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut i8,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<i8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut u8,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<u8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut i16,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<i16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut u16,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<u16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut u32,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<u32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut i64,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<i64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut u64,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<u64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut i128,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<i128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut u128,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<u128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut isize,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<isize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut usize,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<usize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut f32,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<f32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+}
+impl ConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
+    for p1_convertible_to_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        to: *mut f64,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p1_convertible_to_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<f64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
     for p1_convertible_to_Ratio
 {
 }
@@ -90,7 +422,10 @@ pub unsafe fn test_1() {
     let mut meters: p1_convertible_to_Meters = (unsafe {
         to_meters_0({
             let mut __v: p1_convertible_to_Meters = <p1_convertible_to_Meters>::zero_init();
-            p1_convertible_to_Meters::construct(&mut __v, 7);
+            <p1_convertible_to_Meters as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                &raw mut __v,
+                (7,),
+            );
             __v
         })
     });
@@ -101,7 +436,10 @@ pub unsafe fn test_1() {
     };
     let mut value: i32 = {
         let mut __v: i32 = 0_i32;
-        p1_convertible_to_Ratio::conversion_function(LvalueRefUnsafe::bind(&mut ratio), &mut __v);
+        p1_convertible_to_Ratio::conversion_function(
+            LvalueRefUnsafe::bind(&mut ratio),
+            &raw mut __v,
+        );
         __v
     };
     assert!(((value) == (2)));
@@ -115,19 +453,24 @@ pub unsafe fn test_1() {
         as *mut (i32, p1_convertible_to_Ratio)),)
     {
         (__tmp_0,) => {
-            let mut __first = std::mem::MaybeUninit::<p1_convertible_to_Meters>::uninit();
-            ConstructibleFromUnsafe::constructor(
-                &mut *__first.as_mut_ptr(),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).0),),
+            object_unsafe!(
+                __first,
+                p1_convertible_to_Meters,
+                (RvalueRefUnsafe<i32>,),
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).0),)
             );
-            let mut __second = std::mem::MaybeUninit::<i32>::uninit();
-            ConstructibleFromUnsafe::constructor(
-                &mut *__second.as_mut_ptr(),
+            object_unsafe!(
+                __second,
+                i32,
+                (RvalueRefUnsafe<p1_convertible_to_Ratio>,),
                 (RvalueRefUnsafe::<p1_convertible_to_Ratio>::bind(
-                    &raw mut (*__tmp_0).1,
-                ),),
+                    &raw mut (*__tmp_0).1
+                ),)
             );
-            (__first.assume_init(), __second.assume_init())
+            (
+                move_constructed_unsafe(&raw mut __first),
+                move_constructed_unsafe(&raw mut __second),
+            )
         }
     };
     assert!(((converted.0.value) == (3)) && ((converted.1) == (2)));
@@ -135,24 +478,42 @@ pub unsafe fn test_1() {
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = (1, (2 as i16));
     let mut converted: (i64, i32) = {
-        let mut __v: std_pair_long__int_ = <std_pair_long__int_>::zero_init();
-        std_pair_long__int_::construct_1(&mut __v, &mut source);
-        __v
+        object_unsafe!(
+            __first,
+            i64,
+            (LvalueRefUnsafe<Const<i32>>,),
+            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const source.0),)
+        );
+        object_unsafe!(
+            __second,
+            i32,
+            (LvalueRefUnsafe<Const<i16>>,),
+            (LvalueRefUnsafe::<Const<i16>>::bind(&raw const source.1),)
+        );
+        (
+            move_constructed_unsafe(&raw mut __first),
+            move_constructed_unsafe(&raw mut __second),
+        )
     };
     assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
     let mut flags: (bool, f64) = match ((&mut (3, 4) as *mut (i32, i32)),) {
         (__tmp_1,) => {
-            let mut __first = std::mem::MaybeUninit::<bool>::uninit();
-            ConstructibleFromUnsafe::constructor(
-                &mut *__first.as_mut_ptr(),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_1).0),),
+            object_unsafe!(
+                __first,
+                bool,
+                (RvalueRefUnsafe<i32>,),
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_1).0),)
             );
-            let mut __second = std::mem::MaybeUninit::<f64>::uninit();
-            ConstructibleFromUnsafe::constructor(
-                &mut *__second.as_mut_ptr(),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_1).1),),
+            object_unsafe!(
+                __second,
+                f64,
+                (RvalueRefUnsafe<i32>,),
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_1).1),)
             );
-            (__first.assume_init(), __second.assume_init())
+            (
+                move_constructed_unsafe(&raw mut __first),
+                move_constructed_unsafe(&raw mut __second),
+            )
         }
     };
     assert!((flags.0) && ((flags.1) == (4_f64)));

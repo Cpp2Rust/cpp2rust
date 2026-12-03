@@ -25,7 +25,6 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
@@ -34,23 +33,48 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Bag {
     #[offset(0)]
     pub n: i32,
 }
-impl Bag {
-    pub fn construct(this: Ptr<Self>, mut n: i32) {
+impl ConstructibleFrom<(i32,)> for Bag {
+    fn constructor(this: Ptr<Self>, (mut n,): (i32,)) {
         field!(this, n).write(n);
     }
 }
-impl CopyConstructible for Bag {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Bag>) {
+impl ConvertibleTo<Bag> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Bag {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <Bag as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<Bag> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for Bag {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <Bag as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<Bag> for RvalueRef<i32> {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Bag {
+    fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Bag>>,)) {
+        let o = o.as_pointer();
         field!(this, n).write(o.with(|__s| __s.n));
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for Bag {}
+impl ConvertibleTo<Bag> for LvalueRef<Const<Bag>> {}
 impl CppLess for Bag {
     fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         operator_lt_4(a.clone(), b.clone())
@@ -60,7 +84,7 @@ pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }
 pub fn make_5(__return: Ptr<Bag>, mut n: i32) {
-    Bag::construct(__return.clone(), n);
+    <Bag as ConstructibleFrom<(i32,)>>::constructor(__return.clone(), (n,));
     return;
 }
 pub fn main() {

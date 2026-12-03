@@ -30,10 +30,14 @@ unsafe fn main_0() -> i32 {
     (*(unsafe { select_rows_0(alias, (&mut calls as *mut i32)) })).push({
         let mut __tmp_0 = { (&mut (*alias))[(0_usize)].as_mut_ptr() };
         let mut __tmp_1 = { (&mut (*alias))[(0_usize)].as_mut_ptr().offset((3) as isize) };
-        let mut __v = Vec::new();
+        let mut __v: Vec<i32> = Vec::new();
         let mut __it = __tmp_0;
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1) {
-            __v.push((*__it.iter_deref()));
+            __v.push(ZeroInitializationUnsafe::zero_init());
+            ConstructibleFromUnsafe::constructor(
+                __v.as_mut_ptr().add(__v.len() - 1),
+                (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+            );
             __it.iter_inc();
         }
         __v

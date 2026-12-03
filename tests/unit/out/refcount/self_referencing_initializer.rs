@@ -51,8 +51,8 @@ pub struct node_with_defaults {
     #[offset(8)]
     pub value: i32,
 }
-impl DefaultConstructible for node_with_defaults {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for node_with_defaults {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, next).write(Ptr::<node_with_defaults>::null());
         field!(this, value).write(3);
     }

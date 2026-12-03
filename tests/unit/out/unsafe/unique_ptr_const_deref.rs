@@ -19,8 +19,8 @@ use std::rc::Rc;
 pub struct Holder {
     pub val: Option<Box<i32>>,
 }
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Holder {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).val).write(None);
     }
 }

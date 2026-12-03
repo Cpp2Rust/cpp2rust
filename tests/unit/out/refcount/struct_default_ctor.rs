@@ -14,8 +14,8 @@ pub struct S {
     #[offset(4)]
     pub b: bool,
 }
-impl DefaultConstructible for S {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for S {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, a).write(11);
         field!(this, b).write(true);
     }
@@ -25,7 +25,7 @@ impl Default for S {
         {
             {
                 let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                <S as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -47,11 +47,11 @@ pub struct Holder {
     #[array_len(2)]
     pub items: Box<[S]>,
 }
-impl DefaultConstructible for Holder {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Holder {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, items).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
             let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            DefaultConstructible::default_constructor(__v.as_pointer());
+            <S as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })));
     }
@@ -74,8 +74,8 @@ pub struct FromStatic {
     #[offset(0)]
     pub v: i32,
 }
-impl DefaultConstructible for FromStatic {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for FromStatic {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, v).write(kInit_0.with(|rc| *rc.borrow()));
     }
 }
@@ -114,8 +114,8 @@ fn main_0() -> i32 {
     fs.delete();
     return 0;
 }
-impl DefaultConstructible for Declared {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Declared {
+    fn constructor(this: Ptr<Self>, _: ()) {
         unreachable!("Declared::default_constructor is never defined")
     }
 }

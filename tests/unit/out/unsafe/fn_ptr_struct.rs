@@ -51,35 +51,60 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
-)]
-#[cpp_from(i32, construct, value)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default)]
 pub struct MoveOnly {
     pub data_: i32,
 }
 impl MoveOnly {
-    pub unsafe fn construct(this: *mut Self, mut data: i32) {
-        (&raw mut (*this).data_).write(data);
-    }
     pub unsafe fn get(this: *const Self) -> i32 {
         return (*this).data_;
     }
 }
-impl MoveConstructibleUnsafe for MoveOnly {
-    unsafe fn move_constructor(this: *mut Self, x: *mut MoveOnly) {
+impl ConstructibleFromUnsafe<(i32,)> for MoveOnly {
+    unsafe fn constructor(this: *mut Self, (mut data,): (i32,)) {
+        (&raw mut (*this).data_).write(data);
+    }
+}
+impl ConvertibleToUnsafe<MoveOnly> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for MoveOnly {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <MoveOnly as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<MoveOnly> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for MoveOnly {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <MoveOnly as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<MoveOnly> for RvalueRefUnsafe<i32> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for MoveOnly {
+    unsafe fn constructor(this: *mut Self, (x,): (RvalueRefUnsafe<MoveOnly>,)) {
+        let x = (x.as_ptr() as *mut MoveOnly);
         (&raw mut (*this).data_).write((*x).data_);
         (*x).data_ = 0;
     }
 }
+impl MoveConstructibleUnsafe for MoveOnly {}
+impl ConvertibleToUnsafe<MoveOnly> for RvalueRefUnsafe<MoveOnly> {}
 pub unsafe fn make_move_only_2(__return: *mut MoveOnly) {
-    MoveOnly::construct(__return, 4);
+    ConvertibleToUnsafe::convert(4, __return);
     return;
 }
 pub unsafe fn scale_move_only_3(__return: *mut MoveOnly, x: *mut MoveOnly) {
-    MoveOnly::construct(
-        __return,
+    ConvertibleToUnsafe::convert(
         ((unsafe { MoveOnly::get(&raw const (*x)) }) * (10)),
+        __return,
     );
     return;
 }
@@ -120,7 +145,10 @@ unsafe fn main_0() -> i32 {
     let mut sc: Option<unsafe fn(*mut MoveOnly, *mut MoveOnly)> = Some(scale_move_only_3);
     object_unsafe!(n, MoveOnly, |n| (unsafe {
         let mut _arg0: MoveOnly = <MoveOnly>::zero_init();
-        ConstructFromUnsafe::construct_from(&raw mut _arg0, Moved(&mut m));
+        <MoveOnly as ConstructibleFromUnsafe<(RvalueRefUnsafe<MoveOnly>,)>>::constructor(
+            &raw mut _arg0,
+            (RvalueRefUnsafe::bind(&mut m),),
+        );
         (sc).unwrap()(n, &mut _arg0)
     }));
     assert!(((unsafe { MoveOnly::get(&raw const n,) }) == (40)));

@@ -256,8 +256,8 @@ impl MinHeap {
         }
     }
 }
-impl DefaultConstructibleUnsafe for MinHeap {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for MinHeap {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).size).write(0_i32);
         (&raw mut (*this).capacity).write(0_i32);
         (&raw mut (*this).arr).write(None);

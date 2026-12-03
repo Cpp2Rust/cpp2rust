@@ -22,8 +22,8 @@ use std::rc::Rc;
 pub struct Holder {
     pub v: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Holder {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).v).write(Vec::new());
     }
 }

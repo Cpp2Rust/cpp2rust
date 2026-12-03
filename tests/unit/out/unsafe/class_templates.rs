@@ -43,8 +43,8 @@ impl MyContainer_int_ {
         (*this).vec_.push_copied(item);
     }
 }
-impl DefaultConstructibleUnsafe for MyContainer_int_ {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for MyContainer_int_ {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).vec_).write(Vec::new());
     }
 }
@@ -85,8 +85,8 @@ impl MyContainer_char_ {
         (*this).vec_.push_copied(item);
     }
 }
-impl DefaultConstructibleUnsafe for MyContainer_char_ {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for MyContainer_char_ {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).vec_).write(Vec::new());
     }
 }
@@ -127,8 +127,8 @@ impl MyContainer_float_ {
         (*this).vec_.push_copied(item);
     }
 }
-impl DefaultConstructibleUnsafe for MyContainer_float_ {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for MyContainer_float_ {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).vec_).write(Vec::new());
     }
 }

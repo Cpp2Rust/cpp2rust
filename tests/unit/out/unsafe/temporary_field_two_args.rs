@@ -22,8 +22,8 @@ use std::rc::Rc;
 pub struct Inner {
     pub values: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for Inner {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Inner {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).values).write(Vec::new());
     }
 }
@@ -44,10 +44,10 @@ pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,
 }
-impl DefaultConstructibleUnsafe for Outer {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Outer {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).values).write(Vec::new());
-        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).inner);
+        <Inner as ConstructibleFromUnsafe<()>>::constructor(&raw mut (*this).inner, ());
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {

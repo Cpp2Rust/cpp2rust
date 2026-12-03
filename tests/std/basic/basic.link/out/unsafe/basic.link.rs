@@ -73,8 +73,8 @@ pub struct Record_19 {
     pub id: i32,
 }
 impl ConstructibleFromUnsafe<()> for Record_19 {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.id).write(100);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).id).write(100);
     }
 }
 impl Default for Record_19 {
@@ -207,8 +207,8 @@ pub struct Entry_52 {
     pub key: i32,
 }
 impl ConstructibleFromUnsafe<()> for Entry_52 {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.key).write(1);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).key).write(1);
     }
 }
 impl Default for Entry_52 {
@@ -223,9 +223,9 @@ pub struct Entry_54 {
     pub value: i32,
 }
 impl ConstructibleFromUnsafe<()> for Entry_54 {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.key).write(2);
-        (&raw mut self.value).write(30);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).key).write(2);
+        (&raw mut (*this).value).write(30);
     }
 }
 impl Default for Entry_54 {
@@ -322,9 +322,9 @@ pub struct Record_65 {
     pub extra: i32,
 }
 impl ConstructibleFromUnsafe<()> for Record_65 {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.id).write(200_i64);
-        (&raw mut self.extra).write(1);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).id).write(200_i64);
+        (&raw mut (*this).extra).write(1);
     }
 }
 impl Default for Record_65 {
@@ -411,8 +411,8 @@ pub struct Entry_71 {
     pub key: i64,
 }
 impl ConstructibleFromUnsafe<()> for Entry_71 {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.key).write(400_i64);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).key).write(400_i64);
     }
 }
 impl Default for Entry_71 {

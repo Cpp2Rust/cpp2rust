@@ -7,21 +7,20 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultConstructibleUnsafe)]
-#[cpp_from(i32, construct, value)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultConstructibleUnsafe)]
 pub struct Owner {
     pub p: *mut i32,
 }
 impl Owner {
-    pub unsafe fn construct(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).p).write((Box::leak(Box::new(v)) as *mut i32));
-    }
     pub unsafe fn take(this: *mut Self) -> FnPtr<fn() -> i32> {
         return lambda_unsafe!(
             {
                 let self_: Owner = {
                     let mut __v: Owner = <Owner>::zero_init();
-                    ConstructFromUnsafe::construct_from(&raw mut __v, Moved(&mut (*this)));
+                    ConvertibleToUnsafe::convert(
+                        <RvalueRefUnsafe<Owner>>::bind(&mut (*this)),
+                        &raw mut __v,
+                    );
                     __v
                 };
             },
@@ -31,12 +30,43 @@ impl Owner {
         );
     }
 }
-impl MoveConstructibleUnsafe for Owner {
-    unsafe fn move_constructor(this: *mut Self, o: *mut Owner) {
+impl ConstructibleFromUnsafe<(i32,)> for Owner {
+    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+        (&raw mut (*this).p).write((Box::leak(Box::new(v)) as *mut i32));
+    }
+}
+impl ConvertibleToUnsafe<Owner> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Owner {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <Owner as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<Owner> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Owner {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <Owner as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<Owner> for RvalueRefUnsafe<i32> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Owner {
+    unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<Owner>,)) {
+        let o = (o.as_ptr() as *mut Owner);
         (&raw mut (*this).p).write((*o).p);
         (*o).p = std::ptr::null_mut();
     }
 }
+impl MoveConstructibleUnsafe for Owner {}
+impl ConvertibleToUnsafe<Owner> for RvalueRefUnsafe<Owner> {}
 impl DestructibleUnsafe for Owner {
     unsafe fn destroy(this: *mut Self) {
         {
@@ -54,12 +84,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(o, Owner(5));
+    object_unsafe!(o, Owner, (i32,), (5,));
     let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
         {
             let h: Owner = {
                 let mut __v: Owner = <Owner>::zero_init();
-                ConstructFromUnsafe::construct_from(&raw mut __v, Moved(&mut o));
+                ConvertibleToUnsafe::convert(<RvalueRefUnsafe<Owner>>::bind(&mut o), &raw mut __v);
                 __v
             };
         },
@@ -82,7 +112,7 @@ unsafe fn main_0() -> i32 {
         {
             let h: Owner = {
                 let mut __v: Owner = <Owner>::zero_init();
-                Owner::construct(&raw mut __v, 7);
+                <Owner as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (7,));
                 __v
             };
             let total: *mut i32 = &mut total;
@@ -98,7 +128,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { consume.call() });
     (unsafe { consume.call() });
     assert!(((total) == (7)));
-    object_unsafe!(o2, Owner(9));
+    object_unsafe!(o2, Owner, (i32,), (9,));
     let mut t: FnPtr<fn() -> i32> = (unsafe { Owner::take(&raw mut o2) });
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
         DestructibleUnsafe::destroy(__p)

@@ -35,13 +35,187 @@ pub unsafe fn half_3(mut x: f64) -> f64 {
 pub struct Flag {
     pub v: i32,
 }
-impl Flag {
-    pub unsafe fn to_bool(this: *const Self) -> bool {
-        return (((*this).v) != (0));
+impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut bool) {
+        let this = this.as_ptr() as *mut Flag;
+        to.write((((*this).v) != (0)));
+        return;
+    }
+}
+impl ConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut i8) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut u8) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut i16) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut u16) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut i32) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut u32) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut i64) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut u64) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut i128) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut u128) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut isize) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<isize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut usize) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<usize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut f32) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<f32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<Flag>>> for Flag {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Flag>>, to: *mut f64) {
+        unsafe {
+            let mut __v: bool = false;
+            Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<f64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
     }
 }
 pub unsafe fn use_4(mut f: Flag) -> i32 {
-    assert!((unsafe { Flag::to_bool(&raw const f,) }));
+    assert!({
+        let mut __v: bool = false;
+        Flag::conversion_function(LvalueRefUnsafe::bind(&mut f), &raw mut __v);
+        __v
+    });
     return f.v;
 }
 pub unsafe fn checked_5(mut x: i32) -> i32 {

@@ -42,19 +42,20 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFromUnsafe<()> for LifetimeTracked {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.uses).write(0);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for LifetimeTracked {
-    unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
+    unsafe fn constructor(this: *mut Self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
-        (&raw mut self.uses).write(0);
+        (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
 }
 impl CopyConstructibleUnsafe for LifetimeTracked {}
+impl ConvertibleToUnsafe<LifetimeTracked> for LvalueRefUnsafe<Const<LifetimeTracked>> {}
 impl DestructibleUnsafe for LifetimeTracked {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
@@ -90,11 +91,331 @@ impl
         this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
         to: *mut bool,
     ) {
-        let this = unsafe {
-            &*(this.as_ptr() as *const p1_1_condition_variable_visible_in_else_ConvertsToBool)
-        };
-        to.write(((this.value) != (0)));
+        let this = this.as_ptr() as *mut p1_1_condition_variable_visible_in_else_ConvertsToBool;
+        to.write((((*this).value) != (0)));
         return;
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        i8,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut i8,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<i8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        u8,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut u8,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<u8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        i16,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut i16,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<i16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        u16,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut u16,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<u16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        i32,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut i32,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<i32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        u32,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut u32,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<u32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        i64,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut i64,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<i64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        u64,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut u64,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<u64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        i128,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut i128,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<i128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        u128,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut u128,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<u128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        isize,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut isize,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<isize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        usize,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut usize,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<usize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        f32,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut f32,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<f32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ConversionFunctionUnsafe<
+        f64,
+        LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+    > for p1_1_condition_variable_visible_in_else_ConvertsToBool
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
+        to: *mut f64,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <bool as ConversionFunctionUnsafe<f64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
     }
 }
 impl DestructibleUnsafe for p1_1_condition_variable_visible_in_else_ConvertsToBool {
@@ -113,7 +434,7 @@ pub unsafe fn test_7() {
             let mut __v: bool = false;
             p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
                 LvalueRefUnsafe::bind(&mut condition),
-                &mut __v,
+                &raw mut __v,
             );
             __v
         } {
@@ -137,7 +458,7 @@ pub unsafe fn test_7() {
             let mut __v: bool = false;
             p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
                 LvalueRefUnsafe::bind(&mut condition),
-                &mut __v,
+                &raw mut __v,
             );
             __v
         } {

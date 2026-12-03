@@ -61,19 +61,20 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFrom<()> for LifetimeTracked {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), uses).write(0);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
-    fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
+    fn constructor(this: Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
         let _a0 = _a0.as_pointer();
-        field!((*this), uses).write(0);
+        field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyConstructible for LifetimeTracked {}
+impl ConvertibleTo<LifetimeTracked> for LvalueRef<Const<LifetimeTracked>> {}
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
@@ -95,7 +96,6 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
     TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
@@ -117,14 +117,434 @@ impl
         this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
         to: Ptr<i32>,
     ) {
-        let this = &this.as_pointer();
-        to.write((*this).with(|__s| __s.value));
+        let this = this.as_pointer();
+        to.write(this.with(|__s| __s.value));
         return;
     }
 }
 impl
     ImplicitConversionFunction<
         i32,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        bool,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<bool>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<bool>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        bool,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        i8,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<i8>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<i8>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        i8,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        u8,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<u8>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<u8>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        u8,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        i16,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<i16>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<i16>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        i16,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        u16,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<u16>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<u16>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        u16,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        u32,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<u32>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<u32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        u32,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        i64,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<i64>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<i64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        i64,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        u64,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<u64>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<u64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        u64,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        i128,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<i128>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<i128>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        i128,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        u128,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<u128>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<u128>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        u128,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        isize,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<isize>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<isize>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        isize,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        usize,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<usize>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<usize>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        usize,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        f32,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<f32>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<f32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        f32,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunction<
+        f64,
+        LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    fn conversion_function(
+        this: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: Ptr<f64>,
+    ) {
+        {
+            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                Ptr::clone(&__v.as_pointer()),
+            );
+            <i32 as ConversionFunction<f64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunction<
+        f64,
         LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
     > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
 {
@@ -248,17 +668,6 @@ fn main_0() -> i32 {
     ({ test_7() });
     ({ test_10() });
     return 0;
-}
-pub trait LifetimeTrackedImpl {
-    fn use_(&self);
-}
-impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
-    fn use_(&self) {
-        field!((*self), uses).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

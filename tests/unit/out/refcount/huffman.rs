@@ -235,8 +235,8 @@ impl MinHeap {
         }
     }
 }
-impl DefaultConstructible for MinHeap {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for MinHeap {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, size).write(0_i32);
         field!(this, capacity).write(0_i32);
         field!(this, arr).write(None);

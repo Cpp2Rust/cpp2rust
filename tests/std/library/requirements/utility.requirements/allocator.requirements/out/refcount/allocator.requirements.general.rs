@@ -27,8 +27,8 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub id: i32,
 }
 impl ConstructibleFrom<()> for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), id).write(0);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, id).write(0);
     }
 }
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {

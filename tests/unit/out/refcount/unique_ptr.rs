@@ -25,8 +25,8 @@ impl SafePointer {
             });
     }
 }
-impl DefaultConstructible for SafePointer {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for SafePointer {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, ptr).write(None);
     }
 }

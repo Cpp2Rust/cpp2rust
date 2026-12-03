@@ -36,8 +36,8 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         field!(this, size).with_mut(|__v| __v.postfix_inc());
     }
 }
-impl DefaultConstructible for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, size).write(0);
         field!(this, cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
@@ -94,8 +94,8 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
         field!(this, size).with_mut(|__v| __v.postfix_inc());
     }
 }
-impl DefaultConstructible for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, size).write(0);
         field!(this, cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(

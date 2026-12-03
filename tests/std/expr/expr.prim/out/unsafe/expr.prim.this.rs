@@ -13,22 +13,47 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
 )]
-#[constructible_from(i32, construct, value)]
 pub struct p1_default_member_initializer_names_object_Holder {
     pub self_: *mut p1_default_member_initializer_names_object_Holder,
     pub value: i32,
 }
-impl p1_default_member_initializer_names_object_Holder {
-    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for p1_default_member_initializer_names_object_Holder {
+    unsafe fn constructor(this: *mut Self, (mut value,): (i32,)) {
         (&raw mut (*this).self_).write(this);
         (&raw mut (*this).value).write(value);
         assert!((((*this).self_) == (this)));
         assert!((((*(*this).self_).value) == (value)));
     }
+}
+impl ConvertibleToUnsafe<p1_default_member_initializer_names_object_Holder> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)>
+    for p1_default_member_initializer_names_object_Holder
+{
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <p1_default_member_initializer_names_object_Holder as ConstructibleFromUnsafe<(i32 ,)>>::constructor(this, (copy_constructed_unsafe(src.as_const_ptr()),))
+        }
+    }
+}
+impl ConvertibleToUnsafe<p1_default_member_initializer_names_object_Holder>
+    for LvalueRefUnsafe<Const<i32>>
+{
+}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)>
+    for p1_default_member_initializer_names_object_Holder
+{
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <p1_default_member_initializer_names_object_Holder as ConstructibleFromUnsafe<(i32 ,)>>::constructor(this, (move_constructed_unsafe(src.as_ptr()),))
+        }
+    }
+}
+impl ConvertibleToUnsafe<p1_default_member_initializer_names_object_Holder>
+    for RvalueRefUnsafe<i32>
+{
 }
 impl Default for p1_default_member_initializer_names_object_Holder {
     fn default() -> Self {
@@ -36,7 +61,12 @@ impl Default for p1_default_member_initializer_names_object_Holder {
     }
 }
 pub unsafe fn test_0() {
-    object_unsafe!(holder, p1_default_member_initializer_names_object_Holder(4));
+    object_unsafe!(
+        holder,
+        p1_default_member_initializer_names_object_Holder,
+        (i32,),
+        (4,)
+    );
     assert!(((holder.value) == (4)));
 }
 #[repr(C)]
@@ -46,18 +76,16 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[constructible_from(i32, construct, value)]
 pub struct p1_mem_initializer_names_object_Holder {
     pub self_: *mut p1_mem_initializer_names_object_Holder,
     pub value: i32,
 }
-impl p1_mem_initializer_names_object_Holder {
-    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for p1_mem_initializer_names_object_Holder {
+    unsafe fn constructor(this: *mut Self, (mut value,): (i32,)) {
         (&raw mut (*this).self_).write(this);
         (&raw mut (*this).value).write(value);
         assert!((((*this).self_) == (this)));
@@ -65,8 +93,33 @@ impl p1_mem_initializer_names_object_Holder {
         assert!((((*this).value) == ((value) + (1))));
     }
 }
+impl ConvertibleToUnsafe<p1_mem_initializer_names_object_Holder> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)>
+    for p1_mem_initializer_names_object_Holder
+{
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <p1_mem_initializer_names_object_Holder as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<p1_mem_initializer_names_object_Holder> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for p1_mem_initializer_names_object_Holder {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <p1_mem_initializer_names_object_Holder as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<p1_mem_initializer_names_object_Holder> for RvalueRefUnsafe<i32> {}
 pub unsafe fn test_1() {
-    object_unsafe!(holder, p1_mem_initializer_names_object_Holder(4));
+    object_unsafe!(holder, p1_mem_initializer_names_object_Holder, (i32,), (4,));
     assert!(((holder.value) == (5)));
 }
 #[repr(C)]

@@ -22,8 +22,8 @@ pub struct NonCopy {
     pub data: Vec<i32>,
     pub tag: i32,
 }
-impl DefaultConstructibleUnsafe for NonCopy {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for NonCopy {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).data).write(Vec::new());
         (&raw mut (*this).tag).write(0);
     }
@@ -47,7 +47,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut arr: [NonCopy; 3] = std::array::from_fn::<_, 3, _>(|_| {
         let mut __v: NonCopy = <NonCopy>::zero_init();
-        DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+        <NonCopy as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
         __v
     });
     arr[(0) as usize].tag = 7;

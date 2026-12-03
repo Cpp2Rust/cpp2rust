@@ -51,11 +51,14 @@ pub struct Holder {
     pub v: i32,
 }
 impl Holder {
-    pub unsafe fn construct(this: *mut Self, s: *mut S) {
-        (&raw mut (*this).v).write((*s).v);
-    }
     pub unsafe fn add(this: *const Self, s: *mut S) -> i32 {
         return (((*this).v) + ((*s).v));
+    }
+}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<S>,)> for Holder {
+    unsafe fn constructor(this: *mut Self, (s,): (LvalueRefUnsafe<S>,)) {
+        let s = (s.as_ptr() as *mut S);
+        (&raw mut (*this).v).write((*s).v);
     }
 }
 pub fn main() {
@@ -108,7 +111,10 @@ unsafe fn main_0() -> i32 {
     {
         object_unsafe!(h, Holder, |h| {
             let mut __tmp_0: S = S { v: 3 };
-            Holder::construct(h, &mut __tmp_0)
+            <Holder as ConstructibleFromUnsafe<(LvalueRefUnsafe<S>,)>>::constructor(
+                h,
+                (LvalueRefUnsafe::bind(&mut __tmp_0),),
+            )
         });
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))

@@ -71,8 +71,8 @@ impl Outer {
         };
     }
 }
-impl DefaultConstructibleUnsafe for Outer {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Outer {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).x).write(0_i32);
         (&raw mut (*this).inner).write(<Inner>::default());
         (&raw mut (*this).items).write([<Inner>::default(); 3]);

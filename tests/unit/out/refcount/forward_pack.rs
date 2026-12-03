@@ -11,10 +11,7 @@ pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
-)]
-#[cpp_from(i32, construct, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
 #[byte_size(12)]
 pub struct Tracked {
     #[offset(0)]
@@ -24,28 +21,57 @@ pub struct Tracked {
     #[offset(8)]
     pub moves: i32,
 }
-impl Tracked {
-    pub fn construct(this: Ptr<Self>, mut v: i32) {
+impl ConstructibleFrom<(i32,)> for Tracked {
+    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
         field!(this, v).write(v);
         field!(this, copies).write(0);
         field!(this, moves).write(0);
     }
 }
-impl CopyConstructible for Tracked {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+impl ConvertibleTo<Tracked> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Tracked {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <Tracked as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<Tracked> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for Tracked {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <Tracked as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<Tracked> for RvalueRef<i32> {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Tracked {
+    fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Tracked>>,)) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write((o.with(|__s| __s.copies) + 1));
         field!(this, moves).write(o.with(|__s| __s.moves));
     }
 }
-impl MoveConstructible for Tracked {
-    fn move_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+impl CopyConstructible for Tracked {}
+impl ConvertibleTo<Tracked> for LvalueRef<Const<Tracked>> {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Tracked {
+    fn constructor(this: Ptr<Self>, (o,): (RvalueRef<Tracked>,)) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write(o.with(|__s| __s.copies));
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
         field!(o, v).write(0);
     }
 }
+impl MoveConstructible for Tracked {}
+impl ConvertibleTo<Tracked> for RvalueRef<Tracked> {}
 pub fn chosen_overload_0(_a0: Ptr<Tracked>) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -94,10 +120,18 @@ pub fn forward_pack_7(
     };
     return digits;
 }
-impl Pair {
-    pub fn construct(this: Ptr<Self>, x: Ptr<Tracked>, y: Ptr<Tracked>) {
-        ConstructFrom::construct_from(field_ptr!(this, a), (x).clone());
-        ConstructFrom::construct_from(field_ptr!(this, b), Moved((y).clone()));
+impl ConstructibleFrom<(LvalueRef<Tracked>, RvalueRef<Tracked>)> for Pair {
+    fn constructor(this: Ptr<Self>, (x, y): (LvalueRef<Tracked>, RvalueRef<Tracked>)) {
+        let x = x.as_pointer();
+        let y = y.as_pointer();
+        <Tracked as ConstructibleFrom<(LvalueRef<Const<Tracked>>,)>>::constructor(
+            field_ptr!(this, a),
+            (LvalueRef::bind((x).clone()),),
+        );
+        <Tracked as ConstructibleFrom<(RvalueRef<Tracked>,)>>::constructor(
+            field_ptr!(this, b),
+            (RvalueRef::bind((y).clone()),),
+        );
     }
 }
 #[derive(
@@ -114,7 +148,13 @@ pub struct Pair {
     pub b: Tracked,
 }
 pub fn forward_pack_into_ctor_8(__return: Ptr<Pair>, args_0: Ptr<Tracked>, args_1: Ptr<Tracked>) {
-    Pair::construct(__return.clone(), (args_0).clone(), (args_1).clone());
+    <Pair as ConstructibleFrom<(LvalueRef<Tracked>, RvalueRef<Tracked>)>>::constructor(
+        __return.clone(),
+        (
+            LvalueRef::bind((args_0).clone()),
+            RvalueRef::bind((args_1).clone()),
+        ),
+    );
     return;
 }
 pub fn main() {
@@ -123,13 +163,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!((({ forward_pack_4() }) == 0));
-    object!(a, Tracked(1));
+    object!(a, Tracked, (i32,), (1,));
     assert!((({ forward_pack_5(a.as_pointer(),) }) == (Overload_kLvalueOverload as i32)));
     assert!(({ (*a.borrow()).v } == 1));
     assert!(
         (({
             let _args: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            Tracked::construct(_args.as_pointer(), 2);
+            <Tracked as ConstructibleFrom<(i32,)>>::constructor(_args.as_pointer(), (2,));
             forward_pack_6(_args.as_pointer())
         }) == (Overload_kRvalueOverload as i32))
     );
@@ -137,7 +177,7 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _args_1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-            Tracked::construct(_args_1.as_pointer(), 4);
+            <Tracked as ConstructibleFrom<(i32,)>>::constructor(_args_1.as_pointer(), (4,));
             let _args_3: Value<i32> = Rc::new(RefCell::new(5));
             forward_pack_7(
                 a.as_pointer(),
@@ -149,10 +189,10 @@ fn main_0() -> i32 {
     );
     assert!(({ (*a.borrow()).v } == 1));
     assert!(({ ((*i.borrow()) == 3) }));
-    object!(lhs, Tracked(6));
+    object!(lhs, Tracked, (i32,), (6,));
     object!(p, Pair, |p| ({
         let _args_1: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
-        Tracked::construct(_args_1.as_pointer(), 7);
+        <Tracked as ConstructibleFrom<(i32,)>>::constructor(_args_1.as_pointer(), (7,));
         forward_pack_into_ctor_8(
             Ptr::clone(&p.clone()),
             lhs.as_pointer(),

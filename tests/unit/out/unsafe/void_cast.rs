@@ -23,8 +23,8 @@ pub unsafe fn unused_param_0(mut x: i32) {}
 pub struct NonTrivial {
     pub data: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for NonTrivial {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for NonTrivial {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).data).write(Vec::new());
     }
 }
@@ -63,8 +63,8 @@ pub struct Holder {
 pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }
-impl DefaultConstructibleUnsafe for NonCopyable {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for NonCopyable {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).value).write(None);
     }
 }

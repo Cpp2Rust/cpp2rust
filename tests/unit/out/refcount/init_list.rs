@@ -41,8 +41,8 @@ impl Holder {
         return (this).clone();
     }
 }
-impl DefaultConstructible for Holder {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Holder {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, p).write(Pair { a: 0, b: 0 });
     }
 }
@@ -64,8 +64,8 @@ pub struct Seven {
     #[offset(0)]
     pub v: i32,
 }
-impl DefaultConstructible for Seven {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Seven {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, v).write(7);
     }
 }

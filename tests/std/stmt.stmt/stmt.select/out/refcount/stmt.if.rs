@@ -61,19 +61,20 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFrom<()> for LifetimeTracked {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), uses).write(0);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
-    fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
+    fn constructor(this: Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
         let _a0 = _a0.as_pointer();
-        field!((*this), uses).write(0);
+        field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyConstructible for LifetimeTracked {}
+impl ConvertibleTo<LifetimeTracked> for LvalueRef<Const<LifetimeTracked>> {}
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();

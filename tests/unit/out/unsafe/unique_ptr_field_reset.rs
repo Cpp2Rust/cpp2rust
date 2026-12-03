@@ -43,8 +43,8 @@ impl Holder {
         };
     }
 }
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Holder {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).data).write(None);
         (&raw mut (*this).n).write(0_i32);
     }

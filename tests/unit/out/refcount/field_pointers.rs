@@ -103,8 +103,8 @@ impl Outer {
         });
     }
 }
-impl DefaultConstructible for Outer {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Outer {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, x).write(0_i32);
         field!(this, inner).write(<Inner>::default());
         field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());

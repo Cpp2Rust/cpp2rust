@@ -48,37 +48,57 @@ pub unsafe fn test_1() {
     assert!(((element.x) == (5)) && ((element.y) == (6)));
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DefaultInitializableUnsafe, Default,
-)]
-#[constructible_from(i32, construct, value)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default)]
 pub struct p10_move_constructor_A {
     pub value: i32,
 }
-impl p10_move_constructor_A {
-    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for p10_move_constructor_A {
+    unsafe fn constructor(this: *mut Self, (mut value,): (i32,)) {
         (&raw mut (*this).value).write(value);
     }
 }
+impl ConvertibleToUnsafe<p10_move_constructor_A> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for p10_move_constructor_A {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <p10_move_constructor_A as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<p10_move_constructor_A> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for p10_move_constructor_A {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <p10_move_constructor_A as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<p10_move_constructor_A> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for p10_move_constructor_A {
-    unsafe fn constructor(&mut self, (other,): (RvalueRefUnsafe<p10_move_constructor_A>,)) {
+    unsafe fn constructor(this: *mut Self, (other,): (RvalueRefUnsafe<p10_move_constructor_A>,)) {
         let other = (other.as_ptr() as *mut p10_move_constructor_A);
-        (&raw mut self.value).write((*other).value);
+        (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
 }
 impl MoveConstructibleUnsafe for p10_move_constructor_A {}
+impl ConvertibleToUnsafe<p10_move_constructor_A> for RvalueRefUnsafe<p10_move_constructor_A> {}
 pub unsafe fn test_2() {
-    object_unsafe!(source, p10_move_constructor_A(1));
+    object_unsafe!(source, p10_move_constructor_A, (i32,), (1,));
     object_unsafe!(
         target,
-        p10_move_constructor_A,
-        RvalueRefUnsafe::bind(&mut source)
+        p10_move_constructor_A = <RvalueRefUnsafe<p10_move_constructor_A>>::bind(&mut source)
     );
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
     let mut values: Vec<p10_move_constructor_A> = Vec::new();
-    object_unsafe!(element, p10_move_constructor_A(2));
+    object_unsafe!(element, p10_move_constructor_A, (i32,), (2,));
     values.push_moved(&mut element);
     assert!(((values[(0_usize)].value) == (2)));
     assert!(((element.value) == (0)));

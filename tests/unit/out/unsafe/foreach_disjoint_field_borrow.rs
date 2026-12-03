@@ -23,8 +23,8 @@ pub struct S {
     pub v: Vec<i32>,
     pub a: i32,
 }
-impl DefaultConstructibleUnsafe for S {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for S {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).v).write(Vec::new());
         (&raw mut (*this).a).write(0_i32);
     }

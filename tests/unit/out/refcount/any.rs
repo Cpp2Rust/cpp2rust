@@ -25,8 +25,8 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-impl Point {
-    pub fn construct(this: Ptr<Self>, mut x: i32, mut y: i32) {
+impl ConstructibleFrom<(i32, i32)> for Point {
+    fn constructor(this: Ptr<Self>, (mut x, mut y): (i32, i32)) {
         field!(this, x).write(x);
         field!(this, y).write(y);
     }
@@ -39,7 +39,7 @@ fn main_0() -> i32 {
     let a: Value<Option<Rc<dyn std::any::Any>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
             let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-            Point::construct(__v.as_pointer(), 3, 4);
+            <Point as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (3, 4));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })))));
     assert!(({ (*a.borrow()).is_some() }));
@@ -79,7 +79,7 @@ fn main_0() -> i32 {
         let mut __tmp_2 = {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                Point::construct(__v.as_pointer(), 5, 6);
+                <Point as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (5, 6));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };

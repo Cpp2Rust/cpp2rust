@@ -7,17 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    ConstructibleFrom,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
-#[constructible_from(i32, construct, value)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -28,8 +20,8 @@ pub struct S {
     #[array_len(2)]
     pub n: Box<[i32]>,
 }
-impl S {
-    pub fn construct(this: Ptr<Self>, x: i32) {
+impl ConstructibleFrom<(i32,)> for S {
+    fn constructor(this: Ptr<Self>, (x,): (i32,)) {
         let x: Value<i32> = Rc::new(RefCell::new(x));
         field!(this, v).write(
             (0..({ ((*x.borrow()) as usize) }))
@@ -39,6 +31,29 @@ impl S {
         field!(this, n).write(Box::new([(*x.borrow()), ((*x.borrow()) + 1)]));
     }
 }
+impl ConvertibleTo<S> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for S {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <S as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<S> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for S {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <S as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<S> for RvalueRef<i32> {}
 impl Default for S {
     fn default() -> Self {
         { <S>::zero_init() }
@@ -64,9 +79,14 @@ pub struct T {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
+impl T {
+    pub fn size(this: Ptr<Self>) -> i32 {
+        return (((*this.upgrade().deref()).v.len()) as i32);
+    }
+}
 impl ConstructibleFrom<()> for T {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), v).write(Vec::new());
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, v).write(Vec::new());
     }
 }
 pub fn sum_0(s: Ptr<S>) -> i32 {
@@ -79,7 +99,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, S(2));
+    object!(s, S, (i32,), (2,));
     assert!((({ sum_0(s.as_pointer(),) }) == 7));
     assert!((({ shuffle_1(3,) }) == 10));
     let t: Value<T> = Rc::new(RefCell::new(T {
@@ -89,10 +109,10 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn shuffle_1(mut x: i32) -> i32 {
-    object!(a, S(x));
+    object!(a, S, (i32,), (x,));
     object!(b, S, RvalueRef::bind(a.as_pointer()));
     assert!(({ (*a.borrow()).v.is_empty() }));
-    object!(c, S(1));
+    object!(c, S, (i32,), (1,));
     assign!(c = RvalueRef(b));
     assert!(({ (*b.borrow()).v.is_empty() }));
     let t: Value<T> = Rc::new(RefCell::new(T { v: Vec::from([1]) }));

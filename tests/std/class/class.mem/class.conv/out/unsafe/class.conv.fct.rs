@@ -13,7 +13,6 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
@@ -28,12 +27,308 @@ impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<p2_non_const_conversion_funct
         this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
         to: *mut i64,
     ) {
-        let this = unsafe { &mut *(this.as_ptr() as *mut p2_non_const_conversion_function_Gauge) };
-        to.write((*this.value.prefix_inc()));
+        let this = this.as_ptr() as *mut p2_non_const_conversion_function_Gauge;
+        to.write((*(*this).value.prefix_inc()));
         return;
     }
 }
 impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut bool,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<bool>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<bool, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<i8, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut i8,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<i8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i8, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<u8, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut u8,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<u8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u8, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<i16, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut i16,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<i16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i16, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<u16, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut u16,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<u16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u16, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut i32,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<i32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<u32, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut u32,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<u32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u32, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<u64, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut u64,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<u64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u64, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<i128, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut i128,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<i128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i128, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<u128, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut u128,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<u128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u128, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<isize, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut isize,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<isize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<isize, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<usize, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut usize,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<usize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<usize, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<f32, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut f32,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<f32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<f32, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+}
+impl ConversionFunctionUnsafe<f64, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
+    for p2_non_const_conversion_function_Gauge
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
+        to: *mut f64,
+    ) {
+        unsafe {
+            let mut __v: i64 = 0_i64;
+            p2_non_const_conversion_function_Gauge::conversion_function(this, &raw mut __v);
+            <i64 as ConversionFunctionUnsafe<f64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<f64, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>
     for p2_non_const_conversion_function_Gauge
 {
 }
@@ -44,7 +339,7 @@ pub unsafe fn test_0() {
         let mut __v: i64 = 0_i64;
         p2_non_const_conversion_function_Gauge::conversion_function(
             LvalueRefUnsafe::bind(&mut gauge),
-            &mut __v,
+            &raw mut __v,
         );
         __v
     };
@@ -58,7 +353,6 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
@@ -74,14 +368,350 @@ impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<p2_implicit_conversion_
         this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
         to: *mut i32,
     ) {
-        let this = unsafe { &*(this.as_ptr() as *const p2_implicit_conversion_function_Ratio) };
-        to.write(((this.numerator) / (this.denominator)));
+        let this = this.as_ptr() as *mut p2_implicit_conversion_function_Ratio;
+        to.write((((*this).numerator) / ((*this).denominator)));
         return;
     }
 }
 impl
     ImplicitConversionFunctionUnsafe<
         i32,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut bool,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<bool>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        bool,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut i8,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<i8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        i8,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut u8,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<u8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        u8,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut i16,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<i16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        i16,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut u16,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<u16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        u16,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut u32,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<u32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        u32,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut i64,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<i64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        i64,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut u64,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<u64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        u64,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut i128,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<i128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        i128,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut u128,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<u128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        u128,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut isize,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<isize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        isize,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut usize,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<usize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        usize,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut f32,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<f32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        f32,
+        LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    > for p2_implicit_conversion_function_Ratio
+{
+}
+impl ConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>
+    for p2_implicit_conversion_function_Ratio
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        to: *mut f64,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_implicit_conversion_function_Ratio::conversion_function(this, &raw mut __v);
+            <i32 as ConversionFunctionUnsafe<f64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        f64,
         LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
     > for p2_implicit_conversion_function_Ratio
 {
@@ -95,7 +725,7 @@ pub unsafe fn test_1() {
         let mut __v: i32 = 0_i32;
         p2_implicit_conversion_function_Ratio::conversion_function(
             LvalueRefUnsafe::bind(&mut ratio),
-            &mut __v,
+            &raw mut __v,
         );
         __v
     };
@@ -114,21 +744,26 @@ pub unsafe fn test_1() {
         }),
     );
     let mut converted: (i32, i64) = {
-        let mut __first = std::mem::MaybeUninit::<i32>::uninit();
-        ConstructibleFromUnsafe::constructor(
-            &mut *__first.as_mut_ptr(),
+        object_unsafe!(
+            __first,
+            i32,
+            (LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,),
             (LvalueRefUnsafe::<
                 Const<p2_implicit_conversion_function_Ratio>,
-            >::bind(&raw const source.0),),
+            >::bind(&raw const source.0),)
         );
-        let mut __second = std::mem::MaybeUninit::<i64>::uninit();
-        ConstructibleFromUnsafe::constructor(
-            &mut *__second.as_mut_ptr(),
+        object_unsafe!(
+            __second,
+            i64,
+            (LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,),
             (LvalueRefUnsafe::<
                 Const<p2_implicit_conversion_function_Ratio>,
-            >::bind(&raw const source.1),),
+            >::bind(&raw const source.1),)
         );
-        (__first.assume_init(), __second.assume_init())
+        (
+            move_constructed_unsafe(&raw mut __first),
+            move_constructed_unsafe(&raw mut __second),
+        )
     };
     assert!(((converted.0) == (4)) && ((converted.1) == (2_i64)));
 }
@@ -153,9 +788,247 @@ impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<p2_explicit_conversion
         this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
         to: *mut bool,
     ) {
-        let this = unsafe { &*(this.as_ptr() as *const p2_explicit_conversion_function_Flag) };
-        to.write(((this.value) != (0)));
+        let this = this.as_ptr() as *mut p2_explicit_conversion_function_Flag;
+        to.write((((*this).value) != (0)));
         return;
+    }
+}
+impl ConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut i8,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut u8,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut i16,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut u16,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut i32,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut u32,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut i64,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut u64,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut i128,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut u128,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut isize,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<isize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut usize,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<usize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut f32,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<f32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>
+    for p2_explicit_conversion_function_Flag
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
+        to: *mut f64,
+    ) {
+        unsafe {
+            let mut __v: bool = false;
+            p2_explicit_conversion_function_Flag::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<f64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
     }
 }
 pub unsafe fn test_2() {
@@ -167,7 +1040,7 @@ pub unsafe fn test_2() {
         let mut __v: bool = false;
         p2_explicit_conversion_function_Flag::conversion_function(
             LvalueRefUnsafe::bind(&mut on),
-            &mut __v,
+            &raw mut __v,
         );
         __v
     });
@@ -176,7 +1049,7 @@ pub unsafe fn test_2() {
             let mut __v: bool = false;
             p2_explicit_conversion_function_Flag::conversion_function(
                 LvalueRefUnsafe::bind(&mut off),
-                &mut __v,
+                &raw mut __v,
             );
             __v
         })
@@ -185,7 +1058,7 @@ pub unsafe fn test_2() {
         let mut __v: bool = false;
         p2_explicit_conversion_function_Flag::conversion_function(
             LvalueRefUnsafe::bind(&mut on),
-            &mut __v,
+            &raw mut __v,
         );
         __v
     };
@@ -215,9 +1088,8 @@ impl
         this: LvalueRefUnsafe<p1_conversion_function_to_reference_Holder>,
         to: *mut LvalueRefUnsafe<i32>,
     ) {
-        let this =
-            unsafe { &mut *(this.as_ptr() as *mut p1_conversion_function_to_reference_Holder) };
-        to.write(<LvalueRefUnsafe<i32>>::bind(&mut this.value));
+        let this = this.as_ptr() as *mut p1_conversion_function_to_reference_Holder;
+        to.write(<LvalueRefUnsafe<i32>>::bind(&mut (*this).value));
         return;
     }
 }
@@ -235,7 +1107,7 @@ pub unsafe fn test_3() {
         let mut __v: LvalueRefUnsafe<i32> = <LvalueRefUnsafe<i32>>::default();
         p1_conversion_function_to_reference_Holder::conversion_function(
             LvalueRefUnsafe::bind(&mut holder),
-            &mut __v,
+            &raw mut __v,
         );
         ((__v).as_ptr() as *mut i32)
     };

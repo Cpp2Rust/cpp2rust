@@ -15,9 +15,21 @@ pub struct p1_member_hides_namespace_variable_HasBalance {
     #[offset(0)]
     pub balance: i32,
 }
+impl p1_member_hides_namespace_variable_HasBalance {
+    pub fn deposit(this: Ptr<Self>, mut amount: i32) -> i32 {
+        {
+            field!(this, balance).with_mut(|__v| *__v = *__v + amount)
+        };
+        return this.with(|__s| __s.balance);
+    }
+    pub fn deposit_globally(this: Ptr<Self>, mut amount: i32) -> i32 {
+        balance_0.with(|rc| *rc.borrow_mut() += amount);
+        return balance_0.with(|rc| *rc.borrow());
+    }
+}
 impl ConstructibleFrom<()> for p1_member_hides_namespace_variable_HasBalance {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), balance).write(7);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, balance).write(7);
     }
 }
 impl Default for p1_member_hides_namespace_variable_HasBalance {
@@ -51,8 +63,8 @@ pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub held: i32,
 }
 impl ConstructibleFrom<()> for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), held).write(1);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, held).write(1);
     }
 }
 impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {

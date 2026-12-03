@@ -138,25 +138,230 @@ impl CppLess for Mixed {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_into(bool, to_bool)]
 #[byte_size(1)]
 pub struct MyBool {
     #[offset(0)]
     pub value: bool,
 }
-impl MyBool {
-    pub fn construct(this: Ptr<Self>, mut v: bool) {
+impl ConstructibleFrom<(bool,)> for MyBool {
+    fn constructor(this: Ptr<Self>, (mut v,): (bool,)) {
         field!(this, value).write(v);
     }
-    pub fn to_bool(this: Ptr<Self>) -> bool {
-        return this.with(|__s| __s.value);
+}
+impl ConstructibleFrom<(LvalueRef<Const<bool>>,)> for MyBool {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<bool>>,)) {
+        {
+            <MyBool as ConstructibleFrom<(bool,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
     }
 }
+impl ConstructibleFrom<(RvalueRef<bool>,)> for MyBool {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<bool>,)) {
+        {
+            <MyBool as ConstructibleFrom<(bool,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConversionFunction<bool, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<bool>) {
+        let this = this.as_pointer();
+        to.write(this.with(|__s| __s.value));
+        return;
+    }
+}
+impl ImplicitConversionFunction<bool, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<i8, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<i8>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i8>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<i8, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<u8, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<u8>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u8>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<u8, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<i16, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<i16>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i16>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<i16, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<u16, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<u16>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u16>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<u16, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<i32, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<i32>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<i32, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<u32, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<u32>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<u32, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<i64, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<i64>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<i64, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<u64, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<u64>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<u64, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<i128, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<i128>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i128>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<i128, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<u128, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<u128>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u128>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<u128, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<isize, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<isize>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<isize>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<isize, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<usize, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<usize>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<usize>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<usize, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<f32, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<f32>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<f32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<f32, LvalueRef<Const<MyBool>>> for MyBool {}
+impl ConversionFunction<f64, LvalueRef<Const<MyBool>>> for MyBool {
+    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<f64>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<f64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<f64, LvalueRef<Const<MyBool>>> for MyBool {}
 #[derive(
     Copy,
     Clone,
@@ -178,21 +383,26 @@ impl CppLess for Boolish {
     fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
             let __cmp = operator_lt_6(a.read(), b.read());
-            MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(
+                LvalueRef::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     }
 }
 pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
-        MyBool::construct(__v.as_pointer(), (a.v == b.v));
+        <MyBool as ConstructibleFrom<(bool,)>>::constructor(__v.as_pointer(), ((a.v == b.v),));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
-        MyBool::construct(__v.as_pointer(), (a.v < b.v));
+        <MyBool as ConstructibleFrom<(bool,)>>::constructor(__v.as_pointer(), ((a.v < b.v),));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -201,31 +411,236 @@ pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
     DefaultInitializable,
     Memberwise,
     MoveAssignable,
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_into(bool, to_bool)]
 #[byte_size(1)]
 pub struct RefBool {
     #[offset(0)]
     pub value: bool,
 }
-impl RefBool {
-    pub fn construct(this: Ptr<Self>, mut v: bool) {
+impl ConstructibleFrom<(bool,)> for RefBool {
+    fn constructor(this: Ptr<Self>, (mut v,): (bool,)) {
         field!(this, value).write(v);
     }
-    pub fn to_bool(this: Ptr<Self>) -> bool {
-        return this.with(|__s| __s.value);
+}
+impl ConstructibleFrom<(LvalueRef<Const<bool>>,)> for RefBool {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<bool>>,)) {
+        {
+            <RefBool as ConstructibleFrom<(bool,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
     }
 }
+impl ConstructibleFrom<(RvalueRef<bool>,)> for RefBool {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<bool>,)) {
+        {
+            <RefBool as ConstructibleFrom<(bool,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConversionFunction<bool, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<bool>) {
+        let this = this.as_pointer();
+        to.write(this.with(|__s| __s.value));
+        return;
+    }
+}
+impl ImplicitConversionFunction<bool, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<i8, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<i8>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i8>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<i8, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<u8, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<u8>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u8>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<u8, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<i16, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<i16>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i16>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<i16, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<u16, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<u16>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u16>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<u16, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<i32, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<i32>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<i32, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<u32, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<u32>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<u32, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<i64, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<i64>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<i64, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<u64, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<u64>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<u64, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<i128, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<i128>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i128>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<i128, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<u128, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<u128>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u128>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<u128, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<isize, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<isize>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<isize>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<isize, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<usize, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<usize>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<usize>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<usize, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<f32, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<f32>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<f32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<f32, LvalueRef<Const<RefBool>>> for RefBool {}
+impl ConversionFunction<f64, LvalueRef<Const<RefBool>>> for RefBool {
+    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<f64>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<f64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunction<f64, LvalueRef<Const<RefBool>>> for RefBool {}
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
         let __v: Value<RefBool> = Rc::new(RefCell::new(<RefBool>::zero_init()));
-        RefBool::construct(__v.as_pointer(), true);
+        <RefBool as ConstructibleFrom<(bool,)>>::constructor(__v.as_pointer(), (true,));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -305,15 +720,25 @@ fn main_0() -> i32 {
     assert!((({ Mixed::operator_lt(ms.decay().offset(0), ms.decay().offset(1),) }) == 8));
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
-    assert!(
-        ({
-            MyBool::to_bool(
+    assert!({
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        MyBool::conversion_function(
+            LvalueRef::bind(
                 Rc::new(RefCell::new(({ operator_eq_7(b1, Boolish { v: 1 }) }))).as_pointer(),
-            )
-        })
-    );
+            ),
+            Ptr::clone(&__v.as_pointer()),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     assert!(
-        !({ MyBool::to_bool(Rc::new(RefCell::new(({ operator_lt_6(b2, b1,) }))).as_pointer(),) })
+        !({
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(
+                LvalueRef::bind(Rc::new(RefCell::new(({ operator_lt_6(b2, b1) }))).as_pointer()),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
     );
     let mut lt: MyBool = ({ operator_lt_6(b1, b2) });
     assert!(lt.value);
@@ -335,9 +760,14 @@ fn main_0() -> i32 {
     );
     let ri1: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 1 }));
     let ri2: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 2 }));
-    assert!(
-        ({ RefBool::to_bool(({ RefInt::operator_eq(ri1.as_pointer(), ri2.as_pointer(),) }),) })
-    );
+    assert!({
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        RefBool::conversion_function(
+            LvalueRef::bind(({ RefInt::operator_eq(ri1.as_pointer(), ri2.as_pointer()) })),
+            Ptr::clone(&__v.as_pointer()),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     let ris: Value<Box<[RefInt]>> =
         Rc::new(RefCell::new(Box::new([RefInt { v: 1 }, RefInt { v: 2 }])));
     assert!(
@@ -362,7 +792,12 @@ impl WeaklyEqualityComparableWith for Boolish {
     fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
             let __cmp = operator_eq_7(a.read(), b.read());
-            MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            MyBool::conversion_function(
+                LvalueRef::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     }
 }
@@ -375,7 +810,12 @@ impl WeaklyEqualityComparableWith for RefInt {
     fn equal(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         {
             let __cmp = RefInt::operator_eq(this.clone(), _a0.clone());
-            RefBool::to_bool(__cmp.clone())
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            RefBool::conversion_function(
+                LvalueRef::bind(__cmp.clone()),
+                Ptr::clone(&__v.as_pointer()),
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     }
 }

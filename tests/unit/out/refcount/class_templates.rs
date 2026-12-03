@@ -47,8 +47,8 @@ impl MyContainer_int_ {
         CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
     }
 }
-impl DefaultConstructible for MyContainer_int_ {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for MyContainer_int_ {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, vec_).write(Vec::new());
     }
 }
@@ -93,8 +93,8 @@ impl MyContainer_char_ {
         CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
     }
 }
-impl DefaultConstructible for MyContainer_char_ {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for MyContainer_char_ {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, vec_).write(Vec::new());
     }
 }
@@ -139,8 +139,8 @@ impl MyContainer_float_ {
         CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
     }
 }
-impl DefaultConstructible for MyContainer_float_ {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for MyContainer_float_ {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, vec_).write(Vec::new());
     }
 }

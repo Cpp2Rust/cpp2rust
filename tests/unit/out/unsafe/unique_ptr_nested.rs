@@ -34,8 +34,8 @@ pub struct Inner {
 pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }
-impl DefaultConstructibleUnsafe for Outer {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Outer {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).inner).write(None);
     }
 }

@@ -41,8 +41,8 @@ pub struct node_with_defaults {
     pub next: *mut node_with_defaults,
     pub value: i32,
 }
-impl DefaultConstructibleUnsafe for node_with_defaults {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for node_with_defaults {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).next).write(std::ptr::null_mut());
         (&raw mut (*this).value).write(3);
     }

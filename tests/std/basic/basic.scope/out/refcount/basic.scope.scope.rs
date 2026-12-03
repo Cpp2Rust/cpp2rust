@@ -268,10 +268,24 @@ pub struct p3_2_const_qualified_member_is_distinct_HasConstOverload {
     #[offset(4)]
     pub const_calls: i32,
 }
+impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
+    pub fn get_1(this: Ptr<Self>) -> i32 {
+        field!(this, plain_calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return 1;
+    }
+    pub fn get_2(this: Ptr<Self>) -> i32 {
+        field!(this, const_calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return 2;
+    }
+}
 impl ConstructibleFrom<()> for p3_2_const_qualified_member_is_distinct_HasConstOverload {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), plain_calls).write(0);
-        field!((*this), const_calls).write(0);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, plain_calls).write(0);
+        field!(this, const_calls).write(0);
     }
 }
 impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
@@ -316,11 +330,24 @@ pub struct p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjec
     #[offset(0)]
     pub base: i32,
 }
+impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
+    pub fn pick_1(
+        self_: Ptr<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>,
+        mut amount: i32,
+    ) -> i32 {
+        (*explicit_calls_13.with(Value::clone).borrow_mut()).prefix_inc();
+        return ({ self_.with(|__s| __s.base) } + { amount });
+    }
+    pub fn pick_2(this: Ptr<Self>, mut amount: i32) -> i32 {
+        (*rvalue_calls_14.with(Value::clone).borrow_mut()).prefix_inc();
+        return ((this.with(|__s| __s.base) + amount) + 100);
+    }
+}
 impl ConstructibleFrom<()>
     for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
 {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), base).write(10);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, base).write(10);
     }
 }
 impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
@@ -351,7 +378,7 @@ pub fn test_15() {
         let __tmp_0: Value<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload> = Rc::new(RefCell::new(<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::zero_init()));
         assert!(
             (({
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverloadImpl :: pick_2 ( &{ <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload as ConstructibleFrom<()>>::constructor(&__tmp_0.as_pointer(), ()) ; __tmp_0.as_pointer() } , 2 , )
+                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( { <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload as ConstructibleFrom<()>>::constructor(__tmp_0.as_pointer(), ()) ; __tmp_0.as_pointer() } , 2 , )
             }) == 112)
         )
     };
@@ -431,12 +458,26 @@ pub struct p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOv
     #[offset(4)]
     pub const_calls: i32,
 }
+impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
+    pub fn get_1_int(this: Ptr<Self>, mut value: i32) -> i32 {
+        field!(this, plain_calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return (value + 1);
+    }
+    pub fn get_2_int(this: Ptr<Self>, mut value: i32) -> i32 {
+        field!(this, const_calls).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return (value + 2);
+    }
+}
 impl ConstructibleFrom<()>
     for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
 {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), plain_calls).write(0);
-        field!((*this), const_calls).write(0);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, plain_calls).write(0);
+        field!(this, const_calls).write(0);
     }
 }
 impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {

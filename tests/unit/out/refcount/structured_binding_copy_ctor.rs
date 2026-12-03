@@ -29,21 +29,24 @@ pub struct Counted {
     #[offset(4)]
     pub y: i32,
 }
-impl Counted {
-    pub fn construct(this: Ptr<Self>, mut x: i32, mut y: i32) {
+impl ConstructibleFrom<(i32, i32)> for Counted {
+    fn constructor(this: Ptr<Self>, (mut x, mut y): (i32, i32)) {
         field!(this, x).write(x);
         field!(this, y).write(y);
     }
 }
-impl CopyConstructible for Counted {
-    fn copy_constructor(this: Ptr<Self>, other: Ptr<Counted>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Counted {
+    fn constructor(this: Ptr<Self>, (other,): (LvalueRef<Const<Counted>>,)) {
+        let other = other.as_pointer();
         field!(this, x).write((other.with(|__s| __s.x) * 2));
         field!(this, y).write((other.with(|__s| __s.y) * 2));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for Counted {}
+impl ConvertibleTo<Counted> for LvalueRef<Const<Counted>> {}
 pub fn make_counted_1(__return: Ptr<Counted>) {
-    Counted::construct(__return.clone(), 5, 6);
+    <Counted as ConstructibleFrom<(i32, i32)>>::constructor(__return.clone(), (5, 6));
     return;
 }
 pub fn main() {
@@ -51,10 +54,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, Counted(1, 2));
+    object!(s, Counted, (i32, i32,), (1, 2,));
     let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        ConstructFrom::construct_from(__v.as_pointer(), s.as_pointer());
+        ConvertibleTo::convert(
+            <LvalueRef<Const<Counted>>>::bind(s.as_pointer()),
+            __v.as_pointer(),
+        );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));

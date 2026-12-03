@@ -57,8 +57,8 @@ pub unsafe fn operator_lt_1(a: *const Key, b: *const Key) -> bool {
 pub struct Mapped {
     pub value: i32,
 }
-impl DefaultConstructibleUnsafe for Mapped {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Mapped {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
@@ -68,7 +68,7 @@ impl Default for Mapped {
         unsafe {
             {
                 let mut __v: Mapped = <Mapped>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <Mapped as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             }
         }

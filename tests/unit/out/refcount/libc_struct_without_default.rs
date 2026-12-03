@@ -29,8 +29,8 @@ pub struct UserDefined {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl DefaultConstructible for UserDefined {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for UserDefined {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
             0_i32
         })));

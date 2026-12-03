@@ -13,22 +13,42 @@ pub unsafe fn baz_1(mut a: *mut i32, mut b: *mut i32) -> bool {
     return ((a) == (b));
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
-)]
-#[cpp_from(i32, construct, value)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct Bar {
     pub v: i32,
 }
-impl Bar {
-    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for Bar {
+    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
         (&raw mut (*this).v).write(v);
     }
 }
-impl DefaultConstructibleUnsafe for Bar {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConvertibleToUnsafe<Bar> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Bar {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
         unsafe {
-            Bar::construct(this, 1);
+            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<Bar> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Bar {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<Bar> for RvalueRefUnsafe<i32> {}
+impl ConstructibleFromUnsafe<()> for Bar {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        unsafe {
+            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(this, (1,));
         }
     }
 }
@@ -37,7 +57,7 @@ impl Default for Bar {
         unsafe {
             {
                 let mut __v: Bar = <Bar>::zero_init();
-                Bar::construct(&raw mut __v, 1);
+                <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
                 __v
             }
         }
@@ -56,7 +76,7 @@ pub unsafe fn by_ref_5(b: *const Bar) -> i32 {
 pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Bar = <Bar>::zero_init();
-        Bar::construct(&raw mut __v, 9);
+        <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (9,));
         __v
     }
 });
@@ -83,9 +103,29 @@ pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
 pub struct Holder_int_ {
     pub v: i32,
 }
-impl Holder_int_ {
-    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for Holder_int_ {
+    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
         (&raw mut (*this).v).write(v);
+    }
+}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Holder_int_ {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <Holder_int_ as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Holder_int_ {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <Holder_int_ as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
     }
 }
 pub fn main() {
@@ -110,13 +150,13 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (true as i32))
     );
-    object_unsafe!(b, Bar(1));
+    object_unsafe!(b, Bar, (i32,), (1,));
     assert!(((b.v) == (1)));
     {
         let mut __tmp_0: Bar = <Bar>::zero_init();
         assert!(
             (((*{
-                Bar::construct(&raw mut __tmp_0, 2);
+                <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __tmp_0, (2,));
                 &mut __tmp_0
             })
             .v) == (2))
@@ -125,17 +165,17 @@ unsafe fn main_0() -> i32 {
     let mut arr: [Bar; 3] = [
         {
             let mut __v: Bar = <Bar>::zero_init();
-            Bar::construct(&raw mut __v, 1);
+            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
             __v
         },
         {
             let mut __v: Bar = <Bar>::zero_init();
-            Bar::construct(&raw mut __v, 1);
+            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
             __v
         },
         {
             let mut __v: Bar = <Bar>::zero_init();
-            Bar::construct(&raw mut __v, 1);
+            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
             __v
         },
     ];
@@ -148,14 +188,14 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _b: Bar = <Bar>::zero_init();
-            Bar::construct(&raw mut _b, 7);
+            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut _b, (7,));
             by_ref_5(&mut _b)
         }) == (7))
     );
     assert!(
         ((unsafe {
             let mut _b: Bar = <Bar>::zero_init();
-            Bar::construct(&raw mut _b, 3);
+            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut _b, (3,));
             by_ref_5(&mut _b)
         }) == (3))
     );
@@ -167,11 +207,11 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _b: Bar = <Bar>::zero_init();
-            Bar::construct(&raw mut _b, 4);
+            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut _b, (4,));
             by_global_ref_7(&mut _b)
         }) == (4))
     );
-    object_unsafe!(h, Holder_int_(4));
+    object_unsafe!(h, Holder_int_, (i32,), (4,));
     assert!(((h.v) == (4)));
     assert!(((unsafe { shifted_8(3, -1_i32,) }) == (2)));
     assert!(((unsafe { shifted_8(3, 4,) }) == (7)));

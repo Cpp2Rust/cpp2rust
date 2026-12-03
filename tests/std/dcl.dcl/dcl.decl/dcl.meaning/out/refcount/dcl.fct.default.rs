@@ -60,9 +60,17 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     #[offset(0)]
     pub total: i32,
 }
+impl p9_static_member_hides_namespace_variable_HasStaticStep {
+    pub fn advance(this: Ptr<Self>, mut amount: i32) -> i32 {
+        {
+            field!(this, total).with_mut(|__v| *__v = *__v + amount)
+        };
+        return this.with(|__s| __s.total);
+    }
+}
 impl ConstructibleFrom<()> for p9_static_member_hides_namespace_variable_HasStaticStep {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), total).write(1);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, total).write(1);
     }
 }
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
@@ -108,27 +116,47 @@ pub fn count_default_13() -> i32 {
 pub fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return ((first * 100) + second);
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    ConstructibleFrom,
-    TriviallyCopyable,
-)]
-#[constructible_from(i32, construct, value)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p9_evaluated_each_time_called_Widget {
     #[offset(0)]
     pub id: i32,
 }
-impl ConstructibleFrom<()> for p9_evaluated_each_time_called_Widget {
-    fn constructor(this: &Ptr<Self>, _: ()) {
+impl ConstructibleFrom<(i32,)> for p9_evaluated_each_time_called_Widget {
+    fn constructor(this: Ptr<Self>, (mut id,): (i32,)) {
+        field!(this, id).write(id);
+    }
+}
+impl ConvertibleTo<p9_evaluated_each_time_called_Widget> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p9_evaluated_each_time_called_Widget {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
         {
-            p9_evaluated_each_time_called_Widget::construct(this.clone(), ({ count_default_13() }));
+            <p9_evaluated_each_time_called_Widget as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<p9_evaluated_each_time_called_Widget> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for p9_evaluated_each_time_called_Widget {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <p9_evaluated_each_time_called_Widget as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<p9_evaluated_each_time_called_Widget> for RvalueRef<i32> {}
+impl ConstructibleFrom<()> for p9_evaluated_each_time_called_Widget {
+    fn constructor(this: Ptr<Self>, _: ()) {
+        {
+            <p9_evaluated_each_time_called_Widget as ConstructibleFrom<(i32,)>>::constructor(
+                this.clone(),
+                (({ count_default_13() }),),
+            );
         }
     }
 }
@@ -139,9 +167,9 @@ impl Default for p9_evaluated_each_time_called_Widget {
                 let __v: Value<p9_evaluated_each_time_called_Widget> = Rc::new(RefCell::new(
                     <p9_evaluated_each_time_called_Widget>::zero_init(),
                 ));
-                p9_evaluated_each_time_called_Widget::construct(
+                <p9_evaluated_each_time_called_Widget as ConstructibleFrom<(i32,)>>::constructor(
                     __v.as_pointer(),
-                    ({ count_default_13() }),
+                    (({ count_default_13() }),),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
@@ -174,8 +202,8 @@ impl p9_evaluated_each_time_called_Account {
     }
 }
 impl ConstructibleFrom<()> for p9_evaluated_each_time_called_Account {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), balance).write(0);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, balance).write(0);
     }
 }
 impl Default for p9_evaluated_each_time_called_Account {
@@ -195,12 +223,16 @@ pub fn test_17() {
     assert!((defaults_evaluated_12.with(|rc| *rc.borrow()) == 3));
     object!(
         a,
-        p9_evaluated_each_time_called_Widget(({ count_default_13() }))
+        p9_evaluated_each_time_called_Widget,
+        (i32,),
+        (({ count_default_13() }),)
     );
-    object!(b, p9_evaluated_each_time_called_Widget(40));
+    object!(b, p9_evaluated_each_time_called_Widget, (i32,), (40,));
     object!(
         c,
-        p9_evaluated_each_time_called_Widget(({ count_default_13() }))
+        p9_evaluated_each_time_called_Widget,
+        (i32,),
+        (({ count_default_13() }),)
     );
     assert!(({ (*a.borrow()).id } == 4));
     assert!(({ (*b.borrow()).id } == 40));

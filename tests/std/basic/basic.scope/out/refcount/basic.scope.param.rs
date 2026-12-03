@@ -14,32 +14,63 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     #[offset(0)]
     pub amount: i32,
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub fn construct(this: Ptr<Self>, mut amount: i32) {
+    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
+        return (this.with(|__s| __s.amount) + amount);
+    }
+}
+impl ConstructibleFrom<(i32,)>
+    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
+{
+    fn constructor(this: Ptr<Self>, (mut amount,): (i32,)) {
         field!(this, amount).write((amount + 1));
         amount += 10;
         assert!((amount == 14));
         assert!((this.with(|__s| __s.amount) == 5));
     }
-    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
-        return (this.with(|__s| __s.amount) + amount);
+}
+impl ConvertibleTo<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)>
+    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
+{
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter as ConstructibleFrom<(i32 ,)>>::constructor(this, (copy_constructed(src.as_pointer()),))
+        }
     }
+}
+impl ConvertibleTo<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
+    for LvalueRef<Const<i32>>
+{
+}
+impl ConstructibleFrom<(RvalueRef<i32>,)>
+    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
+{
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter as ConstructibleFrom<(i32 ,)>>::constructor(this, (move_constructed(&src.as_pointer()),))
+        }
+    }
+}
+impl ConvertibleTo<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
+    for RvalueRef<i32>
+{
 }
 pub fn test_0() {
     object!(
         object,
-        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter(4)
+        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter,
+        (i32,),
+        (4,)
     );
     assert!(({ (*object.borrow()).amount } == 5));
     assert!(

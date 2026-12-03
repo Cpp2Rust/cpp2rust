@@ -15,35 +15,63 @@ thread_local!(
 thread_local!(
     pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
-)]
-#[cpp_from(i32, construct, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
 #[byte_size(4)]
 pub struct Key {
     #[offset(0)]
     pub k: i32,
 }
 impl Key {
-    pub fn construct(this: Ptr<Self>, mut k: i32) {
-        field!(this, k).write(k);
-    }
     pub fn operator_lt(this: Ptr<Self>, o: Ptr<Key>) -> bool {
         return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
     }
 }
-impl CopyConstructible for Key {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Key>) {
+impl ConstructibleFrom<(i32,)> for Key {
+    fn constructor(this: Ptr<Self>, (mut k,): (i32,)) {
+        field!(this, k).write(k);
+    }
+}
+impl ConvertibleTo<Key> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Key {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <Key as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<Key> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for Key {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <Key as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<Key> for RvalueRef<i32> {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Key {
+    fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Key>>,)) {
+        let o = o.as_pointer();
         field!(this, k).write(o.with(|__s| __s.k));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Key {
-    fn move_constructor(this: Ptr<Self>, o: Ptr<Key>) {
+impl CopyConstructible for Key {}
+impl ConvertibleTo<Key> for LvalueRef<Const<Key>> {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for Key {
+    fn constructor(this: Ptr<Self>, (o,): (RvalueRef<Key>,)) {
+        let o = o.as_pointer();
         field!(this, k).write(o.with(|__s| __s.k));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl MoveConstructible for Key {}
+impl ConvertibleTo<Key> for RvalueRef<Key> {}
 impl CppLess for Key {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
         Key::operator_lt(this.clone(), o.clone())
@@ -51,7 +79,7 @@ impl CppLess for Key {
 }
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
-    Key::construct(__return.clone(), k);
+    <Key as ConstructibleFrom<(i32,)>>::constructor(__return.clone(), (k,));
     return;
 }
 pub fn main() {
@@ -61,9 +89,9 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut ok: bool = true;
     let m: Value<Map<Key, (Value<Key>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    object!(a, Key(1));
-    object!(b, Key(2));
-    object!(c, Key(3));
+    object!(a, Key, (i32,), (1,));
+    object!(b, Key, (i32,), (2,));
+    object!(c, Key, (i32,), (3,));
     match (a.as_pointer(),) {
         (__tmp_0,) => ({ (*m.borrow_mut()).subscript(__tmp_0, || 0_i32) }),
     }
@@ -205,7 +233,7 @@ fn main_0() -> i32 {
     {
         let __tmp_12: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
         match ({
-            Key::construct(__tmp_12.as_pointer(), 0);
+            <Key as ConstructibleFrom<(i32,)>>::constructor(__tmp_12.as_pointer(), (0,));
             __tmp_12.as_pointer()
         },)
         {

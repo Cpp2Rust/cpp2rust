@@ -228,8 +228,8 @@ impl DisjointSet {
         }
     }
 }
-impl DefaultConstructible for DisjointSet {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for DisjointSet {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, rank).write(None);
         field!(this, parent).write(None);
         field!(this, n).write(0_i32);
@@ -249,8 +249,8 @@ pub struct Graph {
     #[offset(12)]
     pub E: i32,
 }
-impl DefaultConstructible for Graph {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Graph {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, edges).write(None);
         field!(this, V).write(0_i32);
         field!(this, E).write(0_i32);

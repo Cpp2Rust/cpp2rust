@@ -56,35 +56,60 @@ impl S {
         return (x + 3);
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
-)]
-#[cpp_from(i32, construct, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
     pub data_: i32,
 }
 impl MoveOnly {
-    pub fn construct(this: Ptr<Self>, mut data: i32) {
-        field!(this, data_).write(data);
-    }
     pub fn get(this: Ptr<Self>) -> i32 {
         return this.with(|__s| __s.data_);
     }
 }
-impl MoveConstructible for MoveOnly {
-    fn move_constructor(this: Ptr<Self>, x: Ptr<MoveOnly>) {
+impl ConstructibleFrom<(i32,)> for MoveOnly {
+    fn constructor(this: Ptr<Self>, (mut data,): (i32,)) {
+        field!(this, data_).write(data);
+    }
+}
+impl ConvertibleTo<MoveOnly> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for MoveOnly {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <MoveOnly as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<MoveOnly> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for MoveOnly {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <MoveOnly as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<MoveOnly> for RvalueRef<i32> {}
+impl ConstructibleFrom<(RvalueRef<Self>,)> for MoveOnly {
+    fn constructor(this: Ptr<Self>, (x,): (RvalueRef<MoveOnly>,)) {
+        let x = x.as_pointer();
         field!(this, data_).write(x.with(|__s| __s.data_));
         field!(x, data_).write(0);
     }
 }
+impl MoveConstructible for MoveOnly {}
+impl ConvertibleTo<MoveOnly> for RvalueRef<MoveOnly> {}
 pub fn make_move_only_2(__return: Ptr<MoveOnly>) {
-    MoveOnly::construct(__return.clone(), 4);
+    ConvertibleTo::convert(4, __return.clone());
     return;
 }
 pub fn scale_move_only_3(__return: Ptr<MoveOnly>, x: Ptr<MoveOnly>) {
-    MoveOnly::construct(__return.clone(), (({ MoveOnly::get((x).clone()) }) * 10));
+    ConvertibleTo::convert((({ MoveOnly::get((x).clone()) }) * 10), __return.clone());
     return;
 }
 pub fn main() {
@@ -123,7 +148,10 @@ fn main_0() -> i32 {
         FnPtr::<fn(Ptr<MoveOnly>, Ptr<MoveOnly>)>::new(scale_move_only_3);
     object!(n, MoveOnly, |n| ({
         let _arg0: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-        ConstructFrom::construct_from(_arg0.as_pointer(), Moved(m.as_pointer()));
+        <MoveOnly as ConstructibleFrom<(RvalueRef<MoveOnly>,)>>::constructor(
+            _arg0.as_pointer(),
+            (RvalueRef::bind(m.as_pointer()),),
+        );
         sc.call(Ptr::clone(&n.clone()), _arg0.as_pointer())
     }));
     assert!((({ MoveOnly::get(n.as_pointer(),) }) == 40));

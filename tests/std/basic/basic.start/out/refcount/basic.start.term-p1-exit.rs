@@ -13,23 +13,41 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    ConstructibleFrom,
     DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[constructible_from(i32, construct, value, explicit)]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]
     pub tag: i32,
 }
-impl Tracker {
-    pub fn construct(this: Ptr<Self>, mut tag: i32) {
+impl ConstructibleFrom<(i32,)> for Tracker {
+    fn constructor(this: Ptr<Self>, (mut tag,): (i32,)) {
         field!(this, tag).write(tag);
         printf!(b"construct %d\n", tag);
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Tracker {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <Tracker as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for Tracker {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <Tracker as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
     }
 }
 impl Destructible for Tracker {
@@ -41,7 +59,7 @@ thread_local!(
     pub static global_0: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            Tracker::construct(__v.as_pointer(), 1);
+            <Tracker as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (1,));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -54,14 +72,14 @@ pub fn exit_from_nested_call_1() {
     printf!(b"local static %d\n", {
         (*local_static_2.with(Value::clone).borrow()).tag
     });
-    object!(automatic, Tracker(3));
+    object!(automatic, Tracker, (i32,), (3,));
     libcc2rs::cpp2rust_exit(0);
 }
 thread_local!(
     static local_static_2: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
             let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            Tracker::construct(__v.as_pointer(), 2);
+            <Tracker as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (2,));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {

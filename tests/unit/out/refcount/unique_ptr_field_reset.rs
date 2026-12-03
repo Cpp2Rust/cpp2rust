@@ -40,8 +40,8 @@ impl Holder {
         field_ptr!(this, data).write(p.to_owned_opt());
     }
 }
-impl DefaultConstructible for Holder {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Holder {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, data).write(None);
         field!(this, n).write(0_i32);
     }

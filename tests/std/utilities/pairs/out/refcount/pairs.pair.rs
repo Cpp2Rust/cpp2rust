@@ -85,20 +85,24 @@ pub fn test_2() {
     )));
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
     let converted: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new({
-        let __first: Value<i64> = Rc::new(RefCell::new(<i64>::zero_init()));
-        ConstructibleFrom::constructor(
-            &__first.as_pointer(),
-            (RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),),
+        object!(
+            __first,
+            i64,
+            (RvalueRef<i32>,),
+            (RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),)
         );
-        let __second: Value<Option<Value<i32>>> =
-            Rc::new(RefCell::new(<Option<Value<i32>>>::zero_init()));
-        ConstructibleFrom::constructor(
-            &__second.as_pointer(),
+        object!(
+            __second,
+            Option<Value<i32>>,
+            (RvalueRef<Option<Value<i32>>>,),
             (RvalueRef::<Option<Value<i32>>>::bind(
-                (*source.borrow()).1.as_pointer(),
-            ),),
+                (*source.borrow()).1.as_pointer()
+            ),)
         );
-        (__first, __second)
+        (
+            Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
+            Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
+        )
     }));
     assert!(({ ((*(*converted.borrow()).0.borrow()) == 0_i64) }));
     assert!(({ ({ (*(*converted.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
@@ -116,25 +120,26 @@ pub fn test_3() {
         Rc::new(RefCell::new(None)),
     )));
     {
-        let __first: Value<i64> = Rc::new(RefCell::new(<i64>::zero_init()));
-        ConstructibleFrom::constructor(
-            &__first.as_pointer(),
-            (RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),),
+        object!(
+            __first,
+            i64,
+            (RvalueRef<i32>,),
+            (RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),)
         );
-        let __second: Value<Option<Value<i32>>> =
-            Rc::new(RefCell::new(<Option<Value<i32>>>::zero_init()));
-        ConstructibleFrom::constructor(
-            &__second.as_pointer(),
+        object!(
+            __second,
+            Option<Value<i32>>,
+            (RvalueRef<Option<Value<i32>>>,),
             (RvalueRef::<Option<Value<i32>>>::bind(
-                (*source.borrow()).1.as_pointer(),
-            ),),
+                (*source.borrow()).1.as_pointer()
+            ),)
         );
         MoveAssignable::move_assign(
-            &(*target.borrow()).0.as_pointer(),
+            (*target.borrow()).0.as_pointer(),
             RvalueRef::<i64>::bind(__first.as_pointer()),
         );
         MoveAssignable::move_assign(
-            &(*target.borrow()).1.as_pointer(),
+            (*target.borrow()).1.as_pointer(),
             RvalueRef::<Option<Value<i32>>>::bind(__second.as_pointer()),
         );
     };
@@ -257,7 +262,15 @@ pub fn test_7() {
     )));
     assert!(({ (*to_x.borrow()) == (*to_y.borrow()) }));
     (*y.borrow_mut()) = 5;
-    assert!((*to_x.borrow()) != (*to_y.borrow()));
+    assert!(
+        !(WeaklyEqualityComparableWith::equal(
+            (*to_x.borrow()).0.as_pointer(),
+            (*to_y.borrow()).0.as_pointer()
+        ) && WeaklyEqualityComparableWith::equal(
+            (*to_x.borrow()).1.as_pointer(),
+            (*to_y.borrow()).1.as_pointer()
+        ))
+    );
 }
 pub fn test_8() {
     let x: Value<i32> = Rc::new(RefCell::new(1));

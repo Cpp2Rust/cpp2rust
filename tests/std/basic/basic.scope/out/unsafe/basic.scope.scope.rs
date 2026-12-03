@@ -227,9 +227,9 @@ impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
     }
 }
 impl ConstructibleFromUnsafe<()> for p3_2_const_qualified_member_is_distinct_HasConstOverload {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.plain_calls).write(0);
-        (&raw mut self.const_calls).write(0);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).plain_calls).write(0);
+        (&raw mut (*this).const_calls).write(0);
     }
 }
 impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
@@ -288,8 +288,8 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
 impl ConstructibleFromUnsafe<()>
     for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
 {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.base).write(10);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).base).write(10);
     }
 }
 impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
@@ -320,7 +320,7 @@ pub unsafe fn test_15() {
         let mut __tmp_0: p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload = <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::zero_init();
         assert!(
             ((unsafe {
-                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( &mut (*{ <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload as ConstructibleFromUnsafe<()>>::constructor(&mut __tmp_0, ()) ; & mut __tmp_0 } ) , 2 , )
+                p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload :: pick_2 ( &mut (*{ <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload as ConstructibleFromUnsafe<()>>::constructor(&raw mut __tmp_0, ()) ; & mut __tmp_0 } ) , 2 , )
             }) == (112))
         )
     };
@@ -399,9 +399,9 @@ impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
 impl ConstructibleFromUnsafe<()>
     for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
 {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.plain_calls).write(0);
-        (&raw mut self.const_calls).write(0);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).plain_calls).write(0);
+        (&raw mut (*this).const_calls).write(0);
     }
 }
 impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {

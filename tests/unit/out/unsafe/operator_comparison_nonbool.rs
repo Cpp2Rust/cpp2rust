@@ -168,23 +168,228 @@ impl std::cmp::Eq for Mixed {}
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_into(bool, to_bool)]
 pub struct MyBool {
     pub value: bool,
 }
-impl MyBool {
-    pub unsafe fn construct(this: *mut Self, mut v: bool) {
+impl ConstructibleFromUnsafe<(bool,)> for MyBool {
+    unsafe fn constructor(this: *mut Self, (mut v,): (bool,)) {
         (&raw mut (*this).value).write(v);
     }
-    pub unsafe fn to_bool(this: *const Self) -> bool {
-        return (*this).value;
+}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<bool>>,)> for MyBool {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<bool>>,)) {
+        unsafe {
+            <MyBool as ConstructibleFromUnsafe<(bool,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
     }
 }
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<bool>,)> for MyBool {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<bool>,)) {
+        unsafe {
+            <MyBool as ConstructibleFromUnsafe<(bool,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut bool) {
+        let this = this.as_ptr() as *mut MyBool;
+        to.write((*this).value);
+        return;
+    }
+}
+impl ImplicitConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut i8) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut u8) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut i16) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut u16) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut i32) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut u32) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut i64) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut u64) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut i128) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut u128) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut isize) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<isize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut usize) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<usize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut f32) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<f32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
+impl ConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<MyBool>>> for MyBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<MyBool>>, to: *mut f64) {
+        unsafe {
+            let mut __v: bool = false;
+            MyBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<f64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<MyBool>>> for MyBool {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -207,7 +412,9 @@ impl std::cmp::Ord for Boolish {
                     (*(self as *const Self)).clone(),
                     (*(other as *const Self)).clone(),
                 );
-                MyBool::to_bool((&raw const __cmp))
+                let mut __v: bool = false;
+                MyBool::conversion_function(LvalueRefUnsafe::bind(&raw const __cmp), &raw mut __v);
+                __v
             } {
                 std::cmp::Ordering::Less
             } else if {
@@ -215,7 +422,9 @@ impl std::cmp::Ord for Boolish {
                     (*(other as *const Self)).clone(),
                     (*(self as *const Self)).clone(),
                 );
-                MyBool::to_bool((&raw const __cmp))
+                let mut __v: bool = false;
+                MyBool::conversion_function(LvalueRefUnsafe::bind(&raw const __cmp), &raw mut __v);
+                __v
             } {
                 std::cmp::Ordering::Greater
             } else {
@@ -237,7 +446,9 @@ impl std::cmp::PartialEq for Boolish {
                     (*(self as *const Self)).clone(),
                     (*(other as *const Self)).clone(),
                 );
-                MyBool::to_bool((&raw const __cmp))
+                let mut __v: bool = false;
+                MyBool::conversion_function(LvalueRefUnsafe::bind(&raw const __cmp), &raw mut __v);
+                __v
             }
         }
     }
@@ -246,14 +457,17 @@ impl std::cmp::Eq for Boolish {}
 pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = <MyBool>::zero_init();
-        MyBool::construct(&raw mut __v, ((a.v) == (b.v)));
+        <MyBool as ConstructibleFromUnsafe<(bool,)>>::constructor(
+            &raw mut __v,
+            (((a.v) == (b.v)),),
+        );
         __v
     };
 }
 pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = <MyBool>::zero_init();
-        MyBool::construct(&raw mut __v, ((a.v) < (b.v)));
+        <MyBool as ConstructibleFromUnsafe<(bool,)>>::constructor(&raw mut __v, (((a.v) < (b.v)),));
         __v
     };
 }
@@ -261,29 +475,234 @@ pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     MoveAssignableUnsafe,
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_into(bool, to_bool)]
 pub struct RefBool {
     pub value: bool,
 }
-impl RefBool {
-    pub unsafe fn construct(this: *mut Self, mut v: bool) {
+impl ConstructibleFromUnsafe<(bool,)> for RefBool {
+    unsafe fn constructor(this: *mut Self, (mut v,): (bool,)) {
         (&raw mut (*this).value).write(v);
     }
-    pub unsafe fn to_bool(this: *const Self) -> bool {
-        return (*this).value;
+}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<bool>>,)> for RefBool {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<bool>>,)) {
+        unsafe {
+            <RefBool as ConstructibleFromUnsafe<(bool,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
     }
 }
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<bool>,)> for RefBool {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<bool>,)) {
+        unsafe {
+            <RefBool as ConstructibleFromUnsafe<(bool,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut bool) {
+        let this = this.as_ptr() as *mut RefBool;
+        to.write((*this).value);
+        return;
+    }
+}
+impl ImplicitConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut i8) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut u8) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut i16) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut u16) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut i32) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut u32) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut i64) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut u64) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut i128) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<i128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut u128) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<u128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut isize) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<isize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut usize) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<usize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut f32) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<f32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
+impl ConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<RefBool>>> for RefBool {
+    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<RefBool>>, to: *mut f64) {
+        unsafe {
+            let mut __v: bool = false;
+            RefBool::conversion_function(this, &raw mut __v);
+            <bool as ConversionFunctionUnsafe<f64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl ImplicitConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<RefBool>>> for RefBool {}
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: RefBool = <RefBool>::zero_init();
-        RefBool::construct(&raw mut __v, true);
+        <RefBool as ConstructibleFromUnsafe<(bool,)>>::constructor(&raw mut __v, (true,));
         __v
     }
 });
@@ -410,24 +829,32 @@ unsafe fn main_0() -> i32 {
     );
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
-    assert!(
-        (unsafe {
-            MyBool::to_bool(
-                &(unsafe {
+    assert!({
+        let mut __v: bool = false;
+        MyBool::conversion_function(
+            LvalueRefUnsafe::bind(
+                &mut (unsafe {
                     let _a: Boolish = b1;
                     operator_eq_7(_a, Boolish { v: 1 })
                 }),
-            )
-        })
-    );
+            ),
+            &raw mut __v,
+        );
+        __v
+    });
     assert!(
-        !(unsafe {
-            MyBool::to_bool(
-                &(unsafe {
-                    let _a: Boolish = b2;
-                    operator_lt_6(_a, b1)
-                }),
-            )
+        !({
+            let mut __v: bool = false;
+            MyBool::conversion_function(
+                LvalueRefUnsafe::bind(
+                    &mut (unsafe {
+                        let _a: Boolish = b2;
+                        operator_lt_6(_a, b1)
+                    }),
+                ),
+                &raw mut __v,
+            );
+            __v
         })
     );
     let mut lt: MyBool = (unsafe {
@@ -455,11 +882,14 @@ unsafe fn main_0() -> i32 {
     );
     let mut ri1: RefInt = RefInt { v: 1 };
     let mut ri2: RefInt = RefInt { v: 2 };
-    assert!(
-        (unsafe {
-            RefBool::to_bool(&raw const (*(unsafe { RefInt::operator_eq(&raw const ri1, &ri2) })))
-        })
-    );
+    assert!({
+        let mut __v: bool = false;
+        RefBool::conversion_function(
+            LvalueRefUnsafe::bind((unsafe { RefInt::operator_eq(&raw const ri1, &ri2) })),
+            &raw mut __v,
+        );
+        __v
+    });
     let mut ris: [RefInt; 2] = [RefInt { v: 1 }, RefInt { v: 2 }];
     assert!(
         (({
@@ -479,7 +909,9 @@ impl WeaklyEqualityComparableWithUnsafe for Boolish {
     unsafe fn equal(a: *const Self, b: *const Self) -> bool {
         {
             let __cmp = operator_eq_7((*a).clone(), (*b).clone());
-            MyBool::to_bool((&raw const __cmp))
+            let mut __v: bool = false;
+            MyBool::conversion_function(LvalueRefUnsafe::bind(&raw const __cmp), &raw mut __v);
+            __v
         }
     }
 }
@@ -492,7 +924,9 @@ impl WeaklyEqualityComparableWithUnsafe for RefInt {
     unsafe fn equal(this: *const Self, _a0: *const Self) -> bool {
         {
             let __cmp = RefInt::operator_eq(this, _a0);
-            RefBool::to_bool((__cmp as *const _))
+            let mut __v: bool = false;
+            RefBool::conversion_function(LvalueRefUnsafe::bind(&raw const *__cmp), &raw mut __v);
+            __v
         }
     }
 }

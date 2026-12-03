@@ -292,8 +292,8 @@ impl DisjointSet {
         }
     }
 }
-impl DefaultConstructibleUnsafe for DisjointSet {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for DisjointSet {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).rank).write(None);
         (&raw mut (*this).parent).write(None);
         (&raw mut (*this).n).write(0_i32);
@@ -314,8 +314,8 @@ pub struct Graph {
     pub V: i32,
     pub E: i32,
 }
-impl DefaultConstructibleUnsafe for Graph {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Graph {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).edges).write(None);
         (&raw mut (*this).V).write(0_i32);
         (&raw mut (*this).E).write(0_i32);

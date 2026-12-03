@@ -27,20 +27,24 @@ pub struct Partial {
     #[offset(4)]
     pub keep: i32,
 }
-impl Partial {
-    pub fn construct(this: Ptr<Self>, mut v: i32, mut keep: i32) {
+impl ConstructibleFrom<(i32, i32)> for Partial {
+    fn constructor(this: Ptr<Self>, (mut v, mut keep): (i32, i32)) {
         field!(this, v).write(v);
         field!(this, keep).write(keep);
     }
 }
-impl CopyConstructible for Partial {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Partial>) {
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Partial {
+    fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Partial>>,)) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, keep).write(o.with(|__s| __s.keep));
     }
 }
+impl CopyConstructible for Partial {}
+impl ConvertibleTo<Partial> for LvalueRef<Const<Partial>> {}
 impl CopyAssignable for Partial {
-    fn copy_assign(this: Ptr<Self>, o: Ptr<Partial>) -> Ptr<Partial> {
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Partial>>) -> Ptr<Partial> {
+        let o = o.as_pointer();
         if (this == (o)) {
             return (this).clone();
         }
@@ -67,8 +71,8 @@ impl NonConstAssign {
         return (this).clone();
     }
 }
-impl DefaultConstructible for NonConstAssign {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for NonConstAssign {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, mark).write(0);
     }
 }
@@ -78,7 +82,7 @@ impl Default for NonConstAssign {
             {
                 let __v: Value<NonConstAssign> =
                     Rc::new(RefCell::new(<NonConstAssign>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                <NonConstAssign as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -101,13 +105,14 @@ pub struct RefQualified {
     #[offset(0)]
     pub mark: i32,
 }
-impl DefaultConstructible for RefQualified {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for RefQualified {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, mark).write(0);
     }
 }
 impl CopyAssignable for RefQualified {
-    fn copy_assign(this: Ptr<Self>, o: Ptr<RefQualified>) -> Ptr<RefQualified> {
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<RefQualified>>) -> Ptr<RefQualified> {
+        let o = o.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 1));
         return (this).clone();
     }
@@ -117,7 +122,7 @@ impl Default for RefQualified {
         {
             {
                 let __v: Value<RefQualified> = Rc::new(RefCell::new(<RefQualified>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                <RefQualified as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -157,7 +162,6 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
@@ -166,23 +170,48 @@ thread_local!(
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct CopyCounted {
     #[offset(0)]
     pub v: i32,
 }
-impl CopyCounted {
-    pub fn construct(this: Ptr<Self>, mut v: i32) {
+impl ConstructibleFrom<(i32,)> for CopyCounted {
+    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
         field!(this, v).write(v);
     }
 }
-impl CopyConstructible for CopyCounted {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<CopyCounted>) {
+impl ConvertibleTo<CopyCounted> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for CopyCounted {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <CopyCounted as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<CopyCounted> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for CopyCounted {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <CopyCounted as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<CopyCounted> for RvalueRef<i32> {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for CopyCounted {
+    fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<CopyCounted>>,)) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for CopyCounted {}
+impl ConvertibleTo<CopyCounted> for LvalueRef<Const<CopyCounted>> {}
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
@@ -228,7 +257,11 @@ pub struct ExplicitOperatorCall {
     pub w: Vec<i32>,
 }
 impl CopyAssignable for ExplicitOperatorCall {
-    fn copy_assign(this: Ptr<Self>, o: Ptr<ExplicitOperatorCall>) -> Ptr<ExplicitOperatorCall> {
+    fn copy_assign(
+        this: Ptr<Self>,
+        o: LvalueRef<Const<ExplicitOperatorCall>>,
+    ) -> Ptr<ExplicitOperatorCall> {
+        let o = o.as_pointer();
         match (field_ref!(o, w).as_pointer(),) {
             (__tmp_0,) => field!(this, w).with_mut(|__b0| {
                 (*__b0) = copy_constructed(__tmp_0);
@@ -237,8 +270,8 @@ impl CopyAssignable for ExplicitOperatorCall {
         return (this).clone();
     }
 }
-impl DefaultConstructible for ExplicitOperatorCall {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for ExplicitOperatorCall {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, w).write(Vec::new());
     }
 }
@@ -250,22 +283,17 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
     DefaultInitializable,
     MoveConstructible,
     Swappable,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Swapped {
     #[offset(0)]
     pub v: i32,
 }
 impl Swapped {
-    pub fn construct(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
-    }
     pub fn copy_assign(this: Ptr<Self>, o: Ptr<Swapped>) -> Ptr<Swapped> {
         let mut t: i32 = this.with(|__s| __s.v);
         field!(this, v).write(o.with(|__s| __s.v));
@@ -273,22 +301,53 @@ impl Swapped {
         return (this).clone();
     }
 }
-impl CopyConstructible for Swapped {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Swapped>) {
+impl ConstructibleFrom<(i32,)> for Swapped {
+    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
+        field!(this, v).write(v);
+    }
+}
+impl ConvertibleTo<Swapped> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Swapped {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <Swapped as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<Swapped> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for Swapped {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <Swapped as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<Swapped> for RvalueRef<i32> {}
+impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Swapped {
+    fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Swapped>>,)) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*swap_copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl CopyConstructible for Swapped {}
+impl ConvertibleTo<Swapped> for LvalueRef<Const<Swapped>> {}
 impl CopyAssignable for Swapped {
-    fn copy_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        object!(__o, Swapped, src);
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        object!(__o, Swapped, LvalueRef::bind(src.as_pointer()));
         Swapped::copy_assign(this.clone(), Ptr::clone(&__o.as_pointer()));
         Ptr::clone(&this.clone())
     }
 }
 impl MoveAssignable for Swapped {
-    fn move_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        object!(__o, Swapped, Moved(src));
+    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+        object!(__o, Swapped, RvalueRef::bind(src.as_pointer()));
         Swapped::copy_assign(this.clone(), Ptr::clone(&__o.as_pointer()));
         Ptr::clone(&this.clone())
     }
@@ -333,20 +392,20 @@ impl VoidAssign {
         field!(this, x).write((o.with(|__s| __s.x) + 5));
     }
 }
-impl DefaultConstructible for VoidAssign {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for VoidAssign {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, x).write(0);
     }
 }
 impl CopyAssignable for VoidAssign {
-    fn copy_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        VoidAssign::copy_assign(this.clone(), src);
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        VoidAssign::copy_assign(this.clone(), src.as_pointer());
         Ptr::clone(&this.clone())
     }
 }
 impl MoveAssignable for VoidAssign {
-    fn move_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        VoidAssign::copy_assign(this.clone(), src);
+    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+        VoidAssign::copy_assign(this.clone(), src.as_pointer());
         Ptr::clone(&this.clone())
     }
 }
@@ -355,7 +414,7 @@ impl Default for VoidAssign {
         {
             {
                 let __v: Value<VoidAssign> = Rc::new(RefCell::new(<VoidAssign>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                <VoidAssign as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -382,9 +441,9 @@ pub struct HoldsVoidAssign {
     #[byte_size(4)]
     pub v: VoidAssign,
 }
-impl DefaultConstructible for HoldsVoidAssign {
-    fn default_constructor(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor(field_ptr!(this, v));
+impl ConstructibleFrom<()> for HoldsVoidAssign {
+    fn constructor(this: Ptr<Self>, _: ()) {
+        <VoidAssign as ConstructibleFrom<()>>::constructor(field_ptr!(this, v), ());
     }
 }
 pub fn main() {
@@ -392,9 +451,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(a, Partial(1, 100));
-    object!(b, Partial(2, 200));
-    object!(c, Partial(3, 300));
+    object!(a, Partial, (i32, i32,), (1, 100,));
+    object!(b, Partial, (i32, i32,), (2, 200,));
+    object!(c, Partial, (i32, i32,), (3, 300,));
     assign!(a = b);
     assert!(({ (*a.borrow()).v } == 2) && ({ (*a.borrow()).keep } == 100));
     assert!((assigns_0.with(|rc| *rc.borrow()) == 1));
@@ -405,7 +464,7 @@ fn main_0() -> i32 {
     assert!((assigns_0.with(|rc| *rc.borrow()) == 3));
     ({
         let _o: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-        Partial::construct(_o.as_pointer(), 9, 900);
+        <Partial as ConstructibleFrom<(i32, i32)>>::constructor(_o.as_pointer(), (9, 900));
         assign!(a = _o)
     });
     assert!(({ (*a.borrow()).v } == 9) && ({ (*a.borrow()).keep } == 100));
@@ -420,18 +479,18 @@ fn main_0() -> i32 {
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
         p: {
             let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-            Partial::construct(__v.as_pointer(), 4, 40);
+            <Partial as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (4, 40));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         arr: Box::new([
             {
                 let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-                Partial::construct(__v.as_pointer(), 5, 50);
+                <Partial as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (5, 50));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             {
                 let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-                Partial::construct(__v.as_pointer(), 6, 60);
+                <Partial as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (6, 60));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
         ]),
@@ -459,18 +518,18 @@ fn main_0() -> i32 {
     let h2: Value<Holder> = Rc::new(RefCell::new(Holder {
         p: {
             let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-            Partial::construct(__v.as_pointer(), 7, 70);
+            <Partial as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (7, 70));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         arr: Box::new([
             {
                 let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-                Partial::construct(__v.as_pointer(), 8, 80);
+                <Partial as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (8, 80));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             {
                 let __v: Value<Partial> = Rc::new(RefCell::new(<Partial>::zero_init()));
-                Partial::construct(__v.as_pointer(), 9, 90);
+                <Partial as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (9, 90));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
         ]),
@@ -482,25 +541,25 @@ fn main_0() -> i32 {
             && (array_elem!(h2.as_pointer(), arr, 1).with(|__s| __s.keep) == 90)
     );
     assert!((assigns_0.with(|rc| *rc.borrow()) == 11));
-    object!(cc1, CopyCounted(1));
-    object!(cc2, CopyCounted(2));
+    object!(cc1, CopyCounted, (i32,), (1,));
+    object!(cc2, CopyCounted, (i32,), (2,));
     assign!(cc1 = cc2);
     assert!(({ (*cc1.borrow()).v } == 2));
     let hc1: Value<HasCopyCounted> = Rc::new(RefCell::new(HasCopyCounted {
         c: {
             let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-            CopyCounted::construct(__v.as_pointer(), 1);
+            <CopyCounted as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (1,));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         arr: Box::new([
             {
                 let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-                CopyCounted::construct(__v.as_pointer(), 2);
+                <CopyCounted as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (2,));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             {
                 let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-                CopyCounted::construct(__v.as_pointer(), 3);
+                <CopyCounted as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (3,));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
         ]),
@@ -508,18 +567,18 @@ fn main_0() -> i32 {
     let hc2: Value<HasCopyCounted> = Rc::new(RefCell::new(HasCopyCounted {
         c: {
             let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-            CopyCounted::construct(__v.as_pointer(), 4);
+            <CopyCounted as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (4,));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
         arr: Box::new([
             {
                 let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-                CopyCounted::construct(__v.as_pointer(), 5);
+                <CopyCounted as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (5,));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
             {
                 let __v: Value<CopyCounted> = Rc::new(RefCell::new(<CopyCounted>::zero_init()));
-                CopyCounted::construct(__v.as_pointer(), 6);
+                <CopyCounted as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (6,));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             },
         ]),
@@ -548,25 +607,28 @@ fn main_0() -> i32 {
                 && ((*e1.borrow()).w.len() == 1_usize)
         })
     );
-    object!(sw1, Swapped(1));
-    object!(sw2, Swapped(2));
+    object!(sw1, Swapped, (i32,), (1,));
+    object!(sw2, Swapped, (i32,), (2,));
     ({
         let _o: Value<Swapped> = Rc::new(RefCell::new(<Swapped>::zero_init()));
-        ConstructFrom::construct_from(_o.as_pointer(), sw2.as_pointer());
+        <Swapped as ConstructibleFrom<(LvalueRef<Const<Swapped>>,)>>::constructor(
+            _o.as_pointer(),
+            (LvalueRef::bind(sw2.as_pointer()),),
+        );
         Swapped::copy_assign(sw1.as_pointer(), _o.as_pointer())
     });
     assert!(({ (*sw1.borrow()).v } == 2) && (swap_copies_2.with(|rc| *rc.borrow()) == 1));
     let hs1: Value<HoldsSwapped> = Rc::new(RefCell::new(HoldsSwapped {
         s: {
             let __v: Value<Swapped> = Rc::new(RefCell::new(<Swapped>::zero_init()));
-            Swapped::construct(__v.as_pointer(), 3);
+            <Swapped as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (3,));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     }));
     let hs2: Value<HoldsSwapped> = Rc::new(RefCell::new(HoldsSwapped {
         s: {
             let __v: Value<Swapped> = Rc::new(RefCell::new(<Swapped>::zero_init()));
-            Swapped::construct(__v.as_pointer(), 4);
+            <Swapped as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (4,));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     }));

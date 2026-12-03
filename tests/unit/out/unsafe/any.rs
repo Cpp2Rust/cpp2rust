@@ -21,8 +21,8 @@ pub struct Point {
     pub x: i32,
     pub y: i32,
 }
-impl Point {
-    pub unsafe fn construct(this: *mut Self, mut x: i32, mut y: i32) {
+impl ConstructibleFromUnsafe<(i32, i32)> for Point {
+    unsafe fn constructor(this: *mut Self, (mut x, mut y): (i32, i32)) {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
     }
@@ -36,7 +36,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
         let mut __v: Point = <Point>::zero_init();
-        Point::construct(&raw mut __v, 3, 4);
+        <Point as ConstructibleFromUnsafe<(i32, i32)>>::constructor(&raw mut __v, (3, 4));
         __v
     }));
     assert!(a.is_some());
@@ -65,7 +65,7 @@ unsafe fn main_0() -> i32 {
     let q: *mut Point = {
         a = Some(Box::new({
             let mut __v: Point = <Point>::zero_init();
-            Point::construct(&raw mut __v, 5, 6);
+            <Point as ConstructibleFromUnsafe<(i32, i32)>>::constructor(&raw mut __v, (5, 6));
             __v
         }));
         a.as_mut().unwrap().downcast_mut::<Point>().unwrap()

@@ -42,19 +42,20 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFromUnsafe<()> for LifetimeTracked {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.uses).write(0);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for LifetimeTracked {
-    unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
+    unsafe fn constructor(this: *mut Self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
-        (&raw mut self.uses).write(0);
+        (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
     }
 }
 impl CopyConstructibleUnsafe for LifetimeTracked {}
+impl ConvertibleToUnsafe<LifetimeTracked> for LvalueRefUnsafe<Const<LifetimeTracked>> {}
 impl DestructibleUnsafe for LifetimeTracked {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)).prefix_inc();
@@ -71,7 +72,6 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
@@ -91,17 +91,435 @@ impl
         this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
         to: *mut i32,
     ) {
-        let this = unsafe {
-            &*(this.as_ptr()
-                as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt)
-        };
-        to.write(this.value);
+        let this =
+            this.as_ptr() as *mut p2_condition_variable_lives_for_whole_statement_ConvertsToInt;
+        to.write((*this).value);
         return;
     }
 }
 impl
     ImplicitConversionFunctionUnsafe<
         i32,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        bool,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut bool,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<bool>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        bool,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        i8,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut i8,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<i8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        i8,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        u8,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut u8,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<u8>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        u8,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        i16,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut i16,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<i16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        i16,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        u16,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut u16,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<u16>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        u16,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        u32,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut u32,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<u32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        u32,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        i64,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut i64,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<i64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        i64,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        u64,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut u64,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<u64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        u64,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        i128,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut i128,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<i128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        i128,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        u128,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut u128,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<u128>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        u128,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        isize,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut isize,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<isize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        isize,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        usize,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut usize,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<usize>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        usize,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        f32,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut f32,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<f32>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        f32,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+}
+impl
+    ConversionFunctionUnsafe<
+        f64,
+        LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    unsafe fn conversion_function(
+        this: LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        to: *mut f64,
+    ) {
+        unsafe {
+            let mut __v: i32 = 0_i32;
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(
+                this,
+                &raw mut __v,
+            );
+            <i32 as ConversionFunctionUnsafe<f64>>::conversion_function(
+                LvalueRefUnsafe::bind(&raw const __v),
+                to,
+            );
+        }
+    }
+}
+impl
+    ImplicitConversionFunctionUnsafe<
+        f64,
         LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
     > for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
 {
@@ -122,7 +540,7 @@ pub unsafe fn test_7() {
             match {
                 {
                     let mut __v: i32 = 0_i32;
-                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(LvalueRefUnsafe::bind(& mut selector ), &mut __v);
+                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(LvalueRefUnsafe::bind(& mut selector ), &raw mut __v);
                     __v
                 }
             } {

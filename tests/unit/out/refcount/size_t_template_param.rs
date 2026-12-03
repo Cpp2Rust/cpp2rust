@@ -18,22 +18,43 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(Ptr< u64 > , construct, value)]
 #[byte_size(8)]
 pub struct PtrCtor_unsigned_long_ {
     #[offset(0)]
     pub v: u64,
 }
-impl PtrCtor_unsigned_long_ {
-    pub fn construct(this: Ptr<Self>, mut p: Ptr<u64>) {
+impl ConstructibleFrom<(Ptr<u64>,)> for PtrCtor_unsigned_long_ {
+    fn constructor(this: Ptr<Self>, (mut p,): (Ptr<u64>,)) {
         field!(this, v).write((elem!(p, 1).read()));
     }
 }
+impl ConvertibleTo<PtrCtor_unsigned_long_> for Ptr<u64> {}
+impl ConstructibleFrom<(LvalueRef<Const<Ptr<u64>>>,)> for PtrCtor_unsigned_long_ {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Ptr<u64>>>,)) {
+        {
+            <PtrCtor_unsigned_long_ as ConstructibleFrom<(Ptr<u64>,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<PtrCtor_unsigned_long_> for LvalueRef<Const<Ptr<u64>>> {}
+impl ConstructibleFrom<(RvalueRef<Ptr<u64>>,)> for PtrCtor_unsigned_long_ {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Ptr<u64>>,)) {
+        {
+            <PtrCtor_unsigned_long_ as ConstructibleFrom<(Ptr<u64>,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<PtrCtor_unsigned_long_> for RvalueRef<Ptr<u64>> {}
 #[derive(
     Copy,
     Clone,
@@ -42,22 +63,33 @@ impl PtrCtor_unsigned_long_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(u64, construct, ptr)]
 #[byte_size(8)]
 pub struct RefCtor_unsigned_long_ {
     #[offset(0)]
     pub v: u64,
 }
-impl RefCtor_unsigned_long_ {
-    pub fn construct(this: Ptr<Self>, x: Ptr<u64>) {
+impl ConstructibleFrom<(LvalueRef<Const<u64>>,)> for RefCtor_unsigned_long_ {
+    fn constructor(this: Ptr<Self>, (x,): (LvalueRef<Const<u64>>,)) {
+        let x = x.as_pointer();
         field!(this, v).write((x.read()).wrapping_add(1_u64));
     }
 }
+impl ConvertibleTo<RefCtor_unsigned_long_> for LvalueRef<Const<u64>> {}
+impl ConstructibleFrom<(RvalueRef<u64>,)> for RefCtor_unsigned_long_ {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<u64>,)) {
+        {
+            <RefCtor_unsigned_long_ as ConstructibleFrom<(LvalueRef<Const<u64>>,)>>::constructor(
+                this,
+                (src.into(),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<RefCtor_unsigned_long_> for RvalueRef<u64> {}
 pub fn neg_ll_1() -> i64 {
     return -9000000_i64;
 }
@@ -78,13 +110,17 @@ fn main_0() -> i32 {
     let a2: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::new([4_usize, 5_usize])));
     object!(
         pc,
-        PtrCtor_unsigned_long_((a2.decay()).reinterpret_cast::<u64>())
+        PtrCtor_unsigned_long_,
+        (Ptr<u64>,),
+        ((a2.decay()).reinterpret_cast::<u64>(),)
     );
     assert!(({ (*pc.borrow()).v } == 5_u64));
     let v1: Value<usize> = Rc::new(RefCell::new(6_usize));
     object!(
         rc,
-        RefCtor_unsigned_long_((v1.as_pointer()).reinterpret_cast::<u64>())
+        RefCtor_unsigned_long_,
+        (LvalueRef<Const<u64>>,),
+        (LvalueRef::bind((v1.as_pointer()).reinterpret_cast::<u64>()),)
     );
     assert!(({ (*rc.borrow()).v } == 7_u64));
     assert!((({ neg_ll_1() }) == (-9000000_i32 as i64)));

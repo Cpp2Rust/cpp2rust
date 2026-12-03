@@ -10,33 +10,61 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut made_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
-)]
-#[cpp_from(i32, construct, value)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default)]
 pub struct Key {
     pub k: i32,
 }
 impl Key {
-    pub unsafe fn construct(this: *mut Self, mut k: i32) {
-        (&raw mut (*this).k).write(k);
-    }
     pub unsafe fn operator_lt(this: *const Self, o: *const Key) -> bool {
         return (((*this).k) < ((*o).k));
     }
 }
-impl CopyConstructibleUnsafe for Key {
-    unsafe fn copy_constructor(this: *mut Self, o: *const Key) {
+impl ConstructibleFromUnsafe<(i32,)> for Key {
+    unsafe fn constructor(this: *mut Self, (mut k,): (i32,)) {
+        (&raw mut (*this).k).write(k);
+    }
+}
+impl ConvertibleToUnsafe<Key> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Key {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <Key as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<Key> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Key {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <Key as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<Key> for RvalueRefUnsafe<i32> {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Key {
+    unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<Key>>,)) {
+        let o = (o.as_ptr() as *const Key);
         (&raw mut (*this).k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl MoveConstructibleUnsafe for Key {
-    unsafe fn move_constructor(this: *mut Self, o: *mut Key) {
+impl CopyConstructibleUnsafe for Key {}
+impl ConvertibleToUnsafe<Key> for LvalueRefUnsafe<Const<Key>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Key {
+    unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<Key>,)) {
+        let o = (o.as_ptr() as *mut Key);
         (&raw mut (*this).k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
+impl MoveConstructibleUnsafe for Key {}
+impl ConvertibleToUnsafe<Key> for RvalueRefUnsafe<Key> {}
 impl std::cmp::Ord for Key {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
@@ -66,7 +94,7 @@ impl std::cmp::PartialEq for Key {
 impl std::cmp::Eq for Key {}
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
-    Key::construct(__return, k);
+    <Key as ConstructibleFromUnsafe<(i32,)>>::constructor(__return, (k,));
     return;
 }
 pub fn main() {
@@ -78,9 +106,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut ok: bool = true;
     let mut m: UnsafeMap<Key, (Key, i32)> = UnsafeMap::new();
-    object_unsafe!(a, Key(1));
-    object_unsafe!(b, Key(2));
-    object_unsafe!(c, Key(3));
+    object_unsafe!(a, Key, (i32,), (1,));
+    object_unsafe!(b, Key, (i32,), (2,));
+    object_unsafe!(c, Key, (i32,), (3,));
     (*m.subscript(&a, || 0_i32)) = 10;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1)) as i32))
@@ -141,7 +169,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_5: Key = <Key>::zero_init();
         (*match (({
-            Key::construct(&raw mut __tmp_5, 0);
+            <Key as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __tmp_5, (0,));
             &mut __tmp_5
         } as *mut Key),)
         {

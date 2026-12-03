@@ -7,29 +7,49 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
-)]
-#[cpp_from(i32, construct_1, value)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct A {
     pub v: i32,
 }
-impl A {
-    pub unsafe fn construct_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
-    }
-}
-impl DefaultConstructibleUnsafe for A {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for A {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).v).write(1);
     }
 }
+impl ConstructibleFromUnsafe<(i32,)> for A {
+    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+        (&raw mut (*this).v).write(v);
+    }
+}
+impl ConvertibleToUnsafe<A> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for A {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <A as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<A> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for A {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <A as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<A> for RvalueRefUnsafe<i32> {}
 impl Default for A {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: A = <A>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <A as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             }
         }
@@ -40,8 +60,8 @@ impl Default for A {
 pub struct B {
     pub v: i32,
 }
-impl DefaultConstructibleUnsafe for B {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for B {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).v).write(2);
     }
 }
@@ -50,7 +70,7 @@ impl Default for B {
         unsafe {
             {
                 let mut __v: B = <B>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <B as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             }
         }
@@ -63,20 +83,41 @@ impl Default for B {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
 pub struct NoDefault {
     pub v: i32,
 }
-impl NoDefault {
-    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for NoDefault {
+    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
         (&raw mut (*this).v).write(v);
     }
 }
+impl ConvertibleToUnsafe<NoDefault> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for NoDefault {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <NoDefault as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<NoDefault> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for NoDefault {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <NoDefault as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<NoDefault> for RvalueRefUnsafe<i32> {}
 pub unsafe fn used_0(mut x: A) -> i32 {
     return x.v;
 }
@@ -96,23 +137,46 @@ pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
 pub struct S_NoDefault_ {
     pub v: i32,
 }
 impl S_NoDefault_ {
-    pub unsafe fn construct(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
-    }
     pub unsafe fn get(this: *const Self, mut t: NoDefault) -> i32 {
         return (((*this).v) + (t.v));
     }
 }
+impl ConstructibleFromUnsafe<(i32,)> for S_NoDefault_ {
+    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+        (&raw mut (*this).v).write(v);
+    }
+}
+impl ConvertibleToUnsafe<S_NoDefault_> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for S_NoDefault_ {
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
+        unsafe {
+            <S_NoDefault_ as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<S_NoDefault_> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for S_NoDefault_ {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <S_NoDefault_ as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<S_NoDefault_> for RvalueRefUnsafe<i32> {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -124,7 +188,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_0({
                 let mut __v: A = <A>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <A as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             })
         }) == (1))
@@ -133,7 +197,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_0({
                 let mut __v: A = <A>::zero_init();
-                A::construct_1(&raw mut __v, 5);
+                <A as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (5,));
                 __v
             })
         }) == (5))
@@ -142,7 +206,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_1({
                 let mut __v: B = <B>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                <B as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
                 __v
             })
         }) == (2))
@@ -152,7 +216,7 @@ unsafe fn main_0() -> i32 {
             scaled_2(
                 {
                     let mut __v: A = <A>::zero_init();
-                    A::construct_1(&raw mut __v, 3);
+                    <A as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (3,));
                     __v
                 },
                 (::std::mem::size_of::<A>() as i32),
@@ -164,7 +228,7 @@ unsafe fn main_0() -> i32 {
             scaled_2(
                 {
                     let mut __v: A = <A>::zero_init();
-                    A::construct_1(&raw mut __v, 3);
+                    <A as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (3,));
                     __v
                 },
                 2,
@@ -175,17 +239,17 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             always_given_3({
                 let mut __v: NoDefault = <NoDefault>::zero_init();
-                NoDefault::construct(&raw mut __v, 3);
+                <NoDefault as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (3,));
                 __v
             })
         }) == (3))
     );
-    object_unsafe!(s, S_NoDefault_(1));
+    object_unsafe!(s, S_NoDefault_, (i32,), (1,));
     assert!(
         ((unsafe {
             S_NoDefault_::get(&raw const s, {
                 let mut __v: NoDefault = <NoDefault>::zero_init();
-                NoDefault::construct(&raw mut __v, 4);
+                <NoDefault as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (4,));
                 __v
             })
         }) == (5))

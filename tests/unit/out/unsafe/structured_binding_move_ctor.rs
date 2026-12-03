@@ -14,21 +14,25 @@ pub struct Movable {
     pub x: i32,
     pub y: i32,
 }
-impl Movable {
-    pub unsafe fn construct(this: *mut Self, mut x: i32, mut y: i32) {
+impl ConstructibleFromUnsafe<(i32, i32)> for Movable {
+    unsafe fn constructor(this: *mut Self, (mut x, mut y): (i32, i32)) {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
     }
 }
-impl CopyConstructibleUnsafe for Movable {
-    unsafe fn copy_constructor(this: *mut Self, other: *const Movable) {
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Movable {
+    unsafe fn constructor(this: *mut Self, (other,): (LvalueRefUnsafe<Const<Movable>>,)) {
+        let other = (other.as_ptr() as *const Movable);
         (&raw mut (*this).x).write((*other).x);
         (&raw mut (*this).y).write((*other).y);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-impl MoveConstructibleUnsafe for Movable {
-    unsafe fn move_constructor(this: *mut Self, other: *mut Movable) {
+impl CopyConstructibleUnsafe for Movable {}
+impl ConvertibleToUnsafe<Movable> for LvalueRefUnsafe<Const<Movable>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Movable {
+    unsafe fn constructor(this: *mut Self, (other,): (RvalueRefUnsafe<Movable>,)) {
+        let other = (other.as_ptr() as *mut Movable);
         (&raw mut (*this).x).write((*other).x);
         (&raw mut (*this).y).write((*other).y);
         (*other).x = 0;
@@ -36,6 +40,8 @@ impl MoveConstructibleUnsafe for Movable {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
+impl MoveConstructibleUnsafe for Movable {}
+impl ConvertibleToUnsafe<Movable> for RvalueRefUnsafe<Movable> {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -62,8 +68,8 @@ impl Holder {
         return;
     }
 }
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for Holder {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).xs).write(Vec::new());
         (&raw mut (*this).ys).write(Vec::new());
     }
@@ -75,10 +81,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(m, Movable(3, 4));
+    object_unsafe!(m, Movable, (i32, i32,), (3, 4,));
     let mut __decomp_2: Movable = {
         let mut __v: Movable = <Movable>::zero_init();
-        ConstructFromUnsafe::construct_from(&raw mut __v, Moved(&mut m));
+        ConvertibleToUnsafe::convert(<RvalueRefUnsafe<Movable>>::bind(&mut m), &raw mut __v);
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));

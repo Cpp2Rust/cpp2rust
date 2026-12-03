@@ -65,8 +65,8 @@ impl p9_static_member_hides_namespace_variable_HasStaticStep {
     }
 }
 impl ConstructibleFromUnsafe<()> for p9_static_member_hides_namespace_variable_HasStaticStep {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.total).write(1);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).total).write(1);
     }
 }
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
@@ -112,28 +112,47 @@ pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return (((first) * (100)) + (second));
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    ConstructibleFromUnsafe,
-    TriviallyCopyableUnsafe,
-)]
-#[constructible_from(i32, construct, value)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct p9_evaluated_each_time_called_Widget {
     pub id: i32,
 }
-impl p9_evaluated_each_time_called_Widget {
-    pub unsafe fn construct(this: *mut Self, mut id: i32) {
+impl ConstructibleFromUnsafe<(i32,)> for p9_evaluated_each_time_called_Widget {
+    unsafe fn constructor(this: *mut Self, (mut id,): (i32,)) {
         (&raw mut (*this).id).write(id);
     }
 }
-impl ConstructibleFromUnsafe<()> for p9_evaluated_each_time_called_Widget {
-    unsafe fn constructor(&mut self, _: ()) {
+impl ConvertibleToUnsafe<p9_evaluated_each_time_called_Widget> for i32 {}
+impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)>
+    for p9_evaluated_each_time_called_Widget
+{
+    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
         unsafe {
-            p9_evaluated_each_time_called_Widget::construct(this, (unsafe { count_default_13() }));
+            <p9_evaluated_each_time_called_Widget as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (copy_constructed_unsafe(src.as_const_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<p9_evaluated_each_time_called_Widget> for LvalueRefUnsafe<Const<i32>> {}
+impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for p9_evaluated_each_time_called_Widget {
+    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
+        unsafe {
+            <p9_evaluated_each_time_called_Widget as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                (move_constructed_unsafe(src.as_ptr()),),
+            )
+        }
+    }
+}
+impl ConvertibleToUnsafe<p9_evaluated_each_time_called_Widget> for RvalueRefUnsafe<i32> {}
+impl ConstructibleFromUnsafe<()> for p9_evaluated_each_time_called_Widget {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        unsafe {
+            <p9_evaluated_each_time_called_Widget as ConstructibleFromUnsafe<(i32,)>>::constructor(
+                this,
+                ((unsafe { count_default_13() }),),
+            );
         }
     }
 }
@@ -143,10 +162,7 @@ impl Default for p9_evaluated_each_time_called_Widget {
             {
                 let mut __v: p9_evaluated_each_time_called_Widget =
                     <p9_evaluated_each_time_called_Widget>::zero_init();
-                p9_evaluated_each_time_called_Widget::construct(
-                    &raw mut __v,
-                    (unsafe { count_default_13() }),
-                );
+                <p9_evaluated_each_time_called_Widget as ConstructibleFromUnsafe<(i32 ,)>>::constructor(&raw mut __v, (( unsafe { count_default_13 ( ) } ) ,)) ;
                 __v
             }
         }
@@ -173,8 +189,8 @@ impl p9_evaluated_each_time_called_Account {
     }
 }
 impl ConstructibleFromUnsafe<()> for p9_evaluated_each_time_called_Account {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.balance).write(0);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).balance).write(0);
     }
 }
 impl Default for p9_evaluated_each_time_called_Account {
@@ -196,12 +212,16 @@ pub unsafe fn test_17() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (3)));
     object_unsafe!(
         a,
-        p9_evaluated_each_time_called_Widget((unsafe { count_default_13() }))
+        p9_evaluated_each_time_called_Widget,
+        (i32,),
+        ((unsafe { count_default_13() }),)
     );
-    object_unsafe!(b, p9_evaluated_each_time_called_Widget(40));
+    object_unsafe!(b, p9_evaluated_each_time_called_Widget, (i32,), (40,));
     object_unsafe!(
         c,
-        p9_evaluated_each_time_called_Widget((unsafe { count_default_13() }))
+        p9_evaluated_each_time_called_Widget,
+        (i32,),
+        ((unsafe { count_default_13() }),)
     );
     assert!(((a.id) == (4)));
     assert!(((b.id) == (40)));

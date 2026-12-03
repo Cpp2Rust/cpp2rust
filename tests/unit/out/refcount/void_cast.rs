@@ -27,8 +27,8 @@ pub struct NonTrivial {
     #[byte_size(24)]
     pub data: Vec<i32>,
 }
-impl DefaultConstructible for NonTrivial {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for NonTrivial {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, data).write(Vec::new());
     }
 }
@@ -68,8 +68,8 @@ pub struct NonCopyable {
     #[byte_size(8)]
     pub value: Option<Value<i32>>,
 }
-impl DefaultConstructible for NonCopyable {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for NonCopyable {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, value).write(None);
     }
 }

@@ -21,8 +21,8 @@ pub struct S {
     pub a: i32,
     pub b: i32,
 }
-impl S {
-    pub unsafe fn construct(this: *mut Self, mut a: i32, mut b: i32) {
+impl ConstructibleFromUnsafe<(i32, i32)> for S {
+    unsafe fn constructor(this: *mut Self, (mut a, mut b): (i32, i32)) {
         (&raw mut (*this).a).write(a);
         (&raw mut (*this).b).write(b);
     }
@@ -34,7 +34,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(s1, S(1, 2));
+    object_unsafe!(s1, S, (i32, i32,), (1, 2,));
     let s2: *mut S = &mut s1;
     assert!((((*s2).a) == (1)));
     assert!((((*s2).b) == (2)));

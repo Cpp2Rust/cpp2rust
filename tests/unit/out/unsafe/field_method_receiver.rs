@@ -62,8 +62,8 @@ impl S {
         });
     }
 }
-impl DefaultConstructibleUnsafe for S {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructibleFromUnsafe<()> for S {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         (&raw mut (*this).tag).write(0_i32);
         (&raw mut (*this).c).write(<Counter>::default());
         (&raw mut (*this).arr).write([<Counter>::default(); 2]);

@@ -47,8 +47,8 @@ pub struct Foo {
     #[byte_size(24)]
     pub b: Vec<i32>,
 }
-impl DefaultConstructible for Foo {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Foo {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, a).write(Vec::new());
         field!(this, b).write(Vec::new());
     }
@@ -61,22 +61,43 @@ impl DefaultConstructible for Foo {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Wrapped {
     #[offset(0)]
     pub v: i32,
 }
-impl Wrapped {
-    pub fn construct(this: Ptr<Self>, mut v: i32) {
+impl ConstructibleFrom<(i32,)> for Wrapped {
+    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
         field!(this, v).write(v);
     }
 }
+impl ConvertibleTo<Wrapped> for i32 {}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Wrapped {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
+        {
+            <Wrapped as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<Wrapped> for LvalueRef<Const<i32>> {}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for Wrapped {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
+        {
+            <Wrapped as ConstructibleFrom<(i32,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<Wrapped> for RvalueRef<i32> {}
 pub fn exchange_1(x: Ptr<Vec<i32>>, y: Ptr<Vec<i32>>) {
     x.swap_with(&(y).clone(), |__v| __v.with_mut(std::mem::take));
 }
@@ -183,15 +204,23 @@ fn main_0() -> i32 {
     {
         let mut __tmp_10 = { <RandomAccessIterator<i32>>::from(v2.decay().begin()) };
         let start_idx = __tmp_10.index();
-        let mut temp_vec: Vec<i32> = Vec::new();
+        let temp_vec: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().begin()));
         let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().end()));
         while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            temp_vec.push((__it.borrow().iter_deref().read()));
+            let __i = temp_vec.borrow().len();
+            temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
+            ConstructibleFrom::constructor(
+                temp_vec.as_pointer().decay().offset(__i),
+                (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+            );
             __it.borrow_mut().iter_inc();
         }
         v2.as_pointer().with_mut(|v: &mut Vec<i32>| {
-            v.splice(start_idx..start_idx, temp_vec);
+            v.splice(
+                start_idx..start_idx,
+                Rc::try_unwrap(temp_vec).ok().unwrap().into_inner(),
+            );
         });
         (__tmp_10).clone()
     };
@@ -689,15 +718,23 @@ fn main_0() -> i32 {
             let mut __tmp_27 =
                 { <RandomAccessIterator<i64>>::from(longs.decay().begin().iter_add(1_isize)) };
             let start_idx = __tmp_27.index();
-            let mut temp_vec: Vec<i64> = Vec::new();
+            let temp_vec: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
             while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-                temp_vec.push(((__it.borrow().iter_deref().read()) as i64));
+                let __i = temp_vec.borrow().len();
+                temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
+                ConstructibleFrom::constructor(
+                    temp_vec.as_pointer().decay().offset(__i),
+                    (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                );
                 __it.borrow_mut().iter_inc();
             }
             longs.as_pointer().with_mut(|v: &mut Vec<i64>| {
-                v.splice(start_idx..start_idx, temp_vec);
+                v.splice(
+                    start_idx..start_idx,
+                    Rc::try_unwrap(temp_vec).ok().unwrap().into_inner(),
+                );
             });
             (__tmp_27).clone()
         }));
@@ -713,17 +750,25 @@ fn main_0() -> i32 {
         {
             let mut __tmp_28 = { <RandomAccessIterator<i64>>::from(longs.decay().end()) };
             let start_idx = __tmp_28.index();
-            let mut temp_vec: Vec<i64> = Vec::new();
+            let temp_vec: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().begin()));
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
             while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-                temp_vec.push(((__it.borrow().iter_deref().read()) as i64));
+                let __i = temp_vec.borrow().len();
+                temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
+                ConstructibleFrom::constructor(
+                    temp_vec.as_pointer().decay().offset(__i),
+                    (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                );
                 __it.borrow_mut().iter_inc();
             }
             longs.as_pointer().with_mut(|v: &mut Vec<i64>| {
-                v.splice(start_idx..start_idx, temp_vec);
+                v.splice(
+                    start_idx..start_idx,
+                    Rc::try_unwrap(temp_vec).ok().unwrap().into_inner(),
+                );
             });
             (__tmp_28).clone()
         };
@@ -734,15 +779,23 @@ fn main_0() -> i32 {
         {
             let mut __tmp_29 = { <RandomAccessIterator<f64>>::from(doubles.decay().begin()) };
             let start_idx = __tmp_29.index();
-            let mut temp_vec: Vec<f64> = Vec::new();
+            let temp_vec: Value<Vec<f64>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((2) as isize)));
             while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-                temp_vec.push(((__it.borrow().iter_deref().read()) as f64));
+                let __i = temp_vec.borrow().len();
+                temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
+                ConstructibleFrom::constructor(
+                    temp_vec.as_pointer().decay().offset(__i),
+                    (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                );
                 __it.borrow_mut().iter_inc();
             }
             doubles.as_pointer().with_mut(|v: &mut Vec<f64>| {
-                v.splice(start_idx..start_idx, temp_vec);
+                v.splice(
+                    start_idx..start_idx,
+                    Rc::try_unwrap(temp_vec).ok().unwrap().into_inner(),
+                );
             });
             (__tmp_29).clone()
         };
@@ -756,17 +809,23 @@ fn main_0() -> i32 {
         {
             let mut __tmp_30 = { <RandomAccessIterator<Wrapped>>::from(wrapped.decay().begin()) };
             let start_idx = __tmp_30.index();
-            let mut temp_vec: Vec<Wrapped> = Vec::new();
+            let temp_vec: Value<Vec<Wrapped>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
             while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-                temp_vec.push(<Wrapped as CppFrom<i32>>::cpp_from(
-                    __it.borrow().iter_deref(),
-                ));
+                let __i = temp_vec.borrow().len();
+                temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
+                ConstructibleFrom::constructor(
+                    temp_vec.as_pointer().decay().offset(__i),
+                    (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                );
                 __it.borrow_mut().iter_inc();
             }
             wrapped.as_pointer().with_mut(|v: &mut Vec<Wrapped>| {
-                v.splice(start_idx..start_idx, temp_vec);
+                v.splice(
+                    start_idx..start_idx,
+                    Rc::try_unwrap(temp_vec).ok().unwrap().into_inner(),
+                );
             });
             (__tmp_30).clone()
         };
@@ -780,17 +839,25 @@ fn main_0() -> i32 {
         {
             let mut __tmp_31 = { <RandomAccessIterator<i32>>::from(same.decay().begin()) };
             let start_idx = __tmp_31.index();
-            let mut temp_vec: Vec<i32> = Vec::new();
+            let temp_vec: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().begin()));
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
             while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-                temp_vec.push((__it.borrow().iter_deref().read()));
+                let __i = temp_vec.borrow().len();
+                temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
+                ConstructibleFrom::constructor(
+                    temp_vec.as_pointer().decay().offset(__i),
+                    (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                );
                 __it.borrow_mut().iter_inc();
             }
             same.as_pointer().with_mut(|v: &mut Vec<i32>| {
-                v.splice(start_idx..start_idx, temp_vec);
+                v.splice(
+                    start_idx..start_idx,
+                    Rc::try_unwrap(temp_vec).ok().unwrap().into_inner(),
+                );
             });
             (__tmp_31).clone()
         };

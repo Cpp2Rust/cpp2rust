@@ -23,8 +23,8 @@ impl p1_member_hides_namespace_variable_HasBalance {
     }
 }
 impl ConstructibleFromUnsafe<()> for p1_member_hides_namespace_variable_HasBalance {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.balance).write(7);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).balance).write(7);
     }
 }
 impl Default for p1_member_hides_namespace_variable_HasBalance {
@@ -55,8 +55,8 @@ pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub held: i32,
 }
 impl ConstructibleFromUnsafe<()> for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    unsafe fn constructor(&mut self, _: ()) {
-        (&raw mut self.held).write(1);
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        (&raw mut (*this).held).write(1);
     }
 }
 impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {

@@ -26,8 +26,8 @@ pub struct Outer {
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
-impl DefaultConstructible for Outer {
-    fn default_constructor(this: Ptr<Self>) {
+impl ConstructibleFrom<()> for Outer {
+    fn constructor(this: Ptr<Self>, _: ()) {
         field!(this, values).write(Vec::new());
     }
 }
@@ -45,22 +45,33 @@ pub fn make_0(__return: Ptr<Outer>) {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(Vec<i32 > , construct, ptr)]
 #[byte_size(4)]
 pub struct H {
     #[offset(0)]
     pub last: i32,
 }
-impl H {
-    pub fn construct(this: Ptr<Self>, values: Ptr<Vec<i32>>) {
+impl ConstructibleFrom<(LvalueRef<Const<Vec<i32>>>,)> for H {
+    fn constructor(this: Ptr<Self>, (values,): (LvalueRef<Const<Vec<i32>>>,)) {
+        let values = values.as_pointer();
         field!(this, last).write((index!(values, 3_usize).read()));
     }
 }
+impl ConvertibleTo<H> for LvalueRef<Const<Vec<i32>>> {}
+impl ConstructibleFrom<(RvalueRef<Vec<i32>>,)> for H {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Vec<i32>>,)) {
+        {
+            <H as ConstructibleFrom<(LvalueRef<Const<Vec<i32>>>,)>>::constructor(
+                this,
+                (src.into(),),
+            )
+        }
+    }
+}
+impl ConvertibleTo<H> for RvalueRef<Vec<i32>> {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -68,14 +79,16 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(h, H, |h| {
         let __tmp_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-        H::construct(
+        <H as ConstructibleFrom<(LvalueRef<Const<Vec<i32>>>,)>>::constructor(
             h.clone(),
-            (match {
-                ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
-                __tmp_1.as_pointer()
-            } {
-                __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
-            }),
+            (LvalueRef::bind(
+                (match {
+                    ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
+                    __tmp_1.as_pointer()
+                } {
+                    __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+                }),
+            ),),
         )
     });
     printf!(b"%d\n", { (*h.borrow()).last });

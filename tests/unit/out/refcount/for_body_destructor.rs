@@ -24,14 +24,184 @@ pub struct Guard {
     #[offset(0)]
     pub digit: i32,
 }
-impl Guard {
-    pub fn to_bool(this: Ptr<Self>) -> bool {
-        return (this.with(|__s| __s.digit) != 0);
-    }
-}
 impl Destructible for Guard {
     fn destroy(this: Ptr<Self>) {
         printf!(b"%d ", this.with(|__s| __s.digit));
+    }
+}
+impl ConversionFunction<bool, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<bool>) {
+        let this = this.as_pointer();
+        to.write((this.with(|__s| __s.digit) != 0));
+        return;
+    }
+}
+impl ConversionFunction<i8, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<i8>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i8>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<u8, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<u8>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u8>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<i16, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<i16>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i16>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<u16, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<u16>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u16>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<i32, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<i32>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<u32, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<u32>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<i64, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<i64>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<u64, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<u64>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<i128, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<i128>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<i128>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<u128, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<u128>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<u128>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<isize, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<isize>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<isize>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<usize, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<usize>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<usize>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<f32, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<f32>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<f32>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
+    }
+}
+impl ConversionFunction<f64, LvalueRef<Const<Guard>>> for Guard {
+    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<f64>) {
+        {
+            let __v: Value<bool> = Rc::new(RefCell::new(false));
+            Guard::conversion_function(this, Ptr::clone(&__v.as_pointer()));
+            <bool as ConversionFunction<f64>>::conversion_function(
+                LvalueRef::bind(__v.as_pointer()),
+                to,
+            );
+        }
     }
 }
 pub fn step_0(i: Ptr<i32>) {
@@ -165,7 +335,14 @@ fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
                 Destructible::destroy(__p.as_pointer())
             });
-            if !({ Guard::to_bool(condition.as_pointer()) }) {
+            if !({
+                let __v: Value<bool> = Rc::new(RefCell::new(false));
+                Guard::conversion_function(
+                    LvalueRef::bind(condition.as_pointer()),
+                    Ptr::clone(&__v.as_pointer()),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }) {
                 break;
             }
             'for_body: {

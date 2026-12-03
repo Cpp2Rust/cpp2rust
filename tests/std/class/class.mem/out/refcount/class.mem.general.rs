@@ -20,9 +20,22 @@ pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     #[offset(0)]
     pub stock: i32,
 }
+impl p7_1_function_body_names_later_member_HasLaterMembers {
+    pub fn take(this: Ptr<Self>, mut amount: i32) -> i32 {
+        {
+            field!(this, stock).with_mut(|__v| *__v = *__v - amount)
+        };
+        return ((this.with(|__s| __s.stock)
+            + ({ p7_1_function_body_names_later_member_HasLaterMembers::minimum(this.clone()) }))
+            + (anon_2_reserve as i32));
+    }
+    pub fn minimum(this: Ptr<Self>) -> i32 {
+        return 2;
+    }
+}
 impl ConstructibleFrom<()> for p7_1_function_body_names_later_member_HasLaterMembers {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), stock).write(9);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, stock).write(9);
     }
 }
 impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
@@ -55,9 +68,17 @@ pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     #[offset(0)]
     pub total: i32,
 }
+impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
+    pub fn advance(this: Ptr<Self>, mut amount: i32) -> i32 {
+        {
+            field!(this, total).with_mut(|__v| *__v = *__v + amount)
+        };
+        return this.with(|__s| __s.total);
+    }
+}
 impl ConstructibleFrom<()> for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    fn constructor(this: &Ptr<Self>, _: ()) {
-        field!((*this), total).write(1);
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, total).write(1);
     }
 }
 impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {

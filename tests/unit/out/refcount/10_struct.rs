@@ -63,14 +63,34 @@ pub struct Partial {
     #[byte_size(8)]
     pub p: Ptr<i32>,
 }
-impl Partial {
-    pub fn construct_1(this: Ptr<Self>, mut q: Ptr<i32>) {
+impl ConstructibleFrom<()> for Partial {
+    fn constructor(this: Ptr<Self>, _: ()) {
+        field!(this, p).write(Ptr::<i32>::null());
+    }
+}
+impl ConstructibleFrom<(Ptr<i32>,)> for Partial {
+    fn constructor(this: Ptr<Self>, (mut q,): (Ptr<i32>,)) {
         field!(this, p).write((q).clone());
     }
 }
-impl DefaultConstructible for Partial {
-    fn default_constructor(this: Ptr<Self>) {
-        field!(this, p).write(Ptr::<i32>::null());
+impl ConstructibleFrom<(LvalueRef<Const<Ptr<i32>>>,)> for Partial {
+    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Ptr<i32>>>,)) {
+        {
+            <Partial as ConstructibleFrom<(Ptr<i32>,)>>::constructor(
+                this,
+                (copy_constructed(src.as_pointer()),),
+            )
+        }
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Ptr<i32>>,)> for Partial {
+    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Ptr<i32>>,)) {
+        {
+            <Partial as ConstructibleFrom<(Ptr<i32>,)>>::constructor(
+                this,
+                (move_constructed(&src.as_pointer()),),
+            )
+        }
     }
 }
 impl Default for Partial {
@@ -96,7 +116,6 @@ impl Default for Partial {
 )]
 #[byte_size(1)]
 pub struct Declared {}
-impl Declared {}
 #[derive(
     Clone,
     Record,
@@ -126,7 +145,7 @@ fn main_0() -> i32 {
         adj: Ptr::<Ptr<GraphNode>>::null(),
     };
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
-    object!(it, Partial::construct_1(arr.decay()));
+    object!(it, Partial, (Ptr<i32>,), (arr.decay(),));
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
     }
