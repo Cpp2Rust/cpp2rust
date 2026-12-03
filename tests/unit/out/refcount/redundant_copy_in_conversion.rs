@@ -11,9 +11,14 @@ pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
     let cit: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
         <BidirectionalIterator<(Value<i32>, Value<i32>)>>::from(({ (*it.borrow()).clone() })),
     ));
-    return if (*cit.borrow())
-        == <BidirectionalIterator<(Value<i32>, Value<i32>)>>::from(({ (*it.borrow()).clone() }))
+    return if match (Rc::new(RefCell::new(<BidirectionalIterator<(
+        Value<i32>,
+        Value<i32>,
+    )>>::from(({ (*it.borrow()).clone() }))))
+    .as_pointer(),)
     {
+        (__tmp_0,) => WeaklyEqualityComparableWith::equal(cit.as_pointer(), (__tmp_0).clone()),
+    } {
         (*(*({ (*it.borrow()).iter_deref() }).upgrade().deref())
             .1
             .borrow())
@@ -28,8 +33,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     match (Rc::new(RefCell::new(0)).as_pointer(),) {
-        (__tmp_0,) => {
-            ({ (*m.borrow_mut()).subscript_move(__tmp_0, |__k| cpp_move!(__k), || 0_i32) })
+        (__tmp_1,) => {
+            ({ (*m.borrow_mut()).subscript_move(__tmp_1, |__k| cpp_move!(__k), || 0_i32) })
         }
     }
     .write(1);
@@ -39,23 +44,28 @@ fn main_0() -> i32 {
     ));
     let it0: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
         ({
-            let __tmp_1: Value<i32> = Rc::new(RefCell::new(0));
+            let __tmp_2: Value<i32> = Rc::new(RefCell::new(0));
             m.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&__tmp_1.as_pointer()))
+                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&__tmp_2.as_pointer()))
         }),
     ));
     let const_it: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
         <BidirectionalIterator<(Value<i32>, Value<i32>)>>::from(({ (*it0.borrow()).clone() })),
     ));
-    let mut r: i32 = if (*const_it.borrow())
-        == <BidirectionalIterator<(Value<i32>, Value<i32>)>>::from(({ (*end.borrow()).clone() }))
+    let mut r: i32 = if match (Rc::new(RefCell::new(<BidirectionalIterator<(
+        Value<i32>,
+        Value<i32>,
+    )>>::from(({ (*end.borrow()).clone() }))))
+    .as_pointer(),)
     {
+        (__tmp_3,) => WeaklyEqualityComparableWith::equal(const_it.as_pointer(), (__tmp_3).clone()),
+    } {
         0
     } else {
         1
     };
     r += ({ sink_0({ (*it0.borrow()).clone() }) });
-    r += if (*end.borrow()) == (*end.borrow()) {
+    r += if WeaklyEqualityComparableWith::equal(end.as_pointer(), end.as_pointer()) {
         0
     } else {
         1
@@ -68,7 +78,10 @@ fn main_0() -> i32 {
         <RandomAccessIterator<u32>>::from(({ (*middle.borrow()).clone() })),
     ));
     assert!(((({ (*const_middle.borrow()).iter_deref() }).read()) == 8_u32));
-    assert!(({ (*const_middle.borrow()) == (*middle.borrow()) }));
+    assert!(WeaklyEqualityComparableWith::equal(
+        const_middle.as_pointer(),
+        middle.as_pointer()
+    ));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

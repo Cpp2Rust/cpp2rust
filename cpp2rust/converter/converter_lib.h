@@ -167,6 +167,18 @@ inline constexpr RecordTrait kDestructible{
     "destroy",
     {"Destructible", "fn destroy(this: Ptr<Self>)", "this.clone()"},
     {"DestructibleUnsafe", "unsafe fn destroy(this: *mut Self)", "this"}};
+inline constexpr RecordTrait kWeaklyEqualityComparableWith{
+    "equal",
+    {"WeaklyEqualityComparableWith",
+     "fn equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"WeaklyEqualityComparableWithUnsafe",
+     "unsafe fn equal(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kWeaklyEqualityComparableWithNotEqual{
+    "not_equal",
+    {"WeaklyEqualityComparableWith",
+     "fn not_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
+    {"WeaklyEqualityComparableWithUnsafe",
+     "unsafe fn not_equal(this: *const Self, _: *const Self) -> bool", "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},
@@ -184,6 +196,15 @@ inline constexpr RecordTrait kMemberwise{
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 
 const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
+
+const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn);
+
+clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn);
+
+bool HasEqualityOperator(clang::ASTContext &ctx, clang::QualType lhs,
+                         clang::QualType rhs);
+
+const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn);
 
 // Whether method is a C++ defaulted copy or move member that is translated as
 // a memberwise derive of its trait, rather than from its body.

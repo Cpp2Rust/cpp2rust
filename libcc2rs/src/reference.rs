@@ -121,15 +121,15 @@ macro_rules! reference {
             }
         }
 
-        impl<T: PartialEq + ByteRepr> PartialEq for $name<T> {
-            fn eq(&self, other: &Self) -> bool {
-                self.0.with(|a| other.0.with(|b| a == b))
-            }
-        }
-
-        impl<T: PartialOrd + ByteRepr> PartialOrd for $name<T> {
-            fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-                self.0.with(|a| other.0.with(|b| a.partial_cmp(b)))
+        impl<T: Cv + 'static> crate::WeaklyEqualityComparableWith for $name<T>
+        where
+            T::Object: crate::WeaklyEqualityComparableWith + ByteRepr,
+        {
+            fn equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+                <T::Object as crate::WeaklyEqualityComparableWith>::equal(
+                    this.with(|r| r.0.clone()),
+                    rhs.with(|r| r.0.clone()),
+                )
             }
         }
     };
@@ -249,27 +249,19 @@ macro_rules! reference_unsafe {
             }
         }
 
-        impl<T: PartialEq> PartialEq for $name<T> {
-            fn eq(&self, other: &Self) -> bool {
-                unsafe { *self.as_ptr().cast::<T>() == *other.as_ptr().cast::<T>() }
+        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+            for $name<T>
+        {
+            unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::equal((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
             }
         }
 
-        impl<T: PartialOrd> PartialOrd for $name<T> {
-            fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-                unsafe { (*self.as_ptr().cast::<T>()).partial_cmp(&*other.as_ptr().cast::<T>()) }
-            }
-        }
-
-        impl<T: PartialEq> PartialEq for $name<Const<T>> {
-            fn eq(&self, other: &Self) -> bool {
-                unsafe { *self.as_ptr().cast::<T>() == *other.as_ptr().cast::<T>() }
-            }
-        }
-
-        impl<T: PartialOrd> PartialOrd for $name<Const<T>> {
-            fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-                unsafe { (*self.as_ptr().cast::<T>()).partial_cmp(&*other.as_ptr().cast::<T>()) }
+        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+            for $name<Const<T>>
+        {
+            unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::equal((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
             }
         }
     };

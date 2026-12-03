@@ -133,3 +133,11 @@ where
 {
     a0.get_value::<T1>().as_pointer()
 }
+
+fn f28<T1: WeaklyEqualityComparableWith<T1>, T2: WeaklyEqualityComparableWith<T2>>(a0: (Value<T1>, Value<T2>), a1: (Value<T1>, Value<T2>)) -> bool {
+    !(WeaklyEqualityComparableWith::equal(a0.0.as_pointer(), a1.0.as_pointer()) && WeaklyEqualityComparableWith::equal(a0.1.as_pointer(), a1.1.as_pointer()))
+}
+
+fn f33<T1: WeaklyEqualityComparableWith<T1>, T2: WeaklyEqualityComparableWith<T2>>(a0: (Value<T1>, Value<T2>), a1: (Value<T1>, Value<T2>)) -> bool {
+    WeaklyEqualityComparableWith::equal(a0.0.as_pointer(), a1.0.as_pointer()) && WeaklyEqualityComparableWith::equal(a0.1.as_pointer(), a1.1.as_pointer())
+}

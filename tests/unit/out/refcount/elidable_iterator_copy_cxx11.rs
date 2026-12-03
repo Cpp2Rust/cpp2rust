@@ -22,38 +22,48 @@ fn main_0() -> i32 {
     });
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
         ({
-            let __tmp_4: Value<i32> = Rc::new(RefCell::new(7));
+            let __tmp_2: Value<i32> = Rc::new(RefCell::new(7));
             {
-                let mut __tmp_2 = { v.decay().begin() };
-                let mut __tmp_3 = { v.decay().end() };
-                let mut __it = (__tmp_2).clone();
-                while __it != __tmp_3
-                    && !CppEq::equal(__it.iter_deref(), __tmp_4.as_pointer().clone())
+                let __it: Value<RandomAccessIterator<i32>> =
+                    Rc::new(RefCell::new(v.decay().begin()));
+                let __last: Value<RandomAccessIterator<i32>> =
+                    Rc::new(RefCell::new(v.decay().end()));
+                while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer())
+                    && !WeaklyEqualityComparableWith::equal(
+                        __it.borrow().iter_deref(),
+                        __tmp_2.as_pointer().clone(),
+                    )
                 {
-                    __it.iter_inc();
+                    __it.borrow_mut().iter_inc();
                 }
-                __it
+                __it.borrow().clone()
             }
         }),
     ));
-    assert!((*it.borrow()) != v.decay().end());
+    assert!(
+        match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
+            (__tmp_3,) => {
+                WeaklyEqualityComparableWith::not_equal(it.as_pointer(), (__tmp_3).clone())
+            }
+        }
+    );
     assert!(((({ (*it.borrow()).iter_deref() }).read()) == 7));
     {
-        let mut __tmp_5 = { v.decay().begin() };
-        let __n = v.decay().end().iter_distance(&__tmp_5);
+        let mut __tmp_4 = { v.decay().begin() };
+        let __n = v.decay().end().iter_distance(&__tmp_4);
         let __random = std::hash::RandomState::new();
         for __i in (1..__n).rev() {
             let __j =
                 (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-            Swappable::swap(__tmp_5.iter_at(__i), __tmp_5.iter_at(__j));
+            Swappable::swap(__tmp_4.iter_at(__i), __tmp_4.iter_at(__j));
         }
     };
     {
-        let mut __tmp_6 = { v.decay().begin() };
-        let __n = v.decay().end().iter_distance(&__tmp_6);
+        let mut __tmp_5 = { v.decay().begin() };
+        let __n = v.decay().end().iter_distance(&__tmp_5);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_6.iter_at(__x), &__tmp_6.iter_at(__y)));
-        reorder(__order, |__i| __tmp_6.iter_at(__i));
+        __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_5.iter_at(__x), &__tmp_5.iter_at(__y)));
+        reorder(__order, |__i| __tmp_5.iter_at(__i));
     };
     assert!(({ (*v.borrow())[0_usize] } == 4) && ({ (*v.borrow())[1_usize] } == 7));
     return 0;

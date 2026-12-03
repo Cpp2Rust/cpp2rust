@@ -129,8 +129,26 @@ pub fn test_4() {
         Rc::new(RefCell::new(2)),
         Rc::new(RefCell::new(0)),
     )));
-    assert!((*a.borrow()) != (*b.borrow()));
-    assert!(({ !((*a.borrow()) != (*a.borrow())) }));
+    assert!(
+        !(WeaklyEqualityComparableWith::equal(
+            (*a.borrow()).0.as_pointer(),
+            (*b.borrow()).0.as_pointer()
+        ) && WeaklyEqualityComparableWith::equal(
+            (*a.borrow()).1.as_pointer(),
+            (*b.borrow()).1.as_pointer()
+        ))
+    );
+    assert!(
+        ({
+            !(!(WeaklyEqualityComparableWith::equal(
+                (*a.borrow()).0.as_pointer(),
+                (*a.borrow()).0.as_pointer(),
+            ) && WeaklyEqualityComparableWith::equal(
+                (*a.borrow()).1.as_pointer(),
+                (*a.borrow()).1.as_pointer(),
+            )))
+        })
+    );
     assert!((*a.borrow()) < (*b.borrow()));
     assert!(({ !((*b.borrow()) < (*a.borrow())) }));
     assert!((*b.borrow()) < (*c.borrow()));
@@ -210,9 +228,27 @@ pub fn test_7() {
         Rc::new(RefCell::new(LvalueRef::bind(y.as_pointer()))),
         Rc::new(RefCell::new(0)),
     )));
-    assert!(({ (*to_x.borrow()) == (*to_y.borrow()) }));
+    assert!(
+        ({
+            WeaklyEqualityComparableWith::equal(
+                (*to_x.borrow()).0.as_pointer(),
+                (*to_y.borrow()).0.as_pointer(),
+            ) && WeaklyEqualityComparableWith::equal(
+                (*to_x.borrow()).1.as_pointer(),
+                (*to_y.borrow()).1.as_pointer(),
+            )
+        })
+    );
     (*y.borrow_mut()) = 5;
-    assert!((*to_x.borrow()) != (*to_y.borrow()));
+    assert!(
+        !(WeaklyEqualityComparableWith::equal(
+            (*to_x.borrow()).0.as_pointer(),
+            (*to_y.borrow()).0.as_pointer()
+        ) && WeaklyEqualityComparableWith::equal(
+            (*to_x.borrow()).1.as_pointer(),
+            (*to_y.borrow()).1.as_pointer()
+        ))
+    );
 }
 pub fn test_8() {
     let x: Value<i32> = Rc::new(RefCell::new(1));

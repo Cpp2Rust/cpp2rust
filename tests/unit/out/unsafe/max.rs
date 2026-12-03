@@ -48,9 +48,9 @@ impl CopyConstructibleUnsafe for Bag {
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_4(self as *const Bag, other as *const Bag) {
+            if operator_lt_4((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_4(other as *const Bag, self as *const Bag) {
+            } else if operator_lt_4((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -66,8 +66,8 @@ impl std::cmp::PartialOrd for Bag {
 impl std::cmp::PartialEq for Bag {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(operator_lt_4(self as *const Bag, other as *const Bag))
-                && !(operator_lt_4(other as *const Bag, self as *const Bag))
+            !(operator_lt_4((self as *const Self), (other as *const Self)))
+                && !(operator_lt_4((other as *const Self), (self as *const Self)))
         }
     }
 }
@@ -127,10 +127,10 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { values.as_mut_ptr() };
         let mut __tmp_3 = { values.as_mut_ptr().offset((4) as isize) };
         let mut __best = __tmp_2.clone();
-        if __tmp_2 != __tmp_3 {
+        if WeaklyEqualityComparableWithUnsafe::not_equal(&__tmp_2, &__tmp_3) {
             let mut __it = __tmp_2;
             __it.iter_inc();
-            while __it != __tmp_3 {
+            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_3) {
                 if *__best.iter_deref() < *__it.iter_deref() {
                     __best = __it.clone();
                 }

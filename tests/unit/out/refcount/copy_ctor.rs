@@ -428,13 +428,16 @@ fn main_0() -> i32 {
     object!(der2, Derived, LvalueRef::bind(der.as_pointer()));
     assert!(({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)));
     let mut range: Vec<Counted> = {
-        let mut __tmp_0 = { vec_.decay().begin() };
-        let mut __tmp_1 = { vec_.decay().end() };
         let mut __v = Vec::new();
-        let mut __it = (__tmp_0).clone();
-        while __it != __tmp_1 {
-            __v.push(<Counted as CppFrom<Counted>>::cpp_from(__it.iter_deref()));
-            __it.iter_inc();
+        let __it: Value<RandomAccessIterator<Counted>> =
+            Rc::new(RefCell::new(vec_.decay().begin()));
+        let __last: Value<RandomAccessIterator<Counted>> =
+            Rc::new(RefCell::new(vec_.decay().end()));
+        while <RandomAccessIterator<Counted>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
+            __v.push(<Counted as CppFrom<Counted>>::cpp_from(
+                __it.borrow().iter_deref(),
+            ));
+            __it.borrow_mut().iter_inc();
         }
         __v
     };
@@ -447,13 +450,13 @@ fn main_0() -> i32 {
         }
     });
     {
-        let __tmp_3: Value<SelfPtr> = Rc::new(RefCell::new(<SelfPtr>::zero_init()));
+        let __tmp_1: Value<SelfPtr> = Rc::new(RefCell::new(<SelfPtr>::zero_init()));
         match ({
-            DefaultConstructible::default_constructor(__tmp_3.as_pointer());
-            __tmp_3.as_pointer()
+            DefaultConstructible::default_constructor(__tmp_1.as_pointer());
+            __tmp_1.as_pointer()
         },)
         {
-            (__tmp_2,) => MoveConstructible::push_moved(&selfs.as_pointer(), (__tmp_2).clone()),
+            (__tmp_0,) => MoveConstructible::push_moved(&selfs.as_pointer(), (__tmp_0).clone()),
         }
     };
     object!(self_src, SelfPtr);
@@ -472,13 +475,13 @@ fn main_0() -> i32 {
         }
     });
     {
-        let __tmp_5: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
+        let __tmp_3: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
         match ({
-            Counted::construct(__tmp_5.as_pointer(), 30);
-            __tmp_5.as_pointer()
+            Counted::construct(__tmp_3.as_pointer(), 30);
+            __tmp_3.as_pointer()
         },)
         {
-            (__tmp_4,) => MoveConstructible::push_moved(&temps.as_pointer(), (__tmp_4).clone()),
+            (__tmp_2,) => MoveConstructible::push_moved(&temps.as_pointer(), (__tmp_2).clone()),
         }
     };
     assert!(
