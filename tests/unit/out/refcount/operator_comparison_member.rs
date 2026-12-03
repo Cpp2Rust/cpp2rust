@@ -24,9 +24,6 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_lt_3(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
-    }
     pub fn operator_gt(this: Ptr<Self>, o: Ptr<S>) -> bool {
         return ({ this.with(|__s| __s.v) } > { o.with(|__s| __s.v) });
     }
@@ -40,9 +37,9 @@ impl S {
         return (this.with(|__s| __s.v) < o);
     }
 }
-impl CppLess for S {
-    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        S::operator_lt_3(this.clone(), o.clone())
+impl LessThanComparable for S {
+    fn less(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
 pub fn main() {
@@ -55,11 +52,11 @@ fn main_0() -> i32 {
     let c: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     assert!(({ WeaklyEqualityComparableWith::equal(a.as_pointer(), c.as_pointer(),) }));
     assert!(({ WeaklyEqualityComparableWith::not_equal(a.as_pointer(), b.as_pointer(),) }));
-    assert!(({ S::operator_lt_3(a.as_pointer(), b.as_pointer(),) }));
+    assert!(({ LessThanComparable::less(a.as_pointer(), b.as_pointer(),) }));
     assert!(({ S::operator_gt(b.as_pointer(), a.as_pointer(),) }));
     assert!(({ S::operator_le(a.as_pointer(), c.as_pointer(),) }));
     assert!(({ S::operator_ge(a.as_pointer(), c.as_pointer(),) }));
-    assert!(!({ S::operator_lt_3(b.as_pointer(), a.as_pointer(),) }));
+    assert!(!({ LessThanComparable::less(b.as_pointer(), a.as_pointer(),) }));
     assert!(({ S::operator_lt_7(a.as_pointer(), 5,) }));
     return 0;
 }

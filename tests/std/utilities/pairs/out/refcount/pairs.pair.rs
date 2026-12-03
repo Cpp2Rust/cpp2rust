@@ -147,16 +147,87 @@ pub fn test_4() {
             )))
         })
     );
-    assert!((*a.borrow()) < (*b.borrow()));
-    assert!(({ !((*b.borrow()) < (*a.borrow())) }));
-    assert!((*b.borrow()) < (*c.borrow()));
-    assert!((*a.borrow()) <= (*a.borrow()));
-    assert!(({ !((*c.borrow()) <= (*b.borrow())) }));
-    assert!((*c.borrow()) > (*b.borrow()));
-    assert!(({ !((*a.borrow()) > (*a.borrow())) }));
-    assert!((*c.borrow()) >= (*a.borrow()));
-    assert!(({ !((*a.borrow()) >= (*b.borrow())) }));
-    let mut ordered: bool = ((*a.borrow()) < (*b.borrow())) && ((*b.borrow()) < (*c.borrow()));
+    assert!({
+        let (__a, __b) = (&(*a.borrow()), &(*b.borrow()));
+        LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+            || (!LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+                && LessThanComparable::less(__a.1.as_pointer(), __b.1.as_pointer()))
+    });
+    assert!(
+        ({
+            !({
+                let (__a, __b) = (&(*b.borrow()), &(*a.borrow()));
+                LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+                    || (!LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+                        && LessThanComparable::less(__a.1.as_pointer(), __b.1.as_pointer()))
+            })
+        })
+    );
+    assert!({
+        let (__a, __b) = (&(*b.borrow()), &(*c.borrow()));
+        LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+            || (!LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+                && LessThanComparable::less(__a.1.as_pointer(), __b.1.as_pointer()))
+    });
+    assert!({
+        let (__a, __b) = (&(*a.borrow()), &(*a.borrow()));
+        !(LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+            || (!LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+                && LessThanComparable::less(__b.1.as_pointer(), __a.1.as_pointer())))
+    });
+    assert!(
+        ({
+            !({
+                let (__a, __b) = (&(*c.borrow()), &(*b.borrow()));
+                !(LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+                    || (!LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+                        && LessThanComparable::less(__b.1.as_pointer(), __a.1.as_pointer())))
+            })
+        })
+    );
+    assert!({
+        let (__a, __b) = (&(*c.borrow()), &(*b.borrow()));
+        LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+            || (!LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+                && LessThanComparable::less(__b.1.as_pointer(), __a.1.as_pointer()))
+    });
+    assert!(
+        ({
+            !({
+                let (__a, __b) = (&(*a.borrow()), &(*a.borrow()));
+                LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+                    || (!LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+                        && LessThanComparable::less(__b.1.as_pointer(), __a.1.as_pointer()))
+            })
+        })
+    );
+    assert!({
+        let (__a, __b) = (&(*c.borrow()), &(*a.borrow()));
+        !(LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+            || (!LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+                && LessThanComparable::less(__a.1.as_pointer(), __b.1.as_pointer())))
+    });
+    assert!(
+        ({
+            !({
+                let (__a, __b) = (&(*a.borrow()), &(*b.borrow()));
+                !(LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+                    || (!LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+                        && LessThanComparable::less(__a.1.as_pointer(), __b.1.as_pointer())))
+            })
+        })
+    );
+    let mut ordered: bool = ({
+        let (__a, __b) = (&(*a.borrow()), &(*b.borrow()));
+        LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+            || (!LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+                && LessThanComparable::less(__a.1.as_pointer(), __b.1.as_pointer()))
+    }) && ({
+        let (__a, __b) = (&(*b.borrow()), &(*c.borrow()));
+        LessThanComparable::less(__a.0.as_pointer(), __b.0.as_pointer())
+            || (!LessThanComparable::less(__b.0.as_pointer(), __a.0.as_pointer())
+                && LessThanComparable::less(__a.1.as_pointer(), __b.1.as_pointer()))
+    });
     assert!(ordered);
 }
 pub fn main() {

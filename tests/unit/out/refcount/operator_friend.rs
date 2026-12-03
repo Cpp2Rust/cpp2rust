@@ -54,15 +54,17 @@ pub struct DefaultedOrd {
     #[offset(0)]
     pub a: i32,
 }
-impl CppLess for DefaultedOrd {
+impl LessThanComparable for DefaultedOrd {
     fn less(_a0: Ptr<Self>, _a1: Ptr<Self>) -> bool {
         operator_cmp_0(_a0.clone(), _a1.clone()) == std::cmp::Ordering::Less
     }
 }
-pub fn operator_lt_1(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
-    return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) });
+impl LessThanComparable for Inline {
+    fn less(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
+        return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) });
+    }
 }
-pub fn operator_add_2(x: Ptr<Inline>, y: Ptr<Inline>) -> Inline {
+pub fn operator_add_1(x: Ptr<Inline>, y: Ptr<Inline>) -> Inline {
     return Inline {
         a: ({ x.with(|__s| __s.a) } + { y.with(|__s| __s.a) }),
     };
@@ -84,11 +86,6 @@ pub struct Inline {
     #[offset(0)]
     pub a: i32,
 }
-impl CppLess for Inline {
-    fn less(x: Ptr<Self>, y: Ptr<Self>) -> bool {
-        operator_lt_1(x.clone(), y.clone())
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -106,8 +103,10 @@ pub struct OutOfLine {
     #[offset(0)]
     pub a: i32,
 }
-pub fn operator_lt_3(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
-    return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
+impl LessThanComparable for Tmpl_int_ {
+    fn less(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
+        return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
+    }
 }
 #[derive(
     Copy,
@@ -125,11 +124,6 @@ pub fn operator_lt_3(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
 pub struct Tmpl_int_ {
     #[offset(0)]
     pub v: i32,
-}
-impl CppLess for Tmpl_int_ {
-    fn less(x: Ptr<Self>, y: Ptr<Self>) -> bool {
-        operator_lt_3(x.clone(), y.clone())
-    }
 }
 #[derive(
     Copy,
@@ -190,12 +184,12 @@ fn main_0() -> i32 {
     let i3: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));
     assert!(({ WeaklyEqualityComparableWith::equal(i1.as_pointer(), i3.as_pointer(),) }));
     assert!(!({ WeaklyEqualityComparableWith::equal(i1.as_pointer(), i2.as_pointer(),) }));
-    assert!(({ operator_lt_1(i1.as_pointer(), i2.as_pointer(),) }));
-    assert!(!({ operator_lt_1(i2.as_pointer(), i1.as_pointer(),) }));
+    assert!(({ LessThanComparable::less(i1.as_pointer(), i2.as_pointer(),) }));
+    assert!(!({ LessThanComparable::less(i2.as_pointer(), i1.as_pointer(),) }));
     assert!(
         ({
             let _x: Value<Inline> = Rc::new(RefCell::new(
-                ({ operator_add_2(i1.as_pointer(), i2.as_pointer()) }),
+                ({ operator_add_1(i1.as_pointer(), i2.as_pointer()) }),
             ));
             let _y: Value<Inline> = Rc::new(RefCell::new(Inline { a: 3 }));
             WeaklyEqualityComparableWith::equal(_x.as_pointer(), _y.as_pointer())
@@ -212,7 +206,7 @@ fn main_0() -> i32 {
     let t3: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 1 }));
     assert!(({ WeaklyEqualityComparableWith::equal(t1.as_pointer(), t3.as_pointer(),) }));
     assert!(!({ WeaklyEqualityComparableWith::equal(t1.as_pointer(), t2.as_pointer(),) }));
-    assert!(({ operator_lt_3(t1.as_pointer(), t2.as_pointer(),) }));
+    assert!(({ LessThanComparable::less(t1.as_pointer(), t2.as_pointer(),) }));
     let u1: Value<Tmpl_long_> = Rc::new(RefCell::new(Tmpl_long_ { v: 1_i64 }));
     let u2: Value<Tmpl_long_> = Rc::new(RefCell::new(Tmpl_long_ { v: 2_i64 }));
     assert!(({ WeaklyEqualityComparableWith::equal(t1.as_pointer(), u1.as_pointer(),) }));

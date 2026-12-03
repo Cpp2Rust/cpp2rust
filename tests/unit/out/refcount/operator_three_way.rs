@@ -34,7 +34,7 @@ impl S {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl CppLess for S {
+impl LessThanComparable for S {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
         S::operator_cmp(this.clone(), o.clone()) == std::cmp::Ordering::Less
     }

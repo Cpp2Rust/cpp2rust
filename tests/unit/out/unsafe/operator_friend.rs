@@ -47,28 +47,17 @@ pub unsafe fn operator_cmp_0(
 pub struct DefaultedOrd {
     pub a: i32,
 }
-impl std::cmp::Ord for DefaultedOrd {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { operator_cmp_0((self as *const Self), (other as *const Self)) }
+impl LessThanComparableUnsafe for DefaultedOrd {
+    unsafe fn less(_a0: *const Self, _a1: *const Self) -> bool {
+        operator_cmp_0(_a0, _a1) == std::cmp::Ordering::Less
     }
 }
-impl std::cmp::PartialOrd for DefaultedOrd {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
+impl LessThanComparableUnsafe for Inline {
+    unsafe fn less(x: *const Inline, y: *const Inline) -> bool {
+        return (((*x).a) < ((*y).a));
     }
 }
-impl std::cmp::PartialEq for DefaultedOrd {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for DefaultedOrd {}
-pub unsafe fn operator_lt_1(x: *const Inline, y: *const Inline) -> bool {
-    return (((*x).a) < ((*y).a));
-}
-pub unsafe fn operator_add_2(x: *const Inline, y: *const Inline) -> Inline {
+pub unsafe fn operator_add_1(x: *const Inline, y: *const Inline) -> Inline {
     return Inline {
         a: (((*x).a) + ((*y).a)),
     };
@@ -87,32 +76,6 @@ pub unsafe fn operator_add_2(x: *const Inline, y: *const Inline) -> Inline {
 pub struct Inline {
     pub a: i32,
 }
-impl std::cmp::Ord for Inline {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if operator_lt_1((self as *const Self), (other as *const Self)) {
-                std::cmp::Ordering::Less
-            } else if operator_lt_1((other as *const Self), (self as *const Self)) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
-    }
-}
-impl std::cmp::PartialOrd for Inline {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Inline {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Inline {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -127,8 +90,10 @@ impl std::cmp::Eq for Inline {}
 pub struct OutOfLine {
     pub a: i32,
 }
-pub unsafe fn operator_lt_3(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
-    return (((*x).v) < ((*y).v));
+impl LessThanComparableUnsafe for Tmpl_int_ {
+    unsafe fn less(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
+        return (((*x).v) < ((*y).v));
+    }
 }
 #[repr(C)]
 #[derive(
@@ -144,32 +109,6 @@ pub unsafe fn operator_lt_3(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
 pub struct Tmpl_int_ {
     pub v: i32,
 }
-impl std::cmp::Ord for Tmpl_int_ {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if operator_lt_3((self as *const Self), (other as *const Self)) {
-                std::cmp::Ordering::Less
-            } else if operator_lt_3((other as *const Self), (self as *const Self)) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
-    }
-}
-impl std::cmp::PartialOrd for Tmpl_int_ {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Tmpl_int_ {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Tmpl_int_ {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -271,20 +210,20 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _x: *const Inline = &i1;
-            operator_lt_1(_x, &i2)
+            LessThanComparableUnsafe::less(_x, &i2)
         })
     );
     assert!(
         !(unsafe {
             let _x: *const Inline = &i2;
-            operator_lt_1(_x, &i1)
+            LessThanComparableUnsafe::less(_x, &i1)
         })
     );
     assert!(
         (unsafe {
             let mut _x: Inline = (unsafe {
                 let _x: *const Inline = &i1;
-                operator_add_2(_x, &i2)
+                operator_add_1(_x, &i2)
             });
             let mut _y: Inline = Inline { a: 3 };
             WeaklyEqualityComparableWithUnsafe::equal(&mut _x, &mut _y)
@@ -329,7 +268,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _x: *const Tmpl_int_ = &t1;
-            operator_lt_3(_x, &t2)
+            LessThanComparableUnsafe::less(_x, &t2)
         })
     );
     let mut u1: Tmpl_long_ = Tmpl_long_ { v: 1_i64 };

@@ -23,7 +23,7 @@ pub struct X {
     #[offset(0)]
     pub v: i32,
 }
-impl CppLess for X {
+impl LessThanComparable for X {
     fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         ((operator_lt_1(a.read(), b.read())) != 0)
     }
@@ -125,7 +125,7 @@ impl Mixed {
         };
     }
 }
-impl CppLess for Mixed {
+impl LessThanComparable for Mixed {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
         ((Mixed::operator_lt(this.clone(), o.clone())) != 0)
     }
@@ -174,7 +174,7 @@ pub struct Boolish {
     #[offset(0)]
     pub v: i32,
 }
-impl CppLess for Boolish {
+impl LessThanComparable for Boolish {
     fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
             let __cmp = operator_lt_6(a.read(), b.read());

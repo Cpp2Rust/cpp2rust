@@ -136,7 +136,8 @@ void Converter::EmitUndefinedRecordTraits(Model model, std::string &out) {
 void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
   auto &traits = declared_record_traits_[GetRecordName(decl)];
   for (auto *method : decl->methods()) {
-    if (GetComparisonTrait(method)) {
+    if (auto *comparison = GetComparisonTrait(method);
+        comparison && IsEqualityComparableTrait(*comparison)) {
       if (IsSameTypeComparison(method, decl)) {
         traits.emplace(kWeaklyEqualityComparableWith.refcount.name,
                        &kWeaklyEqualityComparableWith);
@@ -590,7 +591,16 @@ void Converter::ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
     }
     method = std::move(buf).str();
   }
-  AddEqualityComparableMethod(decl, trait, method);
+  if (IsEqualityComparableTrait(trait)) {
+    AddEqualityComparableMethod(decl, trait, method);
+    return;
+  }
+  auto record_name = GetRecordName(GetComparisonRecord(decl));
+  converted_record_traits_.emplace(record_name, trait.refcount.name);
+  StrCat(keyword::kImpl, GetRecordTraitSpelling(trait).name, "for",
+         record_name);
+  PushBrace impl_brace(*this);
+  StrCat(method);
 }
 
 void Converter::EmitHoistedDecls(clang::CompoundStmt *body) {
@@ -1215,7 +1225,7 @@ void Converter::ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
   if (body.empty()) {
     return;
   }
-  if (GetComparisonTrait(method)) {
+  if (IsEqualityComparableTrait(trait)) {
     AddEqualityComparableMethod(method, trait, body);
     return;
   }
@@ -5900,34 +5910,6 @@ bool Converter::ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl) {
   return emitted;
 }
 
-void Converter::ConvertOrdAndPartialOrdTraitsBase(
-    std::string_view cmp_body, std::string_view eq_body,
-    std::string_view record_name) {
-  if (cmp_body.empty()) {
-    return;
-  }
-  StrCat(keyword::kImpl, "std::cmp::Ord for ", record_name, '{');
-  StrCat("fn cmp(&self, other: &Self) -> std::cmp::Ordering {");
-  StrCat(std::format("{} {{", keyword_unsafe_));
-  StrCat(cmp_body);
-  StrCat("}}}");
-
-  StrCat(keyword::kImpl, "std::cmp::PartialOrd for", record_name, '{');
-  StrCat(R"(
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-      Some(self.cmp(other))
-    }
-  })");
-
-  StrCat(keyword::kImpl, "std::cmp::PartialEq for", record_name, '{');
-  StrCat("fn eq(&self, other: &Self) -> bool {");
-  StrCat(std::format("{} {{", keyword_unsafe_));
-  StrCat(eq_body);
-  StrCat("}}}");
-
-  StrCat(keyword::kImpl, "std::cmp::Eq for", record_name, "{}");
-}
-
 std::string Converter::GetComparisonCall(const clang::FunctionDecl *op,
                                          const clang::CXXRecordDecl *decl,
                                          std::string_view lhs,
@@ -6008,41 +5990,25 @@ std::string Converter::GetComparisonReceiver(const clang::CXXMethodDecl *method,
   return is_mut ? std::format("{}.cast_mut()", lhs) : std::string(lhs);
 }
 
-std::string Converter::GetEqBody(const clang::CXXRecordDecl *decl,
-                                 const clang::FunctionDecl *eq,
-                                 const clang::FunctionDecl *lt,
-                                 const clang::FunctionDecl *cmp,
-                                 std::string_view lhs, std::string_view rhs) {
-  if (eq) {
-    return GetComparisonBool(eq, decl, lhs, rhs);
+void Converter::ConvertComparisonTraitWrappers(const clang::CXXRecordDecl *decl,
+                                               const clang::FunctionDecl *eq,
+                                               const clang::FunctionDecl *lt,
+                                               const clang::FunctionDecl *cmp) {
+  if (auto *op = lt ? lt : cmp; op && !(lt && GetComparisonTrait(lt))) {
+    const auto &trait = kLessThanComparable;
+    auto [lhs, rhs] = GetComparisonOperandNames(op);
+    StrCat(keyword::kImpl, GetRecordTraitSpelling(trait).name, "for",
+           GetRecordName(decl));
+    PushBrace impl_brace(*this);
+    StrCat(GetComparisonTraitSignature(trait, lhs, rhs, "Self"));
+    PushBrace body(*this);
+    if (lt) {
+      StrCat(GetComparisonBool(lt, decl, lhs, rhs));
+    } else {
+      StrCat(GetComparisonCall(cmp, decl, lhs, rhs),
+             "== std::cmp::Ordering::Less");
+    }
   }
-  if (cmp) {
-    return std::format("{} == std::cmp::Ordering::Equal",
-                       GetComparisonCall(cmp, decl, lhs, rhs));
-  }
-  return std::format("!({}) && !({})", GetComparisonBool(lt, decl, lhs, rhs),
-                     GetComparisonBool(lt, decl, rhs, lhs));
-}
-
-void Converter::ConvertOrdAndPartialOrdTraits(const clang::CXXRecordDecl *decl,
-                                              const clang::FunctionDecl *eq,
-                                              const clang::FunctionDecl *lt,
-                                              const clang::FunctionDecl *cmp) {
-  const char *kSelfPtr = "(self as *const Self)";
-  const char *kOtherPtr = "(other as *const Self)";
-  std::string cmp_body;
-  if (cmp) {
-    cmp_body = GetComparisonCall(cmp, decl, kSelfPtr, kOtherPtr);
-  } else if (lt) {
-    cmp_body = std::format("if {} {{ std::cmp::Ordering::Less }} else if {} {{ "
-                           "std::cmp::Ordering::Greater }} else {{ "
-                           "std::cmp::Ordering::Equal }}",
-                           GetComparisonBool(lt, decl, kSelfPtr, kOtherPtr),
-                           GetComparisonBool(lt, decl, kOtherPtr, kSelfPtr));
-  }
-  ConvertOrdAndPartialOrdTraitsBase(
-      cmp_body, GetEqBody(decl, eq, lt, cmp, kSelfPtr, kOtherPtr),
-      GetRecordName(decl));
   if (eq && !GetComparisonTrait(eq)) {
     ConvertEqualityComparableImpl(decl, eq);
   }
@@ -6142,7 +6108,7 @@ void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {
     return;
   }
 
-  ConvertOrdAndPartialOrdTraits(decl, eq, lt, cmp);
+  ConvertComparisonTraitWrappers(decl, eq, lt, cmp);
 }
 
 void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,

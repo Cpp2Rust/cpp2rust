@@ -147,16 +147,79 @@ pub unsafe fn test_4() {
         !(!(WeaklyEqualityComparableWithUnsafe::equal(&a.0, &a.0)
             && WeaklyEqualityComparableWithUnsafe::equal(&a.1, &a.1)))
     );
-    assert!(a < b);
-    assert!(!(b < a));
-    assert!(b < c);
-    assert!(a <= a);
-    assert!(!(c <= b));
-    assert!(c > b);
-    assert!(!(a > a));
-    assert!(c >= a);
-    assert!(!(a >= b));
-    let mut ordered: bool = (a < b) && (b < c);
+    assert!({
+        let (__a, __b) = (&a, &b);
+        LessThanComparableUnsafe::less(&__a.0, &__b.0)
+            || (!LessThanComparableUnsafe::less(&__b.0, &__a.0)
+                && LessThanComparableUnsafe::less(&__a.1, &__b.1))
+    });
+    assert!(
+        !({
+            let (__a, __b) = (&b, &a);
+            LessThanComparableUnsafe::less(&__a.0, &__b.0)
+                || (!LessThanComparableUnsafe::less(&__b.0, &__a.0)
+                    && LessThanComparableUnsafe::less(&__a.1, &__b.1))
+        })
+    );
+    assert!({
+        let (__a, __b) = (&b, &c);
+        LessThanComparableUnsafe::less(&__a.0, &__b.0)
+            || (!LessThanComparableUnsafe::less(&__b.0, &__a.0)
+                && LessThanComparableUnsafe::less(&__a.1, &__b.1))
+    });
+    assert!({
+        let (__a, __b) = (&a, &a);
+        !(LessThanComparableUnsafe::less(&__b.0, &__a.0)
+            || (!LessThanComparableUnsafe::less(&__a.0, &__b.0)
+                && LessThanComparableUnsafe::less(&__b.1, &__a.1)))
+    });
+    assert!(
+        !({
+            let (__a, __b) = (&c, &b);
+            !(LessThanComparableUnsafe::less(&__b.0, &__a.0)
+                || (!LessThanComparableUnsafe::less(&__a.0, &__b.0)
+                    && LessThanComparableUnsafe::less(&__b.1, &__a.1)))
+        })
+    );
+    assert!({
+        let (__a, __b) = (&c, &b);
+        LessThanComparableUnsafe::less(&__b.0, &__a.0)
+            || (!LessThanComparableUnsafe::less(&__a.0, &__b.0)
+                && LessThanComparableUnsafe::less(&__b.1, &__a.1))
+    });
+    assert!(
+        !({
+            let (__a, __b) = (&a, &a);
+            LessThanComparableUnsafe::less(&__b.0, &__a.0)
+                || (!LessThanComparableUnsafe::less(&__a.0, &__b.0)
+                    && LessThanComparableUnsafe::less(&__b.1, &__a.1))
+        })
+    );
+    assert!({
+        let (__a, __b) = (&c, &a);
+        !(LessThanComparableUnsafe::less(&__a.0, &__b.0)
+            || (!LessThanComparableUnsafe::less(&__b.0, &__a.0)
+                && LessThanComparableUnsafe::less(&__a.1, &__b.1)))
+    });
+    assert!(
+        !({
+            let (__a, __b) = (&a, &b);
+            !(LessThanComparableUnsafe::less(&__a.0, &__b.0)
+                || (!LessThanComparableUnsafe::less(&__b.0, &__a.0)
+                    && LessThanComparableUnsafe::less(&__a.1, &__b.1)))
+        })
+    );
+    let mut ordered: bool = ({
+        let (__a, __b) = (&a, &b);
+        LessThanComparableUnsafe::less(&__a.0, &__b.0)
+            || (!LessThanComparableUnsafe::less(&__b.0, &__a.0)
+                && LessThanComparableUnsafe::less(&__a.1, &__b.1))
+    }) && ({
+        let (__a, __b) = (&b, &c);
+        LessThanComparableUnsafe::less(&__a.0, &__b.0)
+            || (!LessThanComparableUnsafe::less(&__b.0, &__a.0)
+                && LessThanComparableUnsafe::less(&__a.1, &__b.1))
+    });
     assert!(ordered);
 }
 pub fn main() {

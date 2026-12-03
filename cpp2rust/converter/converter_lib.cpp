@@ -721,7 +721,8 @@ bool HasEqualityOperator(clang::ASTContext &ctx, clang::QualType lhs,
 
 const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
   auto op = fn->getOverloadedOperator();
-  if (op != clang::OO_EqualEqual && op != clang::OO_ExclaimEqual) {
+  if (op != clang::OO_EqualEqual && op != clang::OO_ExclaimEqual &&
+      op != clang::OO_Less) {
     return nullptr;
   }
   auto *record = GetComparisonRecord(fn);
@@ -747,6 +748,9 @@ const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
       return nullptr;
     }
   }
+  if (op == clang::OO_Less) {
+    return IsSameTypeComparison(fn, record) ? &kLessThanComparable : nullptr;
+  }
   if (op == clang::OO_EqualEqual) {
     return &kWeaklyEqualityComparableWith;
   }
@@ -755,6 +759,11 @@ const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
                              GetComparisonRhsType(fn))
              ? &kWeaklyEqualityComparableWithNotEqual
              : nullptr;
+}
+
+bool IsEqualityComparableTrait(const RecordTrait &trait) {
+  return &trait == &kWeaklyEqualityComparableWith ||
+         &trait == &kWeaklyEqualityComparableWithNotEqual;
 }
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {

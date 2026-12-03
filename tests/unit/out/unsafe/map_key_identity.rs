@@ -23,34 +23,10 @@ pub struct Key {
     pub order: i32,
     pub identity: i32,
 }
-impl std::cmp::Ord for Key {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if operator_lt_1((self as *const Self), (other as *const Self)) {
-                std::cmp::Ordering::Less
-            } else if operator_lt_1((other as *const Self), (self as *const Self)) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
+impl LessThanComparableUnsafe for Key {
+    unsafe fn less(a: *const Key, b: *const Key) -> bool {
+        return (((*a).order) < ((*b).order));
     }
-}
-impl std::cmp::PartialOrd for Key {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Key {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Key {}
-pub unsafe fn operator_lt_1(a: *const Key, b: *const Key) -> bool {
-    return (((*a).order) < ((*b).order));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]

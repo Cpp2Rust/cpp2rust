@@ -23,14 +23,9 @@ pub struct Lt {
     #[offset(0)]
     pub v: i32,
 }
-impl Lt {
-    pub fn operator_lt(this: Ptr<Self>, o: Ptr<Lt>) -> bool {
+impl LessThanComparable for Lt {
+    fn less(this: Ptr<Self>, o: Ptr<Lt>) -> bool {
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
-    }
-}
-impl CppLess for Lt {
-    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        Lt::operator_lt(this.clone(), o.clone())
     }
 }
 #[derive(
@@ -72,7 +67,7 @@ impl Cmp {
         return std::cmp::Ord::cmp(&(this.with(|__s| __s.v)), &(o.with(|__s| __s.v)));
     }
 }
-impl CppLess for Cmp {
+impl LessThanComparable for Cmp {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
         Cmp::operator_cmp(this.clone(), o.clone()) == std::cmp::Ordering::Less
     }
@@ -94,13 +89,10 @@ pub struct Free {
     #[offset(0)]
     pub v: i32,
 }
-impl CppLess for Free {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        operator_lt_0(a.clone(), b.clone())
+impl LessThanComparable for Free {
+    fn less(a: Ptr<Free>, b: Ptr<Free>) -> bool {
+        return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
     }
-}
-pub fn operator_lt_0(a: Ptr<Free>, b: Ptr<Free>) -> bool {
-    return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
 #[derive(
     Copy,

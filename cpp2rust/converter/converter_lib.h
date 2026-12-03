@@ -176,6 +176,12 @@ inline constexpr RecordTrait kWeaklyEqualityComparableWithNotEqual{
      "fn not_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
     {"WeaklyEqualityComparableWithUnsafe",
      "unsafe fn not_equal(this: *const Self, _: *const Self) -> bool", "this"}};
+inline constexpr RecordTrait kLessThanComparable{
+    "less",
+    {"LessThanComparable", "fn less(this: Ptr<Self>, _: Ptr<Self>) -> bool",
+     "this.clone()"},
+    {"LessThanComparableUnsafe",
+     "unsafe fn less(this: *const Self, _: *const Self) -> bool", "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},
@@ -193,6 +199,8 @@ inline constexpr RecordTrait kMemberwise{
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 
 const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn);
+
+bool IsEqualityComparableTrait(const RecordTrait &trait);
 
 clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn);
 

@@ -31,24 +31,11 @@ impl S {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl std::cmp::Ord for S {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { S::operator_cmp((self as *const Self), (other as *const Self)) }
+impl LessThanComparableUnsafe for S {
+    unsafe fn less(this: *const Self, o: *const Self) -> bool {
+        S::operator_cmp(this, o) == std::cmp::Ordering::Less
     }
 }
-impl std::cmp::PartialOrd for S {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for S {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for S {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

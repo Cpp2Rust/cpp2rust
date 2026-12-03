@@ -53,25 +53,11 @@ impl Cmp {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl std::cmp::Ord for Cmp {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { Cmp::operator_cmp((self as *const Self), (other as *const Self)) }
+impl LessThanComparableUnsafe for Cmp {
+    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
+        Cmp::operator_cmp(this, _a0) == std::cmp::Ordering::Less
     }
 }
-impl std::cmp::PartialOrd for Cmp {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Cmp {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            Cmp::operator_cmp((self as *const Self), (other as *const Self))
-                == std::cmp::Ordering::Equal
-        }
-    }
-}
-impl std::cmp::Eq for Cmp {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -97,24 +83,11 @@ impl Both {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl std::cmp::Ord for Both {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { Both::operator_cmp((self as *const Self), (other as *const Self)) }
+impl LessThanComparableUnsafe for Both {
+    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
+        Both::operator_cmp(this, _a0) == std::cmp::Ordering::Less
     }
 }
-impl std::cmp::PartialOrd for Both {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Both {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Both {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -140,25 +113,11 @@ impl OrdOnly {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl std::cmp::Ord for OrdOnly {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { OrdOnly::operator_cmp((self as *const Self), (other as *const Self)) }
+impl LessThanComparableUnsafe for OrdOnly {
+    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
+        OrdOnly::operator_cmp(this, _a0) == std::cmp::Ordering::Less
     }
 }
-impl std::cmp::PartialOrd for OrdOnly {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for OrdOnly {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            OrdOnly::operator_cmp((self as *const Self), (other as *const Self))
-                == std::cmp::Ordering::Equal
-        }
-    }
-}
-impl std::cmp::Eq for OrdOnly {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -184,25 +143,11 @@ impl Inner {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl std::cmp::Ord for Inner {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { Inner::operator_cmp((self as *const Self), (other as *const Self)) }
+impl LessThanComparableUnsafe for Inner {
+    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
+        Inner::operator_cmp(this, _a0) == std::cmp::Ordering::Less
     }
 }
-impl std::cmp::PartialOrd for Inner {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Inner {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            Inner::operator_cmp((self as *const Self), (other as *const Self))
-                == std::cmp::Ordering::Equal
-        }
-    }
-}
-impl std::cmp::Eq for Inner {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -238,25 +183,11 @@ impl Outer {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl std::cmp::Ord for Outer {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { Outer::operator_cmp((self as *const Self), (other as *const Self)) }
+impl LessThanComparableUnsafe for Outer {
+    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
+        Outer::operator_cmp(this, _a0) == std::cmp::Ordering::Less
     }
 }
-impl std::cmp::PartialOrd for Outer {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Outer {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            Outer::operator_cmp((self as *const Self), (other as *const Self))
-                == std::cmp::Ordering::Equal
-        }
-    }
-}
-impl std::cmp::Eq for Outer {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -281,33 +212,17 @@ impl Secondary {
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
-    pub unsafe fn operator_lt(this: *const Self, _a0: *const Secondary) -> bool {
-        return (unsafe { Secondary::operator_cmp(&raw const (*this), _a0) })
-            == std::cmp::Ordering::Less;
-    }
     pub unsafe fn operator_ge(this: *const Self, _a0: *const Secondary) -> bool {
         return (unsafe { Secondary::operator_cmp(&raw const (*this), _a0) })
             != std::cmp::Ordering::Less;
     }
 }
-impl std::cmp::Ord for Secondary {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { Secondary::operator_cmp((self as *const Self), (other as *const Self)) }
+impl LessThanComparableUnsafe for Secondary {
+    unsafe fn less(this: *const Self, _a0: *const Secondary) -> bool {
+        return (unsafe { Secondary::operator_cmp(&raw const (*this), _a0) })
+            == std::cmp::Ordering::Less;
     }
 }
-impl std::cmp::PartialOrd for Secondary {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Secondary {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Secondary {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -333,25 +248,11 @@ impl PtrMember {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl std::cmp::Ord for PtrMember {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { PtrMember::operator_cmp((self as *const Self), (other as *const Self)) }
+impl LessThanComparableUnsafe for PtrMember {
+    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
+        PtrMember::operator_cmp(this, _a0) == std::cmp::Ordering::Less
     }
 }
-impl std::cmp::PartialOrd for PtrMember {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for PtrMember {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            PtrMember::operator_cmp((self as *const Self), (other as *const Self))
-                == std::cmp::Ordering::Equal
-        }
-    }
-}
-impl std::cmp::Eq for PtrMember {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -413,9 +314,9 @@ unsafe fn main_0() -> i32 {
     let mut s1: Secondary = Secondary { a: 1 };
     let mut s2: Secondary = Secondary { a: 2 };
     assert!((unsafe { WeaklyEqualityComparableWithUnsafe::not_equal(&raw const s1, &s2,) }));
-    assert!((unsafe { Secondary::operator_lt(&raw const s1, &s2,) }));
+    assert!((unsafe { LessThanComparableUnsafe::less(&raw const s1, &s2,) }));
     assert!((unsafe { Secondary::operator_ge(&raw const s2, &s1,) }));
-    assert!(!(unsafe { Secondary::operator_lt(&raw const s2, &s1,) }));
+    assert!(!(unsafe { LessThanComparableUnsafe::less(&raw const s2, &s1,) }));
     let mut arr: [i32; 2] = [0, 0];
     let mut p1: PtrMember = PtrMember {
         p: arr.as_mut_ptr(),

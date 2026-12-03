@@ -67,7 +67,7 @@ impl Cmp {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl CppLess for Cmp {
+impl LessThanComparable for Cmp {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         Cmp::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
@@ -103,7 +103,7 @@ impl Both {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl CppLess for Both {
+impl LessThanComparable for Both {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         Both::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
@@ -139,7 +139,7 @@ impl OrdOnly {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl CppLess for OrdOnly {
+impl LessThanComparable for OrdOnly {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         OrdOnly::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
@@ -175,7 +175,7 @@ impl Inner {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl CppLess for Inner {
+impl LessThanComparable for Inner {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         Inner::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
@@ -222,7 +222,7 @@ impl Outer {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl CppLess for Outer {
+impl LessThanComparable for Outer {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         Outer::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
@@ -257,18 +257,15 @@ impl Secondary {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_lt(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
-        return ({ Secondary::operator_cmp((this).clone(), (_a0).clone()) })
-            == std::cmp::Ordering::Less;
-    }
     pub fn operator_ge(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
         return ({ Secondary::operator_cmp((this).clone(), (_a0).clone()) })
             != std::cmp::Ordering::Less;
     }
 }
-impl CppLess for Secondary {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        Secondary::operator_lt(this.clone(), _a0.clone())
+impl LessThanComparable for Secondary {
+    fn less(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {
+        return ({ Secondary::operator_cmp((this).clone(), (_a0).clone()) })
+            == std::cmp::Ordering::Less;
     }
 }
 #[derive(
@@ -302,7 +299,7 @@ impl PtrMember {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl CppLess for PtrMember {
+impl LessThanComparable for PtrMember {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         PtrMember::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
@@ -368,9 +365,9 @@ fn main_0() -> i32 {
     let s1: Value<Secondary> = Rc::new(RefCell::new(Secondary { a: 1 }));
     let s2: Value<Secondary> = Rc::new(RefCell::new(Secondary { a: 2 }));
     assert!(({ WeaklyEqualityComparableWith::not_equal(s1.as_pointer(), s2.as_pointer(),) }));
-    assert!(({ Secondary::operator_lt(s1.as_pointer(), s2.as_pointer(),) }));
+    assert!(({ LessThanComparable::less(s1.as_pointer(), s2.as_pointer(),) }));
     assert!(({ Secondary::operator_ge(s2.as_pointer(), s1.as_pointer(),) }));
-    assert!(!({ Secondary::operator_lt(s2.as_pointer(), s1.as_pointer(),) }));
+    assert!(!({ LessThanComparable::less(s2.as_pointer(), s1.as_pointer(),) }));
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0])));
     let p1: Value<PtrMember> = Rc::new(RefCell::new(PtrMember { p: arr.decay() }));
     let p2: Value<PtrMember> = Rc::new(RefCell::new(PtrMember {
