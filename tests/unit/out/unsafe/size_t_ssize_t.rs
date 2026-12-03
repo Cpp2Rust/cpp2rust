@@ -111,11 +111,11 @@ pub unsafe fn size_t_in_rules_3() {
     );
     let mut u: Option<Box<u64>> = None;
     {
-        let _a0: *mut u64 = (Box::leak(Box::new((3_usize as u64))) as *mut u64);
-        u = if _a0.is_null() {
+        let mut __tmp_4 = { (Box::leak(Box::new((3_usize as u64))) as *mut u64) };
+        u = if __tmp_4.is_null() {
             None
         } else {
-            Some(Box::from_raw(_a0))
+            Some(Box::from_raw(__tmp_4))
         }
     };
     let mut up: *mut usize =
@@ -132,16 +132,16 @@ pub unsafe fn size_t_in_rules_3() {
     let mut v: Vec<u64> = Vec::from_fn(3_usize, |_| 0_u64);
     v.resize_with(5_usize, || 0_u64);
     {
-        let mut __tmp_4 = { <UnsafeRandomAccessIterator<u64>>::from(v.begin()) };
-        let pos = __tmp_4.iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr())) as usize;
+        let mut __tmp_5 = { <UnsafeRandomAccessIterator<u64>>::from(v.begin()) };
+        let pos = __tmp_5.iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr())) as usize;
         v.remove(pos);
-        (__tmp_4).clone()
+        (__tmp_5).clone()
     };
     let mut v2: Vec<u64> = {
-        let mut __tmp_5 = { src.as_mut_ptr().offset((3) as isize) };
+        let mut __tmp_6 = { src.as_mut_ptr().offset((3) as isize) };
         let mut __v = Vec::new();
         let mut __it = src.as_mut_ptr();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_5) {
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_6) {
             __v.push(((*__it.iter_deref()) as u64));
             __it.iter_inc();
         }
@@ -150,15 +150,15 @@ pub unsafe fn size_t_in_rules_3() {
     assert!(((v.len()) == (4_usize)) && ((v2[(1_usize)]) == (2_u64)));
     let mut k: usize = 9_usize;
     {
-        let mut __tmp_6: u64 = (k as u64);
-        v.push_copied(&mut __tmp_6)
+        let mut __tmp_7: u64 = (k as u64);
+        v.push_copied(&mut __tmp_7)
     };
     v.push_mut((k as u64));
     {
-        let mut __tmp_7 = { v.begin() };
-        let mut __tmp_8 = { v.end() };
-        let mut __it = (__tmp_7).clone();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_8) {
+        let mut __tmp_8 = { v.begin() };
+        let mut __tmp_9 = { v.end() };
+        let mut __it = (__tmp_8).clone();
+        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_9) {
             *__it.iter_deref() = Clone::clone(&(k as u64));
             __it.iter_inc();
         }
@@ -169,10 +169,10 @@ pub unsafe fn size_t_in_rules_3() {
         SwappableUnsafe::swap(&mut *__a, __b)
     };
     let mut big: usize = (({
-        let mut __tmp_9: u64 = (k as u64);
+        let mut __tmp_10: u64 = (k as u64);
         (*{
             let __a: *const _ = &mut v[(1_usize)];
-            let __b: *const _ = &mut __tmp_9;
+            let __b: *const _ = &mut __tmp_10;
             if *__a < *__b { __b } else { __a }
         })
     }) as usize);
@@ -198,34 +198,34 @@ pub unsafe fn size_t_in_rules_3() {
         .add(0_usize)) = (k as u64);
     let mut v3: Vec<u64> = Vec::from([(k as u64), (k as u64)]);
     {
-        let mut __tmp_10: u64 = (k as u64);
+        let mut __tmp_11: u64 = (k as u64);
         {
             let pos = <UnsafeRandomAccessIterator<u64>>::from(v3.begin())
                 .iter_distance(&UnsafeRandomAccessIterator::Vec(v3.as_mut_ptr()))
                 as usize;
             UnsafeRandomAccessIterator::Vec(
-                v3.insert_mut(pos, copy_constructed_unsafe(&mut __tmp_10)),
+                v3.insert_mut(pos, copy_constructed_unsafe(&mut __tmp_11)),
             )
         }
     };
     {
-        let mut __tmp_11: u64 = (k as u64);
+        let mut __tmp_12: u64 = (k as u64);
         {
             if 5_usize <= v3.len() {
                 v3.truncate(5_usize);
                 return;
             }
-            let __a2: u64 = copy_constructed_unsafe(&mut __tmp_11);
+            let __a2: u64 = copy_constructed_unsafe(&mut __tmp_12);
             v3.resize_with(5_usize - 1, || copy_constructed_unsafe(&__a2));
             v3.push(__a2)
         }
     };
     assert!(WeaklyEqualityComparableWithUnsafe::not_equal(
         &{
-            let mut __tmp_12 = { v3.begin() };
-            let mut __tmp_13 = { v3.end() };
-            let mut __it = (__tmp_12).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_13)
+            let mut __tmp_13 = { v3.begin() };
+            let mut __tmp_14 = { v3.end() };
+            let mut __it = (__tmp_13).clone();
+            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_14)
                 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &(k as u64))
             {
                 __it.iter_inc();
@@ -288,18 +288,18 @@ unsafe fn main_0() -> i32 {
     let mut fr2: u64 = (unsafe { take_ulong_1((sz as u64)) });
     assert!(((fr2) == (21_u64)));
     let mut lo: usize = (({
-        let mut __tmp_14: u64 = (sz as u64);
-        let mut __tmp_15: u64 = (::std::mem::size_of::<i64>() as u64).wrapping_add(ul);
+        let mut __tmp_15: u64 = (sz as u64);
+        let mut __tmp_16: u64 = (::std::mem::size_of::<i64>() as u64).wrapping_add(ul);
         (*{
-            let __a: *const _ = &mut __tmp_14;
-            let __b: *const _ = &mut __tmp_15;
+            let __a: *const _ = &mut __tmp_15;
+            let __b: *const _ = &mut __tmp_16;
             if *__b < *__a { __b } else { __a }
         })
     }) as usize);
     let mut hi: usize = (({
-        let mut __tmp_16: u64 = (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64));
+        let mut __tmp_17: u64 = (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64));
         (*{
-            let __a: *const _ = &mut __tmp_16;
+            let __a: *const _ = &mut __tmp_17;
             let __b: *const _ = &mut ul;
             if *__a < *__b { __b } else { __a }
         })
@@ -307,11 +307,11 @@ unsafe fn main_0() -> i32 {
     assert!(((lo) == ((::std::mem::size_of::<i64>() as usize).wrapping_add(10_usize))));
     assert!(((hi) == ((::std::mem::size_of::<i32>() as usize).wrapping_add(21_usize))));
     let mut bound: usize = (({
-        let mut __tmp_17: u64 = (sz as u64);
-        let mut __tmp_18: u64 = (4_usize as u64);
+        let mut __tmp_18: u64 = (sz as u64);
+        let mut __tmp_19: u64 = (4_usize as u64);
         (*{
-            let __a: *const _ = &mut __tmp_17;
-            let __b: *const _ = &mut __tmp_18;
+            let __a: *const _ = &mut __tmp_18;
+            let __b: *const _ = &mut __tmp_19;
             if *__b < *__a { __b } else { __a }
         })
     }) as usize);
@@ -362,20 +362,20 @@ unsafe fn main_0() -> i32 {
     assert!(((sm) == (15_isize)));
     assert!(((sm) > (l as isize)));
     let mut smin: isize = (({
-        let mut __tmp_19: i64 = (sd as i64);
-        let mut __tmp_20: i64 = (sm as i64);
+        let mut __tmp_20: i64 = (sd as i64);
+        let mut __tmp_21: i64 = (sm as i64);
         (*{
-            let __a: *const _ = &mut __tmp_19;
-            let __b: *const _ = &mut __tmp_20;
+            let __a: *const _ = &mut __tmp_20;
+            let __b: *const _ = &mut __tmp_21;
             if *__b < *__a { __b } else { __a }
         })
     }) as isize);
     let mut smax: isize = (({
-        let mut __tmp_21: i64 = (sd as i64);
-        let mut __tmp_22: i64 = (sm as i64);
+        let mut __tmp_22: i64 = (sd as i64);
+        let mut __tmp_23: i64 = (sm as i64);
         (*{
-            let __a: *const _ = &mut __tmp_21;
-            let __b: *const _ = &mut __tmp_22;
+            let __a: *const _ = &mut __tmp_22;
+            let __b: *const _ = &mut __tmp_23;
             if *__a < *__b { __b } else { __a }
         })
     }) as isize);
@@ -397,20 +397,20 @@ unsafe fn main_0() -> i32 {
     let mut mins: [usize; 4] = [
         0_usize,
         (({
-            let mut __tmp_23: u64 = 1_u64;
-            let mut __tmp_24: u64 = (mx as u64);
+            let mut __tmp_24: u64 = 1_u64;
+            let mut __tmp_25: u64 = (mx as u64);
             (*{
-                let __a: *const _ = &mut __tmp_23;
-                let __b: *const _ = &mut __tmp_24;
+                let __a: *const _ = &mut __tmp_24;
+                let __b: *const _ = &mut __tmp_25;
                 if *__b < *__a { __b } else { __a }
             })
         }) as usize),
         (({
-            let mut __tmp_25: u64 = (mx as u64);
-            let mut __tmp_26: u64 = ((mx).wrapping_sub(3_usize) as u64);
+            let mut __tmp_26: u64 = (mx as u64);
+            let mut __tmp_27: u64 = ((mx).wrapping_sub(3_usize) as u64);
             (*{
-                let __a: *const _ = &mut __tmp_25;
-                let __b: *const _ = &mut __tmp_26;
+                let __a: *const _ = &mut __tmp_26;
+                let __b: *const _ = &mut __tmp_27;
                 if *__b < *__a { __b } else { __a }
             })
         }) as usize),

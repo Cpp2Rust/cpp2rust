@@ -652,11 +652,11 @@ unsafe fn main_0() -> i32 {
     o1.arr[(0) as usize] = 5;
     o1.arr[(1) as usize] = 6;
     {
-        let _a0: *mut i32 = (Box::leak(Box::new(7)) as *mut i32);
-        o1.p = if _a0.is_null() {
+        let mut __tmp_3 = { (Box::leak(Box::new(7)) as *mut i32) };
+        o1.p = if __tmp_3.is_null() {
             None
         } else {
-            Some(Box::from_raw(_a0))
+            Some(Box::from_raw(__tmp_3))
         }
     };
     object_unsafe!(o2, Owner, Moved(&mut o1));
@@ -706,11 +706,11 @@ unsafe fn main_0() -> i32 {
     assert!(((c4.data[(1_usize)]) == (2)) && (c3.data.is_empty()));
     object_unsafe!(h1, Holder(4));
     {
-        let _a0: *mut i32 = (Box::leak(Box::new(9)) as *mut i32);
-        h1.p = if _a0.is_null() {
+        let mut __tmp_4 = { (Box::leak(Box::new(9)) as *mut i32) };
+        h1.p = if __tmp_4.is_null() {
             None
         } else {
-            Some(Box::from_raw(_a0))
+            Some(Box::from_raw(__tmp_4))
         }
     };
     object_unsafe!(h2, Holder, Moved(&mut h1));
@@ -797,8 +797,8 @@ unsafe fn main_0() -> i32 {
         object_unsafe!(a3, OutOfLineAssign);
         a1.v = 3;
         {
-            let mut __tmp_3: i32 = 4;
-            a1.w.push_moved(&mut __tmp_3)
+            let mut __tmp_5: i32 = 4;
+            a1.w.push_moved(&mut __tmp_5)
         };
         assign_unsafe!(a2 = a1);
         assert!((((a2.v) == (3)) && ((a2.w.len()) == (1_usize))) && ((a1.w.len()) == (1_usize)));

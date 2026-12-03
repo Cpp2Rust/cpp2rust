@@ -37,7 +37,7 @@ fn f2(a0: Vec<libc::c_char>) -> usize {
     (a0.len() - 1)
 }
 unsafe fn f3(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> Vec<libc::c_char> {
-    let mut __tmp2 = a0.clone();
+    let mut __tmp2 = a0;
     __tmp2.pop();
     __tmp2.extend_from_slice(::std::slice::from_raw_parts(
         a1,
@@ -73,8 +73,7 @@ use std::io::Read;
 
 fn f8(a0: std::fs::File, a1: std::fs::File) -> Vec<libc::c_char> {
     let mut __bytes: Vec<u8> = Vec::new();
-    let mut __f = &a0;
-    __f.read_to_end(&mut __bytes)
+    (&a0).read_to_end(&mut __bytes)
         .expect("couldn't read the file");
     let mut __buf: Vec<libc::c_char> = __bytes.iter().map(|&b| b as libc::c_char).collect();
     __buf.push(0);
@@ -129,7 +128,7 @@ unsafe fn f16(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> usize {
     }
 }
 unsafe fn f17(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> Vec<libc::c_char> {
-    let mut __tmp2 = a0.clone();
+    let mut __tmp2 = a0;
     __tmp2.pop();
     __tmp2.extend_from_slice(::std::slice::from_raw_parts(
         a1,
@@ -187,7 +186,7 @@ unsafe fn f28(a0: &mut Vec<libc::c_char>) -> Vec<libc::c_char> {
 }
 
 fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> &mut Vec<libc::c_char> {
-    *a0 = a1.clone();
+    *a0 = a1;
     a0
 }
 

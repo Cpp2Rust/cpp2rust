@@ -105,7 +105,7 @@ pub fn test_ipv4_literal_0() {
                         }
                     }
                     __ai.ai_addr = __storage.reinterpret_cast::<Sockaddr>();
-                    __ai.ai_next = __next.clone();
+                    __ai.ai_next = __next;
                     __next = Ptr::alloc(__ai);
                 }
                 __tmp_1.write(__next);
@@ -252,7 +252,7 @@ pub fn test_ipv6_literal_1() {
                         }
                     }
                     __ai.ai_addr = __storage.reinterpret_cast::<Sockaddr>();
-                    __ai.ai_next = __next.clone();
+                    __ai.ai_next = __next;
                     __next = Ptr::alloc(__ai);
                 }
                 __tmp_3.write(__next);
@@ -391,7 +391,7 @@ pub fn test_null_hints_2() {
                         }
                     }
                     __ai.ai_addr = __storage.reinterpret_cast::<Sockaddr>();
-                    __ai.ai_next = __next.clone();
+                    __ai.ai_next = __next;
                     __next = Ptr::alloc(__ai);
                 }
                 __tmp_4.write(__next);

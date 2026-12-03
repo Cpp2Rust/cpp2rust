@@ -32,7 +32,7 @@ fn f2<T1: CppIterator<T2>, T2>(a0: T1) -> T1 {
 }
 
 fn f3<T1: CppIterator<T2>, T2>(a0: &mut T1, a1: T1) -> &mut T1 {
-    *a0 = a1.clone();
+    *a0 = a1;
     a0
 }
 
