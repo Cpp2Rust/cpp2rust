@@ -140,6 +140,12 @@ impl PartialEq for AnyPtr {
     }
 }
 
+impl crate::WeaklyEqualityComparableWith for AnyPtr {
+    fn equal(this: crate::Ptr<Self>, rhs: crate::Ptr<Self>) -> bool {
+        this.with(|a| rhs.with(|b| *a.ptr == *b.ptr))
+    }
+}
+
 impl std::fmt::Debug for AnyPtr {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         std::fmt::Debug::fmt(&self.ptr.as_bytes(), f)

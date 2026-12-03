@@ -110,8 +110,7 @@ pub(crate) use impl_weakly_equality_comparable_with_unsafe;
 impl_weakly_equality_comparable_with!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T> Ptr<T>, <> crate::AnyPtr, <T: crate::fn_ptr::FnSig> crate::FnPtr<T>,
-    <T> Option<T>,
+    <T> Ptr<T>, <T> Option<T>,
 );
 
 impl<T: EqualityComparable + ByteRepr> WeaklyEqualityComparableWith for Vec<T> {
@@ -151,8 +150,7 @@ where
 impl_weakly_equality_comparable_with_unsafe!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
-    <T> *mut T, <T> *const T, <T: crate::fn_ptr::FnSig> crate::FnPtr<T>,
-    <T> Option<T>,
+    <T> *mut T, <T> *const T, <T> Option<T>,
 );
 
 impl<T: EqualityComparableUnsafe> WeaklyEqualityComparableWithUnsafe for Vec<T> {
