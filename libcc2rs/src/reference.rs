@@ -138,6 +138,27 @@ macro_rules! reference {
 reference!(LvalueRef);
 reference!(RvalueRef);
 
+// Comparison of references compares the objects they refer to.
+macro_rules! reference_equality {
+    ($name:ident) => {
+        impl<T: Cv + 'static> WeaklyEqualityComparableWith for $name<T>
+        where
+            T::Object: ByteRepr + WeaklyEqualityComparableWith,
+        {
+            fn equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+                T::Object::equal(this.with(|r| r.0.clone()), rhs.with(|r| r.0.clone()))
+            }
+
+            fn not_equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+                T::Object::not_equal(this.with(|r| r.0.clone()), rhs.with(|r| r.0.clone()))
+            }
+        }
+    };
+}
+
+reference_equality!(LvalueRef);
+reference_equality!(RvalueRef);
+
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for LvalueRef<T> {
     fn copy_assign(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         T::copy_assign(
@@ -282,6 +303,25 @@ macro_rules! reference_unsafe {
 
 reference_unsafe!(LvalueRefUnsafe);
 reference_unsafe!(RvalueRefUnsafe);
+
+macro_rules! reference_equality_unsafe {
+    ($name:ident) => {
+        impl<T: WeaklyEqualityComparableWithUnsafe> WeaklyEqualityComparableWithUnsafe
+            for $name<T>
+        {
+            unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::equal((*this).as_ptr(), (*rhs).as_ptr()) }
+            }
+
+            unsafe fn not_equal(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::not_equal((*this).as_ptr(), (*rhs).as_ptr()) }
+            }
+        }
+    };
+}
+
+reference_equality_unsafe!(LvalueRefUnsafe);
+reference_equality_unsafe!(RvalueRefUnsafe);
 
 impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
     unsafe fn copy_assign(&mut self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
