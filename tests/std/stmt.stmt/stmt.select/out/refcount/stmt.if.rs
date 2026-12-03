@@ -53,21 +53,27 @@ impl LifetimeTracked {
             }
         });
     }
+    pub fn use_(this: Ptr<Self>) {
+        field!(this, uses).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
+    }
 }
 impl DefaultConstructible for LifetimeTracked {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), uses).write(0);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyConstructible for LifetimeTracked {
-    fn copy_constructor(this: &Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
-        field!((*this), uses).write(0);
+    fn copy_constructor(this: Ptr<Self>, _a0: Ptr<LifetimeTracked>) {
+        field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -87,7 +93,7 @@ pub fn test_6() {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
         } else {
             (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
-            ({ LifetimeTrackedImpl::use_(&guard.as_pointer()) });
+            ({ LifetimeTracked::use_(guard.as_pointer()) });
             assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 0));
             assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
@@ -101,7 +107,7 @@ pub fn test_6() {
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
-            ({ LifetimeTrackedImpl::use_(&guard.as_pointer()) });
+            ({ LifetimeTracked::use_(guard.as_pointer()) });
             assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 4));
             assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
@@ -190,17 +196,6 @@ fn main_0() -> i32 {
     ({ test_9() });
     ({ test_12() });
     return 0;
-}
-pub trait LifetimeTrackedImpl {
-    fn use_(&self);
-}
-impl LifetimeTrackedImpl for Ptr<LifetimeTracked> {
-    fn use_(&self) {
-        field!((*self), uses).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-        (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = ctorCount_0.with(|_| ());

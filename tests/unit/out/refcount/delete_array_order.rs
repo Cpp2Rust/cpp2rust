@@ -27,11 +27,11 @@ pub struct Element {
     pub value: i64,
 }
 impl Destructible for Element {
-    fn destroy(this: &Ptr<Self>) {
+    fn destroy(this: Ptr<Self>) {
         printf!(
             b"%ld:%ld ",
-            (*this).with(|__s| __s.id),
-            (*this).with(|__s| __s.value)
+            this.with(|__s| __s.id),
+            this.with(|__s| __s.value)
         );
     }
 }
@@ -57,7 +57,7 @@ fn main_0() -> i32 {
     {
         let __p = a;
         for __i in (0..__p.len()).rev() {
-            Destructible::destroy(&__p.offset(__i as isize));
+            Destructible::destroy(__p.offset(__i as isize));
         }
         __p.delete();
     };

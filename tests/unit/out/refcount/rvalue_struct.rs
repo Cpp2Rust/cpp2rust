@@ -25,6 +25,12 @@ pub struct S {
     #[offset(4)]
     pub b: i32,
 }
+impl S {
+    pub fn construct(this: Ptr<Self>, mut a: i32, mut b: i32) {
+        field!(this, a).write(a);
+        field!(this, b).write(b);
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -35,14 +41,5 @@ fn main_0() -> i32 {
     assert!((s2.with(|__s| __s.a) == 1));
     assert!((s2.with(|__s| __s.b) == 2));
     return 0;
-}
-pub trait SImpl {
-    fn construct(&self, a: i32, b: i32);
-}
-impl SImpl for Ptr<S> {
-    fn construct(&self, mut a: i32, mut b: i32) {
-        field!((*self), a).write(a);
-        field!((*self), b).write(b);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

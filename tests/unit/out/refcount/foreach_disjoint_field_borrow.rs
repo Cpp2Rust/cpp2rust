@@ -29,9 +29,9 @@ pub struct S {
     pub a: i32,
 }
 impl DefaultConstructible for S {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), v).write(Vec::new());
-        field!((*this), a).write(0_i32);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(Vec::new());
+        field!(this, a).write(0_i32);
     }
 }
 pub fn main() {

@@ -24,12 +24,12 @@ pub struct S {
     pub v: i32,
 }
 impl CppLess for S {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_lt_0(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for S {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_1(__lhs.clone(), __rhs.clone())
     }
 }
@@ -75,12 +75,12 @@ pub struct V {
     pub v: i32,
 }
 impl CppLess for V {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_lt_8(__lhs.read(), __rhs.read())
     }
 }
 impl CppEq for V {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_9(__lhs.read(), __rhs.read())
     }
 }

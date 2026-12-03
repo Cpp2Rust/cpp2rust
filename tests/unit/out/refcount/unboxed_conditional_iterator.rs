@@ -59,7 +59,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     let mut __tmp_1 = { items.decay().end() };
                     let mut __it = (__tmp_0).clone();
                     while __it != __tmp_1
-                        && !CppEq::equal(&__it.iter_deref(), &sigma.offset((i) as isize))
+                        && !CppEq::equal(__it.iter_deref(), sigma.offset((i) as isize).clone())
                     {
                         __it.iter_inc();
                     }

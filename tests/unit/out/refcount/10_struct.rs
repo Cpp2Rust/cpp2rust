@@ -44,6 +44,18 @@ pub struct Graph {
     #[byte_size(8)]
     pub adj: Ptr<Ptr<GraphNode>>,
 }
+impl Graph {
+    pub fn push(this: Ptr<Self>, mut src: u32, mut dst: u32) {
+        elem!(this.with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
+            dst: dst,
+            next: (elem!(this.with(|__s| __s.adj.clone()), src).read()),
+        }));
+        elem!(this.with(|__s| __s.adj.clone()), dst).write(Ptr::alloc(GraphNode {
+            dst: src,
+            next: (elem!(this.with(|__s| __s.adj.clone()), dst).read()),
+        }));
+    }
+}
 #[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Partial {
@@ -51,9 +63,14 @@ pub struct Partial {
     #[byte_size(8)]
     pub p: Ptr<i32>,
 }
+impl Partial {
+    pub fn construct_1(this: Ptr<Self>, mut q: Ptr<i32>) {
+        field!(this, p).write((q).clone());
+    }
+}
 impl DefaultConstructible for Partial {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), p).write(Ptr::<i32>::null());
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, p).write(Ptr::<i32>::null());
     }
 }
 impl Default for Partial {
@@ -79,6 +96,7 @@ impl Default for Partial {
 )]
 #[byte_size(1)]
 pub struct Declared {}
+impl Declared {}
 #[derive(
     Clone,
     Record,
@@ -124,43 +142,5 @@ fn main_0() -> i32 {
         return 1;
     }
     return 0;
-}
-pub trait DeclaredImpl {
-    fn construct(&self, mut _a0: i32) {
-        unimplemented!()
-    }
-}
-impl DeclaredImpl for Ptr<Declared> {}
-pub trait GraphImpl {
-    fn push(&self, src: u32, dst: u32);
-}
-impl GraphImpl for Ptr<Graph> {
-    fn push(&self, mut src: u32, mut dst: u32) {
-        elem!((*self).with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
-            dst: dst,
-            next: (elem!((*self).with(|__s| __s.adj.clone()), src).read()),
-        }));
-        elem!((*self).with(|__s| __s.adj.clone()), dst).write(Ptr::alloc(GraphNode {
-            dst: src,
-            next: (elem!((*self).with(|__s| __s.adj.clone()), dst).read()),
-        }));
-    }
-}
-pub trait PartialImpl {
-    fn construct_1(&self, q: Ptr<i32>);
-    fn get(&self) -> Ptr<i32> {
-        unimplemented!()
-    }
-    fn next_4(&self) -> Ptr<Partial> {
-        unimplemented!()
-    }
-    fn next_5(&self, mut _a0: i32) -> Partial {
-        unimplemented!()
-    }
-}
-impl PartialImpl for Ptr<Partial> {
-    fn construct_1(&self, mut q: Ptr<i32>) {
-        field!((*self), p).write((q).clone());
-    }
 }
 pub fn __cpp2rust_init_globals() {}

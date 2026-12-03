@@ -36,7 +36,7 @@ pub struct V {
     pub x: i32,
 }
 impl CppEq for V {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_1(__lhs.clone(), __rhs.clone())
     }
 }

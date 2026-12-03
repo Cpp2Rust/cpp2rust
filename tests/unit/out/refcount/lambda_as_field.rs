@@ -26,8 +26,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    fn destroy(this: &Ptr<Self>) {
-        ({ (*(*this).upgrade().deref()).f.call() });
+    fn destroy(this: Ptr<Self>) {
+        ({ (*this.upgrade().deref()).f.call() });
     }
 }
 #[derive(
@@ -40,8 +40,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
-    fn destroy(this: &Ptr<Self>) {
-        ({ (*(*this).upgrade().deref()).f.call() });
+    fn destroy(this: Ptr<Self>) {
+        ({ (*this.upgrade().deref()).f.call() });
     }
 }
 #[derive(
@@ -61,6 +61,12 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     #[offset(4)]
     pub calls: i32,
+}
+impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
+    pub fn call(this: Ptr<Self>, mut x: i32) -> i32 {
+        field!(this, calls).with_mut(|__v| __v.postfix_inc());
+        return ({ (*this.upgrade().deref()).f.call(x) });
+    }
 }
 impl Default for Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     fn default() -> Self {
@@ -95,6 +101,12 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     #[offset(4)]
     pub calls: i32,
 }
+impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
+    pub fn call(this: Ptr<Self>, mut x: i32) -> i32 {
+        field!(this, calls).with_mut(|__v| __v.postfix_inc());
+        return ({ (*this.upgrade().deref()).f.call(x) });
+    }
+}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable)]
 #[cpp_from(FnPtr<fn(i32 ,) -> i32 > , construct, value)]
 #[byte_size(8)]
@@ -105,10 +117,17 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     #[offset(4)]
     pub moves: i32,
 }
+impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+    pub fn construct(this: Ptr<Self>, f: FnPtr<fn(i32) -> i32>) {
+        let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
+        field!(this, f).write((*f.borrow()).copy_from());
+        field!(this, moves).write(0);
+    }
+}
 impl MoveConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
-        field!((*this), f).write((*o.upgrade().deref()).f.move_from());
-        field!((*this), moves).write((o.with(|__s| __s.moves) + 1));
+    fn move_constructor(this: Ptr<Self>, o: Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>) {
+        field!(this, f).write((*o.upgrade().deref()).f.move_from());
+        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
@@ -156,7 +175,7 @@ fn main_0() -> i32 {
                 }),
             }));
         let _dtor_g =
-            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!((count_2.with(|rc| *rc.borrow()) == 0));
     }
     assert!((count_2.with(|rc| *rc.borrow()) == 1));
@@ -170,9 +189,7 @@ fn main_0() -> i32 {
             calls: 0,
         },
     ));
-    assert!(
-        (({ Holder__lambda_at_lambda_as_field_cpp_39_12__Impl::call(&n.as_pointer(), 2,) }) == 3)
-    );
+    assert!((({ Holder__lambda_at_lambda_as_field_cpp_39_12__::call(n.as_pointer(), 2,) }) == 3));
     assert!(({ (*n.borrow()).calls } == 1));
     let cleaned: Value<i32> = Rc::new(RefCell::new(0));
     {
@@ -188,7 +205,7 @@ fn main_0() -> i32 {
                 ),
             }));
         let _dtor_g =
-            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(&__p.as_pointer()));
+            std::mem::DropGuard::new(g.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         assert!(({ ((*cleaned.borrow()) == 0) }));
     }
     assert!(({ ((*cleaned.borrow()) == 1) }));
@@ -207,12 +224,8 @@ fn main_0() -> i32 {
         },
     ));
     (*factor.borrow_mut()) = 100;
-    assert!(
-        (({ Holder__lambda_at_lambda_as_field_cpp_51_12__Impl::call(&h.as_pointer(), 2,) }) == 6)
-    );
-    assert!(
-        (({ Holder__lambda_at_lambda_as_field_cpp_51_12__Impl::call(&h.as_pointer(), 5,) }) == 15)
-    );
+    assert!((({ Holder__lambda_at_lambda_as_field_cpp_51_12__::call(h.as_pointer(), 2,) }) == 6));
+    assert!((({ Holder__lambda_at_lambda_as_field_cpp_51_12__::call(h.as_pointer(), 5,) }) == 15));
     assert!(({ (*h.borrow()).calls } == 2));
     let w: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         ({
@@ -251,40 +264,6 @@ fn main_0() -> i32 {
     assert!(({ (({ (*m2.borrow()).f.call(3,) }) == 6) }));
     assert!(({ (*m2.borrow()).moves } == 1));
     return 0;
-}
-pub trait Holder__lambda_at_lambda_as_field_cpp_39_12__Impl {
-    fn call(&self, x: i32) -> i32;
-}
-impl Holder__lambda_at_lambda_as_field_cpp_39_12__Impl
-    for Ptr<Holder__lambda_at_lambda_as_field_cpp_39_12__>
-{
-    fn call(&self, mut x: i32) -> i32 {
-        field!((*self), calls).with_mut(|__v| __v.postfix_inc());
-        return ({ (*(*self).upgrade().deref()).f.call(x) });
-    }
-}
-pub trait Holder__lambda_at_lambda_as_field_cpp_51_12__Impl {
-    fn call(&self, x: i32) -> i32;
-}
-impl Holder__lambda_at_lambda_as_field_cpp_51_12__Impl
-    for Ptr<Holder__lambda_at_lambda_as_field_cpp_51_12__>
-{
-    fn call(&self, mut x: i32) -> i32 {
-        field!((*self), calls).with_mut(|__v| __v.postfix_inc());
-        return ({ (*(*self).upgrade().deref()).f.call(x) });
-    }
-}
-pub trait Moving__lambda_at_lambda_as_field_cpp_64_12__Impl {
-    fn construct(&self, f: FnPtr<fn(i32) -> i32>);
-}
-impl Moving__lambda_at_lambda_as_field_cpp_64_12__Impl
-    for Ptr<Moving__lambda_at_lambda_as_field_cpp_64_12__>
-{
-    fn construct(&self, f: FnPtr<fn(i32) -> i32>) {
-        let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
-        field!((*self), f).write((*f.borrow()).copy_from());
-        field!((*self), moves).write(0);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = count_2.with(|_| ());

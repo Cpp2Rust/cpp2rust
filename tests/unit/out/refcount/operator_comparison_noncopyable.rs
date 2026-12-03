@@ -29,13 +29,18 @@ pub struct S {
     #[offset(0)]
     data_: i32,
 }
+impl S {
+    pub fn construct(this: Ptr<Self>, mut data: i32) {
+        field!(this, data_).write(data);
+    }
+}
 impl CppLess for S {
-    fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_lt_1(__lhs.clone(), __rhs.clone())
     }
 }
 impl CppEq for S {
-    fn equal(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
+    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         operator_eq_0(__lhs.clone(), __rhs.clone())
     }
 }
@@ -51,13 +56,5 @@ fn main_0() -> i32 {
     assert!(({ operator_lt_1(a.as_pointer(), b.as_pointer(),) }));
     assert!(!({ operator_lt_1(b.as_pointer(), a.as_pointer(),) }));
     return 0;
-}
-pub trait SImpl {
-    fn construct(&self, data: i32);
-}
-impl SImpl for Ptr<S> {
-    fn construct(&self, mut data: i32) {
-        field!((*self), data_).write(data);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

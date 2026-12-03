@@ -23,14 +23,28 @@ pub struct Test {
     #[offset(0)]
     pub x: i32,
 }
+impl Test {
+    pub fn inc(this: Ptr<Self>) {
+        field!(this, x).with_mut(|__v| __v.postfix_inc());
+    }
+    pub fn dec(this: Ptr<Self>) {
+        field!(this, x).with_mut(|__v| __v.postfix_dec());
+    }
+    pub fn as_ptr(this: Ptr<Self>) -> Ptr<i32> {
+        return (field_ptr!(this, x));
+    }
+    pub fn update(this: Ptr<Self>, mut x: i32, mut y: i32) {
+        field!(this, x).write((x + y));
+    }
+}
 pub fn Update_0(mut t: Ptr<Test>) -> Ptr<Test> {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     x.prefix_inc();
-    ({ TestImpl::update(&t, x, y) });
+    ({ Test::update((t).clone(), x, y) });
     x = t.with(|__s| (__s).x);
     y = t.with(|__s| __s.x);
-    ({ TestImpl::update(&(t), x, y) });
+    ({ Test::update((t).clone(), x, y) });
     return t;
 }
 pub fn main() {
@@ -44,32 +58,12 @@ fn main_0() -> i32 {
     t3 = (t2).clone();
     field!(t3, x).write(15);
     {
-        ({ TestImpl::as_ptr(&t3) }).with_mut(|__v| *__v = *__v + 10)
+        ({ Test::as_ptr((t3).clone()) }).with_mut(|__v| *__v = *__v + 10)
     };
     assert!(
         (({ ({ t3.with(|__s| __s.x) } + { t2.with(|__s| __s.x) }) } + { { (*t1.borrow()).x } })
             == 75)
     );
     return 0;
-}
-pub trait TestImpl {
-    fn inc(&self);
-    fn dec(&self);
-    fn as_ptr(&self) -> Ptr<i32>;
-    fn update(&self, x: i32, y: i32);
-}
-impl TestImpl for Ptr<Test> {
-    fn inc(&self) {
-        field!((*self), x).with_mut(|__v| __v.postfix_inc());
-    }
-    fn dec(&self) {
-        field!((*self), x).with_mut(|__v| __v.postfix_dec());
-    }
-    fn as_ptr(&self) -> Ptr<i32> {
-        return (field_ptr!((*self), x));
-    }
-    fn update(&self, mut x: i32, mut y: i32) {
-        field!((*self), x).write((x + y));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

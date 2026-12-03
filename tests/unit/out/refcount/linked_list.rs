@@ -25,6 +25,11 @@ pub struct Node {
     #[byte_size(8)]
     pub next: Ptr<Node>,
 }
+impl Node {
+    pub fn SetNext(this: Ptr<Self>, mut next: Ptr<Node>) {
+        field!(this, next).write((next).clone());
+    }
+}
 pub fn Find_0(mut head: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
     {
@@ -43,7 +48,7 @@ pub fn Append_1(head: Ptr<Node>, new_node: Ptr<Node>) {
     'loop_: while !((curr.with(|__s| __s.next.clone())).is_null()) {
         curr = curr.with(|__s| __s.next.clone());
     }
-    ({ NodeImpl::SetNext(&curr, (new_node).clone()) });
+    ({ Node::SetNext((curr).clone(), (new_node).clone()) });
 }
 pub fn Delete_2(mut head: Ptr<Node>, mut val: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
@@ -119,13 +124,5 @@ fn main_0() -> i32 {
             && (({ Find_0((head).clone(), 5,) }).is_null())
     );
     return 0;
-}
-pub trait NodeImpl {
-    fn SetNext(&self, next: Ptr<Node>);
-}
-impl NodeImpl for Ptr<Node> {
-    fn SetNext(&self, mut next: Ptr<Node>) {
-        field!((*self), next).write((next).clone());
-    }
 }
 pub fn __cpp2rust_init_globals() {}

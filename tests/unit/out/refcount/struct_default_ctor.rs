@@ -15,9 +15,9 @@ pub struct S {
     pub b: bool,
 }
 impl DefaultConstructible for S {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), a).write(11);
-        field!((*this), b).write(true);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, a).write(11);
+        field!(this, b).write(true);
     }
 }
 impl Default for S {
@@ -25,7 +25,7 @@ impl Default for S {
         {
             {
                 let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
+                DefaultConstructible::default_constructor(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -48,10 +48,10 @@ pub struct Holder {
     pub items: Box<[S]>,
 }
 impl DefaultConstructible for Holder {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), items).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, items).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
             let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            DefaultConstructible::default_constructor(&__v.as_pointer());
+            DefaultConstructible::default_constructor(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })));
     }
@@ -75,8 +75,8 @@ pub struct FromStatic {
     pub v: i32,
 }
 impl DefaultConstructible for FromStatic {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), v).write(kInit_0.with(|rc| *rc.borrow()));
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(kInit_0.with(|rc| *rc.borrow()));
     }
 }
 impl Default for FromStatic {
@@ -115,7 +115,7 @@ fn main_0() -> i32 {
     return 0;
 }
 impl DefaultConstructible for Declared {
-    fn default_constructor(this: &Ptr<Self>) {
+    fn default_constructor(this: Ptr<Self>) {
         unreachable!("Declared::default_constructor is never defined")
     }
 }

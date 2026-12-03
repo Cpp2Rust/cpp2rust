@@ -25,6 +25,11 @@ const _: () = assert!(
 )]
 #[byte_size(1)]
 pub struct Sized {}
+impl Sized {
+    pub fn size(this: Ptr<Self>) -> i32 {
+        return 4;
+    }
+}
 pub fn is_small_0() -> bool {
     return true;
 }
@@ -67,13 +72,5 @@ fn main_0() -> i32 {
     assert!((({ pick_5(1_i64,) }) == 2));
     assert!((({ pick_6(1_f32,) }) == 2));
     return 0;
-}
-pub trait SizedImpl {
-    fn size(&self) -> i32;
-}
-impl SizedImpl for Ptr<Sized> {
-    fn size(&self) -> i32 {
-        return 4;
-    }
 }
 pub fn __cpp2rust_init_globals() {}

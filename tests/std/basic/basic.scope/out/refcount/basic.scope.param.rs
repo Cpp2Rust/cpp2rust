@@ -25,6 +25,17 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
     #[offset(0)]
     pub amount: i32,
 }
+impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
+    pub fn construct(this: Ptr<Self>, mut amount: i32) {
+        field!(this, amount).write((amount + 1));
+        amount += 10;
+        assert!((amount == 14));
+        assert!((this.with(|__s| __s.amount) == 5));
+    }
+    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
+        return (this.with(|__s| __s.amount) + amount);
+    }
+}
 pub fn test_0() {
     object!(
         object,
@@ -33,8 +44,8 @@ pub fn test_0() {
     assert!(({ (*object.borrow()).amount } == 5));
     assert!(
         (({
-            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl::add(
-                &object.as_pointer(),
+            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
+                object.as_pointer(),
                 20,
             )
         }) == 25)
@@ -84,23 +95,6 @@ fn main_0() -> i32 {
     ({ test_4() });
     ({ test_5() });
     return 0;
-}
-pub trait p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl {
-    fn construct(&self, amount: i32);
-    fn add(&self, amount: i32) -> i32;
-}
-impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameterImpl
-    for Ptr<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
-{
-    fn construct(&self, mut amount: i32) {
-        field!((*self), amount).write((amount + 1));
-        amount += 10;
-        assert!((amount == 14));
-        assert!(((*self).with(|__s| __s.amount) == 5));
-    }
-    fn add(&self, mut amount: i32) -> i32 {
-        return ((*self).with(|__s| __s.amount) + amount);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = rate_1.with(|_| ());

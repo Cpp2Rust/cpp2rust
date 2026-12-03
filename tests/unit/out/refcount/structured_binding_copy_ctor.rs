@@ -29,15 +29,21 @@ pub struct Counted {
     #[offset(4)]
     pub y: i32,
 }
+impl Counted {
+    pub fn construct(this: Ptr<Self>, mut x: i32, mut y: i32) {
+        field!(this, x).write(x);
+        field!(this, y).write(y);
+    }
+}
 impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, other: Ptr<Counted>) {
-        field!((*this), x).write((other.with(|__s| __s.x) * 2));
-        field!((*this), y).write((other.with(|__s| __s.y) * 2));
+    fn copy_constructor(this: Ptr<Self>, other: Ptr<Counted>) {
+        field!(this, x).write((other.with(|__s| __s.x) * 2));
+        field!(this, y).write((other.with(|__s| __s.y) * 2));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn make_counted_1(this: Ptr<Counted>) {
-    CountedImpl::construct(&this, 5, 6);
+    Counted::construct(this.clone(), 5, 6);
     return;
 }
 pub fn main() {
@@ -48,7 +54,7 @@ fn main_0() -> i32 {
     object!(s, Counted(1, 2));
     let __decomp_2: Value<Counted> = Rc::new(RefCell::new({
         let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-        ConstructFrom::construct_from(&__v.as_pointer(), s.as_pointer());
+        ConstructFrom::construct_from(__v.as_pointer(), s.as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 1));
@@ -70,15 +76,6 @@ fn main_0() -> i32 {
     assert!(({ (*__decomp_5.borrow()).x } == 5));
     assert!(({ (*__decomp_5.borrow()).y } == 6));
     return 0;
-}
-pub trait CountedImpl {
-    fn construct(&self, x: i32, y: i32);
-}
-impl CountedImpl for Ptr<Counted> {
-    fn construct(&self, mut x: i32, mut y: i32) {
-        field!((*self), x).write(x);
-        field!((*self), y).write(y);
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

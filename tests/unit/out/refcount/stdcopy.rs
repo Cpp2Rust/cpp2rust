@@ -25,6 +25,11 @@ pub struct Degrees {
     #[offset(0)]
     pub value: i32,
 }
+impl Degrees {
+    pub fn construct(this: Ptr<Self>, mut v: i32) {
+        field!(this, value).write(v);
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -68,7 +73,7 @@ fn main_0() -> i32 {
     let constructed: Value<Vec<Degrees>> = Rc::new(RefCell::new({
         let __tmp_3: Value<Degrees> = Rc::new(RefCell::new(<Degrees>::zero_init()));
         match ({
-            DegreesImpl::construct(&__tmp_3.as_pointer(), 0);
+            Degrees::construct(__tmp_3.as_pointer(), 0);
             __tmp_3.as_pointer()
         },)
         {
@@ -115,13 +120,5 @@ fn main_0() -> i32 {
     };
     assert!(({ (*floating.borrow())[1_usize] } == 8_f64));
     return 0;
-}
-pub trait DegreesImpl {
-    fn construct(&self, v: i32);
-}
-impl DegreesImpl for Ptr<Degrees> {
-    fn construct(&self, mut v: i32) {
-        field!((*self), value).write(v);
-    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -28,6 +28,14 @@ pub struct Node {
     #[byte_size(8)]
     pub prev: Ptr<Node>,
 }
+impl Node {
+    pub fn SetNext(this: Ptr<Self>, mut n: Ptr<Node>) {
+        field!(this, next).write((n).clone());
+    }
+    pub fn SetPrev(this: Ptr<Self>, mut p: Ptr<Node>) {
+        field!(this, prev).write((p).clone());
+    }
+}
 pub fn Find_0(mut head: Ptr<Node>, mut idx: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
     {
@@ -59,8 +67,8 @@ pub fn Append_2(head: Ptr<Node>, new_node: Ptr<Node>) {
     'loop_: while !((curr.with(|__s| __s.next.clone())).is_null()) {
         curr = curr.with(|__s| __s.next.clone());
     }
-    ({ NodeImpl::SetNext(&curr, (new_node).clone()) });
-    ({ NodeImpl::SetPrev(&new_node, (curr).clone()) });
+    ({ Node::SetNext((curr).clone(), (new_node).clone()) });
+    ({ Node::SetPrev((new_node).clone(), (curr).clone()) });
 }
 pub fn Delete_3(mut head: Ptr<Node>, mut val: i32) -> Ptr<Node> {
     let mut curr: Ptr<Node> = (head).clone();
@@ -225,17 +233,5 @@ fn main_0() -> i32 {
         })
     );
     return 0;
-}
-pub trait NodeImpl {
-    fn SetNext(&self, n: Ptr<Node>);
-    fn SetPrev(&self, p: Ptr<Node>);
-}
-impl NodeImpl for Ptr<Node> {
-    fn SetNext(&self, mut n: Ptr<Node>) {
-        field!((*self), next).write((n).clone());
-    }
-    fn SetPrev(&self, mut p: Ptr<Node>) {
-        field!((*self), prev).write((p).clone());
-    }
 }
 pub fn __cpp2rust_init_globals() {}

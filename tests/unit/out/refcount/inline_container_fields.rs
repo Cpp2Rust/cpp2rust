@@ -32,10 +32,10 @@ pub struct Elem {
     pub coeffs: Vec<i16>,
 }
 impl DefaultConstructible for Elem {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), id).write(0_i32);
-        field!((*this), hist).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!((*this), coeffs).write(Vec::new());
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, id).write(0_i32);
+        field!(this, hist).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(this, coeffs).write(Vec::new());
     }
 }
 impl Default for Elem {
@@ -82,18 +82,18 @@ pub struct State {
     pub rows: Vec<Vec<i32>>,
 }
 impl DefaultConstructible for State {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), count).write(0_i32);
-        field!((*this), grid).write(
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, count).write(0_i32);
+        field!(this, grid).write(
             (0..2)
                 .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
                 .collect::<Box<[Box<[i32]>]>>(),
         );
-        field!((*this), arr).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| {
+        field!(this, arr).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| {
             0_i32
         })));
-        field!((*this), elems).write(Vec::new());
-        field!((*this), rows).write(Vec::new());
+        field!(this, elems).write(Vec::new());
+        field!(this, rows).write(Vec::new());
     }
 }
 impl Default for State {
@@ -189,36 +189,36 @@ pub struct Counted {
     pub v: i32,
 }
 impl DefaultConstructible for Counted {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), v).write(0);
+    fn default_constructor(this: Ptr<Self>) {
+        field!(this, v).write(0);
     }
 }
 impl CopyConstructible for Counted {
-    fn copy_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
+    fn copy_constructor(this: Ptr<Self>, o: Ptr<Counted>) {
+        field!(this, v).write(o.with(|__s| __s.v));
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl MoveConstructible for Counted {
-    fn move_constructor(this: &Ptr<Self>, o: Ptr<Counted>) {
-        field!((*this), v).write(o.with(|__s| __s.v));
+    fn move_constructor(this: Ptr<Self>, o: Ptr<Counted>) {
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for Counted {
-    fn copy_assign(this: &Ptr<Self>, o: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*this), v).write(o.with(|__s| __s.v));
+    fn copy_assign(this: Ptr<Self>, o: Ptr<Counted>) -> Ptr<Counted> {
+        field!(this, v).write(o.with(|__s| __s.v));
         (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
-        return (*this).clone();
+        return (this).clone();
     }
 }
 impl MoveAssignable for Counted {
-    fn move_assign(this: &Ptr<Self>, o: Ptr<Counted>) -> Ptr<Counted> {
-        field!((*this), v).write(o.with(|__s| __s.v));
+    fn move_assign(this: Ptr<Self>, o: Ptr<Counted>) -> Ptr<Counted> {
+        field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
-        return (*this).clone();
+        return (this).clone();
     }
 }
 impl Default for Counted {
