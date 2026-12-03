@@ -28,13 +28,10 @@ pub struct Key {
     #[offset(4)]
     pub identity: i32,
 }
-impl CppLess for Key {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        operator_lt_1(a.clone(), b.clone())
+impl LessThanComparable for Key {
+    fn less(a: Ptr<Key>, b: Ptr<Key>) -> bool {
+        return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
     }
-}
-pub fn operator_lt_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
-    return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]

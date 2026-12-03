@@ -20,38 +20,11 @@ use std::rc::Rc;
 pub struct Lt {
     pub v: i32,
 }
-impl Lt {
-    pub unsafe fn operator_lt(this: *const Self, o: *const Lt) -> bool {
+impl LessThanComparableUnsafe for Lt {
+    unsafe fn less(this: *const Self, o: *const Lt) -> bool {
         return (((*this).v) < ((*o).v));
     }
 }
-impl std::cmp::Ord for Lt {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if Lt::operator_lt((self as *const Self), (other as *const Self)) {
-                std::cmp::Ordering::Less
-            } else if Lt::operator_lt((other as *const Self), (self as *const Self)) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
-    }
-}
-impl std::cmp::PartialOrd for Lt {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Lt {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            !(Lt::operator_lt((self as *const Self), (other as *const Self)))
-                && !(Lt::operator_lt((other as *const Self), (self as *const Self)))
-        }
-    }
-}
-impl std::cmp::Eq for Lt {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -76,33 +49,23 @@ pub struct Eq {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    PartiallyOrderedWithUnsafe,
 )]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct Cmp {
     pub v: i32,
 }
-impl Cmp {
-    pub unsafe fn operator_cmp(this: *const Self, o: *const Cmp) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(&((*this).v), &((*o).v));
+impl ThreeWayComparableUnsafe for Cmp {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(this: *const Self, o: *const Cmp) -> libcc2rs::StrongOrdering {
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).v), &((*o).v)));
     }
 }
-impl std::cmp::Ord for Cmp {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { Cmp::operator_cmp((self as *const Self), (other as *const Self)) }
+impl LessThanComparableUnsafe for Cmp {
+    unsafe fn less(this: *const Self, o: *const Self) -> bool {
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, o))
     }
 }
-impl std::cmp::PartialOrd for Cmp {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Cmp {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Cmp {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -117,34 +80,10 @@ impl std::cmp::Eq for Cmp {}
 pub struct Free {
     pub v: i32,
 }
-impl std::cmp::Ord for Free {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if operator_lt_0((self as *const Self), (other as *const Self)) {
-                std::cmp::Ordering::Less
-            } else if operator_lt_0((other as *const Self), (self as *const Self)) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
+impl LessThanComparableUnsafe for Free {
+    unsafe fn less(a: *const Free, b: *const Free) -> bool {
+        return (((*a).v) < ((*b).v));
     }
-}
-impl std::cmp::PartialOrd for Free {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Free {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
-        }
-    }
-}
-impl std::cmp::Eq for Free {}
-pub unsafe fn operator_lt_0(a: *const Free, b: *const Free) -> bool {
-    return (((*a).v) < ((*b).v));
 }
 #[repr(C)]
 #[derive(
@@ -174,7 +113,17 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_0 = { lts.begin() };
         let __n = lts.end().iter_distance(&__tmp_0);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| (*__tmp_0.iter_at(__x)).cmp(&*__tmp_0.iter_at(__y)));
+        __order.sort_by(|&__x, &__y| {
+            let __a = __tmp_0.iter_at(__x) as *const _;
+            let __b = __tmp_0.iter_at(__y) as *const _;
+            if LessThanComparableUnsafe::less(__a, __b) {
+                std::cmp::Ordering::Less
+            } else if LessThanComparableUnsafe::less(__b, __a) {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        });
         let __values: Vec<_> = __order
             .iter()
             .map(|&__i| std::ptr::read(__tmp_0.iter_at(__i)))
@@ -223,7 +172,17 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_5 = { cmps.begin() };
         let __n = cmps.end().iter_distance(&__tmp_5);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| (*__tmp_5.iter_at(__x)).cmp(&*__tmp_5.iter_at(__y)));
+        __order.sort_by(|&__x, &__y| {
+            let __a = __tmp_5.iter_at(__x) as *const _;
+            let __b = __tmp_5.iter_at(__y) as *const _;
+            if LessThanComparableUnsafe::less(__a, __b) {
+                std::cmp::Ordering::Less
+            } else if LessThanComparableUnsafe::less(__b, __a) {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        });
         let __values: Vec<_> = __order
             .iter()
             .map(|&__i| std::ptr::read(__tmp_5.iter_at(__i)))
@@ -254,7 +213,17 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_8 = { frees.begin() };
         let __n = frees.end().iter_distance(&__tmp_8);
         let mut __order: Vec<isize> = (0..__n).collect();
-        __order.sort_by(|&__x, &__y| (*__tmp_8.iter_at(__x)).cmp(&*__tmp_8.iter_at(__y)));
+        __order.sort_by(|&__x, &__y| {
+            let __a = __tmp_8.iter_at(__x) as *const _;
+            let __b = __tmp_8.iter_at(__y) as *const _;
+            if LessThanComparableUnsafe::less(__a, __b) {
+                std::cmp::Ordering::Less
+            } else if LessThanComparableUnsafe::less(__b, __a) {
+                std::cmp::Ordering::Greater
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        });
         let __values: Vec<_> = __order
             .iter()
             .map(|&__i| std::ptr::read(__tmp_8.iter_at(__i)))

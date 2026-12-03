@@ -21,9 +21,6 @@ impl Key {
     pub unsafe fn construct(this: *mut Self, mut k: i32) {
         (&raw mut (*this).k).write(k);
     }
-    pub unsafe fn operator_lt(this: *const Self, o: *const Key) -> bool {
-        return (((*this).k) < ((*o).k));
-    }
 }
 impl CopyConstructibleUnsafe for Key {
     unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<Key>>) {
@@ -39,33 +36,11 @@ impl MoveConstructibleUnsafe for Key {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
-impl std::cmp::Ord for Key {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if Key::operator_lt((self as *const Self), (other as *const Self)) {
-                std::cmp::Ordering::Less
-            } else if Key::operator_lt((other as *const Self), (self as *const Self)) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
+impl LessThanComparableUnsafe for Key {
+    unsafe fn less(this: *const Self, o: *const Key) -> bool {
+        return (((*this).k) < ((*o).k));
     }
 }
-impl std::cmp::PartialOrd for Key {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for Key {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            !(Key::operator_lt((self as *const Self), (other as *const Self)))
-                && !(Key::operator_lt((other as *const Self), (self as *const Self)))
-        }
-    }
-}
-impl std::cmp::Eq for Key {}
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
     Key::construct(__return, k);

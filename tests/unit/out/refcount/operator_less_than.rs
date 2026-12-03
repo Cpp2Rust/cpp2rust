@@ -32,7 +32,7 @@ impl Pair {
                 && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
     }
 }
-impl CppLess for Pair {
+impl LessThanComparable for Pair {
     fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
         Pair::operator_lt(this.clone(), other.clone())
     }

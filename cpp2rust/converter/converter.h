@@ -514,6 +514,10 @@ public:
   void ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
                                      const clang::FunctionDecl *op);
 
+  void ConvertPartiallyOrderedWithImpl(const clang::CXXRecordDecl *decl);
+
+  std::string GetComparisonCategory(const clang::FunctionDecl *op);
+
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
   virtual void ConvertParamTyConstCast(clang::QualType param_type,
@@ -981,20 +985,10 @@ protected:
 
   void AddOrdTrait(const clang::CXXRecordDecl *decl);
 
-  virtual void ConvertOrdAndPartialOrdTraits(const clang::CXXRecordDecl *decl,
-                                             const clang::FunctionDecl *eq,
-                                             const clang::FunctionDecl *lt,
-                                             const clang::FunctionDecl *cmp);
-
-  std::string GetEqBody(const clang::CXXRecordDecl *decl,
-                        const clang::FunctionDecl *eq,
-                        const clang::FunctionDecl *lt,
-                        const clang::FunctionDecl *cmp, std::string_view lhs,
-                        std::string_view rhs);
-
-  void ConvertOrdAndPartialOrdTraitsBase(std::string_view cmp_body,
-                                         std::string_view eq_body,
-                                         std::string_view record_name);
+  void ConvertComparisonTraitWrappers(const clang::CXXRecordDecl *decl,
+                                      const clang::FunctionDecl *eq,
+                                      const clang::FunctionDecl *lt,
+                                      const clang::FunctionDecl *cmp);
 
   std::string GetComparisonCall(const clang::FunctionDecl *op,
                                 const clang::CXXRecordDecl *decl,
@@ -1409,12 +1403,13 @@ protected:
 
   static DeferredBlock &DeferredImpl(std::string header);
 
-  DeferredBlock &EqualityComparableImpl(std::string_view self,
-                                        std::string_view other);
+  DeferredBlock &ComparisonTraitImpl(const RecordTrait &trait,
+                                     std::string_view self,
+                                     std::string_view other);
 
-  void AddEqualityComparableMethod(const clang::FunctionDecl *op,
-                                   const RecordTrait &trait,
-                                   std::string_view method);
+  void AddComparisonTraitMethod(const clang::FunctionDecl *op,
+                                const RecordTrait &trait,
+                                std::string_view method);
   static std::map<std::string, std::map<std::string, const RecordTrait *>>
       declared_record_traits_;
   static std::set<std::pair<std::string, std::string>> converted_record_traits_;

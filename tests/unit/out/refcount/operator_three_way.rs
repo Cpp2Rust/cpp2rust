@@ -17,14 +17,17 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(ThreeWayComparable::three_way)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-impl S {
-    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<S>) -> std::cmp::Ordering {
+impl ThreeWayComparable for S {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(this: Ptr<Self>, o: Ptr<S>) -> libcc2rs::StrongOrdering {
         if ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) }) {
             return (*libcc2rs::strong_ordering_less().upgrade().deref());
         }
@@ -34,9 +37,9 @@ impl S {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl CppLess for S {
+impl LessThanComparable for S {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        S::operator_cmp(this.clone(), o.clone()) == std::cmp::Ordering::Less
+        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), o.clone()))
     }
 }
 pub fn main() {
@@ -46,15 +49,30 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
-    assert!(({ S::operator_cmp(a.as_pointer(), b.as_pointer(),) }) == std::cmp::Ordering::Less);
-    assert!(({ S::operator_cmp(b.as_pointer(), a.as_pointer(),) }) == std::cmp::Ordering::Greater);
-    assert!(({ S::operator_cmp(a.as_pointer(), b.as_pointer(),) }) != std::cmp::Ordering::Greater);
-    assert!(({ S::operator_cmp(b.as_pointer(), a.as_pointer(),) }) != std::cmp::Ordering::Less);
+    assert!(libcc2rs::is_lt(
+        ({ ThreeWayComparable::three_way(a.as_pointer(), b.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_gt(
+        ({ ThreeWayComparable::three_way(b.as_pointer(), a.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_lteq(
+        ({ ThreeWayComparable::three_way(a.as_pointer(), b.as_pointer(),) })
+    ));
+    assert!(libcc2rs::is_gteq(
+        ({ ThreeWayComparable::three_way(b.as_pointer(), a.as_pointer(),) })
+    ));
     assert!(!({ WeaklyEqualityComparableWith::equal(a.as_pointer(), b.as_pointer(),) }));
-    assert!(
-        ({ S::operator_cmp(a.as_pointer(), b.as_pointer(),) })
-            == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
-    );
+    assert!({
+        let __a = libcc2rs::PartialOrdering::from(
+            ({ ThreeWayComparable::three_way(a.as_pointer(), b.as_pointer()) }),
+        );
+        let __b = libcc2rs::PartialOrdering::from(
+            ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
+        );
+        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+    });
     return 0;
 }
 impl WeaklyEqualityComparableWith for S {

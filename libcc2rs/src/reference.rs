@@ -132,6 +132,18 @@ macro_rules! reference {
                 )
             }
         }
+
+        impl<T: Cv + 'static> crate::LessThanComparable for $name<T>
+        where
+            T::Object: crate::LessThanComparable + ByteRepr,
+        {
+            fn less(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+                <T::Object as crate::LessThanComparable>::less(
+                    this.with(|r| r.0.clone()),
+                    rhs.with(|r| r.0.clone()),
+                )
+            }
+        }
     };
 }
 
@@ -262,6 +274,20 @@ macro_rules! reference_unsafe {
         {
             unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
                 unsafe { T::equal((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
+            }
+        }
+
+        impl<T: crate::LessThanComparableUnsafe> crate::LessThanComparableUnsafe for $name<T> {
+            unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::less((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
+            }
+        }
+
+        impl<T: crate::LessThanComparableUnsafe> crate::LessThanComparableUnsafe
+            for $name<Const<T>>
+        {
+            unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::less((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
             }
         }
     };

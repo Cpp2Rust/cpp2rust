@@ -148,16 +148,17 @@ pub unsafe fn test_4() {
         !(!(WeaklyEqualityComparableWithUnsafe::equal(&a.0, &a.0)
             && WeaklyEqualityComparableWithUnsafe::equal(&a.1, &a.1)))
     );
-    assert!(a < b);
-    assert!(!(b < a));
-    assert!(b < c);
-    assert!(a <= a);
-    assert!(!(c <= b));
-    assert!(c > b);
-    assert!(!(a > a));
-    assert!(c >= a);
-    assert!(!(a >= b));
-    let mut ordered: bool = (a < b) && (b < c);
+    assert!(LessThanComparableUnsafe::less(&a, &b));
+    assert!(!(LessThanComparableUnsafe::less(&b, &a)));
+    assert!(LessThanComparableUnsafe::less(&b, &c));
+    assert!(!LessThanComparableUnsafe::less(&a, &a));
+    assert!(!(!LessThanComparableUnsafe::less(&b, &c)));
+    assert!(LessThanComparableUnsafe::less(&b, &c));
+    assert!(!(LessThanComparableUnsafe::less(&a, &a)));
+    assert!(!LessThanComparableUnsafe::less(&c, &a));
+    assert!(!(!LessThanComparableUnsafe::less(&a, &b)));
+    let mut ordered: bool =
+        (LessThanComparableUnsafe::less(&a, &b)) && (LessThanComparableUnsafe::less(&b, &c));
     assert!(ordered);
 }
 pub unsafe fn test_5() {

@@ -59,11 +59,6 @@ public:
   std::string GetComparisonReceiver(const clang::CXXMethodDecl *method,
                                     std::string_view lhs) override;
 
-  void ConvertOrdAndPartialOrdTraits(const clang::CXXRecordDecl *decl,
-                                     const clang::FunctionDecl *eq,
-                                     const clang::FunctionDecl *lt,
-                                     const clang::FunctionDecl *cmp) override;
-
   std::string
   GetComparisonTraitSignature(const RecordTrait &trait, std::string_view lhs,
                               std::string_view rhs,

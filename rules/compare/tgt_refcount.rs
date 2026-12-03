@@ -3,18 +3,46 @@
 
 use libcc2rs::*;
 
-fn f1() -> Ptr<std::cmp::Ordering> {
+fn f1() -> Ptr<StrongOrdering> {
     libcc2rs::strong_ordering_less()
 }
 
-fn f2() -> Ptr<std::cmp::Ordering> {
+fn f2() -> Ptr<StrongOrdering> {
     libcc2rs::strong_ordering_equal()
 }
 
-fn f3() -> Ptr<std::cmp::Ordering> {
+fn f3() -> Ptr<StrongOrdering> {
     libcc2rs::strong_ordering_equivalent()
 }
 
-fn f4() -> Ptr<std::cmp::Ordering> {
+fn f4() -> Ptr<StrongOrdering> {
     libcc2rs::strong_ordering_greater()
+}
+
+fn f11() -> Ptr<WeakOrdering> {
+    libcc2rs::weak_ordering_less()
+}
+
+fn f12() -> Ptr<WeakOrdering> {
+    libcc2rs::weak_ordering_equivalent()
+}
+
+fn f13() -> Ptr<WeakOrdering> {
+    libcc2rs::weak_ordering_greater()
+}
+
+fn f14() -> Ptr<PartialOrdering> {
+    libcc2rs::partial_ordering_less()
+}
+
+fn f15() -> Ptr<PartialOrdering> {
+    libcc2rs::partial_ordering_equivalent()
+}
+
+fn f16() -> Ptr<PartialOrdering> {
+    libcc2rs::partial_ordering_greater()
+}
+
+fn f17() -> Ptr<PartialOrdering> {
+    libcc2rs::partial_ordering_unordered()
 }

@@ -54,11 +54,6 @@ impl MoveAssignable for Tracked {
         return (this).clone();
     }
 }
-impl CppLess for Tracked {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        operator_lt_1(a.clone(), b.clone())
-    }
-}
 impl Default for Tracked {
     fn default() -> Self {
         {
@@ -70,10 +65,12 @@ impl Default for Tracked {
         }
     }
 }
-pub fn operator_lt_1(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
-    return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
+impl LessThanComparable for Tracked {
+    fn less(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
+        return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
+    }
 }
-pub fn greater_2(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
+pub fn greater_1(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
 #[derive(
@@ -99,13 +96,10 @@ impl MoveOnly {
         field!(this, v).write(v);
     }
 }
-impl CppLess for MoveOnly {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        operator_lt_3(a.clone(), b.clone())
+impl LessThanComparable for MoveOnly {
+    fn less(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
+        return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
     }
-}
-pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
-    return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
@@ -122,13 +116,10 @@ impl DefaultConstructible for Bag {
         field!(this, items).write(Vec::new());
     }
 }
-impl CppLess for Bag {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        operator_lt_4(a.clone(), b.clone())
+impl LessThanComparable for Bag {
+    fn less(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
+        return ({ (*a.upgrade().deref()).items.len() } < { (*b.upgrade().deref()).items.len() });
     }
-}
-pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
-    return ({ (*a.upgrade().deref()).items.len() } < { (*b.upgrade().deref()).items.len() });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -244,9 +235,9 @@ fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_6.iter_at(__x);
             let __b = __tmp_6.iter_at(__y);
-            if greater_2.call(__a.clone(), __b.clone()) {
+            if greater_1.call(__a.clone(), __b.clone()) {
                 std::cmp::Ordering::Less
-            } else if greater_2.call(__b, __a) {
+            } else if greater_1.call(__b, __a) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -298,9 +289,9 @@ fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_8.iter_at(__x);
             let __b = __tmp_8.iter_at(__y);
-            if greater_2.call(__a.clone(), __b.clone()) {
+            if greater_1.call(__a.clone(), __b.clone()) {
                 std::cmp::Ordering::Less
-            } else if greater_2.call(__b, __a) {
+            } else if greater_1.call(__b, __a) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -459,7 +450,7 @@ fn main_0() -> i32 {
                 __it.borrow_mut().iter_inc();
                 while <RandomAccessIterator<Bag>>::not_equal(__it.as_pointer(), __last.as_pointer())
                 {
-                    if CppLess::less(__best.iter_deref(), __it.borrow().iter_deref()) {
+                    if LessThanComparable::less(__best.iter_deref(), __it.borrow().iter_deref()) {
                         __best = __it.borrow().clone();
                     }
                     __it.borrow_mut().iter_inc();
@@ -475,7 +466,7 @@ fn main_0() -> i32 {
         }
     });
     assert!(
-        ((if CppLess::less(
+        ((if LessThanComparable::less(
             bags.decay().offset(2).clone(),
             bags.decay().offset(0).clone()
         ) {
@@ -485,7 +476,7 @@ fn main_0() -> i32 {
         }) == (bags.decay().offset(0)))
     );
     assert!(
-        ((if CppLess::less(
+        ((if LessThanComparable::less(
             bags.decay().offset(0).clone(),
             bags.decay().offset(2).clone()
         ) {
