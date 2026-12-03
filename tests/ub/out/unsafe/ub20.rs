@@ -21,8 +21,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut x: *mut i32 =
-        Box::leak((0..10_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
+    let mut x: *mut i32 = libcc2rs::alloc_array_unsafe::<i32>(10_usize, || 0_i32);
     (unsafe { foo_0(x) });
     return 0;
 }

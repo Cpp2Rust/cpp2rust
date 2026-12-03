@@ -66,52 +66,28 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut default_pointers: *mut Pointers = Box::leak(
-        (0..10_usize)
-            .map(|_| <Pointers>::default())
-            .collect::<Box<[Pointers]>>(),
-    )
-    .as_mut_ptr();
+    let mut default_pointers: *mut Pointers =
+        libcc2rs::alloc_array_unsafe::<Pointers>(10_usize, || <Pointers>::default());
     {
         let __p = default_pointers;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<Pointers>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
-    let mut small: *mut SmallArrays = Box::leak(
-        (0..2_usize)
-            .map(|_| <SmallArrays>::default())
-            .collect::<Box<[SmallArrays]>>(),
-    )
-    .as_mut_ptr();
+    let mut small: *mut SmallArrays =
+        libcc2rs::alloc_array_unsafe::<SmallArrays>(2_usize, || <SmallArrays>::default());
     {
         let __p = small;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<SmallArrays>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
-    let mut big: *mut BigArray = Box::leak(
-        (0..2_usize)
-            .map(|_| <BigArray>::default())
-            .collect::<Box<[BigArray]>>(),
-    )
-    .as_mut_ptr();
+    let mut big: *mut BigArray =
+        libcc2rs::alloc_array_unsafe::<BigArray>(2_usize, || <BigArray>::default());
     {
         let __p = big;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<BigArray>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
     return 0;

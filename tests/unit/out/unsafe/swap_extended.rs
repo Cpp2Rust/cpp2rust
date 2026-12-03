@@ -48,7 +48,7 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut i: *mut i32 = Box::leak(Box::new([7, 8, 0_i32])).as_mut_ptr();
+    let mut i: *mut i32 = libcc2rs::alloc_array_from_unsafe::<i32, _>([7, 8, 0_i32]);
     write!(
         (*libcc2rs::cout_unsafe()),
         "{:} {:}\n",
@@ -58,11 +58,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = i;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<i32>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
     (unsafe {

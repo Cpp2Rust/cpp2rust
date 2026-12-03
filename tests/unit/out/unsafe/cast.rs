@@ -218,23 +218,14 @@ pub unsafe fn over_aligned_3() {
         ((((&mut w[(1) as usize] as *mut Wide) as *mut Wide as usize).wrapping_sub(iw))
             == (::std::mem::size_of::<Wide>()))
     );
-    let mut h: *mut Wide = Box::leak(
-        (0..2_usize)
-            .map(|_| <Wide>::default())
-            .collect::<Box<[Wide]>>(),
-    )
-    .as_mut_ptr();
+    let mut h: *mut Wide = libcc2rs::alloc_array_unsafe::<Wide>(2_usize, || <Wide>::default());
     assert!(
         ((((h as usize) as u64).wrapping_rem((::std::mem::align_of::<Wide>() as u64))) == (0_u64))
     );
     {
         let __p = h;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<Wide>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
 }
@@ -394,18 +385,14 @@ pub unsafe fn struct_fields_6() {
     assert!(((pp) == (&mut pr as *mut Pair)));
 }
 pub unsafe fn heap_7() {
-    let mut h: *mut i32 = Box::leak(Box::new([1, 2, 3])).as_mut_ptr();
+    let mut h: *mut i32 = libcc2rs::alloc_array_from_unsafe::<i32, _>([1, 2, 3]);
     let mut ih: usize = (h as usize);
     (*(ih as *mut i32).offset((2) as isize)) = 9;
     assert!(((*h.offset((2) as isize)) == (9)));
     {
         let __p = (ih as *mut i32);
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<i32>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
     let mut l: *mut i64 =

@@ -1705,6 +1705,7 @@ static bool IsaSemiColonStmt(const clang::Stmt *stmt) {
 }
 
 bool Converter::Convert(clang::Stmt *stmt) {
+  ScopedValue clear_box(array_new_as_box_, false);
   PushExprKind push(*this, ExprKind::Void);
   bool exited_visit = false;
   if (stmt &&
@@ -1804,6 +1805,7 @@ bool Converter::VisitGotoStmt(clang::GotoStmt *stmt) {
 }
 
 void Converter::ConvertCondition(clang::Expr *cond) {
+  ScopedValue clear_box(array_new_as_box_, false);
   PushExprKind push(*this, ExprKind::RValue);
   ConvertFullExpression([&] { Convert(NormalizeToBool(cond, ctx_)); });
 }
@@ -2017,12 +2019,14 @@ bool Converter::Convert(clang::Expr *expr,
         ScopedValue pointee(new_pointee_, std::optional(to->getPointeeType()));
         return Convert(expr);
       }
+      ScopedValue clear_box(array_new_as_box_, false);
       StrCat(ConvertPointeeCast(ToString(expr), expr, to));
       return false;
     }
     auto from =
         IgnoreTransparentStdCall(ctx_, expr)->IgnoreImplicit()->getType();
     if (NeedsImplicitScalarCast(ctx_, from, to)) {
+      ScopedValue clear_box(array_new_as_box_, false);
       std::string str;
       {
         Buffer buf(*this);
@@ -2355,6 +2359,8 @@ void Converter::ConvertVAArgCall(clang::CallExpr *expr) {
 }
 
 bool Converter::VisitCallExpr(clang::CallExpr *expr) {
+  ScopedValue clear_box(array_new_as_box_,
+                        IsTransparentStdCall(ctx_, expr) && array_new_as_box_);
   if (IsReturnSlotCall(expr) && in_place_.expr != expr) {
     PushBrace block(*this);
     StrCat(CreatePlacementStorage(
@@ -3277,6 +3283,7 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     break;
   }
   case clang::CastKind::CK_BitCast: {
+    ScopedValue clear_box(array_new_as_box_, false);
     PushParen paren(*this);
     Convert(sub_expr);
     ConvertCast(type);
@@ -3292,6 +3299,7 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       type_changed = !suffix && !IsCastRedundantInRust(sub_expr, type);
     }
     if (type_changed) {
+      ScopedValue clear_box(array_new_as_box_, false);
       PushParen paren(*this);
       Convert(sub_expr);
       ConvertCast(type);
@@ -3299,6 +3307,7 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     } else {
       {
         PushParen paren(*this, suffix);
+        ScopedValue clear_box(array_new_as_box_, !suffix && array_new_as_box_);
         Convert(sub_expr);
       }
       if (suffix) {
@@ -3323,10 +3332,12 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     ConvertIntegralToBooleanCast(expr);
     break;
   case clang::CastKind::CK_PointerToBoolean:
-  case clang::CastKind::CK_MemberPointerToBoolean:
+  case clang::CastKind::CK_MemberPointerToBoolean: {
+    ScopedValue clear_box(array_new_as_box_, false);
     StrCat(token::kNot);
     ConvertEqualsNullPtr(sub_expr);
     break;
+  }
   case clang::CastKind::CK_NullToPointer:
     EmitFresh(GetDefaultAsString(type));
     break;
@@ -3354,10 +3365,12 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       break;
     }
     if (type->isEnumeralType() && !sub_expr->getType()->isEnumeralType()) {
+      ScopedValue clear_box(array_new_as_box_, false);
       ConvertIntegerToEnumeralCast(expr, sub_expr);
       break;
     }
     {
+      ScopedValue clear_box(array_new_as_box_, false);
       PushParen outer(*this);
       {
         // as binds tighter than binary operators.
@@ -3376,6 +3389,7 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
   auto type = expr->getTypeAsWritten();
   auto *sub_expr = expr->getSubExpr();
   if (type->isVoidType()) {
+    ScopedValue clear_box(array_new_as_box_, false);
     if (!sub_expr->HasSideEffects(ctx_)) {
       EmitFresh(isVoid() ? "" : "()");
       return false;
@@ -3394,6 +3408,7 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
         !isAddrOf() && sub_expr->isLValue() && !to.isConstQualified() &&
         sub_expr->getType().isConstQualified() &&
         ctx_.hasSameUnqualifiedType(to, sub_expr->getType())) {
+      ScopedValue clear_box(array_new_as_box_, false);
       std::string object;
       {
         ScopedValue no_autoref(autoref_mut_, std::nullopt);
@@ -3409,6 +3424,7 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
                              : nullptr;
     {
       PushParen paren(*this, suffix);
+      ScopedValue clear_box(array_new_as_box_, !suffix && array_new_as_box_);
       Convert(sub_expr);
     }
     if (suffix) {
@@ -3418,6 +3434,7 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
   }
 
   if (type->isEnumeralType() && !sub_expr->getType()->isEnumeralType()) {
+    ScopedValue clear_box(array_new_as_box_, false);
     ConvertIntegerToEnumeralCast(expr, sub_expr);
     return false;
   }
@@ -3446,33 +3463,36 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
         (expr->getCastKind() == clang::CK_NoOp && type->isRecordType())) {
       return Convert(sub_expr);
     }
-    if (type->isFunctionPointerType() ||
-        sub_expr->getType()->isFunctionPointerType()) {
-      ConvertFunctionPointerTransmute(sub_expr, type);
-      return false;
-    }
-    if (type->isBooleanType() && sub_expr->getType()->isIntegerType() &&
-        !sub_expr->getType()->isBooleanType()) {
-      PushParen paren(*this);
-      Convert(sub_expr);
-      StrCat(token::kDiff, token::kZero);
-      return false;
-    }
     {
-      PushParen paren(*this);
-      {
-        PushParen inner(*this, Mapper::Contains(ctx_, sub_expr));
+      ScopedValue clear_box(array_new_as_box_, false);
+      if (type->isFunctionPointerType() ||
+          sub_expr->getType()->isFunctionPointerType()) {
+        ConvertFunctionPointerTransmute(sub_expr, type);
+        return false;
+      }
+      if (type->isBooleanType() && sub_expr->getType()->isIntegerType() &&
+          !sub_expr->getType()->isBooleanType()) {
+        PushParen paren(*this);
         Convert(sub_expr);
+        StrCat(token::kDiff, token::kZero);
+        return false;
       }
-      if (auto *unary_oper = clang::dyn_cast<clang::UnaryOperator>(sub_expr);
-          unary_oper && unary_oper->getOpcode() == clang::UO_AddrOf &&
-          clang::isa<clang::ArraySubscriptExpr, clang::CXXOperatorCallExpr>(
-              unary_oper->getSubExpr())) {
-        ConvertCast(sub_expr->getType());
+      {
+        PushParen paren(*this);
+        {
+          PushParen inner(*this, Mapper::Contains(ctx_, sub_expr));
+          Convert(sub_expr);
+        }
+        if (auto *unary_oper = clang::dyn_cast<clang::UnaryOperator>(sub_expr);
+            unary_oper && unary_oper->getOpcode() == clang::UO_AddrOf &&
+            clang::isa<clang::ArraySubscriptExpr, clang::CXXOperatorCallExpr>(
+                unary_oper->getSubExpr())) {
+          ConvertCast(sub_expr->getType());
+        }
+        ConvertCast(type, sub_expr->getType());
       }
-      ConvertCast(type, sub_expr->getType());
+      return false;
     }
-    return false;
   default:
     Convert(sub_expr);
     return false;
@@ -3493,6 +3513,8 @@ bool Converter::VisitCXXRewrittenBinaryOperator(
 }
 
 bool Converter::VisitBinaryOperator(clang::BinaryOperator *expr) {
+  ScopedValue clear_box(array_new_as_box_,
+                        expr->isCommaOp() && array_new_as_box_);
   if (expr->isPtrMemOp()) {
     ConvertMemberPtrAccess(expr);
     return false;
@@ -3719,6 +3741,7 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
   } else if (expr->isCommaOp()) {
     std::string effect;
     {
+      ScopedValue clear_box(array_new_as_box_, false);
       PushExprKind push(*this, ExprKind::Void);
       effect = ToString(lhs);
     }
@@ -3947,6 +3970,10 @@ bool Converter::ConvertIncAndDec(clang::UnaryOperator *expr) {
 }
 
 bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
+  auto opcode = expr->getOpcode();
+  ScopedValue clear_box(array_new_as_box_, (opcode == clang::UO_Extension ||
+                                            opcode == clang::UO_Plus) &&
+                                               array_new_as_box_);
   if (auto str = GetMappedAsString(expr); !str.empty()) {
     EmitFresh(str);
     return false;
@@ -3956,7 +3983,6 @@ bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
     return false;
   }
 
-  auto opcode = expr->getOpcode();
   auto *sub_expr = expr->getSubExpr();
   switch (opcode) {
   case clang::UO_Extension:
@@ -4347,6 +4373,7 @@ bool Converter::ConvertCXXOperatorCallExpr(clang::CXXOperatorCallExpr *expr) {
 }
 
 bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
+  ScopedValue clear_box(array_new_as_box_, false);
   auto *member = expr->getMemberDecl();
   if (!member->isCXXInstanceMember()) {
     ConvertDeclRefValue(expr, member);
@@ -4622,7 +4649,12 @@ void Converter::ConvertScalarInitList(clang::InitListExpr *expr) {
   assert(expr->getNumInits() < 2 && "Excess elements in scalar initializer");
   if (expr->getNumInits() > 0) {
     auto init = expr->getInit(0);
-    ConvertVarInit(init->getType(), init);
+    if (array_new_as_box_) {
+      PushExprKind push(*this, ExprKind::FreshRValue);
+      Convert(init, init->getType());
+    } else {
+      ConvertVarInit(init->getType(), init);
+    }
   } else {
     StrCat(GetDefaultAsString(expr->getType()));
   }
@@ -4751,6 +4783,7 @@ bool Converter::VisitCompoundLiteralExpr(clang::CompoundLiteralExpr *expr) {
 }
 
 bool Converter::VisitArraySubscriptExpr(clang::ArraySubscriptExpr *expr) {
+  ScopedValue clear_box(array_new_as_box_, false);
   auto *base = expr->getBase();
   if (base->IgnoreCasts()->getType()->isPointerType() ||
       clang::isa<clang::StringLiteral>(base->IgnoreCasts())) {
@@ -4795,27 +4828,50 @@ bool Converter::VisitGNUNullExpr(clang::GNUNullExpr *expr) {
 }
 
 bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
+  bool as_box = array_new_as_box_;
+  ScopedValue clear_box(array_new_as_box_, false);
   auto pointee = std::exchange(new_pointee_, std::nullopt);
   if (expr->isArray()) {
-    if (auto *init = llvm::dyn_cast_or_null<clang::InitListExpr>(
-            expr->getInitializer())) {
-      StrCat("Box::leak(Box::new(");
+    auto *init =
+        llvm::dyn_cast_or_null<clang::InitListExpr>(expr->getInitializer());
+    bool use_init_list =
+        init && (init->getNumInits() > 0 || !expr->getArraySize().has_value());
+    if (as_box) {
+      if (use_init_list) {
+        StrCat("Box::leak");
+        PushParen outer(*this);
+        StrCat("Box::new");
+        PushParen inner(*this);
+        Convert(init);
+      } else {
+        assert(expr->getArraySize().has_value());
+        auto array_size_as_string = ToString(*expr->getArraySize());
+        auto alloc_type_as_string = ToString(expr->getAllocatedType());
+        auto default_alloc_type_as_string =
+            GetDefaultAsString(expr->getAllocatedType());
+        auto new_array_as_string =
+            std::format("Box::leak((0..{}).map(|_| {}).collect::<Box<[{}]>>())",
+                        array_size_as_string, default_alloc_type_as_string,
+                        alloc_type_as_string);
+        StrCat(new_array_as_string);
+      }
+    } else if (use_init_list) {
+      auto alloc_type_as_string = ToString(expr->getAllocatedType());
+      StrCat(std::format("libcc2rs::alloc_array_from_unsafe::<{}, _>",
+                         alloc_type_as_string));
+      PushParen paren(*this);
       Convert(init);
-      StrCat("))");
     } else {
       assert(expr->getArraySize().has_value());
       auto array_size_as_string = ToString(*expr->getArraySize());
       auto alloc_type_as_string = ToString(expr->getAllocatedType());
       auto default_alloc_type_as_string =
           GetDefaultAsString(expr->getAllocatedType());
-      auto new_array_as_string =
-          std::format("Box::leak((0..{}).map(|_| {}).collect::<Box<[{}]>>())",
-                      array_size_as_string, default_alloc_type_as_string,
-                      alloc_type_as_string);
-      StrCat(new_array_as_string);
-    }
-    if (!curr_init_type_.empty() && curr_init_type_.back()->isPointerType()) {
-      StrCat(".as_mut_ptr()");
+      StrCat(std::format("libcc2rs::alloc_array_unsafe::<{}>",
+                         alloc_type_as_string));
+      PushParen paren(*this);
+      StrCat(array_size_as_string, token::kComma, "|| ",
+             default_alloc_type_as_string);
     }
   } else if (auto *construct =
                  expr->getInitializer()
@@ -4850,6 +4906,7 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
 }
 
 bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
+  ScopedValue clear_box(array_new_as_box_, false);
   auto *argument = expr->getArgument();
   auto destroyed_type = expr->getDestroyedType();
   PushBrace brace(*this);
@@ -4861,13 +4918,12 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
     EmitDeallocation(expr, "__p");
     return false;
   }
-  auto record_name = GetRecordName(destroyed_type->getAsCXXRecordDecl());
   if (expr->isArrayForm()) {
-    StrCat(
-        std::format("for __i in (0..libcc2rs::malloc_usable_size(__p as *mut "
-                    "::libc::c_void) / ::std::mem::size_of::<{0}>()).rev() {{ "
-                    "DestructibleUnsafe::destroy(__p.add(__i)); }}",
-                    record_name));
+    std::string ptr =
+        !IsMut(destroyed_type) ? "__p.cast_mut()" : std::string("__p");
+    StrCat(std::format("for __i in (0..libcc2rs::array_len_unsafe({0})).rev() "
+                       "{{ DestructibleUnsafe::destroy({0}.add(__i)); }}",
+                       ptr));
   } else {
     StrCat("DestructibleUnsafe::destroy(__p)", token::kSemiColon);
   }
@@ -4877,20 +4933,15 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
 
 void Converter::EmitDeallocation(clang::CXXDeleteExpr *expr,
                                  const std::string &argument_as_string) {
+  bool cast_mut = !IsMut(expr->getDestroyedType());
   if (expr->isArrayForm()) {
-    auto destroyed_type = expr->getDestroyedType();
-    auto type = ToString(destroyed_type);
-    bool is_const = destroyed_type.isConstQualified();
-    StrCat(std::format(
-        R"(
-        ::std::mem::drop(Box::from_raw(
-          ::std::slice::from_raw_parts{0}({1},
-            libcc2rs::malloc_usable_size({1} as *mut ::libc::c_void) /
-            ::std::mem::size_of::<{2}>()){3})))",
-        is_const ? "" : "_mut", argument_as_string, type,
-        is_const ? std::format(" as *const [{0}] as *mut [{0}]", type) : ""));
+    StrCat("libcc2rs::dealloc_array_unsafe");
+    {
+      PushParen paren(*this);
+      StrCat(argument_as_string, cast_mut ? ".cast_mut()" : "");
+    }
+    StrCat(token::kSemiColon);
   } else {
-    bool cast_mut = !IsMut(expr->getDestroyedType());
     StrCat(std::format("::std::mem::drop(Box::from_raw({}{}))",
                        argument_as_string, cast_mut ? ".cast_mut()" : ""));
   }
@@ -5081,6 +5132,7 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
     Convert(expr->getArg(0));
     return false;
   }
+  ScopedValue clear_box(array_new_as_box_, false);
 
   auto *ctor = expr->getConstructor();
   bool trivial_move = ctor->isMoveConstructor() && ctor->isTrivial();
@@ -5651,6 +5703,7 @@ std::string Converter::GetUnsafeTypeAsString(clang::QualType qual_type) const {
 }
 
 void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
+  ScopedValue clear_box(array_new_as_box_, false);
   // The temporaries of the initializer of a reference end after the
   // reference is made to the object, which outlives them.
   if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(expr);
@@ -6949,6 +7002,53 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     }
   }
 
+  auto is_unique_ptr_array_type = [](clang::QualType type) {
+    type = type.getNonReferenceType();
+    if (type->isPointerType()) {
+      type = type->getPointeeType();
+    }
+    auto *spec =
+        clang::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(
+            type->getAsCXXRecordDecl());
+    if (!spec || !IsStdDecl(spec, "unique_ptr")) {
+      return false;
+    }
+    const auto &targs = spec->getTemplateArgs();
+    return targs.size() >= 1 &&
+           targs[0].getKind() == clang::TemplateArgument::Type &&
+           targs[0].getAsType()->isArrayType();
+  };
+
+  auto get_unique_ptr_array_ptr_arg_idx = [&]() -> std::optional<size_t> {
+    if (!expr || RuleRegistry::CurrentModel() != Model::kUnsafe) {
+      return std::nullopt;
+    }
+    if (clang::isa<clang::CXXConstructExpr>(expr) && all_args.size() >= 1 &&
+        is_unique_ptr_array_type(expr->getType()) &&
+        all_args[0]->getType()->isPointerType()) {
+      return 0;
+    }
+    if (auto *call = clang::dyn_cast<clang::CXXMemberCallExpr>(expr);
+        call && all_args.size() >= 2) {
+      auto *method = call->getMethodDecl();
+      if (method && method->getDeclName().isIdentifier() &&
+          method->getName() == "reset" &&
+          is_unique_ptr_array_type(
+              call->getImplicitObjectArgument()->getType()) &&
+          all_args[1]->getType()->isPointerType()) {
+        return 1;
+      }
+    }
+    return std::nullopt;
+  };
+
+  auto box_array_arg_idx = get_unique_ptr_array_ptr_arg_idx();
+  ScopedValue box_arg_scope(
+      box_array_arg_,
+      box_array_arg_idx ? std::optional<std::pair<const clang::Expr *, size_t>>(
+                              {expr, *box_array_arg_idx})
+                        : std::nullopt);
+
   for (size_t i = 0; binding_context && i < all_args.size(); ++i) {
     if ((!bind[i] && !first[i]) || (init_first && i >= num_params)) {
       continue;
@@ -6992,6 +7092,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     // one of the translated argument, e.g., size_t and unsigned long for
     // std::move(x).
     if (by_value) {
+      ScopedValue box_arg(array_new_as_box_, box_array_arg_idx == i);
       values.push_back(
           std::format("{{ {} }}", ConvertFreshRValue(arg, var_type)));
     } else {
@@ -7270,7 +7371,13 @@ std::string Converter::ConvertIRFragment(
       // accesses what they borrow, unless it may point to a temporary, which
       // would end too.
       auto outer_borrows = std::exchange(borrows_, false);
-      auto value = ConvertPlaceholder(expr, arg, ph_ctx);
+      std::string value;
+      {
+        ScopedValue box_arg(array_new_as_box_,
+                            box_array_arg_ && box_array_arg_->first == expr &&
+                                box_array_arg_->second == arg_idx);
+        value = ConvertPlaceholder(expr, arg, ph_ctx);
+      }
       if (borrows_ && isFresh() && !CreatesTemporary(arg)) {
         value = std::format("({{ {} }})", value);
         borrows_ = false;

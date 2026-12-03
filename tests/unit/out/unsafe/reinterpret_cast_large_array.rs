@@ -14,8 +14,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let N: i32 = 10000;
-    let mut arr: *mut u32 =
-        Box::leak((0..(N as usize)).map(|_| 0_u32).collect::<Box<[u32]>>()).as_mut_ptr();
+    let mut arr: *mut u32 = libcc2rs::alloc_array_unsafe::<u32>((N as usize), || 0_u32);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -32,11 +31,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = arr;
         if !__p.is_null() {
-            ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                __p,
-                libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void)
-                    / ::std::mem::size_of::<u32>(),
-            )))
+            libcc2rs::dealloc_array_unsafe(__p);
         }
     };
     return 0;

@@ -1294,6 +1294,12 @@ protected:
   // converts the pointer to it to a pointer to that type.
   std::optional<clang::QualType> new_pointee_;
 
+  // Controls whether an array new expression emits a leaked Box<[T]> (for
+  // std::unique_ptr<T[]> construction and reset in unsafe mode) instead of a
+  // raw header-prefixed array pointer.
+  bool array_new_as_box_ = false;
+  std::optional<std::pair<const clang::Expr *, size_t>> box_array_arg_;
+
   // Converts a full expression with convert, in a block that declares the
   // temporaries that live through it, if there are any.
   void ConvertFullExpression(llvm::function_ref<void()> convert);
