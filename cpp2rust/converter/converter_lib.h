@@ -208,6 +208,15 @@ inline constexpr RecordTrait kPartiallyOrderedWithGreaterEqual{
     {"PartiallyOrderedWithUnsafe",
      "unsafe fn greater_equal(this: *const Self, _: *const Self) -> bool",
      "this"}};
+inline constexpr RecordTrait kThreeWayComparable{
+    "three_way",
+    {"ThreeWayComparable",
+     "fn three_way(this: Ptr<Self>, _: Ptr<Self>) -> Self::Category",
+     "this.clone()"},
+    {"ThreeWayComparableUnsafe",
+     "unsafe fn three_way(this: *const Self, _: *const Self) -> "
+     "Self::Category",
+     "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},

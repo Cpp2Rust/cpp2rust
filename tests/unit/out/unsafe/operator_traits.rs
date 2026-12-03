@@ -51,18 +51,19 @@ pub struct Eq {
     Default,
     PartiallyOrderedWithUnsafe,
 )]
-#[three_way(Cmp::operator_cmp)]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct Cmp {
     pub v: i32,
 }
-impl Cmp {
-    pub unsafe fn operator_cmp(this: *const Self, o: *const Cmp) -> libcc2rs::StrongOrdering {
+impl ThreeWayComparableUnsafe for Cmp {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(this: *const Self, o: *const Cmp) -> libcc2rs::StrongOrdering {
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).v), &((*o).v)));
     }
 }
 impl LessThanComparableUnsafe for Cmp {
     unsafe fn less(this: *const Self, o: *const Self) -> bool {
-        libcc2rs::is_lt(Cmp::operator_cmp(this, o))
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, o))
     }
 }
 #[repr(C)]

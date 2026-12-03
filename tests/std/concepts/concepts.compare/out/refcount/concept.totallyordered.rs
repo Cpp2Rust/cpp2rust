@@ -69,14 +69,15 @@ pub fn test_3() {
     Default,
     PartiallyOrderedWith,
 )]
-#[three_way(p1_relations_from_three_way_Level::operator_cmp)]
+#[three_way(ThreeWayComparable::three_way)]
 #[byte_size(4)]
 pub struct p1_relations_from_three_way_Level {
     #[offset(0)]
     pub depth: i32,
 }
-impl p1_relations_from_three_way_Level {
-    pub fn operator_cmp(
+impl ThreeWayComparable for p1_relations_from_three_way_Level {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(
         this: Ptr<Self>,
         other: Ptr<p1_relations_from_three_way_Level>,
     ) -> libcc2rs::StrongOrdering {
@@ -88,10 +89,7 @@ impl p1_relations_from_three_way_Level {
 }
 impl LessThanComparable for p1_relations_from_three_way_Level {
     fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(p1_relations_from_three_way_Level::operator_cmp(
-            this.clone(),
-            other.clone(),
-        ))
+        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), other.clone()))
     }
 }
 pub fn test_4() {
@@ -100,41 +98,23 @@ pub fn test_4() {
     let deep: Value<p1_relations_from_three_way_Level> =
         Rc::new(RefCell::new(p1_relations_from_three_way_Level { depth: 5 }));
     assert!(libcc2rs::is_lt(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(shallow.as_pointer(), deep.as_pointer())
-        })
+        ({ ThreeWayComparable::three_way(shallow.as_pointer(), deep.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gt(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(deep.as_pointer(), shallow.as_pointer())
-        })
+        ({ ThreeWayComparable::three_way(deep.as_pointer(), shallow.as_pointer(),) })
     ));
     assert!(libcc2rs::is_lteq(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(shallow.as_pointer(), deep.as_pointer())
-        })
+        ({ ThreeWayComparable::three_way(shallow.as_pointer(), deep.as_pointer(),) })
     ));
     assert!(libcc2rs::is_lteq(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(
-                shallow.as_pointer(),
-                shallow.as_pointer(),
-            )
-        })
+        ({ ThreeWayComparable::three_way(shallow.as_pointer(), shallow.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gteq(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(deep.as_pointer(), shallow.as_pointer())
-        })
+        ({ ThreeWayComparable::three_way(deep.as_pointer(), shallow.as_pointer(),) })
     ));
     assert!(
         !(libcc2rs::is_gteq(
-            ({
-                p1_relations_from_three_way_Level::operator_cmp(
-                    shallow.as_pointer(),
-                    deep.as_pointer(),
-                )
-            })
+            ({ ThreeWayComparable::three_way(shallow.as_pointer(), deep.as_pointer(),) })
         ))
     );
 }

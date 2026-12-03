@@ -21,18 +21,21 @@ pub struct Defaulted {
     pub a: i32,
     pub b: i32,
 }
-pub unsafe fn operator_cmp_0(
-    _a0: *const DefaultedOrd,
-    _a1: *const DefaultedOrd,
-) -> libcc2rs::StrongOrdering {
-    {
-        let mut cmp: libcc2rs::StrongOrdering =
-            libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*_a0).a), &((*_a1).a)));
-        if !(libcc2rs::is_eq(cmp)) {
-            return cmp;
+impl ThreeWayComparableUnsafe for DefaultedOrd {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(
+        _a0: *const DefaultedOrd,
+        _a1: *const DefaultedOrd,
+    ) -> libcc2rs::StrongOrdering {
+        {
+            let mut cmp: libcc2rs::StrongOrdering =
+                libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*_a0).a), &((*_a1).a)));
+            if !(libcc2rs::is_eq(cmp)) {
+                return cmp;
+            }
         }
+        return libcc2rs::STRONG_ORDERING_EQUAL;
     }
-    return libcc2rs::STRONG_ORDERING_EQUAL;
 }
 #[repr(C)]
 #[derive(
@@ -46,13 +49,13 @@ pub unsafe fn operator_cmp_0(
     Default,
     PartiallyOrderedWithUnsafe,
 )]
-#[three_way(operator_cmp_0)]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct DefaultedOrd {
     pub a: i32,
 }
 impl LessThanComparableUnsafe for DefaultedOrd {
     unsafe fn less(_a0: *const Self, _a1: *const Self) -> bool {
-        libcc2rs::is_lt(operator_cmp_0(_a0, _a1))
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(_a0, _a1))
     }
 }
 impl LessThanComparableUnsafe for Inline {
@@ -60,7 +63,7 @@ impl LessThanComparableUnsafe for Inline {
         return (((*x).a) < ((*y).a));
     }
 }
-pub unsafe fn operator_add_1(x: *const Inline, y: *const Inline) -> Inline {
+pub unsafe fn operator_add_0(x: *const Inline, y: *const Inline) -> Inline {
     return Inline {
         a: (((*x).a) + ((*y).a)),
     };
@@ -173,13 +176,13 @@ unsafe fn main_0() -> i32 {
     assert!(libcc2rs::is_lt(
         (unsafe {
             let _arg0: *const DefaultedOrd = &o1;
-            operator_cmp_0(_arg0, &o2)
+            ThreeWayComparableUnsafe::three_way(_arg0, &o2)
         })
     ));
     assert!(libcc2rs::is_gt(
         (unsafe {
             let _arg0: *const DefaultedOrd = &o2;
-            operator_cmp_0(_arg0, &o1)
+            ThreeWayComparableUnsafe::three_way(_arg0, &o1)
         })
     ));
     assert!(
@@ -193,7 +196,7 @@ unsafe fn main_0() -> i32 {
         let __a = libcc2rs::PartialOrdering::from(
             (unsafe {
                 let _arg0: *const DefaultedOrd = &o1;
-                operator_cmp_0(_arg0, &o2)
+                ThreeWayComparableUnsafe::three_way(_arg0, &o2)
             }),
         );
         let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_LESS);
@@ -232,7 +235,7 @@ unsafe fn main_0() -> i32 {
         (unsafe {
             let mut _x: Inline = (unsafe {
                 let _x: *const Inline = &i1;
-                operator_add_1(_x, &i2)
+                operator_add_0(_x, &i2)
             });
             let mut _y: Inline = Inline { a: 3 };
             WeaklyEqualityComparableWithUnsafe::equal(&mut _x, &mut _y)

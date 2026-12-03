@@ -25,17 +25,20 @@ pub struct Defaulted {
     #[offset(4)]
     pub b: i32,
 }
-pub fn operator_cmp_0(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2rs::StrongOrdering {
-    {
-        let cmp: Value<libcc2rs::StrongOrdering> =
-            Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
-                std::cmp::Ord::cmp(&(_a0.with(|__s| __s.a)), &(_a1.with(|__s| __s.a))),
-            )));
-        if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
-            return (*cmp.borrow_mut());
+impl ThreeWayComparable for DefaultedOrd {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2rs::StrongOrdering {
+        {
+            let cmp: Value<libcc2rs::StrongOrdering> =
+                Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
+                    std::cmp::Ord::cmp(&(_a0.with(|__s| __s.a)), &(_a1.with(|__s| __s.a))),
+                )));
+            if !(libcc2rs::is_eq(({ (*cmp.borrow()) }))) {
+                return (*cmp.borrow_mut());
+            }
         }
+        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    return (*libcc2rs::strong_ordering_equal().upgrade().deref());
 }
 #[derive(
     Copy,
@@ -50,7 +53,7 @@ pub fn operator_cmp_0(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> libcc2r
     Default,
     PartiallyOrderedWith,
 )]
-#[three_way(operator_cmp_0)]
+#[three_way(ThreeWayComparable::three_way)]
 #[byte_size(4)]
 pub struct DefaultedOrd {
     #[offset(0)]
@@ -58,7 +61,7 @@ pub struct DefaultedOrd {
 }
 impl LessThanComparable for DefaultedOrd {
     fn less(_a0: Ptr<Self>, _a1: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(operator_cmp_0(_a0.clone(), _a1.clone()))
+        libcc2rs::is_lt(ThreeWayComparable::three_way(_a0, _a1.clone()))
     }
 }
 impl LessThanComparable for Inline {
@@ -66,7 +69,7 @@ impl LessThanComparable for Inline {
         return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) });
     }
 }
-pub fn operator_add_1(x: Ptr<Inline>, y: Ptr<Inline>) -> Inline {
+pub fn operator_add_0(x: Ptr<Inline>, y: Ptr<Inline>) -> Inline {
     return Inline {
         a: ({ x.with(|__s| __s.a) } + { y.with(|__s| __s.a) }),
     };
@@ -175,15 +178,16 @@ fn main_0() -> i32 {
     let o1: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 1 }));
     let o2: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 2 }));
     assert!(libcc2rs::is_lt(
-        ({ operator_cmp_0(o1.as_pointer(), o2.as_pointer(),) })
+        ({ ThreeWayComparable::three_way(o1.as_pointer(), o2.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gt(
-        ({ operator_cmp_0(o2.as_pointer(), o1.as_pointer(),) })
+        ({ ThreeWayComparable::three_way(o2.as_pointer(), o1.as_pointer(),) })
     ));
     assert!(({ WeaklyEqualityComparableWith::equal(o1.as_pointer(), o1.as_pointer(),) }));
     assert!({
-        let __a =
-            libcc2rs::PartialOrdering::from(({ operator_cmp_0(o1.as_pointer(), o2.as_pointer()) }));
+        let __a = libcc2rs::PartialOrdering::from(
+            ({ ThreeWayComparable::three_way(o1.as_pointer(), o2.as_pointer()) }),
+        );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
         );
@@ -201,7 +205,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             let _x: Value<Inline> = Rc::new(RefCell::new(
-                ({ operator_add_1(i1.as_pointer(), i2.as_pointer()) }),
+                ({ operator_add_0(i1.as_pointer(), i2.as_pointer()) }),
             ));
             let _y: Value<Inline> = Rc::new(RefCell::new(Inline { a: 3 }));
             WeaklyEqualityComparableWith::equal(_x.as_pointer(), _y.as_pointer())

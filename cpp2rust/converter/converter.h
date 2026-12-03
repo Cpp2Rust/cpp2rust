@@ -503,6 +503,8 @@ public:
 
   void ConvertPartiallyOrderedWithImpl(const clang::CXXRecordDecl *decl);
 
+  std::string GetComparisonCategory(const clang::FunctionDecl *op);
+
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
   virtual void ConvertParamTyConstCast(clang::QualType param_type,

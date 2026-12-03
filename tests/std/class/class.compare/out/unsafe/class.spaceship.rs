@@ -18,14 +18,15 @@ use std::rc::Rc;
     Default,
     PartiallyOrderedWithUnsafe,
 )]
-#[three_way(p1_memberwise_in_declaration_order_Date::operator_cmp)]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct p1_memberwise_in_declaration_order_Date {
     pub year: i32,
     pub month: i32,
     pub day: i32,
 }
-impl p1_memberwise_in_declaration_order_Date {
-    pub unsafe fn operator_cmp(
+impl ThreeWayComparableUnsafe for p1_memberwise_in_declaration_order_Date {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(
         this: *const Self,
         _a0: *const p1_memberwise_in_declaration_order_Date,
     ) -> libcc2rs::StrongOrdering {
@@ -56,9 +57,7 @@ impl p1_memberwise_in_declaration_order_Date {
 }
 impl LessThanComparableUnsafe for p1_memberwise_in_declaration_order_Date {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(p1_memberwise_in_declaration_order_Date::operator_cmp(
-            this, _a0,
-        ))
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 pub unsafe fn test_0() {
@@ -81,41 +80,31 @@ pub unsafe fn test_0() {
             day: 1,
         };
     assert!(libcc2rs::is_lt(
-        (unsafe {
-            p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const earlier, &later_day)
-        })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const earlier, &later_day,) })
     ));
     assert!(libcc2rs::is_gt(
-        (unsafe {
-            p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const later_year, &later_day)
-        })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const later_year, &later_day,) })
     ));
     assert!(libcc2rs::is_eq(
         (unsafe {
             let _arg0: *const p1_memberwise_in_declaration_order_Date = &earlier;
-            p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const earlier, _arg0)
+            ThreeWayComparableUnsafe::three_way(&raw const earlier, _arg0)
         })
     ));
     assert!(libcc2rs::is_lt(
-        (unsafe {
-            p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const earlier, &later_day)
-        })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const earlier, &later_day,) })
     ));
     assert!(libcc2rs::is_gt(
-        (unsafe {
-            p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const later_year, &earlier)
-        })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const later_year, &earlier,) })
     ));
     assert!(libcc2rs::is_lteq(
         (unsafe {
             let _arg0: *const p1_memberwise_in_declaration_order_Date = &earlier;
-            p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const earlier, _arg0)
+            ThreeWayComparableUnsafe::three_way(&raw const earlier, _arg0)
         })
     ));
     assert!(libcc2rs::is_gteq(
-        (unsafe {
-            p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const later_year, &later_day)
-        })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const later_year, &later_day,) })
     ));
     assert!(
         (unsafe {
@@ -139,13 +128,14 @@ pub unsafe fn test_0() {
     Default,
     PartiallyOrderedWithUnsafe,
 )]
-#[three_way(p2_common_comparison_category_Reading::operator_cmp)]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct p2_common_comparison_category_Reading {
     pub sensor: i32,
     pub value: f64,
 }
-impl p2_common_comparison_category_Reading {
-    pub unsafe fn operator_cmp(
+impl ThreeWayComparableUnsafe for p2_common_comparison_category_Reading {
+    type Category = libcc2rs::PartialOrdering;
+    unsafe fn three_way(
         this: *const Self,
         _a0: *const p2_common_comparison_category_Reading,
     ) -> libcc2rs::PartialOrdering {
@@ -171,9 +161,7 @@ impl p2_common_comparison_category_Reading {
 }
 impl LessThanComparableUnsafe for p2_common_comparison_category_Reading {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(p2_common_comparison_category_Reading::operator_cmp(
-            this, _a0,
-        ))
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 pub unsafe fn test_1() {
@@ -186,22 +174,22 @@ pub unsafe fn test_1() {
         value: 2.5_f64,
     };
     let mut order: libcc2rs::PartialOrdering =
-        (unsafe { p2_common_comparison_category_Reading::operator_cmp(&raw const low, &high) });
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const low, &high) });
     assert!(libcc2rs::is_lt(order));
     assert!(libcc2rs::is_lt(
-        (unsafe { p2_common_comparison_category_Reading::operator_cmp(&raw const low, &high,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const low, &high,) })
     ));
     assert!(libcc2rs::is_gt(
-        (unsafe { p2_common_comparison_category_Reading::operator_cmp(&raw const high, &low,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const high, &low,) })
     ));
     assert!(libcc2rs::is_lteq(
         (unsafe {
             let _arg0: *const p2_common_comparison_category_Reading = &low;
-            p2_common_comparison_category_Reading::operator_cmp(&raw const low, _arg0)
+            ThreeWayComparableUnsafe::three_way(&raw const low, _arg0)
         })
     ));
     assert!(libcc2rs::is_gteq(
-        (unsafe { p2_common_comparison_category_Reading::operator_cmp(&raw const high, &low,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const high, &low,) })
     ));
 }
 #[repr(C)]

@@ -19,7 +19,7 @@ use std::rc::{Rc, Weak};
     Default,
     PartiallyOrderedWith,
 )]
-#[three_way(p1_memberwise_in_declaration_order_Date::operator_cmp)]
+#[three_way(ThreeWayComparable::three_way)]
 #[byte_size(12)]
 pub struct p1_memberwise_in_declaration_order_Date {
     #[offset(0)]
@@ -29,8 +29,9 @@ pub struct p1_memberwise_in_declaration_order_Date {
     #[offset(8)]
     pub day: i32,
 }
-impl p1_memberwise_in_declaration_order_Date {
-    pub fn operator_cmp(
+impl ThreeWayComparable for p1_memberwise_in_declaration_order_Date {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(
         this: Ptr<Self>,
         _a0: Ptr<p1_memberwise_in_declaration_order_Date>,
     ) -> libcc2rs::StrongOrdering {
@@ -66,10 +67,7 @@ impl p1_memberwise_in_declaration_order_Date {
 }
 impl LessThanComparable for p1_memberwise_in_declaration_order_Date {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(p1_memberwise_in_declaration_order_Date::operator_cmp(
-            this.clone(),
-            _a0.clone(),
-        ))
+        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
     }
 }
 pub fn test_0() {
@@ -92,60 +90,25 @@ pub fn test_0() {
             day: 1,
         }));
     assert!(libcc2rs::is_lt(
-        ({
-            p1_memberwise_in_declaration_order_Date::operator_cmp(
-                earlier.as_pointer(),
-                later_day.as_pointer(),
-            )
-        })
+        ({ ThreeWayComparable::three_way(earlier.as_pointer(), later_day.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gt(
-        ({
-            p1_memberwise_in_declaration_order_Date::operator_cmp(
-                later_year.as_pointer(),
-                later_day.as_pointer(),
-            )
-        })
+        ({ ThreeWayComparable::three_way(later_year.as_pointer(), later_day.as_pointer(),) })
     ));
     assert!(libcc2rs::is_eq(
-        ({
-            p1_memberwise_in_declaration_order_Date::operator_cmp(
-                earlier.as_pointer(),
-                earlier.as_pointer(),
-            )
-        })
+        ({ ThreeWayComparable::three_way(earlier.as_pointer(), earlier.as_pointer(),) })
     ));
     assert!(libcc2rs::is_lt(
-        ({
-            p1_memberwise_in_declaration_order_Date::operator_cmp(
-                earlier.as_pointer(),
-                later_day.as_pointer(),
-            )
-        })
+        ({ ThreeWayComparable::three_way(earlier.as_pointer(), later_day.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gt(
-        ({
-            p1_memberwise_in_declaration_order_Date::operator_cmp(
-                later_year.as_pointer(),
-                earlier.as_pointer(),
-            )
-        })
+        ({ ThreeWayComparable::three_way(later_year.as_pointer(), earlier.as_pointer(),) })
     ));
     assert!(libcc2rs::is_lteq(
-        ({
-            p1_memberwise_in_declaration_order_Date::operator_cmp(
-                earlier.as_pointer(),
-                earlier.as_pointer(),
-            )
-        })
+        ({ ThreeWayComparable::three_way(earlier.as_pointer(), earlier.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gteq(
-        ({
-            p1_memberwise_in_declaration_order_Date::operator_cmp(
-                later_year.as_pointer(),
-                later_day.as_pointer(),
-            )
-        })
+        ({ ThreeWayComparable::three_way(later_year.as_pointer(), later_day.as_pointer(),) })
     ));
     assert!(({ WeaklyEqualityComparableWith::equal(earlier.as_pointer(), earlier.as_pointer(),) }));
     assert!(
@@ -165,7 +128,7 @@ pub fn test_0() {
     Default,
     PartiallyOrderedWith,
 )]
-#[three_way(p2_common_comparison_category_Reading::operator_cmp)]
+#[three_way(ThreeWayComparable::three_way)]
 #[byte_size(16)]
 pub struct p2_common_comparison_category_Reading {
     #[offset(0)]
@@ -173,8 +136,9 @@ pub struct p2_common_comparison_category_Reading {
     #[offset(8)]
     pub value: f64,
 }
-impl p2_common_comparison_category_Reading {
-    pub fn operator_cmp(
+impl ThreeWayComparable for p2_common_comparison_category_Reading {
+    type Category = libcc2rs::PartialOrdering;
+    fn three_way(
         this: Ptr<Self>,
         _a0: Ptr<p2_common_comparison_category_Reading>,
     ) -> libcc2rs::PartialOrdering {
@@ -208,10 +172,7 @@ impl p2_common_comparison_category_Reading {
 }
 impl LessThanComparable for p2_common_comparison_category_Reading {
     fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(p2_common_comparison_category_Reading::operator_cmp(
-            this.clone(),
-            _a0.clone(),
-        ))
+        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
     }
 }
 pub fn test_1() {
@@ -226,30 +187,20 @@ pub fn test_1() {
             value: 2.5_f64,
         }));
     let order: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
-        ({
-            p2_common_comparison_category_Reading::operator_cmp(low.as_pointer(), high.as_pointer())
-        }),
+        ({ ThreeWayComparable::three_way(low.as_pointer(), high.as_pointer()) }),
     ));
     assert!(libcc2rs::is_lt(({ (*order.borrow()) })));
     assert!(libcc2rs::is_lt(
-        ({
-            p2_common_comparison_category_Reading::operator_cmp(low.as_pointer(), high.as_pointer())
-        })
+        ({ ThreeWayComparable::three_way(low.as_pointer(), high.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gt(
-        ({
-            p2_common_comparison_category_Reading::operator_cmp(high.as_pointer(), low.as_pointer())
-        })
+        ({ ThreeWayComparable::three_way(high.as_pointer(), low.as_pointer(),) })
     ));
     assert!(libcc2rs::is_lteq(
-        ({
-            p2_common_comparison_category_Reading::operator_cmp(low.as_pointer(), low.as_pointer())
-        })
+        ({ ThreeWayComparable::three_way(low.as_pointer(), low.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gteq(
-        ({
-            p2_common_comparison_category_Reading::operator_cmp(high.as_pointer(), low.as_pointer())
-        })
+        ({ ThreeWayComparable::three_way(high.as_pointer(), low.as_pointer(),) })
     ));
 }
 #[derive(

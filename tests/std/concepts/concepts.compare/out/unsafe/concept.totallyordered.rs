@@ -63,12 +63,13 @@ pub unsafe fn test_3() {
     Default,
     PartiallyOrderedWithUnsafe,
 )]
-#[three_way(p1_relations_from_three_way_Level::operator_cmp)]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct p1_relations_from_three_way_Level {
     pub depth: i32,
 }
-impl p1_relations_from_three_way_Level {
-    pub unsafe fn operator_cmp(
+impl ThreeWayComparableUnsafe for p1_relations_from_three_way_Level {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(
         this: *const Self,
         other: *const p1_relations_from_three_way_Level,
     ) -> libcc2rs::StrongOrdering {
@@ -80,7 +81,7 @@ impl p1_relations_from_three_way_Level {
 }
 impl LessThanComparableUnsafe for p1_relations_from_three_way_Level {
     unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        libcc2rs::is_lt(p1_relations_from_three_way_Level::operator_cmp(this, other))
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, other))
     }
 }
 pub unsafe fn test_4() {
@@ -89,28 +90,26 @@ pub unsafe fn test_4() {
     let mut deep: p1_relations_from_three_way_Level =
         p1_relations_from_three_way_Level { depth: 5 };
     assert!(libcc2rs::is_lt(
-        (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const shallow, &deep,) })
     ));
     assert!(libcc2rs::is_gt(
-        (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &shallow,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const deep, &shallow,) })
     ));
     assert!(libcc2rs::is_lteq(
-        (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const shallow, &deep,) })
     ));
     assert!(libcc2rs::is_lteq(
         (unsafe {
             let _other: *const p1_relations_from_three_way_Level = &shallow;
-            p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, _other)
+            ThreeWayComparableUnsafe::three_way(&raw const shallow, _other)
         })
     ));
     assert!(libcc2rs::is_gteq(
-        (unsafe { p1_relations_from_three_way_Level::operator_cmp(&raw const deep, &shallow,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const deep, &shallow,) })
     ));
     assert!(
         !(libcc2rs::is_gteq(
-            (unsafe {
-                p1_relations_from_three_way_Level::operator_cmp(&raw const shallow, &deep)
-            })
+            (unsafe { ThreeWayComparableUnsafe::three_way(&raw const shallow, &deep,) })
         ))
     );
 }

@@ -809,14 +809,19 @@ const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
   auto op = fn->getOverloadedOperator();
   bool is_relational = op == clang::OO_Greater || op == clang::OO_LessEqual ||
                        op == clang::OO_GreaterEqual;
+  bool is_three_way = op == clang::OO_Spaceship;
   if (op != clang::OO_EqualEqual && op != clang::OO_ExclaimEqual &&
-      op != clang::OO_Less && !is_relational) {
+      op != clang::OO_Less && !is_relational && !is_three_way) {
     return nullptr;
   }
   auto *record = GetComparisonRecord(fn);
   if (!record || !IsUserDefinedDecl(record) || fn->isDeleted() ||
-      fn->getDescribedFunctionTemplate() ||
-      !fn->getReturnType()->isBooleanType()) {
+      fn->getDescribedFunctionTemplate()) {
+    return nullptr;
+  }
+  auto &ctx = fn->getASTContext();
+  if (is_three_way ? !ctx.CompCategories.lookupInfoForType(fn->getReturnType())
+                   : !fn->getReturnType()->isBooleanType()) {
     return nullptr;
   }
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
@@ -829,7 +834,13 @@ const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
   if (op == clang::OO_Less) {
     return IsSameTypeComparison(fn, record) ? &kLessThanComparable : nullptr;
   }
-  auto &ctx = fn->getASTContext();
+  if (is_three_way) {
+    clang::QualType type = ctx.getCanonicalTagType(record);
+    return IsSameTypeComparison(fn, record) &&
+                   FindComparisonOperator(ctx, type, type, clang::OO_EqualEqual)
+               ? &kThreeWayComparable
+               : nullptr;
+  }
   if (is_relational) {
     return IsSameTypeComparison(fn, record) && IsPartiallyOrdered(ctx, record)
                ? &GetPartiallyOrderedWithTrait(op)

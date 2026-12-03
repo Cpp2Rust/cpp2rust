@@ -144,7 +144,8 @@ void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
                        &kWeaklyEqualityComparableWith);
       }
     } else if (auto *trait = GetRecordTrait(method);
-               trait && !IsDerivedCopyOrMove(method)) {
+               trait && trait != &kThreeWayComparable &&
+               !IsDerivedCopyOrMove(method)) {
       traits.emplace(trait->refcount.name, trait);
     }
   }
@@ -601,7 +602,15 @@ void Converter::ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
   StrCat(keyword::kImpl, GetRecordTraitSpelling(trait).name, "for",
          record_name);
   PushBrace impl_brace(*this);
+  if (&trait == &kThreeWayComparable) {
+    StrCat(GetComparisonCategory(decl));
+  }
   StrCat(method);
+}
+
+std::string Converter::GetComparisonCategory(const clang::FunctionDecl *op) {
+  return std::format("type Category = {};",
+                     GetUnboxedTypeAsString(op->getReturnType()));
 }
 
 void Converter::EmitHoistedDecls(clang::CompoundStmt *body) {
@@ -1235,6 +1244,9 @@ void Converter::ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
   StrCat(keyword::kImpl, GetCopyOrMoveTraitName(trait), "for",
          GetRecordName(method->getParent()));
   PushBrace brace(*this);
+  if (&trait == &kThreeWayComparable) {
+    StrCat(GetComparisonCategory(method));
+  }
   StrCat(body);
 }
 
@@ -1269,6 +1281,10 @@ void Converter::EmitDerives(const clang::RecordDecl *decl) {
   if (auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(three_way)) {
     StrCat(std::format("#[three_way({}::{})]", GetUFCSName(method),
                        GetMethodName(method)));
+  } else if (auto *trait =
+                 three_way ? GetComparisonTrait(three_way) : nullptr) {
+    StrCat(std::format("#[three_way({}::{})]", GetCopyOrMoveTraitName(*trait),
+                       trait->method));
   } else if (three_way) {
     StrCat(std::format("#[three_way({})]",
                        GetNamedDeclAsString(three_way->getCanonicalDecl())));

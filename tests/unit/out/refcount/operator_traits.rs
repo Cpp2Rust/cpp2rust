@@ -58,14 +58,15 @@ pub struct Eq {
     Default,
     PartiallyOrderedWith,
 )]
-#[three_way(Cmp::operator_cmp)]
+#[three_way(ThreeWayComparable::three_way)]
 #[byte_size(4)]
 pub struct Cmp {
     #[offset(0)]
     pub v: i32,
 }
-impl Cmp {
-    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
+impl ThreeWayComparable for Cmp {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(this: Ptr<Self>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.v)),
             &(o.with(|__s| __s.v)),
@@ -74,7 +75,7 @@ impl Cmp {
 }
 impl LessThanComparable for Cmp {
     fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(Cmp::operator_cmp(this.clone(), o.clone()))
+        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), o.clone()))
     }
 }
 #[derive(

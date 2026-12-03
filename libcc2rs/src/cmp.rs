@@ -429,6 +429,116 @@ impl_partially_ordered_with_unsafe!(
     <T> *mut T, <T> *const T,
 );
 
+pub trait ThreeWayComparable: EqualityComparable + PartiallyOrderedWith<Self> {
+    type Category: Into<crate::PartialOrdering>;
+
+    fn three_way(this: Ptr<Self>, rhs: Ptr<Self>) -> Self::Category;
+}
+
+pub trait ThreeWayComparableUnsafe:
+    EqualityComparableUnsafe + PartiallyOrderedWithUnsafe<Self>
+{
+    type Category: Into<crate::PartialOrdering>;
+
+    /// # Safety
+    /// `this` and `rhs` must point to live values.
+    unsafe fn three_way(this: *const Self, rhs: *const Self) -> Self::Category;
+}
+
+pub trait ThreeWayComparableWith<
+    U: ThreeWayComparable
+        + ThreeWayComparableWith<Self>
+        + WeaklyEqualityComparableWith<Self>
+        + PartiallyOrderedWith<Self>,
+>: ThreeWayComparable + WeaklyEqualityComparableWith<U> + PartiallyOrderedWith<U>
+{
+    type CategoryWith: Into<crate::PartialOrdering>;
+
+    fn three_way_with(this: Ptr<Self>, rhs: Ptr<U>) -> Self::CategoryWith;
+}
+
+pub trait ThreeWayComparableWithUnsafe<
+    U: ThreeWayComparableUnsafe
+        + ThreeWayComparableWithUnsafe<Self>
+        + WeaklyEqualityComparableWithUnsafe<Self>
+        + PartiallyOrderedWithUnsafe<Self>,
+>:
+    ThreeWayComparableUnsafe + WeaklyEqualityComparableWithUnsafe<U> + PartiallyOrderedWithUnsafe<U>
+{
+    type CategoryWith: Into<crate::PartialOrdering>;
+
+    /// # Safety
+    /// `this` and `rhs` must point to live values.
+    unsafe fn three_way_with(this: *const Self, rhs: *const U) -> Self::CategoryWith;
+}
+
+impl<T: ThreeWayComparable> ThreeWayComparableWith<T> for T {
+    type CategoryWith = T::Category;
+
+    fn three_way_with(this: Ptr<Self>, rhs: Ptr<Self>) -> Self::CategoryWith {
+        T::three_way(this, rhs)
+    }
+}
+
+impl<T: ThreeWayComparableUnsafe> ThreeWayComparableWithUnsafe<T> for T {
+    type CategoryWith = T::Category;
+
+    unsafe fn three_way_with(this: *const Self, rhs: *const Self) -> Self::CategoryWith {
+        unsafe { T::three_way(this, rhs) }
+    }
+}
+
+macro_rules! impl_three_way_comparable {
+    ($category:ident, $order:ident :: $compare:ident, $(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param),*> $crate::ThreeWayComparable for $ty
+        where
+            $ty: $order
+                + $crate::ByteRepr
+                + $crate::EqualityComparable
+                + $crate::PartiallyOrderedWith,
+        {
+            type Category = $crate::$category;
+
+            fn three_way(this: $crate::Ptr<Self>, rhs: $crate::Ptr<Self>) -> Self::Category {
+                this.with(|a| rhs.with(|b| $crate::$category::from($order::$compare(a, b))))
+            }
+        }
+    )*};
+}
+
+macro_rules! impl_three_way_comparable_unsafe {
+    ($category:ident, $order:ident :: $compare:ident, $(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param),*> $crate::ThreeWayComparableUnsafe for $ty
+        where
+            $ty: $order,
+        {
+            type Category = $crate::$category;
+
+            unsafe fn three_way(this: *const Self, rhs: *const Self) -> Self::Category {
+                unsafe { $crate::$category::from($order::$compare(&*this, &*rhs)) }
+            }
+        }
+    )*};
+}
+
+impl_three_way_comparable!(
+    StrongOrdering, Ord::cmp,
+    <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
+    <> u8, <> u16, <> u32, <> u64, <> u128, <> usize,
+    <T> Ptr<T>,
+);
+
+impl_three_way_comparable!(PartialOrdering, PartialOrd::partial_cmp, <> f32, <> f64);
+
+impl_three_way_comparable_unsafe!(
+    StrongOrdering, Ord::cmp,
+    <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
+    <> u8, <> u16, <> u32, <> u64, <> u128, <> usize,
+    <T> *mut T, <T> *const T,
+);
+
+impl_three_way_comparable_unsafe!(PartialOrdering, PartialOrd::partial_cmp, <> f32, <> f64);
+
 // The order of two values that std::sort and std::map derive from operator<.
 pub fn cpp_cmp<T: LessThanComparable>(lhs: &Ptr<T>, rhs: &Ptr<T>) -> Ordering {
     if T::less(lhs.clone(), rhs.clone()) {

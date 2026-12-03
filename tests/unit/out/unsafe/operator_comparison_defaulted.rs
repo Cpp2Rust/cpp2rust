@@ -33,13 +33,14 @@ pub struct Eq {
     Default,
     PartiallyOrderedWithUnsafe,
 )]
-#[three_way(Cmp::operator_cmp)]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct Cmp {
     pub a: i32,
     pub b: i32,
 }
-impl Cmp {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Cmp) -> libcc2rs::StrongOrdering {
+impl ThreeWayComparableUnsafe for Cmp {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(this: *const Self, _a0: *const Cmp) -> libcc2rs::StrongOrdering {
         {
             let mut cmp: libcc2rs::StrongOrdering =
                 libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
@@ -59,7 +60,7 @@ impl Cmp {
 }
 impl LessThanComparableUnsafe for Cmp {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(Cmp::operator_cmp(this, _a0))
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 #[repr(C)]
@@ -74,12 +75,13 @@ impl LessThanComparableUnsafe for Cmp {
     Default,
     PartiallyOrderedWithUnsafe,
 )]
-#[three_way(Both::operator_cmp)]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct Both {
     pub a: i32,
 }
-impl Both {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Both) -> libcc2rs::StrongOrdering {
+impl ThreeWayComparableUnsafe for Both {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(this: *const Self, _a0: *const Both) -> libcc2rs::StrongOrdering {
         {
             let mut cmp: libcc2rs::StrongOrdering =
                 libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
@@ -92,7 +94,7 @@ impl Both {
 }
 impl LessThanComparableUnsafe for Both {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(Both::operator_cmp(this, _a0))
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 #[repr(C)]
@@ -140,12 +142,13 @@ impl LessThanComparableUnsafe for OrdOnly {
     Default,
     PartiallyOrderedWithUnsafe,
 )]
-#[three_way(Inner::operator_cmp)]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct Inner {
     pub x: i32,
 }
-impl Inner {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Inner) -> libcc2rs::StrongOrdering {
+impl ThreeWayComparableUnsafe for Inner {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(this: *const Self, _a0: *const Inner) -> libcc2rs::StrongOrdering {
         {
             let mut cmp: libcc2rs::StrongOrdering =
                 libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).x), &((*_a0).x)));
@@ -158,7 +161,7 @@ impl Inner {
 }
 impl LessThanComparableUnsafe for Inner {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(Inner::operator_cmp(this, _a0))
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 #[repr(C)]
@@ -173,17 +176,18 @@ impl LessThanComparableUnsafe for Inner {
     Default,
     PartiallyOrderedWithUnsafe,
 )]
-#[three_way(Outer::operator_cmp)]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct Outer {
     pub i: Inner,
     pub y: i32,
 }
-impl Outer {
-    pub unsafe fn operator_cmp(this: *const Self, _a0: *const Outer) -> libcc2rs::StrongOrdering {
+impl ThreeWayComparableUnsafe for Outer {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(this: *const Self, _a0: *const Outer) -> libcc2rs::StrongOrdering {
         {
             let mut cmp: libcc2rs::StrongOrdering = (unsafe {
                 let _arg0: *const Inner = &(*_a0).i;
-                Inner::operator_cmp(&raw const (*this).i, _arg0)
+                ThreeWayComparableUnsafe::three_way(&raw const (*this).i, _arg0)
             });
             if !(libcc2rs::is_eq(cmp)) {
                 return cmp;
@@ -201,7 +205,7 @@ impl Outer {
 }
 impl LessThanComparableUnsafe for Outer {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(Outer::operator_cmp(this, _a0))
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 #[repr(C)]
@@ -218,11 +222,9 @@ impl LessThanComparableUnsafe for Outer {
 pub struct Secondary {
     pub a: i32,
 }
-impl Secondary {
-    pub unsafe fn operator_cmp(
-        this: *const Self,
-        _a0: *const Secondary,
-    ) -> libcc2rs::StrongOrdering {
+impl ThreeWayComparableUnsafe for Secondary {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(this: *const Self, _a0: *const Secondary) -> libcc2rs::StrongOrdering {
         {
             let mut cmp: libcc2rs::StrongOrdering =
                 libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).a), &((*_a0).a)));
@@ -235,7 +237,9 @@ impl Secondary {
 }
 impl LessThanComparableUnsafe for Secondary {
     unsafe fn less(this: *const Self, _a0: *const Secondary) -> bool {
-        return libcc2rs::is_lt((unsafe { Secondary::operator_cmp(&raw const (*this), _a0) }));
+        return libcc2rs::is_lt(
+            (unsafe { ThreeWayComparableUnsafe::three_way(&raw const (*this), _a0) }),
+        );
     }
 }
 #[repr(C)]
@@ -250,15 +254,13 @@ impl LessThanComparableUnsafe for Secondary {
     Default,
     PartiallyOrderedWithUnsafe,
 )]
-#[three_way(PtrMember::operator_cmp)]
+#[three_way(ThreeWayComparableUnsafe::three_way)]
 pub struct PtrMember {
     pub p: *mut i32,
 }
-impl PtrMember {
-    pub unsafe fn operator_cmp(
-        this: *const Self,
-        _a0: *const PtrMember,
-    ) -> libcc2rs::StrongOrdering {
+impl ThreeWayComparableUnsafe for PtrMember {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(this: *const Self, _a0: *const PtrMember) -> libcc2rs::StrongOrdering {
         {
             let mut cmp: libcc2rs::StrongOrdering =
                 libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).p), &((*_a0).p)));
@@ -271,7 +273,7 @@ impl PtrMember {
 }
 impl LessThanComparableUnsafe for PtrMember {
     unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(PtrMember::operator_cmp(this, _a0))
+        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 pub fn main() {
@@ -291,10 +293,10 @@ unsafe fn main_0() -> i32 {
     let mut c3: Cmp = Cmp { a: 2, b: 0 };
     let mut c4: Cmp = Cmp { a: 1, b: 9 };
     assert!(libcc2rs::is_lt(
-        (unsafe { Cmp::operator_cmp(&raw const c1, &c2,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const c1, &c2,) })
     ));
     assert!(libcc2rs::is_gt(
-        (unsafe { Cmp::operator_cmp(&raw const c3, &c4,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const c3, &c4,) })
     ));
     assert!(
         (unsafe {
@@ -303,8 +305,9 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!({
-        let __a =
-            libcc2rs::PartialOrdering::from((unsafe { Cmp::operator_cmp(&raw const c1, &c2) }));
+        let __a = libcc2rs::PartialOrdering::from(
+            (unsafe { ThreeWayComparableUnsafe::three_way(&raw const c1, &c2) }),
+        );
         let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_LESS);
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -313,7 +316,7 @@ unsafe fn main_0() -> i32 {
     let mut b1: Both = Both { a: 1 };
     let mut b2: Both = Both { a: 2 };
     assert!(libcc2rs::is_lt(
-        (unsafe { Both::operator_cmp(&raw const b1, &b2,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const b1, &b2,) })
     ));
     assert!(
         (unsafe {
@@ -347,12 +350,13 @@ unsafe fn main_0() -> i32 {
         y: 9,
     };
     assert!(libcc2rs::is_lt(
-        (unsafe { Outer::operator_cmp(&raw const x1, &x2,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const x1, &x2,) })
     ));
     assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const x1, &x3,) }));
     assert!({
-        let __a =
-            libcc2rs::PartialOrdering::from((unsafe { Outer::operator_cmp(&raw const x2, &x1) }));
+        let __a = libcc2rs::PartialOrdering::from(
+            (unsafe { ThreeWayComparableUnsafe::three_way(&raw const x2, &x1) }),
+        );
         let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_GREATER);
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -375,12 +379,12 @@ unsafe fn main_0() -> i32 {
         p: arr.as_mut_ptr(),
     };
     assert!(libcc2rs::is_lt(
-        (unsafe { PtrMember::operator_cmp(&raw const p1, &p2,) })
+        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const p1, &p2,) })
     ));
     assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const p1, &p3,) }));
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (unsafe { PtrMember::operator_cmp(&raw const p2, &p1) }),
+            (unsafe { ThreeWayComparableUnsafe::three_way(&raw const p2, &p1) }),
         );
         let __b = libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_GREATER);
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -391,16 +395,18 @@ unsafe fn main_0() -> i32 {
 }
 impl PartiallyOrderedWithUnsafe for Secondary {
     unsafe fn greater_equal(this: *const Self, _a0: *const Secondary) -> bool {
-        return libcc2rs::is_gteq((unsafe { Secondary::operator_cmp(&raw const (*this), _a0) }));
+        return libcc2rs::is_gteq(
+            (unsafe { ThreeWayComparableUnsafe::three_way(&raw const (*this), _a0) }),
+        );
     }
     unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
         <Self as LessThanComparableUnsafe>::less(lhs, rhs)
     }
     unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
-        libcc2rs::is_gt(Secondary::operator_cmp(lhs, rhs))
+        libcc2rs::is_gt(ThreeWayComparableUnsafe::three_way(lhs, rhs))
     }
     unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        libcc2rs::is_lteq(Secondary::operator_cmp(lhs, rhs))
+        libcc2rs::is_lteq(ThreeWayComparableUnsafe::three_way(lhs, rhs))
     }
 }
 impl WeaklyEqualityComparableWithUnsafe for Both {
