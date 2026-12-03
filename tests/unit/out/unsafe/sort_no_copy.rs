@@ -52,9 +52,9 @@ impl MoveAssignableUnsafe for Tracked {
 impl std::cmp::Ord for Tracked {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_1(self as *const Tracked, other as *const Tracked) {
+            if operator_lt_1((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_1(other as *const Tracked, self as *const Tracked) {
+            } else if operator_lt_1((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -70,8 +70,8 @@ impl std::cmp::PartialOrd for Tracked {
 impl std::cmp::PartialEq for Tracked {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(operator_lt_1(self as *const Tracked, other as *const Tracked))
-                && !(operator_lt_1(other as *const Tracked, self as *const Tracked))
+            !(operator_lt_1((self as *const Self), (other as *const Self)))
+                && !(operator_lt_1((other as *const Self), (self as *const Self)))
         }
     }
 }
@@ -116,9 +116,9 @@ impl MoveOnly {
 impl std::cmp::Ord for MoveOnly {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_3(self as *const MoveOnly, other as *const MoveOnly) {
+            if operator_lt_3((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_3(other as *const MoveOnly, self as *const MoveOnly) {
+            } else if operator_lt_3((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -134,8 +134,8 @@ impl std::cmp::PartialOrd for MoveOnly {
 impl std::cmp::PartialEq for MoveOnly {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(operator_lt_3(self as *const MoveOnly, other as *const MoveOnly))
-                && !(operator_lt_3(other as *const MoveOnly, self as *const MoveOnly))
+            !(operator_lt_3((self as *const Self), (other as *const Self)))
+                && !(operator_lt_3((other as *const Self), (self as *const Self)))
         }
     }
 }
@@ -164,9 +164,9 @@ impl DefaultConstructibleUnsafe for Bag {
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_4(self as *const Bag, other as *const Bag) {
+            if operator_lt_4((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_4(other as *const Bag, self as *const Bag) {
+            } else if operator_lt_4((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -181,7 +181,9 @@ impl std::cmp::PartialOrd for Bag {
 }
 impl std::cmp::PartialEq for Bag {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Bag) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for Bag {}

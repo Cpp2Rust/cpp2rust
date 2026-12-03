@@ -48,9 +48,9 @@ impl WeaklyEqualityComparableWithUnsafe for S {
 impl std::cmp::Ord for S {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if S::operator_lt_3(self, other as *const S) {
+            if S::operator_lt_3((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if S::operator_lt_3(other, self as *const S) {
+            } else if S::operator_lt_3((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -65,7 +65,9 @@ impl std::cmp::PartialOrd for S {
 }
 impl std::cmp::PartialEq for S {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const S) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for S {}

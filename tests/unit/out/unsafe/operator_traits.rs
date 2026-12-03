@@ -28,9 +28,9 @@ impl Lt {
 impl std::cmp::Ord for Lt {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if Lt::operator_lt(self, other as *const Lt) {
+            if Lt::operator_lt((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if Lt::operator_lt(other, self as *const Lt) {
+            } else if Lt::operator_lt((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -46,8 +46,8 @@ impl std::cmp::PartialOrd for Lt {
 impl std::cmp::PartialEq for Lt {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(Lt::operator_lt(self, other as *const Lt))
-                && !(Lt::operator_lt(other, self as *const Lt))
+            !(Lt::operator_lt((self as *const Self), (other as *const Self)))
+                && !(Lt::operator_lt((other as *const Self), (self as *const Self)))
         }
     }
 }
@@ -73,7 +73,9 @@ impl WeaklyEqualityComparableWithUnsafe for Eq {
 }
 impl std::cmp::PartialEq for Eq {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Eq) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for Eq {}
@@ -103,7 +105,7 @@ impl WeaklyEqualityComparableWithUnsafe for Cmp {
 }
 impl std::cmp::Ord for Cmp {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { Cmp::operator_cmp(self, other as *const Cmp) }
+        unsafe { Cmp::operator_cmp((self as *const Self), (other as *const Self)) }
     }
 }
 impl std::cmp::PartialOrd for Cmp {
@@ -113,7 +115,9 @@ impl std::cmp::PartialOrd for Cmp {
 }
 impl std::cmp::PartialEq for Cmp {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Cmp) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for Cmp {}
@@ -134,9 +138,9 @@ pub struct Free {
 impl std::cmp::Ord for Free {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_0(self as *const Free, other as *const Free) {
+            if operator_lt_0((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_0(other as *const Free, self as *const Free) {
+            } else if operator_lt_0((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -151,7 +155,9 @@ impl std::cmp::PartialOrd for Free {
 }
 impl std::cmp::PartialEq for Free {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Free) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for Free {}

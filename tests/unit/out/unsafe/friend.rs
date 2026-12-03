@@ -36,7 +36,9 @@ pub struct V {
 }
 impl std::cmp::PartialEq for V {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const V) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for V {}

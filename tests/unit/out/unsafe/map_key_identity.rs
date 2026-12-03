@@ -26,9 +26,9 @@ pub struct Key {
 impl std::cmp::Ord for Key {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_1(self as *const Key, other as *const Key) {
+            if operator_lt_1((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_1(other as *const Key, self as *const Key) {
+            } else if operator_lt_1((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -43,7 +43,9 @@ impl std::cmp::PartialOrd for Key {
 }
 impl std::cmp::PartialEq for Key {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Key) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for Key {}

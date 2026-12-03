@@ -23,9 +23,9 @@ pub struct S {
 impl std::cmp::Ord for S {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_0(self as *const S, other as *const S) {
+            if operator_lt_0((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_0(other as *const S, self as *const S) {
+            } else if operator_lt_0((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -40,7 +40,9 @@ impl std::cmp::PartialOrd for S {
 }
 impl std::cmp::PartialEq for S {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const S) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for S {}
@@ -87,9 +89,15 @@ pub struct V {
 impl std::cmp::Ord for V {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_7(self.clone(), other.clone()) {
+            if operator_lt_7(
+                (*(self as *const Self)).clone(),
+                (*(other as *const Self)).clone(),
+            ) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_7(other.clone(), self.clone()) {
+            } else if operator_lt_7(
+                (*(other as *const Self)).clone(),
+                (*(self as *const Self)).clone(),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -104,13 +112,18 @@ impl std::cmp::PartialOrd for V {
 }
 impl std::cmp::PartialEq for V {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { operator_eq_8(self.clone(), other.clone()) }
+        unsafe {
+            operator_eq_8(
+                (*(self as *const Self)).clone(),
+                (*(other as *const Self)).clone(),
+            )
+        }
     }
 }
 impl std::cmp::Eq for V {}
 impl WeaklyEqualityComparableWithUnsafe for V {
     unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        operator_eq_8((&*a).clone(), (&*b).clone())
+        operator_eq_8((*a).clone(), (*b).clone())
     }
 }
 pub unsafe fn operator_eq_8(mut a: V, mut b: V) -> bool {

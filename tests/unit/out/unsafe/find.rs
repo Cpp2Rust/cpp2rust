@@ -27,7 +27,9 @@ impl WeaklyEqualityComparableWithUnsafe for P {
 }
 impl std::cmp::PartialEq for P {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const P) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for P {}

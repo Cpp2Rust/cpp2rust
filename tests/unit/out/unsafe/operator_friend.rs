@@ -28,7 +28,9 @@ pub struct Defaulted {
 }
 impl std::cmp::PartialEq for Defaulted {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Defaulted) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for Defaulted {}
@@ -65,7 +67,7 @@ pub struct DefaultedOrd {
 }
 impl std::cmp::Ord for DefaultedOrd {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe { operator_cmp_0(self as *const DefaultedOrd, other as *const DefaultedOrd) }
+        unsafe { operator_cmp_0((self as *const Self), (other as *const Self)) }
     }
 }
 impl std::cmp::PartialOrd for DefaultedOrd {
@@ -75,7 +77,9 @@ impl std::cmp::PartialOrd for DefaultedOrd {
 }
 impl std::cmp::PartialEq for DefaultedOrd {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const DefaultedOrd) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for DefaultedOrd {}
@@ -109,9 +113,9 @@ pub struct Inline {
 impl std::cmp::Ord for Inline {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_1(self as *const Inline, other as *const Inline) {
+            if operator_lt_1((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_1(other as *const Inline, self as *const Inline) {
+            } else if operator_lt_1((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -126,7 +130,9 @@ impl std::cmp::PartialOrd for Inline {
 }
 impl std::cmp::PartialEq for Inline {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Inline) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for Inline {}
@@ -146,7 +152,9 @@ pub struct OutOfLine {
 }
 impl std::cmp::PartialEq for OutOfLine {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const OutOfLine) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for OutOfLine {}
@@ -189,9 +197,9 @@ pub struct Tmpl_int_ {
 impl std::cmp::Ord for Tmpl_int_ {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if operator_lt_4(self as *const Tmpl_int_, other as *const Tmpl_int_) {
+            if operator_lt_4((self as *const Self), (other as *const Self)) {
                 std::cmp::Ordering::Less
-            } else if operator_lt_4(other as *const Tmpl_int_, self as *const Tmpl_int_) {
+            } else if operator_lt_4((other as *const Self), (self as *const Self)) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -206,7 +214,9 @@ impl std::cmp::PartialOrd for Tmpl_int_ {
 }
 impl std::cmp::PartialEq for Tmpl_int_ {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Tmpl_int_) }
+        unsafe {
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
+        }
     }
 }
 impl std::cmp::Eq for Tmpl_int_ {}
@@ -246,7 +256,7 @@ pub struct TmplDefaulted_int_ {
 impl std::cmp::PartialEq for TmplDefaulted_int_ {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            WeaklyEqualityComparableWithUnsafe::equal(self, other as *const TmplDefaulted_int_)
+            WeaklyEqualityComparableWithUnsafe::equal((self as *const Self), (other as *const Self))
         }
     }
 }

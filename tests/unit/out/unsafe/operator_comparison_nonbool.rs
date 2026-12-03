@@ -23,9 +23,17 @@ pub struct X {
 impl std::cmp::Ord for X {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if ((operator_lt_0(self.clone(), other.clone())) != 0) {
+            if ((operator_lt_0(
+                (*(self as *const Self)).clone(),
+                (*(other as *const Self)).clone(),
+            )) != 0)
+            {
                 std::cmp::Ordering::Less
-            } else if ((operator_lt_0(other.clone(), self.clone())) != 0) {
+            } else if ((operator_lt_0(
+                (*(other as *const Self)).clone(),
+                (*(self as *const Self)).clone(),
+            )) != 0)
+            {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -40,13 +48,18 @@ impl std::cmp::PartialOrd for X {
 }
 impl std::cmp::PartialEq for X {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { ((operator_eq_1(self.clone(), other.clone())) != 0) }
+        unsafe {
+            ((operator_eq_1(
+                (*(self as *const Self)).clone(),
+                (*(other as *const Self)).clone(),
+            )) != 0)
+        }
     }
 }
 impl std::cmp::Eq for X {}
 impl WeaklyEqualityComparableWithUnsafe for X {
     unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        ((operator_eq_1((&*a).clone(), (&*b).clone())) != 0)
+        ((operator_eq_1((*a).clone(), (*b).clone())) != 0)
     }
 }
 pub unsafe fn operator_eq_1(mut a: X, mut b: X) -> i32 {
@@ -132,9 +145,9 @@ impl Mixed {
 impl std::cmp::Ord for Mixed {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if ((Mixed::operator_lt(self, other as *const Mixed)) != 0) {
+            if ((Mixed::operator_lt((self as *const Self), (other as *const Self))) != 0) {
                 std::cmp::Ordering::Less
-            } else if ((Mixed::operator_lt(other, self as *const Mixed)) != 0) {
+            } else if ((Mixed::operator_lt((other as *const Self), (self as *const Self))) != 0) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -149,13 +162,13 @@ impl std::cmp::PartialOrd for Mixed {
 }
 impl std::cmp::PartialEq for Mixed {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { ((Mixed::operator_eq(self, other as *const Mixed)) != 0) }
+        unsafe { ((Mixed::operator_eq((self as *const Self), (other as *const Self))) != 0) }
     }
 }
 impl std::cmp::Eq for Mixed {}
 impl WeaklyEqualityComparableWithUnsafe for Mixed {
     unsafe fn equal(this: *const Self, o: *const Self) -> bool {
-        ((Mixed::operator_eq((&*this), (&*o) as *const Mixed)) != 0)
+        ((Mixed::operator_eq(this, o)) != 0)
     }
 }
 #[repr(C)]
@@ -200,13 +213,19 @@ impl std::cmp::Ord for Boolish {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
             if {
-                let __cmp = operator_lt_6(self.clone(), other.clone());
-                MyBool::to_bool(&__cmp)
+                let __cmp = operator_lt_6(
+                    (*(self as *const Self)).clone(),
+                    (*(other as *const Self)).clone(),
+                );
+                MyBool::to_bool((&raw const __cmp))
             } {
                 std::cmp::Ordering::Less
             } else if {
-                let __cmp = operator_lt_6(other.clone(), self.clone());
-                MyBool::to_bool(&__cmp)
+                let __cmp = operator_lt_6(
+                    (*(other as *const Self)).clone(),
+                    (*(self as *const Self)).clone(),
+                );
+                MyBool::to_bool((&raw const __cmp))
             } {
                 std::cmp::Ordering::Greater
             } else {
@@ -224,8 +243,11 @@ impl std::cmp::PartialEq for Boolish {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
             {
-                let __cmp = operator_eq_7(self.clone(), other.clone());
-                MyBool::to_bool(&__cmp)
+                let __cmp = operator_eq_7(
+                    (*(self as *const Self)).clone(),
+                    (*(other as *const Self)).clone(),
+                );
+                MyBool::to_bool((&raw const __cmp))
             }
         }
     }
@@ -234,8 +256,8 @@ impl std::cmp::Eq for Boolish {}
 impl WeaklyEqualityComparableWithUnsafe for Boolish {
     unsafe fn equal(a: *const Self, b: *const Self) -> bool {
         {
-            let __cmp = operator_eq_7((&*a).clone(), (&*b).clone());
-            MyBool::to_bool(&__cmp)
+            let __cmp = operator_eq_7((*a).clone(), (*b).clone());
+            MyBool::to_bool((&raw const __cmp))
         }
     }
 }
@@ -306,8 +328,8 @@ impl std::cmp::PartialEq for RefInt {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
             {
-                let __cmp = RefInt::operator_eq(self, other as *const RefInt);
-                RefBool::to_bool(&*__cmp)
+                let __cmp = RefInt::operator_eq((self as *const Self), (other as *const Self));
+                RefBool::to_bool((__cmp as *const _))
             }
         }
     }
@@ -316,8 +338,8 @@ impl std::cmp::Eq for RefInt {}
 impl WeaklyEqualityComparableWithUnsafe for RefInt {
     unsafe fn equal(this: *const Self, _a0: *const Self) -> bool {
         {
-            let __cmp = RefInt::operator_eq((&*this), (&*_a0) as *const RefInt);
-            RefBool::to_bool(&*__cmp)
+            let __cmp = RefInt::operator_eq(this, _a0);
+            RefBool::to_bool((__cmp as *const _))
         }
     }
 }
