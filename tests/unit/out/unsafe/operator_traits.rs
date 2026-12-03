@@ -49,7 +49,9 @@ pub struct Eq {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    PartiallyOrderedWithUnsafe,
 )]
+#[three_way(Cmp::operator_cmp)]
 pub struct Cmp {
     pub v: i32,
 }
@@ -272,20 +274,6 @@ unsafe fn main_0() -> i32 {
         )
     };
     return 0;
-}
-impl PartiallyOrderedWithUnsafe for Cmp {
-    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
-        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
-    }
-    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
-        Cmp::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
-    }
-    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        Cmp::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
-    }
-    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        Cmp::operator_cmp(lhs, rhs) != std::cmp::Ordering::Less
-    }
 }
 impl WeaklyEqualityComparableWithUnsafe for Cmp {
     unsafe fn equal(this: *const Self, o: *const Cmp) -> bool {

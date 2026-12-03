@@ -773,6 +773,38 @@ bool IsPartiallyOrdered(clang::ASTContext &ctx,
                       });
 }
 
+static bool TakesConstReferenceOperands(const clang::FunctionDecl *fn) {
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
+      method && (method->isVirtual() || !method->isConst() ||
+                 !method->isImplicitObjectMemberFunction() ||
+                 method->getRefQualifier() == clang::RQ_RValue)) {
+    return false;
+  }
+  return llvm::all_of(fn->parameters(), [](const clang::ParmVarDecl *param) {
+    auto type = param->getType();
+    return type->isLValueReferenceType() &&
+           type.getNonReferenceType().isConstQualified();
+  });
+}
+
+const clang::FunctionDecl *
+GetDerivingThreeWayOperator(clang::ASTContext &ctx,
+                            const clang::CXXRecordDecl *record) {
+  clang::QualType type = ctx.getCanonicalTagType(record);
+  auto *cmp = FindComparisonOperator(ctx, type, type, clang::OO_Spaceship);
+  if (!cmp || !ctx.CompCategories.lookupInfoForType(cmp->getReturnType()) ||
+      !TakesConstReferenceOperands(cmp)) {
+    return nullptr;
+  }
+  for (auto op :
+       {clang::OO_Greater, clang::OO_LessEqual, clang::OO_GreaterEqual}) {
+    if (FindComparisonOperator(ctx, type, type, op)) {
+      return nullptr;
+    }
+  }
+  return cmp;
+}
+
 const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
   auto op = fn->getOverloadedOperator();
   bool is_relational = op == clang::OO_Greater || op == clang::OO_LessEqual ||
@@ -791,18 +823,8 @@ const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
       method ? method->getNumParams() != 1 : fn->getNumParams() != 2) {
     return nullptr;
   }
-  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
-      method && (method->isVirtual() || !method->isConst() ||
-                 !method->isImplicitObjectMemberFunction() ||
-                 method->getRefQualifier() == clang::RQ_RValue)) {
+  if (!TakesConstReferenceOperands(fn)) {
     return nullptr;
-  }
-  for (auto *param : fn->parameters()) {
-    auto type = param->getType();
-    if (!type->isLValueReferenceType() ||
-        !type.getNonReferenceType().isConstQualified()) {
-      return nullptr;
-    }
   }
   if (op == clang::OO_Less) {
     return IsSameTypeComparison(fn, record) ? &kLessThanComparable : nullptr;

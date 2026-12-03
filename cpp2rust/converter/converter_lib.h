@@ -238,6 +238,10 @@ GetPartiallyOrderedWithTrait(clang::OverloadedOperatorKind op);
 bool IsPartiallyOrdered(clang::ASTContext &ctx,
                         const clang::CXXRecordDecl *record);
 
+const clang::FunctionDecl *
+GetDerivingThreeWayOperator(clang::ASTContext &ctx,
+                            const clang::CXXRecordDecl *record);
+
 clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn);
 
 const clang::FunctionDecl *

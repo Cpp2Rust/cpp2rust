@@ -186,7 +186,9 @@ impl LessThanComparableUnsafe for table29_other_operator_shapes_Height {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    PartiallyOrderedWithUnsafe,
 )]
+#[three_way(table29_other_operator_shapes_Depth::operator_cmp)]
 pub struct table29_other_operator_shapes_Depth {
     pub millimeters: i32,
 }
@@ -318,20 +320,6 @@ unsafe fn main_0() -> i32 {
     (unsafe { test_2() });
     (unsafe { test_3() });
     return 0;
-}
-impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Depth {
-    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
-        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
-    }
-    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
-        table29_other_operator_shapes_Depth::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
-    }
-    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        table29_other_operator_shapes_Depth::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
-    }
-    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        table29_other_operator_shapes_Depth::operator_cmp(lhs, rhs) != std::cmp::Ordering::Less
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const less_calls_0);

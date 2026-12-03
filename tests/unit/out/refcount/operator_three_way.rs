@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(S::operator_cmp)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -56,20 +58,6 @@ fn main_0() -> i32 {
             == ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
     );
     return 0;
-}
-impl PartiallyOrderedWith for S {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        S::operator_cmp(lhs.clone(), rhs.clone()) == std::cmp::Ordering::Greater
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        S::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Greater
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        S::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Less
-    }
 }
 impl WeaklyEqualityComparableWith for S {
     fn equal(this: Ptr<Self>, o: Ptr<S>) -> bool {

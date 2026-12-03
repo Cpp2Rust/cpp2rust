@@ -17,8 +17,7 @@ struct Version {
   int minor;
   bool operator<(const Version &other) const {
     ++less_calls;
-    return major < other.major ||
-           (major == other.major && minor < other.minor);
+    return major < other.major || (major == other.major && minor < other.minor);
   }
 };
 

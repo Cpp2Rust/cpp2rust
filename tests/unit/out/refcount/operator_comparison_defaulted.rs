@@ -36,7 +36,9 @@ pub struct Eq {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(Cmp::operator_cmp)]
 #[byte_size(8)]
 pub struct Cmp {
     #[offset(0)]
@@ -83,7 +85,9 @@ impl LessThanComparable for Cmp {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(Both::operator_cmp)]
 #[byte_size(4)]
 pub struct Both {
     #[offset(0)]
@@ -119,7 +123,9 @@ impl LessThanComparable for Both {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(OrdOnly::operator_cmp)]
 #[byte_size(4)]
 pub struct OrdOnly {
     #[offset(0)]
@@ -155,7 +161,9 @@ impl LessThanComparable for OrdOnly {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(Inner::operator_cmp)]
 #[byte_size(4)]
 pub struct Inner {
     #[offset(0)]
@@ -191,7 +199,9 @@ impl LessThanComparable for Inner {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(Outer::operator_cmp)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
@@ -274,7 +284,9 @@ impl LessThanComparable for Secondary {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(PtrMember::operator_cmp)]
 #[byte_size(8)]
 pub struct PtrMember {
     #[offset(0)]
@@ -380,90 +392,6 @@ fn main_0() -> i32 {
             == ({ (*libcc2rs::strong_ordering_greater().upgrade().deref()) })
     );
     return 0;
-}
-impl PartiallyOrderedWith for Both {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Both::operator_cmp(lhs.clone(), rhs.clone()) == std::cmp::Ordering::Greater
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Both::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Greater
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Both::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Less
-    }
-}
-impl PartiallyOrderedWith for Cmp {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(lhs.clone(), rhs.clone()) == std::cmp::Ordering::Greater
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Greater
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Less
-    }
-}
-impl PartiallyOrderedWith for Inner {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Inner::operator_cmp(lhs.clone(), rhs.clone()) == std::cmp::Ordering::Greater
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Inner::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Greater
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Inner::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Less
-    }
-}
-impl PartiallyOrderedWith for OrdOnly {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        OrdOnly::operator_cmp(lhs.clone(), rhs.clone()) == std::cmp::Ordering::Greater
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        OrdOnly::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Greater
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        OrdOnly::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Less
-    }
-}
-impl PartiallyOrderedWith for Outer {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Outer::operator_cmp(lhs.clone(), rhs.clone()) == std::cmp::Ordering::Greater
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Outer::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Greater
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Outer::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Less
-    }
-}
-impl PartiallyOrderedWith for PtrMember {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        PtrMember::operator_cmp(lhs.clone(), rhs.clone()) == std::cmp::Ordering::Greater
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        PtrMember::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Greater
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        PtrMember::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Less
-    }
 }
 impl PartiallyOrderedWith for Secondary {
     fn greater_equal(this: Ptr<Self>, _a0: Ptr<Secondary>) -> bool {

@@ -61,7 +61,9 @@ pub unsafe fn test_3() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    PartiallyOrderedWithUnsafe,
 )]
+#[three_way(p1_relations_from_three_way_Level::operator_cmp)]
 pub struct p1_relations_from_three_way_Level {
     pub depth: i32,
 }
@@ -215,20 +217,6 @@ impl PartiallyOrderedWithUnsafe for p1_operator_preferred_over_three_way_Level {
     unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
         p1_operator_preferred_over_three_way_Level::operator_cmp(lhs, rhs)
             != std::cmp::Ordering::Less
-    }
-}
-impl PartiallyOrderedWithUnsafe for p1_relations_from_three_way_Level {
-    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
-        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
-    }
-    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
-        p1_relations_from_three_way_Level::operator_cmp(lhs, rhs) == std::cmp::Ordering::Greater
-    }
-    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        p1_relations_from_three_way_Level::operator_cmp(lhs, rhs) != std::cmp::Ordering::Greater
-    }
-    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        p1_relations_from_three_way_Level::operator_cmp(lhs, rhs) != std::cmp::Ordering::Less
     }
 }
 impl WeaklyEqualityComparableWithUnsafe for p1_each_relation_is_an_operator_Score {

@@ -1256,11 +1256,23 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
 }
 
 void Converter::EmitDerives(const clang::RecordDecl *decl) {
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  auto *three_way = cxx ? GetDerivingThreeWayOperator(ctx_, cxx) : nullptr;
   StrCat("#[derive(");
   for (auto *attr : GetStructAttributes(decl)) {
     StrCat(attr, ',');
   }
+  if (three_way) {
+    StrCat(GetCopyOrMoveTraitName(kPartiallyOrderedWith), ',');
+  }
   StrCat(")]");
+  if (auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(three_way)) {
+    StrCat(std::format("#[three_way({}::{})]", GetUFCSName(method),
+                       GetMethodName(method)));
+  } else if (three_way) {
+    StrCat(std::format("#[three_way({})]",
+                       GetNamedDeclAsString(three_way->getCanonicalDecl())));
+  }
   if (auto methods = GetDerivedCopyOrMoves(decl); !methods.empty()) {
     StrCat("#[memberwise(");
     for (auto *method : methods) {
@@ -6017,7 +6029,8 @@ void Converter::ConvertComparisonTraitWrappers(const clang::CXXRecordDecl *decl,
 
 void Converter::ConvertPartiallyOrderedWithImpl(
     const clang::CXXRecordDecl *decl) {
-  if (!IsPartiallyOrdered(ctx_, decl)) {
+  if (!IsPartiallyOrdered(ctx_, decl) ||
+      GetDerivingThreeWayOperator(ctx_, decl)) {
     return;
   }
   clang::QualType type = ctx_.getCanonicalTagType(decl);

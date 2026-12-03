@@ -48,7 +48,9 @@ pub fn operator_cmp_0(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> std::cm
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(operator_cmp_0)]
 #[byte_size(4)]
 pub struct DefaultedOrd {
     #[offset(0)]
@@ -218,20 +220,6 @@ fn main_0() -> i32 {
     assert!(!({ WeaklyEqualityComparableWith::equal(v1.as_pointer(), v3.as_pointer(),) }));
     assert!(!({ WeaklyEqualityComparableWith::equal(v1.as_pointer(), v3.as_pointer(),) }));
     return 0;
-}
-impl PartiallyOrderedWith for DefaultedOrd {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        operator_cmp_0(lhs.clone(), rhs.clone()) == std::cmp::Ordering::Greater
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        operator_cmp_0(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Greater
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        operator_cmp_0(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Less
-    }
 }
 impl WeaklyEqualityComparableWith for Defaulted {
     fn equal(_a0: Ptr<Defaulted>, _a1: Ptr<Defaulted>) -> bool {

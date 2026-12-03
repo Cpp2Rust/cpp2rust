@@ -67,7 +67,9 @@ pub fn test_3() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(p1_relations_from_three_way_Level::operator_cmp)]
 #[byte_size(4)]
 pub struct p1_relations_from_three_way_Level {
     #[offset(0)]
@@ -236,23 +238,6 @@ impl PartiallyOrderedWith for p1_operator_preferred_over_three_way_Level {
     }
     fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
         p1_operator_preferred_over_three_way_Level::operator_cmp(lhs.clone(), rhs.clone())
-            != std::cmp::Ordering::Less
-    }
-}
-impl PartiallyOrderedWith for p1_relations_from_three_way_Level {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        p1_relations_from_three_way_Level::operator_cmp(lhs.clone(), rhs.clone())
-            == std::cmp::Ordering::Greater
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        p1_relations_from_three_way_Level::operator_cmp(lhs.clone(), rhs.clone())
-            != std::cmp::Ordering::Greater
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        p1_relations_from_three_way_Level::operator_cmp(lhs.clone(), rhs.clone())
             != std::cmp::Ordering::Less
     }
 }

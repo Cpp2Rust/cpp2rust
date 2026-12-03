@@ -56,7 +56,9 @@ pub struct Eq {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    PartiallyOrderedWith,
 )]
+#[three_way(Cmp::operator_cmp)]
 #[byte_size(4)]
 pub struct Cmp {
     #[offset(0)]
@@ -280,20 +282,6 @@ fn main_0() -> i32 {
             == 20)
     );
     return 0;
-}
-impl PartiallyOrderedWith for Cmp {
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-    fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(lhs.clone(), rhs.clone()) == std::cmp::Ordering::Greater
-    }
-    fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Greater
-    }
-    fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(lhs.clone(), rhs.clone()) != std::cmp::Ordering::Less
-    }
 }
 impl WeaklyEqualityComparableWith for Cmp {
     fn equal(this: Ptr<Self>, o: Ptr<Cmp>) -> bool {
