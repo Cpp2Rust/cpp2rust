@@ -44,6 +44,11 @@ impl std::cmp::PartialEq for X {
     }
 }
 impl std::cmp::Eq for X {}
+impl WeaklyEqualityComparableWithUnsafe for X {
+    unsafe fn equal(&self, __rhs: *const Self) -> bool {
+        ((operator_eq_1(self.clone(), (&*__rhs).clone())) != 0)
+    }
+}
 pub unsafe fn operator_eq_1(mut a: X, mut b: X) -> i32 {
     return if ((a.v) == (b.v)) { 2 } else { 0 };
 }
@@ -148,6 +153,11 @@ impl std::cmp::PartialEq for Mixed {
     }
 }
 impl std::cmp::Eq for Mixed {}
+impl WeaklyEqualityComparableWithUnsafe for Mixed {
+    unsafe fn equal(&self, __rhs: *const Self) -> bool {
+        ((Mixed::operator_eq(self, (&*__rhs) as *const Mixed)) != 0)
+    }
+}
 #[repr(C)]
 #[derive(
     Copy,
@@ -221,6 +231,14 @@ impl std::cmp::PartialEq for Boolish {
     }
 }
 impl std::cmp::Eq for Boolish {}
+impl WeaklyEqualityComparableWithUnsafe for Boolish {
+    unsafe fn equal(&self, __rhs: *const Self) -> bool {
+        {
+            let __cmp = operator_eq_7(self.clone(), (&*__rhs).clone());
+            MyBool::to_bool(&__cmp)
+        }
+    }
+}
 pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = <MyBool>::zero_init();
@@ -295,6 +313,14 @@ impl std::cmp::PartialEq for RefInt {
     }
 }
 impl std::cmp::Eq for RefInt {}
+impl WeaklyEqualityComparableWithUnsafe for RefInt {
+    unsafe fn equal(&self, __rhs: *const Self) -> bool {
+        {
+            let __cmp = RefInt::operator_eq(self, (&*__rhs) as *const RefInt);
+            RefBool::to_bool(&*__cmp)
+        }
+    }
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -450,7 +476,9 @@ unsafe fn main_0() -> i32 {
         (({
             let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
-            while __it != __tmp_3 && *__it.iter_deref() != ri2 {
+            while __it != __tmp_3
+                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &ri2)
+            {
                 __it.iter_inc();
             }
             __it

@@ -92,14 +92,16 @@ impl Counter {
         (*(&raw const self.calls).cast_mut()).prefix_inc();
         return self.v;
     }
-    pub unsafe fn operator_eq(&self, o: *const Counter) -> bool {
+}
+impl WeaklyEqualityComparableWithUnsafe for Counter {
+    unsafe fn equal(&self, o: *const Counter) -> bool {
         (*(&raw const self.calls).cast_mut()).prefix_inc();
         return ((self.v) == ((*o).v));
     }
 }
 impl std::cmp::PartialEq for Counter {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { Counter::operator_eq(self, other as *const Counter) }
+        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Counter) }
     }
 }
 impl std::cmp::Eq for Counter {}
@@ -180,8 +182,8 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { Counter::Get(&c1,) }) == (3)));
     assert!(((unsafe { Counter::Get(&c2,) }) == (3)));
     assert!(((unsafe { Counter::Get(&(*pc),) }) == (3)));
-    assert!((unsafe { Counter::operator_eq(&c1, &c2,) }));
-    assert!((unsafe { Counter::operator_eq(&c2, &c1,) }));
+    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&c1, &c2,) }));
+    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&c2, &c1,) }));
     assert!(((c1.calls) == (3)));
     assert!(((c2.calls) == (2)));
     let mut t: Tally = Tally { calls: 0 };

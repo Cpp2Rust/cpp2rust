@@ -43,15 +43,19 @@ impl std::cmp::PartialOrd for Key {
 }
 impl std::cmp::PartialEq for Key {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { operator_eq_2(self as *const Key, other as *const Key) }
+        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Key) }
     }
 }
 impl std::cmp::Eq for Key {}
 pub unsafe fn operator_lt_1(a: *const Key, b: *const Key) -> bool {
     return (((*a).order) < ((*b).order));
 }
-pub unsafe fn operator_eq_2(a: *const Key, b: *const Key) -> bool {
-    return (((*a).identity) == ((*b).identity));
+impl WeaklyEqualityComparableWithUnsafe for Key {
+    unsafe fn equal(&self, __rhs: *const Self) -> bool {
+        let a: *const Key = self as *const Key;
+        let b: *const Key = (&*__rhs) as *const Key;
+        return (((*a).identity) == ((*b).identity));
+    }
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
@@ -94,7 +98,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & ((unsafe {
             let _a: *const Key = &distinct_a;
-            operator_eq_2(_a, &distinct_b)
+            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &distinct_b)
         }) as i32))
         != 0;
     let mut distinct: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
@@ -124,7 +128,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & ((unsafe {
             let _a: *const Key = &distinct_a;
-            operator_eq_2(_a, &distinct_b)
+            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &distinct_b)
         }) as i32))
         != 0;
     let mut distinct_count: usize = 0_usize;
@@ -153,7 +157,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!(unsafe {
             let _a: *const Key = &equivalent_a;
-            operator_eq_2(_a, &equivalent_b)
+            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &equivalent_b)
         }) as i32))
         != 0;
     let mut equivalent: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
@@ -197,7 +201,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!(unsafe {
             let _a: *const Key = &equivalent_a;
-            operator_eq_2(_a, &equivalent_b)
+            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &equivalent_b)
         }) as i32))
         != 0;
     let later_key: Key = Key {

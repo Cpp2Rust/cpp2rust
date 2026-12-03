@@ -222,7 +222,9 @@ pub unsafe fn size_t_in_rules_3() {
             let mut __tmp_12 = { v3.begin() };
             let mut __tmp_13 = { v3.end() };
             let mut __it = (__tmp_12).clone();
-            while __it != __tmp_13 && *__it.iter_deref() != (k as u64) {
+            while __it != __tmp_13
+                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &(k as u64))
+            {
                 __it.iter_inc();
             }
             __it

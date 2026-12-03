@@ -323,7 +323,10 @@ pub fn size_t_in_rules_3() {
                 let mut __tmp_21 = { v3.decay().end() };
                 let mut __it = (__tmp_20).clone();
                 while __it != __tmp_21
-                    && !CppEq::equal(__it.iter_deref(), __tmp_22.as_pointer().clone())
+                    && !WeaklyEqualityComparableWith::equal(
+                        __it.iter_deref(),
+                        __tmp_22.as_pointer().clone(),
+                    )
                 {
                     __it.iter_inc();
                 }

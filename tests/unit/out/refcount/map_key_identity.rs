@@ -33,16 +33,15 @@ impl CppLess for Key {
         operator_lt_1(__lhs.clone(), __rhs.clone())
     }
 }
-impl CppEq for Key {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_eq_2(__lhs.clone(), __rhs.clone())
-    }
-}
 pub fn operator_lt_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
 }
-pub fn operator_eq_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
-    return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
+impl WeaklyEqualityComparableWith for Key {
+    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        let a: Ptr<Key> = this.clone().clone();
+        let b: Ptr<Key> = __rhs.clone();
+        return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
+    }
 }
 #[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
 #[byte_size(4)]
@@ -82,7 +81,11 @@ fn main_0() -> i32 {
         identity: 7,
     }));
     ok = {
-        ((ok as i32) & ((operator_eq_2(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
+        ((ok as i32)
+            & ((WeaklyEqualityComparableWith::equal(
+                distinct_a.as_pointer(),
+                distinct_b.as_pointer(),
+            )) as i32))
             != 0
     };
     let distinct: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
@@ -157,7 +160,11 @@ fn main_0() -> i32 {
             != 0
     };
     ok = {
-        ((ok as i32) & ((operator_eq_2(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
+        ((ok as i32)
+            & ((WeaklyEqualityComparableWith::equal(
+                distinct_a.as_pointer(),
+                distinct_b.as_pointer(),
+            )) as i32))
             != 0
     };
     let mut distinct_count: usize = 0_usize;
@@ -200,7 +207,12 @@ fn main_0() -> i32 {
     }));
     ok = {
         ((ok as i32)
-            & (!({ operator_eq_2(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
+            & (!({
+                WeaklyEqualityComparableWith::equal(
+                    equivalent_a.as_pointer(),
+                    equivalent_b.as_pointer(),
+                )
+            }) as i32))
             != 0
     };
     let equivalent: Value<Map<Key, (Value<Key>, Value<Mapped>)>> =
@@ -300,7 +312,12 @@ fn main_0() -> i32 {
     }
     ok = {
         ((ok as i32)
-            & (!({ operator_eq_2(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
+            & (!({
+                WeaklyEqualityComparableWith::equal(
+                    equivalent_a.as_pointer(),
+                    equivalent_b.as_pointer(),
+                )
+            }) as i32))
             != 0
     };
     let later_key: Value<Key> = Rc::new(RefCell::new(Key {

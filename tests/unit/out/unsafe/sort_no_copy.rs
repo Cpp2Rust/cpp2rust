@@ -181,15 +181,19 @@ impl std::cmp::PartialOrd for Bag {
 }
 impl std::cmp::PartialEq for Bag {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { operator_eq_5(self as *const Bag, other as *const Bag) }
+        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Bag) }
     }
 }
 impl std::cmp::Eq for Bag {}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).items.len()) < ((*b).items.len()));
 }
-pub unsafe fn operator_eq_5(a: *const Bag, b: *const Bag) -> bool {
-    return (((*a).items.len()) == ((*b).items.len()));
+impl WeaklyEqualityComparableWithUnsafe for Bag {
+    unsafe fn equal(&self, __rhs: *const Self) -> bool {
+        let a: *const Bag = self as *const Bag;
+        let b: *const Bag = (&*__rhs) as *const Bag;
+        return (((*a).items.len()) == ((*b).items.len()));
+    }
 }
 pub fn main() {
     unsafe {
@@ -470,7 +474,12 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_7 = { bag_vec.begin() };
             let mut __tmp_8 = { bag_vec.end() };
             let mut __it = (__tmp_7).clone();
-            while __it != __tmp_8 && *__it.iter_deref() != bags[(1) as usize] {
+            while __it != __tmp_8
+                && !WeaklyEqualityComparableWithUnsafe::equal(
+                    &*__it.iter_deref(),
+                    &bags[(1) as usize],
+                )
+            {
                 __it.iter_inc();
             }
             __it

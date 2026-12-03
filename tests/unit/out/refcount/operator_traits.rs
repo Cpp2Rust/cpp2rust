@@ -33,12 +33,6 @@ impl CppLess for Lt {
         Lt::operator_lt(__lhs.clone(), __rhs.clone())
     }
 }
-impl CppEq for Lt {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        !(Lt::operator_lt(__lhs.clone(), __rhs.clone()))
-            && !(Lt::operator_lt(__rhs.clone(), __lhs.clone()))
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -56,14 +50,9 @@ pub struct Eq {
     #[offset(0)]
     pub v: i32,
 }
-impl Eq {
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Eq>) -> bool {
+impl WeaklyEqualityComparableWith for Eq {
+    fn equal(this: Ptr<Self>, o: Ptr<Eq>) -> bool {
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
-}
-impl CppEq for Eq {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Eq::operator_eq(__lhs.clone(), __rhs.clone())
     }
 }
 #[derive(
@@ -87,18 +76,15 @@ impl Cmp {
     pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Cmp>) -> std::cmp::Ordering {
         return std::cmp::Ord::cmp(&(this.with(|__s| __s.v)), &(o.with(|__s| __s.v)));
     }
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Cmp>) -> bool {
+}
+impl WeaklyEqualityComparableWith for Cmp {
+    fn equal(this: Ptr<Self>, o: Ptr<Cmp>) -> bool {
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
 impl CppLess for Cmp {
     fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         Cmp::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
-    }
-}
-impl CppEq for Cmp {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Cmp::operator_eq(__lhs.clone(), __rhs.clone())
     }
 }
 #[derive(
@@ -123,16 +109,15 @@ impl CppLess for Free {
         operator_lt_0(__lhs.clone(), __rhs.clone())
     }
 }
-impl CppEq for Free {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_eq_1(__lhs.clone(), __rhs.clone())
-    }
-}
 pub fn operator_lt_0(a: Ptr<Free>, b: Ptr<Free>) -> bool {
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
-pub fn operator_eq_1(a: Ptr<Free>, b: Ptr<Free>) -> bool {
-    return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
+impl WeaklyEqualityComparableWith for Free {
+    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        let a: Ptr<Free> = this.clone().clone();
+        let b: Ptr<Free> = __rhs.clone();
+        return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
+    }
 }
 #[derive(
     Copy,
@@ -186,7 +171,9 @@ fn main_0() -> i32 {
             let mut __tmp_1 = { eqs.decay().begin() };
             let mut __tmp_2 = { eqs.decay().end() };
             let mut __it = (__tmp_1).clone();
-            while __it != __tmp_2 && !CppEq::equal(__it.iter_deref(), two.as_pointer().clone()) {
+            while __it != __tmp_2
+                && !WeaklyEqualityComparableWith::equal(__it.iter_deref(), two.as_pointer().clone())
+            {
                 __it.iter_inc();
             }
             __it
@@ -200,7 +187,12 @@ fn main_0() -> i32 {
             let mut __tmp_3 = { eqs.decay().begin() };
             let mut __tmp_4 = { eqs.decay().end() };
             let mut __it = (__tmp_3).clone();
-            while __it != __tmp_4 && !CppEq::equal(__it.iter_deref(), nine.as_pointer().clone()) {
+            while __it != __tmp_4
+                && !WeaklyEqualityComparableWith::equal(
+                    __it.iter_deref(),
+                    nine.as_pointer().clone(),
+                )
+            {
                 __it.iter_inc();
             }
             __it
@@ -227,7 +219,12 @@ fn main_0() -> i32 {
             let mut __tmp_6 = { cmps.decay().begin() };
             let mut __tmp_7 = { cmps.decay().end() };
             let mut __it = (__tmp_6).clone();
-            while __it != __tmp_7 && !CppEq::equal(__it.iter_deref(), three.as_pointer().clone()) {
+            while __it != __tmp_7
+                && !WeaklyEqualityComparableWith::equal(
+                    __it.iter_deref(),
+                    three.as_pointer().clone(),
+                )
+            {
                 __it.iter_inc();
             }
             __it
@@ -251,7 +248,12 @@ fn main_0() -> i32 {
             let mut __tmp_9 = { frees.decay().begin() };
             let mut __tmp_10 = { frees.decay().end() };
             let mut __it = (__tmp_9).clone();
-            while __it != __tmp_10 && !CppEq::equal(__it.iter_deref(), ftwo.as_pointer().clone()) {
+            while __it != __tmp_10
+                && !WeaklyEqualityComparableWith::equal(
+                    __it.iter_deref(),
+                    ftwo.as_pointer().clone(),
+                )
+            {
                 __it.iter_inc();
             }
             __it

@@ -125,7 +125,4 @@ unsafe fn main_0() -> i32 {
     (unsafe { test_2() });
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const global_2);
-    std::cell::LazyCell::force(&*&raw const detachable_3);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

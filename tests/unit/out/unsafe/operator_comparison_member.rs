@@ -21,9 +21,6 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_eq(&self, o: *const S) -> bool {
-        return ((self.v) == ((*o).v));
-    }
     pub unsafe fn operator_ne(&self, o: *const S) -> bool {
         return ((self.v) != ((*o).v));
     }
@@ -41,6 +38,11 @@ impl S {
     }
     pub unsafe fn operator_lt_7(&self, mut o: i32) -> bool {
         return ((self.v) < (o));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for S {
+    unsafe fn equal(&self, o: *const S) -> bool {
+        return ((self.v) == ((*o).v));
     }
 }
 impl std::cmp::Ord for S {
@@ -63,7 +65,7 @@ impl std::cmp::PartialOrd for S {
 }
 impl std::cmp::PartialEq for S {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { S::operator_eq(self, other as *const S) }
+        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const S) }
     }
 }
 impl std::cmp::Eq for S {}
@@ -77,7 +79,7 @@ unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 1 };
     let mut b: S = S { v: 2 };
     let mut c: S = S { v: 1 };
-    assert!((unsafe { S::operator_eq(&a, &c,) }));
+    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&a, &c,) }));
     assert!((unsafe { S::operator_ne(&a, &b,) }));
     assert!((unsafe { S::operator_lt_3(&a, &b,) }));
     assert!((unsafe { S::operator_gt(&b, &a,) }));

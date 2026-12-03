@@ -37,12 +37,6 @@ impl CppLess for Pair {
         Pair::operator_lt(__lhs.clone(), __rhs.clone())
     }
 }
-impl CppEq for Pair {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        !(Pair::operator_lt(__lhs.clone(), __rhs.clone()))
-            && !(Pair::operator_lt(__rhs.clone(), __lhs.clone()))
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

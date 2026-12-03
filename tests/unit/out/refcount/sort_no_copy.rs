@@ -55,12 +55,6 @@ impl CppLess for Tracked {
         operator_lt_1(__lhs.clone(), __rhs.clone())
     }
 }
-impl CppEq for Tracked {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        !(operator_lt_1(__lhs.clone(), __rhs.clone()))
-            && !(operator_lt_1(__rhs.clone(), __lhs.clone()))
-    }
-}
 impl Default for Tracked {
     fn default() -> Self {
         {
@@ -106,12 +100,6 @@ impl CppLess for MoveOnly {
         operator_lt_3(__lhs.clone(), __rhs.clone())
     }
 }
-impl CppEq for MoveOnly {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        !(operator_lt_3(__lhs.clone(), __rhs.clone()))
-            && !(operator_lt_3(__rhs.clone(), __lhs.clone()))
-    }
-}
 pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
@@ -135,16 +123,15 @@ impl CppLess for Bag {
         operator_lt_4(__lhs.clone(), __rhs.clone())
     }
 }
-impl CppEq for Bag {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_eq_5(__lhs.clone(), __rhs.clone())
-    }
-}
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ (*a.upgrade().deref()).items.len() } < { (*b.upgrade().deref()).items.len() });
 }
-pub fn operator_eq_5(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
-    return ({ (*a.upgrade().deref()).items.len() } == { (*b.upgrade().deref()).items.len() });
+impl WeaklyEqualityComparableWith for Bag {
+    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        let a: Ptr<Bag> = this.clone().clone();
+        let b: Ptr<Bag> = __rhs.clone();
+        return ({ (*a.upgrade().deref()).items.len() } == { (*b.upgrade().deref()).items.len() });
+    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -447,7 +434,10 @@ fn main_0() -> i32 {
             let mut __tmp_21 = { bag_vec.decay().end() };
             let mut __it = (__tmp_20).clone();
             while __it != __tmp_21
-                && !CppEq::equal(__it.iter_deref(), bags.decay().offset(1).clone())
+                && !WeaklyEqualityComparableWith::equal(
+                    __it.iter_deref(),
+                    bags.decay().offset(1).clone(),
+                )
             {
                 __it.iter_inc();
             }

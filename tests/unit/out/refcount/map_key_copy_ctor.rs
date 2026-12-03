@@ -49,12 +49,6 @@ impl CppLess for Key {
         Key::operator_lt(__lhs.clone(), __rhs.clone())
     }
 }
-impl CppEq for Key {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        !(Key::operator_lt(__lhs.clone(), __rhs.clone()))
-            && !(Key::operator_lt(__rhs.clone(), __lhs.clone()))
-    }
-}
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
     Key::construct(__return.clone(), k);

@@ -28,7 +28,10 @@ fn main_0() -> i32 {
                 let mut __tmp_3 = { v.decay().end() };
                 let mut __it = (__tmp_2).clone();
                 while __it != __tmp_3
-                    && !CppEq::equal(__it.iter_deref(), __tmp_4.as_pointer().clone())
+                    && !WeaklyEqualityComparableWith::equal(
+                        __it.iter_deref(),
+                        __tmp_4.as_pointer().clone(),
+                    )
                 {
                     __it.iter_inc();
                 }

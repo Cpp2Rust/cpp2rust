@@ -56,12 +56,6 @@ impl CppLess for Bag {
         operator_lt_4(__lhs.clone(), __rhs.clone())
     }
 }
-impl CppEq for Bag {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        !(operator_lt_4(__lhs.clone(), __rhs.clone()))
-            && !(operator_lt_4(__rhs.clone(), __lhs.clone()))
-    }
-}
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }

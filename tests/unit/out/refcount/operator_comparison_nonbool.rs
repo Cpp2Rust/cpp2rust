@@ -28,9 +28,9 @@ impl CppLess for X {
         ((operator_lt_0(__lhs.read(), __rhs.read())) != 0)
     }
 }
-impl CppEq for X {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        ((operator_eq_1(__lhs.read(), __rhs.read())) != 0)
+impl WeaklyEqualityComparableWith for X {
+    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        ((operator_eq_1(this.clone().read(), __rhs.read())) != 0)
     }
 }
 pub fn operator_eq_1(mut a: X, mut b: X) -> i32 {
@@ -135,9 +135,9 @@ impl CppLess for Mixed {
         ((Mixed::operator_lt(__lhs.clone(), __rhs.clone())) != 0)
     }
 }
-impl CppEq for Mixed {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        ((Mixed::operator_eq(__lhs.clone(), __rhs.clone())) != 0)
+impl WeaklyEqualityComparableWith for Mixed {
+    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+        ((Mixed::operator_eq(this.clone().clone(), __rhs.clone())) != 0)
     }
 }
 #[derive(
@@ -192,10 +192,10 @@ impl CppLess for Boolish {
         }
     }
 }
-impl CppEq for Boolish {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+impl WeaklyEqualityComparableWith for Boolish {
+    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         {
-            let __cmp = operator_eq_7(__lhs.read(), __rhs.read());
+            let __cmp = operator_eq_7(this.clone().read(), __rhs.read());
             MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
         }
     }
@@ -269,10 +269,10 @@ impl RefInt {
         return ref_true_8.with(|v| v.as_pointer());
     }
 }
-impl CppEq for RefInt {
-    fn equal(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+impl WeaklyEqualityComparableWith for RefInt {
+    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
         {
-            let __cmp = RefInt::operator_eq(__lhs.clone(), __rhs.clone());
+            let __cmp = RefInt::operator_eq(this.clone().clone(), __rhs.clone());
             RefBool::to_bool(__cmp.clone())
         }
     }
@@ -370,7 +370,9 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_3 = { ris.decay().offset((2) as isize) };
             let mut __it = ris.decay();
-            while __it != __tmp_3 && !CppEq::equal(__it.iter_deref(), ri2.as_pointer().clone()) {
+            while __it != __tmp_3
+                && !WeaklyEqualityComparableWith::equal(__it.iter_deref(), ri2.as_pointer().clone())
+            {
                 __it.iter_inc();
             }
             __it
