@@ -21,7 +21,9 @@ pub const E_C: E = 2;
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -40,7 +42,9 @@ pub struct Pair {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(64)]
 #[byte_align(64)]
 pub struct Wide {
@@ -56,7 +60,9 @@ pub struct Wide {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(40)]
 pub struct Grid {
     #[offset(0)]
@@ -97,6 +103,8 @@ impl Default for Grid {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(32)]
 pub struct Bag {
     #[offset(0)]

@@ -29,6 +29,8 @@ thread_local!(
     Swappable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -93,6 +95,8 @@ impl Destructible for LifetimeTracked {
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
@@ -114,7 +118,9 @@ impl Destructible for AssertsDtorCountAtExit {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct X {}
 impl X {

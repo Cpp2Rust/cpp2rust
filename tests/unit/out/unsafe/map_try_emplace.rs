@@ -11,7 +11,9 @@ pub static mut made_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 pub struct Item {
     pub value: i32,
 }
@@ -27,28 +29,6 @@ impl ConstructibleFromUnsafe<(i32,)> for Item {
     }
 }
 impl ConvertibleToUnsafe<Item> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Item {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <Item as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Item> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Item {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <Item as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Item> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Item {
     unsafe fn constructor(this: *mut Self, (other,): (LvalueRefUnsafe<Const<Item>>,)) {
         let other = (other.as_ptr() as *const Item);
@@ -84,7 +64,17 @@ pub unsafe fn argument_4(item: *mut Item) -> *mut Item {
     return item;
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(lvalue_ref(i32), value(i32))]
 pub struct RefItem {
     pub value: i32,
 }

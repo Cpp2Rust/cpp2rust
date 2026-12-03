@@ -39,7 +39,9 @@ pub unsafe fn test_double_cast_2() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Command {
     pub data: *mut ::libc::c_void,
 }

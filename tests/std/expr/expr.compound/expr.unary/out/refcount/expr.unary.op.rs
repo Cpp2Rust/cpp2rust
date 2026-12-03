@@ -23,7 +23,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p3_2_static_member_is_ordinary_pointer_HasStaticMembers {}
 impl p3_2_static_member_is_ordinary_pointer_HasStaticMembers {
@@ -52,7 +54,9 @@ pub fn test_2() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember {
     #[offset(0)]
@@ -97,7 +101,9 @@ pub fn test_3() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
     #[offset(0)]

@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Outer_Named {
     #[offset(0)]
@@ -36,7 +38,9 @@ pub struct Outer_Named {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct anon_0 {
     #[offset(0)]
@@ -55,7 +59,9 @@ pub struct anon_0 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct anon_1 {
     #[offset(0)]
@@ -74,7 +80,9 @@ pub struct anon_1 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct anon_2 {
     #[offset(0)]
@@ -93,7 +101,9 @@ pub struct anon_2 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct anon_4 {
     #[offset(0)]
@@ -110,7 +120,9 @@ pub struct anon_4 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct anon_5 {
     #[offset(0)]
@@ -127,7 +139,9 @@ pub struct anon_5 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct anon_3 {
     #[offset(0)]
@@ -150,7 +164,9 @@ pub struct anon_3 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(44)]
 pub struct Outer {
     #[offset(0)]
@@ -225,7 +241,9 @@ fn main_0() -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct anon_6 {
     #[offset(0)]

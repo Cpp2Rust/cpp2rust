@@ -20,6 +20,8 @@ use std::rc::{Rc, Weak};
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(24)]
 pub struct MyContainer_int_ {
     #[offset(0)]
@@ -66,6 +68,8 @@ impl ConstructibleFrom<()> for MyContainer_int_ {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(24)]
 pub struct MyContainer_char_ {
     #[offset(0)]
@@ -112,6 +116,8 @@ impl ConstructibleFrom<()> for MyContainer_char_ {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(24)]
 pub struct MyContainer_float_ {
     #[offset(0)]
@@ -155,7 +161,9 @@ impl ConstructibleFrom<()> for MyContainer_float_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(2)]
 pub struct Boxed_short_ {
     #[offset(0)]
@@ -180,7 +188,9 @@ impl Boxed_short_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Boxed_int_ {
     #[offset(0)]
@@ -205,7 +215,9 @@ impl Boxed_int_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Boxed_long_ {
     #[offset(0)]
@@ -230,7 +242,9 @@ impl Boxed_long_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Outer_int__Inner_int_ {
     #[offset(0)]
@@ -254,7 +268,9 @@ impl Outer_int__Inner_int_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Outer_int_ {
     #[offset(0)]
@@ -279,7 +295,9 @@ impl Outer_int_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Outer_long__Inner_int_ {
     #[offset(0)]
@@ -303,7 +321,9 @@ impl Outer_long__Inner_int_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Outer_long__Inner_char_ {
     #[offset(0)]
@@ -327,7 +347,9 @@ impl Outer_long__Inner_char_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Outer_long_ {
     #[offset(0)]
@@ -352,7 +374,9 @@ impl Outer_long_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]

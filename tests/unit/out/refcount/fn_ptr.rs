@@ -38,7 +38,9 @@ pub fn identity_hash_6(mut v: bool) -> usize {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     #[offset(0)]
@@ -57,18 +59,6 @@ impl ConvertibleTo<HashHolder_unsigned_long__ptr__bool__>
     for LvalueRef<Const<FnPtr<fn(bool) -> u64>>>
 {
 }
-impl ConstructibleFrom<(RvalueRef<FnPtr<fn(bool) -> u64>>,)>
-    for HashHolder_unsigned_long__ptr__bool__
-{
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<FnPtr<fn(bool) -> u64>>,)) {
-        {
-            <HashHolder_unsigned_long__ptr__bool__ as ConstructibleFrom<(
-                LvalueRef<Const<FnPtr<fn(bool) -> u64>>>,
-            )>>::constructor(this, (src.into(),))
-        }
-    }
-}
-impl ConvertibleTo<HashHolder_unsigned_long__ptr__bool__> for RvalueRef<FnPtr<fn(bool) -> u64>> {}
 thread_local!(
     pub static total_7: Value<i32> = Rc::new(RefCell::new(0));
 );

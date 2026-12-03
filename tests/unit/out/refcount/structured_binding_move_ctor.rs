@@ -12,7 +12,11 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32), value(i32))]
 #[byte_size(8)]
 pub struct Movable {
     #[offset(0)]
@@ -62,6 +66,8 @@ impl ConvertibleTo<Movable> for RvalueRef<Movable> {}
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(48)]
 pub struct Holder {
     #[offset(0)]

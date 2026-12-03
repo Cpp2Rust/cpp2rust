@@ -16,7 +16,10 @@ use std::rc::Rc;
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32), value(i32))]
 pub struct Point {
     pub x: i32,
     pub y: i32,

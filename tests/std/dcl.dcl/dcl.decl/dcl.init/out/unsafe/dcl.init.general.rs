@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -30,7 +32,9 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     pub selector: isize,
 }
@@ -133,7 +137,9 @@ static mut counter_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p6_2_zero_initialized_class_Inner {
     pub number: i32,
     pub real: f64,
@@ -149,7 +155,9 @@ pub struct p6_2_zero_initialized_class_Inner {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p6_2_zero_initialized_class_Outer {
     pub letter: libc::c_char,
     pub inner: p6_2_zero_initialized_class_Inner,
@@ -237,7 +245,9 @@ pub unsafe fn test_17() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p6_4_zero_initialized_array_Pair {
     pub first: i32,
     pub second: i32,
@@ -327,7 +337,16 @@ pub unsafe fn test_21() {
     };
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
 pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     pub zeroed: i32,
     pub five: i32,
@@ -349,7 +368,16 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub untouched: i32,
 }
@@ -372,8 +400,16 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     pub number: i32,
     pub member: p9_1_2_zero_then_default_initialized_LeavesMemberAlone,

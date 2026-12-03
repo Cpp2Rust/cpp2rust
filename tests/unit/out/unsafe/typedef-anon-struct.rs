@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Outer_RunInfo {
     pub block_idx: i32,
     pub num_extra_zero_runs: i32,
@@ -34,6 +36,8 @@ pub struct Outer_RunInfo {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
 }

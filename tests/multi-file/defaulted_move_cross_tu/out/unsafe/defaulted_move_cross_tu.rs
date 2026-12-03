@@ -16,6 +16,9 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(value(i32))]
 pub struct S {
     pub v: Vec<i32>,
     pub n: [i32; 2],
@@ -29,28 +32,6 @@ impl ConstructibleFromUnsafe<(i32,)> for S {
     }
 }
 impl ConvertibleToUnsafe<S> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for S {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <S as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<S> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for S {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <S as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<S> for RvalueRefUnsafe<i32> {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -64,6 +45,8 @@ impl ConvertibleToUnsafe<S> for RvalueRefUnsafe<i32> {}
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct T {
     pub v: Vec<i32>,
 }

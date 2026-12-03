@@ -16,7 +16,10 @@ use std::rc::Rc;
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 pub struct Celsius {
     pub degrees: i32,
 }
@@ -26,28 +29,6 @@ impl ConstructibleFromUnsafe<(i32,)> for Celsius {
     }
 }
 impl ConvertibleToUnsafe<Celsius> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Celsius {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <Celsius as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Celsius> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Celsius {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <Celsius as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Celsius> for RvalueRefUnsafe<i32> {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -58,7 +39,10 @@ impl ConvertibleToUnsafe<Celsius> for RvalueRefUnsafe<i32> {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[conversion_function(i32, const_lvalue_ref)]
 pub struct Meters {
     pub value: i32,
 }
@@ -70,188 +54,6 @@ impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<Meters>>> for Meters {
     }
 }
 impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut bool) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<bool>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut i8) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<i8>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<i8, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut u8) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<u8>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<u8, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut i16) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<i16>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut u16) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<u16>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<u16, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut u32) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<u32>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<u32, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut i64) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<i64>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut u64) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<u64>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<u64, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut i128) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<i128>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<i128, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut u128) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<u128>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<u128, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut isize) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<isize>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<isize, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut usize) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<usize>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<usize, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut f32) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<f32>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<f32, LvalueRefUnsafe<Const<Meters>>> for Meters {}
-impl ConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<Meters>>> for Meters {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Meters>>, to: *mut f64) {
-        unsafe {
-            let mut __v: i32 = 0_i32;
-            Meters::conversion_function(this, &raw mut __v);
-            <i32 as ConversionFunctionUnsafe<f64>>::conversion_function(
-                LvalueRefUnsafe::bind(&raw const __v),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<Meters>>> for Meters {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -262,7 +64,10 @@ impl ImplicitConversionFunctionUnsafe<f64, LvalueRefUnsafe<Const<Meters>>> for M
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(const_lvalue_ref(Celsius))]
 pub struct Label {
     pub id: i32,
 }
@@ -273,17 +78,6 @@ impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Celsius>>,)> for Label {
     }
 }
 impl ConvertibleToUnsafe<Label> for LvalueRefUnsafe<Const<Celsius>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Celsius>,)> for Label {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Celsius>,)) {
-        unsafe {
-            <Label as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Celsius>>,)>>::constructor(
-                this,
-                (src.into(),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Label> for RvalueRefUnsafe<Celsius> {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -294,7 +88,11 @@ impl ConvertibleToUnsafe<Label> for RvalueRefUnsafe<Celsius> {}
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(const_lvalue_ref(Celsius))]
+#[constructor(rvalue_ref(Celsius))]
 pub struct Owner {
     pub taken: i32,
     pub copied: i32,
@@ -325,7 +123,10 @@ impl ConvertibleToUnsafe<Owner> for RvalueRefUnsafe<Celsius> {}
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(value(Celsius))]
 pub struct Holder {
     pub value: i32,
 }
@@ -335,30 +136,18 @@ impl ConstructibleFromUnsafe<(Celsius,)> for Holder {
     }
 }
 impl ConvertibleToUnsafe<Holder> for Celsius {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Celsius>>,)> for Holder {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Celsius>>,)) {
-        unsafe {
-            <Holder as ConstructibleFromUnsafe<(Celsius,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Holder> for LvalueRefUnsafe<Const<Celsius>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Celsius>,)> for Holder {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Celsius>,)) {
-        unsafe {
-            <Holder as ConstructibleFromUnsafe<(Celsius,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Holder> for RvalueRefUnsafe<Celsius> {}
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 pub struct Fallback {
     pub value: i32,
 }
@@ -368,28 +157,6 @@ impl ConstructibleFromUnsafe<(i32,)> for Fallback {
     }
 }
 impl ConvertibleToUnsafe<Fallback> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Fallback {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <Fallback as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Fallback> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Fallback {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <Fallback as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Fallback> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<()> for Fallback {
     unsafe fn constructor(this: *mut Self, _: ()) {
         unsafe {
@@ -418,7 +185,9 @@ impl Default for Fallback {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Counter {
     pub hits: i32,
 }
@@ -432,7 +201,10 @@ pub struct Counter {
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(lvalue_ref(Counter))]
 pub struct Observer {
     pub seen: i32,
 }
@@ -451,17 +223,6 @@ impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Celsius>>,)> for Tag {
     }
 }
 impl ConvertibleToUnsafe<Tag> for LvalueRefUnsafe<Const<Celsius>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Celsius>,)> for Tag {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Celsius>,)) {
-        unsafe {
-            <Tag as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Celsius>>,)>>::constructor(
-                this,
-                (src.into(),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Tag> for RvalueRefUnsafe<Celsius> {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -472,7 +233,10 @@ impl ConvertibleToUnsafe<Tag> for RvalueRefUnsafe<Celsius> {}
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(const_lvalue_ref(Celsius))]
 pub struct Tag {
     pub code: i32,
 }
@@ -486,7 +250,10 @@ pub struct Tag {
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(value(*const libc::c_char ))]
 pub struct Name {
     pub len: i32,
 }
@@ -499,28 +266,6 @@ impl ConstructibleFromUnsafe<(*const libc::c_char,)> for Name {
     }
 }
 impl ConvertibleToUnsafe<Name> for *const libc::c_char {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<*const libc::c_char>>,)> for Name {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<*const libc::c_char>>,)) {
-        unsafe {
-            <Name as ConstructibleFromUnsafe<(*const libc::c_char,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Name> for LvalueRefUnsafe<Const<*const libc::c_char>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<*const libc::c_char>,)> for Name {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<*const libc::c_char>,)) {
-        unsafe {
-            <Name as ConstructibleFromUnsafe<(*const libc::c_char,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Name> for RvalueRefUnsafe<*const libc::c_char> {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -549,12 +294,18 @@ unsafe fn main_0() -> i32 {
     let mut from_operators: (i32, i64) = (
         {
             let mut __v: i32 = 0_i32;
-            Meters::conversion_function(LvalueRefUnsafe::bind(&mut m), &raw mut __v);
+            Meters::conversion_function(
+                <LvalueRefUnsafe<Const<Meters>>>::bind(&mut m),
+                &raw mut __v,
+            );
             __v
         },
         ({
             let mut __v: i32 = 0_i32;
-            Meters::conversion_function(LvalueRefUnsafe::bind(&mut m), &raw mut __v);
+            Meters::conversion_function(
+                <LvalueRefUnsafe<Const<Meters>>>::bind(&mut m),
+                &raw mut __v,
+            );
             __v
         } as i64),
     );
@@ -562,18 +313,14 @@ unsafe fn main_0() -> i32 {
     assert!(((from_operators.1) == (7_i64)));
     let mut from_moved_pair: (i64, f64) = match ((&mut (3, 4) as *mut (i32, i32)),) {
         (__tmp_0,) => {
-            object_unsafe!(
-                __first,
-                i64,
-                (RvalueRefUnsafe<i32>,),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).0),)
-            );
-            object_unsafe!(
-                __second,
-                f64,
-                (RvalueRefUnsafe<i32>,),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).1),)
-            );
+            object_unsafe!(__first, i64, |__this| ConversionsUnsafe::construct(
+                __this,
+                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_0).0)]
+            ));
+            object_unsafe!(__second, f64, |__this| ConversionsUnsafe::construct(
+                __this,
+                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_0).1)]
+            ));
             (
                 move_constructed_unsafe(&raw mut __first),
                 move_constructed_unsafe(&raw mut __second),
@@ -584,18 +331,14 @@ unsafe fn main_0() -> i32 {
     assert!(((from_moved_pair.1) == (4_f64)));
     let mut ints: (i32, i32) = (5, 6);
     let mut from_copied_pair: (Celsius, i64) = {
-        object_unsafe!(
-            __first,
-            Celsius,
-            (LvalueRefUnsafe<Const<i32>>,),
-            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const ints.0),)
-        );
-        object_unsafe!(
-            __second,
-            i64,
-            (LvalueRefUnsafe<Const<i32>>,),
-            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const ints.1),)
-        );
+        object_unsafe!(__first, Celsius, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const ints.0)]
+        ));
+        object_unsafe!(__second, i64, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const ints.1)]
+        ));
         (
             move_constructed_unsafe(&raw mut __first),
             move_constructed_unsafe(&raw mut __second),
@@ -605,18 +348,14 @@ unsafe fn main_0() -> i32 {
     assert!(((from_copied_pair.1) == (6_i64)));
     let mut meters: (Meters, Meters) = ((Meters { value: 8 }), (Meters { value: 9 }));
     let mut from_operator_pair: (i32, i32) = {
-        object_unsafe!(
-            __first,
-            i32,
-            (LvalueRefUnsafe<Const<Meters>>,),
-            (LvalueRefUnsafe::<Const<Meters>>::bind(&raw const meters.0),)
-        );
-        object_unsafe!(
-            __second,
-            i32,
-            (LvalueRefUnsafe<Const<Meters>>,),
-            (LvalueRefUnsafe::<Const<Meters>>::bind(&raw const meters.1),)
-        );
+        object_unsafe!(__first, i32, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const meters.0)]
+        ));
+        object_unsafe!(__second, i32, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const meters.1)]
+        ));
         (
             move_constructed_unsafe(&raw mut __first),
             move_constructed_unsafe(&raw mut __second),
@@ -637,22 +376,14 @@ unsafe fn main_0() -> i32 {
         },
     );
     let mut from_record_pair: (Label, Owner) = {
-        object_unsafe!(
-            __first,
-            Label,
-            (LvalueRefUnsafe<Const<Celsius>>,),
-            (LvalueRefUnsafe::<Const<Celsius>>::bind(
-                &raw const celsius.0
-            ),)
-        );
-        object_unsafe!(
-            __second,
-            Owner,
-            (LvalueRefUnsafe<Const<Celsius>>,),
-            (LvalueRefUnsafe::<Const<Celsius>>::bind(
-                &raw const celsius.1
-            ),)
-        );
+        object_unsafe!(__first, Label, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const celsius.0)]
+        ));
+        object_unsafe!(__second, Owner, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const celsius.1)]
+        ));
         (
             move_constructed_unsafe(&raw mut __first),
             move_constructed_unsafe(&raw mut __second),
@@ -675,18 +406,14 @@ unsafe fn main_0() -> i32 {
     ) as *mut (Celsius, Celsius)),)
     {
         (__tmp_1,) => {
-            object_unsafe!(
-                __first,
-                Label,
-                (RvalueRefUnsafe<Celsius>,),
-                (RvalueRefUnsafe::<Celsius>::bind(&raw mut (*__tmp_1).0),)
-            );
-            object_unsafe!(
-                __second,
-                Owner,
-                (RvalueRefUnsafe<Celsius>,),
-                (RvalueRefUnsafe::<Celsius>::bind(&raw mut (*__tmp_1).1),)
-            );
+            object_unsafe!(__first, Label, |__this| ConversionsUnsafe::construct(
+                __this,
+                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_1).0)]
+            ));
+            object_unsafe!(__second, Owner, |__this| ConversionsUnsafe::construct(
+                __this,
+                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_1).1)]
+            ));
             (
                 move_constructed_unsafe(&raw mut __first),
                 move_constructed_unsafe(&raw mut __second),
@@ -697,22 +424,14 @@ unsafe fn main_0() -> i32 {
     assert!(((from_moved_record_pair.1.taken) == (13)));
     assert!(((from_moved_record_pair.1.copied) == (0)));
     let mut from_by_value_pair: (Holder, Holder) = {
-        object_unsafe!(
-            __first,
-            Holder,
-            (LvalueRefUnsafe<Const<Celsius>>,),
-            (LvalueRefUnsafe::<Const<Celsius>>::bind(
-                &raw const celsius.0
-            ),)
-        );
-        object_unsafe!(
-            __second,
-            Holder,
-            (LvalueRefUnsafe<Const<Celsius>>,),
-            (LvalueRefUnsafe::<Const<Celsius>>::bind(
-                &raw const celsius.1
-            ),)
-        );
+        object_unsafe!(__first, Holder, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const celsius.0)]
+        ));
+        object_unsafe!(__second, Holder, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const celsius.1)]
+        ));
         (
             move_constructed_unsafe(&raw mut __first),
             move_constructed_unsafe(&raw mut __second),
@@ -734,18 +453,14 @@ unsafe fn main_0() -> i32 {
     ) as *mut (Celsius, Celsius)),)
     {
         (__tmp_2,) => {
-            object_unsafe!(
-                __first,
-                Holder,
-                (RvalueRefUnsafe<Celsius>,),
-                (RvalueRefUnsafe::<Celsius>::bind(&raw mut (*__tmp_2).0),)
-            );
-            object_unsafe!(
-                __second,
-                Holder,
-                (RvalueRefUnsafe<Celsius>,),
-                (RvalueRefUnsafe::<Celsius>::bind(&raw mut (*__tmp_2).1),)
-            );
+            object_unsafe!(__first, Holder, |__this| ConversionsUnsafe::construct(
+                __this,
+                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_2).0)]
+            ));
+            object_unsafe!(__second, Holder, |__this| ConversionsUnsafe::construct(
+                __this,
+                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_2).1)]
+            ));
             (
                 move_constructed_unsafe(&raw mut __first),
                 move_constructed_unsafe(&raw mut __second),
@@ -757,18 +472,14 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(defaulted, Fallback, (i32,), (-1_i32,));
     assert!(((defaulted.value) == (-1_i32)));
     let mut from_defaulted_ctor: (Fallback, i64) = {
-        object_unsafe!(
-            __first,
-            Fallback,
-            (LvalueRefUnsafe<Const<i32>>,),
-            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const ints.0),)
-        );
-        object_unsafe!(
-            __second,
-            i64,
-            (LvalueRefUnsafe<Const<i32>>,),
-            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const ints.1),)
-        );
+        object_unsafe!(__first, Fallback, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const ints.0)]
+        ));
+        object_unsafe!(__second, i64, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const ints.1)]
+        ));
         (
             move_constructed_unsafe(&raw mut __first),
             move_constructed_unsafe(&raw mut __second),
@@ -791,22 +502,14 @@ unsafe fn main_0() -> i32 {
     assert!(((forwarded_mutable_ref.0.seen) == (3)));
     assert!(((counter.hits) == (4)));
     let mut from_template_ctor: (Tag, Tag) = {
-        object_unsafe!(
-            __first,
-            Tag,
-            (LvalueRefUnsafe<Const<Celsius>>,),
-            (LvalueRefUnsafe::<Const<Celsius>>::bind(
-                &raw const celsius.0
-            ),)
-        );
-        object_unsafe!(
-            __second,
-            Tag,
-            (LvalueRefUnsafe<Const<Celsius>>,),
-            (LvalueRefUnsafe::<Const<Celsius>>::bind(
-                &raw const celsius.1
-            ),)
-        );
+        object_unsafe!(__first, Tag, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const celsius.0)]
+        ));
+        object_unsafe!(__second, Tag, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const celsius.1)]
+        ));
         (
             move_constructed_unsafe(&raw mut __first),
             move_constructed_unsafe(&raw mut __second),

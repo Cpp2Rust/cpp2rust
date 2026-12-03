@@ -7,7 +7,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Counted {
     pub copies: i32,
     pub moves: i32,
@@ -49,7 +50,8 @@ impl Default for Counted {
 }
 pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Dropped {}
 impl ConstructibleFromUnsafe<()> for Dropped {
     unsafe fn constructor(this: *mut Self, _: ()) {}

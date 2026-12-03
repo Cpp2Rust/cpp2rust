@@ -15,7 +15,9 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct Inner {
     #[offset(0)]
@@ -46,7 +48,9 @@ impl Default for Inner {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Header {
     #[offset(0)]
@@ -67,6 +71,8 @@ pub struct Header {
     Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(104)]
 pub struct Outer {
     #[offset(0)]

@@ -19,6 +19,8 @@ use std::rc::{Rc, Weak};
     Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(32)]
 pub struct NonCopy {
     #[offset(0)]

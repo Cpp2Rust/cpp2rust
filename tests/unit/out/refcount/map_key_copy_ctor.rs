@@ -15,7 +15,11 @@ thread_local!(
 thread_local!(
     pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct Key {
     #[offset(0)]
@@ -32,28 +36,6 @@ impl ConstructibleFrom<(i32,)> for Key {
     }
 }
 impl ConvertibleTo<Key> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Key {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Key as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Key> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Key {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Key as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Key> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Key {
     fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Key>>,)) {
         let o = o.as_pointer();

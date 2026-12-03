@@ -23,7 +23,9 @@ pub fn test_0() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p9_move_trivially_copyable_Point {
     #[offset(0)]
@@ -57,7 +59,11 @@ pub fn test_1() {
     );
     assert!(({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6));
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
+)]
+#[conversions(move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct p10_move_constructor_A {
     #[offset(0)]
@@ -69,28 +75,6 @@ impl ConstructibleFrom<(i32,)> for p10_move_constructor_A {
     }
 }
 impl ConvertibleTo<p10_move_constructor_A> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p10_move_constructor_A {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p10_move_constructor_A as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p10_move_constructor_A> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p10_move_constructor_A {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p10_move_constructor_A as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p10_move_constructor_A> for RvalueRef<i32> {}
 impl ConstructibleFrom<(RvalueRef<Self>,)> for p10_move_constructor_A {
     fn constructor(this: Ptr<Self>, (other,): (RvalueRef<p10_move_constructor_A>,)) {
         let other = other.as_pointer();

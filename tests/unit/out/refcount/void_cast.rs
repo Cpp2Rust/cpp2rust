@@ -21,6 +21,8 @@ pub fn unused_param_0(mut x: i32) {}
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(24)]
 pub struct NonTrivial {
     #[offset(0)]
@@ -52,7 +54,9 @@ pub fn bump_and_return_4() -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
@@ -62,6 +66,8 @@ pub struct Holder {
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[byte_size(8)]
 pub struct NonCopyable {
     #[offset(0)]

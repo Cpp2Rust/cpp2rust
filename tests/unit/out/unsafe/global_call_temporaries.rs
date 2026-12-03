@@ -86,7 +86,9 @@ pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Item {
     pub value: i32,
 }

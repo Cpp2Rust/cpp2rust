@@ -25,7 +25,9 @@ pub unsafe fn bar_2(x: *mut i32) -> *mut i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct X1 {
     pub v: i32,
 }
@@ -39,7 +41,9 @@ pub struct X1 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct X2 {
     pub v: *mut X1,
 }
@@ -58,7 +62,9 @@ impl X2 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct X3 {
     pub v: *mut X2,
 }
@@ -77,7 +83,9 @@ impl X3 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct X4 {
     pub v: X3,
 }

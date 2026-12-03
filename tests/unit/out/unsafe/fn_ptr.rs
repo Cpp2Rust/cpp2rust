@@ -41,7 +41,9 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: Option<unsafe fn(bool) -> u64>,
 }
@@ -58,24 +60,6 @@ impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Option<unsafe fn(bool) -> u6
 }
 impl ConvertibleToUnsafe<HashHolder_unsigned_long__ptr__bool__>
     for LvalueRefUnsafe<Const<Option<unsafe fn(bool) -> u64>>>
-{
-}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Option<unsafe fn(bool) -> u64>>,)>
-    for HashHolder_unsigned_long__ptr__bool__
-{
-    unsafe fn constructor(
-        this: *mut Self,
-        (src,): (RvalueRefUnsafe<Option<unsafe fn(bool) -> u64>>,),
-    ) {
-        unsafe {
-            <HashHolder_unsigned_long__ptr__bool__ as ConstructibleFromUnsafe<(
-                LvalueRefUnsafe<Const<Option<unsafe fn(bool) -> u64>>>,
-            )>>::constructor(this, (src.into(),))
-        }
-    }
-}
-impl ConvertibleToUnsafe<HashHolder_unsigned_long__ptr__bool__>
-    for RvalueRefUnsafe<Option<unsafe fn(bool) -> u64>>
 {
 }
 pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });

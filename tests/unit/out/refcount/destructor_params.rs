@@ -25,6 +25,8 @@ thread_local!(
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -54,7 +56,10 @@ pub fn with_default_3(s: Ptr<S>) -> i32 {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(explicit, by_value(S))]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]

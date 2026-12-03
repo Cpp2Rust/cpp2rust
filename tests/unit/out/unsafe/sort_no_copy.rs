@@ -8,7 +8,11 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 pub struct Tracked {
     pub v: i32,
 }
@@ -23,28 +27,6 @@ impl ConstructibleFromUnsafe<(i32,)> for Tracked {
     }
 }
 impl ConvertibleToUnsafe<Tracked> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Tracked {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <Tracked as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Tracked> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Tracked {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <Tracked as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Tracked> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Tracked {
     unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<Tracked>>,)) {
         let o = (o.as_ptr() as *const Tracked);
@@ -131,6 +113,9 @@ pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(value(i32))]
 pub struct MoveOnly {
     pub v: i32,
 }
@@ -140,28 +125,6 @@ impl ConstructibleFromUnsafe<(i32,)> for MoveOnly {
     }
 }
 impl ConvertibleToUnsafe<MoveOnly> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for MoveOnly {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <MoveOnly as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<MoveOnly> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for MoveOnly {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <MoveOnly as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<MoveOnly> for RvalueRefUnsafe<i32> {}
 impl std::cmp::Ord for MoveOnly {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
@@ -202,6 +165,8 @@ pub unsafe fn operator_lt_3(a: *const MoveOnly, b: *const MoveOnly) -> bool {
     Default,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Bag {
     pub items: Vec<Tracked>,
 }

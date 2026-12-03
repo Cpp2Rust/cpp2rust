@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Lt {
     pub v: i32,
 }
@@ -62,7 +64,9 @@ impl std::cmp::Eq for Lt {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Eq {
     pub v: i32,
 }
@@ -76,7 +80,9 @@ pub struct Eq {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Cmp {
     pub v: i32,
 }
@@ -113,7 +119,9 @@ impl std::cmp::Eq for Cmp {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Free {
     pub v: i32,
 }
@@ -156,7 +164,9 @@ pub unsafe fn operator_lt_0(a: *const Free, b: *const Free) -> bool {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Wrapped_int_ {
     pub v: i32,
 }

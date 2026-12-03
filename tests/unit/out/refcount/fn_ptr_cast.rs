@@ -34,7 +34,9 @@ pub fn test_double_cast_2() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Command {
     #[offset(0)]

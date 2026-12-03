@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     #[offset(0)]
@@ -35,7 +37,9 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     #[offset(0)]
@@ -142,7 +146,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(24)]
 pub struct p6_2_zero_initialized_class_Inner {
     #[offset(0)]
@@ -162,7 +168,9 @@ pub struct p6_2_zero_initialized_class_Inner {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(96)]
 pub struct p6_2_zero_initialized_class_Outer {
     #[offset(0)]
@@ -289,7 +297,9 @@ pub fn test_17() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p6_4_zero_initialized_array_Pair {
     #[offset(0)]
@@ -393,7 +403,18 @@ pub fn test_21() {
     }
     heap_numbers.delete();
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     #[offset(0)]
@@ -417,7 +438,18 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
         }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     #[offset(0)]
@@ -443,8 +475,18 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     #[offset(0)]

@@ -40,4 +40,19 @@ unsafe fn main_0() -> i32 {
 pub unsafe fn touch_0(mut c: *mut container) {}
 #[derive(Clone, Copy, Default, VaArg, FnPtrArg)]
 pub struct opaque;
+impl libcc2rs::overload::ConversionsUnsafe for opaque {
+    fn table() -> libcc2rs::overload::Table<*mut ::std::ffi::c_void> {
+        libcc2rs::overload::Table {
+            id: ::std::any::TypeId::of::<opaque>(),
+            name: "opaque",
+            arithmetic: None,
+            storage: || Box::into_raw(Box::new(opaque)).cast(),
+            release: |ptr| drop(unsafe { Box::from_raw(ptr.cast::<opaque>()) }),
+            copy: |_, _| {},
+            move_from: |_, _| {},
+            constructors: vec![],
+            conversion_functions: vec![],
+        }
+    }
+}
 pub unsafe fn __cpp2rust_init_globals() {}

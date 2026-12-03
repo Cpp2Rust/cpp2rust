@@ -18,6 +18,9 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     Default,
 )]
 #[memberwise(copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 pub struct Elem {
     pub v: i32,
 }
@@ -27,28 +30,6 @@ impl ConstructibleFromUnsafe<(i32,)> for Elem {
     }
 }
 impl ConvertibleToUnsafe<Elem> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Elem {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <Elem as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Elem> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Elem {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <Elem as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Elem> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Elem {
     unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<Elem>>,)) {
         let o = (o.as_ptr() as *const Elem);

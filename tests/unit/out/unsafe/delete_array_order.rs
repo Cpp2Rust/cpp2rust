@@ -18,6 +18,8 @@ use std::rc::Rc;
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
 pub struct Element {
     pub id: i64,
     pub value: i64,

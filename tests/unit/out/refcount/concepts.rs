@@ -22,7 +22,9 @@ const _: () = assert!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Sized {}
 impl Sized {

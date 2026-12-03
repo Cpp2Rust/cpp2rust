@@ -20,7 +20,10 @@ pub unsafe fn array_ref_0(a: *mut [u64; 3]) -> u64 {
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(value(*const u64 ))]
 pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
@@ -30,28 +33,6 @@ impl ConstructibleFromUnsafe<(*const u64,)> for PtrCtor_unsigned_long_ {
     }
 }
 impl ConvertibleToUnsafe<PtrCtor_unsigned_long_> for *const u64 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<*const u64>>,)> for PtrCtor_unsigned_long_ {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<*const u64>>,)) {
-        unsafe {
-            <PtrCtor_unsigned_long_ as ConstructibleFromUnsafe<(*const u64,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<PtrCtor_unsigned_long_> for LvalueRefUnsafe<Const<*const u64>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<*const u64>,)> for PtrCtor_unsigned_long_ {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<*const u64>,)) {
-        unsafe {
-            <PtrCtor_unsigned_long_ as ConstructibleFromUnsafe<(*const u64,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<PtrCtor_unsigned_long_> for RvalueRefUnsafe<*const u64> {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -62,7 +43,10 @@ impl ConvertibleToUnsafe<PtrCtor_unsigned_long_> for RvalueRefUnsafe<*const u64>
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(const_lvalue_ref(u64))]
 pub struct RefCtor_unsigned_long_ {
     pub v: u64,
 }
@@ -73,14 +57,6 @@ impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<u64>>,)> for RefCtor_unsigne
     }
 }
 impl ConvertibleToUnsafe<RefCtor_unsigned_long_> for LvalueRefUnsafe<Const<u64>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<u64>,)> for RefCtor_unsigned_long_ {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<u64>,)) {
-        unsafe {
-            <RefCtor_unsigned_long_ as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<u64 >>,)>>::constructor(this, (src.into(),))
-        }
-    }
-}
-impl ConvertibleToUnsafe<RefCtor_unsigned_long_> for RvalueRefUnsafe<u64> {}
 pub unsafe fn neg_ll_1() -> i64 {
     return -9000000_i64;
 }

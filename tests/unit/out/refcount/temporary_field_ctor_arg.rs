@@ -20,6 +20,8 @@ use std::rc::{Rc, Weak};
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(24)]
 pub struct Outer {
     #[offset(0)]
@@ -48,7 +50,9 @@ pub fn make_0(__return: Ptr<Outer>) {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct H {
     #[offset(0)]
@@ -61,17 +65,6 @@ impl ConstructibleFrom<(LvalueRef<Const<Vec<i32>>>,)> for H {
     }
 }
 impl ConvertibleTo<H> for LvalueRef<Const<Vec<i32>>> {}
-impl ConstructibleFrom<(RvalueRef<Vec<i32>>,)> for H {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Vec<i32>>,)) {
-        {
-            <H as ConstructibleFrom<(LvalueRef<Const<Vec<i32>>>,)>>::constructor(
-                this,
-                (src.into(),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<H> for RvalueRef<Vec<i32>> {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

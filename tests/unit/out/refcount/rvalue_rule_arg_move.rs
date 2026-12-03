@@ -23,6 +23,9 @@ thread_local!(
     Default,
 )]
 #[memberwise(copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]
@@ -34,28 +37,6 @@ impl ConstructibleFrom<(i32,)> for Elem {
     }
 }
 impl ConvertibleTo<Elem> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Elem {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Elem as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Elem> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Elem {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Elem as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Elem> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Elem {
     fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Elem>>,)) {
         let o = o.as_pointer();

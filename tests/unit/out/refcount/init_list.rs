@@ -20,7 +20,9 @@ pub fn f_0(list: Vec<i32>) {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -28,7 +30,18 @@ pub struct Pair {
     #[offset(4)]
     pub b: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Holder {
     #[offset(0)]
@@ -58,7 +71,18 @@ impl Default for Holder {
 pub fn sum_1(p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.a) } + { p.with(|__s| __s.b) });
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Seven {
     #[offset(0)]

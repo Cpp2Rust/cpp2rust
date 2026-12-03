@@ -18,6 +18,8 @@ use std::rc::Rc;
     SwappableUnsafe,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct UserDefined {
     pub a: [i32; 1],
     pub v: Vec<i32>,
@@ -47,7 +49,9 @@ impl Default for UserDefined {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,
 }

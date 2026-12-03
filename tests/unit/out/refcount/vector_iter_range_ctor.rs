@@ -17,7 +17,10 @@ use std::rc::{Rc, Weak};
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct Degrees {
     #[offset(0)]
@@ -29,28 +32,6 @@ impl ConstructibleFrom<(i32,)> for Degrees {
     }
 }
 impl ConvertibleTo<Degrees> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Degrees {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Degrees as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Degrees> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Degrees {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Degrees as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Degrees> for RvalueRef<i32> {}
 #[derive(
     Copy,
     Clone,
@@ -62,7 +43,10 @@ impl ConvertibleTo<Degrees> for RvalueRef<i32> {}
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[conversion_function(i64, const_lvalue_ref)]
 #[byte_size(4)]
 pub struct Reading {
     #[offset(0)]
@@ -76,188 +60,6 @@ impl ConversionFunction<i64, LvalueRef<Const<Reading>>> for Reading {
     }
 }
 impl ImplicitConversionFunction<i64, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<bool, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<bool>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<bool>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<bool, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<i8, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<i8>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<i8>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<i8, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<u8, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<u8>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<u8>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<u8, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<i16, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<i16>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<i16>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<i16, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<u16, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<u16>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<u16>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<u16, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<i32, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<i32>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<i32>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<i32, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<u32, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<u32>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<u32>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<u32, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<u64, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<u64>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<u64>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<u64, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<i128, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<i128>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<i128>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<i128, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<u128, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<u128>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<u128>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<u128, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<isize, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<isize>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<isize>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<isize, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<usize, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<usize>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<usize>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<usize, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<f32, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<f32>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<f32>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<f32, LvalueRef<Const<Reading>>> for Reading {}
-impl ConversionFunction<f64, LvalueRef<Const<Reading>>> for Reading {
-    fn conversion_function(this: LvalueRef<Const<Reading>>, to: Ptr<f64>) {
-        {
-            let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-            Reading::conversion_function(this, Ptr::clone(&__v.as_pointer()));
-            <i64 as ConversionFunction<f64>>::conversion_function(
-                LvalueRef::bind(__v.as_pointer()),
-                to,
-            );
-        }
-    }
-}
-impl ImplicitConversionFunction<f64, LvalueRef<Const<Reading>>> for Reading {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -271,9 +73,9 @@ fn main_0() -> i32 {
         while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }
@@ -288,9 +90,9 @@ fn main_0() -> i32 {
         while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }
@@ -305,9 +107,9 @@ fn main_0() -> i32 {
         while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }
@@ -323,9 +125,9 @@ fn main_0() -> i32 {
         while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }
@@ -347,9 +149,9 @@ fn main_0() -> i32 {
         while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<u8>>::bind(__it.borrow().iter_deref()),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }
@@ -392,11 +194,9 @@ fn main_0() -> i32 {
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(
-                    __it.borrow().iter_deref(),
-                ),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }
@@ -437,11 +237,9 @@ fn main_0() -> i32 {
         ) {
             let __i = temp_vec.borrow().len();
             temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 temp_vec.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(
-                    __it.borrow().iter_deref(),
-                ),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }
@@ -470,9 +268,9 @@ fn main_0() -> i32 {
         while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }
@@ -491,11 +289,9 @@ fn main_0() -> i32 {
         while <Ptr<Reading>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<Reading>>::bind(
-                    __it.borrow().iter_deref(),
-                ),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }

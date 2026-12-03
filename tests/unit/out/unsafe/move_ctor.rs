@@ -7,7 +7,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
+)]
+#[conversions(move)]
+#[constructor(value(i32))]
 pub struct MoveOnly {
     pub v: i32,
 }
@@ -17,28 +21,6 @@ impl ConstructibleFromUnsafe<(i32,)> for MoveOnly {
     }
 }
 impl ConvertibleToUnsafe<MoveOnly> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for MoveOnly {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <MoveOnly as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<MoveOnly> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for MoveOnly {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <MoveOnly as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<MoveOnly> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for MoveOnly {
     unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<MoveOnly>,)) {
         let o = (o.as_ptr() as *mut MoveOnly);
@@ -49,7 +31,8 @@ impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for MoveOnly {
 impl MoveConstructibleUnsafe for MoveOnly {}
 impl ConvertibleToUnsafe<MoveOnly> for RvalueRefUnsafe<MoveOnly> {}
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
+#[conversions(move)]
 pub struct ConstMove {
     pub mark: i32,
 }
@@ -84,7 +67,11 @@ impl Default for ConstMove {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 pub struct ThrowingMove {
     pub v: i32,
     pub copies: i32,
@@ -98,28 +85,6 @@ impl ConstructibleFromUnsafe<(i32,)> for ThrowingMove {
     }
 }
 impl ConvertibleToUnsafe<ThrowingMove> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for ThrowingMove {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <ThrowingMove as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<ThrowingMove> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for ThrowingMove {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <ThrowingMove as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<ThrowingMove> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for ThrowingMove {
     unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<ThrowingMove>>,)) {
         let o = (o.as_ptr() as *const ThrowingMove);
@@ -142,7 +107,11 @@ impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for ThrowingMove {
 impl MoveConstructibleUnsafe for ThrowingMove {}
 impl ConvertibleToUnsafe<ThrowingMove> for RvalueRefUnsafe<ThrowingMove> {}
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 pub struct NoexceptMove {
     pub v: i32,
     pub copies: i32,
@@ -156,28 +125,6 @@ impl ConstructibleFromUnsafe<(i32,)> for NoexceptMove {
     }
 }
 impl ConvertibleToUnsafe<NoexceptMove> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for NoexceptMove {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <NoexceptMove as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<NoexceptMove> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for NoexceptMove {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <NoexceptMove as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<NoexceptMove> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for NoexceptMove {
     unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<NoexceptMove>>,)) {
         let o = (o.as_ptr() as *const NoexceptMove);

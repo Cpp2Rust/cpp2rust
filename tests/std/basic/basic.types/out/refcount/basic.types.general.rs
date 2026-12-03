@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p2_pointer_to_data_member_bytes_round_trip_HasTwoInts {
     #[offset(0)]
@@ -91,7 +93,9 @@ pub fn test_0() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts {
     #[offset(0)]

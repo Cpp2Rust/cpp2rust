@@ -22,6 +22,9 @@ thread_local!(
     Default,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct HasConstexprCtor {
     #[offset(0)]
@@ -38,28 +41,6 @@ impl ConstructibleFrom<(i32,)> for HasConstexprCtor {
     }
 }
 impl ConvertibleTo<HasConstexprCtor> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for HasConstexprCtor {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <HasConstexprCtor as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<HasConstexprCtor> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for HasConstexprCtor {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <HasConstexprCtor as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<HasConstexprCtor> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for HasConstexprCtor {
     fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<HasConstexprCtor>>,)) {
         let o = o.as_pointer();
@@ -92,6 +73,8 @@ thread_local!(
     Swappable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -301,7 +284,9 @@ pub trait p4_1_pure_virtual_without_definition_HasPureVirtual {
     DefaultInitializable,
     Copyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
 pub fn test_11() {
@@ -426,6 +411,9 @@ thread_local!(
     Default,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(value(i32))]
 #[byte_size(8)]
 pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     #[offset(0)]
@@ -440,24 +428,6 @@ impl ConstructibleFrom<(i32,)> for p5_2_mutable_subobject_is_odr_used_HasMutable
     }
 }
 impl ConvertibleTo<p5_2_mutable_subobject_is_odr_used_HasMutableMember> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)>
-    for p5_2_mutable_subobject_is_odr_used_HasMutableMember
-{
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p5_2_mutable_subobject_is_odr_used_HasMutableMember as ConstructibleFrom<(i32 ,)>>::constructor(this, (copy_constructed(src.as_pointer()),))
-        }
-    }
-}
-impl ConvertibleTo<p5_2_mutable_subobject_is_odr_used_HasMutableMember> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p5_2_mutable_subobject_is_odr_used_HasMutableMember as ConstructibleFrom<(i32 ,)>>::constructor(this, (move_constructed(&src.as_pointer()),))
-        }
-    }
-}
-impl ConvertibleTo<p5_2_mutable_subobject_is_odr_used_HasMutableMember> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)>
     for p5_2_mutable_subobject_is_odr_used_HasMutableMember
 {
@@ -509,6 +479,8 @@ pub fn test_19() {
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     #[offset(0)]
@@ -560,6 +532,8 @@ pub fn test_20() {
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     #[offset(0)]
@@ -605,6 +579,8 @@ pub fn test_22() {
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     #[offset(0)]
@@ -674,6 +650,8 @@ thread_local!(
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(1)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl ConstructibleFrom<()> for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
@@ -706,6 +684,8 @@ thread_local!(
     Swappable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     #[offset(0)]
@@ -752,7 +732,9 @@ thread_local!(
     Destructible,
     CopyConstructible,
     Movable,
+    Conversions,
 )]
+#[conversions(copy)]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl ConstructibleFrom<()> for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
@@ -787,7 +769,9 @@ impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     Destructible,
     Copyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     #[offset(0)]
@@ -934,6 +918,21 @@ fn main_0() -> i32 {
 #[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg)]
 #[byte_size(1)]
 pub struct p13_pointer_to_incomplete_class_X;
+impl libcc2rs::overload::Conversions for p13_pointer_to_incomplete_class_X {
+    fn table() -> libcc2rs::overload::Table<AnyPtr> {
+        libcc2rs::overload::Table {
+            id: ::std::any::TypeId::of::<p13_pointer_to_incomplete_class_X>(),
+            name: "p13_pointer_to_incomplete_class_X",
+            arithmetic: None,
+            storage: || Ptr::alloc(p13_pointer_to_incomplete_class_X).to_any(),
+            release: |ptr| ptr.downcast::<p13_pointer_to_incomplete_class_X>().delete(),
+            copy: |_, _| {},
+            move_from: |_, _| {},
+            constructors: vec![],
+            conversion_functions: vec![],
+        }
+    }
+}
 impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     fn destroy(this: Ptr<Self>) {
         unreachable!(

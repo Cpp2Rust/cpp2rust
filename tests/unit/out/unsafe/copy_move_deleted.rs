@@ -8,8 +8,15 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, SwappableUnsafe, Default,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultInitializableUnsafe,
+    SwappableUnsafe,
+    Default,
+    ConversionsUnsafe,
 )]
+#[conversions(move)]
+#[constructor(value(i32))]
 pub struct NoCopy {
     pub v: i32,
 }
@@ -19,28 +26,6 @@ impl ConstructibleFromUnsafe<(i32,)> for NoCopy {
     }
 }
 impl ConvertibleToUnsafe<NoCopy> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for NoCopy {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <NoCopy as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<NoCopy> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for NoCopy {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <NoCopy as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<NoCopy> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for NoCopy {
     unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<NoCopy>,)) {
         let o = (o.as_ptr() as *mut NoCopy);
@@ -59,7 +44,10 @@ impl MoveAssignableUnsafe for NoCopy {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
 pub struct PrivateCopy {
     pub v: i32,
 }
@@ -97,7 +85,7 @@ impl Default for PrivateCopy {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
 pub struct Immovable {
     pub v: i32,
 }
@@ -127,6 +115,8 @@ impl Default for Immovable {
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
 pub struct Container {
     pub inner: NoCopy,
     pub tag: i32,
@@ -141,6 +131,8 @@ pub struct Container {
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
 pub struct VecHolder {
     pub items: Vec<NoCopy>,
 }

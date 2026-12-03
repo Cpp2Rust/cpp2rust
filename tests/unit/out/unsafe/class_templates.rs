@@ -19,6 +19,8 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct MyContainer_int_ {
     vec_: Vec<i32>,
 }
@@ -61,6 +63,8 @@ impl ConstructibleFromUnsafe<()> for MyContainer_int_ {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct MyContainer_char_ {
     vec_: Vec<libc::c_char>,
 }
@@ -103,6 +107,8 @@ impl ConstructibleFromUnsafe<()> for MyContainer_char_ {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct MyContainer_float_ {
     vec_: Vec<f32>,
 }
@@ -142,7 +148,9 @@ impl ConstructibleFromUnsafe<()> for MyContainer_float_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Boxed_short_ {
     pub value: i16,
 }
@@ -164,7 +172,9 @@ impl Boxed_short_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Boxed_int_ {
     pub value: i32,
 }
@@ -186,7 +196,9 @@ impl Boxed_int_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Boxed_long_ {
     pub value: i64,
 }
@@ -208,7 +220,9 @@ impl Boxed_long_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Outer_int__Inner_int_ {
     pub t: i32,
     pub u: i32,
@@ -228,7 +242,9 @@ impl Outer_int__Inner_int_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Outer_int_ {
     pub v: i32,
 }
@@ -247,7 +263,9 @@ impl Outer_int_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Outer_long__Inner_int_ {
     pub t: i64,
     pub u: i32,
@@ -267,7 +285,9 @@ impl Outer_long__Inner_int_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Outer_long__Inner_char_ {
     pub t: i64,
     pub u: libc::c_char,
@@ -287,7 +307,9 @@ impl Outer_long__Inner_char_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Outer_long_ {
     pub v: i64,
 }
@@ -306,7 +328,9 @@ impl Outer_long_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Elem {
     pub i: i32,
 }

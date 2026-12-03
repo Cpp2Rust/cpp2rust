@@ -19,6 +19,8 @@ use std::rc::{Rc, Weak};
     Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(48)]
 pub struct Elem {
     #[offset(0)]
@@ -62,6 +64,8 @@ impl Default for Elem {
     Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(88)]
 pub struct State {
     #[offset(0)]
@@ -182,7 +186,8 @@ thread_local!(
 thread_local!(
     pub static move_assigns_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Counted {
     #[offset(0)]

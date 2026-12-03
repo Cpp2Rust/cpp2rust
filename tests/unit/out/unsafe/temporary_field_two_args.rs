@@ -19,6 +19,8 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Inner {
     pub values: Vec<i32>,
 }
@@ -40,6 +42,8 @@ impl ConstructibleFromUnsafe<()> for Inner {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,

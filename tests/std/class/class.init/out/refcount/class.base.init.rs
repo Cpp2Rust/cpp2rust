@@ -17,7 +17,10 @@ use std::rc::{Rc, Weak};
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(8)]
 pub struct p13_3_member_reads_earlier_member_Pair {
     #[offset(0)]
@@ -32,28 +35,6 @@ impl ConstructibleFrom<(i32,)> for p13_3_member_reads_earlier_member_Pair {
     }
 }
 impl ConvertibleTo<p13_3_member_reads_earlier_member_Pair> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p13_3_member_reads_earlier_member_Pair {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p13_3_member_reads_earlier_member_Pair as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p13_3_member_reads_earlier_member_Pair> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p13_3_member_reads_earlier_member_Pair {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p13_3_member_reads_earlier_member_Pair as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p13_3_member_reads_earlier_member_Pair> for RvalueRef<i32> {}
 pub fn test_0() {
     object!(pair, p13_3_member_reads_earlier_member_Pair, (i32,), (5,));
     assert!(({ (*pair.borrow()).first } == 5));

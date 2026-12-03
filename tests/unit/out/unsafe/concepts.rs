@@ -21,7 +21,9 @@ const _: () = assert!(
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Sized {}
 impl Sized {
     pub unsafe fn size(this: *mut Self) -> i32 {

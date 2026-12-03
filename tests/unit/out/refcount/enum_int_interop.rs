@@ -29,7 +29,9 @@ pub const Tag_TAG_TWO: Tag = 2;
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Entry {
     #[offset(0)]

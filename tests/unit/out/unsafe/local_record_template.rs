@@ -39,7 +39,9 @@ pub unsafe fn wrap_10(mut v: i64) -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Local_5 {
     pub x: i32,
 }
@@ -53,7 +55,9 @@ pub struct Local_5 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Local_7 {
     pub x: i64,
 }
@@ -71,7 +75,9 @@ pub unsafe fn other_11() -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Local_1 {
     pub x: i64,
     pub y: i64,
@@ -101,7 +107,9 @@ unsafe fn main_0() -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Local_3 {
     pub x: i32,
 }

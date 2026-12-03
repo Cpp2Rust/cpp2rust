@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Level0_Level1_1_Level2_1_Level3_1 {
     #[offset(0)]
@@ -34,7 +36,9 @@ pub struct Level0_Level1_1_Level2_1_Level3_1 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Level0_Level1_1_Level2_1_Level3_2 {
     #[offset(0)]
@@ -53,7 +57,9 @@ pub struct Level0_Level1_1_Level2_1_Level3_2 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Level0_Level1_1_Level2_1 {
     #[offset(0)]
@@ -70,7 +76,9 @@ pub struct Level0_Level1_1_Level2_1 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Level0_Level1_1 {
     #[offset(0)]
@@ -87,7 +95,9 @@ pub struct Level0_Level1_1 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Level0_Level1_2 {
     #[offset(0)]
@@ -106,7 +116,9 @@ pub struct Level0_Level1_2 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Level0 {}
 pub fn main() {

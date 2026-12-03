@@ -16,7 +16,10 @@ use std::rc::{Rc, Weak};
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(const_lvalue_ref(i32))]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -30,12 +33,6 @@ impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for S {
     }
 }
 impl ConvertibleTo<S> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for S {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        { <S as ConstructibleFrom<(LvalueRef<Const<i32>>,)>>::constructor(this, (src.into(),)) }
-    }
-}
-impl ConvertibleTo<S> for RvalueRef<i32> {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

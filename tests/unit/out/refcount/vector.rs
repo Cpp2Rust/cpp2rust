@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -38,6 +40,8 @@ pub fn copy_0(mut copy_vector: Vec<i32>) {}
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(48)]
 pub struct Foo {
     #[offset(0)]
@@ -64,7 +68,10 @@ impl ConstructibleFrom<()> for Foo {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct Wrapped {
     #[offset(0)]
@@ -76,28 +83,6 @@ impl ConstructibleFrom<(i32,)> for Wrapped {
     }
 }
 impl ConvertibleTo<Wrapped> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Wrapped {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Wrapped as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Wrapped> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Wrapped {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Wrapped as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Wrapped> for RvalueRef<i32> {}
 pub fn exchange_1(x: Ptr<Vec<i32>>, y: Ptr<Vec<i32>>) {
     x.swap_with(&(y).clone(), |__v| __v.with_mut(std::mem::take));
 }
@@ -210,9 +195,9 @@ fn main_0() -> i32 {
         while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = temp_vec.borrow().len();
             temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 temp_vec.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }
@@ -724,9 +709,9 @@ fn main_0() -> i32 {
             while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-                ConstructibleFrom::constructor(
+                Conversions::construct(
                     temp_vec.as_pointer().decay().offset(__i),
-                    (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                    &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
                 );
                 __it.borrow_mut().iter_inc();
             }
@@ -758,9 +743,9 @@ fn main_0() -> i32 {
             while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-                ConstructibleFrom::constructor(
+                Conversions::construct(
                     temp_vec.as_pointer().decay().offset(__i),
-                    (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                    &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
                 );
                 __it.borrow_mut().iter_inc();
             }
@@ -785,9 +770,9 @@ fn main_0() -> i32 {
             while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-                ConstructibleFrom::constructor(
+                Conversions::construct(
                     temp_vec.as_pointer().decay().offset(__i),
-                    (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                    &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
                 );
                 __it.borrow_mut().iter_inc();
             }
@@ -815,9 +800,9 @@ fn main_0() -> i32 {
             while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-                ConstructibleFrom::constructor(
+                Conversions::construct(
                     temp_vec.as_pointer().decay().offset(__i),
-                    (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                    &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
                 );
                 __it.borrow_mut().iter_inc();
             }
@@ -847,9 +832,9 @@ fn main_0() -> i32 {
             while <RandomAccessIterator<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-                ConstructibleFrom::constructor(
+                Conversions::construct(
                     temp_vec.as_pointer().decay().offset(__i),
-                    (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                    &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
                 );
                 __it.borrow_mut().iter_inc();
             }

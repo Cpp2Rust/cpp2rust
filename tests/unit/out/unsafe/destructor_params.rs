@@ -20,6 +20,8 @@ pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
 pub struct S {
     pub v: i32,
 }
@@ -46,7 +48,10 @@ pub unsafe fn with_default_3(s: *mut S) -> i32 {
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(explicit, by_value(S))]
 pub struct Holder {
     pub v: i32,
 }

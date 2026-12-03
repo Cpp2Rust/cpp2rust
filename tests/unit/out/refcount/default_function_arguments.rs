@@ -12,7 +12,19 @@ pub fn foo_0(mut a: i32, mut b: i32) -> i32 {
 pub fn baz_1(mut a: Ptr<i32>, mut b: Ptr<i32>) -> bool {
     return ({ a } == { b });
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct Bar {
     #[offset(0)]
@@ -24,28 +36,6 @@ impl ConstructibleFrom<(i32,)> for Bar {
     }
 }
 impl ConvertibleTo<Bar> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Bar {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Bar as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Bar> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Bar {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Bar as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Bar> for RvalueRef<i32> {}
 impl ConstructibleFrom<()> for Bar {
     fn constructor(this: Ptr<Self>, _: ()) {
         {
@@ -103,7 +93,10 @@ pub fn first_9(r: Ptr<i32>) -> i32 {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(explicit, value(i32))]
 #[byte_size(4)]
 pub struct Holder_int_ {
     #[offset(0)]
@@ -112,26 +105,6 @@ pub struct Holder_int_ {
 impl ConstructibleFrom<(i32,)> for Holder_int_ {
     fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
         field!(this, v).write(v);
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Holder_int_ {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Holder_int_ as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Holder_int_ {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Holder_int_ as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
     }
 }
 pub fn main() {

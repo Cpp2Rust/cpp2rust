@@ -19,6 +19,8 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Elem {
     pub id: i32,
     pub hist: [i32; 4],
@@ -43,6 +45,8 @@ impl ConstructibleFromUnsafe<()> for Elem {
     SwappableUnsafe,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct State {
     pub count: i32,
     pub grid: [[i32; 3]; 2],
@@ -138,7 +142,10 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, SwappableUnsafe, ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
 pub struct Counted {
     pub v: i32,
 }

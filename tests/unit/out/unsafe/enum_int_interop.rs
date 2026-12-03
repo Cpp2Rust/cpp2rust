@@ -29,7 +29,9 @@ pub const Tag_TAG_TWO: Tag = 2;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Entry {
     pub name: *const libc::c_char,
     pub color: Color,

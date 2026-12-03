@@ -16,7 +16,10 @@ use std::rc::Rc;
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32), value(i32))]
 pub struct S {
     pub a: i32,
     pub b: i32,

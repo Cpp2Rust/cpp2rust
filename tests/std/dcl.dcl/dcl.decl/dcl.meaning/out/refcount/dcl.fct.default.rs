@@ -54,7 +54,18 @@ thread_local!(
 thread_local!(
     pub static step_10: Value<i32> = Rc::new(RefCell::new(4));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     #[offset(0)]
@@ -116,7 +127,19 @@ pub fn count_default_13() -> i32 {
 pub fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return ((first * 100) + second);
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct p9_evaluated_each_time_called_Widget {
     #[offset(0)]
@@ -128,28 +151,6 @@ impl ConstructibleFrom<(i32,)> for p9_evaluated_each_time_called_Widget {
     }
 }
 impl ConvertibleTo<p9_evaluated_each_time_called_Widget> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p9_evaluated_each_time_called_Widget {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p9_evaluated_each_time_called_Widget as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p9_evaluated_each_time_called_Widget> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p9_evaluated_each_time_called_Widget {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p9_evaluated_each_time_called_Widget as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p9_evaluated_each_time_called_Widget> for RvalueRef<i32> {}
 impl ConstructibleFrom<()> for p9_evaluated_each_time_called_Widget {
     fn constructor(this: Ptr<Self>, _: ()) {
         {
@@ -181,7 +182,18 @@ thread_local!(
 );
 pub type anon_16 = u32;
 pub const anon_16_kBonus: anon_16 = 5;
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p9_evaluated_each_time_called_Account {
     #[offset(0)]
@@ -276,7 +288,9 @@ pub fn add_18(mut a: i32, mut b: i32) -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p9_not_part_of_the_type_Scale {}
 impl p9_not_part_of_the_type_Scale {

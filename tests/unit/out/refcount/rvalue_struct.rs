@@ -17,7 +17,10 @@ use std::rc::{Rc, Weak};
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32), value(i32))]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]

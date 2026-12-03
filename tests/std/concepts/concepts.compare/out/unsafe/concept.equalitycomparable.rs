@@ -18,7 +18,9 @@ pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p1_3_not_equal_Meters {
     pub value: i32,
 }
@@ -43,7 +45,9 @@ pub unsafe fn test_1() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p1_2_reversed_operands_Meters {
     pub value: i32,
 }
@@ -84,7 +88,9 @@ pub unsafe fn test_2() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p1_different_types_Meters {
     pub value: i32,
 }

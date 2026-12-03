@@ -7,8 +7,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Swappable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    DefaultInitializable,
+    Swappable,
+    Default,
+    Conversions,
 )]
+#[conversions(move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
@@ -20,28 +29,6 @@ impl ConstructibleFrom<(i32,)> for MoveOnly {
     }
 }
 impl ConvertibleTo<MoveOnly> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for MoveOnly {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <MoveOnly as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<MoveOnly> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for MoveOnly {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <MoveOnly as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<MoveOnly> for RvalueRef<i32> {}
 impl ConstructibleFrom<(RvalueRef<Self>,)> for MoveOnly {
     fn constructor(this: Ptr<Self>, (o,): (RvalueRef<MoveOnly>,)) {
         let o = o.as_pointer();
@@ -62,7 +49,7 @@ impl MoveAssignable for MoveOnly {
         return (this).clone();
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
 #[byte_size(4)]
 pub struct ConstMoveAssign {
     #[offset(0)]

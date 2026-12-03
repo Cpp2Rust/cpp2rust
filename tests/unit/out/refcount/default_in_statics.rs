@@ -16,7 +16,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Inner {
     #[offset(0)]
@@ -34,7 +36,9 @@ pub struct Inner {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(88)]
 pub struct Outer {
     #[offset(0)]
@@ -90,7 +94,9 @@ impl Default for Outer {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(40)]
 pub struct Foo {
     #[offset(0)]

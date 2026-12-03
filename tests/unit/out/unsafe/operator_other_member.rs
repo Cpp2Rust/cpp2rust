@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Static {}
 impl Static {
     pub unsafe fn operator_call(mut a: i32, mut b: i32) -> i32 {
@@ -33,7 +35,11 @@ impl Static {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[conversion_function(i32, const_lvalue_ref)]
+#[conversion_function(bool, const_lvalue_ref, explicit)]
 pub struct S {
     pub v: i32,
 }
@@ -83,26 +89,26 @@ unsafe fn main_0() -> i32 {
     assert!((((unsafe { S::operator_comma(&raw const s, &t,) }).v) == (34)));
     let mut i: i32 = {
         let mut __v: i32 = 0_i32;
-        S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+        S::conversion_function(<LvalueRefUnsafe<Const<S>>>::bind(&mut s), &raw mut __v);
         __v
     };
     assert!(((i) == (3)));
     assert!(
         ((({
             let mut __v: i32 = 0_i32;
-            S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+            S::conversion_function(<LvalueRefUnsafe<Const<S>>>::bind(&mut s), &raw mut __v);
             __v
         }) + (1))
             == (4))
     );
     if {
         let mut __v: bool = false;
-        S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+        S::conversion_function(<LvalueRefUnsafe<Const<S>>>::bind(&mut s), &raw mut __v);
         __v
     } {
         assert!({
             let mut __v: bool = false;
-            S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+            S::conversion_function(<LvalueRefUnsafe<Const<S>>>::bind(&mut s), &raw mut __v);
             __v
         });
     } else {
@@ -111,24 +117,24 @@ unsafe fn main_0() -> i32 {
     let mut z: S = S { v: 0 };
     assert!({
         let mut __v: bool = false;
-        S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+        S::conversion_function(<LvalueRefUnsafe<Const<S>>>::bind(&mut s), &raw mut __v);
         __v
     });
     assert!(
         !({
             let mut __v: bool = false;
-            S::conversion_function(LvalueRefUnsafe::bind(&mut z), &raw mut __v);
+            S::conversion_function(<LvalueRefUnsafe<Const<S>>>::bind(&mut z), &raw mut __v);
             __v
         })
     );
     assert!(
         ({
             let mut __v: bool = false;
-            S::conversion_function(LvalueRefUnsafe::bind(&mut s), &raw mut __v);
+            S::conversion_function(<LvalueRefUnsafe<Const<S>>>::bind(&mut s), &raw mut __v);
             __v
         }) && (!({
             let mut __v: bool = false;
-            S::conversion_function(LvalueRefUnsafe::bind(&mut z), &raw mut __v);
+            S::conversion_function(<LvalueRefUnsafe<Const<S>>>::bind(&mut z), &raw mut __v);
             __v
         }))
     );

@@ -16,6 +16,8 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
 pub struct SafePointer {
     pub ptr: Option<Box<i32>>,
 }
@@ -43,7 +45,9 @@ impl ConstructibleFromUnsafe<()> for SafePointer {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,

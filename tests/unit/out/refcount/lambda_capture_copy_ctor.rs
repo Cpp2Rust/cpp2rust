@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
@@ -52,7 +53,8 @@ impl Default for Counted {
 thread_local!(
     pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Dropped {}
 impl ConstructibleFrom<()> for Dropped {

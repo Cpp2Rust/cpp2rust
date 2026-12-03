@@ -19,6 +19,9 @@ use std::rc::{Rc, Weak};
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(explicit, value(i32))]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]
@@ -33,26 +36,6 @@ impl ConstructibleFrom<(i32,)> for Tracker {
     fn constructor(this: Ptr<Self>, (mut tag,): (i32,)) {
         field!(this, tag).write(tag);
         printf!(b"construct %d\n", tag);
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Tracker {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Tracker as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Tracker {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Tracker as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
     }
 }
 impl Destructible for Tracker {
@@ -74,6 +57,8 @@ impl Destructible for Tracker {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct HoldsTracker {
     #[offset(0)]
@@ -92,7 +77,9 @@ pub struct HoldsTracker {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct TriviallyDestructible {
     #[offset(0)]
@@ -192,7 +179,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
 thread_local!(

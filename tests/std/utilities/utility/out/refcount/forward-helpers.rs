@@ -14,7 +14,11 @@ pub fn test_0() {
     lvalue.write(2);
     assert!(({ ((*value.borrow()) == 2) }));
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct p6_forward_like_Movable {
     #[offset(0)]
@@ -26,28 +30,6 @@ impl ConstructibleFrom<(i32,)> for p6_forward_like_Movable {
     }
 }
 impl ConvertibleTo<p6_forward_like_Movable> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p6_forward_like_Movable {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p6_forward_like_Movable as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p6_forward_like_Movable> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p6_forward_like_Movable {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p6_forward_like_Movable as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p6_forward_like_Movable> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for p6_forward_like_Movable {
     fn constructor(this: Ptr<Self>, (other,): (LvalueRef<Const<p6_forward_like_Movable>>,)) {
         let other = other.as_pointer();
@@ -67,6 +49,8 @@ impl MoveConstructible for p6_forward_like_Movable {}
 impl ConvertibleTo<p6_forward_like_Movable> for RvalueRef<p6_forward_like_Movable> {}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p6_forward_like_Holder {
     #[offset(0)]
@@ -117,7 +101,11 @@ pub fn test_3() {
     }));
     assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
+)]
+#[conversions(move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct p9_move_Movable {
     #[offset(0)]
@@ -129,28 +117,6 @@ impl ConstructibleFrom<(i32,)> for p9_move_Movable {
     }
 }
 impl ConvertibleTo<p9_move_Movable> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p9_move_Movable {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p9_move_Movable as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p9_move_Movable> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p9_move_Movable {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p9_move_Movable as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p9_move_Movable> for RvalueRef<i32> {}
 impl ConstructibleFrom<(RvalueRef<Self>,)> for p9_move_Movable {
     fn constructor(this: Ptr<Self>, (other,): (RvalueRef<p9_move_Movable>,)) {
         let other = other.as_pointer();
@@ -196,7 +162,9 @@ pub fn test_4() {
         })
     );
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(12)]
 pub struct p10_forward_in_template_A {
     #[offset(0)]
@@ -214,28 +182,6 @@ impl ConstructibleFrom<(i32,)> for p10_forward_in_template_A {
     }
 }
 impl ConvertibleTo<p10_forward_in_template_A> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p10_forward_in_template_A {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p10_forward_in_template_A as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p10_forward_in_template_A> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p10_forward_in_template_A {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p10_forward_in_template_A as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p10_forward_in_template_A> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for p10_forward_in_template_A {
     fn constructor(this: Ptr<Self>, (other,): (LvalueRef<Const<p10_forward_in_template_A>>,)) {
         let other = other.as_pointer();
@@ -291,7 +237,11 @@ pub fn test_7() {
     );
     assert!(({ (*a.borrow()).value } == 0));
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct p11_move_if_noexcept_NoexceptMove {
     #[offset(0)]
@@ -303,28 +253,6 @@ impl ConstructibleFrom<(i32,)> for p11_move_if_noexcept_NoexceptMove {
     }
 }
 impl ConvertibleTo<p11_move_if_noexcept_NoexceptMove> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p11_move_if_noexcept_NoexceptMove {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p11_move_if_noexcept_NoexceptMove as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p11_move_if_noexcept_NoexceptMove> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p11_move_if_noexcept_NoexceptMove {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p11_move_if_noexcept_NoexceptMove as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p11_move_if_noexcept_NoexceptMove> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for p11_move_if_noexcept_NoexceptMove {
     fn constructor(
         this: Ptr<Self>,
@@ -351,7 +279,11 @@ impl ConvertibleTo<p11_move_if_noexcept_NoexceptMove>
     for RvalueRef<p11_move_if_noexcept_NoexceptMove>
 {
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct p11_move_if_noexcept_ThrowingMove {
     #[offset(0)]
@@ -363,28 +295,6 @@ impl ConstructibleFrom<(i32,)> for p11_move_if_noexcept_ThrowingMove {
     }
 }
 impl ConvertibleTo<p11_move_if_noexcept_ThrowingMove> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p11_move_if_noexcept_ThrowingMove {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p11_move_if_noexcept_ThrowingMove as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p11_move_if_noexcept_ThrowingMove> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p11_move_if_noexcept_ThrowingMove {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p11_move_if_noexcept_ThrowingMove as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p11_move_if_noexcept_ThrowingMove> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for p11_move_if_noexcept_ThrowingMove {
     fn constructor(
         this: Ptr<Self>,

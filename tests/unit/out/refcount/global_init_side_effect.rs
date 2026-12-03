@@ -20,7 +20,10 @@ thread_local!(
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(1)]
 pub struct S {}
 impl ConstructibleFrom<(i32,)> for S {
@@ -29,28 +32,6 @@ impl ConstructibleFrom<(i32,)> for S {
     }
 }
 impl ConvertibleTo<S> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for S {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <S as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<S> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for S {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <S as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<S> for RvalueRef<i32> {}
 thread_local!(
     pub static a_1: Value<S> = Rc::new(RefCell::new({
         let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));

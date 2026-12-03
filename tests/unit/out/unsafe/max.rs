@@ -28,6 +28,9 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     Default,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
+#[constructor(value(i32))]
 pub struct Bag {
     pub n: i32,
 }
@@ -37,28 +40,6 @@ impl ConstructibleFromUnsafe<(i32,)> for Bag {
     }
 }
 impl ConvertibleToUnsafe<Bag> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Bag {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <Bag as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Bag> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Bag {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <Bag as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Bag> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Bag {
     unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<Bag>>,)) {
         let o = (o.as_ptr() as *const Bag);

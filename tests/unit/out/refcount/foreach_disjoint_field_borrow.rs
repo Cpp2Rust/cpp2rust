@@ -20,6 +20,8 @@ use std::rc::{Rc, Weak};
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]

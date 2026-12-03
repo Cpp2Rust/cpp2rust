@@ -15,7 +15,11 @@ thread_local!(
 thread_local!(
     pub static moves_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultConstructible, Swappable)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultConstructible, Swappable, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(20)]
 pub struct Buffer {
     #[offset(0)]
@@ -42,28 +46,6 @@ impl ConstructibleFrom<(i32,)> for Buffer {
     }
 }
 impl ConvertibleTo<Buffer> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Buffer {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Buffer as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Buffer> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Buffer {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Buffer as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Buffer> for RvalueRef<i32> {}
 impl Destructible for Buffer {
     fn destroy(this: Ptr<Self>) {
         (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();

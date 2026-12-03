@@ -33,6 +33,9 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     Default,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct Bag {
     #[offset(0)]
@@ -44,28 +47,6 @@ impl ConstructibleFrom<(i32,)> for Bag {
     }
 }
 impl ConvertibleTo<Bag> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Bag {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Bag as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Bag> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Bag {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Bag as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Bag> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Bag {
     fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Bag>>,)) {
         let o = o.as_pointer();

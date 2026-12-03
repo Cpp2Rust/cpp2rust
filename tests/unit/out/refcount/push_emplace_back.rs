@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Chunk {
     #[offset(0)]
@@ -33,7 +35,9 @@ pub struct Chunk {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Writer {
     #[offset(0)]
@@ -57,6 +61,8 @@ pub struct Writer {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(48)]
 pub struct JPEGData {
     #[offset(0)]
@@ -92,9 +98,9 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<u8>>::bind(__it.borrow().iter_deref()),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }
@@ -129,9 +135,9 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                 while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                     let __i = __v.borrow().len();
                     __v.borrow_mut().push(ZeroInitialization::zero_init());
-                    ConstructibleFrom::constructor(
+                    Conversions::construct(
                         __v.as_pointer().decay().offset(__i),
-                        (LvalueRef::<Const<u8>>::bind(__it.borrow().iter_deref()),),
+                        &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
                     );
                     __it.borrow_mut().iter_inc();
                 }
@@ -150,7 +156,20 @@ pub fn nested_emplace_move_5(mut bw: Ptr<Writer>) {
 pub fn self_ref_push_6(mut comps: Ptr<Vec<Chunk>>) {
     CopyConstructible::push_copied(&comps, comps.decay());
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
+#[constructor(value(i32), value(i32))]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -171,28 +190,6 @@ impl ConstructibleFrom<(i32,)> for Pair {
     }
 }
 impl ConvertibleTo<Pair> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Pair {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Pair as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Pair> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Pair {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Pair as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Pair> for RvalueRef<i32> {}
 impl ConstructibleFrom<(i32, i32)> for Pair {
     fn constructor(this: Ptr<Self>, (mut a, mut b): (i32, i32)) {
         field!(this, first).write(a);
@@ -374,6 +371,8 @@ pub fn emplace_ref_self_read_13(values: Ptr<Vec<i64>>) -> Ptr<i64> {
     Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(32)]
 pub struct Bytes {
     #[offset(0)]
@@ -412,9 +411,9 @@ pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
                 while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                     let __i = __v.borrow().len();
                     __v.borrow_mut().push(ZeroInitialization::zero_init());
-                    ConstructibleFrom::constructor(
+                    Conversions::construct(
                         __v.as_pointer().decay().offset(__i),
-                        (LvalueRef::<Const<u8>>::bind(__it.borrow().iter_deref()),),
+                        &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
                     );
                     __it.borrow_mut().iter_inc();
                 }
@@ -433,7 +432,9 @@ pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(24)]
 pub struct Plain {
     #[offset(0)]
@@ -477,7 +478,10 @@ thread_local!(
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(explicit, value(i32))]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
@@ -491,26 +495,6 @@ impl ConstructibleFrom<(i32,)> for Counted {
                 .deref())
             .len(),
         );
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Counted {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Counted as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Counted {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Counted as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
     }
 }
 pub fn emplace_counted_17(mut v: Ptr<Vec<Counted>>) {
@@ -538,9 +522,9 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
                 while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                     let __i = __v.borrow().len();
                     __v.borrow_mut().push(ZeroInitialization::zero_init());
-                    ConstructibleFrom::constructor(
+                    Conversions::construct(
                         __v.as_pointer().decay().offset(__i),
-                        (LvalueRef::<Const<u8>>::bind(__it.borrow().iter_deref()),),
+                        &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
                     );
                     __it.borrow_mut().iter_inc();
                 }

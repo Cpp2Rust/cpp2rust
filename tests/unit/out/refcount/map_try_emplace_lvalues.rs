@@ -12,7 +12,19 @@ thread_local!(
 thread_local!(
     pub static visits_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(lvalue_ref(i32), value(i32))]
 #[byte_size(4)]
 pub struct Item {
     #[offset(0)]
@@ -59,7 +71,10 @@ pub fn place_3(n: Ptr<i32>) -> Ptr<i32> {
 thread_local!(
     pub static temporary_calls_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
+)]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct Temporary {
     #[offset(0)]
@@ -88,8 +103,17 @@ impl Default for Temporary {
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct Nested {
     #[offset(0)]
@@ -117,6 +141,8 @@ pub fn make_nested_6() -> Nested {
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
@@ -148,7 +174,7 @@ impl Default for Owner {
         }
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
 #[byte_size(4)]
 pub struct Noncopy {
     #[offset(0)]
@@ -164,7 +190,11 @@ impl Default for Noncopy {
         { Noncopy { n: 5 } }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(const_lvalue_ref(i32))]
 #[byte_size(8)]
 pub struct Held {
     #[offset(0)]
@@ -183,12 +213,6 @@ impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Held {
     }
 }
 impl ConvertibleTo<Held> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Held {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        { <Held as ConstructibleFrom<(LvalueRef<Const<i32>>,)>>::constructor(this, (src.into(),)) }
-    }
-}
-impl ConvertibleTo<Held> for RvalueRef<i32> {}
 impl ConstructibleFrom<(Ptr<i32>, i32)> for Held {
     fn constructor(this: Ptr<Self>, (n, mut _a1): (Ptr<i32>, i32)) {
         field!(this, ptr).write((n).clone());

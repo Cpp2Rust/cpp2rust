@@ -29,6 +29,8 @@ thread_local!(
     Swappable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -93,6 +95,8 @@ impl Destructible for LifetimeTracked {
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
@@ -198,7 +202,9 @@ fn main_0() -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct S_14 {}
 pub fn count_18() -> i32 {
@@ -240,7 +246,9 @@ pub fn b_count_local_15() -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct S_21 {}
 pub fn __cpp2rust_init_globals() {

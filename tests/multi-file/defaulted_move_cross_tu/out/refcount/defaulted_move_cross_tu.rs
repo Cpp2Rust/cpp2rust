@@ -10,6 +10,9 @@ use std::rc::{Rc, Weak};
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(value(i32))]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -32,28 +35,6 @@ impl ConstructibleFrom<(i32,)> for S {
     }
 }
 impl ConvertibleTo<S> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for S {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <S as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<S> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for S {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <S as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<S> for RvalueRef<i32> {}
 impl Default for S {
     fn default() -> Self {
         { <S>::zero_init() }
@@ -73,6 +54,8 @@ impl Default for S {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(24)]
 pub struct T {
     #[offset(0)]

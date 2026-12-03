@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Lt {
     #[offset(0)]
@@ -44,7 +46,9 @@ impl CppLess for Lt {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Eq {
     #[offset(0)]
@@ -61,7 +65,9 @@ pub struct Eq {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Cmp {
     #[offset(0)]
@@ -88,7 +94,9 @@ impl CppLess for Cmp {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Free {
     #[offset(0)]
@@ -113,7 +121,9 @@ pub fn operator_lt_0(a: Ptr<Free>, b: Ptr<Free>) -> bool {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Wrapped_int_ {
     #[offset(0)]

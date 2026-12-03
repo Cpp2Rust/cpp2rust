@@ -32,7 +32,11 @@ impl ConvertibleTo<p1_template_constructor_from_own_type_Probe>
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
+#[constructor(lvalue_ref(p1_template_constructor_from_own_type_Probe))]
 #[byte_size(4)]
 pub struct p1_template_constructor_from_own_type_Probe {
     #[offset(0)]
@@ -44,28 +48,6 @@ impl ConstructibleFrom<(i32,)> for p1_template_constructor_from_own_type_Probe {
     }
 }
 impl ConvertibleTo<p1_template_constructor_from_own_type_Probe> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p1_template_constructor_from_own_type_Probe {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p1_template_constructor_from_own_type_Probe as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p1_template_constructor_from_own_type_Probe> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_template_constructor_from_own_type_Probe {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p1_template_constructor_from_own_type_Probe as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p1_template_constructor_from_own_type_Probe> for RvalueRef<i32> {}
 pub fn test_0() {
     object!(
         probe,
@@ -92,7 +74,10 @@ pub fn test_0() {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct p1_implicit_conversion_by_constructor_Meters {
     #[offset(0)]
@@ -104,28 +89,6 @@ impl ConstructibleFrom<(i32,)> for p1_implicit_conversion_by_constructor_Meters 
     }
 }
 impl ConvertibleTo<p1_implicit_conversion_by_constructor_Meters> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_constructor_Meters {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p1_implicit_conversion_by_constructor_Meters as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p1_implicit_conversion_by_constructor_Meters> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_implicit_conversion_by_constructor_Meters {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p1_implicit_conversion_by_constructor_Meters as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p1_implicit_conversion_by_constructor_Meters> for RvalueRef<i32> {}
 pub fn test_1() {
     let mut m: p1_implicit_conversion_by_constructor_Meters = {
         let __v: Value<p1_implicit_conversion_by_constructor_Meters> = Rc::new(RefCell::new(
@@ -146,19 +109,19 @@ pub fn test_1() {
         object!(
             __first,
             p1_implicit_conversion_by_constructor_Meters,
-            (LvalueRef<Const<i32>>,),
-            (LvalueRef::<Const<i32>>::bind(
-                (*source.borrow()).0.as_pointer()
-            ),)
+            |__this| Conversions::construct(
+                __this,
+                &[overload::Arg::const_lvalue(
+                    (*source.borrow()).0.as_pointer()
+                )]
+            )
         );
-        object!(
-            __second,
-            i64,
-            (LvalueRef<Const<i32>>,),
-            (LvalueRef::<Const<i32>>::bind(
+        object!(__second, i64, |__this| Conversions::construct(
+            __this,
+            &[overload::Arg::const_lvalue(
                 (*source.borrow()).1.as_pointer()
-            ),)
-        );
+            )]
+        ));
         (
             Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
             Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
@@ -184,19 +147,19 @@ pub fn test_1() {
                 object!(
                     __first,
                     p1_implicit_conversion_by_constructor_Meters,
-                    (RvalueRef<i32>,),
-                    (RvalueRef::<i32>::bind(
-                        (*__tmp_0.upgrade().deref()).0.as_pointer()
-                    ),)
+                    |__this| Conversions::construct(
+                        __this,
+                        &[overload::Arg::rvalue(
+                            (*__tmp_0.upgrade().deref()).0.as_pointer()
+                        )]
+                    )
                 );
-                object!(
-                    __second,
-                    i64,
-                    (RvalueRef<i32>,),
-                    (RvalueRef::<i32>::bind(
+                object!(__second, i64, |__this| Conversions::construct(
+                    __this,
+                    &[overload::Arg::rvalue(
                         (*__tmp_0.upgrade().deref()).1.as_pointer()
-                    ),)
-                );
+                    )]
+                ));
                 (
                     Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
                     Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
@@ -222,7 +185,10 @@ pub fn test_1() {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(explicit, value(i32))]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_Celsius {
     #[offset(0)]
@@ -231,26 +197,6 @@ pub struct p2_explicit_constructor_Celsius {
 impl ConstructibleFrom<(i32,)> for p2_explicit_constructor_Celsius {
     fn constructor(this: Ptr<Self>, (mut d,): (i32,)) {
         field!(this, degrees).write(d);
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p2_explicit_constructor_Celsius {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p2_explicit_constructor_Celsius as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p2_explicit_constructor_Celsius {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p2_explicit_constructor_Celsius as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
     }
 }
 pub fn test_2() {
@@ -275,22 +221,20 @@ pub fn test_2() {
             .as_pointer(),)
             {
                 (__tmp_1,) => {
-                    object!(
-                        __first,
-                        p2_explicit_constructor_Celsius,
-                        (RvalueRef<i32>,),
-                        (RvalueRef::<i32>::bind(
-                            (*__tmp_1.upgrade().deref()).0.as_pointer()
-                        ),)
-                    );
-                    object!(
-                        __second,
-                        i32,
-                        (RvalueRef<i32>,),
-                        (RvalueRef::<i32>::bind(
+                    object!(__first, p2_explicit_constructor_Celsius, |__this| {
+                        Conversions::construct(
+                            __this,
+                            &[overload::Arg::rvalue(
+                                (*__tmp_1.upgrade().deref()).0.as_pointer(),
+                            )],
+                        )
+                    });
+                    object!(__second, i32, |__this| Conversions::construct(
+                        __this,
+                        &[overload::Arg::rvalue(
                             (*__tmp_1.upgrade().deref()).1.as_pointer()
-                        ),)
-                    );
+                        )]
+                    ));
                     (
                         Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
                         Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
@@ -316,6 +260,12 @@ pub fn test_2() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[conversion_function(
+    p2_explicit_constructor_and_conversion_function_Target,
+    const_lvalue_ref
 )]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_and_conversion_function_Source {
@@ -333,7 +283,14 @@ pub struct p2_explicit_constructor_and_conversion_function_Source {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(
+    explicit,
+    const_lvalue_ref(p2_explicit_constructor_and_conversion_function_Source)
+)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_and_conversion_function_Target {
     #[offset(0)]
@@ -350,49 +307,12 @@ impl ConstructibleFrom<(LvalueRef<Const<p2_explicit_constructor_and_conversion_f
         field!(this, from).write(1);
     }
 }
-impl ConstructibleFrom<(RvalueRef<p2_explicit_constructor_and_conversion_function_Source>,)>
-    for p2_explicit_constructor_and_conversion_function_Target
-{
-    fn constructor(
-        this: Ptr<Self>,
-        (src,): (RvalueRef<p2_explicit_constructor_and_conversion_function_Source>,),
-    ) {
-        {
-            <p2_explicit_constructor_and_conversion_function_Target as ConstructibleFrom<(
-                LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source>>,
-            )>>::constructor(this, (src.into(),))
-        }
-    }
-}
 impl ConstructibleFrom<(i32,)> for p2_explicit_constructor_and_conversion_function_Target {
     fn constructor(this: Ptr<Self>, (mut f,): (i32,)) {
         field!(this, from).write(f);
     }
 }
 impl ConvertibleTo<p2_explicit_constructor_and_conversion_function_Target> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)>
-    for p2_explicit_constructor_and_conversion_function_Target
-{
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p2_explicit_constructor_and_conversion_function_Target as ConstructibleFrom<(i32 ,)>>::constructor(this, (copy_constructed(src.as_pointer()),))
-        }
-    }
-}
-impl ConvertibleTo<p2_explicit_constructor_and_conversion_function_Target>
-    for LvalueRef<Const<i32>>
-{
-}
-impl ConstructibleFrom<(RvalueRef<i32>,)>
-    for p2_explicit_constructor_and_conversion_function_Target
-{
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p2_explicit_constructor_and_conversion_function_Target as ConstructibleFrom<(i32 ,)>>::constructor(this, (move_constructed(&src.as_pointer()),))
-        }
-    }
-}
-impl ConvertibleTo<p2_explicit_constructor_and_conversion_function_Target> for RvalueRef<i32> {}
 impl
     ConversionFunction<
         p2_explicit_constructor_and_conversion_function_Target,
@@ -431,7 +351,9 @@ pub fn test_3() {
             RefCell::new(<p2_explicit_constructor_and_conversion_function_Target>::default()),
         );
         p2_explicit_constructor_and_conversion_function_Source::conversion_function(
-            LvalueRef::bind(source.as_pointer()),
+            <LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source>>>::bind(
+                source.as_pointer(),
+            ),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()

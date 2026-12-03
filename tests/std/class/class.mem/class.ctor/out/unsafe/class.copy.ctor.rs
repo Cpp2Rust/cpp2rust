@@ -11,6 +11,9 @@ use std::rc::Rc;
     FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
 )]
 #[memberwise(move_constructor)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(value(i32))]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
 }
@@ -20,36 +23,6 @@ impl ConstructibleFromUnsafe<(i32,)> for p11_defaulted_move_constructor_is_trivi
     }
 }
 impl ConvertibleToUnsafe<p11_defaulted_move_constructor_is_trivial_MoveOnly> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)>
-    for p11_defaulted_move_constructor_is_trivial_MoveOnly
-{
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <p11_defaulted_move_constructor_is_trivial_MoveOnly as ConstructibleFromUnsafe<
-                (i32,),
-            >>::constructor(this, (copy_constructed_unsafe(src.as_const_ptr()),))
-        }
-    }
-}
-impl ConvertibleToUnsafe<p11_defaulted_move_constructor_is_trivial_MoveOnly>
-    for LvalueRefUnsafe<Const<i32>>
-{
-}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)>
-    for p11_defaulted_move_constructor_is_trivial_MoveOnly
-{
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <p11_defaulted_move_constructor_is_trivial_MoveOnly as ConstructibleFromUnsafe<
-                (i32,),
-            >>::constructor(this, (move_constructed_unsafe(src.as_ptr()),))
-        }
-    }
-}
-impl ConvertibleToUnsafe<p11_defaulted_move_constructor_is_trivial_MoveOnly>
-    for RvalueRefUnsafe<i32>
-{
-}
 pub unsafe fn pass_0(
     mut object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {

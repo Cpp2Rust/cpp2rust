@@ -47,9 +47,9 @@ fn main_0() -> i32 {
                                 {
                                     let __i = __v.borrow().len();
                                     __v.borrow_mut().push(ZeroInitialization::zero_init());
-                                    ConstructibleFrom::constructor(
+                                    Conversions::construct(
                                         __v.as_pointer().decay().offset(__i),
-                                        (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                                        &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
                                     );
                                     __it.borrow_mut().iter_inc();
                                 }
@@ -74,9 +74,9 @@ fn main_0() -> i32 {
                                 {
                                     let __i = __v.borrow().len();
                                     __v.borrow_mut().push(ZeroInitialization::zero_init());
-                                    ConstructibleFrom::constructor(
+                                    Conversions::construct(
                                         __v.as_pointer().decay().offset(__i),
-                                        (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                                        &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
                                     );
                                     __it.borrow_mut().iter_inc();
                                 }

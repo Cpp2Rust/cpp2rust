@@ -7,8 +7,17 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Swappable, Default,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    DefaultInitializable,
+    Swappable,
+    Default,
+    Conversions,
 )]
+#[conversions(move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct NoCopy {
     #[offset(0)]
@@ -20,28 +29,6 @@ impl ConstructibleFrom<(i32,)> for NoCopy {
     }
 }
 impl ConvertibleTo<NoCopy> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for NoCopy {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <NoCopy as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<NoCopy> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for NoCopy {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <NoCopy as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<NoCopy> for RvalueRef<i32> {}
 impl ConstructibleFrom<(RvalueRef<Self>,)> for NoCopy {
     fn constructor(this: Ptr<Self>, (o,): (RvalueRef<NoCopy>,)) {
         let o = o.as_pointer();
@@ -59,7 +46,8 @@ impl MoveAssignable for NoCopy {
         return (this).clone();
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct PrivateCopy {
     #[offset(0)]
@@ -98,7 +86,7 @@ impl Default for PrivateCopy {
         }
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
 #[byte_size(4)]
 pub struct Immovable {
     #[offset(0)]
@@ -131,6 +119,8 @@ impl Default for Immovable {
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[byte_size(8)]
 pub struct Container {
     #[offset(0)]
@@ -143,6 +133,8 @@ pub struct Container {
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[byte_size(24)]
 pub struct VecHolder {
     #[offset(0)]

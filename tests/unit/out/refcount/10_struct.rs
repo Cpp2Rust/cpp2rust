@@ -16,7 +16,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct GraphNode {
     #[offset(0)]
@@ -35,7 +37,9 @@ pub struct GraphNode {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Graph {
     #[offset(0)]
@@ -56,7 +60,11 @@ impl Graph {
         }));
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(explicit, value(Ptr< i32 > ))]
 #[byte_size(8)]
 pub struct Partial {
     #[offset(0)]
@@ -71,26 +79,6 @@ impl ConstructibleFrom<()> for Partial {
 impl ConstructibleFrom<(Ptr<i32>,)> for Partial {
     fn constructor(this: Ptr<Self>, (mut q,): (Ptr<i32>,)) {
         field!(this, p).write((q).clone());
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Const<Ptr<i32>>>,)> for Partial {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Ptr<i32>>>,)) {
-        {
-            <Partial as ConstructibleFrom<(Ptr<i32>,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConstructibleFrom<(RvalueRef<Ptr<i32>>,)> for Partial {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Ptr<i32>>,)) {
-        {
-            <Partial as ConstructibleFrom<(Ptr<i32>,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
     }
 }
 impl Default for Partial {
@@ -113,7 +101,9 @@ impl Default for Partial {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Declared {}
 #[derive(
@@ -126,7 +116,9 @@ pub struct Declared {}
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct S {
     #[offset(0)]

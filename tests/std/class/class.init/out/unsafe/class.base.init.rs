@@ -16,7 +16,10 @@ use std::rc::Rc;
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 pub struct p13_3_member_reads_earlier_member_Pair {
     pub first: i32,
     pub second: i32,
@@ -28,30 +31,6 @@ impl ConstructibleFromUnsafe<(i32,)> for p13_3_member_reads_earlier_member_Pair 
     }
 }
 impl ConvertibleToUnsafe<p13_3_member_reads_earlier_member_Pair> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)>
-    for p13_3_member_reads_earlier_member_Pair
-{
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <p13_3_member_reads_earlier_member_Pair as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<p13_3_member_reads_earlier_member_Pair> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for p13_3_member_reads_earlier_member_Pair {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <p13_3_member_reads_earlier_member_Pair as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<p13_3_member_reads_earlier_member_Pair> for RvalueRefUnsafe<i32> {}
 pub unsafe fn test_0() {
     object_unsafe!(pair, p13_3_member_reads_earlier_member_Pair, (i32,), (5,));
     assert!(((pair.first) == (5)));

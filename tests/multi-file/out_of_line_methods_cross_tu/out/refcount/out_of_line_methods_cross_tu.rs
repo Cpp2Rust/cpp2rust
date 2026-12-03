@@ -19,6 +19,8 @@ use std::rc::{Rc, Weak};
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -29,7 +31,10 @@ impl S {
         return this.with(|__s| __s.v);
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
+)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]
@@ -49,7 +54,9 @@ pub trait Base {
     DefaultInitializable,
     Copyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Derived {
     #[offset(8)]
@@ -66,7 +73,9 @@ pub struct Derived {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -110,56 +119,12 @@ impl ConstructibleFrom<(i32,)> for S {
     }
 }
 impl ConvertibleTo<S> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for S {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <S as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<S> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for S {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <S as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<S> for RvalueRef<i32> {}
 impl ConstructibleFrom<(i32,)> for M {
     fn constructor(this: Ptr<Self>, (mut x,): (i32,)) {
         field!(this, v).write(x);
     }
 }
 impl ConvertibleTo<M> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for M {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <M as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<M> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for M {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <M as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<M> for RvalueRef<i32> {}
 impl ConstructibleFrom<(RvalueRef<Self>,)> for M {
     fn constructor(this: Ptr<Self>, (_a0,): (RvalueRef<M>,)) {
         let _a0 = _a0.as_pointer();
@@ -182,28 +147,6 @@ impl ConstructibleFrom<(i32,)> for Derived {
     }
 }
 impl ConvertibleTo<Derived> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Derived {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Derived as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Derived> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Derived {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Derived as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Derived> for RvalueRef<i32> {}
 impl Destructible for S {
     fn destroy(this: Ptr<Self>) {}
 }

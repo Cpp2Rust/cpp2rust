@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Level0_Level1_1_Level2_1_Level3_1 {
     pub x1: i32,
 }
@@ -30,7 +32,9 @@ pub struct Level0_Level1_1_Level2_1_Level3_1 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Level0_Level1_1_Level2_1_Level3_2 {
     pub x1: i32,
     pub x2: i32,
@@ -45,7 +49,9 @@ pub struct Level0_Level1_1_Level2_1_Level3_2 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Level0_Level1_1_Level2_1 {
     pub x1: i32,
 }
@@ -59,7 +65,9 @@ pub struct Level0_Level1_1_Level2_1 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Level0_Level1_1 {
     pub x1: i32,
 }
@@ -73,7 +81,9 @@ pub struct Level0_Level1_1 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Level0_Level1_2 {
     pub x1: i32,
     pub x2: i32,
@@ -88,7 +98,9 @@ pub struct Level0_Level1_2 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Level0 {}
 pub fn main() {
     unsafe {

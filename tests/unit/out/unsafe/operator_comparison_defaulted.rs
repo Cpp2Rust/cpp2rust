@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Eq {
     pub a: i32,
     pub b: i32,
@@ -31,7 +33,9 @@ pub struct Eq {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Cmp {
     pub a: i32,
     pub b: i32,
@@ -82,7 +86,9 @@ impl std::cmp::Eq for Cmp {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Both {
     pub a: i32,
 }
@@ -125,7 +131,9 @@ impl std::cmp::Eq for Both {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct OrdOnly {
     pub a: i32,
 }
@@ -169,7 +177,9 @@ impl std::cmp::Eq for OrdOnly {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Inner {
     pub x: i32,
 }
@@ -213,7 +223,9 @@ impl std::cmp::Eq for Inner {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Outer {
     pub i: Inner,
     pub y: i32,
@@ -267,7 +279,9 @@ impl std::cmp::Eq for Outer {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Secondary {
     pub a: i32,
 }
@@ -318,7 +332,9 @@ impl std::cmp::Eq for Secondary {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct PtrMember {
     pub p: *mut i32,
 }

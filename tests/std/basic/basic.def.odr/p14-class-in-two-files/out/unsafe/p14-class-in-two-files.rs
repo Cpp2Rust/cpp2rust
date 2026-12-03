@@ -20,6 +20,8 @@ pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
     SwappableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -73,6 +75,8 @@ impl DestructibleUnsafe for LifetimeTracked {
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
 pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }
@@ -117,7 +121,9 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct HasInlineMembers {}
 impl HasInlineMembers {
     pub unsafe fn instance() -> *mut LifetimeTracked {

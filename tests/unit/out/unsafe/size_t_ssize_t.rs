@@ -37,12 +37,10 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __first = src.as_mut_ptr();
         let mut __out = (dst.as_mut_ptr() as *mut usize).cast::<u64>();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_0) {
-            object_unsafe!(
-                __value,
-                u64,
-                (LvalueRefUnsafe<Const<i32>>,),
-                (LvalueRefUnsafe::<Const<i32>>::bind(__first.iter_deref()),)
-            );
+            object_unsafe!(__value, u64, |__this| ConversionsUnsafe::convert(
+                __this,
+                overload::Arg::lvalue_unsafe(__first.iter_deref())
+            ));
             MoveAssignableUnsafe::move_assign(
                 __out.iter_deref(),
                 RvalueRefUnsafe::<u64>::bind(&raw mut __value),
@@ -95,18 +93,14 @@ pub unsafe fn size_t_in_rules_3() {
     assert!(((*p.get_mut::<0>()) == (1_u64)));
     let mut p2: (u64, u64) = match ((&mut (3, 4) as *mut (i32, i32)),) {
         (__tmp_2,) => {
-            object_unsafe!(
-                __first,
-                u64,
-                (RvalueRefUnsafe<i32>,),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_2).0),)
-            );
-            object_unsafe!(
-                __second,
-                u64,
-                (RvalueRefUnsafe<i32>,),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_2).1),)
-            );
+            object_unsafe!(__first, u64, |__this| ConversionsUnsafe::construct(
+                __this,
+                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_2).0)]
+            ));
+            object_unsafe!(__second, u64, |__this| ConversionsUnsafe::construct(
+                __this,
+                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_2).1)]
+            ));
             (
                 move_constructed_unsafe(&raw mut __first),
                 move_constructed_unsafe(&raw mut __second),
@@ -115,36 +109,28 @@ pub unsafe fn size_t_in_rules_3() {
     };
     let mut pi: (i32, i32) = (5, 6);
     let mut p3: (u64, u64) = {
-        object_unsafe!(
-            __first,
-            u64,
-            (LvalueRefUnsafe<Const<i32>>,),
-            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const pi.0),)
-        );
-        object_unsafe!(
-            __second,
-            u64,
-            (LvalueRefUnsafe<Const<i32>>,),
-            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const pi.1),)
-        );
+        object_unsafe!(__first, u64, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const pi.0)]
+        ));
+        object_unsafe!(__second, u64, |__this| ConversionsUnsafe::construct(
+            __this,
+            &[overload::Arg::const_lvalue_unsafe(&raw const pi.1)]
+        ));
         (
             move_constructed_unsafe(&raw mut __first),
             move_constructed_unsafe(&raw mut __second),
         )
     };
     {
-        object_unsafe!(
-            __first,
-            u64,
-            (LvalueRefUnsafe<Const<i32>>,),
-            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const pi.0),)
-        );
-        object_unsafe!(
-            __second,
-            u64,
-            (LvalueRefUnsafe<Const<i32>>,),
-            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const pi.1),)
-        );
+        object_unsafe!(__first, u64, |__this| ConversionsUnsafe::convert(
+            __this,
+            overload::Arg::const_lvalue_unsafe(&raw const pi.0)
+        ));
+        object_unsafe!(__second, u64, |__this| ConversionsUnsafe::convert(
+            __this,
+            overload::Arg::const_lvalue_unsafe(&raw const pi.1)
+        ));
         MoveAssignableUnsafe::move_assign(
             &raw mut p.0,
             RvalueRefUnsafe::<u64>::bind(&raw mut __first),
@@ -156,18 +142,14 @@ pub unsafe fn size_t_in_rules_3() {
     };
     match ((&mut (7, 8) as *mut (i32, i32)),) {
         (__tmp_3,) => {
-            object_unsafe!(
-                __first,
-                u64,
-                (RvalueRefUnsafe<i32>,),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_3).0),)
-            );
-            object_unsafe!(
-                __second,
-                u64,
-                (RvalueRefUnsafe<i32>,),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_3).1),)
-            );
+            object_unsafe!(__first, u64, |__this| ConversionsUnsafe::convert(
+                __this,
+                overload::Arg::rvalue_unsafe(&raw mut (*__tmp_3).0)
+            ));
+            object_unsafe!(__second, u64, |__this| ConversionsUnsafe::convert(
+                __this,
+                overload::Arg::rvalue_unsafe(&raw mut (*__tmp_3).1)
+            ));
             MoveAssignableUnsafe::move_assign(
                 &raw mut p.0,
                 RvalueRefUnsafe::<u64>::bind(&raw mut __first),
@@ -224,9 +206,9 @@ pub unsafe fn size_t_in_rules_3() {
         let mut __it = src.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_6) {
             __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::constructor(
+            ConversionsUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
             );
             __it.iter_inc();
         }

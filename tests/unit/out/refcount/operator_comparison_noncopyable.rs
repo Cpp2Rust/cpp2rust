@@ -13,6 +13,9 @@ pub fn operator_lt_0(x: Ptr<S>, y: Ptr<S>) -> bool {
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
 )]
 #[memberwise(move_constructor)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -24,28 +27,6 @@ impl ConstructibleFrom<(i32,)> for S {
     }
 }
 impl ConvertibleTo<S> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for S {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <S as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<S> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for S {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <S as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<S> for RvalueRef<i32> {}
 impl CppLess for S {
     fn less(x: Ptr<Self>, y: Ptr<Self>) -> bool {
         operator_lt_0(x.clone(), y.clone())

@@ -22,6 +22,9 @@ thread_local!(
     Default,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct Counted {
     #[offset(0)]
@@ -33,28 +36,6 @@ impl ConstructibleFrom<(i32,)> for Counted {
     }
 }
 impl ConvertibleTo<Counted> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Counted {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Counted as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Counted> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Counted {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Counted as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Counted> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Counted {
     fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Counted>>,)) {
         let o = o.as_pointer();
@@ -68,6 +49,8 @@ impl ConvertibleTo<Counted> for LvalueRef<Const<Counted>> {}
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, MoveAssignable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct NonConst {
     #[offset(0)]
@@ -92,17 +75,6 @@ impl ConstructibleFrom<(LvalueRef<Const<NonConst>>,)> for NonConst {
     }
 }
 impl ConvertibleTo<NonConst> for LvalueRef<Const<NonConst>> {}
-impl ConstructibleFrom<(RvalueRef<NonConst>,)> for NonConst {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<NonConst>,)) {
-        {
-            <NonConst as ConstructibleFrom<(LvalueRef<Const<NonConst>>,)>>::constructor(
-                this,
-                (src.into(),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<NonConst> for RvalueRef<NonConst> {}
 impl Default for NonConst {
     fn default() -> Self {
         {
@@ -127,6 +99,9 @@ impl Default for NonConst {
     Default,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct Ignored {
     #[offset(0)]
@@ -138,28 +113,6 @@ impl ConstructibleFrom<(i32,)> for Ignored {
     }
 }
 impl ConvertibleTo<Ignored> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Ignored {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Ignored as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Ignored> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Ignored {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Ignored as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Ignored> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Ignored {
     fn constructor(this: Ptr<Self>, (_a0,): (LvalueRef<Const<Ignored>>,)) {
         let _a0 = _a0.as_pointer();
@@ -173,6 +126,8 @@ impl ConvertibleTo<Ignored> for LvalueRef<Const<Ignored>> {}
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct Holder {
     #[offset(0)]
@@ -199,6 +154,9 @@ impl Default for Holder {
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
 )]
 #[memberwise(move_constructor)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct Box_int_ {
     #[offset(0)]
@@ -210,28 +168,6 @@ impl ConstructibleFrom<(i32,)> for Box_int_ {
     }
 }
 impl ConvertibleTo<Box_int_> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Box_int_ {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Box_int_ as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Box_int_> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Box_int_ {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Box_int_ as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Box_int_> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Box_int_ {
     fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Box_int_>>,)) {
         let o = o.as_pointer();
@@ -244,6 +180,8 @@ impl ConvertibleTo<Box_int_> for LvalueRef<Const<Box_int_>> {}
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Owner {
     #[offset(0)]
@@ -263,6 +201,9 @@ pub struct Owner {
     Default,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct OutOfLine {
     #[offset(0)]
@@ -274,28 +215,6 @@ impl ConstructibleFrom<(i32,)> for OutOfLine {
     }
 }
 impl ConvertibleTo<OutOfLine> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for OutOfLine {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <OutOfLine as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<OutOfLine> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for OutOfLine {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <OutOfLine as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<OutOfLine> for RvalueRef<i32> {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for OutOfLine {
     fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<OutOfLine>>,)) {
         let o = o.as_pointer();
@@ -314,7 +233,9 @@ impl ConvertibleTo<OutOfLine> for LvalueRef<Const<OutOfLine>> {}
     MoveConstructible,
     MoveAssignable,
     Swappable,
+    Conversions,
 )]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct Tracked {
     #[offset(0)]
@@ -366,7 +287,8 @@ pub fn make_3(__return: Ptr<Counted>, mut v: i32) {
     );
     return;
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct SelfPtr {
     #[offset(0)]
@@ -416,11 +338,15 @@ impl Default for SelfPtr {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct EmptyBase {}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Derived {
     #[offset(0)]
@@ -573,11 +499,9 @@ fn main_0() -> i32 {
         while <RandomAccessIterator<Counted>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::constructor(
+            Conversions::construct(
                 __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<Counted>>::bind(
-                    __it.borrow().iter_deref(),
-                ),),
+                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
             );
             __it.borrow_mut().iter_inc();
         }

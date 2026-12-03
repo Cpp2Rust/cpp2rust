@@ -20,6 +20,8 @@ pub unsafe fn unused_param_0(mut x: i32) {}
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct NonTrivial {
     pub data: Vec<i32>,
 }
@@ -46,7 +48,9 @@ pub unsafe fn bump_and_return_4() -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Holder {
     pub field: i32,
 }
@@ -60,6 +64,8 @@ pub struct Holder {
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
 pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }

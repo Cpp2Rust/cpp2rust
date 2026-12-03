@@ -20,7 +20,9 @@ pub const E_C: E = 2;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,
@@ -35,7 +37,9 @@ pub struct Pair {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Wide {
     pub c: libc::c_char,
 }
@@ -49,7 +53,9 @@ pub struct Wide {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Grid {
     pub h: i32,
     pub row: [i32; 3],
@@ -68,6 +74,8 @@ pub struct Grid {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Bag {
     pub n: i32,
     pub items: Vec<i32>,

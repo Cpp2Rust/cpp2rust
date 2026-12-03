@@ -29,6 +29,8 @@ thread_local!(
     Swappable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -104,7 +106,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct HasStaticMember_int_ {}
 thread_local!(
@@ -131,7 +135,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct HasStaticMember_long_ {}
 pub fn main() {

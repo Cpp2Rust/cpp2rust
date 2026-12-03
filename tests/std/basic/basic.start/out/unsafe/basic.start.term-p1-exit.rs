@@ -18,6 +18,9 @@ use std::rc::Rc;
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
+#[constructor(explicit, value(i32))]
 pub struct Tracker {
     pub tag: i32,
 }
@@ -25,26 +28,6 @@ impl ConstructibleFromUnsafe<(i32,)> for Tracker {
     unsafe fn constructor(this: *mut Self, (mut tag,): (i32,)) {
         (&raw mut (*this).tag).write(tag);
         (unsafe { libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag)) });
-    }
-}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Tracker {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <Tracker as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Tracker {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <Tracker as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
     }
 }
 impl DestructibleUnsafe for Tracker {

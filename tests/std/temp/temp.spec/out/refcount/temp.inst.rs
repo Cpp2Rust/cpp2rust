@@ -6,7 +6,22 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(
+    explicit,
+    const_lvalue_ref(p2_reference_does_not_instantiate_Wrapper_int_)
+)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Member {
     #[offset(0)]
@@ -28,20 +43,6 @@ impl ConstructibleFrom<(LvalueRef<Const<p2_reference_does_not_instantiate_Wrappe
         field!(this, value).write(2);
     }
 }
-impl ConstructibleFrom<(RvalueRef<p2_reference_does_not_instantiate_Wrapper_int_>,)>
-    for p2_reference_does_not_instantiate_Member
-{
-    fn constructor(
-        this: Ptr<Self>,
-        (src,): (RvalueRef<p2_reference_does_not_instantiate_Wrapper_int_>,),
-    ) {
-        {
-            <p2_reference_does_not_instantiate_Member as ConstructibleFrom<(
-                LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,
-            )>>::constructor(this, (src.into(),))
-        }
-    }
-}
 impl Default for p2_reference_does_not_instantiate_Member {
     fn default() -> Self {
         { p2_reference_does_not_instantiate_Member { value: 1 } }
@@ -49,6 +50,8 @@ impl Default for p2_reference_does_not_instantiate_Member {
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Default)]
 #[memberwise(move_constructor)]
+#[derive(Conversions)]
+#[conversions(move)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Holder {
     #[offset(0)]
@@ -80,4 +83,22 @@ fn main_0() -> i32 {
 #[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg)]
 #[byte_size(1)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;
+impl libcc2rs::overload::Conversions for p2_reference_does_not_instantiate_Wrapper_int_ {
+    fn table() -> libcc2rs::overload::Table<AnyPtr> {
+        libcc2rs::overload::Table {
+            id: ::std::any::TypeId::of::<p2_reference_does_not_instantiate_Wrapper_int_>(),
+            name: "p2_reference_does_not_instantiate_Wrapper_int_",
+            arithmetic: None,
+            storage: || Ptr::alloc(p2_reference_does_not_instantiate_Wrapper_int_).to_any(),
+            release: |ptr| {
+                ptr.downcast::<p2_reference_does_not_instantiate_Wrapper_int_>()
+                    .delete()
+            },
+            copy: |_, _| {},
+            move_from: |_, _| {},
+            constructors: vec![],
+            conversion_functions: vec![],
+        }
+    }
+}
 pub fn __cpp2rust_init_globals() {}

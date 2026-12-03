@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Static {}
 impl Static {
@@ -36,7 +38,11 @@ impl Static {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[conversion_function(i32, const_lvalue_ref)]
+#[conversion_function(bool, const_lvalue_ref, explicit)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -87,7 +93,7 @@ fn main_0() -> i32 {
     let mut i: i32 = {
         let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
         S::conversion_function(
-            LvalueRef::bind(s.as_pointer()),
+            <LvalueRef<Const<S>>>::bind(s.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -97,7 +103,7 @@ fn main_0() -> i32 {
         (({
             let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
             S::conversion_function(
-                LvalueRef::bind(s.as_pointer()),
+                <LvalueRef<Const<S>>>::bind(s.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -107,7 +113,7 @@ fn main_0() -> i32 {
     if {
         let __v: Value<bool> = Rc::new(RefCell::new(false));
         S::conversion_function(
-            LvalueRef::bind(s.as_pointer()),
+            <LvalueRef<Const<S>>>::bind(s.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -115,7 +121,7 @@ fn main_0() -> i32 {
         assert!({
             let __v: Value<bool> = Rc::new(RefCell::new(false));
             S::conversion_function(
-                LvalueRef::bind(s.as_pointer()),
+                <LvalueRef<Const<S>>>::bind(s.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -127,7 +133,7 @@ fn main_0() -> i32 {
     assert!({
         let __v: Value<bool> = Rc::new(RefCell::new(false));
         S::conversion_function(
-            LvalueRef::bind(s.as_pointer()),
+            <LvalueRef<Const<S>>>::bind(s.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -136,7 +142,7 @@ fn main_0() -> i32 {
         !({
             let __v: Value<bool> = Rc::new(RefCell::new(false));
             S::conversion_function(
-                LvalueRef::bind(z.as_pointer()),
+                <LvalueRef<Const<S>>>::bind(z.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -146,14 +152,14 @@ fn main_0() -> i32 {
         ({
             let __v: Value<bool> = Rc::new(RefCell::new(false));
             S::conversion_function(
-                LvalueRef::bind(s.as_pointer()),
+                <LvalueRef<Const<S>>>::bind(s.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }) && (!({
             let __v: Value<bool> = Rc::new(RefCell::new(false));
             S::conversion_function(
-                LvalueRef::bind(z.as_pointer()),
+                <LvalueRef<Const<S>>>::bind(z.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

@@ -16,7 +16,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Handler {
     #[offset(0)]
@@ -42,7 +44,9 @@ pub fn negate_1(mut x: i32) -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct S {}
 impl S {
@@ -56,7 +60,11 @@ impl S {
         return (x + 3);
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
+)]
+#[conversions(move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
@@ -73,28 +81,6 @@ impl ConstructibleFrom<(i32,)> for MoveOnly {
     }
 }
 impl ConvertibleTo<MoveOnly> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for MoveOnly {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <MoveOnly as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<MoveOnly> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for MoveOnly {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <MoveOnly as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<MoveOnly> for RvalueRef<i32> {}
 impl ConstructibleFrom<(RvalueRef<Self>,)> for MoveOnly {
     fn constructor(this: Ptr<Self>, (x,): (RvalueRef<MoveOnly>,)) {
         let x = x.as_pointer();

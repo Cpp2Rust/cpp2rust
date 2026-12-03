@@ -34,9 +34,9 @@ unsafe fn main_0() -> i32 {
         let mut __it = __tmp_0;
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1) {
             __v.push(ZeroInitializationUnsafe::zero_init());
-            ConstructibleFromUnsafe::constructor(
+            ConversionsUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
             );
             __it.iter_inc();
         }

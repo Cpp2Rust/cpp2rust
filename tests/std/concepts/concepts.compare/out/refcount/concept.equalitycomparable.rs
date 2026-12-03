@@ -20,7 +20,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_3_not_equal_Meters {
     #[offset(0)]
@@ -55,7 +57,9 @@ pub fn test_1() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_2_reversed_operands_Meters {
     #[offset(0)]
@@ -100,7 +104,9 @@ pub fn test_2() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_different_types_Meters {
     #[offset(0)]

@@ -25,7 +25,9 @@ pub fn inc_1(r: Ptr<i32>) {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -75,7 +77,9 @@ pub trait Shape {
     FnPtrArg,
     DefaultInitializable,
     Copyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Square {
     #[offset(8)]

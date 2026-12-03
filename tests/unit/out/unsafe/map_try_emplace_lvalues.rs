@@ -9,7 +9,17 @@ use std::rc::Rc;
 pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut visits_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(lvalue_ref(i32), value(i32))]
 pub struct Item {
     pub value: i32,
 }
@@ -50,7 +60,16 @@ pub unsafe fn place_3(n: *mut i32) -> *mut i32 {
 pub static mut temporary_calls_4: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
 pub struct Temporary {
     pub n: i32,
     pub data: [i32; 2],
@@ -75,8 +94,16 @@ impl Default for Temporary {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Nested {
     pub inner: Temporary,
 }
@@ -104,6 +131,8 @@ pub unsafe fn make_nested_6() -> Nested {
     FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
 pub struct Owner {
     pub ptr: Option<Box<Temporary>>,
 }
@@ -136,7 +165,7 @@ impl Default for Owner {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
 pub struct Noncopy {
     pub n: i32,
 }
@@ -151,7 +180,17 @@ impl Default for Noncopy {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(const_lvalue_ref(i32))]
 pub struct Held {
     pub ptr: *const i32,
 }
@@ -167,17 +206,6 @@ impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Held {
     }
 }
 impl ConvertibleToUnsafe<Held> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Held {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <Held as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)>>::constructor(
-                this,
-                (src.into(),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Held> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(*const [i32; 2], i32)> for Held {
     unsafe fn constructor(this: *mut Self, (n, mut _a1): (*const [i32; 2], i32)) {
         (&raw mut (*this).ptr).write((*n).as_ptr());

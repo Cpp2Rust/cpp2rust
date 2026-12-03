@@ -19,6 +19,9 @@ use std::rc::{Rc, Weak};
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(explicit, value(i32))]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]
@@ -28,26 +31,6 @@ impl ConstructibleFrom<(i32,)> for Tracker {
     fn constructor(this: Ptr<Self>, (mut tag,): (i32,)) {
         field!(this, tag).write(tag);
         printf!(b"construct %d\n", tag);
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Tracker {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Tracker as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Tracker {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Tracker as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
     }
 }
 impl Destructible for Tracker {

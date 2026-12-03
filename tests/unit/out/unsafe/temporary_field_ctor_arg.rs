@@ -19,6 +19,8 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Outer {
     pub values: Vec<i32>,
 }
@@ -43,7 +45,9 @@ pub unsafe fn make_0(__return: *mut Outer) {
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct H {
     pub last: i32,
 }
@@ -54,17 +58,6 @@ impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Vec<i32>>>,)> for H {
     }
 }
 impl ConvertibleToUnsafe<H> for LvalueRefUnsafe<Const<Vec<i32>>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Vec<i32>>,)> for H {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Vec<i32>>,)) {
-        unsafe {
-            <H as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Vec<i32>>>,)>>::constructor(
-                this,
-                (src.into(),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<H> for RvalueRefUnsafe<Vec<i32>> {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

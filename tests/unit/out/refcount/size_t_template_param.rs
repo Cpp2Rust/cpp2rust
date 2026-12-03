@@ -21,7 +21,10 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(Ptr< u64 > ))]
 #[byte_size(8)]
 pub struct PtrCtor_unsigned_long_ {
     #[offset(0)]
@@ -33,28 +36,6 @@ impl ConstructibleFrom<(Ptr<u64>,)> for PtrCtor_unsigned_long_ {
     }
 }
 impl ConvertibleTo<PtrCtor_unsigned_long_> for Ptr<u64> {}
-impl ConstructibleFrom<(LvalueRef<Const<Ptr<u64>>>,)> for PtrCtor_unsigned_long_ {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Ptr<u64>>>,)) {
-        {
-            <PtrCtor_unsigned_long_ as ConstructibleFrom<(Ptr<u64>,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<PtrCtor_unsigned_long_> for LvalueRef<Const<Ptr<u64>>> {}
-impl ConstructibleFrom<(RvalueRef<Ptr<u64>>,)> for PtrCtor_unsigned_long_ {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Ptr<u64>>,)) {
-        {
-            <PtrCtor_unsigned_long_ as ConstructibleFrom<(Ptr<u64>,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<PtrCtor_unsigned_long_> for RvalueRef<Ptr<u64>> {}
 #[derive(
     Copy,
     Clone,
@@ -66,7 +47,10 @@ impl ConvertibleTo<PtrCtor_unsigned_long_> for RvalueRef<Ptr<u64>> {}
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(const_lvalue_ref(u64))]
 #[byte_size(8)]
 pub struct RefCtor_unsigned_long_ {
     #[offset(0)]
@@ -79,17 +63,6 @@ impl ConstructibleFrom<(LvalueRef<Const<u64>>,)> for RefCtor_unsigned_long_ {
     }
 }
 impl ConvertibleTo<RefCtor_unsigned_long_> for LvalueRef<Const<u64>> {}
-impl ConstructibleFrom<(RvalueRef<u64>,)> for RefCtor_unsigned_long_ {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<u64>,)) {
-        {
-            <RefCtor_unsigned_long_ as ConstructibleFrom<(LvalueRef<Const<u64>>,)>>::constructor(
-                this,
-                (src.into(),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<RefCtor_unsigned_long_> for RvalueRef<u64> {}
 pub fn neg_ll_1() -> i64 {
     return -9000000_i64;
 }

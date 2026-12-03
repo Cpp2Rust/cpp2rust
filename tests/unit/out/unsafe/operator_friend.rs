@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Defaulted {
     pub a: i32,
     pub b: i32,
@@ -43,7 +45,9 @@ pub unsafe fn operator_cmp_0(
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct DefaultedOrd {
     pub a: i32,
 }
@@ -83,7 +87,9 @@ pub unsafe fn operator_add_2(x: *const Inline, y: *const Inline) -> Inline {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Inline {
     pub a: i32,
 }
@@ -123,7 +129,9 @@ impl std::cmp::Eq for Inline {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct OutOfLine {
     pub a: i32,
 }
@@ -140,7 +148,9 @@ pub unsafe fn operator_lt_3(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Tmpl_int_ {
     pub v: i32,
 }
@@ -180,7 +190,9 @@ impl std::cmp::Eq for Tmpl_int_ {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Tmpl_long_ {
     pub v: i64,
 }
@@ -194,7 +206,9 @@ pub struct Tmpl_long_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }

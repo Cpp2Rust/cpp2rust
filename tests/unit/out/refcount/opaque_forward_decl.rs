@@ -39,4 +39,19 @@ fn main_0() -> i32 {
 #[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg)]
 #[byte_size(1)]
 pub struct opaque;
+impl libcc2rs::overload::Conversions for opaque {
+    fn table() -> libcc2rs::overload::Table<AnyPtr> {
+        libcc2rs::overload::Table {
+            id: ::std::any::TypeId::of::<opaque>(),
+            name: "opaque",
+            arithmetic: None,
+            storage: || Ptr::alloc(opaque).to_any(),
+            release: |ptr| ptr.downcast::<opaque>().delete(),
+            copy: |_, _| {},
+            move_from: |_, _| {},
+            constructors: vec![],
+            conversion_functions: vec![],
+        }
+    }
+}
 pub fn __cpp2rust_init_globals() {}

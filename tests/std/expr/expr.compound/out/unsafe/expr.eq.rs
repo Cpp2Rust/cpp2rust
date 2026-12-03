@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p4_1_both_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -37,7 +39,9 @@ pub unsafe fn test_0() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p4_2_one_null_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -85,7 +89,9 @@ pub unsafe fn test_2() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p4_6_data_members_HasTwoInts {
     pub first: i32,
     pub second: i32,

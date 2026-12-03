@@ -16,7 +16,17 @@ pub unsafe fn inc_2(x: *mut i32) {
     (*x).postfix_inc();
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32), value(i32))]
 pub struct Point {
     pub x: i32,
     pub y: i32,
@@ -418,18 +428,14 @@ unsafe fn main_0() -> i32 {
     assert!((((*not_inserted.0.iter_deref()).1) == (2)));
     m3.emplace(match ((&mut (4, 5) as *mut (i32, i32)),) {
         (__tmp_27,) => {
-            object_unsafe!(
-                __first,
-                i32,
-                (RvalueRefUnsafe<i32>,),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_27).0),)
-            );
-            object_unsafe!(
-                __second,
-                i32,
-                (RvalueRefUnsafe<i32>,),
-                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_27).1),)
-            );
+            object_unsafe!(__first, i32, |__this| ConversionsUnsafe::construct(
+                __this,
+                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_27).0)]
+            ));
+            object_unsafe!(__second, i32, |__this| ConversionsUnsafe::construct(
+                __this,
+                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_27).1)]
+            ));
             (
                 move_constructed_unsafe(&raw mut __first),
                 move_constructed_unsafe(&raw mut __second),

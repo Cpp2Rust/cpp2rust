@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p3_arrow_star_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -49,7 +51,9 @@ pub unsafe fn test_0() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
 }
@@ -92,7 +96,9 @@ pub unsafe fn test_7() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub first: i32,
     pub second: i32,
@@ -127,7 +133,9 @@ pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new
     TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
     for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves
@@ -171,6 +179,8 @@ impl ConvertibleToUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves
     Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }

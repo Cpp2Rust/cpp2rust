@@ -22,7 +22,9 @@ pub const anon_1_SECOND_B: anon_1 = 1;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct S {
     pub a: i32,
 }
@@ -42,7 +44,9 @@ pub const anon_2_FIELD_B: anon_2 = 1;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct WithAnonField {
     pub a: i32,
     pub field: anon_2,

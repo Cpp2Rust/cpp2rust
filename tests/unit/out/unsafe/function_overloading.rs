@@ -31,7 +31,9 @@ pub unsafe fn bar_4(x: *mut i32) -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Foo {}
 impl Foo {
     pub unsafe fn foo_1(this: *const Self) {}

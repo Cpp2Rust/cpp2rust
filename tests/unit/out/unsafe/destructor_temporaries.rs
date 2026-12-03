@@ -20,6 +20,8 @@ pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
 pub struct S {
     pub v: i32,
 }
@@ -48,6 +50,8 @@ impl DestructibleUnsafe for S {
     SwappableUnsafe,
 )]
 #[memberwise(move_assign, copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Outer {
     #[destroy]
     pub inner: S,

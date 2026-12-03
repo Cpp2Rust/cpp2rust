@@ -26,7 +26,9 @@ pub fn bar_2(x: Ptr<i32>) -> Ptr<i32> {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct X1 {
     #[offset(0)]
@@ -42,7 +44,9 @@ pub struct X1 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct X2 {
     #[offset(0)]
@@ -64,7 +68,9 @@ impl X2 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct X3 {
     #[offset(0)]
@@ -86,7 +92,9 @@ impl X3 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct X4 {
     #[offset(0)]

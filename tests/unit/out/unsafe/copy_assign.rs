@@ -16,7 +16,10 @@ pub static mut assigns_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     MoveAssignableUnsafe,
     SwappableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy)]
+#[constructor(value(i32), value(i32))]
 pub struct Partial {
     pub v: i32,
     pub keep: i32,
@@ -49,8 +52,16 @@ impl CopyAssignableUnsafe for Partial {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    CopyableUnsafe,
+    ConversionsUnsafe,
 )]
+#[conversions(copy)]
 pub struct NonConstAssign {
     pub mark: i32,
 }
@@ -96,7 +107,9 @@ impl Default for NonConstAssign {
     DestructibleUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
+    ConversionsUnsafe,
 )]
+#[conversions(copy)]
 pub struct RefQualified {
     pub mark: i32,
 }
@@ -136,6 +149,8 @@ impl Default for RefQualified {
     Default,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Holder {
     pub p: Partial,
     pub arr: [Partial; 2],
@@ -153,6 +168,9 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     Default,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
+#[constructor(value(i32))]
 pub struct CopyCounted {
     pub v: i32,
 }
@@ -162,28 +180,6 @@ impl ConstructibleFromUnsafe<(i32,)> for CopyCounted {
     }
 }
 impl ConvertibleToUnsafe<CopyCounted> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for CopyCounted {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <CopyCounted as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<CopyCounted> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for CopyCounted {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <CopyCounted as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<CopyCounted> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for CopyCounted {
     unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<CopyCounted>>,)) {
         let o = (o.as_ptr() as *const CopyCounted);
@@ -203,6 +199,8 @@ impl ConvertibleToUnsafe<CopyCounted> for LvalueRefUnsafe<Const<CopyCounted>> {}
     Default,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct HasCopyCounted {
     pub c: CopyCounted,
     pub arr: [CopyCounted; 2],
@@ -217,7 +215,9 @@ pub struct HasCopyCounted {
     CopyConstructibleUnsafe,
     MovableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy)]
 pub struct ExplicitOperatorCall {
     pub w: Vec<i32>,
 }
@@ -247,7 +247,10 @@ pub static mut swap_copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     MoveConstructibleUnsafe,
     SwappableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy)]
+#[constructor(value(i32))]
 pub struct Swapped {
     pub v: i32,
 }
@@ -265,28 +268,6 @@ impl ConstructibleFromUnsafe<(i32,)> for Swapped {
     }
 }
 impl ConvertibleToUnsafe<Swapped> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)> for Swapped {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <Swapped as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Swapped> for LvalueRefUnsafe<Const<i32>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)> for Swapped {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <Swapped as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
-    }
-}
-impl ConvertibleToUnsafe<Swapped> for RvalueRefUnsafe<i32> {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Swapped {
     unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<Swapped>>,)) {
         let o = (o.as_ptr() as *const Swapped);
@@ -328,6 +309,8 @@ impl MoveAssignableUnsafe for Swapped {
     Default,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct HoldsSwapped {
     pub s: Swapped,
 }
@@ -342,7 +325,9 @@ pub struct HoldsSwapped {
     CopyConstructibleUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
+    ConversionsUnsafe,
 )]
+#[conversions(copy)]
 pub struct VoidAssign {
     pub x: i32,
 }
@@ -393,6 +378,8 @@ impl Default for VoidAssign {
     Default,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct HoldsVoidAssign {
     pub v: VoidAssign,
 }

@@ -22,6 +22,9 @@ thread_local!(
     Default,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(value(i32), value(i32))]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]

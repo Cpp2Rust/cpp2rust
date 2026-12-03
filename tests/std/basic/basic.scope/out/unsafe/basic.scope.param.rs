@@ -16,7 +16,10 @@ use std::rc::Rc;
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub amount: i32,
 }
@@ -37,32 +40,6 @@ impl ConstructibleFromUnsafe<(i32,)>
 }
 impl ConvertibleToUnsafe<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
     for i32
-{
-}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<i32>>,)>
-    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
-{
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<i32>>,)) {
-        unsafe {
-            <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter as ConstructibleFromUnsafe<(i32 ,)>>::constructor(this, (copy_constructed_unsafe(src.as_const_ptr()),))
-        }
-    }
-}
-impl ConvertibleToUnsafe<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
-    for LvalueRefUnsafe<Const<i32>>
-{
-}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<i32>,)>
-    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
-{
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<i32>,)) {
-        unsafe {
-            <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter as ConstructibleFromUnsafe<(i32 ,)>>::constructor(this, (move_constructed_unsafe(src.as_ptr()),))
-        }
-    }
-}
-impl ConvertibleToUnsafe<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
-    for RvalueRefUnsafe<i32>
 {
 }
 pub unsafe fn test_0() {

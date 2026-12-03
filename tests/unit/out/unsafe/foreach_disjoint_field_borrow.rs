@@ -19,6 +19,8 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct S {
     pub v: Vec<i32>,
     pub a: i32,

@@ -15,7 +15,10 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(16)]
 pub struct p1_default_member_initializer_names_object_Holder {
     #[offset(0)]
@@ -33,24 +36,6 @@ impl ConstructibleFrom<(i32,)> for p1_default_member_initializer_names_object_Ho
     }
 }
 impl ConvertibleTo<p1_default_member_initializer_names_object_Holder> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)>
-    for p1_default_member_initializer_names_object_Holder
-{
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p1_default_member_initializer_names_object_Holder as ConstructibleFrom<(i32 ,)>>::constructor(this, (copy_constructed(src.as_pointer()),))
-        }
-    }
-}
-impl ConvertibleTo<p1_default_member_initializer_names_object_Holder> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_default_member_initializer_names_object_Holder {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p1_default_member_initializer_names_object_Holder as ConstructibleFrom<(i32 ,)>>::constructor(this, (move_constructed(&src.as_pointer()),))
-        }
-    }
-}
-impl ConvertibleTo<p1_default_member_initializer_names_object_Holder> for RvalueRef<i32> {}
 impl Default for p1_default_member_initializer_names_object_Holder {
     fn default() -> Self {
         { <p1_default_member_initializer_names_object_Holder>::zero_init() }
@@ -75,7 +60,10 @@ pub fn test_0() {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(16)]
 pub struct p1_mem_initializer_names_object_Holder {
     #[offset(0)]
@@ -96,28 +84,6 @@ impl ConstructibleFrom<(i32,)> for p1_mem_initializer_names_object_Holder {
     }
 }
 impl ConvertibleTo<p1_mem_initializer_names_object_Holder> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p1_mem_initializer_names_object_Holder {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p1_mem_initializer_names_object_Holder as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p1_mem_initializer_names_object_Holder> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_mem_initializer_names_object_Holder {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p1_mem_initializer_names_object_Holder as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<p1_mem_initializer_names_object_Holder> for RvalueRef<i32> {}
 pub fn test_1() {
     object!(holder, p1_mem_initializer_names_object_Holder, (i32,), (4,));
     assert!(({ (*holder.borrow()).value } == 5));
@@ -132,7 +98,9 @@ pub fn test_1() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct p1_this_is_a_copy_of_the_pointer_Node {
     #[offset(0)]

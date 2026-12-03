@@ -15,7 +15,19 @@ pub fn bar_1(x: Ptr<u32>) {
 pub fn inc_2(x: Ptr<i32>) {
     x.with_mut(|__v| __v.postfix_inc());
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(value(i32), value(i32))]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -690,22 +702,18 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_58,) => {
-                    object!(
-                        __first,
-                        i32,
-                        (RvalueRef<i32>,),
-                        (RvalueRef::<i32>::bind(
+                    object!(__first, i32, |__this| Conversions::construct(
+                        __this,
+                        &[overload::Arg::rvalue(
                             (*__tmp_58.upgrade().deref()).0.as_pointer()
-                        ),)
-                    );
-                    object!(
-                        __second,
-                        i32,
-                        (RvalueRef<i32>,),
-                        (RvalueRef::<i32>::bind(
+                        )]
+                    ));
+                    object!(__second, i32, |__this| Conversions::construct(
+                        __this,
+                        &[overload::Arg::rvalue(
                             (*__tmp_58.upgrade().deref()).1.as_pointer()
-                        ),)
-                    );
+                        )]
+                    ));
                     (
                         Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
                         Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),

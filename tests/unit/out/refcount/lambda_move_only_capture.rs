@@ -6,7 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultConstructible)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultConstructible, Conversions)]
+#[conversions(move)]
+#[constructor(value(i32))]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
@@ -38,28 +40,6 @@ impl ConstructibleFrom<(i32,)> for Owner {
     }
 }
 impl ConvertibleTo<Owner> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Owner {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <Owner as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (copy_constructed(src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Owner> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for Owner {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <Owner as ConstructibleFrom<(i32,)>>::constructor(
-                this,
-                (move_constructed(&src.as_pointer()),),
-            )
-        }
-    }
-}
-impl ConvertibleTo<Owner> for RvalueRef<i32> {}
 impl ConstructibleFrom<(RvalueRef<Self>,)> for Owner {
     fn constructor(this: Ptr<Self>, (o,): (RvalueRef<Owner>,)) {
         let o = o.as_pointer();

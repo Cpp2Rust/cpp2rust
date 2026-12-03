@@ -10,6 +10,9 @@ use std::rc::{Rc, Weak};
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
 )]
 #[memberwise(move_constructor)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     #[offset(0)]
@@ -21,24 +24,6 @@ impl ConstructibleFrom<(i32,)> for p11_defaulted_move_constructor_is_trivial_Mov
     }
 }
 impl ConvertibleTo<p11_defaulted_move_constructor_is_trivial_MoveOnly> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)>
-    for p11_defaulted_move_constructor_is_trivial_MoveOnly
-{
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p11_defaulted_move_constructor_is_trivial_MoveOnly as ConstructibleFrom<(i32 ,)>>::constructor(this, (copy_constructed(src.as_pointer()),))
-        }
-    }
-}
-impl ConvertibleTo<p11_defaulted_move_constructor_is_trivial_MoveOnly> for LvalueRef<Const<i32>> {}
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p11_defaulted_move_constructor_is_trivial_MoveOnly as ConstructibleFrom<(i32 ,)>>::constructor(this, (move_constructed(&src.as_pointer()),))
-        }
-    }
-}
-impl ConvertibleTo<p11_defaulted_move_constructor_is_trivial_MoveOnly> for RvalueRef<i32> {}
 pub fn pass_0(
     object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {

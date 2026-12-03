@@ -22,7 +22,9 @@ pub unsafe fn inc_1(r: *mut i32) {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -68,7 +70,9 @@ pub unsafe trait Shape {
     ZeroInitializationUnsafe,
     DefaultInitializableUnsafe,
     CopyableUnsafe,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Square {
     pub side: i32,
 }

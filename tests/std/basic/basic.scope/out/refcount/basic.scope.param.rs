@@ -17,7 +17,10 @@ use std::rc::{Rc, Weak};
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(value(i32))]
 #[byte_size(4)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     #[offset(0)]
@@ -39,32 +42,6 @@ impl ConstructibleFrom<(i32,)>
     }
 }
 impl ConvertibleTo<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)>
-    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
-{
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<i32>>,)) {
-        {
-            <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter as ConstructibleFrom<(i32 ,)>>::constructor(this, (copy_constructed(src.as_pointer()),))
-        }
-    }
-}
-impl ConvertibleTo<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
-    for LvalueRef<Const<i32>>
-{
-}
-impl ConstructibleFrom<(RvalueRef<i32>,)>
-    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
-{
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<i32>,)) {
-        {
-            <p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter as ConstructibleFrom<(i32 ,)>>::constructor(this, (move_constructed(&src.as_pointer()),))
-        }
-    }
-}
-impl ConvertibleTo<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
-    for RvalueRef<i32>
-{
-}
 pub fn test_0() {
     object!(
         object,

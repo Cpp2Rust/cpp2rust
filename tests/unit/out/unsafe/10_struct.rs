@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct GraphNode {
     pub dst: u32,
     pub next: *mut GraphNode,
@@ -31,7 +33,9 @@ pub struct GraphNode {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Graph {
     pub V: u32,
     pub adj: *mut *mut GraphNode,
@@ -49,7 +53,17 @@ impl Graph {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(explicit, value(*mut i32 ))]
 pub struct Partial {
     pub p: *mut i32,
 }
@@ -61,26 +75,6 @@ impl ConstructibleFromUnsafe<()> for Partial {
 impl ConstructibleFromUnsafe<(*mut i32,)> for Partial {
     unsafe fn constructor(this: *mut Self, (mut q,): (*mut i32,)) {
         (&raw mut (*this).p).write(q);
-    }
-}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<*mut i32>>,)> for Partial {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<*mut i32>>,)) {
-        unsafe {
-            <Partial as ConstructibleFromUnsafe<(*mut i32,)>>::constructor(
-                this,
-                (copy_constructed_unsafe(src.as_const_ptr()),),
-            )
-        }
-    }
-}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<*mut i32>,)> for Partial {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<*mut i32>,)) {
-        unsafe {
-            <Partial as ConstructibleFromUnsafe<(*mut i32,)>>::constructor(
-                this,
-                (move_constructed_unsafe(src.as_ptr()),),
-            )
-        }
     }
 }
 impl Default for Partial {
@@ -102,7 +96,9 @@ impl Default for Partial {
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Declared {}
 #[repr(C)]
 #[derive(
@@ -114,7 +110,9 @@ pub struct Declared {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct S {
     pub i: i32,
     pub d: *mut Declared,
