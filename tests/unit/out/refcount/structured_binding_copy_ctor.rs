@@ -42,8 +42,8 @@ impl CopyConstructible for Counted {
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-pub fn make_counted_1(this: Ptr<Counted>) {
-    Counted::construct(this.clone(), 5, 6);
+pub fn make_counted_1(__return: Ptr<Counted>) {
+    Counted::construct(__return.clone(), 5, 6);
     return;
 }
 pub fn main() {

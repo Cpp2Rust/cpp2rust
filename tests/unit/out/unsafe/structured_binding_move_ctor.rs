@@ -54,8 +54,8 @@ pub struct Holder {
     pub ys: Vec<i32>,
 }
 impl Holder {
-    pub unsafe fn extract(&mut self, this: *mut Holder) {
-        this.write(Holder {
+    pub unsafe fn extract(&mut self, __return: *mut Holder) {
+        __return.write(Holder {
             xs: std::mem::take(&mut self.xs),
             ys: std::mem::take(&mut self.ys),
         });

@@ -60,8 +60,8 @@ impl DefaultConstructible for Outer {
         DefaultConstructible::default_constructor(field_ptr!(this, inner));
     }
 }
-pub fn make_0(this: Ptr<Outer>) {
-    this.write(Outer {
+pub fn make_0(__return: Ptr<Outer>) {
+    __return.write(Outer {
         values: Vec::from([1, 2, 3]),
         inner: Inner {
             values: Vec::from([4, 5, 6]),

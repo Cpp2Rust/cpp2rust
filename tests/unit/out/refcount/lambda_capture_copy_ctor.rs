@@ -99,8 +99,8 @@ fn main_0() -> i32 {
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         }));
                     },
-                    |this: Ptr<Counted>| {
-                        ConstructFrom::construct_from(this.clone(), c.as_pointer());
+                    |__return: Ptr<Counted>| {
+                        ConstructFrom::construct_from(__return.clone(), c.as_pointer());
                         return;
                     }
                 )

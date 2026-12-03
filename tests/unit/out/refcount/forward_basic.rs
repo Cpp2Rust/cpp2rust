@@ -91,12 +91,12 @@ pub fn forward_twice_4(x: Ptr<Tracked>) -> Overload {
 pub fn forward_twice_5(x: Ptr<Tracked>) -> Overload {
     return ({ forward_once_3((x).clone()) });
 }
-pub fn forward_into_ctor_6(this: Ptr<Holder>, x: Ptr<Tracked>) {
-    Holder::construct_1(this.clone(), (x).clone());
+pub fn forward_into_ctor_6(__return: Ptr<Holder>, x: Ptr<Tracked>) {
+    Holder::construct_1(__return.clone(), (x).clone());
     return;
 }
-pub fn forward_into_ctor_7(this: Ptr<Holder>, x: Ptr<Tracked>) {
-    Holder::construct_2(this.clone(), (x).clone());
+pub fn forward_into_ctor_7(__return: Ptr<Holder>, x: Ptr<Tracked>) {
+    Holder::construct_2(__return.clone(), (x).clone());
     return;
 }
 pub fn main() {

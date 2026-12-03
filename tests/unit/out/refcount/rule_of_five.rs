@@ -125,9 +125,9 @@ impl MoveAssignable for Buffer {
         return (this).clone();
     }
 }
-pub fn make_3(this: Ptr<Buffer>, mut size: i32) {
+pub fn make_3(__return: Ptr<Buffer>, mut size: i32) {
     object!(b, Buffer(size));
-    ConstructFrom::construct_from(this.clone(), Moved(b.as_pointer()));
+    ConstructFrom::construct_from(__return.clone(), Moved(b.as_pointer()));
     return;
 }
 pub fn main() {

@@ -121,9 +121,9 @@ impl MoveConstructibleUnsafe for NoexceptMove {
 pub unsafe fn by_value_0(m: *mut MoveOnly) -> i32 {
     return (*m).v;
 }
-pub unsafe fn make_1(this: *mut MoveOnly, mut v: i32) {
+pub unsafe fn make_1(__return: *mut MoveOnly, mut v: i32) {
     object_unsafe!(m, MoveOnly(v));
-    ConstructFromUnsafe::construct_from(&mut *this, Moved(&mut m));
+    ConstructFromUnsafe::construct_from(&mut *__return, Moved(&mut m));
     return;
 }
 pub fn main() {

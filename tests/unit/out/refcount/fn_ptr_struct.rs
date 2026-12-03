@@ -79,12 +79,12 @@ impl MoveConstructible for MoveOnly {
         field!(x, data_).write(0);
     }
 }
-pub fn make_move_only_2(this: Ptr<MoveOnly>) {
-    MoveOnly::construct(this.clone(), 4);
+pub fn make_move_only_2(__return: Ptr<MoveOnly>) {
+    MoveOnly::construct(__return.clone(), 4);
     return;
 }
-pub fn scale_move_only_3(this: Ptr<MoveOnly>, x: Ptr<MoveOnly>) {
-    MoveOnly::construct(this.clone(), (({ MoveOnly::get((x).clone()) }) * 10));
+pub fn scale_move_only_3(__return: Ptr<MoveOnly>, x: Ptr<MoveOnly>) {
+    MoveOnly::construct(__return.clone(), (({ MoveOnly::get((x).clone()) }) * 10));
     return;
 }
 pub fn main() {

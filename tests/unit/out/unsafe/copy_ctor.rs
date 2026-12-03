@@ -209,9 +209,9 @@ pub unsafe fn touch_1(mut t: *const Tracked) {
 pub unsafe fn by_value_2(c: *mut Counted) -> i32 {
     return (*c).v;
 }
-pub unsafe fn make_3(this: *mut Counted, mut v: i32) {
+pub unsafe fn make_3(__return: *mut Counted, mut v: i32) {
     object_unsafe!(c, Counted(v));
-    ConstructFromUnsafe::construct_from(&mut *this, &c);
+    ConstructFromUnsafe::construct_from(&mut *__return, &c);
     return;
 }
 #[repr(C)]

@@ -65,8 +65,8 @@ impl CppEq for Bag {
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }
-pub fn make_5(this: Ptr<Bag>, mut n: i32) {
-    Bag::construct(this.clone(), n);
+pub fn make_5(__return: Ptr<Bag>, mut n: i32) {
+    Bag::construct(__return.clone(), n);
     return;
 }
 pub fn main() {

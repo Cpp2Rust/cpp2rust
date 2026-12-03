@@ -65,12 +65,12 @@ pub struct Outer {
     #[offset(4)]
     pub w: i32,
 }
-pub fn make_2(this: Ptr<S>, mut v: i32) {
-    this.write(S { v: v });
+pub fn make_2(__return: Ptr<S>, mut v: i32) {
+    __return.write(S { v: v });
     return;
 }
-pub fn make_outer_3(this: Ptr<Outer>) {
-    this.write(Outer {
+pub fn make_outer_3(__return: Ptr<Outer>) {
+    __return.write(Outer {
         inner: S { v: 7 },
         w: 8,
     });

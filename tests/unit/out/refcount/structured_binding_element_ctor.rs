@@ -52,8 +52,8 @@ pub struct Two {
     #[byte_size(4)]
     pub b: Elem,
 }
-pub fn make_two_2(this: Ptr<Two>) {
-    this.write(Two {
+pub fn make_two_2(__return: Ptr<Two>) {
+    __return.write(Two {
         a: {
             let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
             Elem::construct(__v.as_pointer(), 1);

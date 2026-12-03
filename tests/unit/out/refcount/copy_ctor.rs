@@ -247,9 +247,9 @@ pub fn touch_1(mut t: Ptr<Tracked>) {
 pub fn by_value_2(c: Ptr<Counted>) -> i32 {
     return c.with(|__s| __s.v);
 }
-pub fn make_3(this: Ptr<Counted>, mut v: i32) {
+pub fn make_3(__return: Ptr<Counted>, mut v: i32) {
     object!(c, Counted(v));
-    ConstructFrom::construct_from(this.clone(), c.as_pointer());
+    ConstructFrom::construct_from(__return.clone(), c.as_pointer());
     return;
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]

@@ -105,11 +105,11 @@ pub struct Pair {
     pub b: Tracked,
 }
 pub unsafe fn forward_pack_into_ctor_8(
-    this: *mut Pair,
+    __return: *mut Pair,
     args_0: *mut Tracked,
     args_1: *mut Tracked,
 ) {
-    Pair::construct(&mut *this, args_0, args_1);
+    Pair::construct(&mut *__return, args_0, args_1);
     return;
 }
 pub fn main() {

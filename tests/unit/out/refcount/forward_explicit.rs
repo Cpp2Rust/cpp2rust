@@ -58,8 +58,8 @@ pub fn chosen_overload_2(_a0: Ptr<i32>) -> Overload {
 pub fn chosen_overload_3(_a0: Ptr<i32>) -> Overload {
     return Overload_kIntRvalueOverload;
 }
-pub fn copy_or_move_into_param_4(this: Ptr<Tracked>, t: Ptr<Tracked>) {
-    ConstructFrom::construct_from(this.clone(), Moved((t).clone()));
+pub fn copy_or_move_into_param_4(__return: Ptr<Tracked>, t: Ptr<Tracked>) {
+    ConstructFrom::construct_from(__return.clone(), Moved((t).clone()));
     return;
 }
 pub fn main() {

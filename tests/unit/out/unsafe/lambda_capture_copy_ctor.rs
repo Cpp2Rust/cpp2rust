@@ -97,8 +97,8 @@ unsafe fn main_0() -> i32 {
                             __v
                         };
                     },
-                    |this: *mut Counted| {
-                        ConstructFromUnsafe::construct_from(&mut *this, &c);
+                    |__return: *mut Counted| {
+                        ConstructFromUnsafe::construct_from(&mut *__return, &c);
                         return;
                     }
                 )

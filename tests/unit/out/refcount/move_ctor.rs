@@ -129,9 +129,9 @@ impl MoveConstructible for NoexceptMove {
 pub fn by_value_0(m: Ptr<MoveOnly>) -> i32 {
     return m.with(|__s| __s.v);
 }
-pub fn make_1(this: Ptr<MoveOnly>, mut v: i32) {
+pub fn make_1(__return: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly(v));
-    ConstructFrom::construct_from(this.clone(), Moved(m.as_pointer()));
+    ConstructFrom::construct_from(__return.clone(), Moved(m.as_pointer()));
     return;
 }
 pub fn main() {

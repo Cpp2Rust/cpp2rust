@@ -72,12 +72,12 @@ impl MoveConstructibleUnsafe for MoveOnly {
         (*x).data_ = 0;
     }
 }
-pub unsafe fn make_move_only_2(this: *mut MoveOnly) {
-    MoveOnly::construct(&mut *this, 4);
+pub unsafe fn make_move_only_2(__return: *mut MoveOnly) {
+    MoveOnly::construct(&mut *__return, 4);
     return;
 }
-pub unsafe fn scale_move_only_3(this: *mut MoveOnly, x: *mut MoveOnly) {
-    MoveOnly::construct(&mut *this, ((unsafe { MoveOnly::get(&(*x)) }) * (10)));
+pub unsafe fn scale_move_only_3(__return: *mut MoveOnly, x: *mut MoveOnly) {
+    MoveOnly::construct(&mut *__return, ((unsafe { MoveOnly::get(&(*x)) }) * (10)));
     return;
 }
 pub fn main() {

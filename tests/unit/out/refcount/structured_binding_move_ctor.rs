@@ -66,8 +66,8 @@ pub struct Holder {
     pub ys: Vec<i32>,
 }
 impl Holder {
-    pub fn extract(this: Ptr<Self>, this: Ptr<Holder>) {
-        this.write(Holder {
+    pub fn extract(this: Ptr<Self>, __return: Ptr<Holder>) {
+        __return.write(Holder {
             xs: field!(this, xs).with_mut(std::mem::take),
             ys: field!(this, ys).with_mut(std::mem::take),
         });

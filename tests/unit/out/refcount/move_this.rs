@@ -31,12 +31,12 @@ impl Chain {
         };
         return (this).clone();
     }
-    pub fn take(this: Ptr<Self>, this: Ptr<Chain>) {
-        ConstructFrom::construct_from(this.clone(), Moved((this).clone()));
+    pub fn take(this: Ptr<Self>, __return: Ptr<Chain>) {
+        ConstructFrom::construct_from(__return.clone(), Moved((this).clone()));
         return;
     }
-    pub fn copy(this: Ptr<Self>, this: Ptr<Chain>) {
-        ConstructFrom::construct_from(this.clone(), (this).clone());
+    pub fn copy(this: Ptr<Self>, __return: Ptr<Chain>) {
+        ConstructFrom::construct_from(__return.clone(), (this).clone());
         return;
     }
     pub fn self_(this: Ptr<Self>) -> Ptr<Chain> {

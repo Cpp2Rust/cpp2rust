@@ -113,8 +113,8 @@ pub struct Pair {
     #[byte_size(12)]
     pub b: Tracked,
 }
-pub fn forward_pack_into_ctor_8(this: Ptr<Pair>, args_0: Ptr<Tracked>, args_1: Ptr<Tracked>) {
-    Pair::construct(this.clone(), (args_0).clone(), (args_1).clone());
+pub fn forward_pack_into_ctor_8(__return: Ptr<Pair>, args_0: Ptr<Tracked>, args_1: Ptr<Tracked>) {
+    Pair::construct(__return.clone(), (args_0).clone(), (args_1).clone());
     return;
 }
 pub fn main() {

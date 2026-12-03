@@ -52,9 +52,9 @@ impl DefaultConstructibleUnsafe for Outer {
         (&raw mut self.name).write([(0 as libc::c_char); 8]);
     }
 }
-pub unsafe fn make_0(this: *mut Outer, calls: *mut i32) {
+pub unsafe fn make_0(__return: *mut Outer, calls: *mut i32) {
     (*calls).prefix_inc();
-    this.write(Outer {
+    __return.write(Outer {
         values: Vec::from([1, 2, 3]),
         inner: Inner {
             values: Vec::from([4, 5, 6]),

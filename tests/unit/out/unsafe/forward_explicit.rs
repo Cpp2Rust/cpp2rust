@@ -55,8 +55,8 @@ pub unsafe fn chosen_overload_2(_a0: *const i32) -> Overload {
 pub unsafe fn chosen_overload_3(_a0: *mut i32) -> Overload {
     return Overload_kIntRvalueOverload;
 }
-pub unsafe fn copy_or_move_into_param_4(this: *mut Tracked, t: *mut Tracked) {
-    ConstructFromUnsafe::construct_from(&mut *this, Moved(t));
+pub unsafe fn copy_or_move_into_param_4(__return: *mut Tracked, t: *mut Tracked) {
+    ConstructFromUnsafe::construct_from(&mut *__return, Moved(t));
     return;
 }
 pub fn main() {

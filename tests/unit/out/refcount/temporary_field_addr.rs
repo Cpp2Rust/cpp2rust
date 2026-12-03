@@ -75,11 +75,11 @@ impl Default for Outer {
         }
     }
 }
-pub fn make_0(this: Ptr<Outer>, calls: Ptr<i32>) {
+pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    this.write(Outer {
+    __return.write(Outer {
         values: Vec::from([1, 2, 3]),
         inner: Inner {
             values: Vec::from([4, 5, 6]),

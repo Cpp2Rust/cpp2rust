@@ -53,12 +53,12 @@ pub struct Outer {
     pub inner: S,
     pub w: i32,
 }
-pub unsafe fn make_2(this: *mut S, mut v: i32) {
-    this.write(S { v: v });
+pub unsafe fn make_2(__return: *mut S, mut v: i32) {
+    __return.write(S { v: v });
     return;
 }
-pub unsafe fn make_outer_3(this: *mut Outer) {
-    this.write(Outer {
+pub unsafe fn make_outer_3(__return: *mut Outer) {
+    __return.write(Outer {
         inner: S { v: 7 },
         w: 8,
     });

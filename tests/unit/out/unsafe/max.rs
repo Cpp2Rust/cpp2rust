@@ -74,8 +74,8 @@ impl std::cmp::Eq for Bag {}
 pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }
-pub unsafe fn make_5(this: *mut Bag, mut n: i32) {
-    Bag::construct(&mut *this, n);
+pub unsafe fn make_5(__return: *mut Bag, mut n: i32) {
+    Bag::construct(&mut *__return, n);
     return;
 }
 pub fn main() {

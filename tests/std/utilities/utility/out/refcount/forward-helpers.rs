@@ -66,12 +66,12 @@ impl Default for p6_forward_like_Holder {
         }
     }
 }
-pub fn take_1(this: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like_Holder>) {
-    ConstructFrom::construct_from(this.clone(), field_ptr!(self_, member));
+pub fn take_1(__return: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like_Holder>) {
+    ConstructFrom::construct_from(__return.clone(), field_ptr!(self_, member));
     return;
 }
-pub fn take_2(this: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like_Holder>) {
-    ConstructFrom::construct_from(this.clone(), Moved(field_ptr!(self_, member)));
+pub fn take_2(__return: Ptr<p6_forward_like_Movable>, self_: Ptr<p6_forward_like_Holder>) {
+    ConstructFrom::construct_from(__return.clone(), Moved(field_ptr!(self_, member)));
     return;
 }
 pub fn test_3() {
@@ -176,12 +176,12 @@ impl Default for p10_forward_in_template_A {
         { <p10_forward_in_template_A>::zero_init() }
     }
 }
-pub fn make_5(this: Ptr<p10_forward_in_template_A>, source: Ptr<p10_forward_in_template_A>) {
-    ConstructFrom::construct_from(this.clone(), (source).clone());
+pub fn make_5(__return: Ptr<p10_forward_in_template_A>, source: Ptr<p10_forward_in_template_A>) {
+    ConstructFrom::construct_from(__return.clone(), (source).clone());
     return;
 }
-pub fn make_6(this: Ptr<p10_forward_in_template_A>, source: Ptr<p10_forward_in_template_A>) {
-    ConstructFrom::construct_from(this.clone(), Moved((source).clone()));
+pub fn make_6(__return: Ptr<p10_forward_in_template_A>, source: Ptr<p10_forward_in_template_A>) {
+    ConstructFrom::construct_from(__return.clone(), Moved((source).clone()));
     return;
 }
 pub fn test_7() {

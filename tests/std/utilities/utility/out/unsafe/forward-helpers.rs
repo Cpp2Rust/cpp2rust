@@ -62,12 +62,12 @@ impl Default for p6_forward_like_Holder {
         }
     }
 }
-pub unsafe fn take_1(this: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
-    ConstructFromUnsafe::construct_from(&mut *this, &(*self_).member);
+pub unsafe fn take_1(__return: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
+    ConstructFromUnsafe::construct_from(&mut *__return, &(*self_).member);
     return;
 }
-pub unsafe fn take_2(this: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
-    ConstructFromUnsafe::construct_from(&mut *this, Moved(&mut (*self_).member));
+pub unsafe fn take_2(__return: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
+    ConstructFromUnsafe::construct_from(&mut *__return, Moved(&mut (*self_).member));
     return;
 }
 pub unsafe fn test_3() {
@@ -165,12 +165,18 @@ impl Default for p10_forward_in_template_A {
         unsafe { <p10_forward_in_template_A>::zero_init() }
     }
 }
-pub unsafe fn make_5(this: *mut p10_forward_in_template_A, source: *mut p10_forward_in_template_A) {
-    ConstructFromUnsafe::construct_from(&mut *this, source);
+pub unsafe fn make_5(
+    __return: *mut p10_forward_in_template_A,
+    source: *mut p10_forward_in_template_A,
+) {
+    ConstructFromUnsafe::construct_from(&mut *__return, source);
     return;
 }
-pub unsafe fn make_6(this: *mut p10_forward_in_template_A, source: *mut p10_forward_in_template_A) {
-    ConstructFromUnsafe::construct_from(&mut *this, Moved(source));
+pub unsafe fn make_6(
+    __return: *mut p10_forward_in_template_A,
+    source: *mut p10_forward_in_template_A,
+) {
+    ConstructFromUnsafe::construct_from(&mut *__return, Moved(source));
     return;
 }
 pub unsafe fn test_7() {

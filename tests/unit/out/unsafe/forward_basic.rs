@@ -84,12 +84,12 @@ pub unsafe fn forward_twice_4(x: *mut Tracked) -> Overload {
 pub unsafe fn forward_twice_5(x: *mut Tracked) -> Overload {
     return (unsafe { forward_once_3(x) });
 }
-pub unsafe fn forward_into_ctor_6(this: *mut Holder, x: *mut Tracked) {
-    Holder::construct_1(&mut *this, x);
+pub unsafe fn forward_into_ctor_6(__return: *mut Holder, x: *mut Tracked) {
+    Holder::construct_1(&mut *__return, x);
     return;
 }
-pub unsafe fn forward_into_ctor_7(this: *mut Holder, x: *mut Tracked) {
-    Holder::construct_2(&mut *this, x);
+pub unsafe fn forward_into_ctor_7(__return: *mut Holder, x: *mut Tracked) {
+    Holder::construct_2(&mut *__return, x);
     return;
 }
 pub fn main() {

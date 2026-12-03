@@ -64,9 +64,9 @@ impl std::cmp::PartialEq for Key {
     }
 }
 impl std::cmp::Eq for Key {}
-pub unsafe fn make_key_3(this: *mut Key, mut k: i32) {
+pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
-    Key::construct(&mut *this, k);
+    Key::construct(&mut *__return, k);
     return;
 }
 pub fn main() {

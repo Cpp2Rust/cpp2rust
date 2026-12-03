@@ -43,8 +43,8 @@ pub struct Two {
     pub a: Elem,
     pub b: Elem,
 }
-pub unsafe fn make_two_2(this: *mut Two) {
-    this.write(Two {
+pub unsafe fn make_two_2(__return: *mut Two) {
+    __return.write(Two {
         a: {
             let mut __v: Elem = <Elem>::zero_init();
             Elem::construct(&mut __v, 1);

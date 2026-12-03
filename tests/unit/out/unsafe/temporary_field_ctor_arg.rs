@@ -27,8 +27,8 @@ impl DefaultConstructibleUnsafe for Outer {
         (&raw mut self.values).write(Vec::new());
     }
 }
-pub unsafe fn make_0(this: *mut Outer) {
-    this.write(Outer {
+pub unsafe fn make_0(__return: *mut Outer) {
+    __return.write(Outer {
         values: Vec::from([1, 2, 3, 4]),
     });
     return;

@@ -71,9 +71,9 @@ impl Default for ConstMoveAssign {
         }
     }
 }
-pub unsafe fn make_0(this: *mut MoveOnly, mut v: i32) {
+pub unsafe fn make_0(__return: *mut MoveOnly, mut v: i32) {
     object_unsafe!(m, MoveOnly(v));
-    ConstructFromUnsafe::construct_from(&mut *this, Moved(&mut m));
+    ConstructFromUnsafe::construct_from(&mut *__return, Moved(&mut m));
     return;
 }
 pub fn main() {

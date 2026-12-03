@@ -26,12 +26,12 @@ impl Chain {
         self.v += n;
         return &mut (*(self as *mut Chain));
     }
-    pub unsafe fn take(&mut self, this: *mut Chain) {
-        ConstructFromUnsafe::construct_from(&mut *this, Moved(&mut (*(self as *mut Chain))));
+    pub unsafe fn take(&mut self, __return: *mut Chain) {
+        ConstructFromUnsafe::construct_from(&mut *__return, Moved(&mut (*(self as *mut Chain))));
         return;
     }
-    pub unsafe fn copy(&self, this: *mut Chain) {
-        ConstructFromUnsafe::construct_from(&mut *this, &(*(self as *const Chain)));
+    pub unsafe fn copy(&self, __return: *mut Chain) {
+        ConstructFromUnsafe::construct_from(&mut *__return, &(*(self as *const Chain)));
         return;
     }
     pub unsafe fn self_(&mut self) -> *mut Chain {

@@ -31,8 +31,8 @@ impl DefaultConstructible for Outer {
         field!(this, values).write(Vec::new());
     }
 }
-pub fn make_0(this: Ptr<Outer>) {
-    this.write(Outer {
+pub fn make_0(__return: Ptr<Outer>) {
+    __return.write(Outer {
         values: Vec::from([1, 2, 3, 4]),
     });
     return;

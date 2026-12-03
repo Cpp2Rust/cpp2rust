@@ -115,9 +115,9 @@ impl MoveAssignableUnsafe for Buffer {
         return &mut (*(self as *mut Buffer));
     }
 }
-pub unsafe fn make_3(this: *mut Buffer, mut size: i32) {
+pub unsafe fn make_3(__return: *mut Buffer, mut size: i32) {
     object_unsafe!(b, Buffer(size));
-    ConstructFromUnsafe::construct_from(&mut *this, Moved(&mut b));
+    ConstructFromUnsafe::construct_from(&mut *__return, Moved(&mut b));
     return;
 }
 pub fn main() {

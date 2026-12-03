@@ -55,9 +55,9 @@ impl CppEq for Key {
             && !(Key::operator_lt(__rhs.clone(), __lhs.clone()))
     }
 }
-pub fn make_key_3(this: Ptr<Key>, mut k: i32) {
+pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
-    Key::construct(this.clone(), k);
+    Key::construct(__return.clone(), k);
     return;
 }
 pub fn main() {

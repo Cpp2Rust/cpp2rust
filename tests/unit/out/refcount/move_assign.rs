@@ -76,9 +76,9 @@ impl Default for ConstMoveAssign {
         }
     }
 }
-pub fn make_0(this: Ptr<MoveOnly>, mut v: i32) {
+pub fn make_0(__return: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly(v));
-    ConstructFrom::construct_from(this.clone(), Moved(m.as_pointer()));
+    ConstructFrom::construct_from(__return.clone(), Moved(m.as_pointer()));
     return;
 }
 pub fn main() {

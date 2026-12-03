@@ -36,8 +36,8 @@ impl CopyConstructibleUnsafe for Counted {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
-pub unsafe fn make_counted_1(this: *mut Counted) {
-    Counted::construct(&mut *this, 5, 6);
+pub unsafe fn make_counted_1(__return: *mut Counted) {
+    Counted::construct(&mut *__return, 5, 6);
     return;
 }
 pub fn main() {
