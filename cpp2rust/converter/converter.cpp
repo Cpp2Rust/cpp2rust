@@ -1359,7 +1359,7 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
     return VisitCXXConstructorDecl(ctor);
   }
 
-  if (method_target_ == MethodTarget::ValueImpl && !GetRecordTrait(decl) &&
+  if (!GetRecordTrait(decl) &&
       (decl->isStatic() ||
        (!decl->isVirtual() && !decl->getParent()->isAbstract()))) {
     StrCat(AccessSpecifierAsString(decl->getAccess()));
@@ -1374,11 +1374,8 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
     ConvertFunctionParameters(decl);
   }
   ConvertFunctionReturnType(decl);
-  if (decl->isPureVirtual() || method_target_ == MethodTarget::TraitDecl) {
+  if (decl->isPureVirtual()) {
     StrCat(token::kSemiColon);
-  } else if (method_target_ == MethodTarget::TraitDefault) {
-    PushBrace body(*this);
-    StrCat("unimplemented!()");
   } else {
     PushBrace body(*this);
     EmitFunctionPreamble(decl);
@@ -1413,7 +1410,7 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
   }
   ScopedValue push_fn(curr_function_, decl);
 
-  if (method_target_ == MethodTarget::ValueImpl && !GetRecordTrait(decl)) {
+  if (!GetRecordTrait(decl)) {
     StrCat(AccessSpecifierAsString(decl->getAccess()));
   }
   StrCat(keyword_unsafe_, keyword::kFn, GetCtorName(decl));
@@ -1422,17 +1419,9 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
     StrCat(GetConstructorSelf(), token::kComma);
     ConvertFunctionParameters(decl);
   }
-  if (method_target_ == MethodTarget::TraitDecl) {
-    StrCat(token::kSemiColon);
-    return false;
-  }
   {
     PushBrace brace(*this);
-    if (method_target_ == MethodTarget::TraitDefault) {
-      StrCat("unimplemented!()");
-    } else {
-      ConvertCXXConstructorBody(decl);
-    }
+    ConvertCXXConstructorBody(decl);
   }
 
   return false;
@@ -1660,7 +1649,7 @@ bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
       ConstructInPlace(value, construct, GetReturnSlotReceiver());
     } else {
       HoistMaterializedTempBindings hoist_temps(*this);
-      StrCat("this.write");
+      StrCat("__return.write");
       {
         PushParen paren(*this);
         ConvertVarInit(return_type, value);
@@ -4839,7 +4828,8 @@ void Converter::EmitLocalObject(clang::VarDecl *decl,
     // call (parentheses, casts to its type) emit nothing else.
     ScopedValue scope(full_expression_temporaries_, &declarations);
     // Any other construction gets the storage as a reference named name.
-    ScopedValue in_place(in_place_, {construct, name, &tail});
+    ScopedValue in_place(in_place_,
+                         {construct, GetStorageReceiver(name), &tail});
     auto *init_expr = clang::isa<clang::CXXConstructExpr>(construct)
                           ? const_cast<clang::Expr *>(construct)
                           : decl->getInit();
@@ -4857,6 +4847,10 @@ void Converter::EmitLocalObject(clang::VarDecl *decl,
 }
 
 const char *Converter::GetObjectMacro() const { return "object_unsafe!"; }
+
+std::string Converter::GetStorageReceiver(std::string_view name) const {
+  return std::string(name);
+}
 
 const char *Converter::GetAssignMacro() const { return "assign_unsafe!"; }
 
@@ -4907,14 +4901,16 @@ bool Converter::CanConstructVarInPlace(const clang::VarDecl *decl) const {
 
 const char *Converter::TakePlacementValue() const { return "__v"; }
 
-const char *Converter::GetReturnSlotReceiver() const { return "&mut *this"; }
+const char *Converter::GetReturnSlotReceiver() const {
+  return "&mut *__return";
+}
 
 std::string Converter::GetReturnSlotArg(std::string_view receiver) const {
   return std::string(receiver);
 }
 
 std::string Converter::GetReturnSlotParam(clang::QualType type) {
-  return std::format("this: {},",
+  return std::format("__return: {},",
                      ToString(ctx_.getPointerType(type.getUnqualifiedType())));
 }
 

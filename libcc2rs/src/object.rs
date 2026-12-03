@@ -45,38 +45,38 @@ pub struct Moved<P>(pub P);
 // Construction of *self from src, in the refcount model: copy from a Ptr<T>,
 // move from a Moved<Ptr<T>>.
 pub trait ConstructFrom<S> {
-    fn construct_from(&self, src: S);
+    fn construct_from(self, src: S);
 }
 
 impl<T: CopyConstructible> ConstructFrom<Ptr<T>> for Ptr<T> {
     #[inline(always)]
-    fn construct_from(&self, src: Ptr<T>) {
+    fn construct_from(self, src: Ptr<T>) {
         T::copy_constructor(self, src)
     }
 }
 
 impl<T: MoveConstructible> ConstructFrom<Moved<Ptr<T>>> for Ptr<T> {
     #[inline(always)]
-    fn construct_from(&self, src: Moved<Ptr<T>>) {
+    fn construct_from(self, src: Moved<Ptr<T>>) {
         T::move_constructor(self, src.0)
     }
 }
 
 // The C++ operator= of *self from src, in the refcount model.
 pub trait AssignFrom<S>: Sized {
-    fn assign_from(&self, src: S) -> Self;
+    fn assign_from(self, src: S) -> Self;
 }
 
 impl<T: CopyAssignable> AssignFrom<Ptr<T>> for Ptr<T> {
     #[inline(always)]
-    fn assign_from(&self, src: Ptr<T>) -> Ptr<T> {
+    fn assign_from(self, src: Ptr<T>) -> Ptr<T> {
         T::copy_assign(self, src)
     }
 }
 
 impl<T: MoveAssignable> AssignFrom<Moved<Ptr<T>>> for Ptr<T> {
     #[inline(always)]
-    fn assign_from(&self, src: Moved<Ptr<T>>) -> Ptr<T> {
+    fn assign_from(self, src: Moved<Ptr<T>>) -> Ptr<T> {
         T::move_assign(self, src.0)
     }
 }
@@ -172,7 +172,7 @@ pub struct DestroyGuard<'a, T: Destructible>(&'a Value<T>);
 impl<T: Destructible> Drop for DestroyGuard<'_, T> {
     #[inline(always)]
     fn drop(&mut self) {
-        T::destroy(&self.0.as_pointer())
+        T::destroy(self.0.as_pointer())
     }
 }
 
@@ -241,7 +241,7 @@ impl<T> GuardNoneUnsafe for LocalUnsafe<T> {}
 macro_rules! object {
     ($name:ident, $ty:ident :: $ctor:ident ($($arg:expr),* $(,)?)) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
-        <$crate::Ptr<$ty>>::$ctor(&$crate::AsPointer::<$ty>::as_pointer(&$name), $($arg),*);
+        $ty::$ctor($crate::AsPointer::<$ty>::as_pointer(&$name), $($arg),*);
         $crate::object!(@guard $name);
     };
     ($name:ident, $ty:ident ($($arg:expr),* $(,)?)) => {
@@ -250,7 +250,7 @@ macro_rules! object {
     ($name:ident, $ty:ty, |$this:ident| $init:expr) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
         {
-            let $this: &$crate::Ptr<$ty> = &$crate::AsPointer::<$ty>::as_pointer(&$name);
+            let $this: $crate::Ptr<$ty> = $crate::AsPointer::<$ty>::as_pointer(&$name);
             $init;
         }
         $crate::object!(@guard $name);
@@ -258,7 +258,7 @@ macro_rules! object {
     ($name:ident, $ty:ty, $src:expr) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
         $crate::ConstructFrom::construct_from(
-            &$crate::AsPointer::<$ty>::as_pointer(&$name),
+            $crate::AsPointer::<$ty>::as_pointer(&$name),
             $src,
         );
         $crate::object!(@guard $name);
@@ -266,7 +266,7 @@ macro_rules! object {
     ($name:ident, $ty:ty) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
         $crate::DefaultConstructible::default_constructor(
-            &$crate::AsPointer::<$ty>::as_pointer(&$name),
+            $crate::AsPointer::<$ty>::as_pointer(&$name),
         );
         $crate::object!(@guard $name);
     };

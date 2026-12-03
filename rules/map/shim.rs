@@ -115,7 +115,7 @@ where
     K: CppLess + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
 {
-    fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
+    fn copy_constructor(this: Ptr<Self>, src: Ptr<Self>) {
         this.write(Self::copied(src));
     }
 
@@ -147,7 +147,7 @@ where
     K: CppLess + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
 {
-    fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
+    fn copy_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         let map = Self::copied(src);
         this.write(map);
         this.clone()

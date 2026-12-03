@@ -12,7 +12,7 @@ impl<T> MoveConstructible for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn move_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
+    fn move_constructor(this: Ptr<Self>, src: Ptr<Self>) {
         let value = src.with_mut(Option::take);
         this.with_mut(|dst| *dst = value);
     }
@@ -22,7 +22,7 @@ impl<T> MoveAssignable for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn move_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
+    fn move_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         let value = src.with_mut(Option::take);
         this.with_mut(|dst| *dst = value);
         this.clone()
@@ -46,7 +46,7 @@ impl<T> Swappable for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn swap(this: &Ptr<Self>, other: Ptr<Self>) {
+    fn swap(this: Ptr<Self>, other: Ptr<Self>) {
         this.swap_with(&other, |p| p.with_mut(Option::take));
     }
 }

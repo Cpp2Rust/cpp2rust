@@ -50,7 +50,7 @@ pub fn pointer<T>(value: &Value<T>) -> Ptr<T> {
 
 pub fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>) -> T {
     let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-    T::move_constructor(&pointer(&dst), src.clone());
+    T::move_constructor(pointer(&dst), src.clone());
     Rc::try_unwrap(dst).ok().unwrap().into_inner()
 }
 
@@ -64,7 +64,7 @@ pub(crate) fn copy_constructed_in_storage<T: ZeroInitialization + CopyConstructi
     src: Ptr<T>,
 ) -> T {
     let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-    T::copy_constructor(&pointer(&dst), src);
+    T::copy_constructor(pointer(&dst), src);
     Rc::try_unwrap(dst).ok().unwrap().into_inner()
 }
 
@@ -150,16 +150,16 @@ impl<T> ConstructNoneUnsafe<T> for &ConstructUnsafe<T> {
     }
 }
 
-pub fn swap_by_move<T>(this: &Ptr<T>, other: Ptr<T>)
+pub fn swap_by_move<T>(this: Ptr<T>, other: Ptr<T>)
 where
     T: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization,
 {
     let storage: Value<T> = Rc::new(RefCell::new(T::zero_init()));
     let tmp = AsPointer::<T>::as_pointer(&storage);
-    T::move_constructor(&tmp, this.clone());
+    T::move_constructor(tmp.clone(), this.clone());
     T::move_assign(this, other.clone());
-    T::move_assign(&other, tmp.clone());
-    T::destroy(&tmp);
+    T::move_assign(other.clone(), tmp.clone());
+    T::destroy(tmp.clone());
 }
 
 /// # Safety

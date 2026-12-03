@@ -3,7 +3,7 @@
 
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
-use quote::{format_ident, quote};
+use quote::quote;
 use syn::punctuated::Punctuated;
 use syn::{Data, DeriveInput, Expr, Field, Fields, Ident, Index, Token, parse_macro_input};
 
@@ -82,12 +82,11 @@ pub(crate) fn construct(
             __v
         }}
     } else {
-        let impl_trait = format_ident!("{}Impl", name);
         quote! {{
             let __v: ::libcc2rs::Value<Self> = ::std::rc::Rc::new(::std::cell::RefCell::new(
                 <Self as ::libcc2rs::ZeroInitialization>::zero_init(),
             ));
-            #impl_trait::#method(&::libcc2rs::AsPointer::as_pointer(&__v), #args);
+            #name::#method(::libcc2rs::AsPointer::as_pointer(&__v), #args);
             ::std::rc::Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }}
     }

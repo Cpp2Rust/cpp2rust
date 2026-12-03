@@ -43,8 +43,8 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         };
         quote! {
             impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
-                fn destroy(#this: &::libcc2rs::Ptr<Self>) {
-                    #(::libcc2rs::Destructible::destroy(&::libcc2rs::field_ptr!(this, #destroyed));)*
+                fn destroy(#this: ::libcc2rs::Ptr<Self>) {
+                    #(::libcc2rs::Destructible::destroy(::libcc2rs::field_ptr!(this, #destroyed));)*
                 }
             }
         }

@@ -68,7 +68,7 @@ pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> Toke
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::DefaultConstructible for #name #ty_generics #where_clause {
-                fn default_constructor(this: &::libcc2rs::Ptr<Self>) {
+                fn default_constructor(this: ::libcc2rs::Ptr<Self>) {
                     this.write(<Self as ::libcc2rs::ZeroInitialization>::zero_init());
                 }
             }
@@ -96,7 +96,7 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::Swappable for #name #ty_generics #where_clause {
-                fn swap(this: &::libcc2rs::Ptr<Self>, other: ::libcc2rs::Ptr<Self>) {
+                fn swap(this: ::libcc2rs::Ptr<Self>, other: ::libcc2rs::Ptr<Self>) {
                     ::libcc2rs::swap_by_move(this, other)
                 }
             }
@@ -175,17 +175,17 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
             quote!(::libcc2rs::#copy_trait::#copy_method(this, src))
         } else if is_assign {
             quote! {
-                this.write(src.with(Self::clone));
+                this.write(src.with(<Self as ::std::clone::Clone>::clone));
                 this.clone()
             }
         } else {
-            quote!(this.write(src.with(Self::clone));)
+            quote!(this.write(src.with(<Self as ::std::clone::Clone>::clone));)
         };
         // The copy of a type with Clone is a clone, and its move is its copy.
         let copied = match (is_move, is_assign) {
             (false, false) => Some(quote! {
                 fn copied(src: ::libcc2rs::Ptr<Self>) -> Self {
-                    src.with(Self::clone)
+                    src.with(<Self as ::std::clone::Clone>::clone)
                 }
 
                 fn copied_elems(src: &::libcc2rs::Ptr<Vec<Self>>) -> Vec<Self> {
@@ -193,7 +193,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
                 }
 
                 fn push_copied(v: &::libcc2rs::Ptr<Vec<Self>>, src: ::libcc2rs::Ptr<Self>) {
-                    let value = src.with(Self::clone);
+                    let value = src.with(<Self as ::std::clone::Clone>::clone);
                     v.with_mut(|elems| elems.push(value));
                 }
             }),
@@ -209,7 +209,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         };
         quote! {
             impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
-                fn #method(this: &::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
+                fn #method(this: ::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
                     #body
                 }
                 #copied
@@ -275,7 +275,7 @@ pub fn expand_trivially_copyable(input: TokenStream, is_unsafe: bool) -> TokenSt
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
-                fn destroy(_: &::libcc2rs::Ptr<Self>) {}
+                fn destroy(_: ::libcc2rs::Ptr<Self>) {}
             }
         }
     };
@@ -382,9 +382,9 @@ fn impl_memberwise(
     };
     quote! {
         impl #impl_generics #tr for #name #ty_generics #where_clause {
-            fn #method(this: &::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
+            fn #method(this: ::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
                 #(#tr::#method(
-                    &::libcc2rs::field_ptr!(this, #members),
+                    ::libcc2rs::field_ptr!(this, #members),
                     ::libcc2rs::field_ptr!(src, #members),
                 );)*
                 #tail

@@ -23,7 +23,7 @@ crate::constructor::impl_move_by_take!(<T> Vec<T>);
 
 // A vector is copied by copying its elements, each with its copy constructor.
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyConstructible for Vec<T> {
-    fn copy_constructor(this: &Ptr<Self>, src: Ptr<Self>) {
+    fn copy_constructor(this: Ptr<Self>, src: Ptr<Self>) {
         this.write(T::copied_elems(&src));
     }
 
@@ -33,7 +33,7 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyConstructible for
 }
 
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyAssignable for Vec<T> {
-    fn copy_assign(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
+    fn copy_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
         this.write(T::copied_elems(&src));
         this.clone()
     }

@@ -3,7 +3,7 @@
 
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
-use quote::{format_ident, quote};
+use quote::quote;
 use syn::parse::{Parse, ParseStream};
 use syn::{DeriveInput, Ident, Token, Type, parse_macro_input};
 
@@ -172,7 +172,6 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         }
     });
 
-    let impl_trait = format_ident!("{}Impl", name);
     let into_impls = intos.iter().map(|conversion| {
         let ty = &conversion.ty;
         let op = &conversion.method;
@@ -183,7 +182,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         } else if is_unsafe {
             quote!((*src).#op())
         } else {
-            quote!(#impl_trait::#op(&src))
+            quote!(#name::#op(src))
         };
         let from_fn = method(is_unsafe, quote!(fn cpp_from(src: #src) -> Self), body);
         quote! {

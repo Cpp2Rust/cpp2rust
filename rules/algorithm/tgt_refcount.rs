@@ -35,7 +35,7 @@ fn f2<
 
 fn f3<T1: CppInputIterator<T3>, T2, T3: CppEq<T2>>(a0: T1, a1: T1, a2: Ptr<T2>) -> T1 {
     let mut __it = a0;
-    while __it != a1 && !CppEq::equal(&__it.iter_deref(), &a2) {
+    while __it != a1 && !CppEq::equal(__it.iter_deref(), a2.clone()) {
         __it.iter_inc();
     }
     __it
@@ -67,7 +67,7 @@ fn f8<T1: CppInputIterator<T2>, T2: CppLess>(a0: T1, a1: T1) -> T1 {
         let mut __it = a0;
         __it.iter_inc();
         while __it != a1 {
-            if CppLess::less(&__best.iter_deref(), &__it.iter_deref()) {
+            if CppLess::less(__best.iter_deref(), __it.iter_deref()) {
                 __best = __it.clone();
             }
             __it.iter_inc();
@@ -77,7 +77,7 @@ fn f8<T1: CppInputIterator<T2>, T2: CppLess>(a0: T1, a1: T1) -> T1 {
 }
 
 fn f9<T1: Swappable>(a0: Ptr<T1>, a1: Ptr<T1>) {
-    Swappable::swap(&a0, a1)
+    Swappable::swap(a0, a1)
 }
 
 fn f10<T1: CppInputIterator<T2>, T2: CppEq + TriviallyCopyable + ByteRepr>(
@@ -91,7 +91,7 @@ fn f10<T1: CppInputIterator<T2>, T2: CppEq + TriviallyCopyable + ByteRepr>(
         let mut __it = a0;
         __it.iter_inc();
         while __it != a1 {
-            if !CppEq::equal(&__write.iter_deref(), &__it.iter_deref()) {
+            if !CppEq::equal(__write.iter_deref(), __it.iter_deref()) {
                 __write.iter_inc();
                 __write.iter_deref().write(__it.iter_deref().read());
             }
@@ -143,11 +143,11 @@ where
 }
 
 fn f16<T1: CppLess>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
-    if CppLess::less(&a1, &a0) { a1 } else { a0 }
+    if CppLess::less(a1.clone(), a0.clone()) { a1 } else { a0 }
 }
 
 fn f17<T1: CppLess>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
-    if CppLess::less(&a0, &a1) { a1 } else { a0 }
+    if CppLess::less(a0.clone(), a1.clone()) { a1 } else { a0 }
 }
 
 fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
@@ -155,6 +155,6 @@ fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(a0: T1, a1: T1) {
     let __random = std::hash::RandomState::new();
     for __i in (1..__n).rev() {
         let __j = (std::hash::BuildHasher::hash_one(&__random, __i) % (__i + 1) as u64) as isize;
-        Swappable::swap(&a0.iter_at(__i), a0.iter_at(__j));
+        Swappable::swap(a0.iter_at(__i), a0.iter_at(__j));
     }
 }
