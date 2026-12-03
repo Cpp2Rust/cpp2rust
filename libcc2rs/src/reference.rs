@@ -51,6 +51,7 @@ macro_rules! reference {
             }
         }
 
+        // TODO: remove, with the copy of a pair by Clone (constructor.rs).
         impl<T: Cv> Clone for $name<T> {
             #[inline]
             fn clone(&self) -> Self {

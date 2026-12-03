@@ -188,11 +188,11 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
             ))
         } else if is_assign {
             quote! {
-                this.write(src.with(Self::clone));
+                this.write(src.as_pointer().with(Self::clone));
                 this.clone()
             }
         } else {
-            quote!(this.write(src.with(Self::clone));)
+            quote!(this.write(src.as_pointer().with(Self::clone));)
         };
         // The copy of a type with Clone is a clone, and its move is its copy.
         let copied = match (is_move, is_assign) {

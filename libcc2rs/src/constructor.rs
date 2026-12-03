@@ -248,7 +248,7 @@ macro_rules! impl_copy_by_clone {
             $ty: Clone + $crate::ByteRepr,
         {
             fn copy_constructor(this: &$crate::Ptr<Self>, src: $crate::LvalueRef<$crate::Const<Self>>) {
-                this.write(src.with(Self::clone));
+                this.write(src.as_pointer().with(Self::clone));
             }
 
             fn copied(src: $crate::Ptr<Self>) -> Self {
@@ -270,7 +270,7 @@ macro_rules! impl_copy_by_clone {
             $ty: Clone + $crate::ByteRepr,
         {
             fn copy_assign(this: &$crate::Ptr<Self>, src: $crate::LvalueRef<$crate::Const<Self>>) -> $crate::Ptr<Self> {
-                this.write(src.with(Self::clone));
+                this.write(src.as_pointer().with(Self::clone));
                 this.clone()
             }
         }
@@ -306,7 +306,7 @@ macro_rules! impl_move_by_clone {
             $ty: Clone + $crate::ByteRepr,
         {
             fn move_constructor(this: &$crate::Ptr<Self>, src: $crate::RvalueRef<Self>) {
-                this.write(src.with(Self::clone));
+                this.write(src.as_pointer().with(Self::clone));
             }
 
             fn push_moved(v: &$crate::Ptr<Vec<Self>>, src: $crate::Ptr<Self>) {
@@ -320,7 +320,7 @@ macro_rules! impl_move_by_clone {
             $ty: Clone + $crate::ByteRepr,
         {
             fn move_assign(this: &$crate::Ptr<Self>, src: $crate::RvalueRef<Self>) -> $crate::Ptr<Self> {
-                this.write(src.with(Self::clone));
+                this.write(src.as_pointer().with(Self::clone));
                 this.clone()
             }
         }
@@ -461,7 +461,7 @@ macro_rules! impl_move_by_take {
             $ty: Default + $crate::ByteRepr,
         {
             fn move_constructor(this: &$crate::Ptr<Self>, src: $crate::RvalueRef<Self>) {
-                let value = src.with_mut(std::mem::take);
+                let value = src.as_pointer().with_mut(std::mem::take);
                 this.with_mut(|dst| *dst = value);
             }
 
@@ -476,7 +476,7 @@ macro_rules! impl_move_by_take {
             $ty: Default + $crate::ByteRepr,
         {
             fn move_assign(this: &$crate::Ptr<Self>, src: $crate::RvalueRef<Self>) -> $crate::Ptr<Self> {
-                let value = src.with_mut(std::mem::take);
+                let value = src.as_pointer().with_mut(std::mem::take);
                 this.with_mut(|dst| *dst = value);
                 this.clone()
             }
@@ -663,6 +663,8 @@ impl_trivial_copy_move!(
 
 impl_trivial_copy_move!(<T> Ptr<T>, <T> *mut T, <T> *const T);
 
+// TODO: copy and move a pair memberwise, with the copy and move members of
+// A and B, and then remove Clone from LvalueRef and RvalueRef.
 impl_copy_by_clone!(<A, B> (A, B));
 impl_move_by_clone!(<A, B> (A, B));
 
@@ -757,7 +759,7 @@ impl<A: TriviallyDestructibleUnsafe, B: TriviallyDestructibleUnsafe> TriviallyDe
 
 impl<T: FnSig> MoveConstructible for FnPtr<T> {
     fn move_constructor(this: &Ptr<Self>, src: RvalueRef<Self>) {
-        let value = src.with(FnPtr::move_from);
+        let value = src.as_pointer().with(FnPtr::move_from);
         this.with_mut(|dst| *dst = value);
     }
 }
@@ -770,7 +772,7 @@ impl<T: FnSig> TriviallyMoveConstructible for FnPtr<T> {
 
 impl<T: FnSig> CopyConstructible for FnPtr<T> {
     fn copy_constructor(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) {
-        let value = src.with(FnPtr::copy_from);
+        let value = src.as_pointer().with(FnPtr::copy_from);
         this.with_mut(|dst| *dst = value);
     }
 }
@@ -885,7 +887,7 @@ fn assign_elems<T: ByteRepr>(
 
 impl<T: MoveConstructible + ZeroInitialization + ByteRepr> MoveConstructible for Box<[T]> {
     fn move_constructor(this: &Ptr<Self>, src: RvalueRef<Self>) {
-        construct_elems(this, &src, |dst, src| {
+        construct_elems(this, &src.as_pointer(), |dst, src| {
             T::move_constructor(dst, RvalueRef::bind(src))
         });
     }
@@ -901,7 +903,7 @@ impl<T: TriviallyMoveConstructible + ZeroInitialization + ByteRepr> TriviallyMov
 
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyConstructible for Box<[T]> {
     fn copy_constructor(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) {
-        construct_elems(this, &src, |dst, src| {
+        construct_elems(this, &src.as_pointer(), |dst, src| {
             T::copy_constructor(dst, LvalueRef::bind(src))
         });
     }
@@ -917,7 +919,7 @@ impl<T: TriviallyCopyConstructible + ZeroInitialization + ByteRepr> TriviallyCop
 
 impl<T: MoveAssignable + ByteRepr> MoveAssignable for Box<[T]> {
     fn move_assign(this: &Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
-        assign_elems(this, &src, |dst, src| {
+        assign_elems(this, &src.as_pointer(), |dst, src| {
             T::move_assign(dst, RvalueRef::bind(src))
         })
     }
@@ -927,7 +929,7 @@ impl<T: TriviallyMoveAssignable + ByteRepr> TriviallyMoveAssignable for Box<[T]>
 
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for Box<[T]> {
     fn copy_assign(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
-        assign_elems(this, &src, |dst, src| {
+        assign_elems(this, &src.as_pointer(), |dst, src| {
             T::copy_assign(dst, LvalueRef::bind(src))
         })
     }

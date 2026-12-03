@@ -36,7 +36,7 @@ fn f4<T1: ZeroInitialization + MoveConstructible + ByteRepr, const T2: usize>(
         Rc::new(RefCell::new((0..T2).map(|_| T1::zero_init()).collect()));
     let __p: Ptr<T1> = __v.decay();
     for __i in 0..T2 {
-        T1::move_constructor(&__p.offset(__i), RvalueRef::bind(a0.offset(__i)));
+        MoveConstructible::move_constructor(&__p.offset(__i), RvalueRef::bind(a0.offset(__i)));
     }
     Rc::try_unwrap(__v).ok().unwrap().into_inner()
 }
