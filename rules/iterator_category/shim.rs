@@ -18,7 +18,7 @@ pub trait CppIterator<T>: Clone {
     fn iter_post_inc(&mut self) -> Self;
 }
 
-pub trait CppInputIterator<T>: CppIterator<T> + PartialEq + EqualityComparable {}
+pub trait CppInputIterator<T>: CppIterator<T> + EqualityComparable {}
 
 pub trait CppBidirectionalIterator<T>: CppInputIterator<T> {
     fn iter_dec(&mut self) -> &mut Self;
@@ -38,10 +38,7 @@ pub trait UnsafeCppIterator<T>: Clone {
     fn iter_post_inc(&mut self) -> Self;
 }
 
-pub trait UnsafeCppInputIterator<T>:
-    UnsafeCppIterator<T> + PartialEq + EqualityComparableUnsafe
-{
-}
+pub trait UnsafeCppInputIterator<T>: UnsafeCppIterator<T> + EqualityComparableUnsafe {}
 
 pub trait UnsafeCppBidirectionalIterator<T>: UnsafeCppInputIterator<T> {
     fn iter_dec(&mut self) -> &mut Self;

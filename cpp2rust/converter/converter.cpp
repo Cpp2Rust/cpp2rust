@@ -5903,20 +5903,21 @@ bool Converter::ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl) {
 void Converter::ConvertOrdAndPartialOrdTraitsBase(
     std::string_view cmp_body, std::string_view eq_body,
     std::string_view record_name) {
-  if (!cmp_body.empty()) {
-    StrCat(keyword::kImpl, "std::cmp::Ord for ", record_name, '{');
-    StrCat("fn cmp(&self, other: &Self) -> std::cmp::Ordering {");
-    StrCat(std::format("{} {{", keyword_unsafe_));
-    StrCat(cmp_body);
-    StrCat("}}}");
+  if (cmp_body.empty()) {
+    return;
+  }
+  StrCat(keyword::kImpl, "std::cmp::Ord for ", record_name, '{');
+  StrCat("fn cmp(&self, other: &Self) -> std::cmp::Ordering {");
+  StrCat(std::format("{} {{", keyword_unsafe_));
+  StrCat(cmp_body);
+  StrCat("}}}");
 
-    StrCat(keyword::kImpl, "std::cmp::PartialOrd for", record_name, '{');
-    StrCat(R"(
+  StrCat(keyword::kImpl, "std::cmp::PartialOrd for", record_name, '{');
+  StrCat(R"(
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
       Some(self.cmp(other))
     }
   })");
-  }
 
   StrCat(keyword::kImpl, "std::cmp::PartialEq for", record_name, '{');
   StrCat("fn eq(&self, other: &Self) -> bool {");
