@@ -33,11 +33,10 @@ unsafe fn f4<T1>(a0: *mut T1) -> Option<Box<T1>> {
     Some(Box::from_raw(a0))
 }
 unsafe fn f5<T1>(a0: &mut Option<Box<T1>>, a1: *mut T1) {
-    let _a0: *mut T1 = a1;
-    *a0 = if _a0.is_null() {
+    *a0 = if a1.is_null() {
         None
     } else {
-        Some(Box::from_raw(_a0))
+        Some(Box::from_raw(a1))
     }
 }
 unsafe fn f6<T1>(a0: &mut Option<Box<T1>>, a1: *mut T1) {

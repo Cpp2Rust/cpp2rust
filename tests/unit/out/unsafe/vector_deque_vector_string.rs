@@ -52,7 +52,7 @@ unsafe fn main_0() -> i32 {
             }
         } as *mut Vec<Vec<libc::c_char>>),
         (&mut {
-            let mut __tmp2 = v[(0_usize)][0][(1_usize)].clone();
+            let mut __tmp2 = (v[(0_usize)][0][(1_usize)]).clone();
             __tmp2.pop();
             __tmp2.extend_from_slice(::std::slice::from_raw_parts(
                 c"x".as_ptr(),

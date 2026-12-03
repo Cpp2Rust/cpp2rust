@@ -4299,6 +4299,7 @@ bool Converter::ConvertCXXOperatorCallExpr(clang::CXXOperatorCallExpr *expr) {
       Convert(retain_bound_temporaries_ ? base->IgnoreImpCasts()
                                         : base->IgnoreImplicit());
       StrCat("[__idx]");
+      SetValueFreshness(expr->getType());
       break;
     }
 
@@ -5807,6 +5808,8 @@ void Converter::ConvertArraySubscript(clang::Expr *base, clang::Expr *idx,
   if (Mapper::Map(*this, idx->getType()) != "usize") {
     StrCat(keyword::kAs, "usize");
   }
+  // The element is a place, whatever the index is.
+  SetValueFreshness(type);
 }
 
 void Converter::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
@@ -6966,6 +6969,11 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     if (clang::isa<clang::MaterializeTemporaryExpr>(arg->IgnoreImpCasts())) {
       convert_to = GetParamImplicitConvertTarget(expr, i);
       type = convert_to.value_or(type);
+    } else if (auto param = GetParamImplicitConvertTarget(expr, i);
+               by_value && param && ctx_.hasSameUnqualifiedType(*param, type)) {
+      // So is a value, whose Rust type may differ, e.g., size_t * and
+      // unsigned long *.
+      type = param->getUnqualifiedType();
     }
 
     auto var_type = by_value ? type : ctx_.getLValueReferenceType(type);

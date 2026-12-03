@@ -321,11 +321,11 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { Consume_1(safe_ptr.take(),) }) == (60)));
     let mut p: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
     {
-        let _a0: *mut i32 = (Box::leak(Box::new(2)) as *mut i32);
-        p = if _a0.is_null() {
+        let mut __tmp_1 = { (Box::leak(Box::new(2)) as *mut i32) };
+        p = if __tmp_1.is_null() {
             None
         } else {
-            Some(Box::from_raw(_a0))
+            Some(Box::from_raw(__tmp_1))
         }
     };
     assert!(

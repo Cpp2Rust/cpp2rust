@@ -776,10 +776,7 @@ fn main_0() -> i32 {
     (*o1.borrow_mut()).n = 5;
     array_elem!(o1.as_pointer(), arr, 0).write(5);
     array_elem!(o1.as_pointer(), arr, 1).write(6);
-    {
-        let _p: Ptr<_> = Ptr::alloc(7);
-        field_ptr!(o1.as_pointer(), p).write(_p.to_owned_opt())
-    };
+    field_ptr!(o1.as_pointer(), p).write(Ptr::alloc(7).to_owned_opt());
     object!(o2, Owner, Moved(o1.as_pointer()));
     assert!(
         ({
@@ -824,10 +821,7 @@ fn main_0() -> i32 {
         })
     );
     object!(h1, Holder(4));
-    {
-        let _p: Ptr<_> = Ptr::alloc(9);
-        field_ptr!(h1.as_pointer(), p).write(_p.to_owned_opt())
-    };
+    field_ptr!(h1.as_pointer(), p).write(Ptr::alloc(9).to_owned_opt());
     object!(h2, Holder, Moved(h1.as_pointer()));
     assert!(
         ((({ (*h2.borrow()).inner.x } == 4) && ({ (*h2.borrow()).e.v } == 4))

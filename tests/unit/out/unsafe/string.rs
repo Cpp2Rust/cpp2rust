@@ -176,7 +176,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut s5: Vec<libc::c_char> = {
-        let mut __tmp2 = s1.clone();
+        let mut __tmp2 = (s1).clone();
         __tmp2.pop();
         __tmp2.extend_from_slice(::std::slice::from_raw_parts(
             c", world".as_ptr(),
@@ -274,7 +274,7 @@ unsafe fn main_0() -> i32 {
     assert!(((string[(2_usize)] as i32) == (('r' as libc::c_char) as i32)));
     assert!(((string[(3_usize)] as i32) == (0)));
     let mut result: Vec<libc::c_char> = {
-        let mut __tmp2 = string.clone();
+        let mut __tmp2 = (string).clone();
         __tmp2.pop();
         __tmp2.extend_from_slice(::std::slice::from_raw_parts(
             c" foo".as_ptr(),
@@ -592,7 +592,7 @@ unsafe fn main_0() -> i32 {
     {
         {
             ({
-                chained = target.clone();
+                chained = (target).clone();
             });
             {
                 chained.splice(chained.len().saturating_sub(1)..chained.len(), {
@@ -734,7 +734,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        local = local.clone();
+        local = (local).clone();
     };
     assert!(
         local == {

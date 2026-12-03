@@ -36,13 +36,10 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn set(this: *mut Self, mut p: *mut Data) {
-        {
-            let _a0: *mut Data = p;
-            (*this).data = if _a0.is_null() {
-                None
-            } else {
-                Some(Box::from_raw(_a0))
-            }
+        (*this).data = if p.is_null() {
+            None
+        } else {
+            Some(Box::from_raw(p))
         };
     }
 }
@@ -51,6 +48,17 @@ impl DefaultConstructibleUnsafe for Holder {
         (&raw mut (*this).data).write(None);
         (&raw mut (*this).n).write(0_i32);
     }
+}
+pub static mut trace_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub unsafe fn pick_holder_1(mut h: *mut Holder) -> *mut Holder {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) =
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) * (10)) + (1));
+    return h;
+}
+pub unsafe fn make_data_2(mut v: i32) -> *mut Data {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) =
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) * (10)) + (2));
+    return (Box::leak(Box::new(Data { v: v })) as *mut Data);
 }
 pub fn main() {
     unsafe {
@@ -63,11 +71,11 @@ unsafe fn main_0() -> i32 {
     h.n = 1;
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     {
-        let _a0: *mut Data = (Box::leak(Box::new(Data { v: 3 })) as *mut Data);
-        (*hp).data = if _a0.is_null() {
+        let mut __tmp_0 = { (Box::leak(Box::new(Data { v: 3 })) as *mut Data) };
+        (*hp).data = if __tmp_0.is_null() {
             None
         } else {
-            Some(Box::from_raw(_a0))
+            Some(Box::from_raw(__tmp_0))
         }
     };
     assert!(
@@ -102,6 +110,28 @@ unsafe fn main_0() -> i32 {
             .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
         .v) == (5))
     );
+    match (
+        (&mut (*(unsafe { pick_holder_1(hp) })).data as *mut Option<Box<Data>>),
+        { (unsafe { make_data_2(6) }) },
+    ) {
+        (__tmp_1, mut __tmp_2) => {
+            (*__tmp_1) = if __tmp_2.is_null() {
+                None
+            } else {
+                Some(Box::from_raw(__tmp_2))
+            }
+        }
+    };
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut trace_0)) == (12))
+            && (((*h
+                .data
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
+            .v) == (6))
+    );
     return 0;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const trace_0);
+}

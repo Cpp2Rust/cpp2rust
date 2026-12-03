@@ -66,10 +66,11 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_0 = { ((&mut table[(table_size)] as *mut Entry) as *mut ::libc::c_void) };
         let mut __tmp_1 = { ((&mut table[(0) as usize] as *mut Entry) as *const ::libc::c_void) };
-        let mut __tmp_2 =
-            { (table_size as u64).wrapping_mul((::std::mem::size_of::<Entry>() as u64)) };
-        if (__tmp_2 as usize) != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, (__tmp_2 as usize))
+        let mut __tmp_2 = {
+            ((table_size as u64).wrapping_mul((::std::mem::size_of::<Entry>() as u64)) as usize)
+        };
+        if __tmp_2 != 0 {
+            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, __tmp_2)
         }
         __tmp_0
     };

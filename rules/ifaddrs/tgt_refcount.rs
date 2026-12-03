@@ -14,7 +14,7 @@ fn f1(a0: Ptr<Ptr<Ifaddrs>>) -> i32 {
             let mut __next = Ptr::<Ifaddrs>::null();
             for __ifa in __list.iter().rev() {
                 let mut __node = Ifaddrs::from_interface_address(__ifa);
-                __node.ifa_next = __next.clone();
+                __node.ifa_next = __next;
                 __next = Ptr::alloc(__node);
             }
             a0.write(__next);
