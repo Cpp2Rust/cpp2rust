@@ -45,8 +45,8 @@ impl MoveConstructible for Key {
     }
 }
 impl CppLess for Key {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Key::operator_lt(__lhs.clone(), __rhs.clone())
+    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
+        Key::operator_lt(this.clone(), o.clone())
     }
 }
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {

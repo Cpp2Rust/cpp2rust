@@ -29,8 +29,8 @@ impl Lt {
     }
 }
 impl CppLess for Lt {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Lt::operator_lt(__lhs.clone(), __rhs.clone())
+    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
+        Lt::operator_lt(this.clone(), o.clone())
     }
 }
 #[derive(
@@ -83,8 +83,8 @@ impl WeaklyEqualityComparableWith for Cmp {
     }
 }
 impl CppLess for Cmp {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
+    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
+        Cmp::operator_cmp(this.clone(), o.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -105,17 +105,15 @@ pub struct Free {
     pub v: i32,
 }
 impl CppLess for Free {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_0(__lhs.clone(), __rhs.clone())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_0(a.clone(), b.clone())
     }
 }
 pub fn operator_lt_0(a: Ptr<Free>, b: Ptr<Free>) -> bool {
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
 impl WeaklyEqualityComparableWith for Free {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let a: Ptr<Free> = this.clone().clone();
-        let b: Ptr<Free> = __rhs.clone();
+    fn equal(a: Ptr<Free>, b: Ptr<Free>) -> bool {
         return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
     }
 }

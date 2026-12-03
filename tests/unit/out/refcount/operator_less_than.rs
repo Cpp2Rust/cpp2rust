@@ -33,8 +33,8 @@ impl Pair {
     }
 }
 impl CppLess for Pair {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Pair::operator_lt(__lhs.clone(), __rhs.clone())
+    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
+        Pair::operator_lt(this.clone(), other.clone())
     }
 }
 pub fn main() {

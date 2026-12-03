@@ -7,9 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 impl WeaklyEqualityComparableWith for Defaulted {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let _a0: Ptr<Defaulted> = this.clone().clone();
-        let _a1: Ptr<Defaulted> = __rhs.clone();
+    fn equal(_a0: Ptr<Defaulted>, _a1: Ptr<Defaulted>) -> bool {
         return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) })
             && ({ _a0.with(|__s| __s.b) } == { _a1.with(|__s| __s.b) });
     }
@@ -46,9 +44,7 @@ pub fn operator_cmp_0(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> std::cm
     return (*libcc2rs::strong_ordering_equal().upgrade().deref());
 }
 impl WeaklyEqualityComparableWith for DefaultedOrd {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let _a0: Ptr<DefaultedOrd> = this.clone().clone();
-        let _a1: Ptr<DefaultedOrd> = __rhs.clone();
+    fn equal(_a0: Ptr<DefaultedOrd>, _a1: Ptr<DefaultedOrd>) -> bool {
         return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) });
     }
 }
@@ -70,14 +66,12 @@ pub struct DefaultedOrd {
     pub a: i32,
 }
 impl CppLess for DefaultedOrd {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_cmp_0(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
+    fn less(_a0: Ptr<Self>, _a1: Ptr<Self>) -> bool {
+        operator_cmp_0(_a0.clone(), _a1.clone()) == std::cmp::Ordering::Less
     }
 }
 impl WeaklyEqualityComparableWith for Inline {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let x: Ptr<Inline> = this.clone().clone();
-        let y: Ptr<Inline> = __rhs.clone();
+    fn equal(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {
         return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
     }
 }
@@ -107,8 +101,8 @@ pub struct Inline {
     pub a: i32,
 }
 impl CppLess for Inline {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_1(__lhs.clone(), __rhs.clone())
+    fn less(x: Ptr<Self>, y: Ptr<Self>) -> bool {
+        operator_lt_1(x.clone(), y.clone())
     }
 }
 #[derive(
@@ -129,9 +123,7 @@ pub struct OutOfLine {
     pub a: i32,
 }
 impl WeaklyEqualityComparableWith for OutOfLine {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let x: Ptr<OutOfLine> = this.clone().clone();
-        let y: Ptr<OutOfLine> = __rhs.clone();
+    fn equal(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
         return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
     }
 }
@@ -139,9 +131,7 @@ pub fn operator_ne_3(x: Ptr<OutOfLine>, y: Ptr<OutOfLine>) -> bool {
     return !({ WeaklyEqualityComparableWith::equal((x).clone(), (y).clone()) });
 }
 impl WeaklyEqualityComparableWith for Tmpl_int_ {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let x: Ptr<Tmpl_int_> = this.clone().clone();
-        let y: Ptr<Tmpl_int_> = __rhs.clone();
+    fn equal(x: Ptr<Tmpl_int_>, y: Ptr<Tmpl_int_>) -> bool {
         return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
     }
 }
@@ -169,8 +159,8 @@ pub struct Tmpl_int_ {
     pub v: i32,
 }
 impl CppLess for Tmpl_int_ {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_4(__lhs.clone(), __rhs.clone())
+    fn less(x: Ptr<Self>, y: Ptr<Self>) -> bool {
+        operator_lt_4(x.clone(), y.clone())
     }
 }
 #[derive(
@@ -191,9 +181,7 @@ pub struct Tmpl_long_ {
     pub v: i64,
 }
 impl WeaklyEqualityComparableWith for TmplDefaulted_int_ {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let _a0: Ptr<TmplDefaulted_int_> = this.clone().clone();
-        let _a1: Ptr<TmplDefaulted_int_> = __rhs.clone();
+    fn equal(_a0: Ptr<TmplDefaulted_int_>, _a1: Ptr<TmplDefaulted_int_>) -> bool {
         return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
     }
 }

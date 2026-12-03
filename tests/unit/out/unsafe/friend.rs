@@ -10,9 +10,7 @@ pub unsafe fn get_0(v: *const V) -> i32 {
     return (*v).x;
 }
 impl WeaklyEqualityComparableWithUnsafe for V {
-    unsafe fn equal(&self, __rhs: *const Self) -> bool {
-        let a: *const V = self as *const V;
-        let b: *const V = (&*__rhs) as *const V;
+    unsafe fn equal(a: *const V, b: *const V) -> bool {
         return (((*a).x) == ((*b).x));
     }
 }
@@ -107,13 +105,13 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _a: *const V = &a;
-            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &b)
+            WeaklyEqualityComparableWithUnsafe::equal(_a, &b)
         })
     );
     assert!(
         !(unsafe {
             let _a: *const V = &a;
-            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &c)
+            WeaklyEqualityComparableWithUnsafe::equal(_a, &c)
         })
     );
     assert!(((unsafe { scaled_1(&c, 2,) }) == (8)));

@@ -52,8 +52,8 @@ impl CopyConstructible for Bag {
     }
 }
 impl CppLess for Bag {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_4(__lhs.clone(), __rhs.clone())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_4(a.clone(), b.clone())
     }
 }
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {

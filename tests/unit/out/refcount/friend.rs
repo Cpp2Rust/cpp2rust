@@ -10,9 +10,7 @@ pub fn get_0(v: Ptr<V>) -> i32 {
     return v.with(|__s| __s.x);
 }
 impl WeaklyEqualityComparableWith for V {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let a: Ptr<V> = this.clone().clone();
-        let b: Ptr<V> = __rhs.clone();
+    fn equal(a: Ptr<V>, b: Ptr<V>) -> bool {
         return ({ a.with(|__s| __s.x) } == { b.with(|__s| __s.x) });
     }
 }

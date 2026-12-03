@@ -49,8 +49,8 @@ impl WeaklyEqualityComparableWith for S {
     }
 }
 impl CppLess for S {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        S::operator_lt_3(__lhs.clone(), __rhs.clone())
+    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
+        S::operator_lt_3(this.clone(), o.clone())
     }
 }
 pub fn main() {

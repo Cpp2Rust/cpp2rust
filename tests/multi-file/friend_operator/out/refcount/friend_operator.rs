@@ -44,9 +44,7 @@ fn main_0() -> i32 {
     return 0;
 }
 impl WeaklyEqualityComparableWith for S {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let x: Ptr<S> = this.clone().clone();
-        let y: Ptr<S> = __rhs.clone();
+    fn equal(x: Ptr<S>, y: Ptr<S>) -> bool {
         return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) })
             && ({ x.with(|__s| __s.b) } == { y.with(|__s| __s.b) });
     }

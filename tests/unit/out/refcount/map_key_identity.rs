@@ -29,17 +29,15 @@ pub struct Key {
     pub identity: i32,
 }
 impl CppLess for Key {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_1(__lhs.clone(), __rhs.clone())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_1(a.clone(), b.clone())
     }
 }
 pub fn operator_lt_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
 }
 impl WeaklyEqualityComparableWith for Key {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let a: Ptr<Key> = this.clone().clone();
-        let b: Ptr<Key> = __rhs.clone();
+    fn equal(a: Ptr<Key>, b: Ptr<Key>) -> bool {
         return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
     }
 }

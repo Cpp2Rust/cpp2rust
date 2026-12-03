@@ -45,9 +45,7 @@ impl std::cmp::PartialEq for S {
 }
 impl std::cmp::Eq for S {}
 impl WeaklyEqualityComparableWithUnsafe for S {
-    unsafe fn equal(&self, __rhs: *const Self) -> bool {
-        let a: *const S = self as *const S;
-        let b: *const S = (&*__rhs) as *const S;
+    unsafe fn equal(a: *const S, b: *const S) -> bool {
         return (((*a).v) == ((*b).v));
     }
 }
@@ -111,8 +109,8 @@ impl std::cmp::PartialEq for V {
 }
 impl std::cmp::Eq for V {}
 impl WeaklyEqualityComparableWithUnsafe for V {
-    unsafe fn equal(&self, __rhs: *const Self) -> bool {
-        operator_eq_8(self.clone(), (&*__rhs).clone())
+    unsafe fn equal(a: *const Self, b: *const Self) -> bool {
+        operator_eq_8((&*a).clone(), (&*b).clone())
     }
 }
 pub unsafe fn operator_eq_8(mut a: V, mut b: V) -> bool {
@@ -173,7 +171,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _a: *const S = &a;
-            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &c)
+            WeaklyEqualityComparableWithUnsafe::equal(_a, &c)
         })
     );
     assert!(

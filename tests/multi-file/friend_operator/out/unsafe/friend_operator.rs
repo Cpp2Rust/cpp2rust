@@ -34,7 +34,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _x: *const S = &s1;
-            WeaklyEqualityComparableWithUnsafe::equal(&*(_x), &s2)
+            WeaklyEqualityComparableWithUnsafe::equal(_x, &s2)
         })
     );
     assert!(
@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         !(unsafe {
             let _x: *const S = &s1;
-            WeaklyEqualityComparableWithUnsafe::equal(&*(_x), &s3)
+            WeaklyEqualityComparableWithUnsafe::equal(_x, &s3)
         })
     );
     assert!(
@@ -67,16 +67,14 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl WeaklyEqualityComparableWithUnsafe for S {
-    unsafe fn equal(&self, __rhs: *const Self) -> bool {
-        let x: *const S = self as *const S;
-        let y: *const S = (&*__rhs) as *const S;
+    unsafe fn equal(x: *const S, y: *const S) -> bool {
         return (((*x).a) == ((*y).a)) && (((*x).b) == ((*y).b));
     }
 }
 pub unsafe fn operator_ne_0(x: *const S, y: *const S) -> bool {
     return !(unsafe {
         let _x: *const S = x;
-        WeaklyEqualityComparableWithUnsafe::equal(&*(_x), y)
+        WeaklyEqualityComparableWithUnsafe::equal(_x, y)
     });
 }
 pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {

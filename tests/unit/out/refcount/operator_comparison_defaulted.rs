@@ -80,8 +80,8 @@ impl WeaklyEqualityComparableWith for Cmp {
     }
 }
 impl CppLess for Cmp {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Cmp::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        Cmp::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -121,8 +121,8 @@ impl WeaklyEqualityComparableWith for Both {
     }
 }
 impl CppLess for Both {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Both::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        Both::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -157,8 +157,8 @@ impl OrdOnly {
     }
 }
 impl CppLess for OrdOnly {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        OrdOnly::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        OrdOnly::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -198,8 +198,8 @@ impl WeaklyEqualityComparableWith for Inner {
     }
 }
 impl CppLess for Inner {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Inner::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        Inner::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -251,8 +251,8 @@ impl WeaklyEqualityComparableWith for Outer {
     }
 }
 impl CppLess for Outer {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Outer::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        Outer::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 #[derive(
@@ -303,8 +303,8 @@ impl WeaklyEqualityComparableWith for Secondary {
     }
 }
 impl CppLess for Secondary {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        Secondary::operator_lt(__lhs.clone(), __rhs.clone())
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        Secondary::operator_lt(this.clone(), _a0.clone())
     }
 }
 #[derive(
@@ -344,8 +344,8 @@ impl WeaklyEqualityComparableWith for PtrMember {
     }
 }
 impl CppLess for PtrMember {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        PtrMember::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
+    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
+        PtrMember::operator_cmp(this.clone(), _a0.clone()) == std::cmp::Ordering::Less
     }
 }
 pub fn main() {

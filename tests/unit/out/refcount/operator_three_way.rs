@@ -40,8 +40,8 @@ impl WeaklyEqualityComparableWith for S {
     }
 }
 impl CppLess for S {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        S::operator_cmp(__lhs.clone(), __rhs.clone()) == std::cmp::Ordering::Less
+    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
+        S::operator_cmp(this.clone(), o.clone()) == std::cmp::Ordering::Less
     }
 }
 pub fn main() {

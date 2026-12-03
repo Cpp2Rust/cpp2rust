@@ -21,14 +21,14 @@ pub struct Eq {
     pub a: i32,
     pub b: i32,
 }
-impl Eq {
-    pub unsafe fn operator_eq(this: *const Self, _a0: *const Eq) -> bool {
+impl WeaklyEqualityComparableWithUnsafe for Eq {
+    unsafe fn equal(this: *const Self, _a0: *const Eq) -> bool {
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
     }
 }
 impl std::cmp::PartialEq for Eq {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { Eq::operator_eq(self, other as *const Eq) }
+        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Eq) }
     }
 }
 impl std::cmp::Eq for Eq {}
@@ -63,7 +63,9 @@ impl Cmp {
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
-    pub unsafe fn operator_eq(this: *const Self, _a0: *const Cmp) -> bool {
+}
+impl WeaklyEqualityComparableWithUnsafe for Cmp {
+    unsafe fn equal(this: *const Self, _a0: *const Cmp) -> bool {
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
     }
 }
@@ -98,9 +100,6 @@ pub struct Both {
     pub a: i32,
 }
 impl Both {
-    pub unsafe fn operator_eq(this: *const Self, _a0: *const Both) -> bool {
-        return (((*this).a) == ((*_a0).a));
-    }
     pub unsafe fn operator_cmp(this: *const Self, _a0: *const Both) -> std::cmp::Ordering {
         {
             let mut cmp: std::cmp::Ordering = std::cmp::Ord::cmp(&((*this).a), &((*_a0).a));
@@ -109,6 +108,11 @@ impl Both {
             }
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for Both {
+    unsafe fn equal(this: *const Self, _a0: *const Both) -> bool {
+        return (((*this).a) == ((*_a0).a));
     }
 }
 impl std::cmp::Ord for Both {
@@ -123,7 +127,7 @@ impl std::cmp::PartialOrd for Both {
 }
 impl std::cmp::PartialEq for Both {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { Both::operator_eq(self, other as *const Both) }
+        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Both) }
     }
 }
 impl std::cmp::Eq for Both {}
@@ -192,7 +196,9 @@ impl Inner {
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
-    pub unsafe fn operator_eq(this: *const Self, _a0: *const Inner) -> bool {
+}
+impl WeaklyEqualityComparableWithUnsafe for Inner {
+    unsafe fn equal(this: *const Self, _a0: *const Inner) -> bool {
         return (((*this).x) == ((*_a0).x));
     }
 }
@@ -246,10 +252,12 @@ impl Outer {
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
-    pub unsafe fn operator_eq(this: *const Self, _a0: *const Outer) -> bool {
+}
+impl WeaklyEqualityComparableWithUnsafe for Outer {
+    unsafe fn equal(this: *const Self, _a0: *const Outer) -> bool {
         return (unsafe {
             let _arg0: *const Inner = &(*_a0).i;
-            Inner::operator_eq(&raw const (*this).i, _arg0)
+            WeaklyEqualityComparableWithUnsafe::equal(&raw const (*this).i, _arg0)
         }) && (((*this).y) == ((*_a0).y));
     }
 }
@@ -284,11 +292,8 @@ pub struct Secondary {
     pub a: i32,
 }
 impl Secondary {
-    pub unsafe fn operator_eq(this: *const Self, _a0: *const Secondary) -> bool {
-        return (((*this).a) == ((*_a0).a));
-    }
     pub unsafe fn operator_ne(this: *const Self, _a0: *const Secondary) -> bool {
-        return !(unsafe { Secondary::operator_eq(&raw const (*this), _a0) });
+        return !(unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const (*this), _a0) });
     }
     pub unsafe fn operator_cmp(this: *const Self, _a0: *const Secondary) -> std::cmp::Ordering {
         {
@@ -308,6 +313,11 @@ impl Secondary {
             != std::cmp::Ordering::Less;
     }
 }
+impl WeaklyEqualityComparableWithUnsafe for Secondary {
+    unsafe fn equal(this: *const Self, _a0: *const Secondary) -> bool {
+        return (((*this).a) == ((*_a0).a));
+    }
+}
 impl std::cmp::Ord for Secondary {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe { Secondary::operator_cmp(self, other as *const Secondary) }
@@ -320,7 +330,7 @@ impl std::cmp::PartialOrd for Secondary {
 }
 impl std::cmp::PartialEq for Secondary {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { Secondary::operator_eq(self, other as *const Secondary) }
+        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Secondary) }
     }
 }
 impl std::cmp::Eq for Secondary {}
@@ -348,7 +358,9 @@ impl PtrMember {
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
-    pub unsafe fn operator_eq(this: *const Self, _a0: *const PtrMember) -> bool {
+}
+impl WeaklyEqualityComparableWithUnsafe for PtrMember {
+    unsafe fn equal(this: *const Self, _a0: *const PtrMember) -> bool {
         return (((*this).p) == ((*_a0).p));
     }
 }
@@ -380,8 +392,8 @@ unsafe fn main_0() -> i32 {
     let mut e1: Eq = Eq { a: 1, b: 2 };
     let mut e2: Eq = Eq { a: 1, b: 2 };
     let mut e3: Eq = Eq { a: 1, b: 3 };
-    assert!((unsafe { Eq::operator_eq(&raw const e1, &e2,) }));
-    assert!(!(unsafe { Eq::operator_eq(&raw const e1, &e3,) }));
+    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const e1, &e2,) }));
+    assert!(!(unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const e1, &e3,) }));
     let mut c1: Cmp = Cmp { a: 1, b: 2 };
     let mut c2: Cmp = Cmp { a: 1, b: 3 };
     let mut c3: Cmp = Cmp { a: 2, b: 0 };
@@ -391,7 +403,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _arg0: *const Cmp = &c1;
-            Cmp::operator_eq(&raw const c1, _arg0)
+            WeaklyEqualityComparableWithUnsafe::equal(&raw const c1, _arg0)
         })
     );
     assert!((unsafe { Cmp::operator_cmp(&raw const c1, &c2,) }) == libcc2rs::STRONG_ORDERING_LESS);
@@ -401,7 +413,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _arg0: *const Both = &b2;
-            Both::operator_eq(&raw const b2, _arg0)
+            WeaklyEqualityComparableWithUnsafe::equal(&raw const b2, _arg0)
         })
     );
     let mut o1: OrdOnly = OrdOnly { a: 1 };
@@ -424,7 +436,7 @@ unsafe fn main_0() -> i32 {
         y: 9,
     };
     assert!((unsafe { Outer::operator_cmp(&raw const x1, &x2,) }) == std::cmp::Ordering::Less);
-    assert!((unsafe { Outer::operator_eq(&raw const x1, &x3,) }));
+    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const x1, &x3,) }));
     assert!(
         (unsafe { Outer::operator_cmp(&raw const x2, &x1,) }) == libcc2rs::STRONG_ORDERING_GREATER
     );
@@ -445,7 +457,7 @@ unsafe fn main_0() -> i32 {
         p: arr.as_mut_ptr(),
     };
     assert!((unsafe { PtrMember::operator_cmp(&raw const p1, &p2,) }) == std::cmp::Ordering::Less);
-    assert!((unsafe { PtrMember::operator_eq(&raw const p1, &p3,) }));
+    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const p1, &p3,) }));
     assert!(
         (unsafe { PtrMember::operator_cmp(&raw const p2, &p1,) })
             == libcc2rs::STRONG_ORDERING_GREATER

@@ -7,9 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 impl WeaklyEqualityComparableWith for S {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let x: Ptr<S> = this.clone().clone();
-        let y: Ptr<S> = __rhs.clone();
+    fn equal(x: Ptr<S>, y: Ptr<S>) -> bool {
         return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
     }
 }
@@ -39,8 +37,8 @@ impl S {
     }
 }
 impl CppLess for S {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_0(__lhs.clone(), __rhs.clone())
+    fn less(x: Ptr<Self>, y: Ptr<Self>) -> bool {
+        operator_lt_0(x.clone(), y.clone())
     }
 }
 pub fn main() {

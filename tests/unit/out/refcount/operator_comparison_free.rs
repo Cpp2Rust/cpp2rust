@@ -24,14 +24,12 @@ pub struct S {
     pub v: i32,
 }
 impl CppLess for S {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_0(__lhs.clone(), __rhs.clone())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_0(a.clone(), b.clone())
     }
 }
 impl WeaklyEqualityComparableWith for S {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let a: Ptr<S> = this.clone().clone();
-        let b: Ptr<S> = __rhs.clone();
+    fn equal(a: Ptr<S>, b: Ptr<S>) -> bool {
         return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
     }
 }
@@ -74,13 +72,13 @@ pub struct V {
     pub v: i32,
 }
 impl CppLess for V {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_7(__lhs.read(), __rhs.read())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_7(a.read(), b.read())
     }
 }
 impl WeaklyEqualityComparableWith for V {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_eq_8(this.clone().read(), __rhs.read())
+    fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_eq_8(a.read(), b.read())
     }
 }
 pub fn operator_eq_8(mut a: V, mut b: V) -> bool {

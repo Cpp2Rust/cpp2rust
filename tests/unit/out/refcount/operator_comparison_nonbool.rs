@@ -24,13 +24,13 @@ pub struct X {
     pub v: i32,
 }
 impl CppLess for X {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        ((operator_lt_0(__lhs.read(), __rhs.read())) != 0)
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        ((operator_lt_0(a.read(), b.read())) != 0)
     }
 }
 impl WeaklyEqualityComparableWith for X {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        ((operator_eq_1(this.clone().read(), __rhs.read())) != 0)
+    fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        ((operator_eq_1(a.read(), b.read())) != 0)
     }
 }
 pub fn operator_eq_1(mut a: X, mut b: X) -> i32 {
@@ -131,13 +131,13 @@ impl Mixed {
     }
 }
 impl CppLess for Mixed {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        ((Mixed::operator_lt(__lhs.clone(), __rhs.clone())) != 0)
+    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
+        ((Mixed::operator_lt(this.clone(), o.clone())) != 0)
     }
 }
 impl WeaklyEqualityComparableWith for Mixed {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        ((Mixed::operator_eq(this.clone().clone(), __rhs.clone())) != 0)
+    fn equal(this: Ptr<Self>, o: Ptr<Self>) -> bool {
+        ((Mixed::operator_eq(this.clone(), o.clone())) != 0)
     }
 }
 #[derive(
@@ -185,17 +185,17 @@ pub struct Boolish {
     pub v: i32,
 }
 impl CppLess for Boolish {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
-            let __cmp = operator_lt_6(__lhs.read(), __rhs.read());
+            let __cmp = operator_lt_6(a.read(), b.read());
             MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
         }
     }
 }
 impl WeaklyEqualityComparableWith for Boolish {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+    fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
-            let __cmp = operator_eq_7(this.clone().read(), __rhs.read());
+            let __cmp = operator_eq_7(a.read(), b.read());
             MyBool::to_bool(Rc::new(RefCell::new(__cmp)).as_pointer())
         }
     }
@@ -270,9 +270,9 @@ impl RefInt {
     }
 }
 impl WeaklyEqualityComparableWith for RefInt {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
+    fn equal(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         {
-            let __cmp = RefInt::operator_eq(this.clone().clone(), __rhs.clone());
+            let __cmp = RefInt::operator_eq(this.clone(), _a0.clone());
             RefBool::to_bool(__cmp.clone())
         }
     }

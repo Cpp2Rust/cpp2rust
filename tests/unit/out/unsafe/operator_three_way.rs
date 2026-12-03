@@ -30,7 +30,9 @@ impl S {
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
-    pub unsafe fn operator_eq(this: *const Self, o: *const S) -> bool {
+}
+impl WeaklyEqualityComparableWithUnsafe for S {
+    unsafe fn equal(this: *const Self, o: *const S) -> bool {
         return (((*this).v) == ((*o).v));
     }
 }
@@ -46,7 +48,7 @@ impl std::cmp::PartialOrd for S {
 }
 impl std::cmp::PartialEq for S {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { S::operator_eq(self, other as *const S) }
+        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const S) }
     }
 }
 impl std::cmp::Eq for S {}
@@ -63,7 +65,7 @@ unsafe fn main_0() -> i32 {
     assert!((unsafe { S::operator_cmp(&raw const b, &a,) }) == std::cmp::Ordering::Greater);
     assert!((unsafe { S::operator_cmp(&raw const a, &b,) }) != std::cmp::Ordering::Greater);
     assert!((unsafe { S::operator_cmp(&raw const b, &a,) }) != std::cmp::Ordering::Less);
-    assert!(!(unsafe { S::operator_eq(&raw const a, &b,) }));
+    assert!(!(unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const a, &b,) }));
     assert!((unsafe { S::operator_cmp(&raw const a, &b,) }) == libcc2rs::STRONG_ORDERING_LESS);
     return 0;
 }

@@ -51,8 +51,8 @@ impl MoveAssignable for Tracked {
     }
 }
 impl CppLess for Tracked {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_1(__lhs.clone(), __rhs.clone())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_1(a.clone(), b.clone())
     }
 }
 impl Default for Tracked {
@@ -96,8 +96,8 @@ impl MoveOnly {
     }
 }
 impl CppLess for MoveOnly {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_3(__lhs.clone(), __rhs.clone())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_3(a.clone(), b.clone())
     }
 }
 pub fn operator_lt_3(a: Ptr<MoveOnly>, b: Ptr<MoveOnly>) -> bool {
@@ -119,17 +119,15 @@ impl DefaultConstructible for Bag {
     }
 }
 impl CppLess for Bag {
-    fn less(__lhs: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        operator_lt_4(__lhs.clone(), __rhs.clone())
+    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
+        operator_lt_4(a.clone(), b.clone())
     }
 }
 pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ (*a.upgrade().deref()).items.len() } < { (*b.upgrade().deref()).items.len() });
 }
 impl WeaklyEqualityComparableWith for Bag {
-    fn equal(this: Ptr<Self>, __rhs: Ptr<Self>) -> bool {
-        let a: Ptr<Bag> = this.clone().clone();
-        let b: Ptr<Bag> = __rhs.clone();
+    fn equal(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
         return ({ (*a.upgrade().deref()).items.len() } == { (*b.upgrade().deref()).items.len() });
     }
 }
