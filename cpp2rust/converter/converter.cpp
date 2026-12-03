@@ -74,22 +74,40 @@ Converter::DeferredBlock &Converter::DeferredImpl(std::string header) {
   return it->second;
 }
 
-void Converter::AddEqualityComparableMethod(const clang::CXXRecordDecl *record,
+void Converter::AddEqualityComparableMethod(const clang::FunctionDecl *op,
                                             const RecordTrait &trait,
                                             std::string_view method) {
+  auto *record = GetComparisonRecord(op);
   auto name = GetRecordName(record);
-  if (&trait == &kWeaklyEqualityComparableWith) {
-    converted_record_traits_.emplace(name, trait.refcount.name);
+  clang::QualType lhs = ctx_.getCanonicalTagType(record);
+  auto rhs = GetComparisonRhsType(op);
+  if (lhs == rhs) {
+    EqualityComparableImpl(name, "").body += method;
+    if (&trait == &kWeaklyEqualityComparableWith) {
+      converted_record_traits_.emplace(name, trait.refcount.name);
+    }
+    return;
   }
-  EqualityComparableImplFor(record).body += method;
+  auto other = GetUnboxedTypeAsString(rhs);
+  EqualityComparableImpl(name, other).body += method;
+  if (&trait != &kWeaklyEqualityComparableWith ||
+      HasEqualityOperator(ctx_, rhs, lhs)) {
+    return;
+  }
+  EqualityComparableImpl(other, name).body +=
+      std::format("{} {{ <{} as {}<{}>>::{}(rhs, lhs) }}\n",
+                  GetComparisonTraitSignature(trait, "lhs", "rhs", name), name,
+                  GetRecordTraitSpelling(trait).name, other, trait.method);
 }
 
 Converter::DeferredBlock &
-Converter::EqualityComparableImplFor(const clang::CXXRecordDecl *record) {
-  return DeferredImpl(
-      std::format("impl {} for {}",
-                  GetRecordTraitSpelling(kWeaklyEqualityComparableWith).name,
-                  GetRecordName(record)));
+Converter::EqualityComparableImpl(std::string_view self,
+                                  std::string_view other) {
+  const char *name = GetRecordTraitSpelling(kWeaklyEqualityComparableWith).name;
+  if (other.empty()) {
+    return DeferredImpl(std::format("impl {} for {}", name, self));
+  }
+  return DeferredImpl(std::format("impl {}<{}> for {}", name, other, self));
 }
 
 void Converter::EmitUndefinedRecordTraits(Model model, std::string &out) {
@@ -119,8 +137,10 @@ void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
   auto &traits = declared_record_traits_[GetRecordName(decl)];
   for (auto *method : decl->methods()) {
     if (GetComparisonTrait(method)) {
-      traits.emplace(kWeaklyEqualityComparableWith.refcount.name,
-                     &kWeaklyEqualityComparableWith);
+      if (IsSameTypeComparison(method, decl)) {
+        traits.emplace(kWeaklyEqualityComparableWith.refcount.name,
+                       &kWeaklyEqualityComparableWith);
+      }
     } else if (auto *trait = GetRecordTrait(method);
                trait && !IsDerivedCopyOrMove(method)) {
       traits.emplace(trait->refcount.name, trait);
@@ -570,7 +590,7 @@ void Converter::ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
     }
     method = std::move(buf).str();
   }
-  AddEqualityComparableMethod(GetComparisonRecord(decl), trait, method);
+  AddEqualityComparableMethod(decl, trait, method);
 }
 
 void Converter::EmitHoistedDecls(clang::CompoundStmt *body) {
@@ -1196,7 +1216,7 @@ void Converter::ConvertCopyOrMoveTraitImpl(clang::CXXMethodDecl *method,
     return;
   }
   if (GetComparisonTrait(method)) {
-    AddEqualityComparableMethod(method->getParent(), trait, body);
+    AddEqualityComparableMethod(method, trait, body);
     return;
   }
   converted_record_traits_.emplace(GetRecordName(method->getParent()),
@@ -6043,16 +6063,17 @@ void Converter::ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
                           : kWeaklyEqualityComparableWith;
   auto [lhs, rhs] = GetComparisonOperandNames(op);
   AddEqualityComparableMethod(
-      decl, trait,
-      std::format("{} {{ {} }}\n", GetComparisonTraitSignature(trait, lhs, rhs),
+      op, trait,
+      std::format("{} {{ {} }}\n",
+                  GetComparisonTraitSignature(trait, lhs, rhs, "Self"),
                   GetComparisonBool(op, decl, lhs, rhs)));
 }
 
-std::string Converter::GetComparisonTraitSignature(const RecordTrait &trait,
-                                                   std::string_view lhs,
-                                                   std::string_view rhs) const {
-  return std::format("unsafe fn {}({}: *const Self, {}: *const Self) -> bool",
-                     trait.method, lhs, rhs);
+std::string Converter::GetComparisonTraitSignature(
+    const RecordTrait &trait, std::string_view lhs, std::string_view rhs,
+    std::string_view rhs_type) const {
+  return std::format("unsafe fn {}({}: *const Self, {}: *const {}) -> bool",
+                     trait.method, lhs, rhs, rhs_type);
 }
 
 void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {

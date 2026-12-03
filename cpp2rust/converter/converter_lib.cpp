@@ -673,19 +673,50 @@ const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn) {
                                  : nullptr;
 }
 
-static bool HasSameTypeEqualityOperator(const clang::CXXRecordDecl *record) {
+clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn) {
+  return fn->getParamDecl(fn->getNumParams() - 1)
+      ->getType()
+      .getNonReferenceType()
+      .getUnqualifiedType()
+      .getCanonicalType();
+}
+
+bool HasEqualityOperator(clang::ASTContext &ctx, clang::QualType lhs,
+                         clang::QualType rhs) {
+  auto same = [](clang::QualType type, clang::QualType expected) {
+    return type.getNonReferenceType().getUnqualifiedType().getCanonicalType() ==
+           expected;
+  };
   auto is_equality = [&](const clang::NamedDecl *found) {
     auto *fn = clang::dyn_cast_or_null<clang::FunctionDecl>(found);
-    return fn && fn->getOverloadedOperator() == clang::OO_EqualEqual &&
-           !fn->isDeleted() && IsSameTypeComparison(fn, record);
+    if (!fn || fn->getOverloadedOperator() != clang::OO_EqualEqual ||
+        fn->isDeleted()) {
+      return false;
+    }
+    if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn)) {
+      return method->isInstance() && method->getNumParams() == 1 &&
+             same(ctx.getCanonicalTagType(method->getParent()), lhs) &&
+             same(method->getParamDecl(0)->getType(), rhs);
+    }
+    return fn->getNumParams() == 2 &&
+           same(fn->getParamDecl(0)->getType(), lhs) &&
+           same(fn->getParamDecl(1)->getType(), rhs);
   };
-  auto name = record->getASTContext().DeclarationNames.getCXXOperatorName(
-      clang::OO_EqualEqual);
-  return llvm::any_of(record->methods(), is_equality) ||
-         llvm::any_of(record->getDeclContext()->lookup(name), is_equality) ||
-         llvm::any_of(record->friends(), [&](const clang::FriendDecl *decl) {
-           return is_equality(decl->getFriendDecl());
-         });
+  auto name = ctx.DeclarationNames.getCXXOperatorName(clang::OO_EqualEqual);
+  for (auto type : {lhs, rhs}) {
+    auto *record = type->getAsCXXRecordDecl();
+    if (!record || !record->hasDefinition()) {
+      continue;
+    }
+    if (llvm::any_of(record->methods(), is_equality) ||
+        llvm::any_of(record->getDeclContext()->lookup(name), is_equality) ||
+        llvm::any_of(record->friends(), [&](const clang::FriendDecl *decl) {
+          return is_equality(decl->getFriendDecl());
+        })) {
+      return true;
+    }
+  }
+  return false;
 }
 
 const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
@@ -696,8 +727,11 @@ const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
   auto *record = GetComparisonRecord(fn);
   if (!record || !IsUserDefinedDecl(record) || fn->isDeleted() ||
       fn->getDescribedFunctionTemplate() ||
-      !fn->getReturnType()->isBooleanType() ||
-      !IsSameTypeComparison(fn, record)) {
+      !fn->getReturnType()->isBooleanType()) {
+    return nullptr;
+  }
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
+      method ? method->getNumParams() != 1 : fn->getNumParams() != 2) {
     return nullptr;
   }
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
@@ -716,7 +750,9 @@ const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
   if (op == clang::OO_EqualEqual) {
     return &kWeaklyEqualityComparableWith;
   }
-  return HasSameTypeEqualityOperator(record)
+  auto &ctx = fn->getASTContext();
+  return HasEqualityOperator(ctx, ctx.getCanonicalTagType(record),
+                             GetComparisonRhsType(fn))
              ? &kWeaklyEqualityComparableWithNotEqual
              : nullptr;
 }

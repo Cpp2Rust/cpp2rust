@@ -32,7 +32,7 @@ unsafe fn f2<T1: UnsafeCppInputIterator<T3>, T2: UnsafeCppIterator<T4>, T3, T4: 
     __out
 }
 
-unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: WeaklyEqualityComparableWithUnsafe<T2>>(a0: T1, a1: T1, a2: T2) -> T1 {
+unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2: WeaklyEqualityComparableWithUnsafe<T3>, T3: WeaklyEqualityComparableWithUnsafe<T2>>(a0: T1, a1: T1, a2: T2) -> T1 {
     let mut __it = a0;
     while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &a2) {
         __it.iter_inc();

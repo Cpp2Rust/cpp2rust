@@ -14,7 +14,11 @@ pub trait CppLess: Sized {
     fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool;
 }
 
-pub trait WeaklyEqualityComparableWith<U = Self>: Sized {
+// TODO: equal and not_equal return a boolean-testable type in C++
+// ([concept.booleantestable]); replace bool with BooleanTestable.
+pub trait WeaklyEqualityComparableWith<U: WeaklyEqualityComparableWith<Self> = Self>:
+    Sized
+{
     fn equal(this: Ptr<Self>, rhs: Ptr<U>) -> bool;
 
     fn not_equal(this: Ptr<Self>, rhs: Ptr<U>) -> bool {
@@ -22,7 +26,9 @@ pub trait WeaklyEqualityComparableWith<U = Self>: Sized {
     }
 }
 
-pub trait WeaklyEqualityComparableWithUnsafe<U = Self>: Sized {
+pub trait WeaklyEqualityComparableWithUnsafe<U: WeaklyEqualityComparableWithUnsafe<Self> = Self>:
+    Sized
+{
     /// # Safety
     /// `rhs` must point to a live value.
     unsafe fn equal(this: *const Self, rhs: *const U) -> bool;

@@ -688,12 +688,11 @@ void ConverterRefCount::ConvertOrdAndPartialOrdTraits(
   }
 }
 
-std::string
-ConverterRefCount::GetComparisonTraitSignature(const RecordTrait &trait,
-                                               std::string_view lhs,
-                                               std::string_view rhs) const {
-  return std::format("fn {}({}: Ptr<Self>, {}: Ptr<Self>) -> bool",
-                     trait.method, lhs, rhs);
+std::string ConverterRefCount::GetComparisonTraitSignature(
+    const RecordTrait &trait, std::string_view lhs, std::string_view rhs,
+    std::string_view rhs_type) const {
+  return std::format("fn {}({}: Ptr<Self>, {}: Ptr<{}>) -> bool", trait.method,
+                     lhs, rhs, rhs_type);
 }
 
 // Whether decl is copied by copying its bytes or the pointers it holds.

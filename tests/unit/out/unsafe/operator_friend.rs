@@ -146,9 +146,6 @@ impl std::cmp::Eq for OutOfLine {}
 pub unsafe fn operator_lt_3(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
     return (((*x).v) < ((*y).v));
 }
-pub unsafe fn operator_eq_4(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool {
-    return (((*x).v as i64) == ((*y).v));
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -364,13 +361,13 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _x: *const Tmpl_int_ = &t1;
-            operator_eq_4(_x, &u1)
+            WeaklyEqualityComparableWithUnsafe::equal(_x, &u1)
         })
     );
     assert!(
         !(unsafe {
             let _x: *const Tmpl_int_ = &t1;
-            operator_eq_4(_x, &u2)
+            WeaklyEqualityComparableWithUnsafe::equal(_x, &u2)
         })
     );
     let mut v1: TmplDefaulted_int_ = TmplDefaulted_int_ { v: 7 };
@@ -430,6 +427,16 @@ impl WeaklyEqualityComparableWithUnsafe for TmplDefaulted_int_ {
 impl WeaklyEqualityComparableWithUnsafe for Tmpl_int_ {
     unsafe fn equal(x: *const Tmpl_int_, y: *const Tmpl_int_) -> bool {
         return (((*x).v) == ((*y).v));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe<Tmpl_int_> for Tmpl_long_ {
+    unsafe fn equal(lhs: *const Self, rhs: *const Tmpl_int_) -> bool {
+        <Tmpl_int_ as WeaklyEqualityComparableWithUnsafe<Tmpl_long_>>::equal(rhs, lhs)
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe<Tmpl_long_> for Tmpl_int_ {
+    unsafe fn equal(x: *const Tmpl_int_, y: *const Tmpl_long_) -> bool {
+        return (((*x).v as i64) == ((*y).v));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

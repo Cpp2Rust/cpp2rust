@@ -490,9 +490,10 @@ public:
   void ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
                                   const RecordTrait &trait);
 
-  virtual std::string GetComparisonTraitSignature(const RecordTrait &trait,
-                                                  std::string_view lhs,
-                                                  std::string_view rhs) const;
+  virtual std::string
+  GetComparisonTraitSignature(const RecordTrait &trait, std::string_view lhs,
+                              std::string_view rhs,
+                              std::string_view rhs_type) const;
 
   std::pair<std::string, std::string>
   GetComparisonOperandNames(const clang::FunctionDecl *op);
@@ -1393,9 +1394,10 @@ protected:
 
   static DeferredBlock &DeferredImpl(std::string header);
 
-  DeferredBlock &EqualityComparableImplFor(const clang::CXXRecordDecl *record);
+  DeferredBlock &EqualityComparableImpl(std::string_view self,
+                                        std::string_view other);
 
-  void AddEqualityComparableMethod(const clang::CXXRecordDecl *record,
+  void AddEqualityComparableMethod(const clang::FunctionDecl *op,
                                    const RecordTrait &trait,
                                    std::string_view method);
   static std::map<std::string, std::map<std::string, const RecordTrait *>>

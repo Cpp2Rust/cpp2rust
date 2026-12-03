@@ -58,9 +58,10 @@ public:
                                      const clang::FunctionDecl *lt,
                                      const clang::FunctionDecl *cmp) override;
 
-  std::string GetComparisonTraitSignature(const RecordTrait &trait,
-                                          std::string_view lhs,
-                                          std::string_view rhs) const override;
+  std::string
+  GetComparisonTraitSignature(const RecordTrait &trait, std::string_view lhs,
+                              std::string_view rhs,
+                              std::string_view rhs_type) const override;
 
   bool RecordImplementsClone(const clang::RecordDecl *decl) override;
 

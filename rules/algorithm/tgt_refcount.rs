@@ -34,7 +34,7 @@ fn f2<
     __out
 }
 
-fn f3<T1: CppInputIterator<T3>, T2, T3: WeaklyEqualityComparableWith<T2>>(a0: T1, a1: T1, a2: Ptr<T2>) -> T1 {
+fn f3<T1: CppInputIterator<T3>, T2: WeaklyEqualityComparableWith<T3>, T3: WeaklyEqualityComparableWith<T2>>(a0: T1, a1: T1, a2: Ptr<T2>) -> T1 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     while <T1 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer())
