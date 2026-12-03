@@ -73,7 +73,7 @@ pub(crate) fn copy_constructed_in_storage<T: ZeroInitialization + CopyConstructi
 pub unsafe fn copy_constructed_unsafe<T: CopyConstructibleUnsafe>(src: *const T) -> T {
     let mut dst = std::mem::MaybeUninit::<T>::uninit();
     unsafe {
-        (*dst.as_mut_ptr()).copy_constructor(src);
+        T::copy_constructor(dst.as_mut_ptr(), src);
         dst.assume_init()
     }
 }
@@ -81,7 +81,7 @@ pub unsafe fn copy_constructed_unsafe<T: CopyConstructibleUnsafe>(src: *const T)
 pub unsafe fn move_constructed_unsafe<T: MoveConstructibleUnsafe>(src: *mut T) -> T {
     let mut dst = std::mem::MaybeUninit::<T>::uninit();
     unsafe {
-        (*dst.as_mut_ptr()).move_constructor(src);
+        T::move_constructor(dst.as_mut_ptr(), src);
         dst.assume_init()
     }
 }
@@ -164,16 +164,15 @@ where
 
 /// # Safety
 /// `other` must point to a live value.
-pub unsafe fn swap_by_move_unsafe<T>(this: &mut T, other: *mut T)
+pub unsafe fn swap_by_move_unsafe<T>(this: *mut T, other: *mut T)
 where
     T: MoveConstructibleUnsafe + MoveAssignableUnsafe + DestructibleUnsafe,
 {
-    let this: *mut T = this;
     let mut tmp = MaybeUninit::<T>::uninit();
     unsafe {
-        MoveConstructibleUnsafe::move_constructor(&mut *tmp.as_mut_ptr(), this);
-        MoveAssignableUnsafe::move_assign(&mut *this, other);
-        MoveAssignableUnsafe::move_assign(&mut *other, tmp.as_mut_ptr());
-        DestructibleUnsafe::destroy(&mut *tmp.as_mut_ptr());
+        MoveConstructibleUnsafe::move_constructor(tmp.as_mut_ptr(), this);
+        MoveAssignableUnsafe::move_assign(this, other);
+        MoveAssignableUnsafe::move_assign(other, tmp.as_mut_ptr());
+        DestructibleUnsafe::destroy(tmp.as_mut_ptr());
     }
 }

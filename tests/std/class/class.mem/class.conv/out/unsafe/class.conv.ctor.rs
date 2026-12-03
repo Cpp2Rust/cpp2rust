@@ -7,8 +7,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 impl p1_template_constructor_from_own_type_Probe {
-    pub unsafe fn construct_1(&mut self, u: *mut p1_template_constructor_from_own_type_Probe) {
-        (&raw mut self.value).write((((*u).value) + (1)));
+    pub unsafe fn construct_1(
+        this: *mut Self,
+        u: *mut p1_template_constructor_from_own_type_Probe,
+    ) {
+        (&raw mut (*this).value).write((((*u).value) + (1)));
     }
 }
 #[repr(C)]
@@ -28,8 +31,8 @@ pub struct p1_template_constructor_from_own_type_Probe {
     pub value: i32,
 }
 impl p1_template_constructor_from_own_type_Probe {
-    pub unsafe fn construct_2(&mut self, mut v: i32) {
-        (&raw mut self.value).write(v);
+    pub unsafe fn construct_2(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).value).write(v);
     }
 }
 pub unsafe fn test_0() {

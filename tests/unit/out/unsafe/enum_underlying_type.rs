@@ -31,8 +31,8 @@ pub struct HoldsEmpty {
     pub e: Empty,
 }
 impl DefaultConstructibleUnsafe for HoldsEmpty {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.e).write(false);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).e).write(false);
     }
 }
 impl Default for HoldsEmpty {

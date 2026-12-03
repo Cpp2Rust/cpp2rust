@@ -20,8 +20,8 @@ pub struct Holder {
     pub val: Option<Box<i32>>,
 }
 impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.val).write(None);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).val).write(None);
     }
 }
 pub unsafe fn read_val_0(mut h: *const Holder) -> i32 {

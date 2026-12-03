@@ -23,8 +23,8 @@ pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.value).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).value).write(v);
     }
 }
 #[repr(C)]
@@ -44,8 +44,8 @@ pub struct Reading {
     pub raw_: i32,
 }
 impl Reading {
-    pub unsafe fn to_i64(&self) -> i64 {
-        return ((self.raw_ as i64) * (10_i64));
+    pub unsafe fn to_i64(this: *const Self) -> i64 {
+        return (((*this).raw_ as i64) * (10_i64));
     }
 }
 pub fn main() {

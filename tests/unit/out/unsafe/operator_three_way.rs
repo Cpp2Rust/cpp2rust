@@ -21,19 +21,17 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_cmp(&self, o: *const S) -> std::cmp::Ordering {
-        if ((self.v) < ((*o).v)) {
+    pub unsafe fn operator_cmp(this: *const Self, o: *const S) -> std::cmp::Ordering {
+        if (((*this).v) < ((*o).v)) {
             return libcc2rs::STRONG_ORDERING_LESS;
         }
-        if ((self.v) > ((*o).v)) {
+        if (((*this).v) > ((*o).v)) {
             return libcc2rs::STRONG_ORDERING_GREATER;
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
-}
-impl WeaklyEqualityComparableWithUnsafe for S {
-    unsafe fn equal(&self, o: *const S) -> bool {
-        return ((self.v) == ((*o).v));
+    pub unsafe fn operator_eq(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) == ((*o).v));
     }
 }
 impl std::cmp::Ord for S {
@@ -48,7 +46,7 @@ impl std::cmp::PartialOrd for S {
 }
 impl std::cmp::PartialEq for S {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const S) }
+        unsafe { S::operator_eq(self, other as *const S) }
     }
 }
 impl std::cmp::Eq for S {}
@@ -61,12 +59,12 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 1 };
     let mut b: S = S { v: 2 };
-    assert!((unsafe { S::operator_cmp(&a, &b,) }) == std::cmp::Ordering::Less);
-    assert!((unsafe { S::operator_cmp(&b, &a,) }) == std::cmp::Ordering::Greater);
-    assert!((unsafe { S::operator_cmp(&a, &b,) }) != std::cmp::Ordering::Greater);
-    assert!((unsafe { S::operator_cmp(&b, &a,) }) != std::cmp::Ordering::Less);
-    assert!(!(unsafe { WeaklyEqualityComparableWithUnsafe::equal(&a, &b,) }));
-    assert!((unsafe { S::operator_cmp(&a, &b,) }) == libcc2rs::STRONG_ORDERING_LESS);
+    assert!((unsafe { S::operator_cmp(&raw const a, &b,) }) == std::cmp::Ordering::Less);
+    assert!((unsafe { S::operator_cmp(&raw const b, &a,) }) == std::cmp::Ordering::Greater);
+    assert!((unsafe { S::operator_cmp(&raw const a, &b,) }) != std::cmp::Ordering::Greater);
+    assert!((unsafe { S::operator_cmp(&raw const b, &a,) }) != std::cmp::Ordering::Less);
+    assert!(!(unsafe { S::operator_eq(&raw const a, &b,) }));
+    assert!((unsafe { S::operator_cmp(&raw const a, &b,) }) == libcc2rs::STRONG_ORDERING_LESS);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

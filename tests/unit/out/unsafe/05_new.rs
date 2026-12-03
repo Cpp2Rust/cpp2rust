@@ -31,7 +31,7 @@ pub struct A {}
 )]
 pub struct D {}
 impl D {
-    pub unsafe fn operator_call(&self, mut ptr: *const A) {
+    pub unsafe fn operator_call(this: *const Self, mut ptr: *const A) {
         {
             let __p = ptr;
             if !__p.is_null() {

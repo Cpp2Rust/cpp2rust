@@ -21,13 +21,13 @@ pub struct S {
     pub n: i32,
 }
 impl S {
-    pub unsafe fn twice(&self) -> i32 {
-        return ((self.n) * (2));
+    pub unsafe fn twice(this: *const Self) -> i32 {
+        return (((*this).n) * (2));
     }
-    pub unsafe fn modify_copy(&mut self) -> i32 {
+    pub unsafe fn modify_copy(this: *mut Self) -> i32 {
         let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
             {
-                let this_: S = (*(self as *mut S));
+                let this_: S = (*this);
             },
             || -> i32 {
                 (*(&raw mut this_)).n += 10;
@@ -35,31 +35,31 @@ impl S {
             }
         );
         let mut r: i32 = (unsafe { f.call() });
-        return (((r) * (100)) + (self.n));
+        return (((r) * (100)) + ((*this).n));
     }
-    pub unsafe fn snapshot(&mut self) -> i32 {
+    pub unsafe fn snapshot(this: *mut Self) -> i32 {
         let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
             {
-                let this_: S = (*(self as *mut S));
+                let this_: S = (*this);
             },
             || -> i32 {
-                return (unsafe { S::twice(&(*(&raw mut this_))) });
+                return (unsafe { S::twice(&raw const (*(&raw mut this_))) });
             }
         );
-        self.n = 99;
+        (*this).n = 99;
         return (unsafe { f.call() });
     }
-    pub unsafe fn mixed(&mut self, mut k: i32) -> i32 {
+    pub unsafe fn mixed(this: *mut Self, mut k: i32) -> i32 {
         let mut f: FnPtr<fn() -> i32> = lambda_unsafe!(
             {
-                let this_: S = (*(self as *mut S));
+                let this_: S = (*this);
                 let k: i32 = k;
             },
             || -> i32 {
                 return (((*(&raw mut this_)).n) + (k));
             }
         );
-        self.n = 0;
+        (*this).n = 0;
         return (unsafe { f.call() });
     }
 }
@@ -71,11 +71,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { n: 1 };
-    assert!(((unsafe { S::modify_copy(&mut s,) }) == (1101)));
+    assert!(((unsafe { S::modify_copy(&raw mut s,) }) == (1101)));
     assert!(((s.n) == (1)));
-    assert!(((unsafe { S::snapshot(&mut s,) }) == (2)));
+    assert!(((unsafe { S::snapshot(&raw mut s,) }) == (2)));
     assert!(((s.n) == (99)));
-    assert!(((unsafe { S::mixed(&mut s, 1,) }) == (100)));
+    assert!(((unsafe { S::mixed(&raw mut s, 1,) }) == (100)));
     assert!(((s.n) == (0)));
     return 0;
 }

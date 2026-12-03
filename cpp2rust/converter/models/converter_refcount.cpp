@@ -698,10 +698,6 @@ void ConverterRefCount::ConvertOrdAndPartialOrdTraits(
 
 const char *ConverterRefCount::GetComparisonRhs() const { return "__rhs"; }
 
-std::string ConverterRefCount::GetTraitReceiverArg(std::string_view ptr) const {
-  return std::string(ptr);
-}
-
 // Whether decl is copied by copying its bytes or the pointers it holds.
 static bool IsClonedShallowly(const clang::RecordDecl *decl) {
   return decl->isUnion() || (HasDefaultedCopyConstructor(decl) &&

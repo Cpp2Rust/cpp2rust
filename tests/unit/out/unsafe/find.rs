@@ -20,14 +20,14 @@ use std::rc::Rc;
 pub struct P {
     pub x: i32,
 }
-impl WeaklyEqualityComparableWithUnsafe for P {
-    unsafe fn equal(&self, o: *const P) -> bool {
-        return ((self.x) == ((*o).x));
+impl P {
+    pub unsafe fn operator_eq(this: *const Self, o: *const P) -> bool {
+        return (((*this).x) == ((*o).x));
     }
 }
 impl std::cmp::PartialEq for P {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const P) }
+        unsafe { P::operator_eq(self, other as *const P) }
     }
 }
 impl std::cmp::Eq for P {}
@@ -56,8 +56,7 @@ unsafe fn main_0() -> i32 {
     let mut it: UnsafeRandomAccessIterator<i32> = {
         let mut __tmp_3 = { (v_end).clone() };
         let mut __it = (v_begin).clone();
-        while __it != __tmp_3 && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &2)
-        {
+        while __it != __tmp_3 && *__it.iter_deref() != 2 {
             __it.iter_inc();
         }
         __it
@@ -94,9 +93,7 @@ unsafe fn main_0() -> i32 {
                 let mut __tmp_7 = { v.begin() };
                 let mut __tmp_8 = { v.begin() };
                 let mut __it = (__tmp_7).clone();
-                while __it != __tmp_8
-                    && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &2)
-                {
+                while __it != __tmp_8 && *__it.iter_deref() != 2 {
                     __it.iter_inc();
                 }
                 __it
@@ -108,9 +105,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_9 = { w.begin().iter_add(2_isize) };
             let mut __tmp_10 = { w.end() };
             let mut __it = (__tmp_9).clone();
-            while __it != __tmp_10
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &4)
-            {
+            while __it != __tmp_10 && *__it.iter_deref() != 4 {
                 __it.iter_inc();
             }
             __it
@@ -121,9 +116,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_11 = { w.begin().iter_add(2_isize) };
             let mut __tmp_12 = { w.end() };
             let mut __it = (__tmp_11).clone();
-            while __it != __tmp_12
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &1)
-            {
+            while __it != __tmp_12 && *__it.iter_deref() != 1 {
                 __it.iter_inc();
             }
             __it
@@ -134,9 +127,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_13 = { w.begin().iter_add(2_isize) };
             let mut __tmp_14 = { w.begin().iter_add(4_isize) };
             let mut __it = (__tmp_13).clone();
-            while __it != __tmp_14
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &5)
-            {
+            while __it != __tmp_14 && *__it.iter_deref() != 5 {
                 __it.iter_inc();
             }
             __it
@@ -148,9 +139,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_15 = { p.begin() };
             let mut __tmp_16 = { p.end() };
             let mut __it = (__tmp_15).clone();
-            while __it != __tmp_16
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &(P { x: 1 }))
-            {
+            while __it != __tmp_16 && *__it.iter_deref() != (P { x: 1 }) {
                 __it.iter_inc();
             }
             __it

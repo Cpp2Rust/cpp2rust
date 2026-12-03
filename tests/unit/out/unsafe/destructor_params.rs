@@ -24,9 +24,9 @@ pub struct S {
     pub v: i32,
 }
 impl DestructibleUnsafe for S {
-    unsafe fn destroy(&mut self) {
+    unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)).postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) = self.v;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut last_1)) = (*this).v;
     }
 }
 pub unsafe fn by_value_2(s: *mut S) -> i32 {
@@ -51,11 +51,11 @@ pub struct Holder {
     pub v: i32,
 }
 impl Holder {
-    pub unsafe fn construct(&mut self, s: *mut S) {
-        (&raw mut self.v).write((*s).v);
+    pub unsafe fn construct(this: *mut Self, s: *mut S) {
+        (&raw mut (*this).v).write((*s).v);
     }
-    pub unsafe fn add(&self, s: *mut S) -> i32 {
-        return ((self.v) + ((*s).v));
+    pub unsafe fn add(this: *const Self, s: *mut S) -> i32 {
+        return (((*this).v) + ((*s).v));
     }
 }
 pub fn main() {
@@ -68,7 +68,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut s: S = S { v: 1 };
         let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-            DestructibleUnsafe::destroy(&mut *__p)
+            DestructibleUnsafe::destroy(__p)
         });
         assert!(
             ((unsafe {
@@ -117,7 +117,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             ((unsafe {
                 let mut _s: S = S { v: 4 };
-                Holder::add(&h, &mut _s)
+                Holder::add(&raw const h, &mut _s)
             }) == (7))
         );
         assert!(

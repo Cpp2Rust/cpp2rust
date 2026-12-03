@@ -78,7 +78,7 @@ pub(crate) fn construct(
     if is_unsafe {
         quote! {{
             let mut __v: Self = <Self as ::libcc2rs::ZeroInitializationUnsafe>::zero_init();
-            #name::#method(&mut __v, #args);
+            #name::#method(&raw mut __v, #args);
             __v
         }}
     } else {

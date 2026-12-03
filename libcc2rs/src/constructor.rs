@@ -140,7 +140,7 @@ impl<
 pub trait DefaultConstructibleUnsafe {
     /// # Safety
     /// `self` must be valid for writes.
-    unsafe fn default_constructor(&mut self);
+    unsafe fn default_constructor(this: *mut Self);
 
     // TODO: remove default_constructed.
     fn default_constructed() -> Self
@@ -149,7 +149,7 @@ pub trait DefaultConstructibleUnsafe {
     {
         let mut dst = std::mem::MaybeUninit::<Self>::zeroed();
         unsafe {
-            (*dst.as_mut_ptr()).default_constructor();
+            Self::default_constructor(dst.as_mut_ptr());
             dst.assume_init()
         }
     }
@@ -158,13 +158,13 @@ pub trait DefaultConstructibleUnsafe {
 pub trait MoveConstructibleUnsafe {
     /// # Safety
     /// `src` must point to a live value.
-    unsafe fn move_constructor(&mut self, src: *mut Self);
+    unsafe fn move_constructor(this: *mut Self, src: *mut Self);
 }
 
 pub trait CopyConstructibleUnsafe: MoveConstructibleUnsafe {
     /// # Safety
     /// `src` must point to a live value.
-    unsafe fn copy_constructor(&mut self, src: *const Self);
+    unsafe fn copy_constructor(this: *mut Self, src: *const Self);
 }
 
 pub trait TriviallyMoveConstructibleUnsafe: MoveConstructibleUnsafe {
@@ -182,7 +182,7 @@ pub trait TriviallyCopyConstructibleUnsafe: CopyConstructibleUnsafe {
 pub trait CopyAssignableUnsafe: MoveAssignableUnsafe {
     /// # Safety
     /// `src` must point to a live value.
-    unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self;
+    unsafe fn copy_assign(this: *mut Self, src: *const Self) -> *mut Self;
 }
 
 pub trait TriviallyCopyAssignableUnsafe: CopyAssignableUnsafe {}
@@ -190,7 +190,7 @@ pub trait TriviallyCopyAssignableUnsafe: CopyAssignableUnsafe {}
 pub trait MoveAssignableUnsafe {
     /// # Safety
     /// `src` must point to a live value.
-    unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self;
+    unsafe fn move_assign(this: *mut Self, src: *mut Self) -> *mut Self;
 }
 
 pub trait TriviallyMoveAssignableUnsafe: MoveAssignableUnsafe {}
@@ -198,7 +198,7 @@ pub trait TriviallyMoveAssignableUnsafe: MoveAssignableUnsafe {}
 pub trait SwappableUnsafe {
     /// # Safety
     /// `other` must point to a live value.
-    unsafe fn swap(&mut self, other: *mut Self);
+    unsafe fn swap(this: *mut Self, other: *mut Self);
 }
 
 pub trait TriviallyDefaultConstructibleUnsafe: DefaultConstructibleUnsafe {}
@@ -278,8 +278,8 @@ macro_rules! impl_copy_by_clone {
         where
             $ty: Clone,
         {
-            unsafe fn copy_constructor(&mut self, src: *const Self) {
-                unsafe { std::ptr::write(self, (*src).clone()) }
+            unsafe fn copy_constructor(this: *mut Self, src: *const Self) {
+                unsafe { std::ptr::write(this, (*src).clone()) }
             }
         }
 
@@ -287,9 +287,9 @@ macro_rules! impl_copy_by_clone {
         where
             $ty: Clone,
         {
-            unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self {
-                unsafe { *self = (*src).clone() };
-                self
+            unsafe fn copy_assign(this: *mut Self, src: *const Self) -> *mut Self {
+                unsafe { *this = (*src).clone() };
+                this
             }
         }
     )*};
@@ -326,8 +326,8 @@ macro_rules! impl_move_by_clone {
         where
             $ty: Clone,
         {
-            unsafe fn move_constructor(&mut self, src: *mut Self) {
-                unsafe { std::ptr::write(self, (*src).clone()) }
+            unsafe fn move_constructor(this: *mut Self, src: *mut Self) {
+                unsafe { std::ptr::write(this, (*src).clone()) }
             }
         }
 
@@ -335,9 +335,9 @@ macro_rules! impl_move_by_clone {
         where
             $ty: Clone,
         {
-            unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
-                unsafe { *self = (*src).clone() };
-                self
+            unsafe fn move_assign(this: *mut Self, src: *mut Self) -> *mut Self {
+                unsafe { *this = (*src).clone() };
+                this
             }
         }
 
@@ -351,8 +351,8 @@ macro_rules! impl_move_by_clone {
         }
 
         impl<$($param),*> $crate::SwappableUnsafe for $ty {
-            unsafe fn swap(&mut self, other: *mut Self) {
-                unsafe { std::ptr::swap(self, other) }
+            unsafe fn swap(this: *mut Self, other: *mut Self) {
+                unsafe { std::ptr::swap(this, other) }
             }
         }
     )*};
@@ -426,7 +426,7 @@ macro_rules! impl_trivially_copyable_by_clone {
         }
 
         impl<$($param),*> $crate::DestructibleUnsafe for $ty {
-            unsafe fn destroy(&mut self) {}
+            unsafe fn destroy(_this: *mut Self) {}
         }
 
         impl<$($param),*> $crate::capture::TriviallyDestructible for $ty {}
@@ -481,8 +481,8 @@ macro_rules! impl_move_by_take {
         where
             $ty: Default,
         {
-            unsafe fn move_constructor(&mut self, src: *mut Self) {
-                unsafe { std::ptr::write(self, std::mem::take(&mut *src)) }
+            unsafe fn move_constructor(this: *mut Self, src: *mut Self) {
+                unsafe { std::ptr::write(this, std::mem::take(&mut *src)) }
             }
         }
 
@@ -490,9 +490,9 @@ macro_rules! impl_move_by_take {
         where
             $ty: Default,
         {
-            unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
-                unsafe { *self = std::mem::take(&mut *src) };
-                self
+            unsafe fn move_assign(this: *mut Self, src: *mut Self) -> *mut Self {
+                unsafe { *this = std::mem::take(&mut *src) };
+                this
             }
         }
 
@@ -506,8 +506,8 @@ macro_rules! impl_move_by_take {
         }
 
         impl<$($param),*> $crate::SwappableUnsafe for $ty {
-            unsafe fn swap(&mut self, other: *mut Self) {
-                unsafe { std::ptr::swap(self, other) }
+            unsafe fn swap(this: *mut Self, other: *mut Self) {
+                unsafe { std::ptr::swap(this, other) }
             }
         }
     )*};
@@ -517,8 +517,8 @@ pub(crate) use impl_move_by_take;
 macro_rules! impl_default_by_zeroed {
     ($($ty:ty),* $(,)?) => {$(
         impl $crate::DefaultConstructibleUnsafe for $ty {
-            unsafe fn default_constructor(&mut self) {
-                unsafe { std::ptr::write(self, std::mem::zeroed()) }
+            unsafe fn default_constructor(this: *mut Self) {
+                unsafe { std::ptr::write(this, std::mem::zeroed()) }
             }
         }
 
@@ -544,8 +544,8 @@ macro_rules! impl_trivially_default_constructible {
         where
             $ty: Default,
         {
-            unsafe fn default_constructor(&mut self) {
-                unsafe { std::ptr::write(self, Self::default()) }
+            unsafe fn default_constructor(this: *mut Self) {
+                unsafe { std::ptr::write(this, Self::default()) }
             }
         }
 
@@ -596,8 +596,8 @@ impl<T: FnSig> DefaultConstructible for FnPtr<T> {
 }
 
 impl<T: FnSig> DefaultConstructibleUnsafe for FnPtr<T> {
-    unsafe fn default_constructor(&mut self) {
-        unsafe { std::ptr::write(self, <Self as ZeroInitialization>::zero_init()) }
+    unsafe fn default_constructor(this: *mut Self) {
+        unsafe { std::ptr::write(this, <Self as ZeroInitialization>::zero_init()) }
     }
 }
 
@@ -612,22 +612,23 @@ impl<T: DefaultConstructible + ByteRepr> DefaultConstructible for Box<[T]> {
 }
 
 impl<T: DefaultConstructibleUnsafe, const N: usize> DefaultConstructibleUnsafe for [T; N] {
-    unsafe fn default_constructor(&mut self) {
-        for elem in self.iter_mut() {
-            unsafe { elem.default_constructor() }
+    unsafe fn default_constructor(this: *mut Self) {
+        let this = this as *mut T;
+        for i in 0..N {
+            unsafe { T::default_constructor(this.add(i)) }
         }
     }
 }
 
 impl<T> DefaultConstructibleUnsafe for *mut T {
-    unsafe fn default_constructor(&mut self) {
-        unsafe { std::ptr::write(self, std::ptr::null_mut()) }
+    unsafe fn default_constructor(this: *mut Self) {
+        unsafe { std::ptr::write(this, std::ptr::null_mut()) }
     }
 }
 
 impl<T> DefaultConstructibleUnsafe for *const T {
-    unsafe fn default_constructor(&mut self) {
-        unsafe { std::ptr::write(self, std::ptr::null()) }
+    unsafe fn default_constructor(this: *mut Self) {
+        unsafe { std::ptr::write(this, std::ptr::null()) }
     }
 }
 
@@ -740,7 +741,7 @@ impl<A: TriviallyDestructible, B: TriviallyDestructible> Destructible for (A, B)
 impl<A: TriviallyDestructible, B: TriviallyDestructible> TriviallyDestructible for (A, B) {}
 
 impl<A: TriviallyDestructibleUnsafe, B: TriviallyDestructibleUnsafe> DestructibleUnsafe for (A, B) {
-    unsafe fn destroy(&mut self) {}
+    unsafe fn destroy(_this: *mut Self) {}
 }
 
 impl<A: TriviallyDestructibleUnsafe, B: TriviallyDestructibleUnsafe> TriviallyDestructibleUnsafe
@@ -799,20 +800,20 @@ impl<T: FnSig> Swappable for FnPtr<T> {
 }
 
 impl<T: FnSig> SwappableUnsafe for FnPtr<T> {
-    unsafe fn swap(&mut self, other: *mut Self) {
-        unsafe { std::ptr::swap(self, other) }
+    unsafe fn swap(this: *mut Self, other: *mut Self) {
+        unsafe { std::ptr::swap(this, other) }
     }
 }
 
 impl<T: FnSig> MoveConstructibleUnsafe for FnPtr<T> {
-    unsafe fn move_constructor(&mut self, src: *mut Self) {
-        unsafe { std::ptr::write(self, (*src).move_from()) }
+    unsafe fn move_constructor(this: *mut Self, src: *mut Self) {
+        unsafe { std::ptr::write(this, (*src).move_from()) }
     }
 }
 
 impl<T: FnSig> CopyConstructibleUnsafe for FnPtr<T> {
-    unsafe fn copy_constructor(&mut self, src: *const Self) {
-        unsafe { std::ptr::write(self, (*src).copy_from()) }
+    unsafe fn copy_constructor(this: *mut Self, src: *const Self) {
+        unsafe { std::ptr::write(this, (*src).copy_from()) }
     }
 }
 
@@ -829,16 +830,16 @@ impl<T: FnSig> TriviallyCopyConstructibleUnsafe for FnPtr<T> {
 }
 
 impl<T: FnSig> MoveAssignableUnsafe for FnPtr<T> {
-    unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
-        unsafe { *self = (*src).move_from() };
-        self
+    unsafe fn move_assign(this: *mut Self, src: *mut Self) -> *mut Self {
+        unsafe { *this = (*src).move_from() };
+        this
     }
 }
 
 impl<T: FnSig> CopyAssignableUnsafe for FnPtr<T> {
-    unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self {
-        unsafe { *self = (*src).copy_from() };
-        self
+    unsafe fn copy_assign(this: *mut Self, src: *const Self) -> *mut Self {
+        unsafe { *this = (*src).copy_from() };
+        this
     }
 }
 
@@ -927,28 +928,31 @@ impl<T: Swappable + ByteRepr> Swappable for Box<[T]> {
 }
 
 impl<T: SwappableUnsafe, const N: usize> SwappableUnsafe for [T; N] {
-    unsafe fn swap(&mut self, other: *mut Self) {
+    unsafe fn swap(this: *mut Self, other: *mut Self) {
         let other = other as *mut T;
-        for (i, elem) in self.iter_mut().enumerate() {
-            unsafe { SwappableUnsafe::swap(elem, other.add(i)) }
+        let this = this as *mut T;
+        for i in 0..N {
+            unsafe { SwappableUnsafe::swap(this.add(i), other.add(i)) }
         }
     }
 }
 
 impl<T: MoveConstructibleUnsafe, const N: usize> MoveConstructibleUnsafe for [T; N] {
-    unsafe fn move_constructor(&mut self, src: *mut Self) {
+    unsafe fn move_constructor(this: *mut Self, src: *mut Self) {
         let src = src as *mut T;
-        for (i, elem) in self.iter_mut().enumerate() {
-            unsafe { elem.move_constructor(src.add(i)) }
+        let this = this as *mut T;
+        for i in 0..N {
+            unsafe { T::move_constructor(this.add(i), src.add(i)) }
         }
     }
 }
 
 impl<T: CopyConstructibleUnsafe, const N: usize> CopyConstructibleUnsafe for [T; N] {
-    unsafe fn copy_constructor(&mut self, src: *const Self) {
+    unsafe fn copy_constructor(this: *mut Self, src: *const Self) {
         let src = src as *const T;
-        for (i, elem) in self.iter_mut().enumerate() {
-            unsafe { elem.copy_constructor(src.add(i)) }
+        let this = this as *mut T;
+        for i in 0..N {
+            unsafe { T::copy_constructor(this.add(i), src.add(i)) }
         }
     }
 }
@@ -972,22 +976,24 @@ impl<T: TriviallyCopyConstructibleUnsafe, const N: usize> TriviallyCopyConstruct
 }
 
 impl<T: MoveAssignableUnsafe, const N: usize> MoveAssignableUnsafe for [T; N] {
-    unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
+    unsafe fn move_assign(this: *mut Self, src: *mut Self) -> *mut Self {
         let src = src as *mut T;
-        for (i, elem) in self.iter_mut().enumerate() {
-            unsafe { elem.move_assign(src.add(i)) };
+        let dst = this as *mut T;
+        for i in 0..N {
+            unsafe { T::move_assign(dst.add(i), src.add(i)) };
         }
-        self
+        this
     }
 }
 
 impl<T: CopyAssignableUnsafe, const N: usize> CopyAssignableUnsafe for [T; N] {
-    unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self {
+    unsafe fn copy_assign(this: *mut Self, src: *const Self) -> *mut Self {
         let src = src as *const T;
-        for (i, elem) in self.iter_mut().enumerate() {
-            unsafe { elem.copy_assign(src.add(i)) };
+        let dst = this as *mut T;
+        for i in 0..N {
+            unsafe { T::copy_assign(dst.add(i), src.add(i)) };
         }
-        self
+        this
     }
 }
 

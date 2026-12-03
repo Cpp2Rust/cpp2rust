@@ -12,13 +12,13 @@ pub struct S_int_ {
     pub x: i32,
 }
 impl S_int_ {
-    pub unsafe fn set(&mut self, mut v: i32) {
-        self.x = v;
+    pub unsafe fn set(this: *mut Self, mut v: i32) {
+        (*this).x = v;
     }
 }
 impl DefaultConstructibleUnsafe for S_int_ {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.x).write(0);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).x).write(0);
     }
 }
 impl Default for S_int_ {
@@ -34,16 +34,16 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object_unsafe!(p, S_int_);
-    (unsafe { S_int_::set(&mut p, 3) });
+    (unsafe { S_int_::set(&raw mut p, 3) });
     assert!(((unsafe { f_0((&mut p as *mut S_int_),) }) == (3)));
     return 0;
 }
 impl S_int_ {
-    pub unsafe fn get(&mut self) -> i32 {
-        return self.x;
+    pub unsafe fn get(this: *mut Self) -> i32 {
+        return (*this).x;
     }
 }
 pub unsafe fn f_0(mut p: *mut S_int_) -> i32 {
-    return (unsafe { S_int_::get(&mut (*p)) });
+    return (unsafe { S_int_::get(&raw mut (*p)) });
 }
 pub unsafe fn __cpp2rust_init_globals() {}

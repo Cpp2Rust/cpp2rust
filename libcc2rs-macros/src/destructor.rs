@@ -30,8 +30,8 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
-                unsafe fn destroy(&mut self) {
-                    #(unsafe { ::libcc2rs::DestructibleUnsafe::destroy(&mut self.#destroyed) };)*
+                unsafe fn destroy(this: *mut Self) {
+                    #(unsafe { ::libcc2rs::DestructibleUnsafe::destroy(&raw mut (*this).#destroyed) };)*
                 }
             }
         }

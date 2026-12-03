@@ -13,9 +13,9 @@ pub struct S {
     pub b: bool,
 }
 impl DefaultConstructibleUnsafe for S {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.a).write(11);
-        (&raw mut self.b).write(true);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).a).write(11);
+        (&raw mut (*this).b).write(true);
     }
 }
 impl Default for S {
@@ -23,7 +23,7 @@ impl Default for S {
         unsafe {
             {
                 let mut __v: S = <S>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }
@@ -44,10 +44,10 @@ pub struct Holder {
     pub items: [S; 2],
 }
 impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.items).write(std::array::from_fn::<_, 2, _>(|_| {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).items).write(std::array::from_fn::<_, 2, _>(|_| {
             let mut __v: S = <S>::zero_init();
-            DefaultConstructibleUnsafe::default_constructor(&mut __v);
+            DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
             __v
         }));
     }
@@ -59,8 +59,8 @@ pub struct FromStatic {
     pub v: i32,
 }
 impl DefaultConstructibleUnsafe for FromStatic {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.v).write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInit_0)));
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).v).write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInit_0)));
     }
 }
 impl Default for FromStatic {
@@ -121,7 +121,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl DefaultConstructibleUnsafe for Declared {
-    unsafe fn default_constructor(&mut self) {
+    unsafe fn default_constructor(this: *mut Self) {
         unreachable!("Declared::default_constructor is never defined")
     }
 }

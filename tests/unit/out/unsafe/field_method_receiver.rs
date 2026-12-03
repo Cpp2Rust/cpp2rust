@@ -21,17 +21,17 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub unsafe fn get(&self) -> i32 {
-        return self.n;
+    pub unsafe fn get(this: *const Self) -> i32 {
+        return (*this).n;
     }
-    pub unsafe fn add(&mut self, mut k: i32) {
-        self.n += k;
+    pub unsafe fn add(this: *mut Self, mut k: i32) {
+        (*this).n += k;
     }
-    pub unsafe fn self_(&mut self) -> *mut Counter {
-        return (self as *mut Counter);
+    pub unsafe fn self_(this: *mut Self) -> *mut Counter {
+        return this;
     }
-    pub unsafe fn take(&mut self, mut other: *mut Counter) {
-        self.n += (*other).n;
+    pub unsafe fn take(this: *mut Self, mut other: *mut Counter) {
+        (*this).n += (*other).n;
         (*other).n = 0;
     }
 }
@@ -55,45 +55,45 @@ pub struct S {
     pub v: Vec<i32>,
 }
 impl S {
-    pub unsafe fn bump(&mut self) {
+    pub unsafe fn bump(this: *mut Self) {
         (unsafe {
-            let _k: i32 = self.tag;
-            Counter::add(&mut self.c, _k)
+            let _k: i32 = (*this).tag;
+            Counter::add(&raw mut (*this).c, _k)
         });
     }
 }
 impl DefaultConstructibleUnsafe for S {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.tag).write(0_i32);
-        (&raw mut self.c).write(<Counter>::default());
-        (&raw mut self.arr).write([<Counter>::default(); 2]);
-        (&raw mut self.v).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).tag).write(0_i32);
+        (&raw mut (*this).c).write(<Counter>::default());
+        (&raw mut (*this).arr).write([<Counter>::default(); 2]);
+        (&raw mut (*this).v).write(Vec::new());
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {
-    (unsafe { Counter::add(&mut (*o).c, 2) });
-    assert!(((unsafe { Counter::get(&(*o).c,) }) == (2)));
-    (unsafe { Counter::add(&mut (*o).arr[(1) as usize], 5) });
-    assert!(((unsafe { Counter::get(&(*o).arr[(1) as usize],) }) == (5)));
-    (unsafe { Counter::add(&mut (*(unsafe { Counter::self_(&mut (*o).c) })), 1) });
-    assert!(((unsafe { Counter::get(&(*o).c,) }) == (3)));
-    assert!(((unsafe { Counter::self_(&mut (*o).c,) }) == (&mut (*o).c as *mut Counter)));
+    (unsafe { Counter::add(&raw mut (*o).c, 2) });
+    assert!(((unsafe { Counter::get(&raw const (*o).c,) }) == (2)));
+    (unsafe { Counter::add(&raw mut (*o).arr[(1) as usize], 5) });
+    assert!(((unsafe { Counter::get(&raw const (*o).arr[(1) as usize],) }) == (5)));
+    (unsafe { Counter::add(&raw mut (*(unsafe { Counter::self_(&raw mut (*o).c) })), 1) });
+    assert!(((unsafe { Counter::get(&raw const (*o).c,) }) == (3)));
+    assert!(((unsafe { Counter::self_(&raw mut (*o).c,) }) == (&mut (*o).c as *mut Counter)));
     (unsafe {
         let _other: *mut Counter = (&mut (*o).arr[(1) as usize] as *mut Counter);
-        Counter::take(&mut (*o).arr[(0) as usize], _other)
+        Counter::take(&raw mut (*o).arr[(0) as usize], _other)
     });
     assert!(
-        ((unsafe { Counter::get(&(*o).arr[(0) as usize],) }) == (5))
-            && ((unsafe { Counter::get(&(*o).arr[(1) as usize],) }) == (0))
+        ((unsafe { Counter::get(&raw const (*o).arr[(0) as usize],) }) == (5))
+            && ((unsafe { Counter::get(&raw const (*o).arr[(1) as usize],) }) == (0))
     );
     (unsafe {
         let _other: *mut Counter = (&mut (*o).c as *mut Counter);
-        Counter::take(&mut (*o).c, _other)
+        Counter::take(&raw mut (*o).c, _other)
     });
-    assert!(((unsafe { Counter::get(&(*o).c,) }) == (0)));
-    (unsafe { S::bump(&mut (*o)) });
-    assert!(((unsafe { Counter::get(&(*o).c,) }) == (1)));
-    match ((&mut (unsafe { Counter::get(&(*o).c) }) as *mut i32),) {
+    assert!(((unsafe { Counter::get(&raw const (*o).c,) }) == (0)));
+    (unsafe { S::bump(&raw mut (*o)) });
+    assert!(((unsafe { Counter::get(&raw const (*o).c,) }) == (1)));
+    match ((&mut (unsafe { Counter::get(&raw const (*o).c) }) as *mut i32),) {
         (__tmp_0,) => (*o).v.push_moved(__tmp_0),
     };
     assert!((((*o).v.len()) == (1_usize)) && (((&mut (*o)).v[(0_usize)]) == (1)));

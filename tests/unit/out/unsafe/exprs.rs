@@ -36,11 +36,11 @@ pub struct Y {
     pub p: *mut X,
 }
 impl Y {
-    pub unsafe fn foo(&mut self) -> *mut X {
-        return &mut self.x;
+    pub unsafe fn foo(this: *mut Self) -> *mut X {
+        return &mut (*this).x;
     }
-    pub unsafe fn ptr(&mut self) -> *mut X {
-        return (&mut self.x as *mut X);
+    pub unsafe fn ptr(this: *mut Self) -> *mut X {
+        return (&mut (*this).x as *mut X);
     }
 }
 pub fn main() {
@@ -76,12 +76,12 @@ unsafe fn main_0() -> i32 {
         p: (&mut x as *mut X),
     };
     y.x.x = 5;
-    (*(unsafe { Y::foo(&mut y) })).x = 1;
+    (*(unsafe { Y::foo(&raw mut y) })).x = 1;
     (*y.p).x = 10;
     let mut p3: *mut Y = (&mut y as *mut Y);
     (*(*p3).p).x = 100;
-    (*(unsafe { Y::ptr(&mut y) })).x = 1;
-    (*(unsafe { Y::ptr(&mut y) })).x = 50;
+    (*(unsafe { Y::ptr(&raw mut y) })).x = 1;
+    (*(unsafe { Y::ptr(&raw mut y) })).x = 50;
     assert!(((x.x) == (100)));
     return 0;
 }

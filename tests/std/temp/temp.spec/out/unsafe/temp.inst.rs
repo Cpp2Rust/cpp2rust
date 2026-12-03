@@ -13,15 +13,15 @@ pub struct p2_reference_does_not_instantiate_Member {
 }
 impl p2_reference_does_not_instantiate_Member {
     pub unsafe fn construct_1(
-        &mut self,
+        this: *mut Self,
         _a0: *const p2_reference_does_not_instantiate_Wrapper_int_,
     ) {
-        (&raw mut self.value).write(2);
+        (&raw mut (*this).value).write(2);
     }
 }
 impl DefaultConstructibleUnsafe for p2_reference_does_not_instantiate_Member {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.value).write(1);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).value).write(1);
     }
 }
 impl Default for p2_reference_does_not_instantiate_Member {
@@ -36,8 +36,8 @@ pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
 }
 impl DefaultConstructibleUnsafe for p2_reference_does_not_instantiate_Holder {
-    unsafe fn default_constructor(&mut self) {
-        DefaultConstructibleUnsafe::default_constructor(&mut self.member);
+    unsafe fn default_constructor(this: *mut Self) {
+        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).member);
     }
 }
 pub unsafe fn test_0() {

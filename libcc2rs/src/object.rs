@@ -86,14 +86,14 @@ impl<T: MoveAssignable> AssignFrom<Moved<Ptr<T>>> for Ptr<T> {
 pub trait ConstructFromUnsafe<S> {
     /// # Safety
     /// `src` must point to a live value.
-    unsafe fn construct_from(&mut self, src: S);
+    unsafe fn construct_from(this: *mut Self, src: S);
 }
 
 // The C++ operator= of self from src, in the unsafe model.
 pub trait AssignFromUnsafe<S> {
     /// # Safety
     /// `src` must point to a live value.
-    unsafe fn assign_from(&mut self, src: S) -> *mut Self;
+    unsafe fn assign_from(this: *mut Self, src: S) -> *mut Self;
 }
 
 // The sources of the unsafe model: a reference or a raw pointer copies, and a
@@ -102,15 +102,15 @@ macro_rules! unsafe_sources {
     ($($src:ty),*) => {$(
         impl<'a, T: CopyConstructibleUnsafe> ConstructFromUnsafe<$src> for T {
             #[inline(always)]
-            unsafe fn construct_from(&mut self, src: $src) {
-                unsafe { T::copy_constructor(self, src) }
+            unsafe fn construct_from(this: *mut Self, src: $src) {
+                unsafe { T::copy_constructor(this, src) }
             }
         }
 
         impl<'a, T: CopyAssignableUnsafe> AssignFromUnsafe<$src> for T {
             #[inline(always)]
-            unsafe fn assign_from(&mut self, src: $src) -> *mut T {
-                unsafe { T::copy_assign(self, src) }
+            unsafe fn assign_from(this: *mut Self, src: $src) -> *mut T {
+                unsafe { T::copy_assign(this, src) }
             }
         }
     )*};
@@ -122,15 +122,15 @@ macro_rules! unsafe_moved_sources {
     ($($src:ty),*) => {$(
         impl<'a, T: MoveConstructibleUnsafe> ConstructFromUnsafe<Moved<$src>> for T {
             #[inline(always)]
-            unsafe fn construct_from(&mut self, src: Moved<$src>) {
-                unsafe { T::move_constructor(self, src.0) }
+            unsafe fn construct_from(this: *mut Self, src: Moved<$src>) {
+                unsafe { T::move_constructor(this, src.0) }
             }
         }
 
         impl<'a, T: MoveAssignableUnsafe> AssignFromUnsafe<Moved<$src>> for T {
             #[inline(always)]
-            unsafe fn assign_from(&mut self, src: Moved<$src>) -> *mut T {
-                unsafe { T::move_assign(self, src.0) }
+            unsafe fn assign_from(this: *mut Self, src: Moved<$src>) -> *mut T {
+                unsafe { T::move_assign(this, src.0) }
             }
         }
     )*};
@@ -208,7 +208,7 @@ pub struct DestroyGuardUnsafe<T: DestructibleUnsafe>(*mut T);
 impl<T: DestructibleUnsafe> Drop for DestroyGuardUnsafe<T> {
     #[inline(always)]
     fn drop(&mut self) {
-        unsafe { DestructibleUnsafe::destroy(&mut *self.0) }
+        unsafe { DestructibleUnsafe::destroy(self.0) }
     }
 }
 
@@ -283,7 +283,7 @@ macro_rules! object_unsafe {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {
-            <$ty>::$ctor(&mut $name, $($arg),*)
+            <$ty>::$ctor(&raw mut $name, $($arg),*)
         };
         $crate::object_unsafe!(@guard $name);
     };
@@ -293,7 +293,7 @@ macro_rules! object_unsafe {
     ($name:ident, $ty:ty, |$this:ident| $init:expr) => {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         {
-            let $this: &mut $ty = &mut $name;
+            let $this: *mut $ty = &raw mut $name;
             $init;
         }
         $crate::object_unsafe!(@guard $name);
@@ -302,7 +302,7 @@ macro_rules! object_unsafe {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {
-            $crate::ConstructFromUnsafe::construct_from(&mut $name, $src)
+            $crate::ConstructFromUnsafe::construct_from(&raw mut $name, $src)
         };
         $crate::object_unsafe!(@guard $name);
     };
@@ -310,7 +310,7 @@ macro_rules! object_unsafe {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {
-            $crate::DefaultConstructibleUnsafe::default_constructor(&mut $name)
+            $crate::DefaultConstructibleUnsafe::default_constructor(&raw mut $name)
         };
         $crate::object_unsafe!(@guard $name);
     };

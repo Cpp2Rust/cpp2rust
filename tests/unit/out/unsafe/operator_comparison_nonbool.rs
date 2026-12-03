@@ -44,11 +44,6 @@ impl std::cmp::PartialEq for X {
     }
 }
 impl std::cmp::Eq for X {}
-impl WeaklyEqualityComparableWithUnsafe for X {
-    unsafe fn equal(&self, __rhs: *const Self) -> bool {
-        ((operator_eq_1(self.clone(), (&*__rhs).clone())) != 0)
-    }
-}
 pub unsafe fn operator_eq_1(mut a: X, mut b: X) -> i32 {
     return if ((a.v) == (b.v)) { 2 } else { 0 };
 }
@@ -96,9 +91,9 @@ pub struct Custom {
     pub v: i32,
 }
 impl Custom {
-    pub unsafe fn operator_cmp(&self, o: *const Custom) -> Result {
+    pub unsafe fn operator_cmp(this: *const Self, o: *const Custom) -> Result {
         return Result {
-            r: ((self.v) - ((*o).v)),
+            r: (((*this).v) - ((*o).v)),
         };
     }
 }
@@ -117,16 +112,16 @@ pub struct Mixed {
     pub v: i32,
 }
 impl Mixed {
-    pub unsafe fn operator_cmp(&self, o: *const Mixed) -> Result {
+    pub unsafe fn operator_cmp(this: *const Self, o: *const Mixed) -> Result {
         return Result {
-            r: ((self.v) - ((*o).v)),
+            r: (((*this).v) - ((*o).v)),
         };
     }
-    pub unsafe fn operator_lt(&self, o: *const Mixed) -> i32 {
-        return if ((self.v) < ((*o).v)) { 8 } else { 0 };
+    pub unsafe fn operator_lt(this: *const Self, o: *const Mixed) -> i32 {
+        return if (((*this).v) < ((*o).v)) { 8 } else { 0 };
     }
-    pub unsafe fn operator_eq(&self, o: *const Mixed) -> i32 {
-        return if ((self.v) == ((*o).v)) { 9 } else { 0 };
+    pub unsafe fn operator_eq(this: *const Self, o: *const Mixed) -> i32 {
+        return if (((*this).v) == ((*o).v)) { 9 } else { 0 };
     }
 }
 impl std::cmp::Ord for Mixed {
@@ -153,11 +148,6 @@ impl std::cmp::PartialEq for Mixed {
     }
 }
 impl std::cmp::Eq for Mixed {}
-impl WeaklyEqualityComparableWithUnsafe for Mixed {
-    unsafe fn equal(&self, __rhs: *const Self) -> bool {
-        ((Mixed::operator_eq(self, (&*__rhs) as *const Mixed)) != 0)
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -175,11 +165,11 @@ pub struct MyBool {
     pub value: bool,
 }
 impl MyBool {
-    pub unsafe fn construct(&mut self, mut v: bool) {
-        (&raw mut self.value).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: bool) {
+        (&raw mut (*this).value).write(v);
     }
-    pub unsafe fn to_bool(&self) -> bool {
-        return self.value;
+    pub unsafe fn to_bool(this: *const Self) -> bool {
+        return (*this).value;
     }
 }
 #[repr(C)]
@@ -231,25 +221,17 @@ impl std::cmp::PartialEq for Boolish {
     }
 }
 impl std::cmp::Eq for Boolish {}
-impl WeaklyEqualityComparableWithUnsafe for Boolish {
-    unsafe fn equal(&self, __rhs: *const Self) -> bool {
-        {
-            let __cmp = operator_eq_7(self.clone(), (&*__rhs).clone());
-            MyBool::to_bool(&__cmp)
-        }
-    }
-}
 pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = <MyBool>::zero_init();
-        MyBool::construct(&mut __v, ((a.v) == (b.v)));
+        MyBool::construct(&raw mut __v, ((a.v) == (b.v)));
         __v
     };
 }
 pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = <MyBool>::zero_init();
-        MyBool::construct(&mut __v, ((a.v) < (b.v)));
+        MyBool::construct(&raw mut __v, ((a.v) < (b.v)));
         __v
     };
 }
@@ -269,17 +251,17 @@ pub struct RefBool {
     pub value: bool,
 }
 impl RefBool {
-    pub unsafe fn construct(&mut self, mut v: bool) {
-        (&raw mut self.value).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: bool) {
+        (&raw mut (*this).value).write(v);
     }
-    pub unsafe fn to_bool(&self) -> bool {
-        return self.value;
+    pub unsafe fn to_bool(this: *const Self) -> bool {
+        return (*this).value;
     }
 }
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: RefBool = <RefBool>::zero_init();
-        RefBool::construct(&mut __v, true);
+        RefBool::construct(&raw mut __v, true);
         __v
     }
 });
@@ -298,7 +280,7 @@ pub struct RefInt {
     pub v: i32,
 }
 impl RefInt {
-    pub unsafe fn operator_eq(&self, _a0: *const RefInt) -> *mut RefBool {
+    pub unsafe fn operator_eq(this: *const Self, _a0: *const RefInt) -> *mut RefBool {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8));
     }
 }
@@ -313,14 +295,6 @@ impl std::cmp::PartialEq for RefInt {
     }
 }
 impl std::cmp::Eq for RefInt {}
-impl WeaklyEqualityComparableWithUnsafe for RefInt {
-    unsafe fn equal(&self, __rhs: *const Self) -> bool {
-        {
-            let __cmp = RefInt::operator_eq(self, (&*__rhs) as *const RefInt);
-            RefBool::to_bool(&*__cmp)
-        }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -393,12 +367,12 @@ unsafe fn main_0() -> i32 {
     );
     let mut p: Custom = Custom { v: 5 };
     let mut q: Custom = Custom { v: 2 };
-    let mut r: Result = (unsafe { Custom::operator_cmp(&p, &q) });
+    let mut r: Result = (unsafe { Custom::operator_cmp(&raw const p, &q) });
     assert!(((r.r) == (3)));
     let mut m: Mixed = Mixed { v: 4 };
     let mut n: Mixed = Mixed { v: 4 };
-    assert!(((unsafe { Mixed::operator_eq(&m, &n,) }) == (9)));
-    assert!((((unsafe { Mixed::operator_cmp(&m, &n,) }).r) == (0)));
+    assert!(((unsafe { Mixed::operator_eq(&raw const m, &n,) }) == (9)));
+    assert!((((unsafe { Mixed::operator_cmp(&raw const m, &n,) }).r) == (0)));
     let mut ms: [Mixed; 3] = [Mixed { v: 6 }, Mixed { v: 4 }, Mixed { v: 5 }];
     {
         let mut __tmp_1 = { ms.as_mut_ptr() };
@@ -420,7 +394,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let _o: *const Mixed = &ms[(1) as usize];
-            Mixed::operator_lt(&ms[(0) as usize], _o)
+            Mixed::operator_lt(&raw const ms[(0) as usize], _o)
         }) == (8))
     );
     let mut b1: Boolish = Boolish { v: 1 };
@@ -470,15 +444,17 @@ unsafe fn main_0() -> i32 {
     );
     let mut ri1: RefInt = RefInt { v: 1 };
     let mut ri2: RefInt = RefInt { v: 2 };
-    assert!((unsafe { RefBool::to_bool(&(*(unsafe { RefInt::operator_eq(&ri1, &ri2,) })),) }));
+    assert!(
+        (unsafe {
+            RefBool::to_bool(&raw const (*(unsafe { RefInt::operator_eq(&raw const ri1, &ri2) })))
+        })
+    );
     let mut ris: [RefInt; 2] = [RefInt { v: 1 }, RefInt { v: 2 }];
     assert!(
         (({
             let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
-            while __it != __tmp_3
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &ri2)
-            {
+            while __it != __tmp_3 && *__it.iter_deref() != ri2 {
                 __it.iter_inc();
             }
             __it

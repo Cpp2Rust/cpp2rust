@@ -21,49 +21,49 @@ pub struct S {
     pub v: u32,
 }
 impl S {
-    pub unsafe fn operator_assign_1(&mut self, mut n: u32) -> *mut S {
-        self.v = n;
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_assign_1(this: *mut Self, mut n: u32) -> *mut S {
+        (*this).v = n;
+        return &mut (*this);
     }
-    pub unsafe fn operator_add_assign(&mut self, o: *const S) -> *mut S {
-        self.v = (self.v).wrapping_add((*o).v);
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_add_assign(this: *mut Self, o: *const S) -> *mut S {
+        (*this).v = ((*this).v).wrapping_add((*o).v);
+        return &mut (*this);
     }
-    pub unsafe fn operator_sub_assign(&mut self, o: *const S) -> *mut S {
-        self.v = (self.v).wrapping_sub((*o).v);
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_sub_assign(this: *mut Self, o: *const S) -> *mut S {
+        (*this).v = ((*this).v).wrapping_sub((*o).v);
+        return &mut (*this);
     }
-    pub unsafe fn operator_mul_assign(&mut self, o: *const S) -> *mut S {
-        self.v = (self.v).wrapping_mul((*o).v);
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_mul_assign(this: *mut Self, o: *const S) -> *mut S {
+        (*this).v = ((*this).v).wrapping_mul((*o).v);
+        return &mut (*this);
     }
-    pub unsafe fn operator_div_assign(&mut self, o: *const S) -> *mut S {
-        self.v = (self.v).wrapping_div((*o).v);
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_div_assign(this: *mut Self, o: *const S) -> *mut S {
+        (*this).v = ((*this).v).wrapping_div((*o).v);
+        return &mut (*this);
     }
-    pub unsafe fn operator_rem_assign(&mut self, o: *const S) -> *mut S {
-        self.v = (self.v).wrapping_rem((*o).v);
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_rem_assign(this: *mut Self, o: *const S) -> *mut S {
+        (*this).v = ((*this).v).wrapping_rem((*o).v);
+        return &mut (*this);
     }
-    pub unsafe fn operator_bitand_assign(&mut self, o: *const S) -> *mut S {
-        self.v &= (*o).v;
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_bitand_assign(this: *mut Self, o: *const S) -> *mut S {
+        (*this).v &= (*o).v;
+        return &mut (*this);
     }
-    pub unsafe fn operator_bitor_assign(&mut self, o: *const S) -> *mut S {
-        self.v |= (*o).v;
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_bitor_assign(this: *mut Self, o: *const S) -> *mut S {
+        (*this).v |= (*o).v;
+        return &mut (*this);
     }
-    pub unsafe fn operator_bitxor_assign(&mut self, o: *const S) -> *mut S {
-        self.v ^= (*o).v;
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_bitxor_assign(this: *mut Self, o: *const S) -> *mut S {
+        (*this).v ^= (*o).v;
+        return &mut (*this);
     }
-    pub unsafe fn operator_shl_assign(&mut self, mut n: i32) -> *mut S {
-        self.v <<= n;
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_shl_assign(this: *mut Self, mut n: i32) -> *mut S {
+        (*this).v <<= n;
+        return &mut (*this);
     }
-    pub unsafe fn operator_shr_assign(&mut self, mut n: i32) -> *mut S {
-        self.v >>= n;
-        return &mut (*(self as *mut S));
+    pub unsafe fn operator_shr_assign(this: *mut Self, mut n: i32) -> *mut S {
+        (*this).v >>= n;
+        return &mut (*this);
     }
 }
 pub fn main() {
@@ -75,35 +75,38 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 6_u32 };
     let mut b: S = S { v: 4_u32 };
-    (unsafe { S::operator_add_assign(&mut a, &b) });
+    (unsafe { S::operator_add_assign(&raw mut a, &b) });
     assert!(((a.v) == (10_u32)));
-    (unsafe { S::operator_sub_assign(&mut a, &b) });
+    (unsafe { S::operator_sub_assign(&raw mut a, &b) });
     assert!(((a.v) == (6_u32)));
-    (unsafe { S::operator_mul_assign(&mut a, &b) });
+    (unsafe { S::operator_mul_assign(&raw mut a, &b) });
     assert!(((a.v) == (24_u32)));
-    (unsafe { S::operator_div_assign(&mut a, &b) });
+    (unsafe { S::operator_div_assign(&raw mut a, &b) });
     assert!(((a.v) == (6_u32)));
-    (unsafe { S::operator_rem_assign(&mut a, &b) });
+    (unsafe { S::operator_rem_assign(&raw mut a, &b) });
     assert!(((a.v) == (2_u32)));
-    (unsafe { S::operator_bitor_assign(&mut a, &b) });
+    (unsafe { S::operator_bitor_assign(&raw mut a, &b) });
     assert!(((a.v) == (6_u32)));
-    (unsafe { S::operator_bitand_assign(&mut a, &b) });
+    (unsafe { S::operator_bitand_assign(&raw mut a, &b) });
     assert!(((a.v) == (4_u32)));
-    (unsafe { S::operator_bitxor_assign(&mut a, &b) });
+    (unsafe { S::operator_bitxor_assign(&raw mut a, &b) });
     assert!(((a.v) == (0_u32)));
-    (unsafe { S::operator_assign_1(&mut a, 3_u32) });
+    (unsafe { S::operator_assign_1(&raw mut a, 3_u32) });
     assert!(((a.v) == (3_u32)));
-    (unsafe { S::operator_shl_assign(&mut a, 2) });
+    (unsafe { S::operator_shl_assign(&raw mut a, 2) });
     assert!(((a.v) == (12_u32)));
-    (unsafe { S::operator_shr_assign(&mut a, 1) });
+    (unsafe { S::operator_shr_assign(&raw mut a, 1) });
     assert!(((a.v) == (6_u32)));
     (unsafe {
         let _o: *const S = &b;
-        S::operator_add_assign(&mut (*(unsafe { S::operator_add_assign(&mut a, &b) })), _o)
+        S::operator_add_assign(
+            &raw mut (*(unsafe { S::operator_add_assign(&raw mut a, &b) })),
+            _o,
+        )
     });
     assert!(((a.v) == (14_u32)));
     let mut c: S = S { v: 0_u32 };
-    c = (*(unsafe { S::operator_assign_1(&mut a, 1_u32) }));
+    c = (*(unsafe { S::operator_assign_1(&raw mut a, 1_u32) }));
     assert!(((a.v) == (1_u32)));
     assert!(((c.v) == (1_u32)));
     return 0;

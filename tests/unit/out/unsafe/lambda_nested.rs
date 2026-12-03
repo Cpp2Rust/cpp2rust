@@ -21,10 +21,10 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn nested_this(&mut self) -> i32 {
+    pub unsafe fn nested_this(this: *mut Self) -> i32 {
         let mut outer: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
             {
-                let this_: *mut S = (self as *mut S);
+                let this_: *mut S = this;
             },
             |mut y: i32| -> i32 {
                 let mut inner: FnPtr<fn(i32) -> i32> = lambda_unsafe!(
@@ -71,7 +71,7 @@ unsafe fn main_0() -> i32 {
     x = 100;
     assert!(((unsafe { outer.call(20,) }) == (121)));
     let mut s: S = S { v: 5 };
-    assert!(((unsafe { S::nested_this(&mut s,) }) == (26)));
+    assert!(((unsafe { S::nested_this(&raw mut s,) }) == (26)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -21,7 +21,7 @@ pub trait WeaklyEqualityComparableWith<U = Self>: Sized {
 pub trait WeaklyEqualityComparableWithUnsafe<U = Self>: Sized {
     /// # Safety
     /// `rhs` must point to a live value.
-    unsafe fn equal(&self, rhs: *const U) -> bool;
+    unsafe fn equal(this: *const Self, rhs: *const U) -> bool;
 }
 
 pub trait EqualityComparable: WeaklyEqualityComparableWith<Self> {}
@@ -82,8 +82,8 @@ macro_rules! impl_weakly_equality_comparable_with_unsafe {
         where
             $ty: PartialEq,
         {
-            unsafe fn equal(&self, rhs: *const Self) -> bool {
-                unsafe { *self == *rhs }
+            unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { *this == *rhs }
             }
         }
     )*};
@@ -105,8 +105,8 @@ impl_weakly_equality_comparable_with_unsafe!(
 );
 
 impl<T: PartialEq, const N: usize> WeaklyEqualityComparableWithUnsafe for [T; N] {
-    unsafe fn equal(&self, rhs: *const Self) -> bool {
-        unsafe { *self == *rhs }
+    unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+        unsafe { *this == *rhs }
     }
 }
 

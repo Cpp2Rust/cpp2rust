@@ -21,11 +21,11 @@ pub struct p1_as_const_Counter {
     pub value: i32,
 }
 impl p1_as_const_Counter {
-    pub unsafe fn get_1(&mut self) -> i32 {
-        return ((self.value) + (1));
+    pub unsafe fn get_1(this: *mut Self) -> i32 {
+        return (((*this).value) + (1));
     }
-    pub unsafe fn get_2(&self) -> i32 {
-        return self.value;
+    pub unsafe fn get_2(this: *const Self) -> i32 {
+        return (*this).value;
     }
 }
 pub unsafe fn test_0() {
@@ -38,8 +38,8 @@ pub unsafe fn test_0() {
     let mut pointer: *mut i32 = (&mut number as *mut i32);
     assert!(((pointer) == (&mut number as *mut i32)));
     let mut counter: p1_as_const_Counter = p1_as_const_Counter { value: 5 };
-    assert!(((unsafe { p1_as_const_Counter::get_2(&counter,) }) == (5)));
-    assert!(((unsafe { p1_as_const_Counter::get_1(&mut counter,) }) == (6)));
+    assert!(((unsafe { p1_as_const_Counter::get_2(&raw const counter,) }) == (5)));
+    assert!(((unsafe { p1_as_const_Counter::get_1(&raw mut counter,) }) == (6)));
 }
 pub fn main() {
     unsafe {

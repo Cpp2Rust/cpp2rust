@@ -43,19 +43,15 @@ impl std::cmp::PartialOrd for Key {
 }
 impl std::cmp::PartialEq for Key {
     fn eq(&self, other: &Self) -> bool {
-        unsafe { WeaklyEqualityComparableWithUnsafe::equal(self, other as *const Key) }
+        unsafe { operator_eq_2(self as *const Key, other as *const Key) }
     }
 }
 impl std::cmp::Eq for Key {}
 pub unsafe fn operator_lt_1(a: *const Key, b: *const Key) -> bool {
     return (((*a).order) < ((*b).order));
 }
-impl WeaklyEqualityComparableWithUnsafe for Key {
-    unsafe fn equal(&self, __rhs: *const Self) -> bool {
-        let a: *const Key = self as *const Key;
-        let b: *const Key = (&*__rhs) as *const Key;
-        return (((*a).identity) == ((*b).identity));
-    }
+pub unsafe fn operator_eq_2(a: *const Key, b: *const Key) -> bool {
+    return (((*a).identity) == ((*b).identity));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
@@ -63,8 +59,8 @@ pub struct Mapped {
     pub value: i32,
 }
 impl DefaultConstructibleUnsafe for Mapped {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.value).write(0);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
 }
@@ -73,7 +69,7 @@ impl Default for Mapped {
         unsafe {
             {
                 let mut __v: Mapped = <Mapped>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }
@@ -98,7 +94,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & ((unsafe {
             let _a: *const Key = &distinct_a;
-            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &distinct_b)
+            operator_eq_2(_a, &distinct_b)
         }) as i32))
         != 0;
     let mut distinct: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
@@ -128,7 +124,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & ((unsafe {
             let _a: *const Key = &distinct_a;
-            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &distinct_b)
+            operator_eq_2(_a, &distinct_b)
         }) as i32))
         != 0;
     let mut distinct_count: usize = 0_usize;
@@ -157,7 +153,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!(unsafe {
             let _a: *const Key = &equivalent_a;
-            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &equivalent_b)
+            operator_eq_2(_a, &equivalent_b)
         }) as i32))
         != 0;
     let mut equivalent: UnsafeMap<Key, (Key, Mapped)> = UnsafeMap::new();
@@ -201,7 +197,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!(unsafe {
             let _a: *const Key = &equivalent_a;
-            WeaklyEqualityComparableWithUnsafe::equal(&*(_a), &equivalent_b)
+            operator_eq_2(_a, &equivalent_b)
         }) as i32))
         != 0;
     let later_key: Key = Key {

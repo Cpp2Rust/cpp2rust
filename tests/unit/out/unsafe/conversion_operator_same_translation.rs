@@ -24,11 +24,11 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn to_libcc_char(&self) -> libc::c_char {
-        return (self.v as libc::c_char);
+    pub unsafe fn to_libcc_char(this: *const Self) -> libc::c_char {
+        return ((*this).v as libc::c_char);
     }
-    pub unsafe fn to_u8(&self) -> u8 {
-        return (((self.v) + (1)) as u8);
+    pub unsafe fn to_u8(this: *const Self) -> u8 {
+        return ((((*this).v) + (1)) as u8);
     }
 }
 #[repr(C)]
@@ -48,11 +48,11 @@ pub struct T {
     pub v: i32,
 }
 impl T {
-    pub unsafe fn to_i64_1(&self) -> i64 {
-        return (self.v as i64);
+    pub unsafe fn to_i64_1(this: *const Self) -> i64 {
+        return ((*this).v as i64);
     }
-    pub unsafe fn to_i64_2(&self) -> i64 {
-        return (((self.v) + (1)) as i64);
+    pub unsafe fn to_i64_2(this: *const Self) -> i64 {
+        return ((((*this).v) + (1)) as i64);
     }
 }
 pub fn main() {
@@ -63,17 +63,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 65 };
-    let mut a: libc::c_char = (unsafe { S::to_libcc_char(&s) });
-    let mut b: u8 = (unsafe { S::to_u8(&s) });
+    let mut a: libc::c_char = (unsafe { S::to_libcc_char(&raw const s) });
+    let mut b: u8 = (unsafe { S::to_u8(&raw const s) });
     assert!(((a as i32) == (('A' as libc::c_char) as i32)));
     assert!(((b as i32) == ((66 as u8) as i32)));
     assert!(
-        ((((unsafe { S::to_libcc_char(&s,) }) as i32) + ((unsafe { S::to_u8(&s,) }) as i32))
+        ((((unsafe { S::to_libcc_char(&raw const s,) }) as i32)
+            + ((unsafe { S::to_u8(&raw const s,) }) as i32))
             == (131))
     );
     let mut t: T = T { v: 3 };
-    let mut c: i64 = (unsafe { T::to_i64_1(&t) });
-    let mut d: i64 = (unsafe { T::to_i64_2(&t) });
+    let mut c: i64 = (unsafe { T::to_i64_1(&raw const t) });
+    let mut d: i64 = (unsafe { T::to_i64_2(&raw const t) });
     assert!(((c) == (3_i64)));
     assert!(((d) == (4_i64)));
     return 0;

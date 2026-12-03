@@ -23,8 +23,8 @@ pub struct Inner {
     pub values: Vec<i32>,
 }
 impl DefaultConstructibleUnsafe for Inner {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.values).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).values).write(Vec::new());
     }
 }
 #[repr(C)]
@@ -45,9 +45,9 @@ pub struct Outer {
     pub inner: Inner,
 }
 impl DefaultConstructibleUnsafe for Outer {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.values).write(Vec::new());
-        DefaultConstructibleUnsafe::default_constructor(&mut self.inner);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).values).write(Vec::new());
+        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).inner);
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {
@@ -77,12 +77,12 @@ unsafe fn main_0() -> i32 {
                 c"%d\n".as_ptr() as *const libc::c_char,
                 (unsafe {
                     let _a: *const Vec<i32> = &(*{
-                        (unsafe { make_0(&mut __tmp_0) });
+                        (unsafe { make_0(&raw mut __tmp_0) });
                         &mut __tmp_0
                     })
                     .values;
                     let _b: *const Vec<i32> = &(*{
-                        (unsafe { make_0(&mut __tmp_1) });
+                        (unsafe { make_0(&raw mut __tmp_1) });
                         &mut __tmp_1
                     })
                     .inner

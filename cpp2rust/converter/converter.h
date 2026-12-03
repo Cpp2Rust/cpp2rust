@@ -244,7 +244,7 @@ public:
 
   virtual std::string GetUFCSName(const clang::CXXMethodDecl *method) const;
 
-  virtual bool ThisIsRustPtr() const { return false; }
+  virtual bool ThisIsRustPtr() const;
 
   void ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl);
   // The object that decl constructs, before its body runs.
@@ -481,19 +481,16 @@ public:
     bool is_variadic;
     bool is_fn_ptr_call;
     bool is_libc_passthrough;
-    bool first_arg_is_receiver = false;
   };
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);
 
-  bool EmitComparisonTraitCallee(CallInfo &info);
+  bool EmitComparisonTraitCallee(const CallInfo &info);
 
   void ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
                                   const RecordTrait &trait);
 
   virtual const char *GetComparisonRhs() const;
-
-  virtual std::string GetTraitReceiverArg(std::string_view ptr) const;
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 

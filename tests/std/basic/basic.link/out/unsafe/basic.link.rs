@@ -73,8 +73,8 @@ pub struct Record_19 {
     pub id: i32,
 }
 impl DefaultConstructibleUnsafe for Record_19 {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.id).write(100);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).id).write(100);
     }
 }
 impl Default for Record_19 {
@@ -118,7 +118,7 @@ pub unsafe fn test_29() {
 )]
 pub struct Tally_31 {}
 impl Tally_31 {
-    pub unsafe fn add(&mut self, mut amount: i32) -> i32 {
+    pub unsafe fn add(this: *mut Self, mut amount: i32) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_32)) += amount;
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut total_32));
     }
@@ -126,7 +126,7 @@ impl Tally_31 {
 pub static mut total_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub unsafe fn test_33() {
     let mut tally: Tally_31 = <Tally_31>::default();
-    assert!(((unsafe { Tally_31::add(&mut tally, 1,) }) == (11)));
+    assert!(((unsafe { Tally_31::add(&raw mut tally, 1,) }) == (11)));
     assert!(((unsafe { add_in_b_34(1,) }) == (102)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_32)) == (11)));
 }
@@ -207,8 +207,8 @@ pub struct Entry_52 {
     pub key: i32,
 }
 impl DefaultConstructibleUnsafe for Entry_52 {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.key).write(1);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).key).write(1);
     }
 }
 impl Default for Entry_52 {
@@ -223,9 +223,9 @@ pub struct Entry_54 {
     pub value: i32,
 }
 impl DefaultConstructibleUnsafe for Entry_54 {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.key).write(2);
-        (&raw mut self.value).write(30);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).key).write(2);
+        (&raw mut (*this).value).write(30);
     }
 }
 impl Default for Entry_54 {
@@ -322,9 +322,9 @@ pub struct Record_65 {
     pub extra: i32,
 }
 impl DefaultConstructibleUnsafe for Record_65 {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.id).write(200_i64);
-        (&raw mut self.extra).write(1);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).id).write(200_i64);
+        (&raw mut (*this).extra).write(1);
     }
 }
 impl Default for Record_65 {
@@ -371,7 +371,7 @@ pub unsafe fn raise_30(mut by: i32) -> i32 {
 )]
 pub struct Tally_67 {}
 impl Tally_67 {
-    pub unsafe fn add(&mut self, mut amount: i32) -> i32 {
+    pub unsafe fn add(this: *mut Self, mut amount: i32) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_68)) += ((amount) * (2));
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut total_68));
     }
@@ -379,7 +379,7 @@ impl Tally_67 {
 pub static mut total_68: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub unsafe fn add_in_b_34(mut amount: i32) -> i32 {
     let mut tally: Tally_67 = <Tally_67>::default();
-    return (unsafe { Tally_67::add(&mut tally, amount) });
+    return (unsafe { Tally_67::add(&raw mut tally, amount) });
 }
 pub static mut balance_35: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 50 });
 impl p5_members_of_class_with_external_linkage_Ledger {
@@ -411,8 +411,8 @@ pub struct Entry_71 {
     pub key: i64,
 }
 impl DefaultConstructibleUnsafe for Entry_71 {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.key).write(400_i64);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).key).write(400_i64);
     }
 }
 impl Default for Entry_71 {

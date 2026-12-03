@@ -131,7 +131,7 @@ pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl CopyConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     unsafe fn copy_constructor(
-        &mut self,
+        this: *mut Self,
         _a0: *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
     ) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)).prefix_inc();
@@ -139,7 +139,7 @@ impl CopyConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopies
 }
 impl MoveConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     unsafe fn move_constructor(
-        &mut self,
+        this: *mut Self,
         _a0: *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
     ) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();

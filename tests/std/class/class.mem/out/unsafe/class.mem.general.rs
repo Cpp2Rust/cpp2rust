@@ -18,19 +18,21 @@ pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
 }
 impl p7_1_function_body_names_later_member_HasLaterMembers {
-    pub unsafe fn take(&mut self, mut amount: i32) -> i32 {
-        self.stock -= amount;
-        return (((self.stock)
-            + (unsafe { p7_1_function_body_names_later_member_HasLaterMembers::minimum(self) }))
+    pub unsafe fn take(this: *mut Self, mut amount: i32) -> i32 {
+        (*this).stock -= amount;
+        return ((((*this).stock)
+            + (unsafe {
+                p7_1_function_body_names_later_member_HasLaterMembers::minimum((this).cast_const())
+            }))
             + (anon_2_reserve as i32));
     }
-    pub unsafe fn minimum(&self) -> i32 {
+    pub unsafe fn minimum(this: *const Self) -> i32 {
         return 2;
     }
 }
 impl DefaultConstructibleUnsafe for p7_1_function_body_names_later_member_HasLaterMembers {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.stock).write(9);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).stock).write(9);
     }
 }
 impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
@@ -44,8 +46,9 @@ pub unsafe fn test_3() {
         p7_1_function_body_names_later_member_HasLaterMembers
     );
     assert!(
-        ((unsafe { p7_1_function_body_names_later_member_HasLaterMembers::take(&mut object, 3,) })
-            == (38))
+        ((unsafe {
+            p7_1_function_body_names_later_member_HasLaterMembers::take(&raw mut object, 3)
+        }) == (38))
     );
     assert!(((object.stock) == (6)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut stock_0)) == (100)));
@@ -58,14 +61,14 @@ pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
 }
 impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    pub unsafe fn advance(&mut self, mut amount: i32) -> i32 {
-        self.total += amount;
-        return self.total;
+    pub unsafe fn advance(this: *mut Self, mut amount: i32) -> i32 {
+        (*this).total += amount;
+        return (*this).total;
     }
 }
 impl DefaultConstructibleUnsafe for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.total).write(1);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).total).write(1);
     }
 }
 impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
@@ -81,14 +84,14 @@ pub unsafe fn test_6() {
     assert!(
         ((unsafe {
             p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
-                &mut object,
+                &raw mut object,
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut step_5)),
             )
         }) == (5))
     );
     assert!(
         ((unsafe {
-            p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(&mut object, 2)
+            p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(&raw mut object, 2)
         }) == (7))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut step_4)) == (100)));

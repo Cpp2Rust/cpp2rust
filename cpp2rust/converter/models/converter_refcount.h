@@ -60,8 +60,6 @@ public:
 
   const char *GetComparisonRhs() const override;
 
-  std::string GetTraitReceiverArg(std::string_view ptr) const override;
-
   bool RecordImplementsClone(const clang::RecordDecl *decl) override;
 
   bool RecordDerivesClone(const clang::RecordDecl *decl);

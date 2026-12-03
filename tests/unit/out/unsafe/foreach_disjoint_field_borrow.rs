@@ -24,9 +24,9 @@ pub struct S {
     pub a: i32,
 }
 impl DefaultConstructibleUnsafe for S {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.v).write(Vec::new());
-        (&raw mut self.a).write(0_i32);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).v).write(Vec::new());
+        (&raw mut (*this).a).write(0_i32);
     }
 }
 pub fn main() {

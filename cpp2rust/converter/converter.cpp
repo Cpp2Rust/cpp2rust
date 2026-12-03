@@ -522,19 +522,13 @@ void Converter::ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
   auto *record = GetComparisonRecord(decl);
   StrCat(keyword::kImpl, spelling.name, "for", GetRecordName(record));
   PushBrace impl_brace(*this);
-  StrCat(spelling.signature);
-  PushBrace body(*this);
-  auto params = DefinitionParameters(decl);
-  const char *operands[] = {spelling.receiver, GetComparisonRhs()};
-  for (unsigned i = 0; i < 2; ++i) {
-    StrCat(keyword::kLet);
-    {
-      ScopedValue in_formals(in_function_formals_, true);
-      ConvertVarDeclSkipInit(params[i]);
-    }
-    StrCat(token::kAssign, GetComparisonArg(params[i], record, operands[i]),
-           token::kSemiColon);
+  StrCat(keyword_unsafe_, keyword::kFn, trait.method);
+  {
+    PushParen paren(*this);
+    ConvertFunctionParameters(decl);
   }
+  ConvertFunctionReturnType(decl);
+  PushBrace body(*this);
   EmitFunctionPreamble(decl);
   ConvertFunctionBody(decl);
 }
@@ -843,11 +837,10 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
   if (!NeedsScopedDestructor(decl)) {
     return;
   }
-  StrCat(
-      token::kSemiColon,
-      std::format("let _dtor_{0} = std::mem::DropGuard::new(&raw mut {0}, "
-                  "|__p| unsafe {{ DestructibleUnsafe::destroy(&mut *__p) }})",
-                  GetNamedDeclAsString(decl)));
+  StrCat(token::kSemiColon,
+         std::format("let _dtor_{0} = std::mem::DropGuard::new(&raw mut {0}, "
+                     "|__p| unsafe {{ DestructibleUnsafe::destroy(__p) }})",
+                     GetNamedDeclAsString(decl)));
 }
 
 bool Converter::RecordDerivesDefault(const clang::RecordDecl *decl) {
@@ -1114,7 +1107,7 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
 
 std::string
 Converter::GetAssignmentTraitSignature(const RecordTrait &trait) const {
-  return std::format("unsafe fn {}(&mut self, src: {} Self) -> *mut Self",
+  return std::format("unsafe fn {}(this: *mut Self, src: {} Self) -> *mut Self",
                      trait.method,
                      &trait == &kMoveAssignable ? "*mut" : "*const");
 }
@@ -1181,7 +1174,8 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
     auto name = GetNamedDeclAsString(field);
-    out += std::format("DestructibleUnsafe::destroy(&mut self.{});\n", name);
+    out += std::format("DestructibleUnsafe::destroy(&raw mut (*this).{});\n",
+                       name);
   }
   return out;
 }
@@ -1412,7 +1406,11 @@ bool Converter::ConvertCXXMethodDecl(clang::CXXMethodDecl *decl) {
 }
 
 std::string Converter::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
-  return MethodNeedsMutableReceiver(decl) ? "&mut self" : "&self";
+  bool is_mut = MethodNeedsMutableReceiver(decl);
+  if (GetRecordTrait(decl) || IsMethodOnPtr(decl)) {
+    return is_mut ? "this: *mut Self" : "this: *const Self";
+  }
+  return is_mut ? "&mut self" : "&self";
 }
 
 std::string Converter::GetCtorName(clang::CXXConstructorDecl *decl) {
@@ -1513,7 +1511,7 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
 std::string
 Converter::ConvertConstructorFieldWrite(const std::string &field_name,
                                         const std::string &value) {
-  return std::format("(&raw mut self.{}).write({});", field_name, value);
+  return std::format("(&raw mut (*this).{}).write({});", field_name, value);
 }
 
 bool Converter::VisitFieldDecl(clang::FieldDecl *decl) {
@@ -2653,36 +2651,22 @@ void Converter::EmitArgList(const CallInfo &info) {
       StrCat("Moved");
     }
     PushParen moved_paren(*this, moved);
-    auto emit_arg = [&] {
-      switch (ca.kind) {
-      case Kind::Hoisted:
-        StrCat(ca.param_name);
-        break;
-      case Kind::Materialized:
-        StrCat(ca.ref_temp_name);
-        break;
-      case Kind::Inline: {
-        StrCat(ConvertArg(info.expr,
-                          [&] { ConvertParamTy(ca.param_type, ca.expr); }));
+    switch (ca.kind) {
+    case Kind::Hoisted:
+      StrCat(ca.param_name);
+      break;
+    case Kind::Materialized:
+      StrCat(ca.ref_temp_name);
+      break;
+    case Kind::Inline: {
+      StrCat(ConvertArg(info.expr,
+                        [&] { ConvertParamTy(ca.param_type, ca.expr); }));
 
-        if (info.is_libc_passthrough) {
-          StrCat(
-              std::format("as {}", Mapper::GetParamType(*this, info.expr, i)));
-        }
-        break;
+      if (info.is_libc_passthrough) {
+        StrCat(std::format("as {}", Mapper::GetParamType(*this, info.expr, i)));
       }
-      }
-    };
-    if (i == 0 && info.first_arg_is_receiver) {
-      std::string arg;
-      {
-        Buffer buf(*this);
-        emit_arg();
-        arg = std::move(buf).str();
-      }
-      StrCat(GetTraitReceiverArg(arg));
-    } else {
-      emit_arg();
+      break;
+    }
     }
 
     StrCat(token::kComma);
@@ -2729,7 +2713,7 @@ void Converter::EmitCall(CallInfo &&info) {
   EmitArgList(info);
 }
 
-bool Converter::EmitComparisonTraitCallee(CallInfo &info) {
+bool Converter::EmitComparisonTraitCallee(const CallInfo &info) {
   auto *callee = info.expr->getDirectCallee();
   if (!callee || clang::isa<clang::CXXMethodDecl>(callee)) {
     return false;
@@ -2739,15 +2723,10 @@ bool Converter::EmitComparisonTraitCallee(CallInfo &info) {
     return false;
   }
   StrCat(GetCopyOrMoveTraitName(*trait), token::kDoubleColon, trait->method);
-  info.first_arg_is_receiver = true;
   return true;
 }
 
 const char *Converter::GetComparisonRhs() const { return "(&*__rhs)"; }
-
-std::string Converter::GetTraitReceiverArg(std::string_view ptr) const {
-  return std::format("&*({})", ptr);
-}
 
 void Converter::ConvertGenericCallExpr(clang::CallExpr *expr) {
   PushParen outer(*this);
@@ -4343,14 +4322,26 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
 
 void Converter::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
                                 const clang::CXXMethodDecl *method) {
+  bool is_mut = MethodNeedsMutableReceiver(method);
+  bool takes_pointer = GetRecordTrait(method) || IsMethodOnPtr(method);
   if (clang::isa<clang::CXXThisExpr>(base->IgnoreParenImpCasts()) &&
       !AsLambdaOperatorCall(curr_function_)) {
-    ufcs_receiver_ = keyword::kSelfValue;
-    return;
+    if (takes_pointer) {
+      ufcs_receiver_ = ConvertFreshRValue(base);
+      return;
+    }
+    if (!ThisIsRustPtr()) {
+      ufcs_receiver_ = keyword::kSelfValue;
+      return;
+    }
   }
   Buffer buf(*this);
   PushExprKind push(*this, ExprKind::LValue);
-  StrCat(MethodNeedsMutableReceiver(method) ? "&mut" : "&");
+  if (takes_pointer && (is_arrow || !IsTemporaryObject(ctx_, base))) {
+    StrCat(is_mut ? "&raw mut" : "&raw const");
+  } else {
+    StrCat(is_mut ? "&mut" : "&");
+  }
   if (is_arrow) {
     ConvertArrow(base);
   } else {
@@ -4438,6 +4429,12 @@ const clang::Expr *Converter::GetFieldReadCall(const clang::MemberExpr *expr) {
   return clang::isa<clang::CallExpr>(base) ? base : nullptr;
 }
 
+bool Converter::ThisIsRustPtr() const {
+  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(curr_function_);
+  return method && (GetRecordTrait(method) || IsMethodOnPtr(method) ||
+                    clang::isa<clang::CXXConstructorDecl>(method));
+}
+
 bool Converter::VisitCXXThisExpr(clang::CXXThisExpr *expr) {
   if (auto field = AsLambdaCaptureThis(curr_function_)) {
     auto name = GetNamedDeclAsString(field);
@@ -4446,7 +4443,9 @@ bool Converter::VisitCXXThisExpr(clang::CXXThisExpr *expr) {
                   : std::format("(&raw mut {})", name));
     return false;
   }
-  {
+  if (ThisIsRustPtr()) {
+    StrCat("this");
+  } else {
     PushParen paren(*this);
     StrCat(keyword::kSelfValue, keyword::kAs, ToString(expr->getType()));
   }
@@ -4721,7 +4720,7 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
         std::format("let __p: *mut {0} = Box::leak(Box::new(<{0}>::"
                     "zero_init()));",
                     GetRecordName(construct->getType()->getAsCXXRecordDecl())));
-    ConstructInPlace(expr->getInitializer(), construct, "&mut *__p");
+    ConstructInPlace(expr->getInitializer(), construct, "__p");
     StrCat("__p");
   } else if (pointee) {
     StrCat(
@@ -4761,10 +4760,10 @@ bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
     StrCat(
         std::format("for __i in (0..libcc2rs::malloc_usable_size(__p as *mut "
                     "::libc::c_void) / ::std::mem::size_of::<{0}>()).rev() {{ "
-                    "DestructibleUnsafe::destroy(&mut *__p.add(__i)); }}",
+                    "DestructibleUnsafe::destroy(__p.add(__i)); }}",
                     record_name));
   } else {
-    StrCat("DestructibleUnsafe::destroy(&mut *__p)", token::kSemiColon);
+    StrCat("DestructibleUnsafe::destroy(__p)", token::kSemiColon);
   }
   EmitDeallocation(expr, "__p");
   return false;
@@ -4926,11 +4925,9 @@ std::string Converter::ConvertObjectOperand(clang::Expr *expr, bool is_arrow) {
   return std::move(buf).str();
 }
 
-const char *Converter::GetConstructorSelf() const { return "&mut self"; }
+const char *Converter::GetConstructorSelf() const { return "this: *mut Self"; }
 
-const char *Converter::GetConstructorWrite() const {
-  return "(self as *mut Self).write";
-}
+const char *Converter::GetConstructorWrite() const { return "this.write"; }
 
 std::string
 Converter::GetConstructorPath(const clang::CXXConstructorDecl *ctor) const {
@@ -4947,14 +4944,14 @@ std::string Converter::CreatePlacementStorage(const std::string &record_name,
 }
 
 std::string Converter::GetPlacementReceiver(std::string_view name) const {
-  return std::format("&mut {}", name);
+  return std::format("&raw mut {}", name);
 }
 
 std::string Converter::GetFieldPlacementReceiver(std::string_view field) const {
-  return std::format("&mut self.{}", field);
+  return std::format("&raw mut (*this).{}", field);
 }
 
-const char *Converter::GetDelegatingReceiver() const { return "&mut *self"; }
+const char *Converter::GetDelegatingReceiver() const { return "this"; }
 
 bool Converter::CanConstructVarInPlace(const clang::VarDecl *decl) const {
   return true;
@@ -4962,9 +4959,7 @@ bool Converter::CanConstructVarInPlace(const clang::VarDecl *decl) const {
 
 const char *Converter::TakePlacementValue() const { return "__v"; }
 
-const char *Converter::GetReturnSlotReceiver() const {
-  return "&mut *__return";
-}
+const char *Converter::GetReturnSlotReceiver() const { return "__return"; }
 
 std::string Converter::GetReturnSlotArg(std::string_view receiver) const {
   return std::string(receiver);
@@ -5944,7 +5939,10 @@ std::string Converter::GetComparisonReceiver(const clang::CXXMethodDecl *method,
   if (!MethodNeedsMutableReceiver(method)) {
     return std::string(lhs);
   }
-  return std::format("&mut *(&raw const *{}).cast_mut()", lhs);
+  if (!IsMethodOnPtr(method)) {
+    return std::format("&mut *(&raw const *{}).cast_mut()", lhs);
+  }
+  return std::format("(&raw const *{}).cast_mut()", lhs);
 }
 
 std::string Converter::GetEqBody(const clang::CXXRecordDecl *decl,
