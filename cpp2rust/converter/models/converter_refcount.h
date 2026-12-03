@@ -31,6 +31,12 @@ public:
 
   bool VisitReferenceType(clang::ReferenceType *type) override;
 
+  const char *GetReferenceMarker(bool is_rvalue) const override;
+
+  std::string CollapseReference(std::string_view result,
+                                clang::QualType referred,
+                                bool is_place) override;
+
   bool VisitPointerType(clang::PointerType *type) override;
 
   std::string
@@ -137,6 +143,9 @@ public:
   bool VisitFieldDecl(clang::FieldDecl *decl) override;
 
   void EmitFunctionPreamble(clang::FunctionDecl *decl) override;
+
+  std::string GetReferredObjectPointer(std::string_view reference,
+                                       clang::QualType type) override;
 
   bool VisitVarDecl(clang::VarDecl *decl) override;
   bool LazyStaticInit() const override { return false; }

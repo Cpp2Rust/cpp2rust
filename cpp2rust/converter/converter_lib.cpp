@@ -695,6 +695,16 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   return is_copy ? &kCopyAssignable : &kMoveAssignable;
 }
 
+const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl) {
+  auto *method = clang::dyn_cast<clang::CXXMethodDecl>(decl);
+  auto *trait = method ? GetRecordTrait(method) : nullptr;
+  if (trait != &kCopyConstructible && trait != &kMoveConstructible &&
+      trait != &kCopyAssignable && trait != &kMoveAssignable) {
+    return nullptr;
+  }
+  return DefinitionParameters(decl)[0];
+}
+
 bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method) {
   if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
       ctor && ctor->isDefaultConstructor()) {

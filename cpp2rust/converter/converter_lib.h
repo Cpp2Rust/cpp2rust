@@ -125,34 +125,36 @@ inline constexpr RecordTrait kDefaultConstructible{
      "&mut *self"}};
 inline constexpr RecordTrait kCopyConstructible{
     "copy_constructor",
-    {"CopyConstructible", "fn copy_constructor(this: &Ptr<Self>, _: Ptr<Self>)",
+    {"CopyConstructible",
+     "fn copy_constructor(this: &Ptr<Self>, _: LvalueRef<Const<Self>>)",
      "this"},
     {"CopyConstructibleUnsafe",
-     "unsafe fn copy_constructor(&mut self, _: *const Self)", "&mut *self"}};
+     "unsafe fn copy_constructor(&mut self, _: LvalueRefUnsafe<Const<Self>>)",
+     "&mut *self"}};
 inline constexpr RecordTrait kMoveConstructible{
     "move_constructor",
-    {"MoveConstructible", "fn move_constructor(this: &Ptr<Self>, _: Ptr<Self>)",
-     "this"},
+    {"MoveConstructible",
+     "fn move_constructor(this: &Ptr<Self>, _: RvalueRef<Self>)", "this"},
     {"MoveConstructibleUnsafe",
-     "unsafe fn move_constructor(&mut self, _: *mut Self)", "&mut *self"}};
+     "unsafe fn move_constructor(&mut self, _: RvalueRefUnsafe<Self>)",
+     "&mut *self"}};
 inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
     {"CopyAssignable",
-     "fn copy_assign(this: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>", "this"},
+     "fn copy_assign(this: &Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self>",
+     "this"},
     {"CopyAssignableUnsafe",
-     "unsafe fn copy_assign(&mut self, _: *const Self) -> *mut Self",
+     "unsafe fn copy_assign(&mut self, _: LvalueRefUnsafe<Const<Self>>) -> "
+     "*mut Self",
      "&mut *self"}};
 inline constexpr RecordTrait kMoveAssignable{
     "move_assign",
     {"MoveAssignable",
-     "fn move_assign(this: &Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>", "this"},
+     "fn move_assign(this: &Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self>",
+     "this"},
     {"MoveAssignableUnsafe",
-     "unsafe fn move_assign(&mut self, _: *mut Self) -> *mut Self",
+     "unsafe fn move_assign(&mut self, _: RvalueRefUnsafe<Self>) -> *mut Self",
      "&mut *self"}};
-// The construction from a source, which picks the copy or the move
-// constructor from the type of the source.
-inline constexpr RecordTrait kConstructFrom{
-    "construct_from", {"ConstructFrom"}, {"ConstructFromUnsafe"}};
 inline constexpr RecordTrait kSwappable{
     "swap",
     {"Swappable", "fn swap(this: &Ptr<Self>, _: Ptr<Self>)", "this"},
@@ -177,6 +179,8 @@ inline constexpr RecordTrait kMemberwise{
     nullptr, {"Memberwise"}, {"MemberwiseUnsafe"}};
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
+
+const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 
 // Whether method is a C++ defaulted copy or move member that is translated as
 // a memberwise derive of its trait, rather than from its body.

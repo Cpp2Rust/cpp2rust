@@ -620,12 +620,51 @@ bool ReturnsReference(const clang::Expr *expr) {
                                 ->isReferenceType();
 }
 
+clang::QualType GetReferenceReturnedByReference(const clang::Expr *expr) {
+  if (ExprHasUserDefinedDecl(expr)) {
+    return {};
+  }
+  auto match = findExpr(expr);
+  if (!match.rule_decl) {
+    return {};
+  }
+  auto *function = match.rule_decl->decl->getAsFunction();
+  if (!function || !function->getReturnType()->isReferenceType()) {
+    return {};
+  }
+  auto pointee = function->getReturnType()->getPointeeType();
+  auto *tmpl = function->getDescribedFunctionTemplate();
+  if (!tmpl || !pointee->isDependentType()) {
+    return {};
+  }
+  clang::MultiLevelTemplateArgumentList args(tmpl, match.args, /*Final=*/false);
+  clang::Sema::InstantiatingTemplate inst(
+      *sema_, expr->getBeginLoc(), const_cast<clang::FunctionDecl *>(function));
+  auto type = sema_->SubstType(pointee, args, expr->getBeginLoc(),
+                               clang::DeclarationName());
+  return !type.isNull() && type->isReferenceType() ? type : clang::QualType();
+}
+
 static bool BindsGenericToReference(const TranslationRule::TypeInfo &param,
                                     const Matcher::Bindings &bindings) {
   auto n = param.generic;
   return n && n <= bindings.size() &&
          bindings[n - 1].getKind() == clang::TemplateArgument::Type &&
          bindings[n - 1].getAsType()->isReferenceType();
+}
+
+clang::QualType GetReferenceBoundToParam(clang::ASTContext &ctx,
+                                         const clang::Expr *expr,
+                                         unsigned index) {
+  auto [rule, bindings] = Search(ctx, expr);
+  assert(rule && "expression must have a translation rule");
+  if (index >= rule->params.size()) {
+    return {};
+  }
+  auto &param = rule->params[index];
+  return BindsGenericToReference(param, bindings)
+             ? bindings[param.generic - 1].getAsType()
+             : clang::QualType();
 }
 
 bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,

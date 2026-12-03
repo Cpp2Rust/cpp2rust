@@ -325,6 +325,15 @@ bool ConverterRefCount::VisitReferenceType(clang::ReferenceType *type) {
   return false;
 }
 
+const char *ConverterRefCount::GetReferenceMarker(bool is_rvalue) const {
+  return is_rvalue ? "RvalueRef" : "LvalueRef";
+}
+
+std::string ConverterRefCount::CollapseReference(std::string_view result,
+                                                 clang::QualType, bool) {
+  return std::format("{}.with(|__r| __r.as_pointer())", result);
+}
+
 std::string ConverterRefCount::ConvertFunctionPointerType(
     const clang::FunctionProtoType *proto) {
   PushConversionKind push(*this, ConversionKind::Unboxed);
@@ -653,7 +662,7 @@ ConverterRefCount::GetComparisonArg(const clang::ParmVarDecl *param,
   if (IsTriviallyCopyable(decl)) {
     return std::format("{}.read()", value);
   }
-  return std::format("{{ {} {}::{}({}, {}.clone()); {} }}",
+  return std::format("{{ {} {}::{}({}, LvalueRef::bind({}.clone())); {} }}",
                      CreatePlacementStorage(GetRecordName(decl)),
                      GetCopyOrMoveTraitName(kCopyConstructible),
                      kCopyConstructible.method, GetPlacementReceiver(), value,
@@ -873,7 +882,14 @@ bool ConverterRefCount::VisitFieldDecl(clang::FieldDecl *decl) {
   return Converter::VisitFieldDecl(decl);
 }
 
+std::string
+ConverterRefCount::GetReferredObjectPointer(std::string_view reference,
+                                            clang::QualType) {
+  return std::format("{}.as_pointer()", reference);
+}
+
 void ConverterRefCount::EmitFunctionPreamble(clang::FunctionDecl *decl) {
+  Converter::EmitFunctionPreamble(decl);
   PushConversionKind push(*this, ConversionKind::FullRefCount);
   if (decl->isVariadic()) {
     StrCat("let __args: Value<Box<[VaArg]>> = "
@@ -1817,7 +1833,9 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
   if (known) {
     str = GetMappedAsString(expr);
     if (member->getType()->isReferenceType()) {
-      str = std::format("{}.borrow().clone()", str);
+      str = std::format("{}.borrow().{}()", str,
+                        IsReferenceToObject(member->getType()) ? "as_pointer"
+                                                               : "clone");
       borrows_ = true;
     }
   } else if (clang::isa<clang::FieldDecl>(member)) {
@@ -3775,8 +3793,8 @@ std::string ConverterRefCount::ConvertObjectOperand(clang::Expr *expr,
 
 std::string
 ConverterRefCount::GetAssignmentTraitSignature(const RecordTrait &trait) const {
-  return std::format("fn {}(this: &Ptr<Self>, src: Ptr<Self>) -> Ptr<Self>",
-                     trait.method);
+  return std::format("fn {}(this: &Ptr<Self>, src: {}) -> Ptr<Self>",
+                     trait.method, GetCopyOrMoveSourceType(trait));
 }
 
 const char *ConverterRefCount::GetConstructorSelf() const {
