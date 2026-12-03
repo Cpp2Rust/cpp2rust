@@ -293,13 +293,12 @@ impl DisjointSet {
     }
 }
 impl ConstructibleFromUnsafe<()> for DisjointSet {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.rank).write(None);
         (&raw mut self.parent).write(None);
         (&raw mut self.n).write(0_i32);
     }
 }
-impl DefaultConstructibleUnsafe for DisjointSet {}
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -316,13 +315,12 @@ pub struct Graph {
     pub E: i32,
 }
 impl ConstructibleFromUnsafe<()> for Graph {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.edges).write(None);
         (&raw mut self.V).write(0_i32);
         (&raw mut self.E).write(0_i32);
     }
 }
-impl DefaultConstructibleUnsafe for Graph {}
 pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
     (unsafe {
         let _arr: *mut Option<Box<[Edge]>> = &mut (*graph).edges;

@@ -36,11 +36,10 @@ pub struct Holder {
     pub p: Pair,
 }
 impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), p).write(Pair { a: 0, b: 0 });
     }
 }
-impl DefaultConstructible for Holder {}
 impl Default for Holder {
     fn default() -> Self {
         {
@@ -60,11 +59,10 @@ pub struct Seven {
     pub v: i32,
 }
 impl ConstructibleFrom<()> for Seven {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(7);
     }
 }
-impl DefaultConstructible for Seven {}
 impl Default for Seven {
     fn default() -> Self {
         { Seven { v: 7 } }

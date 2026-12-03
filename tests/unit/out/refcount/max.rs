@@ -25,7 +25,7 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
@@ -34,7 +34,7 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Bag {
     #[offset(0)]

@@ -17,13 +17,13 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(20)]
 pub struct Buffer {
     #[offset(0)]

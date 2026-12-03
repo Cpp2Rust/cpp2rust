@@ -17,14 +17,14 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Memberwise,
     Swappable,
     Default,
 )]
 #[memberwise(copy_assign, move_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]

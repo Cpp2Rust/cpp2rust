@@ -42,12 +42,11 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFromUnsafe<()> for LifetimeTracked {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for LifetimeTracked {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for LifetimeTracked {
     unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
@@ -112,7 +111,10 @@ pub unsafe fn test_7() {
         });
         if {
             let mut __v: bool = false;
-            <p1_1_condition_variable_visible_in_else_ConvertsToBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool >>>>::conversion_function(<LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool >>>::bind(& mut condition ), &mut __v);
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                LvalueRefUnsafe::bind(&mut condition),
+                &mut __v,
+            );
             __v
         } {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
@@ -133,7 +135,10 @@ pub unsafe fn test_7() {
         });
         if {
             let mut __v: bool = false;
-            <p1_1_condition_variable_visible_in_else_ConvertsToBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool >>>>::conversion_function(<LvalueRefUnsafe<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool >>>::bind(& mut condition ), &mut __v);
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                LvalueRefUnsafe::bind(&mut condition),
+                &mut __v,
+            );
             __v
         } {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();

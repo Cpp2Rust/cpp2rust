@@ -45,10 +45,7 @@ impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<Flag>>> for Flag {
 pub unsafe fn use_4(mut f: Flag) -> i32 {
     assert!({
         let mut __v: bool = false;
-        <Flag as ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<Flag>>>>::conversion_function(
-            <LvalueRefUnsafe<Const<Flag>>>::bind(&mut f),
-            &mut __v,
-        );
+        Flag::conversion_function(LvalueRefUnsafe::bind(&mut f), &mut __v);
         __v
     });
     return f.v;

@@ -13,9 +13,9 @@ thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]

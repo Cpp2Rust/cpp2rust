@@ -18,19 +18,18 @@ thread_local!(
 thread_local!(
     pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible)]
-#[cpp_from(i32, construct_1, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, Destructible)]
+#[constructible_from(i32, construct_1, value)]
 #[byte_size(4)]
 pub struct Item {
     #[offset(0)]
     pub value: i32,
 }
 impl ConstructibleFrom<()> for Item {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), value).write(0);
     }
 }
-impl DefaultConstructible for Item {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Item {
     fn constructor(this: &Ptr<Self>, (other,): (LvalueRef<Const<Item>>,)) {
         let other = other.as_pointer();
@@ -70,11 +69,10 @@ pub struct RefItem {
     pub value: i32,
 }
 impl ConstructibleFrom<()> for RefItem {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), value).write(0);
     }
 }
-impl DefaultConstructible for RefItem {}
 impl Default for RefItem {
     fn default() -> Self {
         {

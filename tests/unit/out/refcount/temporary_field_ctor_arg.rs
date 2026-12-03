@@ -27,11 +27,10 @@ pub struct Outer {
     pub values: Vec<i32>,
 }
 impl ConstructibleFrom<()> for Outer {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), values).write(Vec::new());
     }
 }
-impl DefaultConstructible for Outer {}
 pub fn make_0(this: Ptr<Outer>) {
     this.write(Outer {
         values: Vec::from([1, 2, 3, 4]),
@@ -46,12 +45,12 @@ pub fn make_0(this: Ptr<Outer>) {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(Vec<i32 > , construct, ptr)]
+#[constructible_from(Vec<i32 > , construct, ptr)]
 #[byte_size(4)]
 pub struct H {
     #[offset(0)]

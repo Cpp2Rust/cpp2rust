@@ -13,12 +13,12 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct_1, value)]
+#[constructible_from(i32, construct_1, value)]
 pub struct S {
     pub a_: i32,
     pub self__: *mut S,
@@ -117,12 +117,12 @@ pub unsafe fn bump_0(mut p: *mut S) {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct D {
     pub a_: i32,
 }

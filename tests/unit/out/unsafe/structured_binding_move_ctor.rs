@@ -67,12 +67,11 @@ impl Holder {
     }
 }
 impl ConstructibleFromUnsafe<()> for Holder {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.xs).write(Vec::new());
         (&raw mut self.ys).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for Holder {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

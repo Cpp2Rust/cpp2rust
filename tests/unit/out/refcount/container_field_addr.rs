@@ -29,12 +29,11 @@ pub struct S {
     pub v: Vec<i32>,
 }
 impl ConstructibleFrom<()> for S {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), tag).write(0_i32);
         field!((*this), v).write(Vec::new());
     }
 }
-impl DefaultConstructible for S {}
 pub fn add_0(mut v: Ptr<Vec<i32>>, k: i32) {
     let k: Value<i32> = Rc::new(RefCell::new(k));
     CopyConstructible::push_copied(&v, k.as_pointer());

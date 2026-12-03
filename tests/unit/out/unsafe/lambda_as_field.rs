@@ -92,8 +92,10 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     }
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe)]
-#[cpp_from(FnPtr<fn(i32 ,) -> i32 > , construct, value)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DefaultInitializableUnsafe,
+)]
+#[constructible_from(FnPtr<fn(i32 ,) -> i32 > , construct, value)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub moves: i32,

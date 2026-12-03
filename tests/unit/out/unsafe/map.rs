@@ -28,12 +28,11 @@ impl Point {
     }
 }
 impl ConstructibleFromUnsafe<()> for Point {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.x).write(0);
         (&raw mut self.y).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for Point {}
 impl Default for Point {
     fn default() -> Self {
         unsafe {
@@ -401,7 +400,19 @@ unsafe fn main_0() -> i32 {
     assert!(!(not_inserted.1));
     assert!((((*not_inserted.0.iter_deref()).1) == (2)));
     m3.emplace(match ((&mut (4, 5) as *mut (i32, i32)),) {
-        (__tmp_27,) => ((*&mut (*__tmp_27).0), (*&mut (*__tmp_27).1)),
+        (__tmp_27,) => {
+            let mut __first = std::mem::MaybeUninit::<i32>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__first.as_mut_ptr(),
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_27).0),),
+            );
+            let mut __second = std::mem::MaybeUninit::<i32>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__second.as_mut_ptr(),
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_27).1),),
+            );
+            (__first.assume_init(), __second.assume_init())
+        }
     });
     assert!(((m3.len()) == (2_usize)));
     {

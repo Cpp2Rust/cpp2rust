@@ -20,7 +20,19 @@ unsafe fn main_0() -> i32 {
     assert!(((p2.0) == (3_f64)));
     assert!(((p2.1) == (4)));
     let mut p3: (f64, i32) = match ((&mut (5, 6) as *mut (i32, i32)),) {
-        (__tmp_0,) => (((*&mut (*__tmp_0).0) as f64), (*&mut (*__tmp_0).1)),
+        (__tmp_0,) => {
+            let mut __first = std::mem::MaybeUninit::<f64>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__first.as_mut_ptr(),
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).0),),
+            );
+            let mut __second = std::mem::MaybeUninit::<i32>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__second.as_mut_ptr(),
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).1),),
+            );
+            (__first.assume_init(), __second.assume_init())
+        }
     };
     assert!(((p3.0) == (5_f64)));
     assert!(((p3.1) == (6)));
@@ -33,9 +45,23 @@ unsafe fn main_0() -> i32 {
         (&mut (arr.as_ptr().offset((1) as isize), n) as *mut (*const i32, u32)),
     ) {
         (__tmp_1, __tmp_2) => {
-            (*__tmp_1) = (
-                cpp_move_unsafe!(&mut (*__tmp_2).0),
-                ((*&mut (*__tmp_2).1) as u64),
+            let mut __first = std::mem::MaybeUninit::<*const i32>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__first.as_mut_ptr(),
+                (RvalueRefUnsafe::<*const i32>::bind(&raw mut (*__tmp_2).0),),
+            );
+            let mut __second = std::mem::MaybeUninit::<u64>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__second.as_mut_ptr(),
+                (RvalueRefUnsafe::<u32>::bind(&raw mut (*__tmp_2).1),),
+            );
+            MoveAssignableUnsafe::move_assign(
+                &mut (*__tmp_1).0,
+                RvalueRefUnsafe::<*const i32>::bind(__first.as_mut_ptr()),
+            );
+            MoveAssignableUnsafe::move_assign(
+                &mut (*__tmp_1).1,
+                RvalueRefUnsafe::<u64>::bind(__second.as_mut_ptr()),
             );
         }
     };
@@ -78,12 +104,46 @@ unsafe fn main_0() -> i32 {
     let mut narrow: (i32, i32) = (3, 4);
     let mut pw: *mut i64 = (&mut w.0 as *mut i64);
     {
-        w = (((*&narrow.0) as i64), ((*&narrow.1) as i64));
+        let mut __first = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const narrow.0),),
+        );
+        let mut __second = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const narrow.1),),
+        );
+        MoveAssignableUnsafe::move_assign(
+            &mut w.0,
+            RvalueRefUnsafe::<i64>::bind(__first.as_mut_ptr()),
+        );
+        MoveAssignableUnsafe::move_assign(
+            &mut w.1,
+            RvalueRefUnsafe::<i64>::bind(__second.as_mut_ptr()),
+        );
     };
     assert!(((*pw) == (3_i64)));
     let mut m: (i32, i32) = (5, 6);
     {
-        w = (((*&mut m.0) as i64), ((*&mut m.1) as i64));
+        let mut __first = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (RvalueRefUnsafe::<i32>::bind(&raw mut m.0),),
+        );
+        let mut __second = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (RvalueRefUnsafe::<i32>::bind(&raw mut m.1),),
+        );
+        MoveAssignableUnsafe::move_assign(
+            &mut w.0,
+            RvalueRefUnsafe::<i64>::bind(__first.as_mut_ptr()),
+        );
+        MoveAssignableUnsafe::move_assign(
+            &mut w.1,
+            RvalueRefUnsafe::<i64>::bind(__second.as_mut_ptr()),
+        );
     };
     assert!(((*pw) == (5_i64)));
     (*{
@@ -101,13 +161,47 @@ unsafe fn main_0() -> i32 {
     .0 = 8;
     assert!(((d.0) == (8)) && ((d.1) == (4)));
     (*{
-        w = (((*&narrow.0) as i64), ((*&narrow.1) as i64));
+        let mut __first = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const narrow.0),),
+        );
+        let mut __second = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const narrow.1),),
+        );
+        MoveAssignableUnsafe::move_assign(
+            &mut w.0,
+            RvalueRefUnsafe::<i64>::bind(__first.as_mut_ptr()),
+        );
+        MoveAssignableUnsafe::move_assign(
+            &mut w.1,
+            RvalueRefUnsafe::<i64>::bind(__second.as_mut_ptr()),
+        );
         &mut w
     })
     .1 = 9_i64;
     assert!(((w.0) == (3_i64)) && ((w.1) == (9_i64)));
     (*{
-        w = (((*&mut narrow.0) as i64), ((*&mut narrow.1) as i64));
+        let mut __first = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (RvalueRefUnsafe::<i32>::bind(&raw mut narrow.0),),
+        );
+        let mut __second = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (RvalueRefUnsafe::<i32>::bind(&raw mut narrow.1),),
+        );
+        MoveAssignableUnsafe::move_assign(
+            &mut w.0,
+            RvalueRefUnsafe::<i64>::bind(__first.as_mut_ptr()),
+        );
+        MoveAssignableUnsafe::move_assign(
+            &mut w.1,
+            RvalueRefUnsafe::<i64>::bind(__second.as_mut_ptr()),
+        );
         &mut w
     })
     .0 = 10_i64;

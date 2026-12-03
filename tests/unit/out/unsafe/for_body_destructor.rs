@@ -168,7 +168,7 @@ unsafe fn main_0() -> i32 {
             });
             if !({
                 let mut __v: bool = false;
-                <Guard as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<Guard >>>>::conversion_function(<LvalueRefUnsafe<Const<Guard >>>::bind(& mut condition ), &mut __v);
+                Guard::conversion_function(LvalueRefUnsafe::bind(&mut condition), &mut __v);
                 __v
             }) {
                 break;

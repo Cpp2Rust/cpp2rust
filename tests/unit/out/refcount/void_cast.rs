@@ -28,11 +28,10 @@ pub struct NonTrivial {
     pub data: Vec<i32>,
 }
 impl ConstructibleFrom<()> for NonTrivial {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), data).write(Vec::new());
     }
 }
-impl DefaultConstructible for NonTrivial {}
 pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
 thread_local!(
@@ -70,11 +69,10 @@ pub struct NonCopyable {
     pub value: Option<Value<i32>>,
 }
 impl ConstructibleFrom<()> for NonCopyable {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), value).write(None);
     }
 }
-impl DefaultConstructible for NonCopyable {}
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
 pub fn main() {
     __cpp2rust_init_globals();

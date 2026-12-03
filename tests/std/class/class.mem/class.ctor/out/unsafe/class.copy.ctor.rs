@@ -10,13 +10,13 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     Default,
 )]
 #[memberwise(move_constructor)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
 }

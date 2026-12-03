@@ -29,12 +29,11 @@ pub struct S {
     pub a: i32,
 }
 impl ConstructibleFrom<()> for S {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(Vec::new());
         field!((*this), a).write(0_i32);
     }
 }
-impl DefaultConstructible for S {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

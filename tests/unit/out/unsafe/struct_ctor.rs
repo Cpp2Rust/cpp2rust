@@ -45,12 +45,12 @@ pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct Value_ {
     pub v: i32,
 }
@@ -66,12 +66,11 @@ pub struct Ptr_ {
     pub v2: Value_,
 }
 impl ConstructibleFromUnsafe<()> for Ptr_ {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         Value_::construct(&mut self.v1, 11);
         Value_::construct(&mut self.v2, 22);
     }
 }
-impl DefaultConstructibleUnsafe for Ptr_ {}
 impl Default for Ptr_ {
     fn default() -> Self {
         unsafe {

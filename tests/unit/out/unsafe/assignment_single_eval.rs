@@ -2134,11 +2134,10 @@ pub struct Counts_59 {
     pub counts: Vec<u32>,
 }
 impl ConstructibleFromUnsafe<()> for Counts_59 {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.counts).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for Counts_59 {}
 #[repr(C)]
 #[derive(
     Copy,

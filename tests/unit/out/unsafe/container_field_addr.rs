@@ -24,12 +24,11 @@ pub struct S {
     pub v: Vec<i32>,
 }
 impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.tag).write(0_i32);
         (&raw mut self.v).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for S {}
 pub unsafe fn add_0(mut v: *mut Vec<i32>, mut k: i32) {
     (*v).push_copied(&mut k);
 }

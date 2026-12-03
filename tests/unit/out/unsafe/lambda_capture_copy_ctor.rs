@@ -13,12 +13,11 @@ pub struct Counted {
     pub moves: i32,
 }
 impl ConstructibleFromUnsafe<()> for Counted {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.copies).write(0);
         (&raw mut self.moves).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for Counted {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Counted {
     unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Counted>>,)) {
         let o = (o.as_ptr() as *const Counted);
@@ -51,9 +50,8 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(FnPtrArg, ZeroInitializationUnsafe)]
 pub struct Dropped {}
 impl ConstructibleFromUnsafe<()> for Dropped {
-    unsafe fn constructor(&mut self, (): ()) {}
+    unsafe fn constructor(&mut self, _: ()) {}
 }
-impl DefaultConstructibleUnsafe for Dropped {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Dropped {
     unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<Dropped>>,)) {
         let _a0 = (_a0.as_ptr() as *const Dropped);

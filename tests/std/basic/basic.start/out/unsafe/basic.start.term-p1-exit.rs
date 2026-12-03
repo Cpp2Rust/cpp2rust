@@ -12,12 +12,14 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[constructible_from(i32, construct, value, explicit)]
 pub struct Tracker {
     pub tag: i32,
 }

@@ -36,11 +36,10 @@ pub struct Outer {
     pub inner: Option<Value<Inner>>,
 }
 impl ConstructibleFrom<()> for Outer {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), inner).write(None);
     }
 }
-impl DefaultConstructible for Outer {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

@@ -18,7 +18,7 @@ pub struct S {
     pub k: i32,
 }
 impl ConstructibleFrom<()> for S {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), j).write(10);
         field!((*this), k).write(
             (({
@@ -32,7 +32,6 @@ impl ConstructibleFrom<()> for S {
         );
     }
 }
-impl DefaultConstructible for S {}
 impl Default for S {
     fn default() -> Self {
         {

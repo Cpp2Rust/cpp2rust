@@ -57,9 +57,9 @@ impl S {
     }
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]

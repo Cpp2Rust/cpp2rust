@@ -13,12 +13,11 @@ pub struct S {
     pub b: bool,
 }
 impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.a).write(11);
         (&raw mut self.b).write(true);
     }
 }
-impl DefaultConstructibleUnsafe for S {}
 impl Default for S {
     fn default() -> Self {
         unsafe {
@@ -45,7 +44,7 @@ pub struct Holder {
     pub items: [S; 2],
 }
 impl ConstructibleFromUnsafe<()> for Holder {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.items).write(std::array::from_fn::<_, 2, _>(|_| {
             let mut __v: S = <S>::zero_init();
             <S as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
@@ -53,7 +52,6 @@ impl ConstructibleFromUnsafe<()> for Holder {
         }));
     }
 }
-impl DefaultConstructibleUnsafe for Holder {}
 pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
@@ -61,11 +59,10 @@ pub struct FromStatic {
     pub v: i32,
 }
 impl ConstructibleFromUnsafe<()> for FromStatic {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInit_0)));
     }
 }
-impl DefaultConstructibleUnsafe for FromStatic {}
 impl Default for FromStatic {
     fn default() -> Self {
         unsafe {
@@ -124,11 +121,10 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl ConstructibleFromUnsafe<()> for Declared {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         unreachable!("Declared::default_constructor is never defined")
     }
 }
-impl DefaultConstructibleUnsafe for Declared {}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const kInit_0);
 }

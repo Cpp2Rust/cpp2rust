@@ -14,7 +14,7 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
@@ -48,7 +48,7 @@ impl ImplicitConversionFunction<u8, LvalueRef<Const<S>>> for S {}
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
@@ -74,16 +74,16 @@ fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 65 }));
     let mut a: i8 = {
         let __v: Value<i8> = Rc::new(RefCell::new(0_i8));
-        <S as ConversionFunction<i8, LvalueRef<Const<S>>>>::conversion_function(
-            <LvalueRef<Const<S>>>::bind(s.as_pointer()),
+        S::conversion_function(
+            LvalueRef::bind(s.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     let mut b: u8 = {
         let __v: Value<u8> = Rc::new(RefCell::new(0_u8));
-        <S as ConversionFunction<u8, LvalueRef<Const<S>>>>::conversion_function(
-            <LvalueRef<Const<S>>>::bind(s.as_pointer()),
+        S::conversion_function(
+            LvalueRef::bind(s.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -93,16 +93,16 @@ fn main_0() -> i32 {
     assert!(
         ((({
             let __v: Value<i8> = Rc::new(RefCell::new(0_i8));
-            <S as ConversionFunction<i8, LvalueRef<Const<S>>>>::conversion_function(
-                <LvalueRef<Const<S>>>::bind(s.as_pointer()),
+            S::conversion_function(
+                LvalueRef::bind(s.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         } as i32)
             + ({
                 let __v: Value<u8> = Rc::new(RefCell::new(0_u8));
-                <S as ConversionFunction<u8, LvalueRef<Const<S>>>>::conversion_function(
-                    <LvalueRef<Const<S>>>::bind(s.as_pointer()),
+                S::conversion_function(
+                    LvalueRef::bind(s.as_pointer()),
                     Ptr::clone(&__v.as_pointer()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -112,8 +112,8 @@ fn main_0() -> i32 {
     let t: Value<T> = Rc::new(RefCell::new(T { v: 3 }));
     let mut c: i64 = {
         let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-        <T as ConversionFunction<i64, LvalueRef<Const<T>>>>::conversion_function(
-            <LvalueRef<Const<T>>>::bind(t.as_pointer()),
+        T::conversion_function(
+            LvalueRef::bind(t.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()

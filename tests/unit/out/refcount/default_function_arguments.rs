@@ -13,22 +13,29 @@ pub fn baz_1(mut a: Ptr<i32>, mut b: Ptr<i32>) -> bool {
     return ({ a } == { b });
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    ConstructibleFrom,
+    TriviallyCopyable,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Bar {
     #[offset(0)]
     pub v: i32,
 }
 impl ConstructibleFrom<()> for Bar {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         {
             BarImpl::construct(this, 1);
         }
     }
 }
-impl DefaultConstructible for Bar {}
 impl Default for Bar {
     fn default() -> Self {
         {
@@ -76,10 +83,12 @@ pub fn first_9(r: Ptr<i32>) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
+#[constructible_from(i32, construct, value, explicit)]
 #[byte_size(4)]
 pub struct Holder_int_ {
     #[offset(0)]

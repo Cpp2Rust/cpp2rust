@@ -63,14 +63,13 @@ impl S {
     }
 }
 impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.tag).write(0_i32);
         (&raw mut self.c).write(<Counter>::default());
         (&raw mut self.arr).write([<Counter>::default(); 2]);
         (&raw mut self.v).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for S {}
 pub unsafe fn run_0(mut o: *mut S) {
     (unsafe { Counter::add(&mut (*o).c, 2) });
     assert!(((unsafe { Counter::get(&(*o).c,) }) == (2)));

@@ -16,13 +16,13 @@ pub unsafe fn operator_lt_1(x: *const S, y: *const S) -> bool {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     Default,
 )]
 #[memberwise(move_constructor)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct S {
     data_: i32,
 }

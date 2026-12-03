@@ -15,12 +15,11 @@ pub struct Counted {
     pub moves: i32,
 }
 impl ConstructibleFrom<()> for Counted {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), copies).write(0);
         field!((*this), moves).write(0);
     }
 }
-impl DefaultConstructible for Counted {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Counted {
     fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Counted>>,)) {
         let o = o.as_pointer();
@@ -55,9 +54,8 @@ thread_local!(
 #[byte_size(1)]
 pub struct Dropped {}
 impl ConstructibleFrom<()> for Dropped {
-    fn constructor(this: &Ptr<Self>, (): ()) {}
+    fn constructor(this: &Ptr<Self>, _: ()) {}
 }
-impl DefaultConstructible for Dropped {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Dropped {
     fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<Dropped>>,)) {
         let _a0 = _a0.as_pointer();

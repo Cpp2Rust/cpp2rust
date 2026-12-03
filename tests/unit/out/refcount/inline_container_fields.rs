@@ -32,13 +32,12 @@ pub struct Elem {
     pub coeffs: Vec<i16>,
 }
 impl ConstructibleFrom<()> for Elem {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), id).write(0_i32);
         field!((*this), hist).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!((*this), coeffs).write(Vec::new());
     }
 }
-impl DefaultConstructible for Elem {}
 impl Default for Elem {
     fn default() -> Self {
         {
@@ -83,7 +82,7 @@ pub struct State {
     pub rows: Vec<Vec<i32>>,
 }
 impl ConstructibleFrom<()> for State {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), count).write(0_i32);
         field!((*this), grid).write(
             (0..2)
@@ -97,7 +96,6 @@ impl ConstructibleFrom<()> for State {
         field!((*this), rows).write(Vec::new());
     }
 }
-impl DefaultConstructible for State {}
 impl Default for State {
     fn default() -> Self {
         {
@@ -191,11 +189,10 @@ pub struct Counted {
     pub v: i32,
 }
 impl ConstructibleFrom<()> for Counted {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(0);
     }
 }
-impl DefaultConstructible for Counted {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Counted {
     fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Counted>>,)) {
         let o = o.as_pointer();
@@ -408,7 +405,10 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Counted> = __v.decay();
         for __i in 0..3 {
-            <Counted>::constructor(&__p.offset(__i), (RvalueRef::bind(ca.decay().offset(__i)),));
+            ConstructibleFrom::constructor(
+                &__p.offset(__i),
+                (RvalueRef::<Counted>::bind(ca.decay().offset(__i)),),
+            );
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
@@ -466,7 +466,10 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Vec<i32>> = __v.decay();
         for __i in 0..2 {
-            <Vec<i32>>::constructor(&__p.offset(__i), (RvalueRef::bind(va.decay().offset(__i)),));
+            ConstructibleFrom::constructor(
+                &__p.offset(__i),
+                (RvalueRef::<Vec<i32>>::bind(va.decay().offset(__i)),),
+            );
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));

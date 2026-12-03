@@ -11,8 +11,8 @@ pub static mut made_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 pub static mut copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe)]
-#[cpp_from(i32, construct_1, value)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DestructibleUnsafe)]
+#[constructible_from(i32, construct_1, value)]
 pub struct Item {
     pub value: i32,
 }
@@ -23,11 +23,10 @@ impl Item {
     }
 }
 impl ConstructibleFromUnsafe<()> for Item {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.value).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for Item {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Item {
     unsafe fn constructor(&mut self, (other,): (LvalueRefUnsafe<Const<Item>>,)) {
         let other = (other.as_ptr() as *const Item);
@@ -75,11 +74,10 @@ impl RefItem {
     }
 }
 impl ConstructibleFromUnsafe<()> for RefItem {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.value).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for RefItem {}
 impl Default for RefItem {
     fn default() -> Self {
         unsafe {

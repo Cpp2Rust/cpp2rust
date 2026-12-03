@@ -11,13 +11,13 @@ use std::rc::{Rc, Weak};
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Memberwise,
     Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -54,11 +54,10 @@ pub struct T {
     pub v: Vec<i32>,
 }
 impl ConstructibleFrom<()> for T {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(Vec::new());
     }
 }
-impl DefaultConstructible for T {}
 pub fn sum_0(s: Ptr<S>) -> i32 {
     return ({
         ({ (((*s.upgrade().deref()).v.len()) as i32) } + { (array_elem!(s, n, 0).read()) })

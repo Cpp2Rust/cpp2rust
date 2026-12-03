@@ -11,9 +11,9 @@ pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
+    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct Tracked {
     pub v: i32,
     pub copies: i32,
@@ -71,14 +71,14 @@ impl Holder {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
-#[cpp_from(Tracked, construct_1, mut_ptr)]
-#[cpp_from_move(Tracked, construct_2, ptr)]
+#[constructible_from(Tracked, construct_1, mut_ptr)]
+#[constructible_from_move(Tracked, construct_2, ptr)]
 pub struct Holder {
     pub t: Tracked,
 }

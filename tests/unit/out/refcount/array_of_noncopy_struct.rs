@@ -28,12 +28,11 @@ pub struct NonCopy {
     pub tag: i32,
 }
 impl ConstructibleFrom<()> for NonCopy {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), data).write(Vec::new());
         field!((*this), tag).write(0);
     }
 }
-impl DefaultConstructible for NonCopy {}
 impl Default for NonCopy {
     fn default() -> Self {
         {

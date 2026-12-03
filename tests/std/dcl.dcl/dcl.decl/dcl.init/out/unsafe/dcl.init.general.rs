@@ -333,12 +333,11 @@ pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     pub five: i32,
 }
 impl ConstructibleFromUnsafe<()> for p9_1_2_zero_then_default_initialized_WithDefaultMember {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.zeroed).write(0_i32);
         (&raw mut self.five).write(5);
     }
 }
-impl DefaultConstructibleUnsafe for p9_1_2_zero_then_default_initialized_WithDefaultMember {}
 impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
     fn default() -> Self {
         unsafe {
@@ -355,11 +354,10 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub untouched: i32,
 }
 impl ConstructibleFromUnsafe<()> for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.untouched).write(0_i32);
     }
 }
-impl DefaultConstructibleUnsafe for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {}
 impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     fn default() -> Self {
         unsafe {
@@ -381,12 +379,11 @@ pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     pub member: p9_1_2_zero_then_default_initialized_LeavesMemberAlone,
 }
 impl ConstructibleFromUnsafe<()> for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.number).write(0_i32);
         <p9_1_2_zero_then_default_initialized_LeavesMemberAlone as ConstructibleFromUnsafe<()>>::constructor(&mut self.member, ()) ;
     }
 }
-impl DefaultConstructibleUnsafe for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {}
 pub unsafe fn test_22() {
     object_unsafe!(
         value,

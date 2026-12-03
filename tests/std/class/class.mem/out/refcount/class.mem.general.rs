@@ -21,11 +21,10 @@ pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
 }
 impl ConstructibleFrom<()> for p7_1_function_body_names_later_member_HasLaterMembers {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), stock).write(9);
     }
 }
-impl DefaultConstructible for p7_1_function_body_names_later_member_HasLaterMembers {}
 impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
     fn default() -> Self {
         { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
@@ -57,11 +56,10 @@ pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
 }
 impl ConstructibleFrom<()> for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), total).write(1);
     }
 }
-impl DefaultConstructible for p7_2_default_argument_names_later_member_HasLaterStaticStep {}
 impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
     fn default() -> Self {
         { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }

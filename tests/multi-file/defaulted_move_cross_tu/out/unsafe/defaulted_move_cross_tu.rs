@@ -10,14 +10,14 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct S {
     pub v: Vec<i32>,
     pub n: [i32; 2],
@@ -52,11 +52,10 @@ impl T {
     }
 }
 impl ConstructibleFromUnsafe<()> for T {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for T {}
 pub unsafe fn sum_0(s: *const S) -> i32 {
     return (((((*s).v.len()) as i32) + ((*s).n[(0) as usize])) + ((*s).n[(1) as usize]));
 }

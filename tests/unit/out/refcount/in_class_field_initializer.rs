@@ -15,12 +15,11 @@ pub struct Inner {
     pub y: i32,
 }
 impl ConstructibleFrom<()> for Inner {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), x).write(3);
         field!((*this), y).write(4);
     }
 }
-impl DefaultConstructible for Inner {}
 impl Default for Inner {
     fn default() -> Self {
         { Inner { x: 3, y: 4 } }
@@ -41,14 +40,13 @@ pub struct S {
     pub d: Inner,
 }
 impl ConstructibleFrom<()> for S {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), a).write(1);
         field!((*this), b).write(2_i8);
         field!((*this), c).write(<Inner>::default());
         <Inner as ConstructibleFrom<()>>::constructor(&field_ptr!(this, d), ());
     }
 }
-impl DefaultConstructible for S {}
 impl Default for S {
     fn default() -> Self {
         {

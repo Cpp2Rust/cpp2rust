@@ -14,12 +14,12 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(8)]
 pub struct p13_3_member_reads_earlier_member_Pair {
     #[offset(0)]

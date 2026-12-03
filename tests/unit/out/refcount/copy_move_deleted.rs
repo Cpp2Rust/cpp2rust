@@ -11,12 +11,12 @@ use std::rc::{Rc, Weak};
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Swappable,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct NoCopy {
     #[offset(0)]
@@ -45,11 +45,10 @@ pub struct PrivateCopy {
     pub v: i32,
 }
 impl ConstructibleFrom<()> for PrivateCopy {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(0);
     }
 }
-impl DefaultConstructible for PrivateCopy {}
 impl ConstructibleFrom<(RvalueRef<Self>,)> for PrivateCopy {
     fn constructor(this: &Ptr<Self>, (o,): (RvalueRef<PrivateCopy>,)) {
         let o = o.as_pointer();
@@ -84,11 +83,10 @@ pub struct Immovable {
     pub v: i32,
 }
 impl ConstructibleFrom<()> for Immovable {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(0);
     }
 }
-impl DefaultConstructible for Immovable {}
 impl Default for Immovable {
     fn default() -> Self {
         {
@@ -130,11 +128,10 @@ pub struct VecHolder {
     pub items: Vec<NoCopy>,
 }
 impl ConstructibleFrom<()> for VecHolder {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), items).write(Vec::new());
     }
 }
-impl DefaultConstructible for VecHolder {}
 pub fn bump_0(mut p: Ptr<NoCopy>) {
     field!(p, v).with_mut(|__v| __v.postfix_inc());
 }

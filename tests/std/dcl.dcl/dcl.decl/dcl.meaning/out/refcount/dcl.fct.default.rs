@@ -61,11 +61,10 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
 impl ConstructibleFrom<()> for p9_static_member_hides_namespace_variable_HasStaticStep {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), total).write(1);
     }
 }
-impl DefaultConstructible for p9_static_member_hides_namespace_variable_HasStaticStep {}
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
     fn default() -> Self {
         { p9_static_member_hides_namespace_variable_HasStaticStep { total: 1 } }
@@ -113,22 +112,29 @@ pub fn combine_14(mut first: i32, mut second: i32) -> i32 {
     return ((first * 100) + second);
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    ConstructibleFrom,
+    TriviallyCopyable,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p9_evaluated_each_time_called_Widget {
     #[offset(0)]
     pub id: i32,
 }
 impl ConstructibleFrom<()> for p9_evaluated_each_time_called_Widget {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         {
             p9_evaluated_each_time_called_WidgetImpl::construct(this, ({ count_default_13() }));
         }
     }
 }
-impl DefaultConstructible for p9_evaluated_each_time_called_Widget {}
 impl Default for p9_evaluated_each_time_called_Widget {
     fn default() -> Self {
         {
@@ -165,11 +171,10 @@ impl p9_evaluated_each_time_called_Account {
     }
 }
 impl ConstructibleFrom<()> for p9_evaluated_each_time_called_Account {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), balance).write(0);
     }
 }
-impl DefaultConstructible for p9_evaluated_each_time_called_Account {}
 impl Default for p9_evaluated_each_time_called_Account {
     fn default() -> Self {
         { p9_evaluated_each_time_called_Account { balance: 0 } }

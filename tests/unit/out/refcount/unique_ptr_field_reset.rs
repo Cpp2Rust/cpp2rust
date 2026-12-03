@@ -36,12 +36,11 @@ pub struct Holder {
     pub n: i32,
 }
 impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), data).write(None);
         field!((*this), n).write(0_i32);
     }
 }
-impl DefaultConstructible for Holder {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

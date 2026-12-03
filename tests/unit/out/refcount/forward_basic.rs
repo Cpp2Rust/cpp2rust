@@ -10,9 +10,9 @@ pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct Tracked {
     #[offset(0)]
@@ -52,14 +52,14 @@ pub fn chosen_overload_1(_a0: Ptr<Tracked>) -> Overload {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Memberwise,
     Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
-#[cpp_from(Tracked, construct_1, mut_ptr)]
-#[cpp_from_move(Tracked, construct_2, ptr)]
+#[constructible_from(Tracked, construct_1, mut_ptr)]
+#[constructible_from_move(Tracked, construct_2, ptr)]
 #[byte_size(12)]
 pub struct Holder {
     #[offset(0)]

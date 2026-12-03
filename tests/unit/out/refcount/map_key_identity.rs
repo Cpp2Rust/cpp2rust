@@ -51,12 +51,11 @@ pub struct Mapped {
     pub value: i32,
 }
 impl ConstructibleFrom<()> for Mapped {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), value).write(0);
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl DefaultConstructible for Mapped {}
 impl Default for Mapped {
     fn default() -> Self {
         {

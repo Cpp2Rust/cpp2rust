@@ -23,12 +23,11 @@ pub struct NonCopy {
     pub tag: i32,
 }
 impl ConstructibleFromUnsafe<()> for NonCopy {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.data).write(Vec::new());
         (&raw mut self.tag).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for NonCopy {}
 impl Default for NonCopy {
     fn default() -> Self {
         unsafe {

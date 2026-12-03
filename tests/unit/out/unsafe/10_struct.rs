@@ -49,7 +49,16 @@ impl Graph {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
+    TriviallyCopyableUnsafe,
+)]
+#[constructible_from(*mut i32 , construct_1, value, explicit)]
 pub struct Partial {
     pub p: *mut i32,
 }
@@ -59,11 +68,10 @@ impl Partial {
     }
 }
 impl ConstructibleFromUnsafe<()> for Partial {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.p).write(std::ptr::null_mut());
     }
 }
-impl DefaultConstructibleUnsafe for Partial {}
 impl Default for Partial {
     fn default() -> Self {
         unsafe {

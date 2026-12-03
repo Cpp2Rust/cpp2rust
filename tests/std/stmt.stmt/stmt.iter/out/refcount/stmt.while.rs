@@ -19,14 +19,14 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     #[offset(0)]
@@ -62,7 +62,10 @@ pub fn test_2() {
         );
         if !({
             let __v: Value<bool> = Rc::new(RefCell::new(false));
-            <p2_condition_variable_created_each_iteration_ConvertsToBool as ConversionFunction<bool , LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>>>::conversion_function(<LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>>::bind(condition .as_pointer() ), Ptr::clone(&__v.as_pointer()));
+            p2_condition_variable_created_each_iteration_ConvertsToBool::conversion_function(
+                LvalueRef::bind(condition.as_pointer()),
+                Ptr::clone(&__v.as_pointer()),
+            );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }) {
             break;
@@ -90,14 +93,14 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     #[offset(0)]
@@ -134,13 +137,8 @@ pub fn test_5() {
         );
         if !({
             let __v: Value<bool> = Rc::new(RefCell::new(false));
-            <p2_continue_destroys_condition_variable_ConvertsToBool as ConversionFunction<
-                bool,
-                LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
-            >>::conversion_function(
-                <LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>>::bind(
-                    condition.as_pointer(),
-                ),
+            p2_continue_destroys_condition_variable_ConvertsToBool::conversion_function(
+                LvalueRef::bind(condition.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

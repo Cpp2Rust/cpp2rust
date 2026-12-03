@@ -43,10 +43,12 @@ pub unsafe fn with_default_3(s: *mut S) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[constructible_from(S, construct, value, explicit)]
 pub struct Holder {
     pub v: i32,
 }

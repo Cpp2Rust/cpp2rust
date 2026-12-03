@@ -35,12 +35,12 @@ pub fn identity_hash_6(mut v: bool) -> usize {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(FnPtr<fn(bool ,) -> u64 > , construct, ptr)]
+#[constructible_from(FnPtr<fn(bool ,) -> u64 > , construct, ptr)]
 #[byte_size(8)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     #[offset(0)]

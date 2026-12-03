@@ -13,12 +13,12 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct Celsius {
     pub degrees: i32,
 }
@@ -34,7 +34,7 @@ impl Celsius {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
@@ -57,12 +57,12 @@ impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<Meters>>> for M
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(Celsius, construct, ptr)]
+#[constructible_from(Celsius, construct, ptr)]
 pub struct Label {
     pub id: i32,
 }
@@ -78,13 +78,13 @@ impl Label {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(Celsius, construct_1, ptr)]
-#[cpp_from_move(Celsius, construct_2, ptr)]
+#[constructible_from(Celsius, construct_1, ptr)]
+#[constructible_from_move(Celsius, construct_2, ptr)]
 pub struct Owner {
     pub taken: i32,
     pub copied: i32,
@@ -106,12 +106,12 @@ impl Owner {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(Celsius, construct, value)]
+#[constructible_from(Celsius, construct, value)]
 pub struct Holder {
     pub value: i32,
 }
@@ -122,9 +122,15 @@ impl Holder {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
+    TriviallyCopyableUnsafe,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct Fallback {
     pub value: i32,
 }
@@ -134,13 +140,12 @@ impl Fallback {
     }
 }
 impl ConstructibleFromUnsafe<()> for Fallback {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         unsafe {
             Fallback::construct(&mut *self, -1_i32);
         }
     }
 }
-impl DefaultConstructibleUnsafe for Fallback {}
 impl Default for Fallback {
     fn default() -> Self {
         unsafe {
@@ -173,12 +178,12 @@ pub struct Counter {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(Counter, construct, mut_ptr)]
+#[constructible_from(Counter, construct, mut_ptr)]
 pub struct Observer {
     pub seen: i32,
 }
@@ -200,12 +205,12 @@ impl Tag {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(Celsius, construct, ptr)]
+#[constructible_from(Celsius, construct, ptr)]
 pub struct Tag {
     pub code: i32,
 }
@@ -216,12 +221,12 @@ pub struct Tag {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(*const libc::c_char , construct, value)]
+#[constructible_from(*const libc::c_char , construct, value)]
 pub struct Name {
     pub len: i32,
 }
@@ -261,34 +266,64 @@ unsafe fn main_0() -> i32 {
     let mut from_operators: (i32, i64) = (
         {
             let mut __v: i32 = 0_i32;
-            <Meters as ConversionFunctionUnsafe<i32 , LvalueRefUnsafe<Const<Meters >>>>::conversion_function(<LvalueRefUnsafe<Const<Meters >>>::bind(& mut m ), &mut __v);
+            Meters::conversion_function(LvalueRefUnsafe::bind(&mut m), &mut __v);
             __v
         },
         ({
             let mut __v: i32 = 0_i32;
-            <Meters as ConversionFunctionUnsafe<i32 , LvalueRefUnsafe<Const<Meters >>>>::conversion_function(<LvalueRefUnsafe<Const<Meters >>>::bind(& mut m ), &mut __v);
+            Meters::conversion_function(LvalueRefUnsafe::bind(&mut m), &mut __v);
             __v
         } as i64),
     );
     assert!(((from_operators.0) == (7)));
     assert!(((from_operators.1) == (7_i64)));
     let mut from_moved_pair: (i64, f64) = match ((&mut (3, 4) as *mut (i32, i32)),) {
-        (__tmp_0,) => (((*&mut (*__tmp_0).0) as i64), ((*&mut (*__tmp_0).1) as f64)),
+        (__tmp_0,) => {
+            let mut __first = std::mem::MaybeUninit::<i64>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__first.as_mut_ptr(),
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).0),),
+            );
+            let mut __second = std::mem::MaybeUninit::<f64>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__second.as_mut_ptr(),
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).1),),
+            );
+            (__first.assume_init(), __second.assume_init())
+        }
     };
     assert!(((from_moved_pair.0) == (3_i64)));
     assert!(((from_moved_pair.1) == (4_f64)));
     let mut ints: (i32, i32) = (5, 6);
-    let mut from_copied_pair: (Celsius, i64) = (
-        <Celsius as CppFromUnsafe<i32>>::cpp_from(&ints.0),
-        ((*&ints.1) as i64),
-    );
+    let mut from_copied_pair: (Celsius, i64) = {
+        let mut __first = std::mem::MaybeUninit::<Celsius>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const ints.0),),
+        );
+        let mut __second = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const ints.1),),
+        );
+        (__first.assume_init(), __second.assume_init())
+    };
     assert!(((from_copied_pair.0.degrees) == (5)));
     assert!(((from_copied_pair.1) == (6_i64)));
     let mut meters: (Meters, Meters) = ((Meters { value: 8 }), (Meters { value: 9 }));
-    let mut from_operator_pair: (i32, i32) = (
-        <i32 as CppFromUnsafe<Meters>>::cpp_from(&meters.0),
-        <i32 as CppFromUnsafe<Meters>>::cpp_from(&meters.1),
-    );
+    let mut from_operator_pair: (i32, i32) = {
+        let mut __first = std::mem::MaybeUninit::<i32>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<Meters>>::bind(&raw const meters.0),),
+        );
+        let mut __second = std::mem::MaybeUninit::<i32>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<Meters>>::bind(&raw const meters.1),),
+        );
+        (__first.assume_init(), __second.assume_init())
+    };
     assert!(((from_operator_pair.0) == (8)));
     assert!(((from_operator_pair.1) == (9)));
     let mut celsius: (Celsius, Celsius) = (
@@ -303,10 +338,23 @@ unsafe fn main_0() -> i32 {
             __v
         },
     );
-    let mut from_record_pair: (Label, Owner) = (
-        <Label as CppFromUnsafe<Celsius>>::cpp_from(&celsius.0),
-        <Owner as CppFromUnsafe<Celsius>>::cpp_from(&celsius.1),
-    );
+    let mut from_record_pair: (Label, Owner) = {
+        let mut __first = std::mem::MaybeUninit::<Label>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<Celsius>>::bind(
+                &raw const celsius.0,
+            ),),
+        );
+        let mut __second = std::mem::MaybeUninit::<Owner>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<Celsius>>::bind(
+                &raw const celsius.1,
+            ),),
+        );
+        (__first.assume_init(), __second.assume_init())
+    };
     assert!(((from_record_pair.0.id) == (10)));
     assert!(((from_record_pair.1.copied) == (11)));
     assert!(((from_record_pair.1.taken) == (0)));
@@ -323,18 +371,40 @@ unsafe fn main_0() -> i32 {
         },
     ) as *mut (Celsius, Celsius)),)
     {
-        (__tmp_1,) => (
-            <Label as CppFromUnsafe<Celsius>>::cpp_from_move(&mut (*__tmp_1).0),
-            <Owner as CppFromUnsafe<Celsius>>::cpp_from_move(&mut (*__tmp_1).1),
-        ),
+        (__tmp_1,) => {
+            let mut __first = std::mem::MaybeUninit::<Label>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__first.as_mut_ptr(),
+                (RvalueRefUnsafe::<Celsius>::bind(&raw mut (*__tmp_1).0),),
+            );
+            let mut __second = std::mem::MaybeUninit::<Owner>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__second.as_mut_ptr(),
+                (RvalueRefUnsafe::<Celsius>::bind(&raw mut (*__tmp_1).1),),
+            );
+            (__first.assume_init(), __second.assume_init())
+        }
     };
     assert!(((from_moved_record_pair.0.id) == (12)));
     assert!(((from_moved_record_pair.1.taken) == (13)));
     assert!(((from_moved_record_pair.1.copied) == (0)));
-    let mut from_by_value_pair: (Holder, Holder) = (
-        <Holder as CppFromUnsafe<Celsius>>::cpp_from(&celsius.0),
-        <Holder as CppFromUnsafe<Celsius>>::cpp_from(&celsius.1),
-    );
+    let mut from_by_value_pair: (Holder, Holder) = {
+        let mut __first = std::mem::MaybeUninit::<Holder>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<Celsius>>::bind(
+                &raw const celsius.0,
+            ),),
+        );
+        let mut __second = std::mem::MaybeUninit::<Holder>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<Celsius>>::bind(
+                &raw const celsius.1,
+            ),),
+        );
+        (__first.assume_init(), __second.assume_init())
+    };
     assert!(((from_by_value_pair.0.value) == (10)));
     assert!(((from_by_value_pair.1.value) == (11)));
     let mut from_moved_by_value_pair: (Holder, Holder) = match ((&mut (
@@ -350,19 +420,37 @@ unsafe fn main_0() -> i32 {
         },
     ) as *mut (Celsius, Celsius)),)
     {
-        (__tmp_2,) => (
-            <Holder as CppFromUnsafe<Celsius>>::cpp_from_move(&mut (*__tmp_2).0),
-            <Holder as CppFromUnsafe<Celsius>>::cpp_from_move(&mut (*__tmp_2).1),
-        ),
+        (__tmp_2,) => {
+            let mut __first = std::mem::MaybeUninit::<Holder>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__first.as_mut_ptr(),
+                (RvalueRefUnsafe::<Celsius>::bind(&raw mut (*__tmp_2).0),),
+            );
+            let mut __second = std::mem::MaybeUninit::<Holder>::uninit();
+            ConstructibleFromUnsafe::constructor(
+                &mut *__second.as_mut_ptr(),
+                (RvalueRefUnsafe::<Celsius>::bind(&raw mut (*__tmp_2).1),),
+            );
+            (__first.assume_init(), __second.assume_init())
+        }
     };
     assert!(((from_moved_by_value_pair.0.value) == (14)));
     assert!(((from_moved_by_value_pair.1.value) == (15)));
     object_unsafe!(defaulted, Fallback(-1_i32));
     assert!(((defaulted.value) == (-1_i32)));
-    let mut from_defaulted_ctor: (Fallback, i64) = (
-        <Fallback as CppFromUnsafe<i32>>::cpp_from(&ints.0),
-        ((*&ints.1) as i64),
-    );
+    let mut from_defaulted_ctor: (Fallback, i64) = {
+        let mut __first = std::mem::MaybeUninit::<Fallback>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const ints.0),),
+        );
+        let mut __second = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const ints.1),),
+        );
+        (__first.assume_init(), __second.assume_init())
+    };
     assert!(((from_defaulted_ctor.0.value) == (5)));
     assert!(((from_defaulted_ctor.1) == (6_i64)));
     let mut counter: Counter = Counter { hits: 3 };
@@ -376,10 +464,23 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((forwarded_mutable_ref.0.seen) == (3)));
     assert!(((counter.hits) == (4)));
-    let mut from_template_ctor: (Tag, Tag) = (
-        <Tag as CppFromUnsafe<Celsius>>::cpp_from(&celsius.0),
-        <Tag as CppFromUnsafe<Celsius>>::cpp_from(&celsius.1),
-    );
+    let mut from_template_ctor: (Tag, Tag) = {
+        let mut __first = std::mem::MaybeUninit::<Tag>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<Celsius>>::bind(
+                &raw const celsius.0,
+            ),),
+        );
+        let mut __second = std::mem::MaybeUninit::<Tag>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (LvalueRefUnsafe::<Const<Celsius>>::bind(
+                &raw const celsius.1,
+            ),),
+        );
+        (__first.assume_init(), __second.assume_init())
+    };
     assert!(((from_template_ctor.0.code) == (110)));
     assert!(((from_template_ctor.1.code) == (111)));
     object_unsafe!(lvalue_source, Celsius(16));

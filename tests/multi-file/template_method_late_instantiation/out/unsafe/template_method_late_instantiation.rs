@@ -17,11 +17,10 @@ impl S_int_ {
     }
 }
 impl ConstructibleFromUnsafe<()> for S_int_ {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.x).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for S_int_ {}
 impl Default for S_int_ {
     fn default() -> Self {
         unsafe { S_int_ { x: 0 } }

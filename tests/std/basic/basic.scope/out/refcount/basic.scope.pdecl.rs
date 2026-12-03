@@ -91,7 +91,7 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: Ptr<i8>,
 }
 impl ConstructibleFrom<()> for p9_func_declared_before_function_body_RecordsConstructorName {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
         assert!(
             ((*this).with(|__s| __s.name.clone())
@@ -99,7 +99,6 @@ impl ConstructibleFrom<()> for p9_func_declared_before_function_body_RecordsCons
         );
     }
 }
-impl DefaultConstructible for p9_func_declared_before_function_body_RecordsConstructorName {}
 impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
     fn default() -> Self {
         {

@@ -35,11 +35,10 @@ pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }
 impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.inner).write(None);
     }
 }
-impl DefaultConstructibleUnsafe for Outer {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -14,9 +14,15 @@ pub unsafe fn baz_1(mut a: *mut i32, mut b: *mut i32) -> bool {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
+    TriviallyCopyableUnsafe,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct Bar {
     pub v: i32,
 }
@@ -26,13 +32,12 @@ impl Bar {
     }
 }
 impl ConstructibleFromUnsafe<()> for Bar {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         unsafe {
             Bar::construct(&mut *self, 1);
         }
     }
 }
-impl DefaultConstructibleUnsafe for Bar {}
 impl Default for Bar {
     fn default() -> Self {
         unsafe {
@@ -77,10 +82,12 @@ pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[constructible_from(i32, construct, value, explicit)]
 pub struct Holder_int_ {
     pub v: i32,
 }

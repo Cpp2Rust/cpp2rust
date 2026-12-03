@@ -72,7 +72,7 @@ impl Outer {
     }
 }
 impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.x).write(0_i32);
         (&raw mut self.inner).write(<Inner>::default());
         (&raw mut self.items).write([<Inner>::default(); 3]);
@@ -81,7 +81,6 @@ impl ConstructibleFromUnsafe<()> for Outer {
         (&raw mut self.buf).write([0_i32; 4]);
     }
 }
-impl DefaultConstructibleUnsafe for Outer {}
 pub unsafe fn set_0(mut p: *mut i32, mut value: i32) {
     (*p) = value;
 }

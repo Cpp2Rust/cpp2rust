@@ -13,14 +13,14 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct S {
     pub v: i32,
 }
@@ -47,9 +47,15 @@ impl DestructibleUnsafe for S {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
+    TriviallyCopyableUnsafe,
 )]
-#[cpp_from(i32, construct_1, value)]
+#[constructible_from(i32, construct_1, value)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
@@ -65,12 +71,11 @@ impl Point {
     }
 }
 impl ConstructibleFromUnsafe<()> for Point {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         Point::construct_1(&mut *self, 4);
         self.x += 100;
     }
 }
-impl DefaultConstructibleUnsafe for Point {}
 impl Default for Point {
     fn default() -> Self {
         unsafe {

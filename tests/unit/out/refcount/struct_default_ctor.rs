@@ -15,12 +15,11 @@ pub struct S {
     pub b: bool,
 }
 impl ConstructibleFrom<()> for S {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), a).write(11);
         field!((*this), b).write(true);
     }
 }
-impl DefaultConstructible for S {}
 impl Default for S {
     fn default() -> Self {
         {
@@ -49,7 +48,7 @@ pub struct Holder {
     pub items: Box<[S]>,
 }
 impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), items).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
             let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
             <S as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
@@ -57,7 +56,6 @@ impl ConstructibleFrom<()> for Holder {
         })));
     }
 }
-impl DefaultConstructible for Holder {}
 impl Default for Holder {
     fn default() -> Self {
         {
@@ -77,11 +75,10 @@ pub struct FromStatic {
     pub v: i32,
 }
 impl ConstructibleFrom<()> for FromStatic {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(kInit_0.with(|rc| *rc.borrow()));
     }
 }
-impl DefaultConstructible for FromStatic {}
 impl Default for FromStatic {
     fn default() -> Self {
         {
@@ -118,11 +115,10 @@ fn main_0() -> i32 {
     return 0;
 }
 impl ConstructibleFrom<()> for Declared {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         unreachable!("Declared::default_constructor is never defined")
     }
 }
-impl DefaultConstructible for Declared {}
 pub fn __cpp2rust_init_globals() {
     let _ = kInit_0.with(|_| ());
 }

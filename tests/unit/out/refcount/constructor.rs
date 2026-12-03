@@ -16,14 +16,14 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -37,9 +37,17 @@ impl Destructible for S {
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    ConstructibleFrom,
+    TriviallyCopyable,
 )]
-#[cpp_from(i32, construct_1, value)]
+#[constructible_from(i32, construct_1, value)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -48,14 +56,13 @@ pub struct Point {
     pub y: i32,
 }
 impl ConstructibleFrom<()> for Point {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         PointImpl::construct_1(this, 4);
         {
             field!((*this), x).with_mut(|__v| *__v = *__v + 100)
         };
     }
 }
-impl DefaultConstructible for Point {}
 impl Default for Point {
     fn default() -> Self {
         {

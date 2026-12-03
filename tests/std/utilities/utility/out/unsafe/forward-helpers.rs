@@ -16,9 +16,9 @@ pub unsafe fn test_0() {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
+    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct p6_forward_like_Movable {
     pub value: i32,
 }
@@ -49,11 +49,10 @@ pub struct p6_forward_like_Holder {
     pub member: p6_forward_like_Movable,
 }
 impl ConstructibleFromUnsafe<()> for p6_forward_like_Holder {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         p6_forward_like_Movable::construct(&mut self.member, 1);
     }
 }
-impl DefaultConstructibleUnsafe for p6_forward_like_Holder {}
 impl Default for p6_forward_like_Holder {
     fn default() -> Self {
         unsafe {
@@ -92,9 +91,9 @@ pub unsafe fn test_3() {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
+    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct p9_move_Movable {
     pub value: i32,
 }
@@ -146,8 +145,10 @@ pub unsafe fn test_4() {
     );
 }
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe)]
-#[cpp_from(i32, construct, value)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DefaultInitializableUnsafe,
+)]
+#[constructible_from(i32, construct, value)]
 pub struct p10_forward_in_template_A {
     pub value: i32,
     pub copies: i32,
@@ -214,9 +215,9 @@ pub unsafe fn test_7() {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
+    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct p11_move_if_noexcept_NoexceptMove {
     pub value: i32,
 }
@@ -250,9 +251,9 @@ impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for p11_move_if_noexcept_
 impl MoveConstructibleUnsafe for p11_move_if_noexcept_NoexceptMove {}
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultInitializableUnsafe, Default,
+    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DefaultInitializableUnsafe, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct p11_move_if_noexcept_ThrowingMove {
     pub value: i32,
 }

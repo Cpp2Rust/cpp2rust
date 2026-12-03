@@ -44,7 +44,17 @@ pub struct Graph {
     #[byte_size(8)]
     pub adj: Ptr<Ptr<GraphNode>>,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    ConstructibleFrom,
+    TriviallyCopyable,
+)]
+#[constructible_from(Ptr< i32 > , construct_1, value, explicit)]
 #[byte_size(8)]
 pub struct Partial {
     #[offset(0)]
@@ -52,11 +62,10 @@ pub struct Partial {
     pub p: Ptr<i32>,
 }
 impl ConstructibleFrom<()> for Partial {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), p).write(Ptr::<i32>::null());
     }
 }
-impl DefaultConstructible for Partial {}
 impl Default for Partial {
     fn default() -> Self {
         {

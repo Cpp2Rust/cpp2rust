@@ -42,12 +42,11 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFromUnsafe<()> for LifetimeTracked {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for LifetimeTracked {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for LifetimeTracked {
     unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);

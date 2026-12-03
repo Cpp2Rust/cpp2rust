@@ -28,7 +28,16 @@ pub static mut depends_on_call_6: std::cell::LazyCell<i32> = std::cell::LazyCell
     ((*std::cell::LazyCell::force_mut(&mut *&raw mut from_call_5)) + (1))
 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
+    TriviallyCopyableUnsafe,
+)]
+#[constructible_from(i32, construct_1, value, explicit)]
 pub struct Ctor {
     pub v: i32,
 }
@@ -38,11 +47,10 @@ impl Ctor {
     }
 }
 impl ConstructibleFromUnsafe<()> for Ctor {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write((unsafe { next_0() }));
     }
 }
-impl DefaultConstructibleUnsafe for Ctor {}
 impl Default for Ctor {
     fn default() -> Self {
         unsafe {
@@ -121,11 +129,10 @@ impl Singleton {
     }
 }
 impl ConstructibleFromUnsafe<()> for Singleton {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.hits).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for Singleton {}
 impl Default for Singleton {
     fn default() -> Self {
         unsafe {

@@ -64,12 +64,11 @@ pub struct Holder {
     pub ys: Vec<i32>,
 }
 impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), xs).write(Vec::new());
         field!((*this), ys).write(Vec::new());
     }
 }
-impl DefaultConstructible for Holder {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

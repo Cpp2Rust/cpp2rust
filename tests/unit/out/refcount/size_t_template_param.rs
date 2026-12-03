@@ -18,12 +18,12 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(Ptr< u64 > , construct, value)]
+#[constructible_from(Ptr< u64 > , construct, value)]
 #[byte_size(8)]
 pub struct PtrCtor_unsigned_long_ {
     #[offset(0)]
@@ -37,12 +37,12 @@ pub struct PtrCtor_unsigned_long_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(u64, construct, ptr)]
+#[constructible_from(u64, construct, ptr)]
 #[byte_size(8)]
 pub struct RefCtor_unsigned_long_ {
     #[offset(0)]

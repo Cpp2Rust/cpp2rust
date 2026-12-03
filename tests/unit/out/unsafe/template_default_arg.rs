@@ -8,9 +8,15 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
+    TriviallyCopyableUnsafe,
 )]
-#[cpp_from(i32, construct_1, value)]
+#[constructible_from(i32, construct_1, value)]
 pub struct A {
     pub v: i32,
 }
@@ -20,11 +26,10 @@ impl A {
     }
 }
 impl ConstructibleFromUnsafe<()> for A {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write(1);
     }
 }
-impl DefaultConstructibleUnsafe for A {}
 impl Default for A {
     fn default() -> Self {
         unsafe {
@@ -42,11 +47,10 @@ pub struct B {
     pub v: i32,
 }
 impl ConstructibleFromUnsafe<()> for B {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write(2);
     }
 }
-impl DefaultConstructibleUnsafe for B {}
 impl Default for B {
     fn default() -> Self {
         unsafe {
@@ -65,12 +69,12 @@ impl Default for B {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct NoDefault {
     pub v: i32,
 }
@@ -98,12 +102,12 @@ pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct S_NoDefault_ {
     pub v: i32,
 }

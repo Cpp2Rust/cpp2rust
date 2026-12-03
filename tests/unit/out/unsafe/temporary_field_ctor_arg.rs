@@ -23,11 +23,10 @@ pub struct Outer {
     pub values: Vec<i32>,
 }
 impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.values).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for Outer {}
 pub unsafe fn make_0(this: *mut Outer) {
     this.write(Outer {
         values: Vec::from([1, 2, 3, 4]),
@@ -41,12 +40,12 @@ pub unsafe fn make_0(this: *mut Outer) {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(Vec<i32 > , construct, ptr)]
+#[constructible_from(Vec<i32 > , construct, ptr)]
 pub struct H {
     pub last: i32,
 }

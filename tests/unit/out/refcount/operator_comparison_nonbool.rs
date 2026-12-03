@@ -120,11 +120,12 @@ impl CppEq for Mixed {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
+#[constructible_from(bool, construct, value, explicit)]
 #[byte_size(1)]
 pub struct MyBool {
     #[offset(0)]
@@ -160,8 +161,8 @@ impl CppLess for Boolish {
         {
             let __cmp = operator_lt_6(__lhs.read(), __rhs.read());
             let __v: Value<bool> = Rc::new(RefCell::new(false));
-            <MyBool as ConversionFunction<bool, LvalueRef<Const<MyBool>>>>::conversion_function(
-                <LvalueRef<Const<MyBool>>>::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
+            MyBool::conversion_function(
+                LvalueRef::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -173,8 +174,8 @@ impl CppEq for Boolish {
         {
             let __cmp = operator_eq_7(__lhs.read(), __rhs.read());
             let __v: Value<bool> = Rc::new(RefCell::new(false));
-            <MyBool as ConversionFunction<bool, LvalueRef<Const<MyBool>>>>::conversion_function(
-                <LvalueRef<Const<MyBool>>>::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
+            MyBool::conversion_function(
+                LvalueRef::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -200,13 +201,14 @@ pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Memberwise,
     MoveAssignable,
     Default,
 )]
 #[memberwise(copy_assign)]
+#[constructible_from(bool, construct, value, explicit)]
 #[byte_size(1)]
 pub struct RefBool {
     #[offset(0)]
@@ -249,8 +251,8 @@ impl CppEq for RefInt {
         {
             let __cmp = RefIntImpl::operator_eq(__lhs, __rhs.clone());
             let __v: Value<bool> = Rc::new(RefCell::new(false));
-            <RefBool as ConversionFunction<bool, LvalueRef<Const<RefBool>>>>::conversion_function(
-                <LvalueRef<Const<RefBool>>>::bind(__cmp.clone()),
+            RefBool::conversion_function(
+                LvalueRef::bind(__cmp.clone()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -313,8 +315,8 @@ fn main_0() -> i32 {
     let mut b2: Boolish = Boolish { v: 2 };
     assert!({
         let __v: Value<bool> = Rc::new(RefCell::new(false));
-        <MyBool as ConversionFunction<bool, LvalueRef<Const<MyBool>>>>::conversion_function(
-            <LvalueRef<Const<MyBool>>>::bind(
+        MyBool::conversion_function(
+            LvalueRef::bind(
                 Rc::new(RefCell::new(({ operator_eq_7(b1, Boolish { v: 1 }) }))).as_pointer(),
             ),
             Ptr::clone(&__v.as_pointer()),
@@ -324,10 +326,8 @@ fn main_0() -> i32 {
     assert!(
         !({
             let __v: Value<bool> = Rc::new(RefCell::new(false));
-            <MyBool as ConversionFunction<bool, LvalueRef<Const<MyBool>>>>::conversion_function(
-                <LvalueRef<Const<MyBool>>>::bind(
-                    Rc::new(RefCell::new(({ operator_lt_6(b2, b1) }))).as_pointer(),
-                ),
+            MyBool::conversion_function(
+                LvalueRef::bind(Rc::new(RefCell::new(({ operator_lt_6(b2, b1) }))).as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -355,10 +355,8 @@ fn main_0() -> i32 {
     let ri2: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 2 }));
     assert!({
         let __v: Value<bool> = Rc::new(RefCell::new(false));
-        <RefBool as ConversionFunction<bool, LvalueRef<Const<RefBool>>>>::conversion_function(
-            <LvalueRef<Const<RefBool>>>::bind(
-                ({ RefIntImpl::operator_eq(&ri1.as_pointer(), ri2.as_pointer()) }),
-            ),
+        RefBool::conversion_function(
+            LvalueRef::bind(({ RefIntImpl::operator_eq(&ri1.as_pointer(), ri2.as_pointer()) })),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()

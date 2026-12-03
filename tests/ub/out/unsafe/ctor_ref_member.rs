@@ -13,12 +13,12 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, ptr)]
+#[constructible_from(i32, construct, ptr)]
 pub struct S {
     pub r: *const i32,
 }

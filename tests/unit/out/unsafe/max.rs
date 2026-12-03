@@ -20,7 +20,7 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     MoveConstructibleUnsafe,
@@ -29,7 +29,7 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct Bag {
     pub n: i32,
 }

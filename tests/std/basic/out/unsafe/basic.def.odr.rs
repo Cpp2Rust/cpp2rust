@@ -11,7 +11,7 @@ pub static mut copyCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     MoveConstructibleUnsafe,
@@ -20,7 +20,7 @@ pub static mut copyCount_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct HasConstexprCtor {
     pub m: i32,
 }
@@ -76,12 +76,11 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFromUnsafe<()> for LifetimeTracked {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_1)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for LifetimeTracked {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for LifetimeTracked {
     unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
@@ -328,7 +327,7 @@ pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     MoveConstructibleUnsafe,
@@ -337,7 +336,7 @@ pub static mut copies_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     pub value: i32,
     pub scratch: i32,
@@ -395,12 +394,11 @@ pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     pub b: LifetimeTracked,
 }
 impl ConstructibleFromUnsafe<()> for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         <LifetimeTracked as ConstructibleFromUnsafe<()>>::constructor(&mut self.a, ());
         <LifetimeTracked as ConstructibleFromUnsafe<()>>::constructor(&mut self.b, ());
     }
 }
-impl DefaultConstructibleUnsafe for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {}
 pub unsafe fn test_20() {
     (unsafe { LifetimeTracked::reset() });
     let mut p: p6_unevaluated_binding_needs_no_capture_HasTwoMembers =
@@ -455,12 +453,11 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
     }
 }
 impl ConstructibleFromUnsafe<()> for p7_member_access_captures_this_HasMemberUsedInLambda {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         <LifetimeTracked as ConstructibleFromUnsafe<()>>::constructor(&mut self.x, ());
         (&raw mut self.n).write(1);
     }
 }
-impl DefaultConstructibleUnsafe for p7_member_access_captures_this_HasMemberUsedInLambda {}
 pub unsafe fn test_22() {
     (unsafe { LifetimeTracked::reset() });
     object_unsafe!(c, p7_member_access_captures_this_HasMemberUsedInLambda);
@@ -493,11 +490,10 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     }
 }
 impl ConstructibleFromUnsafe<()> for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         <LifetimeTracked as ConstructibleFromUnsafe<()>>::constructor(&mut self.x, ());
     }
 }
-impl DefaultConstructibleUnsafe for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {}
 pub unsafe fn test_23() {
     (unsafe { LifetimeTracked::reset() });
     object_unsafe!(
@@ -545,11 +541,10 @@ pub static mut t_ctors_27: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 #[memberwise(copy_assign)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl ConstructibleFromUnsafe<()> for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut t_ctors_27)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 pub unsafe fn test_28() {
     let mut p: *mut p9_destructor_not_potentially_invoked_HasUndefinedDestructor = {
         let __p: *mut p9_destructor_not_potentially_invoked_HasUndefinedDestructor = Box::leak(
@@ -580,12 +575,11 @@ pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     pub value: i32,
 }
 impl ConstructibleFromUnsafe<()> for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.value).write(3);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor {}
 impl Default for p9_unused_copy_constructor_HasUndefinedCopyCtor {
     fn default() -> Self {
         unsafe {
@@ -620,11 +614,10 @@ pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 )]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl ConstructibleFromUnsafe<()> for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut m_ctors_32)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     fn default() -> Self {
         unsafe {
@@ -654,13 +647,9 @@ pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
 impl ConstructibleFromUnsafe<()>
     for p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment
 {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         <p9_unused_implicit_assignment_HasUndefinedCopyAssignment as ConstructibleFromUnsafe<()>>::constructor(&mut self.m, ()) ;
     }
-}
-impl DefaultConstructibleUnsafe
-    for p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment
-{
 }
 pub unsafe fn test_33() {
     object_unsafe!(

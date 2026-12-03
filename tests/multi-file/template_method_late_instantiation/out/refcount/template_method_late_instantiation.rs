@@ -13,11 +13,10 @@ pub struct S_int_ {
     pub x: i32,
 }
 impl ConstructibleFrom<()> for S_int_ {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), x).write(0);
     }
 }
-impl DefaultConstructible for S_int_ {}
 impl Default for S_int_ {
     fn default() -> Self {
         { S_int_ { x: 0 } }

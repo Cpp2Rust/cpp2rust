@@ -7,9 +7,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
@@ -30,11 +30,10 @@ pub struct ConstMove {
     pub mark: i32,
 }
 impl ConstructibleFrom<()> for ConstMove {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), mark).write(0);
     }
 }
-impl DefaultConstructible for ConstMove {}
 impl Default for ConstMove {
     fn default() -> Self {
         {
@@ -47,9 +46,9 @@ impl Default for ConstMove {
     }
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct ThrowingMove {
     #[offset(0)]
@@ -79,9 +78,9 @@ impl ConstructibleFrom<(RvalueRef<Self>,)> for ThrowingMove {
 }
 impl MoveConstructible for ThrowingMove {}
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct NoexceptMove {
     #[offset(0)]

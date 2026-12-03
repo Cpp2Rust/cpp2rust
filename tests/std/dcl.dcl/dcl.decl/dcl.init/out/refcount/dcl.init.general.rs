@@ -402,12 +402,11 @@ pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     pub five: i32,
 }
 impl ConstructibleFrom<()> for p9_1_2_zero_then_default_initialized_WithDefaultMember {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), zeroed).write(0_i32);
         field!((*this), five).write(5);
     }
 }
-impl DefaultConstructible for p9_1_2_zero_then_default_initialized_WithDefaultMember {}
 impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
     fn default() -> Self {
         {
@@ -425,11 +424,10 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub untouched: i32,
 }
 impl ConstructibleFrom<()> for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), untouched).write(0_i32);
     }
 }
-impl DefaultConstructible for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {}
 impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     fn default() -> Self {
         {
@@ -456,12 +454,11 @@ pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     pub member: p9_1_2_zero_then_default_initialized_LeavesMemberAlone,
 }
 impl ConstructibleFrom<()> for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), number).write(0_i32);
         <p9_1_2_zero_then_default_initialized_LeavesMemberAlone as ConstructibleFrom<()>>::constructor(&field_ptr!(this, member), ()) ;
     }
 }
-impl DefaultConstructible for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {}
 pub fn test_22() {
     object!(
         value,

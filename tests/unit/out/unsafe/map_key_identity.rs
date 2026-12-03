@@ -59,12 +59,11 @@ pub struct Mapped {
     pub value: i32,
 }
 impl ConstructibleFromUnsafe<()> for Mapped {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for Mapped {}
 impl Default for Mapped {
     fn default() -> Self {
         unsafe {

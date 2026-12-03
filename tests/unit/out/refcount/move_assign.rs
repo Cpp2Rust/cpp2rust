@@ -11,12 +11,12 @@ use std::rc::{Rc, Weak};
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Swappable,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
@@ -48,11 +48,10 @@ pub struct ConstMoveAssign {
     pub mark: i32,
 }
 impl ConstructibleFrom<()> for ConstMoveAssign {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), mark).write(0);
     }
 }
-impl DefaultConstructible for ConstMoveAssign {}
 impl Default for ConstMoveAssign {
     fn default() -> Self {
         {

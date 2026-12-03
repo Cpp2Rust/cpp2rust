@@ -31,11 +31,11 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     Copyable,
 )]
-#[cpp_from(Ptr<VaArg> , construct, mut_ptr)]
+#[constructible_from(Ptr<VaArg> , construct, mut_ptr)]
 #[byte_size(16)]
 pub struct Guard_1 {
     #[offset(0)]

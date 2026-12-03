@@ -32,11 +32,10 @@ pub struct HoldsEmpty {
     pub e: Empty,
 }
 impl ConstructibleFrom<()> for HoldsEmpty {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), e).write(<Empty>::default());
     }
 }
-impl DefaultConstructible for HoldsEmpty {}
 impl Default for HoldsEmpty {
     fn default() -> Self {
         {

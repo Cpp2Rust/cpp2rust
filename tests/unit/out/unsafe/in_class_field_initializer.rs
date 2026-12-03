@@ -13,12 +13,11 @@ pub struct Inner {
     pub y: i32,
 }
 impl ConstructibleFromUnsafe<()> for Inner {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.x).write(3);
         (&raw mut self.y).write(4);
     }
 }
-impl DefaultConstructibleUnsafe for Inner {}
 impl Default for Inner {
     fn default() -> Self {
         unsafe { Inner { x: 3, y: 4 } }
@@ -33,14 +32,13 @@ pub struct S {
     pub d: Inner,
 }
 impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.a).write(1);
         (&raw mut self.b).write((2 as libc::c_char));
         (&raw mut self.c).write(<Inner>::default());
         <Inner as ConstructibleFromUnsafe<()>>::constructor(&mut self.d, ());
     }
 }
-impl DefaultConstructibleUnsafe for S {}
 impl Default for S {
     fn default() -> Self {
         unsafe {

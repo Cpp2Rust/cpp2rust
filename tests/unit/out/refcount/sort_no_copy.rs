@@ -9,19 +9,20 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable)]
-#[cpp_from(i32, construct_1, value)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, Destructible, Swappable,
+)]
+#[constructible_from(i32, construct_1, value)]
 #[byte_size(4)]
 pub struct Tracked {
     #[offset(0)]
     pub v: i32,
 }
 impl ConstructibleFrom<()> for Tracked {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(0);
     }
 }
-impl DefaultConstructible for Tracked {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Tracked {
     fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Tracked>>,)) {
         let o = o.as_pointer();
@@ -85,14 +86,14 @@ pub fn greater_2(a: Ptr<Tracked>, b: Ptr<Tracked>) -> bool {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Memberwise,
     Swappable,
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
@@ -123,11 +124,10 @@ pub struct Bag {
     pub items: Vec<Tracked>,
 }
 impl ConstructibleFrom<()> for Bag {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), items).write(Vec::new());
     }
 }
-impl DefaultConstructible for Bag {}
 impl CppLess for Bag {
     fn less(__lhs: &Ptr<Self>, __rhs: &Ptr<Self>) -> bool {
         operator_lt_4(__lhs.clone(), __rhs.clone())

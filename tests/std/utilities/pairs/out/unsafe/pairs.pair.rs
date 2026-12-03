@@ -77,8 +77,19 @@ pub unsafe fn test_2() {
         .1
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    let mut converted: (i64, Option<Box<i32>>) =
-        (((*&mut source.0) as i64), cpp_move_unsafe!(&mut source.1));
+    let mut converted: (i64, Option<Box<i32>>) = {
+        let mut __first = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (RvalueRefUnsafe::<i32>::bind(&raw mut source.0),),
+        );
+        let mut __second = std::mem::MaybeUninit::<Option<Box<i32>>>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (RvalueRefUnsafe::<Option<Box<i32>>>::bind(&raw mut source.1),),
+        );
+        (__first.assume_init(), __second.assume_init())
+    };
     assert!(((converted.0) == (0_i64)));
     assert!(
         ((converted
@@ -111,7 +122,24 @@ pub unsafe fn test_3() {
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     let mut target: (i64, Option<Box<i32>>) = (0_i64, None);
     {
-        target = (((*&mut source.0) as i64), cpp_move_unsafe!(&mut source.1));
+        let mut __first = std::mem::MaybeUninit::<i64>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__first.as_mut_ptr(),
+            (RvalueRefUnsafe::<i32>::bind(&raw mut source.0),),
+        );
+        let mut __second = std::mem::MaybeUninit::<Option<Box<i32>>>::uninit();
+        ConstructibleFromUnsafe::constructor(
+            &mut *__second.as_mut_ptr(),
+            (RvalueRefUnsafe::<Option<Box<i32>>>::bind(&raw mut source.1),),
+        );
+        MoveAssignableUnsafe::move_assign(
+            &mut target.0,
+            RvalueRefUnsafe::<i64>::bind(__first.as_mut_ptr()),
+        );
+        MoveAssignableUnsafe::move_assign(
+            &mut target.1,
+            RvalueRefUnsafe::<Option<Box<i32>>>::bind(__second.as_mut_ptr()),
+        );
     };
     assert!(((target.0) == (4_i64)));
     assert!(

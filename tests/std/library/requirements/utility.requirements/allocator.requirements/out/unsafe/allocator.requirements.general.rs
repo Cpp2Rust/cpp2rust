@@ -24,11 +24,10 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub id: i32,
 }
 impl ConstructibleFromUnsafe<()> for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.id).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {}
 impl Default for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     fn default() -> Self {
         unsafe { p16_rebind_member_Alloc_std_pair_const_int__int__ { id: 0 } }

@@ -23,11 +23,10 @@ pub struct Inner {
     pub values: Vec<i32>,
 }
 impl ConstructibleFromUnsafe<()> for Inner {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.values).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for Inner {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -47,13 +46,12 @@ pub struct Outer {
     pub name: [libc::c_char; 8],
 }
 impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.values).write(Vec::new());
         <Inner as ConstructibleFromUnsafe<()>>::constructor(&mut self.inner, ());
         (&raw mut self.name).write([(0 as libc::c_char); 8]);
     }
 }
-impl DefaultConstructibleUnsafe for Outer {}
 pub unsafe fn make_0(this: *mut Outer, calls: *mut i32) {
     (*calls).prefix_inc();
     this.write(Outer {

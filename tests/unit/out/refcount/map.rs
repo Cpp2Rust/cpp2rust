@@ -24,12 +24,11 @@ pub struct Point {
     pub y: i32,
 }
 impl ConstructibleFrom<()> for Point {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), x).write(0);
         field!((*this), y).write(0);
     }
 }
-impl DefaultConstructible for Point {}
 impl Default for Point {
     fn default() -> Self {
         {
@@ -621,14 +620,23 @@ fn main_0() -> i32 {
             )))
             .as_pointer(),)
             {
-                (__tmp_47,) => (
-                    Rc::new(RefCell::new(
-                        ((*__tmp_47.upgrade().deref()).0.as_pointer().read()),
-                    )),
-                    Rc::new(RefCell::new(
-                        ((*__tmp_47.upgrade().deref()).1.as_pointer().read()),
-                    )),
-                ),
+                (__tmp_47,) => {
+                    let __first: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+                    ConstructibleFrom::constructor(
+                        &__first.as_pointer(),
+                        (RvalueRef::<i32>::bind(
+                            (*__tmp_47.upgrade().deref()).0.as_pointer(),
+                        ),),
+                    );
+                    let __second: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+                    ConstructibleFrom::constructor(
+                        &__second.as_pointer(),
+                        (RvalueRef::<i32>::bind(
+                            (*__tmp_47.upgrade().deref()).1.as_pointer(),
+                        ),),
+                    );
+                    (__first, __second)
+                }
             }
         };
         let (__it, __inserted) =

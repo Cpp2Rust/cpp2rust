@@ -55,11 +55,10 @@ pub struct NonConstAssign {
     pub mark: i32,
 }
 impl ConstructibleFrom<()> for NonConstAssign {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), mark).write(0);
     }
 }
-impl DefaultConstructible for NonConstAssign {}
 impl Default for NonConstAssign {
     fn default() -> Self {
         {
@@ -90,11 +89,10 @@ pub struct RefQualified {
     pub mark: i32,
 }
 impl ConstructibleFrom<()> for RefQualified {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), mark).write(0);
     }
 }
-impl DefaultConstructible for RefQualified {}
 impl CopyAssignable for RefQualified {
     fn copy_assign(this: &Ptr<Self>, o: LvalueRef<Const<RefQualified>>) -> Ptr<RefQualified> {
         let o = o.as_pointer();
@@ -147,7 +145,7 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
@@ -156,7 +154,7 @@ thread_local!(
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct CopyCounted {
     #[offset(0)]
@@ -229,11 +227,10 @@ impl CopyAssignable for ExplicitOperatorCall {
     }
 }
 impl ConstructibleFrom<()> for ExplicitOperatorCall {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), w).write(Vec::new());
     }
 }
-impl DefaultConstructible for ExplicitOperatorCall {}
 thread_local!(
     pub static swap_copies_2: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -242,13 +239,13 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     MoveConstructible,
     Swappable,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Swapped {
     #[offset(0)]
@@ -312,11 +309,10 @@ pub struct VoidAssign {
     pub x: i32,
 }
 impl ConstructibleFrom<()> for VoidAssign {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), x).write(0);
     }
 }
-impl DefaultConstructible for VoidAssign {}
 impl CopyAssignable for VoidAssign {
     fn copy_assign(this: &Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         VoidAssignImpl::copy_assign(this, src.as_pointer());
@@ -362,11 +358,10 @@ pub struct HoldsVoidAssign {
     pub v: VoidAssign,
 }
 impl ConstructibleFrom<()> for HoldsVoidAssign {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         <VoidAssign as ConstructibleFrom<()>>::constructor(&field_ptr!(this, v), ());
     }
 }
-impl DefaultConstructible for HoldsVoidAssign {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

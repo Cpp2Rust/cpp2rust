@@ -23,11 +23,10 @@ pub struct Holder {
     pub v: Vec<i32>,
 }
 impl ConstructibleFromUnsafe<()> for Holder {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for Holder {}
 pub unsafe fn write_through_0(mut p: *mut i32) {
     (*p) = 42;
 }

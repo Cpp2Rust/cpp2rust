@@ -55,12 +55,11 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFrom<()> for LifetimeTracked {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl DefaultConstructible for LifetimeTracked {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
     fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
         let _a0 = _a0.as_pointer();
@@ -90,7 +89,7 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
@@ -142,7 +141,7 @@ pub fn test_7() {
             match {
                 {
                     let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
-                    <p2_condition_variable_lives_for_whole_statement_ConvertsToInt as ConversionFunction<i32 , LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>>>::conversion_function(<LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>>::bind(selector .as_pointer() ), Ptr::clone(&__v.as_pointer()));
+                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(LvalueRef::bind(selector .as_pointer() ), Ptr::clone(&__v.as_pointer()));
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
             } {

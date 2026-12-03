@@ -52,7 +52,7 @@ pub struct S {
     pub v: Vec<i32>,
 }
 impl ConstructibleFrom<()> for S {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), tag).write(0_i32);
         field!((*this), c).write(<Counter>::default());
         field!((*this), arr).write(
@@ -63,7 +63,6 @@ impl ConstructibleFrom<()> for S {
         field!((*this), v).write(Vec::new());
     }
 }
-impl DefaultConstructible for S {}
 impl Default for S {
     fn default() -> Self {
         {

@@ -15,9 +15,9 @@ pub fn test_0() {
     assert!(({ ((*value.borrow()) == 2) }));
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p6_forward_like_Movable {
     #[offset(0)]
@@ -47,11 +47,10 @@ pub struct p6_forward_like_Holder {
     pub member: p6_forward_like_Movable,
 }
 impl ConstructibleFrom<()> for p6_forward_like_Holder {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         p6_forward_like_MovableImpl::construct(&field_ptr!(this, member), 1);
     }
 }
-impl DefaultConstructible for p6_forward_like_Holder {}
 impl Default for p6_forward_like_Holder {
     fn default() -> Self {
         {
@@ -86,9 +85,9 @@ pub fn test_3() {
     assert!(({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0));
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p9_move_Movable {
     #[offset(0)]
@@ -139,8 +138,10 @@ pub fn test_4() {
         })
     );
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable)]
-#[cpp_from(i32, construct, value)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable,
+)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(12)]
 pub struct p10_forward_in_template_A {
     #[offset(0)]
@@ -204,9 +205,9 @@ pub fn test_7() {
     assert!(({ (*a.borrow()).value } == 0));
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p11_move_if_noexcept_NoexceptMove {
     #[offset(0)]
@@ -231,9 +232,9 @@ impl ConstructibleFrom<(RvalueRef<Self>,)> for p11_move_if_noexcept_NoexceptMove
 }
 impl MoveConstructible for p11_move_if_noexcept_NoexceptMove {}
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, DefaultInitializable, Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct p11_move_if_noexcept_ThrowingMove {
     #[offset(0)]

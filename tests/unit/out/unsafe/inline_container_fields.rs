@@ -25,13 +25,12 @@ pub struct Elem {
     pub coeffs: Vec<i16>,
 }
 impl ConstructibleFromUnsafe<()> for Elem {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.id).write(0_i32);
         (&raw mut self.hist).write([0_i32; 4]);
         (&raw mut self.coeffs).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for Elem {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -52,7 +51,7 @@ pub struct State {
     pub rows: Vec<Vec<i32>>,
 }
 impl ConstructibleFromUnsafe<()> for State {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.count).write(0_i32);
         (&raw mut self.grid).write([[0_i32; 3]; 2]);
         (&raw mut self.arr).write(std::array::from_fn::<_, 3, _>(|_| 0_i32));
@@ -60,7 +59,6 @@ impl ConstructibleFromUnsafe<()> for State {
         (&raw mut self.rows).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for State {}
 impl Default for State {
     fn default() -> Self {
         unsafe {
@@ -145,11 +143,10 @@ pub struct Counted {
     pub v: i32,
 }
 impl ConstructibleFromUnsafe<()> for Counted {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for Counted {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Counted {
     unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Counted>>,)) {
         let o = (o.as_ptr() as *const Counted);

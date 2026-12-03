@@ -55,12 +55,11 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFrom<()> for LifetimeTracked {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl DefaultConstructible for LifetimeTracked {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
     fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
         let _a0 = _a0.as_pointer();
@@ -131,13 +130,8 @@ pub fn test_7() {
         });
         if {
             let __v: Value<bool> = Rc::new(RefCell::new(false));
-            <p1_1_condition_variable_visible_in_else_ConvertsToBool as ConversionFunction<
-                bool,
-                LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
-            >>::conversion_function(
-                <LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>>::bind(
-                    condition.as_pointer(),
-                ),
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                LvalueRef::bind(condition.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -161,13 +155,8 @@ pub fn test_7() {
         });
         if {
             let __v: Value<bool> = Rc::new(RefCell::new(false));
-            <p1_1_condition_variable_visible_in_else_ConvertsToBool as ConversionFunction<
-                bool,
-                LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>,
-            >>::conversion_function(
-                <LvalueRef<Const<p1_1_condition_variable_visible_in_else_ConvertsToBool>>>::bind(
-                    condition.as_pointer(),
-                ),
+            p1_1_condition_variable_visible_in_else_ConvertsToBool::conversion_function(
+                LvalueRef::bind(condition.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()

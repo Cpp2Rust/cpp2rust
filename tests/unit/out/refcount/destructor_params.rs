@@ -51,10 +51,12 @@ pub fn with_default_3(s: Ptr<S>) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
+#[constructible_from(S, construct, value, explicit)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]

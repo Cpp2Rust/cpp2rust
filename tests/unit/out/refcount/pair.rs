@@ -30,14 +30,23 @@ fn main_0() -> i32 {
         )))
         .as_pointer(),)
         {
-            (__tmp_0,) => (
-                Rc::new(RefCell::new(
-                    (((*__tmp_0.upgrade().deref()).0.as_pointer().read()) as f64),
-                )),
-                Rc::new(RefCell::new(
-                    ((*__tmp_0.upgrade().deref()).1.as_pointer().read()),
-                )),
-            ),
+            (__tmp_0,) => {
+                let __first: Value<f64> = Rc::new(RefCell::new(<f64>::zero_init()));
+                ConstructibleFrom::constructor(
+                    &__first.as_pointer(),
+                    (RvalueRef::<i32>::bind(
+                        (*__tmp_0.upgrade().deref()).0.as_pointer(),
+                    ),),
+                );
+                let __second: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+                ConstructibleFrom::constructor(
+                    &__second.as_pointer(),
+                    (RvalueRef::<i32>::bind(
+                        (*__tmp_0.upgrade().deref()).1.as_pointer(),
+                    ),),
+                );
+                (__first, __second)
+            }
         },
     ));
     assert!(({ ((*(*p3.borrow()).0.borrow()) == 5_f64) }));
@@ -60,10 +69,28 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_1, __tmp_2) => {
-            let __first = cpp_move!((*__tmp_2.upgrade().deref()).0.as_pointer());
-            let __second = (((*__tmp_2.upgrade().deref()).1.as_pointer().read()) as u64);
-            *(*__tmp_1.upgrade().deref()).0.borrow_mut() = __first;
-            *(*__tmp_1.upgrade().deref()).1.borrow_mut() = __second;
+            let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(<Ptr<i32>>::zero_init()));
+            ConstructibleFrom::constructor(
+                &__first.as_pointer(),
+                (RvalueRef::<Ptr<i32>>::bind(
+                    (*__tmp_2.upgrade().deref()).0.as_pointer(),
+                ),),
+            );
+            let __second: Value<u64> = Rc::new(RefCell::new(<u64>::zero_init()));
+            ConstructibleFrom::constructor(
+                &__second.as_pointer(),
+                (RvalueRef::<u32>::bind(
+                    (*__tmp_2.upgrade().deref()).1.as_pointer(),
+                ),),
+            );
+            MoveAssignable::move_assign(
+                &(*__tmp_1.upgrade().deref()).0.as_pointer(),
+                RvalueRef::<Ptr<i32>>::bind(__first.as_pointer()),
+            );
+            MoveAssignable::move_assign(
+                &(*__tmp_1.upgrade().deref()).1.as_pointer(),
+                RvalueRef::<u64>::bind(__second.as_pointer()),
+            );
         }
     };
     assert!(
@@ -132,10 +159,28 @@ fn main_0() -> i32 {
     )));
     let mut pw: Ptr<i64> = ((*w.borrow()).0.as_pointer());
     {
-        let __first = (((*narrow.borrow()).0.as_pointer().read()) as i64);
-        let __second = (((*narrow.borrow()).1.as_pointer().read()) as i64);
-        *(*w.borrow()).0.borrow_mut() = __first;
-        *(*w.borrow()).1.borrow_mut() = __second;
+        let __first: Value<i64> = Rc::new(RefCell::new(<i64>::zero_init()));
+        ConstructibleFrom::constructor(
+            &__first.as_pointer(),
+            (LvalueRef::<Const<i32>>::bind(
+                (*narrow.borrow()).0.as_pointer(),
+            ),),
+        );
+        let __second: Value<i64> = Rc::new(RefCell::new(<i64>::zero_init()));
+        ConstructibleFrom::constructor(
+            &__second.as_pointer(),
+            (LvalueRef::<Const<i32>>::bind(
+                (*narrow.borrow()).1.as_pointer(),
+            ),),
+        );
+        MoveAssignable::move_assign(
+            &(*w.borrow()).0.as_pointer(),
+            RvalueRef::<i64>::bind(__first.as_pointer()),
+        );
+        MoveAssignable::move_assign(
+            &(*w.borrow()).1.as_pointer(),
+            RvalueRef::<i64>::bind(__second.as_pointer()),
+        );
     };
     assert!(((pw.read()) == 3_i64));
     let m: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
@@ -143,10 +188,24 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(6)),
     )));
     {
-        let __first = (((*m.borrow()).0.as_pointer().read()) as i64);
-        let __second = (((*m.borrow()).1.as_pointer().read()) as i64);
-        *(*w.borrow()).0.borrow_mut() = __first;
-        *(*w.borrow()).1.borrow_mut() = __second;
+        let __first: Value<i64> = Rc::new(RefCell::new(<i64>::zero_init()));
+        ConstructibleFrom::constructor(
+            &__first.as_pointer(),
+            (RvalueRef::<i32>::bind((*m.borrow()).0.as_pointer()),),
+        );
+        let __second: Value<i64> = Rc::new(RefCell::new(<i64>::zero_init()));
+        ConstructibleFrom::constructor(
+            &__second.as_pointer(),
+            (RvalueRef::<i32>::bind((*m.borrow()).1.as_pointer()),),
+        );
+        MoveAssignable::move_assign(
+            &(*w.borrow()).0.as_pointer(),
+            RvalueRef::<i64>::bind(__first.as_pointer()),
+        );
+        MoveAssignable::move_assign(
+            &(*w.borrow()).1.as_pointer(),
+            RvalueRef::<i64>::bind(__second.as_pointer()),
+        );
     };
     assert!(((pw.read()) == 5_i64));
     (*(*{
@@ -170,10 +229,28 @@ fn main_0() -> i32 {
     .borrow_mut()) = 8;
     assert!(({ ((*(*d.borrow()).0.borrow()) == 8) && ((*(*d.borrow()).1.borrow()) == 4) }));
     (*(*{
-        let __first = (((*narrow.borrow()).0.as_pointer().read()) as i64);
-        let __second = (((*narrow.borrow()).1.as_pointer().read()) as i64);
-        *(*w.borrow()).0.borrow_mut() = __first;
-        *(*w.borrow()).1.borrow_mut() = __second;
+        let __first: Value<i64> = Rc::new(RefCell::new(<i64>::zero_init()));
+        ConstructibleFrom::constructor(
+            &__first.as_pointer(),
+            (LvalueRef::<Const<i32>>::bind(
+                (*narrow.borrow()).0.as_pointer(),
+            ),),
+        );
+        let __second: Value<i64> = Rc::new(RefCell::new(<i64>::zero_init()));
+        ConstructibleFrom::constructor(
+            &__second.as_pointer(),
+            (LvalueRef::<Const<i32>>::bind(
+                (*narrow.borrow()).1.as_pointer(),
+            ),),
+        );
+        MoveAssignable::move_assign(
+            &(*w.borrow()).0.as_pointer(),
+            RvalueRef::<i64>::bind(__first.as_pointer()),
+        );
+        MoveAssignable::move_assign(
+            &(*w.borrow()).1.as_pointer(),
+            RvalueRef::<i64>::bind(__second.as_pointer()),
+        );
         w.as_pointer()
     }
     .upgrade()
@@ -182,10 +259,24 @@ fn main_0() -> i32 {
     .borrow_mut()) = 9_i64;
     assert!(({ ((*(*w.borrow()).0.borrow()) == 3_i64) && ((*(*w.borrow()).1.borrow()) == 9_i64) }));
     (*(*{
-        let __first = (((*narrow.borrow()).0.as_pointer().read()) as i64);
-        let __second = (((*narrow.borrow()).1.as_pointer().read()) as i64);
-        *(*w.borrow()).0.borrow_mut() = __first;
-        *(*w.borrow()).1.borrow_mut() = __second;
+        let __first: Value<i64> = Rc::new(RefCell::new(<i64>::zero_init()));
+        ConstructibleFrom::constructor(
+            &__first.as_pointer(),
+            (RvalueRef::<i32>::bind((*narrow.borrow()).0.as_pointer()),),
+        );
+        let __second: Value<i64> = Rc::new(RefCell::new(<i64>::zero_init()));
+        ConstructibleFrom::constructor(
+            &__second.as_pointer(),
+            (RvalueRef::<i32>::bind((*narrow.borrow()).1.as_pointer()),),
+        );
+        MoveAssignable::move_assign(
+            &(*w.borrow()).0.as_pointer(),
+            RvalueRef::<i64>::bind(__first.as_pointer()),
+        );
+        MoveAssignable::move_assign(
+            &(*w.borrow()).1.as_pointer(),
+            RvalueRef::<i64>::bind(__second.as_pointer()),
+        );
         w.as_pointer()
     }
     .upgrade()

@@ -9,19 +9,20 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Swappable)]
-#[cpp_from(i32, construct_1, value)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, ConstructibleFrom, Destructible, Swappable,
+)]
+#[constructible_from(i32, construct_1, value)]
 #[byte_size(4)]
 pub struct Tracked {
     #[offset(0)]
     pub v: i32,
 }
 impl ConstructibleFrom<()> for Tracked {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(0);
     }
 }
-impl DefaultConstructible for Tracked {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Tracked {
     fn constructor(this: &Ptr<Self>, (o,): (LvalueRef<Const<Tracked>>,)) {
         let o = o.as_pointer();
@@ -77,12 +78,11 @@ pub struct Pair {
     pub y: Tracked,
 }
 impl ConstructibleFrom<()> for Pair {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         <Tracked as ConstructibleFrom<()>>::constructor(&field_ptr!(this, x), ());
         <Tracked as ConstructibleFrom<()>>::constructor(&field_ptr!(this, y), ());
     }
 }
-impl DefaultConstructible for Pair {}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[byte_size(16)]
@@ -97,7 +97,7 @@ pub struct Arrays {
     pub b: Box<[Tracked]>,
 }
 impl ConstructibleFrom<()> for Arrays {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), a).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
             let __v: Value<Tracked> = Rc::new(RefCell::new(<Tracked>::zero_init()));
             <Tracked as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
@@ -110,7 +110,6 @@ impl ConstructibleFrom<()> for Arrays {
         })));
     }
 }
-impl DefaultConstructible for Arrays {}
 impl Default for Arrays {
     fn default() -> Self {
         {
@@ -136,13 +135,13 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     MoveConstructible,
     MoveAssignable,
     Swappable,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct CopyOnly {
     #[offset(0)]
@@ -194,9 +193,15 @@ thread_local!(
     pub static moved_dtors_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultConstructible, Swappable,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    ConstructibleFrom,
+    DefaultConstructible,
+    Swappable,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Moved {
     #[offset(0)]
@@ -284,11 +289,10 @@ pub struct Owner {
     pub p: Option<Value<i32>>,
 }
 impl ConstructibleFrom<()> for Owner {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), p).write(None);
     }
 }
-impl DefaultConstructible for Owner {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

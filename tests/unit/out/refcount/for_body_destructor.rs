@@ -169,8 +169,8 @@ fn main_0() -> i32 {
             });
             if !({
                 let __v: Value<bool> = Rc::new(RefCell::new(false));
-                <Guard as ConversionFunction<bool, LvalueRef<Const<Guard>>>>::conversion_function(
-                    <LvalueRef<Const<Guard>>>::bind(condition.as_pointer()),
+                Guard::conversion_function(
+                    LvalueRef::bind(condition.as_pointer()),
                     Ptr::clone(&__v.as_pointer()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

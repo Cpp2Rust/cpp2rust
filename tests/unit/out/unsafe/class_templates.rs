@@ -44,11 +44,10 @@ impl MyContainer_int_ {
     }
 }
 impl ConstructibleFromUnsafe<()> for MyContainer_int_ {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.vec_).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for MyContainer_int_ {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -87,11 +86,10 @@ impl MyContainer_char_ {
     }
 }
 impl ConstructibleFromUnsafe<()> for MyContainer_char_ {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.vec_).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for MyContainer_char_ {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -130,11 +128,10 @@ impl MyContainer_float_ {
     }
 }
 impl ConstructibleFromUnsafe<()> for MyContainer_float_ {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.vec_).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for MyContainer_float_ {}
 #[repr(C)]
 #[derive(
     Copy,

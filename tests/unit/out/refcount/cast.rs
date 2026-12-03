@@ -106,12 +106,11 @@ pub struct Bag {
     pub items: Vec<i32>,
 }
 impl ConstructibleFrom<()> for Bag {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), n).write(0_i32);
         field!((*this), items).write(Vec::new());
     }
 }
-impl DefaultConstructible for Bag {}
 pub fn adjacent_arrays_0() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
     let b: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([5, 6, 7, 8])));

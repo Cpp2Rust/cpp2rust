@@ -10,12 +10,12 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct NoCopy {
     pub v: i32,
 }
@@ -46,11 +46,10 @@ pub struct PrivateCopy {
     pub v: i32,
 }
 impl ConstructibleFromUnsafe<()> for PrivateCopy {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for PrivateCopy {}
 impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for PrivateCopy {
     unsafe fn constructor(&mut self, (o,): (RvalueRefUnsafe<PrivateCopy>,)) {
         let o = (o.as_ptr() as *mut PrivateCopy);
@@ -84,11 +83,10 @@ pub struct Immovable {
     pub v: i32,
 }
 impl ConstructibleFromUnsafe<()> for Immovable {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for Immovable {}
 impl Default for Immovable {
     fn default() -> Self {
         unsafe {
@@ -128,11 +126,10 @@ pub struct VecHolder {
     pub items: Vec<NoCopy>,
 }
 impl ConstructibleFromUnsafe<()> for VecHolder {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.items).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for VecHolder {}
 pub unsafe fn bump_0(mut p: *mut NoCopy) {
     (*p).v.postfix_inc();
 }

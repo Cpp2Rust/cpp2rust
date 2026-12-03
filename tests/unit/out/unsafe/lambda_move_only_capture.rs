@@ -7,8 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultConstructibleUnsafe)]
-#[cpp_from(i32, construct, value)]
+#[derive(
+    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DefaultConstructibleUnsafe,
+)]
+#[constructible_from(i32, construct, value)]
 pub struct Owner {
     pub p: *mut i32,
 }

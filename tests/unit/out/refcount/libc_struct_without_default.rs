@@ -30,14 +30,13 @@ pub struct UserDefined {
     pub v: Vec<i32>,
 }
 impl ConstructibleFrom<()> for UserDefined {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
             0_i32
         })));
         field!((*this), v).write(Vec::new());
     }
 }
-impl DefaultConstructible for UserDefined {}
 impl Default for UserDefined {
     fn default() -> Self {
         {

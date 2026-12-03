@@ -7,20 +7,27 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    ConstructibleFrom,
+    TriviallyCopyable,
 )]
-#[cpp_from(i32, construct_1, value)]
+#[constructible_from(i32, construct_1, value)]
 #[byte_size(4)]
 pub struct A {
     #[offset(0)]
     pub v: i32,
 }
 impl ConstructibleFrom<()> for A {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(1);
     }
 }
-impl DefaultConstructible for A {}
 impl Default for A {
     fn default() -> Self {
         {
@@ -39,11 +46,10 @@ pub struct B {
     pub v: i32,
 }
 impl ConstructibleFrom<()> for B {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(2);
     }
 }
-impl DefaultConstructible for B {}
 impl Default for B {
     fn default() -> Self {
         {
@@ -63,12 +69,12 @@ impl Default for B {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct NoDefault {
     #[offset(0)]
@@ -94,12 +100,12 @@ pub fn always_given_3(mut x: NoDefault) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct S_NoDefault_ {
     #[offset(0)]

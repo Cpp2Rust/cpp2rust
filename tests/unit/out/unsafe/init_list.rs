@@ -34,11 +34,10 @@ impl Holder {
     }
 }
 impl ConstructibleFromUnsafe<()> for Holder {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.p).write(Pair { a: 0, b: 0 });
     }
 }
-impl DefaultConstructibleUnsafe for Holder {}
 impl Default for Holder {
     fn default() -> Self {
         unsafe {
@@ -57,11 +56,10 @@ pub struct Seven {
     pub v: i32,
 }
 impl ConstructibleFromUnsafe<()> for Seven {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write(7);
     }
 }
-impl DefaultConstructibleUnsafe for Seven {}
 impl Default for Seven {
     fn default() -> Self {
         unsafe { Seven { v: 7 } }

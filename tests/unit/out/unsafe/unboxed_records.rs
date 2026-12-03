@@ -50,11 +50,10 @@ impl Counter {
     }
 }
 impl ConstructibleFromUnsafe<()> for Counter {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.n).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for Counter {}
 impl Default for Counter {
     fn default() -> Self {
         unsafe { Counter { n: 0 } }

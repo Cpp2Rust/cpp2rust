@@ -10,12 +10,12 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct MoveOnly {
     pub v: i32,
 }
@@ -59,11 +59,10 @@ impl ConstMoveAssign {
     }
 }
 impl ConstructibleFromUnsafe<()> for ConstMoveAssign {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.mark).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for ConstMoveAssign {}
 impl Default for ConstMoveAssign {
     fn default() -> Self {
         unsafe {

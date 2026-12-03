@@ -29,11 +29,10 @@ impl SafePointer {
     }
 }
 impl ConstructibleFromUnsafe<()> for SafePointer {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.ptr).write(None);
     }
 }
-impl DefaultConstructibleUnsafe for SafePointer {}
 #[repr(C)]
 #[derive(
     Copy,

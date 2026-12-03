@@ -17,13 +17,13 @@ pub fn operator_lt_1(x: Ptr<S>, y: Ptr<S>) -> bool {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Memberwise,
     Default,
 )]
 #[memberwise(move_constructor)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]

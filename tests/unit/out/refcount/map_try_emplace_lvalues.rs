@@ -19,11 +19,10 @@ pub struct Item {
     pub value: i32,
 }
 impl ConstructibleFrom<()> for Item {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), value).write(0);
     }
 }
-impl DefaultConstructible for Item {}
 impl Default for Item {
     fn default() -> Self {
         {
@@ -59,13 +58,12 @@ pub struct Temporary {
     pub data: Box<[i32]>,
 }
 impl ConstructibleFrom<()> for Temporary {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), n).write(5);
         field!((*this), data).write(Box::new([6, 7]));
         (*temporary_calls_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl DefaultConstructible for Temporary {}
 impl Default for Temporary {
     fn default() -> Self {
         {
@@ -87,11 +85,10 @@ pub struct Nested {
     pub inner: Temporary,
 }
 impl ConstructibleFrom<()> for Nested {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         <Temporary as ConstructibleFrom<()>>::constructor(&field_ptr!(this, inner), ());
     }
 }
-impl DefaultConstructible for Nested {}
 pub fn make_temporary_5() -> Temporary {
     return {
         let __v: Value<Temporary> = Rc::new(RefCell::new(<Temporary>::zero_init()));
@@ -115,7 +112,7 @@ pub struct Owner {
     pub ptr: Option<Value<Temporary>>,
 }
 impl ConstructibleFrom<()> for Owner {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), ptr).write(Some(Rc::new(RefCell::new({
             let __v: Value<Temporary> = Rc::new(RefCell::new(<Temporary>::zero_init()));
             <Temporary as ConstructibleFrom<()>>::constructor(&__v.as_pointer(), ());
@@ -123,7 +120,6 @@ impl ConstructibleFrom<()> for Owner {
         }))));
     }
 }
-impl DefaultConstructible for Owner {}
 impl Default for Owner {
     fn default() -> Self {
         {
@@ -142,20 +138,26 @@ pub struct Noncopy {
     pub n: i32,
 }
 impl ConstructibleFrom<()> for Noncopy {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), n).write(5);
     }
 }
-impl DefaultConstructible for Noncopy {}
 impl Default for Noncopy {
     fn default() -> Self {
         { Noncopy { n: 5 } }
     }
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    ConstructibleFrom,
+    TriviallyCopyable,
 )]
-#[cpp_from(i32, construct_1, ptr)]
+#[constructible_from(i32, construct_1, ptr)]
 #[byte_size(8)]
 pub struct Held {
     #[offset(0)]
@@ -163,11 +165,10 @@ pub struct Held {
     pub ptr: Ptr<i32>,
 }
 impl ConstructibleFrom<()> for Held {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), ptr).write(Ptr::<i32>::null());
     }
 }
-impl DefaultConstructible for Held {}
 impl Default for Held {
     fn default() -> Self {
         {

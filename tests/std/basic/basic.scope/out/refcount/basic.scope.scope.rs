@@ -261,12 +261,11 @@ pub struct p3_2_const_qualified_member_is_distinct_HasConstOverload {
     pub const_calls: i32,
 }
 impl ConstructibleFrom<()> for p3_2_const_qualified_member_is_distinct_HasConstOverload {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), plain_calls).write(0);
         field!((*this), const_calls).write(0);
     }
 }
-impl DefaultConstructible for p3_2_const_qualified_member_is_distinct_HasConstOverload {}
 impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
     fn default() -> Self {
         {
@@ -313,13 +312,9 @@ pub struct p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjec
 impl ConstructibleFrom<()>
     for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
 {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), base).write(10);
     }
-}
-impl DefaultConstructible
-    for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
-{
 }
 impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
     fn default() -> Self {
@@ -419,14 +414,10 @@ pub struct p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOv
 impl ConstructibleFrom<()>
     for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
 {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), plain_calls).write(0);
         field!((*this), const_calls).write(0);
     }
-}
-impl DefaultConstructible
-    for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
-{
 }
 impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
     fn default() -> Self {

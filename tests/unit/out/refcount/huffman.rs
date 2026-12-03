@@ -70,7 +70,7 @@ pub struct MinHeap {
     pub alloc: Option<Value<Box<[MinHeapNode]>>>,
 }
 impl ConstructibleFrom<()> for MinHeap {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), size).write(0_i32);
         field!((*this), capacity).write(0_i32);
         field!((*this), arr).write(None);
@@ -78,7 +78,6 @@ impl ConstructibleFrom<()> for MinHeap {
         field!((*this), alloc).write(None);
     }
 }
-impl DefaultConstructible for MinHeap {}
 pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {
     let mut minHeap: Option<Value<MinHeap>> = Some(Rc::new(RefCell::new(MinHeap {
         size: 0,

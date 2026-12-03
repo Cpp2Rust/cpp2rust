@@ -155,11 +155,12 @@ impl std::cmp::Eq for Mixed {}
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
 )]
+#[constructible_from(bool, construct, value, explicit)]
 pub struct MyBool {
     pub value: bool,
 }
@@ -196,14 +197,14 @@ impl std::cmp::Ord for Boolish {
             if {
                 let __cmp = operator_lt_6(self.clone(), other.clone());
                 let mut __v: bool = false;
-                <MyBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<MyBool >>>>::conversion_function(<LvalueRefUnsafe<Const<MyBool >>>::bind(&raw const __cmp), &mut __v);
+                MyBool::conversion_function(LvalueRefUnsafe::bind(&raw const __cmp), &mut __v);
                 __v
             } {
                 std::cmp::Ordering::Less
             } else if {
                 let __cmp = operator_lt_6(other.clone(), self.clone());
                 let mut __v: bool = false;
-                <MyBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<MyBool >>>>::conversion_function(<LvalueRefUnsafe<Const<MyBool >>>::bind(&raw const __cmp), &mut __v);
+                MyBool::conversion_function(LvalueRefUnsafe::bind(&raw const __cmp), &mut __v);
                 __v
             } {
                 std::cmp::Ordering::Greater
@@ -224,7 +225,7 @@ impl std::cmp::PartialEq for Boolish {
             {
                 let __cmp = operator_eq_7(self.clone(), other.clone());
                 let mut __v: bool = false;
-                <MyBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<MyBool >>>>::conversion_function(<LvalueRefUnsafe<Const<MyBool >>>::bind(&raw const __cmp), &mut __v);
+                MyBool::conversion_function(LvalueRefUnsafe::bind(&raw const __cmp), &mut __v);
                 __v
             }
         }
@@ -249,13 +250,14 @@ pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     MoveAssignableUnsafe,
     Default,
 )]
 #[memberwise(copy_assign)]
+#[constructible_from(bool, construct, value, explicit)]
 pub struct RefBool {
     pub value: bool,
 }
@@ -304,7 +306,7 @@ impl std::cmp::PartialEq for RefInt {
             {
                 let __cmp = RefInt::operator_eq(self, other as *const RefInt);
                 let mut __v: bool = false;
-                <RefBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<RefBool >>>>::conversion_function(<LvalueRefUnsafe<Const<RefBool >>>::bind(&raw const *__cmp), &mut __v);
+                RefBool::conversion_function(LvalueRefUnsafe::bind(&raw const *__cmp), &mut __v);
                 __v
             }
         }
@@ -417,13 +419,29 @@ unsafe fn main_0() -> i32 {
     let mut b2: Boolish = Boolish { v: 2 };
     assert!({
         let mut __v: bool = false;
-        <MyBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<MyBool >>>>::conversion_function(<LvalueRefUnsafe<Const<MyBool >>>::bind(&mut ( unsafe { let _a: Boolish  = b1 ; operator_eq_7 ( _a , Boolish { v : 1 , } , ) } ) ), &mut __v);
+        MyBool::conversion_function(
+            LvalueRefUnsafe::bind(
+                &mut (unsafe {
+                    let _a: Boolish = b1;
+                    operator_eq_7(_a, Boolish { v: 1 })
+                }),
+            ),
+            &mut __v,
+        );
         __v
     });
     assert!(
         !({
             let mut __v: bool = false;
-            <MyBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<MyBool >>>>::conversion_function(<LvalueRefUnsafe<Const<MyBool >>>::bind(&mut ( ( unsafe { let _a: Boolish  = b2 ; operator_lt_6 ( _a , b1 , ) } ) ) ), &mut __v);
+            MyBool::conversion_function(
+                LvalueRefUnsafe::bind(
+                    &mut (unsafe {
+                        let _a: Boolish = b2;
+                        operator_lt_6(_a, b1)
+                    }),
+                ),
+                &mut __v,
+            );
             __v
         })
     );
@@ -454,7 +472,10 @@ unsafe fn main_0() -> i32 {
     let mut ri2: RefInt = RefInt { v: 2 };
     assert!({
         let mut __v: bool = false;
-        <RefBool as ConversionFunctionUnsafe<bool , LvalueRefUnsafe<Const<RefBool >>>>::conversion_function(<LvalueRefUnsafe<Const<RefBool >>>::bind(( unsafe { RefInt :: operator_eq ( & ri1 , & ri2 , ) } ) ), &mut __v);
+        RefBool::conversion_function(
+            LvalueRefUnsafe::bind((unsafe { RefInt::operator_eq(&ri1, &ri2) })),
+            &mut __v,
+        );
         __v
     });
     let mut ris: [RefInt; 2] = [RefInt { v: 1 }, RefInt { v: 2 }];

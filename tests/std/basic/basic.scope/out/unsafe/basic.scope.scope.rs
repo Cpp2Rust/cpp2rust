@@ -224,12 +224,11 @@ impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
     }
 }
 impl ConstructibleFromUnsafe<()> for p3_2_const_qualified_member_is_distinct_HasConstOverload {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.plain_calls).write(0);
         (&raw mut self.const_calls).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for p3_2_const_qualified_member_is_distinct_HasConstOverload {}
 impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
     fn default() -> Self {
         unsafe {
@@ -285,13 +284,9 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
 impl ConstructibleFromUnsafe<()>
     for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
 {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.base).write(10);
     }
-}
-impl DefaultConstructibleUnsafe
-    for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload
-{
 }
 impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
     fn default() -> Self {
@@ -400,14 +395,10 @@ impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
 impl ConstructibleFromUnsafe<()>
     for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
 {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.plain_calls).write(0);
         (&raw mut self.const_calls).write(0);
     }
-}
-impl DefaultConstructibleUnsafe
-    for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
-{
 }
 impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
     fn default() -> Self {

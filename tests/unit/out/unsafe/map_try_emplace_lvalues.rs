@@ -23,11 +23,10 @@ impl Item {
     }
 }
 impl ConstructibleFromUnsafe<()> for Item {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.value).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for Item {}
 impl Default for Item {
     fn default() -> Self {
         unsafe {
@@ -56,13 +55,12 @@ pub struct Temporary {
     pub data: [i32; 2],
 }
 impl ConstructibleFromUnsafe<()> for Temporary {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.n).write(5);
         (&raw mut self.data).write([6, 7]);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for Temporary {}
 impl Default for Temporary {
     fn default() -> Self {
         unsafe {
@@ -82,11 +80,10 @@ pub struct Nested {
     pub inner: Temporary,
 }
 impl ConstructibleFromUnsafe<()> for Nested {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut self.inner, ());
     }
 }
-impl DefaultConstructibleUnsafe for Nested {}
 pub unsafe fn make_temporary_5() -> Temporary {
     return {
         let mut __v: Temporary = <Temporary>::zero_init();
@@ -118,7 +115,7 @@ impl Owner {
     }
 }
 impl ConstructibleFromUnsafe<()> for Owner {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.ptr).write(Some(Box::new({
             let mut __v: Temporary = <Temporary>::zero_init();
             <Temporary as ConstructibleFromUnsafe<()>>::constructor(&mut __v, ());
@@ -126,7 +123,6 @@ impl ConstructibleFromUnsafe<()> for Owner {
         })));
     }
 }
-impl DefaultConstructibleUnsafe for Owner {}
 impl Default for Owner {
     fn default() -> Self {
         unsafe {
@@ -144,11 +140,10 @@ pub struct Noncopy {
     pub n: i32,
 }
 impl ConstructibleFromUnsafe<()> for Noncopy {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.n).write(5);
     }
 }
-impl DefaultConstructibleUnsafe for Noncopy {}
 impl Default for Noncopy {
     fn default() -> Self {
         unsafe { Noncopy { n: 5 } }
@@ -156,9 +151,15 @@ impl Default for Noncopy {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
+    TriviallyCopyableUnsafe,
 )]
-#[cpp_from(i32, construct_1, ptr)]
+#[constructible_from(i32, construct_1, ptr)]
 pub struct Held {
     pub ptr: *const i32,
 }
@@ -171,11 +172,10 @@ impl Held {
     }
 }
 impl ConstructibleFromUnsafe<()> for Held {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.ptr).write(std::ptr::null());
     }
 }
-impl DefaultConstructibleUnsafe for Held {}
 impl Default for Held {
     fn default() -> Self {
         unsafe {

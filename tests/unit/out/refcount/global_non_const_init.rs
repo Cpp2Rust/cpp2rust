@@ -32,18 +32,28 @@ thread_local!(
     pub static depends_on_call_6: Value<i32> =
         Rc::new(RefCell::new((from_call_5.with(|rc| *rc.borrow()) + 1)));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    ConstructibleFrom,
+    TriviallyCopyable,
+)]
+#[constructible_from(i32, construct_1, value, explicit)]
 #[byte_size(4)]
 pub struct Ctor {
     #[offset(0)]
     pub v: i32,
 }
 impl ConstructibleFrom<()> for Ctor {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), v).write(({ next_0() }));
     }
 }
-impl DefaultConstructible for Ctor {}
 impl Default for Ctor {
     fn default() -> Self {
         {
@@ -125,11 +135,10 @@ impl Singleton {
     }
 }
 impl ConstructibleFrom<()> for Singleton {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), hits).write(0);
     }
 }
-impl DefaultConstructible for Singleton {}
 impl Default for Singleton {
     fn default() -> Self {
         {

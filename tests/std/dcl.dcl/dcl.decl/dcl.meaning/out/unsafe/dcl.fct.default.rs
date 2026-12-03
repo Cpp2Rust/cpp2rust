@@ -65,11 +65,10 @@ impl p9_static_member_hides_namespace_variable_HasStaticStep {
     }
 }
 impl ConstructibleFromUnsafe<()> for p9_static_member_hides_namespace_variable_HasStaticStep {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.total).write(1);
     }
 }
-impl DefaultConstructibleUnsafe for p9_static_member_hides_namespace_variable_HasStaticStep {}
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
     fn default() -> Self {
         unsafe { p9_static_member_hides_namespace_variable_HasStaticStep { total: 1 } }
@@ -114,9 +113,15 @@ pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    ConstructibleFromUnsafe,
+    TriviallyCopyableUnsafe,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct p9_evaluated_each_time_called_Widget {
     pub id: i32,
 }
@@ -126,7 +131,7 @@ impl p9_evaluated_each_time_called_Widget {
     }
 }
 impl ConstructibleFromUnsafe<()> for p9_evaluated_each_time_called_Widget {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         unsafe {
             p9_evaluated_each_time_called_Widget::construct(
                 &mut *self,
@@ -135,7 +140,6 @@ impl ConstructibleFromUnsafe<()> for p9_evaluated_each_time_called_Widget {
         }
     }
 }
-impl DefaultConstructibleUnsafe for p9_evaluated_each_time_called_Widget {}
 impl Default for p9_evaluated_each_time_called_Widget {
     fn default() -> Self {
         unsafe {
@@ -172,11 +176,10 @@ impl p9_evaluated_each_time_called_Account {
     }
 }
 impl ConstructibleFromUnsafe<()> for p9_evaluated_each_time_called_Account {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.balance).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for p9_evaluated_each_time_called_Account {}
 impl Default for p9_evaluated_each_time_called_Account {
     fn default() -> Self {
         unsafe { p9_evaluated_each_time_called_Account { balance: 0 } }

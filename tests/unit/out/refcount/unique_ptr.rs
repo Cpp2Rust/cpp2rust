@@ -17,11 +17,10 @@ pub struct SafePointer {
     pub ptr: Option<Value<i32>>,
 }
 impl ConstructibleFrom<()> for SafePointer {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), ptr).write(None);
     }
 }
-impl DefaultConstructible for SafePointer {}
 #[derive(
     Copy,
     Clone,

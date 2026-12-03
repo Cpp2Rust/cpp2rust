@@ -13,12 +13,14 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
+    ConstructibleFrom,
     DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[constructible_from(i32, construct, value, explicit)]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]

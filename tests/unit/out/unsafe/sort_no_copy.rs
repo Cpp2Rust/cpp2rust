@@ -9,9 +9,9 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DestructibleUnsafe, SwappableUnsafe,
+    FnPtrArg, ZeroInitializationUnsafe, ConstructibleFromUnsafe, DestructibleUnsafe, SwappableUnsafe,
 )]
-#[cpp_from(i32, construct_1, value)]
+#[constructible_from(i32, construct_1, value)]
 pub struct Tracked {
     pub v: i32,
 }
@@ -21,11 +21,10 @@ impl Tracked {
     }
 }
 impl ConstructibleFromUnsafe<()> for Tracked {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write(0);
     }
 }
-impl DefaultConstructibleUnsafe for Tracked {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Tracked {
     unsafe fn constructor(&mut self, (o,): (LvalueRefUnsafe<Const<Tracked>>,)) {
         let o = (o.as_ptr() as *const Tracked);
@@ -104,14 +103,14 @@ pub unsafe fn greater_2(a: *const Tracked, b: *const Tracked) -> bool {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 pub struct MoveOnly {
     pub v: i32,
 }
@@ -164,11 +163,10 @@ pub struct Bag {
     pub items: Vec<Tracked>,
 }
 impl ConstructibleFromUnsafe<()> for Bag {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.items).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for Bag {}
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {

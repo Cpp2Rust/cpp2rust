@@ -31,11 +31,10 @@ pub struct HoldsEmpty {
     pub e: Empty,
 }
 impl ConstructibleFromUnsafe<()> for HoldsEmpty {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.e).write(false);
     }
 }
-impl DefaultConstructibleUnsafe for HoldsEmpty {}
 impl Default for HoldsEmpty {
     fn default() -> Self {
         unsafe { HoldsEmpty { e: false } }

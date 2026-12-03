@@ -27,11 +27,10 @@ pub struct MyContainer_int_ {
     vec_: Vec<i32>,
 }
 impl ConstructibleFrom<()> for MyContainer_int_ {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), vec_).write(Vec::new());
     }
 }
-impl DefaultConstructible for MyContainer_int_ {}
 #[derive(
     Clone,
     Record,
@@ -53,11 +52,10 @@ pub struct MyContainer_char_ {
     vec_: Vec<i8>,
 }
 impl ConstructibleFrom<()> for MyContainer_char_ {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), vec_).write(Vec::new());
     }
 }
-impl DefaultConstructible for MyContainer_char_ {}
 #[derive(
     Clone,
     Record,
@@ -79,11 +77,10 @@ pub struct MyContainer_float_ {
     vec_: Vec<f32>,
 }
 impl ConstructibleFrom<()> for MyContainer_float_ {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), vec_).write(Vec::new());
     }
 }
-impl DefaultConstructible for MyContainer_float_ {}
 #[derive(
     Copy,
     Clone,

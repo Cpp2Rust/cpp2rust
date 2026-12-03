@@ -42,12 +42,11 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFromUnsafe<()> for LifetimeTracked {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
 }
-impl DefaultConstructibleUnsafe for LifetimeTracked {}
 impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for LifetimeTracked {
     unsafe fn constructor(&mut self, (_a0,): (LvalueRefUnsafe<Const<LifetimeTracked>>,)) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
@@ -72,7 +71,7 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
+    ConstructibleFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
@@ -123,7 +122,7 @@ pub unsafe fn test_7() {
             match {
                 {
                     let mut __v: i32 = 0_i32;
-                    <p2_condition_variable_lives_for_whole_statement_ConvertsToInt as ConversionFunctionUnsafe<i32 , LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>>>::conversion_function(<LvalueRefUnsafe<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>>::bind(& mut selector ), &mut __v);
+                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::conversion_function(LvalueRefUnsafe::bind(& mut selector ), &mut __v);
                     __v
                 }
             } {

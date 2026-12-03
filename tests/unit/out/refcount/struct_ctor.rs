@@ -36,12 +36,12 @@ pub fn foo_0(x: Ptr<i32>) -> Ptr<i32> {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct Value_ {
     #[offset(0)]
@@ -58,12 +58,11 @@ pub struct Ptr_ {
     pub v2: Value_,
 }
 impl ConstructibleFrom<()> for Ptr_ {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         Value_Impl::construct(&field_ptr!(this, v1), 11);
         Value_Impl::construct(&field_ptr!(this, v2), 22);
     }
 }
-impl DefaultConstructible for Ptr_ {}
 impl Default for Ptr_ {
     fn default() -> Self {
         {

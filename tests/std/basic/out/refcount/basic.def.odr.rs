@@ -14,7 +14,7 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
@@ -23,7 +23,7 @@ thread_local!(
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(4)]
 pub struct HasConstexprCtor {
     #[offset(0)]
@@ -91,12 +91,11 @@ impl LifetimeTracked {
     }
 }
 impl ConstructibleFrom<()> for LifetimeTracked {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), uses).write(0);
         (*ctorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl DefaultConstructible for LifetimeTracked {}
 impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
     fn constructor(this: &Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
         let _a0 = _a0.as_pointer();
@@ -364,7 +363,7 @@ thread_local!(
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
@@ -373,7 +372,7 @@ thread_local!(
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[constructible_from(i32, construct, value)]
 #[byte_size(8)]
 pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     #[offset(0)]
@@ -435,12 +434,11 @@ pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     pub b: LifetimeTracked,
 }
 impl ConstructibleFrom<()> for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         <LifetimeTracked as ConstructibleFrom<()>>::constructor(&field_ptr!(this, a), ());
         <LifetimeTracked as ConstructibleFrom<()>>::constructor(&field_ptr!(this, b), ());
     }
 }
-impl DefaultConstructible for p6_unevaluated_binding_needs_no_capture_HasTwoMembers {}
 pub fn test_20() {
     ({ LifetimeTracked::reset() });
     let p: Value<p6_unevaluated_binding_needs_no_capture_HasTwoMembers> = Rc::new(RefCell::new(
@@ -485,12 +483,11 @@ pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     pub n: i32,
 }
 impl ConstructibleFrom<()> for p7_member_access_captures_this_HasMemberUsedInLambda {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         <LifetimeTracked as ConstructibleFrom<()>>::constructor(&field_ptr!(this, x), ());
         field!((*this), n).write(1);
     }
 }
-impl DefaultConstructible for p7_member_access_captures_this_HasMemberUsedInLambda {}
 pub fn test_22() {
     ({ LifetimeTracked::reset() });
     object!(c, p7_member_access_captures_this_HasMemberUsedInLambda);
@@ -515,11 +512,10 @@ pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
 }
 impl ConstructibleFrom<()> for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         <LifetimeTracked as ConstructibleFrom<()>>::constructor(&field_ptr!(this, x), ());
     }
 }
-impl DefaultConstructible for p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {}
 pub fn test_23() {
     ({ LifetimeTracked::reset() });
     object!(
@@ -573,11 +569,10 @@ thread_local!(
 #[byte_size(1)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl ConstructibleFrom<()> for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         (*t_ctors_27.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl DefaultConstructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 pub fn test_28() {
     let mut p: Ptr<p9_destructor_not_potentially_invoked_HasUndefinedDestructor> = {
         let __p =
@@ -609,12 +604,11 @@ pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     pub value: i32,
 }
 impl ConstructibleFrom<()> for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         field!((*this), value).write(3);
         (*ctor_calls_29.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl DefaultConstructible for p9_unused_copy_constructor_HasUndefinedCopyCtor {}
 impl Default for p9_unused_copy_constructor_HasUndefinedCopyCtor {
     fn default() -> Self {
         {
@@ -654,11 +648,10 @@ thread_local!(
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl ConstructibleFrom<()> for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         (*m_ctors_32.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl DefaultConstructible for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl Default for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     fn default() -> Self {
         {
@@ -694,11 +687,10 @@ pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     pub m: p9_unused_implicit_assignment_HasUndefinedCopyAssignment,
 }
 impl ConstructibleFrom<()> for p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
-    fn constructor(this: &Ptr<Self>, (): ()) {
+    fn constructor(this: &Ptr<Self>, _: ()) {
         <p9_unused_implicit_assignment_HasUndefinedCopyAssignment as ConstructibleFrom<()>>::constructor(&field_ptr!(this, m), ()) ;
     }
 }
-impl DefaultConstructible for p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {}
 pub fn test_33() {
     object!(
         a,

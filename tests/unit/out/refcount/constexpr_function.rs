@@ -49,8 +49,8 @@ pub fn use_4(f: Flag) -> i32 {
     let f: Value<Flag> = Rc::new(RefCell::new(f));
     assert!({
         let __v: Value<bool> = Rc::new(RefCell::new(false));
-        <Flag as ConversionFunction<bool, LvalueRef<Const<Flag>>>>::conversion_function(
-            <LvalueRef<Const<Flag>>>::bind(f.as_pointer()),
+        Flag::conversion_function(
+            LvalueRef::bind(f.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()

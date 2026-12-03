@@ -38,11 +38,10 @@ pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
 }
 impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.runs).write(Vec::new());
     }
 }
-impl DefaultConstructibleUnsafe for Outer {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

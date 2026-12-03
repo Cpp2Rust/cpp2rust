@@ -13,12 +13,12 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    ConstructibleFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
 )]
-#[cpp_from(i32, construct, ptr)]
+#[constructible_from(i32, construct, ptr)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]

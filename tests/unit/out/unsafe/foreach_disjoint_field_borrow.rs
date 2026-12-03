@@ -24,12 +24,11 @@ pub struct S {
     pub a: i32,
 }
 impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(&mut self, (): ()) {
+    unsafe fn constructor(&mut self, _: ()) {
         (&raw mut self.v).write(Vec::new());
         (&raw mut self.a).write(0_i32);
     }
 }
-impl DefaultConstructibleUnsafe for S {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
