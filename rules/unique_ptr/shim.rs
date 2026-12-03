@@ -30,15 +30,15 @@ where
 }
 
 impl<T: ?Sized> MoveConstructibleUnsafe for Option<Box<T>> {
-    unsafe fn move_constructor(&mut self, src: *mut Self) {
-        unsafe { std::ptr::write(self, (*src).take()) }
+    unsafe fn move_constructor(this: *mut Self, src: *mut Self) {
+        unsafe { std::ptr::write(this, (*src).take()) }
     }
 }
 
 impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
-    unsafe fn move_assign(&mut self, src: *mut Self) -> *mut Self {
-        unsafe { *self = (*src).take() };
-        self
+    unsafe fn move_assign(this: *mut Self, src: *mut Self) -> *mut Self {
+        unsafe { *this = (*src).take() };
+        this
     }
 }
 
@@ -52,7 +52,7 @@ where
 }
 
 impl<T: ?Sized> SwappableUnsafe for Option<Box<T>> {
-    unsafe fn swap(&mut self, other: *mut Self) {
-        unsafe { std::ptr::swap(self, other) }
+    unsafe fn swap(this: *mut Self, other: *mut Self) {
+        unsafe { std::ptr::swap(this, other) }
     }
 }

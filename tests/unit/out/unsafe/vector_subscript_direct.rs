@@ -22,8 +22,8 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn sum(&self) -> i32 {
-        return ((self.x) + (self.y));
+    pub unsafe fn sum(this: *const Self) -> i32 {
+        return (((*this).x) + ((*this).y));
     }
 }
 #[repr(C)]
@@ -44,9 +44,9 @@ pub struct Holder {
     pub points: Vec<Point>,
 }
 impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.values).write(Vec::new());
-        (&raw mut self.points).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).values).write(Vec::new());
+        (&raw mut (*this).points).write(Vec::new());
     }
 }
 pub unsafe fn push_and_index_0(v: *mut Vec<i32>) -> i32 {
@@ -118,7 +118,7 @@ unsafe fn main_0() -> i32 {
     };
     h.points[(0_usize)].y = 5;
     assert!(((h.values[(1_usize)]) == (6)));
-    assert!(((unsafe { Point::sum(&h.points[(0_usize)],) }) == (6)));
+    assert!(((unsafe { Point::sum(&raw const h.points[(0_usize)],) }) == (6)));
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     (&mut (*hp)).values[(0_usize)] = (((&mut (*hp)).values[(1_usize)]) + (1));
     (&mut (*hp)).points[(0_usize)].x = (&mut (*hp)).values[(0_usize)];

@@ -10,8 +10,8 @@ use std::rc::{Rc, Weak};
 use crate::{
     AsPointer, BidirectionalIterator, ByteRepr, CopyAssignable, CopyAssignableUnsafe,
     CopyConstructible, CopyConstructibleUnsafe, CppIterator, CppLess, Ptr,
-    UnsafeBidirectionalIterator, UnsafeCppIterator, Value, ZeroInitialization,
-    copy_constructed, copy_constructed_unsafe, cpp_cmp,
+    UnsafeBidirectionalIterator, UnsafeCppIterator, Value, ZeroInitialization, copy_constructed,
+    copy_constructed_unsafe, cpp_cmp,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
@@ -273,7 +273,6 @@ impl<K: CppLess + 'static, V> Map<K, Entry<K, V>> {
         next.borrow_mut().prev = Rc::downgrade(&prev);
         next
     }
-
 }
 
 // The functions that modify a map take a pointer to it, and borrow it after
@@ -315,7 +314,10 @@ impl<K: CppLess + 'static, V: 'static> Map<K, Entry<K, V>> {
     ) -> (BidirectionalIterator<Entry<K, V>>, bool) {
         map.with_mut(|map| match map.search(key) {
             Ok(node) => (BidirectionalIterator::Map(node), false),
-            Err(prev) => (BidirectionalIterator::Map(map.link_after(prev, entry())), true),
+            Err(prev) => (
+                BidirectionalIterator::Map(map.link_after(prev, entry())),
+                true,
+            ),
         })
     }
 
@@ -466,17 +468,17 @@ impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> UnsafeMap<K, 
 impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyConstructibleUnsafe
     for UnsafeMap<K, (K, V)>
 {
-    unsafe fn copy_constructor(&mut self, src: *const Self) {
-        unsafe { std::ptr::write(self, (*src).copied()) }
+    unsafe fn copy_constructor(this: *mut Self, src: *const Self) {
+        unsafe { std::ptr::write(this, (*src).copied()) }
     }
 }
 
 impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyAssignableUnsafe
     for UnsafeMap<K, (K, V)>
 {
-    unsafe fn copy_assign(&mut self, src: *const Self) -> *mut Self {
-        unsafe { *self = (*src).copied() };
-        self
+    unsafe fn copy_assign(this: *mut Self, src: *const Self) -> *mut Self {
+        unsafe { *this = (*src).copied() };
+        this
     }
 }
 
@@ -607,7 +609,10 @@ impl<K: Ord, V> UnsafeMap<K, (K, V)> {
     pub fn emplace(&mut self, entry: (K, V)) -> (UnsafeBidirectionalIterator<(K, V)>, bool) {
         match self.search(&entry.0) {
             Ok(node) => (UnsafeBidirectionalIterator::Map(node), false),
-            Err(prev) => (UnsafeBidirectionalIterator::Map(self.link_after(prev, entry)), true),
+            Err(prev) => (
+                UnsafeBidirectionalIterator::Map(self.link_after(prev, entry)),
+                true,
+            ),
         }
     }
 
@@ -627,7 +632,9 @@ impl<K: Ord, V> UnsafeMap<K, (K, V)> {
 
     pub fn get(&self, key: &K) -> Option<*mut (K, V)> {
         self.nodes.get(&UnsafeMapKey(key)).map(|node| {
-            UnsafeMapNode::value(&**node as *const UnsafeMapNode<(K, V)> as *mut UnsafeMapNode<(K, V)>)
+            UnsafeMapNode::value(
+                &**node as *const UnsafeMapNode<(K, V)> as *mut UnsafeMapNode<(K, V)>,
+            )
         })
     }
 

@@ -15,13 +15,13 @@ pub struct A {
     pub v: i32,
 }
 impl A {
-    pub unsafe fn construct_1(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
+    pub unsafe fn construct_1(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
     }
 }
 impl DefaultConstructibleUnsafe for A {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.v).write(1);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).v).write(1);
     }
 }
 impl Default for A {
@@ -29,7 +29,7 @@ impl Default for A {
         unsafe {
             {
                 let mut __v: A = <A>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }
@@ -41,8 +41,8 @@ pub struct B {
     pub v: i32,
 }
 impl DefaultConstructibleUnsafe for B {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.v).write(2);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).v).write(2);
     }
 }
 impl Default for B {
@@ -50,7 +50,7 @@ impl Default for B {
         unsafe {
             {
                 let mut __v: B = <B>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             }
         }
@@ -73,8 +73,8 @@ pub struct NoDefault {
     pub v: i32,
 }
 impl NoDefault {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
     }
 }
 pub unsafe fn used_0(mut x: A) -> i32 {
@@ -106,11 +106,11 @@ pub struct S_NoDefault_ {
     pub v: i32,
 }
 impl S_NoDefault_ {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.v).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
     }
-    pub unsafe fn get(&self, mut t: NoDefault) -> i32 {
-        return ((self.v) + (t.v));
+    pub unsafe fn get(this: *const Self, mut t: NoDefault) -> i32 {
+        return (((*this).v) + (t.v));
     }
 }
 pub fn main() {
@@ -124,7 +124,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_0({
                 let mut __v: A = <A>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             })
         }) == (1))
@@ -133,7 +133,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_0({
                 let mut __v: A = <A>::zero_init();
-                A::construct_1(&mut __v, 5);
+                A::construct_1(&raw mut __v, 5);
                 __v
             })
         }) == (5))
@@ -142,7 +142,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             used_1({
                 let mut __v: B = <B>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
                 __v
             })
         }) == (2))
@@ -152,7 +152,7 @@ unsafe fn main_0() -> i32 {
             scaled_2(
                 {
                     let mut __v: A = <A>::zero_init();
-                    A::construct_1(&mut __v, 3);
+                    A::construct_1(&raw mut __v, 3);
                     __v
                 },
                 (::std::mem::size_of::<A>() as i32),
@@ -164,7 +164,7 @@ unsafe fn main_0() -> i32 {
             scaled_2(
                 {
                     let mut __v: A = <A>::zero_init();
-                    A::construct_1(&mut __v, 3);
+                    A::construct_1(&raw mut __v, 3);
                     __v
                 },
                 2,
@@ -175,7 +175,7 @@ unsafe fn main_0() -> i32 {
         ((unsafe {
             always_given_3({
                 let mut __v: NoDefault = <NoDefault>::zero_init();
-                NoDefault::construct(&mut __v, 3);
+                NoDefault::construct(&raw mut __v, 3);
                 __v
             })
         }) == (3))
@@ -183,9 +183,9 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(s, S_NoDefault_(1));
     assert!(
         ((unsafe {
-            S_NoDefault_::get(&s, {
+            S_NoDefault_::get(&raw const s, {
                 let mut __v: NoDefault = <NoDefault>::zero_init();
-                NoDefault::construct(&mut __v, 4);
+                NoDefault::construct(&raw mut __v, 4);
                 __v
             })
         }) == (5))

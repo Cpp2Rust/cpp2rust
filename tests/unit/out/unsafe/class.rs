@@ -22,31 +22,31 @@ pub struct Pair {
     pub second: i32,
 }
 impl Pair {
-    pub unsafe fn NOP(&mut self) {}
-    pub unsafe fn GetFirst(&self) -> i32 {
-        return self.first;
+    pub unsafe fn NOP(this: *mut Self) {}
+    pub unsafe fn GetFirst(this: *const Self) -> i32 {
+        return (*this).first;
     }
-    pub unsafe fn GetSecond(&self) -> i32 {
-        return self.second;
+    pub unsafe fn GetSecond(this: *const Self) -> i32 {
+        return (*this).second;
     }
-    pub unsafe fn Set(&mut self, field: *mut i32, mut new_val: i32) -> i32 {
-        (unsafe { Pair::NOP(self) });
+    pub unsafe fn Set(this: *mut Self, field: *mut i32, mut new_val: i32) -> i32 {
+        (unsafe { Pair::NOP(this) });
         let mut old_val: i32 = (*field);
         (*field) = new_val;
         return old_val;
     }
-    pub unsafe fn SetFirst(&mut self, mut new_first: i32) -> i32 {
-        return ((unsafe { Pair::GetFirst(self) })
+    pub unsafe fn SetFirst(this: *mut Self, mut new_first: i32) -> i32 {
+        return ((unsafe { Pair::GetFirst((this).cast_const()) })
             + (unsafe {
-                let _field: *mut i32 = &mut self.first;
-                Pair::Set(self, _field, new_first)
+                let _field: *mut i32 = &mut (*this).first;
+                Pair::Set(this, _field, new_first)
             }));
     }
-    pub unsafe fn SetSecond(&mut self, mut new_second: i32) -> i32 {
-        return ((unsafe { Pair::GetSecond(self) })
+    pub unsafe fn SetSecond(this: *mut Self, mut new_second: i32) -> i32 {
+        return ((unsafe { Pair::GetSecond((this).cast_const()) })
             + (unsafe {
-                let _field: *mut i32 = &mut self.second;
-                Pair::Set(self, _field, new_second)
+                let _field: *mut i32 = &mut (*this).second;
+                Pair::Set(this, _field, new_second)
             }));
     }
 }
@@ -66,9 +66,9 @@ pub struct Route {
     pub cost: f64,
 }
 impl Route {
-    pub unsafe fn SetCost(&mut self, mut new_cost: f64) -> f64 {
-        let mut old_cost: f64 = self.cost;
-        self.cost = new_cost;
+    pub unsafe fn SetCost(this: *mut Self, mut new_cost: f64) -> f64 {
+        let mut old_cost: f64 = (*this).cost;
+        (*this).cost = new_cost;
         return old_cost;
     }
 }
@@ -88,13 +88,13 @@ pub struct Counter {
     pub calls: i32,
 }
 impl Counter {
-    pub unsafe fn Get(&self) -> i32 {
-        (*(&raw const self.calls).cast_mut()).prefix_inc();
-        return self.v;
+    pub unsafe fn Get(this: *const Self) -> i32 {
+        (*(&raw const (*this).calls).cast_mut()).prefix_inc();
+        return (*this).v;
     }
-    pub unsafe fn operator_eq(&self, o: *const Counter) -> bool {
-        (*(&raw const self.calls).cast_mut()).prefix_inc();
-        return ((self.v) == ((*o).v));
+    pub unsafe fn operator_eq(this: *const Self, o: *const Counter) -> bool {
+        (*(&raw const (*this).calls).cast_mut()).prefix_inc();
+        return (((*this).v) == ((*o).v));
     }
 }
 impl std::cmp::PartialEq for Counter {
@@ -118,25 +118,25 @@ pub struct Tally {
     pub calls: i32,
 }
 impl Tally {
-    pub unsafe fn SameNameBetweenConstAndNonConst_1(&mut self) -> i32 {
-        self.calls += 1;
+    pub unsafe fn SameNameBetweenConstAndNonConst_1(this: *mut Self) -> i32 {
+        (*this).calls += 1;
         return 1;
     }
-    pub unsafe fn SameNameBetweenConstAndNonConst_2(&self) -> i32 {
-        (*(&raw const self.calls).cast_mut()) += 10;
+    pub unsafe fn SameNameBetweenConstAndNonConst_2(this: *const Self) -> i32 {
+        (*(&raw const (*this).calls).cast_mut()) += 10;
         return 2;
     }
 }
 pub unsafe fn RandomRoute_0(route: *mut Route) -> i32 {
     if ((((*route).path.first) % (2)) != 0) {
         return (unsafe {
-            let _new_first: i32 = (unsafe { Pair::SetSecond(&mut (*route).path, 10) });
-            Pair::SetFirst(&mut (*route).path, _new_first)
+            let _new_first: i32 = (unsafe { Pair::SetSecond(&raw mut (*route).path, 10) });
+            Pair::SetFirst(&raw mut (*route).path, _new_first)
         });
     } else {
         return (unsafe {
-            let _new_second: i32 = (unsafe { Pair::SetFirst(&mut (*route).path, -10_i32) });
-            Pair::SetSecond(&mut (*route).path, _new_second)
+            let _new_second: i32 = (unsafe { Pair::SetFirst(&raw mut (*route).path, -10_i32) });
+            Pair::SetSecond(&raw mut (*route).path, _new_second)
         });
     }
     panic!("ub: non-void function does not return a value")
@@ -164,8 +164,8 @@ unsafe fn main_0() -> i32 {
     };
     let mut old_cost: f64 = (unsafe {
         Route::SetCost(
-            &mut route1,
-            (unsafe { Route::SetCost(&mut route2, 15_f64) }),
+            &raw mut route1,
+            (unsafe { Route::SetCost(&raw mut route2, 15_f64) }),
         )
     });
     assert!(
@@ -177,19 +177,19 @@ unsafe fn main_0() -> i32 {
     let mut c1: Counter = Counter { v: 3, calls: 0 };
     let c2: Counter = Counter { v: 3, calls: 0 };
     let mut pc: *const Counter = (&mut c1 as *mut Counter).cast_const();
-    assert!(((unsafe { Counter::Get(&c1,) }) == (3)));
-    assert!(((unsafe { Counter::Get(&c2,) }) == (3)));
-    assert!(((unsafe { Counter::Get(&(*pc),) }) == (3)));
-    assert!((unsafe { Counter::operator_eq(&c1, &c2,) }));
-    assert!((unsafe { Counter::operator_eq(&c2, &c1,) }));
+    assert!(((unsafe { Counter::Get(&raw const c1,) }) == (3)));
+    assert!(((unsafe { Counter::Get(&raw const c2,) }) == (3)));
+    assert!(((unsafe { Counter::Get(&raw const (*pc),) }) == (3)));
+    assert!((unsafe { Counter::operator_eq(&raw const c1, &c2,) }));
+    assert!((unsafe { Counter::operator_eq(&raw const c2, &c1,) }));
     assert!(((c1.calls) == (3)));
     assert!(((c2.calls) == (2)));
     let mut t: Tally = Tally { calls: 0 };
     let ct: Tally = Tally { calls: 0 };
     let rt: *const Tally = &t;
-    assert!(((unsafe { Tally::SameNameBetweenConstAndNonConst_1(&mut t,) }) == (1)));
-    assert!(((unsafe { Tally::SameNameBetweenConstAndNonConst_2(&ct,) }) == (2)));
-    assert!(((unsafe { Tally::SameNameBetweenConstAndNonConst_2(&(*rt),) }) == (2)));
+    assert!(((unsafe { Tally::SameNameBetweenConstAndNonConst_1(&raw mut t,) }) == (1)));
+    assert!(((unsafe { Tally::SameNameBetweenConstAndNonConst_2(&raw const ct,) }) == (2)));
+    assert!(((unsafe { Tally::SameNameBetweenConstAndNonConst_2(&raw const (*rt),) }) == (2)));
     assert!(((t.calls) == (11)));
     assert!(((ct.calls) == (10)));
     return 0;

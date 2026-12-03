@@ -15,22 +15,22 @@ pub struct Movable {
     pub y: i32,
 }
 impl Movable {
-    pub unsafe fn construct(&mut self, mut x: i32, mut y: i32) {
-        (&raw mut self.x).write(x);
-        (&raw mut self.y).write(y);
+    pub unsafe fn construct(this: *mut Self, mut x: i32, mut y: i32) {
+        (&raw mut (*this).x).write(x);
+        (&raw mut (*this).y).write(y);
     }
 }
 impl CopyConstructibleUnsafe for Movable {
-    unsafe fn copy_constructor(&mut self, other: *const Movable) {
-        (&raw mut self.x).write((*other).x);
-        (&raw mut self.y).write((*other).y);
+    unsafe fn copy_constructor(this: *mut Self, other: *const Movable) {
+        (&raw mut (*this).x).write((*other).x);
+        (&raw mut (*this).y).write((*other).y);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 impl MoveConstructibleUnsafe for Movable {
-    unsafe fn move_constructor(&mut self, other: *mut Movable) {
-        (&raw mut self.x).write((*other).x);
-        (&raw mut self.y).write((*other).y);
+    unsafe fn move_constructor(this: *mut Self, other: *mut Movable) {
+        (&raw mut (*this).x).write((*other).x);
+        (&raw mut (*this).y).write((*other).y);
         (*other).x = 0;
         (*other).y = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
@@ -54,18 +54,18 @@ pub struct Holder {
     pub ys: Vec<i32>,
 }
 impl Holder {
-    pub unsafe fn extract(&mut self, __return: *mut Holder) {
+    pub unsafe fn extract(this: *mut Self, __return: *mut Holder) {
         __return.write(Holder {
-            xs: std::mem::take(&mut self.xs),
-            ys: std::mem::take(&mut self.ys),
+            xs: std::mem::take(&mut (*this).xs),
+            ys: std::mem::take(&mut (*this).ys),
         });
         return;
     }
 }
 impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.xs).write(Vec::new());
-        (&raw mut self.ys).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).xs).write(Vec::new());
+        (&raw mut (*this).ys).write(Vec::new());
     }
 }
 pub fn main() {
@@ -78,7 +78,7 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(m, Movable(3, 4));
     let mut __decomp_2: Movable = {
         let mut __v: Movable = <Movable>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut __v, Moved(&mut m));
+        ConstructFromUnsafe::construct_from(&raw mut __v, Moved(&mut m));
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
@@ -93,7 +93,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut __decomp_3: Holder = {
         let mut __v: Holder = <Holder>::zero_init();
-        (unsafe { Holder::extract(&mut h, &mut __v) });
+        (unsafe { Holder::extract(&raw mut h, &raw mut __v) });
         __v
     };
     assert!(((__decomp_3.xs.len()) == (3_usize)));

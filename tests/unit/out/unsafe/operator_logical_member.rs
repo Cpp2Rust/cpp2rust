@@ -21,14 +21,14 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_not(&self) -> bool {
-        return ((self.v) == (0));
+    pub unsafe fn operator_not(this: *const Self) -> bool {
+        return (((*this).v) == (0));
     }
-    pub unsafe fn operator_and(&self, o: *const S) -> bool {
-        return ((self.v) != (0)) && (((*o).v) != (0));
+    pub unsafe fn operator_and(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) != (0)) && (((*o).v) != (0));
     }
-    pub unsafe fn operator_or(&self, o: *const S) -> bool {
-        return ((self.v) != (0)) || (((*o).v) != (0));
+    pub unsafe fn operator_or(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) != (0)) || (((*o).v) != (0));
     }
 }
 pub fn main() {
@@ -40,20 +40,20 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut t: S = S { v: 1 };
     let mut f: S = S { v: 0 };
-    assert!((unsafe { S::operator_not(&f,) }));
-    assert!(!(unsafe { S::operator_not(&t,) }));
+    assert!((unsafe { S::operator_not(&raw const f,) }));
+    assert!(!(unsafe { S::operator_not(&raw const t,) }));
     assert!(
         (unsafe {
             let _o: *const S = &t;
-            S::operator_and(&t, _o)
+            S::operator_and(&raw const t, _o)
         })
     );
-    assert!(!(unsafe { S::operator_and(&t, &f,) }));
-    assert!((unsafe { S::operator_or(&t, &f,) }));
+    assert!(!(unsafe { S::operator_and(&raw const t, &f,) }));
+    assert!((unsafe { S::operator_or(&raw const t, &f,) }));
     assert!(
         !(unsafe {
             let _o: *const S = &f;
-            S::operator_or(&f, _o)
+            S::operator_or(&raw const f, _o)
         })
     );
     return 0;

@@ -7,7 +7,9 @@ use std::marker::PhantomData;
 
 use std::rc::Rc;
 
-use crate::{ByteRepr, MapNode, PostfixDec, PostfixInc, PrefixDec, PrefixInc, Ptr, UnsafeMapNode, Value};
+use crate::{
+    ByteRepr, MapNode, PostfixDec, PostfixInc, PrefixDec, PrefixInc, Ptr, UnsafeMapNode, Value,
+};
 
 pub trait CppIterator<T>: Clone {
     fn iter_deref(&self) -> Ptr<T>;
@@ -42,9 +44,7 @@ pub trait UnsafeCppBidirectionalIterator<T>: UnsafeCppInputIterator<T> {
     fn iter_post_dec(&mut self) -> Self;
 }
 
-pub trait UnsafeCppRandomAccessIterator<T>:
-    UnsafeCppBidirectionalIterator<T> + PartialOrd
-{
+pub trait UnsafeCppRandomAccessIterator<T>: UnsafeCppBidirectionalIterator<T> + PartialOrd {
     fn iter_add(&self, n: isize) -> Self;
     fn iter_add_assign(&mut self, n: isize) -> Self;
     fn iter_distance(&self, from: &Self) -> isize;

@@ -24,14 +24,14 @@ pub struct Buffer {
     pub size: i32,
 }
 impl Buffer {
-    pub unsafe fn construct(&mut self, mut size: i32) {
-        (&raw mut self.data).write([0_i32; 4]);
-        (&raw mut self.size).write(size);
+    pub unsafe fn construct(this: *mut Self, mut size: i32) {
+        (&raw mut (*this).data).write([0_i32; 4]);
+        (&raw mut (*this).size).write(size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    self.data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
+                    (*this).data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
                 }
                 i.prefix_inc();
             }
@@ -40,19 +40,19 @@ impl Buffer {
     }
 }
 impl DestructibleUnsafe for Buffer {
-    unsafe fn destroy(&mut self) {
+    unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
     }
 }
 impl CopyConstructibleUnsafe for Buffer {
-    unsafe fn copy_constructor(&mut self, o: *const Buffer) {
-        (&raw mut self.data).write([0_i32; 4]);
-        (&raw mut self.size).write((*o).size);
+    unsafe fn copy_constructor(this: *mut Self, o: *const Buffer) {
+        (&raw mut (*this).data).write([0_i32; 4]);
+        (&raw mut (*this).size).write((*o).size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    self.data[(i) as usize] = (*o).data[(i) as usize];
+                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
                 }
                 i.prefix_inc();
             }
@@ -62,22 +62,22 @@ impl CopyConstructibleUnsafe for Buffer {
     }
 }
 impl CopyAssignableUnsafe for Buffer {
-    unsafe fn copy_assign(&mut self, o: *const Buffer) -> *mut Buffer {
-        if (((self as *mut Buffer).cast_const()) == (o)) {
-            return &mut (*(self as *mut Buffer));
+    unsafe fn copy_assign(this: *mut Self, o: *const Buffer) -> *mut Buffer {
+        if (((this).cast_const()) == (o)) {
+            return &mut (*this);
         }
-        self.size = (*o).size;
+        (*this).size = (*o).size;
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    self.data[(i) as usize] = (*o).data[(i) as usize];
+                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
                 }
                 i.prefix_inc();
             }
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
-        return &mut (*(self as *mut Buffer));
+        return &mut (*this);
     }
 }
 pub unsafe fn sum_2(b: *const Buffer) -> i32 {

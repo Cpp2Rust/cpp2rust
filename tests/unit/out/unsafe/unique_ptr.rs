@@ -20,8 +20,8 @@ pub struct SafePointer {
     pub ptr: Option<Box<i32>>,
 }
 impl SafePointer {
-    pub unsafe fn inc(&mut self) {
-        (*self
+    pub unsafe fn inc(this: *mut Self) {
+        (*(*this)
             .ptr
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
@@ -29,8 +29,8 @@ impl SafePointer {
     }
 }
 impl DefaultConstructibleUnsafe for SafePointer {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.ptr).write(None);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).ptr).write(None);
     }
 }
 #[repr(C)]
@@ -49,9 +49,9 @@ pub struct Pair {
     pub y: i32,
 }
 impl Pair {
-    pub unsafe fn inc(&mut self, mut k: i32) {
-        self.x += k;
-        self.y += k;
+    pub unsafe fn inc(this: *mut Self, mut k: i32) {
+        (*this).x += k;
+        (*this).y += k;
     }
 }
 pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) {
@@ -79,14 +79,14 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
     };
     (unsafe {
         SafePointer::inc(
-            &mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
+            &raw mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
                 v as *const SafePointer as *mut SafePointer
             })),
         )
     });
     (unsafe {
         SafePointer::inc(
-            &mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
+            &raw mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
                 v as *const SafePointer as *mut SafePointer
             })),
         )
@@ -114,7 +114,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) 
     }));
     (unsafe {
         Pair::inc(
-            &mut (*pair
+            &raw mut (*pair
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair)),
             10,
@@ -226,7 +226,7 @@ pub unsafe fn RndStuff_2() {
                 assert!((((*p3_0.offset((i) as isize)).y) == (2)));
                 (unsafe {
                     Pair::inc(
-                        &mut (*x3
+                        &raw mut (*x3
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
                             .add((i as usize))),
@@ -270,7 +270,7 @@ pub unsafe fn RndStuff_2() {
                 assert!((((*p3_1.offset((i) as isize)).y) == (-2_i32)));
                 (unsafe {
                     Pair::inc(
-                        &mut (*x3
+                        &raw mut (*x3
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
                             .add((i as usize))),

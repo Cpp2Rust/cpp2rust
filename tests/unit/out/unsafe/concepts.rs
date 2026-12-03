@@ -24,7 +24,7 @@ const _: () = assert!(
 )]
 pub struct Sized {}
 impl Sized {
-    pub unsafe fn size(&mut self) -> i32 {
+    pub unsafe fn size(this: *mut Self) -> i32 {
         return 4;
     }
 }

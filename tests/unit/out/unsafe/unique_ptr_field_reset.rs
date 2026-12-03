@@ -35,10 +35,10 @@ pub struct Holder {
     pub n: i32,
 }
 impl Holder {
-    pub unsafe fn set(&mut self, mut p: *mut Data) {
+    pub unsafe fn set(this: *mut Self, mut p: *mut Data) {
         {
             let _a0: *mut Data = p;
-            self.data = if _a0.is_null() {
+            (*this).data = if _a0.is_null() {
                 None
             } else {
                 Some(Box::from_raw(_a0))
@@ -47,9 +47,9 @@ impl Holder {
     }
 }
 impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.data).write(None);
-        (&raw mut self.n).write(0_i32);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).data).write(None);
+        (&raw mut (*this).n).write(0_i32);
     }
 }
 pub fn main() {
@@ -77,7 +77,12 @@ unsafe fn main_0() -> i32 {
             .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
         .v) == (3))
     );
-    (unsafe { Holder::set(&mut h, (Box::leak(Box::new(Data { v: 4 })) as *mut Data)) });
+    (unsafe {
+        Holder::set(
+            &raw mut h,
+            (Box::leak(Box::new(Data { v: 4 })) as *mut Data),
+        )
+    });
     assert!(
         (((*(*hp)
             .data

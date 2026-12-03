@@ -45,13 +45,13 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub unsafe fn inc(&mut self) {
-        self.n.prefix_inc();
+    pub unsafe fn inc(this: *mut Self) {
+        (*this).n.prefix_inc();
     }
 }
 impl DefaultConstructibleUnsafe for Counter {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.n).write(0);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).n).write(0);
     }
 }
 impl Default for Counter {
@@ -122,7 +122,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { set_0((&mut field_addr.b as *mut i32), 7) });
     assert!(((field_addr.b) == (7)));
     object_unsafe!(counter, Counter);
-    (unsafe { Counter::inc(&mut counter) });
+    (unsafe { Counter::inc(&raw mut counter) });
     assert!(((counter.n) == (1)));
     return 0;
 }

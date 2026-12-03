@@ -22,17 +22,17 @@ pub struct Pair {
     pub y: i32,
 }
 impl Pair {
-    pub unsafe fn operator_lt(&mut self, other: *const Pair) -> bool {
-        return ((self.x) < ((*other).x))
-            || (((self.x) == ((*other).x)) && ((self.y) < ((*other).y)));
+    pub unsafe fn operator_lt(this: *mut Self, other: *const Pair) -> bool {
+        return (((*this).x) < ((*other).x))
+            || ((((*this).x) == ((*other).x)) && (((*this).y) < ((*other).y)));
     }
 }
 impl std::cmp::Ord for Pair {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
-            if Pair::operator_lt(&mut *(&raw const *self).cast_mut(), other as *const Pair) {
+            if Pair::operator_lt((&raw const *self).cast_mut(), other as *const Pair) {
                 std::cmp::Ordering::Less
-            } else if Pair::operator_lt(&mut *(&raw const *other).cast_mut(), self as *const Pair) {
+            } else if Pair::operator_lt((&raw const *other).cast_mut(), self as *const Pair) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -48,8 +48,8 @@ impl std::cmp::PartialOrd for Pair {
 impl std::cmp::PartialEq for Pair {
     fn eq(&self, other: &Self) -> bool {
         unsafe {
-            !(Pair::operator_lt(&mut *(&raw const *self).cast_mut(), other as *const Pair))
-                && !(Pair::operator_lt(&mut *(&raw const *other).cast_mut(), self as *const Pair))
+            !(Pair::operator_lt((&raw const *self).cast_mut(), other as *const Pair))
+                && !(Pair::operator_lt((&raw const *other).cast_mut(), self as *const Pair))
         }
     }
 }
@@ -63,7 +63,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut pair1: Pair = Pair { x: 1, y: 2 };
     let mut pair2: Pair = Pair { x: 1, y: 3 };
-    assert!((unsafe { Pair::operator_lt(&mut pair1, &pair2,) }));
+    assert!((unsafe { Pair::operator_lt(&raw mut pair1, &pair2,) }));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

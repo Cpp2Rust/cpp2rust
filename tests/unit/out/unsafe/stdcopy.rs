@@ -23,8 +23,8 @@ pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub unsafe fn construct(&mut self, mut v: i32) {
-        (&raw mut self.value).write(v);
+    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).value).write(v);
     }
 }
 pub fn main() {
@@ -63,7 +63,7 @@ unsafe fn main_0() -> i32 {
     let mut constructed: Vec<Degrees> = {
         let mut __tmp_3: Degrees = <Degrees>::zero_init();
         match (({
-            Degrees::construct(&mut __tmp_3, 0);
+            Degrees::construct(&raw mut __tmp_3, 0);
             &mut __tmp_3
         } as *const Degrees),)
         {

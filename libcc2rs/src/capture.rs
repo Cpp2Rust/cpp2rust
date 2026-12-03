@@ -39,7 +39,7 @@ pub trait Destructible: Sized {
 pub trait DestructibleUnsafe: Sized {
     /// # Safety
     /// `self` must be a live value.
-    unsafe fn destroy(&mut self);
+    unsafe fn destroy(this: *mut Self);
 }
 
 pub trait TriviallyDestructible: Destructible {}
@@ -55,8 +55,8 @@ impl<T: FnSig> Destructible for FnPtr<T> {
 impl<T: FnSig> TriviallyDestructible for FnPtr<T> {}
 
 impl<T: FnSig> DestructibleUnsafe for FnPtr<T> {
-    unsafe fn destroy(&mut self) {
-        FnPtr::destroy(self)
+    unsafe fn destroy(this: *mut Self) {
+        unsafe { FnPtr::destroy(&*this) }
     }
 }
 
@@ -74,9 +74,10 @@ impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
 impl<T: TriviallyDestructible + ByteRepr> TriviallyDestructible for Box<[T]> {}
 
 impl<T: DestructibleUnsafe, const N: usize> DestructibleUnsafe for [T; N] {
-    unsafe fn destroy(&mut self) {
-        for elem in self.iter_mut().rev() {
-            unsafe { DestructibleUnsafe::destroy(elem) }
+    unsafe fn destroy(this: *mut Self) {
+        let elems = this as *mut T;
+        for i in (0..N).rev() {
+            unsafe { DestructibleUnsafe::destroy(elems.add(i)) }
         }
     }
 }
@@ -227,7 +228,7 @@ impl<S: FnSig> CopyLambdaUnsafe<FnPtr<S>> for &&&CaptureUnsafe<FnPtr<S>> {
     unsafe fn copy_capture(&self) -> FnPtr<S> {
         let mut dst = std::mem::MaybeUninit::<FnPtr<S>>::uninit();
         unsafe {
-            (*dst.as_mut_ptr()).copy_constructor(self.0);
+            CopyConstructibleUnsafe::copy_constructor(dst.as_mut_ptr(), self.0);
             dst.assume_init()
         }
     }
@@ -251,7 +252,7 @@ impl<T: CopyConstructibleUnsafe> CopyCtorUnsafe<T> for &CaptureUnsafe<T> {
     unsafe fn copy_capture(&self) -> T {
         let mut dst = std::mem::MaybeUninit::<T>::uninit();
         unsafe {
-            (*dst.as_mut_ptr()).copy_constructor(self.0);
+            T::copy_constructor(dst.as_mut_ptr(), self.0);
             dst.assume_init()
         }
     }
@@ -275,7 +276,7 @@ impl<T: MoveConstructibleUnsafe> MoveWithCtorUnsafe<T> for &&CaptureUnsafe<T> {
     unsafe fn move_capture(&self) -> T {
         let mut dst = std::mem::MaybeUninit::<T>::uninit();
         unsafe {
-            (*dst.as_mut_ptr()).move_constructor(self.0);
+            T::move_constructor(dst.as_mut_ptr(), self.0);
             dst.assume_init()
         }
     }

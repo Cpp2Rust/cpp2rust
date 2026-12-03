@@ -23,12 +23,12 @@ pub struct Element {
     pub value: i64,
 }
 impl DestructibleUnsafe for Element {
-    unsafe fn destroy(&mut self) {
+    unsafe fn destroy(this: *mut Self) {
         (unsafe {
             libc::printf(
                 c"%ld:%ld ".as_ptr() as *const libc::c_char,
-                (self.id),
-                (self.value),
+                ((*this).id),
+                ((*this).value),
             )
         });
     }
@@ -62,7 +62,7 @@ unsafe fn main_0() -> i32 {
                 / ::std::mem::size_of::<Element>())
                 .rev()
             {
-                DestructibleUnsafe::destroy(&mut *__p.add(__i));
+                DestructibleUnsafe::destroy(__p.add(__i));
             }
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,

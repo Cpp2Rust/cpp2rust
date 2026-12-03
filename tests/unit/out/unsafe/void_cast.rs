@@ -24,8 +24,8 @@ pub struct NonTrivial {
     pub data: Vec<i32>,
 }
 impl DefaultConstructibleUnsafe for NonTrivial {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.data).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).data).write(Vec::new());
     }
 }
 pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}
@@ -64,8 +64,8 @@ pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }
 impl DefaultConstructibleUnsafe for NonCopyable {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.value).write(None);
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).value).write(None);
     }
 }
 pub unsafe fn unused_noncopyable_param_5(x: *const NonCopyable) {}

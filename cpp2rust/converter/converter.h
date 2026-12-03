@@ -244,7 +244,7 @@ public:
 
   virtual std::string GetUFCSName(const clang::CXXMethodDecl *method) const;
 
-  virtual bool ThisIsRustPtr() const { return false; }
+  virtual bool ThisIsRustPtr() const;
 
   void ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl);
   // The object that decl constructs, before its body runs.

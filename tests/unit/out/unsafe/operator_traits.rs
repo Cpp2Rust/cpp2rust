@@ -21,8 +21,8 @@ pub struct Lt {
     pub v: i32,
 }
 impl Lt {
-    pub unsafe fn operator_lt(&self, o: *const Lt) -> bool {
-        return ((self.v) < ((*o).v));
+    pub unsafe fn operator_lt(this: *const Self, o: *const Lt) -> bool {
+        return (((*this).v) < ((*o).v));
     }
 }
 impl std::cmp::Ord for Lt {
@@ -67,8 +67,8 @@ pub struct Eq {
     pub v: i32,
 }
 impl Eq {
-    pub unsafe fn operator_eq(&self, o: *const Eq) -> bool {
-        return ((self.v) == ((*o).v));
+    pub unsafe fn operator_eq(this: *const Self, o: *const Eq) -> bool {
+        return (((*this).v) == ((*o).v));
     }
 }
 impl std::cmp::PartialEq for Eq {
@@ -92,11 +92,11 @@ pub struct Cmp {
     pub v: i32,
 }
 impl Cmp {
-    pub unsafe fn operator_cmp(&self, o: *const Cmp) -> std::cmp::Ordering {
-        return std::cmp::Ord::cmp(&(self.v), &((*o).v));
+    pub unsafe fn operator_cmp(this: *const Self, o: *const Cmp) -> std::cmp::Ordering {
+        return std::cmp::Ord::cmp(&((*this).v), &((*o).v));
     }
-    pub unsafe fn operator_eq(&self, o: *const Cmp) -> bool {
-        return ((self.v) == ((*o).v));
+    pub unsafe fn operator_eq(this: *const Self, o: *const Cmp) -> bool {
+        return (((*this).v) == ((*o).v));
     }
 }
 impl std::cmp::Ord for Cmp {

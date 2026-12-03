@@ -36,8 +36,8 @@ pub struct Holder {
     pub f: Option<unsafe fn(i32) -> i32>,
 }
 impl Holder {
-    pub unsafe fn run(&self, mut x: i32) -> i32 {
-        return (unsafe { (self.f).unwrap()(x) });
+    pub unsafe fn run(this: *const Self, mut x: i32) -> i32 {
+        return (unsafe { ((*this).f).unwrap()(x) });
     }
 }
 pub fn main() {
@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { call_deduced_3(Some(twice_1), 7,) }) == (14)));
     assert!(((unsafe { call_forwarded_4(Some(square_0), 6,) }) == (36)));
     let mut h: Holder = Holder { f: Some(twice_1) };
-    assert!(((unsafe { Holder::run(&h, 8,) }) == (16)));
+    assert!(((unsafe { Holder::run(&raw const h, 8,) }) == (16)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

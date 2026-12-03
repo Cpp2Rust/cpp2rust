@@ -23,15 +23,15 @@ pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,
 }
 impl p2_non_const_conversion_function_Gauge {
-    pub unsafe fn to_i64(&mut self) -> i64 {
-        return (*self.value.prefix_inc());
+    pub unsafe fn to_i64(this: *mut Self) -> i64 {
+        return (*(*this).value.prefix_inc());
     }
 }
 pub unsafe fn test_0() {
     let mut gauge: p2_non_const_conversion_function_Gauge =
         p2_non_const_conversion_function_Gauge { value: 20_i64 };
     let mut converted: i64 =
-        (unsafe { p2_non_const_conversion_function_Gauge::to_i64(&mut gauge) });
+        (unsafe { p2_non_const_conversion_function_Gauge::to_i64(&raw mut gauge) });
     assert!(((converted) == (21_i64)));
     assert!(((gauge.value) == (21_i64)));
 }

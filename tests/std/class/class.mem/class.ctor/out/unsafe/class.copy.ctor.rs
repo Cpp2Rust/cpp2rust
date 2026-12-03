@@ -21,8 +21,8 @@ pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
 }
 impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    pub unsafe fn construct(&mut self, mut value: i32) {
-        (&raw mut self.value).write(value);
+    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value).write(value);
     }
 }
 pub unsafe fn pass_0(
@@ -31,7 +31,7 @@ pub unsafe fn pass_0(
     return {
         let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
             <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init();
-        ConstructFromUnsafe::construct_from(&mut __v, Moved(&mut object));
+        ConstructFromUnsafe::construct_from(&raw mut __v, Moved(&mut object));
         __v
     };
 }
@@ -40,7 +40,7 @@ pub unsafe fn test_1() {
         pass_0({
             let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
                 <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init();
-            p11_defaulted_move_constructor_is_trivial_MoveOnly::construct(&mut __v, 7);
+            p11_defaulted_move_constructor_is_trivial_MoveOnly::construct(&raw mut __v, 7);
             __v
         })
     });

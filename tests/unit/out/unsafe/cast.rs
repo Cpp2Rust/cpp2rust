@@ -73,9 +73,9 @@ pub struct Bag {
     pub items: Vec<i32>,
 }
 impl DefaultConstructibleUnsafe for Bag {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.n).write(0_i32);
-        (&raw mut self.items).write(Vec::new());
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).n).write(0_i32);
+        (&raw mut (*this).items).write(Vec::new());
     }
 }
 pub unsafe fn adjacent_arrays_0() {
