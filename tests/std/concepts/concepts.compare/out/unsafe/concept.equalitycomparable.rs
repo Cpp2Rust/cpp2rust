@@ -266,6 +266,51 @@ pub unsafe fn test_3() {
         ),
     ));
 }
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+pub struct p1_not_equal_only_Code {
+    pub value: i32,
+}
+impl p1_not_equal_only_Code {
+    pub unsafe fn operator_ne(this: *const Self, other: *const p1_not_equal_only_Code) -> bool {
+        return (((*this).value) != ((*other).value));
+    }
+}
+impl NotEqualComparableUnsafe for p1_not_equal_only_Code {
+    comparison_unsafe!(
+        NotEqualComparableUnsafe,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p1_not_equal_only_Code,
+        |__lhs, __rhs| {
+            (unsafe { p1_not_equal_only_Code::operator_ne(&raw const (*__lhs), __rhs) })
+        }
+    );
+}
+const _: () = assert!(!(false), "!std::equality_comparable<Code>");
+pub unsafe fn test_4() {
+    let mut a: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 1 };
+    let mut b: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 2 };
+    assert!((unsafe { p1_not_equal_only_Code::operator_ne(&raw const a, &b,) }));
+    assert!(
+        !(unsafe {
+            let _other: *const p1_not_equal_only_Code = &a;
+            p1_not_equal_only_Code::operator_ne(&raw const a, _other)
+        })
+    );
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -276,6 +321,7 @@ unsafe fn main_0() -> i32 {
     (unsafe { test_1() });
     (unsafe { test_2() });
     (unsafe { test_3() });
+    (unsafe { test_4() });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

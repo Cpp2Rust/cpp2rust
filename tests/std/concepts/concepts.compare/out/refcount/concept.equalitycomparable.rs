@@ -277,6 +277,51 @@ pub fn test_3() {
     assert!((({ (*found.borrow()).iter_deref() }).with(|__s| __s.value) == 2));
     assert!(match (Rc::new(RefCell::new(({ let __tmp_2 : Value<i32 > = Rc::new(RefCell::new(7 )); {let __it: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(lengths .decay() .begin() )); let __last: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(lengths .decay() .end() )); while <RandomAccessIterator<p1_different_types_Meters >  as NotEqualComparable>::is_not_equal( LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters > >>::bind(__it.as_pointer()), LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters > >>::bind(__last.as_pointer()), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( LvalueRef::<Const<p1_different_types_Meters >>::bind(__it.borrow().iter_deref()), LvalueRef::<Const<i32 >>::bind(__tmp_2.as_pointer().clone()), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(lengths .decay() .end() )).as_pointer(),) { (__tmp_1, __tmp_3,) => { Cpp17EqualityComparable::is_equal( LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters > >>::bind((__tmp_1 ).clone()), LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters > >>::bind((__tmp_3 ).clone()), ) } } );
 }
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[byte_size(4)]
+pub struct p1_not_equal_only_Code {
+    #[offset(0)]
+    pub value: i32,
+}
+impl p1_not_equal_only_Code {
+    pub fn operator_ne(this: Ptr<Self>, other: Ptr<p1_not_equal_only_Code>) -> bool {
+        return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
+    }
+}
+impl NotEqualComparable for p1_not_equal_only_Code {
+    comparison!(
+        NotEqualComparable,
+        not_equal,
+        is_not_equal,
+        NotEqualResult = bool,
+        p1_not_equal_only_Code,
+        |__lhs, __rhs| {
+            ({ p1_not_equal_only_Code::operator_ne((__lhs).clone(), (__rhs).clone()) })
+        }
+    );
+}
+const _: () = assert!(!(false), "!std::equality_comparable<Code>");
+pub fn test_4() {
+    let a: Value<p1_not_equal_only_Code> =
+        Rc::new(RefCell::new(p1_not_equal_only_Code { value: 1 }));
+    let b: Value<p1_not_equal_only_Code> =
+        Rc::new(RefCell::new(p1_not_equal_only_Code { value: 2 }));
+    assert!(({ p1_not_equal_only_Code::operator_ne(a.as_pointer(), b.as_pointer(),) }));
+    assert!(!({ p1_not_equal_only_Code::operator_ne(a.as_pointer(), a.as_pointer(),) }));
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -285,6 +330,7 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_2() });
     ({ test_3() });
+    ({ test_4() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {
