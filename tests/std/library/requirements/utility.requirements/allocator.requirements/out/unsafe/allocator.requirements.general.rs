@@ -40,7 +40,7 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
         (&raw mut (*this).id).write(0);
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
+impl Cpp17EqualityComparableUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
@@ -53,6 +53,8 @@ impl WeaklyEqualityComparableWithUnsafe for p16_rebind_member_Alloc_std_pair_con
             operator_eq_0(_a, __rhs)
         });
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,

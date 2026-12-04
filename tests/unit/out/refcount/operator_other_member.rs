@@ -70,13 +70,15 @@ impl S {
         return (this.with(|__s| __s.v) != 0);
     }
 }
-impl WeaklyEqualityComparableWith for S {
+impl Cpp17EqualityComparable for S {
     type EqualResult = bool;
     fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::EqualResult {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ ({ S::to_i32((__lhs).clone()) }) } == { ({ S::to_i32((__rhs).clone()) }) });
     }
+}
+impl WeaklyEqualityComparableWith for S {
     type NotEqualResult = bool;
     fn not_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::NotEqualResult {
         let __lhs = __lhs.as_pointer();

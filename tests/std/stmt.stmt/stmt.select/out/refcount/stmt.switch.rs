@@ -118,9 +118,7 @@ impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsTo
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl WeaklyEqualityComparableWith
-    for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
-{
+impl Cpp17EqualityComparable for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
@@ -142,6 +140,10 @@ impl WeaklyEqualityComparableWith
             })
         });
     }
+}
+impl WeaklyEqualityComparableWith
+    for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,

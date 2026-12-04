@@ -31,7 +31,7 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return this.with(|__s| __s.num);
     }
 }
-impl WeaklyEqualityComparableWith for p38_insert_range_by_conversion_function_Ratio {
+impl Cpp17EqualityComparable for p38_insert_range_by_conversion_function_Ratio {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
@@ -42,6 +42,8 @@ impl WeaklyEqualityComparableWith for p38_insert_range_by_conversion_function_Ra
         return ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) }
             == { ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) }) });
     }
+}
+impl WeaklyEqualityComparableWith for p38_insert_range_by_conversion_function_Ratio {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,

@@ -22,7 +22,7 @@ use std::rc::Rc;
 pub struct X {
     pub v: i32,
 }
-impl WeaklyEqualityComparableWithUnsafe for X {
+impl Cpp17EqualityComparableUnsafe for X {
     type EqualResult = i32;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<X>>,
@@ -35,6 +35,8 @@ impl WeaklyEqualityComparableWithUnsafe for X {
             operator_eq_0(_a, (*__rhs))
         });
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for X {
     type NotEqualResult = i32;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<X>>,
@@ -198,6 +200,17 @@ impl Mixed {
         return if (((*this).v) == ((*o).v)) { 9 } else { 0 };
     }
 }
+impl Cpp17EqualityComparableUnsafe for Mixed {
+    type EqualResult = i32;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<Mixed>>,
+        __rhs: LvalueRefUnsafe<Const<Mixed>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const Mixed);
+        let __rhs = (__rhs.as_ptr() as *const Mixed);
+        return (unsafe { Mixed::operator_eq(&raw const (*__lhs), __rhs) });
+    }
+}
 impl LessThanComparableUnsafe for Mixed {
     type Result = i32;
     unsafe fn less(
@@ -235,7 +248,7 @@ impl MyBool {
         return (*this).value;
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for MyBool {
+impl Cpp17EqualityComparableUnsafe for MyBool {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<MyBool>>,
@@ -246,6 +259,8 @@ impl WeaklyEqualityComparableWithUnsafe for MyBool {
         return (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
             == ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32));
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for MyBool {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<MyBool>>,
@@ -341,6 +356,20 @@ impl ThreeWayComparableUnsafe for MyBool {
 pub struct Boolish {
     pub v: i32,
 }
+impl Cpp17EqualityComparableUnsafe for Boolish {
+    type EqualResult = MyBool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<Boolish>>,
+        __rhs: LvalueRefUnsafe<Const<Boolish>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const Boolish);
+        let __rhs = (__rhs.as_ptr() as *const Boolish);
+        return (unsafe {
+            let _a: Boolish = (*__lhs);
+            operator_eq_6(_a, (*__rhs))
+        });
+    }
+}
 impl LessThanComparableUnsafe for Boolish {
     type Result = MyBool;
     unsafe fn less(
@@ -351,18 +380,18 @@ impl LessThanComparableUnsafe for Boolish {
         let __rhs = (__rhs.as_ptr() as *const Boolish);
         return (unsafe {
             let _a: Boolish = (*__lhs);
-            operator_lt_6(_a, (*__rhs))
+            operator_lt_7(_a, (*__rhs))
         });
     }
 }
-pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub unsafe fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = ZeroInitializationUnsafe::zero_init();
         MyBool::constructor_1(&raw mut __v, ((a.v) == (b.v)));
         __v
     };
 }
-pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub unsafe fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = ZeroInitializationUnsafe::zero_init();
         MyBool::constructor_1(&raw mut __v, ((a.v) < (b.v)));
@@ -393,7 +422,7 @@ impl RefBool {
         return (*this).value;
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for RefBool {
+impl Cpp17EqualityComparableUnsafe for RefBool {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<RefBool>>,
@@ -404,6 +433,8 @@ impl WeaklyEqualityComparableWithUnsafe for RefBool {
         return (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
             == ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32));
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for RefBool {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<RefBool>>,
@@ -509,6 +540,19 @@ pub struct RefInt {
 impl RefInt {
     pub unsafe fn operator_eq(this: *const Self, _a0: *const RefInt) -> *mut RefBool {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8));
+    }
+}
+impl Cpp17EqualityComparableUnsafe for RefInt {
+    type EqualResult = LvalueRefUnsafe<RefBool>;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<RefInt>>,
+        __rhs: LvalueRefUnsafe<Const<RefInt>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const RefInt);
+        let __rhs = (__rhs.as_ptr() as *const RefInt);
+        return LvalueRefUnsafe::bind(
+            &mut (*(unsafe { RefInt::operator_eq(&raw const (*__lhs), __rhs) })),
+        );
     }
 }
 pub fn main() {
@@ -658,7 +702,7 @@ unsafe fn main_0() -> i32 {
             MyBool::to_bool(
                 &(unsafe {
                     let _a: Boolish = b1;
-                    operator_eq_7(_a, Boolish { v: 1 })
+                    operator_eq_6(_a, Boolish { v: 1 })
                 }),
             )
         })
@@ -668,14 +712,14 @@ unsafe fn main_0() -> i32 {
             MyBool::to_bool(
                 &(unsafe {
                     let _a: Boolish = b2;
-                    operator_lt_6(_a, b1)
+                    operator_lt_7(_a, b1)
                 }),
             )
         })
     );
     let mut lt: MyBool = (unsafe {
         let _a: Boolish = b1;
-        operator_lt_6(_a, b2)
+        operator_lt_7(_a, b2)
     });
     assert!(lt.value);
     let mut bs: [Boolish; 3] = [Boolish { v: 3 }, Boolish { v: 1 }, Boolish { v: 2 }];
@@ -734,7 +778,7 @@ unsafe fn main_0() -> i32 {
                     LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__tmp_3),
                 ),
             ) && !ConvertibleToUnsafe::<bool>::convert_value(
-                <RefInt as WeaklyEqualityComparableWithUnsafe<RefInt>>::equal(
+                <RefInt as Cpp17EqualityComparableUnsafe<RefInt>>::equal(
                     LvalueRefUnsafe::<Const<RefInt>>::bind(__it.iter_deref()),
                     LvalueRefUnsafe::<Const<RefInt>>::bind(&ri2),
                 ),

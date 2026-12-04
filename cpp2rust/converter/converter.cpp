@@ -5871,80 +5871,37 @@ bool Converter::ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl) {
 
 void Converter::EmitComparisonTraits(const clang::CXXRecordDecl *decl) {
   ScopedValue no_function(curr_function_, nullptr);
-  auto *context = clang::BlockDecl::Create(
-      ctx_, ctx_.getTranslationUnitDecl(), decl->getLocation());
-  clang::QualType self = ctx_.getCanonicalTagType(decl);
-  auto comparisons =
-      BuildComparisons(context, self, self,
-                       {&kWeaklyEqualityComparableWith, &kLessThanComparable,
-                        &kPartiallyOrderedWith, &kThreeWayComparable});
-  for (const auto *trait : {&kWeaklyEqualityComparableWith,
-                            &kLessThanComparable, &kPartiallyOrderedWith}) {
-    if (comparisons.Has(*trait)) {
-      EmitComparisonTrait(*trait, comparisons);
+  const auto &comparisons = GetRecordComparisons(GetSema(), decl);
+  for (const auto *trait :
+       {&kCpp17EqualityComparable, &kWeaklyEqualityComparableWith,
+        &kLessThanComparable, &kPartiallyOrderedWith}) {
+    if (SatisfiesComparisonTrait(*trait, comparisons.self, comparisons.self)) {
+      EmitComparisonTrait(*trait, comparisons.self);
     }
   }
-  if (auto *three_way = comparisons.exprs.at(clang::BO_Cmp);
+  if (auto *three_way = comparisons.self.exprs.at(clang::BO_Cmp);
       three_way && three_way->isPRValue() &&
       ctx_.CompCategories.lookupInfoForType(three_way->getType()) &&
-      comparisons.Has(kWeaklyEqualityComparableWith) &&
-      comparisons.Has(kPartiallyOrderedWith)) {
-    EmitComparisonTrait(kThreeWayComparable, comparisons);
+      comparisons.self.Has(kWeaklyEqualityComparableWith) &&
+      comparisons.self.Has(kPartiallyOrderedWith)) {
+    EmitComparisonTrait(kThreeWayComparable, comparisons.self);
   }
-  std::initializer_list<const ComparisonTrait *> symmetric = {
-      &kWeaklyEqualityComparableWith, &kPartiallyOrderedWith};
-  for (auto other : GetComparisonOperandTypes(decl)) {
+  clang::QualType self = ctx_.getCanonicalTagType(decl);
+  for (const auto &[other, forward, reverse] : comparisons.others) {
     auto *other_record = other->getAsCXXRecordDecl();
     bool other_emits_reverse =
         other_record && IsUserDefinedDecl(other_record) &&
         llvm::is_contained(GetComparisonOperandTypes(other_record), self);
-    auto forward = BuildComparisons(context, self, other, symmetric);
-    auto reverse = BuildComparisons(context, other, self, symmetric);
-    for (const auto *trait : symmetric) {
-      if (forward.Has(*trait) && reverse.Has(*trait)) {
+    for (const auto *trait : kHeterogeneousComparisonTraits) {
+      if (SatisfiesComparisonTrait(*trait, forward, reverse)) {
         EmitComparisonTrait(*trait, forward);
-        if (!other_emits_reverse) {
-          EmitComparisonTrait(*trait, reverse);
-        }
+      }
+      if (!other_emits_reverse &&
+          SatisfiesComparisonTrait(*trait, reverse, forward)) {
+        EmitComparisonTrait(*trait, reverse);
       }
     }
   }
-}
-
-bool Converter::Comparisons::Has(const ComparisonTrait &trait) const {
-  return llvm::all_of(trait.relations, [&](const ComparisonRelation &relation) {
-    return exprs.at(relation.op) != nullptr;
-  });
-}
-
-Converter::Comparisons Converter::BuildComparisons(
-    clang::BlockDecl *context, clang::QualType lhs, clang::QualType rhs,
-    std::initializer_list<const ComparisonTrait *> traits) {
-  auto loc = context->getCaretLocation();
-  auto operand = [&](llvm::StringRef name, clang::QualType type) {
-    auto reference = ctx_.getLValueReferenceType(type.withConst());
-    return clang::VarDecl::Create(
-        ctx_, context, loc, loc, &ctx_.Idents.get(name), reference,
-        ctx_.getTrivialTypeSourceInfo(reference, loc), clang::SC_None);
-  };
-  Comparisons comparisons{lhs, rhs, operand("__lhs", lhs),
-                          operand("__rhs", rhs), {}};
-  auto refer = [&](clang::VarDecl *var) -> clang::Expr * {
-    return clang::DeclRefExpr::Create(ctx_, {}, {}, var, false, loc,
-                                      var->getType().getNonReferenceType(),
-                                      clang::VK_LValue);
-  };
-  for (const auto *trait : traits) {
-    for (const auto &relation : trait->relations) {
-      if (!comparisons.exprs.contains(relation.op)) {
-        comparisons.exprs.emplace(
-            relation.op,
-            BuildComparison(GetSema(), relation.op, refer(comparisons.lhs),
-                            refer(comparisons.rhs)));
-      }
-    }
-  }
-  return comparisons;
 }
 
 void Converter::EmitComparisonTrait(const ComparisonTrait &trait,

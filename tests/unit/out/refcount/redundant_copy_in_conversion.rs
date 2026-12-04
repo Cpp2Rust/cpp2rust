@@ -17,7 +17,7 @@ pub fn sink_0(it: BidirectionalIterator<(Value<i32>, Value<i32>)>) -> i32 {
     )>>::from(({ (*it.borrow()).clone() }))))
     .as_pointer(),)
     {
-        (__tmp_0,) => ConvertibleTo::<bool>::convert_value(WeaklyEqualityComparableWith::equal(
+        (__tmp_0,) => ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
             LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
                 cit.as_pointer(),
             ),
@@ -65,7 +65,7 @@ fn main_0() -> i32 {
     )>>::from(({ (*end.borrow()).clone() }))))
     .as_pointer(),)
     {
-        (__tmp_3,) => ConvertibleTo::<bool>::convert_value(WeaklyEqualityComparableWith::equal(
+        (__tmp_3,) => ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
             LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
                 const_it.as_pointer(),
             ),
@@ -79,7 +79,7 @@ fn main_0() -> i32 {
         1
     };
     r += ({ sink_0({ (*it0.borrow()).clone() }) });
-    r += if ConvertibleTo::<bool>::convert_value(WeaklyEqualityComparableWith::equal(
+    r += if ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
         LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(end.as_pointer()),
         LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(end.as_pointer()),
     )) {
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
     ));
     assert!(((({ (*const_middle.borrow()).iter_deref() }).read()) == 8_u32));
     assert!(ConvertibleTo::<bool>::convert_value(
-        WeaklyEqualityComparableWith::equal(
+        Cpp17EqualityComparable::equal(
             LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(const_middle.as_pointer()),
             LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(middle.as_pointer()),
         )

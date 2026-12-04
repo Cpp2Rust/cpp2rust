@@ -57,7 +57,7 @@ impl p1_defaulted_three_way_Version {
             && ({ this.with(|__s| __s.minor) } == { _a0.with(|__s| __s.minor) });
     }
 }
-impl WeaklyEqualityComparableWith for p1_defaulted_three_way_Version {
+impl Cpp17EqualityComparable for p1_defaulted_three_way_Version {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<p1_defaulted_three_way_Version>>,
@@ -67,6 +67,8 @@ impl WeaklyEqualityComparableWith for p1_defaulted_three_way_Version {
         let __rhs = __rhs.as_pointer();
         return ({ p1_defaulted_three_way_Version::operator_eq((__lhs).clone(), (__rhs).clone()) });
     }
+}
+impl WeaklyEqualityComparableWith for p1_defaulted_three_way_Version {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<p1_defaulted_three_way_Version>>,
@@ -254,7 +256,7 @@ impl p1_user_written_three_way_Money {
         ));
     }
 }
-impl WeaklyEqualityComparableWith for p1_user_written_three_way_Money {
+impl Cpp17EqualityComparable for p1_user_written_three_way_Money {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<p1_user_written_three_way_Money>>,
@@ -266,6 +268,8 @@ impl WeaklyEqualityComparableWith for p1_user_written_three_way_Money {
             p1_user_written_three_way_Money::operator_eq((__lhs).clone(), (__rhs).clone())
         });
     }
+}
+impl WeaklyEqualityComparableWith for p1_user_written_three_way_Money {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<p1_user_written_three_way_Money>>,
@@ -420,7 +424,7 @@ impl p1_weaker_category_Temperature {
         ));
     }
 }
-impl WeaklyEqualityComparableWith for p1_weaker_category_Temperature {
+impl Cpp17EqualityComparable for p1_weaker_category_Temperature {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<p1_weaker_category_Temperature>>,
@@ -430,6 +434,8 @@ impl WeaklyEqualityComparableWith for p1_weaker_category_Temperature {
         let __rhs = __rhs.as_pointer();
         return ({ p1_weaker_category_Temperature::operator_eq((__lhs).clone(), (__rhs).clone()) });
     }
+}
+impl WeaklyEqualityComparableWith for p1_weaker_category_Temperature {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<p1_weaker_category_Temperature>>,

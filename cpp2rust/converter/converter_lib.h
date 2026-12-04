@@ -18,6 +18,7 @@
 #include <string>
 #include <string_view>
 #include <tuple>
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
@@ -201,10 +202,13 @@ struct ComparisonRelation {
 struct ComparisonTrait {
   RecordTrait trait;
   std::span<const ComparisonRelation> relations;
+  const ComparisonTrait *supertrait = nullptr;
+  bool is_symmetric = false;
 };
 
-inline constexpr ComparisonRelation kEqualityRelations[] = {
-    {clang::BO_EQ, "equal", "EqualResult"},
+inline constexpr ComparisonRelation kEqualRelations[] = {
+    {clang::BO_EQ, "equal", "EqualResult"}};
+inline constexpr ComparisonRelation kNotEqualRelations[] = {
     {clang::BO_NE, "not_equal", "NotEqualResult"}};
 inline constexpr ComparisonRelation kLessThanRelations[] = {
     {clang::BO_LT, "less", "Result"}};
@@ -216,17 +220,24 @@ inline constexpr ComparisonRelation kOrderingRelations[] = {
 inline constexpr ComparisonRelation kThreeWayRelations[] = {
     {clang::BO_Cmp, "three_way", "Category"}};
 
+inline constexpr ComparisonTrait kCpp17EqualityComparable{
+    {nullptr, {"Cpp17EqualityComparable"}, {"Cpp17EqualityComparableUnsafe"}},
+    kEqualRelations};
 inline constexpr ComparisonTrait kWeaklyEqualityComparableWith{
     {nullptr,
      {"WeaklyEqualityComparableWith"},
      {"WeaklyEqualityComparableWithUnsafe"}},
-    kEqualityRelations};
+    kNotEqualRelations,
+    &kCpp17EqualityComparable,
+    true};
 inline constexpr ComparisonTrait kLessThanComparable{
     {nullptr, {"LessThanComparable"}, {"LessThanComparableUnsafe"}},
     kLessThanRelations};
 inline constexpr ComparisonTrait kPartiallyOrderedWith{
     {nullptr, {"PartiallyOrderedWith"}, {"PartiallyOrderedWithUnsafe"}},
-    kOrderingRelations};
+    kOrderingRelations,
+    nullptr,
+    true};
 inline constexpr ComparisonTrait kThreeWayComparable{
     {nullptr, {"ThreeWayComparable"}, {"ThreeWayComparableUnsafe"}},
     kThreeWayRelations};
@@ -238,8 +249,41 @@ const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn);
 std::vector<clang::QualType>
 GetComparisonOperandTypes(const clang::CXXRecordDecl *decl);
 
-clang::Expr *BuildComparison(clang::Sema &sema, clang::BinaryOperatorKind op,
-                             clang::Expr *lhs, clang::Expr *rhs);
+struct Comparisons {
+  clang::QualType lhs_type;
+  clang::QualType rhs_type;
+  clang::VarDecl *lhs;
+  clang::VarDecl *rhs;
+  std::unordered_map<clang::BinaryOperatorKind, clang::Expr *> exprs;
+
+  bool Has(const ComparisonTrait &trait) const;
+};
+
+struct HeterogeneousComparisons {
+  clang::QualType other;
+  Comparisons forward;
+  Comparisons reverse;
+};
+
+struct RecordComparisons {
+  Comparisons self;
+  std::vector<HeterogeneousComparisons> others;
+};
+
+inline constexpr const ComparisonTrait *kHomogeneousComparisonTraits[] = {
+    &kCpp17EqualityComparable, &kWeaklyEqualityComparableWith,
+    &kLessThanComparable, &kPartiallyOrderedWith, &kThreeWayComparable};
+
+inline constexpr const ComparisonTrait *kHeterogeneousComparisonTraits[] = {
+    &kCpp17EqualityComparable, &kWeaklyEqualityComparableWith,
+    &kPartiallyOrderedWith};
+
+bool SatisfiesComparisonTrait(const ComparisonTrait &trait,
+                           const Comparisons &forward,
+                           const Comparisons &reverse);
+
+const RecordComparisons &GetRecordComparisons(clang::Sema &sema,
+                                              const clang::CXXRecordDecl *decl);
 
 // Whether method is a C++ defaulted copy or move member that is translated as
 // a memberwise derive of its trait, rather than from its body.

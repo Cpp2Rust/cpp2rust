@@ -114,6 +114,17 @@ impl Counter {
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
+impl Cpp17EqualityComparable for Counter {
+    type EqualResult = bool;
+    fn equal(
+        __lhs: LvalueRef<Const<Counter>>,
+        __rhs: LvalueRef<Const<Counter>>,
+    ) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ Counter::operator_eq((__lhs).clone(), (__rhs).clone()) });
+    }
+}
 #[derive(
     Copy,
     Clone,

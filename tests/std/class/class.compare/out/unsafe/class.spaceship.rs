@@ -61,7 +61,7 @@ impl p1_memberwise_in_declaration_order_Date {
             && ((((*this).month) == ((*_a0).month)) && (((*this).day) == ((*_a0).day)));
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for p1_memberwise_in_declaration_order_Date {
+impl Cpp17EqualityComparableUnsafe for p1_memberwise_in_declaration_order_Date {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
@@ -73,6 +73,8 @@ impl WeaklyEqualityComparableWithUnsafe for p1_memberwise_in_declaration_order_D
             p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), __rhs)
         });
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for p1_memberwise_in_declaration_order_Date {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
@@ -283,7 +285,7 @@ impl p2_common_comparison_category_Reading {
         return (((*this).sensor) == ((*_a0).sensor)) && (((*this).value) == ((*_a0).value));
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for p2_common_comparison_category_Reading {
+impl Cpp17EqualityComparableUnsafe for p2_common_comparison_category_Reading {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
@@ -295,6 +297,8 @@ impl WeaklyEqualityComparableWithUnsafe for p2_common_comparison_category_Readin
             p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs)
         });
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for p2_common_comparison_category_Reading {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,

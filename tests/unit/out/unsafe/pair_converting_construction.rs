@@ -50,7 +50,7 @@ impl Meters {
         return (*this).value;
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for Meters {
+impl Cpp17EqualityComparableUnsafe for Meters {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<Meters>>,
@@ -61,6 +61,8 @@ impl WeaklyEqualityComparableWithUnsafe for Meters {
         return ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
             == (unsafe { Meters::to_i32(&raw const (*__rhs)) }));
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for Meters {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<Meters>>,

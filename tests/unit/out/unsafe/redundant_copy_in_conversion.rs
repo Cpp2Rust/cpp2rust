@@ -9,7 +9,7 @@ use std::rc::Rc;
 pub unsafe fn sink_0(mut it: UnsafeBidirectionalIterator<(i32, i32)>) -> i32 {
     let mut cit: UnsafeBidirectionalIterator<(i32, i32)> =
         <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone());
-    return if ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
+    return if ConvertibleToUnsafe::<bool>::convert_value(Cpp17EqualityComparableUnsafe::equal(
         LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&cit),
         LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(
             &<UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone()),
@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
     let mut const_it: UnsafeBidirectionalIterator<(i32, i32)> =
         <UnsafeBidirectionalIterator<(i32, i32)>>::from((it0).clone());
     let mut r: i32 =
-        if ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
+        if ConvertibleToUnsafe::<bool>::convert_value(Cpp17EqualityComparableUnsafe::equal(
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&const_it),
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(
                 &<UnsafeBidirectionalIterator<(i32, i32)>>::from((end).clone()),
@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
             1
         };
     r += (unsafe { sink_0((it0).clone()) });
-    r += if ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
+    r += if ConvertibleToUnsafe::<bool>::convert_value(Cpp17EqualityComparableUnsafe::equal(
         LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&end),
         LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&end),
     )) {
@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
         <UnsafeRandomAccessIterator<u32>>::from((middle).clone());
     assert!(((*const_middle.iter_deref()) == (8_u32)));
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
-        WeaklyEqualityComparableWithUnsafe::equal(
+        Cpp17EqualityComparableUnsafe::equal(
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(&const_middle),
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(&middle),
         )

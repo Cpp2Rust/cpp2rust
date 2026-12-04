@@ -23,7 +23,7 @@ pub struct S {
     pub a: i32,
     pub b: i32,
 }
-impl WeaklyEqualityComparableWithUnsafe for S {
+impl Cpp17EqualityComparableUnsafe for S {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<S>>,
@@ -36,6 +36,8 @@ impl WeaklyEqualityComparableWithUnsafe for S {
             operator_eq_0(_x, __rhs)
         });
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for S {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<S>>,

@@ -141,6 +141,20 @@ impl Bag {
         (&raw mut (*this).items).write(Vec::new());
     }
 }
+impl Cpp17EqualityComparableUnsafe for Bag {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<Bag>>,
+        __rhs: LvalueRefUnsafe<Const<Bag>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const Bag);
+        let __rhs = (__rhs.as_ptr() as *const Bag);
+        return (unsafe {
+            let _a: *const Bag = __lhs;
+            operator_eq_4(_a, __rhs)
+        });
+    }
+}
 impl LessThanComparableUnsafe for Bag {
     type Result = bool;
     unsafe fn less(
@@ -151,14 +165,14 @@ impl LessThanComparableUnsafe for Bag {
         let __rhs = (__rhs.as_ptr() as *const Bag);
         return (unsafe {
             let _a: *const Bag = __lhs;
-            operator_lt_4(_a, __rhs)
+            operator_lt_5(_a, __rhs)
         });
     }
 }
-pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
+pub unsafe fn operator_lt_5(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).items.len()) < ((*b).items.len()));
 }
-pub unsafe fn operator_eq_5(a: *const Bag, b: *const Bag) -> bool {
+pub unsafe fn operator_eq_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).items.len()) == ((*b).items.len()));
 }
 pub fn main() {
@@ -512,12 +526,12 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
-        WeaklyEqualityComparableWithUnsafe::equal(
+        Cpp17EqualityComparableUnsafe::equal(
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&{
                 let mut __tmp_7 = { bag_vec.begin() };
                 let mut __tmp_8 = { bag_vec.end() };
                 let mut __it = (__tmp_7).clone();
-                while ConvertibleToUnsafe::<bool>::convert_value( <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_8 ), ), ) && !ConvertibleToUnsafe::<bool>::convert_value( <Bag  as WeaklyEqualityComparableWithUnsafe<Bag >>::equal( LvalueRefUnsafe::<Const<Bag >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<Bag >>::bind(&bags [ ( 1 ) as usize ] ), ), ) { __it.iter_inc(); }
+                while ConvertibleToUnsafe::<bool>::convert_value( <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_8 ), ), ) && !ConvertibleToUnsafe::<bool>::convert_value( <Bag  as Cpp17EqualityComparableUnsafe<Bag >>::equal( LvalueRefUnsafe::<Const<Bag >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<Bag >>::bind(&bags [ ( 1 ) as usize ] ), ), ) { __it.iter_inc(); }
                 __it
             }),
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
@@ -526,7 +540,7 @@ unsafe fn main_0() -> i32 {
         )
     ));
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
-        WeaklyEqualityComparableWithUnsafe::equal(
+        Cpp17EqualityComparableUnsafe::equal(
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&{
                 let mut __tmp_9 = { bag_vec.begin() };
                 let mut __tmp_10 = { bag_vec.end() };
@@ -581,7 +595,7 @@ unsafe fn main_0() -> i32 {
     )) = 0;
     assert!((((*bag_map.find(&bags[(2) as usize]).iter_deref()).1) == (2)));
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
-        WeaklyEqualityComparableWithUnsafe::equal(
+        Cpp17EqualityComparableUnsafe::equal(
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Bag, i32)>>>::bind(
                 &bag_map.find(&bags[(1) as usize])
             ),

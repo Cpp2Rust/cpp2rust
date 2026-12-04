@@ -48,11 +48,7 @@ where
     __out
 }
 
-fn f3<
-    T1: CppInputIterator<T3>,
-    T2: WeaklyEqualityComparableWith<T3>,
-    T3: WeaklyEqualityComparableWith<T2>,
->(
+fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2>>(
     a0: T1,
     a1: T1,
     a2: Ptr<T2>,
@@ -62,7 +58,7 @@ fn f3<
     while ConvertibleTo::<bool>::convert_value(<T1 as WeaklyEqualityComparableWith>::not_equal(
         LvalueRef::<Const<T1>>::bind(__it.as_pointer()),
         LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
-    )) && !ConvertibleTo::<bool>::convert_value(<T3 as WeaklyEqualityComparableWith<T2>>::equal(
+    )) && !ConvertibleTo::<bool>::convert_value(<T3 as Cpp17EqualityComparable<T2>>::equal(
         LvalueRef::<Const<T3>>::bind(__it.borrow().iter_deref()),
         LvalueRef::<Const<T2>>::bind(a2.clone()),
     )) {
@@ -120,16 +116,13 @@ fn f9<T1: Swappable>(a0: Ptr<T1>, a1: Ptr<T1>) {
     Swappable::swap(a0, a1)
 }
 
-fn f10<
-    T1: CppInputIterator<T2>,
-    T2: WeaklyEqualityComparableWith<T2> + TriviallyCopyable + ByteRepr,
->(
+fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + TriviallyCopyable + ByteRepr>(
     a0: T1,
     a1: T1,
 ) -> T1 {
     let __it: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
-    if ConvertibleTo::<bool>::convert_value(<T1 as WeaklyEqualityComparableWith>::equal(
+    if ConvertibleTo::<bool>::convert_value(<T1 as Cpp17EqualityComparable>::equal(
         LvalueRef::<Const<T1>>::bind(__it.as_pointer()),
         LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
     )) {
@@ -141,7 +134,7 @@ fn f10<
             LvalueRef::<Const<T1>>::bind(__it.as_pointer()),
             LvalueRef::<Const<T1>>::bind(__last.as_pointer()),
         )) {
-            if !ConvertibleTo::<bool>::convert_value(<T2 as WeaklyEqualityComparableWith>::equal(
+            if !ConvertibleTo::<bool>::convert_value(<T2 as Cpp17EqualityComparable>::equal(
                 LvalueRef::<Const<T2>>::bind(__write.iter_deref()),
                 LvalueRef::<Const<T2>>::bind(__it.borrow().iter_deref()),
             )) {

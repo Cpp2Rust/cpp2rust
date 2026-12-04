@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
                 LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__tmp_3),
             ),
         ) && !ConvertibleToUnsafe::<bool>::convert_value(
-            <i32 as WeaklyEqualityComparableWithUnsafe<i32>>::equal(
+            <i32 as Cpp17EqualityComparableUnsafe<i32>>::equal(
                 LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),
                 LvalueRefUnsafe::<Const<i32>>::bind(&7),
             ),

@@ -2321,8 +2321,9 @@ private:
 };
 } // namespace
 
-clang::Expr *BuildComparison(clang::Sema &sema, clang::BinaryOperatorKind op,
-                             clang::Expr *lhs, clang::Expr *rhs) {
+static clang::Expr *BuildComparison(clang::Sema &sema,
+                                    clang::BinaryOperatorKind op,
+                                    clang::Expr *lhs, clang::Expr *rhs) {
   TranslationUnitScope tu_scope(sema);
   RuleDecls::Trial trial(sema);
   clang::ExprResult result;
@@ -2336,6 +2337,78 @@ clang::Expr *BuildComparison(clang::Sema &sema, clang::BinaryOperatorKind op,
     instantiations.perform();
   }
   return result.isUsable() && !trial.failed() ? result.get() : nullptr;
+}
+
+bool Comparisons::Has(const ComparisonTrait &trait) const {
+  return llvm::all_of(trait.relations,
+                      [&](const ComparisonRelation &relation) {
+                        return exprs.at(relation.op) != nullptr;
+                      }) &&
+         (!trait.supertrait || Has(*trait.supertrait));
+}
+
+bool SatisfiesComparisonTrait(const ComparisonTrait &trait,
+                           const Comparisons &forward,
+                           const Comparisons &reverse) {
+  return forward.Has(trait) && (!trait.is_symmetric || reverse.Has(trait));
+}
+
+static Comparisons
+BuildComparisons(clang::Sema &sema, clang::BlockDecl *context,
+                 clang::QualType lhs, clang::QualType rhs,
+                 std::span<const ComparisonTrait *const> traits) {
+  auto &ctx = sema.getASTContext();
+  auto loc = context->getCaretLocation();
+  auto operand = [&](llvm::StringRef name, clang::QualType type) {
+    auto reference = ctx.getLValueReferenceType(type.withConst());
+    return clang::VarDecl::Create(
+        ctx, context, loc, loc, &ctx.Idents.get(name), reference,
+        ctx.getTrivialTypeSourceInfo(reference, loc), clang::SC_None);
+  };
+  Comparisons comparisons{lhs, rhs, operand("__lhs", lhs),
+                          operand("__rhs", rhs), {}};
+  auto refer = [&](clang::VarDecl *var) -> clang::Expr * {
+    return clang::DeclRefExpr::Create(ctx, {}, {}, var, false, loc,
+                                      var->getType().getNonReferenceType(),
+                                      clang::VK_LValue);
+  };
+  for (const auto *trait : traits) {
+    for (const auto &relation : trait->relations) {
+      if (!comparisons.exprs.contains(relation.op)) {
+        comparisons.exprs.emplace(
+            relation.op, BuildComparison(sema, relation.op,
+                                         refer(comparisons.lhs),
+                                         refer(comparisons.rhs)));
+      }
+    }
+  }
+  return comparisons;
+}
+
+const RecordComparisons &GetRecordComparisons(clang::Sema &sema,
+                                              const clang::CXXRecordDecl *decl) {
+  static std::unordered_map<const clang::CXXRecordDecl *, RecordComparisons>
+      built;
+  decl = decl->getCanonicalDecl();
+  if (auto it = built.find(decl); it != built.end()) {
+    return it->second;
+  }
+  auto &ctx = sema.getASTContext();
+  auto *context = clang::BlockDecl::Create(ctx, ctx.getTranslationUnitDecl(),
+                                           decl->getLocation());
+  clang::QualType self = ctx.getCanonicalTagType(decl);
+  RecordComparisons comparisons{
+      BuildComparisons(sema, context, self, self, kHomogeneousComparisonTraits),
+      {}};
+  for (auto other : GetComparisonOperandTypes(decl)) {
+    comparisons.others.push_back(
+        {other,
+         BuildComparisons(sema, context, self, other,
+                          kHeterogeneousComparisonTraits),
+         BuildComparisons(sema, context, other, self,
+                          kHeterogeneousComparisonTraits)});
+  }
+  return built.emplace(decl, std::move(comparisons)).first->second;
 }
 
 void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {

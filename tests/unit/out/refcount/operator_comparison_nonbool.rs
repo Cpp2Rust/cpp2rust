@@ -25,7 +25,7 @@ pub struct X {
     #[offset(0)]
     pub v: i32,
 }
-impl WeaklyEqualityComparableWith for X {
+impl Cpp17EqualityComparable for X {
     type EqualResult = i32;
     fn equal(__lhs: LvalueRef<Const<X>>, __rhs: LvalueRef<Const<X>>) -> Self::EqualResult {
         let __lhs = __lhs.as_pointer();
@@ -36,6 +36,8 @@ impl WeaklyEqualityComparableWith for X {
             })
         });
     }
+}
+impl WeaklyEqualityComparableWith for X {
     type NotEqualResult = i32;
     fn not_equal(__lhs: LvalueRef<Const<X>>, __rhs: LvalueRef<Const<X>>) -> Self::NotEqualResult {
         let __lhs = __lhs.as_pointer();
@@ -207,6 +209,14 @@ impl Mixed {
         };
     }
 }
+impl Cpp17EqualityComparable for Mixed {
+    type EqualResult = i32;
+    fn equal(__lhs: LvalueRef<Const<Mixed>>, __rhs: LvalueRef<Const<Mixed>>) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ Mixed::operator_eq((__lhs).clone(), (__rhs).clone()) });
+    }
+}
 impl LessThanComparable for Mixed {
     type Result = i32;
     fn less(__lhs: LvalueRef<Const<Mixed>>, __rhs: LvalueRef<Const<Mixed>>) -> Self::Result {
@@ -244,7 +254,7 @@ impl MyBool {
         return this.with(|__s| __s.value);
     }
 }
-impl WeaklyEqualityComparableWith for MyBool {
+impl Cpp17EqualityComparable for MyBool {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<MyBool>>,
@@ -256,6 +266,8 @@ impl WeaklyEqualityComparableWith for MyBool {
             (({ MyBool::to_bool((__rhs).clone()) }) as i32)
         });
     }
+}
+impl WeaklyEqualityComparableWith for MyBool {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<MyBool>>,
@@ -354,26 +366,41 @@ pub struct Boolish {
     #[offset(0)]
     pub v: i32,
 }
+impl Cpp17EqualityComparable for Boolish {
+    type EqualResult = MyBool;
+    fn equal(
+        __lhs: LvalueRef<Const<Boolish>>,
+        __rhs: LvalueRef<Const<Boolish>>,
+    ) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            operator_eq_6({ (*__lhs.upgrade().deref()) }, {
+                (*__rhs.upgrade().deref())
+            })
+        });
+    }
+}
 impl LessThanComparable for Boolish {
     type Result = MyBool;
     fn less(__lhs: LvalueRef<Const<Boolish>>, __rhs: LvalueRef<Const<Boolish>>) -> Self::Result {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({
-            operator_lt_6({ (*__lhs.upgrade().deref()) }, {
+            operator_lt_7({ (*__lhs.upgrade().deref()) }, {
                 (*__rhs.upgrade().deref())
             })
         });
     }
 }
-pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         MyBool::constructor_1(__v.as_pointer(), (a.v == b.v));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         MyBool::constructor_1(__v.as_pointer(), (a.v < b.v));
@@ -407,7 +434,7 @@ impl RefBool {
         return this.with(|__s| __s.value);
     }
 }
-impl WeaklyEqualityComparableWith for RefBool {
+impl Cpp17EqualityComparable for RefBool {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<RefBool>>,
@@ -419,6 +446,8 @@ impl WeaklyEqualityComparableWith for RefBool {
             (({ RefBool::to_bool((__rhs).clone()) }) as i32)
         });
     }
+}
+impl WeaklyEqualityComparableWith for RefBool {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<RefBool>>,
@@ -532,6 +561,17 @@ impl RefInt {
         return ref_true_8.with(|v| v.as_pointer());
     }
 }
+impl Cpp17EqualityComparable for RefInt {
+    type EqualResult = LvalueRef<RefBool>;
+    fn equal(
+        __lhs: LvalueRef<Const<RefInt>>,
+        __rhs: LvalueRef<Const<RefInt>>,
+    ) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return LvalueRef::bind(({ RefInt::operator_eq((__lhs).clone(), (__rhs).clone()) }));
+    }
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -589,14 +629,14 @@ fn main_0() -> i32 {
     assert!(
         ({
             MyBool::to_bool(
-                Rc::new(RefCell::new(({ operator_eq_7(b1, Boolish { v: 1 }) }))).as_pointer(),
+                Rc::new(RefCell::new(({ operator_eq_6(b1, Boolish { v: 1 }) }))).as_pointer(),
             )
         })
     );
     assert!(
-        !({ MyBool::to_bool(Rc::new(RefCell::new(({ operator_lt_6(b2, b1,) }))).as_pointer(),) })
+        !({ MyBool::to_bool(Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) }))).as_pointer(),) })
     );
-    let mut lt: MyBool = ({ operator_lt_6(b1, b2) });
+    let mut lt: MyBool = ({ operator_lt_7(b1, b2) });
     assert!(lt.value);
     let bs: Value<Box<[Boolish]>> = Rc::new(RefCell::new(Box::new([
         Boolish { v: 3 },
@@ -631,12 +671,12 @@ fn main_0() -> i32 {
                     LvalueRef::<Const<Ptr<RefInt>>>::bind(__it.as_pointer()),
                     LvalueRef::<Const<Ptr<RefInt>>>::bind(__last.as_pointer()),
                 ),
-            ) && !ConvertibleTo::<bool>::convert_value(
-                <RefInt as WeaklyEqualityComparableWith<RefInt>>::equal(
-                    LvalueRef::<Const<RefInt>>::bind(__it.borrow().iter_deref()),
-                    LvalueRef::<Const<RefInt>>::bind(ri2.as_pointer().clone()),
-                ),
-            ) {
+            ) && !ConvertibleTo::<bool>::convert_value(<RefInt as Cpp17EqualityComparable<
+                RefInt,
+            >>::equal(
+                LvalueRef::<Const<RefInt>>::bind(__it.borrow().iter_deref()),
+                LvalueRef::<Const<RefInt>>::bind(ri2.as_pointer().clone()),
+            )) {
                 __it.borrow_mut().iter_inc();
             }
             __it.borrow().clone()

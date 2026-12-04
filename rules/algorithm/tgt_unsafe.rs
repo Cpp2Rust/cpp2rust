@@ -69,11 +69,7 @@ where
     __out
 }
 
-unsafe fn f3<
-    T1: UnsafeCppInputIterator<T3>,
-    T2: WeaklyEqualityComparableWithUnsafe<T3>,
-    T3: WeaklyEqualityComparableWithUnsafe<T2>,
->(
+unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: Cpp17EqualityComparableUnsafe<T2>>(
     a0: T1,
     a1: T1,
     a2: T2,
@@ -85,7 +81,7 @@ unsafe fn f3<
             LvalueRefUnsafe::<Const<T1>>::bind(&a1),
         ),
     ) && !ConvertibleToUnsafe::<bool>::convert_value(
-        <T3 as WeaklyEqualityComparableWithUnsafe<T2>>::equal(
+        <T3 as Cpp17EqualityComparableUnsafe<T2>>::equal(
             LvalueRefUnsafe::<Const<T3>>::bind(__it.iter_deref()),
             LvalueRefUnsafe::<Const<T2>>::bind(&a2),
         ),
@@ -155,14 +151,11 @@ unsafe fn f9<T1: SwappableUnsafe>(a0: *mut T1, a1: *mut T1) {
     SwappableUnsafe::swap(&mut *__a, __b)
 }
 
-unsafe fn f10<
-    T1: UnsafeCppInputIterator<T2>,
-    T2: WeaklyEqualityComparableWithUnsafe<T2> + Clone,
->(
+unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparableUnsafe<T2> + Clone>(
     a0: T1,
     a1: T1,
 ) -> T1 {
-    if ConvertibleToUnsafe::<bool>::convert_value(<T1 as WeaklyEqualityComparableWithUnsafe>::equal(
+    if ConvertibleToUnsafe::<bool>::convert_value(<T1 as Cpp17EqualityComparableUnsafe>::equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     )) {
@@ -178,7 +171,7 @@ unsafe fn f10<
             ),
         ) {
             if !ConvertibleToUnsafe::<bool>::convert_value(
-                <T2 as WeaklyEqualityComparableWithUnsafe>::equal(
+                <T2 as Cpp17EqualityComparableUnsafe>::equal(
                     LvalueRefUnsafe::<Const<T2>>::bind(__write.iter_deref()),
                     LvalueRefUnsafe::<Const<T2>>::bind(__it.iter_deref()),
                 ),

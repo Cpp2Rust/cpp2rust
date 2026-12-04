@@ -63,7 +63,7 @@ impl p1_each_relation_is_an_operator_Score {
         return (((*this).points) >= ((*other).points));
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for p1_each_relation_is_an_operator_Score {
+impl Cpp17EqualityComparableUnsafe for p1_each_relation_is_an_operator_Score {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
@@ -75,6 +75,8 @@ impl WeaklyEqualityComparableWithUnsafe for p1_each_relation_is_an_operator_Scor
             p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs)
         });
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for p1_each_relation_is_an_operator_Score {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
@@ -209,7 +211,7 @@ impl p1_relations_from_three_way_Level {
         ));
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for p1_relations_from_three_way_Level {
+impl Cpp17EqualityComparableUnsafe for p1_relations_from_three_way_Level {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
@@ -221,6 +223,8 @@ impl WeaklyEqualityComparableWithUnsafe for p1_relations_from_three_way_Level {
             p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs)
         });
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for p1_relations_from_three_way_Level {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,

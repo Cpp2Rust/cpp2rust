@@ -59,7 +59,7 @@ fn f8<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1) -> *mut T2 {
 }
 
 unsafe fn f9<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
+    ConvertibleToUnsafe::<bool>::convert_value(Cpp17EqualityComparableUnsafe::equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     ))
@@ -154,14 +154,14 @@ fn f26<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
 }
 
 unsafe fn f27<
-    T1: UnsafeCppInputIterator<T3> + WeaklyEqualityComparableWithUnsafe<T2>,
-    T2: UnsafeCppInputIterator<T3> + WeaklyEqualityComparableWithUnsafe<T1>,
+    T1: UnsafeCppInputIterator<T3> + Cpp17EqualityComparableUnsafe<T2>,
+    T2: UnsafeCppInputIterator<T3>,
     T3,
 >(
     a0: T1,
     a1: T2,
 ) -> bool {
-    ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
+    ConvertibleToUnsafe::<bool>::convert_value(Cpp17EqualityComparableUnsafe::equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T2>>::bind(&a1),
     ))

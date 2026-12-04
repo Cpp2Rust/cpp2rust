@@ -59,7 +59,7 @@ fn f8<T1: CppInputIterator<T2>, T2>(a0: T1) -> Ptr<T2> {
 }
 
 fn f9<T1: CppInputIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    ConvertibleTo::<bool>::convert_value(WeaklyEqualityComparableWith::equal(
+    ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
         LvalueRef::<Const<T1>>::bind(a0),
         LvalueRef::<Const<T1>>::bind(a1),
     ))
@@ -153,15 +153,11 @@ fn f26<T1: CppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
     a0
 }
 
-fn f27<
-    T1: CppInputIterator<T3> + WeaklyEqualityComparableWith<T2>,
-    T2: CppInputIterator<T3> + WeaklyEqualityComparableWith<T1>,
-    T3,
->(
+fn f27<T1: CppInputIterator<T3> + Cpp17EqualityComparable<T2>, T2: CppInputIterator<T3>, T3>(
     a0: Ptr<T1>,
     a1: Ptr<T2>,
 ) -> bool {
-    ConvertibleTo::<bool>::convert_value(WeaklyEqualityComparableWith::equal(
+    ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
         LvalueRef::<Const<T1>>::bind(a0),
         LvalueRef::<Const<T2>>::bind(a1),
     ))

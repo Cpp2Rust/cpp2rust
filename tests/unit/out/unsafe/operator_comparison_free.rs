@@ -22,7 +22,7 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
-impl WeaklyEqualityComparableWithUnsafe for S {
+impl Cpp17EqualityComparableUnsafe for S {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<S>>,
@@ -35,6 +35,8 @@ impl WeaklyEqualityComparableWithUnsafe for S {
             operator_eq_0(_a, __rhs)
         });
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for S {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<S>>,
@@ -152,7 +154,7 @@ pub unsafe fn operator_lt_7(mut a: i32, b: *const S) -> bool {
 pub struct V {
     pub v: i32,
 }
-impl WeaklyEqualityComparableWithUnsafe for V {
+impl Cpp17EqualityComparableUnsafe for V {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<V>>,
@@ -165,6 +167,8 @@ impl WeaklyEqualityComparableWithUnsafe for V {
             operator_eq_8(_a, (*__rhs))
         });
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for V {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<V>>,

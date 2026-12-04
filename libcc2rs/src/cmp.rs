@@ -34,27 +34,33 @@ pub trait LessThanComparableUnsafe: Sized {
     -> Self::Result;
 }
 
-pub trait WeaklyEqualityComparableWith<U: WeaklyEqualityComparableWith<Self> = Self>:
-    ByteRepr + Sized
-{
+pub trait Cpp17EqualityComparable<U: ByteRepr = Self>: ByteRepr + Sized {
     type EqualResult: BooleanTestable;
-    type NotEqualResult: BooleanTestable;
 
     fn equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> Self::EqualResult;
-
-    fn not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> Self::NotEqualResult;
 }
 
-pub trait WeaklyEqualityComparableWithUnsafe<U: WeaklyEqualityComparableWithUnsafe<Self> = Self>:
-    Sized
-{
+pub trait Cpp17EqualityComparableUnsafe<U = Self>: Sized {
     type EqualResult: BooleanTestableUnsafe;
-    type NotEqualResult: BooleanTestableUnsafe;
 
     /// # Safety
     /// `a` and `b` must refer to live values.
     unsafe fn equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>)
     -> Self::EqualResult;
+}
+
+pub trait WeaklyEqualityComparableWith<U: WeaklyEqualityComparableWith<Self> = Self>:
+    Cpp17EqualityComparable<U>
+{
+    type NotEqualResult: BooleanTestable;
+
+    fn not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> Self::NotEqualResult;
+}
+
+pub trait WeaklyEqualityComparableWithUnsafe<U: WeaklyEqualityComparableWithUnsafe<Self> = Self>:
+    Cpp17EqualityComparableUnsafe<U>
+{
+    type NotEqualResult: BooleanTestableUnsafe;
 
     /// # Safety
     /// `a` and `b` must refer to live values.
@@ -282,14 +288,13 @@ impl<A: LessThanComparableUnsafe, B: LessThanComparableUnsafe> LessThanComparabl
     }
 }
 
-macro_rules! impl_weakly_equality_comparable_with {
+macro_rules! impl_cpp17_equality_comparable {
     ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param $(: $bound)?),*> $crate::WeaklyEqualityComparableWith for $ty
+        impl<$($param $(: $bound)?),*> $crate::Cpp17EqualityComparable for $ty
         where
             $ty: PartialEq + $crate::ByteRepr,
         {
             type EqualResult = bool;
-            type NotEqualResult = bool;
 
             fn equal(
                 a: $crate::LvalueRef<$crate::Const<Self>>,
@@ -297,6 +302,17 @@ macro_rules! impl_weakly_equality_comparable_with {
             ) -> bool {
                 a.as_pointer().with(|a| b.as_pointer().with(|b| a == b))
             }
+        }
+    )*};
+}
+
+macro_rules! impl_weakly_equality_comparable_with {
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::WeaklyEqualityComparableWith for $ty
+        where
+            $ty: PartialEq + $crate::ByteRepr,
+        {
+            type NotEqualResult = bool;
 
             fn not_equal(
                 a: $crate::LvalueRef<$crate::Const<Self>>,
@@ -308,14 +324,13 @@ macro_rules! impl_weakly_equality_comparable_with {
     )*};
 }
 
-macro_rules! impl_weakly_equality_comparable_with_unsafe {
+macro_rules! impl_cpp17_equality_comparable_unsafe {
     ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param $(: $bound)?),*> $crate::WeaklyEqualityComparableWithUnsafe for $ty
+        impl<$($param $(: $bound)?),*> $crate::Cpp17EqualityComparableUnsafe for $ty
         where
             $ty: PartialEq,
         {
             type EqualResult = bool;
-            type NotEqualResult = bool;
 
             unsafe fn equal(
                 a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
@@ -323,6 +338,17 @@ macro_rules! impl_weakly_equality_comparable_with_unsafe {
             ) -> bool {
                 unsafe { *a.as_const_ptr() == *b.as_const_ptr() }
             }
+        }
+    )*};
+}
+
+macro_rules! impl_weakly_equality_comparable_with_unsafe {
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl<$($param $(: $bound)?),*> $crate::WeaklyEqualityComparableWithUnsafe for $ty
+        where
+            $ty: PartialEq,
+        {
+            type NotEqualResult = bool;
 
             unsafe fn not_equal(
                 a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
@@ -334,18 +360,23 @@ macro_rules! impl_weakly_equality_comparable_with_unsafe {
     )*};
 }
 
+impl_cpp17_equality_comparable!(
+    <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
+    <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
+    <T> Ptr<T>, <T> Option<T>,
+);
+
 impl_weakly_equality_comparable_with!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
     <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
     <T> Ptr<T>, <T> Option<T>,
 );
 
-impl<T: EqualityComparable> WeaklyEqualityComparableWith for Vec<T>
+impl<T: Cpp17EqualityComparable> Cpp17EqualityComparable for Vec<T>
 where
     Self: ByteRepr,
 {
     type EqualResult = bool;
-    type NotEqualResult = bool;
 
     fn equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
         let (a, b) = (a.as_pointer(), b.as_pointer());
@@ -359,15 +390,21 @@ where
             ConvertibleTo::<bool>::convert_value(T::equal(x, y))
         })
     }
+}
+
+impl<T: Cpp17EqualityComparable> WeaklyEqualityComparableWith for Vec<T>
+where
+    Self: ByteRepr,
+{
+    type NotEqualResult = bool;
 
     fn not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
         !Self::equal(a, b)
     }
 }
 
-impl<T: EqualityComparable> WeaklyEqualityComparableWith for Box<[T]> {
+impl<T: Cpp17EqualityComparable> Cpp17EqualityComparable for Box<[T]> {
     type EqualResult = bool;
-    type NotEqualResult = bool;
 
     fn equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
         let (a, b) = (a.as_pointer(), b.as_pointer());
@@ -381,19 +418,22 @@ impl<T: EqualityComparable> WeaklyEqualityComparableWith for Box<[T]> {
             ConvertibleTo::<bool>::convert_value(T::equal(x, y))
         })
     }
+}
+
+impl<T: Cpp17EqualityComparable> WeaklyEqualityComparableWith for Box<[T]> {
+    type NotEqualResult = bool;
 
     fn not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
         !Self::equal(a, b)
     }
 }
 
-impl<A: EqualityComparable, B: EqualityComparable> WeaklyEqualityComparableWith
+impl<A: Cpp17EqualityComparable, B: Cpp17EqualityComparable> Cpp17EqualityComparable
     for (Value<A>, Value<B>)
 where
     Self: ByteRepr,
 {
     type EqualResult = bool;
-    type NotEqualResult = bool;
 
     fn equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
         let pointers = |pair: &Self| {
@@ -410,11 +450,25 @@ where
         }
         ConvertibleTo::<bool>::convert_value(B::equal(LvalueRef::bind(a1), LvalueRef::bind(b1)))
     }
+}
+
+impl<A: Cpp17EqualityComparable, B: Cpp17EqualityComparable> WeaklyEqualityComparableWith
+    for (Value<A>, Value<B>)
+where
+    Self: ByteRepr,
+{
+    type NotEqualResult = bool;
 
     fn not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
         !Self::equal(a, b)
     }
 }
+
+impl_cpp17_equality_comparable_unsafe!(
+    <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
+    <> u8, <> u16, <> u32, <> u64, <> u128, <> usize, <> f32, <> f64,
+    <T> *mut T, <T> *const T, <T> Option<T>,
+);
 
 impl_weakly_equality_comparable_with_unsafe!(
     <> bool, <> i8, <> i16, <> i32, <> i64, <> i128, <> isize,
@@ -422,9 +476,8 @@ impl_weakly_equality_comparable_with_unsafe!(
     <T> *mut T, <T> *const T, <T> Option<T>,
 );
 
-impl<T: EqualityComparableUnsafe> WeaklyEqualityComparableWithUnsafe for Vec<T> {
+impl<T: Cpp17EqualityComparableUnsafe> Cpp17EqualityComparableUnsafe for Vec<T> {
     type EqualResult = bool;
-    type NotEqualResult = bool;
 
     unsafe fn equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe {
@@ -440,15 +493,18 @@ impl<T: EqualityComparableUnsafe> WeaklyEqualityComparableWithUnsafe for Vec<T> 
             })
         }
     }
+}
+
+impl<T: Cpp17EqualityComparableUnsafe> WeaklyEqualityComparableWithUnsafe for Vec<T> {
+    type NotEqualResult = bool;
 
     unsafe fn not_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe { !Self::equal(a, b) }
     }
 }
 
-impl<T: EqualityComparableUnsafe, const N: usize> WeaklyEqualityComparableWithUnsafe for [T; N] {
+impl<T: Cpp17EqualityComparableUnsafe, const N: usize> Cpp17EqualityComparableUnsafe for [T; N] {
     type EqualResult = bool;
-    type NotEqualResult = bool;
 
     unsafe fn equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         let (a, b) = (a.as_const_ptr().cast::<T>(), b.as_const_ptr().cast::<T>());
@@ -457,17 +513,22 @@ impl<T: EqualityComparableUnsafe, const N: usize> WeaklyEqualityComparableWithUn
             ConvertibleToUnsafe::<bool>::convert_value(T::equal(x, y))
         })
     }
+}
+
+impl<T: Cpp17EqualityComparableUnsafe, const N: usize> WeaklyEqualityComparableWithUnsafe
+    for [T; N]
+{
+    type NotEqualResult = bool;
 
     unsafe fn not_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe { !Self::equal(a, b) }
     }
 }
 
-impl<A: EqualityComparableUnsafe, B: EqualityComparableUnsafe> WeaklyEqualityComparableWithUnsafe
-    for (A, B)
+impl<A: Cpp17EqualityComparableUnsafe, B: Cpp17EqualityComparableUnsafe>
+    Cpp17EqualityComparableUnsafe for (A, B)
 {
     type EqualResult = bool;
-    type NotEqualResult = bool;
 
     unsafe fn equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe {
@@ -486,6 +547,12 @@ impl<A: EqualityComparableUnsafe, B: EqualityComparableUnsafe> WeaklyEqualityCom
             ConvertibleToUnsafe::<bool>::convert_value(B::equal(x, y))
         }
     }
+}
+
+impl<A: Cpp17EqualityComparableUnsafe, B: Cpp17EqualityComparableUnsafe>
+    WeaklyEqualityComparableWithUnsafe for (A, B)
+{
+    type NotEqualResult = bool;
 
     unsafe fn not_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe { !Self::equal(a, b) }

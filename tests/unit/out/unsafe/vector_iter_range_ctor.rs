@@ -50,7 +50,7 @@ impl Reading {
         return (((*this).raw_ as i64) * (10_i64));
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for Reading {
+impl Cpp17EqualityComparableUnsafe for Reading {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<Reading>>,
@@ -61,6 +61,8 @@ impl WeaklyEqualityComparableWithUnsafe for Reading {
         return ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
             == (unsafe { Reading::to_i64(&raw const (*__rhs)) }));
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for Reading {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<Reading>>,

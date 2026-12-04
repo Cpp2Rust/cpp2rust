@@ -28,7 +28,7 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return (*this).num;
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for p38_insert_range_by_conversion_function_Ratio {
+impl Cpp17EqualityComparableUnsafe for p38_insert_range_by_conversion_function_Ratio {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
@@ -42,6 +42,8 @@ impl WeaklyEqualityComparableWithUnsafe for p38_insert_range_by_conversion_funct
             p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
         }));
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for p38_insert_range_by_conversion_function_Ratio {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,

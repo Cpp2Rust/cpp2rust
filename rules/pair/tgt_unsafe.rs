@@ -203,22 +203,17 @@ where
     &*a0.get::<T1>()
 }
 
-unsafe fn f28<
-    T1: WeaklyEqualityComparableWithUnsafe<T1>,
-    T2: WeaklyEqualityComparableWithUnsafe<T2>,
->(
+unsafe fn f28<T1: Cpp17EqualityComparableUnsafe<T1>, T2: Cpp17EqualityComparableUnsafe<T2>>(
     a0: (T1, T2),
     a1: (T1, T2),
 ) -> bool {
-    !(ConvertibleToUnsafe::<bool>::convert_value(<T1 as WeaklyEqualityComparableWithUnsafe>::equal(
+    !(ConvertibleToUnsafe::<bool>::convert_value(<T1 as Cpp17EqualityComparableUnsafe>::equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0.0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1.0),
-    )) && ConvertibleToUnsafe::<bool>::convert_value(
-        <T2 as WeaklyEqualityComparableWithUnsafe>::equal(
-            LvalueRefUnsafe::<Const<T2>>::bind(&a0.1),
-            LvalueRefUnsafe::<Const<T2>>::bind(&a1.1),
-        ),
-    ))
+    )) && ConvertibleToUnsafe::<bool>::convert_value(<T2 as Cpp17EqualityComparableUnsafe>::equal(
+        LvalueRefUnsafe::<Const<T2>>::bind(&a0.1),
+        LvalueRefUnsafe::<Const<T2>>::bind(&a1.1),
+    )))
 }
 
 unsafe fn f29<T1: LessThanComparableUnsafe, T2: LessThanComparableUnsafe>(
@@ -261,22 +256,17 @@ unsafe fn f32<T1: LessThanComparableUnsafe, T2: LessThanComparableUnsafe>(
     ))
 }
 
-unsafe fn f33<
-    T1: WeaklyEqualityComparableWithUnsafe<T1>,
-    T2: WeaklyEqualityComparableWithUnsafe<T2>,
->(
+unsafe fn f33<T1: Cpp17EqualityComparableUnsafe<T1>, T2: Cpp17EqualityComparableUnsafe<T2>>(
     a0: (T1, T2),
     a1: (T1, T2),
 ) -> bool {
-    ConvertibleToUnsafe::<bool>::convert_value(<T1 as WeaklyEqualityComparableWithUnsafe>::equal(
+    ConvertibleToUnsafe::<bool>::convert_value(<T1 as Cpp17EqualityComparableUnsafe>::equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0.0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1.0),
-    )) && ConvertibleToUnsafe::<bool>::convert_value(
-        <T2 as WeaklyEqualityComparableWithUnsafe>::equal(
-            LvalueRefUnsafe::<Const<T2>>::bind(&a0.1),
-            LvalueRefUnsafe::<Const<T2>>::bind(&a1.1),
-        ),
-    )
+    )) && ConvertibleToUnsafe::<bool>::convert_value(<T2 as Cpp17EqualityComparableUnsafe>::equal(
+        LvalueRefUnsafe::<Const<T2>>::bind(&a0.1),
+        LvalueRefUnsafe::<Const<T2>>::bind(&a1.1),
+    ))
 }
 
 unsafe fn f34<

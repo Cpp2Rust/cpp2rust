@@ -69,7 +69,7 @@ impl p1_memberwise_in_declaration_order_Date {
                 && ({ this.with(|__s| __s.day) } == { _a0.with(|__s| __s.day) }));
     }
 }
-impl WeaklyEqualityComparableWith for p1_memberwise_in_declaration_order_Date {
+impl Cpp17EqualityComparable for p1_memberwise_in_declaration_order_Date {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<p1_memberwise_in_declaration_order_Date>>,
@@ -81,6 +81,8 @@ impl WeaklyEqualityComparableWith for p1_memberwise_in_declaration_order_Date {
             p1_memberwise_in_declaration_order_Date::operator_eq((__lhs).clone(), (__rhs).clone())
         });
     }
+}
+impl WeaklyEqualityComparableWith for p1_memberwise_in_declaration_order_Date {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<p1_memberwise_in_declaration_order_Date>>,
@@ -340,7 +342,7 @@ impl p2_common_comparison_category_Reading {
             && ({ this.with(|__s| __s.value) } == { _a0.with(|__s| __s.value) });
     }
 }
-impl WeaklyEqualityComparableWith for p2_common_comparison_category_Reading {
+impl Cpp17EqualityComparable for p2_common_comparison_category_Reading {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<p2_common_comparison_category_Reading>>,
@@ -352,6 +354,8 @@ impl WeaklyEqualityComparableWith for p2_common_comparison_category_Reading {
             p2_common_comparison_category_Reading::operator_eq((__lhs).clone(), (__rhs).clone())
         });
     }
+}
+impl WeaklyEqualityComparableWith for p2_common_comparison_category_Reading {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<p2_common_comparison_category_Reading>>,

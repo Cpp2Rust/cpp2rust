@@ -73,7 +73,7 @@ impl p1_convertible_to_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for p1_convertible_to_Ratio {
+impl Cpp17EqualityComparableUnsafe for p1_convertible_to_Ratio {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
@@ -84,6 +84,8 @@ impl WeaklyEqualityComparableWithUnsafe for p1_convertible_to_Ratio {
         return ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
             == (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }));
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for p1_convertible_to_Ratio {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,

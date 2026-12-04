@@ -121,20 +121,26 @@ macro_rules! reference {
             }
         }
 
-        impl<T: Cv + 'static> crate::WeaklyEqualityComparableWith for $name<T>
+        impl<T: Cv + 'static> crate::Cpp17EqualityComparable for $name<T>
         where
-            T::Object: crate::WeaklyEqualityComparableWith + ByteRepr,
+            T::Object: crate::Cpp17EqualityComparable + ByteRepr,
         {
-            type EqualResult = <T::Object as crate::WeaklyEqualityComparableWith>::EqualResult;
-            type NotEqualResult =
-                <T::Object as crate::WeaklyEqualityComparableWith>::NotEqualResult;
+            type EqualResult = <T::Object as crate::Cpp17EqualityComparable>::EqualResult;
 
             fn equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> Self::EqualResult {
-                <T::Object as crate::WeaklyEqualityComparableWith>::equal(
+                <T::Object as crate::Cpp17EqualityComparable>::equal(
                     LvalueRef::bind(a.as_pointer().with(|r| r.0.clone())),
                     LvalueRef::bind(b.as_pointer().with(|r| r.0.clone())),
                 )
             }
+        }
+
+        impl<T: Cv + 'static> crate::WeaklyEqualityComparableWith for $name<T>
+        where
+            T::Object: crate::WeaklyEqualityComparableWith + ByteRepr,
+        {
+            type NotEqualResult =
+                <T::Object as crate::WeaklyEqualityComparableWith>::NotEqualResult;
 
             fn not_equal(
                 a: LvalueRef<Const<Self>>,
@@ -284,11 +290,10 @@ macro_rules! reference_unsafe {
             }
         }
 
-        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+        impl<T: crate::Cpp17EqualityComparableUnsafe> crate::Cpp17EqualityComparableUnsafe
             for $name<T>
         {
             type EqualResult = T::EqualResult;
-            type NotEqualResult = T::NotEqualResult;
 
             unsafe fn equal(
                 a: LvalueRefUnsafe<Const<Self>>,
@@ -301,6 +306,12 @@ macro_rules! reference_unsafe {
                     )
                 }
             }
+        }
+
+        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+            for $name<T>
+        {
+            type NotEqualResult = T::NotEqualResult;
 
             unsafe fn not_equal(
                 a: LvalueRefUnsafe<Const<Self>>,
@@ -315,11 +326,10 @@ macro_rules! reference_unsafe {
             }
         }
 
-        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+        impl<T: crate::Cpp17EqualityComparableUnsafe> crate::Cpp17EqualityComparableUnsafe
             for $name<Const<T>>
         {
             type EqualResult = T::EqualResult;
-            type NotEqualResult = T::NotEqualResult;
 
             unsafe fn equal(
                 a: LvalueRefUnsafe<Const<Self>>,
@@ -332,6 +342,12 @@ macro_rules! reference_unsafe {
                     )
                 }
             }
+        }
+
+        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+            for $name<Const<T>>
+        {
+            type NotEqualResult = T::NotEqualResult;
 
             unsafe fn not_equal(
                 a: LvalueRefUnsafe<Const<Self>>,

@@ -92,7 +92,7 @@ impl DestructibleUnsafe for p2_condition_variable_lives_for_whole_statement_Conv
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
     }
 }
-impl WeaklyEqualityComparableWithUnsafe
+impl Cpp17EqualityComparableUnsafe
     for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
 {
     type EqualResult = bool;
@@ -118,6 +118,10 @@ impl WeaklyEqualityComparableWithUnsafe
             )
         }));
     }
+}
+impl WeaklyEqualityComparableWithUnsafe
+    for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<

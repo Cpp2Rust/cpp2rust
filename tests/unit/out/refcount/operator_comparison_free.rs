@@ -25,13 +25,15 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-impl WeaklyEqualityComparableWith for S {
+impl Cpp17EqualityComparable for S {
     type EqualResult = bool;
     fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::EqualResult {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_eq_0((__lhs).clone(), (__rhs).clone()) });
     }
+}
+impl WeaklyEqualityComparableWith for S {
     type NotEqualResult = bool;
     fn not_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::NotEqualResult {
         let __lhs = __lhs.as_pointer();
@@ -119,7 +121,7 @@ pub struct V {
     #[offset(0)]
     pub v: i32,
 }
-impl WeaklyEqualityComparableWith for V {
+impl Cpp17EqualityComparable for V {
     type EqualResult = bool;
     fn equal(__lhs: LvalueRef<Const<V>>, __rhs: LvalueRef<Const<V>>) -> Self::EqualResult {
         let __lhs = __lhs.as_pointer();
@@ -130,6 +132,8 @@ impl WeaklyEqualityComparableWith for V {
             })
         });
     }
+}
+impl WeaklyEqualityComparableWith for V {
     type NotEqualResult = bool;
     fn not_equal(__lhs: LvalueRef<Const<V>>, __rhs: LvalueRef<Const<V>>) -> Self::NotEqualResult {
         let __lhs = __lhs.as_pointer();

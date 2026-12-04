@@ -56,7 +56,7 @@ impl Meters {
         return this.with(|__s| __s.value);
     }
 }
-impl WeaklyEqualityComparableWith for Meters {
+impl Cpp17EqualityComparable for Meters {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<Meters>>,
@@ -68,6 +68,8 @@ impl WeaklyEqualityComparableWith for Meters {
             ({ Meters::to_i32((__rhs).clone()) })
         });
     }
+}
+impl WeaklyEqualityComparableWith for Meters {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<Meters>>,

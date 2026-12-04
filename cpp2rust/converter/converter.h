@@ -505,22 +505,7 @@ public:
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);
 
-  struct Comparisons {
-    clang::QualType lhs_type;
-    clang::QualType rhs_type;
-    clang::VarDecl *lhs;
-    clang::VarDecl *rhs;
-    std::unordered_map<clang::BinaryOperatorKind, clang::Expr *> exprs;
-
-    bool Has(const ComparisonTrait &trait) const;
-  };
-
   void EmitComparisonTraits(const clang::CXXRecordDecl *decl);
-
-  Comparisons
-  BuildComparisons(clang::BlockDecl *context, clang::QualType lhs,
-                   clang::QualType rhs,
-                   std::initializer_list<const ComparisonTrait *> traits);
 
   void EmitComparisonTrait(const ComparisonTrait &trait,
                            const Comparisons &comparisons);

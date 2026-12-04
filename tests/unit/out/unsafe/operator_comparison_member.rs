@@ -45,7 +45,7 @@ impl S {
         return (((*this).v) < (o));
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for S {
+impl Cpp17EqualityComparableUnsafe for S {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<S>>,
@@ -55,6 +55,8 @@ impl WeaklyEqualityComparableWithUnsafe for S {
         let __rhs = (__rhs.as_ptr() as *const S);
         return (unsafe { S::operator_eq(&raw const (*__lhs), __rhs) });
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for S {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<S>>,

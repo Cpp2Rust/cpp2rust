@@ -59,7 +59,7 @@ impl p2_implicit_conversion_function_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
-impl WeaklyEqualityComparableWithUnsafe for p2_implicit_conversion_function_Ratio {
+impl Cpp17EqualityComparableUnsafe for p2_implicit_conversion_function_Ratio {
     type EqualResult = bool;
     unsafe fn equal(
         __lhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
@@ -70,6 +70,8 @@ impl WeaklyEqualityComparableWithUnsafe for p2_implicit_conversion_function_Rati
         return ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
             == (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }));
     }
+}
+impl WeaklyEqualityComparableWithUnsafe for p2_implicit_conversion_function_Ratio {
     type NotEqualResult = bool;
     unsafe fn not_equal(
         __lhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,

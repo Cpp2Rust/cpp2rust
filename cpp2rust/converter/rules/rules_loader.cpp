@@ -57,8 +57,22 @@ public:
         IsConvertibleCXXRecordDecl(decl) &&
         (decl->isStruct() || decl->isClass()) && !decl->isAbstract()) {
       DefineImplicitMembers(sema_, decl);
+      const auto &comparisons = GetRecordComparisons(sema_, decl);
+      TraverseComparisons(comparisons.self);
+      for (const auto &other : comparisons.others) {
+        TraverseComparisons(other.forward);
+        TraverseComparisons(other.reverse);
+      }
     }
     return true;
+  }
+
+  void TraverseComparisons(const Comparisons &comparisons) {
+    for (const auto &[op, expr] : comparisons.exprs) {
+      if (expr) {
+        TraverseStmt(expr);
+      }
+    }
   }
 
   bool VisitExpr(clang::Expr *expr) {

@@ -83,7 +83,7 @@ impl p1_convertible_to_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
-impl WeaklyEqualityComparableWith for p1_convertible_to_Ratio {
+impl Cpp17EqualityComparable for p1_convertible_to_Ratio {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
@@ -95,6 +95,8 @@ impl WeaklyEqualityComparableWith for p1_convertible_to_Ratio {
             ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
         });
     }
+}
+impl WeaklyEqualityComparableWith for p1_convertible_to_Ratio {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,

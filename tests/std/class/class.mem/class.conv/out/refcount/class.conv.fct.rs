@@ -68,7 +68,7 @@ impl p2_implicit_conversion_function_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
-impl WeaklyEqualityComparableWith for p2_implicit_conversion_function_Ratio {
+impl Cpp17EqualityComparable for p2_implicit_conversion_function_Ratio {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
@@ -80,6 +80,8 @@ impl WeaklyEqualityComparableWith for p2_implicit_conversion_function_Ratio {
             ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
         });
     }
+}
+impl WeaklyEqualityComparableWith for p2_implicit_conversion_function_Ratio {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,

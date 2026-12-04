@@ -56,7 +56,7 @@ impl Reading {
         return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
     }
 }
-impl WeaklyEqualityComparableWith for Reading {
+impl Cpp17EqualityComparable for Reading {
     type EqualResult = bool;
     fn equal(
         __lhs: LvalueRef<Const<Reading>>,
@@ -68,6 +68,8 @@ impl WeaklyEqualityComparableWith for Reading {
             ({ Reading::to_i64((__rhs).clone()) })
         });
     }
+}
+impl WeaklyEqualityComparableWith for Reading {
     type NotEqualResult = bool;
     fn not_equal(
         __lhs: LvalueRef<Const<Reading>>,

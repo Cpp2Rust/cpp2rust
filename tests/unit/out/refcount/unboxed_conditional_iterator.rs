@@ -67,7 +67,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                             ),
                         ),
                     ) && !ConvertibleTo::<bool>::convert_value(
-                        <u32 as WeaklyEqualityComparableWith<u32>>::equal(
+                        <u32 as Cpp17EqualityComparable<u32>>::equal(
                             LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),
                             LvalueRef::<Const<u32>>::bind(sigma.offset((i) as isize).clone()),
                         ),

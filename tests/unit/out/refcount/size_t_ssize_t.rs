@@ -420,7 +420,7 @@ pub fn size_t_in_rules_3() {
                             ),
                         ),
                     ) && !ConvertibleTo::<bool>::convert_value(
-                        <u64 as WeaklyEqualityComparableWith<u64>>::equal(
+                        <u64 as Cpp17EqualityComparable<u64>>::equal(
                             LvalueRef::<Const<u64>>::bind(__it.borrow().iter_deref()),
                             LvalueRef::<Const<u64>>::bind(__tmp_19.as_pointer().clone()),
                         ),
