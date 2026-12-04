@@ -16,18 +16,21 @@ fn f1<T1: CppRandomAccessIterator<T2>, T2: CppLess + Clone + ByteRepr>(a0: T1, a
 fn f2<
     T1: CppInputIterator<T3>,
     T2: CppIterator<T4>,
-    T3: overload::Conversions,
-    T4: overload::Conversions + MoveAssignable + ZeroInitialization,
+    T3: ByteRepr,
+    T4: MoveAssignable + ZeroInitialization,
 >(
     a0: T1,
     a1: T1,
     a2: T2,
-) -> T2 {
+) -> T2
+where
+    LvalueRef<T3>: ConvertibleTo<T4>,
+{
     let __first: Value<T1> = Rc::new(RefCell::new(a0));
     let __last: Value<T1> = Rc::new(RefCell::new(a1));
     let mut __out = a2;
     while <T1 as WeaklyEqualityComparableWith>::not_equal(__first.as_pointer(), __last.as_pointer()) {
-        object!(__value, T4, |__this| Conversions::convert(__this, overload::Arg::lvalue(__first.borrow().iter_deref())));
+        object!(__value, T4, |__this| ConvertibleTo::convert(LvalueRef::<T3>::bind(__first.borrow().iter_deref()), __this));
         MoveAssignable::move_assign(__out.iter_deref(), RvalueRef::<T4>::bind(__value.as_pointer()));
         __first.borrow_mut().iter_inc();
         __out.iter_inc();

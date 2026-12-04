@@ -73,29 +73,37 @@ where
     &mut *a0.get_mut::<T1>()
 }
 
-unsafe fn f23<T1: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T2: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T3: overload::ConversionsUnsafe, T4: overload::ConversionsUnsafe>(a0: &mut (T3, T4)) -> (T1, T2) {
-    object_unsafe!(__first, T1, |__this| ConversionsUnsafe::construct(__this, &[overload::Arg::rvalue_unsafe(&raw mut a0.0)]));
-    object_unsafe!(__second, T2, |__this| ConversionsUnsafe::construct(__this, &[overload::Arg::rvalue_unsafe(&raw mut a0.1)]));
+unsafe fn f23<T1: ConstructibleFromUnsafe<(RvalueRefUnsafe<T3>,)> + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T2: ConstructibleFromUnsafe<(RvalueRefUnsafe<T4>,)> + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T3, T4>(a0: &mut (T3, T4)) -> (T1, T2) {
+    object_unsafe!(__first, T1, |__this| ConstructibleFromUnsafe::construct(__this, (RvalueRefUnsafe::<T3>::bind(&raw mut a0.0),)));
+    object_unsafe!(__second, T2, |__this| ConstructibleFromUnsafe::construct(__this, (RvalueRefUnsafe::<T4>::bind(&raw mut a0.1),)));
     (move_constructed_unsafe(&raw mut __first), move_constructed_unsafe(&raw mut __second))
 }
 
-unsafe fn f24<T1: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T2: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T3: overload::ConversionsUnsafe, T4: overload::ConversionsUnsafe>(a0: &(T3, T4)) -> (T1, T2) {
-    object_unsafe!(__first, T1, |__this| ConversionsUnsafe::construct(__this, &[overload::Arg::const_lvalue_unsafe(&raw const a0.0)]));
-    object_unsafe!(__second, T2, |__this| ConversionsUnsafe::construct(__this, &[overload::Arg::const_lvalue_unsafe(&raw const a0.1)]));
+unsafe fn f24<T1: ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<T3>>,)> + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T2: ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<T4>>,)> + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T3, T4>(a0: &(T3, T4)) -> (T1, T2) {
+    object_unsafe!(__first, T1, |__this| ConstructibleFromUnsafe::construct(__this, (LvalueRefUnsafe::<Const<T3>>::bind(&raw const a0.0),)));
+    object_unsafe!(__second, T2, |__this| ConstructibleFromUnsafe::construct(__this, (LvalueRefUnsafe::<Const<T4>>::bind(&raw const a0.1),)));
     (move_constructed_unsafe(&raw mut __first), move_constructed_unsafe(&raw mut __second))
 }
 
-unsafe fn f25<'a, T1: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveAssignableUnsafe, T2: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveAssignableUnsafe, T3: overload::ConversionsUnsafe, T4: overload::ConversionsUnsafe>(a0: &'a mut (T1, T2), a1: &(T3, T4)) -> &'a mut (T1, T2) {
-    object_unsafe!(__first, T1, |__this| ConversionsUnsafe::convert(__this, overload::Arg::const_lvalue_unsafe(&raw const a1.0)));
-    object_unsafe!(__second, T2, |__this| ConversionsUnsafe::convert(__this, overload::Arg::const_lvalue_unsafe(&raw const a1.1)));
+unsafe fn f25<'a, T1: ZeroInitializationUnsafe + MoveAssignableUnsafe, T2: ZeroInitializationUnsafe + MoveAssignableUnsafe, T3, T4>(a0: &'a mut (T1, T2), a1: &(T3, T4)) -> &'a mut (T1, T2)
+where
+    LvalueRefUnsafe<Const<T3>>: ConvertibleToUnsafe<T1>,
+    LvalueRefUnsafe<Const<T4>>: ConvertibleToUnsafe<T2>,
+{
+    object_unsafe!(__first, T1, |__this| ConvertibleToUnsafe::convert(LvalueRefUnsafe::<Const<T3>>::bind(&raw const a1.0), __this));
+    object_unsafe!(__second, T2, |__this| ConvertibleToUnsafe::convert(LvalueRefUnsafe::<Const<T4>>::bind(&raw const a1.1), __this));
     MoveAssignableUnsafe::move_assign(&raw mut a0.0, RvalueRefUnsafe::<T1>::bind(&raw mut __first));
     MoveAssignableUnsafe::move_assign(&raw mut a0.1, RvalueRefUnsafe::<T2>::bind(&raw mut __second));
     a0
 }
 
-unsafe fn f26<'a, T1: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveAssignableUnsafe, T2: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveAssignableUnsafe, T3: overload::ConversionsUnsafe, T4: overload::ConversionsUnsafe>(a0: &'a mut (T1, T2), a1: &mut (T3, T4)) -> &'a mut (T1, T2) {
-    object_unsafe!(__first, T1, |__this| ConversionsUnsafe::convert(__this, overload::Arg::rvalue_unsafe(&raw mut a1.0)));
-    object_unsafe!(__second, T2, |__this| ConversionsUnsafe::convert(__this, overload::Arg::rvalue_unsafe(&raw mut a1.1)));
+unsafe fn f26<'a, T1: ZeroInitializationUnsafe + MoveAssignableUnsafe, T2: ZeroInitializationUnsafe + MoveAssignableUnsafe, T3, T4>(a0: &'a mut (T1, T2), a1: &mut (T3, T4)) -> &'a mut (T1, T2)
+where
+    RvalueRefUnsafe<T3>: ConvertibleToUnsafe<T1>,
+    RvalueRefUnsafe<T4>: ConvertibleToUnsafe<T2>,
+{
+    object_unsafe!(__first, T1, |__this| ConvertibleToUnsafe::convert(RvalueRefUnsafe::<T3>::bind(&raw mut a1.0), __this));
+    object_unsafe!(__second, T2, |__this| ConvertibleToUnsafe::convert(RvalueRefUnsafe::<T4>::bind(&raw mut a1.1), __this));
     MoveAssignableUnsafe::move_assign(&raw mut a0.0, RvalueRefUnsafe::<T1>::bind(&raw mut __first));
     MoveAssignableUnsafe::move_assign(&raw mut a0.1, RvalueRefUnsafe::<T2>::bind(&raw mut __second));
     a0
@@ -132,8 +140,8 @@ fn f33<T1: PartialEq, T2: PartialEq>(a0: (T1, T2), a1: (T1, T2)) -> bool {
     a0 == a1
 }
 
-unsafe fn f34<T1: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T2: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T3: overload::ConversionsUnsafe, T4: overload::ConversionsUnsafe>(a0: &mut (T3, T4)) -> (T1, T2) {
-    object_unsafe!(__first, T1, |__this| ConversionsUnsafe::construct(__this, &[overload::Arg::lvalue_unsafe(&raw mut a0.0)]));
-    object_unsafe!(__second, T2, |__this| ConversionsUnsafe::construct(__this, &[overload::Arg::lvalue_unsafe(&raw mut a0.1)]));
+unsafe fn f34<T1: ConstructibleFromUnsafe<(LvalueRefUnsafe<T3>,)> + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T2: ConstructibleFromUnsafe<(LvalueRefUnsafe<T4>,)> + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T3, T4>(a0: &mut (T3, T4)) -> (T1, T2) {
+    object_unsafe!(__first, T1, |__this| ConstructibleFromUnsafe::construct(__this, (LvalueRefUnsafe::<T3>::bind(&raw mut a0.0),)));
+    object_unsafe!(__second, T2, |__this| ConstructibleFromUnsafe::construct(__this, (LvalueRefUnsafe::<T4>::bind(&raw mut a0.1),)));
     (move_constructed_unsafe(&raw mut __first), move_constructed_unsafe(&raw mut __second))
 }

@@ -17,15 +17,18 @@ unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: Ord>(a0: T1, a1: T1) {
     }
 }
 
-unsafe fn f2<T1: UnsafeCppInputIterator<T3>, T2: UnsafeCppIterator<T4>, T3: overload::ConversionsUnsafe, T4: overload::ConversionsUnsafe + ZeroInitializationUnsafe + MoveAssignableUnsafe>(
+unsafe fn f2<T1: UnsafeCppInputIterator<T3>, T2: UnsafeCppIterator<T4>, T3, T4: ZeroInitializationUnsafe + MoveAssignableUnsafe>(
     a0: T1,
     a1: T1,
     a2: T2,
-) -> T2 {
+) -> T2
+where
+    LvalueRefUnsafe<T3>: ConvertibleToUnsafe<T4>,
+{
     let mut __first = a0;
     let mut __out = a2;
     while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &a1) {
-        object_unsafe!(__value, T4, |__this| ConversionsUnsafe::convert(__this, overload::Arg::lvalue_unsafe(__first.iter_deref())));
+        object_unsafe!(__value, T4, |__this| ConvertibleToUnsafe::convert(LvalueRefUnsafe::<T3>::bind(__first.iter_deref()), __this));
         MoveAssignableUnsafe::move_assign(__out.iter_deref(), RvalueRefUnsafe::<T4>::bind(&raw mut __value));
         __first.iter_inc();
         __out.iter_inc();

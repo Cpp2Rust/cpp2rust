@@ -8,7 +8,7 @@ use std::ops::Bound;
 use std::rc::{Rc, Weak};
 
 use crate::{
-    AsPointer, BidirectionalIterator, ByteRepr, Const, ConstructibleFrom, ConstructibleFromUnsafe,
+    AsPointer, BidirectionalIterator, ByteRepr, Const, Constructor, ConstructorUnsafe,
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, CppIterator,
     CppLess, LvalueRef, LvalueRefUnsafe, Ptr, UnsafeBidirectionalIterator, UnsafeCppIterator,
     Value, ZeroInitialization, copy_constructed, copy_constructed_unsafe, cpp_cmp,
@@ -110,7 +110,7 @@ impl<K: 'static, T: 'static> ByteRepr for Map<K, T> {}
 
 // A map is copied by copying its keys and values, each with its copy
 // constructor.
-impl<K, V> ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Map<K, (Value<K>, Value<V>)>
+impl<K, V> Constructor<(LvalueRef<Const<Self>>,)> for Map<K, (Value<K>, Value<V>)>
 where
     K: CppLess + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
@@ -472,7 +472,7 @@ impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> UnsafeMap<K, 
 }
 
 impl<K: Ord + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
-    ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for UnsafeMap<K, (K, V)>
+    ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for UnsafeMap<K, (K, V)>
 {
     unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
         let src = src.as_const_ptr();

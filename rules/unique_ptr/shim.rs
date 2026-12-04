@@ -2,7 +2,7 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ByteRepr, ConstructibleFrom, ConstructibleFromUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    ByteRepr, Constructor, ConstructorUnsafe, MoveAssignable, MoveAssignableUnsafe,
     MoveConstructible, MoveConstructibleUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, Swappable,
     SwappableUnsafe, Value,
 };
@@ -19,7 +19,7 @@ impl<T: ?Sized> crate::DestructibleUnsafe for Option<Box<T>> {
     unsafe fn destroy(_this: *mut Self) {}
 }
 
-impl<T> ConstructibleFrom<(RvalueRef<Self>,)> for Option<Value<T>>
+impl<T> Constructor<(RvalueRef<Self>,)> for Option<Value<T>>
 where
     Self: ByteRepr,
 {
@@ -42,7 +42,7 @@ where
     }
 }
 
-impl<T: ?Sized> ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Option<Box<T>> {
+impl<T: ?Sized> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for Option<Box<T>> {
     unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
         let src = src.as_ptr();
         unsafe { std::ptr::write(this, (*src).take()) }

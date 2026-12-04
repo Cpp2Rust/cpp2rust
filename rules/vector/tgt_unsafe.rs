@@ -149,12 +149,12 @@ fn f91<T1>(a0: Vec<T1>) -> Vec<T1> {
     a0
 }
 
-unsafe fn f92<T1: overload::ConversionsUnsafe + ZeroInitializationUnsafe, T2, T3: UnsafeCppInputIterator<T4>, T4: overload::ConversionsUnsafe>(a0: T3, a1: T3) -> Vec<T1> {
+unsafe fn f92<T1: ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<T4>>,)> + ZeroInitializationUnsafe, T2, T3: UnsafeCppInputIterator<T4>, T4>(a0: T3, a1: T3) -> Vec<T1> {
     let mut __v: Vec<T1> = Vec::new();
     let mut __it = a0;
     while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) {
         __v.push(ZeroInitializationUnsafe::zero_init());
-        ConversionsUnsafe::construct(__v.as_mut_ptr().add(__v.len() - 1), &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())]);
+        ConstructibleFromUnsafe::construct(__v.as_mut_ptr().add(__v.len() - 1), (LvalueRefUnsafe::<Const<T4>>::bind(__it.iter_deref()),));
         __it.iter_inc();
     }
     __v
@@ -185,7 +185,7 @@ fn f99<T1>(a0: &Vec<T1>) -> &T1 {
     &a0[__n]
 }
 
-unsafe fn f101<T1: overload::ConversionsUnsafe + ZeroInitializationUnsafe, T2, T3: UnsafeCppInputIterator<T4>, T4: overload::ConversionsUnsafe>(
+unsafe fn f101<T1: ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<T4>>,)> + ZeroInitializationUnsafe, T2, T3: UnsafeCppInputIterator<T4>, T4>(
     a0: &mut Vec<T1>,
     a1: UnsafeRandomAccessIterator<T1>,
     a2: T3,
@@ -196,7 +196,7 @@ unsafe fn f101<T1: overload::ConversionsUnsafe + ZeroInitializationUnsafe, T2, T
     let mut __it = a2;
     while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a3) {
         __tmp.push(ZeroInitializationUnsafe::zero_init());
-        ConversionsUnsafe::construct(__tmp.as_mut_ptr().add(__tmp.len() - 1), &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())]);
+        ConstructibleFromUnsafe::construct(__tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<T4>>::bind(__it.iter_deref()),));
         __it.iter_inc();
     }
     a0.splice(__off..__off, __tmp);

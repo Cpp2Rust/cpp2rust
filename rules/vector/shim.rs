@@ -2,7 +2,7 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ArgRepr, ByteRepr, Const, ConstructibleFrom, ConstructibleFromUnsafe, CopyAssignable,
+    ArgRepr, ByteRepr, Const, Constructor, ConstructorUnsafe, CopyAssignable,
     CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, FnPtrArg, LvalueRef,
     LvalueRefUnsafe, MoveConstructibleUnsafe, Ptr, RvalueRefUnsafe, ZeroInitialization,
     copy_constructed_unsafe, record_from_repr,
@@ -34,7 +34,7 @@ impl<T> crate::DestructibleUnsafe for Vec<T> {
 
 // A vector is copied by copying its elements, each with its copy constructor.
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr>
-    ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Vec<T>
+    Constructor<(LvalueRef<Const<Self>>,)> for Vec<T>
 {
     fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
         this.write(T::copied_elems(&src.as_pointer()));
@@ -99,7 +99,7 @@ impl<T> PushConstructedUnsafe<T> for Vec<T> {
     {
         unsafe {
             push_constructed(self, src.cast_mut(), |dst, src| {
-                <T as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<T>>,)>>::constructor(
+                <T as ConstructorUnsafe<(LvalueRefUnsafe<Const<T>>,)>>::constructor(
                     dst,
                     (LvalueRefUnsafe::bind(src),),
                 )
@@ -113,7 +113,7 @@ impl<T> PushConstructedUnsafe<T> for Vec<T> {
     {
         unsafe {
             push_constructed(self, src, |dst, src| {
-                <T as ConstructibleFromUnsafe<(RvalueRefUnsafe<T>,)>>::constructor(
+                <T as ConstructorUnsafe<(RvalueRefUnsafe<T>,)>>::constructor(
                     dst,
                     (RvalueRefUnsafe::bind(src),),
                 )
@@ -131,7 +131,7 @@ unsafe fn copied_elems_unsafe<T: CopyConstructibleUnsafe>(src: *const Vec<T>) ->
     }
 }
 
-impl<T: CopyConstructibleUnsafe> ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
+impl<T: CopyConstructibleUnsafe> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
     for Vec<T>
 {
     unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
