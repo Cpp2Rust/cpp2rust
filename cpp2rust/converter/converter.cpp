@@ -5499,7 +5499,7 @@ std::string Converter::GetDefaultAsString(clang::QualType qual_type) {
   if (auto *record = qual_type->getAsRecordDecl();
       record && IsUserDefinedDecl(record)) {
     auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(record);
-    assert((!cxx || !cxx->hasDefaultConstructor() ||
+    ENSURE((!cxx || !cxx->hasDefaultConstructor() ||
             cxx->hasTrivialDefaultConstructor()) &&
            "a non-trivial default constructor constructs into storage");
     return std::format("{} {{ <{}>::zero_init() }}", keyword_unsafe_,
