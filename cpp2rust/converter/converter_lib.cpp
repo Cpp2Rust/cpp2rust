@@ -2651,6 +2651,31 @@ clang::CXXConstructExpr *MakeConstructExpr(clang::ASTContext &ctx,
       clang::SourceRange());
 }
 
+clang::CXXConstructExpr *
+MakeDefaultConstructExpr(clang::ASTContext &ctx,
+                         const clang::CXXRecordDecl *decl,
+                         clang::CXXConstructorDecl *ctor) {
+  std::vector<clang::Expr *> args;
+  for (auto *param : ctor->parameters()) {
+    args.push_back(clang::CXXDefaultArgExpr::Create(ctx, param->getLocation(),
+                                                    param, nullptr, ctor));
+  }
+  return MakeConstructExpr(ctx, ctx.getCanonicalTagType(decl), ctor, args);
+}
+
+clang::CXXConstructExpr *GetArrayNewElementConstruct(clang::ASTContext &ctx,
+                                                     clang::CXXNewExpr *expr) {
+  auto *record = expr->getAllocatedType()->getAsCXXRecordDecl();
+  auto *construct =
+      clang::dyn_cast_or_null<clang::CXXConstructExpr>(expr->getInitializer());
+  if (!record || !construct || construct->getConstructor()->isTrivial()) {
+    return nullptr;
+  }
+  auto *element =
+      MakeDefaultConstructExpr(ctx, record, construct->getConstructor());
+  return GetInPlaceConstruct(element) ? element : nullptr;
+}
+
 std::optional<clang::ArrayRef<clang::TemplateArgument>>
 GetTemplateArgs(clang::QualType qual_type, clang::Expr *expr) {
   if (auto ty = clang::dyn_cast<clang::TemplateSpecializationType>(qual_type)) {

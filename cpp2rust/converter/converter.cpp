@@ -4754,6 +4754,20 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
       StrCat("Box::leak(Box::new(");
       Convert(init);
       StrCat("))");
+    } else if (auto *construct = GetArrayNewElementConstruct(ctx_, expr)) {
+      PushBrace block(*this);
+      auto record_name = GetRecordName(construct->getConstructor()->getParent());
+      StrCat(std::format(
+          "let __n = ({0}) as usize; let __p: &mut [{1}] = "
+          "Box::leak((0..__n).map(|_| <{1}>::zero_init()).collect::<Box<[{1}]>>"
+          "());",
+          ToString(*expr->getArraySize()), record_name));
+      StrCat("for __i in 0..__n");
+      {
+        PushBrace loop(*this);
+        ConstructInPlace(construct, construct, "&raw mut __p[__i]");
+      }
+      StrCat("__p");
     } else {
       assert(expr->getArraySize().has_value());
       auto array_size_as_string = ToString(*expr->getArraySize());
@@ -6282,17 +6296,6 @@ void Converter::AddDefaultTrait(const clang::RecordDecl *decl) {
   }
 }
 
-clang::CXXConstructExpr *
-Converter::MakeDefaultConstructExpr(const clang::CXXRecordDecl *decl,
-                                    clang::CXXConstructorDecl *ctor) {
-  std::vector<clang::Expr *> args;
-  for (auto *param : ctor->parameters()) {
-    args.push_back(clang::CXXDefaultArgExpr::Create(ctx_, param->getLocation(),
-                                                    param, nullptr, ctor));
-  }
-  return MakeConstructExpr(ctx_, ctx_.getCanonicalTagType(decl), ctor, args);
-}
-
 void Converter::AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
                                              clang::CXXConstructorDecl *ctor) {
   const auto &spelling = GetRecordTraitSpelling(kDefaultConstructible);
@@ -6304,7 +6307,7 @@ void Converter::AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
     PushBrace fn_brace(*this);
     StrCat(keyword_unsafe_);
     PushBrace unsafe_brace(*this);
-    auto *construct = MakeDefaultConstructExpr(decl, ctor);
+    auto *construct = MakeDefaultConstructExpr(ctx_, decl, ctor);
     ConstructInPlace(construct, construct, spelling.receiver);
   }
 }

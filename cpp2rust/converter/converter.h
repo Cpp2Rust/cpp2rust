@@ -1033,10 +1033,6 @@ protected:
   std::string GetCopyOrMoveSourceType(const RecordTrait &trait,
                                       std::string_view self = "Self") const;
 
-  clang::CXXConstructExpr *
-  MakeDefaultConstructExpr(const clang::CXXRecordDecl *decl,
-                           clang::CXXConstructorDecl *ctor);
-
   void AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
                                     clang::CXXConstructorDecl *ctor);
 
