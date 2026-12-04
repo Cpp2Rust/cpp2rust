@@ -936,56 +936,6 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
                      GetNamedDeclAsString(decl)));
 }
 
-bool Converter::RecordDerivesDefault(const clang::RecordDecl *decl) {
-  if (RecordNeedsDestruction(decl)) {
-    return false;
-  }
-  if (auto cxx_decl = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
-    if (GetUserDefinedDefaultConstructor(cxx_decl)) {
-      return false;
-    }
-  }
-
-  for (auto f : decl->fields()) {
-    if (f->hasInClassInitializer() || !TypeDerivesDefault(f->getType())) {
-      return false;
-    }
-  }
-
-  return true;
-}
-
-bool Converter::TypeDerivesDefault(clang::QualType qual_type) {
-  // Rust only implements Default for arrays of up to 32 elements
-  if (auto *array_type = ctx_.getAsConstantArrayType(qual_type)) {
-    return array_type->getSize().ule(32) &&
-           TypeDerivesDefault(array_type->getElementType());
-  }
-  if (qual_type->isArrayType() || qual_type->isMemberPointerType()) {
-    return false;
-  }
-
-  auto *cxx_record = qual_type->getAsCXXRecordDecl();
-  if (IsStdDecl(cxx_record, "array") || IsStdDecl(cxx_record, "basic_string")) {
-    return false;
-  }
-
-  // libc types do not implement Default
-  if (auto record = qual_type->getAsRecordDecl()) {
-    if (ctx_.getSourceManager().isInSystemHeader(record->getLocation()) &&
-        qual_type.isPODType(ctx_)) {
-      return false;
-    }
-  }
-
-  if (auto lambda = AsLambdaClass(qual_type);
-      lambda && lambda->captures().empty()) {
-    return false;
-  }
-
-  return true;
-}
-
 bool Converter::IsPassThroughRule(clang::Expr *expr) {
   const auto *rule = RuleRegistry::GetExprRule(ctx_, expr);
   if (!rule || rule->body.size() != 1) {
@@ -4768,7 +4718,7 @@ bool Converter::VisitCXXNullPtrLiteralExpr(clang::CXXNullPtrLiteralExpr *expr) {
   return false;
 }
 
-void Converter::EmitNullPointer() { EmitFresh(token::kDefault); }
+void Converter::EmitNullPointer() { EmitFresh("std::ptr::null_mut()"); }
 
 bool Converter::VisitVAArgExpr(clang::VAArgExpr *expr) {
   auto va_list_expr = expr->getSubExpr();
@@ -5317,6 +5267,10 @@ bool Converter::VisitImplicitValueInitExpr(clang::ImplicitValueInitExpr *expr) {
     } else if (elem_ty->isMemberDataPointerType()) {
       StrCat(std::format("[{}; {}]", GetDefaultAsString(elem_ty),
                          arr_ty->getSize().getZExtValue()));
+    } else if (elem_ty->isRecordType()) {
+      StrCat(std::format("std::array::from_fn::<_, {}, _>(|_| {})",
+                         arr_ty->getSize().getZExtValue(),
+                         GetDefaultAsString(elem_ty)));
     } else {
       StrCat(
           std::format("std::array::from_fn::<_, {}, _>(|_| Default::default())",
@@ -5521,10 +5475,13 @@ std::string Converter::GetDefaultAsString(clang::QualType qual_type) {
                                       : "std::ptr::null_mut()";
   }
 
-  // A type without Default is constructed by its default constructor.
   if (auto *record = qual_type->getAsRecordDecl();
-      record && RecordNeedsDestruction(record)) {
-    return std::format("<{}>::default_constructed()",
+      record && IsUserDefinedDecl(record)) {
+    auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(record);
+    assert((!cxx || !cxx->hasDefaultConstructor() ||
+            cxx->hasTrivialDefaultConstructor()) &&
+           "a non-trivial default constructor constructs into storage");
+    return std::format("{} {{ <{}>::zero_init() }}", keyword_unsafe_,
                        ToString(qual_type.getUnqualifiedType()));
   }
 
@@ -5630,10 +5587,6 @@ Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   struct_attrs.emplace_back("ZeroInitializationUnsafe");
 
   AddSpecialMemberDerives(decl, struct_attrs);
-
-  if (RecordDerivesDefault(decl)) {
-    struct_attrs.emplace_back("Default");
-  }
 
   return struct_attrs;
 }
@@ -6321,38 +6274,12 @@ bool Converter::RecordImplementsClone(const clang::RecordDecl *decl) {
          GetUserDefinedCopyConstructor(decl) != nullptr;
 }
 
-void Converter::AddDefaultTraitForUnion(const clang::RecordDecl *decl) {
-  EmitDefaultImpl(decl, [&] { StrCat("unsafe { std::mem::zeroed() }"); });
-}
-
 void Converter::AddDefaultTrait(const clang::RecordDecl *decl) {
   if (auto *default_ctor = GetConvertedDefaultConstructor(decl);
       default_ctor && !GetRecordTrait(default_ctor)) {
     AddDefaultConstructibleTrait(clang::cast<clang::CXXRecordDecl>(decl),
                                  default_ctor);
   }
-  if (decl->isUnion()) {
-    AddDefaultTraitForUnion(decl);
-    return;
-  }
-  if (RecordDerivesDefault(decl) || RecordNeedsDestruction(decl)) {
-    return;
-  }
-  EmitDefaultImpl(decl, [&] {
-    StrCat(keyword_unsafe_);
-    PushBrace unsafe_brace(*this);
-    auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-    if (cxx && !cxx->hasDefaultConstructor()) {
-      StrCat(std::format("<{}>::zero_init()", GetRecordName(decl)));
-      return;
-    }
-    if (auto *default_ctor =
-            cxx ? GetUserDefinedDefaultConstructor(cxx) : nullptr) {
-      Convert(MakeDefaultConstructExpr(cxx, default_ctor));
-    } else {
-      EmitDefaultStructLiteral(decl);
-    }
-  });
 }
 
 clang::CXXConstructExpr *
@@ -6379,25 +6306,6 @@ void Converter::AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
     PushBrace unsafe_brace(*this);
     auto *construct = MakeDefaultConstructExpr(decl, ctor);
     ConstructInPlace(construct, construct, spelling.receiver);
-  }
-}
-
-void Converter::EmitDefaultImpl(const clang::RecordDecl *decl,
-                                llvm::function_ref<void()> body) {
-  StrCat(std::format("impl Default for {}", GetRecordName(decl)));
-  PushBrace impl_brace(*this);
-  StrCat("fn default() -> Self");
-  PushBrace fn_brace(*this);
-  body();
-}
-
-void Converter::EmitDefaultStructLiteral(const clang::RecordDecl *decl) {
-  StrCat(GetRecordName(decl));
-  PushBrace brace(*this);
-  for (auto *field : decl->fields()) {
-    StrCat(GetNamedDeclAsString(field), token::kColon);
-    ConvertFieldInit(field, field->getInClassInitializer());
-    StrCat(token::kComma);
   }
 }
 

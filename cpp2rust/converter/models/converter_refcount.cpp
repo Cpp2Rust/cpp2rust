@@ -745,12 +745,8 @@ void ConverterRefCount::AddDefaultTrait(const clang::RecordDecl *decl) {
   Converter::AddDefaultTrait(decl);
 }
 
-void ConverterRefCount::AddDefaultTraitForUnion(const clang::RecordDecl *decl) {
-  EmitDefaultImpl(decl, [&] {
-    StrCat(std::format("{} {{ __bytes: Box::from([0u8; {}]) }}",
-                       GetRecordName(decl),
-                       ctx_.getASTRecordLayout(decl).getSize().getQuantity()));
-  });
+void ConverterRefCount::EmitNullPointer() {
+  EmitFresh("Ptr::<()>::null().to_any()");
 }
 
 void ConverterRefCount::EmitRustUnion(clang::RecordDecl *decl) {
@@ -2346,20 +2342,12 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
 
   AddSpecialMemberDerives(decl, attrs);
 
-  if (RecordDerivesDefault(decl)) {
-    attrs.emplace_back("Default");
-  }
   return attrs;
 }
 
 const RecordTraitSpelling &
 ConverterRefCount::GetRecordTraitSpelling(const RecordTrait &trait) const {
   return trait.refcount;
-}
-
-bool ConverterRefCount::TypeDerivesDefault(clang::QualType qual_type) {
-  // Arrays are translated to Value<Box<[T]>>, whose Default is empty
-  return !qual_type->isArrayType() && Converter::TypeDerivesDefault(qual_type);
 }
 
 std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
