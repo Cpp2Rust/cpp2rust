@@ -48,9 +48,18 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
 impl Cpp17EqualityComparable for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     type EqualResult = bool;
     fn equal(
+        __return: Ptr<Self::EqualResult>,
         __lhs: LvalueRef<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
         __rhs: LvalueRef<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_eq_0((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_equal(
+        __lhs: LvalueRef<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
+        __rhs: LvalueRef<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_eq_0((__lhs).clone(), (__rhs).clone()) });
@@ -59,9 +68,18 @@ impl Cpp17EqualityComparable for p16_rebind_member_Alloc_std_pair_const_int__int
 impl WeaklyEqualityComparableWith for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     type NotEqualResult = bool;
     fn not_equal(
+        __return: Ptr<Self::NotEqualResult>,
         __lhs: LvalueRef<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
         __rhs: LvalueRef<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(!({ operator_eq_0((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_not_equal(
+        __lhs: LvalueRef<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
+        __rhs: LvalueRef<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return !({ operator_eq_0((__lhs).clone(), (__rhs).clone()) });

@@ -43,11 +43,9 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = output.decay();
-        while ConvertibleTo::<bool>::convert_value(
-            <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            ),
+        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
+            LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
         ) {
             object!(__value, i32, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
@@ -71,11 +69,9 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = widened.decay().begin();
-        while ConvertibleTo::<bool>::convert_value(
-            <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            ),
+        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
+            LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
         ) {
             object!(__value, i64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
@@ -109,11 +105,9 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = constructed.decay().begin();
-        while ConvertibleTo::<bool>::convert_value(
-            <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            ),
+        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
+            LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
         ) {
             object!(__value, Degrees, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
@@ -142,11 +136,9 @@ fn main_0() -> i32 {
         let __first: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay()));
         let __last: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));
         let mut __out = floating.decay().begin();
-        while ConvertibleTo::<bool>::convert_value(
-            <Ptr<i64> as WeaklyEqualityComparableWith>::not_equal(
-                LvalueRef::<Const<Ptr<i64>>>::bind(__first.as_pointer()),
-                LvalueRef::<Const<Ptr<i64>>>::bind(__last.as_pointer()),
-            ),
+        while <Ptr<i64> as WeaklyEqualityComparableWith>::is_not_equal(
+            LvalueRef::<Const<Ptr<i64>>>::bind(__first.as_pointer()),
+            LvalueRef::<Const<Ptr<i64>>>::bind(__last.as_pointer()),
         ) {
             object!(__value, f64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i64>::bind(__first.borrow().iter_deref()),

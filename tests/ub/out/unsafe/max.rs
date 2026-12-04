@@ -19,10 +19,10 @@ unsafe fn main_0() -> i32 {
         {
             let __a: *const _ = &mut __tmp_0;
             let __b: *const _ = &mut __tmp_1;
-            if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+            if <i32 as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<i32>>::bind(__b),
                 LvalueRefUnsafe::<Const<i32>>::bind(__a),
-            )) {
+            ) {
                 __b
             } else {
                 __a
@@ -35,10 +35,10 @@ unsafe fn main_0() -> i32 {
         {
             let __a: *const _ = &mut __tmp_2;
             let __b: *const _ = &mut __tmp_3;
-            if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+            if <i32 as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<i32>>::bind(__a),
                 LvalueRefUnsafe::<Const<i32>>::bind(__b),
-            )) {
+            ) {
                 __b
             } else {
                 __a

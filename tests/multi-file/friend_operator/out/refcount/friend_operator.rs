@@ -29,7 +29,16 @@ pub struct S {
 }
 impl Cpp17EqualityComparable for S {
     type EqualResult = bool;
-    fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::EqualResult {
+    fn equal(
+        __return: Ptr<Self::EqualResult>,
+        __lhs: LvalueRef<Const<S>>,
+        __rhs: LvalueRef<Const<S>>,
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_eq_0((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_eq_0((__lhs).clone(), (__rhs).clone()) });
@@ -37,7 +46,16 @@ impl Cpp17EqualityComparable for S {
 }
 impl WeaklyEqualityComparableWith for S {
     type NotEqualResult = bool;
-    fn not_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::NotEqualResult {
+    fn not_equal(
+        __return: Ptr<Self::NotEqualResult>,
+        __lhs: LvalueRef<Const<S>>,
+        __rhs: LvalueRef<Const<S>>,
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_ne_1((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_not_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_ne_1((__lhs).clone(), (__rhs).clone()) });
@@ -45,7 +63,12 @@ impl WeaklyEqualityComparableWith for S {
 }
 impl LessThanComparable for S {
     type Result = bool;
-    fn less(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::Result {
+    fn less(__return: Ptr<Self::Result>, __lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_lt_2((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_less(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_lt_2((__lhs).clone(), (__rhs).clone()) });

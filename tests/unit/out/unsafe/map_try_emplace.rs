@@ -220,26 +220,26 @@ unsafe fn main_0() -> i32 {
                                                             as i32))
                                                         != 0;
                                                     let mut found: bool =
-                                                        ConvertibleToUnsafe::<bool>::convert_value(
-                                                            Cpp17EqualityComparableUnsafe::equal(
-                                                                LvalueRefUnsafe::<
-                                                                    Const<
-                                                                        UnsafeBidirectionalIterator<
-                                                                            (i32, i32),
-                                                                        >,
-                                                                    >,
-                                                                >::bind(
-                                                                    &result.0
-                                                                ),
-                                                                LvalueRefUnsafe::<
-                                                                    Const<
-                                                                        UnsafeBidirectionalIterator<
-                                                                            (i32, i32),
-                                                                        >,
-                                                                    >,
-                                                                >::bind(
-                                                                    &m.find(&key)
-                                                                ),
+                                                        Cpp17EqualityComparableUnsafe::is_equal(
+                                                            LvalueRefUnsafe::<
+                                                                Const<
+                                                                    UnsafeBidirectionalIterator<(
+                                                                        i32,
+                                                                        i32,
+                                                                    )>,
+                                                                >,
+                                                            >::bind(
+                                                                &result.0
+                                                            ),
+                                                            LvalueRefUnsafe::<
+                                                                Const<
+                                                                    UnsafeBidirectionalIterator<(
+                                                                        i32,
+                                                                        i32,
+                                                                    )>,
+                                                                >,
+                                                            >::bind(
+                                                                &m.find(&key)
                                                             ),
                                                         );
                                                     ok = ((ok as i32) & (found as i32)) != 0;

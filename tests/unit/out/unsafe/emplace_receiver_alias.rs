@@ -32,11 +32,9 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { (&mut (*alias))[(0_usize)].as_mut_ptr().offset((3) as isize) };
         let mut __v: Vec<i32> = Vec::new();
         let mut __it = __tmp_0;
-        while ConvertibleToUnsafe::<bool>::convert_value(
-            <*mut i32 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(&__it),
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_1),
-            ),
+        while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__it),
+            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_1),
         ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(

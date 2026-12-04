@@ -521,7 +521,9 @@ impl<T: FnSig> crate::WeaklyEqualityComparableWith for FnPtr<T> {
         a: crate::LvalueRef<crate::Const<Self>>,
         b: crate::LvalueRef<crate::Const<Self>>,
     ) {
-        __return.write(<Self as crate::WeaklyEqualityComparableWith>::is_not_equal(a, b));
+        __return.write(<Self as crate::WeaklyEqualityComparableWith>::is_not_equal(
+            a, b,
+        ));
     }
 
     fn is_not_equal(
@@ -541,7 +543,11 @@ impl<T: FnSig> crate::Cpp17EqualityComparableUnsafe for FnPtr<T> {
         a: crate::LvalueRefUnsafe<crate::Const<Self>>,
         b: crate::LvalueRefUnsafe<crate::Const<Self>>,
     ) {
-        unsafe { __return.write(<Self as crate::Cpp17EqualityComparableUnsafe>::is_equal(a, b)) }
+        unsafe {
+            __return.write(<Self as crate::Cpp17EqualityComparableUnsafe>::is_equal(
+                a, b,
+            ))
+        }
     }
 
     unsafe fn is_equal(

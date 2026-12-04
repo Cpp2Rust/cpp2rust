@@ -31,9 +31,20 @@ impl S {
 impl Cpp17EqualityComparableUnsafe for S {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<S>>,
         __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        __return.write(
+            (unsafe {
+                let _x: *const S = __lhs;
+                operator_eq_0(_x, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_equal(__lhs: LvalueRefUnsafe<Const<S>>, __rhs: LvalueRefUnsafe<Const<S>>) -> bool {
         let __lhs = (__lhs.as_ptr() as *const S);
         let __rhs = (__rhs.as_ptr() as *const S);
         return (unsafe {
@@ -45,9 +56,20 @@ impl Cpp17EqualityComparableUnsafe for S {
 impl LessThanComparableUnsafe for S {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<S>>,
         __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        __return.write(
+            (unsafe {
+                let _x: *const S = __lhs;
+                operator_lt_1(_x, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_less(__lhs: LvalueRefUnsafe<Const<S>>, __rhs: LvalueRefUnsafe<Const<S>>) -> bool {
         let __lhs = (__lhs.as_ptr() as *const S);
         let __rhs = (__rhs.as_ptr() as *const S);
         return (unsafe {

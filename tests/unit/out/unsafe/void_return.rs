@@ -17,16 +17,14 @@ pub unsafe fn f1_0(
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const i32;
             let __b = __tmp_0.iter_at(__y) as *const i32;
-            if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+            if <i32 as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<i32>>::bind(__a),
                 LvalueRefUnsafe::<Const<i32>>::bind(__b),
-            )) {
+            ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(
-                <i32 as LessThanComparableUnsafe>::less(
-                    LvalueRefUnsafe::<Const<i32>>::bind(__b),
-                    LvalueRefUnsafe::<Const<i32>>::bind(__a),
-                ),
+            } else if <i32 as LessThanComparableUnsafe>::is_less(
+                LvalueRefUnsafe::<Const<i32>>::bind(__b),
+                LvalueRefUnsafe::<Const<i32>>::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {
@@ -50,16 +48,14 @@ pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
         __order.sort_by(|&__x, &__y| {
             let __a = first.iter_at(__x) as *const i32;
             let __b = first.iter_at(__y) as *const i32;
-            if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+            if <i32 as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<i32>>::bind(__a),
                 LvalueRefUnsafe::<Const<i32>>::bind(__b),
-            )) {
+            ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(
-                <i32 as LessThanComparableUnsafe>::less(
-                    LvalueRefUnsafe::<Const<i32>>::bind(__b),
-                    LvalueRefUnsafe::<Const<i32>>::bind(__a),
-                ),
+            } else if <i32 as LessThanComparableUnsafe>::is_less(
+                LvalueRefUnsafe::<Const<i32>>::bind(__b),
+                LvalueRefUnsafe::<Const<i32>>::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {

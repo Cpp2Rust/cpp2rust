@@ -43,9 +43,23 @@ impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
 impl Cpp17EqualityComparableUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
         __rhs: LvalueRefUnsafe<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p16_rebind_member_Alloc_std_pair_const_int__int__);
+        let __rhs = (__rhs.as_ptr() as *const p16_rebind_member_Alloc_std_pair_const_int__int__);
+        __return.write(
+            (unsafe {
+                let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
+                operator_eq_0(_a, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
+        __rhs: LvalueRefUnsafe<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p16_rebind_member_Alloc_std_pair_const_int__int__);
         let __rhs = (__rhs.as_ptr() as *const p16_rebind_member_Alloc_std_pair_const_int__int__);
         return (unsafe {
@@ -57,9 +71,23 @@ impl Cpp17EqualityComparableUnsafe for p16_rebind_member_Alloc_std_pair_const_in
 impl WeaklyEqualityComparableWithUnsafe for p16_rebind_member_Alloc_std_pair_const_int__int__ {
     type NotEqualResult = bool;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
         __rhs: LvalueRefUnsafe<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p16_rebind_member_Alloc_std_pair_const_int__int__);
+        let __rhs = (__rhs.as_ptr() as *const p16_rebind_member_Alloc_std_pair_const_int__int__);
+        __return.write(
+            !(unsafe {
+                let _a: *const p16_rebind_member_Alloc_std_pair_const_int__int__ = __lhs;
+                operator_eq_0(_a, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
+        __rhs: LvalueRefUnsafe<Const<p16_rebind_member_Alloc_std_pair_const_int__int__>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p16_rebind_member_Alloc_std_pair_const_int__int__);
         let __rhs = (__rhs.as_ptr() as *const p16_rebind_member_Alloc_std_pair_const_int__int__);
         return !(unsafe {

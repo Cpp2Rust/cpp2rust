@@ -59,18 +59,12 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                         Rc::new(RefCell::new(items.decay().begin()));
                     let __last: Value<RandomAccessIterator<u32>> =
                         Rc::new(RefCell::new(items.decay().end()));
-                    while ConvertibleTo::<bool>::convert_value(
-                        <RandomAccessIterator<u32> as WeaklyEqualityComparableWith>::not_equal(
-                            LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(__it.as_pointer()),
-                            LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(
-                                __last.as_pointer(),
-                            ),
-                        ),
-                    ) && !ConvertibleTo::<bool>::convert_value(
-                        <u32 as Cpp17EqualityComparable<u32>>::equal(
-                            LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),
-                            LvalueRef::<Const<u32>>::bind(sigma.offset((i) as isize).clone()),
-                        ),
+                    while <RandomAccessIterator<u32> as WeaklyEqualityComparableWith>::is_not_equal(
+                        LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(__it.as_pointer()),
+                        LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(__last.as_pointer()),
+                    ) && !<u32 as Cpp17EqualityComparable<u32>>::is_equal(
+                        LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),
+                        LvalueRef::<Const<u32>>::bind(sigma.offset((i) as isize).clone()),
                     ) {
                         __it.borrow_mut().iter_inc();
                     }
@@ -79,14 +73,12 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                 assert!(
                     match (Rc::new(RefCell::new(items.decay().end())).as_pointer(),) {
                         (__tmp_0,) => {
-                            ConvertibleTo::<bool>::convert_value(
-                                WeaklyEqualityComparableWith::not_equal(
-                                    LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(
-                                        it.as_pointer(),
-                                    ),
-                                    LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(
-                                        (__tmp_0).clone(),
-                                    ),
+                            WeaklyEqualityComparableWith::is_not_equal(
+                                LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(
+                                    it.as_pointer(),
+                                ),
+                                LvalueRef::<Const<RandomAccessIterator<u32>>>::bind(
+                                    (__tmp_0).clone(),
                                 ),
                             )
                         }
@@ -112,12 +104,10 @@ pub fn sum_4(v: Ptr<Vec<i32>>) -> i32 {
     {
         let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(v.decay().begin()));
         'loop_: while match (Rc::new(RefCell::new(v.decay().end())).as_pointer(),) {
-            (__tmp_2,) => {
-                ConvertibleTo::<bool>::convert_value(WeaklyEqualityComparableWith::not_equal(
-                    LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(it.as_pointer()),
-                    LvalueRef::<Const<RandomAccessIterator<i32>>>::bind((__tmp_2).clone()),
-                ))
-            }
+            (__tmp_2,) => WeaklyEqualityComparableWith::is_not_equal(
+                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(it.as_pointer()),
+                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind((__tmp_2).clone()),
+            ),
         } {
             'for_body: {
                 s += (({ (*it.borrow()).iter_deref() }).read());

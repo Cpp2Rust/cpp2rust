@@ -66,9 +66,22 @@ impl p1_each_relation_is_an_operator_Score {
 impl Cpp17EqualityComparableUnsafe for p1_each_relation_is_an_operator_Score {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
         __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        __return.write(
+            (unsafe {
+                p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+        __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         return (unsafe {
@@ -79,9 +92,22 @@ impl Cpp17EqualityComparableUnsafe for p1_each_relation_is_an_operator_Score {
 impl WeaklyEqualityComparableWithUnsafe for p1_each_relation_is_an_operator_Score {
     type NotEqualResult = bool;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
         __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        __return.write(
+            !(unsafe {
+                p1_each_relation_is_an_operator_Score::operator_eq(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+        __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         return !(unsafe {
@@ -92,9 +118,22 @@ impl WeaklyEqualityComparableWithUnsafe for p1_each_relation_is_an_operator_Scor
 impl LessThanComparableUnsafe for p1_each_relation_is_an_operator_Score {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
         __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        __return.write(
+            (unsafe {
+                p1_each_relation_is_an_operator_Score::operator_lt(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+        __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         return (unsafe {
@@ -105,9 +144,22 @@ impl LessThanComparableUnsafe for p1_each_relation_is_an_operator_Score {
 impl PartiallyOrderedWithUnsafe for p1_each_relation_is_an_operator_Score {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
         __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        __return.write(
+            (unsafe {
+                p1_each_relation_is_an_operator_Score::operator_lt(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+        __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         return (unsafe {
@@ -116,9 +168,22 @@ impl PartiallyOrderedWithUnsafe for p1_each_relation_is_an_operator_Score {
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
         __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        __return.write(
+            (unsafe {
+                p1_each_relation_is_an_operator_Score::operator_gt(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+        __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         return (unsafe {
@@ -127,9 +192,22 @@ impl PartiallyOrderedWithUnsafe for p1_each_relation_is_an_operator_Score {
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
         __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        __return.write(
+            (unsafe {
+                p1_each_relation_is_an_operator_Score::operator_le(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+        __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         return (unsafe {
@@ -138,9 +216,22 @@ impl PartiallyOrderedWithUnsafe for p1_each_relation_is_an_operator_Score {
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
         __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
+        __return.write(
+            (unsafe {
+                p1_each_relation_is_an_operator_Score::operator_ge(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+        __rhs: LvalueRefUnsafe<Const<p1_each_relation_is_an_operator_Score>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         let __rhs = (__rhs.as_ptr() as *const p1_each_relation_is_an_operator_Score);
         return (unsafe {
@@ -214,9 +305,20 @@ impl p1_relations_from_three_way_Level {
 impl Cpp17EqualityComparableUnsafe for p1_relations_from_three_way_Level {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        __return.write(
+            (unsafe { p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs) }),
+        );
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
         return (unsafe {
@@ -227,9 +329,22 @@ impl Cpp17EqualityComparableUnsafe for p1_relations_from_three_way_Level {
 impl WeaklyEqualityComparableWithUnsafe for p1_relations_from_three_way_Level {
     type NotEqualResult = bool;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        __return.write(
+            !(unsafe {
+                p1_relations_from_three_way_Level::operator_eq(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
         return !(unsafe {
@@ -240,9 +355,22 @@ impl WeaklyEqualityComparableWithUnsafe for p1_relations_from_three_way_Level {
 impl LessThanComparableUnsafe for p1_relations_from_three_way_Level {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
         return libcc2rs::is_lt(
@@ -255,9 +383,22 @@ impl LessThanComparableUnsafe for p1_relations_from_three_way_Level {
 impl PartiallyOrderedWithUnsafe for p1_relations_from_three_way_Level {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
         return libcc2rs::is_lt(
@@ -268,9 +409,22 @@ impl PartiallyOrderedWithUnsafe for p1_relations_from_three_way_Level {
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        __return.write(libcc2rs::is_gt(
+            (unsafe {
+                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
         return libcc2rs::is_gt(
@@ -281,9 +435,22 @@ impl PartiallyOrderedWithUnsafe for p1_relations_from_three_way_Level {
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        __return.write(libcc2rs::is_lteq(
+            (unsafe {
+                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
         return libcc2rs::is_lteq(
@@ -294,9 +461,22 @@ impl PartiallyOrderedWithUnsafe for p1_relations_from_three_way_Level {
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
+        __return.write(libcc2rs::is_gteq(
+            (unsafe {
+                p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_relations_from_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_relations_from_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_relations_from_three_way_Level);
         return libcc2rs::is_gteq(
@@ -389,9 +569,22 @@ impl p1_operator_preferred_over_three_way_Level {
 impl LessThanComparableUnsafe for p1_operator_preferred_over_three_way_Level {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
         return libcc2rs::is_lt(
@@ -404,9 +597,22 @@ impl LessThanComparableUnsafe for p1_operator_preferred_over_three_way_Level {
 impl PartiallyOrderedWithUnsafe for p1_operator_preferred_over_three_way_Level {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
         return libcc2rs::is_lt(
@@ -417,9 +623,22 @@ impl PartiallyOrderedWithUnsafe for p1_operator_preferred_over_three_way_Level {
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
+        __return.write(
+            (unsafe {
+                p1_operator_preferred_over_three_way_Level::operator_gt(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
         return (unsafe {
@@ -428,9 +647,22 @@ impl PartiallyOrderedWithUnsafe for p1_operator_preferred_over_three_way_Level {
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
+        __return.write(libcc2rs::is_lteq(
+            (unsafe {
+                p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
         return libcc2rs::is_lteq(
@@ -441,9 +673,22 @@ impl PartiallyOrderedWithUnsafe for p1_operator_preferred_over_three_way_Level {
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
         __rhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
+        let __rhs = (__rhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
+        __return.write(libcc2rs::is_gteq(
+            (unsafe {
+                p1_operator_preferred_over_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
+        __rhs: LvalueRefUnsafe<Const<p1_operator_preferred_over_three_way_Level>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
         let __rhs = (__rhs.as_ptr() as *const p1_operator_preferred_over_three_way_Level);
         return libcc2rs::is_gteq(

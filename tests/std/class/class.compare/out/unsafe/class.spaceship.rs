@@ -64,9 +64,22 @@ impl p1_memberwise_in_declaration_order_Date {
 impl Cpp17EqualityComparableUnsafe for p1_memberwise_in_declaration_order_Date {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
         __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        __return.write(
+            (unsafe {
+                p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+        __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         return (unsafe {
@@ -77,9 +90,22 @@ impl Cpp17EqualityComparableUnsafe for p1_memberwise_in_declaration_order_Date {
 impl WeaklyEqualityComparableWithUnsafe for p1_memberwise_in_declaration_order_Date {
     type NotEqualResult = bool;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
         __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        __return.write(
+            !(unsafe {
+                p1_memberwise_in_declaration_order_Date::operator_eq(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+        __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         return !(unsafe {
@@ -90,9 +116,22 @@ impl WeaklyEqualityComparableWithUnsafe for p1_memberwise_in_declaration_order_D
 impl LessThanComparableUnsafe for p1_memberwise_in_declaration_order_Date {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
         __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+        __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         return libcc2rs::is_lt(
@@ -105,9 +144,22 @@ impl LessThanComparableUnsafe for p1_memberwise_in_declaration_order_Date {
 impl PartiallyOrderedWithUnsafe for p1_memberwise_in_declaration_order_Date {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
         __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+        __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         return libcc2rs::is_lt(
@@ -118,9 +170,22 @@ impl PartiallyOrderedWithUnsafe for p1_memberwise_in_declaration_order_Date {
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
         __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        __return.write(libcc2rs::is_gt(
+            (unsafe {
+                p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+        __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         return libcc2rs::is_gt(
@@ -131,9 +196,22 @@ impl PartiallyOrderedWithUnsafe for p1_memberwise_in_declaration_order_Date {
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
         __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        __return.write(libcc2rs::is_lteq(
+            (unsafe {
+                p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+        __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         return libcc2rs::is_lteq(
@@ -144,9 +222,22 @@ impl PartiallyOrderedWithUnsafe for p1_memberwise_in_declaration_order_Date {
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
         __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
+        __return.write(libcc2rs::is_gteq(
+            (unsafe {
+                p1_memberwise_in_declaration_order_Date::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+        __rhs: LvalueRefUnsafe<Const<p1_memberwise_in_declaration_order_Date>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         let __rhs = (__rhs.as_ptr() as *const p1_memberwise_in_declaration_order_Date);
         return libcc2rs::is_gteq(
@@ -288,9 +379,22 @@ impl p2_common_comparison_category_Reading {
 impl Cpp17EqualityComparableUnsafe for p2_common_comparison_category_Reading {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
         __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        __return.write(
+            (unsafe {
+                p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+        __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
         let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
         return (unsafe {
@@ -301,9 +405,22 @@ impl Cpp17EqualityComparableUnsafe for p2_common_comparison_category_Reading {
 impl WeaklyEqualityComparableWithUnsafe for p2_common_comparison_category_Reading {
     type NotEqualResult = bool;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
         __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        __return.write(
+            !(unsafe {
+                p2_common_comparison_category_Reading::operator_eq(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+        __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
         let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
         return !(unsafe {
@@ -314,9 +431,22 @@ impl WeaklyEqualityComparableWithUnsafe for p2_common_comparison_category_Readin
 impl LessThanComparableUnsafe for p2_common_comparison_category_Reading {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
         __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+        __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
         let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
         return libcc2rs::is_lt(
@@ -329,9 +459,22 @@ impl LessThanComparableUnsafe for p2_common_comparison_category_Reading {
 impl PartiallyOrderedWithUnsafe for p2_common_comparison_category_Reading {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
         __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+        __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
         let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
         return libcc2rs::is_lt(
@@ -342,9 +485,22 @@ impl PartiallyOrderedWithUnsafe for p2_common_comparison_category_Reading {
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
         __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        __return.write(libcc2rs::is_gt(
+            (unsafe {
+                p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+        __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
         let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
         return libcc2rs::is_gt(
@@ -355,9 +511,22 @@ impl PartiallyOrderedWithUnsafe for p2_common_comparison_category_Reading {
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
         __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        __return.write(libcc2rs::is_lteq(
+            (unsafe {
+                p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+        __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
         let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
         return libcc2rs::is_lteq(
@@ -368,9 +537,22 @@ impl PartiallyOrderedWithUnsafe for p2_common_comparison_category_Reading {
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
         __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
+        __return.write(libcc2rs::is_gteq(
+            (unsafe {
+                p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+        __rhs: LvalueRefUnsafe<Const<p2_common_comparison_category_Reading>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p2_common_comparison_category_Reading);
         let __rhs = (__rhs.as_ptr() as *const p2_common_comparison_category_Reading);
         return libcc2rs::is_gteq(
@@ -452,9 +634,22 @@ impl weak_ordering_from_user_operator_Fraction {
 impl LessThanComparableUnsafe for weak_ordering_from_user_operator_Fraction {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
         __rhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
+        let __rhs = (__rhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
+        __rhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
         let __rhs = (__rhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
         return libcc2rs::is_lt(
@@ -467,9 +662,22 @@ impl LessThanComparableUnsafe for weak_ordering_from_user_operator_Fraction {
 impl PartiallyOrderedWithUnsafe for weak_ordering_from_user_operator_Fraction {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
         __rhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
+        let __rhs = (__rhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
+        __rhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
         let __rhs = (__rhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
         return libcc2rs::is_lt(
@@ -480,9 +688,22 @@ impl PartiallyOrderedWithUnsafe for weak_ordering_from_user_operator_Fraction {
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
         __rhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
+        let __rhs = (__rhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
+        __return.write(libcc2rs::is_gt(
+            (unsafe {
+                weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
+        __rhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
         let __rhs = (__rhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
         return libcc2rs::is_gt(
@@ -493,9 +714,22 @@ impl PartiallyOrderedWithUnsafe for weak_ordering_from_user_operator_Fraction {
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
         __rhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
+        let __rhs = (__rhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
+        __return.write(libcc2rs::is_lteq(
+            (unsafe {
+                weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
+        __rhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
         let __rhs = (__rhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
         return libcc2rs::is_lteq(
@@ -506,9 +740,22 @@ impl PartiallyOrderedWithUnsafe for weak_ordering_from_user_operator_Fraction {
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
         __rhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
+        let __rhs = (__rhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
+        __return.write(libcc2rs::is_gteq(
+            (unsafe {
+                weak_ordering_from_user_operator_Fraction::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        ));
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
+        __rhs: LvalueRefUnsafe<Const<weak_ordering_from_user_operator_Fraction>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
         let __rhs = (__rhs.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
         return libcc2rs::is_gteq(
@@ -568,11 +815,9 @@ pub unsafe fn test_2() {
         (((*{
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
-            if ConvertibleToUnsafe::<bool>::convert_value(
-                <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::less(
-                    LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__a),
-                    LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__b),
-                ),
+            if <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::is_less(
+                LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__a),
+                LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__b),
             ) {
                 __b
             } else {
@@ -586,11 +831,9 @@ pub unsafe fn test_2() {
         (((*{
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
-            if ConvertibleToUnsafe::<bool>::convert_value(
-                <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::less(
-                    LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__b),
-                    LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__a),
-                ),
+            if <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::is_less(
+                LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__b),
+                LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__a),
             ) {
                 __b
             } else {
@@ -638,9 +881,25 @@ impl partial_ordering_from_user_operator_Interval {
 impl LessThanComparableUnsafe for partial_ordering_from_user_operator_Interval {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
         __rhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
+        let __rhs = (__rhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    &raw const (*__lhs),
+                    __rhs,
+                )
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
+        __rhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         let __rhs = (__rhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         return libcc2rs::is_lt(
@@ -656,9 +915,25 @@ impl LessThanComparableUnsafe for partial_ordering_from_user_operator_Interval {
 impl PartiallyOrderedWithUnsafe for partial_ordering_from_user_operator_Interval {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
         __rhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
+        let __rhs = (__rhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
+        __return.write(libcc2rs::is_lt(
+            (unsafe {
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    &raw const (*__lhs),
+                    __rhs,
+                )
+            }),
+        ));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
+        __rhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         let __rhs = (__rhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         return libcc2rs::is_lt(
@@ -672,9 +947,25 @@ impl PartiallyOrderedWithUnsafe for partial_ordering_from_user_operator_Interval
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
         __rhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
+        let __rhs = (__rhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
+        __return.write(libcc2rs::is_gt(
+            (unsafe {
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    &raw const (*__lhs),
+                    __rhs,
+                )
+            }),
+        ));
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
+        __rhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         let __rhs = (__rhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         return libcc2rs::is_gt(
@@ -688,9 +979,25 @@ impl PartiallyOrderedWithUnsafe for partial_ordering_from_user_operator_Interval
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
         __rhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
+        let __rhs = (__rhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
+        __return.write(libcc2rs::is_lteq(
+            (unsafe {
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    &raw const (*__lhs),
+                    __rhs,
+                )
+            }),
+        ));
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
+        __rhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         let __rhs = (__rhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         return libcc2rs::is_lteq(
@@ -704,9 +1011,25 @@ impl PartiallyOrderedWithUnsafe for partial_ordering_from_user_operator_Interval
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
         __rhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
+        let __rhs = (__rhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
+        __return.write(libcc2rs::is_gteq(
+            (unsafe {
+                partial_ordering_from_user_operator_Interval::operator_cmp(
+                    &raw const (*__lhs),
+                    __rhs,
+                )
+            }),
+        ));
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
+        __rhs: LvalueRefUnsafe<Const<partial_ordering_from_user_operator_Interval>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         let __rhs = (__rhs.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         return libcc2rs::is_gteq(

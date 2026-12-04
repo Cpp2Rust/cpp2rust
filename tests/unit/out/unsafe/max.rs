@@ -48,9 +48,23 @@ impl Bag {
 impl LessThanComparableUnsafe for Bag {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<Bag>>,
         __rhs: LvalueRefUnsafe<Const<Bag>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const Bag);
+        let __rhs = (__rhs.as_ptr() as *const Bag);
+        __return.write(
+            (unsafe {
+                let _a: *const Bag = __lhs;
+                operator_lt_4(_a, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<Bag>>,
+        __rhs: LvalueRefUnsafe<Const<Bag>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const Bag);
         let __rhs = (__rhs.as_ptr() as *const Bag);
         return (unsafe {
@@ -82,10 +96,10 @@ unsafe fn main_0() -> i32 {
     let mut r1: i32 = (*{
         let __a: *const _ = &mut x1;
         let __b: *const _ = &mut x2;
-        if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+        if <i32 as LessThanComparableUnsafe>::is_less(
             LvalueRefUnsafe::<Const<i32>>::bind(__a),
             LvalueRefUnsafe::<Const<i32>>::bind(__b),
-        )) {
+        ) {
             __b
         } else {
             __a
@@ -94,10 +108,10 @@ unsafe fn main_0() -> i32 {
     let mut r2: i32 = (*{
         let __a: *const _ = &mut x3;
         let __b: *const _ = &mut x4;
-        if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+        if <i32 as LessThanComparableUnsafe>::is_less(
             LvalueRefUnsafe::<Const<i32>>::bind(__b),
             LvalueRefUnsafe::<Const<i32>>::bind(__a),
-        )) {
+        ) {
             __b
         } else {
             __a
@@ -106,10 +120,10 @@ unsafe fn main_0() -> i32 {
     let mut r3: i32 = (*{
         let __a: *const _ = p1;
         let __b: *const _ = &mut x2;
-        if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+        if <i32 as LessThanComparableUnsafe>::is_less(
             LvalueRefUnsafe::<Const<i32>>::bind(__a),
             LvalueRefUnsafe::<Const<i32>>::bind(__b),
-        )) {
+        ) {
             __b
         } else {
             __a
@@ -118,10 +132,10 @@ unsafe fn main_0() -> i32 {
     let mut r4: i32 = (*{
         let __a: *const _ = p2;
         let __b: *const _ = &mut x3;
-        if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+        if <i32 as LessThanComparableUnsafe>::is_less(
             LvalueRefUnsafe::<Const<i32>>::bind(__b),
             LvalueRefUnsafe::<Const<i32>>::bind(__a),
-        )) {
+        ) {
             __b
         } else {
             __a
@@ -133,10 +147,10 @@ unsafe fn main_0() -> i32 {
         (*{
             let __a: *const _ = &mut __tmp_0;
             let __b: *const _ = &mut __tmp_1;
-            if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+            if <i32 as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<i32>>::bind(__a),
                 LvalueRefUnsafe::<Const<i32>>::bind(__b),
-            )) {
+            ) {
                 __b
             } else {
                 __a
@@ -149,25 +163,19 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { values.as_mut_ptr() };
         let mut __tmp_3 = { values.as_mut_ptr().offset((4) as isize) };
         let mut __best = __tmp_2.clone();
-        if ConvertibleToUnsafe::<bool>::convert_value(
-            <*mut i32 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_2),
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_3),
-            ),
+        if <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_2),
+            LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_3),
         ) {
             let mut __it = __tmp_2;
             __it.iter_inc();
-            while ConvertibleToUnsafe::<bool>::convert_value(
-                <*mut i32 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-                    LvalueRefUnsafe::<Const<*mut i32>>::bind(&__it),
-                    LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_3),
-                ),
+            while <*mut i32 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+                LvalueRefUnsafe::<Const<*mut i32>>::bind(&__it),
+                LvalueRefUnsafe::<Const<*mut i32>>::bind(&__tmp_3),
             ) {
-                if ConvertibleToUnsafe::<bool>::convert_value(
-                    <i32 as LessThanComparableUnsafe>::less(
-                        LvalueRefUnsafe::<Const<i32>>::bind(__best.iter_deref()),
-                        LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),
-                    ),
+                if <i32 as LessThanComparableUnsafe>::is_less(
+                    LvalueRefUnsafe::<Const<i32>>::bind(__best.iter_deref()),
+                    LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),
                 ) {
                     __best = __it.clone();
                 }
@@ -181,10 +189,10 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = (unsafe { pick_3(0) });
             let __b: *const _ = (unsafe { pick_3(1) });
-            if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+            if <i32 as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<i32>>::bind(__a),
                 LvalueRefUnsafe::<Const<i32>>::bind(__b),
-            )) {
+            ) {
                 __b
             } else {
                 __a
@@ -196,10 +204,10 @@ unsafe fn main_0() -> i32 {
         ((*{
             let __a: *const _ = (unsafe { pick_3(1) });
             let __b: *const _ = (unsafe { pick_3(0) });
-            if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+            if <i32 as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<i32>>::bind(__b),
                 LvalueRefUnsafe::<Const<i32>>::bind(__a),
-            )) {
+            ) {
                 __b
             } else {
                 __a
@@ -225,11 +233,9 @@ unsafe fn main_0() -> i32 {
                 (__tmp_4, __tmp_6) => {
                     let __a: *const _ = __tmp_4;
                     let __b: *const _ = __tmp_6;
-                    if ConvertibleToUnsafe::<bool>::convert_value(
-                        <Bag as LessThanComparableUnsafe>::less(
-                            LvalueRefUnsafe::<Const<Bag>>::bind(__a),
-                            LvalueRefUnsafe::<Const<Bag>>::bind(__b),
-                        ),
+                    if <Bag as LessThanComparableUnsafe>::is_less(
+                        LvalueRefUnsafe::<Const<Bag>>::bind(__a),
+                        LvalueRefUnsafe::<Const<Bag>>::bind(__b),
                     ) {
                         __b
                     } else {
@@ -254,11 +260,9 @@ unsafe fn main_0() -> i32 {
                 (__tmp_8, __tmp_10) => {
                     let __a: *const _ = __tmp_8;
                     let __b: *const _ = __tmp_10;
-                    if ConvertibleToUnsafe::<bool>::convert_value(
-                        <Bag as LessThanComparableUnsafe>::less(
-                            LvalueRefUnsafe::<Const<Bag>>::bind(__b),
-                            LvalueRefUnsafe::<Const<Bag>>::bind(__a),
-                        ),
+                    if <Bag as LessThanComparableUnsafe>::is_less(
+                        LvalueRefUnsafe::<Const<Bag>>::bind(__b),
+                        LvalueRefUnsafe::<Const<Bag>>::bind(__a),
                     ) {
                         __b
                     } else {
@@ -281,11 +285,9 @@ unsafe fn main_0() -> i32 {
                         (__tmp_12,) => {
                             let __a: *const _ = &mut __tmp_13;
                             let __b: *const _ = __tmp_12;
-                            if ConvertibleToUnsafe::<bool>::convert_value(
-                                <u64 as LessThanComparableUnsafe>::less(
-                                    LvalueRefUnsafe::<Const<u64>>::bind(__a),
-                                    LvalueRefUnsafe::<Const<u64>>::bind(__b),
-                                ),
+                            if <u64 as LessThanComparableUnsafe>::is_less(
+                                LvalueRefUnsafe::<Const<u64>>::bind(__a),
+                                LvalueRefUnsafe::<Const<u64>>::bind(__b),
                             ) {
                                 __b
                             } else {

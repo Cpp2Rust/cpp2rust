@@ -36,11 +36,9 @@ pub fn size_t_in_rules_3() {
         let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         let mut __out = (dst.decay()).reinterpret_cast::<u64>();
-        while ConvertibleTo::<bool>::convert_value(
-            <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            ),
+        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            LvalueRef::<Const<Ptr<i32>>>::bind(__first.as_pointer()),
+            LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
         ) {
             object!(__value, u64, |__this| ConvertibleTo::convert(
                 LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
@@ -123,14 +121,14 @@ pub fn size_t_in_rules_3() {
         .as_pointer(),
     ) {
         (__tmp_2, __tmp_4) => {
-            ConvertibleTo::<bool>::convert_value(WeaklyEqualityComparableWith::not_equal(
+            WeaklyEqualityComparableWith::is_not_equal(
                 LvalueRef::<Const<BidirectionalIterator<(Value<u64>, Value<u64>)>>>::bind(
                     (__tmp_2).clone(),
                 ),
                 LvalueRef::<Const<BidirectionalIterator<(Value<u64>, Value<u64>)>>>::bind(
                     (__tmp_4).clone(),
                 ),
-            ))
+            )
         }
     });
     assert!(
@@ -270,11 +268,9 @@ pub fn size_t_in_rules_3() {
         let __v: Value<Vec<u64>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while ConvertibleTo::<bool>::convert_value(
-            <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            ),
+        while <Ptr<i32> as WeaklyEqualityComparableWith>::is_not_equal(
+            LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
+            LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
@@ -298,11 +294,9 @@ pub fn size_t_in_rules_3() {
     {
         let __it: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(v.decay().begin()));
         let __last: Value<RandomAccessIterator<u64>> = Rc::new(RefCell::new(v.decay().end()));
-        while ConvertibleTo::<bool>::convert_value(
-            <RandomAccessIterator<u64> as WeaklyEqualityComparableWith>::not_equal(
-                LvalueRef::<Const<RandomAccessIterator<u64>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<u64>>>::bind(__last.as_pointer()),
-            ),
+        while <RandomAccessIterator<u64> as WeaklyEqualityComparableWith>::is_not_equal(
+            LvalueRef::<Const<RandomAccessIterator<u64>>>::bind(__it.as_pointer()),
+            LvalueRef::<Const<RandomAccessIterator<u64>>>::bind(__last.as_pointer()),
         ) {
             __it.borrow()
                 .iter_deref()
@@ -318,10 +312,10 @@ pub fn size_t_in_rules_3() {
         let __tmp_10: Value<u64> = Rc::new(RefCell::new(((*k.borrow()) as u64)));
         (match (v.decay().offset(1_usize),) {
             (__tmp_9,) => {
-                if ConvertibleTo::<bool>::convert_value(<u64 as LessThanComparable>::less(
+                if <u64 as LessThanComparable>::is_less(
                     LvalueRef::<Const<u64>>::bind((__tmp_9).clone().clone()),
                     LvalueRef::<Const<u64>>::bind(__tmp_10.as_pointer().clone()),
-                )) {
+                ) {
                     __tmp_10.as_pointer()
                 } else {
                     (__tmp_9).clone()
@@ -412,18 +406,12 @@ pub fn size_t_in_rules_3() {
                         Rc::new(RefCell::new(v3.decay().begin()));
                     let __last: Value<RandomAccessIterator<u64>> =
                         Rc::new(RefCell::new(v3.decay().end()));
-                    while ConvertibleTo::<bool>::convert_value(
-                        <RandomAccessIterator<u64> as WeaklyEqualityComparableWith>::not_equal(
-                            LvalueRef::<Const<RandomAccessIterator<u64>>>::bind(__it.as_pointer()),
-                            LvalueRef::<Const<RandomAccessIterator<u64>>>::bind(
-                                __last.as_pointer(),
-                            ),
-                        ),
-                    ) && !ConvertibleTo::<bool>::convert_value(
-                        <u64 as Cpp17EqualityComparable<u64>>::equal(
-                            LvalueRef::<Const<u64>>::bind(__it.borrow().iter_deref()),
-                            LvalueRef::<Const<u64>>::bind(__tmp_19.as_pointer().clone()),
-                        ),
+                    while <RandomAccessIterator<u64> as WeaklyEqualityComparableWith>::is_not_equal(
+                        LvalueRef::<Const<RandomAccessIterator<u64>>>::bind(__it.as_pointer()),
+                        LvalueRef::<Const<RandomAccessIterator<u64>>>::bind(__last.as_pointer()),
+                    ) && !<u64 as Cpp17EqualityComparable<u64>>::is_equal(
+                        LvalueRef::<Const<u64>>::bind(__it.borrow().iter_deref()),
+                        LvalueRef::<Const<u64>>::bind(__tmp_19.as_pointer().clone()),
                     ) {
                         __it.borrow_mut().iter_inc();
                     }
@@ -435,10 +423,10 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new(v3.decay().end())).as_pointer(),
     ) {
         (__tmp_18, __tmp_20) => {
-            ConvertibleTo::<bool>::convert_value(WeaklyEqualityComparableWith::not_equal(
+            WeaklyEqualityComparableWith::is_not_equal(
                 LvalueRef::<Const<RandomAccessIterator<u64>>>::bind((__tmp_18).clone()),
                 LvalueRef::<Const<RandomAccessIterator<u64>>>::bind((__tmp_20).clone()),
-            ))
+            )
         }
     });
     assert!(
@@ -499,10 +487,10 @@ fn main_0() -> i32 {
             (::std::mem::size_of::<i64>() as u64).wrapping_add((*ul.borrow())),
         ));
         let __tmp_22: Value<u64> = Rc::new(RefCell::new((sz as u64)));
-        (if ConvertibleTo::<bool>::convert_value(<u64 as LessThanComparable>::less(
+        (if <u64 as LessThanComparable>::is_less(
             LvalueRef::<Const<u64>>::bind(__tmp_21.as_pointer().clone()),
             LvalueRef::<Const<u64>>::bind(__tmp_22.as_pointer().clone()),
-        )) {
+        ) {
             __tmp_21.as_pointer()
         } else {
             __tmp_22.as_pointer()
@@ -513,10 +501,10 @@ fn main_0() -> i32 {
         let __tmp_23: Value<u64> = Rc::new(RefCell::new(
             (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)),
         ));
-        (if ConvertibleTo::<bool>::convert_value(<u64 as LessThanComparable>::less(
+        (if <u64 as LessThanComparable>::is_less(
             LvalueRef::<Const<u64>>::bind(__tmp_23.as_pointer().clone()),
             LvalueRef::<Const<u64>>::bind(ul.as_pointer().clone()),
-        )) {
+        ) {
             ul.as_pointer()
         } else {
             __tmp_23.as_pointer()
@@ -528,10 +516,10 @@ fn main_0() -> i32 {
     let mut bound: usize = (({
         let __tmp_24: Value<u64> = Rc::new(RefCell::new((4_usize as u64)));
         let __tmp_25: Value<u64> = Rc::new(RefCell::new((sz as u64)));
-        (if ConvertibleTo::<bool>::convert_value(<u64 as LessThanComparable>::less(
+        (if <u64 as LessThanComparable>::is_less(
             LvalueRef::<Const<u64>>::bind(__tmp_24.as_pointer().clone()),
             LvalueRef::<Const<u64>>::bind(__tmp_25.as_pointer().clone()),
-        )) {
+        ) {
             __tmp_24.as_pointer()
         } else {
             __tmp_25.as_pointer()
@@ -587,10 +575,10 @@ fn main_0() -> i32 {
     let mut smin: isize = (({
         let __tmp_26: Value<i64> = Rc::new(RefCell::new((sm as i64)));
         let __tmp_27: Value<i64> = Rc::new(RefCell::new((sd as i64)));
-        (if ConvertibleTo::<bool>::convert_value(<i64 as LessThanComparable>::less(
+        (if <i64 as LessThanComparable>::is_less(
             LvalueRef::<Const<i64>>::bind(__tmp_26.as_pointer().clone()),
             LvalueRef::<Const<i64>>::bind(__tmp_27.as_pointer().clone()),
-        )) {
+        ) {
             __tmp_26.as_pointer()
         } else {
             __tmp_27.as_pointer()
@@ -600,10 +588,10 @@ fn main_0() -> i32 {
     let mut smax: isize = (({
         let __tmp_28: Value<i64> = Rc::new(RefCell::new((sd as i64)));
         let __tmp_29: Value<i64> = Rc::new(RefCell::new((sm as i64)));
-        (if ConvertibleTo::<bool>::convert_value(<i64 as LessThanComparable>::less(
+        (if <i64 as LessThanComparable>::is_less(
             LvalueRef::<Const<i64>>::bind(__tmp_28.as_pointer().clone()),
             LvalueRef::<Const<i64>>::bind(__tmp_29.as_pointer().clone()),
-        )) {
+        ) {
             __tmp_29.as_pointer()
         } else {
             __tmp_28.as_pointer()
@@ -630,10 +618,10 @@ fn main_0() -> i32 {
         (({
             let __tmp_30: Value<u64> = Rc::new(RefCell::new((mx as u64)));
             let __tmp_31: Value<u64> = Rc::new(RefCell::new(1_u64));
-            (if ConvertibleTo::<bool>::convert_value(<u64 as LessThanComparable>::less(
+            (if <u64 as LessThanComparable>::is_less(
                 LvalueRef::<Const<u64>>::bind(__tmp_30.as_pointer().clone()),
                 LvalueRef::<Const<u64>>::bind(__tmp_31.as_pointer().clone()),
-            )) {
+            ) {
                 __tmp_30.as_pointer()
             } else {
                 __tmp_31.as_pointer()
@@ -643,10 +631,10 @@ fn main_0() -> i32 {
         (({
             let __tmp_32: Value<u64> = Rc::new(RefCell::new(((mx).wrapping_sub(3_usize) as u64)));
             let __tmp_33: Value<u64> = Rc::new(RefCell::new((mx as u64)));
-            (if ConvertibleTo::<bool>::convert_value(<u64 as LessThanComparable>::less(
+            (if <u64 as LessThanComparable>::is_less(
                 LvalueRef::<Const<u64>>::bind(__tmp_32.as_pointer().clone()),
                 LvalueRef::<Const<u64>>::bind(__tmp_33.as_pointer().clone()),
-            )) {
+            ) {
                 __tmp_32.as_pointer()
             } else {
                 __tmp_33.as_pointer()

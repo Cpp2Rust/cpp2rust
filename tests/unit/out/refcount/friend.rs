@@ -39,7 +39,16 @@ pub struct V {
 }
 impl Cpp17EqualityComparable for V {
     type EqualResult = bool;
-    fn equal(__lhs: LvalueRef<Const<V>>, __rhs: LvalueRef<Const<V>>) -> Self::EqualResult {
+    fn equal(
+        __return: Ptr<Self::EqualResult>,
+        __lhs: LvalueRef<Const<V>>,
+        __rhs: LvalueRef<Const<V>>,
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_eq_1((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_equal(__lhs: LvalueRef<Const<V>>, __rhs: LvalueRef<Const<V>>) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_eq_1((__lhs).clone(), (__rhs).clone()) });

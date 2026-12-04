@@ -54,7 +54,16 @@ impl MoveAssignable for Tracked {
 }
 impl LessThanComparable for Tracked {
     type Result = bool;
-    fn less(__lhs: LvalueRef<Const<Tracked>>, __rhs: LvalueRef<Const<Tracked>>) -> Self::Result {
+    fn less(
+        __return: Ptr<Self::Result>,
+        __lhs: LvalueRef<Const<Tracked>>,
+        __rhs: LvalueRef<Const<Tracked>>,
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_lt_1((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_less(__lhs: LvalueRef<Const<Tracked>>, __rhs: LvalueRef<Const<Tracked>>) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_lt_1((__lhs).clone(), (__rhs).clone()) });
@@ -103,7 +112,16 @@ impl MoveOnly {
 }
 impl LessThanComparable for MoveOnly {
     type Result = bool;
-    fn less(__lhs: LvalueRef<Const<MoveOnly>>, __rhs: LvalueRef<Const<MoveOnly>>) -> Self::Result {
+    fn less(
+        __return: Ptr<Self::Result>,
+        __lhs: LvalueRef<Const<MoveOnly>>,
+        __rhs: LvalueRef<Const<MoveOnly>>,
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_lt_3((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_less(__lhs: LvalueRef<Const<MoveOnly>>, __rhs: LvalueRef<Const<MoveOnly>>) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_lt_3((__lhs).clone(), (__rhs).clone()) });
@@ -132,7 +150,16 @@ impl Bag {
 }
 impl Cpp17EqualityComparable for Bag {
     type EqualResult = bool;
-    fn equal(__lhs: LvalueRef<Const<Bag>>, __rhs: LvalueRef<Const<Bag>>) -> Self::EqualResult {
+    fn equal(
+        __return: Ptr<Self::EqualResult>,
+        __lhs: LvalueRef<Const<Bag>>,
+        __rhs: LvalueRef<Const<Bag>>,
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_eq_4((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_equal(__lhs: LvalueRef<Const<Bag>>, __rhs: LvalueRef<Const<Bag>>) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_eq_4((__lhs).clone(), (__rhs).clone()) });
@@ -140,7 +167,16 @@ impl Cpp17EqualityComparable for Bag {
 }
 impl LessThanComparable for Bag {
     type Result = bool;
-    fn less(__lhs: LvalueRef<Const<Bag>>, __rhs: LvalueRef<Const<Bag>>) -> Self::Result {
+    fn less(
+        __return: Ptr<Self::Result>,
+        __lhs: LvalueRef<Const<Bag>>,
+        __rhs: LvalueRef<Const<Bag>>,
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_lt_5((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_less(__lhs: LvalueRef<Const<Bag>>, __rhs: LvalueRef<Const<Bag>>) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_lt_5((__lhs).clone(), (__rhs).clone()) });
@@ -453,17 +489,13 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(bag_vec.decay().begin()));
             let __last: Value<RandomAccessIterator<Bag>> =
                 Rc::new(RefCell::new(bag_vec.decay().end()));
-            while ConvertibleTo::<bool>::convert_value(
-                <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::not_equal(
-                    LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
-                    LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
-                ),
-            ) && !ConvertibleTo::<bool>::convert_value(<Bag as Cpp17EqualityComparable<
-                Bag,
-            >>::equal(
+            while <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::is_not_equal(
+                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
+            ) && !<Bag as Cpp17EqualityComparable<Bag>>::is_equal(
                 LvalueRef::<Const<Bag>>::bind(__it.borrow().iter_deref()),
                 LvalueRef::<Const<Bag>>::bind(bags.decay().offset(1).clone()),
-            )) {
+            ) {
                 __it.borrow_mut().iter_inc();
             }
             __it.borrow().clone()
@@ -472,10 +504,10 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(bag_vec.decay().begin().iter_add(1_isize))).as_pointer(),
     ) {
         (__tmp_20, __tmp_21) => {
-            ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
+            Cpp17EqualityComparable::is_equal(
                 LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind((__tmp_20).clone()),
                 LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind((__tmp_21).clone()),
-            ))
+            )
         }
     });
     assert!(match (
@@ -485,23 +517,19 @@ fn main_0() -> i32 {
             let __last: Value<RandomAccessIterator<Bag>> =
                 Rc::new(RefCell::new(bag_vec.decay().end()));
             let mut __best = __it.borrow().clone();
-            if ConvertibleTo::<bool>::convert_value(
-                <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::not_equal(
-                    LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
-                    LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
-                ),
+            if <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::is_not_equal(
+                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
             ) {
                 __it.borrow_mut().iter_inc();
-                while ConvertibleTo::<bool>::convert_value(
-                    <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::not_equal(
-                        LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
-                        LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
-                    ),
+                while <RandomAccessIterator<Bag> as WeaklyEqualityComparableWith>::is_not_equal(
+                    LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__it.as_pointer()),
+                    LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind(__last.as_pointer()),
                 ) {
-                    if ConvertibleTo::<bool>::convert_value(<Bag as LessThanComparable>::less(
+                    if <Bag as LessThanComparable>::is_less(
                         LvalueRef::<Const<Bag>>::bind(__best.iter_deref()),
                         LvalueRef::<Const<Bag>>::bind(__it.borrow().iter_deref()),
-                    )) {
+                    ) {
                         __best = __it.borrow().clone();
                     }
                     __it.borrow_mut().iter_inc();
@@ -513,27 +541,27 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(bag_vec.decay().begin().iter_add(2_isize))).as_pointer(),
     ) {
         (__tmp_22, __tmp_23) => {
-            ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
+            Cpp17EqualityComparable::is_equal(
                 LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind((__tmp_22).clone()),
                 LvalueRef::<Const<RandomAccessIterator<Bag>>>::bind((__tmp_23).clone()),
-            ))
+            )
         }
     });
     assert!(
-        ((if ConvertibleTo::<bool>::convert_value(<Bag as LessThanComparable>::less(
+        ((if <Bag as LessThanComparable>::is_less(
             LvalueRef::<Const<Bag>>::bind(bags.decay().offset(2).clone()),
             LvalueRef::<Const<Bag>>::bind(bags.decay().offset(0).clone()),
-        )) {
+        ) {
             bags.decay().offset(2)
         } else {
             bags.decay().offset(0)
         }) == (bags.decay().offset(0)))
     );
     assert!(
-        ((if ConvertibleTo::<bool>::convert_value(<Bag as LessThanComparable>::less(
+        ((if <Bag as LessThanComparable>::is_less(
             LvalueRef::<Const<Bag>>::bind(bags.decay().offset(0).clone()),
             LvalueRef::<Const<Bag>>::bind(bags.decay().offset(2).clone()),
-        )) {
+        ) {
             bags.decay().offset(2)
         } else {
             bags.decay().offset(0)
@@ -577,14 +605,14 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_26, __tmp_27) => {
-            ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
+            Cpp17EqualityComparable::is_equal(
                 LvalueRef::<Const<BidirectionalIterator<(Value<Bag>, Value<i32>)>>>::bind(
                     (__tmp_26).clone(),
                 ),
                 LvalueRef::<Const<BidirectionalIterator<(Value<Bag>, Value<i32>)>>>::bind(
                     (__tmp_27).clone(),
                 ),
-            ))
+            )
         }
     });
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));

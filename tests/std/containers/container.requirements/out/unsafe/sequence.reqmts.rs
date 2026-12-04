@@ -31,9 +31,24 @@ impl p38_insert_range_by_conversion_function_Ratio {
 impl Cpp17EqualityComparableUnsafe for p38_insert_range_by_conversion_function_Ratio {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
         __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        __return.write(
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) == (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            })),
+        );
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         return ((unsafe {
@@ -46,9 +61,24 @@ impl Cpp17EqualityComparableUnsafe for p38_insert_range_by_conversion_function_R
 impl WeaklyEqualityComparableWithUnsafe for p38_insert_range_by_conversion_function_Ratio {
     type NotEqualResult = bool;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
         __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        __return.write(
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) != (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            })),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         return ((unsafe {
@@ -61,9 +91,24 @@ impl WeaklyEqualityComparableWithUnsafe for p38_insert_range_by_conversion_funct
 impl LessThanComparableUnsafe for p38_insert_range_by_conversion_function_Ratio {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
         __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        __return.write(
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) < (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            })),
+        );
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         return ((unsafe {
@@ -76,9 +121,24 @@ impl LessThanComparableUnsafe for p38_insert_range_by_conversion_function_Ratio 
 impl PartiallyOrderedWithUnsafe for p38_insert_range_by_conversion_function_Ratio {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
         __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        __return.write(
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) < (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            })),
+        );
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         return ((unsafe {
@@ -89,9 +149,24 @@ impl PartiallyOrderedWithUnsafe for p38_insert_range_by_conversion_function_Rati
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
         __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        __return.write(
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) > (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            })),
+        );
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         return ((unsafe {
@@ -102,9 +177,24 @@ impl PartiallyOrderedWithUnsafe for p38_insert_range_by_conversion_function_Rati
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
         __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        __return.write(
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) <= (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            })),
+        );
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         return ((unsafe {
@@ -115,9 +205,24 @@ impl PartiallyOrderedWithUnsafe for p38_insert_range_by_conversion_function_Rati
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
         __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+        __return.write(
+            ((unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs))
+            }) >= (unsafe {
+                p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))
+            })),
+        );
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         let __rhs = (__rhs.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         return ((unsafe {
@@ -140,7 +245,7 @@ pub unsafe fn test_0() {
             __tmp_0.iter_distance(&UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr())) as usize;
         let mut __tmp: Vec<i64> = Vec::new();
         let mut __it = ratios.as_mut_ptr();
-        while ConvertibleToUnsafe::<bool>::convert_value( <*mut p38_insert_range_by_conversion_function_Ratio  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<*mut p38_insert_range_by_conversion_function_Ratio >>::bind(&__it), LvalueRefUnsafe::<Const<*mut p38_insert_range_by_conversion_function_Ratio >>::bind(&__tmp_1 ), ), ) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_by_conversion_function_Ratio >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
+        while <*mut p38_insert_range_by_conversion_function_Ratio  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<*mut p38_insert_range_by_conversion_function_Ratio >>::bind(&__it), LvalueRefUnsafe::<Const<*mut p38_insert_range_by_conversion_function_Ratio >>::bind(&__tmp_1 ), ) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_by_conversion_function_Ratio >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
         longs.splice(__off..__off, __tmp);
         UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr().add(__off))
     };
@@ -185,7 +290,7 @@ pub unsafe fn test_1() {
             __tmp_2.iter_distance(&UnsafeRandomAccessIterator::Vec(ints.as_mut_ptr())) as usize;
         let mut __tmp: Vec<i32> = Vec::new();
         let mut __it = levels.as_mut_ptr();
-        while ConvertibleToUnsafe::<bool>::convert_value( <*mut p38_insert_range_best_conversion_function_Level  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<*mut p38_insert_range_best_conversion_function_Level >>::bind(&__it), LvalueRefUnsafe::<Const<*mut p38_insert_range_best_conversion_function_Level >>::bind(&__tmp_3 ), ), ) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
+        while <*mut p38_insert_range_best_conversion_function_Level  as WeaklyEqualityComparableWithUnsafe>::is_not_equal( LvalueRefUnsafe::<Const<*mut p38_insert_range_best_conversion_function_Level >>::bind(&__it), LvalueRefUnsafe::<Const<*mut p38_insert_range_best_conversion_function_Level >>::bind(&__tmp_3 ), ) { __tmp.push(ZeroInitializationUnsafe::zero_init()); ConstructibleFromUnsafe::construct( __tmp.as_mut_ptr().add(__tmp.len() - 1), (LvalueRefUnsafe::<Const<p38_insert_range_best_conversion_function_Level >>::bind(__it.iter_deref()),), ); __it.iter_inc(); }
         ints.splice(__off..__off, __tmp);
         UnsafeRandomAccessIterator::Vec(ints.as_mut_ptr().add(__off))
     };

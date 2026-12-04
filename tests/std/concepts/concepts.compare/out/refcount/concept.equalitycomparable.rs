@@ -40,9 +40,18 @@ impl p1_3_not_equal_Meters {
 impl Cpp17EqualityComparable for p1_3_not_equal_Meters {
     type EqualResult = bool;
     fn equal(
+        __return: Ptr<Self::EqualResult>,
         __lhs: LvalueRef<Const<p1_3_not_equal_Meters>>,
         __rhs: LvalueRef<Const<p1_3_not_equal_Meters>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ p1_3_not_equal_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_equal(
+        __lhs: LvalueRef<Const<p1_3_not_equal_Meters>>,
+        __rhs: LvalueRef<Const<p1_3_not_equal_Meters>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ p1_3_not_equal_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) });
@@ -51,9 +60,18 @@ impl Cpp17EqualityComparable for p1_3_not_equal_Meters {
 impl WeaklyEqualityComparableWith for p1_3_not_equal_Meters {
     type NotEqualResult = bool;
     fn not_equal(
+        __return: Ptr<Self::NotEqualResult>,
         __lhs: LvalueRef<Const<p1_3_not_equal_Meters>>,
         __rhs: LvalueRef<Const<p1_3_not_equal_Meters>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ p1_3_not_equal_Meters::operator_ne((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_not_equal(
+        __lhs: LvalueRef<Const<p1_3_not_equal_Meters>>,
+        __rhs: LvalueRef<Const<p1_3_not_equal_Meters>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ p1_3_not_equal_Meters::operator_ne((__lhs).clone(), (__rhs).clone()) });
@@ -100,9 +118,20 @@ impl p1_2_reversed_operands_Meters {
 impl Cpp17EqualityComparable<i32> for p1_2_reversed_operands_Meters {
     type EqualResult = bool;
     fn equal(
+        __return: Ptr<Self::EqualResult>,
         __lhs: LvalueRef<Const<p1_2_reversed_operands_Meters>>,
         __rhs: LvalueRef<Const<i32>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(
+            ({ p1_2_reversed_operands_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) }),
+        );
+    }
+    fn is_equal(
+        __lhs: LvalueRef<Const<p1_2_reversed_operands_Meters>>,
+        __rhs: LvalueRef<Const<i32>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ p1_2_reversed_operands_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) });
@@ -111,9 +140,20 @@ impl Cpp17EqualityComparable<i32> for p1_2_reversed_operands_Meters {
 impl Cpp17EqualityComparable<p1_2_reversed_operands_Meters> for i32 {
     type EqualResult = bool;
     fn equal(
+        __return: Ptr<Self::EqualResult>,
         __lhs: LvalueRef<Const<i32>>,
         __rhs: LvalueRef<Const<p1_2_reversed_operands_Meters>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(
+            ({ p1_2_reversed_operands_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) }),
+        );
+    }
+    fn is_equal(
+        __lhs: LvalueRef<Const<i32>>,
+        __rhs: LvalueRef<Const<p1_2_reversed_operands_Meters>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ p1_2_reversed_operands_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) });
@@ -122,9 +162,20 @@ impl Cpp17EqualityComparable<p1_2_reversed_operands_Meters> for i32 {
 impl WeaklyEqualityComparableWith<i32> for p1_2_reversed_operands_Meters {
     type NotEqualResult = bool;
     fn not_equal(
+        __return: Ptr<Self::NotEqualResult>,
         __lhs: LvalueRef<Const<p1_2_reversed_operands_Meters>>,
         __rhs: LvalueRef<Const<i32>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(
+            !({ p1_2_reversed_operands_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) }),
+        );
+    }
+    fn is_not_equal(
+        __lhs: LvalueRef<Const<p1_2_reversed_operands_Meters>>,
+        __rhs: LvalueRef<Const<i32>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return !({ p1_2_reversed_operands_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) });
@@ -133,9 +184,20 @@ impl WeaklyEqualityComparableWith<i32> for p1_2_reversed_operands_Meters {
 impl WeaklyEqualityComparableWith<p1_2_reversed_operands_Meters> for i32 {
     type NotEqualResult = bool;
     fn not_equal(
+        __return: Ptr<Self::NotEqualResult>,
         __lhs: LvalueRef<Const<i32>>,
         __rhs: LvalueRef<Const<p1_2_reversed_operands_Meters>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(
+            !({ p1_2_reversed_operands_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) }),
+        );
+    }
+    fn is_not_equal(
+        __lhs: LvalueRef<Const<i32>>,
+        __rhs: LvalueRef<Const<p1_2_reversed_operands_Meters>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return !({ p1_2_reversed_operands_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) });
@@ -196,9 +258,19 @@ impl p1_different_types_Meters {
 impl Cpp17EqualityComparable<i32> for p1_different_types_Meters {
     type EqualResult = bool;
     fn equal(
+        __return: Ptr<Self::EqualResult>,
         __lhs: LvalueRef<Const<p1_different_types_Meters>>,
         __rhs: LvalueRef<Const<i32>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return
+            .write(({ p1_different_types_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_equal(
+        __lhs: LvalueRef<Const<p1_different_types_Meters>>,
+        __rhs: LvalueRef<Const<i32>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ p1_different_types_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) });
@@ -207,9 +279,19 @@ impl Cpp17EqualityComparable<i32> for p1_different_types_Meters {
 impl Cpp17EqualityComparable<p1_different_types_Meters> for i32 {
     type EqualResult = bool;
     fn equal(
+        __return: Ptr<Self::EqualResult>,
         __lhs: LvalueRef<Const<i32>>,
         __rhs: LvalueRef<Const<p1_different_types_Meters>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return
+            .write(({ p1_different_types_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) }));
+    }
+    fn is_equal(
+        __lhs: LvalueRef<Const<i32>>,
+        __rhs: LvalueRef<Const<p1_different_types_Meters>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ p1_different_types_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) });
@@ -218,9 +300,19 @@ impl Cpp17EqualityComparable<p1_different_types_Meters> for i32 {
 impl WeaklyEqualityComparableWith<i32> for p1_different_types_Meters {
     type NotEqualResult = bool;
     fn not_equal(
+        __return: Ptr<Self::NotEqualResult>,
         __lhs: LvalueRef<Const<p1_different_types_Meters>>,
         __rhs: LvalueRef<Const<i32>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return
+            .write(!({ p1_different_types_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_not_equal(
+        __lhs: LvalueRef<Const<p1_different_types_Meters>>,
+        __rhs: LvalueRef<Const<i32>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return !({ p1_different_types_Meters::operator_eq((__lhs).clone(), (__rhs).clone()) });
@@ -229,9 +321,19 @@ impl WeaklyEqualityComparableWith<i32> for p1_different_types_Meters {
 impl WeaklyEqualityComparableWith<p1_different_types_Meters> for i32 {
     type NotEqualResult = bool;
     fn not_equal(
+        __return: Ptr<Self::NotEqualResult>,
         __lhs: LvalueRef<Const<i32>>,
         __rhs: LvalueRef<Const<p1_different_types_Meters>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return
+            .write(!({ p1_different_types_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) }));
+    }
+    fn is_not_equal(
+        __lhs: LvalueRef<Const<i32>>,
+        __rhs: LvalueRef<Const<p1_different_types_Meters>>,
+    ) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return !({ p1_different_types_Meters::operator_eq((__rhs).clone(), (__lhs).clone()) });
@@ -251,86 +353,21 @@ pub fn test_3() {
                     Rc::new(RefCell::new(lengths.decay().begin()));
                 let __last: Value<RandomAccessIterator<p1_different_types_Meters>> =
                     Rc::new(RefCell::new(lengths.decay().end()));
-                while ConvertibleTo::<bool>::convert_value(<RandomAccessIterator<
-                    p1_different_types_Meters,
-                > as WeaklyEqualityComparableWith>::not_equal(
-                    LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
-                        __it.as_pointer(),
-                    ),
-                    LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
-                        __last.as_pointer(),
-                    ),
-                )) && !ConvertibleTo::<bool>::convert_value(
-                    <p1_different_types_Meters as Cpp17EqualityComparable<i32>>::equal(
-                        LvalueRef::<Const<p1_different_types_Meters>>::bind(
-                            __it.borrow().iter_deref(),
-                        ),
-                        LvalueRef::<Const<i32>>::bind(__tmp_0.as_pointer().clone()),
-                    ),
-                ) {
-                    __it.borrow_mut().iter_inc();
-                }
+                while <RandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWith>::is_not_equal( LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters > >>::bind(__it.as_pointer()), LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters > >>::bind(__last.as_pointer()), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( LvalueRef::<Const<p1_different_types_Meters >>::bind(__it.borrow().iter_deref()), LvalueRef::<Const<i32 >>::bind(__tmp_0.as_pointer().clone()), ) { __it.borrow_mut().iter_inc(); }
                 __it.borrow().clone()
             }
         }),
     ));
-    assert!(ConvertibleTo::<bool>::convert_value(
-        WeaklyEqualityComparableWith::not_equal(
-            LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
-                found.as_pointer()
-            ),
-            LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
-                Rc::new(RefCell::new(lengths.decay().end())).as_pointer()
-            ),
-        )
+    assert!(WeaklyEqualityComparableWith::is_not_equal(
+        LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
+            found.as_pointer()
+        ),
+        LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
+            Rc::new(RefCell::new(lengths.decay().end())).as_pointer()
+        ),
     ));
     assert!((({ (*found.borrow()).iter_deref() }).with(|__s| __s.value) == 2));
-    assert!(match (
-        Rc::new(RefCell::new(
-            ({
-                let __tmp_2: Value<i32> = Rc::new(RefCell::new(7));
-                {
-                    let __it: Value<RandomAccessIterator<p1_different_types_Meters>> =
-                        Rc::new(RefCell::new(lengths.decay().begin()));
-                    let __last: Value<RandomAccessIterator<p1_different_types_Meters>> =
-                        Rc::new(RefCell::new(lengths.decay().end()));
-                    while ConvertibleTo::<bool>::convert_value(<RandomAccessIterator<
-                        p1_different_types_Meters,
-                    > as WeaklyEqualityComparableWith>::not_equal(
-                        LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
-                            __it.as_pointer(),
-                        ),
-                        LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
-                            __last.as_pointer(),
-                        ),
-                    )) && !ConvertibleTo::<bool>::convert_value(
-                        <p1_different_types_Meters as Cpp17EqualityComparable<i32>>::equal(
-                            LvalueRef::<Const<p1_different_types_Meters>>::bind(
-                                __it.borrow().iter_deref(),
-                            ),
-                            LvalueRef::<Const<i32>>::bind(__tmp_2.as_pointer().clone()),
-                        ),
-                    ) {
-                        __it.borrow_mut().iter_inc();
-                    }
-                    __it.borrow().clone()
-                }
-            })
-        ))
-        .as_pointer(),
-        Rc::new(RefCell::new(lengths.decay().end())).as_pointer(),
-    ) {
-        (__tmp_1, __tmp_3) => {
-            ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
-                LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
-                    (__tmp_1).clone(),
-                ),
-                LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
-                    (__tmp_3).clone(),
-                ),
-            ))
-        }
-    });
+    assert!(match (Rc::new(RefCell::new(({ let __tmp_2 : Value<i32 > = Rc::new(RefCell::new(7 )); {let __it: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(lengths .decay() .begin() )); let __last: Value<RandomAccessIterator<p1_different_types_Meters > > = Rc::new(RefCell::new(lengths .decay() .end() )); while <RandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWith>::is_not_equal( LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters > >>::bind(__it.as_pointer()), LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters > >>::bind(__last.as_pointer()), ) && !<p1_different_types_Meters  as Cpp17EqualityComparable<i32 >>::is_equal( LvalueRef::<Const<p1_different_types_Meters >>::bind(__it.borrow().iter_deref()), LvalueRef::<Const<i32 >>::bind(__tmp_2.as_pointer().clone()), ) { __it.borrow_mut().iter_inc(); } __it.borrow().clone()}  }) )).as_pointer(), Rc::new(RefCell::new(lengths .decay() .end() )).as_pointer(),) { (__tmp_1, __tmp_3,) => { Cpp17EqualityComparable::is_equal( LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters > >>::bind((__tmp_1 ).clone()), LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters > >>::bind((__tmp_3 ).clone()), ) } } );
 }
 pub fn main() {
     __cpp2rust_init_globals();

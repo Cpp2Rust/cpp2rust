@@ -180,7 +180,9 @@ macro_rules! uninhabited_iterator {
                 this: LvalueRef<Const<Self>>,
                 rhs: LvalueRef<Const<Self>>,
             ) {
-                __return.write(<Self as crate::Cpp17EqualityComparable>::is_equal(this, rhs));
+                __return.write(<Self as crate::Cpp17EqualityComparable>::is_equal(
+                    this, rhs,
+                ));
             }
             fn is_equal(this: LvalueRef<Const<Self>>, _: LvalueRef<Const<Self>>) -> bool {
                 this.as_pointer().with(|it| it.never())
@@ -194,9 +196,9 @@ macro_rules! uninhabited_iterator {
                 this: LvalueRef<Const<Self>>,
                 rhs: LvalueRef<Const<Self>>,
             ) {
-                __return.write(
-                    <Self as crate::WeaklyEqualityComparableWith>::is_not_equal(this, rhs),
-                );
+                __return.write(<Self as crate::WeaklyEqualityComparableWith>::is_not_equal(
+                    this, rhs,
+                ));
             }
             fn is_not_equal(this: LvalueRef<Const<Self>>, _: LvalueRef<Const<Self>>) -> bool {
                 this.as_pointer().with(|it| it.never())
@@ -211,9 +213,9 @@ macro_rules! uninhabited_iterator {
                 rhs: LvalueRefUnsafe<Const<Self>>,
             ) {
                 unsafe {
-                    __return.write(
-                        <Self as crate::Cpp17EqualityComparableUnsafe>::is_equal(this, rhs),
-                    )
+                    __return.write(<Self as crate::Cpp17EqualityComparableUnsafe>::is_equal(
+                        this, rhs,
+                    ))
                 }
             }
             unsafe fn is_equal(
@@ -234,8 +236,7 @@ macro_rules! uninhabited_iterator {
                 unsafe {
                     __return.write(
                         <Self as crate::WeaklyEqualityComparableWithUnsafe>::is_not_equal(
-                            this,
-                            rhs,
+                            this, rhs,
                         ),
                     )
                 }

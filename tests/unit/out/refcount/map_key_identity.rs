@@ -32,7 +32,16 @@ pub struct Key {
 }
 impl Cpp17EqualityComparable for Key {
     type EqualResult = bool;
-    fn equal(__lhs: LvalueRef<Const<Key>>, __rhs: LvalueRef<Const<Key>>) -> Self::EqualResult {
+    fn equal(
+        __return: Ptr<Self::EqualResult>,
+        __lhs: LvalueRef<Const<Key>>,
+        __rhs: LvalueRef<Const<Key>>,
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_eq_1((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_equal(__lhs: LvalueRef<Const<Key>>, __rhs: LvalueRef<Const<Key>>) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_eq_1((__lhs).clone(), (__rhs).clone()) });
@@ -40,7 +49,16 @@ impl Cpp17EqualityComparable for Key {
 }
 impl LessThanComparable for Key {
     type Result = bool;
-    fn less(__lhs: LvalueRef<Const<Key>>, __rhs: LvalueRef<Const<Key>>) -> Self::Result {
+    fn less(
+        __return: Ptr<Self::Result>,
+        __lhs: LvalueRef<Const<Key>>,
+        __rhs: LvalueRef<Const<Key>>,
+    ) {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        __return.write(({ operator_lt_2((__lhs).clone(), (__rhs).clone()) }));
+    }
+    fn is_less(__lhs: LvalueRef<Const<Key>>, __rhs: LvalueRef<Const<Key>>) -> bool {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
         return ({ operator_lt_2((__lhs).clone(), (__rhs).clone()) });
@@ -139,14 +157,14 @@ fn main_0() -> i32 {
             )))
             .as_pointer(),)
             {
-                (__tmp_0,) => ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
+                (__tmp_0,) => Cpp17EqualityComparable::is_equal(
                     LvalueRef::<Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>>::bind(
                         a_it.as_pointer(),
                     ),
                     LvalueRef::<Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>>::bind(
                         (__tmp_0).clone(),
                     ),
-                )),
+                ),
             }) as i32))
             != 0
     };
@@ -157,19 +175,36 @@ fn main_0() -> i32 {
             )))
             .as_pointer(),)
             {
-                (__tmp_1,) => ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
+                (__tmp_1,) => Cpp17EqualityComparable::is_equal(
                     LvalueRef::<Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>>::bind(
                         b_it.as_pointer(),
                     ),
                     LvalueRef::<Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>>::bind(
                         (__tmp_1).clone(),
                     ),
-                )),
+                ),
             }) as i32))
             != 0
     };
     ok = {
-        ( ( ok as i32 ) & ( ( ( match (Rc::new(RefCell::new(distinct .as_pointer() .with(|__m: &Map<Key , (Value<Key >, Value<Mapped >)>| __m.end()) )).as_pointer(),) { (__tmp_2,) => { ConvertibleTo::<bool>::convert_value(WeaklyEqualityComparableWith::not_equal( LvalueRef::<Const<BidirectionalIterator<(Value<Key >, Value<Mapped >) > >>::bind(b_it .as_pointer() ), LvalueRef::<Const<BidirectionalIterator<(Value<Key >, Value<Mapped >) > >>::bind((__tmp_2 ).clone()), )) } } ) ) as i32 ) ) != 0
+        ((ok as i32)
+            & ((match (Rc::new(RefCell::new(
+                distinct
+                    .as_pointer()
+                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
+            ))
+            .as_pointer(),)
+            {
+                (__tmp_2,) => WeaklyEqualityComparableWith::is_not_equal(
+                    LvalueRef::<Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>>::bind(
+                        b_it.as_pointer(),
+                    ),
+                    LvalueRef::<Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>>::bind(
+                        (__tmp_2).clone(),
+                    ),
+                ),
+            }) as i32))
+            != 0
     };
     ok = {
         ((ok as i32)
@@ -261,76 +296,16 @@ fn main_0() -> i32 {
     ok = { ((ok as i32) & (reused as i32)) != 0 };
     ok = { ((ok as i32) & (((*equivalent.borrow()).len() == 1_usize) as i32)) != 0 };
     if reused {
-        ok =
-            {
-                ((ok as i32)
-                    & ((match (Rc::new(RefCell::new(
-                        equivalent
-                            .as_pointer()
-                            .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end()),
-                    ))
-                    .as_pointer(),)
-                    {
-                        (__tmp_3,) => ConvertibleTo::<bool>::convert_value(
-                            WeaklyEqualityComparableWith::not_equal(
-                                LvalueRef::<
-                                    Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>,
-                                >::bind(first_it.as_pointer()),
-                                LvalueRef::<
-                                    Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>,
-                                >::bind((__tmp_3).clone()),
-                            ),
-                        ),
-                    }) as i32))
-                    != 0
-            };
+        ok = {
+            ( ( ok as i32 ) & ( ( ( match (Rc::new(RefCell::new(equivalent .as_pointer() .with(|__m: &Map<Key , (Value<Key >, Value<Mapped >)>| __m.end()) )).as_pointer(),) { (__tmp_3,) => { WeaklyEqualityComparableWith::is_not_equal( LvalueRef::<Const<BidirectionalIterator<(Value<Key >, Value<Mapped >) > >>::bind(first_it .as_pointer() ), LvalueRef::<Const<BidirectionalIterator<(Value<Key >, Value<Mapped >) > >>::bind((__tmp_3 ).clone()), ) } } ) ) as i32 ) ) != 0
+        };
         ok = { ((ok as i32) & (({ (first).clone() } == { (second).clone() }) as i32)) != 0 };
-        ok =
-            {
-                ((ok as i32)
-                    & ((match (Rc::new(RefCell::new(equivalent.as_pointer().with(
-                        |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                            __m.find(&equivalent_a.as_pointer())
-                        },
-                    )))
-                    .as_pointer(),)
-                    {
-                        (__tmp_4,) => {
-                            ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
-                                LvalueRef::<
-                                    Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>,
-                                >::bind(first_it.as_pointer()),
-                                LvalueRef::<
-                                    Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>,
-                                >::bind((__tmp_4).clone()),
-                            ))
-                        }
-                    }) as i32))
-                    != 0
-            };
-        ok =
-            {
-                ((ok as i32)
-                    & ((match (Rc::new(RefCell::new(equivalent.as_pointer().with(
-                        |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                            __m.find(&equivalent_b.as_pointer())
-                        },
-                    )))
-                    .as_pointer(),)
-                    {
-                        (__tmp_5,) => {
-                            ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
-                                LvalueRef::<
-                                    Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>,
-                                >::bind(first_it.as_pointer()),
-                                LvalueRef::<
-                                    Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>,
-                                >::bind((__tmp_5).clone()),
-                            ))
-                        }
-                    }) as i32))
-                    != 0
-            };
+        ok = {
+            ( ( ok as i32 ) & ( ( ( match (Rc::new(RefCell::new(equivalent .as_pointer() .with(|__m: &Map<Key , (Value<Key >, Value<Mapped >)>| __m.find(&equivalent_a .as_pointer() )) )).as_pointer(),) { (__tmp_4,) => { Cpp17EqualityComparable::is_equal( LvalueRef::<Const<BidirectionalIterator<(Value<Key >, Value<Mapped >) > >>::bind(first_it .as_pointer() ), LvalueRef::<Const<BidirectionalIterator<(Value<Key >, Value<Mapped >) > >>::bind((__tmp_4 ).clone()), ) } } ) ) as i32 ) ) != 0
+        };
+        ok = {
+            ( ( ok as i32 ) & ( ( ( match (Rc::new(RefCell::new(equivalent .as_pointer() .with(|__m: &Map<Key , (Value<Key >, Value<Mapped >)>| __m.find(&equivalent_b .as_pointer() )) )).as_pointer(),) { (__tmp_5,) => { Cpp17EqualityComparable::is_equal( LvalueRef::<Const<BidirectionalIterator<(Value<Key >, Value<Mapped >) > >>::bind(first_it .as_pointer() ), LvalueRef::<Const<BidirectionalIterator<(Value<Key >, Value<Mapped >) > >>::bind((__tmp_5 ).clone()), ) } } ) ) as i32 ) ) != 0
+        };
         ok = {
             ((ok as i32)
                 & (({
@@ -387,29 +362,9 @@ fn main_0() -> i32 {
     };
     ok = { ((ok as i32) & (((*equivalent.borrow()).len() == 2_usize) as i32)) != 0 };
     if reused {
-        ok =
-            {
-                ((ok as i32)
-                    & ((match (Rc::new(RefCell::new(equivalent.as_pointer().with(
-                        |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                            __m.find(&equivalent_a.as_pointer())
-                        },
-                    )))
-                    .as_pointer(),)
-                    {
-                        (__tmp_6,) => {
-                            ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
-                                LvalueRef::<
-                                    Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>,
-                                >::bind(first_it.as_pointer()),
-                                LvalueRef::<
-                                    Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>,
-                                >::bind((__tmp_6).clone()),
-                            ))
-                        }
-                    }) as i32))
-                    != 0
-            };
+        ok = {
+            ( ( ok as i32 ) & ( ( ( match (Rc::new(RefCell::new(equivalent .as_pointer() .with(|__m: &Map<Key , (Value<Key >, Value<Mapped >)>| __m.find(&equivalent_a .as_pointer() )) )).as_pointer(),) { (__tmp_6,) => { Cpp17EqualityComparable::is_equal( LvalueRef::<Const<BidirectionalIterator<(Value<Key >, Value<Mapped >) > >>::bind(first_it .as_pointer() ), LvalueRef::<Const<BidirectionalIterator<(Value<Key >, Value<Mapped >) > >>::bind((__tmp_6 ).clone()), ) } } ) ) as i32 ) ) != 0
+        };
         ok = {
             ((ok as i32)
                 & (({
@@ -472,14 +427,14 @@ fn main_0() -> i32 {
             )))
             .as_pointer(),)
             {
-                (__tmp_7,) => ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
+                (__tmp_7,) => Cpp17EqualityComparable::is_equal(
                     LvalueRef::<Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>>::bind(
                         matched_it.as_pointer(),
                     ),
                     LvalueRef::<Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>>::bind(
                         (__tmp_7).clone(),
                     ),
-                )),
+                ),
             }) as i32))
             != 0
     };
@@ -514,14 +469,14 @@ fn main_0() -> i32 {
             )))
             .as_pointer(),)
             {
-                (__tmp_8,) => ConvertibleTo::<bool>::convert_value(Cpp17EqualityComparable::equal(
+                (__tmp_8,) => Cpp17EqualityComparable::is_equal(
                     LvalueRef::<Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>>::bind(
                         matched_it.as_pointer(),
                     ),
                     LvalueRef::<Const<BidirectionalIterator<(Value<Key>, Value<Mapped>)>>>::bind(
                         (__tmp_8).clone(),
                     ),
-                )),
+                ),
             }) as i32))
             != 0
     };

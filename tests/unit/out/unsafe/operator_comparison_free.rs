@@ -25,9 +25,20 @@ pub struct S {
 impl Cpp17EqualityComparableUnsafe for S {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<S>>,
         __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        __return.write(
+            (unsafe {
+                let _a: *const S = __lhs;
+                operator_eq_0(_a, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_equal(__lhs: LvalueRefUnsafe<Const<S>>, __rhs: LvalueRefUnsafe<Const<S>>) -> bool {
         let __lhs = (__lhs.as_ptr() as *const S);
         let __rhs = (__rhs.as_ptr() as *const S);
         return (unsafe {
@@ -39,9 +50,23 @@ impl Cpp17EqualityComparableUnsafe for S {
 impl WeaklyEqualityComparableWithUnsafe for S {
     type NotEqualResult = bool;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<S>>,
         __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        __return.write(
+            (unsafe {
+                let _a: *const S = __lhs;
+                operator_ne_1(_a, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const S);
         let __rhs = (__rhs.as_ptr() as *const S);
         return (unsafe {
@@ -53,9 +78,20 @@ impl WeaklyEqualityComparableWithUnsafe for S {
 impl LessThanComparableUnsafe for S {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<S>>,
         __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        __return.write(
+            (unsafe {
+                let _a: *const S = __lhs;
+                operator_lt_2(_a, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_less(__lhs: LvalueRefUnsafe<Const<S>>, __rhs: LvalueRefUnsafe<Const<S>>) -> bool {
         let __lhs = (__lhs.as_ptr() as *const S);
         let __rhs = (__rhs.as_ptr() as *const S);
         return (unsafe {
@@ -67,9 +103,20 @@ impl LessThanComparableUnsafe for S {
 impl PartiallyOrderedWithUnsafe for S {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<S>>,
         __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        __return.write(
+            (unsafe {
+                let _a: *const S = __lhs;
+                operator_lt_2(_a, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_less(__lhs: LvalueRefUnsafe<Const<S>>, __rhs: LvalueRefUnsafe<Const<S>>) -> bool {
         let __lhs = (__lhs.as_ptr() as *const S);
         let __rhs = (__rhs.as_ptr() as *const S);
         return (unsafe {
@@ -79,9 +126,23 @@ impl PartiallyOrderedWithUnsafe for S {
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<S>>,
         __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        __return.write(
+            (unsafe {
+                let _a: *const S = __lhs;
+                operator_gt_3(_a, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const S);
         let __rhs = (__rhs.as_ptr() as *const S);
         return (unsafe {
@@ -91,9 +152,23 @@ impl PartiallyOrderedWithUnsafe for S {
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<S>>,
         __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        __return.write(
+            (unsafe {
+                let _a: *const S = __lhs;
+                operator_le_4(_a, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const S);
         let __rhs = (__rhs.as_ptr() as *const S);
         return (unsafe {
@@ -103,9 +178,23 @@ impl PartiallyOrderedWithUnsafe for S {
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<S>>,
         __rhs: LvalueRefUnsafe<Const<S>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        __return.write(
+            (unsafe {
+                let _a: *const S = __lhs;
+                operator_ge_5(_a, __rhs)
+            }),
+        );
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const S);
         let __rhs = (__rhs.as_ptr() as *const S);
         return (unsafe {
@@ -157,9 +246,20 @@ pub struct V {
 impl Cpp17EqualityComparableUnsafe for V {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<V>>,
         __rhs: LvalueRefUnsafe<Const<V>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const V);
+        let __rhs = (__rhs.as_ptr() as *const V);
+        __return.write(
+            (unsafe {
+                let _a: V = (*__lhs);
+                operator_eq_8(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_equal(__lhs: LvalueRefUnsafe<Const<V>>, __rhs: LvalueRefUnsafe<Const<V>>) -> bool {
         let __lhs = (__lhs.as_ptr() as *const V);
         let __rhs = (__rhs.as_ptr() as *const V);
         return (unsafe {
@@ -171,9 +271,23 @@ impl Cpp17EqualityComparableUnsafe for V {
 impl WeaklyEqualityComparableWithUnsafe for V {
     type NotEqualResult = bool;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<V>>,
         __rhs: LvalueRefUnsafe<Const<V>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const V);
+        let __rhs = (__rhs.as_ptr() as *const V);
+        __return.write(
+            (unsafe {
+                let _a: V = (*__lhs);
+                operator_ne_9(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<V>>,
+        __rhs: LvalueRefUnsafe<Const<V>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const V);
         let __rhs = (__rhs.as_ptr() as *const V);
         return (unsafe {
@@ -185,9 +299,20 @@ impl WeaklyEqualityComparableWithUnsafe for V {
 impl LessThanComparableUnsafe for V {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<V>>,
         __rhs: LvalueRefUnsafe<Const<V>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const V);
+        let __rhs = (__rhs.as_ptr() as *const V);
+        __return.write(
+            (unsafe {
+                let _a: V = (*__lhs);
+                operator_lt_10(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_less(__lhs: LvalueRefUnsafe<Const<V>>, __rhs: LvalueRefUnsafe<Const<V>>) -> bool {
         let __lhs = (__lhs.as_ptr() as *const V);
         let __rhs = (__rhs.as_ptr() as *const V);
         return (unsafe {

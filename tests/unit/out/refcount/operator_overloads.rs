@@ -58,42 +58,87 @@ impl S {
 }
 impl Cpp17EqualityComparable<i32> for S {
     type EqualResult = i32;
-    fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<i32>>) -> Self::EqualResult {
+    fn equal(
+        __return: Ptr<Self::EqualResult>,
+        __lhs: LvalueRef<Const<S>>,
+        __rhs: LvalueRef<Const<i32>>,
+    ) {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
-        return ({ S::operator_eq_1((__lhs).clone(), (__rhs.read())) });
+        __return.write(({ S::operator_eq_1((__lhs).clone(), (__rhs.read())) }));
+    }
+    fn is_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<i32>>) -> bool {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return (({ S::operator_eq_1((__lhs).clone(), (__rhs.read())) }) != 0);
     }
 }
 impl Cpp17EqualityComparable<S> for i32 {
     type EqualResult = i32;
-    fn equal(__lhs: LvalueRef<Const<i32>>, __rhs: LvalueRef<Const<S>>) -> Self::EqualResult {
+    fn equal(
+        __return: Ptr<Self::EqualResult>,
+        __lhs: LvalueRef<Const<i32>>,
+        __rhs: LvalueRef<Const<S>>,
+    ) {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
-        return ({ operator_eq_0((__lhs.read()), { (*__rhs.upgrade().deref()) }) });
+        __return.write(({ operator_eq_0((__lhs.read()), { (*__rhs.upgrade().deref()) }) }));
+    }
+    fn is_equal(__lhs: LvalueRef<Const<i32>>, __rhs: LvalueRef<Const<S>>) -> bool {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return (({ operator_eq_0((__lhs.read()), { (*__rhs.upgrade().deref()) }) }) != 0);
     }
 }
 impl Cpp17EqualityComparable<i64> for S {
     type EqualResult = i32;
-    fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<i64>>) -> Self::EqualResult {
+    fn equal(
+        __return: Ptr<Self::EqualResult>,
+        __lhs: LvalueRef<Const<S>>,
+        __rhs: LvalueRef<Const<i64>>,
+    ) {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
-        return ({ S::operator_eq_2((__lhs).clone(), (__rhs.read())) });
+        __return.write(({ S::operator_eq_2((__lhs).clone(), (__rhs.read())) }));
+    }
+    fn is_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<i64>>) -> bool {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return (({ S::operator_eq_2((__lhs).clone(), (__rhs.read())) }) != 0);
     }
 }
 impl Cpp17EqualityComparable<S> for i64 {
     type EqualResult = i32;
-    fn equal(__lhs: LvalueRef<Const<i64>>, __rhs: LvalueRef<Const<S>>) -> Self::EqualResult {
+    fn equal(
+        __return: Ptr<Self::EqualResult>,
+        __lhs: LvalueRef<Const<i64>>,
+        __rhs: LvalueRef<Const<S>>,
+    ) {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
-        return ({ operator_eq_1((__lhs.read()), (__rhs).clone()) });
+        __return.write(({ operator_eq_1((__lhs.read()), (__rhs).clone()) }));
+    }
+    fn is_equal(__lhs: LvalueRef<Const<i64>>, __rhs: LvalueRef<Const<S>>) -> bool {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return (({ operator_eq_1((__lhs.read()), (__rhs).clone()) }) != 0);
     }
 }
 impl Cpp17EqualityComparable<f64> for S {
     type EqualResult = i32;
-    fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<f64>>) -> Self::EqualResult {
+    fn equal(
+        __return: Ptr<Self::EqualResult>,
+        __lhs: LvalueRef<Const<S>>,
+        __rhs: LvalueRef<Const<f64>>,
+    ) {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
-        return ({ S::operator_eq_3((__lhs).clone(), (__rhs.read())) });
+        __return.write(({ S::operator_eq_3((__lhs).clone(), (__rhs.read())) }));
+    }
+    fn is_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<f64>>) -> bool {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return (({ S::operator_eq_3((__lhs).clone(), (__rhs.read())) }) != 0);
     }
 }
 pub fn operator_div_2(a: Ptr<S>, b: Ptr<S>) -> i32 {

@@ -25,93 +25,182 @@ pub struct X {
 impl Cpp17EqualityComparableUnsafe for X {
     type EqualResult = i32;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<X>>,
         __rhs: LvalueRefUnsafe<Const<X>>,
-    ) -> Self::EqualResult {
+    ) {
         let __lhs = (__lhs.as_ptr() as *const X);
         let __rhs = (__rhs.as_ptr() as *const X);
-        return (unsafe {
+        __return.write(
+            (unsafe {
+                let _a: X = (*__lhs);
+                operator_eq_0(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_equal(__lhs: LvalueRefUnsafe<Const<X>>, __rhs: LvalueRefUnsafe<Const<X>>) -> bool {
+        let __lhs = (__lhs.as_ptr() as *const X);
+        let __rhs = (__rhs.as_ptr() as *const X);
+        return ((unsafe {
             let _a: X = (*__lhs);
             operator_eq_0(_a, (*__rhs))
-        });
+        }) != 0);
     }
 }
 impl WeaklyEqualityComparableWithUnsafe for X {
     type NotEqualResult = i32;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<X>>,
         __rhs: LvalueRefUnsafe<Const<X>>,
-    ) -> Self::NotEqualResult {
+    ) {
         let __lhs = (__lhs.as_ptr() as *const X);
         let __rhs = (__rhs.as_ptr() as *const X);
-        return (unsafe {
+        __return.write(
+            (unsafe {
+                let _a: X = (*__lhs);
+                operator_ne_1(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<X>>,
+        __rhs: LvalueRefUnsafe<Const<X>>,
+    ) -> bool {
+        let __lhs = (__lhs.as_ptr() as *const X);
+        let __rhs = (__rhs.as_ptr() as *const X);
+        return ((unsafe {
             let _a: X = (*__lhs);
             operator_ne_1(_a, (*__rhs))
-        });
+        }) != 0);
     }
 }
 impl LessThanComparableUnsafe for X {
     type Result = i32;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<X>>,
         __rhs: LvalueRefUnsafe<Const<X>>,
-    ) -> Self::Result {
+    ) {
         let __lhs = (__lhs.as_ptr() as *const X);
         let __rhs = (__rhs.as_ptr() as *const X);
-        return (unsafe {
+        __return.write(
+            (unsafe {
+                let _a: X = (*__lhs);
+                operator_lt_2(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_less(__lhs: LvalueRefUnsafe<Const<X>>, __rhs: LvalueRefUnsafe<Const<X>>) -> bool {
+        let __lhs = (__lhs.as_ptr() as *const X);
+        let __rhs = (__rhs.as_ptr() as *const X);
+        return ((unsafe {
             let _a: X = (*__lhs);
             operator_lt_2(_a, (*__rhs))
-        });
+        }) != 0);
     }
 }
 impl PartiallyOrderedWithUnsafe for X {
     type LessResult = i32;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<X>>,
         __rhs: LvalueRefUnsafe<Const<X>>,
-    ) -> Self::LessResult {
+    ) {
         let __lhs = (__lhs.as_ptr() as *const X);
         let __rhs = (__rhs.as_ptr() as *const X);
-        return (unsafe {
+        __return.write(
+            (unsafe {
+                let _a: X = (*__lhs);
+                operator_lt_2(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_less(__lhs: LvalueRefUnsafe<Const<X>>, __rhs: LvalueRefUnsafe<Const<X>>) -> bool {
+        let __lhs = (__lhs.as_ptr() as *const X);
+        let __rhs = (__rhs.as_ptr() as *const X);
+        return ((unsafe {
             let _a: X = (*__lhs);
             operator_lt_2(_a, (*__rhs))
-        });
+        }) != 0);
     }
     type GreaterResult = i32;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<X>>,
         __rhs: LvalueRefUnsafe<Const<X>>,
-    ) -> Self::GreaterResult {
+    ) {
         let __lhs = (__lhs.as_ptr() as *const X);
         let __rhs = (__rhs.as_ptr() as *const X);
-        return (unsafe {
+        __return.write(
+            (unsafe {
+                let _a: X = (*__lhs);
+                operator_gt_3(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<X>>,
+        __rhs: LvalueRefUnsafe<Const<X>>,
+    ) -> bool {
+        let __lhs = (__lhs.as_ptr() as *const X);
+        let __rhs = (__rhs.as_ptr() as *const X);
+        return ((unsafe {
             let _a: X = (*__lhs);
             operator_gt_3(_a, (*__rhs))
-        });
+        }) != 0);
     }
     type LessEqualResult = i32;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<X>>,
         __rhs: LvalueRefUnsafe<Const<X>>,
-    ) -> Self::LessEqualResult {
+    ) {
         let __lhs = (__lhs.as_ptr() as *const X);
         let __rhs = (__rhs.as_ptr() as *const X);
-        return (unsafe {
+        __return.write(
+            (unsafe {
+                let _a: X = (*__lhs);
+                operator_le_4(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<X>>,
+        __rhs: LvalueRefUnsafe<Const<X>>,
+    ) -> bool {
+        let __lhs = (__lhs.as_ptr() as *const X);
+        let __rhs = (__rhs.as_ptr() as *const X);
+        return ((unsafe {
             let _a: X = (*__lhs);
             operator_le_4(_a, (*__rhs))
-        });
+        }) != 0);
     }
     type GreaterEqualResult = i32;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<X>>,
         __rhs: LvalueRefUnsafe<Const<X>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
         let __lhs = (__lhs.as_ptr() as *const X);
         let __rhs = (__rhs.as_ptr() as *const X);
-        return (unsafe {
+        __return.write(
+            (unsafe {
+                let _a: X = (*__lhs);
+                operator_ge_5(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<X>>,
+        __rhs: LvalueRefUnsafe<Const<X>>,
+    ) -> bool {
+        let __lhs = (__lhs.as_ptr() as *const X);
+        let __rhs = (__rhs.as_ptr() as *const X);
+        return ((unsafe {
             let _a: X = (*__lhs);
             operator_ge_5(_a, (*__rhs))
-        });
+        }) != 0);
     }
 }
 pub unsafe fn operator_eq_0(mut a: X, mut b: X) -> i32 {
@@ -203,23 +292,41 @@ impl Mixed {
 impl Cpp17EqualityComparableUnsafe for Mixed {
     type EqualResult = i32;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<Mixed>>,
         __rhs: LvalueRefUnsafe<Const<Mixed>>,
-    ) -> Self::EqualResult {
+    ) {
         let __lhs = (__lhs.as_ptr() as *const Mixed);
         let __rhs = (__rhs.as_ptr() as *const Mixed);
-        return (unsafe { Mixed::operator_eq(&raw const (*__lhs), __rhs) });
+        __return.write((unsafe { Mixed::operator_eq(&raw const (*__lhs), __rhs) }));
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<Mixed>>,
+        __rhs: LvalueRefUnsafe<Const<Mixed>>,
+    ) -> bool {
+        let __lhs = (__lhs.as_ptr() as *const Mixed);
+        let __rhs = (__rhs.as_ptr() as *const Mixed);
+        return ((unsafe { Mixed::operator_eq(&raw const (*__lhs), __rhs) }) != 0);
     }
 }
 impl LessThanComparableUnsafe for Mixed {
     type Result = i32;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<Mixed>>,
         __rhs: LvalueRefUnsafe<Const<Mixed>>,
-    ) -> Self::Result {
+    ) {
         let __lhs = (__lhs.as_ptr() as *const Mixed);
         let __rhs = (__rhs.as_ptr() as *const Mixed);
-        return (unsafe { Mixed::operator_lt(&raw const (*__lhs), __rhs) });
+        __return.write((unsafe { Mixed::operator_lt(&raw const (*__lhs), __rhs) }));
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<Mixed>>,
+        __rhs: LvalueRefUnsafe<Const<Mixed>>,
+    ) -> bool {
+        let __lhs = (__lhs.as_ptr() as *const Mixed);
+        let __rhs = (__rhs.as_ptr() as *const Mixed);
+        return ((unsafe { Mixed::operator_lt(&raw const (*__lhs), __rhs) }) != 0);
     }
 }
 #[repr(C)]
@@ -251,9 +358,21 @@ impl MyBool {
 impl Cpp17EqualityComparableUnsafe for MyBool {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<MyBool>>,
         __rhs: LvalueRefUnsafe<Const<MyBool>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const MyBool);
+        let __rhs = (__rhs.as_ptr() as *const MyBool);
+        __return.write(
+            (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
+                == ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<MyBool>>,
+        __rhs: LvalueRefUnsafe<Const<MyBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const MyBool);
         let __rhs = (__rhs.as_ptr() as *const MyBool);
         return (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -263,9 +382,21 @@ impl Cpp17EqualityComparableUnsafe for MyBool {
 impl WeaklyEqualityComparableWithUnsafe for MyBool {
     type NotEqualResult = bool;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<MyBool>>,
         __rhs: LvalueRefUnsafe<Const<MyBool>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const MyBool);
+        let __rhs = (__rhs.as_ptr() as *const MyBool);
+        __return.write(
+            (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
+                != ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<MyBool>>,
+        __rhs: LvalueRefUnsafe<Const<MyBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const MyBool);
         let __rhs = (__rhs.as_ptr() as *const MyBool);
         return (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -275,9 +406,21 @@ impl WeaklyEqualityComparableWithUnsafe for MyBool {
 impl LessThanComparableUnsafe for MyBool {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<MyBool>>,
         __rhs: LvalueRefUnsafe<Const<MyBool>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const MyBool);
+        let __rhs = (__rhs.as_ptr() as *const MyBool);
+        __return.write(
+            (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
+                < ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<MyBool>>,
+        __rhs: LvalueRefUnsafe<Const<MyBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const MyBool);
         let __rhs = (__rhs.as_ptr() as *const MyBool);
         return (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -287,9 +430,21 @@ impl LessThanComparableUnsafe for MyBool {
 impl PartiallyOrderedWithUnsafe for MyBool {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<MyBool>>,
         __rhs: LvalueRefUnsafe<Const<MyBool>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const MyBool);
+        let __rhs = (__rhs.as_ptr() as *const MyBool);
+        __return.write(
+            (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
+                < ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<MyBool>>,
+        __rhs: LvalueRefUnsafe<Const<MyBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const MyBool);
         let __rhs = (__rhs.as_ptr() as *const MyBool);
         return (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -297,9 +452,21 @@ impl PartiallyOrderedWithUnsafe for MyBool {
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<MyBool>>,
         __rhs: LvalueRefUnsafe<Const<MyBool>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const MyBool);
+        let __rhs = (__rhs.as_ptr() as *const MyBool);
+        __return.write(
+            (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
+                > ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<MyBool>>,
+        __rhs: LvalueRefUnsafe<Const<MyBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const MyBool);
         let __rhs = (__rhs.as_ptr() as *const MyBool);
         return (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -307,9 +474,21 @@ impl PartiallyOrderedWithUnsafe for MyBool {
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<MyBool>>,
         __rhs: LvalueRefUnsafe<Const<MyBool>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const MyBool);
+        let __rhs = (__rhs.as_ptr() as *const MyBool);
+        __return.write(
+            (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
+                <= ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<MyBool>>,
+        __rhs: LvalueRefUnsafe<Const<MyBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const MyBool);
         let __rhs = (__rhs.as_ptr() as *const MyBool);
         return (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -317,9 +496,21 @@ impl PartiallyOrderedWithUnsafe for MyBool {
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<MyBool>>,
         __rhs: LvalueRefUnsafe<Const<MyBool>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const MyBool);
+        let __rhs = (__rhs.as_ptr() as *const MyBool);
+        __return.write(
+            (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
+                >= ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<MyBool>>,
+        __rhs: LvalueRefUnsafe<Const<MyBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const MyBool);
         let __rhs = (__rhs.as_ptr() as *const MyBool);
         return (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -359,28 +550,64 @@ pub struct Boolish {
 impl Cpp17EqualityComparableUnsafe for Boolish {
     type EqualResult = MyBool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<Boolish>>,
         __rhs: LvalueRefUnsafe<Const<Boolish>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const Boolish);
+        let __rhs = (__rhs.as_ptr() as *const Boolish);
+        __return.write(
+            (unsafe {
+                let _a: Boolish = (*__lhs);
+                operator_eq_6(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<Boolish>>,
+        __rhs: LvalueRefUnsafe<Const<Boolish>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const Boolish);
         let __rhs = (__rhs.as_ptr() as *const Boolish);
         return (unsafe {
-            let _a: Boolish = (*__lhs);
-            operator_eq_6(_a, (*__rhs))
+            MyBool::to_bool(
+                &(unsafe {
+                    let _a: Boolish = (*__lhs);
+                    operator_eq_6(_a, (*__rhs))
+                }),
+            )
         });
     }
 }
 impl LessThanComparableUnsafe for Boolish {
     type Result = MyBool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<Boolish>>,
         __rhs: LvalueRefUnsafe<Const<Boolish>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const Boolish);
+        let __rhs = (__rhs.as_ptr() as *const Boolish);
+        __return.write(
+            (unsafe {
+                let _a: Boolish = (*__lhs);
+                operator_lt_7(_a, (*__rhs))
+            }),
+        );
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<Boolish>>,
+        __rhs: LvalueRefUnsafe<Const<Boolish>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const Boolish);
         let __rhs = (__rhs.as_ptr() as *const Boolish);
         return (unsafe {
-            let _a: Boolish = (*__lhs);
-            operator_lt_7(_a, (*__rhs))
+            MyBool::to_bool(
+                &(unsafe {
+                    let _a: Boolish = (*__lhs);
+                    operator_lt_7(_a, (*__rhs))
+                }),
+            )
         });
     }
 }
@@ -425,9 +652,21 @@ impl RefBool {
 impl Cpp17EqualityComparableUnsafe for RefBool {
     type EqualResult = bool;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<RefBool>>,
         __rhs: LvalueRefUnsafe<Const<RefBool>>,
-    ) -> Self::EqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const RefBool);
+        let __rhs = (__rhs.as_ptr() as *const RefBool);
+        __return.write(
+            (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
+                == ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<RefBool>>,
+        __rhs: LvalueRefUnsafe<Const<RefBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const RefBool);
         let __rhs = (__rhs.as_ptr() as *const RefBool);
         return (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -437,9 +676,21 @@ impl Cpp17EqualityComparableUnsafe for RefBool {
 impl WeaklyEqualityComparableWithUnsafe for RefBool {
     type NotEqualResult = bool;
     unsafe fn not_equal(
+        __return: *mut Self::NotEqualResult,
         __lhs: LvalueRefUnsafe<Const<RefBool>>,
         __rhs: LvalueRefUnsafe<Const<RefBool>>,
-    ) -> Self::NotEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const RefBool);
+        let __rhs = (__rhs.as_ptr() as *const RefBool);
+        __return.write(
+            (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
+                != ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_not_equal(
+        __lhs: LvalueRefUnsafe<Const<RefBool>>,
+        __rhs: LvalueRefUnsafe<Const<RefBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const RefBool);
         let __rhs = (__rhs.as_ptr() as *const RefBool);
         return (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -449,9 +700,21 @@ impl WeaklyEqualityComparableWithUnsafe for RefBool {
 impl LessThanComparableUnsafe for RefBool {
     type Result = bool;
     unsafe fn less(
+        __return: *mut Self::Result,
         __lhs: LvalueRefUnsafe<Const<RefBool>>,
         __rhs: LvalueRefUnsafe<Const<RefBool>>,
-    ) -> Self::Result {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const RefBool);
+        let __rhs = (__rhs.as_ptr() as *const RefBool);
+        __return.write(
+            (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
+                < ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<RefBool>>,
+        __rhs: LvalueRefUnsafe<Const<RefBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const RefBool);
         let __rhs = (__rhs.as_ptr() as *const RefBool);
         return (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -461,9 +724,21 @@ impl LessThanComparableUnsafe for RefBool {
 impl PartiallyOrderedWithUnsafe for RefBool {
     type LessResult = bool;
     unsafe fn less(
+        __return: *mut Self::LessResult,
         __lhs: LvalueRefUnsafe<Const<RefBool>>,
         __rhs: LvalueRefUnsafe<Const<RefBool>>,
-    ) -> Self::LessResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const RefBool);
+        let __rhs = (__rhs.as_ptr() as *const RefBool);
+        __return.write(
+            (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
+                < ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_less(
+        __lhs: LvalueRefUnsafe<Const<RefBool>>,
+        __rhs: LvalueRefUnsafe<Const<RefBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const RefBool);
         let __rhs = (__rhs.as_ptr() as *const RefBool);
         return (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -471,9 +746,21 @@ impl PartiallyOrderedWithUnsafe for RefBool {
     }
     type GreaterResult = bool;
     unsafe fn greater(
+        __return: *mut Self::GreaterResult,
         __lhs: LvalueRefUnsafe<Const<RefBool>>,
         __rhs: LvalueRefUnsafe<Const<RefBool>>,
-    ) -> Self::GreaterResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const RefBool);
+        let __rhs = (__rhs.as_ptr() as *const RefBool);
+        __return.write(
+            (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
+                > ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_greater(
+        __lhs: LvalueRefUnsafe<Const<RefBool>>,
+        __rhs: LvalueRefUnsafe<Const<RefBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const RefBool);
         let __rhs = (__rhs.as_ptr() as *const RefBool);
         return (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -481,9 +768,21 @@ impl PartiallyOrderedWithUnsafe for RefBool {
     }
     type LessEqualResult = bool;
     unsafe fn less_equal(
+        __return: *mut Self::LessEqualResult,
         __lhs: LvalueRefUnsafe<Const<RefBool>>,
         __rhs: LvalueRefUnsafe<Const<RefBool>>,
-    ) -> Self::LessEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const RefBool);
+        let __rhs = (__rhs.as_ptr() as *const RefBool);
+        __return.write(
+            (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
+                <= ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_less_equal(
+        __lhs: LvalueRefUnsafe<Const<RefBool>>,
+        __rhs: LvalueRefUnsafe<Const<RefBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const RefBool);
         let __rhs = (__rhs.as_ptr() as *const RefBool);
         return (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -491,9 +790,21 @@ impl PartiallyOrderedWithUnsafe for RefBool {
     }
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
+        __return: *mut Self::GreaterEqualResult,
         __lhs: LvalueRefUnsafe<Const<RefBool>>,
         __rhs: LvalueRefUnsafe<Const<RefBool>>,
-    ) -> Self::GreaterEqualResult {
+    ) {
+        let __lhs = (__lhs.as_ptr() as *const RefBool);
+        let __rhs = (__rhs.as_ptr() as *const RefBool);
+        __return.write(
+            (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
+                >= ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32)),
+        );
+    }
+    unsafe fn is_greater_equal(
+        __lhs: LvalueRefUnsafe<Const<RefBool>>,
+        __rhs: LvalueRefUnsafe<Const<RefBool>>,
+    ) -> bool {
         let __lhs = (__lhs.as_ptr() as *const RefBool);
         let __rhs = (__rhs.as_ptr() as *const RefBool);
         return (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
@@ -545,14 +856,27 @@ impl RefInt {
 impl Cpp17EqualityComparableUnsafe for RefInt {
     type EqualResult = LvalueRefUnsafe<RefBool>;
     unsafe fn equal(
+        __return: *mut Self::EqualResult,
         __lhs: LvalueRefUnsafe<Const<RefInt>>,
         __rhs: LvalueRefUnsafe<Const<RefInt>>,
-    ) -> Self::EqualResult {
+    ) {
         let __lhs = (__lhs.as_ptr() as *const RefInt);
         let __rhs = (__rhs.as_ptr() as *const RefInt);
-        return LvalueRefUnsafe::bind(
+        __return.write(LvalueRefUnsafe::bind(
             &mut (*(unsafe { RefInt::operator_eq(&raw const (*__lhs), __rhs) })),
-        );
+        ));
+    }
+    unsafe fn is_equal(
+        __lhs: LvalueRefUnsafe<Const<RefInt>>,
+        __rhs: LvalueRefUnsafe<Const<RefInt>>,
+    ) -> bool {
+        let __lhs = (__lhs.as_ptr() as *const RefInt);
+        let __rhs = (__rhs.as_ptr() as *const RefInt);
+        return (unsafe {
+            RefBool::to_bool(
+                &raw const (*(unsafe { RefInt::operator_eq(&raw const (*__lhs), __rhs) })),
+            )
+        });
     }
 }
 pub fn main() {
@@ -615,16 +939,14 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const X;
             let __b = __tmp_0.iter_at(__y) as *const X;
-            if ConvertibleToUnsafe::<bool>::convert_value(<X as LessThanComparableUnsafe>::less(
+            if <X as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<X>>::bind(__a),
                 LvalueRefUnsafe::<Const<X>>::bind(__b),
-            )) {
+            ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(
-                <X as LessThanComparableUnsafe>::less(
-                    LvalueRefUnsafe::<Const<X>>::bind(__b),
-                    LvalueRefUnsafe::<Const<X>>::bind(__a),
-                ),
+            } else if <X as LessThanComparableUnsafe>::is_less(
+                LvalueRefUnsafe::<Const<X>>::bind(__b),
+                LvalueRefUnsafe::<Const<X>>::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {
@@ -659,18 +981,14 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_1.iter_at(__x) as *const Mixed;
             let __b = __tmp_1.iter_at(__y) as *const Mixed;
-            if ConvertibleToUnsafe::<bool>::convert_value(
-                <Mixed as LessThanComparableUnsafe>::less(
-                    LvalueRefUnsafe::<Const<Mixed>>::bind(__a),
-                    LvalueRefUnsafe::<Const<Mixed>>::bind(__b),
-                ),
+            if <Mixed as LessThanComparableUnsafe>::is_less(
+                LvalueRefUnsafe::<Const<Mixed>>::bind(__a),
+                LvalueRefUnsafe::<Const<Mixed>>::bind(__b),
             ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(
-                <Mixed as LessThanComparableUnsafe>::less(
-                    LvalueRefUnsafe::<Const<Mixed>>::bind(__b),
-                    LvalueRefUnsafe::<Const<Mixed>>::bind(__a),
-                ),
+            } else if <Mixed as LessThanComparableUnsafe>::is_less(
+                LvalueRefUnsafe::<Const<Mixed>>::bind(__b),
+                LvalueRefUnsafe::<Const<Mixed>>::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {
@@ -730,18 +1048,14 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_2.iter_at(__x) as *const Boolish;
             let __b = __tmp_2.iter_at(__y) as *const Boolish;
-            if ConvertibleToUnsafe::<bool>::convert_value(
-                <Boolish as LessThanComparableUnsafe>::less(
-                    LvalueRefUnsafe::<Const<Boolish>>::bind(__a),
-                    LvalueRefUnsafe::<Const<Boolish>>::bind(__b),
-                ),
+            if <Boolish as LessThanComparableUnsafe>::is_less(
+                LvalueRefUnsafe::<Const<Boolish>>::bind(__a),
+                LvalueRefUnsafe::<Const<Boolish>>::bind(__b),
             ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(
-                <Boolish as LessThanComparableUnsafe>::less(
-                    LvalueRefUnsafe::<Const<Boolish>>::bind(__b),
-                    LvalueRefUnsafe::<Const<Boolish>>::bind(__a),
-                ),
+            } else if <Boolish as LessThanComparableUnsafe>::is_less(
+                LvalueRefUnsafe::<Const<Boolish>>::bind(__b),
+                LvalueRefUnsafe::<Const<Boolish>>::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {
@@ -772,16 +1086,12 @@ unsafe fn main_0() -> i32 {
         (({
             let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
-            while ConvertibleToUnsafe::<bool>::convert_value(
-                <*mut RefInt as WeaklyEqualityComparableWithUnsafe>::not_equal(
-                    LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__it),
-                    LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__tmp_3),
-                ),
-            ) && !ConvertibleToUnsafe::<bool>::convert_value(
-                <RefInt as Cpp17EqualityComparableUnsafe<RefInt>>::equal(
-                    LvalueRefUnsafe::<Const<RefInt>>::bind(__it.iter_deref()),
-                    LvalueRefUnsafe::<Const<RefInt>>::bind(&ri2),
-                ),
+            while <*mut RefInt as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+                LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__it),
+                LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__tmp_3),
+            ) && !<RefInt as Cpp17EqualityComparableUnsafe<RefInt>>::is_equal(
+                LvalueRefUnsafe::<Const<RefInt>>::bind(__it.iter_deref()),
+                LvalueRefUnsafe::<Const<RefInt>>::bind(&ri2),
             ) {
                 __it.iter_inc();
             }

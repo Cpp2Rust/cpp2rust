@@ -26,26 +26,20 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_2 = { v.begin() };
         let mut __tmp_3 = { v.end() };
         let mut __it = (__tmp_2).clone();
-        while ConvertibleToUnsafe::<bool>::convert_value(
-            <UnsafeRandomAccessIterator<i32> as WeaklyEqualityComparableWithUnsafe>::not_equal(
-                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__it),
-                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__tmp_3),
-            ),
-        ) && !ConvertibleToUnsafe::<bool>::convert_value(
-            <i32 as Cpp17EqualityComparableUnsafe<i32>>::equal(
-                LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),
-                LvalueRefUnsafe::<Const<i32>>::bind(&7),
-            ),
+        while <UnsafeRandomAccessIterator<i32> as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__it),
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&__tmp_3),
+        ) && !<i32 as Cpp17EqualityComparableUnsafe<i32>>::is_equal(
+            LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),
+            LvalueRefUnsafe::<Const<i32>>::bind(&7),
         ) {
             __it.iter_inc();
         }
         __it
     };
-    assert!(ConvertibleToUnsafe::<bool>::convert_value(
-        WeaklyEqualityComparableWithUnsafe::not_equal(
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&it),
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&v.end()),
-        )
+    assert!(WeaklyEqualityComparableWithUnsafe::is_not_equal(
+        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&it),
+        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&v.end()),
     ));
     assert!(((*it.iter_deref()) == (7)));
     {
@@ -63,16 +57,14 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_5.iter_at(__x) as *const i32;
             let __b = __tmp_5.iter_at(__y) as *const i32;
-            if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
+            if <i32 as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<i32>>::bind(__a),
                 LvalueRefUnsafe::<Const<i32>>::bind(__b),
-            )) {
+            ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(
-                <i32 as LessThanComparableUnsafe>::less(
-                    LvalueRefUnsafe::<Const<i32>>::bind(__b),
-                    LvalueRefUnsafe::<Const<i32>>::bind(__a),
-                ),
+            } else if <i32 as LessThanComparableUnsafe>::is_less(
+                LvalueRefUnsafe::<Const<i32>>::bind(__b),
+                LvalueRefUnsafe::<Const<i32>>::bind(__a),
             ) {
                 std::cmp::Ordering::Greater
             } else {

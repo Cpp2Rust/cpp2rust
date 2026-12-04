@@ -473,11 +473,9 @@ fn main_0() -> i32 {
             Rc::new(RefCell::new(vec_.decay().begin()));
         let __last: Value<RandomAccessIterator<Counted>> =
             Rc::new(RefCell::new(vec_.decay().end()));
-        while ConvertibleTo::<bool>::convert_value(
-            <RandomAccessIterator<Counted> as WeaklyEqualityComparableWith>::not_equal(
-                LvalueRef::<Const<RandomAccessIterator<Counted>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<Counted>>>::bind(__last.as_pointer()),
-            ),
+        while <RandomAccessIterator<Counted> as WeaklyEqualityComparableWith>::is_not_equal(
+            LvalueRef::<Const<RandomAccessIterator<Counted>>>::bind(__it.as_pointer()),
+            LvalueRef::<Const<RandomAccessIterator<Counted>>>::bind(__last.as_pointer()),
         ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
