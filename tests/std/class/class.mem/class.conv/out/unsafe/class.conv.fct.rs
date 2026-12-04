@@ -101,17 +101,6 @@ impl LessThanComparableUnsafe for p2_implicit_conversion_function_Ratio {
 impl PartiallyOrderedWithUnsafe for p2_implicit_conversion_function_Ratio {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        p2_implicit_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
-                < (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }))
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,

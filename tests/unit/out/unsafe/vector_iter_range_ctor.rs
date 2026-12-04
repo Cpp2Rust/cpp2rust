@@ -92,17 +92,6 @@ impl LessThanComparableUnsafe for Reading {
 impl PartiallyOrderedWithUnsafe for Reading {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ((unsafe { Reading::to_i64(&raw const (*__lhs)) })
-                < (unsafe { Reading::to_i64(&raw const (*__rhs)) }))
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,

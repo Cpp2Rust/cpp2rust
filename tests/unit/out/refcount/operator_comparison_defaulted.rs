@@ -136,16 +136,6 @@ impl LessThanComparable for Cmp {
 impl PartiallyOrderedWith for Cmp {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        Cmp,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -254,16 +244,6 @@ impl LessThanComparable for Both {
 impl PartiallyOrderedWith for Both {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        Both,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ Both::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -347,16 +327,6 @@ impl LessThanComparable for OrdOnly {
     );
 }
 impl PartiallyOrderedWith for OrdOnly {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        OrdOnly,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ OrdOnly::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,
@@ -457,16 +427,6 @@ impl LessThanComparable for Inner {
     );
 }
 impl PartiallyOrderedWith for Inner {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        Inner,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ Inner::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,
@@ -589,16 +549,6 @@ impl LessThanComparable for Outer {
 impl PartiallyOrderedWith for Outer {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        Outer,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ Outer::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -714,14 +664,6 @@ impl LessThanComparable for Secondary {
 impl PartiallyOrderedWith for Secondary {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        Secondary,
-        |__lhs, __rhs| { ({ Secondary::operator_lt((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -828,16 +770,6 @@ impl LessThanComparable for PtrMember {
     );
 }
 impl PartiallyOrderedWith for PtrMember {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        PtrMember,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ PtrMember::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,

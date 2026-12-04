@@ -71,16 +71,6 @@ impl LessThanComparableUnsafe for S {
 impl PartiallyOrderedWithUnsafe for S {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        S,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt((unsafe { S::operator_cmp(&raw const (*__lhs), __rhs) }))
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,

@@ -158,20 +158,6 @@ impl LessThanComparableUnsafe for table28_result_convertible_to_bool_Truth {
 impl PartiallyOrderedWithUnsafe for table28_result_convertible_to_bool_Truth {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                < ((unsafe {
-                    table28_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -634,20 +620,6 @@ impl LessThanComparableUnsafe for table29_other_operator_shapes_Depth {
 impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Depth {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        table29_other_operator_shapes_Depth,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    table29_other_operator_shapes_Depth::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -772,20 +744,6 @@ impl LessThanComparableUnsafe for table29_other_operator_shapes_Length {
     );
 }
 impl PartiallyOrderedWithUnsafe for table29_other_operator_shapes_Length {
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    table29_other_operator_shapes_Length::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
         greater,
@@ -998,20 +956,6 @@ impl LessThanComparableUnsafe for table29_result_convertible_to_bool_Truth {
     );
 }
 impl PartiallyOrderedWithUnsafe for table29_result_convertible_to_bool_Truth {
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            (((unsafe { table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__lhs)) })
-                as i32)
-                < ((unsafe {
-                    table29_result_convertible_to_bool_Truth::to_bool(&raw const (*__rhs))
-                }) as i32))
-        }
-    );
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
         greater,

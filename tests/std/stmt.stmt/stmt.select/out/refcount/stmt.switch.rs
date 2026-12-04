@@ -195,28 +195,6 @@ impl LessThanComparable for p2_condition_variable_lives_for_whole_statement_Conv
 impl PartiallyOrderedWith for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
-        |__lhs, __rhs| {
-            ({
-                ({
-                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                        (__lhs).clone(),
-                    )
-                })
-            } < {
-                ({
-                    p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                        (__rhs).clone(),
-                    )
-                })
-            })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,

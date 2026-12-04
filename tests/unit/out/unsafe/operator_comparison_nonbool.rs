@@ -94,27 +94,6 @@ impl LessThanComparableUnsafe for X {
 impl PartiallyOrderedWithUnsafe for X {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = i32,
-        X,
-        |__return, __lhs, __rhs| {
-            __return.write(
-                (unsafe {
-                    let _a: X = (*__lhs);
-                    operator_lt_2(_a, (*__rhs))
-                }),
-            );
-        },
-        |__lhs, __rhs| {
-            ((unsafe {
-                let _a: X = (*__lhs);
-                operator_lt_2(_a, (*__rhs))
-            }) != 0)
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = i32,
@@ -357,17 +336,6 @@ impl LessThanComparableUnsafe for MyBool {
 impl PartiallyOrderedWithUnsafe for MyBool {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        MyBool,
-        |__lhs, __rhs| {
-            (((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32)
-                < ((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32))
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -561,17 +529,6 @@ impl LessThanComparableUnsafe for RefBool {
     );
 }
 impl PartiallyOrderedWithUnsafe for RefBool {
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        RefBool,
-        |__lhs, __rhs| {
-            (((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32)
-                < ((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32))
-        }
-    );
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
         greater,

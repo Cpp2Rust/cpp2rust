@@ -19,14 +19,14 @@ pub trait BooleanTestableUnsafe: ConvertibleToUnsafe<bool> {}
 
 impl<T: ConvertibleToUnsafe<bool>> BooleanTestableUnsafe for T {}
 
-pub trait LessThanComparable: ByteRepr + Sized {
+pub trait LessThanComparable<U: ByteRepr = Self>: ByteRepr + Sized {
     type Result: BooleanTestable;
 
-    fn less(__return: Ptr<Self::Result>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>);
-    fn is_less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool;
+    fn less(__return: Ptr<Self::Result>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>);
+    fn is_less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
 }
 
-pub trait LessThanComparableUnsafe: Sized {
+pub trait LessThanComparableUnsafe<U = Self>: Sized {
     type Result: BooleanTestableUnsafe;
 
     /// # Safety
@@ -35,11 +35,11 @@ pub trait LessThanComparableUnsafe: Sized {
     unsafe fn less(
         __return: *mut Self::Result,
         a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<U>>,
     );
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool;
+    unsafe fn is_less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>) -> bool;
 }
 
 pub trait Cpp17EqualityComparable<U: ByteRepr = Self>: ByteRepr + Sized {
@@ -776,14 +776,13 @@ impl<A: Cpp17EqualityComparableUnsafe, B: Cpp17EqualityComparableUnsafe>
     }
 }
 
-pub trait PartiallyOrderedWith<U: PartiallyOrderedWith<Self> = Self>: ByteRepr + Sized {
-    type LessResult: BooleanTestable;
+pub trait PartiallyOrderedWith<U: PartiallyOrderedWith<Self> = Self>:
+    LessThanComparable<U> + ByteRepr + Sized
+{
     type GreaterResult: BooleanTestable;
     type LessEqualResult: BooleanTestable;
     type GreaterEqualResult: BooleanTestable;
 
-    fn less(__return: Ptr<Self::LessResult>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>);
-    fn is_less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
     fn greater(
         __return: Ptr<Self::GreaterResult>,
         a: LvalueRef<Const<Self>>,
@@ -804,23 +803,13 @@ pub trait PartiallyOrderedWith<U: PartiallyOrderedWith<Self> = Self>: ByteRepr +
     fn is_greater_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> bool;
 }
 
-pub trait PartiallyOrderedWithUnsafe<U: PartiallyOrderedWithUnsafe<Self> = Self>: Sized {
-    type LessResult: BooleanTestableUnsafe;
+pub trait PartiallyOrderedWithUnsafe<U: PartiallyOrderedWithUnsafe<Self> = Self>:
+    LessThanComparableUnsafe<U> + Sized
+{
     type GreaterResult: BooleanTestableUnsafe;
     type LessEqualResult: BooleanTestableUnsafe;
     type GreaterEqualResult: BooleanTestableUnsafe;
 
-    /// # Safety
-    /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
-    /// live values.
-    unsafe fn less(
-        __return: *mut Self::LessResult,
-        a: LvalueRefUnsafe<Const<Self>>,
-        b: LvalueRefUnsafe<Const<U>>,
-    );
-    /// # Safety
-    /// `a` and `b` must refer to live values.
-    unsafe fn is_less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>) -> bool;
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
     /// live values.
@@ -904,25 +893,9 @@ macro_rules! impl_partially_ordered_with {
         where
             $ty: PartialOrd + $crate::ByteRepr,
         {
-            type LessResult = bool;
             type GreaterResult = bool;
             type LessEqualResult = bool;
             type GreaterEqualResult = bool;
-
-            fn less(
-                __return: $crate::Ptr<bool>,
-                a: $crate::LvalueRef<$crate::Const<Self>>,
-                b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) {
-                __return.write(<Self as $crate::PartiallyOrderedWith>::is_less(a, b));
-            }
-
-            fn is_less(
-                a: $crate::LvalueRef<$crate::Const<Self>>,
-                b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) -> bool {
-                a.as_pointer().with(|a| b.as_pointer().with(|b| a < b))
-            }
 
             fn greater(
                 __return: $crate::Ptr<bool>,
@@ -978,27 +951,9 @@ macro_rules! impl_partially_ordered_with_unsafe {
         where
             $ty: PartialOrd,
         {
-            type LessResult = bool;
             type GreaterResult = bool;
             type LessEqualResult = bool;
             type GreaterEqualResult = bool;
-
-            unsafe fn less(
-                __return: *mut bool,
-                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) {
-                unsafe {
-                    __return.write(<Self as $crate::PartiallyOrderedWithUnsafe>::is_less(a, b));
-                }
-            }
-
-            unsafe fn is_less(
-                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) -> bool {
-                unsafe { *a.as_const_ptr() < *b.as_const_ptr() }
-            }
 
             unsafe fn greater(
                 __return: *mut bool,

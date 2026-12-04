@@ -100,20 +100,6 @@ impl LessThanComparable for p1_defaulted_three_way_Version {
 impl PartiallyOrderedWith for p1_defaulted_three_way_Version {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_defaulted_three_way_Version,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    p1_defaulted_three_way_Version::operator_cmp((__lhs).clone(), (__rhs).clone())
-                }),
-            )
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -311,20 +297,6 @@ impl LessThanComparable for p1_user_written_three_way_Money {
 impl PartiallyOrderedWith for p1_user_written_three_way_Money {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_user_written_three_way_Money,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    p1_user_written_three_way_Money::operator_cmp((__lhs).clone(), (__rhs).clone())
-                }),
-            )
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -489,20 +461,6 @@ impl LessThanComparable for p1_weaker_category_Temperature {
 impl PartiallyOrderedWith for p1_weaker_category_Temperature {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_weaker_category_Temperature,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    p1_weaker_category_Temperature::operator_cmp((__lhs).clone(), (__rhs).clone())
-                }),
-            )
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -629,23 +587,6 @@ impl LessThanComparable for p1_three_way_without_equality_Rank {
     );
 }
 impl PartiallyOrderedWith for p1_three_way_without_equality_Rank {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_three_way_without_equality_Rank,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    p1_three_way_without_equality_Rank::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,

@@ -112,7 +112,7 @@ fn f19<T1: CppRandomAccessIterator<T2>, T2>(a0: T1, a1: isize) -> Ptr<T2> {
 }
 
 fn f20<T1: CppRandomAccessIterator<T2>, T2>(a0: Ptr<T1>, a1: Ptr<T1>) -> bool {
-    PartiallyOrderedWith::is_less(
+    LessThanComparable::is_less(
         LvalueRef::<Const<T1>>::bind(a0),
         LvalueRef::<Const<T1>>::bind(a1),
     )

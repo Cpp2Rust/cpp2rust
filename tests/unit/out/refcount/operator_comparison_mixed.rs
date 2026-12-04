@@ -85,6 +85,26 @@ impl WeaklyEqualityComparableWith<S> for i32 {
         |__lhs, __rhs| { ({ operator_ne_1((__lhs.read()), (__rhs).clone(),) }) }
     );
 }
+impl LessThanComparable<i32> for S {
+    comparison!(
+        LessThanComparable<i32>,
+        less,
+        is_less,
+        Result = bool,
+        i32,
+        |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), (__rhs.read()),) }) }
+    );
+}
+impl LessThanComparable<S> for i32 {
+    comparison!(
+        LessThanComparable<S>,
+        less,
+        is_less,
+        Result = bool,
+        S,
+        |__lhs, __rhs| { ({ operator_lt_2((__lhs.read()), (__rhs).clone(),) }) }
+    );
+}
 impl Cpp17EqualityComparable<f64> for S {
     comparison!(
         Cpp17EqualityComparable<f64>,
@@ -125,6 +145,26 @@ impl WeaklyEqualityComparableWith<S> for f64 {
         |__lhs, __rhs| { ({ operator_ne_1(((__lhs.read()) as i32), (__rhs).clone(),) }) }
     );
 }
+impl LessThanComparable<f64> for S {
+    comparison!(
+        LessThanComparable<f64>,
+        less,
+        is_less,
+        Result = bool,
+        f64,
+        |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), ((__rhs.read()) as i32),) }) }
+    );
+}
+impl LessThanComparable<S> for f64 {
+    comparison!(
+        LessThanComparable<S>,
+        less,
+        is_less,
+        Result = bool,
+        S,
+        |__lhs, __rhs| { ({ operator_lt_2(((__lhs.read()) as i32), (__rhs).clone(),) }) }
+    );
+}
 impl Cpp17EqualityComparable<i64> for S {
     comparison!(
         Cpp17EqualityComparable<i64>,
@@ -163,6 +203,26 @@ impl WeaklyEqualityComparableWith<S> for i64 {
         NotEqualResult = bool,
         S,
         |__lhs, __rhs| { ({ operator_ne_1(((__lhs.read()) as i32), (__rhs).clone(),) }) }
+    );
+}
+impl LessThanComparable<i64> for S {
+    comparison!(
+        LessThanComparable<i64>,
+        less,
+        is_less,
+        Result = bool,
+        i64,
+        |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), ((__rhs.read()) as i32),) }) }
+    );
+}
+impl LessThanComparable<S> for i64 {
+    comparison!(
+        LessThanComparable<S>,
+        less,
+        is_less,
+        Result = bool,
+        S,
+        |__lhs, __rhs| { ({ operator_lt_2(((__lhs.read()) as i32), (__rhs).clone(),) }) }
     );
 }
 pub fn operator_eq_0(mut a: i32, b: Ptr<S>) -> bool {

@@ -113,18 +113,6 @@ impl LessThanComparable for p2_implicit_conversion_function_Ratio {
 impl PartiallyOrderedWith for p2_implicit_conversion_function_Ratio {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p2_implicit_conversion_function_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
-                ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,

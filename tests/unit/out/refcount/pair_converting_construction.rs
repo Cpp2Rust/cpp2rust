@@ -95,16 +95,6 @@ impl LessThanComparable for Meters {
 impl PartiallyOrderedWith for Meters {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ({ ({ Meters::to_i32((__lhs).clone()) }) } < { ({ Meters::to_i32((__rhs).clone()) }) })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,

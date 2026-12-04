@@ -92,17 +92,6 @@ impl LessThanComparableUnsafe for Meters {
 impl PartiallyOrderedWithUnsafe for Meters {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        Meters,
-        |__lhs, __rhs| {
-            ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
-                < (unsafe { Meters::to_i32(&raw const (*__rhs)) }))
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,

@@ -153,20 +153,6 @@ impl LessThanComparable for table28_result_convertible_to_bool_Truth {
 impl PartiallyOrderedWith for table28_result_convertible_to_bool_Truth {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        table28_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table28_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                < {
-                    (({ table28_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -649,23 +635,6 @@ impl LessThanComparable for table29_other_operator_shapes_Depth {
 impl PartiallyOrderedWith for table29_other_operator_shapes_Depth {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        table29_other_operator_shapes_Depth,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    table29_other_operator_shapes_Depth::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -805,23 +774,6 @@ impl LessThanComparable for table29_other_operator_shapes_Length {
     );
 }
 impl PartiallyOrderedWith for table29_other_operator_shapes_Length {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        table29_other_operator_shapes_Length,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    table29_other_operator_shapes_Length::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,
@@ -1062,20 +1014,6 @@ impl LessThanComparable for table29_result_convertible_to_bool_Truth {
     );
 }
 impl PartiallyOrderedWith for table29_result_convertible_to_bool_Truth {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        table29_result_convertible_to_bool_Truth,
-        |__lhs, __rhs| {
-            ({ (({ table29_result_convertible_to_bool_Truth::to_bool((__lhs).clone()) }) as i32) }
-                < {
-                    (({ table29_result_convertible_to_bool_Truth::to_bool((__rhs).clone()) })
-                        as i32)
-                })
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,

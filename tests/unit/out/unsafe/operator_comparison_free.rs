@@ -70,19 +70,6 @@ impl LessThanComparableUnsafe for S {
 impl PartiallyOrderedWithUnsafe for S {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        S,
-        |__lhs, __rhs| {
-            (unsafe {
-                let _a: *const S = __lhs;
-                operator_lt_2(_a, __rhs)
-            })
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -117,6 +104,36 @@ impl PartiallyOrderedWithUnsafe for S {
             (unsafe {
                 let _a: *const S = __lhs;
                 operator_ge_5(_a, __rhs)
+            })
+        }
+    );
+}
+impl LessThanComparableUnsafe<i32> for S {
+    comparison_unsafe!(
+        LessThanComparableUnsafe<i32>,
+        less,
+        is_less,
+        Result = bool,
+        i32,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: *const S = __lhs;
+                operator_lt_6(_a, (*__rhs))
+            })
+        }
+    );
+}
+impl LessThanComparableUnsafe<S> for i32 {
+    comparison_unsafe!(
+        LessThanComparableUnsafe<S>,
+        less,
+        is_less,
+        Result = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: i32 = (*__lhs);
+                operator_lt_7(_a, __rhs)
             })
         }
     );

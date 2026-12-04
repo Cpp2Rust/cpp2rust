@@ -81,14 +81,6 @@ impl LessThanComparable for S {
 impl PartiallyOrderedWith for S {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        S,
-        |__lhs, __rhs| { ({ S::operator_lt_3((__lhs).clone(), (__rhs).clone(),) }) }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -110,6 +102,16 @@ impl PartiallyOrderedWith for S {
         GreaterEqualResult = bool,
         S,
         |__lhs, __rhs| { ({ S::operator_ge((__lhs).clone(), (__rhs).clone(),) }) }
+    );
+}
+impl LessThanComparable<i32> for S {
+    comparison!(
+        LessThanComparable<i32>,
+        less,
+        is_less,
+        Result = bool,
+        i32,
+        |__lhs, __rhs| { ({ S::operator_lt_7((__lhs).clone(), (__rhs.read()),) }) }
     );
 }
 pub fn main() {

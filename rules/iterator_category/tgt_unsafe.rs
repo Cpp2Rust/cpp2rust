@@ -112,7 +112,7 @@ fn f19<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: isize) -> *mut T2 
 }
 
 unsafe fn f20<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    PartiallyOrderedWithUnsafe::is_less(
+    LessThanComparableUnsafe::is_less(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     )

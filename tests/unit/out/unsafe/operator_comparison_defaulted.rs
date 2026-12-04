@@ -122,16 +122,6 @@ impl LessThanComparableUnsafe for Cmp {
 impl PartiallyOrderedWithUnsafe for Cmp {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        Cmp,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt((unsafe { Cmp::operator_cmp(&raw const (*__lhs), __rhs) }))
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -235,16 +225,6 @@ impl LessThanComparableUnsafe for Both {
 impl PartiallyOrderedWithUnsafe for Both {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        Both,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt((unsafe { Both::operator_cmp(&raw const (*__lhs), __rhs) }))
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -323,16 +303,6 @@ impl LessThanComparableUnsafe for OrdOnly {
     );
 }
 impl PartiallyOrderedWithUnsafe for OrdOnly {
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        OrdOnly,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt((unsafe { OrdOnly::operator_cmp(&raw const (*__lhs), __rhs) }))
-        }
-    );
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
         greater,
@@ -428,16 +398,6 @@ impl LessThanComparableUnsafe for Inner {
     );
 }
 impl PartiallyOrderedWithUnsafe for Inner {
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        Inner,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt((unsafe { Inner::operator_cmp(&raw const (*__lhs), __rhs) }))
-        }
-    );
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
         greater,
@@ -556,16 +516,6 @@ impl LessThanComparableUnsafe for Outer {
 impl PartiallyOrderedWithUnsafe for Outer {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        Outer,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt((unsafe { Outer::operator_cmp(&raw const (*__lhs), __rhs) }))
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -679,14 +629,6 @@ impl LessThanComparableUnsafe for Secondary {
 impl PartiallyOrderedWithUnsafe for Secondary {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        Secondary,
-        |__lhs, __rhs| { (unsafe { Secondary::operator_lt(&raw const (*__lhs), __rhs,) }) }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -789,16 +731,6 @@ impl LessThanComparableUnsafe for PtrMember {
     );
 }
 impl PartiallyOrderedWithUnsafe for PtrMember {
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        PtrMember,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt((unsafe { PtrMember::operator_cmp(&raw const (*__lhs), __rhs) }))
-        }
-    );
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
         greater,

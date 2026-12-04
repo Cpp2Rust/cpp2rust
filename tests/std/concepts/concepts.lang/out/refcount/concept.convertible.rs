@@ -128,18 +128,6 @@ impl LessThanComparable for p1_convertible_to_Ratio {
 impl PartiallyOrderedWith for p1_convertible_to_Ratio {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_convertible_to_Ratio,
-        |__lhs, __rhs| {
-            ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } < {
-                ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
-            })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,

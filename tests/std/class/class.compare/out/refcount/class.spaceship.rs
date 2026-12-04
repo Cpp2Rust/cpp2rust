@@ -125,23 +125,6 @@ impl LessThanComparable for p1_memberwise_in_declaration_order_Date {
 impl PartiallyOrderedWith for p1_memberwise_in_declaration_order_Date {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_memberwise_in_declaration_order_Date,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    p1_memberwise_in_declaration_order_Date::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -407,23 +390,6 @@ impl LessThanComparable for p2_common_comparison_category_Reading {
 impl PartiallyOrderedWith for p2_common_comparison_category_Reading {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p2_common_comparison_category_Reading,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    p2_common_comparison_category_Reading::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -579,23 +545,6 @@ impl LessThanComparable for weak_ordering_from_user_operator_Fraction {
     );
 }
 impl PartiallyOrderedWith for weak_ordering_from_user_operator_Fraction {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        weak_ordering_from_user_operator_Fraction,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    weak_ordering_from_user_operator_Fraction::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,
@@ -805,23 +754,6 @@ impl LessThanComparable for partial_ordering_from_user_operator_Interval {
     );
 }
 impl PartiallyOrderedWith for partial_ordering_from_user_operator_Interval {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        partial_ordering_from_user_operator_Interval,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    partial_ordering_from_user_operator_Interval::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,

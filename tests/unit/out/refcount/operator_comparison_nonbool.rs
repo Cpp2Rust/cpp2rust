@@ -103,29 +103,6 @@ impl LessThanComparable for X {
 impl PartiallyOrderedWith for X {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = i32,
-        X,
-        |__return, __lhs, __rhs| {
-            __return.write(
-                ({
-                    operator_lt_2({ (*__lhs.upgrade().deref()) }, {
-                        (*__rhs.upgrade().deref())
-                    })
-                }),
-            );
-        },
-        |__lhs, __rhs| {
-            (({
-                operator_lt_2({ (*__lhs.upgrade().deref()) }, {
-                    (*__rhs.upgrade().deref())
-                })
-            }) != 0)
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = i32,
@@ -397,18 +374,6 @@ impl LessThanComparable for MyBool {
 impl PartiallyOrderedWith for MyBool {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        MyBool,
-        |__lhs, __rhs| {
-            ({ (({ MyBool::to_bool((__lhs).clone()) }) as i32) } < {
-                (({ MyBool::to_bool((__rhs).clone()) }) as i32)
-            })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -624,18 +589,6 @@ impl LessThanComparable for RefBool {
     );
 }
 impl PartiallyOrderedWith for RefBool {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        RefBool,
-        |__lhs, __rhs| {
-            ({ (({ RefBool::to_bool((__lhs).clone()) }) as i32) } < {
-                (({ RefBool::to_bool((__rhs).clone()) }) as i32)
-            })
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,

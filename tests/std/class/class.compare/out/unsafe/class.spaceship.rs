@@ -111,23 +111,6 @@ impl LessThanComparableUnsafe for p1_memberwise_in_declaration_order_Date {
 impl PartiallyOrderedWithUnsafe for p1_memberwise_in_declaration_order_Date {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_memberwise_in_declaration_order_Date,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p1_memberwise_in_declaration_order_Date::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -353,20 +336,6 @@ impl LessThanComparableUnsafe for p2_common_comparison_category_Reading {
 impl PartiallyOrderedWithUnsafe for p2_common_comparison_category_Reading {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        p2_common_comparison_category_Reading,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p2_common_comparison_category_Reading::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -496,23 +465,6 @@ impl LessThanComparableUnsafe for weak_ordering_from_user_operator_Fraction {
     );
 }
 impl PartiallyOrderedWithUnsafe for weak_ordering_from_user_operator_Fraction {
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        weak_ordering_from_user_operator_Fraction,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    weak_ordering_from_user_operator_Fraction::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
         greater,
@@ -698,23 +650,6 @@ impl LessThanComparableUnsafe for partial_ordering_from_user_operator_Interval {
     );
 }
 impl PartiallyOrderedWithUnsafe for partial_ordering_from_user_operator_Interval {
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        partial_ordering_from_user_operator_Interval,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    partial_ordering_from_user_operator_Interval::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
         greater,

@@ -214,7 +214,6 @@ inline constexpr ComparisonRelation kNotEqualRelations[] = {
 inline constexpr ComparisonRelation kLessThanRelations[] = {
     {clang::BO_LT, "less", "is_less", "Result"}};
 inline constexpr ComparisonRelation kOrderingRelations[] = {
-    {clang::BO_LT, "less", "is_less", "LessResult"},
     {clang::BO_GT, "greater", "is_greater", "GreaterResult"},
     {clang::BO_LE, "less_equal", "is_less_equal", "LessEqualResult"},
     {clang::BO_GE, "greater_equal", "is_greater_equal", "GreaterEqualResult"}};
@@ -237,7 +236,7 @@ inline constexpr ComparisonTrait kLessThanComparable{
 inline constexpr ComparisonTrait kPartiallyOrderedWith{
     {nullptr, {"PartiallyOrderedWith"}, {"PartiallyOrderedWithUnsafe"}},
     kOrderingRelations,
-    nullptr,
+    &kLessThanComparable,
     true};
 inline constexpr ComparisonTrait kThreeWayComparable{
     {nullptr, {"ThreeWayComparable"}, {"ThreeWayComparableUnsafe"}},
@@ -278,7 +277,7 @@ inline constexpr const ComparisonTrait *kHomogeneousComparisonTraits[] = {
 
 inline constexpr const ComparisonTrait *kHeterogeneousComparisonTraits[] = {
     &kCpp17EqualityComparable, &kWeaklyEqualityComparableWith,
-    &kPartiallyOrderedWith};
+    &kLessThanComparable, &kPartiallyOrderedWith};
 
 bool SatisfiesComparisonTrait(const ComparisonTrait &trait,
                               const Comparisons &forward,

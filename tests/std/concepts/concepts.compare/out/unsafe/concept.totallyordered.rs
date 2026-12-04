@@ -108,18 +108,6 @@ impl LessThanComparableUnsafe for p1_each_relation_is_an_operator_Score {
 impl PartiallyOrderedWithUnsafe for p1_each_relation_is_an_operator_Score {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            (unsafe {
-                p1_each_relation_is_an_operator_Score::operator_lt(&raw const (*__lhs), __rhs)
-            })
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -261,20 +249,6 @@ impl LessThanComparableUnsafe for p1_relations_from_three_way_Level {
 impl PartiallyOrderedWithUnsafe for p1_relations_from_three_way_Level {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p1_relations_from_three_way_Level::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -413,23 +387,6 @@ impl LessThanComparableUnsafe for p1_operator_preferred_over_three_way_Level {
     );
 }
 impl PartiallyOrderedWithUnsafe for p1_operator_preferred_over_three_way_Level {
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_operator_preferred_over_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p1_operator_preferred_over_three_way_Level::operator_cmp(
-                        &raw const (*__lhs),
-                        __rhs,
-                    )
-                }),
-            )
-        }
-    );
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
         greater,

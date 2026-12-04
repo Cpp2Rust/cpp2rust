@@ -96,20 +96,6 @@ impl LessThanComparableUnsafe for p1_defaulted_three_way_Version {
 impl PartiallyOrderedWithUnsafe for p1_defaulted_three_way_Version {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_defaulted_three_way_Version,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -282,20 +268,6 @@ impl LessThanComparableUnsafe for p1_user_written_three_way_Money {
 impl PartiallyOrderedWithUnsafe for p1_user_written_three_way_Money {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_user_written_three_way_Money,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -454,20 +426,6 @@ impl LessThanComparableUnsafe for p1_weaker_category_Temperature {
 impl PartiallyOrderedWithUnsafe for p1_weaker_category_Temperature {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_weaker_category_Temperature,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -583,20 +541,6 @@ impl LessThanComparableUnsafe for p1_three_way_without_equality_Rank {
     );
 }
 impl PartiallyOrderedWithUnsafe for p1_three_way_without_equality_Rank {
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_three_way_without_equality_Rank,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    p1_three_way_without_equality_Rank::operator_cmp(&raw const (*__lhs), __rhs)
-                }),
-            )
-        }
-    );
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
         greater,

@@ -101,18 +101,6 @@ impl LessThanComparable for Reading {
 impl PartiallyOrderedWith for Reading {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        Reading,
-        |__lhs, __rhs| {
-            ({ ({ Reading::to_i64((__lhs).clone()) }) } < {
-                ({ Reading::to_i64((__rhs).clone()) })
-            })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,

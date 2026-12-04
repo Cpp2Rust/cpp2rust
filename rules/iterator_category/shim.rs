@@ -8,9 +8,10 @@ use std::marker::PhantomData;
 use std::rc::Rc;
 
 use crate::{
-    ByteRepr, Const, EqualityComparable, EqualityComparableUnsafe, LvalueRef, LvalueRefUnsafe,
-    MapNode, PartiallyOrderedWith, PartiallyOrderedWithUnsafe, PostfixDec, PostfixInc, PrefixDec,
-    PrefixInc, Ptr, TotallyOrdered, TotallyOrderedUnsafe, UnsafeMapNode, Value,
+    ByteRepr, Const, EqualityComparable, EqualityComparableUnsafe, LessThanComparable,
+    LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MapNode, PartiallyOrderedWith,
+    PartiallyOrderedWithUnsafe, PostfixDec, PostfixInc, PrefixDec, PrefixInc, Ptr, TotallyOrdered,
+    TotallyOrderedUnsafe, UnsafeMapNode, Value,
 };
 
 pub trait CppIterator<T>: Clone {
@@ -672,11 +673,8 @@ impl<T: ByteRepr> crate::WeaklyEqualityComparableWith for RandomAccessIterator<T
     }
 }
 
-impl<T: ByteRepr> PartiallyOrderedWith for RandomAccessIterator<T> {
-    type LessResult = bool;
-    type GreaterResult = bool;
-    type LessEqualResult = bool;
-    type GreaterEqualResult = bool;
+impl<T: ByteRepr> LessThanComparable for RandomAccessIterator<T> {
+    type Result = bool;
     fn less(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
         __return.write(Self::is_less(this, rhs));
     }
@@ -687,6 +685,12 @@ impl<T: ByteRepr> PartiallyOrderedWith for RandomAccessIterator<T> {
             })
         })
     }
+}
+
+impl<T: ByteRepr> PartiallyOrderedWith for RandomAccessIterator<T> {
+    type GreaterResult = bool;
+    type LessEqualResult = bool;
+    type GreaterEqualResult = bool;
     fn greater(__return: Ptr<bool>, this: LvalueRef<Const<Self>>, rhs: LvalueRef<Const<Self>>) {
         __return.write(Self::is_greater(this, rhs));
     }
@@ -765,11 +769,8 @@ impl<T> crate::WeaklyEqualityComparableWithUnsafe for UnsafeRandomAccessIterator
     }
 }
 
-impl<T> PartiallyOrderedWithUnsafe for UnsafeRandomAccessIterator<T> {
-    type LessResult = bool;
-    type GreaterResult = bool;
-    type LessEqualResult = bool;
-    type GreaterEqualResult = bool;
+impl<T> LessThanComparableUnsafe for UnsafeRandomAccessIterator<T> {
+    type Result = bool;
     unsafe fn less(
         __return: *mut bool,
         this: LvalueRefUnsafe<Const<Self>>,
@@ -787,6 +788,12 @@ impl<T> PartiallyOrderedWithUnsafe for UnsafeRandomAccessIterator<T> {
             }
         }
     }
+}
+
+impl<T> PartiallyOrderedWithUnsafe for UnsafeRandomAccessIterator<T> {
+    type GreaterResult = bool;
+    type LessEqualResult = bool;
+    type GreaterEqualResult = bool;
     unsafe fn greater(
         __return: *mut bool,
         this: LvalueRefUnsafe<Const<Self>>,

@@ -74,16 +74,6 @@ impl LessThanComparable for S {
 impl PartiallyOrderedWith for S {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        S,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(({ S::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,

@@ -92,6 +92,31 @@ impl WeaklyEqualityComparableWithUnsafe<S> for i32 {
         }
     );
 }
+impl LessThanComparableUnsafe<i32> for S {
+    comparison_unsafe!(
+        LessThanComparableUnsafe<i32>,
+        less,
+        is_less,
+        Result = bool,
+        i32,
+        |__lhs, __rhs| { (unsafe { S::operator_lt(&raw const (*__lhs), (*__rhs),) }) }
+    );
+}
+impl LessThanComparableUnsafe<S> for i32 {
+    comparison_unsafe!(
+        LessThanComparableUnsafe<S>,
+        less,
+        is_less,
+        Result = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: i32 = (*__lhs);
+                operator_lt_2(_a, __rhs)
+            })
+        }
+    );
+}
 impl Cpp17EqualityComparableUnsafe<f64> for S {
     comparison_unsafe!(
         Cpp17EqualityComparableUnsafe<f64>,
@@ -142,6 +167,31 @@ impl WeaklyEqualityComparableWithUnsafe<S> for f64 {
         }
     );
 }
+impl LessThanComparableUnsafe<f64> for S {
+    comparison_unsafe!(
+        LessThanComparableUnsafe<f64>,
+        less,
+        is_less,
+        Result = bool,
+        f64,
+        |__lhs, __rhs| { (unsafe { S::operator_lt(&raw const (*__lhs), ((*__rhs) as i32),) }) }
+    );
+}
+impl LessThanComparableUnsafe<S> for f64 {
+    comparison_unsafe!(
+        LessThanComparableUnsafe<S>,
+        less,
+        is_less,
+        Result = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: i32 = ((*__lhs) as i32);
+                operator_lt_2(_a, __rhs)
+            })
+        }
+    );
+}
 impl Cpp17EqualityComparableUnsafe<i64> for S {
     comparison_unsafe!(
         Cpp17EqualityComparableUnsafe<i64>,
@@ -188,6 +238,31 @@ impl WeaklyEqualityComparableWithUnsafe<S> for i64 {
             (unsafe {
                 let _a: i32 = ((*__lhs) as i32);
                 operator_ne_1(_a, __rhs)
+            })
+        }
+    );
+}
+impl LessThanComparableUnsafe<i64> for S {
+    comparison_unsafe!(
+        LessThanComparableUnsafe<i64>,
+        less,
+        is_less,
+        Result = bool,
+        i64,
+        |__lhs, __rhs| { (unsafe { S::operator_lt(&raw const (*__lhs), ((*__rhs) as i32),) }) }
+    );
+}
+impl LessThanComparableUnsafe<S> for i64 {
+    comparison_unsafe!(
+        LessThanComparableUnsafe<S>,
+        less,
+        is_less,
+        Result = bool,
+        S,
+        |__lhs, __rhs| {
+            (unsafe {
+                let _a: i32 = ((*__lhs) as i32);
+                operator_lt_2(_a, __rhs)
             })
         }
     );

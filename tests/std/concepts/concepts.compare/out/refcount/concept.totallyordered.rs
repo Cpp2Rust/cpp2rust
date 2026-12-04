@@ -99,18 +99,6 @@ impl LessThanComparable for p1_each_relation_is_an_operator_Score {
 impl PartiallyOrderedWith for p1_each_relation_is_an_operator_Score {
     comparison!(
         PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_each_relation_is_an_operator_Score,
-        |__lhs, __rhs| {
-            ({
-                p1_each_relation_is_an_operator_Score::operator_lt((__lhs).clone(), (__rhs).clone())
-            })
-        }
-    );
-    comparison!(
-        PartiallyOrderedWith,
         greater,
         is_greater,
         GreaterResult = bool,
@@ -266,23 +254,6 @@ impl LessThanComparable for p1_relations_from_three_way_Level {
     );
 }
 impl PartiallyOrderedWith for p1_relations_from_three_way_Level {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_relations_from_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    p1_relations_from_three_way_Level::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,
@@ -449,23 +420,6 @@ impl LessThanComparable for p1_operator_preferred_over_three_way_Level {
     );
 }
 impl PartiallyOrderedWith for p1_operator_preferred_over_three_way_Level {
-    comparison!(
-        PartiallyOrderedWith,
-        less,
-        is_less,
-        LessResult = bool,
-        p1_operator_preferred_over_three_way_Level,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                ({
-                    p1_operator_preferred_over_three_way_Level::operator_cmp(
-                        (__lhs).clone(),
-                        (__rhs).clone(),
-                    )
-                }),
-            )
-        }
-    );
     comparison!(
         PartiallyOrderedWith,
         greater,

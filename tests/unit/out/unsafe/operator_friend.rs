@@ -138,21 +138,6 @@ impl LessThanComparableUnsafe for DefaultedOrd {
 impl PartiallyOrderedWithUnsafe for DefaultedOrd {
     comparison_unsafe!(
         PartiallyOrderedWithUnsafe,
-        less,
-        is_less,
-        LessResult = bool,
-        DefaultedOrd,
-        |__lhs, __rhs| {
-            libcc2rs::is_lt(
-                (unsafe {
-                    let _arg0: *const DefaultedOrd = __lhs;
-                    operator_cmp_1(_arg0, __rhs)
-                }),
-            )
-        }
-    );
-    comparison_unsafe!(
-        PartiallyOrderedWithUnsafe,
         greater,
         is_greater,
         GreaterResult = bool,
