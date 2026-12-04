@@ -327,14 +327,14 @@ impl PartiallyOrderedWithUnsafe for MyBool {
     }
 }
 impl ThreeWayComparableUnsafe for MyBool {
-    type Category = std_strong_ordering;
+    type Category = libcc2rs::StrongOrdering;
     unsafe fn three_way(
         __lhs: LvalueRefUnsafe<Const<MyBool>>,
         __rhs: LvalueRefUnsafe<Const<MyBool>>,
     ) -> Self::Category {
         let __lhs = (__lhs.as_ptr() as *const MyBool);
         let __rhs = (__rhs.as_ptr() as *const MyBool);
-        return std_strong_ordering::from(std::cmp::Ord::cmp(
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &((unsafe { MyBool::to_bool(&raw const (*__lhs)) }) as i32),
             &((unsafe { MyBool::to_bool(&raw const (*__rhs)) }) as i32),
         ));
@@ -501,14 +501,14 @@ impl PartiallyOrderedWithUnsafe for RefBool {
     }
 }
 impl ThreeWayComparableUnsafe for RefBool {
-    type Category = std_strong_ordering;
+    type Category = libcc2rs::StrongOrdering;
     unsafe fn three_way(
         __lhs: LvalueRefUnsafe<Const<RefBool>>,
         __rhs: LvalueRefUnsafe<Const<RefBool>>,
     ) -> Self::Category {
         let __lhs = (__lhs.as_ptr() as *const RefBool);
         let __rhs = (__rhs.as_ptr() as *const RefBool);
-        return std_strong_ordering::from(std::cmp::Ord::cmp(
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &((unsafe { RefBool::to_bool(&raw const (*__lhs)) }) as i32),
             &((unsafe { RefBool::to_bool(&raw const (*__rhs)) }) as i32),
         ));

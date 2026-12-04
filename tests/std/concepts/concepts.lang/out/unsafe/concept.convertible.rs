@@ -152,14 +152,14 @@ impl PartiallyOrderedWithUnsafe for p1_convertible_to_Ratio {
     }
 }
 impl ThreeWayComparableUnsafe for p1_convertible_to_Ratio {
-    type Category = std_strong_ordering;
+    type Category = libcc2rs::StrongOrdering;
     unsafe fn three_way(
         __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
         __rhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
     ) -> Self::Category {
         let __lhs = (__lhs.as_ptr() as *const p1_convertible_to_Ratio);
         let __rhs = (__rhs.as_ptr() as *const p1_convertible_to_Ratio);
-        return std_strong_ordering::from(std::cmp::Ord::cmp(
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) }),
             &(unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }),
         ));

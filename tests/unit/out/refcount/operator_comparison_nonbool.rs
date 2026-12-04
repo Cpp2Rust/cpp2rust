@@ -334,14 +334,14 @@ impl PartiallyOrderedWith for MyBool {
     }
 }
 impl ThreeWayComparable for MyBool {
-    type Category = std_strong_ordering;
+    type Category = libcc2rs::StrongOrdering;
     fn three_way(
         __lhs: LvalueRef<Const<MyBool>>,
         __rhs: LvalueRef<Const<MyBool>>,
     ) -> Self::Category {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
-        return std_strong_ordering::from(std::cmp::Ord::cmp(
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(({ MyBool::to_bool((__lhs).clone()) }) as i32),
             &(({ MyBool::to_bool((__rhs).clone()) }) as i32),
         ));
@@ -517,14 +517,14 @@ impl PartiallyOrderedWith for RefBool {
     }
 }
 impl ThreeWayComparable for RefBool {
-    type Category = std_strong_ordering;
+    type Category = libcc2rs::StrongOrdering;
     fn three_way(
         __lhs: LvalueRef<Const<RefBool>>,
         __rhs: LvalueRef<Const<RefBool>>,
     ) -> Self::Category {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
-        return std_strong_ordering::from(std::cmp::Ord::cmp(
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(({ RefBool::to_bool((__lhs).clone()) }) as i32),
             &(({ RefBool::to_bool((__rhs).clone()) }) as i32),
         ));

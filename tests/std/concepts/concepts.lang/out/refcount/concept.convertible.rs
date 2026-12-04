@@ -169,14 +169,14 @@ impl PartiallyOrderedWith for p1_convertible_to_Ratio {
     }
 }
 impl ThreeWayComparable for p1_convertible_to_Ratio {
-    type Category = std_strong_ordering;
+    type Category = libcc2rs::StrongOrdering;
     fn three_way(
         __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
         __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
     ) -> Self::Category {
         let __lhs = __lhs.as_pointer();
         let __rhs = __rhs.as_pointer();
-        return std_strong_ordering::from(std::cmp::Ord::cmp(
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }),
             &({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) }),
         ));
