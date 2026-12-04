@@ -184,6 +184,8 @@ fn f34<
         Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
         Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
     )
+}
+
 fn f29<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(a0: Ptr<(Value<T1>, Value<T2>)>, a1: Ptr<(Value<T1>, Value<T2>)>) -> bool {
     LessThanComparable::less(a0, a1)
 }

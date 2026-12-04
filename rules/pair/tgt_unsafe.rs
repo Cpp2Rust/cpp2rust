@@ -140,10 +140,6 @@ unsafe fn f33<T1: WeaklyEqualityComparableWithUnsafe<T1>, T2: WeaklyEqualityComp
     WeaklyEqualityComparableWithUnsafe::equal(&a0.0, &a1.0) && WeaklyEqualityComparableWithUnsafe::equal(&a0.1, &a1.1)
 }
 
-fn f33<T1: PartialEq, T2: PartialEq>(a0: (T1, T2), a1: (T1, T2)) -> bool {
-    a0 == a1
-}
-
 unsafe fn f34<T1: ConstructibleFromUnsafe<(LvalueRefUnsafe<T3>,)> + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T2: ConstructibleFromUnsafe<(LvalueRefUnsafe<T4>,)> + ZeroInitializationUnsafe + MoveConstructibleUnsafe, T3, T4>(a0: &mut (T3, T4)) -> (T1, T2) {
     object_unsafe!(__first, T1, |__this| ConstructibleFromUnsafe::construct(__this, (LvalueRefUnsafe::<T3>::bind(&raw mut a0.0),)));
     object_unsafe!(__second, T2, |__this| ConstructibleFromUnsafe::construct(__this, (LvalueRefUnsafe::<T4>::bind(&raw mut a0.1),)));

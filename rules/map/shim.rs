@@ -472,11 +472,6 @@ impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructible
     }
 }
 
-impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe> CopyConstructibleUnsafe
-    for UnsafeMap<K, (K, V)>
-{
-}
-
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
     CopyAssignableUnsafe for UnsafeMap<K, (K, V)>
 {

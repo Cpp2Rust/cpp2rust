@@ -2,9 +2,8 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ByteRepr, Constructor, ConstructorUnsafe, MoveAssignable, MoveAssignableUnsafe,
-    MoveConstructible, MoveConstructibleUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, Swappable,
-    SwappableUnsafe, Value,
+    ByteRepr, Constructor, ConstructorUnsafe, MoveAssignable, MoveAssignableUnsafe, Ptr,
+    RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
 };
 
 pub trait CppArray<T> {}
