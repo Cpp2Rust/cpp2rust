@@ -322,6 +322,8 @@ public:
 
   std::string ConvertVarDefaultInit(const clang::VarDecl *decl) override;
 
+  std::string ConvertVarZeroInit(const clang::VarDecl *decl) override;
+
   std::vector<const char *>
   GetStructAttributes(const clang::RecordDecl *decl) override;
 

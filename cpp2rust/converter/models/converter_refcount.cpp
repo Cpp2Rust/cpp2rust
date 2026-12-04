@@ -2189,6 +2189,12 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
 
 bool ConverterRefCount::VisitImplicitValueInitExpr(
     clang::ImplicitValueInitExpr *expr) {
+  if (auto *array_type = ctx_.getAsConstantArrayType(expr->getType());
+      array_type && array_type->getElementType()->isArrayType()) {
+    PushConversionKind push(*this, ConversionKind::Pointee);
+    EmitFresh(GetDefaultAsString(expr->getType()));
+    return false;
+  }
   PushConversionKind push(*this, ConversionKind::Unboxed);
   if (ctx_.getAsConstantArrayType(expr->getType())) {
     StrCat("Box::new(");
@@ -2322,6 +2328,12 @@ std::string
 ConverterRefCount::ConvertVarDefaultInit(const clang::VarDecl *decl) {
   PushConversionKind push(*this, VarConversionKind(decl));
   return GetDefaultAsString(decl->getType());
+}
+
+std::string
+ConverterRefCount::ConvertVarZeroInit(const clang::VarDecl *decl) {
+  PushConversionKind push(*this, VarConversionKind(decl));
+  return std::format("<{}>::zero_init()", ToString(decl->getType()));
 }
 
 std::vector<const char *>

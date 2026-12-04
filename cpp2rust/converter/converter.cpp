@@ -638,7 +638,11 @@ void Converter::EmitHoistedDecls(clang::CompoundStmt *body) {
 void Converter::EmitHoistedDecl(clang::VarDecl *decl) {
   hoisted_decls_.insert(decl);
   if (ConvertVarDeclSkipInit(decl)) {
-    StrCat(token::kAssign, ConvertVarDefaultInit(decl), token::kSemiColon);
+    auto *record = decl->getType()->getAsRecordDecl();
+    StrCat(token::kAssign,
+           record && IsUserDefinedDecl(record) ? ConvertVarZeroInit(decl)
+                                               : ConvertVarDefaultInit(decl),
+           token::kSemiColon);
   }
 }
 
@@ -7448,7 +7452,11 @@ std::string Converter::ConvertGenericCall(
   }
   if (call.method == "default_constructed") {
     assert(call_args.empty() && "default_constructed takes no arguments");
-    return GetUnboxedDefaultAsString(type);
+    auto *cxx = type->getAsCXXRecordDecl();
+    if (!cxx || cxx->isUnion() || !IsUserDefinedDecl(cxx) ||
+        cxx->hasTrivialDefaultConstructor()) {
+      return GetUnboxedDefaultAsString(type);
+    }
   }
 
   return std::format("<{}>::{}({})", GetUnboxedTypeAsString(type), call.method,

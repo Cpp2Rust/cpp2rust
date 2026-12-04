@@ -925,6 +925,8 @@ protected:
 
   virtual std::string ConvertVarDefaultInit(const clang::VarDecl *decl);
 
+  virtual std::string ConvertVarZeroInit(const clang::VarDecl *decl);
+
   virtual std::string
   GetOverloadedFunctionName(const clang::CXXMethodDecl *decl);
 
