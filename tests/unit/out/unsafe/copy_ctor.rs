@@ -38,7 +38,13 @@ impl Counted {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, MoveAssignableUnsafe,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    MoveConstructibleUnsafe,
+    MoveAssignableUnsafe,
+    SwappableUnsafe,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]

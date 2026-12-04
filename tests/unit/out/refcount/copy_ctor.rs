@@ -42,7 +42,15 @@ impl Counted {
     }
 }
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, MoveAssignable,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    MoveConstructible,
+    MoveAssignable,
+    Swappable,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]

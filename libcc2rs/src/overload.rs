@@ -649,16 +649,25 @@ fn initialize<P: Erased>(target: &Table<P>, to: P, args: &[Arg<P>], is_direct: b
             Listed(usize),
         }
         let mut viable: Vec<(Constructor, Vec<Sequence>)> = Vec::new();
+        let declares = |passings: &[Passing]| {
+            target.constructors.iter().any(|ctor| {
+                ctor.params.len() == 1
+                    && passings.contains(&ctor.params[0].passing)
+                    && (ctor.params[0].table)().id == target.id
+            })
+        };
         if args.len() == 1 && sources[0].id == target.id {
             let identity = Standard::identity();
-            viable.push((
-                Constructor::Copy,
-                vec![Sequence::Standard(Standard {
-                    binds_to_const: args[0].category != Category::ConstLvalue,
-                    ..identity
-                })],
-            ));
-            if args[0].category == Category::Rvalue {
+            if !declares(&[Passing::LvalueRef, Passing::ConstLvalueRef]) {
+                viable.push((
+                    Constructor::Copy,
+                    vec![Sequence::Standard(Standard {
+                        binds_to_const: args[0].category != Category::ConstLvalue,
+                        ..identity
+                    })],
+                ));
+            }
+            if args[0].category == Category::Rvalue && !declares(&[Passing::RvalueRef]) {
                 viable.push((
                     Constructor::Move,
                     vec![Sequence::Standard(Standard {

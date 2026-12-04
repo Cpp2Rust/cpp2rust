@@ -871,12 +871,12 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
                : nullptr;
   }
   const char *name = GetCopyOrMoveName(method);
+  auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
   if (!name || method->isDeleted() || method->isVirtual() ||
-      !CanUseCopyOrMoveName(method, name) ||
+      (!ctor && !CanUseCopyOrMoveName(method, name)) ||
       (!IsUserWrittenMember(method) && !IsTranslatedSpecialMember(method))) {
     return nullptr;
   }
-  auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
   if (!ctor && !method->getReturnType()->isLValueReferenceType()) {
     return nullptr;
   }

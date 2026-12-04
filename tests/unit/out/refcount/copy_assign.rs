@@ -316,14 +316,20 @@ impl Swapped {
 impl CopyAssignable for Swapped {
     fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         object!(__o, Swapped, LvalueRef::bind(src.as_pointer()));
-        Swapped::copy_assign(this.clone(), Ptr::clone(&__o.as_pointer()));
+        Swapped::copy_assign(
+            this.clone(),
+            ParameterObject::bind(Ptr::clone(&__o.as_pointer())),
+        );
         Ptr::clone(&this.clone())
     }
 }
 impl MoveAssignable for Swapped {
     fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
         object!(__o, Swapped, RvalueRef::bind(src.as_pointer()));
-        Swapped::copy_assign(this.clone(), Ptr::clone(&__o.as_pointer()));
+        Swapped::copy_assign(
+            this.clone(),
+            ParameterObject::bind(Ptr::clone(&__o.as_pointer())),
+        );
         Ptr::clone(&this.clone())
     }
 }

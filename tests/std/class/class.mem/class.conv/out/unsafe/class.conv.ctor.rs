@@ -223,7 +223,7 @@ impl p2_explicit_constructor_and_conversion_function_Target {
     }
 }
 impl p2_explicit_constructor_and_conversion_function_Source {
-    pub unsafe fn to_p2_explicit_constructor_and_conversion_function_Target_1(
+    pub unsafe fn to_p2_explicit_constructor_and_conversion_function_Target(
         this: *const Self,
     ) -> p2_explicit_constructor_and_conversion_function_Target {
         return {

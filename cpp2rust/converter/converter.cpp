@@ -1196,6 +1196,9 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
                          record_name,
                          GetReferenceMarker(trait == &kMoveAssignable), arg));
       arg = GetReturnSlotArg(GetPlacementReceiver("__o"));
+      if (UsesReturnSlot(param_type)) {
+        arg = std::format("{}::bind({})", GetParameterObjectMarker(), arg);
+      }
     }
     StrCat(std::format("{}::{}({}, {});", GetUFCSName(method),
                        GetMethodName(method), spelling.receiver, arg),
@@ -1449,7 +1452,9 @@ std::string Converter::GetMethodName(const clang::CXXMethodDecl *decl) {
                      [&](const clang::CXXMethodDecl *method) {
                        auto *other =
                            clang::dyn_cast<clang::CXXConversionDecl>(method);
-                       return other && other != conversion &&
+                       return other &&
+                              other->getCanonicalDecl() !=
+                                  conversion->getCanonicalDecl() &&
                               GetConversionName(other) == name;
                      });
     return shared ? name + std::format("_{}", GetMethodIndex(conversion))

@@ -275,7 +275,7 @@ impl CopyAssignableUnsafe for Swapped {
             Swapped,
             LvalueRefUnsafe::bind((src.as_ptr() as *const Swapped))
         );
-        Swapped::copy_assign(this, &raw mut __o);
+        Swapped::copy_assign(this, ParameterObjectUnsafe::bind(&raw mut __o));
         this
     }
 }
@@ -286,7 +286,7 @@ impl MoveAssignableUnsafe for Swapped {
             Swapped,
             RvalueRefUnsafe::bind((src.as_ptr() as *mut Swapped))
         );
-        Swapped::copy_assign(this, &raw mut __o);
+        Swapped::copy_assign(this, ParameterObjectUnsafe::bind(&raw mut __o));
         this
     }
 }
