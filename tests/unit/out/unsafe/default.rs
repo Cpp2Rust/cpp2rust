@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -35,7 +34,6 @@ pub struct Pointers {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -60,11 +58,6 @@ pub struct SmallArrays {
 pub struct BigArray {
     pub a: [i32; 33],
 }
-impl Default for BigArray {
-    fn default() -> Self {
-        unsafe { BigArray { a: [0_i32; 33] } }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -74,7 +67,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut default_pointers: *mut Pointers = Box::leak(
         (0..10_usize)
-            .map(|_| <Pointers>::default())
+            .map(|_| unsafe { <Pointers>::zero_init() })
             .collect::<Box<[Pointers]>>(),
     )
     .as_mut_ptr();
@@ -90,7 +83,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut small: *mut SmallArrays = Box::leak(
         (0..2_usize)
-            .map(|_| <SmallArrays>::default())
+            .map(|_| unsafe { <SmallArrays>::zero_init() })
             .collect::<Box<[SmallArrays]>>(),
     )
     .as_mut_ptr();
@@ -106,7 +99,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut big: *mut BigArray = Box::leak(
         (0..2_usize)
-            .map(|_| <BigArray>::default())
+            .map(|_| unsafe { <BigArray>::zero_init() })
             .collect::<Box<[BigArray]>>(),
     )
     .as_mut_ptr();

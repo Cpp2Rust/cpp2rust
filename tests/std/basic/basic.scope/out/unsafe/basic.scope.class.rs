@@ -35,11 +35,6 @@ impl p1_member_hides_namespace_variable_HasBalance {
         (&raw mut (*this).balance).write(7);
     }
 }
-impl Default for p1_member_hides_namespace_variable_HasBalance {
-    fn default() -> Self {
-        unsafe { p1_member_hides_namespace_variable_HasBalance { balance: 7 } }
-    }
-}
 pub unsafe fn test_1() {
     object_unsafe!(
         object,
@@ -78,11 +73,6 @@ pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).held).write(1);
-    }
-}
-impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    fn default() -> Self {
-        unsafe { p1_out_of_class_definition_is_in_class_scope_HasStaticTotal { held: 1 } }
     }
 }
 pub static mut initial_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 6 });

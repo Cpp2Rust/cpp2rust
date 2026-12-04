@@ -15,7 +15,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -36,7 +35,6 @@ pub struct GraphNode {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -81,15 +79,6 @@ impl Partial {
         field!(this, p).write((q).clone());
     }
 }
-impl Default for Partial {
-    fn default() -> Self {
-        {
-            Partial {
-                p: Ptr::<i32>::null(),
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -100,7 +89,6 @@ impl Default for Partial {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -116,7 +104,6 @@ impl Declared {}
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

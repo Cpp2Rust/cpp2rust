@@ -54,7 +54,6 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -75,9 +74,10 @@ pub fn test_5() {
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_small as i32) == 3));
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32) == 8));
     assert!(((p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32) == 8));
-    let object: Value<p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum> = Rc::new(
-        RefCell::new(<p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum>::default()),
-    );
+    let object: Value<p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum> =
+        Rc::new(RefCell::new({
+            <p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum>::zero_init()
+        }));
     assert!(
         (({
             p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum::scale(object.as_pointer(), 2)
@@ -98,7 +98,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -141,15 +140,8 @@ impl anon_8 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_8 {
-    fn default() -> Self {
-        anon_8 {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 thread_local!(
-    pub static anon_8: Value<anon_8> = Rc::new(RefCell::new(<anon_8>::default()));
+    pub static anon_8: Value<anon_8> = Rc::new(RefCell::new({ <anon_8>::zero_init() }));
 );
 #[derive(
     VaArg,
@@ -175,13 +167,6 @@ impl anon_9 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_9 {
-    fn default() -> Self {
-        anon_9 {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -191,7 +176,6 @@ impl Default for anon_9 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -213,9 +197,10 @@ pub fn test_10() {
     assert!(((anon_8::namespace_count(anon_8.with(|v| v.as_pointer())).read()) == 4));
     anon_8::namespace_ratio(anon_8.with(|v| v.as_pointer())).write(0.25_f64);
     assert!(((anon_8::namespace_ratio(anon_8.with(|v| v.as_pointer())).read()) == 0.25_f64));
-    let object: Value<p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion> = Rc::new(
-        RefCell::new(<p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion>::default()),
-    );
+    let object: Value<p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion> =
+        Rc::new(RefCell::new({
+            <p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion>::zero_init()
+        }));
     (*object.borrow_mut()).tag = 1;
     anon_9::member_count(field_ptr!(object.as_pointer(), anon_9)).write(6);
     assert!(((anon_9::member_count(field_ptr!(object.as_pointer(), anon_9)).read()) == 6));
@@ -229,7 +214,7 @@ pub fn test_10() {
     anon_9::member_ratio(field_ptr!(object.as_pointer(), anon_9)).write(0.5_f64);
     assert!(((anon_9::member_ratio(field_ptr!(object.as_pointer(), anon_9)).read()) == 0.5_f64));
     assert!(({ (*object.borrow()).tag } == 1));
-    let anon_11: Value<anon_11> = Rc::new(RefCell::new(<anon_11>::default()));
+    let anon_11: Value<anon_11> = Rc::new(RefCell::new({ <anon_11>::zero_init() }));
     anon_11::block_count(anon_11.as_pointer()).write(9);
     assert!(((anon_11::block_count(anon_11.as_pointer()).read()) == 9));
     anon_11::block_ratio(anon_11.as_pointer()).write(0.75_f64);
@@ -257,13 +242,6 @@ impl anon_11 {
     }
     pub fn block_ratio(this: Ptr<Self>) -> Ptr<f64> {
         this.reinterpret_cast()
-    }
-}
-impl Default for anon_11 {
-    fn default() -> Self {
-        anon_11 {
-            __bytes: Box::from([0u8; 8]),
-        }
     }
 }
 #[derive(
@@ -302,16 +280,6 @@ impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, plain_calls).write(0);
         field!(this, const_calls).write(0);
-    }
-}
-impl Default for p3_2_const_qualified_member_is_distinct_HasConstOverload {
-    fn default() -> Self {
-        {
-            p3_2_const_qualified_member_is_distinct_HasConstOverload {
-                plain_calls: 0,
-                const_calls: 0,
-            }
-        }
     }
 }
 pub fn test_12() {
@@ -374,15 +342,6 @@ impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverl
         field!(this, base).write(10);
     }
 }
-impl Default for p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
-    fn default() -> Self {
-        {
-            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
-                base: 10,
-            }
-        }
-    }
-}
 pub fn test_15() {
     object!(object, p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::constructor_1());
     assert!(
@@ -424,7 +383,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -441,9 +399,10 @@ impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
     }
 }
 pub fn test_18() {
-    let object: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads> = Rc::new(
-        RefCell::new(<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default()),
-    );
+    let object: Value<p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads> =
+        Rc::new(RefCell::new({
+            <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::zero_init()
+        }));
     assert!(
         (({
             p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_1(
@@ -456,9 +415,9 @@ pub fn test_18() {
     assert!(
         (({
             p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads::get_2(
-                Rc::new(RefCell::new(
-                    <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::default(),
-                ))
+                Rc::new(RefCell::new({
+                    <p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads>::zero_init()
+                }))
                 .as_pointer(),
             )
         }) == 4)
@@ -513,16 +472,6 @@ impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
         return (value + 2);
     }
 }
-impl Default for p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
-    fn default() -> Self {
-        {
-            p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
-                plain_calls: 0,
-                const_calls: 0,
-            }
-        }
-    }
-}
 pub fn test_19() {
     object!(
         object,
@@ -568,7 +517,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -585,7 +533,11 @@ impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOve
     }
 }
 pub fn test_22() {
-    let object : Value<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads > = Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )) ;
+    let object: Value<
+        p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads,
+    > = Rc::new(RefCell::new({
+        <p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::zero_init()
+    }));
     assert!(
         (({
             p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_1_int ( object .as_pointer() , 10 , )
@@ -595,7 +547,7 @@ pub fn test_22() {
     assert!((rvalue_calls_21.with(|rc| *rc.borrow()) == 0));
     assert!(
         (({
-            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( Rc::new(RefCell::new(<p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::default() )).as_pointer() , 10 , )
+            p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads :: get_2_int ( Rc::new(RefCell::new( { <p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads >::zero_init() } )).as_pointer() , 10 , )
         }) == 14)
     );
     assert!((lvalue_calls_20.with(|rc| *rc.borrow()) == 1));
@@ -621,7 +573,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -641,7 +592,6 @@ pub fn shared_friend_24() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -686,7 +636,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -717,7 +666,6 @@ pub fn test_33() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

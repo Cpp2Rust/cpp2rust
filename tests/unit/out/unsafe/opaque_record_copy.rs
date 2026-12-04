@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -29,7 +28,6 @@ pub struct Probe {}
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -44,7 +42,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Wrapper_Probe_ = <Wrapper_Probe_>::default();
+    let mut a: Wrapper_Probe_ = unsafe { <Wrapper_Probe_>::zero_init() };
     a.tag = 3;
     let mut b: Wrapper_Probe_ = a;
     assert!(((b.tag) == (3)));

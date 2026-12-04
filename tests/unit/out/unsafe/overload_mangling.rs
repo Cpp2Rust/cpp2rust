@@ -24,7 +24,6 @@ pub unsafe fn twice_2(mut n: i32) -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -52,7 +51,6 @@ impl Access_S_ {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -149,7 +147,6 @@ impl S {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -212,7 +209,7 @@ unsafe fn main_0() -> i32 {
         }) == (107))
     );
     assert!(((z) == (6)));
-    let mut a: Access_S_ = <Access_S_>::default();
+    let mut a: Access_S_ = unsafe { <Access_S_>::zero_init() };
     let mut cs: *const S = (&mut s as *mut S).cast_const();
     let cr: *const S = &s;
     assert!(((unsafe { Access_S_::get_1(&raw mut a, (&mut s as *mut S),) }) == (100)));

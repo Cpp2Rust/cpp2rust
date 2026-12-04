@@ -12,7 +12,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     DefaultInitializableUnsafe,
     SwappableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(move)]
@@ -67,17 +66,6 @@ impl MoveAssignableUnsafe for PrivateCopy {
         return &mut (*this);
     }
 }
-impl Default for PrivateCopy {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: PrivateCopy = ZeroInitializationUnsafe::zero_init();
-                PrivateCopy::constructor_2(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
 #[constructor(constructor_1)]
@@ -89,17 +77,6 @@ impl Immovable {
         (&raw mut (*this).v).write(0);
     }
 }
-impl Default for Immovable {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Immovable = ZeroInitializationUnsafe::zero_init();
-                Immovable::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -107,7 +84,6 @@ impl Default for Immovable {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -119,12 +95,7 @@ pub struct Container {
 impl Container {}
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]

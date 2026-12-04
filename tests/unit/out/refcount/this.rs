@@ -15,7 +15,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -125,7 +124,6 @@ pub fn bump_0(mut p: Ptr<S>) {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

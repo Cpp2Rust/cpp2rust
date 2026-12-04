@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -48,7 +47,7 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    let mut p: *mut Pair = (Box::leak(Box::new(<Pair>::default())) as *mut Pair);
+    let mut p: *mut Pair = (Box::leak(Box::new(unsafe { <Pair>::zero_init() })) as *mut Pair);
     (*p).x = 1;
     (*p).y = 2;
     assert!(((((*p).x) + ((*p).y)) == (3)));

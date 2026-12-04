@@ -18,7 +18,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
     Conversions,
 )]
 #[conversions(copy)]
@@ -85,18 +84,6 @@ impl NonConstAssign {
         return (this).clone();
     }
 }
-impl Default for NonConstAssign {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<NonConstAssign> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                NonConstAssign::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -129,18 +116,6 @@ impl CopyAssignable for RefQualified {
         return (this).clone();
     }
 }
-impl Default for RefQualified {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<RefQualified> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                RefQualified::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
@@ -158,18 +133,6 @@ pub struct Holder {
     pub arr: Box<[Partial]>,
 }
 impl Holder {}
-impl Default for Holder {
-    fn default() -> Self {
-        {
-            Holder {
-                p: <Partial>::default(),
-                arr: (0..2)
-                    .map(|_| <Partial>::default())
-                    .collect::<Box<[Partial]>>(),
-            }
-        }
-    }
-}
 thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
@@ -183,7 +146,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -222,18 +184,6 @@ pub struct HasCopyCounted {
     pub arr: Box<[CopyCounted]>,
 }
 impl HasCopyCounted {}
-impl Default for HasCopyCounted {
-    fn default() -> Self {
-        {
-            HasCopyCounted {
-                c: <CopyCounted>::default(),
-                arr: (0..2)
-                    .map(|_| <CopyCounted>::default())
-                    .collect::<Box<[CopyCounted]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -244,7 +194,6 @@ impl Default for HasCopyCounted {
     Destructible,
     CopyConstructible,
     Movable,
-    Default,
     Conversions,
 )]
 #[conversions(copy)]
@@ -285,7 +234,6 @@ thread_local!(
     DefaultInitializable,
     MoveConstructible,
     Swappable,
-    Default,
     Conversions,
 )]
 #[conversions(copy)]
@@ -334,14 +282,7 @@ impl MoveAssignable for Swapped {
     }
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -394,17 +335,6 @@ impl MoveAssignable for VoidAssign {
         Ptr::clone(&this.clone())
     }
 }
-impl Default for VoidAssign {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<VoidAssign> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                VoidAssign::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -417,7 +347,6 @@ impl Default for VoidAssign {
     Memberwise,
     CopyConstructible,
     Movable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]

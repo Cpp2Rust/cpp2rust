@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -25,9 +24,7 @@ pub struct Data {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]

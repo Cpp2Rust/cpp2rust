@@ -31,16 +31,6 @@ impl UserDefined {
         (&raw mut (*this).v).write(Vec::new());
     }
 }
-impl Default for UserDefined {
-    fn default() -> Self {
-        unsafe {
-            UserDefined {
-                a: std::array::from_fn::<_, 1, _>(|_| 0_i32),
-                v: Default::default(),
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -55,15 +45,6 @@ impl Default for UserDefined {
 #[conversions(copy, move)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,
-}
-impl Default for FieldIsLibcType {
-    fn default() -> Self {
-        unsafe {
-            FieldIsLibcType {
-                addr: std::mem::zeroed(),
-            }
-        }
-    }
 }
 pub fn main() {
     unsafe {
@@ -96,7 +77,7 @@ unsafe fn main_0() -> i32 {
     ud.a[(0_usize)] = 3;
     assert!(((ud.a[(0_usize)]) == (3)));
     assert!(((ud.v.len()) == (0_usize)));
-    let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
+    let mut filt: FieldIsLibcType = unsafe { <FieldIsLibcType>::zero_init() };
     filt.addr.sa_family = (2 as libc::sa_family_t);
     assert!(((filt.addr.sa_family as i32) == (2)));
     return 0;

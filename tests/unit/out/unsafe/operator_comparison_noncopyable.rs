@@ -12,9 +12,7 @@ impl LessThanComparableUnsafe for S {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe)]
 #[memberwise(move_constructor)]
 #[derive(ConversionsUnsafe)]
 #[conversions(move)]

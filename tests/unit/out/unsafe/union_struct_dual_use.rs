@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Inner {
     pub a: i32,
@@ -38,11 +37,6 @@ pub union anon_1 {
     pub inner: Inner,
     pub raw_: [libc::c_char; 16],
 }
-impl Default for anon_1 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -52,7 +46,6 @@ impl Default for anon_1 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Outer {
     pub u: anon_1,
@@ -64,11 +57,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut standalone: Inner = <Inner>::default();
+    let mut standalone: Inner = unsafe { <Inner>::zero_init() };
     standalone.a = 3;
     standalone.b = 4;
     assert!(((unsafe { sum_inner_0((&mut standalone as *mut Inner),) }) == (7)));
-    let mut outer: Outer = <Outer>::default();
+    let mut outer: Outer = unsafe { <Outer>::zero_init() };
     {
         let mut __tmp_0 = { ((&mut outer as *mut Outer) as *mut ::libc::c_void) };
         let byte_0 = __tmp_0 as *mut u8;

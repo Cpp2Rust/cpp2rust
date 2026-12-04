@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -38,7 +37,6 @@ pub struct Outer_RunInfo {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -61,7 +59,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(o, Outer::constructor_1());
-    let info: Value<Outer_RunInfo> = Rc::new(RefCell::new(<Outer_RunInfo>::default()));
+    let info: Value<Outer_RunInfo> = Rc::new(RefCell::new({ <Outer_RunInfo>::zero_init() }));
     (*info.borrow_mut()).block_idx = 1;
     (*info.borrow_mut()).num_extra_zero_runs = 2;
     CopyConstructible::push_copied(

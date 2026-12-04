@@ -19,7 +19,6 @@ pub const Choice_enum_C_INTEGERS: Choice_enum = 3;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(24)]
 pub struct anon_1 {
@@ -41,7 +40,6 @@ pub struct anon_1 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct anon_2 {
@@ -64,7 +62,6 @@ pub struct anon_2 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(40)]
 pub struct anon_3 {
@@ -106,13 +103,6 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        anon_0 {
-            __bytes: Box::from([0u8; 40]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -122,7 +112,6 @@ impl Default for anon_0 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(48)]
 pub struct Branch {
@@ -139,7 +128,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let p_list: Value<Branch> = <Value<Branch>>::default();
+    let p_list: Value<Branch> = { <Value<Branch>>::zero_init() };
     (*p_list.borrow_mut()).choice = Choice_enum_C_LIST;
     (*p_list.borrow_mut()).index = 0;
     field!(anon_0::list(field_ptr!(p_list.as_pointer(), v)), items)
@@ -159,7 +148,7 @@ fn main_0() -> i32 {
         .read()) as i32)
             == ('b' as i32))
     );
-    let p_letters: Value<Branch> = <Value<Branch>>::default();
+    let p_letters: Value<Branch> = { <Value<Branch>>::zero_init() };
     (*p_letters.borrow_mut()).choice = Choice_enum_C_LETTERS;
     (*p_letters.borrow_mut()).index = 1;
     field!(anon_0::letters(field_ptr!(p_letters.as_pointer(), v)), lo).write(('a' as i32));
@@ -171,7 +160,7 @@ fn main_0() -> i32 {
             - anon_0::letters(field_ptr!(p_letters.as_pointer(), v)).with(|__s| __s.lo))
             == 25)
     );
-    let p_integers: Value<Branch> = <Value<Branch>>::default();
+    let p_integers: Value<Branch> = { <Value<Branch>>::zero_init() };
     (*p_integers.borrow_mut()).choice = Choice_enum_C_INTEGERS;
     (*p_integers.borrow_mut()).index = 2;
     field!(anon_0::integers(field_ptr!(p_integers.as_pointer(), v)), lo).write(1_i64);

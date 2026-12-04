@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -38,7 +37,6 @@ impl Point {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]

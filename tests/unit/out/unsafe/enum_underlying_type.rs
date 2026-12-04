@@ -45,11 +45,6 @@ impl HoldsEmpty {
         (&raw mut (*this).e).write(false);
     }
 }
-impl Default for HoldsEmpty {
-    fn default() -> Self {
-        unsafe { HoldsEmpty { e: false } }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

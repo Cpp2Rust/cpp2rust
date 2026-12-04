@@ -17,7 +17,6 @@ use std::rc::{Rc, Weak};
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -50,7 +49,6 @@ pub fn make_0(__return: Ptr<Outer>) {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

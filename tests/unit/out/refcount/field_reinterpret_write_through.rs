@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct In {
@@ -52,19 +51,6 @@ pub struct S {
     pub arr: Box<[i32]>,
     #[offset(32)]
     pub tail: i64,
-}
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                x: 0_i32,
-                in_: <In>::default(),
-                bytes: (0..4).map(|_| 0_u8).collect::<Box<[u8]>>(),
-                arr: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                tail: 0_i64,
-            }
-        }
-    }
 }
 pub fn set_bytes_0(mut p: Ptr<u8>, mut n: usize, mut v: u8) {
     {
@@ -1118,7 +1104,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let local: Value<S> = <Value<S>>::default();
+    let local: Value<S> = { <Value<S>>::zero_init() };
     {
         let mut __tmp_3 = { (local.as_pointer()).to_any() };
         __tmp_3.memset((0) as u8, 40usize);
@@ -1126,7 +1112,7 @@ fn main_0() -> i32 {
     };
     ({ check_struct_3((local.as_pointer())) });
     let arr: Value<Box<[S]>> = Rc::new(RefCell::new(
-        (0..2).map(|_| <S>::default()).collect::<Box<[S]>>(),
+        (0..2).map(|_| <S>::zero_init()).collect::<Box<[S]>>(),
     ));
     {
         let mut __tmp_4 = { (arr.decay()).to_any() };

@@ -30,17 +30,6 @@ impl A {
         (&raw mut (*this).v).write(v);
     }
 }
-impl Default for A {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: A = ZeroInitializationUnsafe::zero_init();
-                A::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -61,17 +50,6 @@ impl B {
         (&raw mut (*this).v).write(2);
     }
 }
-impl Default for B {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: B = ZeroInitializationUnsafe::zero_init();
-                B::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -81,7 +59,6 @@ impl Default for B {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -115,7 +92,6 @@ pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

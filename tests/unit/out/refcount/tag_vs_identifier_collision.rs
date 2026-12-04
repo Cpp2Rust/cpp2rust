@@ -20,7 +20,6 @@ pub const widget_enum_MODE_DONE: widget_enum = 2;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct widget {
@@ -39,7 +38,6 @@ pub struct widget {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct point_struct {
@@ -72,13 +70,6 @@ impl point {
         this.reinterpret_cast()
     }
 }
-impl Default for point {
-    fn default() -> Self {
-        point {
-            __bytes: Box::from([0u8; 4]),
-        }
-    }
-}
 #[derive(
     VaArg,
     FnPtrArg,
@@ -103,13 +94,6 @@ impl slot_union {
         this.reinterpret_cast()
     }
 }
-impl Default for slot_union {
-    fn default() -> Self {
-        slot_union {
-            __bytes: Box::from([0u8; 4]),
-        }
-    }
-}
 pub type slot = u32;
 pub const slot_SLOT_A: slot = 0;
 pub const slot_SLOT_B: slot = 1;
@@ -123,7 +107,6 @@ pub const slot_SLOT_B: slot = 1;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct Inner {
@@ -140,7 +123,6 @@ pub struct Inner {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct Outer {
@@ -158,7 +140,6 @@ pub struct Outer {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct Inner_struct {
@@ -173,31 +154,31 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let w: Value<widget> = <Value<widget>>::default();
+    let w: Value<widget> = { <Value<widget>>::zero_init() };
     (*w.borrow_mut()).id = 7;
     (*w.borrow_mut()).mode = widget_enum_MODE_ACTIVE;
     assert!((({ is_active_0((w.as_pointer()),) }) != 0));
     (*w.borrow_mut()).mode = widget_enum_MODE_DONE;
     assert!((({ (*w.borrow()).mode } as u32) == ((widget_enum_MODE_DONE as i32) as u32)));
-    let mut p: point_struct = <point_struct>::default();
+    let mut p: point_struct = { <point_struct>::zero_init() };
     p.x = 3;
     p.y = 4;
     assert!(((p.x + p.y) == 7));
-    let up: Value<point> = <Value<point>>::default();
+    let up: Value<point> = { <Value<point>>::zero_init() };
     point::whole(up.as_pointer()).write(5);
     assert!(((point::whole(up.as_pointer()).read()) == 5));
-    let b: Value<slot_union> = <Value<slot_union>>::default();
+    let b: Value<slot_union> = { <Value<slot_union>>::zero_init() };
     slot_union::i(b.as_pointer()).write(9);
     assert!(((slot_union::i(b.as_pointer()).read()) == 9));
     let mut e: slot = slot_SLOT_B;
     assert!(((e as u32) == ((slot_SLOT_B as i32) as u32)));
-    let mut inner_tag: Inner = <Inner>::default();
+    let mut inner_tag: Inner = { <Inner>::zero_init() };
     inner_tag.tag_field = 11;
     assert!((inner_tag.tag_field == 11));
-    let mut inner_typedef: Inner_struct = <Inner_struct>::default();
+    let mut inner_typedef: Inner_struct = { <Inner_struct>::zero_init() };
     inner_typedef.typedef_field = 22;
     assert!((inner_typedef.typedef_field == 22));
-    let mut o: Outer = <Outer>::default();
+    let mut o: Outer = { <Outer>::zero_init() };
     o.field.tag_field = 33;
     assert!((o.field.tag_field == 33));
     assert!(({ (*w.borrow()).id } == 7));

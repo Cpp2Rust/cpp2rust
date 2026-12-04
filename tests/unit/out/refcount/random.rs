@@ -64,23 +64,6 @@ impl Pair {
         return (field_ptr!(this, x));
     }
 }
-impl Default for Pair {
-    fn default() -> Self {
-        {
-            Pair {
-                x: 0_i32,
-                y: 0_i32,
-                a: (0..5).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                r: <Ptr<i32>>::default(),
-                p: Ptr::<i32>::null(),
-                pair: Ptr::<Pair>::null(),
-                ap: (0..2)
-                    .map(|_| Ptr::<i32>::null())
-                    .collect::<Box<[Ptr<i32>]>>(),
-            }
-        }
-    }
-}
 pub fn zero_0() -> i32 {
     return 0;
 }
@@ -94,7 +77,6 @@ pub fn zero_0() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -275,8 +257,8 @@ fn main_0() -> i32 {
     (*y1.borrow_mut()).pair = (y2.as_pointer());
     (*y2.borrow_mut()).pair = (y3.as_pointer());
     ({ Pair::method({ (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone())) });
-    let mut x: X1 = <X1>::default();
-    let mut y: X1 = <X1>::default();
+    let mut x: X1 = { <X1>::zero_init() };
+    let mut y: X1 = { <X1>::zero_init() };
     let __rhs = (({ zero_0() }) + { (*y1.borrow()).x });
     (*x1.borrow_mut()) = __rhs;
     let __rhs = (({ zero_0() }) + 5);

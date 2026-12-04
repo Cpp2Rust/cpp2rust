@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -31,7 +30,6 @@ pub struct Chunk {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -49,7 +47,6 @@ pub struct Writer {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -163,17 +160,6 @@ impl Pair {
         (&raw mut (*this).second).write(((b) * (2)));
     }
 }
-impl Default for Pair {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
-                Pair::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 pub unsafe fn emplace_ctor_args_7(mut pairs: *mut Vec<Pair>) {
     (*pairs).push_mut({
         let mut __v: Pair = ZeroInitializationUnsafe::zero_init();
@@ -254,7 +240,6 @@ pub unsafe fn emplace_ref_self_read_13(values: *mut Vec<i64>) -> *mut i64 {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -296,7 +281,6 @@ pub unsafe fn emplace_from_element_14(mut v: *mut Vec<Vec<u8>>) {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -322,7 +306,6 @@ pub static mut all_counted_16: std::cell::LazyCell<*mut Vec<Counted>> =
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -385,7 +368,7 @@ unsafe fn main_0() -> i32 {
     let mut chunks: Vec<Chunk> = Vec::new();
     (unsafe { shrink_through_ptr_2((&mut chunks as *mut Vec<Chunk>)) });
     assert!(chunks.is_empty());
-    let mut w: Writer = <Writer>::default();
+    let mut w: Writer = unsafe { <Writer>::zero_init() };
     w.chunk.data = 42;
     w.output = (&mut chunks as *mut Vec<Chunk>);
     (unsafe { nested_push_move_3((&mut w as *mut Writer)) });

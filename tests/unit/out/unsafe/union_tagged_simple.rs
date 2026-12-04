@@ -23,11 +23,6 @@ pub union anon_0 {
     pub obj: *mut ::libc::c_void,
     pub code: i32,
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -37,7 +32,6 @@ impl Default for anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Event {
     pub kind: Kind_enum,
@@ -52,13 +46,13 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut dummy: i32 = 0;
-    let mut m1: Event = <Event>::default();
+    let mut m1: Event = unsafe { <Event>::zero_init() };
     m1.kind = Kind_enum_KIND_DONE;
     m1.handle = ((&mut dummy as *mut i32) as *mut ::libc::c_void);
     m1.payload.code = 42;
     assert!(((m1.kind as u32) == ((Kind_enum_KIND_DONE as i32) as u32)));
     assert!(((m1.payload.code) == (42)));
-    let mut m2: Event = <Event>::default();
+    let mut m2: Event = unsafe { <Event>::zero_init() };
     m2.kind = Kind_enum_KIND_NONE;
     m2.handle = ((&mut dummy as *mut i32) as *mut ::libc::c_void);
     m2.payload.obj = ((&mut dummy as *mut i32) as *mut ::libc::c_void);

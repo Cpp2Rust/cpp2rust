@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct packed {
@@ -39,7 +38,6 @@ pub struct packed {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(12)]
 pub struct reordered {
@@ -60,7 +58,6 @@ pub struct reordered {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct tail {
@@ -79,7 +76,6 @@ pub struct tail {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(24)]
 pub struct nested {
@@ -107,16 +103,6 @@ pub struct array {
     pub name: Box<[i8]>,
     #[offset(4)]
     pub x: i32,
-}
-impl Default for array {
-    fn default() -> Self {
-        {
-            array {
-                name: (0..3).map(|_| 0_i8).collect::<Box<[i8]>>(),
-                x: 0_i32,
-            }
-        }
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -148,7 +134,7 @@ fn main_0() -> i32 {
     );
     let p2: Value<Box<[packed]>> = Rc::new(RefCell::new(
         (0..2)
-            .map(|_| <packed>::default())
+            .map(|_| <packed>::zero_init())
             .collect::<Box<[packed]>>(),
     ));
     {
@@ -184,7 +170,7 @@ fn main_0() -> i32 {
     );
     let r2: Value<Box<[reordered]>> = Rc::new(RefCell::new(
         (0..2)
-            .map(|_| <reordered>::default())
+            .map(|_| <reordered>::zero_init())
             .collect::<Box<[reordered]>>(),
     ));
     {
@@ -223,7 +209,7 @@ fn main_0() -> i32 {
     );
     let n2: Value<Box<[nested]>> = Rc::new(RefCell::new(
         (0..2)
-            .map(|_| <nested>::default())
+            .map(|_| <nested>::zero_init())
             .collect::<Box<[nested]>>(),
     ));
     {
@@ -258,7 +244,9 @@ fn main_0() -> i32 {
         })
     );
     let a2: Value<Box<[array]>> = Rc::new(RefCell::new(
-        (0..2).map(|_| <array>::default()).collect::<Box<[array]>>(),
+        (0..2)
+            .map(|_| <array>::zero_init())
+            .collect::<Box<[array]>>(),
     ));
     {
         let mut __tmp_7 = { (a2.decay()).to_any() };

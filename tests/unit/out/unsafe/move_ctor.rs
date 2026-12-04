@@ -7,9 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_3, RvalueRefUnsafe<MoveOnly >)]
@@ -48,21 +46,8 @@ impl ConstMove {
         (&raw mut (*this).mark).write((((*o).mark) + (10)));
     }
 }
-impl Default for ConstMove {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: ConstMove = ZeroInitializationUnsafe::zero_init();
-                ConstMove::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRefUnsafe<Const<ThrowingMove >>)]
@@ -93,9 +78,7 @@ impl ThrowingMove {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
 #[conversions(copy, move)]
 #[constructor(constructor_1, i32)]
 #[constructor(constructor_2, LvalueRefUnsafe<Const<NoexceptMove >>)]

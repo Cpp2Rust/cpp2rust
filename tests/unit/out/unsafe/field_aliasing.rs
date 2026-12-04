@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct In {
     pub x: i32,
@@ -30,7 +29,6 @@ pub struct In {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct S {
     pub in_: In,
@@ -47,7 +45,6 @@ pub struct S {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Node {
     pub x: i32,
@@ -78,7 +75,7 @@ unsafe fn main_0() -> i32 {
             && (((*q).n) == (1)))
     );
     libcc2rs::free_unsafe((p as *mut ::libc::c_void));
-    let mut s: Node = <Node>::default();
+    let mut s: Node = unsafe { <Node>::zero_init() };
     s.x = 1;
     s.self_ = (&mut s as *mut Node);
     (*s.self_).x = ((s.x) + (1));

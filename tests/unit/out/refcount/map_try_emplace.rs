@@ -49,17 +49,6 @@ impl Item {
         field!(other, value).write(-1_i32);
     }
 }
-impl Default for Item {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Item> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Item::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 pub fn argument_4(item: Ptr<Item>) -> Ptr<Item> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return (item).clone();
@@ -96,17 +85,6 @@ impl RefItem {
             (counter.read())
         });
         (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl Default for RefItem {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<RefItem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                RefItem::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 pub fn reference_5(counter: Ptr<i32>) -> Ptr<i32> {

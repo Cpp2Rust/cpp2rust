@@ -12,7 +12,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     DefaultInitializableUnsafe,
     SwappableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(move)]
@@ -65,17 +64,6 @@ impl ConstMoveAssign {
     ) -> *mut ConstMoveAssign {
         (*this).mark = (((*o).mark) + (10));
         return &mut (*this);
-    }
-}
-impl Default for ConstMoveAssign {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: ConstMoveAssign = ZeroInitializationUnsafe::zero_init();
-                ConstMoveAssign::constructor_1(&raw mut __v);
-                __v
-            }
-        }
     }
 }
 pub unsafe fn make_0(__return: *mut MoveOnly, mut v: i32) {

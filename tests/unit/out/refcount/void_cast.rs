@@ -18,7 +18,6 @@ pub fn unused_param_0(mut x: i32) {}
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -54,7 +53,6 @@ pub fn bump_and_return_4() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -63,9 +61,7 @@ pub struct Holder {
     #[offset(0)]
     pub field: i32,
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]

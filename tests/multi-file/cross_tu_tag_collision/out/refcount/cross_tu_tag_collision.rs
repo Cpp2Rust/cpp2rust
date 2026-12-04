@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct widget {
@@ -24,7 +23,7 @@ pub struct widget {
     pub id: i32,
 }
 pub fn a_value_0() -> i32 {
-    let mut w: widget = <widget>::default();
+    let mut w: widget = { <widget>::zero_init() };
     w.id = 11;
     return w.id;
 }

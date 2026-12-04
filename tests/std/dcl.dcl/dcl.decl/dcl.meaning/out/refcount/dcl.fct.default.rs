@@ -83,11 +83,6 @@ impl p9_static_member_hides_namespace_variable_HasStaticStep {
         field!(this, total).write(1);
     }
 }
-impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
-    fn default() -> Self {
-        { p9_static_member_hides_namespace_variable_HasStaticStep { total: 1 } }
-    }
-}
 pub fn test_11() {
     object!(
         object,
@@ -159,21 +154,6 @@ impl Constructor<()> for p9_evaluated_each_time_called_Widget {
         }
     }
 }
-impl Default for p9_evaluated_each_time_called_Widget {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<p9_evaluated_each_time_called_Widget> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p9_evaluated_each_time_called_Widget::constructor_1(
-                    __v.as_pointer(),
-                    ({ count_default_13() }),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 thread_local!(
     static base_15: Value<i32> = Rc::new(RefCell::new(10));
 );
@@ -212,11 +192,6 @@ impl p9_evaluated_each_time_called_Account {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, balance).write(0);
-    }
-}
-impl Default for p9_evaluated_each_time_called_Account {
-    fn default() -> Self {
-        { p9_evaluated_each_time_called_Account { balance: 0 } }
     }
 }
 pub fn test_17() {
@@ -282,7 +257,6 @@ pub fn add_18(mut a: i32, mut b: i32) -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

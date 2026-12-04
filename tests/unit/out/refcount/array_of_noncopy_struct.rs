@@ -36,16 +36,6 @@ impl NonCopy {
         field!(this, tag).write(0);
     }
 }
-impl Default for NonCopy {
-    fn default() -> Self {
-        {
-            NonCopy {
-                data: Default::default(),
-                tag: 0,
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

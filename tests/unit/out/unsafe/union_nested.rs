@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct record {
     pub code: u16,
@@ -35,11 +34,6 @@ pub union anon_0 {
     pub h: record,
     pub raw_: [libc::c_char; 128],
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -49,7 +43,6 @@ impl Default for anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct inner {
     pub view: anon_0,
@@ -68,11 +61,6 @@ pub union anon_1 {
     pub h: record,
     pub nested: inner,
 }
-impl Default for anon_1 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -82,7 +70,6 @@ impl Default for anon_1 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Outer {
     pub kind: i32,
@@ -98,7 +85,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut ex: Outer = <Outer>::default();
+    let mut ex: Outer = unsafe { <Outer>::zero_init() };
     {
         let mut __tmp_0 = { ((&mut ex as *mut Outer) as *mut ::libc::c_void) };
         let byte_0 = __tmp_0 as *mut u8;

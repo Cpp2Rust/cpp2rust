@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct Inner {
@@ -52,13 +51,6 @@ impl anon_1 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_1 {
-    fn default() -> Self {
-        anon_1 {
-            __bytes: Box::from([0u8; 16]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -68,7 +60,6 @@ impl Default for anon_1 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct Outer {
@@ -81,11 +72,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let standalone: Value<Inner> = <Value<Inner>>::default();
+    let standalone: Value<Inner> = { <Value<Inner>>::zero_init() };
     (*standalone.borrow_mut()).a = 3;
     (*standalone.borrow_mut()).b = 4;
     assert!((({ sum_inner_0((standalone.as_pointer()),) }) == 7));
-    let outer: Value<Outer> = <Value<Outer>>::default();
+    let outer: Value<Outer> = { <Value<Outer>>::zero_init() };
     {
         let mut __tmp_0 = { (outer.as_pointer()).to_any() };
         __tmp_0.memset((0) as u8, 16usize);

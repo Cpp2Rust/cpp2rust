@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -38,7 +37,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -68,11 +66,6 @@ pub union p4_5_members_of_same_union_HasTwoIntMembers {
     pub first: i32,
     pub second: i32,
 }
-impl Default for p4_5_members_of_same_union_HasTwoIntMembers {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 pub unsafe fn test_2() {
     let mut first_pm: isize = 0_isize;
     let mut second_pm: isize = 0_isize;
@@ -88,7 +81,6 @@ pub unsafe fn test_2() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

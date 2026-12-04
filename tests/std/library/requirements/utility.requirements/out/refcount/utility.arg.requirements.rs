@@ -19,7 +19,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -180,7 +179,6 @@ pub fn test_1() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -209,7 +207,6 @@ impl LessThanComparable for table29_other_operator_shapes_Weight {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -236,7 +233,6 @@ impl LessThanComparable for table29_other_operator_shapes_Height {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     PartiallyOrderedWith,
 )]
 #[three_way(table29_other_operator_shapes_Depth::operator_cmp)]
@@ -341,7 +337,6 @@ pub fn test_2() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

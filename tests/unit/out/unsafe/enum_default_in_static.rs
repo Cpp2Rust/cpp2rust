@@ -19,14 +19,13 @@ pub const Mode_MODE_TWO: Mode = 2;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Config {
     pub count: i32,
     pub mode: Mode,
 }
 pub static mut config_0: std::cell::LazyCell<Config> =
-    std::cell::LazyCell::new(|| unsafe { <Config>::default() });
+    std::cell::LazyCell::new(|| unsafe { unsafe { <Config>::zero_init() } });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

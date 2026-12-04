@@ -77,11 +77,6 @@ impl p9_static_member_hides_namespace_variable_HasStaticStep {
         (&raw mut (*this).total).write(1);
     }
 }
-impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
-    fn default() -> Self {
-        unsafe { p9_static_member_hides_namespace_variable_HasStaticStep { total: 1 } }
-    }
-}
 pub unsafe fn test_11() {
     object_unsafe!(
         object,
@@ -149,21 +144,6 @@ impl ConstructorUnsafe<()> for p9_evaluated_each_time_called_Widget {
         }
     }
 }
-impl Default for p9_evaluated_each_time_called_Widget {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: p9_evaluated_each_time_called_Widget =
-                    ZeroInitializationUnsafe::zero_init();
-                p9_evaluated_each_time_called_Widget::constructor_1(
-                    &raw mut __v,
-                    (unsafe { count_default_13() }),
-                );
-                __v
-            }
-        }
-    }
-}
 static mut base_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
 pub type anon_16 = u32;
 pub const anon_16_kBonus: anon_16 = 5;
@@ -195,11 +175,6 @@ impl p9_evaluated_each_time_called_Account {
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).balance).write(0);
-    }
-}
-impl Default for p9_evaluated_each_time_called_Account {
-    fn default() -> Self {
-        unsafe { p9_evaluated_each_time_called_Account { balance: 0 } }
     }
 }
 pub unsafe fn test_17() {
@@ -272,7 +247,6 @@ pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

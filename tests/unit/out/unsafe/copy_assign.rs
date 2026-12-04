@@ -15,7 +15,6 @@ pub static mut assigns_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy)]
@@ -82,17 +81,6 @@ impl NonConstAssign {
         return &mut (*this);
     }
 }
-impl Default for NonConstAssign {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: NonConstAssign = ZeroInitializationUnsafe::zero_init();
-                NonConstAssign::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -125,17 +113,6 @@ impl CopyAssignableUnsafe for RefQualified {
         return &mut (*this);
     }
 }
-impl Default for RefQualified {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: RefQualified = ZeroInitializationUnsafe::zero_init();
-                RefQualified::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -143,7 +120,6 @@ impl Default for RefQualified {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -163,7 +139,6 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -190,7 +165,6 @@ impl CopyCounted {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -209,7 +183,6 @@ impl HasCopyCounted {}
     DestructibleUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy)]
@@ -242,7 +215,6 @@ pub static mut swap_copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
     DefaultInitializableUnsafe,
     MoveConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy)]
@@ -297,7 +269,6 @@ impl MoveAssignableUnsafe for Swapped {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -344,17 +315,6 @@ impl MoveAssignableUnsafe for VoidAssign {
         this
     }
 }
-impl Default for VoidAssign {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: VoidAssign = ZeroInitializationUnsafe::zero_init();
-                VoidAssign::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -366,7 +326,6 @@ impl Default for VoidAssign {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     MovableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]

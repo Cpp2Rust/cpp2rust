@@ -32,17 +32,6 @@ impl Counted {
         (&raw mut (*this).moves).write((((*o).moves) + (1)));
     }
 }
-impl Default for Counted {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Counted = ZeroInitializationUnsafe::zero_init();
-                Counted::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, ConversionsUnsafe)]

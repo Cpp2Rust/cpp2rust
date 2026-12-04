@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -36,7 +35,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut arr: *mut Item = Box::leak(
         (0..2_usize)
-            .map(|_| <Item>::default())
+            .map(|_| unsafe { <Item>::zero_init() })
             .collect::<Box<[Item]>>(),
     )
     .as_mut_ptr();

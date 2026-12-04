@@ -31,7 +31,6 @@ pub fn bar_4(x: Ptr<i32>) -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -65,8 +64,8 @@ fn main_0() -> i32 {
     out += ({ foo_2((x.as_pointer()), (x.as_pointer())) });
     let mut bar: i32 = 5;
     out += ((bar + ({ foo_0(0) })) + ({ foo_1((x.as_pointer())) }));
-    let foo1: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
-    let foo2: Value<Foo> = Rc::new(RefCell::new(<Foo>::default()));
+    let foo1: Value<Foo> = Rc::new(RefCell::new({ <Foo>::zero_init() }));
+    let foo2: Value<Foo> = Rc::new(RefCell::new({ <Foo>::zero_init() }));
     ({ Foo::foo_2(foo1.as_pointer()) });
     ({ Foo::method_3(foo1.as_pointer(), 1) });
     ({ Foo::foo_1(foo2.as_pointer()) });

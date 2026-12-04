@@ -19,7 +19,6 @@ pub const E_C: E = 2;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -36,7 +35,6 @@ pub struct Pair {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -52,7 +50,6 @@ pub struct Wide {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -71,7 +68,6 @@ pub struct Grid {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -220,7 +216,7 @@ pub unsafe fn order_physical_2() {
 pub unsafe fn over_aligned_3() {
     let mut c: libc::c_char = ('c' as libc::c_char);
     assert!((((&mut c as *mut libc::c_char) as usize) != (0_usize)));
-    let mut w: [Wide; 3] = [<Wide>::default(); 3];
+    let mut w: [Wide; 3] = [unsafe { <Wide>::zero_init() }; 3];
     let mut iw: usize = (w.as_mut_ptr() as usize);
     assert!((((iw as u64).wrapping_rem((::std::mem::align_of::<Wide>() as u64))) == (0_u64)));
     assert!(
@@ -229,7 +225,7 @@ pub unsafe fn over_aligned_3() {
     );
     let mut h: *mut Wide = Box::leak(
         (0..2_usize)
-            .map(|_| <Wide>::default())
+            .map(|_| unsafe { <Wide>::zero_init() })
             .collect::<Box<[Wide]>>(),
     )
     .as_mut_ptr();
@@ -292,7 +288,7 @@ pub unsafe fn vector_capacity_4() {
     );
 }
 pub unsafe fn nested_5() {
-    let mut g: Grid = <Grid>::default();
+    let mut g: Grid = unsafe { <Grid>::zero_init() };
     let mut ig: usize = ((&mut g as *mut Grid) as usize);
     assert!(
         (((&mut g.row[(2) as usize] as *mut i32) as *mut i32 as usize)

@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -38,11 +37,6 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     pub selector: isize,
 }
-impl Default for p6_1_zero_initialized_pointer_to_member_HoldsSelector {
-    fn default() -> Self {
-        unsafe { p6_1_zero_initialized_pointer_to_member_HoldsSelector { selector: -1_isize } }
-    }
-}
 pub static mut static_pm_0: std::cell::LazyCell<isize> =
     std::cell::LazyCell::new(|| unsafe { -1_isize });
 pub unsafe fn test_1() {
@@ -60,7 +54,7 @@ pub unsafe fn test_1() {
                 as isize))
     );
     let mut holder: p6_1_zero_initialized_pointer_to_member_HoldsSelector =
-        <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::default();
+        unsafe { <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::zero_init() };
     assert!(((holder.selector) == -1_isize));
     assert!(
         ((holder.selector)
@@ -136,7 +130,6 @@ static mut counter_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -154,7 +147,6 @@ pub struct p6_2_zero_initialized_class_Inner {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -165,7 +157,9 @@ pub struct p6_2_zero_initialized_class_Outer {
     pub inners: [p6_2_zero_initialized_class_Inner; 2],
 }
 pub static mut static_outer_13: std::cell::LazyCell<p6_2_zero_initialized_class_Outer> =
-    std::cell::LazyCell::new(|| unsafe { <p6_2_zero_initialized_class_Outer>::default() });
+    std::cell::LazyCell::new(|| unsafe {
+        unsafe { <p6_2_zero_initialized_class_Outer>::zero_init() }
+    });
 pub unsafe fn check_14(outer: *const p6_2_zero_initialized_class_Outer) {
     assert!((((*outer).letter as i32) == (('\0' as libc::c_char) as i32)));
     assert!((((*outer).inner.number) == (0)));
@@ -195,11 +189,12 @@ pub unsafe fn check_14(outer: *const p6_2_zero_initialized_class_Outer) {
 pub unsafe fn test_15() {
     (unsafe { check_14(&(*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_13))) });
     let mut value_outer: p6_2_zero_initialized_class_Outer =
-        <p6_2_zero_initialized_class_Outer>::default();
+        unsafe { <p6_2_zero_initialized_class_Outer>::zero_init() };
     (unsafe { check_14(&value_outer) });
-    let mut heap_outer: *mut p6_2_zero_initialized_class_Outer =
-        (Box::leak(Box::new(<p6_2_zero_initialized_class_Outer>::default()))
-            as *mut p6_2_zero_initialized_class_Outer);
+    let mut heap_outer: *mut p6_2_zero_initialized_class_Outer = (Box::leak(Box::new(unsafe {
+        <p6_2_zero_initialized_class_Outer>::zero_init()
+    }))
+        as *mut p6_2_zero_initialized_class_Outer);
     (unsafe { check_14(&(*heap_outer)) });
     {
         let __p = heap_outer;
@@ -222,17 +217,14 @@ pub union p6_3_zero_initialized_union_Number {
     pub integer: i32,
     pub bytes: [libc::c_char; 8],
 }
-impl Default for p6_3_zero_initialized_union_Number {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 pub static mut static_number_16: std::cell::LazyCell<p6_3_zero_initialized_union_Number> =
-    std::cell::LazyCell::new(|| unsafe { <p6_3_zero_initialized_union_Number>::default() });
+    std::cell::LazyCell::new(|| unsafe {
+        unsafe { <p6_3_zero_initialized_union_Number>::zero_init() }
+    });
 pub unsafe fn test_17() {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut static_number_16)).integer) == (0)));
     let mut value_number: p6_3_zero_initialized_union_Number =
-        <p6_3_zero_initialized_union_Number>::default();
+        unsafe { <p6_3_zero_initialized_union_Number>::zero_init() };
     assert!(((value_number.integer) == (0)));
 }
 #[repr(C)]
@@ -244,7 +236,6 @@ pub unsafe fn test_17() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -257,7 +248,9 @@ pub static mut static_numbers_18: std::cell::LazyCell<[i32; 4]> =
 pub static mut static_matrix_19: std::cell::LazyCell<[[i32; 3]; 2]> =
     std::cell::LazyCell::new(|| unsafe { [[0_i32; 3]; 2] });
 pub static mut static_pairs_20: std::cell::LazyCell<[p6_4_zero_initialized_array_Pair; 2]> =
-    std::cell::LazyCell::new(|| unsafe { [<p6_4_zero_initialized_array_Pair>::default(); 2] });
+    std::cell::LazyCell::new(|| unsafe {
+        [unsafe { <p6_4_zero_initialized_array_Pair>::zero_init() }; 2]
+    });
 pub unsafe fn test_21() {
     {
         let mut i: i32 = 0;
@@ -358,16 +351,6 @@ impl p9_1_2_zero_then_default_initialized_WithDefaultMember {
         (&raw mut (*this).five).write(5);
     }
 }
-impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
-    fn default() -> Self {
-        unsafe {
-            p9_1_2_zero_then_default_initialized_WithDefaultMember {
-                zeroed: 0_i32,
-                five: 5,
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -388,18 +371,6 @@ impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
         (&raw mut (*this).untouched).write(0_i32);
     }
 }
-impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: p9_1_2_zero_then_default_initialized_LeavesMemberAlone =
-                    ZeroInitializationUnsafe::zero_init();
-                p9_1_2_zero_then_default_initialized_LeavesMemberAlone::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -408,7 +379,6 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     FnPtrArg,
     ZeroInitializationUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

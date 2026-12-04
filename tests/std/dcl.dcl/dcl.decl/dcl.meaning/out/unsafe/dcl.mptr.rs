@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -57,7 +56,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -106,7 +104,6 @@ pub static mut pm_2: std::cell::LazyCell<isize> = std::cell::LazyCell::new(|| un
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -141,7 +138,6 @@ pub unsafe fn test_3() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -163,13 +159,6 @@ pub struct p2_pointer_to_member_of_pointer_to_member_type_HasTwoInts {
 #[conversions(copy, move)]
 pub struct p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
     pub selector: isize,
-}
-impl Default for p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
-    fn default() -> Self {
-        unsafe {
-            p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector { selector: -1_isize }
-        }
-    }
 }
 pub unsafe fn test_4() {
     let mut pm: isize = (::std::mem::offset_of!(

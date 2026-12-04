@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -50,7 +49,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -95,7 +93,6 @@ pub unsafe fn test_7() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -132,7 +129,6 @@ pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -162,7 +158,6 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     TriviallyDefaultConstructibleUnsafe,
     DestructibleUnsafe,
     MemberwiseUnsafe,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(ConversionsUnsafe)]
@@ -175,7 +170,7 @@ pub unsafe fn test_11() {
     let mut pm: isize =
         (::std::mem::offset_of!(p6_data_member_of_rvalue_is_xvalue_HoldsCounted, member) as isize);
     let mut holder: p6_data_member_of_rvalue_is_xvalue_HoldsCounted =
-        <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default();
+        unsafe { <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::zero_init() };
     object_unsafe!(
         from_lvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(

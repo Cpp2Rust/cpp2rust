@@ -20,11 +20,6 @@ pub union basic {
     pub i: i32,
     pub f: f32,
 }
-impl Default for basic {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -37,11 +32,6 @@ impl Default for basic {
 )]
 pub union empty {
     __empty: u8,
-}
-impl Default for empty {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
 }
 #[repr(C)]
 #[derive(
@@ -57,11 +47,6 @@ pub union underscores {
     pub __: i32,
     pub ___: f64,
 }
-impl Default for underscores {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -69,8 +54,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut u: basic = <basic>::default();
-    let mut e: empty = <empty>::default();
+    let mut u: basic = unsafe { <basic>::zero_init() };
+    let mut e: empty = unsafe { <empty>::zero_init() };
     u.i = 42;
     assert!(((u.i) == (42)));
     u.f = 3.14_f32;
@@ -98,13 +83,13 @@ unsafe fn main_0() -> i32 {
     let mut copied: basic = basic { i: 7 };
     assert!(((copied.i) == (7)));
     {
-        let mut anon_0: anon_0 = <anon_0>::default();
+        let mut anon_0: anon_0 = unsafe { <anon_0>::zero_init() };
         anon_0.ai = 11;
         assert!(((anon_0.ai) == (11)));
         anon_0.ai = 1065353216;
         assert!(((anon_0.af) == (1_f32)));
     }
-    let mut us: underscores = <underscores>::default();
+    let mut us: underscores = unsafe { <underscores>::zero_init() };
     us.__ = 5;
     assert!(((us.__) == (5)));
     us.___ = 2.5_f64;
@@ -127,10 +112,5 @@ unsafe fn main_0() -> i32 {
 pub union anon_0 {
     pub ai: i32,
     pub af: f32,
-}
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

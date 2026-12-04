@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct S {
     pub head: i32,
@@ -38,7 +37,6 @@ pub static mut s_0: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe 
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct P {
     pub x: i32,
@@ -123,9 +121,9 @@ unsafe fn main_0() -> i32 {
     assert!((((d[(0) as usize]) == (0_f64)) && ((d[(3) as usize]) == (0_f64))));
     let mut p: [P; 4] = [
         P { x: 1, y: 2 },
-        <P>::default(),
-        <P>::default(),
-        <P>::default(),
+        unsafe { <P>::zero_init() },
+        unsafe { <P>::zero_init() },
+        unsafe { <P>::zero_init() },
     ];
     assert!((((p[(0) as usize].x) == (1)) && ((p[(0) as usize].y) == (2))));
     assert!((((p[(3) as usize].x) == (0)) && ((p[(3) as usize].y) == (0))));

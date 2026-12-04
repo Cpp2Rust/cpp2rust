@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -57,19 +56,6 @@ pub struct Cookie {
     #[array_len(4)]
     pub arr: Box<[i32]>,
 }
-impl Default for Cookie {
-    fn default() -> Self {
-        {
-            Cookie {
-                x: 0_i32,
-                data: Ptr::<i32>::null(),
-                in_: Ptr::<i32>::null(),
-                inner: <Inner>::default(),
-                arr: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -96,11 +82,6 @@ impl Counter {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(0);
-    }
-}
-impl Default for Counter {
-    fn default() -> Self {
-        { Counter { n: 0 } }
     }
 }
 pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
@@ -140,7 +121,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let data: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([0, 0, 0, 0])));
     let in_: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([1, 2, 3, 4])));
-    let cookie: Value<Cookie> = Rc::new(RefCell::new(<Cookie>::default()));
+    let cookie: Value<Cookie> = Rc::new(RefCell::new({ <Cookie>::zero_init() }));
     (*cookie.borrow_mut()).x = 2;
     (*cookie.borrow_mut()).data = data.decay();
     (*cookie.borrow_mut()).in_ = in_.decay();
@@ -154,7 +135,7 @@ fn main_0() -> i32 {
         })
     );
     assert!((({ get_1(cookie.as_pointer(),) }) == 2));
-    let mut local: Inner = <Inner>::default();
+    let mut local: Inner = { <Inner>::zero_init() };
     local.a = 4;
     local.b = (local.a * 2);
     local.a.postfix_inc();

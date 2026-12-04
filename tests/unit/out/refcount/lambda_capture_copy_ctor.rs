@@ -34,17 +34,6 @@ impl Counted {
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
-impl Default for Counted {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Counted::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 thread_local!(
     pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
 );

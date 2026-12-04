@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -32,7 +31,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let p: Value<Point> = Rc::new(RefCell::new(<Point>::default()));
+    let p: Value<Point> = Rc::new(RefCell::new({ <Point>::zero_init() }));
     (*p.borrow_mut()).x = 67305985;
     (*p.borrow_mut()).y = 134678021;
     let mut bytes: Ptr<u8> = (p.as_pointer()).reinterpret_cast::<u8>();

@@ -29,7 +29,6 @@ pub fn twice_2(mut n: i32) -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -59,7 +58,6 @@ impl Access_S_ {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -155,7 +153,6 @@ impl S {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -238,7 +235,7 @@ fn main_0() -> i32 {
         }) == 107)
     );
     assert!(({ ((*z.borrow()) == 6) }));
-    let a: Value<Access_S_> = Rc::new(RefCell::new(<Access_S_>::default()));
+    let a: Value<Access_S_> = Rc::new(RefCell::new({ <Access_S_>::zero_init() }));
     let mut cs: Ptr<S> = (s.as_pointer());
     let cr: Ptr<S> = s.as_pointer();
     assert!((({ Access_S_::get_1(a.as_pointer(), (s.as_pointer()),) }) == 100));

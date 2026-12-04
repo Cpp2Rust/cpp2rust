@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -46,11 +45,6 @@ pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     #[byte_size(8)]
     pub selector: isize,
 }
-impl Default for p6_1_zero_initialized_pointer_to_member_HoldsSelector {
-    fn default() -> Self {
-        { p6_1_zero_initialized_pointer_to_member_HoldsSelector { selector: -1_isize } }
-    }
-}
 thread_local!(
     pub static static_pm_0: Value<isize> = Rc::new(RefCell::new(-1_isize));
 );
@@ -69,7 +63,7 @@ pub fn test_1() {
                 as isize))
     );
     let mut holder: p6_1_zero_initialized_pointer_to_member_HoldsSelector =
-        <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::default();
+        { <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::zero_init() };
     assert!(((holder.selector) == -1_isize));
     assert!(
         (holder.selector
@@ -145,7 +139,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -187,23 +180,10 @@ pub struct p6_2_zero_initialized_class_Outer {
     #[array_len(2)]
     pub inners: Box<[p6_2_zero_initialized_class_Inner]>,
 }
-impl Default for p6_2_zero_initialized_class_Outer {
-    fn default() -> Self {
-        {
-            p6_2_zero_initialized_class_Outer {
-                letter: 0_i8,
-                inner: <p6_2_zero_initialized_class_Inner>::default(),
-                numbers: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                inners: (0..2)
-                    .map(|_| <p6_2_zero_initialized_class_Inner>::default())
-                    .collect::<Box<[p6_2_zero_initialized_class_Inner]>>(),
-            }
-        }
-    }
-}
 thread_local!(
-    pub static static_outer_13: Value<p6_2_zero_initialized_class_Outer> =
-        Rc::new(RefCell::new(<p6_2_zero_initialized_class_Outer>::default()));
+    pub static static_outer_13: Value<p6_2_zero_initialized_class_Outer> = Rc::new(RefCell::new({
+        <p6_2_zero_initialized_class_Outer>::zero_init()
+    }));
 );
 pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
     assert!(((outer.with(|__s| __s.letter) as i32) == (('\0' as i8) as i32)));
@@ -233,11 +213,12 @@ pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
 }
 pub fn test_15() {
     ({ check_14(static_outer_13.with(|v| v.as_pointer())) });
-    let value_outer: Value<p6_2_zero_initialized_class_Outer> =
-        Rc::new(RefCell::new(<p6_2_zero_initialized_class_Outer>::default()));
+    let value_outer: Value<p6_2_zero_initialized_class_Outer> = Rc::new(RefCell::new({
+        <p6_2_zero_initialized_class_Outer>::zero_init()
+    }));
     ({ check_14(value_outer.as_pointer()) });
     let mut heap_outer: Ptr<p6_2_zero_initialized_class_Outer> =
-        Ptr::alloc(<p6_2_zero_initialized_class_Outer>::default());
+        Ptr::alloc({ <p6_2_zero_initialized_class_Outer>::zero_init() });
     ({ check_14((heap_outer).clone()) });
     heap_outer.delete();
 }
@@ -265,16 +246,11 @@ impl p6_3_zero_initialized_union_Number {
         this.reinterpret_cast()
     }
 }
-impl Default for p6_3_zero_initialized_union_Number {
-    fn default() -> Self {
-        p6_3_zero_initialized_union_Number {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 thread_local!(
     pub static static_number_16: Value<p6_3_zero_initialized_union_Number> =
-        Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
+        Rc::new(RefCell::new({
+            <p6_3_zero_initialized_union_Number>::zero_init()
+        }));
 );
 pub fn test_17() {
     assert!(
@@ -282,8 +258,9 @@ pub fn test_17() {
             .read())
             == 0)
     );
-    let value_number: Value<p6_3_zero_initialized_union_Number> =
-        Rc::new(RefCell::new(<p6_3_zero_initialized_union_Number>::default()));
+    let value_number: Value<p6_3_zero_initialized_union_Number> = Rc::new(RefCell::new({
+        <p6_3_zero_initialized_union_Number>::zero_init()
+    }));
     assert!(((p6_3_zero_initialized_union_Number::integer(value_number.as_pointer()).read()) == 0));
 }
 #[derive(
@@ -296,7 +273,6 @@ pub fn test_17() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -322,7 +298,7 @@ thread_local!(
     pub static static_pairs_20: Value<Box<[p6_4_zero_initialized_array_Pair]>> =
         Rc::new(RefCell::new(
             (0..2)
-                .map(|_| <p6_4_zero_initialized_array_Pair>::default())
+                .map(|_| <p6_4_zero_initialized_array_Pair>::zero_init())
                 .collect::<Box<[p6_4_zero_initialized_array_Pair]>>(),
         ));
 );
@@ -429,16 +405,6 @@ impl p9_1_2_zero_then_default_initialized_WithDefaultMember {
         field!(this, five).write(5);
     }
 }
-impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
-    fn default() -> Self {
-        {
-            p9_1_2_zero_then_default_initialized_WithDefaultMember {
-                zeroed: 0_i32,
-                five: 5,
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -462,20 +428,6 @@ impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
         field!(this, untouched).write(0_i32);
     }
 }
-impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<p9_1_2_zero_then_default_initialized_LeavesMemberAlone> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                p9_1_2_zero_then_default_initialized_LeavesMemberAlone::constructor_1(
-                    __v.as_pointer(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -485,7 +437,6 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     VaArg,
     FnPtrArg,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

@@ -48,11 +48,6 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
         field!(this, stock).write(9);
     }
 }
-impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
-    fn default() -> Self {
-        { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
-    }
-}
 pub fn test_3() {
     object!(
         object,
@@ -99,11 +94,6 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, total).write(1);
-    }
-}
-impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    fn default() -> Self {
-        { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }
     }
 }
 pub fn test_6() {

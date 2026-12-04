@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Point {
     pub x: i32,
@@ -30,7 +29,6 @@ pub struct Point {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Line {
     pub start: Point,
@@ -45,7 +43,6 @@ pub struct Line {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Node {
     pub value: i32,
@@ -64,7 +61,6 @@ pub const Color_BLUE: Color = 2;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Inner {
     pub a: i32,
@@ -79,7 +75,6 @@ pub struct Inner {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Container {
     pub inner: Inner,
@@ -125,7 +120,7 @@ unsafe fn main_0() -> i32 {
     assert!(((c.inner.b) == (6)));
     assert!(((c.color as u32) == ((Color_GREEN as i32) as u32)));
     assert!(((c.count) == (42)));
-    let mut c2: Container = <Container>::default();
+    let mut c2: Container = unsafe { <Container>::zero_init() };
     c2.color = Color_BLUE;
     assert!(((c2.color as u32) == (2_u32)));
     return 0;

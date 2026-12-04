@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct table {
     pub rows: [[libc::c_char; 10]; 3],
@@ -104,7 +103,7 @@ unsafe fn main_0() -> i32 {
     let mut p: *const libc::c_char = (local.rows[(2) as usize].as_mut_ptr()).cast_const();
     assert!((((*p.offset((0) as isize)) as i32) == ('t' as i32)));
     assert!(((local.count) == (3_usize)));
-    let mut copy: table = <table>::default();
+    let mut copy: table = unsafe { <table>::zero_init() };
     {
         let mut __tmp_0 =
             { ((&mut copy.rows as *mut [[libc::c_char; 10]; 3]) as *mut ::libc::c_void) };

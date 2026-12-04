@@ -51,21 +51,6 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         ));
     }
 }
-impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
-    fn default() -> Self {
-        {
-            Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
-                items: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                size: 0,
-                cmp: FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
-                    {
-                        return (a > b);
-                    }
-                }),
-            }
-        }
-    }
-}
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
 )]
@@ -109,21 +94,6 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
                 }
             },
         ));
-    }
-}
-impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
-    fn default() -> Self {
-        {
-            Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
-                items: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                size: 0,
-                cmp: FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
-                    {
-                        return (a < b);
-                    }
-                }),
-            }
-        }
     }
 }
 pub fn main() {

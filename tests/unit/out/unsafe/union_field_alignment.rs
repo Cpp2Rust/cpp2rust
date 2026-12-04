@@ -20,11 +20,6 @@ pub union anon_0 {
     pub bytes: [u8; 1],
     pub aligner: *mut ::libc::c_void,
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -34,7 +29,6 @@ impl Default for anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct node {
     pub next: *mut node,
@@ -47,7 +41,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut n: node = <node>::default();
+    let mut n: node = unsafe { <node>::zero_init() };
     n.next = std::ptr::null_mut();
     (*n.x.bytes.as_mut_ptr().add((0) as usize)) = 171_u8;
     assert!((((*n.x.bytes.as_mut_ptr().add((0) as usize)) as i32) == (171)));

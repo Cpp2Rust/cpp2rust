@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -112,9 +111,7 @@ pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
     ({ quicksort_1((arr).clone(), start, (p - 1)) });
     ({ quicksort_1((arr).clone(), (p + 1), end) });
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -238,9 +235,7 @@ impl DisjointSet {
         field!(this, n).write(0_i32);
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -320,7 +315,7 @@ fn main_0() -> i32 {
     let graph: Value<Graph> = Rc::new(RefCell::new(Graph {
         edges: Some(Rc::new(RefCell::new(
             (0..(E as usize))
-                .map(|_| <Edge>::default())
+                .map(|_| <Edge>::zero_init())
                 .collect::<Box<[_]>>(),
         ))),
         V: V,

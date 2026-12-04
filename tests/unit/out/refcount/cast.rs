@@ -20,7 +20,6 @@ pub const E_C: E = 2;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -41,7 +40,6 @@ pub struct Pair {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -76,19 +74,6 @@ pub struct Grid {
     #[array_len(2, 3)]
     pub cells: Box<[Box<[i32]>]>,
 }
-impl Default for Grid {
-    fn default() -> Self {
-        {
-            Grid {
-                h: 0_i32,
-                row: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                cells: (0..2)
-                    .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
-                    .collect::<Box<[Box<[i32]>]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -100,7 +85,6 @@ impl Default for Grid {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -271,14 +255,14 @@ pub fn over_aligned_3() {
     let c: Value<i8> = Rc::new(RefCell::new(('c' as i8)));
     assert!(((c.as_pointer()).to_int() != 0_usize));
     let w: Value<Box<[Wide]>> = Rc::new(RefCell::new(
-        (0..3).map(|_| <Wide>::default()).collect::<Box<[Wide]>>(),
+        (0..3).map(|_| <Wide>::zero_init()).collect::<Box<[Wide]>>(),
     ));
     let mut iw: usize = w.decay().to_int();
     assert!(((iw as u64).wrapping_rem((64usize as u64)) == 0_u64));
     assert!((((w.decay().offset(1)).to_int()).wrapping_sub(iw) == 64usize));
     let mut h: Ptr<Wide> = Ptr::alloc_array(
         (0..2_usize)
-            .map(|_| <Wide>::default())
+            .map(|_| <Wide>::zero_init())
             .collect::<Box<[Wide]>>(),
     );
     assert!(((h.to_int() as u64).wrapping_rem((64usize as u64)) == 0_u64));
@@ -340,7 +324,7 @@ pub fn vector_capacity_4() {
     );
 }
 pub fn nested_5() {
-    let g: Value<Grid> = Rc::new(RefCell::new(<Grid>::default()));
+    let g: Value<Grid> = Rc::new(RefCell::new({ <Grid>::zero_init() }));
     let mut ig: usize = (g.as_pointer()).to_int();
     assert!(
         ((array_field_ptr!(g.as_pointer(), row).offset((2) as isize)).to_int()

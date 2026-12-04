@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -39,16 +38,6 @@ pub struct Layout {
 pub struct Frame {
     pub tag: u16,
     pub body: [libc::c_char; 64],
-}
-impl Default for Frame {
-    fn default() -> Self {
-        unsafe {
-            Frame {
-                tag: 0_u16,
-                body: [(0 as libc::c_char); 64],
-            }
-        }
-    }
 }
 pub fn main() {
     unsafe {

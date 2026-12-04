@@ -7,14 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Swappable,
-    Default,
-    Conversions,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Swappable, Conversions,
 )]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
@@ -69,18 +62,6 @@ impl MoveAssignable for PrivateCopy {
         return (this).clone();
     }
 }
-impl Default for PrivateCopy {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<PrivateCopy> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                PrivateCopy::constructor_2(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
@@ -93,26 +74,8 @@ impl Immovable {
         field!(this, v).write(0);
     }
 }
-impl Default for Immovable {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Immovable> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Immovable::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
@@ -126,9 +89,7 @@ pub struct Container {
     pub tag: i32,
 }
 impl Container {}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]

@@ -16,7 +16,6 @@ static mut inner_const_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -38,7 +37,6 @@ pub const anon_3_kValue: anon_3 = 3;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -56,10 +54,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut c: C = <C>::default();
+    let mut c: C = unsafe { <C>::zero_init() };
     assert!(((unsafe { C::get(&raw mut c,) }) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));
-    let mut s: S = <S>::default();
+    let mut s: S = unsafe { <S>::zero_init() };
     let mut p: *mut S = (&mut s as *mut S);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut inner_const_1)) == (2)));

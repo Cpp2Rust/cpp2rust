@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -40,7 +39,7 @@ fn main_0() -> i32 {
     y.write(9);
     assert!(((y.read()) == 9));
     y.delete();
-    let mut p: Ptr<Pair> = Ptr::alloc(<Pair>::default());
+    let mut p: Ptr<Pair> = Ptr::alloc({ <Pair>::zero_init() });
     field!(p, x).write(1);
     field!(p, y).write(2);
     assert!((({ p.with(|__s| __s.x) } + { p.with(|__s| __s.y) }) == 3));

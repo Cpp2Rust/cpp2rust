@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct pair {
     pub a: [i32; 4],
@@ -28,7 +27,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut s: pair = <pair>::default();
+    let mut s: pair = unsafe { <pair>::zero_init() };
     assert!(((s.a.as_mut_ptr().offset((4) as isize)) == (s.b.as_mut_ptr())));
     return 0;
 }

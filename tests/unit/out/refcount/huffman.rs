@@ -15,7 +15,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -58,9 +57,7 @@ pub fn Swap_0(a: Ptr<MinHeapNode>, b: Ptr<MinHeapNode>) {
         right: (t.right).clone(),
     });
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -259,7 +256,7 @@ pub fn AllocMinHeap_1(mut capacity: i32) -> Option<Value<MinHeap>> {
         next: 0,
         alloc: Some(Rc::new(RefCell::new(
             (0..10000_usize)
-                .map(|_| <MinHeapNode>::default())
+                .map(|_| <MinHeapNode>::zero_init())
                 .collect::<Box<[_]>>(),
         ))),
     })));

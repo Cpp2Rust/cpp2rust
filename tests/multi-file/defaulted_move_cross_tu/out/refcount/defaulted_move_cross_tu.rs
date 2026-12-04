@@ -34,11 +34,6 @@ impl S {
         field!(this, n).write(Box::new([(*x.borrow()), ((*x.borrow()) + 1)]));
     }
 }
-impl Default for S {
-    fn default() -> Self {
-        { <S>::zero_init() }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -50,7 +45,6 @@ impl Default for S {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]

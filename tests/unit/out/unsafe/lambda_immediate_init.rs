@@ -40,23 +40,6 @@ impl S {
         );
     }
 }
-impl Default for S {
-    fn default() -> Self {
-        unsafe {
-            S {
-                j: 10,
-                k: ((unsafe {
-                    FnPtr::<fn() -> i32>::new(|| -> i32 {
-                        unsafe {
-                            return 3;
-                        }
-                    })
-                    .call()
-                }) + (1)),
-            }
-        }
-    }
-}
 pub static mut g_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     (unsafe {
         FnPtr::<fn() -> i32>::new(|| -> i32 {

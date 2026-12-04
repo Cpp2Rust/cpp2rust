@@ -33,17 +33,6 @@ impl A {
         field!(this, v).write(v);
     }
 }
-impl Default for A {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                A::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -67,17 +56,6 @@ impl B {
         field!(this, v).write(2);
     }
 }
-impl Default for B {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<B> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                B::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -88,7 +66,6 @@ impl Default for B {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -125,7 +102,6 @@ pub fn always_given_3(mut x: NoDefault) -> i32 {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

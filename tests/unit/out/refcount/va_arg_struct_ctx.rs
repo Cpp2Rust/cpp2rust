@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct context {
@@ -58,13 +57,6 @@ impl value {
         this.reinterpret_cast()
     }
 }
-impl Default for value {
-    fn default() -> Self {
-        value {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 pub fn pick_1(use_long: i32, __args: Box<[VaArg]>) -> i64 {
     let __args: Value<Box<[VaArg]>> = Rc::new(RefCell::new(__args.into()));
     let use_long: Value<i32> = Rc::new(RefCell::new(use_long));
@@ -81,7 +73,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let ctx: Value<context> = <Value<context>>::default();
+    let ctx: Value<context> = { <Value<context>>::zero_init() };
     (*ctx.borrow_mut()).verbose = 1;
     (*ctx.borrow_mut()).last_error = 0;
     ({
@@ -101,7 +93,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(({ (*ctx.borrow()).last_error } == 42));
-    let v: Value<value> = <Value<value>>::default();
+    let v: Value<value> = { <Value<value>>::zero_init() };
     value::l(v.as_pointer()).write((1_i64 << 40));
     assert!(({ (({ pick_1(1, Box::new([((*v.borrow()).clone()).into(),])) }) == (1_i64 << 40)) }));
     value::i(v.as_pointer()).write(7);

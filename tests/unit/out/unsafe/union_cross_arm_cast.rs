@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct shape_a {
     pub code: u16,
@@ -30,7 +29,6 @@ pub struct shape_a {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct shape_b {
     pub code: u16,
@@ -54,11 +52,6 @@ pub union anon_0 {
     pub b: shape_b,
     pub raw_: [libc::c_char; 64],
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -68,7 +61,6 @@ impl Default for anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Container {
     pub len: u32,
@@ -81,7 +73,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut c: Container = <Container>::default();
+    let mut c: Container = unsafe { <Container>::zero_init() };
     {
         let mut __tmp_0 = { ((&mut c as *mut Container) as *mut ::libc::c_void) };
         let byte_0 = __tmp_0 as *mut u8;

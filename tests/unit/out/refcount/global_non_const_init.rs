@@ -59,17 +59,6 @@ impl Ctor {
         field!(this, v).write(x);
     }
 }
-impl Default for Ctor {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Ctor::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 thread_local!(
     pub static default_ctor_7: Value<Ctor> = Rc::new(RefCell::new({
         let __v: Value<Ctor> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -108,7 +97,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -154,17 +142,6 @@ impl Singleton {
     }
     pub fn instance() -> Ptr<Singleton> {
         return s_15.with(|v| v.as_pointer());
-    }
-}
-impl Default for Singleton {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Singleton> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Singleton::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 thread_local!(

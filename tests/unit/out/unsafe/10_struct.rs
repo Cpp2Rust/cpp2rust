@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -32,7 +31,6 @@ pub struct GraphNode {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -77,15 +75,6 @@ impl Partial {
         (&raw mut (*this).p).write(q);
     }
 }
-impl Default for Partial {
-    fn default() -> Self {
-        unsafe {
-            Partial {
-                p: std::ptr::null_mut(),
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -95,7 +84,6 @@ impl Default for Partial {
     ZeroInitializationUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -110,7 +98,6 @@ impl Declared {}
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

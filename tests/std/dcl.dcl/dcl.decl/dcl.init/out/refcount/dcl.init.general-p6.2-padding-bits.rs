@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -37,7 +36,6 @@ pub struct p6_2_zero_initialized_padding_Padded {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -58,7 +56,6 @@ pub struct p6_2_zero_initialized_padding_TailPadded {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -73,25 +70,28 @@ pub struct p6_2_zero_initialized_padding_HoldsPadded {
     pub small: i16,
 }
 thread_local!(
-    pub static static_padded_0: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(
-        RefCell::new(<p6_2_zero_initialized_padding_Padded>::default()),
-    );
+    pub static static_padded_0: Value<p6_2_zero_initialized_padding_Padded> =
+        Rc::new(RefCell::new({
+            <p6_2_zero_initialized_padding_Padded>::zero_init()
+        }));
 );
 thread_local!(
-    pub static static_tail_padded_1: Value<p6_2_zero_initialized_padding_TailPadded> = Rc::new(
-        RefCell::new(<p6_2_zero_initialized_padding_TailPadded>::default()),
-    );
+    pub static static_tail_padded_1: Value<p6_2_zero_initialized_padding_TailPadded> =
+        Rc::new(RefCell::new({
+            <p6_2_zero_initialized_padding_TailPadded>::zero_init()
+        }));
 );
 thread_local!(
-    pub static static_holds_padded_2: Value<p6_2_zero_initialized_padding_HoldsPadded> = Rc::new(
-        RefCell::new(<p6_2_zero_initialized_padding_HoldsPadded>::default()),
-    );
+    pub static static_holds_padded_2: Value<p6_2_zero_initialized_padding_HoldsPadded> =
+        Rc::new(RefCell::new({
+            <p6_2_zero_initialized_padding_HoldsPadded>::zero_init()
+        }));
 );
 thread_local!(
     pub static static_padded_array_3: Value<Box<[p6_2_zero_initialized_padding_Padded]>> =
         Rc::new(RefCell::new(
             (0..2)
-                .map(|_| <p6_2_zero_initialized_padding_Padded>::default())
+                .map(|_| <p6_2_zero_initialized_padding_Padded>::zero_init())
                 .collect::<Box<[p6_2_zero_initialized_padding_Padded]>>(),
         ));
 );
@@ -131,18 +131,19 @@ pub fn test_5() {
             (16usize as u64),
         )
     });
-    let value_padded: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(RefCell::new(
-        <p6_2_zero_initialized_padding_Padded>::default(),
-    ));
+    let value_padded: Value<p6_2_zero_initialized_padding_Padded> = Rc::new(RefCell::new({
+        <p6_2_zero_initialized_padding_Padded>::zero_init()
+    }));
     ({
         check_zero_bytes_4(
             (value_padded.as_pointer()).reinterpret_cast::<u8>(),
             (8usize as u64),
         )
     });
-    let value_holds_padded: Value<p6_2_zero_initialized_padding_HoldsPadded> = Rc::new(
-        RefCell::new(<p6_2_zero_initialized_padding_HoldsPadded>::default()),
-    );
+    let value_holds_padded: Value<p6_2_zero_initialized_padding_HoldsPadded> =
+        Rc::new(RefCell::new({
+            <p6_2_zero_initialized_padding_HoldsPadded>::zero_init()
+        }));
     ({
         check_zero_bytes_4(
             (value_holds_padded.as_pointer()).reinterpret_cast::<u8>(),
@@ -150,11 +151,11 @@ pub fn test_5() {
         )
     });
     let mut heap_padded: Ptr<p6_2_zero_initialized_padding_Padded> =
-        Ptr::alloc(<p6_2_zero_initialized_padding_Padded>::default());
+        Ptr::alloc({ <p6_2_zero_initialized_padding_Padded>::zero_init() });
     ({ check_zero_bytes_4(heap_padded.reinterpret_cast::<u8>(), (8usize as u64)) });
     heap_padded.delete();
     let mut heap_tail_padded: Ptr<p6_2_zero_initialized_padding_TailPadded> =
-        Ptr::alloc(<p6_2_zero_initialized_padding_TailPadded>::default());
+        Ptr::alloc({ <p6_2_zero_initialized_padding_TailPadded>::zero_init() });
     ({ check_zero_bytes_4(heap_tail_padded.reinterpret_cast::<u8>(), (8usize as u64)) });
     heap_tail_padded.delete();
 }

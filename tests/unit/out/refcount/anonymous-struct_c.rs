@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct Named {
@@ -35,7 +34,6 @@ pub struct Named {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct anon_0 {
@@ -54,7 +52,6 @@ pub struct anon_0 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct anon_1 {
@@ -73,7 +70,6 @@ pub struct anon_1 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct anon_2 {
@@ -92,7 +88,6 @@ pub struct anon_2 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct anon_4 {
@@ -109,7 +104,6 @@ pub struct anon_4 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct anon_5 {
@@ -126,7 +120,6 @@ pub struct anon_5 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(12)]
 pub struct anon_3 {
@@ -149,7 +142,6 @@ pub struct anon_3 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(44)]
 pub struct Outer {
@@ -176,10 +168,10 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut o: Outer = Outer {
         named: Named { a: 0, b: 0_i32 },
-        anon0: <anon_0>::default(),
-        anon1: <anon_1>::default(),
-        anon_2: <anon_2>::default(),
-        anon_3: <anon_3>::default(),
+        anon0: { <anon_0>::zero_init() },
+        anon1: { <anon_1>::zero_init() },
+        anon_2: { <anon_2>::zero_init() },
+        anon_3: { <anon_3>::zero_init() },
     };
     o.named.a = 1;
     o.named.b = 2;
@@ -203,7 +195,7 @@ fn main_0() -> i32 {
     assert!((o.anon_3.i == 9));
     assert!((o.anon_3.inner_named.j == 10));
     assert!((o.anon_3.anon_5.k == 11));
-    let mut s: anon_6 = <anon_6>::default();
+    let mut s: anon_6 = { <anon_6>::zero_init() };
     s.x = 1;
     s.z = 2;
     assert!(
@@ -230,7 +222,6 @@ fn main_0() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct anon_6 {

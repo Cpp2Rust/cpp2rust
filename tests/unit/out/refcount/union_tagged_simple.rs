@@ -33,13 +33,6 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        anon_0 {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -49,7 +42,6 @@ impl Default for anon_0 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(24)]
 pub struct Event {
@@ -68,13 +60,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let dummy: Value<i32> = Rc::new(RefCell::new(0));
-    let m1: Value<Event> = <Value<Event>>::default();
+    let m1: Value<Event> = { <Value<Event>>::zero_init() };
     (*m1.borrow_mut()).kind = Kind_enum_KIND_DONE;
     (*m1.borrow_mut()).handle = (dummy.as_pointer()).to_any();
     anon_0::code(field_ptr!(m1.as_pointer(), payload)).write(42);
     assert!((({ (*m1.borrow()).kind } as u32) == ((Kind_enum_KIND_DONE as i32) as u32)));
     assert!(((anon_0::code(field_ptr!(m1.as_pointer(), payload)).read()) == 42));
-    let m2: Value<Event> = <Value<Event>>::default();
+    let m2: Value<Event> = { <Value<Event>>::zero_init() };
     (*m2.borrow_mut()).kind = Kind_enum_KIND_NONE;
     (*m2.borrow_mut()).handle = (dummy.as_pointer()).to_any();
     anon_0::obj(field_ptr!(m2.as_pointer(), payload)).write((dummy.as_pointer()).to_any());

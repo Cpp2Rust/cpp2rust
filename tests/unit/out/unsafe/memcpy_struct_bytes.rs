@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct point {
     pub x: i32,
@@ -38,7 +37,7 @@ unsafe fn main_0() -> i32 {
         }
         __tmp_0
     };
-    let mut dst: point = <point>::default();
+    let mut dst: point = unsafe { <point>::zero_init() };
     {
         let mut __tmp_2 = { ((&mut dst as *mut point) as *mut ::libc::c_void) };
         let mut __tmp_3 = { (buf.as_mut_ptr() as *const ::libc::c_void) };

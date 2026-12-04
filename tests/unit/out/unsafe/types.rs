@@ -41,7 +41,7 @@ unsafe fn main_0() -> i32 {
     let mut xc8: u8 = 66_u8;
     let mut xc16: u16 = 67_u16;
     let mut xc32: u32 = 68_u32;
-    let mut xnp: *mut ::libc::c_void = Default::default();
+    let mut xnp: *mut ::libc::c_void = std::ptr::null_mut();
     assert!(
         (((((((((((((xu8 as i32) + (xu16 as i32)) as u32).wrapping_add(xu32)) as u64)
             .wrapping_add(xu64))

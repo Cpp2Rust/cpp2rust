@@ -26,11 +26,6 @@ pub union anon_0 {
     pub signed_n: i64,
     pub f: f64,
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -40,7 +35,6 @@ impl Default for anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Sink {
     pub width: Width_enum,
@@ -75,7 +69,7 @@ unsafe fn main_0() -> i32 {
     let mut buf64: i64 = 0_i64;
     let mut buf32: i32 = 0;
     let mut buf16: i16 = 0_i16;
-    let mut s: Sink = <Sink>::default();
+    let mut s: Sink = unsafe { <Sink>::zero_init() };
     s.width = Width_enum_W_64;
     s.out.handle = ((&mut buf64 as *mut i64) as *mut ::libc::c_void);
     (unsafe { write_count_1((&mut s as *mut Sink), 1234605616436508552_i64) });

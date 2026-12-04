@@ -19,7 +19,6 @@ thread_local!(
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -76,17 +75,6 @@ impl NonConst {
         field!(this, mark).write((o.with(|__s| __s.mark) + 10));
     }
 }
-impl Default for NonConst {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<NonConst> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                NonConst::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Record,
     ByteRepr,
@@ -97,7 +85,6 @@ impl Default for NonConst {
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -136,21 +123,7 @@ pub struct Holder {
     pub arr: Box<[Counted]>,
 }
 impl Holder {}
-impl Default for Holder {
-    fn default() -> Self {
-        {
-            Holder {
-                c: <Counted>::default(),
-                arr: (0..2)
-                    .map(|_| <Counted>::default())
-                    .collect::<Box<[Counted]>>(),
-            }
-        }
-    }
-}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -170,9 +143,7 @@ impl Box_int_ {
         field!(this, val).write(o.with(|__s| __s.val));
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -193,7 +164,6 @@ impl Owner {}
     MoveConstructible,
     MoveAssignable,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -256,11 +226,6 @@ impl CopyAssignable for Tracked {
         return (this).clone();
     }
 }
-impl Default for Tracked {
-    fn default() -> Self {
-        { Tracked { copied_from: 0 } }
-    }
-}
 pub fn touch_1(mut t: Ptr<Tracked>) {
     field!(t, copied_from).with_mut(|__v| {
         __v.prefix_inc();
@@ -299,17 +264,6 @@ impl SelfPtr {
         field!(this, self_).write((this).clone());
     }
 }
-impl Default for SelfPtr {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<SelfPtr> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                SelfPtr::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -320,7 +274,6 @@ impl Default for SelfPtr {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -340,17 +293,6 @@ pub struct Derived {
 impl Derived {
     pub fn constructor_1(this: Ptr<Self>) {
         Counted::constructor_1(field_ptr!(this, c), 20);
-    }
-}
-impl Default for Derived {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Derived> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Derived::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 pub fn main() {

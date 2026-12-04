@@ -44,23 +44,6 @@ impl S {
         );
     }
 }
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                j: 10,
-                k: (({
-                    FnPtr::<fn() -> i32>::new(|| -> i32 {
-                        {
-                            return 3;
-                        }
-                    })
-                    .call()
-                }) + 1),
-            }
-        }
-    }
-}
 thread_local!(
     pub static g_1: Value<i32> = Rc::new(RefCell::new(
         ({

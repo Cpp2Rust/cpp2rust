@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -30,7 +29,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let obj: Value<XX> = Rc::new(RefCell::new(<XX>::default()));
+    let obj: Value<XX> = Rc::new(RefCell::new({ <XX>::zero_init() }));
     let mut ptr: Ptr<XX> = (obj.as_pointer());
     field!(ptr, x).write(2);
     let mut c: bool = false;

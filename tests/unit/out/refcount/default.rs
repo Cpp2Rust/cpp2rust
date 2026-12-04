@@ -37,23 +37,6 @@ pub struct Pointers {
     #[offset(136)]
     pub x5: i32,
 }
-impl Default for Pointers {
-    fn default() -> Self {
-        {
-            Pointers {
-                x1: Ptr::<i32>::null(),
-                x2: Ptr::<i32>::null(),
-                x3: (0..5)
-                    .map(|_| Ptr::<i32>::null())
-                    .collect::<Box<[Ptr<i32>]>>(),
-                x4: (0..10)
-                    .map(|_| Ptr::<i32>::null())
-                    .collect::<Box<[Ptr<i32>]>>(),
-                x5: 0_i32,
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -84,22 +67,6 @@ pub struct SmallArrays {
     #[array_len(2)]
     pub p: Box<[Pointers]>,
 }
-impl Default for SmallArrays {
-    fn default() -> Self {
-        {
-            SmallArrays {
-                a: (0..32).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                f: FnPtr::<fn(i32) -> i32>::null(),
-                fs: (0..2)
-                    .map(|_| FnPtr::<fn(i32) -> i32>::null())
-                    .collect::<Box<[FnPtr<fn(i32) -> i32>]>>(),
-                p: (0..2)
-                    .map(|_| <Pointers>::default())
-                    .collect::<Box<[Pointers]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -119,15 +86,6 @@ pub struct BigArray {
     #[array_len(33)]
     pub a: Box<[i32]>,
 }
-impl Default for BigArray {
-    fn default() -> Self {
-        {
-            BigArray {
-                a: (0..33).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -135,19 +93,19 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut default_pointers: Ptr<Pointers> = Ptr::alloc_array(
         (0..10_usize)
-            .map(|_| <Pointers>::default())
+            .map(|_| <Pointers>::zero_init())
             .collect::<Box<[Pointers]>>(),
     );
     default_pointers.delete();
     let mut small: Ptr<SmallArrays> = Ptr::alloc_array(
         (0..2_usize)
-            .map(|_| <SmallArrays>::default())
+            .map(|_| <SmallArrays>::zero_init())
             .collect::<Box<[SmallArrays]>>(),
     );
     small.delete();
     let mut big: Ptr<BigArray> = Ptr::alloc_array(
         (0..2_usize)
-            .map(|_| <BigArray>::default())
+            .map(|_| <BigArray>::zero_init())
             .collect::<Box<[BigArray]>>(),
     );
     big.delete();

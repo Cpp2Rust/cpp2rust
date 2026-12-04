@@ -42,11 +42,6 @@ impl p1_member_hides_namespace_variable_HasBalance {
         field!(this, balance).write(7);
     }
 }
-impl Default for p1_member_hides_namespace_variable_HasBalance {
-    fn default() -> Self {
-        { p1_member_hides_namespace_variable_HasBalance { balance: 7 } }
-    }
-}
 pub fn test_1() {
     object!(
         object,
@@ -90,11 +85,6 @@ pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, held).write(1);
-    }
-}
-impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    fn default() -> Self {
-        { p1_out_of_class_definition_is_in_class_scope_HasStaticTotal { held: 1 } }
     }
 }
 thread_local!(

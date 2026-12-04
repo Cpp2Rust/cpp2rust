@@ -19,7 +19,6 @@ pub const widget_enum_MODE_DONE: widget_enum = 2;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct widget {
     pub id: i32,
@@ -34,7 +33,6 @@ pub struct widget {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct point_struct {
     pub x: i32,
@@ -54,11 +52,6 @@ pub union point {
     pub whole: i32,
     pub half: i16,
 }
-impl Default for point {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -73,11 +66,6 @@ pub union slot_union {
     pub i: i32,
     pub u: u32,
 }
-impl Default for slot_union {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 pub type slot = u32;
 pub const slot_SLOT_A: slot = 0;
 pub const slot_SLOT_B: slot = 1;
@@ -90,7 +78,6 @@ pub const slot_SLOT_B: slot = 1;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Inner {
     pub tag_field: i32,
@@ -104,7 +91,6 @@ pub struct Inner {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Outer {
     pub field: Inner,
@@ -118,7 +104,6 @@ pub struct Outer {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Inner_struct {
     pub typedef_field: i32,
@@ -133,31 +118,31 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut w: widget = <widget>::default();
+    let mut w: widget = unsafe { <widget>::zero_init() };
     w.id = 7;
     w.mode = widget_enum_MODE_ACTIVE;
     assert!(((unsafe { is_active_0((&mut w as *mut widget),) }) != 0));
     w.mode = widget_enum_MODE_DONE;
     assert!(((w.mode as u32) == ((widget_enum_MODE_DONE as i32) as u32)));
-    let mut p: point_struct = <point_struct>::default();
+    let mut p: point_struct = unsafe { <point_struct>::zero_init() };
     p.x = 3;
     p.y = 4;
     assert!((((p.x) + (p.y)) == (7)));
-    let mut up: point = <point>::default();
+    let mut up: point = unsafe { <point>::zero_init() };
     up.whole = 5;
     assert!(((up.whole) == (5)));
-    let mut b: slot_union = <slot_union>::default();
+    let mut b: slot_union = unsafe { <slot_union>::zero_init() };
     b.i = 9;
     assert!(((b.i) == (9)));
     let mut e: slot = slot_SLOT_B;
     assert!(((e as u32) == ((slot_SLOT_B as i32) as u32)));
-    let mut inner_tag: Inner = <Inner>::default();
+    let mut inner_tag: Inner = unsafe { <Inner>::zero_init() };
     inner_tag.tag_field = 11;
     assert!(((inner_tag.tag_field) == (11)));
-    let mut inner_typedef: Inner_struct = <Inner_struct>::default();
+    let mut inner_typedef: Inner_struct = unsafe { <Inner_struct>::zero_init() };
     inner_typedef.typedef_field = 22;
     assert!(((inner_typedef.typedef_field) == (22)));
-    let mut o: Outer = <Outer>::default();
+    let mut o: Outer = unsafe { <Outer>::zero_init() };
     o.field.tag_field = 33;
     assert!(((o.field.tag_field) == (33)));
     assert!(((w.id) == (7)));

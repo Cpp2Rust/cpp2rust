@@ -48,15 +48,6 @@ impl HoldsEmpty {
         field!(this, e).write(<Empty>::default());
     }
 }
-impl Default for HoldsEmpty {
-    fn default() -> Self {
-        {
-            HoldsEmpty {
-                e: <Empty>::default(),
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

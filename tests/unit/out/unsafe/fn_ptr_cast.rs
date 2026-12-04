@@ -38,7 +38,6 @@ pub unsafe fn test_double_cast_2() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -46,7 +45,7 @@ pub struct Command {
     pub data: *mut ::libc::c_void,
 }
 pub unsafe fn test_void_ptr_to_fn_3() {
-    let mut cmd: Command = <Command>::default();
+    let mut cmd: Command = unsafe { <Command>::zero_init() };
     cmd.data = std::mem::transmute::<Option<unsafe fn(i32) -> i32>, *mut ::libc::c_void>(Some(
         double_it_0,
     ));

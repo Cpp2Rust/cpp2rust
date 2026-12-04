@@ -29,11 +29,6 @@ impl S_int_ {
         (&raw mut (*this).x).write(0);
     }
 }
-impl Default for S_int_ {
-    fn default() -> Self {
-        unsafe { S_int_ { x: 0 } }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

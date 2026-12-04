@@ -11,9 +11,7 @@ impl LessThanComparable for S {
         return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
 #[conversions(move)]

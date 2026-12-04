@@ -27,7 +27,6 @@ pub unsafe fn test_0() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -45,7 +44,7 @@ pub unsafe fn test_1() {
         (&mut node as *mut p1_own_address_in_initializer_SelfLinked);
     {
         let mut node: p1_own_address_in_initializer_SelfLinked =
-            <p1_own_address_in_initializer_SelfLinked>::default();
+            unsafe { <p1_own_address_in_initializer_SelfLinked>::zero_init() };
         node = p1_own_address_in_initializer_SelfLinked {
             next: (&mut node as *mut p1_own_address_in_initializer_SelfLinked),
             value: 7,
@@ -101,20 +100,6 @@ impl p9_func_declared_before_function_body_RecordsConstructorName {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).name).write(c"RecordsConstructorName".as_ptr());
         assert!((((*this).name) == (c"RecordsConstructorName".as_ptr())));
-    }
-}
-impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: p9_func_declared_before_function_body_RecordsConstructorName =
-                    ZeroInitializationUnsafe::zero_init();
-                p9_func_declared_before_function_body_RecordsConstructorName::constructor_1(
-                    &raw mut __v,
-                );
-                __v
-            }
-        }
     }
 }
 pub unsafe fn plain_function_5() -> *const libc::c_char {

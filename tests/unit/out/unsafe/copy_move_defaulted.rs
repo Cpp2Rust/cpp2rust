@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -62,7 +61,6 @@ impl DestructibleUnsafe for Explicit {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -82,7 +80,6 @@ pub struct Implicit {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -120,7 +117,6 @@ impl MoveAssignableUnsafe for DefaultCopyUserMove {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -156,7 +152,6 @@ impl CopyAssignableUnsafe for UserCopyDefaultMove {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -181,12 +176,7 @@ impl Buffer {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -216,7 +206,6 @@ impl Owner {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -285,17 +274,8 @@ impl MoveAssignableUnsafe for SeesThis {
         return &mut (*this);
     }
 }
-impl Default for SeesThis {
-    fn default() -> Self {
-        unsafe {
-            SeesThis {
-                self_: std::ptr::null_mut(),
-            }
-        }
-    }
-}
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
 #[constructor(constructor_1)]
@@ -339,19 +319,9 @@ impl MoveAssignableUnsafe for Counted_int_ {
         return &mut (*this);
     }
 }
-impl Default for Counted_int_ {
-    fn default() -> Self {
-        unsafe { Counted_int_ { v: 0_i32, moves: 0 } }
-    }
-}
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -418,25 +388,9 @@ impl MoveAssignableUnsafe for CtorSeesThis {
         return &mut (*this);
     }
 }
-impl Default for CtorSeesThis {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: CtorSeesThis = ZeroInitializationUnsafe::zero_init();
-                CtorSeesThis::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    SwappableUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
 )]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -468,17 +422,6 @@ impl InitsCtorSeesThis {
     pub unsafe fn constructor_1(this: *mut Self) {
         CtorSeesThis::constructor_2(&raw mut (*this).x, 1);
         CtorSeesThis::constructor_2(&raw mut (*this).y, 2);
-    }
-}
-impl Default for InitsCtorSeesThis {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: InitsCtorSeesThis = ZeroInitializationUnsafe::zero_init();
-                InitsCtorSeesThis::constructor_1(&raw mut __v);
-                __v
-            }
-        }
     }
 }
 #[repr(C)]
@@ -517,17 +460,6 @@ impl ConstructorUnsafe<()> for OutOfLineDefaulted {
         }
     }
 }
-impl Default for OutOfLineDefaulted {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: OutOfLineDefaulted = ZeroInitializationUnsafe::zero_init();
-                OutOfLineDefaulted::construct(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 impl OutOfLineDefaulted {}
 impl OutOfLineDefaulted {}
 #[repr(C)]
@@ -543,17 +475,6 @@ impl OutOfLineAssign {
         SeesThis::constructor_1(&raw mut (*this).s);
         (&raw mut (*this).v).write(1);
         (&raw mut (*this).w).write(Vec::new());
-    }
-}
-impl Default for OutOfLineAssign {
-    fn default() -> Self {
-        unsafe {
-            OutOfLineAssign {
-                s: <SeesThis>::default(),
-                v: 1,
-                w: Default::default(),
-            }
-        }
     }
 }
 impl CopyAssignableUnsafe for OutOfLineAssign {

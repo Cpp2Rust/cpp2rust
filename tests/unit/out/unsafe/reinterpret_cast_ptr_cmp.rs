@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -32,7 +31,6 @@ pub struct S {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -49,7 +47,6 @@ pub struct W {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -58,7 +55,7 @@ pub struct P {
     pub arr: [*mut i32; 3],
 }
 pub unsafe fn typed_0() {
-    let mut w: W = <W>::default();
+    let mut w: W = unsafe { <W>::zero_init() };
     let mut p: *mut S = (&mut w.arr[(2) as usize] as *mut S);
     let mut q: *mut S = ((((&mut w as *mut W) as *mut libc::c_char)
         .offset((::std::mem::size_of::<i32>()) as isize)
@@ -89,7 +86,7 @@ pub unsafe fn typed_0() {
         ((((f as usize - ptrs.as_mut_ptr() as usize) / ::std::mem::size_of::<*mut i32>()) as i64)
             == (2_i64))
     );
-    let mut s: P = <P>::default();
+    let mut s: P = unsafe { <P>::zero_init() };
     let mut a: *mut *mut i32 = (&mut s.a as *mut *mut i32);
     let mut b: *mut *mut i32 = (&mut s.arr[(1) as usize] as *mut *mut i32);
     assert!(((a) < (b)));

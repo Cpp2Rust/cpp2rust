@@ -30,7 +30,6 @@ pub unsafe fn bar_4(x: *mut i32) -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -74,8 +73,8 @@ unsafe fn main_0() -> i32 {
     });
     let mut bar: i32 = 5;
     out += (((bar) + (unsafe { foo_0(0) })) + (unsafe { foo_1((&mut x as *mut i32)) }));
-    let mut foo1: Foo = <Foo>::default();
-    let foo2: Foo = <Foo>::default();
+    let mut foo1: Foo = unsafe { <Foo>::zero_init() };
+    let foo2: Foo = unsafe { <Foo>::zero_init() };
     (unsafe { Foo::foo_2(&raw mut foo1) });
     (unsafe { Foo::method_3(&raw mut foo1, 1) });
     (unsafe { Foo::foo_1(&raw const foo2) });

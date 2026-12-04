@@ -25,18 +25,6 @@ pub struct table {
     #[offset(32)]
     pub count: usize,
 }
-impl Default for table {
-    fn default() -> Self {
-        {
-            table {
-                rows: (0..3)
-                    .map(|_| (0..10).map(|_| 0_i8).collect::<Box<[i8]>>())
-                    .collect::<Box<[Box<[i8]>]>>(),
-                count: 0_usize,
-            }
-        }
-    }
-}
 thread_local!(
     pub static T1_0: Value<table> = Rc::new(RefCell::new(table {
         rows: Box::new([
@@ -202,7 +190,7 @@ fn main_0() -> i32 {
     let mut p: Ptr<i8> = array_field_ptr!(local.as_pointer(), rows).offset(2).decay();
     assert!((((elem!(p, 0).read()) as i32) == ('t' as i32)));
     assert!(({ (*local.borrow()).count } == 3_usize));
-    let copy: Value<table> = <Value<table>>::default();
+    let copy: Value<table> = { <Value<table>>::zero_init() };
     {
         let mut __tmp_0 = { (array_field_ptr!(copy.as_pointer(), rows)).to_any() };
         __tmp_0.memcpy(

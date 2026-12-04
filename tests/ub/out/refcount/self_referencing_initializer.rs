@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -34,7 +33,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut x: i32 = 0_i32;
     x = (x + 1);
-    let mut p: pair = <pair>::default();
+    let mut p: pair = { <pair>::zero_init() };
     p = pair { a: 1, b: (p.a + 1) };
     return (x + p.b);
 }

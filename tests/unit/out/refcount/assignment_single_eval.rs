@@ -819,7 +819,6 @@ pub fn test_reference_members_9() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -838,7 +837,6 @@ pub struct Slot_6 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -857,7 +855,6 @@ pub struct Slot_8 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -934,7 +931,6 @@ pub fn test_pointer_elements_11() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -980,7 +976,6 @@ pub fn test_reference_pointer_13() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1090,7 +1085,6 @@ pub fn test_reference_subfields_18() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1108,7 +1102,6 @@ pub struct Index_16 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1128,7 +1121,6 @@ pub struct Slot_17 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1146,7 +1138,6 @@ pub struct Index_19 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1201,7 +1192,6 @@ pub fn observe_24(mut assigned: i32, mut stored: Ptr<i32>) -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1220,7 +1210,6 @@ pub struct GlobalRecord_Inner {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1405,7 +1394,7 @@ pub fn test_borrows_29() {
             )
         })
     );
-    let first: Value<Link_33> = <Value<Link_33>>::default();
+    let first: Value<Link_33> = { <Value<Link_33>>::zero_init() };
     *first.borrow_mut() = Link_33 {
         next: (first.as_pointer()),
     };
@@ -1478,7 +1467,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1496,7 +1484,6 @@ pub struct Record_32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1520,7 +1507,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -1537,7 +1523,7 @@ impl IndexedBinding {
     }
 }
 pub fn test_binding_35() {
-    let owner: Value<IndexedBinding> = Rc::new(RefCell::new(<IndexedBinding>::default()));
+    let owner: Value<IndexedBinding> = Rc::new(RefCell::new({ <IndexedBinding>::zero_init() }));
     let __decomp_36: Ptr<IndexedBinding> = owner.as_pointer();
     let value: Ptr<u32> = ({ IndexedBinding::get_1_0((__decomp_36).clone()) });
     let mut result: u32 = ({
@@ -1778,7 +1764,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -2151,7 +2136,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -2394,7 +2378,6 @@ pub fn test_stable_containers_58() {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -2421,7 +2404,6 @@ impl Counts_59 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -2745,7 +2727,6 @@ fn main_0() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -2774,16 +2755,6 @@ pub struct Owner_63 {
     pub values: Box<[i32]>,
     #[offset(8)]
     pub index: i32,
-}
-impl Default for Owner_63 {
-    fn default() -> Self {
-        {
-            Owner_63 {
-                values: (0..2).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                index: 0_i32,
-            }
-        }
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = global_22.with(|_| ());

@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -34,7 +33,6 @@ pub struct Chunk {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -58,7 +56,6 @@ pub struct Writer {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -191,17 +188,6 @@ impl Pair {
     pub fn constructor_3(this: Ptr<Self>, mut a: i32, mut b: i32) {
         field!(this, first).write(a);
         field!(this, second).write((b * 2));
-    }
-}
-impl Default for Pair {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Pair::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 pub fn emplace_ctor_args_7(mut pairs: Ptr<Vec<Pair>>) {
@@ -386,16 +372,6 @@ impl Bytes {
         field!(this, b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
     }
 }
-impl Default for Bytes {
-    fn default() -> Self {
-        {
-            Bytes {
-                v: Default::default(),
-                b: (0..3).map(|_| 0_u8).collect::<Box<[u8]>>(),
-            }
-        }
-    }
-}
 pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new((v).decay().offset(0_usize).decay()));
     {
@@ -441,16 +417,6 @@ pub struct Plain {
     #[array_len(2)]
     pub b: Box<[f64]>,
 }
-impl Default for Plain {
-    fn default() -> Self {
-        {
-            Plain {
-                a: 0_i32,
-                b: (0..2).map(|_| 0_f64).collect::<Box<[f64]>>(),
-            }
-        }
-    }
-}
 pub fn emplace_plain_15(mut v: Ptr<Vec<Plain>>) {
     let p: Value<Plain> = Rc::new(RefCell::new(Plain {
         a: 1,
@@ -474,7 +440,6 @@ thread_local!(
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -568,7 +533,7 @@ fn main_0() -> i32 {
     let chunks: Value<Vec<Chunk>> = Rc::new(RefCell::new(Vec::new()));
     ({ shrink_through_ptr_2((chunks.as_pointer())) });
     assert!(({ (*chunks.borrow()).is_empty() }));
-    let w: Value<Writer> = Rc::new(RefCell::new(<Writer>::default()));
+    let w: Value<Writer> = Rc::new(RefCell::new({ <Writer>::zero_init() }));
     (*w.borrow_mut()).chunk.data = 42;
     (*w.borrow_mut()).output = (chunks.as_pointer());
     ({ nested_push_move_3((w.as_pointer())) });

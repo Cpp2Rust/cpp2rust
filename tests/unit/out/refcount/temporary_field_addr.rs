@@ -17,7 +17,6 @@ use std::rc::{Rc, Weak};
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -68,17 +67,6 @@ impl Outer {
         field!(this, values).write(Vec::new());
         Inner::constructor_1(field_ptr!(this, inner));
         field!(this, name).write((0..8).map(|_| 0_i8).collect::<Box<[i8]>>());
-    }
-}
-impl Default for Outer {
-    fn default() -> Self {
-        {
-            Outer {
-                values: Default::default(),
-                inner: <Inner>::default(),
-                name: (0..8).map(|_| 0_i8).collect::<Box<[i8]>>(),
-            }
-        }
     }
 }
 pub fn make_0(__return: Ptr<Outer>, calls: Ptr<i32>) {

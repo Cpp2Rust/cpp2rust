@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -50,7 +49,6 @@ pub fn test_0() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -105,7 +103,6 @@ pub fn test_7() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -144,7 +141,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     Destructible,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -176,7 +172,6 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     TriviallyDefaultConstructible,
     Destructible,
     Memberwise,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(Conversions)]
@@ -191,9 +186,9 @@ impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {}
 pub fn test_11() {
     let mut pm: isize =
         (offset_of_field!(p6_data_member_of_rvalue_is_xvalue_HoldsCounted, member) as isize);
-    let holder: Value<p6_data_member_of_rvalue_is_xvalue_HoldsCounted> = Rc::new(RefCell::new(
-        <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default(),
-    ));
+    let holder: Value<p6_data_member_of_rvalue_is_xvalue_HoldsCounted> = Rc::new(RefCell::new({
+        <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::zero_init()
+    }));
     object!(
         from_lvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(LvalueRef::bind(

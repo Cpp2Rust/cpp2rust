@@ -22,7 +22,6 @@ pub const anon_1_SECOND_B: anon_1 = 1;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(4)]
 pub struct S {
@@ -45,7 +44,6 @@ pub const anon_2_FIELD_B: anon_2 = 1;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct WithAnonField {
@@ -66,7 +64,7 @@ fn main_0() -> i32 {
     assert!(((td as u32) == ((TdEnum_enum_TD_A as i32) as u32)));
     td = TdEnum_enum_TD_B;
     assert!(((td as u32) == ((TdEnum_enum_TD_B as i32) as u32)));
-    let mut w: WithAnonField = <WithAnonField>::default();
+    let mut w: WithAnonField = { <WithAnonField>::zero_init() };
     w.field = anon_2_FIELD_A;
     assert!(((w.field as u32) == ((anon_2_FIELD_A as i32) as u32)));
     w.field = anon_2_FIELD_B;

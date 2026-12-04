@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct In {
@@ -49,18 +48,6 @@ pub struct S {
     #[array_len(4)]
     pub arr: Box<[i32]>,
 }
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                in_: <In>::default(),
-                total: 0_i32,
-                n: 0_i32,
-                arr: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -70,7 +57,6 @@ impl Default for S {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct Node {
@@ -105,7 +91,7 @@ fn main_0() -> i32 {
             && (q.with(|__s| __s.n) == 1))
     );
     libcc2rs::free_refcount((p).to_any());
-    let s: Value<Node> = <Value<Node>>::default();
+    let s: Value<Node> = { <Value<Node>>::zero_init() };
     (*s.borrow_mut()).x = 1;
     (*s.borrow_mut()).self_ = (s.as_pointer());
     field!({ (*s.borrow()).self_.clone() }, x).write(({ (*s.borrow()).x } + 1));

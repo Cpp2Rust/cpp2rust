@@ -40,16 +40,6 @@ impl UserDefined {
         field!(this, v).write(Vec::new());
     }
 }
-impl Default for UserDefined {
-    fn default() -> Self {
-        {
-            UserDefined {
-                a: Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| 0_i32)),
-                v: Default::default(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -67,15 +57,6 @@ pub struct FieldIsLibcType {
     #[offset(0)]
     #[byte_size(16)]
     pub addr: libcc2rs::Sockaddr,
-}
-impl Default for FieldIsLibcType {
-    fn default() -> Self {
-        {
-            FieldIsLibcType {
-                addr: Default::default(),
-            }
-        }
-    }
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -106,7 +87,7 @@ fn main_0() -> i32 {
     elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).write(3);
     assert!(((elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).read()) == 3));
     assert!(({ ((*ud.borrow()).v.len() == 0_usize) }));
-    let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
+    let mut filt: FieldIsLibcType = { <FieldIsLibcType>::zero_init() };
     filt.addr.sa_family = 2_u16;
     assert!(((filt.addr.sa_family as i32) == 2));
     return 0;

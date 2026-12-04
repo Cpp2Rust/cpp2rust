@@ -40,17 +40,6 @@ impl Item {
         (*other).value = -1_i32;
     }
 }
-impl Default for Item {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Item = ZeroInitializationUnsafe::zero_init();
-                Item::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 pub unsafe fn argument_4(item: *mut Item) -> *mut Item {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return item;
@@ -82,17 +71,6 @@ impl RefItem {
             (*counter)
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)).prefix_inc();
-    }
-}
-impl Default for RefItem {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: RefItem = ZeroInitializationUnsafe::zero_init();
-                RefItem::constructor_1(&raw mut __v);
-                __v
-            }
-        }
     }
 }
 pub unsafe fn reference_5(counter: *mut i32) -> *mut i32 {

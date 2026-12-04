@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn first_0() -> i32 {
-    let mut p: anon_1 = <anon_1>::default();
+    let mut p: anon_1 = { <anon_1>::zero_init() };
     p.x = 1;
     p.y = 2;
     return (p.x + p.y);
@@ -22,7 +22,6 @@ pub fn first_0() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct anon_1 {
@@ -32,7 +31,7 @@ pub struct anon_1 {
     pub y: i32,
 }
 pub fn second_2() -> i32 {
-    let mut q: anon_3 = <anon_3>::default();
+    let mut q: anon_3 = { <anon_3>::zero_init() };
     q.a = 10_i64;
     q.b = 20_i64;
     return ((q.a + q.b) as i32);
@@ -47,7 +46,6 @@ pub fn second_2() -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct anon_3 {

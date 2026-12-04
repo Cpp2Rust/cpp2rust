@@ -7,14 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Swappable,
-    Default,
-    Conversions,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Swappable, Conversions,
 )]
 #[conversions(move)]
 #[constructor(constructor_1, i32)]
@@ -63,18 +56,6 @@ impl ConstMoveAssign {
     pub fn operator_assign_3(this: Ptr<Self>, o: Ptr<ConstMoveAssign>) -> Ptr<ConstMoveAssign> {
         field!(this, mark).write((o.with(|__s| __s.mark) + 10));
         return (this).clone();
-    }
-}
-impl Default for ConstMoveAssign {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<ConstMoveAssign> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                ConstMoveAssign::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 pub fn make_0(__return: Ptr<MoveOnly>, mut v: i32) {

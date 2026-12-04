@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct In {
     pub a: i16,
@@ -30,7 +29,6 @@ pub struct In {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct S {
     pub x: i32,
@@ -1053,7 +1051,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut local: S = <S>::default();
+    let mut local: S = unsafe { <S>::zero_init() };
     {
         let mut __tmp_4 = { ((&mut local as *mut S) as *mut ::libc::c_void) };
         let byte_0 = __tmp_4 as *mut u8;
@@ -1063,7 +1061,7 @@ unsafe fn main_0() -> i32 {
         __tmp_4
     };
     (unsafe { check_struct_3((&mut local as *mut S)) });
-    let mut arr: [S; 2] = [<S>::default(); 2];
+    let mut arr: [S; 2] = [unsafe { <S>::zero_init() }; 2];
     {
         let mut __tmp_5 = { (arr.as_mut_ptr() as *mut ::libc::c_void) };
         let byte_0 = __tmp_5 as *mut u8;

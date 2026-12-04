@@ -15,7 +15,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -66,24 +65,6 @@ pub struct Outer {
     #[byte_size(8)]
     pub fn_: FnPtr<fn(i32) -> i32>,
 }
-impl Default for Outer {
-    fn default() -> Self {
-        {
-            Outer {
-                p1: Ptr::<i32>::null(),
-                p2: Ptr::<i32>::null(),
-                arr: (0..3)
-                    .map(|_| Ptr::<i32>::null())
-                    .collect::<Box<[Ptr<i32>]>>(),
-                cp: Ptr::<i8>::null(),
-                pp: Ptr::<Ptr<i32>>::null(),
-                inner: <Inner>::default(),
-                x: 0_i32,
-                fn_: FnPtr::<fn(i32) -> i32>::null(),
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -93,7 +74,6 @@ impl Default for Outer {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -119,11 +99,13 @@ thread_local!(
         Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::null()));
 );
 thread_local!(
-    pub static static_outer_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::default()));
+    pub static static_outer_1: Value<Outer> = Rc::new(RefCell::new({ <Outer>::zero_init() }));
 );
 thread_local!(
     pub static static_inner_array_2: Value<Box<[Inner]>> = Rc::new(RefCell::new(
-        (0..2).map(|_| <Inner>::default()).collect::<Box<[Inner]>>(),
+        (0..2)
+            .map(|_| <Inner>::zero_init())
+            .collect::<Box<[Inner]>>(),
     ));
 );
 thread_local!(
@@ -160,7 +142,7 @@ pub fn check_local_static_5() {
     assert!(({ (*local_p_8.with(Value::clone).borrow()).is_null() }));
 }
 thread_local!(
-    static local_outer_6: Value<Outer> = Rc::new(RefCell::new(<Outer>::default()));
+    static local_outer_6: Value<Outer> = Rc::new(RefCell::new({ <Outer>::zero_init() }));
 );
 thread_local!(
     static local_fn_7: Value<FnPtr<fn(i32) -> i32>> =

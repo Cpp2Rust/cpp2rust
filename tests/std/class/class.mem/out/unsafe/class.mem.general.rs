@@ -43,11 +43,6 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
         (&raw mut (*this).stock).write(9);
     }
 }
-impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
-    fn default() -> Self {
-        unsafe { p7_1_function_body_names_later_member_HasLaterMembers { stock: 9 } }
-    }
-}
 pub unsafe fn test_3() {
     object_unsafe!(
         object,
@@ -85,11 +80,6 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).total).write(1);
-    }
-}
-impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    fn default() -> Self {
-        unsafe { p7_2_default_argument_names_later_member_HasLaterStaticStep { total: 1 } }
     }
 }
 pub unsafe fn test_6() {

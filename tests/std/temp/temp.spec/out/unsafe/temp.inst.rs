@@ -34,13 +34,8 @@ impl p2_reference_does_not_instantiate_Member {
         (&raw mut (*this).value).write(2);
     }
 }
-impl Default for p2_reference_does_not_instantiate_Member {
-    fn default() -> Self {
-        unsafe { p2_reference_does_not_instantiate_Member { value: 1 } }
-    }
-}
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, Default)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe)]
 #[memberwise(move_constructor)]
 #[derive(ConversionsUnsafe)]
 #[conversions(move)]

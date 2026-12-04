@@ -27,16 +27,6 @@ pub struct p2_pointer_to_array_member_HasIntArray {
     #[array_len(3)]
     pub elements: Box<[i32]>,
 }
-impl Default for p2_pointer_to_array_member_HasIntArray {
-    fn default() -> Self {
-        {
-            p2_pointer_to_array_member_HasIntArray {
-                before: 0_i32,
-                elements: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 pub fn test_0() {
     let mut pm: isize =
         (offset_of_field!(p2_pointer_to_array_member_HasIntArray, elements) as isize);
@@ -61,7 +51,6 @@ pub fn test_0() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -102,7 +91,6 @@ thread_local!(
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -144,7 +132,6 @@ pub fn test_3() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -173,11 +160,6 @@ pub struct p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
     #[offset(0)]
     #[byte_size(8)]
     pub selector: isize,
-}
-impl Default for p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector {
-    fn default() -> Self {
-        { p2_pointer_to_member_of_pointer_to_member_type_HoldsSelector { selector: -1_isize } }
-    }
 }
 pub fn test_4() {
     let mut pm: isize = (offset_of_field!(

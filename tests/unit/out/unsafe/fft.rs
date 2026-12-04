@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -47,7 +46,7 @@ pub unsafe fn Neg_2(mut z1: Complex) -> Complex {
 pub unsafe fn fft_3(a: *mut Option<Box<[Complex]>>, mut N: i32) -> Option<Box<[Complex]>> {
     let mut y: Option<Box<[Complex]>> = Some(
         (0..(N as usize))
-            .map(|_| <Complex>::default())
+            .map(|_| unsafe { <Complex>::zero_init() })
             .collect::<Box<[_]>>(),
     );
     if ((N) == (1)) {
@@ -69,7 +68,7 @@ pub unsafe fn fft_3(a: *mut Option<Box<[Complex]>>, mut N: i32) -> Option<Box<[C
     }
     let mut w: Option<Box<[Complex]>> = Some(
         (0..(N as usize))
-            .map(|_| <Complex>::default())
+            .map(|_| unsafe { <Complex>::zero_init() })
             .collect::<Box<[_]>>(),
     );
     {
@@ -90,12 +89,12 @@ pub unsafe fn fft_3(a: *mut Option<Box<[Complex]>>, mut N: i32) -> Option<Box<[C
     }
     let mut A0: Option<Box<[Complex]>> = Some(
         (0..(((N) / (2)) as usize))
-            .map(|_| <Complex>::default())
+            .map(|_| unsafe { <Complex>::zero_init() })
             .collect::<Box<[_]>>(),
     );
     let mut A1: Option<Box<[Complex]>> = Some(
         (0..(((N) / (2)) as usize))
-            .map(|_| <Complex>::default())
+            .map(|_| unsafe { <Complex>::zero_init() })
             .collect::<Box<[_]>>(),
     );
     {
@@ -208,7 +207,7 @@ unsafe fn main_0() -> i32 {
     let mut N: i32 = 4;
     let mut a: Option<Box<[Complex]>> = Some(
         (0..(N as usize))
-            .map(|_| <Complex>::default())
+            .map(|_| unsafe { <Complex>::zero_init() })
             .collect::<Box<[_]>>(),
     );
     {

@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -32,7 +31,6 @@ pub struct node {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -77,7 +75,7 @@ pub unsafe fn address_taken_8(mut n: *mut node) -> *mut node {
     };
 }
 pub unsafe fn ret_struct_9(mut a: i32, mut n: *mut node) -> pair_t {
-    let mut p: pair_t = <pair_t>::default();
+    let mut p: pair_t = unsafe { <pair_t>::zero_init() };
     p.a = a;
     p.n = n;
     return p;

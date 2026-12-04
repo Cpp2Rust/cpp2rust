@@ -20,7 +20,6 @@ pub const Mode_MODE_TWO: Mode = 2;
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(8)]
 pub struct Config {
@@ -30,7 +29,7 @@ pub struct Config {
     pub mode: Mode,
 }
 thread_local!(
-    pub static config_0: Value<Config> = <Value<Config>>::default();
+    pub static config_0: Value<Config> = { <Value<Config>>::zero_init() };
 );
 pub fn main() {
     __cpp2rust_init_globals();

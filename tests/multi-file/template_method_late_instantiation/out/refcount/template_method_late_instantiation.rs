@@ -32,11 +32,6 @@ impl S_int_ {
         field!(this, x).write(0);
     }
 }
-impl Default for S_int_ {
-    fn default() -> Self {
-        { S_int_ { x: 0 } }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

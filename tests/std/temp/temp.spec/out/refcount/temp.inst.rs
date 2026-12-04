@@ -37,12 +37,7 @@ impl p2_reference_does_not_instantiate_Member {
         field!(this, value).write(2);
     }
 }
-impl Default for p2_reference_does_not_instantiate_Member {
-    fn default() -> Self {
-        { p2_reference_does_not_instantiate_Member { value: 1 } }
-    }
-}
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
 #[conversions(move)]

@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct context {
     pub verbose: i32,
@@ -46,11 +45,6 @@ pub union value {
     pub i: i32,
     pub l: i64,
 }
-impl Default for value {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 pub unsafe fn pick_1(mut use_long: i32, __args: Box<[VaArg]>) -> i64 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
@@ -67,7 +61,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut ctx: context = <context>::default();
+    let mut ctx: context = unsafe { <context>::zero_init() };
     ctx.verbose = 1;
     ctx.last_error = 0;
     (unsafe {
@@ -87,7 +81,7 @@ unsafe fn main_0() -> i32 {
         )
     });
     assert!(((ctx.last_error) == (42)));
-    let mut v: value = <value>::default();
+    let mut v: value = unsafe { <value>::zero_init() };
     v.l = ((1_i64) << (40));
     assert!(((unsafe { pick_1(1, Box::new([(v).into(),])) }) == ((1_i64) << (40))));
     v.i = 7;

@@ -113,7 +113,6 @@ impl Destructible for AssertsDtorCountAtExit {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -165,7 +164,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     assert!((ctorCount_0.with(|rc| *rc.borrow()) == 0));
-    let x: Value<X> = Rc::new(RefCell::new(<X>::default()));
+    let x: Value<X> = Rc::new(RefCell::new({ <X>::zero_init() }));
     ({
         X::h(
             x.as_pointer(),
@@ -183,7 +182,7 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn b_call_6() {
-    let x: Value<X> = Rc::new(RefCell::new(<X>::default()));
+    let x: Value<X> = Rc::new(RefCell::new({ <X>::zero_init() }));
     ({
         X::h(
             x.as_pointer(),

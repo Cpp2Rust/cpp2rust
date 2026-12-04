@@ -844,7 +844,6 @@ pub unsafe fn test_reference_members_9() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -860,7 +859,6 @@ pub struct Slot_6 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -876,7 +874,6 @@ pub struct Slot_8 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -936,7 +933,6 @@ pub unsafe fn test_pointer_elements_11() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -973,7 +969,6 @@ pub unsafe fn test_reference_pointer_13() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1057,7 +1052,6 @@ pub unsafe fn test_reference_subfields_18() {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1073,7 +1067,6 @@ pub struct Index_16 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1089,7 +1082,6 @@ pub struct Slot_17 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1105,7 +1097,6 @@ pub struct Index_19 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1156,7 +1147,6 @@ pub unsafe fn observe_24(mut assigned: i32, mut stored: *const i32) -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1172,7 +1162,6 @@ pub struct GlobalRecord_Inner {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1386,7 +1375,7 @@ pub unsafe fn test_borrows_29() {
             }),
         )
     });
-    let mut first: Link_33 = <Link_33>::default();
+    let mut first: Link_33 = unsafe { <Link_33>::zero_init() };
     first = Link_33 {
         next: (&mut first as *mut Link_33),
     };
@@ -1449,7 +1438,6 @@ static mut flag_31: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsa
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1465,7 +1453,6 @@ pub struct Record_32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1483,7 +1470,6 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1496,7 +1482,7 @@ impl IndexedBinding {
     }
 }
 pub unsafe fn test_binding_35() {
-    let mut owner: IndexedBinding = <IndexedBinding>::default();
+    let mut owner: IndexedBinding = unsafe { <IndexedBinding>::zero_init() };
     let __decomp_36: *mut IndexedBinding = &mut owner;
     let value: *mut u32 = (unsafe { IndexedBinding::get_1_0(&raw mut (*__decomp_36)) });
     let mut result: u32 = (match (
@@ -1713,7 +1699,6 @@ pub static mut global_rows_46: std::cell::LazyCell<[[u32; 2]; 2]> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -1983,7 +1968,6 @@ pub static mut scoped_pointers_53: std::cell::LazyCell<[*mut u32; 1]> =
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -2159,7 +2143,6 @@ pub unsafe fn test_stable_containers_58() {
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
@@ -2182,7 +2165,6 @@ impl Counts_59 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -2495,7 +2477,6 @@ unsafe fn main_0() -> i32 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -2511,7 +2492,6 @@ pub struct Index_62 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]

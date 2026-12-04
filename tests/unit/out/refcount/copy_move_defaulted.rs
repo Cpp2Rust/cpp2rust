@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -88,17 +87,6 @@ pub struct Implicit {
     #[array_len(2)]
     pub arr: Box<[i32]>,
 }
-impl Default for Implicit {
-    fn default() -> Self {
-        {
-            Implicit {
-                v: 0_i32,
-                inner: <Inner>::default(),
-                arr: (0..2).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -111,7 +99,6 @@ impl Default for Implicit {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
@@ -142,14 +129,7 @@ impl MoveAssignable for DefaultCopyUserMove {
     }
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
@@ -219,11 +199,6 @@ impl Buffer {
         );
     }
 }
-impl Default for Buffer {
-    fn default() -> Self {
-        { <Buffer>::zero_init() }
-    }
-}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
@@ -252,18 +227,6 @@ impl Owner {
         field!(this, p).write(None);
     }
 }
-impl Default for Owner {
-    fn default() -> Self {
-        {
-            Owner {
-                data: Default::default(),
-                n: 0_i32,
-                arr: (0..2).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                p: None,
-            }
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -275,7 +238,6 @@ impl Default for Owner {
     Memberwise,
     CopyConstructible,
     Swappable,
-    Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
@@ -352,16 +314,7 @@ impl MoveAssignable for SeesThis {
         return (this).clone();
     }
 }
-impl Default for SeesThis {
-    fn default() -> Self {
-        {
-            SeesThis {
-                self_: Ptr::<SeesThis>::null(),
-            }
-        }
-    }
-}
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Conversions)]
 #[constructor(constructor_1)]
@@ -410,14 +363,7 @@ impl MoveAssignable for Counted_int_ {
         return (this).clone();
     }
 }
-impl Default for Counted_int_ {
-    fn default() -> Self {
-        { Counted_int_ { v: 0_i32, moves: 0 } }
-    }
-}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
 #[conversions(move)]
@@ -483,21 +429,7 @@ impl MoveAssignable for CtorSeesThis {
         return (this).clone();
     }
 }
-impl Default for CtorSeesThis {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<CtorSeesThis> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                CtorSeesThis::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
 #[conversions(copy, move)]
@@ -535,18 +467,6 @@ impl InitsCtorSeesThis {
     pub fn constructor_1(this: Ptr<Self>) {
         CtorSeesThis::constructor_2(field_ptr!(this, x), 1);
         CtorSeesThis::constructor_2(field_ptr!(this, y), 2);
-    }
-}
-impl Default for InitsCtorSeesThis {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<InitsCtorSeesThis> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                InitsCtorSeesThis::constructor_1(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
     }
 }
 #[derive(
@@ -590,18 +510,6 @@ impl Constructor<()> for OutOfLineDefaulted {
         }
     }
 }
-impl Default for OutOfLineDefaulted {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<OutOfLineDefaulted> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                OutOfLineDefaulted::construct(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
 impl OutOfLineDefaulted {}
 impl OutOfLineDefaulted {}
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
@@ -622,17 +530,6 @@ impl OutOfLineAssign {
         SeesThis::constructor_1(field_ptr!(this, s));
         field!(this, v).write(1);
         field!(this, w).write(Vec::new());
-    }
-}
-impl Default for OutOfLineAssign {
-    fn default() -> Self {
-        {
-            OutOfLineAssign {
-                s: <SeesThis>::default(),
-                v: 1,
-                w: Default::default(),
-            }
-        }
     }
 }
 impl CopyAssignable for OutOfLineAssign {

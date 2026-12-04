@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -32,7 +31,6 @@ pub struct Inner {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -55,7 +53,6 @@ pub struct Outer {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -69,9 +66,9 @@ pub struct Foo {
 pub static mut static_fn_0: std::cell::LazyCell<Option<unsafe fn(i32) -> i32>> =
     std::cell::LazyCell::new(|| unsafe { None });
 pub static mut static_outer_1: std::cell::LazyCell<Outer> =
-    std::cell::LazyCell::new(|| unsafe { <Outer>::default() });
+    std::cell::LazyCell::new(|| unsafe { unsafe { <Outer>::zero_init() } });
 pub static mut static_inner_array_2: std::cell::LazyCell<[Inner; 2]> =
-    std::cell::LazyCell::new(|| unsafe { [<Inner>::default(); 2] });
+    std::cell::LazyCell::new(|| unsafe { [unsafe { <Inner>::zero_init() }; 2] });
 pub static mut static_foo_3: std::cell::LazyCell<Foo> = std::cell::LazyCell::new(|| unsafe {
     Foo {
         s1: c"hello".as_ptr(),
@@ -107,7 +104,7 @@ pub unsafe fn check_local_static_5() {
     assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut local_p_8)).is_null());
 }
 static mut local_outer_6: std::cell::LazyCell<Outer> =
-    std::cell::LazyCell::new(|| unsafe { <Outer>::default() });
+    std::cell::LazyCell::new(|| unsafe { unsafe { <Outer>::zero_init() } });
 static mut local_fn_7: std::cell::LazyCell<Option<unsafe fn(i32) -> i32>> =
     std::cell::LazyCell::new(|| unsafe { None });
 static mut local_p_8: std::cell::LazyCell<*mut i32> =

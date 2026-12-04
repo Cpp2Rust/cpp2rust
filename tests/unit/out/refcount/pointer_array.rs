@@ -25,17 +25,6 @@ pub struct StackArray {
     #[array_len(3)]
     pub arr: Box<[Ptr<i32>]>,
 }
-impl Default for StackArray {
-    fn default() -> Self {
-        {
-            StackArray {
-                arr: (0..3)
-                    .map(|_| Ptr::<i32>::null())
-                    .collect::<Box<[Ptr<i32>]>>(),
-            }
-        }
-    }
-}
 pub fn IncrementAll_0(s: Ptr<StackArray>) {
     {
         let mut i: i32 = 0;

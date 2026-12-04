@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -37,7 +36,6 @@ pub struct Pair {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -63,7 +61,7 @@ fn main_0() -> i32 {
     let mut t: Triple = Triple {
         a: 1,
         b: 0_i32,
-        p: <Pair>::default(),
+        p: { <Pair>::zero_init() },
     };
     assert!((t.a == 1));
     assert!((t.b == 0));
@@ -71,7 +69,7 @@ fn main_0() -> i32 {
     let mut q: Ptr<Triple> = Ptr::alloc(Triple {
         a: 2,
         b: 3,
-        p: <Pair>::default(),
+        p: { <Pair>::zero_init() },
     });
     assert!((q.with(|__s| __s.a) == 2));
     assert!((q.with(|__s| __s.b) == 3));

@@ -53,15 +53,8 @@ impl anon_13 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_13 {
-    fn default() -> Self {
-        anon_13 {
-            __bytes: Box::from([0u8; 4]),
-        }
-    }
-}
 thread_local!(
-    pub static anon_13: Value<anon_13> = Rc::new(RefCell::new(<anon_13>::default()));
+    pub static anon_13: Value<anon_13> = Rc::new(RefCell::new({ <anon_13>::zero_init() }));
 );
 pub fn test_14() {
     anon_13::whole(anon_13.with(|v| v.as_pointer())).write(5);
@@ -96,11 +89,6 @@ pub struct Record_19 {
 impl Record_19 {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, id).write(100);
-    }
-}
-impl Default for Record_19 {
-    fn default() -> Self {
-        { Record_19 { id: 100 } }
     }
 }
 thread_local!(
@@ -138,7 +126,6 @@ pub fn test_29() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -154,7 +141,7 @@ thread_local!(
     pub static total_32: Value<i32> = Rc::new(RefCell::new(10));
 );
 pub fn test_33() {
-    let tally: Value<Tally_31> = Rc::new(RefCell::new(<Tally_31>::default()));
+    let tally: Value<Tally_31> = Rc::new(RefCell::new({ <Tally_31>::zero_init() }));
     assert!((({ Tally_31::add(tally.as_pointer(), 1,) }) == 11));
     assert!((({ add_in_b_34(1,) }) == 102));
     assert!((total_32.with(|rc| *rc.borrow()) == 11));
@@ -169,7 +156,6 @@ pub fn test_33() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -263,11 +249,6 @@ impl Entry_52 {
         field!(this, key).write(1);
     }
 }
-impl Default for Entry_52 {
-    fn default() -> Self {
-        { Entry_52 { key: 1 } }
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -292,11 +273,6 @@ impl Entry_54 {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, key).write(2);
         field!(this, value).write(30);
-    }
-}
-impl Default for Entry_54 {
-    fn default() -> Self {
-        { Entry_54 { key: 2, value: 30 } }
     }
 }
 pub fn test_58() {
@@ -382,15 +358,8 @@ impl anon_62 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_62 {
-    fn default() -> Self {
-        anon_62 {
-            __bytes: Box::from([0u8; 4]),
-        }
-    }
-}
 thread_local!(
-    pub static anon_62: Value<anon_62> = Rc::new(RefCell::new(<anon_62>::default()));
+    pub static anon_62: Value<anon_62> = Rc::new(RefCell::new({ <anon_62>::zero_init() }));
 );
 pub fn set_whole_in_b_15(mut value: i32) {
     anon_62::whole(anon_62.with(|v| v.as_pointer())).write(value);
@@ -430,16 +399,6 @@ impl Record_65 {
         field!(this, extra).write(1);
     }
 }
-impl Default for Record_65 {
-    fn default() -> Self {
-        {
-            Record_65 {
-                id: 200_i64,
-                extra: 1,
-            }
-        }
-    }
-}
 thread_local!(
     pub static depth_66: Value<i32> = Rc::new(RefCell::new(4));
 );
@@ -476,7 +435,6 @@ pub fn raise_30(mut by: i32) -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -492,7 +450,7 @@ thread_local!(
     pub static total_68: Value<i32> = Rc::new(RefCell::new(100));
 );
 pub fn add_in_b_34(mut amount: i32) -> i32 {
-    let tally: Value<Tally_67> = Rc::new(RefCell::new(<Tally_67>::default()));
+    let tally: Value<Tally_67> = Rc::new(RefCell::new({ <Tally_67>::zero_init() }));
     return ({ Tally_67::add(tally.as_pointer(), amount) });
 }
 thread_local!(
@@ -548,11 +506,6 @@ pub struct Entry_71 {
 impl Entry_71 {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, key).write(400_i64);
-    }
-}
-impl Default for Entry_71 {
-    fn default() -> Self {
-        { Entry_71 { key: 400_i64 } }
     }
 }
 thread_local!(

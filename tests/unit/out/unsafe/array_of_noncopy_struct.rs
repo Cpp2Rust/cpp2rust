@@ -31,16 +31,6 @@ impl NonCopy {
         (&raw mut (*this).tag).write(0);
     }
 }
-impl Default for NonCopy {
-    fn default() -> Self {
-        unsafe {
-            NonCopy {
-                data: Default::default(),
-                tag: 0,
-            }
-        }
-    }
-}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

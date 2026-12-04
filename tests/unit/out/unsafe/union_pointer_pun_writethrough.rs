@@ -14,7 +14,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i64 = (-1_i32 as i64);
-    let mut pp: anon_0 = <anon_0>::default();
+    let mut pp: anon_0 = unsafe { <anon_0>::zero_init() };
     pp.as_signed = (&mut x as *mut i64);
     (*pp.as_unsigned) = 42_u64;
     assert!(((x) == (42_i64)));
@@ -33,10 +33,5 @@ unsafe fn main_0() -> i32 {
 pub union anon_0 {
     pub as_unsigned: *mut u64,
     pub as_signed: *mut i64,
-}
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

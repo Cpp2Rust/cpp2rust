@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -35,7 +34,6 @@ pub struct Inner {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -88,16 +86,6 @@ impl S {
         return (array_field_ptr!(this, data).offset((0) as isize));
     }
 }
-impl Default for S {
-    fn default() -> Self {
-        {
-            S {
-                data: (0..3).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                inner: <Inner>::default(),
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -121,7 +109,7 @@ fn main_0() -> i32 {
     assert!(((p.read()) == 1));
     p.write(5);
     assert!(((array_elem!(s.as_pointer(), data, 0).read()) == 5));
-    let t: Value<Table> = Rc::new(RefCell::new(<Table>::default()));
+    let t: Value<Table> = Rc::new(RefCell::new({ <Table>::zero_init() }));
     assert!(((({ Table::operator_index(1,) }).read()) == 8));
     ({ Table::operator_index(1) }).write(80);
     assert!(

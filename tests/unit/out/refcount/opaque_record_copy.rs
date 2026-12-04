@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -32,7 +31,6 @@ pub struct Probe {}
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -49,7 +47,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut a: Wrapper_Probe_ = <Wrapper_Probe_>::default();
+    let mut a: Wrapper_Probe_ = { <Wrapper_Probe_>::zero_init() };
     a.tag = 3;
     let mut b: Wrapper_Probe_ = a;
     assert!((b.tag == 3));

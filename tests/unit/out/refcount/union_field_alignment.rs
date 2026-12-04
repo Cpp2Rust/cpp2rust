@@ -30,13 +30,6 @@ impl anon_0 {
         this.reinterpret_cast()
     }
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        anon_0 {
-            __bytes: Box::from([0u8; 8]),
-        }
-    }
-}
 #[derive(
     Clone,
     Record,
@@ -46,7 +39,6 @@ impl Default for anon_0 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
 )]
 #[byte_size(16)]
 pub struct node {
@@ -62,7 +54,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let n: Value<node> = <Value<node>>::default();
+    let n: Value<node> = { <Value<node>>::zero_init() };
     (*n.borrow_mut()).next = Ptr::<node>::null();
     elem!(anon_0::bytes(field_ptr!(n.as_pointer(), x)), 0).write(171_u8);
     assert!((((elem!(anon_0::bytes(field_ptr!(n.as_pointer(), x)), 0).read()) as i32) == 171));

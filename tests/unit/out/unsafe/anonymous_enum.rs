@@ -21,7 +21,6 @@ pub const anon_1_SECOND_B: anon_1 = 1;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -43,7 +42,6 @@ pub const anon_2_FIELD_B: anon_2 = 1;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -65,7 +63,7 @@ unsafe fn main_0() -> i32 {
     assert!(((td as i32) == (TdEnum_TD_A as i32)));
     td = TdEnum_TD_B;
     assert!(((td as i32) == (TdEnum_TD_B as i32)));
-    let mut w: WithAnonField = <WithAnonField>::default();
+    let mut w: WithAnonField = unsafe { <WithAnonField>::zero_init() };
     w.field = anon_2_FIELD_A;
     assert!(((w.field as i32) == (anon_2_FIELD_A as i32)));
     w.field = anon_2_FIELD_B;

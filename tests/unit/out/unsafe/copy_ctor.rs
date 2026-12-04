@@ -16,7 +16,6 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -68,17 +67,6 @@ impl NonConst {
         (&raw mut (*this).mark).write((((*o).mark) + (10)));
     }
 }
-impl Default for NonConst {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: NonConst = ZeroInitializationUnsafe::zero_init();
-                NonConst::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -88,7 +76,6 @@ impl Default for NonConst {
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -115,7 +102,6 @@ impl Ignored {
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -126,9 +112,7 @@ pub struct Holder {
 }
 impl Holder {}
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe)]
 #[memberwise(move_constructor)]
 #[derive(ConversionsUnsafe)]
 #[conversions(copy, move)]
@@ -147,9 +131,7 @@ impl Box_int_ {
     }
 }
 #[repr(C)]
-#[derive(
-    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
-)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe)]
 #[memberwise(copy_constructor, move_constructor)]
 #[derive(ConversionsUnsafe)]
 #[conversions(copy, move)]
@@ -166,7 +148,6 @@ impl Owner {}
     MoveConstructibleUnsafe,
     MoveAssignableUnsafe,
     SwappableUnsafe,
-    Default,
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
@@ -220,11 +201,6 @@ impl CopyAssignableUnsafe for Tracked {
         return &mut (*this);
     }
 }
-impl Default for Tracked {
-    fn default() -> Self {
-        unsafe { Tracked { copied_from: 0 } }
-    }
-}
 pub unsafe fn touch_1(mut t: *const Tracked) {
     (*(&raw const (*t).copied_from).cast_mut()).prefix_inc();
 }
@@ -259,17 +235,6 @@ impl SelfPtr {
         (&raw mut (*this).self_).write(this);
     }
 }
-impl Default for SelfPtr {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: SelfPtr = ZeroInitializationUnsafe::zero_init();
-                SelfPtr::constructor_1(&raw mut __v);
-                __v
-            }
-        }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -279,7 +244,6 @@ impl Default for SelfPtr {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -298,17 +262,6 @@ pub struct Derived {
 impl Derived {
     pub unsafe fn constructor_1(this: *mut Self) {
         Counted::constructor_1(&raw mut (*this).c, 20);
-    }
-}
-impl Default for Derived {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: Derived = ZeroInitializationUnsafe::zero_init();
-                Derived::constructor_1(&raw mut __v);
-                __v
-            }
-        }
     }
 }
 pub fn main() {

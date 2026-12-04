@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -43,7 +42,6 @@ pub fn test_0() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -86,13 +84,6 @@ impl p4_5_members_of_same_union_HasTwoIntMembers {
         this.reinterpret_cast()
     }
 }
-impl Default for p4_5_members_of_same_union_HasTwoIntMembers {
-    fn default() -> Self {
-        p4_5_members_of_same_union_HasTwoIntMembers {
-            __bytes: Box::from([0u8; 4]),
-        }
-    }
-}
 pub fn test_2() {
     let mut first_pm: isize = 0_isize;
     let mut second_pm: isize = 0_isize;
@@ -109,7 +100,6 @@ pub fn test_2() {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]

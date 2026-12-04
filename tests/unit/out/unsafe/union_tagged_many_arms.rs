@@ -29,11 +29,6 @@ pub union anon_0 {
     pub unsigned_n: u64,
     pub f: f64,
 }
-impl Default for anon_0 {
-    fn default() -> Self {
-        unsafe { std::mem::zeroed() }
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -43,7 +38,6 @@ impl Default for anon_0 {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
 )]
 pub struct Slot {
     pub tag: Tag_enum,
@@ -56,24 +50,24 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Slot = <Slot>::default();
+    let mut a: Slot = unsafe { <Slot>::zero_init() };
     a.tag = Tag_enum_T_NUM_S;
     a.payload.signed_n = (-7_i32 as i64);
     assert!(((a.payload.signed_n) == (-7_i32 as i64)));
-    let mut b: Slot = <Slot>::default();
+    let mut b: Slot = unsafe { <Slot>::zero_init() };
     b.tag = Tag_enum_T_NUM_U;
     b.payload.unsigned_n = 3735928559_u64;
     assert!(((b.payload.unsigned_n) == (3735928559_u64)));
-    let mut c: Slot = <Slot>::default();
+    let mut c: Slot = unsafe { <Slot>::zero_init() };
     c.tag = Tag_enum_T_TEXT;
     c.payload.text = (c"hello".as_ptr().cast_mut()).cast_const();
     assert!((((*c.payload.text.offset((0) as isize)) as i32) == ('h' as i32)));
-    let mut d: Slot = <Slot>::default();
+    let mut d: Slot = unsafe { <Slot>::zero_init() };
     d.tag = Tag_enum_T_FLOAT;
     d.payload.f = 1.5_f64;
     assert!(((d.payload.f) == (1.5_f64)));
     let mut x: i32 = 0;
-    let mut e: Slot = <Slot>::default();
+    let mut e: Slot = unsafe { <Slot>::zero_init() };
     e.tag = Tag_enum_T_REF;
     e.payload.handle = ((&mut x as *mut i32) as *mut ::libc::c_void);
     assert!(((e.payload.handle) == ((&mut x as *mut i32) as *mut ::libc::c_void)));

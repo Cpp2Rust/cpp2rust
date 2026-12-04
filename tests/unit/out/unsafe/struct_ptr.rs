@@ -15,7 +15,6 @@ use std::rc::Rc;
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
-    Default,
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
@@ -29,7 +28,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut obj: XX = <XX>::default();
+    let mut obj: XX = unsafe { <XX>::zero_init() };
     let mut ptr: *mut XX = (&mut obj as *mut XX);
     (*ptr).x = 2;
     let mut c: bool = false;

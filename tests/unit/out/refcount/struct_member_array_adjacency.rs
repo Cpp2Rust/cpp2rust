@@ -27,22 +27,12 @@ pub struct pair {
     #[array_len(4)]
     pub b: Box<[i32]>,
 }
-impl Default for pair {
-    fn default() -> Self {
-        {
-            pair {
-                a: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                b: (0..4).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let s: Value<pair> = <Value<pair>>::default();
+    let s: Value<pair> = { <Value<pair>>::zero_init() };
     assert!(
         (array_field_ptr!(s.as_pointer(), a).offset((4) as isize)
             == array_field_ptr!(s.as_pointer(), b))

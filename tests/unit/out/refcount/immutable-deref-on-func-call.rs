@@ -16,7 +16,6 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
-    Default,
     Conversions,
 )]
 #[conversions(copy, move)]
@@ -37,7 +36,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut arr: Ptr<Item> = Ptr::alloc_array(
         (0..2_usize)
-            .map(|_| <Item>::default())
+            .map(|_| <Item>::zero_init())
             .collect::<Box<[Item]>>(),
     );
     field!(elem!(arr, 0), value).write(1);
