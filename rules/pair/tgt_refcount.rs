@@ -88,15 +88,15 @@ where
 }
 
 fn f23<
-    T1: ConstructibleFrom<(RvalueRef<T3>,)> + MoveConstructible + ZeroInitialization,
-    T2: ConstructibleFrom<(RvalueRef<T4>,)> + MoveConstructible + ZeroInitialization,
-    T3: ByteRepr,
-    T4: ByteRepr,
+    T1: overload::Conversions + ZeroInitialization + MoveConstructible,
+    T2: overload::Conversions + ZeroInitialization + MoveConstructible,
+    T3: overload::Conversions,
+    T4: overload::Conversions,
 >(
     a0: &mut (Value<T3>, Value<T4>),
 ) -> (Value<T1>, Value<T2>) {
-    object!(__first, T1, (RvalueRef<T3>,), (RvalueRef::<T3>::bind(a0.0.as_pointer()),));
-    object!(__second, T2, (RvalueRef<T4>,), (RvalueRef::<T4>::bind(a0.1.as_pointer()),));
+    object!(__first, T1, |__this| Conversions::construct(__this, &[overload::Arg::rvalue(a0.0.as_pointer())]));
+    object!(__second, T2, |__this| Conversions::construct(__this, &[overload::Arg::rvalue(a0.1.as_pointer())]));
     (
         Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
         Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
@@ -104,15 +104,15 @@ fn f23<
 }
 
 fn f24<
-    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + MoveConstructible + ZeroInitialization,
-    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + MoveConstructible + ZeroInitialization,
-    T3: ByteRepr,
-    T4: ByteRepr,
+    T1: overload::Conversions + ZeroInitialization + MoveConstructible,
+    T2: overload::Conversions + ZeroInitialization + MoveConstructible,
+    T3: overload::Conversions,
+    T4: overload::Conversions,
 >(
     a0: (Value<T3>, Value<T4>),
 ) -> (Value<T1>, Value<T2>) {
-    object!(__first, T1, (LvalueRef<Const<T3>>,), (LvalueRef::<Const<T3>>::bind(a0.0.as_pointer()),));
-    object!(__second, T2, (LvalueRef<Const<T4>>,), (LvalueRef::<Const<T4>>::bind(a0.1.as_pointer()),));
+    object!(__first, T1, |__this| Conversions::construct(__this, &[overload::Arg::const_lvalue(a0.0.as_pointer())]));
+    object!(__second, T2, |__this| Conversions::construct(__this, &[overload::Arg::const_lvalue(a0.1.as_pointer())]));
     (
         Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
         Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
@@ -120,33 +120,32 @@ fn f24<
 }
 
 fn f25<
-    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + MoveConstructible + MoveAssignable + ZeroInitialization,
-    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + MoveConstructible + MoveAssignable + ZeroInitialization,
-    T3: ByteRepr,
-    T4: ByteRepr,
+    T1: overload::Conversions + ZeroInitialization + MoveAssignable,
+    T2: overload::Conversions + ZeroInitialization + MoveAssignable,
+    T3: overload::Conversions,
+    T4: overload::Conversions,
 >(
     a0: &mut (Value<T1>, Value<T2>),
     a1: (Value<T3>, Value<T4>),
 ) -> &mut (Value<T1>, Value<T2>) {
-    object!(__first, T1, (LvalueRef<Const<T3>>,), (LvalueRef::<Const<T3>>::bind(a1.0.as_pointer()),));
-    object!(__second, T2, (LvalueRef<Const<T4>>,), (LvalueRef::<Const<T4>>::bind(a1.1.as_pointer()),));
+    object!(__first, T1, |__this| Conversions::convert(__this, overload::Arg::const_lvalue(a1.0.as_pointer())));
+    object!(__second, T2, |__this| Conversions::convert(__this, overload::Arg::const_lvalue(a1.1.as_pointer())));
     MoveAssignable::move_assign(a0.0.as_pointer(), RvalueRef::<T1>::bind(__first.as_pointer()));
     MoveAssignable::move_assign(a0.1.as_pointer(), RvalueRef::<T2>::bind(__second.as_pointer()));
     a0
 }
 
 fn f26<
-    'a,
-    T1: ConstructibleFrom<(RvalueRef<T3>,)> + MoveConstructible + MoveAssignable + ZeroInitialization,
-    T2: ConstructibleFrom<(RvalueRef<T4>,)> + MoveConstructible + MoveAssignable + ZeroInitialization,
-    T3: ByteRepr,
-    T4: ByteRepr,
+    'a, T1: overload::Conversions + ZeroInitialization + MoveAssignable,
+    T2: overload::Conversions + ZeroInitialization + MoveAssignable,
+    T3: overload::Conversions,
+    T4: overload::Conversions,
 >(
     a0: &'a mut (Value<T1>, Value<T2>),
     a1: &mut (Value<T3>, Value<T4>),
 ) -> &'a mut (Value<T1>, Value<T2>) {
-    object!(__first, T1, (RvalueRef<T3>,), (RvalueRef::<T3>::bind(a1.0.as_pointer()),));
-    object!(__second, T2, (RvalueRef<T4>,), (RvalueRef::<T4>::bind(a1.1.as_pointer()),));
+    object!(__first, T1, |__this| Conversions::convert(__this, overload::Arg::rvalue(a1.0.as_pointer())));
+    object!(__second, T2, |__this| Conversions::convert(__this, overload::Arg::rvalue(a1.1.as_pointer())));
     MoveAssignable::move_assign(a0.0.as_pointer(), RvalueRef::<T1>::bind(__first.as_pointer()));
     MoveAssignable::move_assign(a0.1.as_pointer(), RvalueRef::<T2>::bind(__second.as_pointer()));
     a0
@@ -164,15 +163,15 @@ fn f28<T1: WeaklyEqualityComparableWith<T1>, T2: WeaklyEqualityComparableWith<T2
 }
 
 fn f34<
-    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + MoveConstructible + ZeroInitialization,
-    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + MoveConstructible + ZeroInitialization,
-    T3: ByteRepr,
-    T4: ByteRepr,
+    T1: overload::Conversions + ZeroInitialization + MoveConstructible,
+    T2: overload::Conversions + ZeroInitialization + MoveConstructible,
+    T3: overload::Conversions,
+    T4: overload::Conversions,
 >(
     a0: &mut (Value<T3>, Value<T4>),
 ) -> (Value<T1>, Value<T2>) {
-    object!(__first, T1, (LvalueRef<Const<T3>>,), (LvalueRef::<Const<T3>>::bind(a0.0.as_pointer()),));
-    object!(__second, T2, (LvalueRef<Const<T4>>,), (LvalueRef::<Const<T4>>::bind(a0.1.as_pointer()),));
+    object!(__first, T1, |__this| Conversions::construct(__this, &[overload::Arg::lvalue(a0.0.as_pointer())]));
+    object!(__second, T2, |__this| Conversions::construct(__this, &[overload::Arg::lvalue(a0.1.as_pointer())]));
     (
         Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
         Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),

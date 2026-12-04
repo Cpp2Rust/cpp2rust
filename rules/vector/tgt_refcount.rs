@@ -91,14 +91,14 @@ fn f80<T1: CopyConstructible + ZeroInitialization + ByteRepr>(a0: Ptr<Vec<T1>>, 
     CopyConstructible::push_copied(&a0, a1)
 }
 
-fn f92<T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + ZeroInitialization + ByteRepr, T2, T3: CppInputIterator<T4>, T4: ByteRepr>(a0: T3, a1: T3) -> Vec<T1> {
+fn f92<T1: overload::Conversions + ZeroInitialization, T2, T3: CppInputIterator<T4>, T4: overload::Conversions>(a0: T3, a1: T3) -> Vec<T1> {
     let __v: Value<Vec<T1>> = Rc::new(RefCell::new(Vec::new()));
     let __it: Value<T3> = Rc::new(RefCell::new(a0));
     let __last: Value<T3> = Rc::new(RefCell::new(a1));
     while <T3 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
         let __i = __v.borrow().len();
         __v.borrow_mut().push(ZeroInitialization::zero_init());
-        ConstructibleFrom::constructor(__v.as_pointer().decay().offset(__i), (LvalueRef::<Const<T4>>::bind(__it.borrow().iter_deref()),));
+        Conversions::construct(__v.as_pointer().decay().offset(__i), &[overload::Arg::const_lvalue(__it.borrow().iter_deref())]);
         __it.borrow_mut().iter_inc();
     }
     Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -132,7 +132,7 @@ fn f99<T1>(a0: &Vec<T1>) -> &T1 {
     &a0[__n]
 }
 
-fn f101<T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + ZeroInitialization + ByteRepr, T2, T3: CppInputIterator<T4>, T4: ByteRepr>(
+fn f101<T1: overload::Conversions + ZeroInitialization, T2, T3: CppInputIterator<T4>, T4: overload::Conversions>(
     a0: Ptr<Vec<T1>>,
     a1: RandomAccessIterator<T1>,
     a2: T3,
@@ -145,7 +145,7 @@ fn f101<T1: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + ZeroInitialization + By
     while <T3 as WeaklyEqualityComparableWith>::not_equal(__it.as_pointer(), __last.as_pointer()) {
         let __i = temp_vec.borrow().len();
         temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-        ConstructibleFrom::constructor(temp_vec.as_pointer().decay().offset(__i), (LvalueRef::<Const<T4>>::bind(__it.borrow().iter_deref()),));
+        Conversions::construct(temp_vec.as_pointer().decay().offset(__i), &[overload::Arg::const_lvalue(__it.borrow().iter_deref())]);
         __it.borrow_mut().iter_inc();
     }
     a0.with_mut(|v: &mut Vec<T1>| {
