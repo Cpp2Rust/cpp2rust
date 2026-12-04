@@ -1512,10 +1512,13 @@ bool IsReferenceToObject(clang::QualType type) {
   auto pointee = type->getPointeeType();
   auto *record = pointee->getAsCXXRecordDecl();
   return !pointee->isFunctionType() && !pointee->isArrayType() &&
-         !(record && IsAbstractUserClass(record));
+         !IsVaListType(pointee) && !(record && IsAbstractUserClass(record));
 }
 
 bool HasConversionsTable(clang::QualType type) {
+  if (IsVaListType(type.getNonReferenceType())) {
+    return false;
+  }
   type = type.getNonReferenceType().getCanonicalType();
   if (type->isArithmeticType() && !type->isEnumeralType()) {
     return true;
