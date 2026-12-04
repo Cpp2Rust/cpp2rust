@@ -16,19 +16,15 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    LessThanComparableUnsafe,
-    PartiallyOrderedWithUnsafe,
+    ConversionsUnsafe,
 )]
-#[three_way(ThreeWayComparableUnsafe::three_way)]
-#[derive(ConversionsUnsafe)]
 #[conversions(copy, move)]
 pub struct p1_defaulted_three_way_Version {
     pub major: i32,
     pub minor: i32,
 }
-impl ThreeWayComparableUnsafe for p1_defaulted_three_way_Version {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
+impl p1_defaulted_three_way_Version {
+    pub unsafe fn operator_cmp(
         this: *const Self,
         _a0: *const p1_defaulted_three_way_Version,
     ) -> libcc2rs::StrongOrdering {
@@ -50,6 +46,108 @@ impl ThreeWayComparableUnsafe for p1_defaulted_three_way_Version {
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
+    pub unsafe fn operator_eq(
+        this: *const Self,
+        _a0: *const p1_defaulted_three_way_Version,
+    ) -> bool {
+        return (((*this).major) == ((*_a0).major)) && (((*this).minor) == ((*_a0).minor));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for p1_defaulted_three_way_Version {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+        __rhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        let __rhs = (__rhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        return (unsafe {
+            p1_defaulted_three_way_Version::operator_eq(&raw const (*__lhs), __rhs)
+        });
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+        __rhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        let __rhs = (__rhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        return !(unsafe {
+            p1_defaulted_three_way_Version::operator_eq(&raw const (*__lhs), __rhs)
+        });
+    }
+}
+impl LessThanComparableUnsafe for p1_defaulted_three_way_Version {
+    type Result = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+        __rhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+    ) -> Self::Result {
+        let __lhs = (__lhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        let __rhs = (__rhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        return libcc2rs::is_lt(
+            (unsafe { p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+}
+impl PartiallyOrderedWithUnsafe for p1_defaulted_three_way_Version {
+    type LessResult = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+        __rhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+    ) -> Self::LessResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        let __rhs = (__rhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        return libcc2rs::is_lt(
+            (unsafe { p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __lhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+        __rhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+    ) -> Self::GreaterResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        let __rhs = (__rhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        return libcc2rs::is_gt(
+            (unsafe { p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+        __rhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        let __rhs = (__rhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        return libcc2rs::is_lteq(
+            (unsafe { p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+        __rhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        let __rhs = (__rhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        return libcc2rs::is_gteq(
+            (unsafe { p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+}
+impl ThreeWayComparableUnsafe for p1_defaulted_three_way_Version {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(
+        __lhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+        __rhs: LvalueRefUnsafe<Const<p1_defaulted_three_way_Version>>,
+    ) -> Self::Category {
+        let __lhs = (__lhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        let __rhs = (__rhs.as_ptr() as *const p1_defaulted_three_way_Version);
+        return (unsafe {
+            p1_defaulted_three_way_Version::operator_cmp(&raw const (*__lhs), __rhs)
+        });
+    }
 }
 const _: () = assert!(true, "std::three_way_comparable<Version>");
 const _: () = assert!(
@@ -61,29 +159,36 @@ pub unsafe fn test_0() {
         p1_defaulted_three_way_Version { major: 1, minor: 9 };
     let mut new_version: p1_defaulted_three_way_Version =
         p1_defaulted_three_way_Version { major: 2, minor: 0 };
-    let mut order: libcc2rs::StrongOrdering =
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const old_version, &new_version) });
+    let mut order: libcc2rs::StrongOrdering = (unsafe {
+        p1_defaulted_three_way_Version::operator_cmp(&raw const old_version, &new_version)
+    });
     assert!(libcc2rs::is_lt(order));
     assert!(libcc2rs::is_gt(
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const new_version, &old_version,) })
+        (unsafe {
+            p1_defaulted_three_way_Version::operator_cmp(&raw const new_version, &old_version)
+        })
     ));
     assert!(libcc2rs::is_eq(
         (unsafe {
             let _arg0: *const p1_defaulted_three_way_Version = &old_version;
-            ThreeWayComparableUnsafe::three_way(&raw const old_version, _arg0)
+            p1_defaulted_three_way_Version::operator_cmp(&raw const old_version, _arg0)
         })
     ));
     assert!(
         (unsafe {
             let _arg0: *const p1_defaulted_three_way_Version = &old_version;
-            WeaklyEqualityComparableWithUnsafe::equal(&raw const old_version, _arg0)
+            p1_defaulted_three_way_Version::operator_eq(&raw const old_version, _arg0)
         })
     );
     assert!(libcc2rs::is_lt(
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const old_version, &new_version,) })
+        (unsafe {
+            p1_defaulted_three_way_Version::operator_cmp(&raw const old_version, &new_version)
+        })
     ));
     assert!(libcc2rs::is_gteq(
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const new_version, &old_version,) })
+        (unsafe {
+            p1_defaulted_three_way_Version::operator_cmp(&raw const new_version, &old_version)
+        })
     ));
 }
 pub static mut three_way_calls_1: std::cell::LazyCell<i32> =
@@ -98,18 +203,20 @@ pub static mut three_way_calls_1: std::cell::LazyCell<i32> =
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    LessThanComparableUnsafe,
-    PartiallyOrderedWithUnsafe,
+    ConversionsUnsafe,
 )]
-#[three_way(ThreeWayComparableUnsafe::three_way)]
-#[derive(ConversionsUnsafe)]
 #[conversions(copy, move)]
 pub struct p1_user_written_three_way_Money {
     pub cents: i32,
 }
-impl ThreeWayComparableUnsafe for p1_user_written_three_way_Money {
-    type Category = libcc2rs::StrongOrdering;
-    unsafe fn three_way(
+impl p1_user_written_three_way_Money {
+    pub unsafe fn operator_eq(
+        this: *const Self,
+        other: *const p1_user_written_three_way_Money,
+    ) -> bool {
+        return (((*this).cents) == ((*other).cents));
+    }
+    pub unsafe fn operator_cmp(
         this: *const Self,
         other: *const p1_user_written_three_way_Money,
     ) -> libcc2rs::StrongOrdering {
@@ -120,33 +227,129 @@ impl ThreeWayComparableUnsafe for p1_user_written_three_way_Money {
         ));
     }
 }
+impl WeaklyEqualityComparableWithUnsafe for p1_user_written_three_way_Money {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+        __rhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_user_written_three_way_Money);
+        let __rhs = (__rhs.as_ptr() as *const p1_user_written_three_way_Money);
+        return (unsafe {
+            p1_user_written_three_way_Money::operator_eq(&raw const (*__lhs), __rhs)
+        });
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+        __rhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_user_written_three_way_Money);
+        let __rhs = (__rhs.as_ptr() as *const p1_user_written_three_way_Money);
+        return !(unsafe {
+            p1_user_written_three_way_Money::operator_eq(&raw const (*__lhs), __rhs)
+        });
+    }
+}
+impl LessThanComparableUnsafe for p1_user_written_three_way_Money {
+    type Result = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+        __rhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+    ) -> Self::Result {
+        let __lhs = (__lhs.as_ptr() as *const p1_user_written_three_way_Money);
+        let __rhs = (__rhs.as_ptr() as *const p1_user_written_three_way_Money);
+        return libcc2rs::is_lt(
+            (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+}
+impl PartiallyOrderedWithUnsafe for p1_user_written_three_way_Money {
+    type LessResult = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+        __rhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+    ) -> Self::LessResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_user_written_three_way_Money);
+        let __rhs = (__rhs.as_ptr() as *const p1_user_written_three_way_Money);
+        return libcc2rs::is_lt(
+            (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __lhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+        __rhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+    ) -> Self::GreaterResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_user_written_three_way_Money);
+        let __rhs = (__rhs.as_ptr() as *const p1_user_written_three_way_Money);
+        return libcc2rs::is_gt(
+            (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+        __rhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_user_written_three_way_Money);
+        let __rhs = (__rhs.as_ptr() as *const p1_user_written_three_way_Money);
+        return libcc2rs::is_lteq(
+            (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+        __rhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_user_written_three_way_Money);
+        let __rhs = (__rhs.as_ptr() as *const p1_user_written_three_way_Money);
+        return libcc2rs::is_gteq(
+            (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+}
+impl ThreeWayComparableUnsafe for p1_user_written_three_way_Money {
+    type Category = libcc2rs::StrongOrdering;
+    unsafe fn three_way(
+        __lhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+        __rhs: LvalueRefUnsafe<Const<p1_user_written_three_way_Money>>,
+    ) -> Self::Category {
+        let __lhs = (__lhs.as_ptr() as *const p1_user_written_three_way_Money);
+        let __rhs = (__rhs.as_ptr() as *const p1_user_written_three_way_Money);
+        return (unsafe {
+            p1_user_written_three_way_Money::operator_cmp(&raw const (*__lhs), __rhs)
+        });
+    }
+}
 const _: () = assert!(true, "std::three_way_comparable<Money>");
 pub unsafe fn test_2() {
     let mut small: p1_user_written_three_way_Money = p1_user_written_three_way_Money { cents: 150 };
     let mut large: p1_user_written_three_way_Money = p1_user_written_three_way_Money { cents: 900 };
     assert!(libcc2rs::is_lt(
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const small, &large,) })
+        (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const small, &large,) })
     ));
     assert!(libcc2rs::is_lt(
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const small, &large,) })
+        (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const small, &large,) })
     ));
     assert!(libcc2rs::is_gt(
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const large, &small,) })
+        (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const large, &small,) })
     ));
     assert!(libcc2rs::is_lteq(
         (unsafe {
             let _other: *const p1_user_written_three_way_Money = &small;
-            ThreeWayComparableUnsafe::three_way(&raw const small, _other)
+            p1_user_written_three_way_Money::operator_cmp(&raw const small, _other)
         })
     ));
     assert!(libcc2rs::is_gteq(
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const large, &small,) })
+        (unsafe { p1_user_written_three_way_Money::operator_cmp(&raw const large, &small,) })
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut three_way_calls_1)) == (5)));
     assert!(
         (unsafe {
             let _other: *const p1_user_written_three_way_Money = &small;
-            WeaklyEqualityComparableWithUnsafe::equal(&raw const small, _other)
+            p1_user_written_three_way_Money::operator_eq(&raw const small, _other)
         })
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut three_way_calls_1)) == (5)));
@@ -161,18 +364,20 @@ pub unsafe fn test_2() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    LessThanComparableUnsafe,
-    PartiallyOrderedWithUnsafe,
+    ConversionsUnsafe,
 )]
-#[three_way(ThreeWayComparableUnsafe::three_way)]
-#[derive(ConversionsUnsafe)]
 #[conversions(copy, move)]
 pub struct p1_weaker_category_Temperature {
     pub degrees: f64,
 }
-impl ThreeWayComparableUnsafe for p1_weaker_category_Temperature {
-    type Category = libcc2rs::PartialOrdering;
-    unsafe fn three_way(
+impl p1_weaker_category_Temperature {
+    pub unsafe fn operator_eq(
+        this: *const Self,
+        other: *const p1_weaker_category_Temperature,
+    ) -> bool {
+        return (((*this).degrees) == ((*other).degrees));
+    }
+    pub unsafe fn operator_cmp(
         this: *const Self,
         other: *const p1_weaker_category_Temperature,
     ) -> libcc2rs::PartialOrdering {
@@ -180,6 +385,102 @@ impl ThreeWayComparableUnsafe for p1_weaker_category_Temperature {
             &((*this).degrees),
             &((*other).degrees),
         ));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for p1_weaker_category_Temperature {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+        __rhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_weaker_category_Temperature);
+        let __rhs = (__rhs.as_ptr() as *const p1_weaker_category_Temperature);
+        return (unsafe {
+            p1_weaker_category_Temperature::operator_eq(&raw const (*__lhs), __rhs)
+        });
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+        __rhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_weaker_category_Temperature);
+        let __rhs = (__rhs.as_ptr() as *const p1_weaker_category_Temperature);
+        return !(unsafe {
+            p1_weaker_category_Temperature::operator_eq(&raw const (*__lhs), __rhs)
+        });
+    }
+}
+impl LessThanComparableUnsafe for p1_weaker_category_Temperature {
+    type Result = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+        __rhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+    ) -> Self::Result {
+        let __lhs = (__lhs.as_ptr() as *const p1_weaker_category_Temperature);
+        let __rhs = (__rhs.as_ptr() as *const p1_weaker_category_Temperature);
+        return libcc2rs::is_lt(
+            (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+}
+impl PartiallyOrderedWithUnsafe for p1_weaker_category_Temperature {
+    type LessResult = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+        __rhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+    ) -> Self::LessResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_weaker_category_Temperature);
+        let __rhs = (__rhs.as_ptr() as *const p1_weaker_category_Temperature);
+        return libcc2rs::is_lt(
+            (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __lhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+        __rhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+    ) -> Self::GreaterResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_weaker_category_Temperature);
+        let __rhs = (__rhs.as_ptr() as *const p1_weaker_category_Temperature);
+        return libcc2rs::is_gt(
+            (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+        __rhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_weaker_category_Temperature);
+        let __rhs = (__rhs.as_ptr() as *const p1_weaker_category_Temperature);
+        return libcc2rs::is_lteq(
+            (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+        __rhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_weaker_category_Temperature);
+        let __rhs = (__rhs.as_ptr() as *const p1_weaker_category_Temperature);
+        return libcc2rs::is_gteq(
+            (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs) }),
+        );
+    }
+}
+impl ThreeWayComparableUnsafe for p1_weaker_category_Temperature {
+    type Category = libcc2rs::PartialOrdering;
+    unsafe fn three_way(
+        __lhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+        __rhs: LvalueRefUnsafe<Const<p1_weaker_category_Temperature>>,
+    ) -> Self::Category {
+        let __lhs = (__lhs.as_ptr() as *const p1_weaker_category_Temperature);
+        let __rhs = (__rhs.as_ptr() as *const p1_weaker_category_Temperature);
+        return (unsafe {
+            p1_weaker_category_Temperature::operator_cmp(&raw const (*__lhs), __rhs)
+        });
     }
 }
 const _: () = assert!(true, "std::three_way_comparable<Temperature>");
@@ -193,13 +494,13 @@ pub unsafe fn test_3() {
     let mut warm: p1_weaker_category_Temperature =
         p1_weaker_category_Temperature { degrees: 21.5_f64 };
     let mut order: libcc2rs::PartialOrdering =
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const cold, &warm) });
+        (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const cold, &warm) });
     assert!(libcc2rs::is_lt(order));
     assert!(libcc2rs::is_lt(
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const cold, &warm,) })
+        (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const cold, &warm,) })
     ));
     assert!(libcc2rs::is_gteq(
-        (unsafe { ThreeWayComparableUnsafe::three_way(&raw const warm, &cold,) })
+        (unsafe { p1_weaker_category_Temperature::operator_cmp(&raw const warm, &cold,) })
     ));
 }
 #[repr(C)]
@@ -212,11 +513,8 @@ pub unsafe fn test_3() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    LessThanComparableUnsafe,
-    PartiallyOrderedWithUnsafe,
+    ConversionsUnsafe,
 )]
-#[three_way(p1_three_way_without_equality_Rank::operator_cmp)]
-#[derive(ConversionsUnsafe)]
 #[conversions(copy, move)]
 pub struct p1_three_way_without_equality_Rank {
     pub value: i32,
@@ -230,6 +528,75 @@ impl p1_three_way_without_equality_Rank {
             &((*this).value),
             &((*other).value),
         ));
+    }
+}
+impl LessThanComparableUnsafe for p1_three_way_without_equality_Rank {
+    type Result = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p1_three_way_without_equality_Rank>>,
+        __rhs: LvalueRefUnsafe<Const<p1_three_way_without_equality_Rank>>,
+    ) -> Self::Result {
+        let __lhs = (__lhs.as_ptr() as *const p1_three_way_without_equality_Rank);
+        let __rhs = (__rhs.as_ptr() as *const p1_three_way_without_equality_Rank);
+        return libcc2rs::is_lt(
+            (unsafe {
+                p1_three_way_without_equality_Rank::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+}
+impl PartiallyOrderedWithUnsafe for p1_three_way_without_equality_Rank {
+    type LessResult = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p1_three_way_without_equality_Rank>>,
+        __rhs: LvalueRefUnsafe<Const<p1_three_way_without_equality_Rank>>,
+    ) -> Self::LessResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_three_way_without_equality_Rank);
+        let __rhs = (__rhs.as_ptr() as *const p1_three_way_without_equality_Rank);
+        return libcc2rs::is_lt(
+            (unsafe {
+                p1_three_way_without_equality_Rank::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __lhs: LvalueRefUnsafe<Const<p1_three_way_without_equality_Rank>>,
+        __rhs: LvalueRefUnsafe<Const<p1_three_way_without_equality_Rank>>,
+    ) -> Self::GreaterResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_three_way_without_equality_Rank);
+        let __rhs = (__rhs.as_ptr() as *const p1_three_way_without_equality_Rank);
+        return libcc2rs::is_gt(
+            (unsafe {
+                p1_three_way_without_equality_Rank::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_three_way_without_equality_Rank>>,
+        __rhs: LvalueRefUnsafe<Const<p1_three_way_without_equality_Rank>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_three_way_without_equality_Rank);
+        let __rhs = (__rhs.as_ptr() as *const p1_three_way_without_equality_Rank);
+        return libcc2rs::is_lteq(
+            (unsafe {
+                p1_three_way_without_equality_Rank::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        );
+    }
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_three_way_without_equality_Rank>>,
+        __rhs: LvalueRefUnsafe<Const<p1_three_way_without_equality_Rank>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_three_way_without_equality_Rank);
+        let __rhs = (__rhs.as_ptr() as *const p1_three_way_without_equality_Rank);
+        return libcc2rs::is_gteq(
+            (unsafe {
+                p1_three_way_without_equality_Rank::operator_cmp(&raw const (*__lhs), __rhs)
+            }),
+        );
     }
 }
 const _: () = assert!(!(false), "!std::three_way_comparable<Rank>");
@@ -260,21 +627,6 @@ unsafe fn main_0() -> i32 {
     (unsafe { test_3() });
     (unsafe { test_4() });
     return 0;
-}
-impl WeaklyEqualityComparableWithUnsafe for p1_defaulted_three_way_Version {
-    unsafe fn equal(this: *const Self, _a0: *const p1_defaulted_three_way_Version) -> bool {
-        return (((*this).major) == ((*_a0).major)) && (((*this).minor) == ((*_a0).minor));
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for p1_user_written_three_way_Money {
-    unsafe fn equal(this: *const Self, other: *const p1_user_written_three_way_Money) -> bool {
-        return (((*this).cents) == ((*other).cents));
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for p1_weaker_category_Temperature {
-    unsafe fn equal(this: *const Self, other: *const p1_weaker_category_Temperature) -> bool {
-        return (((*this).degrees) == ((*other).degrees));
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const three_way_calls_1);

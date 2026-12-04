@@ -59,6 +59,82 @@ impl p2_implicit_conversion_function_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
+impl WeaklyEqualityComparableWithUnsafe for p2_implicit_conversion_function_Ratio {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        return ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            == (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        return ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            != (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+}
+impl LessThanComparableUnsafe for p2_implicit_conversion_function_Ratio {
+    type Result = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::Result {
+        let __lhs = (__lhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        return ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            < (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+}
+impl PartiallyOrderedWithUnsafe for p2_implicit_conversion_function_Ratio {
+    type LessResult = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::LessResult {
+        let __lhs = (__lhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        return ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            < (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __lhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::GreaterResult {
+        let __lhs = (__lhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        return ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            > (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __lhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        return ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            <= (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+        return ((unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__lhs)) })
+            >= (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+}
 pub unsafe fn test_1() {
     let mut ratio: p2_implicit_conversion_function_Ratio = p2_implicit_conversion_function_Ratio {
         numerator: 9,

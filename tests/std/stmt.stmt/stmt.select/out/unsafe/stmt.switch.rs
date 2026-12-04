@@ -92,6 +92,175 @@ impl DestructibleUnsafe for p2_condition_variable_lives_for_whole_statement_Conv
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
     }
 }
+impl WeaklyEqualityComparableWithUnsafe
+    for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+        __rhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        let __rhs = (__rhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        return ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) == (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }));
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+        __rhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        let __rhs = (__rhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        return ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) != (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }));
+    }
+}
+impl LessThanComparableUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
+    type Result = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+        __rhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+    ) -> Self::Result {
+        let __lhs = (__lhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        let __rhs = (__rhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        return ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) < (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }));
+    }
+}
+impl PartiallyOrderedWithUnsafe for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
+    type LessResult = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+        __rhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+    ) -> Self::LessResult {
+        let __lhs = (__lhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        let __rhs = (__rhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        return ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) < (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }));
+    }
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __lhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+        __rhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+    ) -> Self::GreaterResult {
+        let __lhs = (__lhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        let __rhs = (__rhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        return ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) > (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }));
+    }
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __lhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+        __rhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+    ) -> Self::LessEqualResult {
+        let __lhs = (__lhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        let __rhs = (__rhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        return ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) <= (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }));
+    }
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __lhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+        __rhs: LvalueRefUnsafe<
+            Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>,
+        >,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = (__lhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        let __rhs = (__rhs.as_ptr()
+            as *const p2_condition_variable_lives_for_whole_statement_ConvertsToInt);
+        return ((unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__lhs),
+            )
+        }) >= (unsafe {
+            p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                &raw const (*__rhs),
+            )
+        }));
+    }
+}
 pub unsafe fn test_7() {
     {
         let mut selector: p2_condition_variable_lives_for_whole_statement_ConvertsToInt =

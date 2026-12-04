@@ -23,13 +23,95 @@ pub struct S {
     pub v: i32,
 }
 impl S {
+    pub unsafe fn operator_eq(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) == ((*o).v));
+    }
+    pub unsafe fn operator_ne(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) != ((*o).v));
+    }
+    pub unsafe fn operator_lt_3(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) < ((*o).v));
+    }
+    pub unsafe fn operator_gt(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) > ((*o).v));
+    }
+    pub unsafe fn operator_le(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) <= ((*o).v));
+    }
+    pub unsafe fn operator_ge(this: *const Self, o: *const S) -> bool {
+        return (((*this).v) >= ((*o).v));
+    }
     pub unsafe fn operator_lt_7(this: *const Self, mut o: i32) -> bool {
         return (((*this).v) < (o));
     }
 }
+impl WeaklyEqualityComparableWithUnsafe for S {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return (unsafe { S::operator_eq(&raw const (*__lhs), __rhs) });
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return (unsafe { S::operator_ne(&raw const (*__lhs), __rhs) });
+    }
+}
 impl LessThanComparableUnsafe for S {
-    unsafe fn less(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) < ((*o).v));
+    type Result = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::Result {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return (unsafe { S::operator_lt_3(&raw const (*__lhs), __rhs) });
+    }
+}
+impl PartiallyOrderedWithUnsafe for S {
+    type LessResult = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::LessResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return (unsafe { S::operator_lt_3(&raw const (*__lhs), __rhs) });
+    }
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::GreaterResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return (unsafe { S::operator_gt(&raw const (*__lhs), __rhs) });
+    }
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return (unsafe { S::operator_le(&raw const (*__lhs), __rhs) });
+    }
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return (unsafe { S::operator_ge(&raw const (*__lhs), __rhs) });
     }
 }
 pub fn main() {
@@ -42,36 +124,14 @@ unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 1 };
     let mut b: S = S { v: 2 };
     let mut c: S = S { v: 1 };
-    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const a, &c,) }));
-    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::not_equal(&raw const a, &b,) }));
-    assert!((unsafe { LessThanComparableUnsafe::less(&raw const a, &b,) }));
-    assert!((unsafe { PartiallyOrderedWithUnsafe::greater(&raw const b, &a,) }));
-    assert!((unsafe { PartiallyOrderedWithUnsafe::less_equal(&raw const a, &c,) }));
-    assert!((unsafe { PartiallyOrderedWithUnsafe::greater_equal(&raw const a, &c,) }));
-    assert!(!(unsafe { LessThanComparableUnsafe::less(&raw const b, &a,) }));
+    assert!((unsafe { S::operator_eq(&raw const a, &c,) }));
+    assert!((unsafe { S::operator_ne(&raw const a, &b,) }));
+    assert!((unsafe { S::operator_lt_3(&raw const a, &b,) }));
+    assert!((unsafe { S::operator_gt(&raw const b, &a,) }));
+    assert!((unsafe { S::operator_le(&raw const a, &c,) }));
+    assert!((unsafe { S::operator_ge(&raw const a, &c,) }));
+    assert!(!(unsafe { S::operator_lt_3(&raw const b, &a,) }));
     assert!((unsafe { S::operator_lt_7(&raw const a, 5,) }));
     return 0;
-}
-impl PartiallyOrderedWithUnsafe for S {
-    unsafe fn greater(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) > ((*o).v));
-    }
-    unsafe fn less_equal(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) <= ((*o).v));
-    }
-    unsafe fn greater_equal(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) >= ((*o).v));
-    }
-    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
-        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for S {
-    unsafe fn equal(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) == ((*o).v));
-    }
-    unsafe fn not_equal(this: *const Self, o: *const S) -> bool {
-        return (((*this).v) != ((*o).v));
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

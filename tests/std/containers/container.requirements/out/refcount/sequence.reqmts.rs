@@ -31,6 +31,82 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return this.with(|__s| __s.num);
     }
 }
+impl WeaklyEqualityComparableWith for p38_insert_range_by_conversion_function_Ratio {
+    type EqualResult = bool;
+    fn equal(
+        __lhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) }
+            == { ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) }) });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(
+        __lhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) }
+            != { ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) }) });
+    }
+}
+impl LessThanComparable for p38_insert_range_by_conversion_function_Ratio {
+    type Result = bool;
+    fn less(
+        __lhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) }
+            < { ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) }) });
+    }
+}
+impl PartiallyOrderedWith for p38_insert_range_by_conversion_function_Ratio {
+    type LessResult = bool;
+    fn less(
+        __lhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> Self::LessResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) }
+            < { ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) }) });
+    }
+    type GreaterResult = bool;
+    fn greater(
+        __lhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> Self::GreaterResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) }
+            > { ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) }) });
+    }
+    type LessEqualResult = bool;
+    fn less_equal(
+        __lhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) }
+            <= { ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) }) });
+    }
+    type GreaterEqualResult = bool;
+    fn greater_equal(
+        __lhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p38_insert_range_by_conversion_function_Ratio>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__lhs).clone()) }) }
+            >= { ({ p38_insert_range_by_conversion_function_Ratio::to_i32((__rhs).clone()) }) });
+    }
+}
 pub fn test_0() {
     let ratios: Value<Box<[p38_insert_range_by_conversion_function_Ratio]>> =
         Rc::new(RefCell::new(Box::new([
@@ -46,10 +122,16 @@ pub fn test_0() {
             Rc::new(RefCell::new(ratios.decay()));
         let __last: Value<Ptr<p38_insert_range_by_conversion_function_Ratio>> =
             Rc::new(RefCell::new(ratios.decay().offset((2) as isize)));
-        while <Ptr<p38_insert_range_by_conversion_function_Ratio>>::not_equal(
-            __it.as_pointer(),
-            __last.as_pointer(),
-        ) {
+        while ConvertibleTo::<bool>::convert_value(<Ptr<
+            p38_insert_range_by_conversion_function_Ratio,
+        >>::not_equal(
+            LvalueRef::<Const<Ptr<p38_insert_range_by_conversion_function_Ratio>>>::bind(
+                __it.as_pointer(),
+            ),
+            LvalueRef::<Const<Ptr<p38_insert_range_by_conversion_function_Ratio>>>::bind(
+                __last.as_pointer(),
+            ),
+        )) {
             let __i = temp_vec.borrow().len();
             temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -114,10 +196,16 @@ pub fn test_1() {
             Rc::new(RefCell::new(levels.decay()));
         let __last: Value<Ptr<p38_insert_range_best_conversion_function_Level>> =
             Rc::new(RefCell::new(levels.decay().offset((2) as isize)));
-        while <Ptr<p38_insert_range_best_conversion_function_Level>>::not_equal(
-            __it.as_pointer(),
-            __last.as_pointer(),
-        ) {
+        while ConvertibleTo::<bool>::convert_value(<Ptr<
+            p38_insert_range_best_conversion_function_Level,
+        >>::not_equal(
+            LvalueRef::<Const<Ptr<p38_insert_range_best_conversion_function_Level>>>::bind(
+                __it.as_pointer(),
+            ),
+            LvalueRef::<Const<Ptr<p38_insert_range_best_conversion_function_Level>>>::bind(
+                __last.as_pointer(),
+            ),
+        )) {
             let __i = temp_vec.borrow().len();
             temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(

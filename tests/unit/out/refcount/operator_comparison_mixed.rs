@@ -45,6 +45,90 @@ impl S {
         return ({ this.with(|__s| __s.v) } >= { (((o.read()) as i32) - (('0' as i8) as i32)) });
     }
 }
+impl WeaklyEqualityComparableWith<i32> for S {
+    type EqualResult = bool;
+    fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<i32>>) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_eq((__lhs).clone(), (__rhs.read())) });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<i32>>) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_ne((__lhs).clone(), (__rhs.read())) });
+    }
+}
+impl WeaklyEqualityComparableWith<S> for i32 {
+    type EqualResult = bool;
+    fn equal(__lhs: LvalueRef<Const<i32>>, __rhs: LvalueRef<Const<S>>) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ operator_eq_0((__lhs.read()), (__rhs).clone()) });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(__lhs: LvalueRef<Const<i32>>, __rhs: LvalueRef<Const<S>>) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ operator_ne_1((__lhs.read()), (__rhs).clone()) });
+    }
+}
+impl WeaklyEqualityComparableWith<f64> for S {
+    type EqualResult = bool;
+    fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<f64>>) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_eq((__lhs).clone(), ((__rhs.read()) as i32)) });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<f64>>) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_ne((__lhs).clone(), ((__rhs.read()) as i32)) });
+    }
+}
+impl WeaklyEqualityComparableWith<S> for f64 {
+    type EqualResult = bool;
+    fn equal(__lhs: LvalueRef<Const<f64>>, __rhs: LvalueRef<Const<S>>) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ operator_eq_0(((__lhs.read()) as i32), (__rhs).clone()) });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(__lhs: LvalueRef<Const<f64>>, __rhs: LvalueRef<Const<S>>) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ operator_ne_1(((__lhs.read()) as i32), (__rhs).clone()) });
+    }
+}
+impl WeaklyEqualityComparableWith<i64> for S {
+    type EqualResult = bool;
+    fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<i64>>) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_eq((__lhs).clone(), ((__rhs.read()) as i32)) });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<i64>>) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_ne((__lhs).clone(), ((__rhs.read()) as i32)) });
+    }
+}
+impl WeaklyEqualityComparableWith<S> for i64 {
+    type EqualResult = bool;
+    fn equal(__lhs: LvalueRef<Const<i64>>, __rhs: LvalueRef<Const<S>>) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ operator_eq_0(((__lhs.read()) as i32), (__rhs).clone()) });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(__lhs: LvalueRef<Const<i64>>, __rhs: LvalueRef<Const<S>>) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ operator_ne_1(((__lhs.read()) as i32), (__rhs).clone()) });
+    }
+}
 pub fn operator_eq_0(mut a: i32, b: Ptr<S>) -> bool {
     return ({ a } == { b.with(|__s| __s.v) });
 }

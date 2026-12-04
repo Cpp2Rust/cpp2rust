@@ -24,15 +24,42 @@ pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
 pub struct p1_3_not_equal_Meters {
     pub value: i32,
 }
+impl p1_3_not_equal_Meters {
+    pub unsafe fn operator_eq(this: *const Self, other: *const p1_3_not_equal_Meters) -> bool {
+        return (((*this).value) == ((*other).value));
+    }
+    pub unsafe fn operator_ne(this: *const Self, other: *const p1_3_not_equal_Meters) -> bool {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)).prefix_inc();
+        return (((*this).value) != ((*other).value));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe for p1_3_not_equal_Meters {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<p1_3_not_equal_Meters>>,
+        __rhs: LvalueRefUnsafe<Const<p1_3_not_equal_Meters>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_3_not_equal_Meters);
+        let __rhs = (__rhs.as_ptr() as *const p1_3_not_equal_Meters);
+        return (unsafe { p1_3_not_equal_Meters::operator_eq(&raw const (*__lhs), __rhs) });
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_3_not_equal_Meters>>,
+        __rhs: LvalueRefUnsafe<Const<p1_3_not_equal_Meters>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_3_not_equal_Meters);
+        let __rhs = (__rhs.as_ptr() as *const p1_3_not_equal_Meters);
+        return (unsafe { p1_3_not_equal_Meters::operator_ne(&raw const (*__lhs), __rhs) });
+    }
+}
 pub unsafe fn test_1() {
     let mut three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut also_three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut four: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 4 };
-    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::equal(&raw const three, &also_three,) }));
-    assert!(
-        !(unsafe { WeaklyEqualityComparableWithUnsafe::not_equal(&raw const three, &also_three,) })
-    );
-    assert!((unsafe { WeaklyEqualityComparableWithUnsafe::not_equal(&raw const three, &four,) }));
+    assert!((unsafe { p1_3_not_equal_Meters::operator_eq(&raw const three, &also_three,) }));
+    assert!(!(unsafe { p1_3_not_equal_Meters::operator_ne(&raw const three, &also_three,) }));
+    assert!((unsafe { p1_3_not_equal_Meters::operator_ne(&raw const three, &four,) }));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)) == (2)));
 }
 #[repr(C)]
@@ -51,30 +78,79 @@ pub unsafe fn test_1() {
 pub struct p1_2_reversed_operands_Meters {
     pub value: i32,
 }
+impl p1_2_reversed_operands_Meters {
+    pub unsafe fn operator_eq(this: *const Self, other: *const i32) -> bool {
+        return (((*this).value) == (*other));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe<i32> for p1_2_reversed_operands_Meters {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<p1_2_reversed_operands_Meters>>,
+        __rhs: LvalueRefUnsafe<Const<i32>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_2_reversed_operands_Meters);
+        let __rhs = (__rhs.as_ptr() as *const i32);
+        return (unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__lhs), __rhs) });
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_2_reversed_operands_Meters>>,
+        __rhs: LvalueRefUnsafe<Const<i32>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_2_reversed_operands_Meters);
+        let __rhs = (__rhs.as_ptr() as *const i32);
+        return !(unsafe {
+            p1_2_reversed_operands_Meters::operator_eq(&raw const (*__lhs), __rhs)
+        });
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe<p1_2_reversed_operands_Meters> for i32 {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<i32>>,
+        __rhs: LvalueRefUnsafe<Const<p1_2_reversed_operands_Meters>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const i32);
+        let __rhs = (__rhs.as_ptr() as *const p1_2_reversed_operands_Meters);
+        return (unsafe { p1_2_reversed_operands_Meters::operator_eq(&raw const (*__rhs), __lhs) });
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<i32>>,
+        __rhs: LvalueRefUnsafe<Const<p1_2_reversed_operands_Meters>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const i32);
+        let __rhs = (__rhs.as_ptr() as *const p1_2_reversed_operands_Meters);
+        return !(unsafe {
+            p1_2_reversed_operands_Meters::operator_eq(&raw const (*__rhs), __lhs)
+        });
+    }
+}
 pub unsafe fn test_2() {
     let mut three: p1_2_reversed_operands_Meters = p1_2_reversed_operands_Meters { value: 3 };
     assert!(
         (unsafe {
             let mut _other: i32 = 3;
-            WeaklyEqualityComparableWithUnsafe::equal(&raw const three, &mut _other)
+            p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut _other)
         })
     );
     assert!(
         (unsafe {
             let mut _other: i32 = 3;
-            WeaklyEqualityComparableWithUnsafe::equal(&raw const three, &mut _other)
+            p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut _other)
         })
     );
     assert!(
         !(unsafe {
             let mut _other: i32 = 4;
-            WeaklyEqualityComparableWithUnsafe::equal(&raw const three, &mut _other)
+            p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut _other)
         })
     );
     assert!(
         !(unsafe {
             let mut _other: i32 = 4;
-            WeaklyEqualityComparableWithUnsafe::equal(&raw const three, &mut _other)
+            p1_2_reversed_operands_Meters::operator_eq(&raw const three, &mut _other)
         })
     );
 }
@@ -94,6 +170,51 @@ pub unsafe fn test_2() {
 pub struct p1_different_types_Meters {
     pub value: i32,
 }
+impl p1_different_types_Meters {
+    pub unsafe fn operator_eq(this: *const Self, other: *const i32) -> bool {
+        return (((*this).value) == (*other));
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe<i32> for p1_different_types_Meters {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<p1_different_types_Meters>>,
+        __rhs: LvalueRefUnsafe<Const<i32>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_different_types_Meters);
+        let __rhs = (__rhs.as_ptr() as *const i32);
+        return (unsafe { p1_different_types_Meters::operator_eq(&raw const (*__lhs), __rhs) });
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_different_types_Meters>>,
+        __rhs: LvalueRefUnsafe<Const<i32>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_different_types_Meters);
+        let __rhs = (__rhs.as_ptr() as *const i32);
+        return !(unsafe { p1_different_types_Meters::operator_eq(&raw const (*__lhs), __rhs) });
+    }
+}
+impl WeaklyEqualityComparableWithUnsafe<p1_different_types_Meters> for i32 {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<i32>>,
+        __rhs: LvalueRefUnsafe<Const<p1_different_types_Meters>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const i32);
+        let __rhs = (__rhs.as_ptr() as *const p1_different_types_Meters);
+        return (unsafe { p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs) });
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<i32>>,
+        __rhs: LvalueRefUnsafe<Const<p1_different_types_Meters>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const i32);
+        let __rhs = (__rhs.as_ptr() as *const p1_different_types_Meters);
+        return !(unsafe { p1_different_types_Meters::operator_eq(&raw const (*__rhs), __lhs) });
+    }
+}
 pub unsafe fn test_3() {
     let mut lengths: Vec<p1_different_types_Meters> = Vec::from([
         p1_different_types_Meters { value: 1 },
@@ -104,31 +225,67 @@ pub unsafe fn test_3() {
         let mut __tmp_0 = { lengths.begin() };
         let mut __tmp_1 = { lengths.end() };
         let mut __it = (__tmp_0).clone();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1)
-            && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &2)
-        {
+        while ConvertibleToUnsafe::<bool>::convert_value(<UnsafeRandomAccessIterator<
+            p1_different_types_Meters,
+        >>::not_equal(
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
+                &raw const __it,
+            ),
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
+                &raw const __tmp_1,
+            ),
+        )) && !ConvertibleToUnsafe::<bool>::convert_value(<p1_different_types_Meters>::equal(
+            LvalueRefUnsafe::<Const<p1_different_types_Meters>>::bind(__it.iter_deref()),
+            LvalueRefUnsafe::<Const<i32>>::bind(&raw const 2),
+        )) {
             __it.iter_inc();
         }
         __it
     };
-    assert!(WeaklyEqualityComparableWithUnsafe::not_equal(
-        &found,
-        &lengths.end()
+    assert!(ConvertibleToUnsafe::<bool>::convert_value(
+        WeaklyEqualityComparableWithUnsafe::not_equal(
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
+                &raw const found
+            ),
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
+                &raw const lengths.end()
+            ),
+        )
     ));
     assert!((((*found.iter_deref()).value) == (2)));
-    assert!(WeaklyEqualityComparableWithUnsafe::equal(
-        &{
-            let mut __tmp_2 = { lengths.begin() };
-            let mut __tmp_3 = { lengths.end() };
-            let mut __it = (__tmp_2).clone();
-            while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_3)
-                && !WeaklyEqualityComparableWithUnsafe::equal(&*__it.iter_deref(), &7)
-            {
-                __it.iter_inc();
-            }
-            __it
-        },
-        &lengths.end()
+    assert!(ConvertibleToUnsafe::<bool>::convert_value(
+        WeaklyEqualityComparableWithUnsafe::equal(
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
+                &raw const {
+                    let mut __tmp_2 = { lengths.begin() };
+                    let mut __tmp_3 = { lengths.end() };
+                    let mut __it = (__tmp_2).clone();
+                    while ConvertibleToUnsafe::<bool>::convert_value(<UnsafeRandomAccessIterator<
+                        p1_different_types_Meters,
+                    >>::not_equal(
+                        LvalueRefUnsafe::<
+                            Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>,
+                        >::bind(&raw const __it),
+                        LvalueRefUnsafe::<
+                            Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>,
+                        >::bind(&raw const __tmp_3),
+                    )) && !ConvertibleToUnsafe::<bool>::convert_value(
+                        <p1_different_types_Meters>::equal(
+                            LvalueRefUnsafe::<Const<p1_different_types_Meters>>::bind(
+                                __it.iter_deref(),
+                            ),
+                            LvalueRefUnsafe::<Const<i32>>::bind(&raw const 7),
+                        ),
+                    ) {
+                        __it.iter_inc();
+                    }
+                    __it
+                }
+            ),
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
+                &raw const lengths.end()
+            ),
+        )
     ));
 }
 pub fn main() {
@@ -142,35 +299,6 @@ unsafe fn main_0() -> i32 {
     (unsafe { test_2() });
     (unsafe { test_3() });
     return 0;
-}
-impl WeaklyEqualityComparableWithUnsafe for p1_3_not_equal_Meters {
-    unsafe fn equal(this: *const Self, other: *const p1_3_not_equal_Meters) -> bool {
-        return (((*this).value) == ((*other).value));
-    }
-    unsafe fn not_equal(this: *const Self, other: *const p1_3_not_equal_Meters) -> bool {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)).prefix_inc();
-        return (((*this).value) != ((*other).value));
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe<i32> for p1_2_reversed_operands_Meters {
-    unsafe fn equal(this: *const Self, other: *const i32) -> bool {
-        return (((*this).value) == (*other));
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe<i32> for p1_different_types_Meters {
-    unsafe fn equal(this: *const Self, other: *const i32) -> bool {
-        return (((*this).value) == (*other));
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe<p1_2_reversed_operands_Meters> for i32 {
-    unsafe fn equal(lhs: *const Self, rhs: *const p1_2_reversed_operands_Meters) -> bool {
-        <p1_2_reversed_operands_Meters as WeaklyEqualityComparableWithUnsafe<i32>>::equal(rhs, lhs)
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe<p1_different_types_Meters> for i32 {
-    unsafe fn equal(lhs: *const Self, rhs: *const p1_different_types_Meters) -> bool {
-        <p1_different_types_Meters as WeaklyEqualityComparableWithUnsafe<i32>>::equal(rhs, lhs)
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const not_equal_calls_0);

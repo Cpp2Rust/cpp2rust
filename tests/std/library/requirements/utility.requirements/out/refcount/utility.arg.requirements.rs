@@ -30,12 +30,25 @@ pub struct table29_member_operator_Version {
     #[offset(4)]
     pub minor: i32,
 }
-impl LessThanComparable for table29_member_operator_Version {
-    fn less(this: Ptr<Self>, other: Ptr<table29_member_operator_Version>) -> bool {
+impl table29_member_operator_Version {
+    pub fn operator_lt(this: Ptr<Self>, other: Ptr<table29_member_operator_Version>) -> bool {
         (*less_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.major) } < { other.with(|__s| __s.major) })
             || (({ this.with(|__s| __s.major) } == { other.with(|__s| __s.major) })
                 && ({ this.with(|__s| __s.minor) } < { other.with(|__s| __s.minor) }));
+    }
+}
+impl LessThanComparable for table29_member_operator_Version {
+    type Result = bool;
+    fn less(
+        __lhs: LvalueRef<Const<table29_member_operator_Version>>,
+        __rhs: LvalueRef<Const<table29_member_operator_Version>>,
+    ) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            table29_member_operator_Version::operator_lt((__lhs).clone(), (__rhs).clone())
+        });
     }
 }
 pub fn test_1() {
@@ -50,10 +63,14 @@ pub fn test_1() {
             minor: 0,
         }));
     assert!(
-        (if LessThanComparable::less(
-            old_version.as_pointer().clone(),
-            new_version.as_pointer().clone()
-        ) {
+        (if ConvertibleTo::<bool>::convert_value(<table29_member_operator_Version>::less(
+            LvalueRef::<Const<table29_member_operator_Version>>::bind(
+                old_version.as_pointer().clone()
+            ),
+            LvalueRef::<Const<table29_member_operator_Version>>::bind(
+                new_version.as_pointer().clone()
+            )
+        )) {
             new_version.as_pointer()
         } else {
             old_version.as_pointer()
@@ -62,10 +79,14 @@ pub fn test_1() {
             == 2)
     );
     assert!(
-        (if LessThanComparable::less(
-            new_version.as_pointer().clone(),
-            old_version.as_pointer().clone()
-        ) {
+        (if ConvertibleTo::<bool>::convert_value(<table29_member_operator_Version>::less(
+            LvalueRef::<Const<table29_member_operator_Version>>::bind(
+                new_version.as_pointer().clone()
+            ),
+            LvalueRef::<Const<table29_member_operator_Version>>::bind(
+                old_version.as_pointer().clone()
+            )
+        )) {
             new_version.as_pointer()
         } else {
             old_version.as_pointer()
@@ -105,16 +126,37 @@ pub fn test_1() {
             let __last: Value<RandomAccessIterator<table29_member_operator_Version>> =
                 Rc::new(RefCell::new(versions.decay().end()));
             let mut __best = __it.borrow().clone();
-            if <RandomAccessIterator<table29_member_operator_Version>>::not_equal(
-                __it.as_pointer(),
-                __last.as_pointer(),
-            ) {
-                __it.borrow_mut().iter_inc();
-                while <RandomAccessIterator<table29_member_operator_Version>>::not_equal(
+            if ConvertibleTo::<bool>::convert_value(<RandomAccessIterator<
+                table29_member_operator_Version,
+            >>::not_equal(
+                LvalueRef::<Const<RandomAccessIterator<table29_member_operator_Version>>>::bind(
                     __it.as_pointer(),
+                ),
+                LvalueRef::<Const<RandomAccessIterator<table29_member_operator_Version>>>::bind(
                     __last.as_pointer(),
-                ) {
-                    if LessThanComparable::less(__best.iter_deref(), __it.borrow().iter_deref()) {
+                ),
+            )) {
+                __it.borrow_mut().iter_inc();
+                while ConvertibleTo::<bool>::convert_value(<RandomAccessIterator<
+                    table29_member_operator_Version,
+                >>::not_equal(
+                    LvalueRef::<Const<RandomAccessIterator<table29_member_operator_Version>>>::bind(
+                        __it.as_pointer(),
+                    ),
+                    LvalueRef::<Const<RandomAccessIterator<table29_member_operator_Version>>>::bind(
+                        __last.as_pointer(),
+                    ),
+                )) {
+                    if ConvertibleTo::<bool>::convert_value(
+                        <table29_member_operator_Version>::less(
+                            LvalueRef::<Const<table29_member_operator_Version>>::bind(
+                                __best.iter_deref(),
+                            ),
+                            LvalueRef::<Const<table29_member_operator_Version>>::bind(
+                                __it.borrow().iter_deref(),
+                            ),
+                        ),
+                    ) {
                         __best = __it.borrow().clone();
                     }
                     __it.borrow_mut().iter_inc();
@@ -194,6 +236,21 @@ impl table29_other_operator_shapes_Weight {
         return (this.with(|__s| __s.grams) < other.grams);
     }
 }
+impl LessThanComparable for table29_other_operator_shapes_Weight {
+    type Result = bool;
+    fn less(
+        __lhs: LvalueRef<Const<table29_other_operator_shapes_Weight>>,
+        __rhs: LvalueRef<Const<table29_other_operator_shapes_Weight>>,
+    ) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            table29_other_operator_shapes_Weight::operator_lt((__lhs).clone(), {
+                (*__rhs.upgrade().deref())
+            })
+        });
+    }
+}
 #[derive(
     Copy,
     Clone,
@@ -214,12 +271,21 @@ pub struct table29_other_operator_shapes_Height {
     pub millimeters: i32,
 }
 impl LessThanComparable for table29_other_operator_shapes_Height {
+    type Result = bool;
     fn less(
-        lhs: Ptr<table29_other_operator_shapes_Height>,
-        rhs: Ptr<table29_other_operator_shapes_Height>,
-    ) -> bool {
-        return ({ lhs.with(|__s| __s.millimeters) } < { rhs.with(|__s| __s.millimeters) });
+        __lhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
+        __rhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
+    ) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ operator_lt_2((__lhs).clone(), (__rhs).clone()) });
     }
+}
+pub fn operator_lt_2(
+    lhs: Ptr<table29_other_operator_shapes_Height>,
+    rhs: Ptr<table29_other_operator_shapes_Height>,
+) -> bool {
+    return ({ lhs.with(|__s| __s.millimeters) } < { rhs.with(|__s| __s.millimeters) });
 }
 #[derive(
     Copy,
@@ -232,11 +298,8 @@ impl LessThanComparable for table29_other_operator_shapes_Height {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    LessThanComparable,
-    PartiallyOrderedWith,
+    Conversions,
 )]
-#[three_way(table29_other_operator_shapes_Depth::operator_cmp)]
-#[derive(Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Depth {
@@ -254,7 +317,76 @@ impl table29_other_operator_shapes_Depth {
         ));
     }
 }
-pub fn test_2() {
+impl LessThanComparable for table29_other_operator_shapes_Depth {
+    type Result = bool;
+    fn less(
+        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+    ) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return libcc2rs::is_lt(
+            ({
+                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
+            }),
+        );
+    }
+}
+impl PartiallyOrderedWith for table29_other_operator_shapes_Depth {
+    type LessResult = bool;
+    fn less(
+        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+    ) -> Self::LessResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return libcc2rs::is_lt(
+            ({
+                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
+            }),
+        );
+    }
+    type GreaterResult = bool;
+    fn greater(
+        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+    ) -> Self::GreaterResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return libcc2rs::is_gt(
+            ({
+                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
+            }),
+        );
+    }
+    type LessEqualResult = bool;
+    fn less_equal(
+        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return libcc2rs::is_lteq(
+            ({
+                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
+            }),
+        );
+    }
+    type GreaterEqualResult = bool;
+    fn greater_equal(
+        __lhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+        __rhs: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return libcc2rs::is_gteq(
+            ({
+                table29_other_operator_shapes_Depth::operator_cmp((__lhs).clone(), (__rhs).clone())
+            }),
+        );
+    }
+}
+pub fn test_3() {
     assert!(
         ({
             let __tmp_5: Value<table29_other_operator_shapes_Weight> =
@@ -265,10 +397,14 @@ pub fn test_2() {
                 Rc::new(RefCell::new(table29_other_operator_shapes_Weight {
                     grams: 5,
                 }));
-            if LessThanComparable::less(
-                (__tmp_5.as_pointer()).clone(),
-                (__tmp_6.as_pointer()).clone(),
-            ) {
+            if ConvertibleTo::<bool>::convert_value(<table29_other_operator_shapes_Weight>::less(
+                LvalueRef::<Const<table29_other_operator_shapes_Weight>>::bind(
+                    (__tmp_5.as_pointer()).clone(),
+                ),
+                LvalueRef::<Const<table29_other_operator_shapes_Weight>>::bind(
+                    (__tmp_6.as_pointer()).clone(),
+                ),
+            )) {
                 (__tmp_6.as_pointer())
             } else {
                 (__tmp_5.as_pointer())
@@ -286,10 +422,14 @@ pub fn test_2() {
                 Rc::new(RefCell::new(table29_other_operator_shapes_Height {
                     millimeters: 30,
                 }));
-            if LessThanComparable::less(
-                (__tmp_7.as_pointer()).clone(),
-                (__tmp_8.as_pointer()).clone(),
-            ) {
+            if ConvertibleTo::<bool>::convert_value(<table29_other_operator_shapes_Height>::less(
+                LvalueRef::<Const<table29_other_operator_shapes_Height>>::bind(
+                    (__tmp_7.as_pointer()).clone(),
+                ),
+                LvalueRef::<Const<table29_other_operator_shapes_Height>>::bind(
+                    (__tmp_8.as_pointer()).clone(),
+                ),
+            )) {
                 (__tmp_7.as_pointer())
             } else {
                 (__tmp_8.as_pointer())
@@ -307,10 +447,14 @@ pub fn test_2() {
                 Rc::new(RefCell::new(table29_other_operator_shapes_Depth {
                     millimeters: 4,
                 }));
-            if LessThanComparable::less(
-                (__tmp_9.as_pointer()).clone(),
-                (__tmp_10.as_pointer()).clone(),
-            ) {
+            if ConvertibleTo::<bool>::convert_value(<table29_other_operator_shapes_Depth>::less(
+                LvalueRef::<Const<table29_other_operator_shapes_Depth>>::bind(
+                    (__tmp_9.as_pointer()).clone(),
+                ),
+                LvalueRef::<Const<table29_other_operator_shapes_Depth>>::bind(
+                    (__tmp_10.as_pointer()).clone(),
+                ),
+            )) {
                 (__tmp_10.as_pointer())
             } else {
                 (__tmp_9.as_pointer())
@@ -338,12 +482,28 @@ pub struct pairs_spec_p3_members_order_pairs_Rank {
     #[offset(0)]
     pub value: i32,
 }
-impl LessThanComparable for pairs_spec_p3_members_order_pairs_Rank {
-    fn less(this: Ptr<Self>, other: Ptr<pairs_spec_p3_members_order_pairs_Rank>) -> bool {
+impl pairs_spec_p3_members_order_pairs_Rank {
+    pub fn operator_lt(
+        this: Ptr<Self>,
+        other: Ptr<pairs_spec_p3_members_order_pairs_Rank>,
+    ) -> bool {
         return ({ this.with(|__s| __s.value) } < { other.with(|__s| __s.value) });
     }
 }
-pub fn test_3() {
+impl LessThanComparable for pairs_spec_p3_members_order_pairs_Rank {
+    type Result = bool;
+    fn less(
+        __lhs: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+        __rhs: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
+    ) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            pairs_spec_p3_members_order_pairs_Rank::operator_lt((__lhs).clone(), (__rhs).clone())
+        });
+    }
+}
+pub fn test_4() {
     let low: Value<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)> =
         Rc::new(RefCell::new((
             Rc::new(RefCell::new(
@@ -365,30 +525,77 @@ pub fn test_3() {
             )),
             Rc::new(RefCell::new(5)),
         )));
-    assert!(LessThanComparable::less(
-        low.as_pointer(),
-        high.as_pointer()
-    ));
-    assert!(LessThanComparable::less(
-        high.as_pointer(),
-        high_later.as_pointer()
-    ));
-    assert!(LessThanComparable::less(
-        low.as_pointer(),
-        high_later.as_pointer()
-    ));
-    assert!(!LessThanComparable::less(
-        high.as_pointer(),
-        low.as_pointer()
-    ));
-    assert!(!LessThanComparable::less(
-        high_later.as_pointer(),
-        high.as_pointer()
-    ));
-    assert!(!(LessThanComparable::less(high.as_pointer(), low.as_pointer())));
+    assert!(ConvertibleTo::<bool>::convert_value(<(
+        Value<pairs_spec_p3_members_order_pairs_Rank>,
+        Value<i32>
+    ) as LessThanComparable>::less(
+        LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+            low.as_pointer()
+        ),
+        LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+            high.as_pointer()
+        ),
+    )));
+    assert!(ConvertibleTo::<bool>::convert_value(<(
+        Value<pairs_spec_p3_members_order_pairs_Rank>,
+        Value<i32>
+    ) as LessThanComparable>::less(
+        LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+            high.as_pointer()
+        ),
+        LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+            high_later.as_pointer()
+        ),
+    )));
+    assert!(ConvertibleTo::<bool>::convert_value(<(
+        Value<pairs_spec_p3_members_order_pairs_Rank>,
+        Value<i32>
+    ) as LessThanComparable>::less(
+        LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+            low.as_pointer()
+        ),
+        LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+            high_later.as_pointer()
+        ),
+    )));
+    assert!(!ConvertibleTo::<bool>::convert_value(<(
+        Value<pairs_spec_p3_members_order_pairs_Rank>,
+        Value<i32>
+    ) as LessThanComparable>::less(
+        LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+            high.as_pointer()
+        ),
+        LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+            low.as_pointer()
+        ),
+    )));
+    assert!(!ConvertibleTo::<bool>::convert_value(<(
+        Value<pairs_spec_p3_members_order_pairs_Rank>,
+        Value<i32>
+    ) as LessThanComparable>::less(
+        LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+            high_later.as_pointer()
+        ),
+        LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+            high.as_pointer()
+        ),
+    )));
+    assert!(
+        !(ConvertibleTo::<bool>::convert_value(<(
+            Value<pairs_spec_p3_members_order_pairs_Rank>,
+            Value<i32>
+        ) as LessThanComparable>::less(
+            LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+                high.as_pointer()
+            ),
+            LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank>, Value<i32>)>>::bind(
+                low.as_pointer()
+            ),
+        )))
+    );
     assert!(
         ({
-            ( (*(*if LessThanComparable::less(low .as_pointer() .clone(), high .as_pointer() .clone()) { high .as_pointer()  } else { low .as_pointer()  } .upgrade().deref()) .1.borrow()) == 0 )
+            ( (*(*if ConvertibleTo::<bool>::convert_value(<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) >::less(LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) >>::bind(low .as_pointer() .clone()), LvalueRef::<Const<(Value<pairs_spec_p3_members_order_pairs_Rank >, Value<i32 >) >>::bind(high .as_pointer() .clone()))) { high .as_pointer()  } else { low .as_pointer()  } .upgrade().deref()) .1.borrow()) == 0 )
         })
     );
 }
@@ -398,8 +605,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     ({ test_1() });
-    ({ test_2() });
     ({ test_3() });
+    ({ test_4() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

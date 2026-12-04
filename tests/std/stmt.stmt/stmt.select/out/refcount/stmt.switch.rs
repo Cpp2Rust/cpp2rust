@@ -118,6 +118,161 @@ impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsTo
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
+impl WeaklyEqualityComparableWith
+    for p2_condition_variable_lives_for_whole_statement_ConvertsToInt
+{
+    type EqualResult = bool;
+    fn equal(
+        __lhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        __rhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    ) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__lhs).clone(),
+                )
+            })
+        } == {
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__rhs).clone(),
+                )
+            })
+        });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(
+        __lhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        __rhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__lhs).clone(),
+                )
+            })
+        } != {
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__rhs).clone(),
+                )
+            })
+        });
+    }
+}
+impl LessThanComparable for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
+    type Result = bool;
+    fn less(
+        __lhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        __rhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    ) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__lhs).clone(),
+                )
+            })
+        } < {
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__rhs).clone(),
+                )
+            })
+        });
+    }
+}
+impl PartiallyOrderedWith for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
+    type LessResult = bool;
+    fn less(
+        __lhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        __rhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    ) -> Self::LessResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__lhs).clone(),
+                )
+            })
+        } < {
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__rhs).clone(),
+                )
+            })
+        });
+    }
+    type GreaterResult = bool;
+    fn greater(
+        __lhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        __rhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    ) -> Self::GreaterResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__lhs).clone(),
+                )
+            })
+        } > {
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__rhs).clone(),
+                )
+            })
+        });
+    }
+    type LessEqualResult = bool;
+    fn less_equal(
+        __lhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        __rhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__lhs).clone(),
+                )
+            })
+        } <= {
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__rhs).clone(),
+                )
+            })
+        });
+    }
+    type GreaterEqualResult = bool;
+    fn greater_equal(
+        __lhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+        __rhs: LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__lhs).clone(),
+                )
+            })
+        } >= {
+            ({
+                p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
+                    (__rhs).clone(),
+                )
+            })
+        });
+    }
+}
 pub fn test_7() {
     {
         let selector: Value<p2_condition_variable_lives_for_whole_statement_ConvertsToInt> =

@@ -26,13 +26,77 @@ pub struct S {
     pub v: i32,
 }
 impl S {
+    pub fn operator_eq(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
+    pub fn operator_ne(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } != { o.with(|__s| __s.v) });
+    }
+    pub fn operator_lt_3(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
+    }
+    pub fn operator_gt(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } > { o.with(|__s| __s.v) });
+    }
+    pub fn operator_le(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } <= { o.with(|__s| __s.v) });
+    }
+    pub fn operator_ge(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } >= { o.with(|__s| __s.v) });
+    }
     pub fn operator_lt_7(this: Ptr<Self>, mut o: i32) -> bool {
         return (this.with(|__s| __s.v) < o);
     }
 }
+impl WeaklyEqualityComparableWith for S {
+    type EqualResult = bool;
+    fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_eq((__lhs).clone(), (__rhs).clone()) });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_ne((__lhs).clone(), (__rhs).clone()) });
+    }
+}
 impl LessThanComparable for S {
-    fn less(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
+    type Result = bool;
+    fn less(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_lt_3((__lhs).clone(), (__rhs).clone()) });
+    }
+}
+impl PartiallyOrderedWith for S {
+    type LessResult = bool;
+    fn less(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::LessResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_lt_3((__lhs).clone(), (__rhs).clone()) });
+    }
+    type GreaterResult = bool;
+    fn greater(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::GreaterResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_gt((__lhs).clone(), (__rhs).clone()) });
+    }
+    type LessEqualResult = bool;
+    fn less_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::LessEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_le((__lhs).clone(), (__rhs).clone()) });
+    }
+    type GreaterEqualResult = bool;
+    fn greater_equal(
+        __lhs: LvalueRef<Const<S>>,
+        __rhs: LvalueRef<Const<S>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_ge((__lhs).clone(), (__rhs).clone()) });
     }
 }
 pub fn main() {
@@ -43,36 +107,14 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     let c: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
-    assert!(({ WeaklyEqualityComparableWith::equal(a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ WeaklyEqualityComparableWith::not_equal(a.as_pointer(), b.as_pointer(),) }));
-    assert!(({ LessThanComparable::less(a.as_pointer(), b.as_pointer(),) }));
-    assert!(({ PartiallyOrderedWith::greater(b.as_pointer(), a.as_pointer(),) }));
-    assert!(({ PartiallyOrderedWith::less_equal(a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ PartiallyOrderedWith::greater_equal(a.as_pointer(), c.as_pointer(),) }));
-    assert!(!({ LessThanComparable::less(b.as_pointer(), a.as_pointer(),) }));
+    assert!(({ S::operator_eq(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ S::operator_ne(a.as_pointer(), b.as_pointer(),) }));
+    assert!(({ S::operator_lt_3(a.as_pointer(), b.as_pointer(),) }));
+    assert!(({ S::operator_gt(b.as_pointer(), a.as_pointer(),) }));
+    assert!(({ S::operator_le(a.as_pointer(), c.as_pointer(),) }));
+    assert!(({ S::operator_ge(a.as_pointer(), c.as_pointer(),) }));
+    assert!(!({ S::operator_lt_3(b.as_pointer(), a.as_pointer(),) }));
     assert!(({ S::operator_lt_7(a.as_pointer(), 5,) }));
     return 0;
-}
-impl PartiallyOrderedWith for S {
-    fn greater(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } > { o.with(|__s| __s.v) });
-    }
-    fn less_equal(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } <= { o.with(|__s| __s.v) });
-    }
-    fn greater_equal(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } >= { o.with(|__s| __s.v) });
-    }
-    fn less(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        <Self as LessThanComparable>::less(lhs, rhs)
-    }
-}
-impl WeaklyEqualityComparableWith for S {
-    fn equal(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
-    fn not_equal(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } != { o.with(|__s| __s.v) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

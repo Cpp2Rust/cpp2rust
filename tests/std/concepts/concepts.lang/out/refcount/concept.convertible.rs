@@ -83,6 +83,103 @@ impl p1_convertible_to_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
+impl WeaklyEqualityComparableWith for p1_convertible_to_Ratio {
+    type EqualResult = bool;
+    fn equal(
+        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } == {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(
+        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } != {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+}
+impl LessThanComparable for p1_convertible_to_Ratio {
+    type Result = bool;
+    fn less(
+        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } < {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+}
+impl PartiallyOrderedWith for p1_convertible_to_Ratio {
+    type LessResult = bool;
+    fn less(
+        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::LessResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } < {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+    type GreaterResult = bool;
+    fn greater(
+        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::GreaterResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } > {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+    type LessEqualResult = bool;
+    fn less_equal(
+        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } <= {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+    type GreaterEqualResult = bool;
+    fn greater_equal(
+        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }) } >= {
+            ({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+}
+impl ThreeWayComparable for p1_convertible_to_Ratio {
+    type Category = std_strong_ordering;
+    fn three_way(
+        __lhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRef<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::Category {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return std_strong_ordering::from(std::cmp::Ord::cmp(
+            &({ p1_convertible_to_Ratio::to_i32((__lhs).clone()) }),
+            &({ p1_convertible_to_Ratio::to_i32((__rhs).clone()) }),
+        ));
+    }
+}
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
 const _: () = assert!(!(false), "!std::convertible_to<int, Celsius>");
 const _: () = assert!(true, "std::convertible_to<const Ratio &, int>");

@@ -50,6 +50,82 @@ impl Meters {
         return (*this).value;
     }
 }
+impl WeaklyEqualityComparableWithUnsafe for Meters {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<Meters>>,
+        __rhs: LvalueRefUnsafe<Const<Meters>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const Meters);
+        let __rhs = (__rhs.as_ptr() as *const Meters);
+        return ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            == (unsafe { Meters::to_i32(&raw const (*__rhs)) }));
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<Meters>>,
+        __rhs: LvalueRefUnsafe<Const<Meters>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const Meters);
+        let __rhs = (__rhs.as_ptr() as *const Meters);
+        return ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            != (unsafe { Meters::to_i32(&raw const (*__rhs)) }));
+    }
+}
+impl LessThanComparableUnsafe for Meters {
+    type Result = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<Meters>>,
+        __rhs: LvalueRefUnsafe<Const<Meters>>,
+    ) -> Self::Result {
+        let __lhs = (__lhs.as_ptr() as *const Meters);
+        let __rhs = (__rhs.as_ptr() as *const Meters);
+        return ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            < (unsafe { Meters::to_i32(&raw const (*__rhs)) }));
+    }
+}
+impl PartiallyOrderedWithUnsafe for Meters {
+    type LessResult = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<Meters>>,
+        __rhs: LvalueRefUnsafe<Const<Meters>>,
+    ) -> Self::LessResult {
+        let __lhs = (__lhs.as_ptr() as *const Meters);
+        let __rhs = (__rhs.as_ptr() as *const Meters);
+        return ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            < (unsafe { Meters::to_i32(&raw const (*__rhs)) }));
+    }
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __lhs: LvalueRefUnsafe<Const<Meters>>,
+        __rhs: LvalueRefUnsafe<Const<Meters>>,
+    ) -> Self::GreaterResult {
+        let __lhs = (__lhs.as_ptr() as *const Meters);
+        let __rhs = (__rhs.as_ptr() as *const Meters);
+        return ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            > (unsafe { Meters::to_i32(&raw const (*__rhs)) }));
+    }
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __lhs: LvalueRefUnsafe<Const<Meters>>,
+        __rhs: LvalueRefUnsafe<Const<Meters>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const Meters);
+        let __rhs = (__rhs.as_ptr() as *const Meters);
+        return ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            <= (unsafe { Meters::to_i32(&raw const (*__rhs)) }));
+    }
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __lhs: LvalueRefUnsafe<Const<Meters>>,
+        __rhs: LvalueRefUnsafe<Const<Meters>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const Meters);
+        let __rhs = (__rhs.as_ptr() as *const Meters);
+        return ((unsafe { Meters::to_i32(&raw const (*__lhs)) })
+            >= (unsafe { Meters::to_i32(&raw const (*__rhs)) }));
+    }
+}
 #[repr(C)]
 #[derive(
     Copy,

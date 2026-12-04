@@ -420,7 +420,16 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_1 = { vec_.end() };
         let mut __v: Vec<Counted> = Vec::new();
         let mut __it = (__tmp_0).clone();
-        while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1) {
+        while ConvertibleToUnsafe::<bool>::convert_value(
+            <UnsafeRandomAccessIterator<Counted>>::not_equal(
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Counted>>>::bind(
+                    &raw const __it,
+                ),
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Counted>>>::bind(
+                    &raw const __tmp_1,
+                ),
+            ),
+        ) {
             __v.push(ZeroInitializationUnsafe::zero_init());
             ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),

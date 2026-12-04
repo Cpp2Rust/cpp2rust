@@ -56,6 +56,83 @@ impl Meters {
         return this.with(|__s| __s.value);
     }
 }
+impl WeaklyEqualityComparableWith for Meters {
+    type EqualResult = bool;
+    fn equal(
+        __lhs: LvalueRef<Const<Meters>>,
+        __rhs: LvalueRef<Const<Meters>>,
+    ) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ Meters::to_i32((__lhs).clone()) }) } == {
+            ({ Meters::to_i32((__rhs).clone()) })
+        });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(
+        __lhs: LvalueRef<Const<Meters>>,
+        __rhs: LvalueRef<Const<Meters>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ Meters::to_i32((__lhs).clone()) }) } != {
+            ({ Meters::to_i32((__rhs).clone()) })
+        });
+    }
+}
+impl LessThanComparable for Meters {
+    type Result = bool;
+    fn less(__lhs: LvalueRef<Const<Meters>>, __rhs: LvalueRef<Const<Meters>>) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ Meters::to_i32((__lhs).clone()) }) } < {
+            ({ Meters::to_i32((__rhs).clone()) })
+        });
+    }
+}
+impl PartiallyOrderedWith for Meters {
+    type LessResult = bool;
+    fn less(__lhs: LvalueRef<Const<Meters>>, __rhs: LvalueRef<Const<Meters>>) -> Self::LessResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ Meters::to_i32((__lhs).clone()) }) } < {
+            ({ Meters::to_i32((__rhs).clone()) })
+        });
+    }
+    type GreaterResult = bool;
+    fn greater(
+        __lhs: LvalueRef<Const<Meters>>,
+        __rhs: LvalueRef<Const<Meters>>,
+    ) -> Self::GreaterResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ Meters::to_i32((__lhs).clone()) }) } > {
+            ({ Meters::to_i32((__rhs).clone()) })
+        });
+    }
+    type LessEqualResult = bool;
+    fn less_equal(
+        __lhs: LvalueRef<Const<Meters>>,
+        __rhs: LvalueRef<Const<Meters>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ Meters::to_i32((__lhs).clone()) }) } <= {
+            ({ Meters::to_i32((__rhs).clone()) })
+        });
+    }
+    type GreaterEqualResult = bool;
+    fn greater_equal(
+        __lhs: LvalueRef<Const<Meters>>,
+        __rhs: LvalueRef<Const<Meters>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ Meters::to_i32((__lhs).clone()) }) } >= {
+            ({ Meters::to_i32((__rhs).clone()) })
+        });
+    }
+}
 #[derive(
     Copy,
     Clone,

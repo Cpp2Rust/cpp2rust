@@ -41,10 +41,16 @@ impl Key {
         field!(this, k).write(o.with(|__s| __s.k));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
+    pub fn operator_lt(this: Ptr<Self>, o: Ptr<Key>) -> bool {
+        return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
+    }
 }
 impl LessThanComparable for Key {
-    fn less(this: Ptr<Self>, o: Ptr<Key>) -> bool {
-        return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
+    type Result = bool;
+    fn less(__lhs: LvalueRef<Const<Key>>, __rhs: LvalueRef<Const<Key>>) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ Key::operator_lt((__lhs).clone(), (__rhs).clone()) });
     }
 }
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {

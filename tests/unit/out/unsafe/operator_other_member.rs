@@ -65,6 +65,82 @@ impl S {
         return (((*this).v) != (0));
     }
 }
+impl WeaklyEqualityComparableWithUnsafe for S {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return ((unsafe { S::to_i32(&raw const (*__lhs)) })
+            == (unsafe { S::to_i32(&raw const (*__rhs)) }));
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return ((unsafe { S::to_i32(&raw const (*__lhs)) })
+            != (unsafe { S::to_i32(&raw const (*__rhs)) }));
+    }
+}
+impl LessThanComparableUnsafe for S {
+    type Result = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::Result {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return ((unsafe { S::to_i32(&raw const (*__lhs)) })
+            < (unsafe { S::to_i32(&raw const (*__rhs)) }));
+    }
+}
+impl PartiallyOrderedWithUnsafe for S {
+    type LessResult = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::LessResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return ((unsafe { S::to_i32(&raw const (*__lhs)) })
+            < (unsafe { S::to_i32(&raw const (*__rhs)) }));
+    }
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::GreaterResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return ((unsafe { S::to_i32(&raw const (*__lhs)) })
+            > (unsafe { S::to_i32(&raw const (*__rhs)) }));
+    }
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return ((unsafe { S::to_i32(&raw const (*__lhs)) })
+            <= (unsafe { S::to_i32(&raw const (*__rhs)) }));
+    }
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __lhs: LvalueRefUnsafe<Const<S>>,
+        __rhs: LvalueRefUnsafe<Const<S>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const S);
+        let __rhs = (__rhs.as_ptr() as *const S);
+        return ((unsafe { S::to_i32(&raw const (*__lhs)) })
+            >= (unsafe { S::to_i32(&raw const (*__rhs)) }));
+    }
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

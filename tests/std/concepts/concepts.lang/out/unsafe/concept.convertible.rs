@@ -73,6 +73,96 @@ impl p1_convertible_to_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
+impl WeaklyEqualityComparableWithUnsafe for p1_convertible_to_Ratio {
+    type EqualResult = bool;
+    unsafe fn equal(
+        __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::EqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_convertible_to_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p1_convertible_to_Ratio);
+        return ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+            == (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+    type NotEqualResult = bool;
+    unsafe fn not_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_convertible_to_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p1_convertible_to_Ratio);
+        return ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+            != (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+}
+impl LessThanComparableUnsafe for p1_convertible_to_Ratio {
+    type Result = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::Result {
+        let __lhs = (__lhs.as_ptr() as *const p1_convertible_to_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p1_convertible_to_Ratio);
+        return ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+            < (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+}
+impl PartiallyOrderedWithUnsafe for p1_convertible_to_Ratio {
+    type LessResult = bool;
+    unsafe fn less(
+        __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::LessResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_convertible_to_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p1_convertible_to_Ratio);
+        return ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+            < (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+    type GreaterResult = bool;
+    unsafe fn greater(
+        __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::GreaterResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_convertible_to_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p1_convertible_to_Ratio);
+        return ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+            > (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+    type LessEqualResult = bool;
+    unsafe fn less_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_convertible_to_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p1_convertible_to_Ratio);
+        return ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+            <= (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+    type GreaterEqualResult = bool;
+    unsafe fn greater_equal(
+        __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = (__lhs.as_ptr() as *const p1_convertible_to_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p1_convertible_to_Ratio);
+        return ((unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) })
+            >= (unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }));
+    }
+}
+impl ThreeWayComparableUnsafe for p1_convertible_to_Ratio {
+    type Category = std_strong_ordering;
+    unsafe fn three_way(
+        __lhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+        __rhs: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
+    ) -> Self::Category {
+        let __lhs = (__lhs.as_ptr() as *const p1_convertible_to_Ratio);
+        let __rhs = (__rhs.as_ptr() as *const p1_convertible_to_Ratio);
+        return std_strong_ordering::from(std::cmp::Ord::cmp(
+            &(unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)) }),
+            &(unsafe { p1_convertible_to_Ratio::to_i32(&raw const (*__rhs)) }),
+        ));
+    }
+}
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
 const _: () = assert!(!(false), "!std::convertible_to<int, Celsius>");
 const _: () = assert!(true, "std::convertible_to<const Ratio &, int>");

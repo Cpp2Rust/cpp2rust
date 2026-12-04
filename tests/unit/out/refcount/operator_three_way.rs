@@ -17,20 +17,16 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    LessThanComparable,
-    PartiallyOrderedWith,
+    Conversions,
 )]
-#[three_way(ThreeWayComparable::three_way)]
-#[derive(Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-impl ThreeWayComparable for S {
-    type Category = libcc2rs::StrongOrdering;
-    fn three_way(this: Ptr<Self>, o: Ptr<S>) -> libcc2rs::StrongOrdering {
+impl S {
+    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<S>) -> libcc2rs::StrongOrdering {
         if ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) }) {
             return (*libcc2rs::strong_ordering_less().upgrade().deref());
         }
@@ -38,6 +34,68 @@ impl ThreeWayComparable for S {
             return (*libcc2rs::strong_ordering_greater().upgrade().deref());
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+    }
+    pub fn operator_eq(this: Ptr<Self>, o: Ptr<S>) -> bool {
+        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
+    }
+}
+impl WeaklyEqualityComparableWith for S {
+    type EqualResult = bool;
+    fn equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_eq((__lhs).clone(), (__rhs).clone()) });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return !({ S::operator_eq((__lhs).clone(), (__rhs).clone()) });
+    }
+}
+impl LessThanComparable for S {
+    type Result = bool;
+    fn less(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return libcc2rs::is_lt(({ S::operator_cmp((__lhs).clone(), (__rhs).clone()) }));
+    }
+}
+impl PartiallyOrderedWith for S {
+    type LessResult = bool;
+    fn less(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::LessResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return libcc2rs::is_lt(({ S::operator_cmp((__lhs).clone(), (__rhs).clone()) }));
+    }
+    type GreaterResult = bool;
+    fn greater(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::GreaterResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return libcc2rs::is_gt(({ S::operator_cmp((__lhs).clone(), (__rhs).clone()) }));
+    }
+    type LessEqualResult = bool;
+    fn less_equal(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::LessEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return libcc2rs::is_lteq(({ S::operator_cmp((__lhs).clone(), (__rhs).clone()) }));
+    }
+    type GreaterEqualResult = bool;
+    fn greater_equal(
+        __lhs: LvalueRef<Const<S>>,
+        __rhs: LvalueRef<Const<S>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return libcc2rs::is_gteq(({ S::operator_cmp((__lhs).clone(), (__rhs).clone()) }));
+    }
+}
+impl ThreeWayComparable for S {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(__lhs: LvalueRef<Const<S>>, __rhs: LvalueRef<Const<S>>) -> Self::Category {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ S::operator_cmp((__lhs).clone(), (__rhs).clone()) });
     }
 }
 pub fn main() {
@@ -48,22 +106,21 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     assert!(libcc2rs::is_lt(
-        ({ ThreeWayComparable::three_way(a.as_pointer(), b.as_pointer(),) })
+        ({ S::operator_cmp(a.as_pointer(), b.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gt(
-        ({ ThreeWayComparable::three_way(b.as_pointer(), a.as_pointer(),) })
+        ({ S::operator_cmp(b.as_pointer(), a.as_pointer(),) })
     ));
     assert!(libcc2rs::is_lteq(
-        ({ ThreeWayComparable::three_way(a.as_pointer(), b.as_pointer(),) })
+        ({ S::operator_cmp(a.as_pointer(), b.as_pointer(),) })
     ));
     assert!(libcc2rs::is_gteq(
-        ({ ThreeWayComparable::three_way(b.as_pointer(), a.as_pointer(),) })
+        ({ S::operator_cmp(b.as_pointer(), a.as_pointer(),) })
     ));
-    assert!(!({ WeaklyEqualityComparableWith::equal(a.as_pointer(), b.as_pointer(),) }));
+    assert!(!({ S::operator_eq(a.as_pointer(), b.as_pointer(),) }));
     assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            ({ ThreeWayComparable::three_way(a.as_pointer(), b.as_pointer()) }),
-        );
+        let __a =
+            libcc2rs::PartialOrdering::from(({ S::operator_cmp(a.as_pointer(), b.as_pointer()) }));
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
         );
@@ -72,10 +129,5 @@ fn main_0() -> i32 {
             && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
     });
     return 0;
-}
-impl WeaklyEqualityComparableWith for S {
-    fn equal(this: Ptr<Self>, o: Ptr<S>) -> bool {
-        return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
-    }
 }
 pub fn __cpp2rust_init_globals() {}
