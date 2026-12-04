@@ -181,7 +181,7 @@ pub unsafe fn test_4() {
             <i32 as Cpp17EqualityComparableUnsafe>::equal(
                 LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
                 LvalueRefUnsafe::<Const<i32>>::bind(&b.1),
-            )
+            ),
         ))
     );
     assert!(
@@ -194,7 +194,7 @@ pub unsafe fn test_4() {
             <i32 as Cpp17EqualityComparableUnsafe>::equal(
                 LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
                 LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
-            )
+            ),
         )))
     );
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
@@ -339,7 +339,7 @@ pub unsafe fn test_7() {
             <i32 as Cpp17EqualityComparableUnsafe>::equal(
                 LvalueRefUnsafe::<Const<i32>>::bind(&to_x.1),
                 LvalueRefUnsafe::<Const<i32>>::bind(&to_y.1),
-            )
+            ),
         ))
     );
 }
