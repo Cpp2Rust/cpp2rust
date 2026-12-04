@@ -170,8 +170,8 @@ unsafe fn f92<
     let mut __it = a0;
     while ConvertibleToUnsafe::<bool>::convert_value(
         <T3 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T3>>::bind(&raw const __it),
-            LvalueRefUnsafe::<Const<T3>>::bind(&raw const a1),
+            LvalueRefUnsafe::<Const<T3>>::bind(&__it),
+            LvalueRefUnsafe::<Const<T3>>::bind(&a1),
         ),
     ) {
         __v.push(ZeroInitializationUnsafe::zero_init());
@@ -225,8 +225,8 @@ unsafe fn f101<
     let mut __it = a2;
     while ConvertibleToUnsafe::<bool>::convert_value(
         <T3 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T3>>::bind(&raw const __it),
-            LvalueRefUnsafe::<Const<T3>>::bind(&raw const a3),
+            LvalueRefUnsafe::<Const<T3>>::bind(&__it),
+            LvalueRefUnsafe::<Const<T3>>::bind(&a3),
         ),
     ) {
         __tmp.push(ZeroInitializationUnsafe::zero_init());

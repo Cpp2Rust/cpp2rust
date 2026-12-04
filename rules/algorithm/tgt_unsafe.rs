@@ -51,8 +51,8 @@ where
     let mut __out = a2;
     while ConvertibleToUnsafe::<bool>::convert_value(
         <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T1>>::bind(&raw const __first),
-            LvalueRefUnsafe::<Const<T1>>::bind(&raw const a1),
+            LvalueRefUnsafe::<Const<T1>>::bind(&__first),
+            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
         ),
     ) {
         object_unsafe!(__value, T4, |__this| ConvertibleToUnsafe::convert(
@@ -81,13 +81,13 @@ unsafe fn f3<
     let mut __it = a0;
     while ConvertibleToUnsafe::<bool>::convert_value(
         <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T1>>::bind(&raw const __it),
-            LvalueRefUnsafe::<Const<T1>>::bind(&raw const a1),
+            LvalueRefUnsafe::<Const<T1>>::bind(&__it),
+            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
         ),
     ) && !ConvertibleToUnsafe::<bool>::convert_value(
         <T3 as WeaklyEqualityComparableWithUnsafe<T2>>::equal(
             LvalueRefUnsafe::<Const<T3>>::bind(__it.iter_deref()),
-            LvalueRefUnsafe::<Const<T2>>::bind(&raw const a2),
+            LvalueRefUnsafe::<Const<T2>>::bind(&a2),
         ),
     ) {
         __it.iter_inc();
@@ -125,16 +125,16 @@ unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparableUnsafe>(a0: T
     let mut __best = a0.clone();
     if ConvertibleToUnsafe::<bool>::convert_value(
         <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T1>>::bind(&raw const a0),
-            LvalueRefUnsafe::<Const<T1>>::bind(&raw const a1),
+            LvalueRefUnsafe::<Const<T1>>::bind(&a0),
+            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
         ),
     ) {
         let mut __it = a0;
         __it.iter_inc();
         while ConvertibleToUnsafe::<bool>::convert_value(
             <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-                LvalueRefUnsafe::<Const<T1>>::bind(&raw const __it),
-                LvalueRefUnsafe::<Const<T1>>::bind(&raw const a1),
+                LvalueRefUnsafe::<Const<T1>>::bind(&__it),
+                LvalueRefUnsafe::<Const<T1>>::bind(&a1),
             ),
         ) {
             if ConvertibleToUnsafe::<bool>::convert_value(<T2 as LessThanComparableUnsafe>::less(
@@ -163,8 +163,8 @@ unsafe fn f10<
     a1: T1,
 ) -> T1 {
     if ConvertibleToUnsafe::<bool>::convert_value(<T1 as WeaklyEqualityComparableWithUnsafe>::equal(
-        LvalueRefUnsafe::<Const<T1>>::bind(&raw const a0),
-        LvalueRefUnsafe::<Const<T1>>::bind(&raw const a1),
+        LvalueRefUnsafe::<Const<T1>>::bind(&a0),
+        LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     )) {
         a1
     } else {
@@ -173,8 +173,8 @@ unsafe fn f10<
         __it.iter_inc();
         while ConvertibleToUnsafe::<bool>::convert_value(
             <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-                LvalueRefUnsafe::<Const<T1>>::bind(&raw const __it),
-                LvalueRefUnsafe::<Const<T1>>::bind(&raw const a1),
+                LvalueRefUnsafe::<Const<T1>>::bind(&__it),
+                LvalueRefUnsafe::<Const<T1>>::bind(&a1),
             ),
         ) {
             if !ConvertibleToUnsafe::<bool>::convert_value(
@@ -197,8 +197,8 @@ unsafe fn f12<T1: UnsafeCppInputIterator<T2>, T2: Clone>(a0: T1, a1: T1, a2: T2)
     let mut __it = a0;
     while ConvertibleToUnsafe::<bool>::convert_value(
         <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T1>>::bind(&raw const __it),
-            LvalueRefUnsafe::<Const<T1>>::bind(&raw const a1),
+            LvalueRefUnsafe::<Const<T1>>::bind(&__it),
+            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
         ),
     ) {
         *__it.iter_deref() = Clone::clone(&a2);
@@ -216,8 +216,8 @@ unsafe fn f13<T1: UnsafeCppInputIterator<libc::c_char>>(
     let mut __bytes: Vec<u8> = Vec::new();
     while ConvertibleToUnsafe::<bool>::convert_value(
         <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T1>>::bind(&raw const __it),
-            LvalueRefUnsafe::<Const<T1>>::bind(&raw const a1),
+            LvalueRefUnsafe::<Const<T1>>::bind(&__it),
+            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
         ),
     ) {
         __bytes.push(*__it.iter_deref() as u8);
