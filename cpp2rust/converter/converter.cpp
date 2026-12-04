@@ -507,7 +507,7 @@ bool Converter::VisitMemberPointerType(clang::MemberPointerType *type) {
   if (type->isMemberFunctionPointer()) {
     llvm::report_fatal_error("pointers to member functions are not supported");
   }
-  StrCat("isize");
+  StrCat("DataMemberPointer");
   return false;
 }
 
@@ -5479,7 +5479,7 @@ std::string Converter::GetDefaultAsString(clang::QualType qual_type) {
   }
 
   if (qual_type->isMemberDataPointerType()) {
-    return "-1_isize";
+    return "DataMemberPointer::null()";
   }
 
   if (qual_type->isPointerType()) {
@@ -5525,6 +5525,11 @@ std::string Converter::GetDefaultAsStringFallback(clang::QualType qual_type) {
 
 std::string Converter::ConvertVarDefaultInit(const clang::VarDecl *decl) {
   return GetDefaultAsString(decl->getType());
+}
+
+std::string Converter::ConvertVarZeroInit(const clang::VarDecl *decl) {
+  return std::format("unsafe {{ <{}>::zero_init() }}",
+                     ToString(decl->getType()));
 }
 
 std::string
@@ -5677,15 +5682,6 @@ void Converter::ConvertUnsignedArithOperand(clang::Expr *expr,
 }
 
 void Converter::ConvertEqualsNullPtr(clang::Expr *expr) {
-  if (expr->getType()->isMemberPointerType()) {
-    PushParen outer(*this);
-    {
-      PushParen inner(*this);
-      Convert(expr);
-    }
-    EmitFresh("== -1_isize");
-    return;
-  }
   StrCat('(');
   Convert(expr);
   EmitFresh(expr->getType()->isFunctionPointerType() ? ").is_none()"
@@ -6433,10 +6429,11 @@ std::string Converter::GetMemberPtrAsString(const clang::ValueDecl *member) {
     offsets.push_back(GetFieldOffsetAsString(field));
   }
   if (offsets.empty()) {
-    return "0_isize";
+    return "DataMemberPointer::from_offset(0)";
   }
   if (offsets.size() == 1) {
-    return std::format("({} as isize)", offsets.front());
+    return std::format("DataMemberPointer::from_offset({} as isize)",
+                       offsets.front());
   }
   std::string sum;
   for (const auto &offset : offsets) {
@@ -6445,7 +6442,7 @@ std::string Converter::GetMemberPtrAsString(const clang::ValueDecl *member) {
     }
     sum += offset;
   }
-  return std::format("(({}) as isize)", sum);
+  return std::format("DataMemberPointer::from_offset(({}) as isize)", sum);
 }
 
 std::string Converter::GetFieldOffsetAsString(const clang::FieldDecl *field) {
@@ -6482,8 +6479,8 @@ std::string Converter::ConvertMemberPtrObject(clang::BinaryOperator *expr) {
 std::string Converter::GetMemberOfObjectAsString(std::string object,
                                                  std::string member,
                                                  clang::QualType type) {
-  return std::format("{}.wrapping_byte_offset({}).cast::<{}>()", object, member,
-                     ToString(type));
+  return std::format("{}.wrapping_byte_offset(({}).offset()).cast::<{}>()",
+                     object, member, ToString(type));
 }
 
 void Converter::EmitDeref(std::string inner, clang::QualType pointee_type) {

@@ -2294,7 +2294,7 @@ std::string ConverterRefCount::GetDefaultAsString(clang::QualType qual_type) {
   }
 
   if (qual_type->isMemberDataPointerType()) {
-    return BoxValue("-1_isize");
+    return BoxValue("DataMemberPointer::null()");
   }
 
   if (!qual_type->isPointerType()) {
