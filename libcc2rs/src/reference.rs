@@ -317,17 +317,29 @@ impl<T: Cv> Pointer<T> {
     }
 }
 
-pub struct PointerUnsafe<T>(*mut std::ffi::c_void, PhantomData<T>);
+pub trait CvUnsafe {
+    type Object;
+}
 
-impl<T> PointerUnsafe<T> {
+impl<T: crate::ConversionsUnsafe> CvUnsafe for T {
+    type Object = T;
+}
+
+impl<T: crate::ConversionsUnsafe> CvUnsafe for Const<T> {
+    type Object = T;
+}
+
+pub struct PointerUnsafe<T: CvUnsafe>(*mut T::Object);
+
+impl<T: CvUnsafe> PointerUnsafe<T> {
     #[inline]
-    pub fn bind<U>(ptr: *const U) -> Self {
-        Self(ptr.cast_mut().cast(), PhantomData)
+    pub fn bind(ptr: *const T::Object) -> Self {
+        Self(ptr.cast_mut())
     }
 
     #[inline]
-    pub fn as_ptr(&self) -> *mut T {
-        self.0.cast()
+    pub fn as_ptr(&self) -> *mut T::Object {
+        self.0
     }
 }
 

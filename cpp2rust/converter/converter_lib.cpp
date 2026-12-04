@@ -1531,7 +1531,8 @@ bool HasConversionsTable(clang::QualType type) {
 }
 
 bool UsesPointerMarker(clang::QualType type) {
-  return type->isPointerType() && HasConversionsTable(type);
+  return type->isPointerType() && HasConversionsTable(type) &&
+         !type->getPointeeType().isVolatileQualified();
 }
 
 bool IsTableConversionFunction(const clang::CXXConversionDecl *conversion) {
