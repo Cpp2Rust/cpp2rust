@@ -14,6 +14,7 @@
 #include <llvm/ADT/STLFunctionalExtras.h>
 
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <tuple>
@@ -169,59 +170,6 @@ inline constexpr RecordTrait kDestructible{
     "destroy",
     {"Destructible", "fn destroy(this: Ptr<Self>)", "this.clone()"},
     {"DestructibleUnsafe", "unsafe fn destroy(this: *mut Self)", "this"}};
-inline constexpr RecordTrait kWeaklyEqualityComparableWith{
-    "equal",
-    {"WeaklyEqualityComparableWith",
-     "fn equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
-    {"WeaklyEqualityComparableWithUnsafe",
-     "unsafe fn equal(this: *const Self, _: *const Self) -> bool", "this"}};
-inline constexpr RecordTrait kWeaklyEqualityComparableWithNotEqual{
-    "not_equal",
-    {"WeaklyEqualityComparableWith",
-     "fn not_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
-    {"WeaklyEqualityComparableWithUnsafe",
-     "unsafe fn not_equal(this: *const Self, _: *const Self) -> bool", "this"}};
-inline constexpr RecordTrait kLessThanComparable{
-    "less",
-    {"LessThanComparable", "fn less(this: Ptr<Self>, _: Ptr<Self>) -> bool",
-     "this.clone()"},
-    {"LessThanComparableUnsafe",
-     "unsafe fn less(this: *const Self, _: *const Self) -> bool", "this"}};
-inline constexpr RecordTrait kPartiallyOrderedWith{
-    "less",
-    {"PartiallyOrderedWith", "fn less(this: Ptr<Self>, _: Ptr<Self>) -> bool",
-     "this.clone()"},
-    {"PartiallyOrderedWithUnsafe",
-     "unsafe fn less(this: *const Self, _: *const Self) -> bool", "this"}};
-inline constexpr RecordTrait kPartiallyOrderedWithGreater{
-    "greater",
-    {"PartiallyOrderedWith",
-     "fn greater(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
-    {"PartiallyOrderedWithUnsafe",
-     "unsafe fn greater(this: *const Self, _: *const Self) -> bool", "this"}};
-inline constexpr RecordTrait kPartiallyOrderedWithLessEqual{
-    "less_equal",
-    {"PartiallyOrderedWith",
-     "fn less_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
-    {"PartiallyOrderedWithUnsafe",
-     "unsafe fn less_equal(this: *const Self, _: *const Self) -> bool",
-     "this"}};
-inline constexpr RecordTrait kPartiallyOrderedWithGreaterEqual{
-    "greater_equal",
-    {"PartiallyOrderedWith",
-     "fn greater_equal(this: Ptr<Self>, _: Ptr<Self>) -> bool", "this.clone()"},
-    {"PartiallyOrderedWithUnsafe",
-     "unsafe fn greater_equal(this: *const Self, _: *const Self) -> bool",
-     "this"}};
-inline constexpr RecordTrait kThreeWayComparable{
-    "three_way",
-    {"ThreeWayComparable",
-     "fn three_way(this: Ptr<Self>, _: Ptr<Self>) -> Self::Category",
-     "this.clone()"},
-    {"ThreeWayComparableUnsafe",
-     "unsafe fn three_way(this: *const Self, _: *const Self) -> "
-     "Self::Category",
-     "this"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr,
     {"TriviallyDefaultConstructible"},
@@ -244,35 +192,54 @@ bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl);
 
 const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 
-const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn);
+struct ComparisonRelation {
+  clang::BinaryOperatorKind op;
+  const char *method;
+  const char *result;
+};
 
-bool IsEqualityComparableTrait(const RecordTrait &trait);
+struct ComparisonTrait {
+  RecordTrait trait;
+  std::span<const ComparisonRelation> relations;
+};
 
-bool IsPartiallyOrderedWithTrait(const RecordTrait &trait);
+inline constexpr ComparisonRelation kEqualityRelations[] = {
+    {clang::BO_EQ, "equal", "EqualResult"},
+    {clang::BO_NE, "not_equal", "NotEqualResult"}};
+inline constexpr ComparisonRelation kLessThanRelations[] = {
+    {clang::BO_LT, "less", "Result"}};
+inline constexpr ComparisonRelation kOrderingRelations[] = {
+    {clang::BO_LT, "less", "LessResult"},
+    {clang::BO_GT, "greater", "GreaterResult"},
+    {clang::BO_LE, "less_equal", "LessEqualResult"},
+    {clang::BO_GE, "greater_equal", "GreaterEqualResult"}};
+inline constexpr ComparisonRelation kThreeWayRelations[] = {
+    {clang::BO_Cmp, "three_way", "Category"}};
 
-bool HasDeferredComparisonImpl(const RecordTrait &trait);
-
-const RecordTrait &
-GetPartiallyOrderedWithTrait(clang::OverloadedOperatorKind op);
-
-bool IsPartiallyOrdered(clang::ASTContext &ctx,
-                        const clang::CXXRecordDecl *record);
-
-const clang::FunctionDecl *
-GetThreeWayOperator(clang::ASTContext &ctx,
-                    const clang::CXXRecordDecl *record);
-
-const clang::FunctionDecl *
-GetDerivingThreeWayOperator(clang::ASTContext &ctx,
-                            const clang::CXXRecordDecl *record);
+inline constexpr ComparisonTrait kWeaklyEqualityComparableWith{
+    {nullptr,
+     {"WeaklyEqualityComparableWith"},
+     {"WeaklyEqualityComparableWithUnsafe"}},
+    kEqualityRelations};
+inline constexpr ComparisonTrait kLessThanComparable{
+    {nullptr, {"LessThanComparable"}, {"LessThanComparableUnsafe"}},
+    kLessThanRelations};
+inline constexpr ComparisonTrait kPartiallyOrderedWith{
+    {nullptr, {"PartiallyOrderedWith"}, {"PartiallyOrderedWithUnsafe"}},
+    kOrderingRelations};
+inline constexpr ComparisonTrait kThreeWayComparable{
+    {nullptr, {"ThreeWayComparable"}, {"ThreeWayComparableUnsafe"}},
+    kThreeWayRelations};
 
 clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn);
 
-const clang::FunctionDecl *
-FindComparisonOperator(clang::ASTContext &ctx, clang::QualType lhs,
-                       clang::QualType rhs, clang::OverloadedOperatorKind op);
-
 const clang::CXXRecordDecl *GetComparisonRecord(const clang::FunctionDecl *fn);
+
+std::vector<clang::QualType>
+GetComparisonOperandTypes(const clang::CXXRecordDecl *decl);
+
+clang::Expr *BuildComparison(clang::Sema &sema, clang::BinaryOperatorKind op,
+                             clang::Expr *lhs, clang::Expr *rhs);
 
 // Whether method is a C++ defaulted copy or move member that is translated as
 // a memberwise derive of its trait, rather than from its body.
@@ -510,9 +477,6 @@ clang::QualType GetConvertedVarType(const clang::ValueDecl *decl);
 clang::QualType GetDeclRefType(const clang::FunctionDecl *fn,
                                const clang::Expr *expr,
                                const clang::ValueDecl *decl);
-
-bool IsSameTypeComparison(const clang::FunctionDecl *fn,
-                          const clang::CXXRecordDecl *record);
 
 clang::CXXDestructorDecl *
 GetUserDefinedDestructor(const clang::CXXRecordDecl *decl);

@@ -9,10 +9,10 @@ use std::rc::{Rc, Weak};
 
 use crate::{
     AsPointer, BidirectionalIterator, ByteRepr, Const, Constructor, ConstructorUnsafe,
-    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    LessThanComparable, LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, Ptr,
-    UnsafeBidirectionalIterator, Value, ZeroInitialization, copy_constructed,
-    copy_constructed_unsafe, cpp_cmp,
+    ConvertibleToUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
+    CopyConstructibleUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
+    LvalueRefUnsafe, Ptr, UnsafeBidirectionalIterator, Value, ZeroInitialization,
+    copy_constructed, copy_constructed_unsafe, cpp_cmp,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
@@ -407,9 +407,15 @@ struct UnsafeMapKey<K>(*const K);
 impl<K: LessThanComparableUnsafe> Ord for UnsafeMapKey<K> {
     fn cmp(&self, other: &Self) -> Ordering {
         unsafe {
-            if K::less(self.0, other.0) {
+            if ConvertibleToUnsafe::<bool>::convert_value(K::less(
+                LvalueRefUnsafe::<Const<K>>::bind(self.0),
+                LvalueRefUnsafe::<Const<K>>::bind(other.0),
+            )) {
                 Ordering::Less
-            } else if K::less(other.0, self.0) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(K::less(
+                LvalueRefUnsafe::<Const<K>>::bind(other.0),
+                LvalueRefUnsafe::<Const<K>>::bind(self.0),
+            )) {
                 Ordering::Greater
             } else {
                 Ordering::Equal

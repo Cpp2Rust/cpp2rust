@@ -681,201 +681,44 @@ clang::QualType GetComparisonRhsType(const clang::FunctionDecl *fn) {
       .getCanonicalType();
 }
 
-const clang::FunctionDecl *
-FindComparisonOperator(clang::ASTContext &ctx, clang::QualType lhs,
-                       clang::QualType rhs, clang::OverloadedOperatorKind op) {
-  auto same = [](clang::QualType type, clang::QualType expected) {
-    return type.getNonReferenceType().getUnqualifiedType().getCanonicalType() ==
-           expected;
-  };
-  auto as_operator =
-      [&](const clang::NamedDecl *found) -> const clang::FunctionDecl * {
+std::vector<clang::QualType>
+GetComparisonOperandTypes(const clang::CXXRecordDecl *decl) {
+  auto &ctx = decl->getASTContext();
+  clang::QualType self = ctx.getCanonicalTagType(decl);
+  std::vector<clang::QualType> types;
+  auto add = [&](const clang::NamedDecl *found) {
     auto *fn = clang::dyn_cast_or_null<clang::FunctionDecl>(found);
-    if (!fn || fn->getOverloadedOperator() != op || fn->isDeleted()) {
-      return nullptr;
+    if (!fn || !IsComparisonOperator(fn) || fn->isDeleted()) {
+      return;
     }
-    if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn)) {
-      return method->isInstance() && method->getNumParams() == 1 &&
-                     same(ctx.getCanonicalTagType(method->getParent()), lhs) &&
-                     same(method->getParamDecl(0)->getType(), rhs)
-                 ? fn
-                 : nullptr;
+    auto *record = GetComparisonRecord(fn);
+    if (!record || record->getCanonicalDecl() != decl->getCanonicalDecl()) {
+      return;
     }
-    return fn->getNumParams() == 2 &&
-                   same(fn->getParamDecl(0)->getType(), lhs) &&
-                   same(fn->getParamDecl(1)->getType(), rhs)
-               ? fn
-               : nullptr;
+    if (auto rhs = GetComparisonRhsType(fn);
+        rhs != self && !llvm::is_contained(types, rhs)) {
+      types.push_back(rhs);
+    }
   };
-  auto name = ctx.DeclarationNames.getCXXOperatorName(op);
-  for (auto type : {lhs, rhs}) {
-    auto *record = type->getAsCXXRecordDecl();
-    if (!record || !record->hasDefinition()) {
-      continue;
-    }
-    for (auto *method : record->methods()) {
-      if (auto *fn = as_operator(method)) {
-        return fn;
-      }
-    }
-    for (auto *found : record->getDeclContext()->lookup(name)) {
-      if (auto *fn = as_operator(found)) {
-        return fn;
-      }
-    }
-    for (auto *friend_decl : record->friends()) {
-      if (auto *fn = as_operator(friend_decl->getFriendDecl())) {
-        return fn;
-      }
+  for (auto *method : decl->methods()) {
+    add(method);
+  }
+  for (auto *friend_decl : decl->friends()) {
+    add(friend_decl->getFriendDecl());
+  }
+  for (auto op : {clang::OO_EqualEqual, clang::OO_ExclaimEqual, clang::OO_Less,
+                  clang::OO_Greater, clang::OO_LessEqual,
+                  clang::OO_GreaterEqual, clang::OO_Spaceship}) {
+    for (auto *found : decl->getEnclosingNamespaceContext()->lookup(
+             ctx.DeclarationNames.getCXXOperatorName(op))) {
+      add(found);
     }
   }
-  return nullptr;
-}
-
-const RecordTrait &
-GetPartiallyOrderedWithTrait(clang::OverloadedOperatorKind op) {
-  switch (op) {
-  case clang::OO_Less:
-    return kPartiallyOrderedWith;
-  case clang::OO_Greater:
-    return kPartiallyOrderedWithGreater;
-  case clang::OO_LessEqual:
-    return kPartiallyOrderedWithLessEqual;
-  case clang::OO_GreaterEqual:
-    return kPartiallyOrderedWithGreaterEqual;
-  default:
-    llvm_unreachable("not a relational operator");
-  }
-}
-
-bool IsPartiallyOrderedWithTrait(const RecordTrait &trait) {
-  return &trait == &kPartiallyOrderedWith ||
-         &trait == &kPartiallyOrderedWithGreater ||
-         &trait == &kPartiallyOrderedWithLessEqual ||
-         &trait == &kPartiallyOrderedWithGreaterEqual;
-}
-
-bool HasDeferredComparisonImpl(const RecordTrait &trait) {
-  return IsEqualityComparableTrait(trait) || IsPartiallyOrderedWithTrait(trait);
-}
-
-bool IsPartiallyOrdered(clang::ASTContext &ctx,
-                        const clang::CXXRecordDecl *record) {
-  clang::QualType type = ctx.getCanonicalTagType(record);
-  auto *cmp = FindComparisonOperator(ctx, type, type, clang::OO_Spaceship);
-  if (cmp && ctx.CompCategories.lookupInfoForType(cmp->getReturnType())) {
-    return true;
-  }
-  return llvm::all_of(std::array{clang::OO_Less, clang::OO_Greater,
-                                 clang::OO_LessEqual, clang::OO_GreaterEqual},
-                      [&](clang::OverloadedOperatorKind op) {
-                        return FindComparisonOperator(ctx, type, type, op);
-                      });
-}
-
-static bool TakesConstReferenceOperands(const clang::FunctionDecl *fn) {
-  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
-      method && (method->isVirtual() || !method->isConst() ||
-                 !method->isImplicitObjectMemberFunction() ||
-                 method->getRefQualifier() == clang::RQ_RValue)) {
-    return false;
-  }
-  return llvm::all_of(fn->parameters(), [](const clang::ParmVarDecl *param) {
-    auto type = param->getType();
-    return type->isLValueReferenceType() &&
-           type.getNonReferenceType().isConstQualified();
-  });
-}
-
-const clang::FunctionDecl *
-GetThreeWayOperator(clang::ASTContext &ctx,
-                    const clang::CXXRecordDecl *record) {
-  clang::QualType type = ctx.getCanonicalTagType(record);
-  auto *cmp = FindComparisonOperator(ctx, type, type, clang::OO_Spaceship);
-  if (!cmp || !ctx.CompCategories.lookupInfoForType(cmp->getReturnType()) ||
-      !TakesConstReferenceOperands(cmp)) {
-    return nullptr;
-  }
-  return cmp;
-}
-
-const clang::FunctionDecl *
-GetDerivingThreeWayOperator(clang::ASTContext &ctx,
-                            const clang::CXXRecordDecl *record) {
-  auto *cmp = GetThreeWayOperator(ctx, record);
-  if (!cmp) {
-    return nullptr;
-  }
-  clang::QualType type = ctx.getCanonicalTagType(record);
-  for (auto op :
-       {clang::OO_Greater, clang::OO_LessEqual, clang::OO_GreaterEqual}) {
-    if (FindComparisonOperator(ctx, type, type, op)) {
-      return nullptr;
-    }
-  }
-  return cmp;
-}
-
-const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn) {
-  auto op = fn->getOverloadedOperator();
-  bool is_relational = op == clang::OO_Greater || op == clang::OO_LessEqual ||
-                       op == clang::OO_GreaterEqual;
-  bool is_three_way = op == clang::OO_Spaceship;
-  if (op != clang::OO_EqualEqual && op != clang::OO_ExclaimEqual &&
-      op != clang::OO_Less && !is_relational && !is_three_way) {
-    return nullptr;
-  }
-  auto *record = GetComparisonRecord(fn);
-  if (!record || !IsUserDefinedDecl(record) || fn->isDeleted() ||
-      fn->getDescribedFunctionTemplate()) {
-    return nullptr;
-  }
-  auto &ctx = fn->getASTContext();
-  if (is_three_way ? !ctx.CompCategories.lookupInfoForType(fn->getReturnType())
-                   : !fn->getReturnType()->isBooleanType()) {
-    return nullptr;
-  }
-  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn);
-      method ? method->getNumParams() != 1 : fn->getNumParams() != 2) {
-    return nullptr;
-  }
-  if (!TakesConstReferenceOperands(fn)) {
-    return nullptr;
-  }
-  if (op == clang::OO_Less) {
-    return IsSameTypeComparison(fn, record) ? &kLessThanComparable : nullptr;
-  }
-  if (is_three_way) {
-    clang::QualType type = ctx.getCanonicalTagType(record);
-    return IsSameTypeComparison(fn, record) &&
-                   FindComparisonOperator(ctx, type, type, clang::OO_EqualEqual)
-               ? &kThreeWayComparable
-               : nullptr;
-  }
-  if (is_relational) {
-    return IsSameTypeComparison(fn, record) && IsPartiallyOrdered(ctx, record)
-               ? &GetPartiallyOrderedWithTrait(op)
-               : nullptr;
-  }
-  if (op == clang::OO_EqualEqual) {
-    return &kWeaklyEqualityComparableWith;
-  }
-  return FindComparisonOperator(ctx, ctx.getCanonicalTagType(record),
-                                GetComparisonRhsType(fn), clang::OO_EqualEqual)
-             ? &kWeaklyEqualityComparableWithNotEqual
-             : nullptr;
-}
-
-bool IsEqualityComparableTrait(const RecordTrait &trait) {
-  return &trait == &kWeaklyEqualityComparableWith ||
-         &trait == &kWeaklyEqualityComparableWithNotEqual;
+  return types;
 }
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
   method = method->getCanonicalDecl();
-  if (auto *trait = GetComparisonTrait(method)) {
-    return trait;
-  }
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(method)) {
     return IsConvertedDestructor(dtor) && !dtor->getParent()->isAbstract()
                ? &kDestructible
@@ -934,8 +777,7 @@ bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method) {
       ctor && ctor->isDefaultConstructor()) {
     return false;
   }
-  return !method->isUserProvided() && !GetComparisonTrait(method) &&
-         GetRecordTrait(method);
+  return !method->isUserProvided() && GetRecordTrait(method);
 }
 
 std::vector<const char *> GetDerivedCopyOrMoves(const clang::RecordDecl *decl) {
@@ -2099,21 +1941,6 @@ const char *GetOverloadedOperator(const clang::FunctionDecl *decl) {
   }
 }
 
-bool IsSameTypeComparison(const clang::FunctionDecl *fn,
-                          const clang::CXXRecordDecl *record) {
-  auto record_type = fn->getASTContext().getCanonicalTagType(record);
-  auto is_record = [&](clang::QualType type) {
-    return type.getNonReferenceType().getUnqualifiedType().getCanonicalType() ==
-           record_type;
-  };
-  if (const auto *method = clang::dyn_cast<clang::CXXMethodDecl>(fn)) {
-    return method->isInstance() && method->getNumParams() == 1 &&
-           is_record(method->getParamDecl(0)->getType());
-  }
-  return fn->getNumParams() == 2 && is_record(fn->getParamDecl(0)->getType()) &&
-         is_record(fn->getParamDecl(1)->getType());
-}
-
 bool IsImplicitAssignmentCall(const clang::CallExpr *expr) {
   const auto *call = clang::dyn_cast<clang::CXXMemberCallExpr>(expr);
   if (!call) {
@@ -2469,11 +2296,50 @@ bool IsComparisonOperator(const clang::FunctionDecl *fn) {
   }
 }
 
+namespace {
+class TranslationUnitScope {
+public:
+  explicit TranslationUnitScope(clang::Sema &sema)
+      : sema_(sema),
+        scope_(nullptr, clang::Scope::DeclScope, sema.getDiagnostics()) {
+    scope_.setEntity(sema.Context.getTranslationUnitDecl());
+    saved_ = std::exchange(sema.TUScope, &scope_);
+  }
+
+  ~TranslationUnitScope() { sema_.TUScope = saved_; }
+
+  TranslationUnitScope(const TranslationUnitScope &) = delete;
+
+  TranslationUnitScope &operator=(const TranslationUnitScope &) = delete;
+
+  clang::Scope *get() { return &scope_; }
+
+private:
+  clang::Sema &sema_;
+  clang::Scope scope_;
+  clang::Scope *saved_;
+};
+} // namespace
+
+clang::Expr *BuildComparison(clang::Sema &sema, clang::BinaryOperatorKind op,
+                             clang::Expr *lhs, clang::Expr *rhs) {
+  TranslationUnitScope tu_scope(sema);
+  RuleDecls::Trial trial(sema);
+  clang::ExprResult result;
+  {
+    clang::Sema::GlobalEagerInstantiationScope instantiations(
+        sema, /*Enabled=*/true, /*AtEndOfTU=*/false);
+    result = sema.BuildBinOp(tu_scope.get(), lhs->getExprLoc(), op, lhs, rhs);
+    if (result.isUsable()) {
+      result = sema.ActOnFinishFullExpr(result.get(), /*DiscardedValue=*/false);
+    }
+    instantiations.perform();
+  }
+  return result.isUsable() && !trial.failed() ? result.get() : nullptr;
+}
+
 void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
-  clang::Scope tu_scope(nullptr, clang::Scope::DeclScope,
-                        sema.getDiagnostics());
-  tu_scope.setEntity(sema.Context.getTranslationUnitDecl());
-  auto *saved_tu_scope = std::exchange(sema.TUScope, &tu_scope);
+  TranslationUnitScope tu_scope(sema);
   sema.ForceDeclarationOfImplicitMembers(decl);
   for (auto *field : decl->fields()) {
     if (field->hasInClassInitializer() && !field->getInClassInitializer()) {
@@ -2560,7 +2426,6 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
     define_defaulted_comparison(clang::dyn_cast_or_null<clang::FunctionDecl>(
         friend_decl->getFriendDecl()));
   }
-  sema.TUScope = saved_tu_scope;
 }
 
 bool IsEmittableMethod(clang::CXXMethodDecl *method) {

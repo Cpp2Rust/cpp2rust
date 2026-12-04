@@ -68,6 +68,89 @@ impl p2_implicit_conversion_function_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
+impl WeaklyEqualityComparableWith for p2_implicit_conversion_function_Ratio {
+    type EqualResult = bool;
+    fn equal(
+        __lhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::EqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } == {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+    type NotEqualResult = bool;
+    fn not_equal(
+        __lhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::NotEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } != {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+}
+impl LessThanComparable for p2_implicit_conversion_function_Ratio {
+    type Result = bool;
+    fn less(
+        __lhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::Result {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+}
+impl PartiallyOrderedWith for p2_implicit_conversion_function_Ratio {
+    type LessResult = bool;
+    fn less(
+        __lhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::LessResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } < {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+    type GreaterResult = bool;
+    fn greater(
+        __lhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::GreaterResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } > {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+    type LessEqualResult = bool;
+    fn less_equal(
+        __lhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::LessEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } <= {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+    type GreaterEqualResult = bool;
+    fn greater_equal(
+        __lhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+        __rhs: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
+    ) -> Self::GreaterEqualResult {
+        let __lhs = __lhs.as_pointer();
+        let __rhs = __rhs.as_pointer();
+        return ({ ({ p2_implicit_conversion_function_Ratio::to_i32((__lhs).clone()) }) } >= {
+            ({ p2_implicit_conversion_function_Ratio::to_i32((__rhs).clone()) })
+        });
+    }
+}
 pub fn test_1() {
     let ratio: Value<p2_implicit_conversion_function_Ratio> =
         Rc::new(RefCell::new(p2_implicit_conversion_function_Ratio {

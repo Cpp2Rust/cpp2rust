@@ -52,11 +52,6 @@ public:
 
   const char *CharRustType() const override { return "i8"; }
 
-  std::string
-  GetComparisonTraitSignature(const RecordTrait &trait, std::string_view lhs,
-                              std::string_view rhs,
-                              std::string_view rhs_type) const override;
-
   bool RecordImplementsClone(const clang::RecordDecl *decl) override;
 
   bool RecordDerivesClone(const clang::RecordDecl *decl);

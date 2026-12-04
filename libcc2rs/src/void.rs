@@ -149,8 +149,21 @@ impl PartialEq for AnyPtr {
 }
 
 impl crate::WeaklyEqualityComparableWith for AnyPtr {
-    fn equal(this: crate::Ptr<Self>, rhs: crate::Ptr<Self>) -> bool {
-        this.with(|a| rhs.with(|b| *a.ptr == *b.ptr))
+    type EqualResult = bool;
+    type NotEqualResult = bool;
+
+    fn equal(
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) -> bool {
+        a.as_pointer().with(|a| b.as_pointer().with(|b| *a.ptr == *b.ptr))
+    }
+
+    fn not_equal(
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) -> bool {
+        a.as_pointer().with(|a| b.as_pointer().with(|b| *a.ptr != *b.ptr))
     }
 }
 

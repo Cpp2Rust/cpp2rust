@@ -168,7 +168,12 @@ unsafe fn f92<
 ) -> Vec<T1> {
     let mut __v: Vec<T1> = Vec::new();
     let mut __it = a0;
-    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a1) {
+    while ConvertibleToUnsafe::<bool>::convert_value(
+        <T3 as WeaklyEqualityComparableWithUnsafe>::not_equal(
+            LvalueRefUnsafe::<Const<T3>>::bind(&raw const __it),
+            LvalueRefUnsafe::<Const<T3>>::bind(&raw const a1),
+        ),
+    ) {
         __v.push(ZeroInitializationUnsafe::zero_init());
         ConstructibleFromUnsafe::construct(
             __v.as_mut_ptr().add(__v.len() - 1),
@@ -218,7 +223,12 @@ unsafe fn f101<
     let __off = a1.iter_distance(&UnsafeRandomAccessIterator::Vec(a0.as_mut_ptr())) as usize;
     let mut __tmp: Vec<T1> = Vec::new();
     let mut __it = a2;
-    while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &a3) {
+    while ConvertibleToUnsafe::<bool>::convert_value(
+        <T3 as WeaklyEqualityComparableWithUnsafe>::not_equal(
+            LvalueRefUnsafe::<Const<T3>>::bind(&raw const __it),
+            LvalueRefUnsafe::<Const<T3>>::bind(&raw const a3),
+        ),
+    ) {
         __tmp.push(ZeroInitializationUnsafe::zero_init());
         ConstructibleFromUnsafe::construct(
             __tmp.as_mut_ptr().add(__tmp.len() - 1),

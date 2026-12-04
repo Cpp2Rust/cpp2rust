@@ -6,43 +6,62 @@
 
 use std::cmp::Ordering;
 
+use crate::overload::{ConvertibleTo, ConvertibleToUnsafe};
 use crate::rc::{AsPointer, Ptr, Value};
+use crate::reference::{Const, LvalueRef, LvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 
-pub trait LessThanComparable: Sized {
-    fn less(this: Ptr<Self>, rhs: Ptr<Self>) -> bool;
+pub trait BooleanTestable: ConvertibleTo<bool> {}
+
+impl<T: ConvertibleTo<bool>> BooleanTestable for T {}
+
+pub trait BooleanTestableUnsafe: ConvertibleToUnsafe<bool> {}
+
+impl<T: ConvertibleToUnsafe<bool>> BooleanTestableUnsafe for T {}
+
+pub trait LessThanComparable: ByteRepr + Sized {
+    type Result: BooleanTestable;
+
+    fn less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> Self::Result;
 }
 
 pub trait LessThanComparableUnsafe: Sized {
+    type Result: BooleanTestableUnsafe;
+
     /// # Safety
-    /// `this` and `rhs` must point to live values.
-    unsafe fn less(this: *const Self, rhs: *const Self) -> bool;
+    /// `a` and `b` must refer to live values.
+    unsafe fn less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>)
+    -> Self::Result;
 }
 
-// TODO: equal and not_equal return a boolean-testable type in C++
-// ([concept.booleantestable]); replace bool with BooleanTestable.
 pub trait WeaklyEqualityComparableWith<U: WeaklyEqualityComparableWith<Self> = Self>:
-    Sized
+    ByteRepr + Sized
 {
-    fn equal(this: Ptr<Self>, rhs: Ptr<U>) -> bool;
+    type EqualResult: BooleanTestable;
+    type NotEqualResult: BooleanTestable;
 
-    fn not_equal(this: Ptr<Self>, rhs: Ptr<U>) -> bool {
-        !Self::equal(this, rhs)
-    }
+    fn equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> Self::EqualResult;
+
+    fn not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> Self::NotEqualResult;
 }
 
 pub trait WeaklyEqualityComparableWithUnsafe<U: WeaklyEqualityComparableWithUnsafe<Self> = Self>:
     Sized
 {
-    /// # Safety
-    /// `rhs` must point to a live value.
-    unsafe fn equal(this: *const Self, rhs: *const U) -> bool;
+    type EqualResult: BooleanTestableUnsafe;
+    type NotEqualResult: BooleanTestableUnsafe;
 
     /// # Safety
-    /// `this` and `rhs` must point to live values.
-    unsafe fn not_equal(this: *const Self, rhs: *const U) -> bool {
-        unsafe { !Self::equal(this, rhs) }
-    }
+    /// `a` and `b` must refer to live values.
+    unsafe fn equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>)
+    -> Self::EqualResult;
+
+    /// # Safety
+    /// `a` and `b` must refer to live values.
+    unsafe fn not_equal(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<U>>,
+    ) -> Self::NotEqualResult;
 }
 
 pub trait EqualityComparable: WeaklyEqualityComparableWith<Self> {}
@@ -84,8 +103,13 @@ macro_rules! impl_less_than_comparable {
         where
             $ty: PartialOrd + $crate::ByteRepr,
         {
-            fn less(this: $crate::Ptr<Self>, rhs: $crate::Ptr<Self>) -> bool {
-                this.with(|a| rhs.with(|b| a < b))
+            type Result = bool;
+
+            fn less(
+                a: $crate::LvalueRef<$crate::Const<Self>>,
+                b: $crate::LvalueRef<$crate::Const<Self>>,
+            ) -> bool {
+                a.as_pointer().with(|a| b.as_pointer().with(|b| a < b))
             }
         }
     )*};
@@ -97,8 +121,13 @@ macro_rules! impl_less_than_comparable_unsafe {
         where
             $ty: PartialOrd,
         {
-            unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
-                unsafe { *this < *rhs }
+            type Result = bool;
+
+            unsafe fn less(
+                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            ) -> bool {
+                unsafe { *a.as_const_ptr() < *b.as_const_ptr() }
             }
         }
     )*};
@@ -116,15 +145,23 @@ impl_less_than_comparable_unsafe!(
     <T> *mut T, <T> *const T,
 );
 
-impl<T: LessThanComparable + ByteRepr> LessThanComparable for Vec<T> {
-    fn less(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        let (m, n) = (this.with(Vec::len), rhs.with(Vec::len));
-        let (a, b) = (this.decay(), rhs.decay());
+impl<T: LessThanComparable> LessThanComparable for Vec<T>
+where
+    Self: ByteRepr,
+{
+    type Result = bool;
+
+    fn less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
+        let (a, b) = (a.as_pointer(), b.as_pointer());
+        let (m, n) = (a.with(Vec::len), b.with(Vec::len));
+        let (a, b) = (a.decay(), b.decay());
         for i in 0..m.min(n) {
-            if T::less(a.offset(i), b.offset(i)) {
+            let (x, y) = (LvalueRef::bind(a.offset(i)), LvalueRef::bind(b.offset(i)));
+            if ConvertibleTo::<bool>::convert_value(T::less(x, y)) {
                 return true;
             }
-            if T::less(b.offset(i), a.offset(i)) {
+            let (x, y) = (LvalueRef::bind(b.offset(i)), LvalueRef::bind(a.offset(i)));
+            if ConvertibleTo::<bool>::convert_value(T::less(x, y)) {
                 return false;
             }
         }
@@ -132,18 +169,20 @@ impl<T: LessThanComparable + ByteRepr> LessThanComparable for Vec<T> {
     }
 }
 
-impl<T: LessThanComparable + ByteRepr> LessThanComparable for Box<[T]> {
-    fn less(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        let (m, n) = (
-            this.with(|elems| elems.len()),
-            rhs.with(|elems| elems.len()),
-        );
-        let (a, b) = (this.decay(), rhs.decay());
+impl<T: LessThanComparable> LessThanComparable for Box<[T]> {
+    type Result = bool;
+
+    fn less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
+        let (a, b) = (a.as_pointer(), b.as_pointer());
+        let (m, n) = (a.with(|elems| elems.len()), b.with(|elems| elems.len()));
+        let (a, b) = (a.decay(), b.decay());
         for i in 0..m.min(n) {
-            if T::less(a.offset(i), b.offset(i)) {
+            let (x, y) = (LvalueRef::bind(a.offset(i)), LvalueRef::bind(b.offset(i)));
+            if ConvertibleTo::<bool>::convert_value(T::less(x, y)) {
                 return true;
             }
-            if T::less(b.offset(i), a.offset(i)) {
+            let (x, y) = (LvalueRef::bind(b.offset(i)), LvalueRef::bind(a.offset(i)));
+            if ConvertibleTo::<bool>::convert_value(T::less(x, y)) {
                 return false;
             }
         }
@@ -155,29 +194,43 @@ impl<A: LessThanComparable, B: LessThanComparable> LessThanComparable for (Value
 where
     Self: ByteRepr,
 {
-    fn less(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+    type Result = bool;
+
+    fn less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
         let pointers = |pair: &Self| {
             (
                 AsPointer::<A>::as_pointer(&pair.0),
                 AsPointer::<B>::as_pointer(&pair.1),
             )
         };
-        let (a0, a1) = this.with(pointers);
-        let (b0, b1) = rhs.with(pointers);
-        A::less(a0.clone(), b0.clone()) || (!A::less(b0, a0) && B::less(a1, b1))
+        let (a0, a1) = a.as_pointer().with(pointers);
+        let (b0, b1) = b.as_pointer().with(pointers);
+        let (x, y) = (LvalueRef::bind(a0.clone()), LvalueRef::bind(b0.clone()));
+        if ConvertibleTo::<bool>::convert_value(A::less(x, y)) {
+            return true;
+        }
+        if ConvertibleTo::<bool>::convert_value(A::less(LvalueRef::bind(b0), LvalueRef::bind(a0))) {
+            return false;
+        }
+        ConvertibleTo::<bool>::convert_value(B::less(LvalueRef::bind(a1), LvalueRef::bind(b1)))
     }
 }
 
 impl<T: LessThanComparableUnsafe> LessThanComparableUnsafe for Vec<T> {
-    unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
+    type Result = bool;
+
+    unsafe fn less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe {
-            let (m, n) = ((*this).len(), (*rhs).len());
-            let (a, b) = ((*this).as_ptr(), (*rhs).as_ptr());
+            let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
+            let (m, n) = ((*a).len(), (*b).len());
+            let (a, b) = ((*a).as_ptr(), (*b).as_ptr());
             for i in 0..m.min(n) {
-                if T::less(a.add(i), b.add(i)) {
+                let (x, y) = (LvalueRefUnsafe::bind(a.add(i)), LvalueRefUnsafe::bind(b.add(i)));
+                if ConvertibleToUnsafe::<bool>::convert_value(T::less(x, y)) {
                     return true;
                 }
-                if T::less(b.add(i), a.add(i)) {
+                let (x, y) = (LvalueRefUnsafe::bind(b.add(i)), LvalueRefUnsafe::bind(a.add(i)));
+                if ConvertibleToUnsafe::<bool>::convert_value(T::less(x, y)) {
                     return false;
                 }
             }
@@ -187,14 +240,18 @@ impl<T: LessThanComparableUnsafe> LessThanComparableUnsafe for Vec<T> {
 }
 
 impl<T: LessThanComparableUnsafe, const N: usize> LessThanComparableUnsafe for [T; N] {
-    unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
-        let (a, b) = (this as *const T, rhs as *const T);
+    type Result = bool;
+
+    unsafe fn less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
+        let (a, b) = (a.as_const_ptr().cast::<T>(), b.as_const_ptr().cast::<T>());
         for i in 0..N {
             unsafe {
-                if T::less(a.add(i), b.add(i)) {
+                let (x, y) = (LvalueRefUnsafe::bind(a.add(i)), LvalueRefUnsafe::bind(b.add(i)));
+                if ConvertibleToUnsafe::<bool>::convert_value(T::less(x, y)) {
                     return true;
                 }
-                if T::less(b.add(i), a.add(i)) {
+                let (x, y) = (LvalueRefUnsafe::bind(b.add(i)), LvalueRefUnsafe::bind(a.add(i)));
+                if ConvertibleToUnsafe::<bool>::convert_value(T::less(x, y)) {
                     return false;
                 }
             }
@@ -204,11 +261,23 @@ impl<T: LessThanComparableUnsafe, const N: usize> LessThanComparableUnsafe for [
 }
 
 impl<A: LessThanComparableUnsafe, B: LessThanComparableUnsafe> LessThanComparableUnsafe for (A, B) {
-    unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
+    type Result = bool;
+
+    unsafe fn less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe {
-            A::less(&raw const (*this).0, &raw const (*rhs).0)
-                || (!A::less(&raw const (*rhs).0, &raw const (*this).0)
-                    && B::less(&raw const (*this).1, &raw const (*rhs).1))
+            let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
+            let (a0, b0) = (&raw const (*a).0, &raw const (*b).0);
+            let (a1, b1) = (&raw const (*a).1, &raw const (*b).1);
+            let (x, y) = (LvalueRefUnsafe::bind(a0), LvalueRefUnsafe::bind(b0));
+            if ConvertibleToUnsafe::<bool>::convert_value(A::less(x, y)) {
+                return true;
+            }
+            let (x, y) = (LvalueRefUnsafe::bind(b0), LvalueRefUnsafe::bind(a0));
+            if ConvertibleToUnsafe::<bool>::convert_value(A::less(x, y)) {
+                return false;
+            }
+            let (x, y) = (LvalueRefUnsafe::bind(a1), LvalueRefUnsafe::bind(b1));
+            ConvertibleToUnsafe::<bool>::convert_value(B::less(x, y))
         }
     }
 }
@@ -219,8 +288,21 @@ macro_rules! impl_weakly_equality_comparable_with {
         where
             $ty: PartialEq + $crate::ByteRepr,
         {
-            fn equal(this: $crate::Ptr<Self>, rhs: $crate::Ptr<Self>) -> bool {
-                this.with(|a| rhs.with(|b| a == b))
+            type EqualResult = bool;
+            type NotEqualResult = bool;
+
+            fn equal(
+                a: $crate::LvalueRef<$crate::Const<Self>>,
+                b: $crate::LvalueRef<$crate::Const<Self>>,
+            ) -> bool {
+                a.as_pointer().with(|a| b.as_pointer().with(|b| a == b))
+            }
+
+            fn not_equal(
+                a: $crate::LvalueRef<$crate::Const<Self>>,
+                b: $crate::LvalueRef<$crate::Const<Self>>,
+            ) -> bool {
+                a.as_pointer().with(|a| b.as_pointer().with(|b| a != b))
             }
         }
     )*};
@@ -232,8 +314,21 @@ macro_rules! impl_weakly_equality_comparable_with_unsafe {
         where
             $ty: PartialEq,
         {
-            unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
-                unsafe { *this == *rhs }
+            type EqualResult = bool;
+            type NotEqualResult = bool;
+
+            unsafe fn equal(
+                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            ) -> bool {
+                unsafe { *a.as_const_ptr() == *b.as_const_ptr() }
+            }
+
+            unsafe fn not_equal(
+                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            ) -> bool {
+                unsafe { *a.as_const_ptr() != *b.as_const_ptr() }
             }
         }
     )*};
@@ -245,19 +340,50 @@ impl_weakly_equality_comparable_with!(
     <T> Ptr<T>, <T> Option<T>,
 );
 
-impl<T: EqualityComparable + ByteRepr> WeaklyEqualityComparableWith for Vec<T> {
-    fn equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        let len = this.with(Vec::len);
-        let (a, b) = (this.decay(), rhs.decay());
-        len == rhs.with(Vec::len) && (0..len).all(|i| T::equal(a.offset(i), b.offset(i)))
+impl<T: EqualityComparable> WeaklyEqualityComparableWith for Vec<T>
+where
+    Self: ByteRepr,
+{
+    type EqualResult = bool;
+    type NotEqualResult = bool;
+
+    fn equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
+        let (a, b) = (a.as_pointer(), b.as_pointer());
+        let len = a.with(Vec::len);
+        if len != b.with(Vec::len) {
+            return false;
+        }
+        let (a, b) = (a.decay(), b.decay());
+        (0..len).all(|i| {
+            let (x, y) = (LvalueRef::bind(a.offset(i)), LvalueRef::bind(b.offset(i)));
+            ConvertibleTo::<bool>::convert_value(T::equal(x, y))
+        })
+    }
+
+    fn not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
+        !Self::equal(a, b)
     }
 }
 
-impl<T: EqualityComparable + ByteRepr> WeaklyEqualityComparableWith for Box<[T]> {
-    fn equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        let len = this.with(|elems| elems.len());
-        let (a, b) = (this.decay(), rhs.decay());
-        len == rhs.with(|elems| elems.len()) && (0..len).all(|i| T::equal(a.offset(i), b.offset(i)))
+impl<T: EqualityComparable> WeaklyEqualityComparableWith for Box<[T]> {
+    type EqualResult = bool;
+    type NotEqualResult = bool;
+
+    fn equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
+        let (a, b) = (a.as_pointer(), b.as_pointer());
+        let len = a.with(|elems| elems.len());
+        if len != b.with(|elems| elems.len()) {
+            return false;
+        }
+        let (a, b) = (a.decay(), b.decay());
+        (0..len).all(|i| {
+            let (x, y) = (LvalueRef::bind(a.offset(i)), LvalueRef::bind(b.offset(i)));
+            ConvertibleTo::<bool>::convert_value(T::equal(x, y))
+        })
+    }
+
+    fn not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
+        !Self::equal(a, b)
     }
 }
 
@@ -266,16 +392,27 @@ impl<A: EqualityComparable, B: EqualityComparable> WeaklyEqualityComparableWith
 where
     Self: ByteRepr,
 {
-    fn equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+    type EqualResult = bool;
+    type NotEqualResult = bool;
+
+    fn equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
         let pointers = |pair: &Self| {
             (
                 AsPointer::<A>::as_pointer(&pair.0),
                 AsPointer::<B>::as_pointer(&pair.1),
             )
         };
-        let (a0, a1) = this.with(pointers);
-        let (b0, b1) = rhs.with(pointers);
-        A::equal(a0, b0) && B::equal(a1, b1)
+        let (a0, a1) = a.as_pointer().with(pointers);
+        let (b0, b1) = b.as_pointer().with(pointers);
+        let (x, y) = (LvalueRef::bind(a0), LvalueRef::bind(b0));
+        if !ConvertibleTo::<bool>::convert_value(A::equal(x, y)) {
+            return false;
+        }
+        ConvertibleTo::<bool>::convert_value(B::equal(LvalueRef::bind(a1), LvalueRef::bind(b1)))
+    }
+
+    fn not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
+        !Self::equal(a, b)
     }
 }
 
@@ -286,52 +423,116 @@ impl_weakly_equality_comparable_with_unsafe!(
 );
 
 impl<T: EqualityComparableUnsafe> WeaklyEqualityComparableWithUnsafe for Vec<T> {
-    unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+    type EqualResult = bool;
+    type NotEqualResult = bool;
+
+    unsafe fn equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe {
-            let (len, a, b) = ((*this).len(), (*this).as_ptr(), (*rhs).as_ptr());
-            len == (*rhs).len() && (0..len).all(|i| T::equal(a.add(i), b.add(i)))
+            let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
+            let len = (*a).len();
+            if len != (*b).len() {
+                return false;
+            }
+            let (a, b) = ((*a).as_ptr(), (*b).as_ptr());
+            (0..len).all(|i| {
+                let (x, y) = (LvalueRefUnsafe::bind(a.add(i)), LvalueRefUnsafe::bind(b.add(i)));
+                ConvertibleToUnsafe::<bool>::convert_value(T::equal(x, y))
+            })
         }
+    }
+
+    unsafe fn not_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
+        unsafe { !Self::equal(a, b) }
     }
 }
 
 impl<T: EqualityComparableUnsafe, const N: usize> WeaklyEqualityComparableWithUnsafe for [T; N] {
-    unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
-        let (a, b) = (this as *const T, rhs as *const T);
-        (0..N).all(|i| unsafe { T::equal(a.add(i), b.add(i)) })
+    type EqualResult = bool;
+    type NotEqualResult = bool;
+
+    unsafe fn equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
+        let (a, b) = (a.as_const_ptr().cast::<T>(), b.as_const_ptr().cast::<T>());
+        (0..N).all(|i| unsafe {
+            let (x, y) = (LvalueRefUnsafe::bind(a.add(i)), LvalueRefUnsafe::bind(b.add(i)));
+            ConvertibleToUnsafe::<bool>::convert_value(T::equal(x, y))
+        })
+    }
+
+    unsafe fn not_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
+        unsafe { !Self::equal(a, b) }
     }
 }
 
 impl<A: EqualityComparableUnsafe, B: EqualityComparableUnsafe> WeaklyEqualityComparableWithUnsafe
     for (A, B)
 {
-    unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+    type EqualResult = bool;
+    type NotEqualResult = bool;
+
+    unsafe fn equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe {
-            A::equal(&raw const (*this).0, &raw const (*rhs).0)
-                && B::equal(&raw const (*this).1, &raw const (*rhs).1)
+            let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
+            let (x, y) = (
+                LvalueRefUnsafe::bind(&raw const (*a).0),
+                LvalueRefUnsafe::bind(&raw const (*b).0),
+            );
+            if !ConvertibleToUnsafe::<bool>::convert_value(A::equal(x, y)) {
+                return false;
+            }
+            let (x, y) = (
+                LvalueRefUnsafe::bind(&raw const (*a).1),
+                LvalueRefUnsafe::bind(&raw const (*b).1),
+            );
+            ConvertibleToUnsafe::<bool>::convert_value(B::equal(x, y))
         }
+    }
+
+    unsafe fn not_equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
+        unsafe { !Self::equal(a, b) }
     }
 }
 
-pub trait PartiallyOrderedWith<U: PartiallyOrderedWith<Self> = Self>: Sized {
-    fn less(this: Ptr<Self>, rhs: Ptr<U>) -> bool;
-    fn greater(this: Ptr<Self>, rhs: Ptr<U>) -> bool;
-    fn less_equal(this: Ptr<Self>, rhs: Ptr<U>) -> bool;
-    fn greater_equal(this: Ptr<Self>, rhs: Ptr<U>) -> bool;
+pub trait PartiallyOrderedWith<U: PartiallyOrderedWith<Self> = Self>: ByteRepr + Sized {
+    type LessResult: BooleanTestable;
+    type GreaterResult: BooleanTestable;
+    type LessEqualResult: BooleanTestable;
+    type GreaterEqualResult: BooleanTestable;
+
+    fn less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> Self::LessResult;
+    fn greater(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> Self::GreaterResult;
+    fn less_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> Self::LessEqualResult;
+    fn greater_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>)
+    -> Self::GreaterEqualResult;
 }
 
 pub trait PartiallyOrderedWithUnsafe<U: PartiallyOrderedWithUnsafe<Self> = Self>: Sized {
+    type LessResult: BooleanTestableUnsafe;
+    type GreaterResult: BooleanTestableUnsafe;
+    type LessEqualResult: BooleanTestableUnsafe;
+    type GreaterEqualResult: BooleanTestableUnsafe;
+
     /// # Safety
-    /// `this` and `rhs` must point to live values.
-    unsafe fn less(this: *const Self, rhs: *const U) -> bool;
+    /// `a` and `b` must refer to live values.
+    unsafe fn less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>)
+    -> Self::LessResult;
     /// # Safety
-    /// `this` and `rhs` must point to live values.
-    unsafe fn greater(this: *const Self, rhs: *const U) -> bool;
+    /// `a` and `b` must refer to live values.
+    unsafe fn greater(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<U>>,
+    ) -> Self::GreaterResult;
     /// # Safety
-    /// `this` and `rhs` must point to live values.
-    unsafe fn less_equal(this: *const Self, rhs: *const U) -> bool;
+    /// `a` and `b` must refer to live values.
+    unsafe fn less_equal(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<U>>,
+    ) -> Self::LessEqualResult;
     /// # Safety
-    /// `this` and `rhs` must point to live values.
-    unsafe fn greater_equal(this: *const Self, rhs: *const U) -> bool;
+    /// `a` and `b` must refer to live values.
+    unsafe fn greater_equal(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<U>>,
+    ) -> Self::GreaterEqualResult;
 }
 
 pub trait TotallyOrdered: EqualityComparable + PartiallyOrderedWith<Self> {}
@@ -379,17 +580,34 @@ macro_rules! impl_partially_ordered_with {
         where
             $ty: PartialOrd + $crate::ByteRepr,
         {
-            fn less(this: $crate::Ptr<Self>, rhs: $crate::Ptr<Self>) -> bool {
-                this.with(|a| rhs.with(|b| a < b))
+            type LessResult = bool;
+            type GreaterResult = bool;
+            type LessEqualResult = bool;
+            type GreaterEqualResult = bool;
+
+            fn less(
+                a: $crate::LvalueRef<$crate::Const<Self>>,
+                b: $crate::LvalueRef<$crate::Const<Self>>,
+            ) -> bool {
+                a.as_pointer().with(|a| b.as_pointer().with(|b| a < b))
             }
-            fn greater(this: $crate::Ptr<Self>, rhs: $crate::Ptr<Self>) -> bool {
-                this.with(|a| rhs.with(|b| a > b))
+            fn greater(
+                a: $crate::LvalueRef<$crate::Const<Self>>,
+                b: $crate::LvalueRef<$crate::Const<Self>>,
+            ) -> bool {
+                a.as_pointer().with(|a| b.as_pointer().with(|b| a > b))
             }
-            fn less_equal(this: $crate::Ptr<Self>, rhs: $crate::Ptr<Self>) -> bool {
-                this.with(|a| rhs.with(|b| a <= b))
+            fn less_equal(
+                a: $crate::LvalueRef<$crate::Const<Self>>,
+                b: $crate::LvalueRef<$crate::Const<Self>>,
+            ) -> bool {
+                a.as_pointer().with(|a| b.as_pointer().with(|b| a <= b))
             }
-            fn greater_equal(this: $crate::Ptr<Self>, rhs: $crate::Ptr<Self>) -> bool {
-                this.with(|a| rhs.with(|b| a >= b))
+            fn greater_equal(
+                a: $crate::LvalueRef<$crate::Const<Self>>,
+                b: $crate::LvalueRef<$crate::Const<Self>>,
+            ) -> bool {
+                a.as_pointer().with(|a| b.as_pointer().with(|b| a >= b))
             }
         }
     )*};
@@ -401,17 +619,34 @@ macro_rules! impl_partially_ordered_with_unsafe {
         where
             $ty: PartialOrd,
         {
-            unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
-                unsafe { *this < *rhs }
+            type LessResult = bool;
+            type GreaterResult = bool;
+            type LessEqualResult = bool;
+            type GreaterEqualResult = bool;
+
+            unsafe fn less(
+                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            ) -> bool {
+                unsafe { *a.as_const_ptr() < *b.as_const_ptr() }
             }
-            unsafe fn greater(this: *const Self, rhs: *const Self) -> bool {
-                unsafe { *this > *rhs }
+            unsafe fn greater(
+                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            ) -> bool {
+                unsafe { *a.as_const_ptr() > *b.as_const_ptr() }
             }
-            unsafe fn less_equal(this: *const Self, rhs: *const Self) -> bool {
-                unsafe { *this <= *rhs }
+            unsafe fn less_equal(
+                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            ) -> bool {
+                unsafe { *a.as_const_ptr() <= *b.as_const_ptr() }
             }
-            unsafe fn greater_equal(this: *const Self, rhs: *const Self) -> bool {
-                unsafe { *this >= *rhs }
+            unsafe fn greater_equal(
+                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            ) -> bool {
+                unsafe { *a.as_const_ptr() >= *b.as_const_ptr() }
             }
         }
     )*};
@@ -432,7 +667,7 @@ impl_partially_ordered_with_unsafe!(
 pub trait ThreeWayComparable: EqualityComparable + PartiallyOrderedWith<Self> {
     type Category: Into<crate::PartialOrdering>;
 
-    fn three_way(this: Ptr<Self>, rhs: Ptr<Self>) -> Self::Category;
+    fn three_way(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> Self::Category;
 }
 
 pub trait ThreeWayComparableUnsafe:
@@ -441,8 +676,11 @@ pub trait ThreeWayComparableUnsafe:
     type Category: Into<crate::PartialOrdering>;
 
     /// # Safety
-    /// `this` and `rhs` must point to live values.
-    unsafe fn three_way(this: *const Self, rhs: *const Self) -> Self::Category;
+    /// `a` and `b` must refer to live values.
+    unsafe fn three_way(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<Self>>,
+    ) -> Self::Category;
 }
 
 pub trait ThreeWayComparableWith<
@@ -454,7 +692,7 @@ pub trait ThreeWayComparableWith<
 {
     type CategoryWith: Into<crate::PartialOrdering>;
 
-    fn three_way_with(this: Ptr<Self>, rhs: Ptr<U>) -> Self::CategoryWith;
+    fn three_way_with(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<U>>) -> Self::CategoryWith;
 }
 
 pub trait ThreeWayComparableWithUnsafe<
@@ -468,23 +706,29 @@ pub trait ThreeWayComparableWithUnsafe<
     type CategoryWith: Into<crate::PartialOrdering>;
 
     /// # Safety
-    /// `this` and `rhs` must point to live values.
-    unsafe fn three_way_with(this: *const Self, rhs: *const U) -> Self::CategoryWith;
+    /// `a` and `b` must refer to live values.
+    unsafe fn three_way_with(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<U>>,
+    ) -> Self::CategoryWith;
 }
 
 impl<T: ThreeWayComparable> ThreeWayComparableWith<T> for T {
     type CategoryWith = T::Category;
 
-    fn three_way_with(this: Ptr<Self>, rhs: Ptr<Self>) -> Self::CategoryWith {
-        T::three_way(this, rhs)
+    fn three_way_with(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> Self::CategoryWith {
+        T::three_way(a, b)
     }
 }
 
 impl<T: ThreeWayComparableUnsafe> ThreeWayComparableWithUnsafe<T> for T {
     type CategoryWith = T::Category;
 
-    unsafe fn three_way_with(this: *const Self, rhs: *const Self) -> Self::CategoryWith {
-        unsafe { T::three_way(this, rhs) }
+    unsafe fn three_way_with(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<Self>>,
+    ) -> Self::CategoryWith {
+        unsafe { T::three_way(a, b) }
     }
 }
 
@@ -499,8 +743,12 @@ macro_rules! impl_three_way_comparable {
         {
             type Category = $crate::$category;
 
-            fn three_way(this: $crate::Ptr<Self>, rhs: $crate::Ptr<Self>) -> Self::Category {
-                this.with(|a| rhs.with(|b| $crate::$category::from($order::$compare(a, b))))
+            fn three_way(
+                a: $crate::LvalueRef<$crate::Const<Self>>,
+                b: $crate::LvalueRef<$crate::Const<Self>>,
+            ) -> Self::Category {
+                let (a, b) = (a.as_pointer(), b.as_pointer());
+                a.with(|a| b.with(|b| $crate::$category::from($order::$compare(a, b))))
             }
         }
     )*};
@@ -514,8 +762,12 @@ macro_rules! impl_three_way_comparable_unsafe {
         {
             type Category = $crate::$category;
 
-            unsafe fn three_way(this: *const Self, rhs: *const Self) -> Self::Category {
-                unsafe { $crate::$category::from($order::$compare(&*this, &*rhs)) }
+            unsafe fn three_way(
+                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
+            ) -> Self::Category {
+                let (a, b) = (a.as_const_ptr(), b.as_const_ptr());
+                unsafe { $crate::$category::from($order::$compare(&*a, &*b)) }
             }
         }
     )*};
@@ -541,9 +793,12 @@ impl_three_way_comparable_unsafe!(PartialOrdering, PartialOrd::partial_cmp, <> f
 
 // The order of two values that std::sort and std::map derive from operator<.
 pub fn cpp_cmp<T: LessThanComparable>(lhs: &Ptr<T>, rhs: &Ptr<T>) -> Ordering {
-    if T::less(lhs.clone(), rhs.clone()) {
-        Ordering::Less
-    } else if T::less(rhs.clone(), lhs.clone()) {
+    let (x, y) = (LvalueRef::bind(lhs.clone()), LvalueRef::bind(rhs.clone()));
+    if ConvertibleTo::<bool>::convert_value(T::less(x, y)) {
+        return Ordering::Less;
+    }
+    let (x, y) = (LvalueRef::bind(rhs.clone()), LvalueRef::bind(lhs.clone()));
+    if ConvertibleTo::<bool>::convert_value(T::less(x, y)) {
         Ordering::Greater
     } else {
         Ordering::Equal

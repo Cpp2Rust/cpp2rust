@@ -118,6 +118,17 @@ impl<T: Conversions, Args: ArgList> ConstructibleFrom<Args> for T {
 
 pub trait ConvertibleTo<To>: Sized {
     fn convert(self, to: Ptr<To>);
+
+    fn convert_value(self) -> To
+    where
+        To: crate::TriviallyCopyable + crate::ZeroInitialization,
+    {
+        let to: crate::rc::Value<To> = std::rc::Rc::new(std::cell::RefCell::new(
+            <To as crate::ZeroInitialization>::zero_init(),
+        ));
+        self.convert(crate::rc::AsPointer::<To>::as_pointer(&to));
+        crate::rc::AsPointer::<To>::as_pointer(&to).read()
+    }
 }
 
 impl<From: AsArg, To: Conversions> ConvertibleTo<To> for From {
@@ -142,6 +153,19 @@ pub trait ConvertibleToUnsafe<To>: Sized {
     /// # Safety
     /// `to` is storage for an object, and `self` refers to a live object.
     unsafe fn convert(self, to: *mut To);
+
+    /// # Safety
+    /// `self` refers to a live object.
+    unsafe fn convert_value(self) -> To
+    where
+        To: crate::TriviallyCopyableUnsafe + crate::ZeroInitializationUnsafe,
+    {
+        unsafe {
+            let mut to = <To as crate::ZeroInitializationUnsafe>::zero_init();
+            self.convert(&raw mut to);
+            to
+        }
+    }
 }
 
 impl<From: AsArgUnsafe, To: ConversionsUnsafe> ConvertibleToUnsafe<To> for From {
@@ -151,45 +175,67 @@ impl<From: AsArgUnsafe, To: ConversionsUnsafe> ConvertibleToUnsafe<To> for From 
 }
 
 pub trait AsArg {
-    fn as_arg(&self) -> Arg<AnyPtr>;
+    fn as_arg(self) -> Arg<AnyPtr>;
+}
+
+impl<T: Conversions> AsArg for T {
+    fn as_arg(self) -> Arg<AnyPtr> {
+        let object: crate::rc::Value<T> = std::rc::Rc::new(std::cell::RefCell::new(self));
+        let ptr = crate::rc::AsPointer::<T>::as_pointer(&object);
+        Arg {
+            owner: Some(Box::new(object)),
+            ..Arg::rvalue(ptr)
+        }
+    }
 }
 
 impl<T: Conversions> AsArg for LvalueRef<T> {
-    fn as_arg(&self) -> Arg<AnyPtr> {
+    fn as_arg(self) -> Arg<AnyPtr> {
         Arg::lvalue(self.as_pointer())
     }
 }
 
 impl<T: Conversions> AsArg for LvalueRef<Const<T>> {
-    fn as_arg(&self) -> Arg<AnyPtr> {
+    fn as_arg(self) -> Arg<AnyPtr> {
         Arg::const_lvalue(self.as_pointer())
     }
 }
 
 impl<T: Conversions> AsArg for RvalueRef<T> {
-    fn as_arg(&self) -> Arg<AnyPtr> {
+    fn as_arg(self) -> Arg<AnyPtr> {
         Arg::rvalue(self.as_pointer())
     }
 }
 
 pub trait AsArgUnsafe {
-    fn as_arg(&self) -> Arg<*mut c_void>;
+    fn as_arg(self) -> Arg<*mut c_void>;
+}
+
+impl<T: ConversionsUnsafe> AsArgUnsafe for T {
+    fn as_arg(self) -> Arg<*mut c_void> {
+        let mut object = Box::new(self);
+        let ptr: *mut T = &raw mut *object;
+        Arg {
+            owner: Some(object),
+            ..Arg::rvalue_unsafe(ptr)
+        }
+    }
 }
 
 impl<T: ConversionsUnsafe> AsArgUnsafe for LvalueRefUnsafe<T> {
-    fn as_arg(&self) -> Arg<*mut c_void> {
+    fn as_arg(self) -> Arg<*mut c_void> {
         Arg::lvalue_unsafe(self.as_ptr())
     }
 }
 
 impl<T: ConversionsUnsafe> AsArgUnsafe for LvalueRefUnsafe<Const<T>> {
-    fn as_arg(&self) -> Arg<*mut c_void> {
+    fn as_arg(self) -> Arg<*mut c_void> {
         Arg::const_lvalue_unsafe(self.as_const_ptr())
     }
 }
 
 impl<T: ConversionsUnsafe> AsArgUnsafe for RvalueRefUnsafe<T> {
-    fn as_arg(&self) -> Arg<*mut c_void> {
+    fn as_arg(self) -> Arg<*mut c_void> {
         Arg::rvalue_unsafe(self.as_ptr())
     }
 }
@@ -435,18 +481,18 @@ impl<T: ConversionsUnsafe> ParameterUnsafe for RvalueRefUnsafe<Const<T>> {
 }
 
 pub trait ArgList {
-    fn as_args(&self) -> Vec<Arg<AnyPtr>>;
+    fn as_args(self) -> Vec<Arg<AnyPtr>>;
 }
 
 pub trait ArgListUnsafe {
-    fn as_args(&self) -> Vec<Arg<*mut c_void>>;
+    fn as_args(self) -> Vec<Arg<*mut c_void>>;
 }
 
 macro_rules! arg_list {
     ($($name:ident),*) => {
         impl<$($name: AsArg),*> ArgList for ($($name,)*) {
             #[allow(non_snake_case, clippy::vec_init_then_push)]
-            fn as_args(&self) -> Vec<Arg<AnyPtr>> {
+            fn as_args(self) -> Vec<Arg<AnyPtr>> {
                 let ($($name,)*) = self;
                 vec![$($name.as_arg()),*]
             }
@@ -454,7 +500,7 @@ macro_rules! arg_list {
 
         impl<$($name: AsArgUnsafe),*> ArgListUnsafe for ($($name,)*) {
             #[allow(non_snake_case, clippy::vec_init_then_push)]
-            fn as_args(&self) -> Vec<Arg<*mut c_void>> {
+            fn as_args(self) -> Vec<Arg<*mut c_void>> {
                 let ($($name,)*) = self;
                 vec![$($name.as_arg()),*]
             }
@@ -474,6 +520,7 @@ pub struct Arg<P> {
     pub table: fn() -> Table<P>,
     pub category: Category,
     pub ptr: P,
+    pub owner: Option<Box<dyn std::any::Any>>,
 }
 
 impl Arg<*mut c_void> {
@@ -494,6 +541,7 @@ impl Arg<*mut c_void> {
             table: T::table,
             category,
             ptr: ptr.cast(),
+            owner: None,
         }
     }
 }
@@ -516,6 +564,7 @@ impl Arg<AnyPtr> {
             table: T::table,
             category,
             ptr: ptr.to_any(),
+            owner: None,
         }
     }
 }

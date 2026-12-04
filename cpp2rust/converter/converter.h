@@ -10,6 +10,7 @@
 
 #include <format>
 #include <functional>
+#include <initializer_list>
 #include <map>
 #include <memory>
 #include <optional>
@@ -212,8 +213,6 @@ public:
 
   void EmitReprC(clang::RecordDecl *decl);
   void EmitDerives(const clang::RecordDecl *decl);
-
-  std::string GetThreeWayPath(const clang::FunctionDecl *cmp);
 
   virtual void EmitRustUnion(clang::RecordDecl *decl);
 
@@ -506,19 +505,28 @@ public:
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);
 
-  bool EmitComparisonTraitCallee(const CallInfo &info);
+  struct Comparisons {
+    clang::QualType lhs_type;
+    clang::QualType rhs_type;
+    clang::VarDecl *lhs;
+    clang::VarDecl *rhs;
+    std::unordered_map<clang::BinaryOperatorKind, clang::Expr *> exprs;
 
-  void ConvertComparisonTraitImpl(clang::FunctionDecl *decl,
-                                  const RecordTrait &trait);
+    bool Has(const ComparisonTrait &trait) const;
+  };
 
-  virtual std::string
-  GetComparisonTraitSignature(const RecordTrait &trait, std::string_view lhs,
-                              std::string_view rhs,
-                              std::string_view rhs_type) const;
+  void EmitComparisonTraits(const clang::CXXRecordDecl *decl);
 
-  void ConvertPartiallyOrderedWithImpl(const clang::CXXRecordDecl *decl);
+  Comparisons
+  BuildComparisons(clang::BlockDecl *context, clang::QualType lhs,
+                   clang::QualType rhs,
+                   std::initializer_list<const ComparisonTrait *> traits);
 
-  std::string GetComparisonCategory(const clang::FunctionDecl *op);
+  void EmitComparisonTrait(const ComparisonTrait &trait,
+                           const Comparisons &comparisons);
+
+  void EmitComparisonMethod(const ComparisonRelation &relation,
+                            const Comparisons &comparisons);
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
@@ -1379,13 +1387,6 @@ protected:
 
   static DeferredBlock &DeferredImpl(std::string header);
 
-  DeferredBlock &ComparisonTraitImpl(const RecordTrait &trait,
-                                     std::string_view self,
-                                     std::string_view other);
-
-  void AddComparisonTraitMethod(const clang::FunctionDecl *op,
-                                const RecordTrait &trait,
-                                std::string_view method);
   static std::map<std::string, std::map<std::string, const RecordTrait *>>
       declared_record_traits_;
   static std::set<std::pair<std::string, std::string>> converted_record_traits_;

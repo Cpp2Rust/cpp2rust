@@ -12,7 +12,6 @@ mod fn_ptr_arg;
 mod goto;
 mod initialization;
 mod lambda;
-mod partially_ordered;
 mod record;
 mod state_machine;
 mod switch;
@@ -361,22 +360,3 @@ pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
 }
 
-#[proc_macro_derive(LessThanComparable, attributes(three_way))]
-pub fn derive_less_than_comparable(input: TokenStream) -> TokenStream {
-    partially_ordered::expand_less_than_comparable(input, false)
-}
-
-#[proc_macro_derive(LessThanComparableUnsafe, attributes(three_way))]
-pub fn derive_less_than_comparable_unsafe(input: TokenStream) -> TokenStream {
-    partially_ordered::expand_less_than_comparable(input, true)
-}
-
-#[proc_macro_derive(PartiallyOrderedWith, attributes(three_way))]
-pub fn derive_partially_ordered_with(input: TokenStream) -> TokenStream {
-    partially_ordered::expand(input, false)
-}
-
-#[proc_macro_derive(PartiallyOrderedWithUnsafe, attributes(three_way))]
-pub fn derive_partially_ordered_with_unsafe(input: TokenStream) -> TokenStream {
-    partially_ordered::expand(input, true)
-}
