@@ -13,7 +13,7 @@ use crate::constructor::{
     MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Swappable,
     SwappableUnsafe,
 };
-use crate::conversion::{ConstructibleFrom, ConstructibleFromUnsafe};
+use crate::conversion::{Constructor, ConstructorUnsafe};
 use crate::rc::Ptr;
 use crate::reinterpret::ByteRepr;
 
@@ -90,7 +90,7 @@ macro_rules! reference {
             }
         }
 
-        impl<T: Cv + 'static> ConstructibleFrom<(RvalueRef<Self>,)> for $name<T>
+        impl<T: Cv + 'static> Constructor<(RvalueRef<Self>,)> for $name<T>
         where
             T::Object: ByteRepr,
         {
@@ -101,7 +101,7 @@ macro_rules! reference {
 
         impl<T: Cv + 'static> MoveConstructible for $name<T> where T::Object: ByteRepr {}
 
-        impl<T: Cv + 'static> ConstructibleFrom<(LvalueRef<Const<Self>>,)> for $name<T>
+        impl<T: Cv + 'static> Constructor<(LvalueRef<Const<Self>>,)> for $name<T>
         where
             T::Object: ByteRepr,
         {
@@ -244,13 +244,20 @@ macro_rules! reference_unsafe {
             }
         }
 
+        impl<T> crate::ZeroInitializationUnsafe for $name<T> {
+            #[inline]
+            unsafe fn zero_init() -> Self {
+                Self(std::ptr::null_mut(), PhantomData)
+            }
+        }
+
         impl<T> fmt::Debug for $name<T> {
             fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
                 self.0.fmt(f)
             }
         }
 
-        impl<T> ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for $name<T> {
+        impl<T> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for $name<T> {
             unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
                 let src = src.as_ptr();
                 unsafe { std::ptr::write(this, *src) }
@@ -259,7 +266,7 @@ macro_rules! reference_unsafe {
 
         impl<T> MoveConstructibleUnsafe for $name<T> {}
 
-        impl<T> ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $name<T> {
+        impl<T> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $name<T> {
             unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
                 let src = src.as_const_ptr();
                 unsafe { std::ptr::write(this, *src) }

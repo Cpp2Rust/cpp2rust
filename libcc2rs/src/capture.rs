@@ -94,7 +94,7 @@ pub trait CopyLambda<T> {
 impl<S: FnSig> CopyLambda<Value<FnPtr<S>>> for &&&Capture<'_, Value<FnPtr<S>>> {
     fn copy_capture(&self) -> Value<FnPtr<S>> {
         let dst: Value<FnPtr<S>> = Rc::new(RefCell::new(FnPtr::zero_init()));
-        <FnPtr<S> as crate::ConstructibleFrom<(crate::LvalueRef<crate::Const<FnPtr<S>>>,)>>::constructor(
+        <FnPtr<S> as crate::Constructor<(crate::LvalueRef<crate::Const<FnPtr<S>>>,)>>::constructor(
             AsPointer::<FnPtr<S>>::as_pointer(&dst),
             (crate::LvalueRef::bind(AsPointer::<FnPtr<S>>::as_pointer(self.0)),),
         );
@@ -126,7 +126,7 @@ pub trait CopyCtor<T> {
 impl<T: ZeroInitialization + CopyConstructible> CopyCtor<Value<T>> for &Capture<'_, Value<T>> {
     fn copy_capture(&self) -> Value<T> {
         let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-        <T as crate::ConstructibleFrom<(crate::LvalueRef<crate::Const<T>>,)>>::constructor(
+        <T as crate::Constructor<(crate::LvalueRef<crate::Const<T>>,)>>::constructor(
             AsPointer::<T>::as_pointer(&dst),
             (crate::LvalueRef::bind(AsPointer::<T>::as_pointer(self.0)),),
         );
@@ -151,7 +151,7 @@ pub trait MoveWithCtor<T> {
 impl<T: ZeroInitialization + MoveConstructible> MoveWithCtor<Value<T>> for &&Capture<'_, Value<T>> {
     fn move_capture(&self) -> Value<T> {
         let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-        <T as crate::ConstructibleFrom<(crate::RvalueRef<T>,)>>::constructor(
+        <T as crate::Constructor<(crate::RvalueRef<T>,)>>::constructor(
             AsPointer::<T>::as_pointer(&dst),
             (crate::RvalueRef::bind(AsPointer::<T>::as_pointer(self.0)),),
         );
@@ -228,7 +228,7 @@ impl<S: FnSig> CopyLambdaUnsafe<FnPtr<S>> for &&&CaptureUnsafe<FnPtr<S>> {
     unsafe fn copy_capture(&self) -> FnPtr<S> {
         let mut dst = std::mem::MaybeUninit::<FnPtr<S>>::uninit();
         unsafe {
-            <FnPtr<S> as crate::ConstructibleFromUnsafe<(
+            <FnPtr<S> as crate::ConstructorUnsafe<(
                 crate::LvalueRefUnsafe<crate::Const<FnPtr<S>>>,
             )>>::constructor(
                 &mut *dst.as_mut_ptr(),
@@ -257,7 +257,7 @@ impl<T: CopyConstructibleUnsafe> CopyCtorUnsafe<T> for &CaptureUnsafe<T> {
     unsafe fn copy_capture(&self) -> T {
         let mut dst = std::mem::MaybeUninit::<T>::uninit();
         unsafe {
-            <T as crate::ConstructibleFromUnsafe<(crate::LvalueRefUnsafe<crate::Const<T>>,)>>::constructor(&mut *dst.as_mut_ptr(), (crate::LvalueRefUnsafe::bind(self.0),));
+            <T as crate::ConstructorUnsafe<(crate::LvalueRefUnsafe<crate::Const<T>>,)>>::constructor(&mut *dst.as_mut_ptr(), (crate::LvalueRefUnsafe::bind(self.0),));
             dst.assume_init()
         }
     }
@@ -281,7 +281,7 @@ impl<T: MoveConstructibleUnsafe> MoveWithCtorUnsafe<T> for &&CaptureUnsafe<T> {
     unsafe fn move_capture(&self) -> T {
         let mut dst = std::mem::MaybeUninit::<T>::uninit();
         unsafe {
-            <T as crate::ConstructibleFromUnsafe<(crate::RvalueRefUnsafe<T>,)>>::constructor(
+            <T as crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<T>,)>>::constructor(
                 &mut *dst.as_mut_ptr(),
                 (crate::RvalueRefUnsafe::bind(self.0),),
             );

@@ -66,11 +66,10 @@ pub use reference::*;
 
 mod conversion;
 pub mod overload;
-pub use overload::{Conversions, ConversionsUnsafe};
-pub use conversion::{
-    ConstructibleFrom, ConstructibleFromUnsafe, ConversionFunction, ConversionFunctionUnsafe,
-    ConvertibleTo, ConvertibleToUnsafe, ImplicitConversionFunction,
-    ImplicitConversionFunctionUnsafe,
+pub use conversion::{Constructor, ConstructorUnsafe};
+pub use overload::{
+    ConstructibleFrom, ConstructibleFromUnsafe, Conversions, ConversionsUnsafe, ConvertibleTo,
+    ConvertibleToUnsafe,
 };
 
 mod initialization;

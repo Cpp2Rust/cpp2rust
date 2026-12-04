@@ -50,7 +50,7 @@ pub fn pointer<T>(value: &Value<T>) -> Ptr<T> {
 
 pub fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>) -> T {
     let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-    <T as crate::ConstructibleFrom<(crate::RvalueRef<T>,)>>::constructor(
+    <T as crate::Constructor<(crate::RvalueRef<T>,)>>::constructor(
         pointer(&dst),
         (crate::RvalueRef::bind(src.clone()),),
     );
@@ -67,7 +67,7 @@ pub(crate) fn copy_constructed_in_storage<T: ZeroInitialization + CopyConstructi
     src: Ptr<T>,
 ) -> T {
     let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-    <T as crate::ConstructibleFrom<(crate::LvalueRef<crate::Const<T>>,)>>::constructor(
+    <T as crate::Constructor<(crate::LvalueRef<crate::Const<T>>,)>>::constructor(
         pointer(&dst),
         (crate::LvalueRef::bind(src),),
     );
@@ -79,7 +79,7 @@ pub(crate) fn copy_constructed_in_storage<T: ZeroInitialization + CopyConstructi
 pub unsafe fn copy_constructed_unsafe<T: CopyConstructibleUnsafe>(src: *const T) -> T {
     let mut dst = std::mem::MaybeUninit::<T>::uninit();
     unsafe {
-        <T as crate::ConstructibleFromUnsafe<(crate::LvalueRefUnsafe<crate::Const<T>>,)>>::constructor(&mut *dst.as_mut_ptr(), (crate::LvalueRefUnsafe::bind(src),));
+        <T as crate::ConstructorUnsafe<(crate::LvalueRefUnsafe<crate::Const<T>>,)>>::constructor(&mut *dst.as_mut_ptr(), (crate::LvalueRefUnsafe::bind(src),));
         dst.assume_init()
     }
 }
@@ -87,7 +87,7 @@ pub unsafe fn copy_constructed_unsafe<T: CopyConstructibleUnsafe>(src: *const T)
 pub unsafe fn move_constructed_unsafe<T: MoveConstructibleUnsafe>(src: *mut T) -> T {
     let mut dst = std::mem::MaybeUninit::<T>::uninit();
     unsafe {
-        <T as crate::ConstructibleFromUnsafe<(crate::RvalueRefUnsafe<T>,)>>::constructor(
+        <T as crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<T>,)>>::constructor(
             &mut *dst.as_mut_ptr(),
             (crate::RvalueRefUnsafe::bind(src),),
         );
@@ -165,7 +165,7 @@ where
 {
     let storage: Value<T> = Rc::new(RefCell::new(T::zero_init()));
     let tmp = AsPointer::<T>::as_pointer(&storage);
-    <T as crate::ConstructibleFrom<(crate::RvalueRef<T>,)>>::constructor(
+    <T as crate::Constructor<(crate::RvalueRef<T>,)>>::constructor(
         tmp.clone(),
         (crate::RvalueRef::bind(this.clone()),),
     );
@@ -182,7 +182,7 @@ where
 {
     let mut tmp = MaybeUninit::<T>::uninit();
     unsafe {
-        <T as crate::ConstructibleFromUnsafe<(crate::RvalueRefUnsafe<T>,)>>::constructor(
+        <T as crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<T>,)>>::constructor(
             &mut *tmp.as_mut_ptr(),
             (crate::RvalueRefUnsafe::bind(this),),
         );

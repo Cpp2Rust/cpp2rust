@@ -13,6 +13,7 @@ use std::ffi::c_void;
 
 use crate::initialization::ZeroInitializationUnsafe as _;
 use crate::rc::Ptr;
+use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 use crate::void::AnyPtr;
 
@@ -105,29 +106,139 @@ pub struct Table<P> {
 
 pub trait Conversions: ByteRepr + Sized + 'static {
     fn table() -> Table<AnyPtr>;
-
-    // Direct-initialization of the object at this from args.
-    fn construct(this: Ptr<Self>, args: &[Arg<AnyPtr>]) {
-        initialize(&Self::table(), this.to_any(), args, true);
-    }
-
-    // Copy-initialization of the object at this from arg.
-    fn convert(this: Ptr<Self>, arg: Arg<AnyPtr>) {
-        initialize(&Self::table(), this.to_any(), &[arg], false);
-    }
 }
 
 pub trait ConversionsUnsafe: Sized + 'static {
     fn table() -> Table<*mut c_void>;
+}
 
-    unsafe fn construct(this: *mut Self, args: &[Arg<*mut c_void>]) {
-        initialize(&Self::table(), this.cast(), args, true);
-    }
+// T t(args...);
+pub trait ConstructibleFrom<Args>: Sized {
+    fn construct(this: Ptr<Self>, args: Args);
+}
 
-    unsafe fn convert(this: *mut Self, arg: Arg<*mut c_void>) {
-        initialize(&Self::table(), this.cast(), &[arg], false);
+impl<T: Conversions, Args: ArgList> ConstructibleFrom<Args> for T {
+    fn construct(this: Ptr<T>, args: Args) {
+        initialize(&T::table(), this.to_any(), &args.as_args(), true);
     }
 }
+
+// To t = from;
+pub trait ConvertibleTo<To>: Sized {
+    fn convert(self, to: Ptr<To>);
+}
+
+impl<From: AsArg, To: Conversions> ConvertibleTo<To> for From {
+    fn convert(self, to: Ptr<To>) {
+        initialize(&To::table(), to.to_any(), &[self.as_arg()], false);
+    }
+}
+
+pub trait ConstructibleFromUnsafe<Args>: Sized {
+    /// # Safety
+    /// `this` is storage for an object, and `args` refer to live objects.
+    unsafe fn construct(this: *mut Self, args: Args);
+}
+
+impl<T: ConversionsUnsafe, Args: ArgListUnsafe> ConstructibleFromUnsafe<Args> for T {
+    unsafe fn construct(this: *mut T, args: Args) {
+        initialize(&T::table(), this.cast(), &args.as_args(), true);
+    }
+}
+
+pub trait ConvertibleToUnsafe<To>: Sized {
+    /// # Safety
+    /// `to` is storage for an object, and `self` refers to a live object.
+    unsafe fn convert(self, to: *mut To);
+}
+
+impl<From: AsArgUnsafe, To: ConversionsUnsafe> ConvertibleToUnsafe<To> for From {
+    unsafe fn convert(self, to: *mut To) {
+        initialize(&To::table(), to.cast(), &[self.as_arg()], false);
+    }
+}
+
+// The argument that a reference is, with its value category.
+pub trait AsArg {
+    fn as_arg(&self) -> Arg<AnyPtr>;
+}
+
+impl<T: Conversions> AsArg for LvalueRef<T> {
+    fn as_arg(&self) -> Arg<AnyPtr> {
+        Arg::lvalue(self.as_pointer())
+    }
+}
+
+impl<T: Conversions> AsArg for LvalueRef<Const<T>> {
+    fn as_arg(&self) -> Arg<AnyPtr> {
+        Arg::const_lvalue(self.as_pointer())
+    }
+}
+
+impl<T: Conversions> AsArg for RvalueRef<T> {
+    fn as_arg(&self) -> Arg<AnyPtr> {
+        Arg::rvalue(self.as_pointer())
+    }
+}
+
+pub trait AsArgUnsafe {
+    fn as_arg(&self) -> Arg<*mut c_void>;
+}
+
+impl<T: ConversionsUnsafe> AsArgUnsafe for LvalueRefUnsafe<T> {
+    fn as_arg(&self) -> Arg<*mut c_void> {
+        Arg::lvalue_unsafe(self.as_ptr())
+    }
+}
+
+impl<T: ConversionsUnsafe> AsArgUnsafe for LvalueRefUnsafe<Const<T>> {
+    fn as_arg(&self) -> Arg<*mut c_void> {
+        Arg::const_lvalue_unsafe(self.as_const_ptr())
+    }
+}
+
+impl<T: ConversionsUnsafe> AsArgUnsafe for RvalueRefUnsafe<T> {
+    fn as_arg(&self) -> Arg<*mut c_void> {
+        Arg::rvalue_unsafe(self.as_ptr())
+    }
+}
+
+// The arguments that a tuple of references is.
+pub trait ArgList {
+    fn as_args(&self) -> Vec<Arg<AnyPtr>>;
+}
+
+pub trait ArgListUnsafe {
+    fn as_args(&self) -> Vec<Arg<*mut c_void>>;
+}
+
+macro_rules! arg_list {
+    ($($name:ident),*) => {
+        impl<$($name: AsArg),*> ArgList for ($($name,)*) {
+            #[allow(non_snake_case, clippy::vec_init_then_push)]
+            fn as_args(&self) -> Vec<Arg<AnyPtr>> {
+                let ($($name,)*) = self;
+                vec![$($name.as_arg()),*]
+            }
+        }
+
+        impl<$($name: AsArgUnsafe),*> ArgListUnsafe for ($($name,)*) {
+            #[allow(non_snake_case, clippy::vec_init_then_push)]
+            fn as_args(&self) -> Vec<Arg<*mut c_void>> {
+                let ($($name,)*) = self;
+                vec![$($name.as_arg()),*]
+            }
+        }
+    };
+}
+
+arg_list!();
+arg_list!(A);
+arg_list!(A, B);
+arg_list!(A, B, C);
+arg_list!(A, B, C, D);
+arg_list!(A, B, C, D, E);
+arg_list!(A, B, C, D, E, F);
 
 pub struct Arg<P> {
     pub table: fn() -> Table<P>,
@@ -891,6 +1002,23 @@ mod tests {
     use super::*;
     use crate::rc::{AsPointer, Value};
 
+    fn construct_with<T: Conversions>(to: Ptr<T>, args: &[Arg<AnyPtr>]) {
+        initialize(&T::table(), to.to_any(), args, true);
+    }
+
+    fn convert_with<T: Conversions>(to: Ptr<T>, arg: Arg<AnyPtr>) {
+        initialize(&T::table(), to.to_any(), &[arg], false);
+    }
+
+    #[allow(dead_code)]
+    unsafe fn construct_with_unsafe<T: ConversionsUnsafe>(to: *mut T, args: &[Arg<*mut c_void>]) {
+        initialize(&T::table(), to.cast(), args, true);
+    }
+
+    unsafe fn convert_with_unsafe<T: ConversionsUnsafe>(to: *mut T, arg: Arg<*mut c_void>) {
+        initialize(&T::table(), to.cast(), &[arg], false);
+    }
+
     fn object<T>(value: T) -> Value<T> {
         Rc::new(RefCell::new(value))
     }
@@ -899,10 +1027,10 @@ mod tests {
     fn arithmetic_copy_initialization() {
         let from = object(7_i32);
         let to = object(0_i64);
-        Conversions::convert(to.as_pointer(), Arg::const_lvalue(from.as_pointer()));
+        convert_with(to.as_pointer(), Arg::const_lvalue(from.as_pointer()));
         assert_eq!(*to.borrow(), 7);
         let flag = object(false);
-        Conversions::convert(flag.as_pointer(), Arg::rvalue(object(2.5_f64).as_pointer()));
+        convert_with(flag.as_pointer(), Arg::rvalue(object(2.5_f64).as_pointer()));
         assert!(*flag.borrow());
     }
 
@@ -1018,11 +1146,11 @@ mod tests {
         // int i = ratio; picks operator int, whose result needs no conversion.
         let ratio = object(Ratio(9, 2));
         let to = object(0_i32);
-        Conversions::convert(to.as_pointer(), Arg::const_lvalue(ratio.as_pointer()));
+        convert_with(to.as_pointer(), Arg::const_lvalue(ratio.as_pointer()));
         assert_eq!(*to.borrow(), 4);
         // double d = ratio; picks operator double.
         let to = object(0.0_f64);
-        Conversions::convert(to.as_pointer(), Arg::const_lvalue(ratio.as_pointer()));
+        convert_with(to.as_pointer(), Arg::const_lvalue(ratio.as_pointer()));
         assert_eq!(*to.borrow(), 5.0);
     }
 
@@ -1031,9 +1159,7 @@ mod tests {
     fn conversions_of_equal_rank_are_ambiguous() {
         // long l = ratio; int -> long and double -> long rank the same.
         let ratio = object(Ratio(9, 2));
-        Conversions::convert(
-            object(0_i64).as_pointer(),
-            Arg::const_lvalue(ratio.as_pointer()),
+        convert_with(object(0_i64).as_pointer(), Arg::const_lvalue(ratio.as_pointer()),
         );
     }
 
@@ -1042,15 +1168,11 @@ mod tests {
         // Meters m = 2.0; the explicit Meters(double) is not a candidate, so
         // 2.0 converts to long for Meters(long).
         let meters = object(Meters(0));
-        Conversions::convert(
-            meters.as_pointer(),
-            Arg::rvalue(object(2.0_f64).as_pointer()),
+        convert_with(meters.as_pointer(), Arg::rvalue(object(2.0_f64).as_pointer()),
         );
         assert_eq!(meters.borrow().0, 2);
         // Meters m(2.0); direct-initialization picks the exact match.
-        Conversions::construct(
-            meters.as_pointer(),
-            &[Arg::rvalue(object(2.0_f64).as_pointer())],
+        construct_with(meters.as_pointer(), &[Arg::rvalue(object(2.0_f64).as_pointer())],
         );
         assert_eq!(meters.borrow().0, 2000);
     }
@@ -1060,12 +1182,12 @@ mod tests {
         let mut from = 300_i32;
         let mut to = 0_u8;
         unsafe {
-            ConversionsUnsafe::convert(&raw mut to, Arg::const_lvalue_unsafe(&raw const from))
+            convert_with_unsafe(&raw mut to, Arg::const_lvalue_unsafe(&raw const from))
         };
         assert_eq!(to, 44);
         let mut pair = (0_i64, 0.0_f64);
         let mut source = (3_i64, 1.5_f64);
-        unsafe { ConversionsUnsafe::convert(&raw mut pair, Arg::lvalue_unsafe(&raw mut source)) };
+        unsafe { convert_with_unsafe(&raw mut pair, Arg::lvalue_unsafe(&raw mut source)) };
         assert_eq!(pair, (3, 1.5));
         from += 1;
         let _ = from;
