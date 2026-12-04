@@ -112,6 +112,8 @@ public:
 
   std::string GetReturnSlotArg(std::string_view receiver) const override;
 
+  std::string GetReturnSlotType(std::string_view object_type) const override;
+
   bool VisitCXXThisExpr(clang::CXXThisExpr *expr) override;
 
   bool ThisIsRustPtr() const override;

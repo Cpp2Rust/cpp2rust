@@ -196,6 +196,7 @@ const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 struct ComparisonRelation {
   clang::BinaryOperatorKind op;
   const char *method;
+  const char *test_method;
   const char *result;
 };
 
@@ -207,18 +208,18 @@ struct ComparisonTrait {
 };
 
 inline constexpr ComparisonRelation kEqualRelations[] = {
-    {clang::BO_EQ, "equal", "EqualResult"}};
+    {clang::BO_EQ, "equal", "is_equal", "EqualResult"}};
 inline constexpr ComparisonRelation kNotEqualRelations[] = {
-    {clang::BO_NE, "not_equal", "NotEqualResult"}};
+    {clang::BO_NE, "not_equal", "is_not_equal", "NotEqualResult"}};
 inline constexpr ComparisonRelation kLessThanRelations[] = {
-    {clang::BO_LT, "less", "Result"}};
+    {clang::BO_LT, "less", "is_less", "Result"}};
 inline constexpr ComparisonRelation kOrderingRelations[] = {
-    {clang::BO_LT, "less", "LessResult"},
-    {clang::BO_GT, "greater", "GreaterResult"},
-    {clang::BO_LE, "less_equal", "LessEqualResult"},
-    {clang::BO_GE, "greater_equal", "GreaterEqualResult"}};
+    {clang::BO_LT, "less", "is_less", "LessResult"},
+    {clang::BO_GT, "greater", "is_greater", "GreaterResult"},
+    {clang::BO_LE, "less_equal", "is_less_equal", "LessEqualResult"},
+    {clang::BO_GE, "greater_equal", "is_greater_equal", "GreaterEqualResult"}};
 inline constexpr ComparisonRelation kThreeWayRelations[] = {
-    {clang::BO_Cmp, "three_way", "Category"}};
+    {clang::BO_Cmp, "three_way", nullptr, "Category"}};
 
 inline constexpr ComparisonTrait kCpp17EqualityComparable{
     {nullptr, {"Cpp17EqualityComparable"}, {"Cpp17EqualityComparableUnsafe"}},
@@ -255,6 +256,7 @@ struct Comparisons {
   clang::VarDecl *lhs;
   clang::VarDecl *rhs;
   std::unordered_map<clang::BinaryOperatorKind, clang::Expr *> exprs;
+  std::unordered_map<clang::BinaryOperatorKind, clang::Expr *> tests;
 
   bool Has(const ComparisonTrait &trait) const;
 };

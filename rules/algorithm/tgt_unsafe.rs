@@ -11,16 +11,14 @@ unsafe fn f1<T1: UnsafeCppRandomAccessIterator<T2>, T2: LessThanComparableUnsafe
     __order.sort_by(|&__x, &__y| {
         let __a = a0.iter_at(__x) as *const T2;
         let __b = a0.iter_at(__y) as *const T2;
-        if ConvertibleToUnsafe::<bool>::convert_value(<T2 as LessThanComparableUnsafe>::less(
+        if <T2 as LessThanComparableUnsafe>::is_less(
             LvalueRefUnsafe::<Const<T2>>::bind(__a),
             LvalueRefUnsafe::<Const<T2>>::bind(__b),
-        )) {
+        ) {
             std::cmp::Ordering::Less
-        } else if ConvertibleToUnsafe::<bool>::convert_value(
-            <T2 as LessThanComparableUnsafe>::less(
-                LvalueRefUnsafe::<Const<T2>>::bind(__b),
-                LvalueRefUnsafe::<Const<T2>>::bind(__a),
-            ),
+        } else if <T2 as LessThanComparableUnsafe>::is_less(
+            LvalueRefUnsafe::<Const<T2>>::bind(__b),
+            LvalueRefUnsafe::<Const<T2>>::bind(__a),
         ) {
             std::cmp::Ordering::Greater
         } else {
@@ -51,11 +49,9 @@ where
 {
     let mut __first = a0;
     let mut __out = a2;
-    while ConvertibleToUnsafe::<bool>::convert_value(
-        <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T1>>::bind(&__first),
-            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-        ),
+    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        LvalueRefUnsafe::<Const<T1>>::bind(&__first),
+        LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     ) {
         object_unsafe!(__value, T4, |__this| ConvertibleToUnsafe::convert(
             LvalueRefUnsafe::<T3>::bind(__first.iter_deref()),
@@ -77,17 +73,13 @@ unsafe fn f3<T1: UnsafeCppInputIterator<T3>, T2, T3: Cpp17EqualityComparableUnsa
     a2: T2,
 ) -> T1 {
     let mut __it = a0;
-    while ConvertibleToUnsafe::<bool>::convert_value(
-        <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T1>>::bind(&__it),
-            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-        ),
-    ) && !ConvertibleToUnsafe::<bool>::convert_value(<T3 as Cpp17EqualityComparableUnsafe<
-        T2,
-    >>::equal(
+    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        LvalueRefUnsafe::<Const<T1>>::bind(&__it),
+        LvalueRefUnsafe::<Const<T1>>::bind(&a1),
+    ) && !<T3 as Cpp17EqualityComparableUnsafe<T2>>::is_equal(
         LvalueRefUnsafe::<Const<T3>>::bind(__it.iter_deref()),
         LvalueRefUnsafe::<Const<T2>>::bind(&a2),
-    )) {
+    ) {
         __it.iter_inc();
     }
     __it
@@ -121,24 +113,20 @@ where
 
 unsafe fn f8<T1: UnsafeCppInputIterator<T2>, T2: LessThanComparableUnsafe>(a0: T1, a1: T1) -> T1 {
     let mut __best = a0.clone();
-    if ConvertibleToUnsafe::<bool>::convert_value(
-        <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T1>>::bind(&a0),
-            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-        ),
+    if <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        LvalueRefUnsafe::<Const<T1>>::bind(&a0),
+        LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     ) {
         let mut __it = a0;
         __it.iter_inc();
-        while ConvertibleToUnsafe::<bool>::convert_value(
-            <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-                LvalueRefUnsafe::<Const<T1>>::bind(&__it),
-                LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-            ),
+        while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<T1>>::bind(&__it),
+            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
         ) {
-            if ConvertibleToUnsafe::<bool>::convert_value(<T2 as LessThanComparableUnsafe>::less(
+            if <T2 as LessThanComparableUnsafe>::is_less(
                 LvalueRefUnsafe::<Const<T2>>::bind(__best.iter_deref()),
                 LvalueRefUnsafe::<Const<T2>>::bind(__it.iter_deref()),
-            )) {
+            ) {
                 __best = __it.clone();
             }
             __it.iter_inc();
@@ -157,26 +145,22 @@ unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparableUnsafe<
     a0: T1,
     a1: T1,
 ) -> T1 {
-    if ConvertibleToUnsafe::<bool>::convert_value(<T1 as Cpp17EqualityComparableUnsafe>::equal(
+    if <T1 as Cpp17EqualityComparableUnsafe>::is_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-    )) {
+    ) {
         a1
     } else {
         let mut __write = a0.clone();
         let mut __it = a0;
         __it.iter_inc();
-        while ConvertibleToUnsafe::<bool>::convert_value(
-            <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-                LvalueRefUnsafe::<Const<T1>>::bind(&__it),
-                LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-            ),
+        while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+            LvalueRefUnsafe::<Const<T1>>::bind(&__it),
+            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
         ) {
-            if !ConvertibleToUnsafe::<bool>::convert_value(
-                <T2 as Cpp17EqualityComparableUnsafe>::equal(
-                    LvalueRefUnsafe::<Const<T2>>::bind(__write.iter_deref()),
-                    LvalueRefUnsafe::<Const<T2>>::bind(__it.iter_deref()),
-                ),
+            if !<T2 as Cpp17EqualityComparableUnsafe>::is_equal(
+                LvalueRefUnsafe::<Const<T2>>::bind(__write.iter_deref()),
+                LvalueRefUnsafe::<Const<T2>>::bind(__it.iter_deref()),
             ) {
                 __write.iter_inc();
                 *__write.iter_deref() = (*__it.iter_deref()).clone();
@@ -190,11 +174,9 @@ unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2: Cpp17EqualityComparableUnsafe<
 
 unsafe fn f12<T1: UnsafeCppInputIterator<T2>, T2: Clone>(a0: T1, a1: T1, a2: T2) {
     let mut __it = a0;
-    while ConvertibleToUnsafe::<bool>::convert_value(
-        <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T1>>::bind(&__it),
-            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-        ),
+    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        LvalueRefUnsafe::<Const<T1>>::bind(&__it),
+        LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     ) {
         *__it.iter_deref() = Clone::clone(&a2);
         __it.iter_inc();
@@ -209,11 +191,9 @@ unsafe fn f13<T1: UnsafeCppInputIterator<libc::c_char>>(
     let mut __it = a0;
     let __out = &mut *a2;
     let mut __bytes: Vec<u8> = Vec::new();
-    while ConvertibleToUnsafe::<bool>::convert_value(
-        <T1 as WeaklyEqualityComparableWithUnsafe>::not_equal(
-            LvalueRefUnsafe::<Const<T1>>::bind(&__it),
-            LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-        ),
+    while <T1 as WeaklyEqualityComparableWithUnsafe>::is_not_equal(
+        LvalueRefUnsafe::<Const<T1>>::bind(&__it),
+        LvalueRefUnsafe::<Const<T1>>::bind(&a1),
     ) {
         __bytes.push(*__it.iter_deref() as u8);
         __it.iter_inc();
@@ -241,10 +221,10 @@ where
 unsafe fn f16<T1: LessThanComparableUnsafe>(a0: *const T1, a1: *const T1) -> *const T1 {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
-    if ConvertibleToUnsafe::<bool>::convert_value(<T1 as LessThanComparableUnsafe>::less(
+    if <T1 as LessThanComparableUnsafe>::is_less(
         LvalueRefUnsafe::<Const<T1>>::bind(__b),
         LvalueRefUnsafe::<Const<T1>>::bind(__a),
-    )) {
+    ) {
         __b
     } else {
         __a
@@ -254,10 +234,10 @@ unsafe fn f16<T1: LessThanComparableUnsafe>(a0: *const T1, a1: *const T1) -> *co
 unsafe fn f17<T1: LessThanComparableUnsafe>(a0: *const T1, a1: *const T1) -> *const T1 {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
-    if ConvertibleToUnsafe::<bool>::convert_value(<T1 as LessThanComparableUnsafe>::less(
+    if <T1 as LessThanComparableUnsafe>::is_less(
         LvalueRefUnsafe::<Const<T1>>::bind(__a),
         LvalueRefUnsafe::<Const<T1>>::bind(__b),
-    )) {
+    ) {
         __b
     } else {
         __a

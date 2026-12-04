@@ -218,13 +218,13 @@ fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
     a0: (Value<T1>, Value<T2>),
     a1: (Value<T1>, Value<T2>),
 ) -> bool {
-    !(ConvertibleTo::<bool>::convert_value(<T1 as Cpp17EqualityComparable>::equal(
+    !(<T1 as Cpp17EqualityComparable>::is_equal(
         LvalueRef::<Const<T1>>::bind(a0.0.as_pointer()),
         LvalueRef::<Const<T1>>::bind(a1.0.as_pointer()),
-    )) && ConvertibleTo::<bool>::convert_value(<T2 as Cpp17EqualityComparable>::equal(
+    ) && <T2 as Cpp17EqualityComparable>::is_equal(
         LvalueRef::<Const<T2>>::bind(a0.1.as_pointer()),
         LvalueRef::<Const<T2>>::bind(a1.1.as_pointer()),
-    )))
+    ))
 }
 
 fn f34<
@@ -253,51 +253,51 @@ fn f29<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
     a0: Ptr<(Value<T1>, Value<T2>)>,
     a1: Ptr<(Value<T1>, Value<T2>)>,
 ) -> bool {
-    ConvertibleTo::<bool>::convert_value(<(Value<T1>, Value<T2>) as LessThanComparable>::less(
+    <(Value<T1>, Value<T2>) as LessThanComparable>::is_less(
         LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a0),
         LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a1),
-    ))
+    )
 }
 
 fn f30<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
     a0: Ptr<(Value<T1>, Value<T2>)>,
     a1: Ptr<(Value<T1>, Value<T2>)>,
 ) -> bool {
-    !ConvertibleTo::<bool>::convert_value(<(Value<T1>, Value<T2>) as LessThanComparable>::less(
+    !<(Value<T1>, Value<T2>) as LessThanComparable>::is_less(
         LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a1),
         LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a0),
-    ))
+    )
 }
 
 fn f31<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
     a0: Ptr<(Value<T1>, Value<T2>)>,
     a1: Ptr<(Value<T1>, Value<T2>)>,
 ) -> bool {
-    ConvertibleTo::<bool>::convert_value(<(Value<T1>, Value<T2>) as LessThanComparable>::less(
+    <(Value<T1>, Value<T2>) as LessThanComparable>::is_less(
         LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a1),
         LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a0),
-    ))
+    )
 }
 
 fn f32<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
     a0: Ptr<(Value<T1>, Value<T2>)>,
     a1: Ptr<(Value<T1>, Value<T2>)>,
 ) -> bool {
-    !ConvertibleTo::<bool>::convert_value(<(Value<T1>, Value<T2>) as LessThanComparable>::less(
+    !<(Value<T1>, Value<T2>) as LessThanComparable>::is_less(
         LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a0),
         LvalueRef::<Const<(Value<T1>, Value<T2>)>>::bind(a1),
-    ))
+    )
 }
 
 fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
     a0: (Value<T1>, Value<T2>),
     a1: (Value<T1>, Value<T2>),
 ) -> bool {
-    ConvertibleTo::<bool>::convert_value(<T1 as Cpp17EqualityComparable>::equal(
+    <T1 as Cpp17EqualityComparable>::is_equal(
         LvalueRef::<Const<T1>>::bind(a0.0.as_pointer()),
         LvalueRef::<Const<T1>>::bind(a1.0.as_pointer()),
-    )) && ConvertibleTo::<bool>::convert_value(<T2 as Cpp17EqualityComparable>::equal(
+    ) && <T2 as Cpp17EqualityComparable>::is_equal(
         LvalueRef::<Const<T2>>::bind(a0.1.as_pointer()),
         LvalueRef::<Const<T2>>::bind(a1.1.as_pointer()),
-    ))
+    )
 }

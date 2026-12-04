@@ -2323,7 +2323,8 @@ private:
 
 static clang::Expr *BuildComparison(clang::Sema &sema,
                                     clang::BinaryOperatorKind op,
-                                    clang::Expr *lhs, clang::Expr *rhs) {
+                                    clang::Expr *lhs, clang::Expr *rhs,
+                                    bool is_test) {
   TranslationUnitScope tu_scope(sema);
   RuleDecls::Trial trial(sema);
   clang::ExprResult result;
@@ -2331,6 +2332,9 @@ static clang::Expr *BuildComparison(clang::Sema &sema,
     clang::Sema::GlobalEagerInstantiationScope instantiations(
         sema, /*Enabled=*/true, /*AtEndOfTU=*/false);
     result = sema.BuildBinOp(tu_scope.get(), lhs->getExprLoc(), op, lhs, rhs);
+    if (is_test && result.isUsable()) {
+      result = sema.PerformContextuallyConvertToBool(result.get());
+    }
     if (result.isUsable()) {
       result = sema.ActOnFinishFullExpr(result.get(), /*DiscardedValue=*/false);
     }
@@ -2342,7 +2346,8 @@ static clang::Expr *BuildComparison(clang::Sema &sema,
 bool Comparisons::Has(const ComparisonTrait &trait) const {
   return llvm::all_of(trait.relations,
                       [&](const ComparisonRelation &relation) {
-                        return exprs.at(relation.op) != nullptr;
+                        return exprs.at(relation.op) &&
+                               (!relation.test_method || tests.at(relation.op));
                       }) &&
          (!trait.supertrait || Has(*trait.supertrait));
 }
@@ -2374,11 +2379,17 @@ BuildComparisons(clang::Sema &sema, clang::BlockDecl *context,
   };
   for (const auto *trait : traits) {
     for (const auto &relation : trait->relations) {
-      if (!comparisons.exprs.contains(relation.op)) {
-        comparisons.exprs.emplace(relation.op,
-                                  BuildComparison(sema, relation.op,
-                                                  refer(comparisons.lhs),
-                                                  refer(comparisons.rhs)));
+      if (comparisons.exprs.contains(relation.op)) {
+        continue;
+      }
+      auto *result = BuildComparison(sema, relation.op, refer(comparisons.lhs),
+                                     refer(comparisons.rhs), false);
+      comparisons.exprs.emplace(relation.op, result);
+      if (result && relation.test_method) {
+        comparisons.tests.emplace(
+            relation.op,
+            BuildComparison(sema, relation.op, refer(comparisons.lhs),
+                            refer(comparisons.rhs), true));
       }
     }
   }

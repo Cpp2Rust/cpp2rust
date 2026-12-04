@@ -1647,18 +1647,7 @@ bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
   ScopedValue return_value(return_value_, stmt->getRetValue());
   auto return_type = curr_function_->getReturnType();
   if (auto *value = stmt->getRetValue(); value && UsesReturnSlot(return_type)) {
-    std::string_view slot = "__return";
-    if (auto *construct = GetPlacementInitializer(value)) {
-      ConstructInPlace(value, construct, GetReturnSlotReceiver(slot));
-    } else {
-      HoistMaterializedTempBindings hoist_temps(*this);
-      StrCat(slot, ".write");
-      {
-        PushParen paren(*this);
-        ConvertVarInit(return_type, value);
-      }
-      StrCat(token::kSemiColon);
-    }
+    InitializeReturnSlot(return_type, value);
     StrCat(keyword::kReturn, token::kSemiColon);
     return false;
   }
@@ -1671,6 +1660,25 @@ bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
     StrCat(token::kSemiColon, keyword::kReturn, token::kSemiColon);
   }
   return false;
+}
+
+void Converter::InitializeReturnSlot(clang::QualType type, clang::Expr *value) {
+  std::string_view slot = "__return";
+  if (auto *construct = GetPlacementInitializer(value)) {
+    ConstructInPlace(value, construct, GetReturnSlotReceiver(slot));
+    return;
+  }
+  HoistMaterializedTempBindings hoist_temps(*this);
+  StrCat(slot, ".write");
+  {
+    PushParen paren(*this);
+    if (type->isReferenceType()) {
+      StrCat(GetReferenceMarker(type->isRValueReferenceType()), "::bind");
+    }
+    PushParen bind(*this, type->isReferenceType());
+    ConvertVarInit(type, value);
+  }
+  StrCat(token::kSemiColon);
 }
 
 bool Converter::VisitGotoStmt(clang::GotoStmt *stmt) {
@@ -5922,41 +5930,64 @@ void Converter::EmitComparisonMethod(const ComparisonRelation &relation,
                                      const Comparisons &comparisons) {
   auto *expr = comparisons.exprs.at(relation.op);
   auto type = ctx_.getReferenceQualifiedType(expr);
-  bool is_reference = type->isReferenceType();
-  if (!is_reference && UsesReturnSlot(type)) {
-    llvm::report_fatal_error(
-        "comparison results returned in a return slot are not supported");
-  }
   StrCat(std::format("type {} = {};", relation.result,
-                     is_reference
+                     type->isReferenceType()
                          ? GetReferenceMarkerAsString(type)
                          : GetUnboxedTypeAsString(type.getUnqualifiedType())));
-  StrCat(keyword_unsafe_, keyword::kFn, relation.method);
+  if (!relation.test_method) {
+    assert(!type->isReferenceType() && !UsesReturnSlot(type));
+    EmitComparisonFunction(relation.method, "",
+                           std::format("Self::{}", relation.result),
+                           comparisons, [&] {
+                             HoistMaterializedTempBindings hoist_temps(*this);
+                             StrCat(keyword::kReturn);
+                             ConvertVarInit(type, expr);
+                             StrCat(token::kSemiColon);
+                           });
+    return;
+  }
+  EmitComparisonFunction(
+      relation.method,
+      std::format("__return: {},",
+                  GetReturnSlotType(std::format("Self::{}", relation.result))),
+      "", comparisons, [&] { InitializeReturnSlot(type, expr); });
+  EmitComparisonFunction(relation.test_method, "", "bool", comparisons, [&] {
+    HoistMaterializedTempBindings hoist_temps(*this);
+    StrCat(keyword::kReturn);
+    ConvertVarInit(ctx_.BoolTy, comparisons.tests.at(relation.op));
+    StrCat(token::kSemiColon);
+  });
+}
+
+void Converter::EmitComparisonFunction(std::string_view method,
+                                       std::string_view slot_param,
+                                       std::string_view return_type,
+                                       const Comparisons &comparisons,
+                                       llvm::function_ref<void()> body) {
+  StrCat(keyword_unsafe_, keyword::kFn, method);
   {
     PushParen params(*this);
+    StrCat(slot_param);
     for (auto *operand : {comparisons.lhs, comparisons.rhs}) {
       StrCat(GetNamedDeclAsString(operand), token::kColon,
              GetReferenceMarkerAsString(operand->getType()), token::kComma);
     }
   }
-  StrCat(token::kArrow, std::format("Self::{}", relation.result));
-  PushBrace body(*this);
+  if (!return_type.empty()) {
+    StrCat(token::kArrow, return_type);
+  }
+  PushBrace brace(*this);
   for (auto *operand : {comparisons.lhs, comparisons.rhs}) {
     auto name = GetNamedDeclAsString(operand);
     StrCat(std::format("let {} = {};", name,
                        GetReferredObjectPointer(name, operand->getType())));
   }
   PushExprKind push(*this, ExprKind::Void);
-  ConvertFullExpression([&] {
-    HoistMaterializedTempBindings hoist_temps(*this);
-    StrCat(keyword::kReturn);
-    if (is_reference) {
-      StrCat(GetReferenceMarker(type->isRValueReferenceType()), "::bind");
-    }
-    PushParen bind(*this, is_reference);
-    ConvertVarInit(type, expr);
-  });
-  StrCat(token::kSemiColon);
+  ConvertFullExpression(body);
+}
+
+std::string Converter::GetReturnSlotType(std::string_view object_type) const {
+  return std::format("*mut {}", object_type);
 }
 
 void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,

@@ -9,9 +9,9 @@ use std::rc::{Rc, Weak};
 
 use crate::{
     AsPointer, BidirectionalIterator, ByteRepr, Const, Constructor, ConstructorUnsafe,
-    ConvertibleToUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
-    CopyConstructibleUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
-    LvalueRefUnsafe, Ptr, UnsafeBidirectionalIterator, Value, ZeroInitialization, copy_constructed,
+    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
+    LessThanComparable, LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, Ptr,
+    UnsafeBidirectionalIterator, Value, ZeroInitialization, copy_constructed,
     copy_constructed_unsafe, cpp_cmp,
 };
 
@@ -407,15 +407,15 @@ struct UnsafeMapKey<K>(*const K);
 impl<K: LessThanComparableUnsafe> Ord for UnsafeMapKey<K> {
     fn cmp(&self, other: &Self) -> Ordering {
         unsafe {
-            if ConvertibleToUnsafe::<bool>::convert_value(K::less(
+            if K::is_less(
                 LvalueRefUnsafe::<Const<K>>::bind(self.0),
                 LvalueRefUnsafe::<Const<K>>::bind(other.0),
-            )) {
+            ) {
                 Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(K::less(
+            } else if K::is_less(
                 LvalueRefUnsafe::<Const<K>>::bind(other.0),
                 LvalueRefUnsafe::<Const<K>>::bind(self.0),
-            )) {
+            ) {
                 Ordering::Greater
             } else {
                 Ordering::Equal

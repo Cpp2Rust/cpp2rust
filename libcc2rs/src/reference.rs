@@ -127,8 +127,20 @@ macro_rules! reference {
         {
             type EqualResult = <T::Object as crate::Cpp17EqualityComparable>::EqualResult;
 
-            fn equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> Self::EqualResult {
+            fn equal(
+                __return: Ptr<Self::EqualResult>,
+                a: LvalueRef<Const<Self>>,
+                b: LvalueRef<Const<Self>>,
+            ) {
                 <T::Object as crate::Cpp17EqualityComparable>::equal(
+                    __return,
+                    LvalueRef::bind(a.as_pointer().with(|r| r.0.clone())),
+                    LvalueRef::bind(b.as_pointer().with(|r| r.0.clone())),
+                );
+            }
+
+            fn is_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
+                <T::Object as crate::Cpp17EqualityComparable>::is_equal(
                     LvalueRef::bind(a.as_pointer().with(|r| r.0.clone())),
                     LvalueRef::bind(b.as_pointer().with(|r| r.0.clone())),
                 )
@@ -143,10 +155,19 @@ macro_rules! reference {
                 <T::Object as crate::WeaklyEqualityComparableWith>::NotEqualResult;
 
             fn not_equal(
+                __return: Ptr<Self::NotEqualResult>,
                 a: LvalueRef<Const<Self>>,
                 b: LvalueRef<Const<Self>>,
-            ) -> Self::NotEqualResult {
+            ) {
                 <T::Object as crate::WeaklyEqualityComparableWith>::not_equal(
+                    __return,
+                    LvalueRef::bind(a.as_pointer().with(|r| r.0.clone())),
+                    LvalueRef::bind(b.as_pointer().with(|r| r.0.clone())),
+                );
+            }
+
+            fn is_not_equal(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
+                <T::Object as crate::WeaklyEqualityComparableWith>::is_not_equal(
                     LvalueRef::bind(a.as_pointer().with(|r| r.0.clone())),
                     LvalueRef::bind(b.as_pointer().with(|r| r.0.clone())),
                 )
@@ -159,8 +180,20 @@ macro_rules! reference {
         {
             type Result = <T::Object as crate::LessThanComparable>::Result;
 
-            fn less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> Self::Result {
+            fn less(
+                __return: Ptr<Self::Result>,
+                a: LvalueRef<Const<Self>>,
+                b: LvalueRef<Const<Self>>,
+            ) {
                 <T::Object as crate::LessThanComparable>::less(
+                    __return,
+                    LvalueRef::bind(a.as_pointer().with(|r| r.0.clone())),
+                    LvalueRef::bind(b.as_pointer().with(|r| r.0.clone())),
+                );
+            }
+
+            fn is_less(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> bool {
+                <T::Object as crate::LessThanComparable>::is_less(
                     LvalueRef::bind(a.as_pointer().with(|r| r.0.clone())),
                     LvalueRef::bind(b.as_pointer().with(|r| r.0.clone())),
                 )
@@ -296,11 +329,25 @@ macro_rules! reference_unsafe {
             type EqualResult = T::EqualResult;
 
             unsafe fn equal(
+                __return: *mut Self::EqualResult,
                 a: LvalueRefUnsafe<Const<Self>>,
                 b: LvalueRefUnsafe<Const<Self>>,
-            ) -> Self::EqualResult {
+            ) {
                 unsafe {
                     T::equal(
+                        __return,
+                        LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
+                        LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
+                    )
+                }
+            }
+
+            unsafe fn is_equal(
+                a: LvalueRefUnsafe<Const<Self>>,
+                b: LvalueRefUnsafe<Const<Self>>,
+            ) -> bool {
+                unsafe {
+                    T::is_equal(
                         LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
                         LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
                     )
@@ -314,11 +361,25 @@ macro_rules! reference_unsafe {
             type NotEqualResult = T::NotEqualResult;
 
             unsafe fn not_equal(
+                __return: *mut Self::NotEqualResult,
                 a: LvalueRefUnsafe<Const<Self>>,
                 b: LvalueRefUnsafe<Const<Self>>,
-            ) -> Self::NotEqualResult {
+            ) {
                 unsafe {
                     T::not_equal(
+                        __return,
+                        LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
+                        LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
+                    )
+                }
+            }
+
+            unsafe fn is_not_equal(
+                a: LvalueRefUnsafe<Const<Self>>,
+                b: LvalueRefUnsafe<Const<Self>>,
+            ) -> bool {
+                unsafe {
+                    T::is_not_equal(
                         LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
                         LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
                     )
@@ -332,11 +393,25 @@ macro_rules! reference_unsafe {
             type EqualResult = T::EqualResult;
 
             unsafe fn equal(
+                __return: *mut Self::EqualResult,
                 a: LvalueRefUnsafe<Const<Self>>,
                 b: LvalueRefUnsafe<Const<Self>>,
-            ) -> Self::EqualResult {
+            ) {
                 unsafe {
                     T::equal(
+                        __return,
+                        LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
+                        LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
+                    )
+                }
+            }
+
+            unsafe fn is_equal(
+                a: LvalueRefUnsafe<Const<Self>>,
+                b: LvalueRefUnsafe<Const<Self>>,
+            ) -> bool {
+                unsafe {
+                    T::is_equal(
                         LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
                         LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
                     )
@@ -350,11 +425,25 @@ macro_rules! reference_unsafe {
             type NotEqualResult = T::NotEqualResult;
 
             unsafe fn not_equal(
+                __return: *mut Self::NotEqualResult,
                 a: LvalueRefUnsafe<Const<Self>>,
                 b: LvalueRefUnsafe<Const<Self>>,
-            ) -> Self::NotEqualResult {
+            ) {
                 unsafe {
                     T::not_equal(
+                        __return,
+                        LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
+                        LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
+                    )
+                }
+            }
+
+            unsafe fn is_not_equal(
+                a: LvalueRefUnsafe<Const<Self>>,
+                b: LvalueRefUnsafe<Const<Self>>,
+            ) -> bool {
+                unsafe {
+                    T::is_not_equal(
                         LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
                         LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
                     )
@@ -366,11 +455,25 @@ macro_rules! reference_unsafe {
             type Result = T::Result;
 
             unsafe fn less(
+                __return: *mut Self::Result,
                 a: LvalueRefUnsafe<Const<Self>>,
                 b: LvalueRefUnsafe<Const<Self>>,
-            ) -> Self::Result {
+            ) {
                 unsafe {
                     T::less(
+                        __return,
+                        LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
+                        LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
+                    )
+                }
+            }
+
+            unsafe fn is_less(
+                a: LvalueRefUnsafe<Const<Self>>,
+                b: LvalueRefUnsafe<Const<Self>>,
+            ) -> bool {
+                unsafe {
+                    T::is_less(
                         LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
                         LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
                     )
@@ -384,11 +487,25 @@ macro_rules! reference_unsafe {
             type Result = T::Result;
 
             unsafe fn less(
+                __return: *mut Self::Result,
                 a: LvalueRefUnsafe<Const<Self>>,
                 b: LvalueRefUnsafe<Const<Self>>,
-            ) -> Self::Result {
+            ) {
                 unsafe {
                     T::less(
+                        __return,
+                        LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
+                        LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
+                    )
+                }
+            }
+
+            unsafe fn is_less(
+                a: LvalueRefUnsafe<Const<Self>>,
+                b: LvalueRefUnsafe<Const<Self>>,
+            ) -> bool {
+                unsafe {
+                    T::is_less(
                         LvalueRefUnsafe::bind((*a.as_const_ptr()).as_ptr().cast::<T>()),
                         LvalueRefUnsafe::bind((*b.as_const_ptr()).as_ptr().cast::<T>()),
                     )

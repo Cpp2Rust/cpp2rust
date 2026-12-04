@@ -314,6 +314,10 @@ public:
 
   virtual std::string GetReturnSlotArg(std::string_view receiver) const;
 
+  virtual std::string GetReturnSlotType(std::string_view object_type) const;
+
+  void InitializeReturnSlot(clang::QualType type, clang::Expr *value);
+
   std::string GetReturnSlotParam(clang::QualType type);
 
   virtual bool VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl);
@@ -512,6 +516,12 @@ public:
 
   void EmitComparisonMethod(const ComparisonRelation &relation,
                             const Comparisons &comparisons);
+
+  void EmitComparisonFunction(std::string_view method,
+                              std::string_view slot_param,
+                              std::string_view return_type,
+                              const Comparisons &comparisons,
+                              llvm::function_ref<void()> body);
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 

@@ -497,6 +497,14 @@ impl<T: FnSig> crate::Cpp17EqualityComparable for FnPtr<T> {
     type EqualResult = bool;
 
     fn equal(
+        __return: crate::Ptr<bool>,
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) {
+        __return.write(<Self as crate::Cpp17EqualityComparable>::is_equal(a, b));
+    }
+
+    fn is_equal(
         a: crate::LvalueRef<crate::Const<Self>>,
         b: crate::LvalueRef<crate::Const<Self>>,
     ) -> bool {
@@ -509,6 +517,14 @@ impl<T: FnSig> crate::WeaklyEqualityComparableWith for FnPtr<T> {
     type NotEqualResult = bool;
 
     fn not_equal(
+        __return: crate::Ptr<bool>,
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) {
+        __return.write(<Self as crate::WeaklyEqualityComparableWith>::is_not_equal(a, b));
+    }
+
+    fn is_not_equal(
         a: crate::LvalueRef<crate::Const<Self>>,
         b: crate::LvalueRef<crate::Const<Self>>,
     ) -> bool {
@@ -521,6 +537,14 @@ impl<T: FnSig> crate::Cpp17EqualityComparableUnsafe for FnPtr<T> {
     type EqualResult = bool;
 
     unsafe fn equal(
+        __return: *mut bool,
+        a: crate::LvalueRefUnsafe<crate::Const<Self>>,
+        b: crate::LvalueRefUnsafe<crate::Const<Self>>,
+    ) {
+        unsafe { __return.write(<Self as crate::Cpp17EqualityComparableUnsafe>::is_equal(a, b)) }
+    }
+
+    unsafe fn is_equal(
         a: crate::LvalueRefUnsafe<crate::Const<Self>>,
         b: crate::LvalueRefUnsafe<crate::Const<Self>>,
     ) -> bool {
@@ -532,6 +556,16 @@ impl<T: FnSig> crate::WeaklyEqualityComparableWithUnsafe for FnPtr<T> {
     type NotEqualResult = bool;
 
     unsafe fn not_equal(
+        __return: *mut bool,
+        a: crate::LvalueRefUnsafe<crate::Const<Self>>,
+        b: crate::LvalueRefUnsafe<crate::Const<Self>>,
+    ) {
+        unsafe {
+            __return.write(<Self as crate::WeaklyEqualityComparableWithUnsafe>::is_not_equal(a, b))
+        }
+    }
+
+    unsafe fn is_not_equal(
         a: crate::LvalueRefUnsafe<crate::Const<Self>>,
         b: crate::LvalueRefUnsafe<crate::Const<Self>>,
     ) -> bool {

@@ -68,9 +68,11 @@ public:
   }
 
   void TraverseComparisons(const Comparisons &comparisons) {
-    for (const auto &[op, expr] : comparisons.exprs) {
-      if (expr) {
-        TraverseStmt(expr);
+    for (const auto *exprs : {&comparisons.exprs, &comparisons.tests}) {
+      for (const auto &[op, expr] : *exprs) {
+        if (expr) {
+          TraverseStmt(expr);
+        }
       }
     }
   }

@@ -59,17 +59,17 @@ fn f8<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1) -> *mut T2 {
 }
 
 unsafe fn f9<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    ConvertibleToUnsafe::<bool>::convert_value(Cpp17EqualityComparableUnsafe::equal(
+    Cpp17EqualityComparableUnsafe::is_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-    ))
+    )
 }
 
 unsafe fn f10<T1: UnsafeCppInputIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::not_equal(
+    WeaklyEqualityComparableWithUnsafe::is_not_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-    ))
+    )
 }
 
 fn f11<T1: UnsafeCppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
@@ -112,31 +112,31 @@ fn f19<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: isize) -> *mut T2 
 }
 
 unsafe fn f20<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    ConvertibleToUnsafe::<bool>::convert_value(PartiallyOrderedWithUnsafe::less(
+    PartiallyOrderedWithUnsafe::is_less(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-    ))
+    )
 }
 
 unsafe fn f21<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    ConvertibleToUnsafe::<bool>::convert_value(PartiallyOrderedWithUnsafe::greater(
+    PartiallyOrderedWithUnsafe::is_greater(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-    ))
+    )
 }
 
 unsafe fn f22<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    ConvertibleToUnsafe::<bool>::convert_value(PartiallyOrderedWithUnsafe::less_equal(
+    PartiallyOrderedWithUnsafe::is_less_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-    ))
+    )
 }
 
 unsafe fn f23<T1: UnsafeCppRandomAccessIterator<T2>, T2>(a0: T1, a1: T1) -> bool {
-    ConvertibleToUnsafe::<bool>::convert_value(PartiallyOrderedWithUnsafe::greater_equal(
+    PartiallyOrderedWithUnsafe::is_greater_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1),
-    ))
+    )
 }
 
 fn f24<T1: From<T2>, T2>(a0: T2) -> T1 {
@@ -161,8 +161,8 @@ unsafe fn f27<
     a0: T1,
     a1: T2,
 ) -> bool {
-    ConvertibleToUnsafe::<bool>::convert_value(Cpp17EqualityComparableUnsafe::equal(
+    Cpp17EqualityComparableUnsafe::is_equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0),
         LvalueRefUnsafe::<Const<T2>>::bind(&a1),
-    ))
+    )
 }

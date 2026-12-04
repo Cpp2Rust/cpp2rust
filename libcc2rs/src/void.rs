@@ -152,6 +152,14 @@ impl crate::Cpp17EqualityComparable for AnyPtr {
     type EqualResult = bool;
 
     fn equal(
+        __return: crate::Ptr<bool>,
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) {
+        __return.write(Self::is_equal(a, b));
+    }
+
+    fn is_equal(
         a: crate::LvalueRef<crate::Const<Self>>,
         b: crate::LvalueRef<crate::Const<Self>>,
     ) -> bool {
@@ -164,6 +172,14 @@ impl crate::WeaklyEqualityComparableWith for AnyPtr {
     type NotEqualResult = bool;
 
     fn not_equal(
+        __return: crate::Ptr<bool>,
+        a: crate::LvalueRef<crate::Const<Self>>,
+        b: crate::LvalueRef<crate::Const<Self>>,
+    ) {
+        __return.write(Self::is_not_equal(a, b));
+    }
+
+    fn is_not_equal(
         a: crate::LvalueRef<crate::Const<Self>>,
         b: crate::LvalueRef<crate::Const<Self>>,
     ) -> bool {

@@ -110,10 +110,10 @@ fn f92<
     let __v: Value<Vec<T1>> = Rc::new(RefCell::new(Vec::new()));
     let __it: Value<T3> = Rc::new(RefCell::new(a0));
     let __last: Value<T3> = Rc::new(RefCell::new(a1));
-    while ConvertibleTo::<bool>::convert_value(<T3 as WeaklyEqualityComparableWith>::not_equal(
+    while <T3 as WeaklyEqualityComparableWith>::is_not_equal(
         LvalueRef::<Const<T3>>::bind(__it.as_pointer()),
         LvalueRef::<Const<T3>>::bind(__last.as_pointer()),
-    )) {
+    ) {
         let __i = __v.borrow().len();
         __v.borrow_mut().push(ZeroInitialization::zero_init());
         ConstructibleFrom::construct(
@@ -168,10 +168,10 @@ fn f101<
     let temp_vec: Value<Vec<T1>> = Rc::new(RefCell::new(Vec::new()));
     let __it: Value<T3> = Rc::new(RefCell::new(a2));
     let __last: Value<T3> = Rc::new(RefCell::new(a3));
-    while ConvertibleTo::<bool>::convert_value(<T3 as WeaklyEqualityComparableWith>::not_equal(
+    while <T3 as WeaklyEqualityComparableWith>::is_not_equal(
         LvalueRef::<Const<T3>>::bind(__it.as_pointer()),
         LvalueRef::<Const<T3>>::bind(__last.as_pointer()),
-    )) {
+    ) {
         let __i = temp_vec.borrow().len();
         temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
         ConstructibleFrom::construct(

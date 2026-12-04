@@ -3665,6 +3665,11 @@ ConverterRefCount::GetReturnSlotArg(std::string_view receiver) const {
 }
 
 std::string
+ConverterRefCount::GetReturnSlotType(std::string_view object_type) const {
+  return std::format("Ptr<{}>", object_type);
+}
+
+std::string
 ConverterRefCount::GetParamTypeAsString(const clang::ParmVarDecl *param) {
   PushConversionKind push(*this, VarConversionKind(param));
   return ToString(GetConvertedVarType(param));
