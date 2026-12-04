@@ -35,7 +35,8 @@ impl Counted {
     }
 }
 impl CopyConstructible for Counted {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Counted>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -99,7 +100,8 @@ impl Ignored {
     }
 }
 impl CopyConstructible for Ignored {
-    fn copy_constructor(this: Ptr<Self>, _a0: Ptr<Ignored>) {
+    fn copy_constructor(this: Ptr<Self>, _a0: LvalueRef<Const<Ignored>>) {
+        let _a0 = _a0.as_pointer();
         field!(this, v).write(-1_i32);
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -153,7 +155,8 @@ impl Box_int_ {
     }
 }
 impl CopyConstructible for Box_int_ {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Box_int_>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Box_int_>>) {
+        let o = o.as_pointer();
         field!(this, val).write(o.with(|__s| __s.val));
     }
 }
@@ -193,7 +196,8 @@ impl OutOfLine {
     }
 }
 impl CopyConstructible for OutOfLine {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<OutOfLine>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<OutOfLine>>) {
+        let o = o.as_pointer();
         field!(this, v).write((o.with(|__s| __s.v) + 100));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -219,7 +223,8 @@ impl DefaultConstructible for Tracked {
     }
 }
 impl CopyConstructible for Tracked {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+        let o = o.as_pointer();
         field!(this, copied_from).write(0);
         field!(o, copied_from).with_mut(|__v| {
             __v.prefix_inc();
@@ -227,7 +232,8 @@ impl CopyConstructible for Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: Ptr<Self>, o: Ptr<Tracked>) -> Ptr<Tracked> {
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
+        let o = o.as_pointer();
         field!(o, copied_from).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -249,7 +255,7 @@ pub fn by_value_2(c: Ptr<Counted>) -> i32 {
 }
 pub fn make_3(__return: Ptr<Counted>, mut v: i32) {
     object!(c, Counted(v));
-    ConstructFrom::construct_from(__return.clone(), c.as_pointer());
+    CopyConstructible::copy_constructor(__return.clone(), LvalueRef::bind(c.as_pointer()));
     return;
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
@@ -265,12 +271,14 @@ impl DefaultConstructible for SelfPtr {
     }
 }
 impl CopyConstructible for SelfPtr {
-    fn copy_constructor(this: Ptr<Self>, _a0: Ptr<SelfPtr>) {
+    fn copy_constructor(this: Ptr<Self>, _a0: LvalueRef<Const<SelfPtr>>) {
+        let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
     }
 }
 impl MoveConstructible for SelfPtr {
-    fn move_constructor(this: Ptr<Self>, _a0: Ptr<SelfPtr>) {
+    fn move_constructor(this: Ptr<Self>, _a0: RvalueRef<SelfPtr>) {
+        let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
     }
 }
@@ -329,9 +337,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(a, Counted(1));
-    object!(b, Counted, a.as_pointer());
-    object!(c, Counted, a.as_pointer());
-    object!(d, Counted, a.as_pointer());
+    object!(b, Counted, LvalueRef::bind(a.as_pointer()));
+    object!(c, Counted, LvalueRef::bind(a.as_pointer()));
+    object!(d, Counted, LvalueRef::bind(a.as_pointer()));
     assert!((copies_0.with(|rc| *rc.borrow()) == 3));
     assert!(
         (({ (*b.borrow()).v } == 1) && ({ (*c.borrow()).v } == 1)) && ({ (*d.borrow()).v } == 1)
@@ -339,7 +347,7 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _c: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-            ConstructFrom::construct_from(_c.as_pointer(), a.as_pointer());
+            CopyConstructible::copy_constructor(_c.as_pointer(), LvalueRef::bind(a.as_pointer()));
             by_value_2(_c.as_pointer())
         }) == 1)
     );
@@ -351,7 +359,7 @@ fn main_0() -> i32 {
     assert!(({ (*f.borrow()).v } == 6));
     assert!((copies_0.with(|rc| *rc.borrow()) == 5));
     object!(g, Counted(7));
-    object!(h, Counted, g.as_pointer());
+    object!(h, Counted, LvalueRef::bind(g.as_pointer()));
     assert!(({ (*h.borrow()).v } == 7));
     assert!((copies_0.with(|rc| *rc.borrow()) == 6));
     let hold: Value<Holder> = Rc::new(RefCell::new(Holder {
@@ -373,7 +381,7 @@ fn main_0() -> i32 {
             },
         ]),
     }));
-    object!(hold2, Holder, hold.as_pointer());
+    object!(hold2, Holder, LvalueRef::bind(hold.as_pointer()));
     assert!(
         (({ (*hold2.borrow()).c.v } == 8)
             && (array_elem!(hold2.as_pointer(), arr, 0).with(|__s| __s.v) == 9))
@@ -385,7 +393,7 @@ fn main_0() -> i32 {
     assert!(({ (*vec_.borrow())[0_usize].v } == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 10));
     object!(i1, Ignored(1));
-    object!(i2, Ignored, i1.as_pointer());
+    object!(i2, Ignored, LvalueRef::bind(i1.as_pointer()));
     assert!(({ (*i1.borrow()).v } == 1) && ({ (*i2.borrow()).v } == -1_i32));
     assert!((copies_0.with(|rc| *rc.borrow()) == 11));
     let o: Value<Owner> = Rc::new(RefCell::new(Owner {
@@ -395,10 +403,10 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         },
     }));
-    object!(o2, Owner, Moved(o.as_pointer()));
+    object!(o2, Owner, RvalueRef::bind(o.as_pointer()));
     assert!(({ (*o2.borrow()).box_.val } == 3));
     object!(ol1, OutOfLine(5));
-    object!(ol2, OutOfLine, ol1.as_pointer());
+    object!(ol2, OutOfLine, LvalueRef::bind(ol1.as_pointer()));
     assert!(({ (*ol2.borrow()).v } == 105));
     assert!((copies_0.with(|rc| *rc.borrow()) == 12));
     object!(n, NonConst);
@@ -408,16 +416,16 @@ fn main_0() -> i32 {
     assert!(({ (*n1.borrow()).mark } == 1));
     assert!(({ (*n2.borrow()).mark } == 10));
     object!(t1, Tracked);
-    object!(t2, Tracked, t1.as_pointer());
+    object!(t2, Tracked, LvalueRef::bind(t1.as_pointer()));
     assign!(t2 = t1);
     assert!(({ (*t1.borrow()).copied_from } == 2));
     object!(ct, Tracked);
-    object!(t3, Tracked, ct.as_pointer());
+    object!(t3, Tracked, LvalueRef::bind(ct.as_pointer()));
     ({ touch_1((ct.as_pointer())) });
     assert!(({ (*ct.borrow()).copied_from } == 2));
     let mut before: i32 = copies_0.with(|rc| *rc.borrow());
     object!(der, Derived);
-    object!(der2, Derived, der.as_pointer());
+    object!(der2, Derived, LvalueRef::bind(der.as_pointer()));
     assert!(({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)));
     let mut range: Vec<Counted> = {
         let mut __v = Vec::new();

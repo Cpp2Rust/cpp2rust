@@ -433,7 +433,7 @@ bool ExprRule::takesAddress(clang::ASTContext &ctx, const clang::Expr *expr,
   if (i >= params.size()) {
     return usesInit();
   }
-  if (!params[i].is_pointer()) {
+  if (!RuleRegistry::ParamIsPointer(ctx, expr, i)) {
     return false;
   }
   if (arg->getType()->isPointerType()) {

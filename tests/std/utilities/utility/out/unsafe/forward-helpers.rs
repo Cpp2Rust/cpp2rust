@@ -28,12 +28,17 @@ impl p6_forward_like_Movable {
     }
 }
 impl CopyConstructibleUnsafe for p6_forward_like_Movable {
-    unsafe fn copy_constructor(this: *mut Self, other: *const p6_forward_like_Movable) {
+    unsafe fn copy_constructor(
+        this: *mut Self,
+        other: LvalueRefUnsafe<Const<p6_forward_like_Movable>>,
+    ) {
+        let other = (other.as_ptr() as *const p6_forward_like_Movable);
         (&raw mut (*this).value).write((*other).value);
     }
 }
 impl MoveConstructibleUnsafe for p6_forward_like_Movable {
-    unsafe fn move_constructor(this: *mut Self, other: *mut p6_forward_like_Movable) {
+    unsafe fn move_constructor(this: *mut Self, other: RvalueRefUnsafe<p6_forward_like_Movable>) {
+        let other = (other.as_ptr() as *mut p6_forward_like_Movable);
         (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
@@ -63,11 +68,14 @@ impl Default for p6_forward_like_Holder {
     }
 }
 pub unsafe fn take_1(__return: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
-    ConstructFromUnsafe::construct_from(__return, &(*self_).member);
+    CopyConstructibleUnsafe::copy_constructor(__return, LvalueRefUnsafe::bind(&(*self_).member));
     return;
 }
 pub unsafe fn take_2(__return: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
-    ConstructFromUnsafe::construct_from(__return, Moved(&mut (*self_).member));
+    MoveConstructibleUnsafe::move_constructor(
+        __return,
+        RvalueRefUnsafe::bind(&mut (*self_).member),
+    );
     return;
 }
 pub unsafe fn test_3() {
@@ -95,7 +103,8 @@ impl p9_move_Movable {
     }
 }
 impl MoveConstructibleUnsafe for p9_move_Movable {
-    unsafe fn move_constructor(this: *mut Self, other: *mut p9_move_Movable) {
+    unsafe fn move_constructor(this: *mut Self, other: RvalueRefUnsafe<p9_move_Movable>) {
+        let other = (other.as_ptr() as *mut p9_move_Movable);
         (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
@@ -111,7 +120,11 @@ pub unsafe fn test_4() {
         ((moved_pointer) == (&mut target as *mut i32)) && ((pointer) == (&mut target as *mut i32))
     );
     object_unsafe!(source, p9_move_Movable(3));
-    object_unsafe!(destination, p9_move_Movable, Moved(&mut source));
+    object_unsafe!(
+        destination,
+        p9_move_Movable,
+        RvalueRefUnsafe::bind(&mut source)
+    );
     assert!(((destination.value) == (3)) && ((source.value) == (0)));
     let mut strings: Vec<Vec<libc::c_char>> = Vec::new();
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
@@ -146,14 +159,19 @@ impl p10_forward_in_template_A {
     }
 }
 impl CopyConstructibleUnsafe for p10_forward_in_template_A {
-    unsafe fn copy_constructor(this: *mut Self, other: *const p10_forward_in_template_A) {
+    unsafe fn copy_constructor(
+        this: *mut Self,
+        other: LvalueRefUnsafe<Const<p10_forward_in_template_A>>,
+    ) {
+        let other = (other.as_ptr() as *const p10_forward_in_template_A);
         (&raw mut (*this).value).write((*other).value);
         (&raw mut (*this).copies).write((((*other).copies) + (1)));
         (&raw mut (*this).moves).write(0);
     }
 }
 impl MoveConstructibleUnsafe for p10_forward_in_template_A {
-    unsafe fn move_constructor(this: *mut Self, other: *mut p10_forward_in_template_A) {
+    unsafe fn move_constructor(this: *mut Self, other: RvalueRefUnsafe<p10_forward_in_template_A>) {
+        let other = (other.as_ptr() as *mut p10_forward_in_template_A);
         (&raw mut (*this).value).write((*other).value);
         (&raw mut (*this).copies).write(0);
         (&raw mut (*this).moves).write((((*other).moves) + (1)));
@@ -169,14 +187,14 @@ pub unsafe fn make_5(
     __return: *mut p10_forward_in_template_A,
     source: *mut p10_forward_in_template_A,
 ) {
-    ConstructFromUnsafe::construct_from(__return, source);
+    CopyConstructibleUnsafe::copy_constructor(__return, LvalueRefUnsafe::bind(source));
     return;
 }
 pub unsafe fn make_6(
     __return: *mut p10_forward_in_template_A,
     source: *mut p10_forward_in_template_A,
 ) {
-    ConstructFromUnsafe::construct_from(__return, Moved(source));
+    MoveConstructibleUnsafe::move_constructor(__return, RvalueRefUnsafe::bind(source));
     return;
 }
 pub unsafe fn test_7() {
@@ -206,12 +224,20 @@ impl p11_move_if_noexcept_NoexceptMove {
     }
 }
 impl CopyConstructibleUnsafe for p11_move_if_noexcept_NoexceptMove {
-    unsafe fn copy_constructor(this: *mut Self, other: *const p11_move_if_noexcept_NoexceptMove) {
+    unsafe fn copy_constructor(
+        this: *mut Self,
+        other: LvalueRefUnsafe<Const<p11_move_if_noexcept_NoexceptMove>>,
+    ) {
+        let other = (other.as_ptr() as *const p11_move_if_noexcept_NoexceptMove);
         (&raw mut (*this).value).write((*other).value);
     }
 }
 impl MoveConstructibleUnsafe for p11_move_if_noexcept_NoexceptMove {
-    unsafe fn move_constructor(this: *mut Self, other: *mut p11_move_if_noexcept_NoexceptMove) {
+    unsafe fn move_constructor(
+        this: *mut Self,
+        other: RvalueRefUnsafe<p11_move_if_noexcept_NoexceptMove>,
+    ) {
+        let other = (other.as_ptr() as *mut p11_move_if_noexcept_NoexceptMove);
         (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
@@ -230,12 +256,20 @@ impl p11_move_if_noexcept_ThrowingMove {
     }
 }
 impl CopyConstructibleUnsafe for p11_move_if_noexcept_ThrowingMove {
-    unsafe fn copy_constructor(this: *mut Self, other: *const p11_move_if_noexcept_ThrowingMove) {
+    unsafe fn copy_constructor(
+        this: *mut Self,
+        other: LvalueRefUnsafe<Const<p11_move_if_noexcept_ThrowingMove>>,
+    ) {
+        let other = (other.as_ptr() as *const p11_move_if_noexcept_ThrowingMove);
         (&raw mut (*this).value).write((*other).value);
     }
 }
 impl MoveConstructibleUnsafe for p11_move_if_noexcept_ThrowingMove {
-    unsafe fn move_constructor(this: *mut Self, other: *mut p11_move_if_noexcept_ThrowingMove) {
+    unsafe fn move_constructor(
+        this: *mut Self,
+        other: RvalueRefUnsafe<p11_move_if_noexcept_ThrowingMove>,
+    ) {
+        let other = (other.as_ptr() as *mut p11_move_if_noexcept_ThrowingMove);
         (&raw mut (*this).value).write((*other).value);
         (*other).value = 0;
     }
@@ -245,11 +279,15 @@ pub unsafe fn test_8() {
     object_unsafe!(
         moved,
         p11_move_if_noexcept_NoexceptMove,
-        Moved(&mut moved_from)
+        RvalueRefUnsafe::bind(&mut moved_from)
     );
     assert!(((moved.value) == (1)) && ((moved_from.value) == (0)));
     object_unsafe!(copied_from, p11_move_if_noexcept_ThrowingMove(2));
-    object_unsafe!(copied, p11_move_if_noexcept_ThrowingMove, &copied_from);
+    object_unsafe!(
+        copied,
+        p11_move_if_noexcept_ThrowingMove,
+        LvalueRefUnsafe::bind(&copied_from)
+    );
     assert!(((copied.value) == (2)) && ((copied_from.value) == (2)));
 }
 pub fn main() {

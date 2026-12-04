@@ -95,15 +95,15 @@ fn main_0() -> i32 {
 }
 pub fn shuffle_1(mut x: i32) -> i32 {
     object!(a, S(x));
-    object!(b, S, Moved(a.as_pointer()));
+    object!(b, S, RvalueRef::bind(a.as_pointer()));
     assert!(({ (*a.borrow()).v.is_empty() }));
     object!(c, S(1));
-    assign!(c = Moved(b));
+    assign!(c = RvalueRef(b));
     assert!(({ (*b.borrow()).v.is_empty() }));
     let t: Value<T> = Rc::new(RefCell::new(T { v: Vec::from([1]) }));
-    object!(u, T, Moved(t.as_pointer()));
+    object!(u, T, RvalueRef::bind(t.as_pointer()));
     object!(w, T);
-    assign!(w = Moved(u));
+    assign!(w = RvalueRef(u));
     assert!(
         ((({ T::size(t.as_pointer(),) }) == 0) && (({ T::size(u.as_pointer(),) }) == 0))
             && (({ T::size(w.as_pointer(),) }) == 1)

@@ -48,7 +48,7 @@ unsafe fn f5<'a, T1: MoveAssignableUnsafe, const T2: usize>(
     a1: &mut [T1; T2],
 ) -> &'a mut [T1; T2] {
     for __i in 0..T2 {
-        assign_unsafe!(a0[__i] = Moved(a1[__i]));
+        assign_unsafe!(a0[__i] = RvalueRefUnsafe(a1[__i]));
     }
     a0
 }

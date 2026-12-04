@@ -34,13 +34,15 @@ impl Partial {
     }
 }
 impl CopyConstructible for Partial {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Partial>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Partial>>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, keep).write(o.with(|__s| __s.keep));
     }
 }
 impl CopyAssignable for Partial {
-    fn copy_assign(this: Ptr<Self>, o: Ptr<Partial>) -> Ptr<Partial> {
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Partial>>) -> Ptr<Partial> {
+        let o = o.as_pointer();
         if (this == (o)) {
             return (this).clone();
         }
@@ -107,7 +109,8 @@ impl DefaultConstructible for RefQualified {
     }
 }
 impl CopyAssignable for RefQualified {
-    fn copy_assign(this: Ptr<Self>, o: Ptr<RefQualified>) -> Ptr<RefQualified> {
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<RefQualified>>) -> Ptr<RefQualified> {
+        let o = o.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 1));
         return (this).clone();
     }
@@ -178,7 +181,8 @@ impl CopyCounted {
     }
 }
 impl CopyConstructible for CopyCounted {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<CopyCounted>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<CopyCounted>>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -228,7 +232,11 @@ pub struct ExplicitOperatorCall {
     pub w: Vec<i32>,
 }
 impl CopyAssignable for ExplicitOperatorCall {
-    fn copy_assign(this: Ptr<Self>, o: Ptr<ExplicitOperatorCall>) -> Ptr<ExplicitOperatorCall> {
+    fn copy_assign(
+        this: Ptr<Self>,
+        o: LvalueRef<Const<ExplicitOperatorCall>>,
+    ) -> Ptr<ExplicitOperatorCall> {
+        let o = o.as_pointer();
         match (field_ref!(o, w).as_pointer(),) {
             (__tmp_0,) => field!(this, w).with_mut(|__b0| {
                 (*__b0) = copy_constructed(__tmp_0);
@@ -274,21 +282,22 @@ impl Swapped {
     }
 }
 impl CopyConstructible for Swapped {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Swapped>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Swapped>>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*swap_copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for Swapped {
-    fn copy_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        object!(__o, Swapped, src);
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        object!(__o, Swapped, LvalueRef::bind(src.as_pointer()));
         Swapped::copy_assign(this.clone(), Ptr::clone(&__o.as_pointer()));
         Ptr::clone(&this.clone())
     }
 }
 impl MoveAssignable for Swapped {
-    fn move_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        object!(__o, Swapped, Moved(src));
+    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+        object!(__o, Swapped, RvalueRef::bind(src.as_pointer()));
         Swapped::copy_assign(this.clone(), Ptr::clone(&__o.as_pointer()));
         Ptr::clone(&this.clone())
     }
@@ -339,14 +348,14 @@ impl DefaultConstructible for VoidAssign {
     }
 }
 impl CopyAssignable for VoidAssign {
-    fn copy_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        VoidAssign::copy_assign(this.clone(), src);
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        VoidAssign::copy_assign(this.clone(), src.as_pointer());
         Ptr::clone(&this.clone())
     }
 }
 impl MoveAssignable for VoidAssign {
-    fn move_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        VoidAssign::copy_assign(this.clone(), src);
+    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+        VoidAssign::copy_assign(this.clone(), src.as_pointer());
         Ptr::clone(&this.clone())
     }
 }
@@ -552,7 +561,7 @@ fn main_0() -> i32 {
     object!(sw2, Swapped(2));
     ({
         let _o: Value<Swapped> = Rc::new(RefCell::new(<Swapped>::zero_init()));
-        ConstructFrom::construct_from(_o.as_pointer(), sw2.as_pointer());
+        CopyConstructible::copy_constructor(_o.as_pointer(), LvalueRef::bind(sw2.as_pointer()));
         Swapped::copy_assign(sw1.as_pointer(), _o.as_pointer())
     });
     assert!(({ (*sw1.borrow()).v } == 2) && (swap_copies_2.with(|rc| *rc.borrow()) == 1));

@@ -67,8 +67,8 @@ unsafe fn main_0() -> i32 {
     let mut pd: *mut i32 = (&mut d.0 as *mut i32);
     let mut ps: *mut i32 = (&mut s.0 as *mut i32);
     {
-        assign_unsafe!(d.0 = Moved(s.0));
-        assign_unsafe!(d.1 = Moved(s.1));
+        assign_unsafe!(d.0 = RvalueRefUnsafe(s.0));
+        assign_unsafe!(d.1 = RvalueRefUnsafe(s.1));
     };
     assert!(((*pd) == (3)));
     (*ps) = 5;
@@ -94,8 +94,8 @@ unsafe fn main_0() -> i32 {
     .1 = 7;
     assert!(((p.1) == (7)) && ((q.1) == (4)));
     (*{
-        assign_unsafe!(d.0 = Moved(q.0));
-        assign_unsafe!(d.1 = Moved(q.1));
+        assign_unsafe!(d.0 = RvalueRefUnsafe(q.0));
+        assign_unsafe!(d.1 = RvalueRefUnsafe(q.1));
         &mut d
     })
     .0 = 8;

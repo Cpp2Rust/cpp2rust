@@ -7,8 +7,8 @@
 //
 //     object!(a, Buffer(4));                        // Buffer a(4);
 //     object!(a, Buffer::construct_2(4, 5));        // an overload of many
-//     object!(b, Buffer, a.as_pointer());           // Buffer b = a;
-//     object!(c, Buffer, Moved(b.as_pointer()));    // Buffer c = std::move(b);
+//     object!(b, Buffer, LvalueRef::bind(a.as_pointer()));  // Buffer b = a;
+//     object!(c, Buffer, RvalueRef::bind(b.as_pointer()));  // Buffer c = std::move(b);
 //     object!(d, Buffer);                           // Buffer d;
 //     object!(e, Buffer, |e| make(Ptr::clone(e)));  // Buffer e = make();
 //
@@ -16,12 +16,12 @@
 // its storage (&Ptr<T>). Assignment (libcc2rs-macros):
 //
 //     assign!(d = a);          // d = a;
-//     assign!(d = Moved(a));   // d = std::move(a);
+//     assign!(d = RvalueRef(a));  // d = std::move(a);
 //     assign!(*p = a);         // *p = a;
 //
 // object_unsafe! and assign_unsafe! are the same in the unsafe model, whose
-// object sources are references or raw pointers (`&a`, `Moved(&mut a)`), and
-// whose storage is &mut T.
+// object sources are LvalueRefUnsafe::bind(&a) and RvalueRefUnsafe::bind(&mut a),
+// and whose storage is &mut T.
 
 #![allow(private_bounds, clippy::missing_safety_doc)]
 
@@ -31,112 +31,8 @@ use std::rc::Rc;
 use crate::capture::{
     Destructible, DestructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
 };
-use crate::constructor::{
-    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe,
-};
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
-
-// The C++ std::move of a source: construction and assignment from it use the
-// move constructor and the move operator=.
-pub struct Moved<P>(pub P);
-
-// Construction of *self from src, in the refcount model: copy from a Ptr<T>,
-// move from a Moved<Ptr<T>>.
-pub trait ConstructFrom<S> {
-    fn construct_from(self, src: S);
-}
-
-impl<T: CopyConstructible> ConstructFrom<Ptr<T>> for Ptr<T> {
-    #[inline(always)]
-    fn construct_from(self, src: Ptr<T>) {
-        T::copy_constructor(self, src)
-    }
-}
-
-impl<T: MoveConstructible> ConstructFrom<Moved<Ptr<T>>> for Ptr<T> {
-    #[inline(always)]
-    fn construct_from(self, src: Moved<Ptr<T>>) {
-        T::move_constructor(self, src.0)
-    }
-}
-
-// The C++ operator= of *self from src, in the refcount model.
-pub trait AssignFrom<S>: Sized {
-    fn assign_from(self, src: S) -> Self;
-}
-
-impl<T: CopyAssignable> AssignFrom<Ptr<T>> for Ptr<T> {
-    #[inline(always)]
-    fn assign_from(self, src: Ptr<T>) -> Ptr<T> {
-        T::copy_assign(self, src)
-    }
-}
-
-impl<T: MoveAssignable> AssignFrom<Moved<Ptr<T>>> for Ptr<T> {
-    #[inline(always)]
-    fn assign_from(self, src: Moved<Ptr<T>>) -> Ptr<T> {
-        T::move_assign(self, src.0)
-    }
-}
-
-// Construction of self from src, in the unsafe model: copy from a reference or
-// a raw pointer, move from a Moved one.
-pub trait ConstructFromUnsafe<S> {
-    /// # Safety
-    /// `src` must point to a live value.
-    unsafe fn construct_from(this: *mut Self, src: S);
-}
-
-// The C++ operator= of self from src, in the unsafe model.
-pub trait AssignFromUnsafe<S> {
-    /// # Safety
-    /// `src` must point to a live value.
-    unsafe fn assign_from(this: *mut Self, src: S) -> *mut Self;
-}
-
-// The sources of the unsafe model: a reference or a raw pointer copies, and a
-// Moved one moves.
-macro_rules! unsafe_sources {
-    ($($src:ty),*) => {$(
-        impl<'a, T: CopyConstructibleUnsafe> ConstructFromUnsafe<$src> for T {
-            #[inline(always)]
-            unsafe fn construct_from(this: *mut Self, src: $src) {
-                unsafe { T::copy_constructor(this, src) }
-            }
-        }
-
-        impl<'a, T: CopyAssignableUnsafe> AssignFromUnsafe<$src> for T {
-            #[inline(always)]
-            unsafe fn assign_from(this: *mut Self, src: $src) -> *mut T {
-                unsafe { T::copy_assign(this, src) }
-            }
-        }
-    )*};
-}
-
-unsafe_sources!(&'a T, &'a mut T, *const T, *mut T);
-
-macro_rules! unsafe_moved_sources {
-    ($($src:ty),*) => {$(
-        impl<'a, T: MoveConstructibleUnsafe> ConstructFromUnsafe<Moved<$src>> for T {
-            #[inline(always)]
-            unsafe fn construct_from(this: *mut Self, src: Moved<$src>) {
-                unsafe { T::move_constructor(this, src.0) }
-            }
-        }
-
-        impl<'a, T: MoveAssignableUnsafe> AssignFromUnsafe<Moved<$src>> for T {
-            #[inline(always)]
-            unsafe fn assign_from(this: *mut Self, src: Moved<$src>) -> *mut T {
-                unsafe { T::move_assign(this, src.0) }
-            }
-        }
-    )*};
-}
-
-unsafe_moved_sources!(&'a mut T, *mut T);
 
 // The pointer to an object of the assign! macro: a variable (Value) or a
 // reference (Ptr) to it.
@@ -255,11 +151,19 @@ macro_rules! object {
         }
         $crate::object!(@guard $name);
     };
-    ($name:ident, $ty:ty, $src:expr) => {
+    ($name:ident, $ty:ty, LvalueRef::bind($src:expr)) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
-        $crate::ConstructFrom::construct_from(
+        $crate::CopyConstructible::copy_constructor(
             $crate::AsPointer::<$ty>::as_pointer(&$name),
-            $src,
+            $crate::LvalueRef::bind($src),
+        );
+        $crate::object!(@guard $name);
+    };
+    ($name:ident, $ty:ty, RvalueRef::bind($src:expr)) => {
+        let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
+        $crate::MoveConstructible::move_constructor(
+            $crate::AsPointer::<$ty>::as_pointer(&$name),
+            $crate::RvalueRef::bind($src),
         );
         $crate::object!(@guard $name);
     };
@@ -298,11 +202,25 @@ macro_rules! object_unsafe {
         }
         $crate::object_unsafe!(@guard $name);
     };
-    ($name:ident, $ty:ty, $src:expr) => {
+    ($name:ident, $ty:ty, LvalueRefUnsafe::bind($src:expr)) => {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {
-            $crate::ConstructFromUnsafe::construct_from(&raw mut $name, $src)
+            $crate::CopyConstructibleUnsafe::copy_constructor(
+                &raw mut $name,
+                $crate::LvalueRefUnsafe::bind::<$ty>($src),
+            )
+        };
+        $crate::object_unsafe!(@guard $name);
+    };
+    ($name:ident, $ty:ty, RvalueRefUnsafe::bind($src:expr)) => {
+        let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
+        #[allow(unused_unsafe)]
+        unsafe {
+            $crate::MoveConstructibleUnsafe::move_constructor(
+                &raw mut $name,
+                $crate::RvalueRefUnsafe::bind::<$ty>($src),
+            )
         };
         $crate::object_unsafe!(@guard $name);
     };

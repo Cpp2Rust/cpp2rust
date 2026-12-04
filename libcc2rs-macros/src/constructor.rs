@@ -139,19 +139,24 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
     };
     if is_unsafe {
         let src_ty = if is_move {
-            quote!(*mut Self)
+            quote!(::libcc2rs::RvalueRefUnsafe<Self>)
         } else {
-            quote!(*const Self)
+            quote!(::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<Self>>)
         };
         let body = if is_move {
-            quote!(unsafe { ::libcc2rs::#copy_trait::#copy_method(this, src) })
+            quote!(unsafe {
+                ::libcc2rs::#copy_trait::#copy_method(
+                    this,
+                    ::libcc2rs::LvalueRefUnsafe::bind(src.as_ptr()),
+                )
+            })
         } else if is_assign {
             quote! {
-                unsafe { *this = (*src).clone() };
+                unsafe { *this = (*src.as_const_ptr()).clone() };
                 this
             }
         } else {
-            quote!(unsafe { ::std::ptr::write(this, (*src).clone()) })
+            quote!(unsafe { ::std::ptr::write(this, (*src.as_const_ptr()).clone()) })
         };
         let ret = if is_assign {
             quote!(-> *mut Self)
@@ -171,15 +176,23 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         } else {
             quote!()
         };
+        let src_ty = if is_move {
+            quote!(::libcc2rs::RvalueRef<Self>)
+        } else {
+            quote!(::libcc2rs::LvalueRef<::libcc2rs::Const<Self>>)
+        };
         let body = if is_move {
-            quote!(::libcc2rs::#copy_trait::#copy_method(this, src))
+            quote!(::libcc2rs::#copy_trait::#copy_method(
+                this,
+                ::libcc2rs::LvalueRef::bind(src.as_pointer()),
+            ))
         } else if is_assign {
             quote! {
-                this.write(src.with(<Self as ::std::clone::Clone>::clone));
+                this.write(src.as_pointer().with(<Self as ::std::clone::Clone>::clone));
                 this.clone()
             }
         } else {
-            quote!(this.write(src.with(<Self as ::std::clone::Clone>::clone));)
+            quote!(this.write(src.as_pointer().with(<Self as ::std::clone::Clone>::clone));)
         };
         // The copy of a type with Clone is a clone, and its move is its copy.
         let copied = match (is_move, is_assign) {
@@ -209,7 +222,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         };
         quote! {
             impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
-                fn #method(this: ::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
+                fn #method(this: ::libcc2rs::Ptr<Self>, src: #src_ty) #ret {
                     #body
                 }
                 #copied
@@ -356,10 +369,20 @@ fn impl_memberwise(
     };
     let tr = quote!(::libcc2rs::#trait_name);
     if is_unsafe {
-        let (src_ty, src_field) = if is_move {
-            (quote!(*mut Self), quote!(&raw mut))
+        let (src_ty, marker, object, src_field) = if is_move {
+            (
+                quote!(::libcc2rs::RvalueRefUnsafe<Self>),
+                quote!(::libcc2rs::RvalueRefUnsafe),
+                quote!(as_ptr),
+                quote!(&raw mut),
+            )
         } else {
-            (quote!(*const Self), quote!(&raw const))
+            (
+                quote!(::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<Self>>),
+                quote!(::libcc2rs::LvalueRefUnsafe),
+                quote!(as_const_ptr),
+                quote!(&raw const),
+            )
         };
         let (ret, tail) = if is_assign {
             (quote!(-> *mut Self), quote!(this))
@@ -369,12 +392,26 @@ fn impl_memberwise(
         return quote! {
             impl #impl_generics #tr for #name #ty_generics #where_clause {
                 unsafe fn #method(this: *mut Self, src: #src_ty) #ret {
-                    #(unsafe { #tr::#method(&raw mut (*this).#members, #src_field (*src).#members) };)*
+                    let src = src.#object();
+                    #(unsafe {
+                        #tr::#method(&raw mut (*this).#members, #marker::bind(#src_field (*src).#members))
+                    };)*
                     #tail
                 }
             }
         };
     }
+    let (src_ty, marker) = if is_move {
+        (
+            quote!(::libcc2rs::RvalueRef<Self>),
+            quote!(::libcc2rs::RvalueRef),
+        )
+    } else {
+        (
+            quote!(::libcc2rs::LvalueRef<::libcc2rs::Const<Self>>),
+            quote!(::libcc2rs::LvalueRef),
+        )
+    };
     let (ret, tail) = if is_assign {
         (quote!(-> ::libcc2rs::Ptr<Self>), quote!(this.clone()))
     } else {
@@ -382,10 +419,11 @@ fn impl_memberwise(
     };
     quote! {
         impl #impl_generics #tr for #name #ty_generics #where_clause {
-            fn #method(this: ::libcc2rs::Ptr<Self>, src: ::libcc2rs::Ptr<Self>) #ret {
+            fn #method(this: ::libcc2rs::Ptr<Self>, src: #src_ty) #ret {
+                let src = src.as_pointer();
                 #(#tr::#method(
                     ::libcc2rs::field_ptr!(this, #members),
-                    ::libcc2rs::field_ptr!(src, #members),
+                    #marker::bind(::libcc2rs::field_ptr!(src, #members)),
                 );)*
                 #tail
             }

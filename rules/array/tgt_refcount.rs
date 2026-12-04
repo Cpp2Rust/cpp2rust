@@ -36,7 +36,7 @@ fn f4<T1: ZeroInitialization + MoveConstructible + ByteRepr, const T2: usize>(
         Rc::new(RefCell::new((0..T2).map(|_| T1::zero_init()).collect()));
     let __p: Ptr<T1> = __v.decay();
     for __i in 0..T2 {
-        __p.offset(__i).construct_from(Moved(a0.offset(__i)));
+        MoveConstructible::move_constructor(__p.offset(__i), RvalueRef::bind(a0.offset(__i)));
     }
     Rc::try_unwrap(__v).ok().unwrap().into_inner()
 }
@@ -46,7 +46,7 @@ fn f5<T1: MoveAssignable + ByteRepr, const T2: usize>(
     a1: Ptr<T1>,
 ) -> Ptr<Box<[T1]>> {
     for __i in 0..T2 {
-        assign!(*a0.decay().offset(__i) = Moved(*a1.offset(__i)));
+        assign!(*a0.decay().offset(__i) = RvalueRef(*a1.offset(__i)));
     }
     a0
 }

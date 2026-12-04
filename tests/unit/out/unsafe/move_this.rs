@@ -27,11 +27,11 @@ impl Chain {
         return &mut (*this);
     }
     pub unsafe fn take(this: *mut Self, __return: *mut Chain) {
-        ConstructFromUnsafe::construct_from(__return, Moved(&mut (*this)));
+        MoveConstructibleUnsafe::move_constructor(__return, RvalueRefUnsafe::bind(&mut (*this)));
         return;
     }
     pub unsafe fn copy(this: *const Self, __return: *mut Chain) {
-        ConstructFromUnsafe::construct_from(__return, &(*this));
+        CopyConstructibleUnsafe::copy_constructor(__return, LvalueRefUnsafe::bind(&(*this)));
         return;
     }
     pub unsafe fn self_(this: *mut Self) -> *mut Chain {
@@ -39,12 +39,14 @@ impl Chain {
     }
 }
 impl CopyConstructibleUnsafe for Chain {
-    unsafe fn copy_constructor(this: *mut Self, o: *const Chain) {
+    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<Chain>>) {
+        let o = (o.as_ptr() as *const Chain);
         (&raw mut (*this).v).write((((*o).v) + (100)));
     }
 }
 impl MoveConstructibleUnsafe for Chain {
-    unsafe fn move_constructor(this: *mut Self, o: *mut Chain) {
+    unsafe fn move_constructor(this: *mut Self, o: RvalueRefUnsafe<Chain>) {
+        let o = (o.as_ptr() as *mut Chain);
         (&raw mut (*this).v).write((((*o).v) + (1)));
         (*o).v = 0;
     }
@@ -66,7 +68,9 @@ unsafe fn main_0() -> i32 {
     object_unsafe!(
         b,
         Chain,
-        Moved((unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&raw mut b0, 1,) })), 1,) }))
+        RvalueRefUnsafe::bind(
+            (unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&raw mut b0, 1,) })), 1,) })
+        )
     );
     assert!(((b.v) == (8)) && ((b0.v) == (0)));
     object_unsafe!(c, Chain, |c| {
@@ -88,9 +92,9 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let mut _c: Chain = <Chain>::zero_init();
-            ConstructFromUnsafe::construct_from(
+            MoveConstructibleUnsafe::move_constructor(
                 &raw mut _c,
-                Moved((unsafe { Chain::self_(&raw mut g) })),
+                RvalueRefUnsafe::bind((unsafe { Chain::self_(&raw mut g) })),
             );
             consume_0(&mut _c)
         }) == (21))

@@ -1,0 +1,548 @@
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+use std::fmt;
+use std::marker::PhantomData;
+
+use crate::capture::{
+    Destructible, DestructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
+};
+use crate::constructor::{
+    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
+    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Swappable,
+    SwappableUnsafe,
+};
+use crate::rc::Ptr;
+use crate::reinterpret::ByteRepr;
+
+pub struct Const<T>(PhantomData<T>);
+
+pub struct Volatile<T>(PhantomData<T>);
+
+pub trait Cv {
+    type Object;
+}
+
+impl<T: ByteRepr> Cv for T {
+    type Object = T;
+}
+
+impl<T: Cv> Cv for Const<T> {
+    type Object = T::Object;
+}
+
+impl<T: Cv> Cv for Volatile<T> {
+    type Object = T::Object;
+}
+
+macro_rules! reference {
+    ($name:ident) => {
+        pub struct $name<T: Cv>(Ptr<T::Object>);
+
+        impl<T: Cv> $name<T> {
+            #[inline]
+            pub fn bind(ptr: Ptr<T::Object>) -> Self {
+                Self(ptr)
+            }
+
+            #[inline]
+            pub fn as_pointer(&self) -> Ptr<T::Object> {
+                self.0.clone()
+            }
+        }
+
+        // TODO: remove, with the copy of a pair by Clone (constructor.rs).
+        impl<T: Cv> Clone for $name<T> {
+            #[inline]
+            fn clone(&self) -> Self {
+                Self(self.0.clone())
+            }
+        }
+
+        impl<T: Cv> fmt::Debug for $name<T> {
+            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+                self.0.fmt(f)
+            }
+        }
+
+        impl<T: Cv> crate::ZeroInitialization for $name<T> {
+            #[inline]
+            fn zero_init() -> Self {
+                Self(Ptr::null())
+            }
+        }
+
+        impl<T: Cv + 'static> ByteRepr for $name<T>
+        where
+            T::Object: ByteRepr,
+        {
+            #[inline]
+            fn byte_size() -> usize {
+                std::mem::size_of::<usize>()
+            }
+            fn to_bytes(&self, buf: &mut [u8]) {
+                self.0.to_bytes(buf)
+            }
+            fn from_bytes(buf: &[u8]) -> Self {
+                Self(Ptr::from_bytes(buf))
+            }
+        }
+
+        impl<T: Cv + 'static> MoveConstructible for $name<T>
+        where
+            T::Object: ByteRepr,
+        {
+            fn move_constructor(this: Ptr<Self>, src: RvalueRef<Self>) {
+                this.write(src.as_pointer().with(Self::clone));
+            }
+        }
+
+        impl<T: Cv + 'static> CopyConstructible for $name<T>
+        where
+            T::Object: ByteRepr,
+        {
+            fn copy_constructor(this: Ptr<Self>, src: LvalueRef<Const<Self>>) {
+                this.write(src.as_pointer().with(Self::clone));
+            }
+        }
+
+        impl<T: Cv + 'static> Destructible for $name<T>
+        where
+            T::Object: ByteRepr,
+        {
+            fn destroy(_this: Ptr<Self>) {}
+        }
+
+        impl<T: Cv + 'static> TriviallyDestructible for $name<T> where T::Object: ByteRepr {}
+
+        impl<T: Swappable + ByteRepr> Swappable for $name<T> {
+            fn swap(this: Ptr<Self>, other: Ptr<Self>) {
+                T::swap(this.with(|r| r.0.clone()), other.with(|r| r.0.clone()));
+            }
+        }
+
+        impl<T: Cv + 'static> crate::WeaklyEqualityComparableWith for $name<T>
+        where
+            T::Object: crate::WeaklyEqualityComparableWith + ByteRepr,
+        {
+            fn equal(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+                <T::Object as crate::WeaklyEqualityComparableWith>::equal(
+                    this.with(|r| r.0.clone()),
+                    rhs.with(|r| r.0.clone()),
+                )
+            }
+        }
+
+        impl<T: Cv + 'static> crate::LessThanComparable for $name<T>
+        where
+            T::Object: crate::LessThanComparable + ByteRepr,
+        {
+            fn less(this: Ptr<Self>, rhs: Ptr<Self>) -> bool {
+                <T::Object as crate::LessThanComparable>::less(
+                    this.with(|r| r.0.clone()),
+                    rhs.with(|r| r.0.clone()),
+                )
+            }
+        }
+    };
+}
+
+reference!(LvalueRef);
+reference!(RvalueRef);
+
+impl<T: CopyAssignable + ByteRepr> CopyAssignable for LvalueRef<T> {
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        T::copy_assign(
+            this.with(|r| r.0.clone()),
+            LvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
+        );
+        this.clone()
+    }
+}
+
+impl<T: CopyAssignable + ByteRepr> MoveAssignable for LvalueRef<T> {
+    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+        T::copy_assign(
+            this.with(|r| r.0.clone()),
+            LvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
+        );
+        this.clone()
+    }
+}
+
+impl<T: CopyAssignable + ByteRepr> CopyAssignable for RvalueRef<T> {
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        T::copy_assign(
+            this.with(|r| r.0.clone()),
+            LvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
+        );
+        this.clone()
+    }
+}
+
+impl<T: CopyAssignable + ByteRepr> MoveAssignable for RvalueRef<T> {
+    fn move_assign(this: Ptr<Self>, src: RvalueRef<Self>) -> Ptr<Self> {
+        T::move_assign(
+            this.with(|r| r.0.clone()),
+            RvalueRef::bind(src.as_pointer().with(|r| r.0.clone())),
+        );
+        this.clone()
+    }
+}
+
+macro_rules! reference_unsafe {
+    ($name:ident) => {
+        pub struct $name<T>(*mut std::ffi::c_void, PhantomData<T>);
+
+        impl<T> $name<T> {
+            #[inline]
+            pub fn bind<U>(ptr: *const U) -> Self {
+                Self(ptr.cast_mut().cast(), PhantomData)
+            }
+
+            #[inline]
+            pub fn as_ptr(&self) -> *mut T {
+                self.0.cast()
+            }
+        }
+
+        impl<T> $name<Const<T>> {
+            #[inline]
+            pub fn as_const_ptr(&self) -> *const T {
+                self.0.cast()
+            }
+        }
+
+        impl<T> Clone for $name<T> {
+            #[inline]
+            fn clone(&self) -> Self {
+                *self
+            }
+        }
+
+        impl<T> Copy for $name<T> {}
+
+        impl<T> Default for $name<T> {
+            #[inline]
+            fn default() -> Self {
+                Self(std::ptr::null_mut(), PhantomData)
+            }
+        }
+
+        impl<T> fmt::Debug for $name<T> {
+            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+                self.0.fmt(f)
+            }
+        }
+
+        impl<T> MoveConstructibleUnsafe for $name<T> {
+            unsafe fn move_constructor(this: *mut Self, src: RvalueRefUnsafe<Self>) {
+                let src = src.as_ptr();
+                unsafe { std::ptr::write(this, *src) }
+            }
+        }
+
+        impl<T> CopyConstructibleUnsafe for $name<T> {
+            unsafe fn copy_constructor(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) {
+                let src = src.as_const_ptr();
+                unsafe { std::ptr::write(this, *src) }
+            }
+        }
+
+        impl<T> DestructibleUnsafe for $name<T> {
+            unsafe fn destroy(_this: *mut Self) {}
+        }
+
+        impl<T> TriviallyDestructibleUnsafe for $name<T> {}
+
+        impl<T: SwappableUnsafe> SwappableUnsafe for $name<T> {
+            unsafe fn swap(this: *mut Self, other: *mut Self) {
+                unsafe { T::swap((*this).as_ptr().cast::<T>(), (*other).as_ptr().cast::<T>()) }
+            }
+        }
+
+        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+            for $name<T>
+        {
+            unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::equal((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
+            }
+        }
+
+        impl<T: crate::WeaklyEqualityComparableWithUnsafe> crate::WeaklyEqualityComparableWithUnsafe
+            for $name<Const<T>>
+        {
+            unsafe fn equal(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::equal((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
+            }
+        }
+
+        impl<T: crate::LessThanComparableUnsafe> crate::LessThanComparableUnsafe for $name<T> {
+            unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::less((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
+            }
+        }
+
+        impl<T: crate::LessThanComparableUnsafe> crate::LessThanComparableUnsafe
+            for $name<Const<T>>
+        {
+            unsafe fn less(this: *const Self, rhs: *const Self) -> bool {
+                unsafe { T::less((*this).as_ptr().cast::<T>(), (*rhs).as_ptr().cast::<T>()) }
+            }
+        }
+    };
+}
+
+reference_unsafe!(LvalueRefUnsafe);
+reference_unsafe!(RvalueRefUnsafe);
+
+impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
+    unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+        let src = src.as_const_ptr();
+        unsafe {
+            T::copy_assign(
+                (*this).as_ptr().cast::<T>(),
+                LvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
+            )
+        };
+        this
+    }
+}
+
+impl<T: CopyAssignableUnsafe> MoveAssignableUnsafe for LvalueRefUnsafe<T> {
+    unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
+        let src = src.as_ptr();
+        unsafe {
+            T::copy_assign(
+                (*this).as_ptr().cast::<T>(),
+                LvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
+            )
+        };
+        this
+    }
+}
+
+impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for RvalueRefUnsafe<T> {
+    unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+        let src = src.as_const_ptr();
+        unsafe {
+            T::copy_assign(
+                (*this).as_ptr().cast::<T>(),
+                LvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
+            )
+        };
+        this
+    }
+}
+
+impl<T: CopyAssignableUnsafe> MoveAssignableUnsafe for RvalueRefUnsafe<T> {
+    unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
+        let src = src.as_ptr();
+        unsafe {
+            T::move_assign(
+                (*this).as_ptr().cast::<T>(),
+                RvalueRefUnsafe::bind((*src).as_ptr().cast::<T>()),
+            )
+        };
+        this
+    }
+}
+
+macro_rules! binds {
+    ($(<$param:ident $(: $bound:path)?> $from:ty => $to:ty),* $(,)?) => {$(
+        impl<$param $(: $bound)?> From<$from> for $to {
+            #[inline]
+            fn from(r: $from) -> Self {
+                Self(r.0)
+            }
+        }
+    )*};
+}
+
+macro_rules! binds_unsafe {
+    ($(<$param:ident> $from:ty => $to:ty),* $(,)?) => {$(
+        impl<$param> From<$from> for $to {
+            #[inline]
+            fn from(r: $from) -> Self {
+                Self(r.0, PhantomData)
+            }
+        }
+    )*};
+}
+
+binds!(
+    <T: ByteRepr> LvalueRef<T> => LvalueRef<Const<T>>,
+    <T: ByteRepr> LvalueRef<T> => LvalueRef<Volatile<T>>,
+    <T: ByteRepr> LvalueRef<T> => LvalueRef<Const<Volatile<T>>>,
+    <T: ByteRepr> LvalueRef<Const<T>> => LvalueRef<Const<Volatile<T>>>,
+    <T: ByteRepr> LvalueRef<Volatile<T>> => LvalueRef<Const<Volatile<T>>>,
+    <T: ByteRepr> RvalueRef<T> => LvalueRef<Const<T>>,
+    <T: ByteRepr> RvalueRef<Const<T>> => LvalueRef<Const<T>>,
+    <T: ByteRepr> RvalueRef<T> => RvalueRef<Const<T>>,
+    <T: ByteRepr> RvalueRef<T> => RvalueRef<Volatile<T>>,
+    <T: ByteRepr> RvalueRef<T> => RvalueRef<Const<Volatile<T>>>,
+    <T: ByteRepr> RvalueRef<Const<T>> => RvalueRef<Const<Volatile<T>>>,
+    <T: ByteRepr> RvalueRef<Volatile<T>> => RvalueRef<Const<Volatile<T>>>,
+);
+
+binds_unsafe!(
+    <T> LvalueRefUnsafe<T> => LvalueRefUnsafe<Const<T>>,
+    <T> LvalueRefUnsafe<T> => LvalueRefUnsafe<Volatile<T>>,
+    <T> LvalueRefUnsafe<T> => LvalueRefUnsafe<Const<Volatile<T>>>,
+    <T> LvalueRefUnsafe<Const<T>> => LvalueRefUnsafe<Const<Volatile<T>>>,
+    <T> RvalueRefUnsafe<T> => LvalueRefUnsafe<Const<T>>,
+    <T> RvalueRefUnsafe<Const<T>> => LvalueRefUnsafe<Const<T>>,
+    <T> RvalueRefUnsafe<T> => RvalueRefUnsafe<Const<T>>,
+    <T> RvalueRefUnsafe<T> => RvalueRefUnsafe<Volatile<T>>,
+    <T> RvalueRefUnsafe<T> => RvalueRefUnsafe<Const<Volatile<T>>>,
+    <T> RvalueRefUnsafe<Const<T>> => RvalueRefUnsafe<Const<Volatile<T>>>,
+);
+
+pub trait AddLvalueReference {
+    type Type;
+}
+
+pub trait AddRvalueReference {
+    type Type;
+}
+
+impl<T: Cv> AddLvalueReference for LvalueRef<T> {
+    type Type = LvalueRef<T>;
+}
+
+impl<T: Cv> AddLvalueReference for RvalueRef<T> {
+    type Type = LvalueRef<T>;
+}
+
+impl<T: Cv> AddRvalueReference for LvalueRef<T> {
+    type Type = LvalueRef<T>;
+}
+
+impl<T: Cv> AddRvalueReference for RvalueRef<T> {
+    type Type = RvalueRef<T>;
+}
+
+impl<T> AddLvalueReference for LvalueRefUnsafe<T> {
+    type Type = LvalueRefUnsafe<T>;
+}
+
+impl<T> AddLvalueReference for RvalueRefUnsafe<T> {
+    type Type = LvalueRefUnsafe<T>;
+}
+
+impl<T> AddRvalueReference for LvalueRefUnsafe<T> {
+    type Type = LvalueRefUnsafe<T>;
+}
+
+impl<T> AddRvalueReference for RvalueRefUnsafe<T> {
+    type Type = RvalueRefUnsafe<T>;
+}
+
+#[cfg(test)]
+mod tests {
+    use std::cell::RefCell;
+    use std::rc::Rc;
+
+    use super::*;
+    use crate::rc::{AsPointer, Value};
+
+    fn object(value: i32) -> Value<i32> {
+        Rc::new(RefCell::new(value))
+    }
+
+    #[test]
+    fn lvalue_reference_binds_as_more_cv_qualified() {
+        let x = object(1);
+        let r = LvalueRef::<i32>::bind(x.as_pointer());
+        let to_const: LvalueRef<Const<i32>> = r.clone().into();
+        let to_volatile: LvalueRef<Volatile<i32>> = r.clone().into();
+        let to_const_volatile: LvalueRef<Const<Volatile<i32>>> = r.clone().into();
+        let from_const: LvalueRef<Const<Volatile<i32>>> = to_const.clone().into();
+        let from_volatile: LvalueRef<Const<Volatile<i32>>> = to_volatile.clone().into();
+        r.as_pointer().write(5);
+        for bound in [
+            to_const.as_pointer(),
+            to_volatile.as_pointer(),
+            to_const_volatile.as_pointer(),
+            from_const.as_pointer(),
+            from_volatile.as_pointer(),
+        ] {
+            assert!(bound == x.as_pointer());
+            assert_eq!(bound.with(|v| *v), 5);
+        }
+    }
+
+    #[test]
+    fn rvalue_binds_to_const_lvalue_reference() {
+        let x = object(1);
+        let r = RvalueRef::<i32>::bind(x.as_pointer());
+        let to_const: LvalueRef<Const<i32>> = r.clone().into();
+        let from_const: LvalueRef<Const<i32>> = RvalueRef::<Const<i32>>::from(r.clone()).into();
+        assert!(to_const.as_pointer() == x.as_pointer());
+        assert!(from_const.as_pointer() == x.as_pointer());
+    }
+
+    #[test]
+    fn rvalue_reference_binds_as_more_cv_qualified() {
+        let x = object(1);
+        let r = RvalueRef::<i32>::bind(x.as_pointer());
+        let to_const: RvalueRef<Const<i32>> = r.clone().into();
+        let to_volatile: RvalueRef<Volatile<i32>> = r.clone().into();
+        let to_const_volatile: RvalueRef<Const<Volatile<i32>>> = r.clone().into();
+        let from_const: RvalueRef<Const<Volatile<i32>>> = to_const.clone().into();
+        let from_volatile: RvalueRef<Const<Volatile<i32>>> = to_volatile.clone().into();
+        for bound in [
+            to_const.as_pointer(),
+            to_volatile.as_pointer(),
+            to_const_volatile.as_pointer(),
+            from_const.as_pointer(),
+            from_volatile.as_pointer(),
+        ] {
+            assert!(bound == x.as_pointer());
+        }
+    }
+
+    #[test]
+    fn unsafe_references_bind_as_more_cv_qualified() {
+        let mut x = 1;
+        let address = &raw mut x;
+        let r = LvalueRefUnsafe::<i32>::bind(address.cast_const());
+        let to_const: LvalueRefUnsafe<Const<i32>> = r.into();
+        let to_const_volatile: LvalueRefUnsafe<Const<Volatile<i32>>> = to_const.into();
+        let moved = RvalueRefUnsafe::<i32>::bind(address.cast_const());
+        let rvalue_to_const: LvalueRefUnsafe<Const<i32>> = moved.into();
+        unsafe { *r.as_ptr() = 5 };
+        assert_eq!(to_const.as_const_ptr(), address.cast_const());
+        assert_eq!(to_const_volatile.as_ptr().cast::<i32>(), address);
+        assert_eq!(rvalue_to_const.as_const_ptr(), address.cast_const());
+        assert_eq!(unsafe { *to_const.as_const_ptr() }, 5);
+    }
+
+    #[test]
+    fn reference_collapsing() {
+        let x = object(1);
+        let _: <LvalueRef<i32> as AddLvalueReference>::Type =
+            LvalueRef::<i32>::bind(x.as_pointer());
+        let _: <RvalueRef<i32> as AddLvalueReference>::Type =
+            LvalueRef::<i32>::bind(x.as_pointer());
+        let _: <LvalueRef<i32> as AddRvalueReference>::Type =
+            LvalueRef::<i32>::bind(x.as_pointer());
+        let _: <RvalueRef<i32> as AddRvalueReference>::Type =
+            RvalueRef::<i32>::bind(x.as_pointer());
+        let _: <LvalueRef<Const<i32>> as AddRvalueReference>::Type =
+            LvalueRef::<Const<i32>>::bind(x.as_pointer());
+    }
+
+    #[test]
+    fn unsafe_reference_collapsing() {
+        let x = 1;
+        let _: <LvalueRefUnsafe<i32> as AddLvalueReference>::Type =
+            LvalueRefUnsafe::<i32>::bind(&raw const x);
+        let _: <RvalueRefUnsafe<i32> as AddLvalueReference>::Type =
+            LvalueRefUnsafe::<i32>::bind(&raw const x);
+        let _: <LvalueRefUnsafe<i32> as AddRvalueReference>::Type =
+            LvalueRefUnsafe::<i32>::bind(&raw const x);
+        let _: <RvalueRefUnsafe<i32> as AddRvalueReference>::Type =
+            RvalueRefUnsafe::<i32>::bind(&raw const x);
+    }
+}

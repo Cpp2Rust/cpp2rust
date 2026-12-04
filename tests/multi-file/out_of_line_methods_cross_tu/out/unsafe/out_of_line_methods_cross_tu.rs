@@ -81,9 +81,9 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { S::get(&raw const s,) }) == (4)));
     assert!(((unsafe { S::add(&raw mut s, 2,) }) == (6)));
     object_unsafe!(m, M(2));
-    object_unsafe!(n, M, Moved(&mut m));
+    object_unsafe!(n, M, RvalueRefUnsafe::bind(&mut m));
     assert!(((n.v) == (2)));
-    object_unsafe!(c, M, &n);
+    object_unsafe!(c, M, LvalueRefUnsafe::bind(&n));
     assert!(((c.v) == (3)));
     assert!(((unsafe { move_m_1(5,) }) == (5)));
     object_unsafe!(derived, Derived(3));
@@ -108,12 +108,14 @@ impl M {
     }
 }
 impl MoveConstructibleUnsafe for M {
-    unsafe fn move_constructor(this: *mut Self, _a0: *mut M) {
+    unsafe fn move_constructor(this: *mut Self, _a0: RvalueRefUnsafe<M>) {
+        let _a0 = (_a0.as_ptr() as *mut M);
         (&raw mut (*this).v).write((*_a0).v);
     }
 }
 impl CopyConstructibleUnsafe for M {
-    unsafe fn copy_constructor(this: *mut Self, o: *const M) {
+    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<M>>) {
+        let o = (o.as_ptr() as *const M);
         (&raw mut (*this).v).write((((*o).v) + (1)));
     }
 }
@@ -140,7 +142,7 @@ impl S {
 impl M {}
 pub unsafe fn move_m_1(mut x: i32) -> i32 {
     object_unsafe!(m, M(x));
-    object_unsafe!(n, M, Moved(&mut m));
+    object_unsafe!(n, M, RvalueRefUnsafe::bind(&mut m));
     return n.v;
 }
 impl Derived {}

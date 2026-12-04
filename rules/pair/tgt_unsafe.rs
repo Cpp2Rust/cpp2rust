@@ -39,8 +39,8 @@ unsafe fn f13<'a, T1: CopyAssignableUnsafe, T2: CopyAssignableUnsafe>(a0: &'a mu
 }
 
 unsafe fn f14<'a, T1: MoveAssignableUnsafe, T2: MoveAssignableUnsafe>(a0: &'a mut (T1, T2), a1: &mut (T1, T2)) -> &'a mut (T1, T2) {
-    assign_unsafe!(a0.0 = Moved(a1.0));
-    assign_unsafe!(a0.1 = Moved(a1.1));
+    assign_unsafe!(a0.0 = RvalueRefUnsafe(a1.0));
+    assign_unsafe!(a0.1 = RvalueRefUnsafe(a1.1));
     a0
 }
 
@@ -116,4 +116,8 @@ unsafe fn f31<T1: LessThanComparableUnsafe, T2: LessThanComparableUnsafe>(a0: (T
 
 unsafe fn f32<T1: LessThanComparableUnsafe, T2: LessThanComparableUnsafe>(a0: (T1, T2), a1: (T1, T2)) -> bool {
     !LessThanComparableUnsafe::less(&a0, &a1)
+}
+
+unsafe fn f33<T1: WeaklyEqualityComparableWithUnsafe<T1>, T2: WeaklyEqualityComparableWithUnsafe<T2>>(a0: (T1, T2), a1: (T1, T2)) -> bool {
+    WeaklyEqualityComparableWithUnsafe::equal(&a0.0, &a1.0) && WeaklyEqualityComparableWithUnsafe::equal(&a0.1, &a1.1)
 }

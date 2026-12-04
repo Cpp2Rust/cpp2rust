@@ -229,6 +229,9 @@ std::string
 Converter::GetTemplateArgumentAsString(const clang::TemplateArgument &arg) {
   switch (arg.getKind()) {
   case clang::TemplateArgument::Type:
+    if (IsReferenceToObject(arg.getAsType())) {
+      return GetReferenceMarkerAsString(arg.getAsType());
+    }
     return GetUnboxedTypeAsString(arg.getAsType());
   case clang::TemplateArgument::Integral:
     if (!arg.getIntegralType()->isBooleanType()) {
@@ -1173,10 +1176,16 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
     StrCat(GetAssignmentTraitSignature(*trait));
     PushBrace fn_brace(*this);
     // An argument by value is constructed from the source.
-    std::string arg = "src";
+    clang::QualType source_type = ctx_.getCanonicalTagType(decl);
+    if (trait == &kCopyAssignable) {
+      source_type.addConst();
+    }
+    auto arg = GetReferredObjectPointer(
+        "src", ctx_.getLValueReferenceType(source_type));
     if (!param_type->isReferenceType()) {
-      StrCat(std::format("{}(__o, {}, {});", GetObjectMacro(), record_name,
-                         trait == &kMoveAssignable ? "Moved(src)" : "src"));
+      StrCat(std::format("{}(__o, {}, {}::bind({}));", GetObjectMacro(),
+                         record_name,
+                         GetReferenceMarker(trait == &kMoveAssignable), arg));
       arg = GetReturnSlotArg(GetPlacementReceiver("__o"));
     }
     StrCat(std::format("{}::{}({}, {});", GetUFCSName(method),
@@ -1187,9 +1196,15 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
 
 std::string
 Converter::GetAssignmentTraitSignature(const RecordTrait &trait) const {
-  return std::format("unsafe fn {}(this: *mut Self, src: {} Self) -> *mut Self",
-                     trait.method,
-                     &trait == &kMoveAssignable ? "*mut" : "*const");
+  return std::format("unsafe fn {}(this: *mut Self, src: {}) -> *mut Self",
+                     trait.method, GetCopyOrMoveSourceType(trait));
+}
+
+std::string Converter::GetCopyOrMoveSourceType(const RecordTrait &trait) const {
+  if (&trait == &kMoveConstructible || &trait == &kMoveAssignable) {
+    return std::format("{}<Self>", GetReferenceMarker(true));
+  }
+  return std::format("{}<Const<Self>>", GetReferenceMarker(false));
 }
 
 void Converter::ConvertTemplateInstantiatedCtors(clang::CXXRecordDecl *decl) {
@@ -2744,14 +2759,14 @@ void Converter::EmitArgList(const CallInfo &info) {
     StrCat(GetReturnSlotArg(in_place_.receiver), token::kComma);
   }
 
-  // The move operator= is picked by a Moved source.
+  // The move operator= is picked by an rvalue reference source.
   auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(
       info.expr->getDirectCallee());
   bool moved = method && GetRecordTrait(method) == &kMoveAssignable;
   for (unsigned i = 0; i < info.args.size(); i++) {
     const auto &ca = info.args[i];
     if (moved) {
-      StrCat("Moved");
+      StrCat(GetReferenceMarker(true), "::bind");
     }
     PushParen moved_paren(*this, moved);
     switch (ca.kind) {
@@ -2913,7 +2928,7 @@ void Converter::ConvertAssignCall(clang::CallExpr *expr,
                       }));
   }
   if (GetRecordTrait(method) == &kMoveAssignable) {
-    src = std::format("Moved({})", src);
+    src = std::format("{}({})", GetReferenceMarker(true), src);
   }
   std::string dst;
   if (auto *member = clang::dyn_cast<clang::CXXMemberCallExpr>(expr)) {
@@ -4458,6 +4473,12 @@ void Converter::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
 
 void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
   if (auto mapped = GetMappedAsString(expr); !mapped.empty()) {
+    if (auto type = expr->getMemberDecl()->getType();
+        IsReferenceToObject(type)) {
+      mapped =
+          std::format("({}.as_ptr() as {})", mapped,
+                      ToString(ctx_.getPointerType(type->getPointeeType())));
+    }
     if (RuleRegistry::ReturnsPointer(ctx_, expr) && !isAddrOf() &&
         !Mapper::IsRefExpr(ctx_, expr)) {
       PushParen paren(*this);
@@ -4934,8 +4955,9 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
   auto *trait = GetRecordTrait(ctor);
   bool from_source =
       trait == &kCopyConstructible || trait == &kMoveConstructible;
-  if (trait == &kMoveConstructible) {
-    args = std::format("Moved({})", args);
+  if (from_source) {
+    args = std::format("{}::bind({})",
+                       GetReferenceMarker(trait == &kMoveConstructible), args);
   }
   if (in_place && in_place_.object_tail && hoist_temps.empty() &&
       full_expression_temporaries_->empty()) {
@@ -4953,10 +4975,7 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
     return;
   }
   auto path =
-      from_source
-          ? std::format("{}::{}", GetCopyOrMoveTraitName(kConstructFrom),
-                        kConstructFrom.method)
-          : std::format("{}::{}", GetConstructorPath(ctor), GetCtorName(ctor));
+      std::format("{}::{}", GetConstructorPath(ctor), GetCtorName(ctor));
   StrCat(std::format("{}({}{}{})", path,
                      in_place ? in_place_.receiver : GetPlacementReceiver(),
                      args.empty() ? "" : ", ", args));
@@ -5834,7 +5853,26 @@ void Converter::ConvertFunctionParameters(clang::FunctionDecl *decl) {
   if (UsesReturnSlot(decl->getReturnType())) {
     StrCat(GetReturnSlotParam(decl->getReturnType()));
   }
+  if (auto *source = GetCopyOrMoveSource(decl)) {
+    StrCat(GetNamedDeclAsString(source), token::kColon,
+           GetReferenceMarkerAsString(source->getType()), token::kComma);
+    return;
+  }
   ConvertParamList(DefinitionParameters(decl), decl->isVariadic());
+}
+
+void Converter::EmitFunctionPreamble(clang::FunctionDecl *decl) {
+  if (auto *source = GetCopyOrMoveSource(decl)) {
+    auto name = GetNamedDeclAsString(source);
+    StrCat(std::format("let {} = {};", name,
+                       GetReferredObjectPointer(name, source->getType())));
+  }
+}
+
+std::string Converter::GetReferredObjectPointer(std::string_view reference,
+                                                clang::QualType type) {
+  return std::format("({}.as_ptr() as {})", reference,
+                     ToString(ctx_.getPointerType(type->getPointeeType())));
 }
 
 void Converter::ConvertParamList(llvm::ArrayRef<clang::ParmVarDecl *> params,
@@ -7150,7 +7188,22 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   if (!effects.empty()) {
     result = std::format("{{ {} {} }}", effects, result);
   }
+  if (auto referred = RuleRegistry::GetReferenceReturnedByReference(expr);
+      !referred.isNull() && IsReferenceToObject(referred) &&
+      tgt_ir->return_type.is_pointer()) {
+    result = CollapseReference(result, referred, place);
+  }
   return result;
+}
+
+std::string Converter::CollapseReference(std::string_view result,
+                                         clang::QualType referred,
+                                         bool is_place) {
+  auto type = ToString(ctx_.getPointerType(referred->getPointeeType()));
+  if (is_place) {
+    return std::format("(*(({}).as_ptr() as {}))", result, type);
+  }
+  return std::format("((*({})).as_ptr() as {})", result, type);
 }
 
 bool Converter::UsedOnce(const TranslationRule::ExprRule &rule, unsigned n) {
@@ -7213,6 +7266,33 @@ std::vector<bool> Converter::ArgsToEvaluateFirst(
     std::fill(first.begin() + num_params, first.end(), true);
   }
   return first;
+}
+
+bool Converter::IsReferenceToObject(clang::QualType type) const {
+  if (!type->isReferenceType()) {
+    return false;
+  }
+  auto pointee = type->getPointeeType();
+  auto *record = pointee->getAsCXXRecordDecl();
+  return !pointee->isFunctionType() && !pointee->isArrayType() &&
+         !(record && IsAbstractUserClass(record));
+}
+
+std::string Converter::GetReferenceMarkerAsString(clang::QualType type) {
+  auto pointee = type->getPointeeType();
+  auto object = GetUnboxedTypeAsString(pointee.getUnqualifiedType());
+  if (pointee.isVolatileQualified()) {
+    object = std::format("Volatile<{}>", object);
+  }
+  if (pointee.isConstQualified()) {
+    object = std::format("Const<{}>", object);
+  }
+  return std::format("{}<{}>",
+                     GetReferenceMarker(type->isRValueReferenceType()), object);
+}
+
+const char *Converter::GetReferenceMarker(bool is_rvalue) const {
+  return is_rvalue ? "RvalueRefUnsafe" : "LvalueRefUnsafe";
 }
 
 bool Converter::ReturnsPointerToArg(clang::Expr *) { return false; }
@@ -7278,6 +7358,13 @@ std::string Converter::ConvertIRFragment(
         value = std::format("({})", value);
       }
       borrows_ |= outer_borrows;
+      if (auto bound =
+              RuleRegistry::GetReferenceBoundToParam(ctx_, expr, arg_idx);
+          !bound.isNull() && IsReferenceToObject(bound)) {
+        value = std::format("{}::bind({})",
+                            GetReferenceMarker(bound->isRValueReferenceType()),
+                            value);
+      }
       result += value;
     } else if (std::get_if<TranslationRule::VaArgsFragment>(&frag)) {
       assert(expr && "variadic arguments outside an expression rule");

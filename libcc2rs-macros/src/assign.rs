@@ -6,11 +6,16 @@ use proc_macro2::{Span, TokenStream as TokenStream2};
 use quote::{quote, quote_spanned};
 use syn::{Expr, ExprAssign, UnOp, parse_macro_input};
 
-// The argument of Moved(x), the C++ std::move(x).
+// The argument of RvalueRef(x), or of RvalueRefUnsafe(x) in the unsafe model,
+// the C++ std::move(x).
 fn moved(expr: &Expr) -> Option<&Expr> {
     match expr {
         Expr::Call(call) if call.args.len() == 1 => match &*call.func {
-            Expr::Path(path) if path.path.is_ident("Moved") => call.args.first(),
+            Expr::Path(path)
+                if path.path.is_ident("RvalueRef") || path.path.is_ident("RvalueRefUnsafe") =>
+            {
+                call.args.first()
+            }
             _ => None,
         },
         _ => None,
@@ -34,29 +39,37 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let src_name = quote_spanned!(Span::mixed_site() => __src);
     // The source is evaluated first, as the right operand of a C++ =.
     let expanded = if is_unsafe {
-        let src = match moved(&right) {
-            Some(object) => quote!(::libcc2rs::Moved(&raw mut #object)),
-            None => quote!(&raw const #right),
+        let assign = match moved(&right) {
+            Some(object) => quote! {
+                let #src_name = ::libcc2rs::RvalueRefUnsafe::bind(&raw mut #object);
+                ::libcc2rs::MoveAssignableUnsafe::move_assign(&raw mut #left, #src_name)
+            },
+            None => quote! {
+                let #src_name = ::libcc2rs::LvalueRefUnsafe::bind(&raw const #right);
+                ::libcc2rs::CopyAssignableUnsafe::copy_assign(&raw mut #left, #src_name)
+            },
         };
-        quote! {
-            unsafe {
-                let #src_name = #src;
-                ::libcc2rs::AssignFromUnsafe::assign_from(&raw mut #left, #src_name)
-            }
-        }
+        quote!(unsafe { #assign })
     } else {
-        let src = match moved(&right) {
+        let dst = object_ptr(&left);
+        match moved(&right) {
             Some(object) => {
                 let ptr = object_ptr(object);
-                quote!(::libcc2rs::Moved(#ptr))
+                quote! {
+                    {
+                        let #src_name = ::libcc2rs::RvalueRef::bind(#ptr);
+                        ::libcc2rs::MoveAssignable::move_assign(#dst, #src_name)
+                    }
+                }
             }
-            None => object_ptr(&right),
-        };
-        let dst = object_ptr(&left);
-        quote! {
-            {
-                let #src_name = #src;
-                ::libcc2rs::AssignFrom::assign_from(#dst, #src_name)
+            None => {
+                let ptr = object_ptr(&right);
+                quote! {
+                    {
+                        let #src_name = ::libcc2rs::LvalueRef::bind(#ptr);
+                        ::libcc2rs::CopyAssignable::copy_assign(#dst, #src_name)
+                    }
+                }
             }
         }
     };

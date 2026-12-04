@@ -194,27 +194,31 @@ impl DefaultConstructible for Counted {
     }
 }
 impl CopyConstructible for Counted {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Counted>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl MoveConstructible for Counted {
-    fn move_constructor(this: Ptr<Self>, o: Ptr<Counted>) {
+    fn move_constructor(this: Ptr<Self>, o: RvalueRef<Counted>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl CopyAssignable for Counted {
-    fn copy_assign(this: Ptr<Self>, o: Ptr<Counted>) -> Ptr<Counted> {
+    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) -> Ptr<Counted> {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copy_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
         return (this).clone();
     }
 }
 impl MoveAssignable for Counted {
-    fn move_assign(this: Ptr<Self>, o: Ptr<Counted>) -> Ptr<Counted> {
+    fn move_assign(this: Ptr<Self>, o: RvalueRef<Counted>) -> Ptr<Counted> {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*move_assigns_5.with(Value::clone).borrow_mut()).prefix_inc();
@@ -344,7 +348,7 @@ fn main_0() -> i32 {
         ((array_elem!(elems.decay().offset(1_usize), hist, 2).read()) == 5)
             && ((array_elem!(first, hist, 2).read()) == 0)
     );
-    object!(moved, State, Moved(t.as_pointer()));
+    object!(moved, State, RvalueRef::bind(t.as_pointer()));
     assert!(
         ({
             ((*moved.borrow()).grid[(0) as usize][(0) as usize] == 100)
@@ -362,7 +366,7 @@ fn main_0() -> i32 {
             && ((elem!(field_ref!(t.as_pointer(), arr).decay(), 1_usize).read()) == 7)
     );
     let assigned: Value<State> = Rc::new(RefCell::new(<State>::default()));
-    assign!(assigned = Moved(moved));
+    assign!(assigned = RvalueRef(moved));
     assert!(
         ({
             ((*assigned.borrow()).grid[(0) as usize][(0) as usize] == 100)
@@ -399,8 +403,10 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Counted> = __v.decay();
         for __i in 0..3 {
-            __p.offset(__i)
-                .construct_from(Moved(ca.decay().offset(__i)));
+            MoveConstructible::move_constructor(
+                __p.offset(__i),
+                RvalueRef::bind(ca.decay().offset(__i)),
+            );
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
@@ -433,7 +439,7 @@ fn main_0() -> i32 {
     );
     {
         for __i in 0..3 {
-            assign!(*ca.as_pointer().decay().offset(__i) = Moved(*cb.decay().offset(__i)));
+            assign!(*ca.as_pointer().decay().offset(__i) = RvalueRef(*cb.decay().offset(__i)));
         }
         ca.as_pointer()
     };
@@ -458,8 +464,10 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Vec<i32>> = __v.decay();
         for __i in 0..2 {
-            __p.offset(__i)
-                .construct_from(Moved(va.decay().offset(__i)));
+            MoveConstructible::move_constructor(
+                __p.offset(__i),
+                RvalueRef::bind(va.decay().offset(__i)),
+            );
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
@@ -474,7 +482,7 @@ fn main_0() -> i32 {
     )));
     {
         for __i in 0..2 {
-            assign!(*vc.as_pointer().decay().offset(__i) = Moved(*vb.decay().offset(__i)));
+            assign!(*vc.as_pointer().decay().offset(__i) = RvalueRef(*vb.decay().offset(__i)));
         }
         vc.as_pointer()
     };

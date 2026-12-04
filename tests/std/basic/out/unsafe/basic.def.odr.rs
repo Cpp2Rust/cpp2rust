@@ -33,7 +33,8 @@ impl HasConstexprCtor {
     }
 }
 impl CopyConstructibleUnsafe for HasConstexprCtor {
-    unsafe fn copy_constructor(this: *mut Self, o: *const HasConstexprCtor) {
+    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<HasConstexprCtor>>) {
+        let o = (o.as_ptr() as *const HasConstexprCtor);
         (&raw mut (*this).m).write((*o).m);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_0)).prefix_inc();
     }
@@ -80,7 +81,8 @@ impl DefaultConstructibleUnsafe for LifetimeTracked {
     }
 }
 impl CopyConstructibleUnsafe for LifetimeTracked {
-    unsafe fn copy_constructor(this: *mut Self, _a0: *const LifetimeTracked) {
+    unsafe fn copy_constructor(this: *mut Self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
+        let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)).prefix_inc();
     }
@@ -257,7 +259,7 @@ pub unsafe fn test_14() {
         {
             let r: LifetimeTracked = {
                 let mut __v: LifetimeTracked = <LifetimeTracked>::zero_init();
-                ConstructFromUnsafe::construct_from(&raw mut __v, r);
+                CopyConstructibleUnsafe::copy_constructor(&raw mut __v, LvalueRefUnsafe::bind(r));
                 __v
             };
         },
@@ -294,12 +296,12 @@ pub unsafe fn test_16() {
         {
             let k: HasConstexprCtor = {
                 let mut __v: HasConstexprCtor = <HasConstexprCtor>::zero_init();
-                ConstructFromUnsafe::construct_from(&raw mut __v, &k);
+                CopyConstructibleUnsafe::copy_constructor(&raw mut __v, LvalueRefUnsafe::bind(&k));
                 __v
             };
         },
         || -> i32 {
-            object_unsafe!(c, HasConstexprCtor, &k);
+            object_unsafe!(c, HasConstexprCtor, LvalueRefUnsafe::bind(&k));
             return c.m;
         }
     );
@@ -344,8 +346,9 @@ impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
 impl CopyConstructibleUnsafe for p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     unsafe fn copy_constructor(
         this: *mut Self,
-        o: *const p5_2_mutable_subobject_is_odr_used_HasMutableMember,
+        o: LvalueRefUnsafe<Const<p5_2_mutable_subobject_is_odr_used_HasMutableMember>>,
     ) {
+        let o = (o.as_ptr() as *const p5_2_mutable_subobject_is_odr_used_HasMutableMember);
         (&raw mut (*this).value).write((*o).value);
         (&raw mut (*this).scratch).write((*o).scratch);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_18)).prefix_inc();
@@ -358,7 +361,7 @@ pub unsafe fn test_19() {
             let k: p5_2_mutable_subobject_is_odr_used_HasMutableMember = {
                 let mut __v: p5_2_mutable_subobject_is_odr_used_HasMutableMember =
                     <p5_2_mutable_subobject_is_odr_used_HasMutableMember>::zero_init();
-                ConstructFromUnsafe::construct_from(&raw mut __v, &k);
+                CopyConstructibleUnsafe::copy_constructor(&raw mut __v, LvalueRefUnsafe::bind(&k));
                 __v
             };
         },
@@ -766,14 +769,14 @@ impl DestructibleUnsafe for p9_destructor_not_potentially_invoked_HasUndefinedDe
     }
 }
 impl CopyConstructibleUnsafe for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    unsafe fn copy_constructor(this: *mut Self, _: *const Self) {
+    unsafe fn copy_constructor(this: *mut Self, _: LvalueRefUnsafe<Const<Self>>) {
         unreachable!(
             "p9_unused_copy_constructor_HasUndefinedCopyCtor::copy_constructor is never defined"
         )
     }
 }
 impl CopyAssignableUnsafe for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    unsafe fn copy_assign(this: *mut Self, _: *const Self) -> *mut Self {
+    unsafe fn copy_assign(this: *mut Self, _: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
         unreachable!(
             "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
         )

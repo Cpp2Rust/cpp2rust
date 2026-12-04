@@ -72,14 +72,19 @@ impl p10_move_constructor_A {
     }
 }
 impl MoveConstructible for p10_move_constructor_A {
-    fn move_constructor(this: Ptr<Self>, other: Ptr<p10_move_constructor_A>) {
+    fn move_constructor(this: Ptr<Self>, other: RvalueRef<p10_move_constructor_A>) {
+        let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }
 pub fn test_2() {
     object!(source, p10_move_constructor_A(1));
-    object!(target, p10_move_constructor_A, Moved(source.as_pointer()));
+    object!(
+        target,
+        p10_move_constructor_A,
+        RvalueRef::bind(source.as_pointer())
+    );
     assert!(({ (*target.borrow()).value } == 1));
     assert!(({ (*source.borrow()).value } == 0));
     let values: Value<Vec<p10_move_constructor_A>> = Rc::new(RefCell::new(Vec::new()));

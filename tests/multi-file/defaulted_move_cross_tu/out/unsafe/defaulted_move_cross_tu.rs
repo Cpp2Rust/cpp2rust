@@ -77,15 +77,15 @@ unsafe fn main_0() -> i32 {
 }
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     object_unsafe!(a, S(x));
-    object_unsafe!(b, S, Moved(&mut a));
+    object_unsafe!(b, S, RvalueRefUnsafe::bind(&mut a));
     assert!(a.v.is_empty());
     object_unsafe!(c, S(1));
-    assign_unsafe!(c = Moved(b));
+    assign_unsafe!(c = RvalueRefUnsafe(b));
     assert!(b.v.is_empty());
     let mut t: T = T { v: Vec::from([1]) };
-    object_unsafe!(u, T, Moved(&mut t));
+    object_unsafe!(u, T, RvalueRefUnsafe::bind(&mut t));
     object_unsafe!(w, T);
-    assign_unsafe!(w = Moved(u));
+    assign_unsafe!(w = RvalueRefUnsafe(u));
     assert!(
         (((unsafe { T::size(&raw const t,) }) == (0))
             && ((unsafe { T::size(&raw const u,) }) == (0)))

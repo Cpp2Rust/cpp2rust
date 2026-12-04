@@ -29,13 +29,15 @@ impl Elem {
     }
 }
 impl CopyConstructibleUnsafe for Elem {
-    unsafe fn copy_constructor(this: *mut Self, o: *const Elem) {
+    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<Elem>>) {
+        let o = (o.as_ptr() as *const Elem);
         (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
 }
 impl MoveConstructibleUnsafe for Elem {
-    unsafe fn move_constructor(this: *mut Self, o: *mut Elem) {
+    unsafe fn move_constructor(this: *mut Self, o: RvalueRefUnsafe<Elem>) {
+        let o = (o.as_ptr() as *mut Elem);
         (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }

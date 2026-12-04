@@ -125,36 +125,39 @@ inline constexpr RecordTrait kDefaultConstructible{
      "unsafe fn default_constructor(this: *mut Self)", "this"}};
 inline constexpr RecordTrait kCopyConstructible{
     "copy_constructor",
-    {"CopyConstructible", "fn copy_constructor(this: Ptr<Self>, _: Ptr<Self>)",
+    {"CopyConstructible",
+     "fn copy_constructor(this: Ptr<Self>, _: LvalueRef<Const<Self>>)",
      "this.clone()"},
     {"CopyConstructibleUnsafe",
-     "unsafe fn copy_constructor(this: *mut Self, _: *const Self)", "this"}};
+     "unsafe fn copy_constructor(this: *mut Self, _: "
+     "LvalueRefUnsafe<Const<Self>>)",
+     "this"}};
 inline constexpr RecordTrait kMoveConstructible{
     "move_constructor",
-    {"MoveConstructible", "fn move_constructor(this: Ptr<Self>, _: Ptr<Self>)",
+    {"MoveConstructible",
+     "fn move_constructor(this: Ptr<Self>, _: RvalueRef<Self>)",
      "this.clone()"},
     {"MoveConstructibleUnsafe",
-     "unsafe fn move_constructor(this: *mut Self, _: *mut Self)", "this"}};
+     "unsafe fn move_constructor(this: *mut Self, _: RvalueRefUnsafe<Self>)",
+     "this"}};
 inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
     {"CopyAssignable",
-     "fn copy_assign(this: Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>",
+     "fn copy_assign(this: Ptr<Self>, _: LvalueRef<Const<Self>>) -> Ptr<Self>",
      "this.clone()"},
     {"CopyAssignableUnsafe",
-     "unsafe fn copy_assign(this: *mut Self, _: *const Self) -> *mut Self",
+     "unsafe fn copy_assign(this: *mut Self, _: LvalueRefUnsafe<Const<Self>>) "
+     "-> *mut Self",
      "this"}};
 inline constexpr RecordTrait kMoveAssignable{
     "move_assign",
     {"MoveAssignable",
-     "fn move_assign(this: Ptr<Self>, _: Ptr<Self>) -> Ptr<Self>",
+     "fn move_assign(this: Ptr<Self>, _: RvalueRef<Self>) -> Ptr<Self>",
      "this.clone()"},
     {"MoveAssignableUnsafe",
-     "unsafe fn move_assign(this: *mut Self, _: *mut Self) -> *mut Self",
+     "unsafe fn move_assign(this: *mut Self, _: RvalueRefUnsafe<Self>) -> "
+     "*mut Self",
      "this"}};
-// The construction from a source, which picks the copy or the move
-// constructor from the type of the source.
-inline constexpr RecordTrait kConstructFrom{
-    "construct_from", {"ConstructFrom"}, {"ConstructFromUnsafe"}};
 inline constexpr RecordTrait kSwappable{
     "swap",
     {"Swappable", "fn swap(this: Ptr<Self>, _: Ptr<Self>)", "this.clone()"},
@@ -232,6 +235,8 @@ inline constexpr RecordTrait kMemberwise{
     nullptr, {"Memberwise"}, {"MemberwiseUnsafe"}};
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
+
+const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 
 const RecordTrait *GetComparisonTrait(const clang::FunctionDecl *fn);
 

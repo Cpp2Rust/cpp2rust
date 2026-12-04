@@ -30,14 +30,16 @@ impl Tracked {
     }
 }
 impl CopyConstructible for Tracked {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write((o.with(|__s| __s.copies) + 1));
         field!(this, moves).write(o.with(|__s| __s.moves));
     }
 }
 impl MoveConstructible for Tracked {
-    fn move_constructor(this: Ptr<Self>, o: Ptr<Tracked>) {
+    fn move_constructor(this: Ptr<Self>, o: RvalueRef<Tracked>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write(o.with(|__s| __s.copies));
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
@@ -52,12 +54,12 @@ pub fn chosen_overload_1(_a0: Ptr<Tracked>) -> Overload {
 }
 impl Holder {
     pub fn construct_1(this: Ptr<Self>, x: Ptr<Tracked>) {
-        ConstructFrom::construct_from(field_ptr!(this, t), (x).clone());
+        CopyConstructible::copy_constructor(field_ptr!(this, t), LvalueRef::bind((x).clone()));
     }
 }
 impl Holder {
     pub fn construct_2(this: Ptr<Self>, x: Ptr<Tracked>) {
-        ConstructFrom::construct_from(field_ptr!(this, t), Moved((x).clone()));
+        MoveConstructible::move_constructor(field_ptr!(this, t), RvalueRef::bind((x).clone()));
     }
 }
 #[derive(

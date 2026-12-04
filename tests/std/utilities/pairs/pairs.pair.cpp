@@ -109,11 +109,118 @@ void test() {
 }
 } // namespace over_match_oper_p3_4_rewritten_candidates
 
+// N4950 [pairs.pair]/22: operator= assigns p.first to first and p.second to
+// second. A member of reference type is assigned through, and still refers to
+// the same object, while a member of pointer type is given the other pointer.
+namespace p22_copy_assignment_of_reference_member {
+void test() {
+  int x = 1;
+  int y = 2;
+  std::pair<int &, int> to_x{x, 0};
+  std::pair<int &, int> to_y{y, 5};
+  to_x = to_y;
+  assert(x == 2);
+  assert(&to_x.first == &x);
+  assert(to_x.second == 5);
+  y = 9;
+  assert(to_x.first == 2);
+
+  int u = 1;
+  int v = 2;
+  std::pair<int *, int> at_u{&u, 0};
+  std::pair<int *, int> at_v{&v, 5};
+  at_u = at_v;
+  assert(u == 1);
+  assert(at_u.first == &v);
+}
+} // namespace p22_copy_assignment_of_reference_member
+
+// N4950 [pairs.pair]/29: the move assignment forwards p.first, which for a
+// member of lvalue reference type is an lvalue, so it is assigned through.
+namespace p29_move_assignment_of_reference_member {
+void test() {
+  int x = 1;
+  int y = 2;
+  std::pair<int &, int> to_x{x, 0};
+  std::pair<int &, int> to_y{y, 5};
+  to_x = std::move(to_y);
+  assert(x == 2);
+  assert(y == 2);
+  assert(&to_x.first == &x);
+}
+} // namespace p29_move_assignment_of_reference_member
+
+// N4950 [pairs.spec]/1: operator== compares the members, and a member of
+// reference type is compared by the value of the object it refers to.
+namespace spec_p1_equality_of_reference_member {
+void test() {
+  int x = 4;
+  int y = 4;
+  std::pair<int &, int> to_x{x, 0};
+  std::pair<int &, int> to_y{y, 0};
+  assert(to_x == to_y);
+  y = 5;
+  assert(to_x != to_y);
+}
+} // namespace spec_p1_equality_of_reference_member
+
+// N4950 [pair.astuple]/4: get<I>(p) returns a reference to the member, which
+// for a member of reference type is a reference to the object it refers to.
+namespace astuple_p4_get_of_reference_member {
+void test() {
+  int x = 1;
+  std::pair<int &, int> to_x{x, 0};
+  std::get<0>(to_x) = 7;
+  assert(x == 7);
+  std::get<1>(to_x) = 3;
+  assert(to_x.second == 3);
+}
+} // namespace astuple_p4_get_of_reference_member
+
+// N4950 [pairs.pair]/1, [dcl.ref]/1: a member of type reference to const
+// refers to the object it was bound to and reads its current value.
+namespace p1_reference_to_const_member {
+void test() {
+  int x = 1;
+  std::pair<const int &, int> read_only{x, 0};
+  x = 5;
+  assert(read_only.first == 5);
+  assert(&read_only.first == &x);
+}
+} // namespace p1_reference_to_const_member
+
+// N4950 [pairs.pair]/29: the move assignment forwards p.first, which for a
+// member of rvalue reference type is an rvalue, and assigns to the object the
+// member refers to.
+namespace p29_move_assignment_of_rvalue_reference_member {
+void test() {
+  int x = 2;
+  std::pair<int &&, int> owned{std::move(x), 0};
+  owned.first = 7;
+  assert(x == 7);
+  assert(&owned.first == &x);
+
+  int a = 1;
+  int b = 2;
+  std::pair<int &&, int> to_a{std::move(a), 0};
+  std::pair<int &&, int> to_b{std::move(b), 0};
+  to_a = std::move(to_b);
+  assert(a == 2);
+  assert(&to_a.first == &a);
+}
+} // namespace p29_move_assignment_of_rvalue_reference_member
+
 int main() {
   p2_move_constructor::test();
   p12_forwarding_constructor::test();
   p16_converting_move_constructor::test();
   p40_converting_move_assignment::test();
   over_match_oper_p3_4_rewritten_candidates::test();
+  p22_copy_assignment_of_reference_member::test();
+  p29_move_assignment_of_reference_member::test();
+  spec_p1_equality_of_reference_member::test();
+  astuple_p4_get_of_reference_member::test();
+  p1_reference_to_const_member::test();
+  p29_move_assignment_of_rvalue_reference_member::test();
   return 0;
 }

@@ -310,7 +310,7 @@ unsafe fn main_0() -> i32 {
     assert!(((b2.w) == (2)));
     let mut v4: Vec<i32> = Vec::new();
     {
-        AssignFromUnsafe::assign_from(&raw mut v4, &mut v2);
+        CopyAssignableUnsafe::copy_assign(&raw mut v4, LvalueRefUnsafe::bind(&mut v2));
     };
     {
         let mut i: i32 = 0;

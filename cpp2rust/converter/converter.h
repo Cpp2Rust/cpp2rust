@@ -101,6 +101,16 @@ public:
 
   std::string GetTemplateArgumentAsString(const clang::TemplateArgument &arg);
 
+  bool IsReferenceToObject(clang::QualType type) const;
+
+  std::string GetReferenceMarkerAsString(clang::QualType type);
+
+  virtual const char *GetReferenceMarker(bool is_rvalue) const;
+
+  virtual std::string CollapseReference(std::string_view result,
+                                        clang::QualType referred,
+                                        bool is_place);
+
   bool VisitRecoveryExpr(clang::RecoveryExpr *expr);
   bool VisitExprWithCleanups(clang::ExprWithCleanups *expr);
   bool VisitMaterializeTemporaryExpr(clang::MaterializeTemporaryExpr *expr);
@@ -142,7 +152,10 @@ public:
 
   virtual bool VisitFunctionDecl(clang::FunctionDecl *decl);
 
-  virtual void EmitFunctionPreamble(clang::FunctionDecl *) {}
+  virtual void EmitFunctionPreamble(clang::FunctionDecl *decl);
+
+  virtual std::string GetReferredObjectPointer(std::string_view reference,
+                                               clang::QualType type);
 
   virtual void ConvertFunctionBody(clang::FunctionDecl *decl);
 
@@ -1010,6 +1023,8 @@ protected:
 
   virtual std::string
   GetAssignmentTraitSignature(const RecordTrait &trait) const;
+
+  std::string GetCopyOrMoveSourceType(const RecordTrait &trait) const;
 
   virtual void AddDefaultTraitForUnion(const clang::RecordDecl *decl);
 

@@ -1,0 +1,81 @@
+extern crate libc;
+use libc::*;
+extern crate libcc2rs;
+use libcc2rs::*;
+use std::collections::BTreeMap;
+use std::io::{Read, Seek, Write};
+use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
+use std::rc::Rc;
+pub unsafe fn test_0() {
+    let mut x: i32 = 1;
+    let mut y: i32 = 2;
+    let alias: *mut i32 = &mut x;
+    (*alias) = y;
+    assert!(((x) == (2)));
+    assert!(((alias) == (&mut x as *mut i32)));
+    y = 9;
+    assert!(((*alias) == (2)));
+}
+pub unsafe fn test_1() {
+    let mut x: i32 = 1;
+    let mut y: i32 = 2;
+    let mut pointer: *mut i32 = (&mut x as *mut i32);
+    let alias: *mut *mut i32 = &mut pointer;
+    (*alias) = (&mut y as *mut i32);
+    assert!(((pointer) == (&mut y as *mut i32)));
+    (*(*alias)) = 7;
+    assert!(((y) == (7)));
+    assert!(((x) == (1)));
+}
+pub unsafe fn assign_through_2(target: *mut i32, mut value: i32) {
+    (*target) = value;
+}
+pub unsafe fn as_lvalue_reference_3(target: *mut i32) -> *mut i32 {
+    return target;
+}
+pub unsafe fn test_4() {
+    let mut x: i32 = 1;
+    (unsafe { assign_through_2(&mut x, 5) });
+    assert!(((x) == (5)));
+    let lvalue_of_lvalue: *mut i32 = &mut x;
+    let rvalue_of_lvalue: *mut i32 = &mut x;
+    let lvalue_of_rvalue: *mut i32 = &mut x;
+    (*lvalue_of_lvalue) = 6;
+    assert!(((x) == (6)));
+    (*rvalue_of_lvalue) = 7;
+    assert!(((x) == (7)));
+    (*lvalue_of_rvalue) = 8;
+    assert!(((x) == (8)));
+    assert!(((lvalue_of_lvalue) == (&mut x as *mut i32)));
+    assert!(((rvalue_of_lvalue) == (&mut x as *mut i32)));
+    assert!(((lvalue_of_rvalue) == (&mut x as *mut i32)));
+    (*(unsafe { as_lvalue_reference_3(&mut x) })) = 9;
+    assert!(((x) == (9)));
+}
+pub unsafe fn take_5(value: *mut i32) -> i32 {
+    return (*value);
+}
+pub unsafe fn test_6() {
+    let mut x: i32 = 4;
+    assert!(((unsafe { take_5(&mut x,) }) == (4)));
+    assert!(
+        ((unsafe {
+            let mut _value: i32 = 11;
+            take_5(&mut _value)
+        }) == (11))
+    );
+}
+pub fn main() {
+    unsafe {
+        __cpp2rust_init_globals();
+        libcc2rs::cpp2rust_exit(main_0() as i32);
+    }
+}
+unsafe fn main_0() -> i32 {
+    (unsafe { test_0() });
+    (unsafe { test_1() });
+    (unsafe { test_4() });
+    (unsafe { test_6() });
+    return 0;
+}
+pub unsafe fn __cpp2rust_init_globals() {}

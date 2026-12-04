@@ -49,12 +49,12 @@ fn f13<T1: CopyAssignable, T2: CopyAssignable>(
     a0
 }
 
-fn f14<'a, T1: MoveAssignable, T2: MoveAssignable>(
+fn f14<'a, T1: MoveAssignable + ByteRepr, T2: MoveAssignable + ByteRepr>(
     a0: &'a mut (Value<T1>, Value<T2>),
     a1: &mut (Value<T1>, Value<T2>),
 ) -> &'a mut (Value<T1>, Value<T2>) {
-    assign!(a0.0 = Moved(a1.0));
-    assign!(a0.1 = Moved(a1.1));
+    assign!(a0.0 = RvalueRef(a1.0));
+    assign!(a0.1 = RvalueRef(a1.1));
     a0
 }
 
@@ -152,4 +152,8 @@ fn f31<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(a0:
 
 fn f32<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(a0: Ptr<(Value<T1>, Value<T2>)>, a1: Ptr<(Value<T1>, Value<T2>)>) -> bool {
     !LessThanComparable::less(a0, a1)
+}
+
+fn f33<T1: WeaklyEqualityComparableWith<T1>, T2: WeaklyEqualityComparableWith<T2>>(a0: (Value<T1>, Value<T2>), a1: (Value<T1>, Value<T2>)) -> bool {
+    WeaklyEqualityComparableWith::equal(a0.0.as_pointer(), a1.0.as_pointer()) && WeaklyEqualityComparableWith::equal(a0.1.as_pointer(), a1.1.as_pointer())
 }

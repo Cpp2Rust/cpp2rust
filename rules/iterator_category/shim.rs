@@ -186,26 +186,26 @@ macro_rules! uninhabited_iterator {
         }
 
         impl<T: 'static> crate::MoveConstructible for $name<T> {
-            fn move_constructor(_: Ptr<Self>, src: Ptr<Self>) {
-                src.with(|it| it.never())
+            fn move_constructor(_: Ptr<Self>, src: crate::RvalueRef<Self>) {
+                src.as_pointer().with(|it| it.never())
             }
         }
 
         impl<T: 'static> crate::CopyConstructible for $name<T> {
-            fn copy_constructor(_: Ptr<Self>, src: Ptr<Self>) {
-                src.with(|it| it.never())
+            fn copy_constructor(_: Ptr<Self>, src: crate::LvalueRef<crate::Const<Self>>) {
+                src.as_pointer().with(|it| it.never())
             }
         }
 
         impl<T> crate::MoveConstructibleUnsafe for $name<T> {
-            unsafe fn move_constructor(_: *mut Self, src: *mut Self) {
-                unsafe { (*src).never() }
+            unsafe fn move_constructor(_: *mut Self, src: crate::RvalueRefUnsafe<Self>) {
+                unsafe { (*src.as_ptr()).never() }
             }
         }
 
         impl<T> crate::CopyConstructibleUnsafe for $name<T> {
-            unsafe fn copy_constructor(_: *mut Self, src: *const Self) {
-                unsafe { (*src).never() }
+            unsafe fn copy_constructor(_: *mut Self, src: crate::LvalueRefUnsafe<crate::Const<Self>>) {
+                unsafe { (*src.as_const_ptr()).never() }
             }
         }
     };

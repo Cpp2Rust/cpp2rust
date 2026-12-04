@@ -222,7 +222,7 @@ fn f104<T1>(a0: Vec<T1>) -> UnsafeRandomAccessIterator<T1> {
 }
 
 unsafe fn f105<'a, T1: CopyConstructibleUnsafe>(a0: &'a mut Vec<T1>, a1: *const Vec<T1>) -> &'a mut Vec<T1> {
-    AssignFromUnsafe::assign_from(&raw mut *a0, a1);
+    CopyAssignableUnsafe::copy_assign(&raw mut *a0, LvalueRefUnsafe::bind(a1));
     a0
 }
 

@@ -94,9 +94,9 @@ pub fn lambda_unsafe(input: TokenStream) -> TokenStream {
 }
 
 //     assign!(a = b);           // a = b;
-//     assign!(*p = Moved(b));   // *p = std::move(b);
+//     assign!(*p = RvalueRef(b));   // *p = std::move(b);
 //
-// The C++ operator= of a class, picked by its source as AssignFrom does. Both
+// The C++ operator= of a class, picked by its source. Both
 // operands are objects, written as in C++: a variable, or *p for the object
 // that the pointer p points to (in the unsafe model, any place). The source is
 // evaluated first. The result is the pointer that operator= returns.

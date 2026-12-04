@@ -145,16 +145,18 @@ pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl CopyConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     fn copy_constructor(
         this: Ptr<Self>,
-        _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
+        _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
+        let _a0 = _a0.as_pointer();
         (*copyCount_9.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl MoveConstructible for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     fn move_constructor(
         this: Ptr<Self>,
-        _a0: Ptr<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
+        _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
+        let _a0 = _a0.as_pointer();
         (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -184,14 +186,17 @@ pub fn test_11() {
     object!(
         from_lvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
-        (holder.as_pointer()).member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
+        LvalueRef::bind(
+            (holder.as_pointer())
+                .member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
+        )
     );
     assert!((copyCount_9.with(|rc| *rc.borrow()) == 1));
     assert!((moveCount_10.with(|rc| *rc.borrow()) == 0));
     object!(
         from_xvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
-        Moved(
+        RvalueRef::bind(
             (holder.as_pointer())
                 .member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
         )

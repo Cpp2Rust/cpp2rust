@@ -39,7 +39,8 @@ impl Bag {
     }
 }
 impl CopyConstructibleUnsafe for Bag {
-    unsafe fn copy_constructor(this: *mut Self, o: *const Bag) {
+    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<Bag>>) {
+        let o = (o.as_ptr() as *const Bag);
         (&raw mut (*this).n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }

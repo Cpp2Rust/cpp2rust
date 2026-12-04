@@ -21,7 +21,8 @@ impl MoveOnly {
     }
 }
 impl MoveConstructible for MoveOnly {
-    fn move_constructor(this: Ptr<Self>, o: Ptr<MoveOnly>) {
+    fn move_constructor(this: Ptr<Self>, o: RvalueRef<MoveOnly>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
@@ -77,14 +78,16 @@ impl ThrowingMove {
     }
 }
 impl CopyConstructible for ThrowingMove {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<ThrowingMove>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<ThrowingMove>>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write((o.with(|__s| __s.copies) + 1));
         field!(this, moves).write(o.with(|__s| __s.moves));
     }
 }
 impl MoveConstructible for ThrowingMove {
-    fn move_constructor(this: Ptr<Self>, o: Ptr<ThrowingMove>) {
+    fn move_constructor(this: Ptr<Self>, o: RvalueRef<ThrowingMove>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write(o.with(|__s| __s.copies));
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
@@ -112,14 +115,16 @@ impl NoexceptMove {
     }
 }
 impl CopyConstructible for NoexceptMove {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<NoexceptMove>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<NoexceptMove>>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write((o.with(|__s| __s.copies) + 1));
         field!(this, moves).write(o.with(|__s| __s.moves));
     }
 }
 impl MoveConstructible for NoexceptMove {
-    fn move_constructor(this: Ptr<Self>, o: Ptr<NoexceptMove>) {
+    fn move_constructor(this: Ptr<Self>, o: RvalueRef<NoexceptMove>) {
+        let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write(o.with(|__s| __s.copies));
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
@@ -131,7 +136,7 @@ pub fn by_value_0(m: Ptr<MoveOnly>) -> i32 {
 }
 pub fn make_1(__return: Ptr<MoveOnly>, mut v: i32) {
     object!(m, MoveOnly(v));
-    ConstructFrom::construct_from(__return.clone(), Moved(m.as_pointer()));
+    MoveConstructible::move_constructor(__return.clone(), RvalueRef::bind(m.as_pointer()));
     return;
 }
 pub fn main() {
@@ -140,13 +145,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(a, MoveOnly(1));
-    object!(b, MoveOnly, Moved(a.as_pointer()));
+    object!(b, MoveOnly, RvalueRef::bind(a.as_pointer()));
     assert!(({ (*b.borrow()).v } == 1));
     assert!(({ (*a.borrow()).v } == 0));
-    object!(c, MoveOnly, Moved(b.as_pointer()));
+    object!(c, MoveOnly, RvalueRef::bind(b.as_pointer()));
     assert!(({ (*c.borrow()).v } == 1));
     assert!(({ (*b.borrow()).v } == 0));
-    object!(d, MoveOnly, Moved(c.as_pointer()));
+    object!(d, MoveOnly, RvalueRef::bind(c.as_pointer()));
     assert!(({ (*d.borrow()).v } == 1));
     assert!(({ (*c.borrow()).v } == 0));
     object!(e, MoveOnly, |e| ({ make_1(Ptr::clone(&e.clone()), 5,) }));
@@ -161,7 +166,7 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _m: Value<MoveOnly> = Rc::new(RefCell::new(<MoveOnly>::zero_init()));
-            ConstructFrom::construct_from(_m.as_pointer(), Moved(e.as_pointer()));
+            MoveConstructible::move_constructor(_m.as_pointer(), RvalueRef::bind(e.as_pointer()));
             by_value_0(_m.as_pointer())
         }) == 5)
     );
@@ -188,19 +193,19 @@ fn main_0() -> i32 {
     assert!(({ (*m1.borrow()).mark } == 1));
     assert!(({ (*m2.borrow()).mark } == 10));
     object!(t, ThrowingMove(1));
-    object!(t1, ThrowingMove, t.as_pointer());
+    object!(t1, ThrowingMove, LvalueRef::bind(t.as_pointer()));
     assert!(({ (*t1.borrow()).v } == 1));
     assert!(({ (*t1.borrow()).copies } == 1));
     assert!(({ (*t1.borrow()).moves } == 0));
     assert!(({ (*t.borrow()).v } == 1));
     object!(n, NoexceptMove(2));
-    object!(n1, NoexceptMove, Moved(n.as_pointer()));
+    object!(n1, NoexceptMove, RvalueRef::bind(n.as_pointer()));
     assert!(({ (*n1.borrow()).v } == 2));
     assert!(({ (*n1.borrow()).copies } == 0));
     assert!(({ (*n1.borrow()).moves } == 1));
     assert!(({ (*n.borrow()).v } == 0));
     object!(g, MoveOnly(3));
-    object!(g1, MoveOnly, Moved(g.as_pointer()));
+    object!(g1, MoveOnly, RvalueRef::bind(g.as_pointer()));
     assert!(({ (*g1.borrow()).v } == 3));
     assert!(({ (*g.borrow()).v } == 0));
     let nv: Value<Vec<NoexceptMove>> = Rc::new(RefCell::new(Vec::new()));

@@ -45,7 +45,8 @@ impl DestructibleUnsafe for Buffer {
     }
 }
 impl CopyConstructibleUnsafe for Buffer {
-    unsafe fn copy_constructor(this: *mut Self, o: *const Buffer) {
+    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<Buffer>>) {
+        let o = (o.as_ptr() as *const Buffer);
         (&raw mut (*this).data).write([0_i32; 4]);
         (&raw mut (*this).size).write((*o).size);
         {
@@ -62,7 +63,8 @@ impl CopyConstructibleUnsafe for Buffer {
     }
 }
 impl CopyAssignableUnsafe for Buffer {
-    unsafe fn copy_assign(this: *mut Self, o: *const Buffer) -> *mut Buffer {
+    unsafe fn copy_assign(this: *mut Self, o: LvalueRefUnsafe<Const<Buffer>>) -> *mut Buffer {
+        let o = (o.as_ptr() as *const Buffer);
         if (((this).cast_const()) == (o)) {
             return &mut (*this);
         }
@@ -102,7 +104,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         object_unsafe!(a, Buffer(4));
-        object_unsafe!(b, Buffer, &a);
+        object_unsafe!(b, Buffer, LvalueRefUnsafe::bind(&a));
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1))
@@ -123,7 +125,7 @@ unsafe fn main_0() -> i32 {
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2)));
         assert!(((unsafe { sum_2(&a,) }) == (6)));
         assert!(((unsafe { sum_2(&b,) }) == (106)));
-        object_unsafe!(d, Buffer, &a);
+        object_unsafe!(d, Buffer, LvalueRefUnsafe::bind(&a));
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (4))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (3))

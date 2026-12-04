@@ -32,11 +32,11 @@ impl Chain {
         return (this).clone();
     }
     pub fn take(this: Ptr<Self>, __return: Ptr<Chain>) {
-        ConstructFrom::construct_from(__return.clone(), Moved((this).clone()));
+        MoveConstructible::move_constructor(__return.clone(), RvalueRef::bind((this).clone()));
         return;
     }
     pub fn copy(this: Ptr<Self>, __return: Ptr<Chain>) {
-        ConstructFrom::construct_from(__return.clone(), (this).clone());
+        CopyConstructible::copy_constructor(__return.clone(), LvalueRef::bind((this).clone()));
         return;
     }
     pub fn self_(this: Ptr<Self>) -> Ptr<Chain> {
@@ -44,12 +44,14 @@ impl Chain {
     }
 }
 impl CopyConstructible for Chain {
-    fn copy_constructor(this: Ptr<Self>, o: Ptr<Chain>) {
+    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Chain>>) {
+        let o = o.as_pointer();
         field!(this, v).write((o.with(|__s| __s.v) + 100));
     }
 }
 impl MoveConstructible for Chain {
-    fn move_constructor(this: Ptr<Self>, o: Ptr<Chain>) {
+    fn move_constructor(this: Ptr<Self>, o: RvalueRef<Chain>) {
+        let o = o.as_pointer();
         field!(this, v).write((o.with(|__s| __s.v) + 1));
         field!(o, v).write(0);
     }
@@ -69,7 +71,7 @@ fn main_0() -> i32 {
     object!(
         b,
         Chain,
-        Moved(({ Chain::add_5(({ Chain::add_5(b0.as_pointer(), 1,) }), 1,) }))
+        RvalueRef::bind(({ Chain::add_5(({ Chain::add_5(b0.as_pointer(), 1,) }), 1,) }))
     );
     assert!(({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0));
     object!(c, Chain, |c| {
@@ -93,9 +95,9 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _c: Value<Chain> = Rc::new(RefCell::new(<Chain>::zero_init()));
-            ConstructFrom::construct_from(
+            MoveConstructible::move_constructor(
                 _c.as_pointer(),
-                Moved(({ Chain::self_(g.as_pointer()) })),
+                RvalueRef::bind(({ Chain::self_(g.as_pointer()) })),
             );
             consume_0(_c.as_pointer())
         }) == 21)

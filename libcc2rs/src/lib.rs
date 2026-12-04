@@ -61,6 +61,9 @@ pub use constructor::{
 mod cmp;
 pub use cmp::*;
 
+mod reference;
+pub use reference::*;
+
 mod conversion;
 pub use conversion::{CppFrom, CppFromUnsafe};
 
@@ -89,7 +92,6 @@ pub mod __capture {
 }
 
 mod object;
-pub use object::{AssignFrom, AssignFromUnsafe, ConstructFrom, ConstructFromUnsafe, Moved};
 // Used by object! and object_unsafe!.
 #[doc(hidden)]
 pub mod __object {

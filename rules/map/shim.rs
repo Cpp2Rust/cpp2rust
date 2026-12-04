@@ -8,10 +8,10 @@ use std::ops::Bound;
 use std::rc::{Rc, Weak};
 
 use crate::{
-    AsPointer, BidirectionalIterator, ByteRepr, CopyAssignable, CopyAssignableUnsafe,
-    CopyConstructible, CopyConstructibleUnsafe, LessThanComparable, LessThanComparableUnsafe, Ptr,
-    UnsafeBidirectionalIterator, Value, ZeroInitialization, copy_constructed,
-    copy_constructed_unsafe, cpp_cmp,
+    AsPointer, BidirectionalIterator, ByteRepr, Const, CopyAssignable, CopyAssignableUnsafe,
+    CopyConstructible, CopyConstructibleUnsafe, LessThanComparable, LessThanComparableUnsafe,
+    LvalueRef, LvalueRefUnsafe, Ptr, UnsafeBidirectionalIterator, Value, ZeroInitialization,
+    copy_constructed, copy_constructed_unsafe, cpp_cmp,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
@@ -115,8 +115,8 @@ where
     K: LessThanComparable + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
 {
-    fn copy_constructor(this: Ptr<Self>, src: Ptr<Self>) {
-        this.write(Self::copied(src));
+    fn copy_constructor(this: Ptr<Self>, src: LvalueRef<Const<Self>>) {
+        this.write(Self::copied(src.as_pointer()));
     }
 
     fn copied(src: Ptr<Self>) -> Self {
@@ -147,8 +147,8 @@ where
     K: LessThanComparable + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,
 {
-    fn copy_assign(this: Ptr<Self>, src: Ptr<Self>) -> Ptr<Self> {
-        let map = Self::copied(src);
+    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+        let map = Self::copied(src.as_pointer());
         this.write(map);
         this.clone()
     }
@@ -459,7 +459,8 @@ impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructible
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
     CopyConstructibleUnsafe for UnsafeMap<K, (K, V)>
 {
-    unsafe fn copy_constructor(this: *mut Self, src: *const Self) {
+    unsafe fn copy_constructor(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) {
+        let src = src.as_const_ptr();
         unsafe { std::ptr::write(this, (*src).copied()) }
     }
 }
@@ -467,7 +468,8 @@ impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructible
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
     CopyAssignableUnsafe for UnsafeMap<K, (K, V)>
 {
-    unsafe fn copy_assign(this: *mut Self, src: *const Self) -> *mut Self {
+    unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+        let src = src.as_const_ptr();
         unsafe { *this = (*src).copied() };
         this
     }
