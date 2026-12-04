@@ -4762,7 +4762,8 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
       StrCat("))");
     } else if (auto *construct = GetArrayNewElementConstruct(ctx_, expr)) {
       PushBrace block(*this);
-      auto record_name = GetRecordName(construct->getConstructor()->getParent());
+      auto record_name =
+          GetRecordName(construct->getConstructor()->getParent());
       StrCat(std::format(
           "let __n = ({0}) as usize; let __p: &mut [{1}] = "
           "Box::leak((0..__n).map(|_| <{1}>::zero_init()).collect::<Box<[{1}]>>"

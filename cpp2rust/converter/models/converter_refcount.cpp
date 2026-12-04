@@ -2022,11 +2022,12 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
       StrCat(')');
     } else if (auto *construct = GetArrayNewElementConstruct(ctx_, expr)) {
       PushBrace block(*this);
-      auto record_name = GetRecordName(construct->getConstructor()->getParent());
-      StrCat(std::format(
-          "let __n = ({0}) as usize; let __p = Ptr::alloc_array((0..__n).map(|_| "
-          "<{1}>::zero_init()).collect::<Box<[{1}]>>());",
-          ToString(*expr->getArraySize()), record_name));
+      auto record_name =
+          GetRecordName(construct->getConstructor()->getParent());
+      StrCat(std::format("let __n = ({0}) as usize; let __p = "
+                         "Ptr::alloc_array((0..__n).map(|_| "
+                         "<{1}>::zero_init()).collect::<Box<[{1}]>>());",
+                         ToString(*expr->getArraySize()), record_name));
       StrCat("for __i in 0..__n");
       {
         PushBrace loop(*this);
@@ -2330,8 +2331,7 @@ ConverterRefCount::ConvertVarDefaultInit(const clang::VarDecl *decl) {
   return GetDefaultAsString(decl->getType());
 }
 
-std::string
-ConverterRefCount::ConvertVarZeroInit(const clang::VarDecl *decl) {
+std::string ConverterRefCount::ConvertVarZeroInit(const clang::VarDecl *decl) {
   PushConversionKind push(*this, VarConversionKind(decl));
   return std::format("<{}>::zero_init()", ToString(decl->getType()));
 }
