@@ -182,7 +182,6 @@ macro_rules! uninhabited_iterator {
             }
         }
 
-        impl<T: 'static> crate::MoveConstructible for $name<T> {}
 
         impl<T: 'static> crate::Constructor<(crate::LvalueRef<crate::Const<Self>>,)>
             for $name<T>
@@ -192,7 +191,6 @@ macro_rules! uninhabited_iterator {
             }
         }
 
-        impl<T: 'static> crate::CopyConstructible for $name<T> {}
 
         impl<T> crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<Self>,)> for $name<T> {
             unsafe fn constructor(_: *mut Self, (src,): (crate::RvalueRefUnsafe<Self>,)) {
@@ -200,7 +198,6 @@ macro_rules! uninhabited_iterator {
             }
         }
 
-        impl<T> crate::MoveConstructibleUnsafe for $name<T> {}
 
         impl<T> crate::ConstructorUnsafe<(crate::LvalueRefUnsafe<crate::Const<Self>>,)>
             for $name<T>
@@ -213,7 +210,6 @@ macro_rules! uninhabited_iterator {
             }
         }
 
-        impl<T> crate::CopyConstructibleUnsafe for $name<T> {}
 
         impl<T> crate::Destructible for $name<T> {
             fn destroy(_: Ptr<Self>) {}

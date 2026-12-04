@@ -99,7 +99,6 @@ macro_rules! reference {
             }
         }
 
-        impl<T: Cv + 'static> MoveConstructible for $name<T> where T::Object: ByteRepr {}
 
         impl<T: Cv + 'static> Constructor<(LvalueRef<Const<Self>>,)> for $name<T>
         where
@@ -110,7 +109,6 @@ macro_rules! reference {
             }
         }
 
-        impl<T: Cv + 'static> CopyConstructible for $name<T> where T::Object: ByteRepr {}
 
         impl<T: Cv + 'static> Destructible for $name<T>
         where
@@ -264,7 +262,6 @@ macro_rules! reference_unsafe {
             }
         }
 
-        impl<T> MoveConstructibleUnsafe for $name<T> {}
 
         impl<T> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $name<T> {
             unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
@@ -273,7 +270,6 @@ macro_rules! reference_unsafe {
             }
         }
 
-        impl<T> CopyConstructibleUnsafe for $name<T> {}
 
         impl<T> DestructibleUnsafe for $name<T> {
             unsafe fn destroy(_this: *mut Self) {}

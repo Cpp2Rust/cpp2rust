@@ -178,8 +178,6 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
                         #body
                     }
                 }
-
-                impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {}
             };
         }
         quote! {
@@ -220,42 +218,12 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         } else {
             quote!(this.write(src.as_pointer().with(Self::clone));)
         };
-        // The copy of a type with Clone is a clone, and its move is its copy.
-        let copied = match (is_move, is_assign) {
-            (false, false) => Some(quote! {
-                fn copied(src: ::libcc2rs::Ptr<Self>) -> Self {
-                    src.with(<Self as ::std::clone::Clone>::clone)
-                }
-
-                fn copied_elems(src: &::libcc2rs::Ptr<Vec<Self>>) -> Vec<Self> {
-                    src.with(|elems| elems.clone())
-                }
-
-                fn push_copied(v: &::libcc2rs::Ptr<Vec<Self>>, src: ::libcc2rs::Ptr<Self>) {
-                    let value = src.with(<Self as ::std::clone::Clone>::clone);
-                    v.with_mut(|elems| elems.push(value));
-                }
-            }),
-            (true, false) => Some(quote! {
-                fn push_moved(v: &::libcc2rs::Ptr<Vec<Self>>, src: ::libcc2rs::Ptr<Self>)
-                where
-                    Self: ::libcc2rs::ZeroInitialization + ::libcc2rs::ByteRepr,
-                {
-                    <Self as ::libcc2rs::CopyConstructible>::push_copied(v, src)
-                }
-            }),
-            _ => None,
-        };
         if !is_assign {
             return quote! {
                 impl #impl_generics ::libcc2rs::Constructor<(#src_ty,)> for #name #ty_generics #where_clause {
                     fn constructor(this: ::libcc2rs::Ptr<Self>, (src,): (#src_ty,)) {
                         #body
                     }
-                }
-
-                impl #impl_generics ::libcc2rs::#trait_name for #name #ty_generics #where_clause {
-                    #copied
                 }
             };
         }
@@ -264,7 +232,6 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
                 fn #method(this: ::libcc2rs::Ptr<Self>, src: #src_ty) #ret {
                     #body
                 }
-                #copied
             }
         }
     }
@@ -450,8 +417,6 @@ fn impl_memberwise(
                         };)*
                     }
                 }
-
-                impl #impl_generics #tr for #name #ty_generics #where_clause {}
             };
         }
         return quote! {
@@ -503,8 +468,6 @@ fn impl_memberwise(
                     );)*
                 }
             }
-
-            impl #impl_generics #tr for #name #ty_generics #where_clause {}
         };
     }
     quote! {

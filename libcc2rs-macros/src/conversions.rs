@@ -9,7 +9,7 @@ use syn::punctuated::Punctuated;
 use syn::{DeriveInput, Ident, Token, Type, parenthesized, parse_macro_input};
 
 //     #[derive(Conversions)]
-//     #[conversions(copy = copy_from, move = move_from, default = default_constructor)]
+//     #[conversions(copy, move)]
 //     #[constructor(construct_1, explicit, const_lvalue_ref(W))]  // explicit S(const W &)
 //     #[constructor(construct_2, value(i32), lvalue_ref(T))]      // S(int, T &)
 //     #[conversion_function(operator_int, i32, const_lvalue_ref)] // operator int() const
@@ -18,9 +18,10 @@ use syn::{DeriveInput, Ident, Token, Type, parenthesized, parse_macro_input};
 // Implements libcc2rs::overload::Conversions for S, the table of its
 // constructors and conversion functions, each naming the inherent method that
 // holds its body, which libcc2rs resolves initializations against at run time.
-// copy = m, move = m and default = m also implement CopyConstructible,
-// MoveConstructible and DefaultConstructible by calling m; a bare copy or move
-// says that the trait is implemented elsewhere. A parameter is value(T),
+// Each constructor also implements Constructor for its arguments, by calling
+// its method, such that the copy, move and default constructors implement
+// CopyConstructible, MoveConstructible and DefaultConstructible. copy and move
+// say that S is copy or move constructible. A parameter is value(T),
 // by_value(T) for a class passed by value, which the caller constructs,
 // lvalue_ref(T), const_lvalue_ref(T), rvalue_ref(T) or const_rvalue_ref(T).
 // ConversionsUnsafe is the same for the unsafe model.
@@ -157,22 +158,6 @@ impl Parse for ConversionFunction {
 
 // A special member: whether S has it, and the inherent method that holds its
 // body when this derive implements its trait.
-#[derive(Default)]
-struct Special {
-    exists: bool,
-    method: Option<Ident>,
-}
-
-impl Special {
-    fn parse(&mut self, meta: &syn::meta::ParseNestedMeta) -> syn::Result<()> {
-        self.exists = true;
-        if meta.input.peek(Token![=]) {
-            self.method = Some(meta.value()?.parse()?);
-        }
-        Ok(())
-    }
-}
-
 pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
@@ -181,8 +166,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
 
     let mut constructors = Vec::new();
     let mut functions = Vec::new();
-    let (mut copy, mut moves, mut default) =
-        (Special::default(), Special::default(), Special::default());
+    let (mut copy, mut moves) = (false, false);
     for attr in &input.attrs {
         let result = if attr.path().is_ident("constructor") {
             attr.parse_args::<Constructor>()
@@ -193,14 +177,13 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         } else if attr.path().is_ident("conversions") {
             attr.parse_nested_meta(|meta| {
                 if meta.path.is_ident("copy") {
-                    copy.parse(&meta)
+                    copy = true;
                 } else if meta.path.is_ident("move") {
-                    moves.parse(&meta)
-                } else if meta.path.is_ident("default") {
-                    default.parse(&meta)
+                    moves = true;
                 } else {
-                    Err(meta.error("expected `copy`, `move` or `default`"))
+                    return Err(meta.error("expected `copy` or `move`"));
                 }
+                Ok(())
             })
         } else {
             Ok(())
@@ -295,66 +278,32 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         }
     });
 
+    let impls = constructors.iter().map(|ctor| {
+        let method = &ctor.method;
+        let arg_types: Vec<_> = ctor
+            .params
+            .iter()
+            .map(|param| {
+                let ty = &param.ty;
+                param
+                    .kind
+                    .reference(&quote!(#ty), is_unsafe)
+                    .unwrap_or_else(|| quote!(#ty))
+            })
+            .collect();
+        let names: Vec<_> = (0..arg_types.len()).map(|i| format_ident!("a{}", i)).collect();
+        quote! {
+            impl #impl_generics ::libcc2rs::#constructor<(#(#arg_types,)*)> for #self_ty #where_clause {
+                #fn_kw constructor(this: #ptr_ty, (#(#names,)*): (#(#arg_types,)*)) {
+                    #[allow(unused_unsafe)]
+                    unsafe { <#self_ty>::#method(this, #(#names),*) }
+                }
+            }
+        }
+    });
+
     let copy_ref = Kind::ConstRef.reference(&self_ty, is_unsafe).unwrap();
     let move_ref = Kind::RvalueRef.reference(&self_ty, is_unsafe).unwrap();
-    let lvalue_marker = if is_unsafe {
-        quote!(::libcc2rs::LvalueRefUnsafe)
-    } else {
-        quote!(::libcc2rs::LvalueRef)
-    };
-    let moved_object = if is_unsafe {
-        quote!(src.as_ptr())
-    } else {
-        quote!(src.as_pointer())
-    };
-
-    let mut impls = TokenStream2::new();
-    if let Some(method) = &copy.method {
-        impls.extend(quote! {
-            impl #impl_generics ::libcc2rs::#constructor<(#copy_ref,)> for #self_ty #where_clause {
-                #fn_kw constructor(this: #ptr_ty, (src,): (#copy_ref,)) {
-                    #[allow(unused_unsafe)]
-                    unsafe { <#self_ty>::#method(this, src) }
-                }
-            }
-
-            impl #impl_generics ::libcc2rs::#copy_trait for #self_ty #where_clause {}
-        });
-    }
-    if let Some(method) = &moves.method {
-        impls.extend(quote! {
-            impl #impl_generics ::libcc2rs::#constructor<(#move_ref,)> for #self_ty #where_clause {
-                #fn_kw constructor(this: #ptr_ty, (src,): (#move_ref,)) {
-                    #[allow(unused_unsafe)]
-                    unsafe { <#self_ty>::#method(this, src) }
-                }
-            }
-
-            impl #impl_generics ::libcc2rs::#move_trait for #self_ty #where_clause {}
-        });
-    } else if let (Some(method), false) = (&copy.method, moves.exists) {
-        impls.extend(quote! {
-            impl #impl_generics ::libcc2rs::#constructor<(#move_ref,)> for #self_ty #where_clause {
-                #fn_kw constructor(this: #ptr_ty, (src,): (#move_ref,)) {
-                    #[allow(unused_unsafe)]
-                    unsafe { <#self_ty>::#method(this, #lvalue_marker::bind(#moved_object)) }
-                }
-            }
-
-            impl #impl_generics ::libcc2rs::#move_trait for #self_ty #where_clause {}
-        });
-    }
-    if let Some(method) = &default.method {
-        impls.extend(quote! {
-            impl #impl_generics ::libcc2rs::#constructor<()> for #self_ty #where_clause {
-                #fn_kw constructor(this: #ptr_ty, _: ()) {
-                    #[allow(unused_unsafe)]
-                    unsafe { <#self_ty>::#method(this) }
-                }
-            }
-        });
-    }
-
     let special = |trait_: &Ident, method: &str, reference: &TokenStream2, exists: bool| {
         if !exists {
             let message = format!("{} has no {}", name, method);
@@ -373,11 +322,11 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
             }
         }
     };
-    let copy_fn = special(&copy_trait, "copy_constructor", &copy_ref, copy.exists);
-    let move_fn = if moves.exists || copy.method.is_some() {
+    let copy_fn = special(&copy_trait, "copy_constructor", &copy_ref, copy);
+    let move_fn = if moves {
         special(&move_trait, "move_constructor", &move_ref, true)
     } else {
-        special(&copy_trait, "copy_constructor", &copy_ref, copy.exists)
+        special(&copy_trait, "copy_constructor", &copy_ref, copy)
     };
     let (storage, release) = if is_unsafe {
         (
@@ -406,7 +355,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
 
     let label = name.to_string();
     quote! {
-        #impls
+        #(#impls)*
 
         impl #impl_generics #trait_name for #self_ty #where_clause {
             fn table() -> #table_ty {

@@ -120,7 +120,7 @@ where
     }
 }
 
-impl<K, V> CopyConstructible for Map<K, (Value<K>, Value<V>)>
+impl<K, V> Map<K, (Value<K>, Value<V>)>
 where
     K: CppLess + CopyConstructible + ZeroInitialization + 'static,
     V: CopyConstructible + ZeroInitialization + 'static,

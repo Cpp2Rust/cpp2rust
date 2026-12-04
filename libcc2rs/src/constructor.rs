@@ -54,6 +54,9 @@ pub trait MoveConstructible: Constructor<(RvalueRef<Self>,)> + ByteRepr + Sized 
     }
 }
 
+impl<T: Constructor<(RvalueRef<T>,)> + ByteRepr> MoveConstructible for T {}
+
+
 pub trait TriviallyMoveConstructible: MoveConstructible {
     fn trivial_move(src: &mut Self) -> Self;
 }
@@ -105,6 +108,9 @@ pub trait CopyConstructible:
         (0..len).map(|i| Self::copied(elems.offset(i))).collect()
     }
 }
+
+impl<T: MoveConstructible + Constructor<(LvalueRef<Const<T>>,)>> CopyConstructible for T {}
+
 
 pub trait TriviallyCopyConstructible: CopyConstructible {
     fn trivial_copy(src: &Self) -> Self;
@@ -188,6 +194,9 @@ pub trait MoveConstructibleUnsafe:
     }
 }
 
+impl<T: ConstructorUnsafe<(RvalueRefUnsafe<T>,)>> MoveConstructibleUnsafe for T {}
+
+
 pub trait CopyConstructibleUnsafe:
     MoveConstructibleUnsafe + ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
 {
@@ -199,6 +208,12 @@ pub trait CopyConstructibleUnsafe:
         }
     }
 }
+
+impl<T: MoveConstructibleUnsafe + ConstructorUnsafe<(LvalueRefUnsafe<Const<T>>,)>>
+    CopyConstructibleUnsafe for T
+{
+}
+
 
 pub trait TriviallyMoveConstructibleUnsafe: MoveConstructibleUnsafe {
     /// # Safety
@@ -328,26 +343,6 @@ macro_rules! impl_copy_by_clone {
     ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
 
 
-impl<$($param),*> $crate::CopyConstructible for $ty
-        where
-            $ty: Clone + $crate::ByteRepr,
-        {
-
-
-
-            fn copied(src: $crate::Ptr<Self>) -> Self {
-                src.with(Self::clone)
-            }
-
-            fn copied_elems(src: &$crate::Ptr<Vec<Self>>) -> Vec<Self> {
-                src.with(|elems| elems.clone())
-            }
-
-            fn push_copied(v: &$crate::Ptr<Vec<Self>>, src: $crate::Ptr<Self>) {
-                let value = src.with(Self::clone);
-                v.with_mut(|elems| elems.push(value));
-            }
-}
 
         impl<$($param),*> $crate::CopyAssignable for $ty
         where
@@ -360,10 +355,6 @@ impl<$($param),*> $crate::CopyConstructible for $ty
         }
 
 
-impl<$($param),*> $crate::CopyConstructibleUnsafe for $ty
-        where
-            $ty: Clone,
-        {}
 
         impl<$($param),*> $crate::CopyAssignableUnsafe for $ty
         where
@@ -383,18 +374,6 @@ macro_rules! impl_move_by_clone {
     ($(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
 
 
-impl<$($param),*> $crate::MoveConstructible for $ty
-        where
-            $ty: Clone + $crate::ByteRepr,
-        {
-
-
-
-            fn push_moved(v: &$crate::Ptr<Vec<Self>>, src: $crate::Ptr<Self>) {
-                let value = src.with(Self::clone);
-                v.with_mut(|elems| elems.push(value));
-            }
-}
 
         impl<$($param),*> $crate::MoveAssignable for $ty
         where
@@ -407,10 +386,6 @@ impl<$($param),*> $crate::MoveConstructible for $ty
         }
 
 
-impl<$($param),*> $crate::MoveConstructibleUnsafe for $ty
-        where
-            $ty: Clone,
-        {}
 
         impl<$($param),*> $crate::MoveAssignableUnsafe for $ty
         where
@@ -545,18 +520,6 @@ macro_rules! impl_move_by_take {
             }
 }
 
-impl<$($param),*> $crate::MoveConstructible for $ty
-        where
-            $ty: Default + $crate::ByteRepr,
-        {
-
-
-
-            fn push_moved(v: &$crate::Ptr<Vec<Self>>, src: $crate::Ptr<Self>) {
-                let value = src.with_mut(std::mem::take);
-                v.with_mut(|elems| elems.push(value));
-            }
-}
 
         impl<$($param),*> $crate::MoveAssignable for $ty
         where
@@ -579,10 +542,6 @@ impl<$($param),*> $crate::MoveConstructible for $ty
             }
 }
 
-impl<$($param),*> $crate::MoveConstructibleUnsafe for $ty
-        where
-            $ty: Default,
-        {}
 
         impl<$($param),*> $crate::MoveAssignableUnsafe for $ty
         where
@@ -863,7 +822,6 @@ impl<T: FnSig> Constructor<(RvalueRef<Self>,)> for FnPtr<T> {
     }
 }
 
-impl<T: FnSig> MoveConstructible for FnPtr<T> {}
 
 impl<T: FnSig> TriviallyMoveConstructible for FnPtr<T> {
     fn trivial_move(src: &mut Self) -> Self {
@@ -878,7 +836,6 @@ impl<T: FnSig> Constructor<(LvalueRef<Const<Self>>,)> for FnPtr<T> {
     }
 }
 
-impl<T: FnSig> CopyConstructible for FnPtr<T> {}
 
 impl<T: FnSig> TriviallyCopyConstructible for FnPtr<T> {
     fn trivial_copy(src: &Self) -> Self {
@@ -923,7 +880,6 @@ impl<T: FnSig> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for FnPtr<T> {
     }
 }
 
-impl<T: FnSig> MoveConstructibleUnsafe for FnPtr<T> {}
 
 impl<T: FnSig> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for FnPtr<T> {
     unsafe fn constructor(this: *mut Self, (src,): (crate::LvalueRefUnsafe<crate::Const<Self>>,)) {
@@ -932,7 +888,6 @@ impl<T: FnSig> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for FnPtr<T> {
     }
 }
 
-impl<T: FnSig> CopyConstructibleUnsafe for FnPtr<T> {}
 
 impl<T: FnSig> TriviallyMoveConstructibleUnsafe for FnPtr<T> {
     unsafe fn trivial_move(src: *mut Self) -> Self {
@@ -1005,7 +960,6 @@ impl<T: MoveConstructible + ZeroInitialization + ByteRepr> Constructor<(RvalueRe
     }
 }
 
-impl<T: MoveConstructible + ZeroInitialization + ByteRepr> MoveConstructible for Box<[T]> {}
 
 impl<T: TriviallyMoveConstructible + ZeroInitialization + ByteRepr> TriviallyMoveConstructible
     for Box<[T]>
@@ -1028,7 +982,6 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr>
     }
 }
 
-impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyConstructible for Box<[T]> {}
 
 impl<T: TriviallyCopyConstructible + ZeroInitialization + ByteRepr> TriviallyCopyConstructible
     for Box<[T]>
@@ -1095,7 +1048,6 @@ impl<T: MoveConstructibleUnsafe, const N: usize> ConstructorUnsafe<(RvalueRefUns
     }
 }
 
-impl<T: MoveConstructibleUnsafe, const N: usize> MoveConstructibleUnsafe for [T; N] {}
 
 impl<T: CopyConstructibleUnsafe, const N: usize>
     ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for [T; N]
@@ -1114,7 +1066,6 @@ impl<T: CopyConstructibleUnsafe, const N: usize>
     }
 }
 
-impl<T: CopyConstructibleUnsafe, const N: usize> CopyConstructibleUnsafe for [T; N] {}
 
 impl<T: TriviallyMoveConstructibleUnsafe, const N: usize> TriviallyMoveConstructibleUnsafe
     for [T; N]

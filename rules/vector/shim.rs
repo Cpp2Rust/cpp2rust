@@ -41,12 +41,6 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr>
     }
 }
 
-impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyConstructible for Vec<T> {
-    fn copied(src: Ptr<Self>) -> Self {
-        T::copied_elems(&src)
-    }
-}
-
 impl<T: CopyConstructible + ZeroInitialization + ByteRepr> CopyAssignable for Vec<T> {
     fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
         this.write(T::copied_elems(&src.as_pointer()));
@@ -139,8 +133,6 @@ impl<T: CopyConstructibleUnsafe> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>
         unsafe { std::ptr::write(this, copied_elems_unsafe(src)) }
     }
 }
-
-impl<T: CopyConstructibleUnsafe> CopyConstructibleUnsafe for Vec<T> {}
 
 impl<T: CopyConstructibleUnsafe> CopyAssignableUnsafe for Vec<T> {
     unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {

@@ -29,7 +29,6 @@ where
     }
 }
 
-impl<T> MoveConstructible for Option<Value<T>> where Self: ByteRepr {}
 
 impl<T> MoveAssignable for Option<Value<T>>
 where
@@ -49,7 +48,6 @@ impl<T: ?Sized> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for Option<Box<T>> {
     }
 }
 
-impl<T: ?Sized> MoveConstructibleUnsafe for Option<Box<T>> {}
 
 impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
     unsafe fn move_assign(this: *mut Self, src: RvalueRefUnsafe<Self>) -> *mut Self {
