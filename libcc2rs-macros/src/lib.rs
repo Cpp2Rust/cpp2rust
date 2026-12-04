@@ -359,4 +359,3 @@ pub fn derive_destructible(input: TokenStream) -> TokenStream {
 pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
 }
-

@@ -2348,8 +2348,8 @@ bool Comparisons::Has(const ComparisonTrait &trait) const {
 }
 
 bool SatisfiesComparisonTrait(const ComparisonTrait &trait,
-                           const Comparisons &forward,
-                           const Comparisons &reverse) {
+                              const Comparisons &forward,
+                              const Comparisons &reverse) {
   return forward.Has(trait) && (!trait.is_symmetric || reverse.Has(trait));
 }
 
@@ -2365,8 +2365,8 @@ BuildComparisons(clang::Sema &sema, clang::BlockDecl *context,
         ctx, context, loc, loc, &ctx.Idents.get(name), reference,
         ctx.getTrivialTypeSourceInfo(reference, loc), clang::SC_None);
   };
-  Comparisons comparisons{lhs, rhs, operand("__lhs", lhs),
-                          operand("__rhs", rhs), {}};
+  Comparisons comparisons{
+      lhs, rhs, operand("__lhs", lhs), operand("__rhs", rhs), {}};
   auto refer = [&](clang::VarDecl *var) -> clang::Expr * {
     return clang::DeclRefExpr::Create(ctx, {}, {}, var, false, loc,
                                       var->getType().getNonReferenceType(),
@@ -2375,18 +2375,18 @@ BuildComparisons(clang::Sema &sema, clang::BlockDecl *context,
   for (const auto *trait : traits) {
     for (const auto &relation : trait->relations) {
       if (!comparisons.exprs.contains(relation.op)) {
-        comparisons.exprs.emplace(
-            relation.op, BuildComparison(sema, relation.op,
-                                         refer(comparisons.lhs),
-                                         refer(comparisons.rhs)));
+        comparisons.exprs.emplace(relation.op,
+                                  BuildComparison(sema, relation.op,
+                                                  refer(comparisons.lhs),
+                                                  refer(comparisons.rhs)));
       }
     }
   }
   return comparisons;
 }
 
-const RecordComparisons &GetRecordComparisons(clang::Sema &sema,
-                                              const clang::CXXRecordDecl *decl) {
+const RecordComparisons &
+GetRecordComparisons(clang::Sema &sema, const clang::CXXRecordDecl *decl) {
   static std::unordered_map<const clang::CXXRecordDecl *, RecordComparisons>
       built;
   decl = decl->getCanonicalDecl();

@@ -210,10 +210,12 @@ unsafe fn f28<T1: Cpp17EqualityComparableUnsafe<T1>, T2: Cpp17EqualityComparable
     !(ConvertibleToUnsafe::<bool>::convert_value(<T1 as Cpp17EqualityComparableUnsafe>::equal(
         LvalueRefUnsafe::<Const<T1>>::bind(&a0.0),
         LvalueRefUnsafe::<Const<T1>>::bind(&a1.0),
-    )) && ConvertibleToUnsafe::<bool>::convert_value(<T2 as Cpp17EqualityComparableUnsafe>::equal(
-        LvalueRefUnsafe::<Const<T2>>::bind(&a0.1),
-        LvalueRefUnsafe::<Const<T2>>::bind(&a1.1),
-    )))
+    )) && ConvertibleToUnsafe::<bool>::convert_value(
+        <T2 as Cpp17EqualityComparableUnsafe>::equal(
+            LvalueRefUnsafe::<Const<T2>>::bind(&a0.1),
+            LvalueRefUnsafe::<Const<T2>>::bind(&a1.1),
+        ),
+    ))
 }
 
 unsafe fn f29<T1: LessThanComparableUnsafe, T2: LessThanComparableUnsafe>(

@@ -279,8 +279,8 @@ inline constexpr const ComparisonTrait *kHeterogeneousComparisonTraits[] = {
     &kPartiallyOrderedWith};
 
 bool SatisfiesComparisonTrait(const ComparisonTrait &trait,
-                           const Comparisons &forward,
-                           const Comparisons &reverse);
+                              const Comparisons &forward,
+                              const Comparisons &reverse);
 
 const RecordComparisons &GetRecordComparisons(clang::Sema &sema,
                                               const clang::CXXRecordDecl *decl);

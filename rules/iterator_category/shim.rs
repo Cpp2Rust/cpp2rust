@@ -225,13 +225,8 @@ macro_rules! uninhabited_iterator {
             }
         }
 
-        impl<T> crate::ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
-            for $name<T>
-        {
-            unsafe fn constructor(
-                _: *mut Self,
-                (src,): (LvalueRefUnsafe<Const<Self>>,),
-            ) {
+        impl<T> crate::ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $name<T> {
+            unsafe fn constructor(_: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
                 unsafe { (*src.as_const_ptr()).never() }
             }
         }
@@ -643,10 +638,7 @@ impl<T: ByteRepr> PartiallyOrderedWith for RandomAccessIterator<T> {
 
 impl<T> crate::Cpp17EqualityComparableUnsafe for UnsafeRandomAccessIterator<T> {
     type EqualResult = bool;
-    unsafe fn equal(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
+    unsafe fn equal(this: LvalueRefUnsafe<Const<Self>>, rhs: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe {
             match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
                 (Self::Vec(a), Self::Vec(b)) => a == b,
@@ -674,10 +666,7 @@ impl<T> PartiallyOrderedWithUnsafe for UnsafeRandomAccessIterator<T> {
     type GreaterResult = bool;
     type LessEqualResult = bool;
     type GreaterEqualResult = bool;
-    unsafe fn less(
-        this: LvalueRefUnsafe<Const<Self>>,
-        rhs: LvalueRefUnsafe<Const<Self>>,
-    ) -> bool {
+    unsafe fn less(this: LvalueRefUnsafe<Const<Self>>, rhs: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe {
             match (&*this.as_const_ptr(), &*rhs.as_const_ptr()) {
                 (Self::Vec(a), Self::Vec(b)) => a < b,

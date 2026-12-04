@@ -155,7 +155,8 @@ impl crate::Cpp17EqualityComparable for AnyPtr {
         a: crate::LvalueRef<crate::Const<Self>>,
         b: crate::LvalueRef<crate::Const<Self>>,
     ) -> bool {
-        a.as_pointer().with(|a| b.as_pointer().with(|b| *a.ptr == *b.ptr))
+        a.as_pointer()
+            .with(|a| b.as_pointer().with(|b| *a.ptr == *b.ptr))
     }
 }
 
@@ -166,7 +167,8 @@ impl crate::WeaklyEqualityComparableWith for AnyPtr {
         a: crate::LvalueRef<crate::Const<Self>>,
         b: crate::LvalueRef<crate::Const<Self>>,
     ) -> bool {
-        a.as_pointer().with(|a| b.as_pointer().with(|b| *a.ptr != *b.ptr))
+        a.as_pointer()
+            .with(|a| b.as_pointer().with(|b| *a.ptr != *b.ptr))
     }
 }
 

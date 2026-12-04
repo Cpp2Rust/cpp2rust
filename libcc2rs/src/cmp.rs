@@ -30,8 +30,10 @@ pub trait LessThanComparableUnsafe: Sized {
 
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>)
-    -> Self::Result;
+    unsafe fn less(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<Self>>,
+    ) -> Self::Result;
 }
 
 pub trait Cpp17EqualityComparable<U: ByteRepr = Self>: ByteRepr + Sized {
@@ -45,8 +47,10 @@ pub trait Cpp17EqualityComparableUnsafe<U = Self>: Sized {
 
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>)
-    -> Self::EqualResult;
+    unsafe fn equal(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<U>>,
+    ) -> Self::EqualResult;
 }
 
 pub trait WeaklyEqualityComparableWith<U: WeaklyEqualityComparableWith<Self> = Self>:
@@ -231,11 +235,17 @@ impl<T: LessThanComparableUnsafe> LessThanComparableUnsafe for Vec<T> {
             let (m, n) = ((*a).len(), (*b).len());
             let (a, b) = ((*a).as_ptr(), (*b).as_ptr());
             for i in 0..m.min(n) {
-                let (x, y) = (LvalueRefUnsafe::bind(a.add(i)), LvalueRefUnsafe::bind(b.add(i)));
+                let (x, y) = (
+                    LvalueRefUnsafe::bind(a.add(i)),
+                    LvalueRefUnsafe::bind(b.add(i)),
+                );
                 if ConvertibleToUnsafe::<bool>::convert_value(T::less(x, y)) {
                     return true;
                 }
-                let (x, y) = (LvalueRefUnsafe::bind(b.add(i)), LvalueRefUnsafe::bind(a.add(i)));
+                let (x, y) = (
+                    LvalueRefUnsafe::bind(b.add(i)),
+                    LvalueRefUnsafe::bind(a.add(i)),
+                );
                 if ConvertibleToUnsafe::<bool>::convert_value(T::less(x, y)) {
                     return false;
                 }
@@ -252,11 +262,17 @@ impl<T: LessThanComparableUnsafe, const N: usize> LessThanComparableUnsafe for [
         let (a, b) = (a.as_const_ptr().cast::<T>(), b.as_const_ptr().cast::<T>());
         for i in 0..N {
             unsafe {
-                let (x, y) = (LvalueRefUnsafe::bind(a.add(i)), LvalueRefUnsafe::bind(b.add(i)));
+                let (x, y) = (
+                    LvalueRefUnsafe::bind(a.add(i)),
+                    LvalueRefUnsafe::bind(b.add(i)),
+                );
                 if ConvertibleToUnsafe::<bool>::convert_value(T::less(x, y)) {
                     return true;
                 }
-                let (x, y) = (LvalueRefUnsafe::bind(b.add(i)), LvalueRefUnsafe::bind(a.add(i)));
+                let (x, y) = (
+                    LvalueRefUnsafe::bind(b.add(i)),
+                    LvalueRefUnsafe::bind(a.add(i)),
+                );
                 if ConvertibleToUnsafe::<bool>::convert_value(T::less(x, y)) {
                     return false;
                 }
@@ -488,7 +504,10 @@ impl<T: Cpp17EqualityComparableUnsafe> Cpp17EqualityComparableUnsafe for Vec<T> 
             }
             let (a, b) = ((*a).as_ptr(), (*b).as_ptr());
             (0..len).all(|i| {
-                let (x, y) = (LvalueRefUnsafe::bind(a.add(i)), LvalueRefUnsafe::bind(b.add(i)));
+                let (x, y) = (
+                    LvalueRefUnsafe::bind(a.add(i)),
+                    LvalueRefUnsafe::bind(b.add(i)),
+                );
                 ConvertibleToUnsafe::<bool>::convert_value(T::equal(x, y))
             })
         }
@@ -509,7 +528,10 @@ impl<T: Cpp17EqualityComparableUnsafe, const N: usize> Cpp17EqualityComparableUn
     unsafe fn equal(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<Self>>) -> bool {
         let (a, b) = (a.as_const_ptr().cast::<T>(), b.as_const_ptr().cast::<T>());
         (0..N).all(|i| unsafe {
-            let (x, y) = (LvalueRefUnsafe::bind(a.add(i)), LvalueRefUnsafe::bind(b.add(i)));
+            let (x, y) = (
+                LvalueRefUnsafe::bind(a.add(i)),
+                LvalueRefUnsafe::bind(b.add(i)),
+            );
             ConvertibleToUnsafe::<bool>::convert_value(T::equal(x, y))
         })
     }
@@ -580,8 +602,10 @@ pub trait PartiallyOrderedWithUnsafe<U: PartiallyOrderedWithUnsafe<Self> = Self>
 
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn less(a: LvalueRefUnsafe<Const<Self>>, b: LvalueRefUnsafe<Const<U>>)
-    -> Self::LessResult;
+    unsafe fn less(
+        a: LvalueRefUnsafe<Const<Self>>,
+        b: LvalueRefUnsafe<Const<U>>,
+    ) -> Self::LessResult;
     /// # Safety
     /// `a` and `b` must refer to live values.
     unsafe fn greater(

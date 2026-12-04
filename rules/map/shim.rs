@@ -11,8 +11,8 @@ use crate::{
     AsPointer, BidirectionalIterator, ByteRepr, Const, Constructor, ConstructorUnsafe,
     ConvertibleToUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
     CopyConstructibleUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
-    LvalueRefUnsafe, Ptr, UnsafeBidirectionalIterator, Value, ZeroInitialization,
-    copy_constructed, copy_constructed_unsafe, cpp_cmp,
+    LvalueRefUnsafe, Ptr, UnsafeBidirectionalIterator, Value, ZeroInitialization, copy_constructed,
+    copy_constructed_unsafe, cpp_cmp,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}

@@ -500,7 +500,8 @@ impl<T: FnSig> crate::Cpp17EqualityComparable for FnPtr<T> {
         a: crate::LvalueRef<crate::Const<Self>>,
         b: crate::LvalueRef<crate::Const<Self>>,
     ) -> bool {
-        a.as_pointer().with(|a| b.as_pointer().with(|b| a.addr == b.addr))
+        a.as_pointer()
+            .with(|a| b.as_pointer().with(|b| a.addr == b.addr))
     }
 }
 
@@ -511,7 +512,8 @@ impl<T: FnSig> crate::WeaklyEqualityComparableWith for FnPtr<T> {
         a: crate::LvalueRef<crate::Const<Self>>,
         b: crate::LvalueRef<crate::Const<Self>>,
     ) -> bool {
-        a.as_pointer().with(|a| b.as_pointer().with(|b| a.addr != b.addr))
+        a.as_pointer()
+            .with(|a| b.as_pointer().with(|b| a.addr != b.addr))
     }
 }
 
