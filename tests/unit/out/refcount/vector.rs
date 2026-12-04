@@ -192,10 +192,12 @@ fn main_0() -> i32 {
         let temp_vec: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().begin()));
         let __last: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(src.decay().end()));
-        while ConvertibleTo::<bool>::convert_value(<RandomAccessIterator<i32>>::not_equal(
-            LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__last.as_pointer()),
-        )) {
+        while ConvertibleTo::<bool>::convert_value(
+            <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::not_equal(
+                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__last.as_pointer()),
+            ),
+        ) {
             let __i = temp_vec.borrow().len();
             temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -709,10 +711,12 @@ fn main_0() -> i32 {
             let temp_vec: Value<Vec<i64>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
-            while ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            )) {
+            while ConvertibleTo::<bool>::convert_value(
+                <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
+                    LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
+                    LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+                ),
+            ) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
                 ConstructibleFrom::construct(
@@ -746,10 +750,12 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(more.decay().begin()));
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
-            while ConvertibleTo::<bool>::convert_value(<RandomAccessIterator<i32>>::not_equal(
-                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__last.as_pointer()),
-            )) {
+            while ConvertibleTo::<bool>::convert_value(
+                <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::not_equal(
+                    LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__it.as_pointer()),
+                    LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__last.as_pointer()),
+                ),
+            ) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
                 ConstructibleFrom::construct(
@@ -776,10 +782,12 @@ fn main_0() -> i32 {
             let temp_vec: Value<Vec<f64>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((2) as isize)));
-            while ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            )) {
+            while ConvertibleTo::<bool>::convert_value(
+                <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
+                    LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
+                    LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+                ),
+            ) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
                 ConstructibleFrom::construct(
@@ -809,10 +817,12 @@ fn main_0() -> i32 {
             let temp_vec: Value<Vec<Wrapped>> = Rc::new(RefCell::new(Vec::new()));
             let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
             let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
-            while ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::not_equal(
-                LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            )) {
+            while ConvertibleTo::<bool>::convert_value(
+                <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
+                    LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
+                    LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+                ),
+            ) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
                 ConstructibleFrom::construct(
@@ -844,10 +854,12 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(more.decay().begin()));
             let __last: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(more.decay().end()));
-            while ConvertibleTo::<bool>::convert_value(<RandomAccessIterator<i32>>::not_equal(
-                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__last.as_pointer()),
-            )) {
+            while ConvertibleTo::<bool>::convert_value(
+                <RandomAccessIterator<i32> as WeaklyEqualityComparableWith>::not_equal(
+                    LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__it.as_pointer()),
+                    LvalueRef::<Const<RandomAccessIterator<i32>>>::bind(__last.as_pointer()),
+                ),
+            ) {
                 let __i = temp_vec.borrow().len();
                 temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
                 ConstructibleFrom::construct(

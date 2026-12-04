@@ -205,15 +205,19 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const Tracked;
             let __b = __tmp_0.iter_at(__y) as *const Tracked;
-            if ConvertibleToUnsafe::<bool>::convert_value(<Tracked>::less(
-                LvalueRefUnsafe::<Const<Tracked>>::bind(__a),
-                LvalueRefUnsafe::<Const<Tracked>>::bind(__b),
-            )) {
+            if ConvertibleToUnsafe::<bool>::convert_value(
+                <Tracked as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<Tracked>>::bind(__a),
+                    LvalueRefUnsafe::<Const<Tracked>>::bind(__b),
+                ),
+            ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(<Tracked>::less(
-                LvalueRefUnsafe::<Const<Tracked>>::bind(__b),
-                LvalueRefUnsafe::<Const<Tracked>>::bind(__a),
-            )) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(
+                <Tracked as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<Tracked>>::bind(__b),
+                    LvalueRefUnsafe::<Const<Tracked>>::bind(__a),
+                ),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -266,15 +270,19 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_1.iter_at(__x) as *const Tracked;
             let __b = __tmp_1.iter_at(__y) as *const Tracked;
-            if ConvertibleToUnsafe::<bool>::convert_value(<Tracked>::less(
-                LvalueRefUnsafe::<Const<Tracked>>::bind(__a),
-                LvalueRefUnsafe::<Const<Tracked>>::bind(__b),
-            )) {
+            if ConvertibleToUnsafe::<bool>::convert_value(
+                <Tracked as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<Tracked>>::bind(__a),
+                    LvalueRefUnsafe::<Const<Tracked>>::bind(__b),
+                ),
+            ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(<Tracked>::less(
-                LvalueRefUnsafe::<Const<Tracked>>::bind(__b),
-                LvalueRefUnsafe::<Const<Tracked>>::bind(__a),
-            )) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(
+                <Tracked as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<Tracked>>::bind(__b),
+                    LvalueRefUnsafe::<Const<Tracked>>::bind(__a),
+                ),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -422,15 +430,17 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_5.iter_at(__x) as *const Bag;
             let __b = __tmp_5.iter_at(__y) as *const Bag;
-            if ConvertibleToUnsafe::<bool>::convert_value(<Bag>::less(
+            if ConvertibleToUnsafe::<bool>::convert_value(<Bag as LessThanComparableUnsafe>::less(
                 LvalueRefUnsafe::<Const<Bag>>::bind(__a),
                 LvalueRefUnsafe::<Const<Bag>>::bind(__b),
             )) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(<Bag>::less(
-                LvalueRefUnsafe::<Const<Bag>>::bind(__b),
-                LvalueRefUnsafe::<Const<Bag>>::bind(__a),
-            )) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(
+                <Bag as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<Bag>>::bind(__b),
+                    LvalueRefUnsafe::<Const<Bag>>::bind(__a),
+                ),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -472,15 +482,17 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_6.iter_at(__x) as *const Bag;
             let __b = __tmp_6.iter_at(__y) as *const Bag;
-            if ConvertibleToUnsafe::<bool>::convert_value(<Bag>::less(
+            if ConvertibleToUnsafe::<bool>::convert_value(<Bag as LessThanComparableUnsafe>::less(
                 LvalueRefUnsafe::<Const<Bag>>::bind(__a),
                 LvalueRefUnsafe::<Const<Bag>>::bind(__b),
             )) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(<Bag>::less(
-                LvalueRefUnsafe::<Const<Bag>>::bind(__b),
-                LvalueRefUnsafe::<Const<Bag>>::bind(__a),
-            )) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(
+                <Bag as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<Bag>>::bind(__b),
+                    LvalueRefUnsafe::<Const<Bag>>::bind(__a),
+                ),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -501,73 +513,29 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         WeaklyEqualityComparableWithUnsafe::equal(
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&raw const {
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&{
                 let mut __tmp_7 = { bag_vec.begin() };
                 let mut __tmp_8 = { bag_vec.end() };
                 let mut __it = (__tmp_7).clone();
-                while ConvertibleToUnsafe::<bool>::convert_value(
-                    <UnsafeRandomAccessIterator<Bag>>::not_equal(
-                        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
-                            &raw const __it,
-                        ),
-                        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
-                            &raw const __tmp_8,
-                        ),
-                    ),
-                ) && !ConvertibleToUnsafe::<bool>::convert_value(<Bag>::equal(
-                    LvalueRefUnsafe::<Const<Bag>>::bind(__it.iter_deref()),
-                    LvalueRefUnsafe::<Const<Bag>>::bind(&raw const bags[(1) as usize]),
-                )) {
-                    __it.iter_inc();
-                }
+                while ConvertibleToUnsafe::<bool>::convert_value( <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_8 ), ), ) && !ConvertibleToUnsafe::<bool>::convert_value( <Bag  as WeaklyEqualityComparableWithUnsafe<Bag >>::equal( LvalueRefUnsafe::<Const<Bag >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<Bag >>::bind(&bags [ ( 1 ) as usize ] ), ), ) { __it.iter_inc(); }
                 __it
             }),
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
-                &raw const bag_vec.begin().iter_add(1_isize)
+                &bag_vec.begin().iter_add(1_isize)
             ),
         )
     ));
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         WeaklyEqualityComparableWithUnsafe::equal(
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&raw const {
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(&{
                 let mut __tmp_9 = { bag_vec.begin() };
                 let mut __tmp_10 = { bag_vec.end() };
                 let mut __best = __tmp_9.clone();
-                if ConvertibleToUnsafe::<bool>::convert_value(
-                    <UnsafeRandomAccessIterator<Bag>>::not_equal(
-                        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
-                            &raw const __tmp_9,
-                        ),
-                        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
-                            &raw const __tmp_10,
-                        ),
-                    ),
-                ) {
-                    let mut __it = (__tmp_9).clone();
-                    __it.iter_inc();
-                    while ConvertibleToUnsafe::<bool>::convert_value(<UnsafeRandomAccessIterator<
-                        Bag,
-                    >>::not_equal(
-                        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
-                            &raw const __it,
-                        ),
-                        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
-                            &raw const __tmp_10,
-                        ),
-                    )) {
-                        if ConvertibleToUnsafe::<bool>::convert_value(<Bag>::less(
-                            LvalueRefUnsafe::<Const<Bag>>::bind(__best.iter_deref()),
-                            LvalueRefUnsafe::<Const<Bag>>::bind(__it.iter_deref()),
-                        )) {
-                            __best = __it.clone();
-                        }
-                        __it.iter_inc();
-                    }
-                }
+                if ConvertibleToUnsafe::<bool>::convert_value( <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_9 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_10 ), ), ) { let mut __it = (__tmp_9 ).clone(); __it.iter_inc(); while ConvertibleToUnsafe::<bool>::convert_value( <UnsafeRandomAccessIterator<Bag >  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag > >>::bind(&__tmp_10 ), ), ) { if ConvertibleToUnsafe::<bool>::convert_value(<Bag  as LessThanComparableUnsafe>::less( LvalueRefUnsafe::<Const<Bag >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<Bag >>::bind(__it.iter_deref()), )) { __best = __it.clone(); } __it.iter_inc(); } }
                 __best
             }),
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<Bag>>>::bind(
-                &raw const bag_vec.begin().iter_add(2_isize)
+                &bag_vec.begin().iter_add(2_isize)
             ),
         )
     ));
@@ -575,7 +543,7 @@ unsafe fn main_0() -> i32 {
         (({
             let __a: *const _ = &mut bags[(0) as usize];
             let __b: *const _ = &mut bags[(2) as usize];
-            if ConvertibleToUnsafe::<bool>::convert_value(<Bag>::less(
+            if ConvertibleToUnsafe::<bool>::convert_value(<Bag as LessThanComparableUnsafe>::less(
                 LvalueRefUnsafe::<Const<Bag>>::bind(__b),
                 LvalueRefUnsafe::<Const<Bag>>::bind(__a),
             )) {
@@ -589,7 +557,7 @@ unsafe fn main_0() -> i32 {
         (({
             let __a: *const _ = &mut bags[(0) as usize];
             let __b: *const _ = &mut bags[(2) as usize];
-            if ConvertibleToUnsafe::<bool>::convert_value(<Bag>::less(
+            if ConvertibleToUnsafe::<bool>::convert_value(<Bag as LessThanComparableUnsafe>::less(
                 LvalueRefUnsafe::<Const<Bag>>::bind(__a),
                 LvalueRefUnsafe::<Const<Bag>>::bind(__b),
             )) {
@@ -615,11 +583,9 @@ unsafe fn main_0() -> i32 {
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         WeaklyEqualityComparableWithUnsafe::equal(
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Bag, i32)>>>::bind(
-                &raw const bag_map.find(&bags[(1) as usize])
+                &bag_map.find(&bags[(1) as usize])
             ),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Bag, i32)>>>::bind(
-                &raw const bag_map.end()
-            ),
+            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Bag, i32)>>>::bind(&bag_map.end()),
         )
     ));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
@@ -646,15 +612,19 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_11.iter_at(__x) as *const MoveOnly;
             let __b = __tmp_11.iter_at(__y) as *const MoveOnly;
-            if ConvertibleToUnsafe::<bool>::convert_value(<MoveOnly>::less(
-                LvalueRefUnsafe::<Const<MoveOnly>>::bind(__a),
-                LvalueRefUnsafe::<Const<MoveOnly>>::bind(__b),
-            )) {
+            if ConvertibleToUnsafe::<bool>::convert_value(
+                <MoveOnly as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<MoveOnly>>::bind(__a),
+                    LvalueRefUnsafe::<Const<MoveOnly>>::bind(__b),
+                ),
+            ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(<MoveOnly>::less(
-                LvalueRefUnsafe::<Const<MoveOnly>>::bind(__b),
-                LvalueRefUnsafe::<Const<MoveOnly>>::bind(__a),
-            )) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(
+                <MoveOnly as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<MoveOnly>>::bind(__b),
+                    LvalueRefUnsafe::<Const<MoveOnly>>::bind(__a),
+                ),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal

@@ -172,94 +172,102 @@ pub unsafe fn test_4() {
     let mut b: (i32, i32) = (1, 3);
     let mut c: (i32, i32) = (2, 0);
     assert!(
-        !(ConvertibleToUnsafe::<bool>::convert_value(<i32>::equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const a.0),
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const b.0)
-        )) && ConvertibleToUnsafe::<bool>::convert_value(<i32>::equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const a.1),
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const b.1)
-        ),))
+        !(ConvertibleToUnsafe::<bool>::convert_value(
+            <i32 as WeaklyEqualityComparableWithUnsafe>::equal(
+                LvalueRefUnsafe::<Const<i32>>::bind(&a.0),
+                LvalueRefUnsafe::<Const<i32>>::bind(&b.0),
+            )
+        ) && ConvertibleToUnsafe::<bool>::convert_value(
+            <i32 as WeaklyEqualityComparableWithUnsafe>::equal(
+                LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
+                LvalueRefUnsafe::<Const<i32>>::bind(&b.1),
+            ),
+        ))
     );
     assert!(
-        !(!(ConvertibleToUnsafe::<bool>::convert_value(<i32>::equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const a.0),
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const a.0)
-        )) && ConvertibleToUnsafe::<bool>::convert_value(<i32>::equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const a.1),
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const a.1)
-        ),)))
+        !(!(ConvertibleToUnsafe::<bool>::convert_value(
+            <i32 as WeaklyEqualityComparableWithUnsafe>::equal(
+                LvalueRefUnsafe::<Const<i32>>::bind(&a.0),
+                LvalueRefUnsafe::<Const<i32>>::bind(&a.0),
+            )
+        ) && ConvertibleToUnsafe::<bool>::convert_value(
+            <i32 as WeaklyEqualityComparableWithUnsafe>::equal(
+                LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
+                LvalueRefUnsafe::<Const<i32>>::bind(&a.1),
+            ),
+        )))
     );
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         <(i32, i32) as LessThanComparableUnsafe>::less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const a),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const b),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
         )
     ));
     assert!(
         !(ConvertibleToUnsafe::<bool>::convert_value(
             <(i32, i32) as LessThanComparableUnsafe>::less(
-                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const b),
-                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const a),
+                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
             )
         ))
     );
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         <(i32, i32) as LessThanComparableUnsafe>::less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const b),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const c),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
         )
     ));
     assert!(!ConvertibleToUnsafe::<bool>::convert_value(
         <(i32, i32) as LessThanComparableUnsafe>::less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const a),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const a),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
         )
     ));
     assert!(
         !(!ConvertibleToUnsafe::<bool>::convert_value(
             <(i32, i32) as LessThanComparableUnsafe>::less(
-                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const b),
-                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const c),
+                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
             )
         ))
     );
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         <(i32, i32) as LessThanComparableUnsafe>::less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const b),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const c),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
         )
     ));
     assert!(
         !(ConvertibleToUnsafe::<bool>::convert_value(
             <(i32, i32) as LessThanComparableUnsafe>::less(
-                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const a),
-                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const a),
+                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
             )
         ))
     );
     assert!(!ConvertibleToUnsafe::<bool>::convert_value(
         <(i32, i32) as LessThanComparableUnsafe>::less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const c),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const a),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
         )
     ));
     assert!(
         !(!ConvertibleToUnsafe::<bool>::convert_value(
             <(i32, i32) as LessThanComparableUnsafe>::less(
-                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const a),
-                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const b),
+                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+                LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
             )
         ))
     );
     let mut ordered: bool = (ConvertibleToUnsafe::<bool>::convert_value(
         <(i32, i32) as LessThanComparableUnsafe>::less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const a),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const b),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&a),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
         ),
     )) && (ConvertibleToUnsafe::<bool>::convert_value(
         <(i32, i32) as LessThanComparableUnsafe>::less(
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const b),
-            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&raw const c),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&b),
+            LvalueRefUnsafe::<Const<(i32, i32)>>::bind(&c),
         ),
     ));
     assert!(ordered);
@@ -308,23 +316,31 @@ pub unsafe fn test_7() {
     let mut to_x: (LvalueRefUnsafe<i32>, i32) = (LvalueRefUnsafe::bind(&mut x), 0);
     let mut to_y: (LvalueRefUnsafe<i32>, i32) = (LvalueRefUnsafe::bind(&mut y), 0);
     assert!(
-        ConvertibleToUnsafe::<bool>::convert_value(<*mut i32>::equal(
-            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&raw const to_x.0),
-            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&raw const to_y.0)
-        )) && ConvertibleToUnsafe::<bool>::convert_value(<i32>::equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const to_x.1),
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const to_y.1)
-        ),)
+        ConvertibleToUnsafe::<bool>::convert_value(
+            <LvalueRefUnsafe<i32> as WeaklyEqualityComparableWithUnsafe>::equal(
+                LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_x.0),
+                LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_y.0),
+            )
+        ) && ConvertibleToUnsafe::<bool>::convert_value(
+            <i32 as WeaklyEqualityComparableWithUnsafe>::equal(
+                LvalueRefUnsafe::<Const<i32>>::bind(&to_x.1),
+                LvalueRefUnsafe::<Const<i32>>::bind(&to_y.1),
+            ),
+        )
     );
     y = 5;
     assert!(
-        !(ConvertibleToUnsafe::<bool>::convert_value(<*mut i32>::equal(
-            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&raw const to_x.0),
-            LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&raw const to_y.0)
-        )) && ConvertibleToUnsafe::<bool>::convert_value(<i32>::equal(
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const to_x.1),
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const to_y.1)
-        ),))
+        !(ConvertibleToUnsafe::<bool>::convert_value(
+            <LvalueRefUnsafe<i32> as WeaklyEqualityComparableWithUnsafe>::equal(
+                LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_x.0),
+                LvalueRefUnsafe::<Const<LvalueRefUnsafe<i32>>>::bind(&to_y.0),
+            )
+        ) && ConvertibleToUnsafe::<bool>::convert_value(
+            <i32 as WeaklyEqualityComparableWithUnsafe>::equal(
+                LvalueRefUnsafe::<Const<i32>>::bind(&to_x.1),
+                LvalueRefUnsafe::<Const<i32>>::bind(&to_y.1),
+            ),
+        ))
     );
 }
 pub unsafe fn test_8() {

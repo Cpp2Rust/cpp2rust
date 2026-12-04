@@ -13,7 +13,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let a0: Value<f64> = Rc::new(RefCell::new(3.14_f64));
     let a1: Value<f64> = Rc::new(RefCell::new(2.71_f64));
-    if ConvertibleTo::<bool>::convert_value(<f64>::less(
+    if ConvertibleTo::<bool>::convert_value(<f64 as LessThanComparable>::less(
         LvalueRef::<Const<f64>>::bind(a1.as_pointer().clone()),
         LvalueRef::<Const<f64>>::bind(a0.as_pointer().clone()),
     )) {

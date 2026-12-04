@@ -36,10 +36,8 @@ pub unsafe fn sum_1(v: *const Vec<i32>) -> i32 {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
         'loop_: while ConvertibleToUnsafe::<bool>::convert_value(
             WeaklyEqualityComparableWithUnsafe::not_equal(
-                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&raw const it),
-                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(
-                    &raw const (*v).end(),
-                ),
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&it),
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&(*v).end()),
             ),
         ) {
             'for_body: {

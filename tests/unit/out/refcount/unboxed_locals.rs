@@ -176,7 +176,7 @@ fn main_0() -> i32 {
     let high: Value<i32> = Rc::new(RefCell::new(3));
     let mut low: i32 = {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(2));
-        (if ConvertibleTo::<bool>::convert_value(<i32>::less(
+        (if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
             LvalueRef::<Const<i32>>::bind(__tmp_0.as_pointer().clone()),
             LvalueRef::<Const<i32>>::bind(high.as_pointer().clone()),
         )) {

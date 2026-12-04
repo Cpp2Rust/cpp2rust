@@ -156,23 +156,29 @@ pub fn test_4() {
         Rc::new(RefCell::new(0)),
     )));
     assert!(
-        !(ConvertibleTo::<bool>::convert_value(<i32>::equal(
+        !(ConvertibleTo::<bool>::convert_value(<i32 as WeaklyEqualityComparableWith>::equal(
             LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
-            LvalueRef::<Const<i32>>::bind((*b.borrow()).0.as_pointer())
-        )) && ConvertibleTo::<bool>::convert_value(<i32>::equal(
-            LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
-            LvalueRef::<Const<i32>>::bind((*b.borrow()).1.as_pointer())
-        )))
+            LvalueRef::<Const<i32>>::bind((*b.borrow()).0.as_pointer()),
+        )) && ConvertibleTo::<bool>::convert_value(
+            <i32 as WeaklyEqualityComparableWith>::equal(
+                LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
+                LvalueRef::<Const<i32>>::bind((*b.borrow()).1.as_pointer()),
+            )
+        ))
     );
     assert!(
         ({
-            !(!(ConvertibleTo::<bool>::convert_value(<i32>::equal(
-                LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
-                LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
-            )) && ConvertibleTo::<bool>::convert_value(<i32>::equal(
-                LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
-                LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
-            ))))
+            !(!(ConvertibleTo::<bool>::convert_value(
+                <i32 as WeaklyEqualityComparableWith>::equal(
+                    LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
+                    LvalueRef::<Const<i32>>::bind((*a.borrow()).0.as_pointer()),
+                ),
+            ) && ConvertibleTo::<bool>::convert_value(
+                <i32 as WeaklyEqualityComparableWith>::equal(
+                    LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
+                    LvalueRef::<Const<i32>>::bind((*a.borrow()).1.as_pointer()),
+                ),
+            )))
         })
     );
     assert!(ConvertibleTo::<bool>::convert_value(<(
@@ -324,10 +330,12 @@ pub fn test_7() {
     )));
     assert!(
         ({
-            ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::equal(
-                LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_x.borrow()).0.as_pointer()),
-                LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_y.borrow()).0.as_pointer()),
-            )) && ConvertibleTo::<bool>::convert_value(<i32>::equal(
+            ConvertibleTo::<bool>::convert_value(
+                <LvalueRef<i32> as WeaklyEqualityComparableWith>::equal(
+                    LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_x.borrow()).0.as_pointer()),
+                    LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_y.borrow()).0.as_pointer()),
+                ),
+            ) && ConvertibleTo::<bool>::convert_value(<i32 as WeaklyEqualityComparableWith>::equal(
                 LvalueRef::<Const<i32>>::bind((*to_x.borrow()).1.as_pointer()),
                 LvalueRef::<Const<i32>>::bind((*to_y.borrow()).1.as_pointer()),
             ))
@@ -335,12 +343,14 @@ pub fn test_7() {
     );
     (*y.borrow_mut()) = 5;
     assert!(
-        !(ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::equal(
-            LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_x.borrow()).0.as_pointer()),
-            LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_y.borrow()).0.as_pointer())
-        )) && ConvertibleTo::<bool>::convert_value(<i32>::equal(
+        !(ConvertibleTo::<bool>::convert_value(
+            <LvalueRef<i32> as WeaklyEqualityComparableWith>::equal(
+                LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_x.borrow()).0.as_pointer()),
+                LvalueRef::<Const<LvalueRef<i32>>>::bind((*to_y.borrow()).0.as_pointer()),
+            )
+        ) && ConvertibleTo::<bool>::convert_value(<i32 as WeaklyEqualityComparableWith>::equal(
             LvalueRef::<Const<i32>>::bind((*to_x.borrow()).1.as_pointer()),
-            LvalueRef::<Const<i32>>::bind((*to_y.borrow()).1.as_pointer())
+            LvalueRef::<Const<i32>>::bind((*to_y.borrow()).1.as_pointer()),
         )))
     );
 }

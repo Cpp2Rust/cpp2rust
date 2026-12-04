@@ -120,32 +120,26 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((((*a).value) == (11)) && (((*b).value) == (22))) as i32)) != 0;
     ok = ((ok as i32)
         & ((ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
+            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&a_it),
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &raw const a_it,
-            ),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &raw const distinct.find(&distinct_a),
+                &distinct.find(&distinct_a),
             ),
         ))) as i32))
         != 0;
     ok = ((ok as i32)
         & ((ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
+            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&b_it),
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &raw const b_it,
-            ),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &raw const distinct.find(&distinct_b),
+                &distinct.find(&distinct_b),
             ),
         ))) as i32))
         != 0;
     ok = ((ok as i32)
         & ((ConvertibleToUnsafe::<bool>::convert_value(
             WeaklyEqualityComparableWithUnsafe::not_equal(
+                LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&b_it),
                 LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                    &raw const b_it,
-                ),
-                LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                    &raw const distinct.end(),
+                    &distinct.end(),
                 ),
             ),
         )) as i32))
@@ -208,10 +202,10 @@ unsafe fn main_0() -> i32 {
             & ((ConvertibleToUnsafe::<bool>::convert_value(
                 WeaklyEqualityComparableWithUnsafe::not_equal(
                     LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                        &raw const first_it,
+                        &first_it,
                     ),
                     LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                        &raw const equivalent.end(),
+                        &equivalent.end(),
                     ),
                 ),
             )) as i32))
@@ -221,10 +215,10 @@ unsafe fn main_0() -> i32 {
             & ((ConvertibleToUnsafe::<bool>::convert_value(
                 WeaklyEqualityComparableWithUnsafe::equal(
                     LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                        &raw const first_it,
+                        &first_it,
                     ),
                     LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                        &raw const equivalent.find(&equivalent_a),
+                        &equivalent.find(&equivalent_a),
                     ),
                 ),
             )) as i32))
@@ -233,10 +227,10 @@ unsafe fn main_0() -> i32 {
             & ((ConvertibleToUnsafe::<bool>::convert_value(
                 WeaklyEqualityComparableWithUnsafe::equal(
                     LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                        &raw const first_it,
+                        &first_it,
                     ),
                     LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                        &raw const equivalent.find(&equivalent_b),
+                        &equivalent.find(&equivalent_b),
                     ),
                 ),
             )) as i32))
@@ -280,10 +274,10 @@ unsafe fn main_0() -> i32 {
             & ((ConvertibleToUnsafe::<bool>::convert_value(
                 WeaklyEqualityComparableWithUnsafe::equal(
                     LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                        &raw const first_it,
+                        &first_it,
                     ),
                     LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                        &raw const equivalent.find(&equivalent_a),
+                        &equivalent.find(&equivalent_a),
                     ),
                 ),
             )) as i32))
@@ -326,11 +320,9 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((matched) == (matched_again)) as i32)) != 0;
     ok = ((ok as i32)
         & ((ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
+            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&matched_it),
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &raw const matched_it,
-            ),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &raw const matching.find(&matching_b),
+                &matching.find(&matching_b),
             ),
         ))) as i32))
         != 0;
@@ -347,11 +339,9 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32) & (((matching.len()) == (2_usize)) as i32)) != 0;
     ok = ((ok as i32)
         & ((ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
+            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(&matched_it),
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &raw const matched_it,
-            ),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(Key, Mapped)>>>::bind(
-                &raw const matching.find(&matching_a),
+                &matching.find(&matching_a),
             ),
         ))) as i32))
         != 0;

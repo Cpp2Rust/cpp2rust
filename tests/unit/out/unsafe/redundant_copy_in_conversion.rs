@@ -10,9 +10,9 @@ pub unsafe fn sink_0(mut it: UnsafeBidirectionalIterator<(i32, i32)>) -> i32 {
     let mut cit: UnsafeBidirectionalIterator<(i32, i32)> =
         <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone());
     return if ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&raw const cit),
+        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&cit),
         LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(
-            &raw const <UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone()),
+            &<UnsafeBidirectionalIterator<(i32, i32)>>::from((it).clone()),
         ),
     )) {
         (*it.iter_deref()).1
@@ -41,11 +41,9 @@ unsafe fn main_0() -> i32 {
         <UnsafeBidirectionalIterator<(i32, i32)>>::from((it0).clone());
     let mut r: i32 =
         if ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
+            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&const_it),
             LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(
-                &raw const const_it,
-            ),
-            LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(
-                &raw const <UnsafeBidirectionalIterator<(i32, i32)>>::from((end).clone()),
+                &<UnsafeBidirectionalIterator<(i32, i32)>>::from((end).clone()),
             ),
         )) {
             0
@@ -54,8 +52,8 @@ unsafe fn main_0() -> i32 {
         };
     r += (unsafe { sink_0((it0).clone()) });
     r += if ConvertibleToUnsafe::<bool>::convert_value(WeaklyEqualityComparableWithUnsafe::equal(
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&raw const end),
-        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&raw const end),
+        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&end),
+        LvalueRefUnsafe::<Const<UnsafeBidirectionalIterator<(i32, i32)>>>::bind(&end),
     )) {
         0
     } else {
@@ -69,10 +67,8 @@ unsafe fn main_0() -> i32 {
     assert!(((*const_middle.iter_deref()) == (8_u32)));
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         WeaklyEqualityComparableWithUnsafe::equal(
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(
-                &raw const const_middle
-            ),
-            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(&raw const middle),
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(&const_middle),
+            LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(&middle),
         )
     ));
     return 0;

@@ -680,34 +680,40 @@ pub fn test_2() {
         })
     ));
     assert!(
-        (if ConvertibleTo::<bool>::convert_value(<weak_ordering_from_user_operator_Fraction>::less(
-            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
-                third.as_pointer().clone()
-            ),
-            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
-                half.as_pointer().clone()
+        (if ConvertibleTo::<bool>::convert_value(
+            <weak_ordering_from_user_operator_Fraction as LessThanComparable>::less(
+                LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
+                    third.as_pointer().clone()
+                ),
+                LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
+                    half.as_pointer().clone()
+                ),
             )
-        )) {
+        ) {
             half.as_pointer()
         } else {
             third.as_pointer()
         }
-        .with(|__s| __s.denominator) == 2)
+        .with(|__s| __s.denominator)
+            == 2)
     );
     assert!(
-        (if ConvertibleTo::<bool>::convert_value(<weak_ordering_from_user_operator_Fraction>::less(
-            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
-                half.as_pointer().clone()
-            ),
-            LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
-                third.as_pointer().clone()
+        (if ConvertibleTo::<bool>::convert_value(
+            <weak_ordering_from_user_operator_Fraction as LessThanComparable>::less(
+                LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
+                    half.as_pointer().clone()
+                ),
+                LvalueRef::<Const<weak_ordering_from_user_operator_Fraction>>::bind(
+                    third.as_pointer().clone()
+                ),
             )
-        )) {
+        ) {
             half.as_pointer()
         } else {
             third.as_pointer()
         }
-        .with(|__s| __s.denominator) == 3)
+        .with(|__s| __s.denominator)
+            == 3)
     );
 }
 #[derive(

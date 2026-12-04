@@ -190,15 +190,19 @@ pub unsafe fn order_physical_2() {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const *mut i32;
             let __b = __tmp_0.iter_at(__y) as *const *mut i32;
-            if ConvertibleToUnsafe::<bool>::convert_value(<*mut i32>::less(
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__a),
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__b),
-            )) {
+            if ConvertibleToUnsafe::<bool>::convert_value(
+                <*mut i32 as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<*mut i32>>::bind(__a),
+                    LvalueRefUnsafe::<Const<*mut i32>>::bind(__b),
+                ),
+            ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(<*mut i32>::less(
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__b),
-                LvalueRefUnsafe::<Const<*mut i32>>::bind(__a),
-            )) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(
+                <*mut i32 as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<*mut i32>>::bind(__b),
+                    LvalueRefUnsafe::<Const<*mut i32>>::bind(__a),
+                ),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal

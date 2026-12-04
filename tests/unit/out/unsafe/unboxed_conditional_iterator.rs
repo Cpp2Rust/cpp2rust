@@ -55,32 +55,14 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     let mut __tmp_0 = { items.begin() };
                     let mut __tmp_1 = { items.end() };
                     let mut __it = (__tmp_0).clone();
-                    while ConvertibleToUnsafe::<bool>::convert_value(<UnsafeRandomAccessIterator<
-                        u32,
-                    >>::not_equal(
-                        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(
-                            &raw const __it,
-                        ),
-                        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(
-                            &raw const __tmp_1,
-                        ),
-                    )) && !ConvertibleToUnsafe::<bool>::convert_value(<u32>::equal(
-                        LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),
-                        LvalueRefUnsafe::<Const<u32>>::bind(
-                            &raw const (*sigma.offset((i) as isize)),
-                        ),
-                    )) {
-                        __it.iter_inc();
-                    }
+                    while ConvertibleToUnsafe::<bool>::convert_value( <UnsafeRandomAccessIterator<u32 >  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32 > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32 > >>::bind(&__tmp_1 ), ), ) && !ConvertibleToUnsafe::<bool>::convert_value( <u32  as WeaklyEqualityComparableWithUnsafe<u32 >>::equal( LvalueRefUnsafe::<Const<u32 >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<u32 >>::bind(&( * sigma . offset ( ( i ) as isize ) ) ), ), ) { __it.iter_inc(); }
                     __it
                 };
                 assert!(ConvertibleToUnsafe::<bool>::convert_value(
                     WeaklyEqualityComparableWithUnsafe::not_equal(
+                        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(&it),
                         LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(
-                            &raw const it
-                        ),
-                        LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<u32>>>::bind(
-                            &raw const items.end()
+                            &items.end()
                         ),
                     )
                 ));
@@ -104,10 +86,8 @@ pub unsafe fn sum_4(v: *mut Vec<i32>) -> i32 {
         let mut it: UnsafeRandomAccessIterator<i32> = (*v).begin();
         'loop_: while ConvertibleToUnsafe::<bool>::convert_value(
             WeaklyEqualityComparableWithUnsafe::not_equal(
-                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&raw const it),
-                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(
-                    &raw const (*v).end(),
-                ),
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&it),
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<i32>>>::bind(&(*v).end()),
             ),
         ) {
             'for_body: {

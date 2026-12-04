@@ -146,10 +146,12 @@ fn main_0() -> i32 {
         let __v: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while ConvertibleTo::<bool>::convert_value(<Ptr<u32>>::not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
-        )) {
+        while ConvertibleTo::<bool>::convert_value(
+            <Ptr<u32> as WeaklyEqualityComparableWith>::not_equal(
+                LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
+            ),
+        ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -166,10 +168,12 @@ fn main_0() -> i32 {
         let __v: Value<Vec<u64>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while ConvertibleTo::<bool>::convert_value(<Ptr<u32>>::not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
-        )) {
+        while ConvertibleTo::<bool>::convert_value(
+            <Ptr<u32> as WeaklyEqualityComparableWith>::not_equal(
+                LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
+            ),
+        ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -186,10 +190,12 @@ fn main_0() -> i32 {
         let __v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
-        while ConvertibleTo::<bool>::convert_value(<Ptr<u32>>::not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
-        )) {
+        while ConvertibleTo::<bool>::convert_value(
+            <Ptr<u32> as WeaklyEqualityComparableWith>::not_equal(
+                LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
+            ),
+        ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -207,10 +213,12 @@ fn main_0() -> i32 {
         let __v: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay().to_end()));
-        while ConvertibleTo::<bool>::convert_value(<Ptr<u32>>::not_equal(
-            LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
-        )) {
+        while ConvertibleTo::<bool>::convert_value(
+            <Ptr<u32> as WeaklyEqualityComparableWith>::not_equal(
+                LvalueRef::<Const<Ptr<u32>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<Ptr<u32>>>::bind(__last.as_pointer()),
+            ),
+        ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -234,10 +242,12 @@ fn main_0() -> i32 {
         let __v: Value<Vec<u8>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u8>> = Rc::new(RefCell::new((start).clone()));
         let __last: Value<Ptr<u8>> = Rc::new(RefCell::new(start.offset((len) as isize)));
-        while ConvertibleTo::<bool>::convert_value(<Ptr<u8>>::not_equal(
-            LvalueRef::<Const<Ptr<u8>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<u8>>>::bind(__last.as_pointer()),
-        )) {
+        while ConvertibleTo::<bool>::convert_value(
+            <Ptr<u8> as WeaklyEqualityComparableWith>::not_equal(
+                LvalueRef::<Const<Ptr<u8>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<Ptr<u8>>>::bind(__last.as_pointer()),
+            ),
+        ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -279,26 +289,7 @@ fn main_0() -> i32 {
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
         ));
-        while ConvertibleTo::<bool>::convert_value(
-            <BidirectionalIterator<(Value<i32>, Value<i32>)>>::not_equal(
-                LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                    __it.as_pointer(),
-                ),
-                LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                    __last.as_pointer(),
-                ),
-            ),
-        ) {
-            let __i = __v.borrow().len();
-            __v.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                __v.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(
-                    __it.borrow().iter_deref(),
-                ),),
-            );
-            __it.borrow_mut().iter_inc();
-        }
+        while ConvertibleTo::<bool>::convert_value(<BidirectionalIterator<(Value<i32 >, Value<i32 >) >  as WeaklyEqualityComparableWith>::not_equal( LvalueRef::<Const<BidirectionalIterator<(Value<i32 >, Value<i32 >) > >>::bind(__it.as_pointer()), LvalueRef::<Const<BidirectionalIterator<(Value<i32 >, Value<i32 >) > >>::bind(__last.as_pointer()), )) { let __i = __v.borrow().len(); __v.borrow_mut().push(ZeroInitialization::zero_init()); ConstructibleFrom::construct( __v.as_pointer().decay().offset(__i), (LvalueRef::<Const<(Value<i32 >, Value<i32 >) >>::bind(__it.borrow().iter_deref()),), ); __it.borrow_mut().iter_inc(); }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!(({ ((*v6.borrow()).len() == 3_usize) }));
@@ -330,26 +321,7 @@ fn main_0() -> i32 {
             m.as_pointer()
                 .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()),
         ));
-        while ConvertibleTo::<bool>::convert_value(
-            <BidirectionalIterator<(Value<i32>, Value<i32>)>>::not_equal(
-                LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                    __it.as_pointer(),
-                ),
-                LvalueRef::<Const<BidirectionalIterator<(Value<i32>, Value<i32>)>>>::bind(
-                    __last.as_pointer(),
-                ),
-            ),
-        ) {
-            let __i = temp_vec.borrow().len();
-            temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-            ConstructibleFrom::construct(
-                temp_vec.as_pointer().decay().offset(__i),
-                (LvalueRef::<Const<(Value<i32>, Value<i32>)>>::bind(
-                    __it.borrow().iter_deref(),
-                ),),
-            );
-            __it.borrow_mut().iter_inc();
-        }
+        while ConvertibleTo::<bool>::convert_value(<BidirectionalIterator<(Value<i32 >, Value<i32 >) >  as WeaklyEqualityComparableWith>::not_equal( LvalueRef::<Const<BidirectionalIterator<(Value<i32 >, Value<i32 >) > >>::bind(__it.as_pointer()), LvalueRef::<Const<BidirectionalIterator<(Value<i32 >, Value<i32 >) > >>::bind(__last.as_pointer()), )) { let __i = temp_vec.borrow().len(); temp_vec.borrow_mut().push(ZeroInitialization::zero_init()); ConstructibleFrom::construct( temp_vec.as_pointer().decay().offset(__i), (LvalueRef::<Const<(Value<i32 >, Value<i32 >) >>::bind(__it.borrow().iter_deref()),), ); __it.borrow_mut().iter_inc(); }
         v6.as_pointer()
             .with_mut(|v: &mut Vec<(Value<i32>, Value<i32>)>| {
                 v.splice(
@@ -372,10 +344,12 @@ fn main_0() -> i32 {
         let __v: Value<Vec<Degrees>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(ints.decay().offset((3) as isize)));
-        while ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::not_equal(
-            LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-        )) {
+        while ConvertibleTo::<bool>::convert_value(
+            <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
+                LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+            ),
+        ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(
@@ -396,10 +370,12 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<Reading>> = Rc::new(RefCell::new(readings.decay()));
         let __last: Value<Ptr<Reading>> =
             Rc::new(RefCell::new(readings.decay().offset((2) as isize)));
-        while ConvertibleTo::<bool>::convert_value(<Ptr<Reading>>::not_equal(
-            LvalueRef::<Const<Ptr<Reading>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<Reading>>>::bind(__last.as_pointer()),
-        )) {
+        while ConvertibleTo::<bool>::convert_value(
+            <Ptr<Reading> as WeaklyEqualityComparableWith>::not_equal(
+                LvalueRef::<Const<Ptr<Reading>>>::bind(__it.as_pointer()),
+                LvalueRef::<Const<Ptr<Reading>>>::bind(__last.as_pointer()),
+            ),
+        ) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
             ConstructibleFrom::construct(

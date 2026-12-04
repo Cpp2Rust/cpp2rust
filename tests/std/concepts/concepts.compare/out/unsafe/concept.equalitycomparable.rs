@@ -227,17 +227,19 @@ pub unsafe fn test_3() {
         let mut __it = (__tmp_0).clone();
         while ConvertibleToUnsafe::<bool>::convert_value(<UnsafeRandomAccessIterator<
             p1_different_types_Meters,
-        >>::not_equal(
+        > as WeaklyEqualityComparableWithUnsafe>::not_equal(
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-                &raw const __it,
+                &__it,
             ),
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-                &raw const __tmp_1,
+                &__tmp_1,
             ),
-        )) && !ConvertibleToUnsafe::<bool>::convert_value(<p1_different_types_Meters>::equal(
-            LvalueRefUnsafe::<Const<p1_different_types_Meters>>::bind(__it.iter_deref()),
-            LvalueRefUnsafe::<Const<i32>>::bind(&raw const 2),
-        )) {
+        )) && !ConvertibleToUnsafe::<bool>::convert_value(
+            <p1_different_types_Meters as WeaklyEqualityComparableWithUnsafe<i32>>::equal(
+                LvalueRefUnsafe::<Const<p1_different_types_Meters>>::bind(__it.iter_deref()),
+                LvalueRefUnsafe::<Const<i32>>::bind(&2),
+            ),
+        ) {
             __it.iter_inc();
         }
         __it
@@ -245,10 +247,10 @@ pub unsafe fn test_3() {
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         WeaklyEqualityComparableWithUnsafe::not_equal(
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-                &raw const found
+                &found
             ),
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-                &raw const lengths.end()
+                &lengths.end()
             ),
         )
     ));
@@ -256,34 +258,16 @@ pub unsafe fn test_3() {
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         WeaklyEqualityComparableWithUnsafe::equal(
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-                &raw const {
+                &{
                     let mut __tmp_2 = { lengths.begin() };
                     let mut __tmp_3 = { lengths.end() };
                     let mut __it = (__tmp_2).clone();
-                    while ConvertibleToUnsafe::<bool>::convert_value(<UnsafeRandomAccessIterator<
-                        p1_different_types_Meters,
-                    >>::not_equal(
-                        LvalueRefUnsafe::<
-                            Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>,
-                        >::bind(&raw const __it),
-                        LvalueRefUnsafe::<
-                            Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>,
-                        >::bind(&raw const __tmp_3),
-                    )) && !ConvertibleToUnsafe::<bool>::convert_value(
-                        <p1_different_types_Meters>::equal(
-                            LvalueRefUnsafe::<Const<p1_different_types_Meters>>::bind(
-                                __it.iter_deref(),
-                            ),
-                            LvalueRefUnsafe::<Const<i32>>::bind(&raw const 7),
-                        ),
-                    ) {
-                        __it.iter_inc();
-                    }
+                    while ConvertibleToUnsafe::<bool>::convert_value( <UnsafeRandomAccessIterator<p1_different_types_Meters >  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters > >>::bind(&__tmp_3 ), ), ) && !ConvertibleToUnsafe::<bool>::convert_value( <p1_different_types_Meters  as WeaklyEqualityComparableWithUnsafe<i32 >>::equal( LvalueRefUnsafe::<Const<p1_different_types_Meters >>::bind(__it.iter_deref()), LvalueRefUnsafe::<Const<i32 >>::bind(&7 ), ), ) { __it.iter_inc(); }
                     __it
                 }
             ),
             LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<p1_different_types_Meters>>>::bind(
-                &raw const lengths.end()
+                &lengths.end()
             ),
         )
     ));

@@ -39,13 +39,9 @@ unsafe fn main_0() -> i32 {
             let mut __bytes: Vec<u8> = Vec::new();
             while ConvertibleToUnsafe::<bool>::convert_value(<UnsafeRandomAccessIterator<
                 libc::c_char,
-            >>::not_equal(
-                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<libc::c_char>>>::bind(
-                    &raw const __it,
-                ),
-                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<libc::c_char>>>::bind(
-                    &raw const __tmp_1,
-                ),
+            > as WeaklyEqualityComparableWithUnsafe>::not_equal(
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<libc::c_char>>>::bind(&__it),
+                LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<libc::c_char>>>::bind(&__tmp_1),
             )) {
                 __bytes.push(*__it.iter_deref() as u8);
                 __it.iter_inc();

@@ -61,15 +61,17 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_10.iter_at(__x) as *const i32;
             let __b = __tmp_10.iter_at(__y) as *const i32;
-            if ConvertibleToUnsafe::<bool>::convert_value(<i32>::less(
+            if ConvertibleToUnsafe::<bool>::convert_value(<i32 as LessThanComparableUnsafe>::less(
                 LvalueRefUnsafe::<Const<i32>>::bind(__a),
                 LvalueRefUnsafe::<Const<i32>>::bind(__b),
             )) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(<i32>::less(
-                LvalueRefUnsafe::<Const<i32>>::bind(__b),
-                LvalueRefUnsafe::<Const<i32>>::bind(__a),
-            )) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(
+                <i32 as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<i32>>::bind(__b),
+                    LvalueRefUnsafe::<Const<i32>>::bind(__a),
+                ),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal

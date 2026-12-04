@@ -571,15 +571,17 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const X;
             let __b = __tmp_0.iter_at(__y) as *const X;
-            if ConvertibleToUnsafe::<bool>::convert_value(<X>::less(
+            if ConvertibleToUnsafe::<bool>::convert_value(<X as LessThanComparableUnsafe>::less(
                 LvalueRefUnsafe::<Const<X>>::bind(__a),
                 LvalueRefUnsafe::<Const<X>>::bind(__b),
             )) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(<X>::less(
-                LvalueRefUnsafe::<Const<X>>::bind(__b),
-                LvalueRefUnsafe::<Const<X>>::bind(__a),
-            )) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(
+                <X as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<X>>::bind(__b),
+                    LvalueRefUnsafe::<Const<X>>::bind(__a),
+                ),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -613,15 +615,19 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_1.iter_at(__x) as *const Mixed;
             let __b = __tmp_1.iter_at(__y) as *const Mixed;
-            if ConvertibleToUnsafe::<bool>::convert_value(<Mixed>::less(
-                LvalueRefUnsafe::<Const<Mixed>>::bind(__a),
-                LvalueRefUnsafe::<Const<Mixed>>::bind(__b),
-            )) {
+            if ConvertibleToUnsafe::<bool>::convert_value(
+                <Mixed as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<Mixed>>::bind(__a),
+                    LvalueRefUnsafe::<Const<Mixed>>::bind(__b),
+                ),
+            ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(<Mixed>::less(
-                LvalueRefUnsafe::<Const<Mixed>>::bind(__b),
-                LvalueRefUnsafe::<Const<Mixed>>::bind(__a),
-            )) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(
+                <Mixed as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<Mixed>>::bind(__b),
+                    LvalueRefUnsafe::<Const<Mixed>>::bind(__a),
+                ),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -680,15 +686,19 @@ unsafe fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_2.iter_at(__x) as *const Boolish;
             let __b = __tmp_2.iter_at(__y) as *const Boolish;
-            if ConvertibleToUnsafe::<bool>::convert_value(<Boolish>::less(
-                LvalueRefUnsafe::<Const<Boolish>>::bind(__a),
-                LvalueRefUnsafe::<Const<Boolish>>::bind(__b),
-            )) {
+            if ConvertibleToUnsafe::<bool>::convert_value(
+                <Boolish as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<Boolish>>::bind(__a),
+                    LvalueRefUnsafe::<Const<Boolish>>::bind(__b),
+                ),
+            ) {
                 std::cmp::Ordering::Less
-            } else if ConvertibleToUnsafe::<bool>::convert_value(<Boolish>::less(
-                LvalueRefUnsafe::<Const<Boolish>>::bind(__b),
-                LvalueRefUnsafe::<Const<Boolish>>::bind(__a),
-            )) {
+            } else if ConvertibleToUnsafe::<bool>::convert_value(
+                <Boolish as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<Boolish>>::bind(__b),
+                    LvalueRefUnsafe::<Const<Boolish>>::bind(__a),
+                ),
+            ) {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
@@ -718,13 +728,17 @@ unsafe fn main_0() -> i32 {
         (({
             let mut __tmp_3 = { ris.as_mut_ptr().offset((2) as isize) };
             let mut __it = ris.as_mut_ptr();
-            while ConvertibleToUnsafe::<bool>::convert_value(<*mut RefInt>::not_equal(
-                LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&raw const __it),
-                LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&raw const __tmp_3),
-            )) && !ConvertibleToUnsafe::<bool>::convert_value(<RefInt>::equal(
-                LvalueRefUnsafe::<Const<RefInt>>::bind(__it.iter_deref()),
-                LvalueRefUnsafe::<Const<RefInt>>::bind(&raw const ri2),
-            )) {
+            while ConvertibleToUnsafe::<bool>::convert_value(
+                <*mut RefInt as WeaklyEqualityComparableWithUnsafe>::not_equal(
+                    LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__it),
+                    LvalueRefUnsafe::<Const<*mut RefInt>>::bind(&__tmp_3),
+                ),
+            ) && !ConvertibleToUnsafe::<bool>::convert_value(
+                <RefInt as WeaklyEqualityComparableWithUnsafe<RefInt>>::equal(
+                    LvalueRefUnsafe::<Const<RefInt>>::bind(__it.iter_deref()),
+                    LvalueRefUnsafe::<Const<RefInt>>::bind(&ri2),
+                ),
+            ) {
                 __it.iter_inc();
             }
             __it

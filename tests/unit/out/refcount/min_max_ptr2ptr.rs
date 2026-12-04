@@ -17,7 +17,7 @@ fn main_0() -> i32 {
     let pb: Value<Ptr<i32>> = Rc::new(RefCell::new((b.as_pointer())));
     let mut ppa: Ptr<Ptr<i32>> = (pa.as_pointer());
     let mut ppb: Ptr<Ptr<i32>> = (pb.as_pointer());
-    let mut r1: i32 = (if ConvertibleTo::<bool>::convert_value(<i32>::less(
+    let mut r1: i32 = (if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
         LvalueRef::<Const<i32>>::bind((ppa.read()).clone()),
         LvalueRef::<Const<i32>>::bind((ppb.read()).clone()),
     )) {
@@ -26,7 +26,7 @@ fn main_0() -> i32 {
         (ppa.read())
     }
     .read());
-    let mut r2: i32 = (if ConvertibleTo::<bool>::convert_value(<i32>::less(
+    let mut r2: i32 = (if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
         LvalueRef::<Const<i32>>::bind((ppb.read()).clone()),
         LvalueRef::<Const<i32>>::bind((ppa.read()).clone()),
     )) {
@@ -42,7 +42,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::less(
+                (if ConvertibleTo::<bool>::convert_value(<Ptr<i32> as LessThanComparable>::less(
                     LvalueRef::<Const<Ptr<i32>>>::bind(high.as_pointer().clone()),
                     LvalueRef::<Const<Ptr<i32>>>::bind(low.as_pointer().clone()),
                 )) {
@@ -57,7 +57,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::less(
+                (if ConvertibleTo::<bool>::convert_value(<Ptr<i32> as LessThanComparable>::less(
                     LvalueRef::<Const<Ptr<i32>>>::bind(low.as_pointer().clone()),
                     LvalueRef::<Const<Ptr<i32>>>::bind(high.as_pointer().clone()),
                 )) {
@@ -72,7 +72,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::less(
+                (if ConvertibleTo::<bool>::convert_value(<Ptr<i32> as LessThanComparable>::less(
                     LvalueRef::<Const<Ptr<i32>>>::bind(low.as_pointer().clone()),
                     LvalueRef::<Const<Ptr<i32>>>::bind(high.as_pointer().clone()),
                 )) {
@@ -87,7 +87,7 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::less(
+                (if ConvertibleTo::<bool>::convert_value(<Ptr<i32> as LessThanComparable>::less(
                     LvalueRef::<Const<Ptr<i32>>>::bind(high.as_pointer().clone()),
                     LvalueRef::<Const<Ptr<i32>>>::bind(low.as_pointer().clone()),
                 )) {

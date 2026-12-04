@@ -565,7 +565,7 @@ pub unsafe fn test_2() {
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
             if ConvertibleToUnsafe::<bool>::convert_value(
-                <weak_ordering_from_user_operator_Fraction>::less(
+                <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::less(
                     LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__a),
                     LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__b),
                 ),
@@ -583,7 +583,7 @@ pub unsafe fn test_2() {
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
             if ConvertibleToUnsafe::<bool>::convert_value(
-                <weak_ordering_from_user_operator_Fraction>::less(
+                <weak_ordering_from_user_operator_Fraction as LessThanComparableUnsafe>::less(
                     LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__b),
                     LvalueRefUnsafe::<Const<weak_ordering_from_user_operator_Fraction>>::bind(__a),
                 ),

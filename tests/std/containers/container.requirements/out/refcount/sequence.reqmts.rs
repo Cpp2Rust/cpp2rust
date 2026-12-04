@@ -124,7 +124,7 @@ pub fn test_0() {
             Rc::new(RefCell::new(ratios.decay().offset((2) as isize)));
         while ConvertibleTo::<bool>::convert_value(<Ptr<
             p38_insert_range_by_conversion_function_Ratio,
-        >>::not_equal(
+        > as WeaklyEqualityComparableWith>::not_equal(
             LvalueRef::<Const<Ptr<p38_insert_range_by_conversion_function_Ratio>>>::bind(
                 __it.as_pointer(),
             ),
@@ -198,7 +198,7 @@ pub fn test_1() {
             Rc::new(RefCell::new(levels.decay().offset((2) as isize)));
         while ConvertibleTo::<bool>::convert_value(<Ptr<
             p38_insert_range_best_conversion_function_Level,
-        >>::not_equal(
+        > as WeaklyEqualityComparableWith>::not_equal(
             LvalueRef::<Const<Ptr<p38_insert_range_best_conversion_function_Level>>>::bind(
                 __it.as_pointer(),
             ),

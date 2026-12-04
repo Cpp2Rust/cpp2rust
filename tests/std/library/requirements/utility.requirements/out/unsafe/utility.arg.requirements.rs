@@ -56,10 +56,12 @@ pub unsafe fn test_1() {
         (((*{
             let __a: *const _ = &mut old_version;
             let __b: *const _ = &mut new_version;
-            if ConvertibleToUnsafe::<bool>::convert_value(<table29_member_operator_Version>::less(
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
-            )) {
+            if ConvertibleToUnsafe::<bool>::convert_value(
+                <table29_member_operator_Version as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
+                    LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
+                ),
+            ) {
                 __b
             } else {
                 __a
@@ -72,10 +74,12 @@ pub unsafe fn test_1() {
         (((*{
             let __a: *const _ = &mut old_version;
             let __b: *const _ = &mut new_version;
-            if ConvertibleToUnsafe::<bool>::convert_value(<table29_member_operator_Version>::less(
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
-            )) {
+            if ConvertibleToUnsafe::<bool>::convert_value(
+                <table29_member_operator_Version as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
+                    LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
+                ),
+            ) {
                 __b
             } else {
                 __a
@@ -97,13 +101,15 @@ pub unsafe fn test_1() {
         __order.sort_by(|&__x, &__y| {
             let __a = __tmp_0.iter_at(__x) as *const table29_member_operator_Version;
             let __b = __tmp_0.iter_at(__y) as *const table29_member_operator_Version;
-            if ConvertibleToUnsafe::<bool>::convert_value(<table29_member_operator_Version>::less(
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
-                LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
-            )) {
+            if ConvertibleToUnsafe::<bool>::convert_value(
+                <table29_member_operator_Version as LessThanComparableUnsafe>::less(
+                    LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
+                    LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
+                ),
+            ) {
                 std::cmp::Ordering::Less
             } else if ConvertibleToUnsafe::<bool>::convert_value(
-                <table29_member_operator_Version>::less(
+                <table29_member_operator_Version as LessThanComparableUnsafe>::less(
                     LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__b),
                     LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(__a),
                 ),
@@ -124,54 +130,7 @@ pub unsafe fn test_1() {
     assert!(((versions[(0_usize)].major) == (1)) && ((versions[(0_usize)].minor) == (9)));
     assert!(((versions[(1_usize)].major) == (2)) && ((versions[(1_usize)].minor) == (0)));
     assert!(((versions[(2_usize)].major) == (2)) && ((versions[(2_usize)].minor) == (1)));
-    assert!(
-        (((*{
-            let mut __tmp_1 = { versions.begin() };
-            let mut __tmp_2 = { versions.end() };
-            let mut __best = __tmp_1.clone();
-            if ConvertibleToUnsafe::<bool>::convert_value(
-                <UnsafeRandomAccessIterator<table29_member_operator_Version>>::not_equal(
-                    LvalueRefUnsafe::<
-                        Const<UnsafeRandomAccessIterator<table29_member_operator_Version>>,
-                    >::bind(&raw const __tmp_1),
-                    LvalueRefUnsafe::<
-                        Const<UnsafeRandomAccessIterator<table29_member_operator_Version>>,
-                    >::bind(&raw const __tmp_2),
-                ),
-            ) {
-                let mut __it = (__tmp_1).clone();
-                __it.iter_inc();
-                while ConvertibleToUnsafe::<bool>::convert_value(<UnsafeRandomAccessIterator<
-                    table29_member_operator_Version,
-                >>::not_equal(
-                    LvalueRefUnsafe::<
-                        Const<UnsafeRandomAccessIterator<table29_member_operator_Version>>,
-                    >::bind(&raw const __it),
-                    LvalueRefUnsafe::<
-                        Const<UnsafeRandomAccessIterator<table29_member_operator_Version>>,
-                    >::bind(&raw const __tmp_2),
-                )) {
-                    if ConvertibleToUnsafe::<bool>::convert_value(
-                        <table29_member_operator_Version>::less(
-                            LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(
-                                __best.iter_deref(),
-                            ),
-                            LvalueRefUnsafe::<Const<table29_member_operator_Version>>::bind(
-                                __it.iter_deref(),
-                            ),
-                        ),
-                    ) {
-                        __best = __it.clone();
-                    }
-                    __it.iter_inc();
-                }
-            }
-            __best
-        }
-        .iter_deref())
-        .minor)
-            == (1))
-    );
+    assert!(( ( ( * { let mut __tmp_1 = { versions .begin()  };let mut __tmp_2 = { versions .end()  }; let mut __best = __tmp_1 .clone(); if ConvertibleToUnsafe::<bool>::convert_value( <UnsafeRandomAccessIterator<table29_member_operator_Version >  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_1 ), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_2 ), ), ) { let mut __it = (__tmp_1 ).clone(); __it.iter_inc(); while ConvertibleToUnsafe::<bool>::convert_value( <UnsafeRandomAccessIterator<table29_member_operator_Version >  as WeaklyEqualityComparableWithUnsafe>::not_equal( LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__it), LvalueRefUnsafe::<Const<UnsafeRandomAccessIterator<table29_member_operator_Version > >>::bind(&__tmp_2 ), ), ) { if ConvertibleToUnsafe::<bool>::convert_value(<table29_member_operator_Version  as LessThanComparableUnsafe>::less( LvalueRefUnsafe::<Const<table29_member_operator_Version >>::bind(__best.iter_deref()), LvalueRefUnsafe::<Const<table29_member_operator_Version >>::bind(__it.iter_deref()), )) { __best = __it.clone(); } __it.iter_inc(); } } __best } .iter_deref() ) . minor ) == ( 1 ) ) );
     let mut downloads: UnsafeMap<
         table29_member_operator_Version,
         (table29_member_operator_Version, i32),
@@ -363,7 +322,7 @@ pub unsafe fn test_3() {
                 let __a: *const _ = (&mut __tmp_3);
                 let __b: *const _ = (&mut __tmp_4);
                 if ConvertibleToUnsafe::<bool>::convert_value(
-                    <table29_other_operator_shapes_Weight>::less(
+                    <table29_other_operator_shapes_Weight as LessThanComparableUnsafe>::less(
                         LvalueRefUnsafe::<Const<table29_other_operator_shapes_Weight>>::bind(__a),
                         LvalueRefUnsafe::<Const<table29_other_operator_shapes_Weight>>::bind(__b),
                     ),
@@ -386,7 +345,7 @@ pub unsafe fn test_3() {
                 let __a: *const _ = (&mut __tmp_5);
                 let __b: *const _ = (&mut __tmp_6);
                 if ConvertibleToUnsafe::<bool>::convert_value(
-                    <table29_other_operator_shapes_Height>::less(
+                    <table29_other_operator_shapes_Height as LessThanComparableUnsafe>::less(
                         LvalueRefUnsafe::<Const<table29_other_operator_shapes_Height>>::bind(__b),
                         LvalueRefUnsafe::<Const<table29_other_operator_shapes_Height>>::bind(__a),
                     ),
@@ -409,7 +368,7 @@ pub unsafe fn test_3() {
                 let __a: *const _ = (&mut __tmp_7);
                 let __b: *const _ = (&mut __tmp_8);
                 if ConvertibleToUnsafe::<bool>::convert_value(
-                    <table29_other_operator_shapes_Depth>::less(
+                    <table29_other_operator_shapes_Depth as LessThanComparableUnsafe>::less(
                         LvalueRefUnsafe::<Const<table29_other_operator_shapes_Depth>>::bind(__a),
                         LvalueRefUnsafe::<Const<table29_other_operator_shapes_Depth>>::bind(__b),
                     ),
@@ -469,52 +428,38 @@ pub unsafe fn test_4() {
         ((pairs_spec_p3_members_order_pairs_Rank { value: 2 }), 5);
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::less(
+            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&low),
+            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&high),
+        )
+    ));
+    assert!(ConvertibleToUnsafe::<bool>::convert_value(
+        <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::less(
+            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&high),
             LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const low
-            ),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const high
+                &high_later
             ),
         )
     ));
     assert!(ConvertibleToUnsafe::<bool>::convert_value(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::less(
+            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&low),
             LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const high
-            ),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const high_later
-            ),
-        )
-    ));
-    assert!(ConvertibleToUnsafe::<bool>::convert_value(
-        <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::less(
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const low
-            ),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const high_later
+                &high_later
             ),
         )
     ));
     assert!(!ConvertibleToUnsafe::<bool>::convert_value(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::less(
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const high
-            ),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const low
-            ),
+            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&high),
+            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&low),
         )
     ));
     assert!(!ConvertibleToUnsafe::<bool>::convert_value(
         <(pairs_spec_p3_members_order_pairs_Rank, i32) as LessThanComparableUnsafe>::less(
             LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const high_later
+                &high_later
             ),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const high
-            ),
+            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&high),
         )
     ));
     assert!(
@@ -522,12 +467,8 @@ pub unsafe fn test_4() {
             pairs_spec_p3_members_order_pairs_Rank,
             i32
         ) as LessThanComparableUnsafe>::less(
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const high
-            ),
-            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(
-                &raw const low
-            ),
+            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&high),
+            LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(&low),
         )))
     );
     assert!(
@@ -537,7 +478,7 @@ pub unsafe fn test_4() {
             if ConvertibleToUnsafe::<bool>::convert_value(<(
                 pairs_spec_p3_members_order_pairs_Rank,
                 i32,
-            )>::less(
+            ) as LessThanComparableUnsafe>::less(
                 LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(__a),
                 LvalueRefUnsafe::<Const<(pairs_spec_p3_members_order_pairs_Rank, i32)>>::bind(__b),
             )) {

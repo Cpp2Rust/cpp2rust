@@ -626,13 +626,17 @@ fn main_0() -> i32 {
             let __it: Value<Ptr<RefInt>> = Rc::new(RefCell::new(ris.decay()));
             let __last: Value<Ptr<RefInt>> =
                 Rc::new(RefCell::new(ris.decay().offset((2) as isize)));
-            while ConvertibleTo::<bool>::convert_value(<Ptr<RefInt>>::not_equal(
-                LvalueRef::<Const<Ptr<RefInt>>>::bind(__it.as_pointer()),
-                LvalueRef::<Const<Ptr<RefInt>>>::bind(__last.as_pointer()),
-            )) && !ConvertibleTo::<bool>::convert_value(<RefInt>::equal(
-                LvalueRef::<Const<RefInt>>::bind(__it.borrow().iter_deref()),
-                LvalueRef::<Const<RefInt>>::bind(ri2.as_pointer().clone()),
-            )) {
+            while ConvertibleTo::<bool>::convert_value(
+                <Ptr<RefInt> as WeaklyEqualityComparableWith>::not_equal(
+                    LvalueRef::<Const<Ptr<RefInt>>>::bind(__it.as_pointer()),
+                    LvalueRef::<Const<Ptr<RefInt>>>::bind(__last.as_pointer()),
+                ),
+            ) && !ConvertibleTo::<bool>::convert_value(
+                <RefInt as WeaklyEqualityComparableWith<RefInt>>::equal(
+                    LvalueRef::<Const<RefInt>>::bind(__it.borrow().iter_deref()),
+                    LvalueRef::<Const<RefInt>>::bind(ri2.as_pointer().clone()),
+                ),
+            ) {
                 __it.borrow_mut().iter_inc();
             }
             __it.borrow().clone()

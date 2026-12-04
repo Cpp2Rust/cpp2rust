@@ -243,7 +243,7 @@ pub fn test_3() {
                     Rc::new(RefCell::new(lengths.decay().end()));
                 while ConvertibleTo::<bool>::convert_value(<RandomAccessIterator<
                     p1_different_types_Meters,
-                >>::not_equal(
+                > as WeaklyEqualityComparableWith>::not_equal(
                     LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
                         __it.as_pointer(),
                     ),
@@ -251,7 +251,7 @@ pub fn test_3() {
                         __last.as_pointer(),
                     ),
                 )) && !ConvertibleTo::<bool>::convert_value(
-                    <p1_different_types_Meters>::equal(
+                    <p1_different_types_Meters as WeaklyEqualityComparableWith<i32>>::equal(
                         LvalueRef::<Const<p1_different_types_Meters>>::bind(
                             __it.borrow().iter_deref(),
                         ),
@@ -286,7 +286,7 @@ pub fn test_3() {
                         Rc::new(RefCell::new(lengths.decay().end()));
                     while ConvertibleTo::<bool>::convert_value(<RandomAccessIterator<
                         p1_different_types_Meters,
-                    >>::not_equal(
+                    > as WeaklyEqualityComparableWith>::not_equal(
                         LvalueRef::<Const<RandomAccessIterator<p1_different_types_Meters>>>::bind(
                             __it.as_pointer(),
                         ),
@@ -294,7 +294,7 @@ pub fn test_3() {
                             __last.as_pointer(),
                         ),
                     )) && !ConvertibleTo::<bool>::convert_value(
-                        <p1_different_types_Meters>::equal(
+                        <p1_different_types_Meters as WeaklyEqualityComparableWith<i32>>::equal(
                             LvalueRef::<Const<p1_different_types_Meters>>::bind(
                                 __it.borrow().iter_deref(),
                             ),

@@ -78,7 +78,7 @@ fn main_0() -> i32 {
     let x4: Value<i32> = Rc::new(RefCell::new(20));
     let mut p1: Ptr<i32> = (x1.as_pointer());
     let mut p2: Ptr<i32> = (x2.as_pointer());
-    let mut r1: i32 = (if ConvertibleTo::<bool>::convert_value(<i32>::less(
+    let mut r1: i32 = (if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
         LvalueRef::<Const<i32>>::bind(x1.as_pointer().clone()),
         LvalueRef::<Const<i32>>::bind(x2.as_pointer().clone()),
     )) {
@@ -87,7 +87,7 @@ fn main_0() -> i32 {
         x1.as_pointer()
     }
     .read());
-    let mut r2: i32 = (if ConvertibleTo::<bool>::convert_value(<i32>::less(
+    let mut r2: i32 = (if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
         LvalueRef::<Const<i32>>::bind(x4.as_pointer().clone()),
         LvalueRef::<Const<i32>>::bind(x3.as_pointer().clone()),
     )) {
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
         x3.as_pointer()
     }
     .read());
-    let mut r3: i32 = (if ConvertibleTo::<bool>::convert_value(<i32>::less(
+    let mut r3: i32 = (if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
         LvalueRef::<Const<i32>>::bind((p1).clone().clone()),
         LvalueRef::<Const<i32>>::bind(x2.as_pointer().clone()),
     )) {
@@ -105,7 +105,7 @@ fn main_0() -> i32 {
         (p1).clone()
     }
     .read());
-    let mut r4: i32 = (if ConvertibleTo::<bool>::convert_value(<i32>::less(
+    let mut r4: i32 = (if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
         LvalueRef::<Const<i32>>::bind(x3.as_pointer().clone()),
         LvalueRef::<Const<i32>>::bind((p2).clone().clone()),
     )) {
@@ -117,7 +117,7 @@ fn main_0() -> i32 {
     let mut r5: i32 = {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(30));
         let __tmp_1: Value<i32> = Rc::new(RefCell::new(40));
-        (if ConvertibleTo::<bool>::convert_value(<i32>::less(
+        (if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
             LvalueRef::<Const<i32>>::bind(__tmp_0.as_pointer().clone()),
             LvalueRef::<Const<i32>>::bind(__tmp_1.as_pointer().clone()),
         )) {
@@ -133,16 +133,20 @@ fn main_0() -> i32 {
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(values.decay().offset((4) as isize)));
         let mut __best = __it.borrow().clone();
-        if ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::not_equal(
-            LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
-            LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-        )) {
-            __it.borrow_mut().iter_inc();
-            while ConvertibleTo::<bool>::convert_value(<Ptr<i32>>::not_equal(
+        if ConvertibleTo::<bool>::convert_value(
+            <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
                 LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
                 LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
-            )) {
-                if ConvertibleTo::<bool>::convert_value(<i32>::less(
+            ),
+        ) {
+            __it.borrow_mut().iter_inc();
+            while ConvertibleTo::<bool>::convert_value(
+                <Ptr<i32> as WeaklyEqualityComparableWith>::not_equal(
+                    LvalueRef::<Const<Ptr<i32>>>::bind(__it.as_pointer()),
+                    LvalueRef::<Const<Ptr<i32>>>::bind(__last.as_pointer()),
+                ),
+            ) {
+                if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
                     LvalueRef::<Const<i32>>::bind(__best.iter_deref()),
                     LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),
                 )) {
@@ -157,7 +161,7 @@ fn main_0() -> i32 {
     assert!(
         ((match (({ pick_3(0,) }), ({ pick_3(1,) }),) {
             (__tmp_2, __tmp_3) => {
-                if ConvertibleTo::<bool>::convert_value(<i32>::less(
+                if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
                     LvalueRef::<Const<i32>>::bind((__tmp_2).clone().clone()),
                     LvalueRef::<Const<i32>>::bind((__tmp_3).clone().clone()),
                 )) {
@@ -174,7 +178,7 @@ fn main_0() -> i32 {
     assert!(
         ((match (({ pick_3(1,) }), ({ pick_3(0,) }),) {
             (__tmp_4, __tmp_5) => {
-                if ConvertibleTo::<bool>::convert_value(<i32>::less(
+                if ConvertibleTo::<bool>::convert_value(<i32 as LessThanComparable>::less(
                     LvalueRef::<Const<i32>>::bind((__tmp_5).clone().clone()),
                     LvalueRef::<Const<i32>>::bind((__tmp_4).clone().clone()),
                 )) {
@@ -204,7 +208,7 @@ fn main_0() -> i32 {
                 },
             ) {
                 (__tmp_6, __tmp_8) => {
-                    if ConvertibleTo::<bool>::convert_value(<Bag>::less(
+                    if ConvertibleTo::<bool>::convert_value(<Bag as LessThanComparable>::less(
                         LvalueRef::<Const<Bag>>::bind((__tmp_6).clone().clone()),
                         LvalueRef::<Const<Bag>>::bind((__tmp_8).clone().clone()),
                     )) {
@@ -230,7 +234,7 @@ fn main_0() -> i32 {
                 },
             ) {
                 (__tmp_10, __tmp_12) => {
-                    if ConvertibleTo::<bool>::convert_value(<Bag>::less(
+                    if ConvertibleTo::<bool>::convert_value(<Bag as LessThanComparable>::less(
                         LvalueRef::<Const<Bag>>::bind((__tmp_12).clone().clone()),
                         LvalueRef::<Const<Bag>>::bind((__tmp_10).clone().clone()),
                     )) {
@@ -254,10 +258,12 @@ fn main_0() -> i32 {
                     let __tmp_15: Value<u64> = Rc::new(RefCell::new((largest as u64)));
                     (match (Rc::new(RefCell::new((({ size_of_2(i) }) as u64))).as_pointer(),) {
                         (__tmp_14,) => {
-                            if ConvertibleTo::<bool>::convert_value(<u64>::less(
-                                LvalueRef::<Const<u64>>::bind(__tmp_15.as_pointer().clone()),
-                                LvalueRef::<Const<u64>>::bind((__tmp_14).clone().clone()),
-                            )) {
+                            if ConvertibleTo::<bool>::convert_value(
+                                <u64 as LessThanComparable>::less(
+                                    LvalueRef::<Const<u64>>::bind(__tmp_15.as_pointer().clone()),
+                                    LvalueRef::<Const<u64>>::bind((__tmp_14).clone().clone()),
+                                ),
+                            ) {
                                 (__tmp_14).clone()
                             } else {
                                 __tmp_15.as_pointer()
