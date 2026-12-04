@@ -385,6 +385,13 @@ impl<'a> FragmentCtx<'a> {
             return None;
         }
         let segment = path.segment()?;
+        if segment
+            .syntax()
+            .descendants_with_tokens()
+            .any(|element| element.kind() == SyntaxKind::AS_KW)
+        {
+            return None;
+        }
         let name = match segment.name_ref() {
             Some(name_ref) => name_ref.text().to_string(),
             None => segment
