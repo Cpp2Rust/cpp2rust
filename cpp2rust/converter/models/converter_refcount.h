@@ -52,17 +52,6 @@ public:
 
   const char *CharRustType() const override { return "i8"; }
 
-  std::string GetComparisonArg(const clang::ParmVarDecl *param,
-                               const clang::CXXRecordDecl *decl,
-                               std::string_view value) override;
-
-  std::string GetComparisonResultReceiver(const clang::CXXMethodDecl *method,
-                                          bool returns_ref,
-                                          std::string_view result) override;
-
-  std::string GetComparisonReceiver(const clang::CXXMethodDecl *method,
-                                    std::string_view lhs) override;
-
   std::string
   GetComparisonTraitSignature(const RecordTrait &trait, std::string_view lhs,
                               std::string_view rhs,

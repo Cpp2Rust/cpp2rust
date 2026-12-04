@@ -788,14 +788,25 @@ static bool TakesConstReferenceOperands(const clang::FunctionDecl *fn) {
 }
 
 const clang::FunctionDecl *
-GetDerivingThreeWayOperator(clang::ASTContext &ctx,
-                            const clang::CXXRecordDecl *record) {
+GetThreeWayOperator(clang::ASTContext &ctx,
+                    const clang::CXXRecordDecl *record) {
   clang::QualType type = ctx.getCanonicalTagType(record);
   auto *cmp = FindComparisonOperator(ctx, type, type, clang::OO_Spaceship);
   if (!cmp || !ctx.CompCategories.lookupInfoForType(cmp->getReturnType()) ||
       !TakesConstReferenceOperands(cmp)) {
     return nullptr;
   }
+  return cmp;
+}
+
+const clang::FunctionDecl *
+GetDerivingThreeWayOperator(clang::ASTContext &ctx,
+                            const clang::CXXRecordDecl *record) {
+  auto *cmp = GetThreeWayOperator(ctx, record);
+  if (!cmp) {
+    return nullptr;
+  }
+  clang::QualType type = ctx.getCanonicalTagType(record);
   for (auto op :
        {clang::OO_Greater, clang::OO_LessEqual, clang::OO_GreaterEqual}) {
     if (FindComparisonOperator(ctx, type, type, op)) {

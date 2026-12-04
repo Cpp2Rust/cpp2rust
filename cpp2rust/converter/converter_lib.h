@@ -259,6 +259,10 @@ bool IsPartiallyOrdered(clang::ASTContext &ctx,
                         const clang::CXXRecordDecl *record);
 
 const clang::FunctionDecl *
+GetThreeWayOperator(clang::ASTContext &ctx,
+                    const clang::CXXRecordDecl *record);
+
+const clang::FunctionDecl *
 GetDerivingThreeWayOperator(clang::ASTContext &ctx,
                             const clang::CXXRecordDecl *record);
 

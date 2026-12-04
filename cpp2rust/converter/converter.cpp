@@ -1161,7 +1161,7 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
     ConvertCXXRecordMethods(cxx);
     ConvertVirtualMethods(cxx);
-    AddOrdTrait(cxx);
+    ConvertPartiallyOrderedWithImpl(cxx);
     DeclareRecordTraits(cxx);
     AddAssignmentTraits(cxx);
   }
@@ -1300,24 +1300,26 @@ std::string Converter::DestroyMembers(const clang::CXXRecordDecl *decl) {
 void Converter::EmitDerives(const clang::RecordDecl *decl) {
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
   auto *three_way = cxx ? GetDerivingThreeWayOperator(ctx_, cxx) : nullptr;
+  const clang::FunctionDecl *less_three_way = nullptr;
+  if (cxx) {
+    clang::QualType type = ctx_.getCanonicalTagType(cxx);
+    if (!FindComparisonOperator(ctx_, type, type, clang::OO_Less)) {
+      less_three_way = GetThreeWayOperator(ctx_, cxx);
+    }
+  }
   StrCat("#[derive(");
   for (auto *attr : GetStructAttributes(decl)) {
     StrCat(attr, ',');
+  }
+  if (less_three_way) {
+    StrCat(GetCopyOrMoveTraitName(kLessThanComparable), ',');
   }
   if (three_way) {
     StrCat(GetCopyOrMoveTraitName(kPartiallyOrderedWith), ',');
   }
   StrCat(")]");
-  if (auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(three_way)) {
-    StrCat(std::format("#[three_way({}::{})]", GetUFCSName(method),
-                       GetMethodName(method)));
-  } else if (auto *trait =
-                 three_way ? GetComparisonTrait(three_way) : nullptr) {
-    StrCat(std::format("#[three_way({}::{})]", GetCopyOrMoveTraitName(*trait),
-                       trait->method));
-  } else if (three_way) {
-    StrCat(std::format("#[three_way({})]",
-                       GetNamedDeclAsString(three_way->getCanonicalDecl())));
+  if (auto *cmp = three_way ? three_way : less_three_way) {
+    StrCat(std::format("#[three_way({})]", GetThreeWayPath(cmp)));
   }
   if (auto methods = GetDerivedCopyOrMoves(decl); !methods.empty()) {
     StrCat("#[memberwise(");
@@ -1326,6 +1328,17 @@ void Converter::EmitDerives(const clang::RecordDecl *decl) {
     }
     StrCat(")]");
   }
+}
+
+std::string Converter::GetThreeWayPath(const clang::FunctionDecl *cmp) {
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(cmp)) {
+    return std::format("{}::{}", GetUFCSName(method), GetMethodName(method));
+  }
+  if (auto *trait = GetComparisonTrait(cmp)) {
+    return std::format("{}::{}", GetCopyOrMoveTraitName(*trait),
+                       trait->method);
+  }
+  return GetNamedDeclAsString(cmp->getCanonicalDecl());
 }
 
 void Converter::EmitReprC(clang::RecordDecl *decl) {
@@ -5998,110 +6011,6 @@ bool Converter::ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl) {
   return emitted;
 }
 
-std::string Converter::GetComparisonCall(const clang::FunctionDecl *op,
-                                         const clang::CXXRecordDecl *decl,
-                                         std::string_view lhs,
-                                         std::string_view rhs) {
-  if (const auto *method = clang::dyn_cast<clang::CXXMethodDecl>(op)) {
-    return std::format("{}::{}({}, {})", GetUFCSName(method),
-                       GetMethodName(method),
-                       GetComparisonReceiver(method, lhs),
-                       GetComparisonArg(op->getParamDecl(0), decl, rhs));
-  }
-  if (auto *trait = GetComparisonTrait(op)) {
-    return std::format("{}::{}({}, {})", GetCopyOrMoveTraitName(*trait),
-                       trait->method, lhs,
-                       GetComparisonArg(op->getParamDecl(1), decl, rhs));
-  }
-  return std::format("{}({}, {})", GetNamedDeclAsString(op->getCanonicalDecl()),
-                     GetComparisonArg(op->getParamDecl(0), decl, lhs),
-                     GetComparisonArg(op->getParamDecl(1), decl, rhs));
-}
-
-std::string Converter::GetComparisonBool(const clang::FunctionDecl *op,
-                                         const clang::CXXRecordDecl *decl,
-                                         std::string_view lhs,
-                                         std::string_view rhs) {
-  auto call = GetComparisonCall(op, decl, lhs, rhs);
-  auto ret = op->getReturnType();
-  if (ret->isBooleanType()) {
-    return call;
-  }
-  if (ret->isIntegerType()) {
-    return std::format("(({}) != 0)", call);
-  }
-  bool returns_ref = ret->isReferenceType();
-  const auto *record = ret.getNonReferenceType()->getAsCXXRecordDecl();
-  assert(record && "unsupported comparison operator return type");
-  for (const auto *found : record->getVisibleConversionFunctions()) {
-    const auto *conversion = clang::dyn_cast<clang::CXXConversionDecl>(found);
-    if (conversion && conversion->getConversionType()->isBooleanType()) {
-      return std::format(
-          "{{ let __cmp = {}; {}::{}({}) }}", call, GetUFCSName(conversion),
-          GetMethodName(conversion),
-          GetComparisonResultReceiver(conversion, returns_ref, "__cmp"));
-    }
-  }
-  assert(0 && "comparison operator result has no conversion to bool");
-  return call;
-}
-
-std::string Converter::GetComparisonArg(const clang::ParmVarDecl *param,
-                                        const clang::CXXRecordDecl *,
-                                        std::string_view value) {
-  auto type = param->getType();
-  if (!type->isReferenceType()) {
-    return std::format("(*{}).clone()", value);
-  }
-  if (type.getNonReferenceType().isConstQualified()) {
-    return std::string(value);
-  }
-  return std::format("{}.cast_mut()", value);
-}
-
-std::string
-Converter::GetComparisonResultReceiver(const clang::CXXMethodDecl *method,
-                                       bool returns_ref,
-                                       std::string_view result) {
-  return GetComparisonReceiver(
-      method, returns_ref ? std::format("({} as *const _)", result)
-                          : std::format("(&raw const {})", result));
-}
-
-std::string Converter::GetComparisonReceiver(const clang::CXXMethodDecl *method,
-                                             std::string_view lhs) {
-  bool is_mut = MethodNeedsMutableReceiver(method);
-  if (!IsMethodOnPtr(method)) {
-    return is_mut ? std::format("&mut *{}.cast_mut()", lhs)
-                  : std::format("&*{}", lhs);
-  }
-  return is_mut ? std::format("{}.cast_mut()", lhs) : std::string(lhs);
-}
-
-void Converter::ConvertComparisonTraitWrappers(const clang::CXXRecordDecl *decl,
-                                               const clang::FunctionDecl *eq,
-                                               const clang::FunctionDecl *lt,
-                                               const clang::FunctionDecl *cmp) {
-  if (auto *op = lt ? lt : cmp; op && !(lt && GetComparisonTrait(lt))) {
-    const auto &trait = kLessThanComparable;
-    auto [lhs, rhs] = GetComparisonOperandNames(op);
-    StrCat(keyword::kImpl, GetRecordTraitSpelling(trait).name, "for",
-           GetRecordName(decl));
-    PushBrace impl_brace(*this);
-    StrCat(GetComparisonTraitSignature(trait, lhs, rhs, "Self"));
-    PushBrace body(*this);
-    if (lt) {
-      StrCat(GetComparisonBool(lt, decl, lhs, rhs));
-    } else {
-      StrCat(std::format("libcc2rs::is_lt({})",
-                         GetComparisonCall(cmp, decl, lhs, rhs)));
-    }
-  }
-  if (eq && !GetComparisonTrait(eq)) {
-    ConvertEqualityComparableImpl(decl, eq);
-  }
-}
-
 void Converter::ConvertPartiallyOrderedWithImpl(
     const clang::CXXRecordDecl *decl) {
   if (!IsPartiallyOrdered(ctx_, decl) ||
@@ -6109,7 +6018,21 @@ void Converter::ConvertPartiallyOrderedWithImpl(
     return;
   }
   clang::QualType type = ctx_.getCanonicalTagType(decl);
-  auto *cmp = FindComparisonOperator(ctx_, type, type, clang::OO_Spaceship);
+  auto *cmp = GetThreeWayOperator(ctx_, decl);
+  auto *lt = FindComparisonOperator(ctx_, type, type, clang::OO_Less);
+  if (lt ? !GetComparisonTrait(lt) : !cmp) {
+    return;
+  }
+  const std::pair<clang::OverloadedOperatorKind, const char *> relations[] = {
+      {clang::OO_Greater, "is_gt"},
+      {clang::OO_LessEqual, "is_lteq"},
+      {clang::OO_GreaterEqual, "is_gteq"}};
+  for (const auto &relation : relations) {
+    auto *op = FindComparisonOperator(ctx_, type, type, relation.first);
+    if (op ? !GetComparisonTrait(op) : !cmp) {
+      return;
+    }
+  }
   auto add = [&](const RecordTrait &trait, const std::string &body) {
     ComparisonTraitImpl(trait, GetRecordName(decl), "").body += std::format(
         "{} {{ {} }}\n",
@@ -6119,42 +6042,13 @@ void Converter::ConvertPartiallyOrderedWithImpl(
       std::format("<Self as {}>::{}(lhs, rhs)",
                   GetRecordTraitSpelling(kLessThanComparable).name,
                   kLessThanComparable.method));
-  const std::pair<clang::OverloadedOperatorKind, const char *> relations[] = {
-      {clang::OO_Greater, "is_gt"},
-      {clang::OO_LessEqual, "is_lteq"},
-      {clang::OO_GreaterEqual, "is_gteq"}};
   for (auto [kind, from_three_way] : relations) {
-    const auto &trait = GetPartiallyOrderedWithTrait(kind);
-    auto *op = FindComparisonOperator(ctx_, type, type, kind);
-    if (!op) {
-      add(trait, std::format("libcc2rs::{}({})", from_three_way,
-                             GetComparisonCall(cmp, decl, "lhs", "rhs")));
-    } else if (!GetComparisonTrait(op)) {
-      add(trait, GetComparisonBool(op, decl, "lhs", "rhs"));
+    if (!FindComparisonOperator(ctx_, type, type, kind)) {
+      add(GetPartiallyOrderedWithTrait(kind),
+          std::format("libcc2rs::{}({}(lhs, rhs))", from_three_way,
+                      GetThreeWayPath(cmp)));
     }
   }
-}
-
-std::pair<std::string, std::string>
-Converter::GetComparisonOperandNames(const clang::FunctionDecl *op) {
-  auto params = DefinitionParameters(op);
-  return {clang::isa<clang::CXXMethodDecl>(op)
-              ? "this"
-              : GetNamedDeclAsString(params.front()),
-          GetNamedDeclAsString(params.back())};
-}
-
-void Converter::ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
-                                              const clang::FunctionDecl *op) {
-  const auto &trait = op->getOverloadedOperator() == clang::OO_ExclaimEqual
-                          ? kWeaklyEqualityComparableWithNotEqual
-                          : kWeaklyEqualityComparableWith;
-  auto [lhs, rhs] = GetComparisonOperandNames(op);
-  AddComparisonTraitMethod(
-      op, trait,
-      std::format("{} {{ {} }}\n",
-                  GetComparisonTraitSignature(trait, lhs, rhs, "Self"),
-                  GetComparisonBool(op, decl, lhs, rhs)));
 }
 
 std::string Converter::GetComparisonTraitSignature(
@@ -6162,75 +6056,6 @@ std::string Converter::GetComparisonTraitSignature(
     std::string_view rhs_type) const {
   return std::format("unsafe fn {}({}: *const Self, {}: *const {}) -> bool",
                      trait.method, lhs, rhs, rhs_type);
-}
-
-void Converter::AddOrdTrait(const clang::CXXRecordDecl *decl) {
-  const clang::FunctionDecl *eq = nullptr;
-  const clang::FunctionDecl *ne = nullptr;
-  const clang::FunctionDecl *lt = nullptr;
-  const clang::FunctionDecl *cmp = nullptr;
-  auto consider = [&](const clang::FunctionDecl *fn) {
-    if (!fn || fn->isImplicit() || fn->isDeleted() || !fn->hasBody() ||
-        fn->getDescribedFunctionTemplate() || !IsSameTypeComparison(fn, decl)) {
-      return;
-    }
-    if (fn->getOverloadedOperator() == clang::OO_Spaceship &&
-        !ctx_.CompCategories.lookupInfoForType(fn->getReturnType())) {
-      return;
-    }
-    switch (fn->getOverloadedOperator()) {
-    case clang::OO_EqualEqual:
-      eq = fn;
-      break;
-    case clang::OO_ExclaimEqual:
-      ne = fn;
-      break;
-    case clang::OO_Less:
-      lt = fn;
-      break;
-    case clang::OO_Spaceship:
-      cmp = fn;
-      break;
-    default:
-      break;
-    }
-  };
-  auto consider_decl = [&](const clang::NamedDecl *found) {
-    if (const auto *tmpl =
-            clang::dyn_cast<clang::FunctionTemplateDecl>(found)) {
-      for (const auto *spec : tmpl->specializations()) {
-        consider(spec);
-      }
-      return;
-    }
-    consider(clang::dyn_cast<clang::FunctionDecl>(found));
-  };
-  for (const auto *method : decl->methods()) {
-    consider(method);
-  }
-  for (auto op : {clang::OO_EqualEqual, clang::OO_ExclaimEqual, clang::OO_Less,
-                  clang::OO_Spaceship}) {
-    auto name = ctx_.DeclarationNames.getCXXOperatorName(op);
-    for (const auto *found : decl->getDeclContext()->lookup(name)) {
-      consider_decl(found);
-    }
-  }
-  for (const auto *friend_decl : decl->friends()) {
-    if (const auto *found = friend_decl->getFriendDecl()) {
-      consider_decl(found);
-    }
-  }
-
-  if (eq && ne && !GetComparisonTrait(ne)) {
-    ConvertEqualityComparableImpl(decl, ne);
-  }
-  ConvertPartiallyOrderedWithImpl(decl);
-
-  if (!eq && !lt && !cmp) {
-    return;
-  }
-
-  ConvertComparisonTraitWrappers(decl, eq, lt, cmp);
 }
 
 void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,

@@ -646,39 +646,6 @@ bool ConverterRefCount::VisitOffsetOfExpr(clang::OffsetOfExpr *expr) {
   return false;
 }
 
-// The operands of comparison operators are pointers to the values (&Ptr).
-std::string
-ConverterRefCount::GetComparisonArg(const clang::ParmVarDecl *param,
-                                    const clang::CXXRecordDecl *decl,
-                                    std::string_view value) {
-  if (param->getType()->isReferenceType()) {
-    return std::format("{}.clone()", value);
-  }
-  if (IsTriviallyCopyable(decl)) {
-    return std::format("{}.read()", value);
-  }
-  auto record = GetRecordName(decl);
-  return std::format("{{ {} <{} as CopyConstructible>::copy_constructor({}, "
-                     "LvalueRef::bind({}.clone())); {} }}",
-                     CreatePlacementStorage(record), record,
-                     GetPlacementReceiver(), value, TakePlacementValue());
-}
-
-std::string ConverterRefCount::GetComparisonResultReceiver(
-    const clang::CXXMethodDecl *, bool returns_ref, std::string_view result) {
-  if (returns_ref) {
-    return std::format("{}.clone()", result);
-  }
-  PushConversionKind push(*this, ConversionKind::FullRefCount);
-  return std::format("{}.as_pointer()", BoxValue(std::string(result)));
-}
-
-std::string
-ConverterRefCount::GetComparisonReceiver(const clang::CXXMethodDecl *,
-                                         std::string_view lhs) {
-  return std::format("{}.clone()", lhs);
-}
-
 std::string ConverterRefCount::GetComparisonTraitSignature(
     const RecordTrait &trait, std::string_view lhs, std::string_view rhs,
     std::string_view rhs_type) const {

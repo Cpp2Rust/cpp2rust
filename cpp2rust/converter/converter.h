@@ -213,6 +213,8 @@ public:
   void EmitReprC(clang::RecordDecl *decl);
   void EmitDerives(const clang::RecordDecl *decl);
 
+  std::string GetThreeWayPath(const clang::FunctionDecl *cmp);
+
   virtual void EmitRustUnion(clang::RecordDecl *decl);
 
   virtual bool EmitsReprCForRecords() const { return true; }
@@ -513,12 +515,6 @@ public:
   GetComparisonTraitSignature(const RecordTrait &trait, std::string_view lhs,
                               std::string_view rhs,
                               std::string_view rhs_type) const;
-
-  std::pair<std::string, std::string>
-  GetComparisonOperandNames(const clang::FunctionDecl *op);
-
-  void ConvertEqualityComparableImpl(const clang::CXXRecordDecl *decl,
-                                     const clang::FunctionDecl *op);
 
   void ConvertPartiallyOrderedWithImpl(const clang::CXXRecordDecl *decl);
 
@@ -988,34 +984,6 @@ protected:
   void ConvertVirtualMethods(clang::CXXRecordDecl *decl);
 
   bool ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl);
-
-  void AddOrdTrait(const clang::CXXRecordDecl *decl);
-
-  void ConvertComparisonTraitWrappers(const clang::CXXRecordDecl *decl,
-                                      const clang::FunctionDecl *eq,
-                                      const clang::FunctionDecl *lt,
-                                      const clang::FunctionDecl *cmp);
-
-  std::string GetComparisonCall(const clang::FunctionDecl *op,
-                                const clang::CXXRecordDecl *decl,
-                                std::string_view lhs, std::string_view rhs);
-
-  std::string GetComparisonBool(const clang::FunctionDecl *op,
-                                const clang::CXXRecordDecl *decl,
-                                std::string_view lhs, std::string_view rhs);
-
-  // The argument for param of a comparison operator of decl, from an operand
-  // of the comparison.
-  virtual std::string GetComparisonArg(const clang::ParmVarDecl *param,
-                                       const clang::CXXRecordDecl *decl,
-                                       std::string_view value);
-
-  virtual std::string
-  GetComparisonResultReceiver(const clang::CXXMethodDecl *method,
-                              bool returns_ref, std::string_view result);
-
-  virtual std::string GetComparisonReceiver(const clang::CXXMethodDecl *method,
-                                            std::string_view lhs);
 
   virtual bool RecordImplementsClone(const clang::RecordDecl *decl);
 
