@@ -132,6 +132,15 @@ impl AnyPtr {
     pub fn is_null(&self) -> bool {
         self.ptr.is_null()
     }
+
+    // The pointer this was made from, which must be a Ptr<T>.
+    pub fn downcast<T: 'static>(&self) -> Ptr<T> {
+        self.ptr
+            .as_any()
+            .downcast_ref::<Ptr<T>>()
+            .unwrap_or_else(|| panic!("not a pointer to {}", std::any::type_name::<T>()))
+            .clone()
+    }
 }
 
 impl PartialEq for AnyPtr {

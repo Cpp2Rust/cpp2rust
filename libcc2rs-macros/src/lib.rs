@@ -6,6 +6,7 @@ use proc_macro::TokenStream;
 mod assign;
 mod byte_repr;
 mod constructor;
+mod conversions;
 mod destructor;
 mod fn_ptr_arg;
 mod goto;
@@ -334,6 +335,19 @@ pub fn derive_default_initializable_unsafe(input: TokenStream) -> TokenStream {
     let mut impls = constructor::expand_default_constructible(input.clone(), true);
     impls.extend(destructor::expand(input, true));
     impls
+}
+
+#[proc_macro_derive(Conversions, attributes(conversions, constructor, conversion_function))]
+pub fn derive_conversions(input: TokenStream) -> TokenStream {
+    conversions::expand(input, false)
+}
+
+#[proc_macro_derive(
+    ConversionsUnsafe,
+    attributes(conversions, constructor, conversion_function)
+)]
+pub fn derive_conversions_unsafe(input: TokenStream) -> TokenStream {
+    conversions::expand(input, true)
 }
 
 #[proc_macro_derive(Destructible, attributes(destroy))]

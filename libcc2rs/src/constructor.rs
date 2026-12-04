@@ -489,11 +489,6 @@ macro_rules! impl_trivially_copyable_by_clone {
 pub(crate) use impl_trivially_copyable_by_clone;
 
 macro_rules! impl_trivial_copy_move {
-    (@arithmetic $($ty:ty),* $(,)?) => {
-        $crate::constructor::impl_copy_by_clone!($(<> $ty),*);
-        $crate::constructor::impl_move_by_clone!($(<> $ty),*);
-        $crate::constructor::impl_trivially_copyable_by_clone!($(<> $ty),*);
-    };
     ($(<$($param:ident),*> $ty:ty),* $(,)?) => {
         $crate::constructor::impl_copy_construct_by_clone!($(<$($param),*> $ty),*);
         $crate::constructor::impl_move_construct_by_clone!($(<$($param),*> $ty),*);
@@ -709,11 +704,22 @@ impl<T> ConstructibleFromUnsafe<()> for *const T {
 }
 
 impl_trivial_copy_move!(
-    @arithmetic bool, i8, u8, i16, u16, i32, u32, i64, u64, i128, u128, isize, usize, f32, f64,
-);
-
-impl_trivial_copy_move!(
     (),
+    bool,
+    i8,
+    u8,
+    i16,
+    u16,
+    i32,
+    u32,
+    i64,
+    u64,
+    i128,
+    u128,
+    isize,
+    usize,
+    f32,
+    f64,
     std::cmp::Ordering,
     AnyPtr,
     crate::VaArg,

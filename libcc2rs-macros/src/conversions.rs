@@ -1,0 +1,345 @@
+// Copyright (c) 2022-present INESC-ID.
+// Distributed under the MIT license that can be found in the LICENSE file.
+
+use proc_macro::TokenStream;
+use proc_macro2::TokenStream as TokenStream2;
+use quote::{format_ident, quote};
+use syn::parse::{Parse, ParseStream};
+use syn::punctuated::Punctuated;
+use syn::{DeriveInput, Ident, Token, Type, parenthesized, parse_macro_input};
+
+//     #[derive(Conversions)]
+//     #[conversions(copy, move)]
+//     #[constructor(explicit, const_lvalue_ref(W))]  // explicit S(const W &)
+//     #[constructor(value(i32), lvalue_ref(T))]      // S(int, T &)
+//     #[conversion_function(i32, const_lvalue_ref)]  // operator int() const
+//     pub struct S { ... }
+//
+// Implements libcc2rs::overload::Conversions for S, the table of its
+// constructors and conversion functions that libcc2rs resolves
+// initializations against at run time. A parameter is value(T), by_value(T)
+// for a class passed by value, which the caller constructs, lvalue_ref(T),
+// const_lvalue_ref(T), rvalue_ref(T) or const_rvalue_ref(T). ConversionsUnsafe is the
+// same for the unsafe model.
+
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    Value,
+    ByValue,
+    Ref,
+    ConstRef,
+    RvalueRef,
+    ConstRvalueRef,
+}
+
+impl Kind {
+    fn parse(ident: &Ident) -> syn::Result<Self> {
+        Ok(match ident.to_string().as_str() {
+            "value" => Kind::Value,
+            "by_value" => Kind::ByValue,
+            "lvalue_ref" => Kind::Ref,
+            "const_lvalue_ref" => Kind::ConstRef,
+            "rvalue_ref" => Kind::RvalueRef,
+            "const_rvalue_ref" => Kind::ConstRvalueRef,
+            _ => return Err(syn::Error::new(ident.span(), "unknown parameter kind")),
+        })
+    }
+
+    fn passing(self) -> TokenStream2 {
+        let passing = match self {
+            Kind::Value | Kind::ByValue => "Value",
+            Kind::Ref => "LvalueRef",
+            Kind::ConstRef => "ConstLvalueRef",
+            Kind::RvalueRef | Kind::ConstRvalueRef => "RvalueRef",
+        };
+        let passing = format_ident!("{}", passing);
+        quote!(::libcc2rs::overload::Passing::#passing)
+    }
+
+    // The reference a parameter of this kind is in the ConstructibleFrom
+    // arguments, or None for a value.
+    fn reference(self, ty: &TokenStream2, is_unsafe: bool) -> Option<TokenStream2> {
+        let (lvalue, rvalue) = if is_unsafe {
+            (
+                quote!(::libcc2rs::LvalueRefUnsafe),
+                quote!(::libcc2rs::RvalueRefUnsafe),
+            )
+        } else {
+            (quote!(::libcc2rs::LvalueRef), quote!(::libcc2rs::RvalueRef))
+        };
+        match self {
+            Kind::Value => None,
+            Kind::ByValue | Kind::Ref => Some(quote!(#lvalue<#ty>)),
+            Kind::ConstRef => Some(quote!(#lvalue<::libcc2rs::Const<#ty>>)),
+            Kind::RvalueRef => Some(quote!(#rvalue<#ty>)),
+            Kind::ConstRvalueRef => Some(quote!(#rvalue<::libcc2rs::Const<#ty>>)),
+        }
+    }
+}
+
+struct Parameter {
+    kind: Kind,
+    ty: Type,
+}
+
+impl Parse for Parameter {
+    fn parse(input: ParseStream) -> syn::Result<Self> {
+        let kind: Ident = input.parse()?;
+        let content;
+        parenthesized!(content in input);
+        Ok(Parameter {
+            kind: Kind::parse(&kind)?,
+            ty: content.parse()?,
+        })
+    }
+}
+
+struct Constructor {
+    is_explicit: bool,
+    params: Vec<Parameter>,
+}
+
+impl Parse for Constructor {
+    fn parse(input: ParseStream) -> syn::Result<Self> {
+        let is_explicit = input.peek(Ident) && input.fork().parse::<Ident>()? == "explicit";
+        if is_explicit {
+            input.parse::<Ident>()?;
+            if !input.is_empty() {
+                input.parse::<Token![,]>()?;
+            }
+        }
+        let params = Punctuated::<Parameter, Token![,]>::parse_terminated(input)?;
+        Ok(Constructor {
+            is_explicit,
+            params: params.into_iter().collect(),
+        })
+    }
+}
+
+struct ConversionFunction {
+    to: Type,
+    object: Kind,
+    is_explicit: bool,
+}
+
+impl Parse for ConversionFunction {
+    fn parse(input: ParseStream) -> syn::Result<Self> {
+        let to = input.parse()?;
+        input.parse::<Token![,]>()?;
+        let object = Kind::parse(&input.parse()?)?;
+        let mut is_explicit = false;
+        if input.parse::<Option<Token![,]>>()?.is_some() {
+            let spelled: Ident = input.parse()?;
+            if spelled != "explicit" {
+                return Err(syn::Error::new(spelled.span(), "expected `explicit`"));
+            }
+            is_explicit = true;
+        }
+        Ok(ConversionFunction {
+            to,
+            object,
+            is_explicit,
+        })
+    }
+}
+
+pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    let self_ty = quote!(#name #ty_generics);
+
+    let mut constructors = Vec::new();
+    let mut functions = Vec::new();
+    let (mut copy, mut moves) = (false, false);
+    for attr in &input.attrs {
+        let result = if attr.path().is_ident("constructor") {
+            attr.parse_args::<Constructor>()
+                .map(|c| constructors.push(c))
+        } else if attr.path().is_ident("conversion_function") {
+            attr.parse_args::<ConversionFunction>()
+                .map(|f| functions.push(f))
+        } else if attr.path().is_ident("conversions") {
+            attr.parse_nested_meta(|meta| {
+                if meta.path.is_ident("copy") {
+                    copy = true;
+                } else if meta.path.is_ident("move") {
+                    moves = true;
+                } else {
+                    return Err(meta.error("expected `copy` or `move`"));
+                }
+                Ok(())
+            })
+        } else {
+            Ok(())
+        };
+        if let Err(err) = result {
+            return err.to_compile_error().into();
+        }
+    }
+
+    let (trait_name, table_ty, constructible, cast) = if is_unsafe {
+        (
+            quote!(::libcc2rs::overload::ConversionsUnsafe),
+            quote!(::libcc2rs::overload::Table<*mut ::std::ffi::c_void>),
+            quote!(::libcc2rs::ConstructibleFromUnsafe),
+            format_ident!("cast"),
+        )
+    } else {
+        (
+            quote!(::libcc2rs::overload::Conversions),
+            quote!(::libcc2rs::overload::Table<::libcc2rs::AnyPtr>),
+            quote!(::libcc2rs::ConstructibleFrom),
+            format_ident!("downcast"),
+        )
+    };
+    let table_of = |ty: &TokenStream2| quote!(<#ty as #trait_name>::table);
+
+    let candidates = constructors.iter().map(|ctor| {
+        let params = ctor.params.iter().map(|param| {
+            let ty = &param.ty;
+            let table = table_of(&quote!(#ty));
+            let passing = param.kind.passing();
+            quote!(::libcc2rs::overload::Param { table: #table, passing: #passing })
+        });
+        let arg_types = ctor.params.iter().map(|param| {
+            let ty = &param.ty;
+            param
+                .kind
+                .reference(&quote!(#ty), is_unsafe)
+                .unwrap_or_else(|| quote!(#ty))
+        });
+        let values = ctor.params.iter().enumerate().map(|(i, param)| {
+            let ty = &param.ty;
+            let pointer = quote!(args[#i].#cast::<#ty>());
+            match param.kind.reference(&quote!(#ty), is_unsafe) {
+                Some(reference) => quote!(<#reference>::bind(#pointer)),
+                None => quote!(#pointer.read()),
+            }
+        });
+        let is_explicit = ctor.is_explicit;
+        quote! {
+            ::libcc2rs::overload::Candidate {
+                params: vec![#(#params),*],
+                is_explicit: #is_explicit,
+                result: None,
+                call: |to, args| {
+                    #[allow(unused_unsafe)]
+                    unsafe {
+                        <#self_ty as #constructible<(#(#arg_types,)*)>>::constructor(
+                            to.#cast::<#self_ty>(),
+                            (#(#values,)*),
+                        )
+                    }
+                },
+            }
+        }
+    });
+
+    let conversions = functions.iter().map(|function| {
+        let to = &function.to;
+        let object = function
+            .object
+            .reference(&self_ty, is_unsafe)
+            .expect("a conversion function takes its object by reference");
+        let passing = function.object.passing();
+        let self_table = table_of(&self_ty);
+        let result = table_of(&quote!(#to));
+        let is_explicit = function.is_explicit;
+        quote! {
+            ::libcc2rs::overload::Candidate {
+                params: vec![::libcc2rs::overload::Param { table: #self_table, passing: #passing }],
+                is_explicit: #is_explicit,
+                result: Some(#result),
+                call: |to, args| {
+                    #[allow(unused_unsafe)]
+                    unsafe {
+                        <#self_ty>::conversion_function(
+                            <#object>::bind(args[0].#cast::<#self_ty>()),
+                            to.#cast::<#to>(),
+                        )
+                    }
+                },
+            }
+        }
+    });
+
+    let special = |is_move: bool, exists: bool| {
+        if !exists {
+            let message = format!(
+                "{} is not {} constructible",
+                name,
+                if is_move { "move" } else { "copy" }
+            );
+            return quote!(|_, _| panic!(#message));
+        }
+        let kind = if is_move {
+            Kind::RvalueRef
+        } else {
+            Kind::ConstRef
+        };
+        let reference = kind.reference(&self_ty, is_unsafe).unwrap();
+        quote! {
+            |dst, src| {
+                #[allow(unused_unsafe)]
+                unsafe {
+                    <#self_ty as #constructible<(#reference,)>>::constructor(
+                        dst.#cast::<#self_ty>(),
+                        (<#reference>::bind(src.#cast::<#self_ty>()),),
+                    )
+                }
+            }
+        }
+    };
+    let copy_fn = special(false, copy);
+    let move_fn = if moves {
+        special(true, true)
+    } else {
+        special(false, copy)
+    };
+
+    let (storage, release) = if is_unsafe {
+        (
+            quote!(|| ::std::boxed::Box::into_raw(::std::boxed::Box::new(unsafe {
+                <#self_ty as ::libcc2rs::ZeroInitializationUnsafe>::zero_init()
+            }))
+            .cast()),
+            quote!(|ptr| unsafe {
+                ::libcc2rs::DestructibleUnsafe::destroy(ptr.cast::<#self_ty>());
+                drop(::std::boxed::Box::from_raw(ptr.cast::<#self_ty>()))
+            }),
+        )
+    } else {
+        (
+            quote!(|| ::libcc2rs::Ptr::alloc(
+                <#self_ty as ::libcc2rs::ZeroInitialization>::zero_init()
+            )
+            .to_any()),
+            quote!(|ptr| {
+                let object = ptr.downcast::<#self_ty>();
+                ::libcc2rs::Destructible::destroy(object.clone());
+                object.delete()
+            }),
+        )
+    };
+
+    let label = name.to_string();
+    quote! {
+        impl #impl_generics #trait_name for #self_ty #where_clause {
+            fn table() -> #table_ty {
+                ::libcc2rs::overload::Table {
+                    id: ::std::any::TypeId::of::<#self_ty>(),
+                    name: #label,
+                    arithmetic: None,
+                    storage: #storage,
+                    release: #release,
+                    copy: #copy_fn,
+                    move_from: #move_fn,
+                    constructors: vec![#(#candidates),*],
+                    conversion_functions: vec![#(#conversions),*],
+                }
+            }
+        }
+    }
+    .into()
+}
