@@ -19,7 +19,7 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, const_lvalue_ref(i32))]
+#[constructor(constructor_1, LvalueRefUnsafe<Const<i32 >>)]
 pub struct S {
     pub r: *const i32,
 }

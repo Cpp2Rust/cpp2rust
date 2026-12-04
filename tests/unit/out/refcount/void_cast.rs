@@ -22,7 +22,8 @@ pub fn unused_param_0(mut x: i32) {}
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct NonTrivial {
     #[offset(0)]
@@ -67,7 +68,8 @@ pub struct Holder {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct NonCopyable {
     #[offset(0)]

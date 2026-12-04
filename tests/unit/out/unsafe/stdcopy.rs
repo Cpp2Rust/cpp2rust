@@ -19,7 +19,7 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct Degrees {
     pub value: i32,
 }

@@ -20,8 +20,8 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(i32))]
+#[conversions(copy)]
+#[constructor(constructor_1, explicit, i32)]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]

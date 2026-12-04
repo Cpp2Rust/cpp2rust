@@ -30,7 +30,8 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_con
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub id: i32,
 }

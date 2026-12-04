@@ -37,7 +37,8 @@ pub unsafe fn copy_0(mut copy_vector: Vec<i32>) {}
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Foo {
     pub a: Vec<i32>,
     pub b: Vec<i32>,
@@ -61,7 +62,7 @@ impl Foo {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct Wrapped {
     pub v: i32,
 }

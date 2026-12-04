@@ -34,7 +34,8 @@ pub struct Inner {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }

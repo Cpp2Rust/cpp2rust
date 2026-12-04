@@ -37,9 +37,14 @@ pub fn size_t_in_rules_3() {
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         let mut __out = (dst.decay()).reinterpret_cast::<u64>();
         while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
-            __out
-                .iter_deref()
-                .write(((__first.borrow().iter_deref().read()) as u64));
+            object!(__value, u64, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
+                __this
+            ));
+            MoveAssignable::move_assign(
+                __out.iter_deref(),
+                RvalueRef::<u64>::bind(__value.as_pointer()),
+            );
             __first.borrow_mut().iter_inc();
             __out.iter_inc();
         }
@@ -59,13 +64,14 @@ pub fn size_t_in_rules_3() {
         ar2.as_pointer()
     };
     let ar3: Value<Box<[u64]>> = Rc::new(RefCell::new({
-        let __v: Value<Box<[u64]>> =
-            Rc::new(RefCell::new((0..3).map(|_| <u64>::zero_init()).collect()));
+        let __v: Value<Box<[u64]>> = Rc::new(RefCell::new(
+            (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
+        ));
         let __p: Ptr<u64> = __v.decay();
         for __i in 0..3 {
-            MoveConstructible::move_constructor(
+            Constructor::constructor(
                 __p.offset(__i),
-                RvalueRef::bind(ar2.decay().offset(__i)),
+                (RvalueRef::<u64>::bind(ar2.decay().offset(__i)),),
             );
         }
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -143,33 +149,61 @@ pub fn size_t_in_rules_3() {
         )))
         .as_pointer(),)
         {
-            (__tmp_5,) => (
-                Rc::new(RefCell::new(
-                    (((*__tmp_5.upgrade().deref()).0.as_pointer().read()) as u64),
-                )),
-                Rc::new(RefCell::new(
-                    (((*__tmp_5.upgrade().deref()).1.as_pointer().read()) as u64),
-                )),
-            ),
+            (__tmp_5,) => {
+                object!(__first, u64, |__this| ConstructibleFrom::construct(
+                    __this,
+                    (RvalueRef::<i32>::bind(
+                        (*__tmp_5.upgrade().deref()).0.as_pointer()
+                    ),)
+                ));
+                object!(__second, u64, |__this| ConstructibleFrom::construct(
+                    __this,
+                    (RvalueRef::<i32>::bind(
+                        (*__tmp_5.upgrade().deref()).1.as_pointer()
+                    ),)
+                ));
+                (
+                    Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
+                    Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
+                )
+            }
         },
     ));
     let pi: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(5)),
         Rc::new(RefCell::new(6)),
     )));
-    let p3: Value<(Value<u64>, Value<u64>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(
-            (((*pi.borrow()).0.as_pointer().read()) as u64),
-        )),
-        Rc::new(RefCell::new(
-            (((*pi.borrow()).1.as_pointer().read()) as u64),
-        )),
-    )));
+    let p3: Value<(Value<u64>, Value<u64>)> = Rc::new(RefCell::new({
+        object!(__first, u64, |__this| ConstructibleFrom::construct(
+            __this,
+            (LvalueRef::<Const<i32>>::bind((*pi.borrow()).0.as_pointer()),)
+        ));
+        object!(__second, u64, |__this| ConstructibleFrom::construct(
+            __this,
+            (LvalueRef::<Const<i32>>::bind((*pi.borrow()).1.as_pointer()),)
+        ));
+        (
+            Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
+            Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
+        )
+    }));
     {
-        let __first = (((*pi.borrow()).0.as_pointer().read()) as u64);
-        let __second = (((*pi.borrow()).1.as_pointer().read()) as u64);
-        *(*p.borrow()).0.borrow_mut() = __first;
-        *(*p.borrow()).1.borrow_mut() = __second;
+        object!(__first, u64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind((*pi.borrow()).0.as_pointer()),
+            __this
+        ));
+        object!(__second, u64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind((*pi.borrow()).1.as_pointer()),
+            __this
+        ));
+        MoveAssignable::move_assign(
+            (*p.borrow()).0.as_pointer(),
+            RvalueRef::<u64>::bind(__first.as_pointer()),
+        );
+        MoveAssignable::move_assign(
+            (*p.borrow()).1.as_pointer(),
+            RvalueRef::<u64>::bind(__second.as_pointer()),
+        );
     };
     match (Rc::new(RefCell::new((
         Rc::new(RefCell::new(7)),
@@ -178,10 +212,22 @@ pub fn size_t_in_rules_3() {
     .as_pointer(),)
     {
         (__tmp_6,) => {
-            let __first = (((*__tmp_6.upgrade().deref()).0.as_pointer().read()) as u64);
-            let __second = (((*__tmp_6.upgrade().deref()).1.as_pointer().read()) as u64);
-            *(*p.borrow()).0.borrow_mut() = __first;
-            *(*p.borrow()).1.borrow_mut() = __second;
+            object!(__first, u64, |__this| ConvertibleTo::convert(
+                RvalueRef::<i32>::bind((*__tmp_6.upgrade().deref()).0.as_pointer()),
+                __this
+            ));
+            object!(__second, u64, |__this| ConvertibleTo::convert(
+                RvalueRef::<i32>::bind((*__tmp_6.upgrade().deref()).1.as_pointer()),
+                __this
+            ));
+            MoveAssignable::move_assign(
+                (*p.borrow()).0.as_pointer(),
+                RvalueRef::<u64>::bind(__first.as_pointer()),
+            );
+            MoveAssignable::move_assign(
+                (*p.borrow()).1.as_pointer(),
+                RvalueRef::<u64>::bind(__second.as_pointer()),
+            );
         }
     };
     assert!(
@@ -209,14 +255,19 @@ pub fn size_t_in_rules_3() {
         (__tmp_7).clone()
     };
     let mut v2: Vec<u64> = {
-        let mut __v = Vec::new();
+        let __v: Value<Vec<u64>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push(((__it.borrow().iter_deref().read()) as u64));
+            let __i = __v.borrow().len();
+            __v.borrow_mut().push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
+                __v.as_pointer().decay().offset(__i),
+                (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+            );
             __it.borrow_mut().iter_inc();
         }
-        __v
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!(({ ((*v.borrow()).len() == 4_usize) && (v2[1_usize] == 2_u64) }));
     let k: Value<usize> = Rc::new(RefCell::new(9_usize));

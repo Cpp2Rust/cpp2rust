@@ -21,7 +21,8 @@ pub unsafe fn unused_param_0(mut x: i32) {}
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct NonTrivial {
     pub data: Vec<i32>,
 }
@@ -65,7 +66,8 @@ pub struct Holder {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }

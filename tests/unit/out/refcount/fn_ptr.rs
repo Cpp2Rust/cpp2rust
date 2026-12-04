@@ -35,12 +35,12 @@ pub fn identity_hash_6(mut v: bool) -> usize {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(FnPtr<fn(bool ,) -> u64 > , construct, ptr)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     #[offset(0)]
@@ -48,7 +48,8 @@ pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: FnPtr<fn(bool) -> u64>,
 }
 impl HashHolder_unsigned_long__ptr__bool__ {
-    pub fn construct(this: Ptr<Self>, h: Ptr<FnPtr<fn(bool) -> u64>>) {
+    pub fn constructor_1(this: Ptr<Self>, h: LvalueRef<Const<FnPtr<fn(bool) -> u64>>>) {
+        let h = h.as_pointer();
         field!(this, h).write((h.read()));
     }
 }
@@ -100,7 +101,10 @@ fn main_0() -> i32 {
         let __tmp_0: Value<FnPtr<fn(bool) -> u64>> = Rc::new(RefCell::new(
             (FnPtr::<fn(bool) -> usize>::new(identity_hash_6)).cast::<fn(bool) -> u64>(),
         ));
-        HashHolder_unsigned_long__ptr__bool__::construct(hh.clone(), __tmp_0.as_pointer())
+        HashHolder_unsigned_long__ptr__bool__::constructor_1(
+            hh.clone(),
+            LvalueRef::bind(__tmp_0.as_pointer()),
+        )
     });
     assert!((({ { (*hh.borrow()).h.clone() }.call(true,) }) == 1_u64));
     let mut handler: FnPtr<fn(i32)> = FnPtr::<fn(i32)>::new(add_to_total_8);

@@ -25,7 +25,8 @@ pub const anon_2_reserve: anon_2 = 30;
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     #[offset(0)]
@@ -82,7 +83,8 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     #[offset(0)]

@@ -16,7 +16,8 @@ use std::rc::Rc;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct S_int_ {
     pub x: i32,
 }

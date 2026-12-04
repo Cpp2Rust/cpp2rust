@@ -16,28 +16,27 @@ thread_local!(
     pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, DefaultInitializable, Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRef<Const<Key >>)]
+#[constructor(constructor_3, RvalueRef<Key >)]
 #[byte_size(4)]
 pub struct Key {
     #[offset(0)]
     pub k: i32,
 }
 impl Key {
-    pub fn construct(this: Ptr<Self>, mut k: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut k: i32) {
         field!(this, k).write(k);
     }
-}
-impl CopyConstructible for Key {
-    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Key>>) {
+    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Key>>) {
         let o = o.as_pointer();
         field!(this, k).write(o.with(|__s| __s.k));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-}
-impl MoveConstructible for Key {
-    fn move_constructor(this: Ptr<Self>, o: RvalueRef<Key>) {
+    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Key>) {
         let o = o.as_pointer();
         field!(this, k).write(o.with(|__s| __s.k));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
@@ -50,7 +49,7 @@ impl LessThanComparable for Key {
 }
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
-    Key::construct(__return.clone(), k);
+    Key::constructor_1(__return.clone(), k);
     return;
 }
 pub fn main() {
@@ -60,9 +59,9 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut ok: bool = true;
     let m: Value<Map<Key, (Value<Key>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    object!(a, Key(1));
-    object!(b, Key(2));
-    object!(c, Key(3));
+    object!(a, Key::constructor_1(1));
+    object!(b, Key::constructor_1(2));
+    object!(c, Key::constructor_1(3));
     match (a.as_pointer(),) {
         (__tmp_0,) => ({ (*m.borrow_mut()).subscript(__tmp_0, || 0_i32) }),
     }
@@ -107,7 +106,7 @@ fn main_0() -> i32 {
     };
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
     {
-        let __tmp_4: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        let __tmp_4: Value<Key> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
             ({ make_key_3(Ptr::clone(&__tmp_4.as_pointer()), 4) });
             __tmp_4.as_pointer()
@@ -126,7 +125,7 @@ fn main_0() -> i32 {
         .write(40)
     };
     {
-        let __tmp_6: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        let __tmp_6: Value<Key> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
             ({ make_key_3(Ptr::clone(&__tmp_6.as_pointer()), 4) });
             __tmp_6.as_pointer()
@@ -202,9 +201,9 @@ fn main_0() -> i32 {
     .0
     .as_pointer());
     {
-        let __tmp_12: Value<Key> = Rc::new(RefCell::new(<Key>::zero_init()));
+        let __tmp_12: Value<Key> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
-            Key::construct(__tmp_12.as_pointer(), 0);
+            Key::constructor_1(__tmp_12.as_pointer(), 0);
             __tmp_12.as_pointer()
         },)
         {

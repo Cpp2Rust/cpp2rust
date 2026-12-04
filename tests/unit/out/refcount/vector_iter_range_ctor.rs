@@ -20,7 +20,7 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Degrees {
     #[offset(0)]
@@ -45,17 +45,15 @@ impl Degrees {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i64, const_lvalue_ref)]
+#[conversion_function(to_i64, LvalueRef<Const<Reading >>, i64 )]
 #[byte_size(4)]
 pub struct Reading {
     #[offset(0)]
     pub raw_: i32,
 }
 impl Reading {
-    pub fn conversion_function_1(this: LvalueRef<Const<Reading>>, __return: Ptr<i64>) {
-        let this = this.as_pointer();
-        __return.write(((this.with(|__s| __s.raw_) as i64) * 10_i64));
-        return;
+    pub fn to_i64(this: Ptr<Self>) -> i64 {
+        return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
     }
 }
 pub fn main() {

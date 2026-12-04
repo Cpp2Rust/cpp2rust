@@ -41,7 +41,8 @@ pub fn copy_0(mut copy_vector: Vec<i32>) {}
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(48)]
 pub struct Foo {
     #[offset(0)]
@@ -71,7 +72,7 @@ impl Foo {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Wrapped {
     #[offset(0)]

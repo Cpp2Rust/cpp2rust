@@ -2398,7 +2398,8 @@ pub fn test_stable_containers_58() {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Counts_59 {
     #[offset(0)]

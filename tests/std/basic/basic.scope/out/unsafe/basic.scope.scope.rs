@@ -226,7 +226,8 @@ impl Default for anon_11 {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p3_2_const_qualified_member_is_distinct_HasConstOverload {
     pub plain_calls: i32,
     pub const_calls: i32,
@@ -290,7 +291,8 @@ pub static mut rvalue_calls_14: std::cell::LazyCell<i32> =
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
     pub base: i32,
 }
@@ -407,7 +409,8 @@ pub unsafe fn test_18() {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
     pub plain_calls: i32,
     pub const_calls: i32,

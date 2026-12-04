@@ -26,8 +26,9 @@ pub fn inc_2(x: Ptr<i32>) {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, value(i32), value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, i32, i32)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]

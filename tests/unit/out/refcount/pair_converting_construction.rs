@@ -20,7 +20,7 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Celsius {
     #[offset(0)]
@@ -45,17 +45,15 @@ impl Celsius {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
+#[conversion_function(to_i32, LvalueRef<Const<Meters >>, i32 )]
 #[byte_size(4)]
 pub struct Meters {
     #[offset(0)]
     pub value: i32,
 }
 impl Meters {
-    pub fn conversion_function_1(this: LvalueRef<Const<Meters>>, __return: Ptr<i32>) {
-        let this = this.as_pointer();
-        __return.write(this.with(|__s| __s.value));
-        return;
+    pub fn to_i32(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.value);
     }
 }
 #[derive(
@@ -72,7 +70,7 @@ impl Meters {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, const_lvalue_ref(Celsius))]
+#[constructor(constructor_1, LvalueRef<Const<Celsius >>)]
 #[byte_size(4)]
 pub struct Label {
     #[offset(0)]
@@ -98,8 +96,8 @@ impl Label {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, const_lvalue_ref(Celsius))]
-#[constructor(constructor_2, rvalue_ref(Celsius))]
+#[constructor(constructor_1, LvalueRef<Const<Celsius >>)]
+#[constructor(constructor_2, RvalueRef<Celsius >)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
@@ -133,7 +131,7 @@ impl Owner {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(Celsius))]
+#[constructor(constructor_1, Celsius)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
@@ -156,7 +154,7 @@ impl Holder {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Fallback {
     #[offset(0)]
@@ -218,7 +216,7 @@ pub struct Counter {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, lvalue_ref(Counter))]
+#[constructor(constructor_1, LvalueRef<Counter >)]
 #[byte_size(4)]
 pub struct Observer {
     #[offset(0)]
@@ -251,7 +249,7 @@ impl Tag {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1_1, const_lvalue_ref(Celsius))]
+#[constructor(constructor_1_1, LvalueRef<Const<Celsius >>)]
 #[byte_size(4)]
 pub struct Tag {
     #[offset(0)]
@@ -271,7 +269,7 @@ pub struct Tag {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(Ptr< i8 > ))]
+#[constructor(constructor_1, Ptr< i8 > )]
 #[byte_size(4)]
 pub struct Name {
     #[offset(0)]
@@ -314,24 +312,8 @@ fn main_0() -> i32 {
     assert!(({ (*(*from_ints.borrow()).1.borrow()).degrees } == 2));
     let m: Value<Meters> = Rc::new(RefCell::new(Meters { value: 7 }));
     let from_operators: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new({
-            let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Meters::conversion_function_1(
-                <LvalueRef<Const<Meters>>>::bind(m.as_pointer()),
-                Ptr::clone(&__v.as_pointer()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })),
-        Rc::new(RefCell::new(
-            ({
-                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Meters::conversion_function_1(
-                    <LvalueRef<Const<Meters>>>::bind(m.as_pointer()),
-                    Ptr::clone(&__v.as_pointer()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            } as i64),
-        )),
+        Rc::new(RefCell::new(({ Meters::to_i32(m.as_pointer()) }))),
+        Rc::new(RefCell::new((({ Meters::to_i32(m.as_pointer()) }) as i64))),
     )));
     assert!(({ ((*(*from_operators.borrow()).0.borrow()) == 7) }));
     assert!(({ ((*(*from_operators.borrow()).1.borrow()) == 7_i64) }));

@@ -19,7 +19,8 @@ pub unsafe fn pick_0(mut x: i32) -> i32 {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct S {
     pub j: i32,
     pub k: i32,

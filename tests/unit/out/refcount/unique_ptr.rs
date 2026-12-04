@@ -11,7 +11,8 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct SafePointer {
     #[offset(0)]

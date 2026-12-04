@@ -28,11 +28,8 @@ impl p1_template_constructor_from_own_type_Probe {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
-#[constructor(
-    constructor_2_1,
-    lvalue_ref(p1_template_constructor_from_own_type_Probe)
-)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2_1, LvalueRefUnsafe<p1_template_constructor_from_own_type_Probe >)]
 pub struct p1_template_constructor_from_own_type_Probe {
     pub value: i32,
 }
@@ -67,7 +64,7 @@ pub unsafe fn test_0() {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct p1_implicit_conversion_by_constructor_Meters {
     pub value: i32,
 }
@@ -140,7 +137,7 @@ pub unsafe fn test_1() {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(i32))]
+#[constructor(constructor_1, explicit, i32)]
 pub struct p2_explicit_constructor_Celsius {
     pub degrees: i32,
 }
@@ -192,11 +189,6 @@ pub unsafe fn test_2() {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(
-    conversion_function_1,
-    p2_explicit_constructor_and_conversion_function_Target,
-    const_lvalue_ref
-)]
 pub struct p2_explicit_constructor_and_conversion_function_Source {
     pub value: i32,
 }
@@ -213,12 +205,8 @@ pub struct p2_explicit_constructor_and_conversion_function_Source {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(
-    constructor_1,
-    explicit,
-    const_lvalue_ref(p2_explicit_constructor_and_conversion_function_Source)
-)]
-#[constructor(constructor_2, value(i32))]
+#[constructor(constructor_1, explicit, LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source >>)]
+#[constructor(constructor_2, i32)]
 pub struct p2_explicit_constructor_and_conversion_function_Target {
     pub from: i32,
 }
@@ -235,13 +223,15 @@ impl p2_explicit_constructor_and_conversion_function_Target {
     }
 }
 impl p2_explicit_constructor_and_conversion_function_Source {
-    pub unsafe fn conversion_function_1(
-        this: LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source>>,
-        __return: *mut p2_explicit_constructor_and_conversion_function_Target,
-    ) {
-        let this = this.as_ptr() as *mut p2_explicit_constructor_and_conversion_function_Source;
-        p2_explicit_constructor_and_conversion_function_Target::constructor_2(__return, 2);
-        return;
+    pub unsafe fn to_p2_explicit_constructor_and_conversion_function_Target_1(
+        this: *const Self,
+    ) -> p2_explicit_constructor_and_conversion_function_Target {
+        return {
+            let mut __v: p2_explicit_constructor_and_conversion_function_Target =
+                ZeroInitializationUnsafe::zero_init();
+            p2_explicit_constructor_and_conversion_function_Target::constructor_2(&raw mut __v, 2);
+            __v
+        };
     }
 }
 pub unsafe fn test_3() {
@@ -254,17 +244,9 @@ pub unsafe fn test_3() {
         )
     );
     assert!(((direct.from) == (1)));
-    let mut copied: p2_explicit_constructor_and_conversion_function_Target = {
-        let mut __v: p2_explicit_constructor_and_conversion_function_Target =
-            ZeroInitializationUnsafe::zero_init();
-        p2_explicit_constructor_and_conversion_function_Source::conversion_function_1(
-            <LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source>>>::bind(
-                &mut source,
-            ),
-            &raw mut __v,
-        );
-        __v
-    };
+    let mut copied: p2_explicit_constructor_and_conversion_function_Target = (unsafe {
+        p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( &raw const source , )
+    });
     assert!(((copied.from) == (2)));
 }
 pub fn main() {

@@ -29,11 +29,8 @@ impl p1_template_constructor_from_own_type_Probe {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
-#[constructor(
-    constructor_2_1,
-    lvalue_ref(p1_template_constructor_from_own_type_Probe)
-)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2_1, LvalueRef<p1_template_constructor_from_own_type_Probe >)]
 #[byte_size(4)]
 pub struct p1_template_constructor_from_own_type_Probe {
     #[offset(0)]
@@ -71,7 +68,7 @@ pub fn test_0() {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p1_implicit_conversion_by_constructor_Meters {
     #[offset(0)]
@@ -180,7 +177,7 @@ pub fn test_1() {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(i32))]
+#[constructor(constructor_1, explicit, i32)]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_Celsius {
     #[offset(0)]
@@ -252,11 +249,6 @@ pub fn test_2() {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(
-    conversion_function_1,
-    p2_explicit_constructor_and_conversion_function_Target,
-    const_lvalue_ref
-)]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_and_conversion_function_Source {
     #[offset(0)]
@@ -276,12 +268,8 @@ pub struct p2_explicit_constructor_and_conversion_function_Source {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(
-    constructor_1,
-    explicit,
-    const_lvalue_ref(p2_explicit_constructor_and_conversion_function_Source)
-)]
-#[constructor(constructor_2, value(i32))]
+#[constructor(constructor_1, explicit, LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source >>)]
+#[constructor(constructor_2, i32)]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_and_conversion_function_Target {
     #[offset(0)]
@@ -300,13 +288,18 @@ impl p2_explicit_constructor_and_conversion_function_Target {
     }
 }
 impl p2_explicit_constructor_and_conversion_function_Source {
-    pub fn conversion_function_1(
-        this: LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source>>,
-        __return: Ptr<p2_explicit_constructor_and_conversion_function_Target>,
-    ) {
-        let this = this.as_pointer();
-        p2_explicit_constructor_and_conversion_function_Target::constructor_2(__return.clone(), 2);
-        return;
+    pub fn to_p2_explicit_constructor_and_conversion_function_Target_1(
+        this: Ptr<Self>,
+    ) -> p2_explicit_constructor_and_conversion_function_Target {
+        return {
+            let __v: Value<p2_explicit_constructor_and_conversion_function_Target> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            p2_explicit_constructor_and_conversion_function_Target::constructor_2(
+                __v.as_pointer(),
+                2,
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
     }
 }
 pub fn test_3() {
@@ -320,17 +313,9 @@ pub fn test_3() {
         ))
     );
     assert!(({ (*direct.borrow()).from } == 1));
-    let mut copied: p2_explicit_constructor_and_conversion_function_Target = {
-        let __v: Value<p2_explicit_constructor_and_conversion_function_Target> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        p2_explicit_constructor_and_conversion_function_Source::conversion_function_1(
-            <LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source>>>::bind(
-                source.as_pointer(),
-            ),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    let mut copied: p2_explicit_constructor_and_conversion_function_Target = ({
+        p2_explicit_constructor_and_conversion_function_Source :: to_p2_explicit_constructor_and_conversion_function_Target ( source .as_pointer() , )
+    });
     assert!((copied.from == 2));
 }
 pub fn main() {

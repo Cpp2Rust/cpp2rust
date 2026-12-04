@@ -11,15 +11,22 @@ pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(
-    FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, DefaultConstructibleUnsafe, SwappableUnsafe,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    SwappableUnsafe,
+    ConversionsUnsafe,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRefUnsafe<Const<Buffer >>)]
+#[constructor(constructor_3, RvalueRefUnsafe<Buffer >)]
 pub struct Buffer {
     pub data: [i32; 4],
     pub size: i32,
 }
 impl Buffer {
-    pub unsafe fn construct(this: *mut Self, mut size: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut size: i32) {
         (&raw mut (*this).data).write([0_i32; 4]);
         (&raw mut (*this).size).write(size);
         {
@@ -33,14 +40,7 @@ impl Buffer {
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
     }
-}
-impl DestructibleUnsafe for Buffer {
-    unsafe fn destroy(this: *mut Self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
-    }
-}
-impl CopyConstructibleUnsafe for Buffer {
-    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<Buffer>>) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Buffer>>) {
         let o = (o.as_ptr() as *const Buffer);
         (&raw mut (*this).data).write([0_i32; 4]);
         (&raw mut (*this).size).write((*o).size);
@@ -56,9 +56,7 @@ impl CopyConstructibleUnsafe for Buffer {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
     }
-}
-impl MoveConstructibleUnsafe for Buffer {
-    unsafe fn move_constructor(this: *mut Self, o: RvalueRefUnsafe<Buffer>) {
+    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<Buffer>) {
         let o = (o.as_ptr() as *mut Buffer);
         (&raw mut (*this).data).write([0_i32; 4]);
         (&raw mut (*this).size).write((*o).size);
@@ -75,6 +73,11 @@ impl MoveConstructibleUnsafe for Buffer {
         (*o).size = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)).prefix_inc();
+    }
+}
+impl DestructibleUnsafe for Buffer {
+    unsafe fn destroy(this: *mut Self) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
     }
 }
 impl CopyAssignableUnsafe for Buffer {
@@ -120,8 +123,8 @@ impl MoveAssignableUnsafe for Buffer {
     }
 }
 pub unsafe fn make_3(__return: *mut Buffer, mut size: i32) {
-    object_unsafe!(b, Buffer(size));
-    MoveConstructibleUnsafe::move_constructor(__return, RvalueRefUnsafe::bind(&mut b));
+    object_unsafe!(b, Buffer::constructor_1(size));
+    Buffer::constructor_3(__return, RvalueRefUnsafe::bind(&mut b));
     return;
 }
 pub fn main() {
@@ -132,8 +135,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        object_unsafe!(a, Buffer(4));
-        object_unsafe!(b, Buffer, LvalueRefUnsafe::bind(&a));
+        object_unsafe!(a, Buffer::constructor_1(4));
+        object_unsafe!(b, Buffer::constructor_2(LvalueRefUnsafe::bind(&a)));
         assert!(
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1)))
@@ -141,7 +144,7 @@ unsafe fn main_0() -> i32 {
         );
         b.data[(0) as usize] = 100;
         assert!(((a.data[(0) as usize]) == (0)));
-        object_unsafe!(c, Buffer, RvalueRefUnsafe::bind(&mut a));
+        object_unsafe!(c, Buffer::constructor_3(RvalueRefUnsafe::bind(&mut a)));
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (1))

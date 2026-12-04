@@ -10,20 +10,21 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     SwappableUnsafe,
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
-#[cpp_from(i32, construct, value)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(constructor_1, i32)]
 pub struct S {
     pub v: Vec<i32>,
     pub n: [i32; 2],
 }
 impl S {
-    pub unsafe fn construct(this: *mut Self, mut x: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
         (&raw mut (*this).v).write(Vec::from_fn((x as usize), |_| {
             copy_constructed_unsafe(&mut x)
         }));
@@ -43,6 +44,9 @@ impl S {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct T {
     pub v: Vec<i32>,
 }
@@ -50,9 +54,7 @@ impl T {
     pub unsafe fn size(this: *const Self) -> i32 {
         return (((*this).v.len()) as i32);
     }
-}
-impl DefaultConstructibleUnsafe for T {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).v).write(Vec::new());
     }
 }
@@ -66,7 +68,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(s, S(2));
+    object_unsafe!(s, S::constructor_1(2));
     assert!(((unsafe { sum_0(&s,) }) == (7)));
     assert!(((unsafe { shuffle_1(3,) }) == (10)));
     let mut t: T = T {
@@ -75,16 +77,24 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { T::size(&raw const t,) }) == (2)));
     return 0;
 }
+impl S {}
+impl T {}
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
-    object_unsafe!(a, S(x));
-    object_unsafe!(b, S, RvalueRefUnsafe::bind(&mut a));
+    object_unsafe!(a, S::constructor_1(x));
+    object_unsafe!(b, S, |b| <S as MoveConstructibleUnsafe>::move_constructor(
+        b,
+        RvalueRefUnsafe::bind(&mut a)
+    ));
     assert!(a.v.is_empty());
-    object_unsafe!(c, S(1));
+    object_unsafe!(c, S::constructor_1(1));
     assign_unsafe!(c = RvalueRefUnsafe(b));
     assert!(b.v.is_empty());
     let mut t: T = T { v: Vec::from([1]) };
-    object_unsafe!(u, T, RvalueRefUnsafe::bind(&mut t));
-    object_unsafe!(w, T);
+    object_unsafe!(u, T, |u| <T as MoveConstructibleUnsafe>::move_constructor(
+        u,
+        RvalueRefUnsafe::bind(&mut t)
+    ));
+    object_unsafe!(w, T::constructor_1());
     assign_unsafe!(w = RvalueRefUnsafe(u));
     assert!(
         (((unsafe { T::size(&raw const t,) }) == (0))

@@ -21,7 +21,7 @@ pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy)]
 pub struct S {
     pub v: i32,
 }

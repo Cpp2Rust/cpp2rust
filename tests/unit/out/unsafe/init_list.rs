@@ -34,7 +34,8 @@ pub struct Pair {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Holder {
     pub p: Pair,
 }
@@ -69,7 +70,8 @@ pub unsafe fn sum_1(p: *const Pair) -> i32 {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Seven {
     pub v: i32,
 }

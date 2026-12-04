@@ -18,8 +18,9 @@ pub static mut visits_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, lvalue_ref(i32), value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, LvalueRefUnsafe<i32 >, i32 )]
 pub struct Item {
     pub value: i32,
 }
@@ -67,7 +68,8 @@ pub static mut temporary_calls_4: std::cell::LazyCell<i32> =
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Temporary {
     pub n: i32,
     pub data: [i32; 2],
@@ -101,7 +103,8 @@ impl Default for Temporary {
     Default,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Nested {
     pub inner: Temporary,
 }
@@ -130,7 +133,8 @@ pub unsafe fn make_nested_6() -> Nested {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct Owner {
     pub ptr: Option<Box<Temporary>>,
 }
@@ -162,7 +166,7 @@ impl Default for Owner {
 }
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
-#[conversions(default = constructor_1)]
+#[constructor(constructor_1)]
 pub struct Noncopy {
     pub n: i32,
 }
@@ -186,8 +190,9 @@ impl Default for Noncopy {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, const_lvalue_ref(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, LvalueRefUnsafe<Const<i32 >>)]
 pub struct Held {
     pub ptr: *const i32,
 }

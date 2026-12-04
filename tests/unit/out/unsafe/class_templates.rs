@@ -20,7 +20,8 @@ use std::rc::Rc;
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct MyContainer_int_ {
     vec_: Vec<i32>,
 }
@@ -62,7 +63,8 @@ impl MyContainer_int_ {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct MyContainer_char_ {
     vec_: Vec<libc::c_char>,
 }
@@ -104,7 +106,8 @@ impl MyContainer_char_ {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct MyContainer_float_ {
     vec_: Vec<f32>,
 }

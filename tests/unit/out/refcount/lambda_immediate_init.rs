@@ -20,7 +20,8 @@ pub fn pick_0(mut x: i32) -> i32 {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]

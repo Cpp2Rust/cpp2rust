@@ -17,7 +17,8 @@ use std::rc::{Rc, Weak};
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -64,7 +65,8 @@ impl Declared {}
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]
@@ -104,7 +106,8 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct FromStatic {
     #[offset(0)]

@@ -33,7 +33,8 @@ pub struct Data {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct Holder {
     pub data: Option<Box<Data>>,
     pub n: i32,

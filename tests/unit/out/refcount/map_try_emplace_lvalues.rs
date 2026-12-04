@@ -23,8 +23,9 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, lvalue_ref(i32), value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, LvalueRef<i32 >, i32 )]
 #[byte_size(4)]
 pub struct Item {
     #[offset(0)]
@@ -72,7 +73,8 @@ thread_local!(
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(12)]
 pub struct Temporary {
     #[offset(0)]
@@ -111,7 +113,8 @@ impl Default for Temporary {
     Default,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(12)]
 pub struct Nested {
     #[offset(0)]
@@ -140,7 +143,8 @@ pub fn make_nested_6() -> Nested {
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
@@ -171,7 +175,7 @@ impl Default for Owner {
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Conversions)]
-#[conversions(default = constructor_1)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Noncopy {
     #[offset(0)]
@@ -190,8 +194,9 @@ impl Default for Noncopy {
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, const_lvalue_ref(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, LvalueRef<Const<i32 >>)]
 #[byte_size(8)]
 pub struct Held {
     #[offset(0)]

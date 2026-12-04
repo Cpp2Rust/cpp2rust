@@ -20,7 +20,7 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p1_convertible_to_Meters {
     #[offset(0)]
@@ -45,7 +45,7 @@ impl p1_convertible_to_Meters {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(i32))]
+#[constructor(constructor_1, explicit, i32)]
 #[byte_size(4)]
 pub struct p1_convertible_to_Celsius {
     #[offset(0)]
@@ -70,7 +70,7 @@ impl p1_convertible_to_Celsius {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
+#[conversion_function(to_i32, LvalueRef<Const<p1_convertible_to_Ratio >>, i32 )]
 #[byte_size(8)]
 pub struct p1_convertible_to_Ratio {
     #[offset(0)]
@@ -79,13 +79,8 @@ pub struct p1_convertible_to_Ratio {
     pub denominator: i32,
 }
 impl p1_convertible_to_Ratio {
-    pub fn conversion_function_1(
-        this: LvalueRef<Const<p1_convertible_to_Ratio>>,
-        __return: Ptr<i32>,
-    ) {
-        let this = this.as_pointer();
-        __return.write((this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator)));
-        return;
+    pub fn to_i32(this: Ptr<Self>) -> i32 {
+        return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
@@ -108,14 +103,7 @@ pub fn test_1() {
         numerator: 8,
         denominator: 4,
     }));
-    let mut value: i32 = {
-        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        p1_convertible_to_Ratio::conversion_function_1(
-            <LvalueRef<Const<p1_convertible_to_Ratio>>>::bind(ratio.as_pointer()),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    let mut value: i32 = ({ p1_convertible_to_Ratio::to_i32(ratio.as_pointer()) });
     assert!((value == 2));
     let converted: Value<(Value<p1_convertible_to_Meters>, Value<i32>)> = Rc::new(RefCell::new(
         match (Rc::new(RefCell::new((

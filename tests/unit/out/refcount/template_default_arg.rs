@@ -17,8 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, i32)]
 #[byte_size(4)]
 pub struct A {
     #[offset(0)]
@@ -54,7 +55,8 @@ impl Default for A {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct B {
     #[offset(0)]
@@ -90,7 +92,7 @@ impl Default for B {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct NoDefault {
     #[offset(0)]
@@ -127,7 +129,7 @@ pub fn always_given_3(mut x: NoDefault) -> i32 {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct S_NoDefault_ {
     #[offset(0)]

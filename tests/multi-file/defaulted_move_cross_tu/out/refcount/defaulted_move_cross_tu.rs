@@ -7,17 +7,12 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    CppFrom,
-    DefaultInitializable,
-    Memberwise,
-    Swappable,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Swappable,
 )]
 #[memberwise(move_constructor, move_assign)]
-#[cpp_from(i32, construct, value)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(constructor_1, i32)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -29,7 +24,7 @@ pub struct S {
     pub n: Box<[i32]>,
 }
 impl S {
-    pub fn construct(this: Ptr<Self>, x: i32) {
+    pub fn constructor_1(this: Ptr<Self>, x: i32) {
         let x: Value<i32> = Rc::new(RefCell::new(x));
         field!(this, v).write(
             (0..({ ((*x.borrow()) as usize) }))
@@ -58,6 +53,9 @@ impl Default for S {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct T {
     #[offset(0)]
@@ -68,9 +66,7 @@ impl T {
     pub fn size(this: Ptr<Self>) -> i32 {
         return (((*this.upgrade().deref()).v.len()) as i32);
     }
-}
-impl DefaultConstructible for T {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(Vec::new());
     }
 }
@@ -84,7 +80,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, S(2));
+    object!(s, S::constructor_1(2));
     assert!((({ sum_0(s.as_pointer(),) }) == 7));
     assert!((({ shuffle_1(3,) }) == 10));
     let t: Value<T> = Rc::new(RefCell::new(T {
@@ -93,16 +89,24 @@ fn main_0() -> i32 {
     assert!((({ T::size(t.as_pointer(),) }) == 2));
     return 0;
 }
+impl S {}
+impl T {}
 pub fn shuffle_1(mut x: i32) -> i32 {
-    object!(a, S(x));
-    object!(b, S, RvalueRef::bind(a.as_pointer()));
+    object!(a, S::constructor_1(x));
+    object!(b, S, |b| <S as MoveConstructible>::move_constructor(
+        b.clone(),
+        RvalueRef::bind(a.as_pointer())
+    ));
     assert!(({ (*a.borrow()).v.is_empty() }));
-    object!(c, S(1));
+    object!(c, S::constructor_1(1));
     assign!(c = RvalueRef(b));
     assert!(({ (*b.borrow()).v.is_empty() }));
     let t: Value<T> = Rc::new(RefCell::new(T { v: Vec::from([1]) }));
-    object!(u, T, RvalueRef::bind(t.as_pointer()));
-    object!(w, T);
+    object!(u, T, |u| <T as MoveConstructible>::move_constructor(
+        u.clone(),
+        RvalueRef::bind(t.as_pointer())
+    ));
+    object!(w, T::constructor_1());
     assign!(w = RvalueRef(u));
     assert!(
         ((({ T::size(t.as_pointer(),) }) == 0) && (({ T::size(u.as_pointer(),) }) == 0))

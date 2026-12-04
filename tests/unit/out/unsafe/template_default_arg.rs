@@ -16,8 +16,9 @@ use std::rc::Rc;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, i32)]
 pub struct A {
     pub v: i32,
 }
@@ -50,7 +51,8 @@ impl Default for A {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct B {
     pub v: i32,
 }
@@ -83,7 +85,7 @@ impl Default for B {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct NoDefault {
     pub v: i32,
 }
@@ -117,7 +119,7 @@ pub unsafe fn always_given_3(mut x: NoDefault) -> i32 {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct S_NoDefault_ {
     pub v: i32,
 }

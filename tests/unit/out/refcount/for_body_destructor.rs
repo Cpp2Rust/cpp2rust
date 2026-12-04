@@ -20,18 +20,16 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
-#[conversion_function(conversion_function_2, bool, const_lvalue_ref, explicit)]
+#[conversions(copy)]
+#[conversion_function(to_bool, LvalueRef<Const<Guard >>, bool , explicit)]
 #[byte_size(4)]
 pub struct Guard {
     #[offset(0)]
     pub digit: i32,
 }
 impl Guard {
-    pub fn conversion_function_2(this: LvalueRef<Const<Guard>>, __return: Ptr<bool>) {
-        let this = this.as_pointer();
-        __return.write((this.with(|__s| __s.digit) != 0));
-        return;
+    pub fn to_bool(this: Ptr<Self>) -> bool {
+        return (this.with(|__s| __s.digit) != 0);
     }
 }
 impl Destructible for Guard {
@@ -170,14 +168,7 @@ fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
                 Destructible::destroy(__p.as_pointer())
             });
-            if !({
-                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Guard::conversion_function_2(
-                    <LvalueRef<Const<Guard>>>::bind(condition.as_pointer()),
-                    Ptr::clone(&__v.as_pointer()),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }) {
+            if !({ Guard::to_bool(condition.as_pointer()) }) {
                 break;
             }
             'for_body: {

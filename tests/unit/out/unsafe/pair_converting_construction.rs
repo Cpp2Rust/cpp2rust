@@ -19,7 +19,7 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct Celsius {
     pub degrees: i32,
 }
@@ -41,15 +41,13 @@ impl Celsius {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
+#[conversion_function(to_i32, LvalueRefUnsafe<Const<Meters >>, i32 )]
 pub struct Meters {
     pub value: i32,
 }
 impl Meters {
-    pub unsafe fn conversion_function_1(this: LvalueRefUnsafe<Const<Meters>>, __return: *mut i32) {
-        let this = this.as_ptr() as *mut Meters;
-        __return.write((*this).value);
-        return;
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
+        return (*this).value;
     }
 }
 #[repr(C)]
@@ -65,7 +63,7 @@ impl Meters {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, const_lvalue_ref(Celsius))]
+#[constructor(constructor_1, LvalueRefUnsafe<Const<Celsius >>)]
 pub struct Label {
     pub id: i32,
 }
@@ -88,8 +86,8 @@ impl Label {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, const_lvalue_ref(Celsius))]
-#[constructor(constructor_2, rvalue_ref(Celsius))]
+#[constructor(constructor_1, LvalueRefUnsafe<Const<Celsius >>)]
+#[constructor(constructor_2, RvalueRefUnsafe<Celsius >)]
 pub struct Owner {
     pub taken: i32,
     pub copied: i32,
@@ -119,7 +117,7 @@ impl Owner {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(Celsius))]
+#[constructor(constructor_1, Celsius)]
 pub struct Holder {
     pub value: i32,
 }
@@ -139,7 +137,7 @@ impl Holder {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct Fallback {
     pub value: i32,
 }
@@ -195,7 +193,7 @@ pub struct Counter {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, lvalue_ref(Counter))]
+#[constructor(constructor_1, LvalueRefUnsafe<Counter >)]
 pub struct Observer {
     pub seen: i32,
 }
@@ -225,7 +223,7 @@ impl Tag {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1_1, const_lvalue_ref(Celsius))]
+#[constructor(constructor_1_1, LvalueRefUnsafe<Const<Celsius >>)]
 pub struct Tag {
     pub code: i32,
 }
@@ -242,7 +240,7 @@ pub struct Tag {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(*const libc::c_char ))]
+#[constructor(constructor_1, *const libc::c_char )]
 pub struct Name {
     pub len: i32,
 }
@@ -280,22 +278,8 @@ unsafe fn main_0() -> i32 {
     assert!(((from_ints.1.degrees) == (2)));
     let mut m: Meters = Meters { value: 7 };
     let mut from_operators: (i32, i64) = (
-        {
-            let mut __v: i32 = ZeroInitializationUnsafe::zero_init();
-            Meters::conversion_function_1(
-                <LvalueRefUnsafe<Const<Meters>>>::bind(&mut m),
-                &raw mut __v,
-            );
-            __v
-        },
-        ({
-            let mut __v: i32 = ZeroInitializationUnsafe::zero_init();
-            Meters::conversion_function_1(
-                <LvalueRefUnsafe<Const<Meters>>>::bind(&mut m),
-                &raw mut __v,
-            );
-            __v
-        } as i64),
+        (unsafe { Meters::to_i32(&raw const m) }),
+        ((unsafe { Meters::to_i32(&raw const m) }) as i64),
     );
     assert!(((from_operators.0) == (7)));
     assert!(((from_operators.1) == (7_i64)));

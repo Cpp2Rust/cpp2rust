@@ -17,7 +17,8 @@ use std::rc::{Rc, Weak};
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct S_int_ {
     #[offset(0)]

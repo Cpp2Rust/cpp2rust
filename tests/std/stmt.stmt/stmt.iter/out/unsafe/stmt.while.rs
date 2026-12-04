@@ -21,9 +21,9 @@ pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
-#[conversion_function(conversion_function_3, bool, const_lvalue_ref, explicit)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[conversion_function(to_bool, LvalueRefUnsafe<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>, bool , explicit)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
 }
@@ -32,14 +32,8 @@ impl p2_condition_variable_created_each_iteration_ConvertsToBool {
         (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
-    pub unsafe fn conversion_function_3(
-        this: LvalueRefUnsafe<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
-        __return: *mut bool,
-    ) {
-        let this =
-            this.as_ptr() as *mut p2_condition_variable_created_each_iteration_ConvertsToBool;
-        __return.write((((*this).value) != (0)));
-        return;
+    pub unsafe fn to_bool(this: *const Self) -> bool {
+        return (((*this).value) != (0));
     }
 }
 impl DestructibleUnsafe for p2_condition_variable_created_each_iteration_ConvertsToBool {
@@ -55,10 +49,10 @@ pub unsafe fn test_2() {
             condition,
             p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
-        if !({
-            let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-            p2_condition_variable_created_each_iteration_ConvertsToBool::conversion_function_3(<LvalueRefUnsafe<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>>::bind(& mut condition ), &raw mut __v);
-            __v
+        if !(unsafe {
+            p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(
+                &raw const condition,
+            )
         }) {
             break;
         }
@@ -89,9 +83,9 @@ pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
-#[conversion_function(conversion_function_3, bool, const_lvalue_ref, explicit)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[conversion_function(to_bool, LvalueRefUnsafe<Const<p2_continue_destroys_condition_variable_ConvertsToBool >>, bool , explicit)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
 }
@@ -100,13 +94,8 @@ impl p2_continue_destroys_condition_variable_ConvertsToBool {
         (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)).prefix_inc();
     }
-    pub unsafe fn conversion_function_3(
-        this: LvalueRefUnsafe<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
-        __return: *mut bool,
-    ) {
-        let this = this.as_ptr() as *mut p2_continue_destroys_condition_variable_ConvertsToBool;
-        __return.write((((*this).value) != (0)));
-        return;
+    pub unsafe fn to_bool(this: *const Self) -> bool {
+        return (((*this).value) != (0));
     }
 }
 impl DestructibleUnsafe for p2_continue_destroys_condition_variable_ConvertsToBool {
@@ -123,10 +112,8 @@ pub unsafe fn test_5() {
             condition,
             p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );
-        if !({
-            let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-            p2_continue_destroys_condition_variable_ConvertsToBool::conversion_function_3(<LvalueRefUnsafe<Const<p2_continue_destroys_condition_variable_ConvertsToBool >>>::bind(& mut condition ), &raw mut __v);
-            __v
+        if !(unsafe {
+            p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(&raw const condition)
         }) {
             break;
         }

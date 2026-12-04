@@ -19,9 +19,9 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
-#[constructor(constructor_2, value(i32 ), value(*mut S ))]
-#[constructor(constructor_3, value(i32 ), value(*const S ))]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, i32 , *mut S )]
+#[constructor(constructor_3, i32 , *const S )]
 pub struct S {
     pub a_: i32,
     pub self__: *mut S,
@@ -126,7 +126,7 @@ pub unsafe fn bump_0(mut p: *mut S) {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct D {
     pub a_: i32,
 }

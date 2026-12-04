@@ -51,7 +51,8 @@ impl Counter {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct S {
     pub tag: i32,
     pub c: Counter,

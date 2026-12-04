@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Eq {
     pub a: i32,
     pub b: i32,
@@ -34,6 +36,8 @@ pub struct Eq {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Cmp {
     pub a: i32,
     pub b: i32,
@@ -76,6 +80,8 @@ impl LessThanComparableUnsafe for Cmp {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Both {
     pub a: i32,
 }
@@ -110,6 +116,8 @@ impl LessThanComparableUnsafe for Both {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(OrdOnly::operator_cmp)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct OrdOnly {
     pub a: i32,
 }
@@ -143,6 +151,8 @@ impl LessThanComparableUnsafe for OrdOnly {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Inner {
     pub x: i32,
 }
@@ -177,6 +187,8 @@ impl LessThanComparableUnsafe for Inner {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Outer {
     pub i: Inner,
     pub y: i32,
@@ -218,7 +230,9 @@ impl LessThanComparableUnsafe for Outer {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Secondary {
     pub a: i32,
 }
@@ -255,6 +269,8 @@ impl LessThanComparableUnsafe for Secondary {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct PtrMember {
     pub p: *mut i32,
 }

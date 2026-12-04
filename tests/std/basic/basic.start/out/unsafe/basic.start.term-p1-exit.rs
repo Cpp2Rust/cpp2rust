@@ -19,8 +19,8 @@ use std::rc::Rc;
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(i32))]
+#[conversions(copy)]
+#[constructor(constructor_1, explicit, i32)]
 pub struct Tracker {
     pub tag: i32,
 }

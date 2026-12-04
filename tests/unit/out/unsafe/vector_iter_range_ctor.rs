@@ -19,7 +19,7 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct Degrees {
     pub value: i32,
 }
@@ -41,15 +41,13 @@ impl Degrees {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i64, const_lvalue_ref)]
+#[conversion_function(to_i64, LvalueRefUnsafe<Const<Reading >>, i64 )]
 pub struct Reading {
     pub raw_: i32,
 }
 impl Reading {
-    pub unsafe fn conversion_function_1(this: LvalueRefUnsafe<Const<Reading>>, __return: *mut i64) {
-        let this = this.as_ptr() as *mut Reading;
-        __return.write((((*this).raw_ as i64) * (10_i64)));
-        return;
+    pub unsafe fn to_i64(this: *const Self) -> i64 {
+        return (((*this).raw_ as i64) * (10_i64));
     }
 }
 pub fn main() {

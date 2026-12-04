@@ -23,7 +23,7 @@ thread_local!(
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(1)]
 pub struct S {}
 impl S {

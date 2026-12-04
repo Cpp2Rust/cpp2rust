@@ -43,8 +43,9 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, explicit, value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, explicit, i32)]
 #[byte_size(4)]
 pub struct Ctor {
     #[offset(0)]
@@ -140,7 +141,8 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Singleton {
     #[offset(0)]

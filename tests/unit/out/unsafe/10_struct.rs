@@ -62,8 +62,9 @@ impl Graph {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, explicit, value(*mut i32 ))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, explicit, *mut i32 )]
 pub struct Partial {
     pub p: *mut i32,
 }

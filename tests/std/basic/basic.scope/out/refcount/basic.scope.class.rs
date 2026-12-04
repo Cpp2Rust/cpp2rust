@@ -20,7 +20,8 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p1_member_hides_namespace_variable_HasBalance {
     #[offset(0)]
@@ -79,7 +80,8 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     #[offset(0)]

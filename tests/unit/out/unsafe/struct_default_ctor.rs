@@ -16,7 +16,8 @@ use std::rc::Rc;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct S {
     pub a: i32,
     pub b: bool,
@@ -65,7 +66,8 @@ impl Declared {}
     Default,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Holder {
     pub items: [S; 2],
 }
@@ -89,7 +91,8 @@ pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct FromStatic {
     pub v: i32,
 }

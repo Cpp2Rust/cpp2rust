@@ -35,7 +35,7 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     Copyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy)]
 #[byte_size(16)]
 pub struct Guard_1 {
     #[offset(0)]

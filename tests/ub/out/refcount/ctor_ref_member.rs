@@ -19,7 +19,7 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, const_lvalue_ref(i32))]
+#[constructor(constructor_1, LvalueRef<Const<i32 >>)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]

@@ -12,24 +12,19 @@ impl LessThanComparable for S {
     }
 }
 #[derive(
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    FnPtrArg,
-    CppFrom,
-    DefaultInitializable,
-    Memberwise,
-    Default,
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Memberwise, Default,
 )]
 #[memberwise(move_constructor)]
-#[cpp_from(i32, construct, value)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     data_: i32,
 }
 impl S {
-    pub fn construct(this: Ptr<Self>, mut data: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut data: i32) {
         field!(this, data_).write(data);
     }
 }
@@ -38,9 +33,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(a, S(1));
-    object!(b, S(2));
-    object!(c, S(1));
+    object!(a, S::constructor_1(1));
+    object!(b, S::constructor_1(2));
+    object!(c, S::constructor_1(1));
     assert!(({ WeaklyEqualityComparableWith::equal(a.as_pointer(), c.as_pointer(),) }));
     assert!(({ LessThanComparable::less(a.as_pointer(), b.as_pointer(),) }));
     assert!(!({ LessThanComparable::less(b.as_pointer(), a.as_pointer(),) }));

@@ -19,7 +19,7 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(i32))]
+#[constructor(constructor_1, explicit, i32)]
 pub struct p1_constructible_from_Meters {
     pub value: i32,
 }
@@ -41,19 +41,14 @@ impl p1_constructible_from_Meters {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref, explicit)]
+#[conversion_function(to_i32, LvalueRefUnsafe<Const<p1_constructible_from_Ratio >>, i32 , explicit)]
 pub struct p1_constructible_from_Ratio {
     pub numerator: i32,
     pub denominator: i32,
 }
 impl p1_constructible_from_Ratio {
-    pub unsafe fn conversion_function_1(
-        this: LvalueRefUnsafe<Const<p1_constructible_from_Ratio>>,
-        __return: *mut i32,
-    ) {
-        let this = this.as_ptr() as *mut p1_constructible_from_Ratio;
-        __return.write((((*this).numerator) / ((*this).denominator)));
-        return;
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
+        return (((*this).numerator) / ((*this).denominator));
     }
 }
 const _: () = assert!(true, "std::constructible_from<Meters, int>");
@@ -98,8 +93,8 @@ pub unsafe fn test_0() {
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[constructor(constructor_1, value(i32))]
-#[constructor(constructor_2, lvalue_ref(p1_copy_constructible_NonConstCopy))]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRefUnsafe<p1_copy_constructible_NonConstCopy >)]
 pub struct p1_copy_constructible_NonConstCopy {
     pub value: i32,
 }

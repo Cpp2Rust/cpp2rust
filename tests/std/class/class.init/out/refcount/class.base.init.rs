@@ -20,7 +20,7 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(8)]
 pub struct p13_3_member_reads_earlier_member_Pair {
     #[offset(0)]

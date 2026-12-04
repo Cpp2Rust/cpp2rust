@@ -30,7 +30,8 @@ pub struct Data {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]

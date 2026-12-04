@@ -20,6 +20,10 @@ pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
     SwappableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, LvalueRefUnsafe<Const<LifetimeTracked >>)]
 pub struct LifetimeTracked {
     pub uses: i32,
 }
@@ -36,22 +40,18 @@ impl LifetimeTracked {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1))
         };
     }
-    pub unsafe fn use_(this: *const Self) {
-        (*(&raw const (*this).uses).cast_mut()).prefix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
-    }
-}
-impl DefaultConstructibleUnsafe for LifetimeTracked {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
-}
-impl CopyConstructibleUnsafe for LifetimeTracked {
-    unsafe fn copy_constructor(this: *mut Self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRefUnsafe<Const<LifetimeTracked>>) {
         let _a0 = (_a0.as_ptr() as *const LifetimeTracked);
         (&raw mut (*this).uses).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_1)).prefix_inc();
+    }
+    pub unsafe fn use_(this: *const Self) {
+        (*(&raw const (*this).uses).cast_mut()).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut useCount_3)).prefix_inc();
     }
 }
 impl DestructibleUnsafe for LifetimeTracked {
@@ -67,7 +67,7 @@ pub unsafe fn test_6() {
     (unsafe { LifetimeTracked::reset() });
     let mut choice: i32 = 9;
     {
-        object_unsafe!(guard, LifetimeTracked);
+        object_unsafe!(guard, LifetimeTracked::constructor_1());
         let mut choice: i32 = 0;
         if (choice != 0) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();
@@ -83,7 +83,7 @@ pub unsafe fn test_6() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut else_runs_5)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_2)) == (1)));
     {
-        object_unsafe!(guard, LifetimeTracked);
+        object_unsafe!(guard, LifetimeTracked::constructor_1());
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut then_runs_4)).prefix_inc();

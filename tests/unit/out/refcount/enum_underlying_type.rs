@@ -36,7 +36,8 @@ pub type Empty = bool;
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(1)]
 pub struct HoldsEmpty {
     #[offset(0)]

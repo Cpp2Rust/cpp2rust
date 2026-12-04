@@ -25,8 +25,9 @@ pub unsafe fn inc_2(x: *mut i32) {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, value(i32), value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, i32, i32)]
 pub struct Point {
     pub x: i32,
     pub y: i32,

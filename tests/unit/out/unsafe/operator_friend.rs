@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Defaulted {
     pub a: i32,
     pub b: i32,
@@ -50,6 +52,8 @@ impl ThreeWayComparableUnsafe for DefaultedOrd {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct DefaultedOrd {
     pub a: i32,
 }
@@ -78,7 +82,9 @@ pub unsafe fn operator_add_0(x: *const Inline, y: *const Inline) -> Inline {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Inline {
     pub a: i32,
 }
@@ -92,7 +98,9 @@ pub struct Inline {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct OutOfLine {
     pub a: i32,
 }
@@ -111,7 +119,9 @@ impl LessThanComparableUnsafe for Tmpl_int_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Tmpl_int_ {
     pub v: i32,
 }
@@ -125,7 +135,9 @@ pub struct Tmpl_int_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Tmpl_long_ {
     pub v: i64,
 }
@@ -139,7 +151,9 @@ pub struct Tmpl_long_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }

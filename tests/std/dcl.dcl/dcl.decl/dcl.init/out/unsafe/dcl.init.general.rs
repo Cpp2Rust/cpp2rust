@@ -346,7 +346,8 @@ pub unsafe fn test_21() {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     pub zeroed: i32,
     pub five: i32,
@@ -377,7 +378,8 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub untouched: i32,
 }
@@ -409,7 +411,8 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     Default,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     pub number: i32,
     pub member: p9_1_2_zero_then_default_initialized_LeavesMemberAlone,

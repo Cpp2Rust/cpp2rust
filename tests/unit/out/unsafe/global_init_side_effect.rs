@@ -20,7 +20,7 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct S {}
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {

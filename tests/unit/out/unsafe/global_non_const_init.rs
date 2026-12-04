@@ -37,8 +37,9 @@ pub static mut depends_on_call_6: std::cell::LazyCell<i32> = std::cell::LazyCell
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, explicit, value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, explicit, i32)]
 pub struct Ctor {
     pub v: i32,
 }
@@ -129,7 +130,8 @@ static mut local_ctor_14: std::cell::LazyCell<Ctor> = std::cell::LazyCell::new(|
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Singleton {
     pub hits: i32,
 }

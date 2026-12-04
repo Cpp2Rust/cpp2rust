@@ -77,7 +77,8 @@ pub unsafe fn bump_18() -> i32 {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Record_19 {
     pub id: i32,
 }
@@ -224,7 +225,8 @@ pub unsafe fn test_55() {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Entry_52 {
     pub key: i32,
 }
@@ -248,7 +250,8 @@ impl Default for Entry_52 {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Entry_54 {
     pub key: i32,
     pub value: i32,
@@ -356,7 +359,8 @@ pub unsafe fn bump_64() -> i32 {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Record_65 {
     pub id: i64,
     pub extra: i32,
@@ -457,7 +461,8 @@ pub unsafe fn key_in_b_56() -> i32 {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Entry_71 {
     pub key: i64,
 }

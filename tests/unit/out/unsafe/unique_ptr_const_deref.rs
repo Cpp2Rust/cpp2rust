@@ -17,7 +17,8 @@ use std::rc::Rc;
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct Holder {
     pub val: Option<Box<i32>>,
 }

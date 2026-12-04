@@ -19,7 +19,7 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32), value(i32))]
+#[constructor(constructor_1, i32, i32)]
 pub struct Point {
     pub x: i32,
     pub y: i32,

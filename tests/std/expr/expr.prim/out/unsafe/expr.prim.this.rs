@@ -18,7 +18,7 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct p1_default_member_initializer_names_object_Holder {
     pub self_: *mut p1_default_member_initializer_names_object_Holder,
     pub value: i32,
@@ -56,7 +56,7 @@ pub unsafe fn test_0() {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct p1_mem_initializer_names_object_Holder {
     pub self_: *mut p1_mem_initializer_names_object_Holder,
     pub value: i32,

@@ -24,7 +24,7 @@ pub fn baz_1(mut a: Ptr<i32>, mut b: Ptr<i32>) -> bool {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Bar {
     #[offset(0)]
@@ -95,7 +95,7 @@ pub fn first_9(r: Ptr<i32>) -> i32 {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(i32))]
+#[constructor(constructor_1, explicit, i32)]
 #[byte_size(4)]
 pub struct Holder_int_ {
     #[offset(0)]

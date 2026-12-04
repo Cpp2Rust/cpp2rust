@@ -34,23 +34,17 @@ pub unsafe fn half_3(mut x: f64) -> f64 {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, bool, const_lvalue_ref, explicit)]
+#[conversion_function(to_bool, LvalueRefUnsafe<Const<Flag >>, bool , explicit)]
 pub struct Flag {
     pub v: i32,
 }
 impl Flag {
-    pub unsafe fn conversion_function_1(this: LvalueRefUnsafe<Const<Flag>>, __return: *mut bool) {
-        let this = this.as_ptr() as *mut Flag;
-        __return.write((((*this).v) != (0)));
-        return;
+    pub unsafe fn to_bool(this: *const Self) -> bool {
+        return (((*this).v) != (0));
     }
 }
 pub unsafe fn use_4(mut f: Flag) -> i32 {
-    assert!({
-        let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-        Flag::conversion_function_1(<LvalueRefUnsafe<Const<Flag>>>::bind(&mut f), &raw mut __v);
-        __v
-    });
+    assert!((unsafe { Flag::to_bool(&raw const f,) }));
     return f.v;
 }
 pub unsafe fn checked_5(mut x: i32) -> i32 {

@@ -62,7 +62,8 @@ pub struct Writer {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(48)]
 pub struct JPEGData {
     #[offset(0)]
@@ -167,9 +168,10 @@ pub fn self_ref_push_6(mut comps: Ptr<Vec<Chunk>>) {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(constructor_2, value(i32))]
-#[constructor(constructor_3, value(i32), value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, i32)]
+#[constructor(constructor_3, i32, i32)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -366,7 +368,8 @@ pub fn emplace_ref_self_read_13(values: Ptr<Vec<i64>>) -> Ptr<i64> {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct Bytes {
     #[offset(0)]
@@ -475,7 +478,7 @@ thread_local!(
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(i32))]
+#[constructor(constructor_1, explicit, i32)]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]

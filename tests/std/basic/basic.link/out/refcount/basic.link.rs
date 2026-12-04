@@ -86,7 +86,8 @@ pub fn bump_18() -> i32 {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Record_19 {
     #[offset(0)]
@@ -250,7 +251,8 @@ pub fn test_55() {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Entry_52 {
     #[offset(0)]
@@ -277,7 +279,8 @@ impl Default for Entry_52 {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Entry_54 {
     #[offset(0)]
@@ -412,7 +415,8 @@ pub fn bump_64() -> i32 {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Record_65 {
     #[offset(0)]
@@ -534,7 +538,8 @@ pub fn key_in_b_56() -> i32 {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Entry_71 {
     #[offset(0)]

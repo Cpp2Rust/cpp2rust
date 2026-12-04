@@ -19,31 +19,20 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i64, lvalue_ref)]
+#[conversion_function(to_i64, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge >, i64 )]
 pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,
 }
 impl p2_non_const_conversion_function_Gauge {
-    pub unsafe fn conversion_function_1(
-        this: LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>,
-        __return: *mut i64,
-    ) {
-        let this = this.as_ptr() as *mut p2_non_const_conversion_function_Gauge;
-        __return.write((*(*this).value.prefix_inc()));
-        return;
+    pub unsafe fn to_i64(this: *mut Self) -> i64 {
+        return (*(*this).value.prefix_inc());
     }
 }
 pub unsafe fn test_0() {
     let mut gauge: p2_non_const_conversion_function_Gauge =
         p2_non_const_conversion_function_Gauge { value: 20_i64 };
-    let mut converted: i64 = {
-        let mut __v: i64 = ZeroInitializationUnsafe::zero_init();
-        p2_non_const_conversion_function_Gauge::conversion_function_1(
-            <LvalueRefUnsafe<p2_non_const_conversion_function_Gauge>>::bind(&mut gauge),
-            &raw mut __v,
-        );
-        __v
-    };
+    let mut converted: i64 =
+        (unsafe { p2_non_const_conversion_function_Gauge::to_i64(&raw mut gauge) });
     assert!(((converted) == (21_i64)));
     assert!(((gauge.value) == (21_i64)));
 }
@@ -60,19 +49,14 @@ pub unsafe fn test_0() {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
+#[conversion_function(to_i32, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio >>, i32 )]
 pub struct p2_implicit_conversion_function_Ratio {
     pub numerator: i32,
     pub denominator: i32,
 }
 impl p2_implicit_conversion_function_Ratio {
-    pub unsafe fn conversion_function_1(
-        this: LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>,
-        __return: *mut i32,
-    ) {
-        let this = this.as_ptr() as *mut p2_implicit_conversion_function_Ratio;
-        __return.write((((*this).numerator) / ((*this).denominator)));
-        return;
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
+        return (((*this).numerator) / ((*this).denominator));
     }
 }
 pub unsafe fn test_1() {
@@ -80,14 +64,8 @@ pub unsafe fn test_1() {
         numerator: 9,
         denominator: 3,
     };
-    let mut value: i32 = {
-        let mut __v: i32 = ZeroInitializationUnsafe::zero_init();
-        p2_implicit_conversion_function_Ratio::conversion_function_1(
-            <LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio>>>::bind(&mut ratio),
-            &raw mut __v,
-        );
-        __v
-    };
+    let mut value: i32 =
+        (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const ratio) });
     assert!(((value) == (3)));
     let mut source: (
         p2_implicit_conversion_function_Ratio,
@@ -135,18 +113,13 @@ pub unsafe fn test_1() {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, bool, const_lvalue_ref, explicit)]
+#[conversion_function(to_bool, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag >>, bool , explicit)]
 pub struct p2_explicit_conversion_function_Flag {
     pub value: i32,
 }
 impl p2_explicit_conversion_function_Flag {
-    pub unsafe fn conversion_function_1(
-        this: LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>,
-        __return: *mut bool,
-    ) {
-        let this = this.as_ptr() as *mut p2_explicit_conversion_function_Flag;
-        __return.write((((*this).value) != (0)));
-        return;
+    pub unsafe fn to_bool(this: *const Self) -> bool {
+        return (((*this).value) != (0));
     }
 }
 pub unsafe fn test_2() {
@@ -154,32 +127,9 @@ pub unsafe fn test_2() {
         p2_explicit_conversion_function_Flag { value: 1 };
     let mut off: p2_explicit_conversion_function_Flag =
         p2_explicit_conversion_function_Flag { value: 0 };
-    assert!({
-        let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-        p2_explicit_conversion_function_Flag::conversion_function_1(
-            <LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>::bind(&mut on),
-            &raw mut __v,
-        );
-        __v
-    });
-    assert!(
-        !({
-            let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-            p2_explicit_conversion_function_Flag::conversion_function_1(
-                <LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>::bind(&mut off),
-                &raw mut __v,
-            );
-            __v
-        })
-    );
-    let mut cast: bool = {
-        let mut __v: bool = ZeroInitializationUnsafe::zero_init();
-        p2_explicit_conversion_function_Flag::conversion_function_1(
-            <LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag>>>::bind(&mut on),
-            &raw mut __v,
-        );
-        __v
-    };
+    assert!((unsafe { p2_explicit_conversion_function_Flag::to_bool(&raw const on,) }));
+    assert!(!(unsafe { p2_explicit_conversion_function_Flag::to_bool(&raw const off,) }));
+    let mut cast: bool = (unsafe { p2_explicit_conversion_function_Flag::to_bool(&raw const on) });
     assert!(cast);
 }
 #[repr(C)]
@@ -199,26 +149,15 @@ pub struct p1_conversion_function_to_reference_Holder {
     pub value: i32,
 }
 impl p1_conversion_function_to_reference_Holder {
-    pub unsafe fn conversion_function_1(
-        this: LvalueRefUnsafe<p1_conversion_function_to_reference_Holder>,
-        __return: *mut LvalueRefUnsafe<i32>,
-    ) {
-        let this = this.as_ptr() as *mut p1_conversion_function_to_reference_Holder;
-        __return.write(<LvalueRefUnsafe<i32>>::bind(&mut (*this).value));
-        return;
+    pub unsafe fn to_pmuti32(this: *mut Self) -> *mut i32 {
+        return &mut (*this).value;
     }
 }
 pub unsafe fn test_3() {
     let mut holder: p1_conversion_function_to_reference_Holder =
         p1_conversion_function_to_reference_Holder { value: 1 };
-    let ref_: *mut i32 = {
-        let mut __v: LvalueRefUnsafe<i32> = ZeroInitializationUnsafe::zero_init();
-        p1_conversion_function_to_reference_Holder::conversion_function_1(
-            <LvalueRefUnsafe<p1_conversion_function_to_reference_Holder>>::bind(&mut holder),
-            &raw mut __v,
-        );
-        ((__v).as_ptr() as *mut i32)
-    };
+    let ref_: *mut i32 =
+        (unsafe { p1_conversion_function_to_reference_Holder::to_pmuti32(&raw mut holder) });
     (*ref_) = 5;
     assert!(((holder.value) == (5)));
 }

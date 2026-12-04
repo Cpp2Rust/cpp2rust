@@ -81,7 +81,8 @@ impl Default for Cookie {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Counter {
     #[offset(0)]

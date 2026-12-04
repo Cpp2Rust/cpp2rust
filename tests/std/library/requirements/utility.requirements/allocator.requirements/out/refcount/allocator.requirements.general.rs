@@ -33,7 +33,8 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_con
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     #[offset(0)]

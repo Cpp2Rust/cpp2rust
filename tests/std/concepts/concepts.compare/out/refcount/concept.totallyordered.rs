@@ -26,7 +26,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_each_relation_is_an_operator_Score {
     #[offset(0)]
@@ -70,6 +72,8 @@ pub fn test_3() {
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_relations_from_three_way_Level {
     #[offset(0)]
@@ -132,7 +136,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_operator_preferred_over_three_way_Level {
     #[offset(0)]

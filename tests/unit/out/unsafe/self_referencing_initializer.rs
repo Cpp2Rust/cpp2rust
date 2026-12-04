@@ -49,7 +49,8 @@ pub struct node {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct node_with_defaults {
     pub next: *mut node_with_defaults,
     pub value: i32,

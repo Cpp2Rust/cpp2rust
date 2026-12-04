@@ -185,7 +185,8 @@ pub unsafe fn quicksort_1(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct DisjointSet {
     pub rank: Option<Box<[i32]>>,
     pub parent: Option<Box<[i32]>>,
@@ -312,7 +313,8 @@ impl DisjointSet {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct Graph {
     pub edges: Option<Box<[Edge]>>,
     pub V: i32,

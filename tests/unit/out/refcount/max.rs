@@ -25,7 +25,6 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
     DefaultInitializable,
     Memberwise,
     MoveConstructible,
@@ -34,19 +33,20 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRef<Const<Bag >>)]
 #[byte_size(4)]
 pub struct Bag {
     #[offset(0)]
     pub n: i32,
 }
 impl Bag {
-    pub fn construct(this: Ptr<Self>, mut n: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut n: i32) {
         field!(this, n).write(n);
     }
-}
-impl CopyConstructible for Bag {
-    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<Bag>>) {
+    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Bag>>) {
         let o = o.as_pointer();
         field!(this, n).write(o.with(|__s| __s.n));
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
@@ -58,7 +58,7 @@ impl LessThanComparable for Bag {
     }
 }
 pub fn make_4(__return: Ptr<Bag>, mut n: i32) {
-    Bag::construct(__return.clone(), n);
+    Bag::constructor_1(__return.clone(), n);
     return;
 }
 pub fn main() {
@@ -159,8 +159,8 @@ fn main_0() -> i32 {
     calls_0.with(|rc| *rc.borrow_mut() = 0);
     assert!(
         ({
-            let __tmp_7: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-            let __tmp_9: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+            let __tmp_7: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_9: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (match (
                 {
                     ({ make_4(Ptr::clone(&__tmp_7.as_pointer()), 1) });
@@ -185,8 +185,8 @@ fn main_0() -> i32 {
             .with(|__s| __s.n)
                 == 2)
         }) && ({
-            let __tmp_11: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-            let __tmp_13: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+            let __tmp_11: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_13: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (match (
                 {
                     ({ make_4(Ptr::clone(&__tmp_11.as_pointer()), 1) });

@@ -20,7 +20,7 @@ pub static mut global_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy)]
 pub struct S {}
 impl DestructibleUnsafe for S {
     unsafe fn destroy(this: *mut Self) {
@@ -41,7 +41,7 @@ impl DestructibleUnsafe for S {
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy)]
 pub struct Defaulted {
     #[destroy]
     pub s: S,
@@ -119,7 +119,7 @@ pub struct ArrayMember {
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy)]
 pub struct EmptyBody {
     pub s: S,
 }
@@ -141,7 +141,7 @@ impl DestructibleUnsafe for EmptyBody {
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy)]
 pub struct Templated_char_ {
     pub v: libc::c_char,
 }
@@ -165,7 +165,7 @@ impl DestructibleUnsafe for Templated_char_ {
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy)]
 pub struct Templated_int_ {
     pub v: i32,
 }
@@ -189,7 +189,7 @@ impl DestructibleUnsafe for Templated_int_ {
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy)]
 pub struct Copied {
     pub v: i32,
 }
@@ -214,7 +214,7 @@ pub static mut order_count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy)]
 pub struct Tagged {
     pub tag: i32,
 }

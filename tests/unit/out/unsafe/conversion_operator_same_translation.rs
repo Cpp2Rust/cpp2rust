@@ -19,24 +19,17 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, libc::c_char, const_lvalue_ref)]
-#[conversion_function(conversion_function_2, u8, const_lvalue_ref)]
+#[conversion_function(to_libcc_char, LvalueRefUnsafe<Const<S >>, libc::c_char )]
+#[conversion_function(to_u8, LvalueRefUnsafe<Const<S >>, u8 )]
 pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn conversion_function_1(
-        this: LvalueRefUnsafe<Const<S>>,
-        __return: *mut libc::c_char,
-    ) {
-        let this = this.as_ptr() as *mut S;
-        __return.write(((*this).v as libc::c_char));
-        return;
+    pub unsafe fn to_libcc_char(this: *const Self) -> libc::c_char {
+        return ((*this).v as libc::c_char);
     }
-    pub unsafe fn conversion_function_2(this: LvalueRefUnsafe<Const<S>>, __return: *mut u8) {
-        let this = this.as_ptr() as *mut S;
-        __return.write(((((*this).v) + (1)) as u8));
-        return;
+    pub unsafe fn to_u8(this: *const Self) -> u8 {
+        return ((((*this).v) + (1)) as u8);
     }
 }
 #[repr(C)]
@@ -52,21 +45,17 @@ impl S {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i64, const_lvalue_ref)]
-#[conversion_function(conversion_function_2, i64, const_lvalue_ref)]
+#[conversion_function(to_i64_1, LvalueRefUnsafe<Const<T >>, i64 )]
+#[conversion_function(to_i64_2, LvalueRefUnsafe<Const<T >>, i64 )]
 pub struct T {
     pub v: i32,
 }
 impl T {
-    pub unsafe fn conversion_function_1(this: LvalueRefUnsafe<Const<T>>, __return: *mut i64) {
-        let this = this.as_ptr() as *mut T;
-        __return.write(((*this).v as i64));
-        return;
+    pub unsafe fn to_i64_1(this: *const Self) -> i64 {
+        return ((*this).v as i64);
     }
-    pub unsafe fn conversion_function_2(this: LvalueRefUnsafe<Const<T>>, __return: *mut i64) {
-        let this = this.as_ptr() as *mut T;
-        __return.write(((((*this).v) + (1)) as i64));
-        return;
+    pub unsafe fn to_i64_2(this: *const Self) -> i64 {
+        return ((((*this).v) + (1)) as i64);
     }
 }
 pub fn main() {
@@ -77,42 +66,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 65 };
-    let mut a: libc::c_char = {
-        let mut __v: libc::c_char = ZeroInitializationUnsafe::zero_init();
-        S::conversion_function_1(<LvalueRefUnsafe<Const<S>>>::bind(&mut s), &raw mut __v);
-        __v
-    };
-    let mut b: u8 = {
-        let mut __v: u8 = ZeroInitializationUnsafe::zero_init();
-        S::conversion_function_2(<LvalueRefUnsafe<Const<S>>>::bind(&mut s), &raw mut __v);
-        __v
-    };
+    let mut a: libc::c_char = (unsafe { S::to_libcc_char(&raw const s) });
+    let mut b: u8 = (unsafe { S::to_u8(&raw const s) });
     assert!(((a as i32) == (('A' as libc::c_char) as i32)));
     assert!(((b as i32) == ((66 as u8) as i32)));
     assert!(
-        ((({
-            let mut __v: libc::c_char = ZeroInitializationUnsafe::zero_init();
-            S::conversion_function_1(<LvalueRefUnsafe<Const<S>>>::bind(&mut s), &raw mut __v);
-            __v
-        } as i32)
-            + ({
-                let mut __v: u8 = ZeroInitializationUnsafe::zero_init();
-                S::conversion_function_2(<LvalueRefUnsafe<Const<S>>>::bind(&mut s), &raw mut __v);
-                __v
-            } as i32))
+        ((((unsafe { S::to_libcc_char(&raw const s,) }) as i32)
+            + ((unsafe { S::to_u8(&raw const s,) }) as i32))
             == (131))
     );
     let mut t: T = T { v: 3 };
-    let mut c: i64 = {
-        let mut __v: i64 = ZeroInitializationUnsafe::zero_init();
-        T::conversion_function_1(<LvalueRefUnsafe<Const<T>>>::bind(&mut t), &raw mut __v);
-        __v
-    };
-    let mut d: i64 = {
-        let mut __v: i64 = ZeroInitializationUnsafe::zero_init();
-        T::conversion_function_2(<LvalueRefUnsafe<Const<T>>>::bind(&mut t), &raw mut __v);
-        __v
-    };
+    let mut c: i64 = (unsafe { T::to_i64_1(&raw const t) });
+    let mut d: i64 = (unsafe { T::to_i64_2(&raw const t) });
     assert!(((c) == (3_i64)));
     assert!(((d) == (4_i64)));
     return 0;

@@ -20,7 +20,7 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32), value(i32))]
+#[constructor(constructor_1, i32, i32)]
 #[byte_size(8)]
 pub struct StructWithCtor {
     #[offset(0)]
@@ -63,7 +63,7 @@ pub fn foo_0(x: Ptr<i32>) -> Ptr<i32> {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Value_ {
     #[offset(0)]
@@ -85,7 +85,8 @@ impl Value_ {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Ptr_ {
     #[offset(0)]

@@ -23,8 +23,8 @@ thread_local!(
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -64,9 +64,10 @@ impl Destructible for S {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_3)]
-#[constructor(constructor_1, value(i32), value(i32))]
-#[constructor(constructor_2, value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32, i32)]
+#[constructor(constructor_2, i32)]
+#[constructor(constructor_3)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]

@@ -414,7 +414,8 @@ pub fn test_21() {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     #[offset(0)]
@@ -449,7 +450,8 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     #[offset(0)]
@@ -486,7 +488,8 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     Default,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     #[offset(0)]

@@ -17,7 +17,8 @@ use std::rc::{Rc, Weak};
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -47,7 +48,8 @@ impl Default for Inner {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct S {
     #[offset(0)]
@@ -94,7 +96,7 @@ impl Default for S {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32), value(i32))]
+#[constructor(constructor_1, i32, i32)]
 #[byte_size(8)]
 pub struct Boxed_int_ {
     #[offset(0)]

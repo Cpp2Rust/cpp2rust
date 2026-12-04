@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Defaulted {
     #[offset(0)]
@@ -54,6 +56,8 @@ impl ThreeWayComparable for DefaultedOrd {
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct DefaultedOrd {
     #[offset(0)]
@@ -85,7 +89,9 @@ pub fn operator_add_0(x: Ptr<Inline>, y: Ptr<Inline>) -> Inline {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Inline {
     #[offset(0)]
@@ -102,7 +108,9 @@ pub struct Inline {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct OutOfLine {
     #[offset(0)]
@@ -124,7 +132,9 @@ impl LessThanComparable for Tmpl_int_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Tmpl_int_ {
     #[offset(0)]
@@ -141,7 +151,9 @@ pub struct Tmpl_int_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Tmpl_long_ {
     #[offset(0)]
@@ -158,7 +170,9 @@ pub struct Tmpl_long_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct TmplDefaulted_int_ {
     #[offset(0)]

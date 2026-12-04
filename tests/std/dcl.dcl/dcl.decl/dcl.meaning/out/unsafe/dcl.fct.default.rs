@@ -63,7 +63,8 @@ pub static mut step_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
@@ -129,7 +130,7 @@ pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct p9_evaluated_each_time_called_Widget {
     pub id: i32,
 }
@@ -176,7 +177,8 @@ pub const anon_16_kBonus: anon_16 = 5;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p9_evaluated_each_time_called_Account {
     pub balance: i32,
 }

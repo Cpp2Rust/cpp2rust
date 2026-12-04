@@ -20,8 +20,8 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
 pub struct S {
     pub v: i32,
 }
@@ -56,9 +56,10 @@ impl DestructibleUnsafe for S {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_3)]
-#[constructor(constructor_1, value(i32), value(i32))]
-#[constructor(constructor_2, value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32, i32)]
+#[constructor(constructor_2, i32)]
+#[constructor(constructor_3)]
 pub struct Point {
     pub x: i32,
     pub y: i32,

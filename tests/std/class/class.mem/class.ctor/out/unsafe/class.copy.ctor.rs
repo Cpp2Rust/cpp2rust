@@ -8,20 +8,17 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
 )]
 #[memberwise(move_constructor)]
-#[cpp_from(i32, construct, value)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(constructor_1, i32)]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
 }
 impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).value).write(value);
     }
 }
@@ -30,8 +27,8 @@ pub unsafe fn pass_0(
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {
     return {
         let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
-            <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init();
-        MoveConstructibleUnsafe::move_constructor(&raw mut __v, RvalueRefUnsafe::bind(&mut object));
+            ZeroInitializationUnsafe::zero_init();
+        <p11_defaulted_move_constructor_is_trivial_MoveOnly as MoveConstructibleUnsafe>::move_constructor(&raw mut __v, RvalueRefUnsafe::bind(& mut object )) ;
         __v
     };
 }
@@ -39,8 +36,8 @@ pub unsafe fn test_1() {
     let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = (unsafe {
         pass_0({
             let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
-                <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init();
-            p11_defaulted_move_constructor_is_trivial_MoveOnly::construct(&raw mut __v, 7);
+                ZeroInitializationUnsafe::zero_init();
+            p11_defaulted_move_constructor_is_trivial_MoveOnly::constructor_1(&raw mut __v, 7);
             __v
         })
     });

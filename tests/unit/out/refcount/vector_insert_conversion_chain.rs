@@ -20,17 +20,15 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
+#[conversion_function(to_i32, LvalueRef<Const<Ratio >>, i32 )]
 #[byte_size(4)]
 pub struct Ratio {
     #[offset(0)]
     pub num: i32,
 }
 impl Ratio {
-    pub fn conversion_function_1(this: LvalueRef<Const<Ratio>>, __return: Ptr<i32>) {
-        let this = this.as_pointer();
-        __return.write(this.with(|__s| __s.num));
-        return;
+    pub fn to_i32(this: Ptr<Self>) -> i32 {
+        return this.with(|__s| __s.num);
     }
 }
 #[derive(
@@ -47,23 +45,19 @@ impl Ratio {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i16, const_lvalue_ref)]
-#[conversion_function(conversion_function_2, i64, const_lvalue_ref)]
+#[conversion_function(to_i16, LvalueRef<Const<Level >>, i16 )]
+#[conversion_function(to_i64, LvalueRef<Const<Level >>, i64 )]
 #[byte_size(4)]
 pub struct Level {
     #[offset(0)]
     pub raw_: i32,
 }
 impl Level {
-    pub fn conversion_function_1(this: LvalueRef<Const<Level>>, __return: Ptr<i16>) {
-        let this = this.as_pointer();
-        __return.write((this.with(|__s| __s.raw_) as i16));
-        return;
+    pub fn to_i16(this: Ptr<Self>) -> i16 {
+        return (this.with(|__s| __s.raw_) as i16);
     }
-    pub fn conversion_function_2(this: LvalueRef<Const<Level>>, __return: Ptr<i64>) {
-        let this = this.as_pointer();
-        __return.write(((this.with(|__s| __s.raw_) as i64) * 100_i64));
-        return;
+    pub fn to_i64(this: Ptr<Self>) -> i64 {
+        return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
     }
 }
 pub fn main() {

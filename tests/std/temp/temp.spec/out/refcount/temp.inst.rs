@@ -17,12 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
-#[constructor(
-    constructor_2,
-    explicit,
-    const_lvalue_ref(p2_reference_does_not_instantiate_Wrapper_int_)
-)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, explicit, LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_ >>)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Member {
     #[offset(0)]
@@ -48,7 +45,8 @@ impl Default for p2_reference_does_not_instantiate_Member {
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Default)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
-#[conversions(move, default = constructor_1)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Holder {
     #[offset(0)]

@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[derive(
     Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub items: [i32; 4],
     pub size: i32,
@@ -62,7 +63,8 @@ impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
 #[derive(
     Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub items: [i32; 4],
     pub size: i32,

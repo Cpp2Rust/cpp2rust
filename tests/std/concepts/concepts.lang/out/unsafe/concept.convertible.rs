@@ -19,7 +19,7 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct p1_convertible_to_Meters {
     pub value: i32,
 }
@@ -41,7 +41,7 @@ impl p1_convertible_to_Meters {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, explicit, value(i32))]
+#[constructor(constructor_1, explicit, i32)]
 pub struct p1_convertible_to_Celsius {
     pub degrees: i32,
 }
@@ -63,19 +63,14 @@ impl p1_convertible_to_Celsius {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
+#[conversion_function(to_i32, LvalueRefUnsafe<Const<p1_convertible_to_Ratio >>, i32 )]
 pub struct p1_convertible_to_Ratio {
     pub numerator: i32,
     pub denominator: i32,
 }
 impl p1_convertible_to_Ratio {
-    pub unsafe fn conversion_function_1(
-        this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
-        __return: *mut i32,
-    ) {
-        let this = this.as_ptr() as *mut p1_convertible_to_Ratio;
-        __return.write((((*this).numerator) / ((*this).denominator)));
-        return;
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
+        return (((*this).numerator) / ((*this).denominator));
     }
 }
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
@@ -97,14 +92,7 @@ pub unsafe fn test_1() {
         numerator: 8,
         denominator: 4,
     };
-    let mut value: i32 = {
-        let mut __v: i32 = ZeroInitializationUnsafe::zero_init();
-        p1_convertible_to_Ratio::conversion_function_1(
-            <LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>::bind(&mut ratio),
-            &raw mut __v,
-        );
-        __v
-    };
+    let mut value: i32 = (unsafe { p1_convertible_to_Ratio::to_i32(&raw const ratio) });
     assert!(((value) == (2)));
     let mut converted: (p1_convertible_to_Meters, i32) = match ((&mut (
         3,

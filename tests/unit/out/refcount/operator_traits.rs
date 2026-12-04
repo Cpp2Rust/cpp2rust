@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Lt {
     #[offset(0)]
@@ -39,7 +41,9 @@ impl LessThanComparable for Lt {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Eq {
     #[offset(0)]
@@ -59,6 +63,8 @@ pub struct Eq {
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Cmp {
     #[offset(0)]
@@ -89,7 +95,9 @@ impl LessThanComparable for Cmp {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Free {
     #[offset(0)]
@@ -111,7 +119,9 @@ impl LessThanComparable for Free {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Wrapped_int_ {
     #[offset(0)]

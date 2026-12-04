@@ -20,20 +20,15 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i64, lvalue_ref)]
+#[conversion_function(to_i64, LvalueRef<p2_non_const_conversion_function_Gauge >, i64 )]
 #[byte_size(8)]
 pub struct p2_non_const_conversion_function_Gauge {
     #[offset(0)]
     pub value: i64,
 }
 impl p2_non_const_conversion_function_Gauge {
-    pub fn conversion_function_1(
-        this: LvalueRef<p2_non_const_conversion_function_Gauge>,
-        __return: Ptr<i64>,
-    ) {
-        let this = this.as_pointer();
-        __return.write(field!(this, value).with_mut(|__v| __v.prefix_inc().clone()));
-        return;
+    pub fn to_i64(this: Ptr<Self>) -> i64 {
+        return field!(this, value).with_mut(|__v| __v.prefix_inc().clone());
     }
 }
 pub fn test_0() {
@@ -41,14 +36,8 @@ pub fn test_0() {
         Rc::new(RefCell::new(p2_non_const_conversion_function_Gauge {
             value: 20_i64,
         }));
-    let mut converted: i64 = {
-        let __v: Value<i64> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        p2_non_const_conversion_function_Gauge::conversion_function_1(
-            <LvalueRef<p2_non_const_conversion_function_Gauge>>::bind(gauge.as_pointer()),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    let mut converted: i64 =
+        ({ p2_non_const_conversion_function_Gauge::to_i64(gauge.as_pointer()) });
     assert!((converted == 21_i64));
     assert!(({ (*gauge.borrow()).value } == 21_i64));
 }
@@ -66,7 +55,7 @@ pub fn test_0() {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
+#[conversion_function(to_i32, LvalueRef<Const<p2_implicit_conversion_function_Ratio >>, i32 )]
 #[byte_size(8)]
 pub struct p2_implicit_conversion_function_Ratio {
     #[offset(0)]
@@ -75,13 +64,8 @@ pub struct p2_implicit_conversion_function_Ratio {
     pub denominator: i32,
 }
 impl p2_implicit_conversion_function_Ratio {
-    pub fn conversion_function_1(
-        this: LvalueRef<Const<p2_implicit_conversion_function_Ratio>>,
-        __return: Ptr<i32>,
-    ) {
-        let this = this.as_pointer();
-        __return.write((this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator)));
-        return;
+    pub fn to_i32(this: Ptr<Self>) -> i32 {
+        return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
 pub fn test_1() {
@@ -90,14 +74,7 @@ pub fn test_1() {
             numerator: 9,
             denominator: 3,
         }));
-    let mut value: i32 = {
-        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        p2_implicit_conversion_function_Ratio::conversion_function_1(
-            <LvalueRef<Const<p2_implicit_conversion_function_Ratio>>>::bind(ratio.as_pointer()),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    let mut value: i32 = ({ p2_implicit_conversion_function_Ratio::to_i32(ratio.as_pointer()) });
     assert!((value == 3));
     let source: Value<(
         Value<p2_implicit_conversion_function_Ratio>,
@@ -159,20 +136,15 @@ pub fn test_1() {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, bool, const_lvalue_ref, explicit)]
+#[conversion_function(to_bool, LvalueRef<Const<p2_explicit_conversion_function_Flag >>, bool , explicit)]
 #[byte_size(4)]
 pub struct p2_explicit_conversion_function_Flag {
     #[offset(0)]
     pub value: i32,
 }
 impl p2_explicit_conversion_function_Flag {
-    pub fn conversion_function_1(
-        this: LvalueRef<Const<p2_explicit_conversion_function_Flag>>,
-        __return: Ptr<bool>,
-    ) {
-        let this = this.as_pointer();
-        __return.write((this.with(|__s| __s.value) != 0));
-        return;
+    pub fn to_bool(this: Ptr<Self>) -> bool {
+        return (this.with(|__s| __s.value) != 0);
     }
 }
 pub fn test_2() {
@@ -184,32 +156,9 @@ pub fn test_2() {
         Rc::new(RefCell::new(p2_explicit_conversion_function_Flag {
             value: 0,
         }));
-    assert!({
-        let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        p2_explicit_conversion_function_Flag::conversion_function_1(
-            <LvalueRef<Const<p2_explicit_conversion_function_Flag>>>::bind(on.as_pointer()),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    });
-    assert!(
-        !({
-            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            p2_explicit_conversion_function_Flag::conversion_function_1(
-                <LvalueRef<Const<p2_explicit_conversion_function_Flag>>>::bind(off.as_pointer()),
-                Ptr::clone(&__v.as_pointer()),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })
-    );
-    let mut cast: bool = {
-        let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        p2_explicit_conversion_function_Flag::conversion_function_1(
-            <LvalueRef<Const<p2_explicit_conversion_function_Flag>>>::bind(on.as_pointer()),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    };
+    assert!(({ p2_explicit_conversion_function_Flag::to_bool(on.as_pointer(),) }));
+    assert!(!({ p2_explicit_conversion_function_Flag::to_bool(off.as_pointer(),) }));
+    let mut cast: bool = ({ p2_explicit_conversion_function_Flag::to_bool(on.as_pointer()) });
     assert!(cast);
 }
 #[derive(
@@ -232,13 +181,8 @@ pub struct p1_conversion_function_to_reference_Holder {
     pub value: i32,
 }
 impl p1_conversion_function_to_reference_Holder {
-    pub fn conversion_function_1(
-        this: LvalueRef<p1_conversion_function_to_reference_Holder>,
-        __return: Ptr<LvalueRef<i32>>,
-    ) {
-        let this = this.as_pointer();
-        __return.write(<LvalueRef<i32>>::bind(field_ptr!(this, value)));
-        return;
+    pub fn to_pmuti32(this: Ptr<Self>) -> Ptr<i32> {
+        return field_ptr!(this, value);
     }
 }
 pub fn test_3() {
@@ -246,14 +190,8 @@ pub fn test_3() {
         Rc::new(RefCell::new(p1_conversion_function_to_reference_Holder {
             value: 1,
         }));
-    let ref_: Ptr<i32> = {
-        let __v: Value<LvalueRef<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        p1_conversion_function_to_reference_Holder::conversion_function_1(
-            <LvalueRef<p1_conversion_function_to_reference_Holder>>::bind(holder.as_pointer()),
-            Ptr::clone(&__v.as_pointer()),
-        );
-        (Rc::try_unwrap(__v).ok().unwrap().into_inner()).as_pointer()
-    };
+    let ref_: Ptr<i32> =
+        ({ p1_conversion_function_to_reference_Holder::to_pmuti32(holder.as_pointer()) });
     ref_.write(5);
     assert!(({ (*holder.borrow()).value } == 5));
 }

@@ -22,7 +22,8 @@ pub const anon_2_reserve: anon_2 = 30;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
 }
@@ -72,7 +73,8 @@ pub static mut step_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
 }

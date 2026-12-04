@@ -19,6 +19,8 @@ use std::rc::Rc;
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct p1_defaulted_three_way_Version {
     pub major: i32,
     pub minor: i32,
@@ -103,6 +105,8 @@ pub static mut three_way_calls_1: std::cell::LazyCell<i32> =
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct p1_user_written_three_way_Money {
     pub cents: i32,
 }
@@ -168,6 +172,8 @@ pub unsafe fn test_2() {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct p1_weaker_category_Temperature {
     pub degrees: f64,
 }
@@ -221,6 +227,8 @@ pub unsafe fn test_3() {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(p1_three_way_without_equality_Rank::operator_cmp)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct p1_three_way_without_equality_Rank {
     pub value: i32,
 }

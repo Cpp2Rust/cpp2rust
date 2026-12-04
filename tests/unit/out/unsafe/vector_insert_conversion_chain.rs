@@ -19,15 +19,13 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
+#[conversion_function(to_i32, LvalueRefUnsafe<Const<Ratio >>, i32 )]
 pub struct Ratio {
     pub num: i32,
 }
 impl Ratio {
-    pub unsafe fn conversion_function_1(this: LvalueRefUnsafe<Const<Ratio>>, __return: *mut i32) {
-        let this = this.as_ptr() as *mut Ratio;
-        __return.write((*this).num);
-        return;
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
+        return (*this).num;
     }
 }
 #[repr(C)]
@@ -43,21 +41,17 @@ impl Ratio {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(conversion_function_1, i16, const_lvalue_ref)]
-#[conversion_function(conversion_function_2, i64, const_lvalue_ref)]
+#[conversion_function(to_i16, LvalueRefUnsafe<Const<Level >>, i16 )]
+#[conversion_function(to_i64, LvalueRefUnsafe<Const<Level >>, i64 )]
 pub struct Level {
     pub raw_: i32,
 }
 impl Level {
-    pub unsafe fn conversion_function_1(this: LvalueRefUnsafe<Const<Level>>, __return: *mut i16) {
-        let this = this.as_ptr() as *mut Level;
-        __return.write(((*this).raw_ as i16));
-        return;
+    pub unsafe fn to_i16(this: *const Self) -> i16 {
+        return ((*this).raw_ as i16);
     }
-    pub unsafe fn conversion_function_2(this: LvalueRefUnsafe<Const<Level>>, __return: *mut i64) {
-        let this = this.as_ptr() as *mut Level;
-        __return.write((((*this).raw_ as i64) * (100_i64)));
-        return;
+    pub unsafe fn to_i64(this: *const Self) -> i64 {
+        return (((*this).raw_ as i64) * (100_i64));
     }
 }
 pub fn main() {

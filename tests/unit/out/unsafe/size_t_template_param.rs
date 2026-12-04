@@ -23,7 +23,7 @@ pub unsafe fn array_ref_0(a: *mut [u64; 3]) -> u64 {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(*const u64 ))]
+#[constructor(constructor_1, *const u64 )]
 pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
@@ -45,7 +45,7 @@ impl PtrCtor_unsigned_long_ {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, const_lvalue_ref(u64))]
+#[constructor(constructor_1, LvalueRefUnsafe<Const<u64 >>)]
 pub struct RefCtor_unsigned_long_ {
     pub v: u64,
 }

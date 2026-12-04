@@ -19,7 +19,7 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32), value(i32))]
+#[constructor(constructor_1, i32, i32)]
 pub struct StructWithCtor {
     x1_: i32,
     x2_: i32,
@@ -54,7 +54,7 @@ pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_1, i32)]
 pub struct Value_ {
     pub v: i32,
 }
@@ -73,7 +73,8 @@ impl Value_ {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Ptr_ {
     pub v1: Value_,
     pub v2: Value_,

@@ -16,7 +16,8 @@ use std::rc::Rc;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Inner {
     pub x: i32,
     pub y: i32,
@@ -42,7 +43,8 @@ impl Default for Inner {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct S {
     pub a: i32,
     pub b: libc::c_char,
@@ -81,7 +83,7 @@ impl Default for S {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(constructor_1, value(i32), value(i32))]
+#[constructor(constructor_1, i32, i32)]
 pub struct Boxed_int_ {
     pub v: i32,
     pub tag: i32,

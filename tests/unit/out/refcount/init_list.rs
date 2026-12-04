@@ -41,7 +41,8 @@ pub struct Pair {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Holder {
     #[offset(0)]
@@ -80,7 +81,8 @@ pub fn sum_1(p: Ptr<Pair>) -> i32 {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move, default = constructor_1)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Seven {
     #[offset(0)]
