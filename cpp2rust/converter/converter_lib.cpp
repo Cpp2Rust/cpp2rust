@@ -991,10 +991,10 @@ bool IsConvertibleCopyConstructor(const clang::CXXConstructorDecl *ctor) {
 }
 
 bool IsConvertibleDefaultConstructor(const clang::CXXConstructorDecl *ctor) {
+  auto *parent = ctor->getParent();
   return ctor->isDefaultConstructor() && !ctor->isUserProvided() &&
-         !ctor->isDeleted() &&
-         IsConvertibleImplicitMemberParent(ctor->getParent()) &&
-         !ctor->isTrivial();
+         !ctor->isDeleted() && IsUserDefinedDecl(parent) &&
+         !parent->isAbstract() && !ctor->isTrivial();
 }
 
 // Whether moving a field of decl isn't a copy: the field is a record with a
