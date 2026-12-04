@@ -194,11 +194,6 @@ impl table29_other_operator_shapes_Weight {
         return (this.with(|__s| __s.grams) < other.grams);
     }
 }
-impl LessThanComparable for table29_other_operator_shapes_Weight {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        table29_other_operator_shapes_Weight::operator_lt(this.clone(), other.read())
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -237,6 +232,7 @@ impl LessThanComparable for table29_other_operator_shapes_Height {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(table29_other_operator_shapes_Depth::operator_cmp)]
@@ -256,14 +252,6 @@ impl table29_other_operator_shapes_Depth {
             &(this.with(|__s| __s.millimeters)),
             &(other.with(|__s| __s.millimeters)),
         ));
-    }
-}
-impl LessThanComparable for table29_other_operator_shapes_Depth {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(table29_other_operator_shapes_Depth::operator_cmp(
-            this.clone(),
-            other.clone(),
-        ))
     }
 }
 pub fn test_2() {

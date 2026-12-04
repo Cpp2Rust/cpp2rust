@@ -69,6 +69,7 @@ pub fn test_3() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -89,11 +90,6 @@ impl ThreeWayComparable for p1_relations_from_three_way_Level {
             &(this.with(|__s| __s.depth)),
             &(other.with(|__s| __s.depth)),
         ));
-    }
-}
-impl LessThanComparable for p1_relations_from_three_way_Level {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), other.clone()))
     }
 }
 pub fn test_4() {
@@ -136,8 +132,10 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
-    Conversions,
+    LessThanComparable,
 )]
+#[three_way(p1_operator_preferred_over_three_way_Level::operator_cmp)]
+#[derive(Conversions)]
 #[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_operator_preferred_over_three_way_Level {
@@ -153,14 +151,6 @@ impl p1_operator_preferred_over_three_way_Level {
             &(this.with(|__s| __s.depth)),
             &(other.with(|__s| __s.depth)),
         ));
-    }
-}
-impl LessThanComparable for p1_operator_preferred_over_three_way_Level {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(p1_operator_preferred_over_three_way_Level::operator_cmp(
-            this.clone(),
-            other.clone(),
-        ))
     }
 }
 pub fn test_6() {
@@ -229,14 +219,12 @@ impl PartiallyOrderedWith for p1_operator_preferred_over_three_way_Level {
     }
     fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
         libcc2rs::is_lteq(p1_operator_preferred_over_three_way_Level::operator_cmp(
-            lhs.clone(),
-            rhs.clone(),
+            lhs, rhs,
         ))
     }
     fn greater_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
         libcc2rs::is_gteq(p1_operator_preferred_over_three_way_Level::operator_cmp(
-            lhs.clone(),
-            rhs.clone(),
+            lhs, rhs,
         ))
     }
 }

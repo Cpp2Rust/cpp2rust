@@ -63,6 +63,7 @@ pub unsafe fn test_3() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -81,11 +82,6 @@ impl ThreeWayComparableUnsafe for p1_relations_from_three_way_Level {
             &((*this).depth),
             &((*other).depth),
         ));
-    }
-}
-impl LessThanComparableUnsafe for p1_relations_from_three_way_Level {
-    unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, other))
     }
 }
 pub unsafe fn test_4() {
@@ -129,8 +125,10 @@ pub static mut greater_calls_5: std::cell::LazyCell<i32> =
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
-    ConversionsUnsafe,
+    LessThanComparableUnsafe,
 )]
+#[three_way(p1_operator_preferred_over_three_way_Level::operator_cmp)]
+#[derive(ConversionsUnsafe)]
 #[conversions(copy, move)]
 pub struct p1_operator_preferred_over_three_way_Level {
     pub depth: i32,
@@ -144,13 +142,6 @@ impl p1_operator_preferred_over_three_way_Level {
             &((*this).depth),
             &((*other).depth),
         ));
-    }
-}
-impl LessThanComparableUnsafe for p1_operator_preferred_over_three_way_Level {
-    unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        libcc2rs::is_lt(p1_operator_preferred_over_three_way_Level::operator_cmp(
-            this, other,
-        ))
     }
 }
 pub unsafe fn test_6() {

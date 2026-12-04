@@ -55,18 +55,13 @@ pub struct V {
     #[offset(0)]
     pub v: i32,
 }
-impl LessThanComparable for V {
-    fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        operator_lt_3(a.read(), b.read())
-    }
-}
-pub fn operator_eq_4(mut a: V, mut b: V) -> bool {
+pub fn operator_eq_2(mut a: V, mut b: V) -> bool {
     return (a.v == b.v);
 }
-pub fn operator_ne_2(mut a: V, mut b: V) -> bool {
+pub fn operator_ne_3(mut a: V, mut b: V) -> bool {
     return (a.v != b.v);
 }
-pub fn operator_lt_3(mut a: V, mut b: V) -> bool {
+pub fn operator_lt_4(mut a: V, mut b: V) -> bool {
     return (a.v < b.v);
 }
 pub fn operator_gt_5(mut a: V, mut b: V) -> bool {
@@ -80,11 +75,11 @@ fn main_0() -> i32 {
     let mut x: V = V { v: 1 };
     let mut y: V = V { v: 2 };
     let mut z: V = V { v: 1 };
-    assert!(({ operator_eq_4(x, z,) }));
-    assert!(({ operator_ne_2(x, y,) }));
-    assert!(({ operator_lt_3(x, y,) }));
+    assert!(({ operator_eq_2(x, z,) }));
+    assert!(({ operator_ne_3(x, y,) }));
+    assert!(({ operator_lt_4(x, y,) }));
     assert!(({ operator_gt_5(y, x,) }));
-    assert!(!({ operator_lt_3(y, x,) }));
+    assert!(!({ operator_lt_4(y, x,) }));
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     let c: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
@@ -119,14 +114,6 @@ impl WeaklyEqualityComparableWith for S {
     }
     fn not_equal(a: Ptr<S>, b: Ptr<S>) -> bool {
         return ({ a.with(|__s| __s.v) } != { b.with(|__s| __s.v) });
-    }
-}
-impl WeaklyEqualityComparableWith for V {
-    fn not_equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        operator_ne_2(a.read(), b.read())
-    }
-    fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
-        operator_eq_4(a.read(), b.read())
     }
 }
 pub fn __cpp2rust_init_globals() {}

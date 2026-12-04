@@ -22,27 +22,22 @@ use std::rc::Rc;
 pub struct X {
     pub v: i32,
 }
-impl LessThanComparableUnsafe for X {
-    unsafe fn less(a: *const Self, b: *const Self) -> bool {
-        ((operator_lt_4((*a).clone(), (*b).clone())) != 0)
-    }
-}
-pub unsafe fn operator_eq_5(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_eq_0(mut a: X, mut b: X) -> i32 {
     return if ((a.v) == (b.v)) { 2 } else { 0 };
 }
-pub unsafe fn operator_ne_0(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_ne_1(mut a: X, mut b: X) -> i32 {
     return if ((a.v) != (b.v)) { 3 } else { 0 };
 }
-pub unsafe fn operator_lt_4(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_lt_2(mut a: X, mut b: X) -> i32 {
     return if ((a.v) < (b.v)) { 4 } else { 0 };
 }
-pub unsafe fn operator_gt_1(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_gt_3(mut a: X, mut b: X) -> i32 {
     return if ((a.v) > (b.v)) { 5 } else { 0 };
 }
-pub unsafe fn operator_le_2(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_le_4(mut a: X, mut b: X) -> i32 {
     return if ((a.v) <= (b.v)) { 6 } else { 0 };
 }
-pub unsafe fn operator_ge_3(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     return if ((a.v) >= (b.v)) { 7 } else { 0 };
 }
 #[repr(C)]
@@ -113,11 +108,6 @@ impl Mixed {
         return if (((*this).v) == ((*o).v)) { 9 } else { 0 };
     }
 }
-impl LessThanComparableUnsafe for Mixed {
-    unsafe fn less(this: *const Self, o: *const Self) -> bool {
-        ((Mixed::operator_lt(this, o)) != 0)
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -160,22 +150,14 @@ impl MyBool {
 pub struct Boolish {
     pub v: i32,
 }
-impl LessThanComparableUnsafe for Boolish {
-    unsafe fn less(a: *const Self, b: *const Self) -> bool {
-        {
-            let __cmp = operator_lt_6((*a).clone(), (*b).clone());
-            MyBool::to_bool((&raw const __cmp))
-        }
-    }
-}
-pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub unsafe fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = ZeroInitializationUnsafe::zero_init();
         MyBool::constructor_1(&raw mut __v, ((a.v) == (b.v)));
         __v
     };
 }
-pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub unsafe fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = ZeroInitializationUnsafe::zero_init();
         MyBool::constructor_1(&raw mut __v, ((a.v) < (b.v)));
@@ -247,43 +229,43 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_eq_5(_a, c)
+            operator_eq_0(_a, c)
         }) == (2))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_eq_5(_a, b)
+            operator_eq_0(_a, b)
         }) == (0))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_ne_0(_a, b)
+            operator_ne_1(_a, b)
         }) == (3))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_lt_4(_a, b)
+            operator_lt_2(_a, b)
         }) == (4))
     );
     assert!(
         ((unsafe {
             let _a: X = b;
-            operator_gt_1(_a, a)
+            operator_gt_3(_a, a)
         }) == (5))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_le_2(_a, c)
+            operator_le_4(_a, c)
         }) == (6))
     );
     assert!(
         ((unsafe {
             let _a: X = a;
-            operator_ge_3(_a, c)
+            operator_ge_5(_a, c)
         }) == (7))
     );
     let mut xs: [X; 3] = [X { v: 3 }, X { v: 1 }, X { v: 2 }];
@@ -363,7 +345,7 @@ unsafe fn main_0() -> i32 {
             MyBool::to_bool(
                 &(unsafe {
                     let _a: Boolish = b1;
-                    operator_eq_7(_a, Boolish { v: 1 })
+                    operator_eq_6(_a, Boolish { v: 1 })
                 }),
             )
         })
@@ -373,14 +355,14 @@ unsafe fn main_0() -> i32 {
             MyBool::to_bool(
                 &(unsafe {
                     let _a: Boolish = b2;
-                    operator_lt_6(_a, b1)
+                    operator_lt_7(_a, b1)
                 }),
             )
         })
     );
     let mut lt: MyBool = (unsafe {
         let _a: Boolish = b1;
-        operator_lt_6(_a, b2)
+        operator_lt_7(_a, b2)
     });
     assert!(lt.value);
     let mut bs: [Boolish; 3] = [Boolish { v: 3 }, Boolish { v: 1 }, Boolish { v: 2 }];
@@ -432,49 +414,6 @@ unsafe fn main_0() -> i32 {
         }) == (ris.as_mut_ptr()))
     );
     return 0;
-}
-impl PartiallyOrderedWithUnsafe for X {
-    unsafe fn less(lhs: *const Self, rhs: *const Self) -> bool {
-        <Self as LessThanComparableUnsafe>::less(lhs, rhs)
-    }
-    unsafe fn greater(lhs: *const Self, rhs: *const Self) -> bool {
-        ((operator_gt_1((*lhs).clone(), (*rhs).clone())) != 0)
-    }
-    unsafe fn less_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        ((operator_le_2((*lhs).clone(), (*rhs).clone())) != 0)
-    }
-    unsafe fn greater_equal(lhs: *const Self, rhs: *const Self) -> bool {
-        ((operator_ge_3((*lhs).clone(), (*rhs).clone())) != 0)
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for Boolish {
-    unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        {
-            let __cmp = operator_eq_7((*a).clone(), (*b).clone());
-            MyBool::to_bool((&raw const __cmp))
-        }
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for Mixed {
-    unsafe fn equal(this: *const Self, o: *const Self) -> bool {
-        ((Mixed::operator_eq(this, o)) != 0)
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for RefInt {
-    unsafe fn equal(this: *const Self, _a0: *const Self) -> bool {
-        {
-            let __cmp = RefInt::operator_eq(this, _a0);
-            RefBool::to_bool((__cmp as *const _))
-        }
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for X {
-    unsafe fn not_equal(a: *const Self, b: *const Self) -> bool {
-        ((operator_ne_0((*a).clone(), (*b).clone())) != 0)
-    }
-    unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        ((operator_eq_5((*a).clone(), (*b).clone())) != 0)
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ref_true_8);

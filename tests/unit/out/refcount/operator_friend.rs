@@ -53,6 +53,7 @@ impl ThreeWayComparable for DefaultedOrd {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -62,11 +63,6 @@ impl ThreeWayComparable for DefaultedOrd {
 pub struct DefaultedOrd {
     #[offset(0)]
     pub a: i32,
-}
-impl LessThanComparable for DefaultedOrd {
-    fn less(_a0: Ptr<Self>, _a1: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(_a0, _a1.clone()))
-    }
 }
 impl LessThanComparable for Inline {
     fn less(x: Ptr<Inline>, y: Ptr<Inline>) -> bool {

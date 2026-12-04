@@ -49,18 +49,13 @@ pub unsafe fn operator_lt_1(mut a: i32, b: *const S) -> bool {
 pub struct V {
     pub v: i32,
 }
-impl LessThanComparableUnsafe for V {
-    unsafe fn less(a: *const Self, b: *const Self) -> bool {
-        operator_lt_3((*a).clone(), (*b).clone())
-    }
-}
-pub unsafe fn operator_eq_4(mut a: V, mut b: V) -> bool {
+pub unsafe fn operator_eq_2(mut a: V, mut b: V) -> bool {
     return ((a.v) == (b.v));
 }
-pub unsafe fn operator_ne_2(mut a: V, mut b: V) -> bool {
+pub unsafe fn operator_ne_3(mut a: V, mut b: V) -> bool {
     return ((a.v) != (b.v));
 }
-pub unsafe fn operator_lt_3(mut a: V, mut b: V) -> bool {
+pub unsafe fn operator_lt_4(mut a: V, mut b: V) -> bool {
     return ((a.v) < (b.v));
 }
 pub unsafe fn operator_gt_5(mut a: V, mut b: V) -> bool {
@@ -79,19 +74,19 @@ unsafe fn main_0() -> i32 {
     assert!(
         (unsafe {
             let _a: V = x;
-            operator_eq_4(_a, z)
+            operator_eq_2(_a, z)
         })
     );
     assert!(
         (unsafe {
             let _a: V = x;
-            operator_ne_2(_a, y)
+            operator_ne_3(_a, y)
         })
     );
     assert!(
         (unsafe {
             let _a: V = x;
-            operator_lt_3(_a, y)
+            operator_lt_4(_a, y)
         })
     );
     assert!(
@@ -103,7 +98,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         !(unsafe {
             let _a: V = y;
-            operator_lt_3(_a, x)
+            operator_lt_4(_a, x)
         })
     );
     let mut a: S = S { v: 1 };
@@ -180,14 +175,6 @@ impl WeaklyEqualityComparableWithUnsafe for S {
     }
     unsafe fn not_equal(a: *const S, b: *const S) -> bool {
         return (((*a).v) != ((*b).v));
-    }
-}
-impl WeaklyEqualityComparableWithUnsafe for V {
-    unsafe fn not_equal(a: *const Self, b: *const Self) -> bool {
-        operator_ne_2((*a).clone(), (*b).clone())
-    }
-    unsafe fn equal(a: *const Self, b: *const Self) -> bool {
-        operator_eq_4((*a).clone(), (*b).clone())
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

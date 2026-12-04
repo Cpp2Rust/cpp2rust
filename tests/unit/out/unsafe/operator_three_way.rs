@@ -16,6 +16,7 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -34,11 +35,6 @@ impl ThreeWayComparableUnsafe for S {
             return libcc2rs::STRONG_ORDERING_GREATER;
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
-    }
-}
-impl LessThanComparableUnsafe for S {
-    unsafe fn less(this: *const Self, o: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, o))
     }
 }
 pub fn main() {

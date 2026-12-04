@@ -16,6 +16,7 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -55,11 +56,6 @@ impl ThreeWayComparableUnsafe for p1_memberwise_in_declaration_order_Date {
             }
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
-    }
-}
-impl LessThanComparableUnsafe for p1_memberwise_in_declaration_order_Date {
-    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 pub unsafe fn test_0() {
@@ -128,6 +124,7 @@ pub unsafe fn test_0() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -161,11 +158,6 @@ impl ThreeWayComparableUnsafe for p2_common_comparison_category_Reading {
             }
         }
         return libcc2rs::PartialOrdering::from(libcc2rs::STRONG_ORDERING_EQUAL);
-    }
-}
-impl LessThanComparableUnsafe for p2_common_comparison_category_Reading {
-    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 pub unsafe fn test_1() {
@@ -206,6 +198,7 @@ pub unsafe fn test_1() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(weak_ordering_from_user_operator_Fraction::operator_cmp)]
@@ -224,13 +217,6 @@ impl weak_ordering_from_user_operator_Fraction {
             &(((*this).numerator) * ((*other).denominator)),
             &(((*other).numerator) * ((*this).denominator)),
         )));
-    }
-}
-impl LessThanComparableUnsafe for weak_ordering_from_user_operator_Fraction {
-    unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        libcc2rs::is_lt(weak_ordering_from_user_operator_Fraction::operator_cmp(
-            this, other,
-        ))
     }
 }
 pub unsafe fn test_2() {
@@ -316,6 +302,7 @@ pub unsafe fn test_2() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(partial_ordering_from_user_operator_Interval::operator_cmp)]
@@ -340,13 +327,6 @@ impl partial_ordering_from_user_operator_Interval {
             return libcc2rs::PARTIAL_ORDERING_EQUIVALENT;
         }
         return libcc2rs::PARTIAL_ORDERING_UNORDERED;
-    }
-}
-impl LessThanComparableUnsafe for partial_ordering_from_user_operator_Interval {
-    unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        libcc2rs::is_lt(partial_ordering_from_user_operator_Interval::operator_cmp(
-            this, other,
-        ))
     }
 }
 pub unsafe fn test_3() {

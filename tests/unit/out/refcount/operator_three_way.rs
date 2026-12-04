@@ -17,6 +17,7 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -37,11 +38,6 @@ impl ThreeWayComparable for S {
             return (*libcc2rs::strong_ordering_greater().upgrade().deref());
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
-    }
-}
-impl LessThanComparable for S {
-    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), o.clone()))
     }
 }
 pub fn main() {

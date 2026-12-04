@@ -33,6 +33,7 @@ pub struct Eq {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -62,11 +63,6 @@ impl ThreeWayComparableUnsafe for Cmp {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl LessThanComparableUnsafe for Cmp {
-    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -77,6 +73,7 @@ impl LessThanComparableUnsafe for Cmp {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -98,11 +95,6 @@ impl ThreeWayComparableUnsafe for Both {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl LessThanComparableUnsafe for Both {
-    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -113,6 +105,7 @@ impl LessThanComparableUnsafe for Both {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(OrdOnly::operator_cmp)]
@@ -133,11 +126,6 @@ impl OrdOnly {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl LessThanComparableUnsafe for OrdOnly {
-    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(OrdOnly::operator_cmp(this, _a0))
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -148,6 +136,7 @@ impl LessThanComparableUnsafe for OrdOnly {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -169,11 +158,6 @@ impl ThreeWayComparableUnsafe for Inner {
         return libcc2rs::STRONG_ORDERING_EQUAL;
     }
 }
-impl LessThanComparableUnsafe for Inner {
-    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -184,6 +168,7 @@ impl LessThanComparableUnsafe for Inner {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -213,11 +198,6 @@ impl ThreeWayComparableUnsafe for Outer {
             }
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
-    }
-}
-impl LessThanComparableUnsafe for Outer {
-    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 #[repr(C)]
@@ -266,6 +246,7 @@ impl LessThanComparableUnsafe for Secondary {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -285,11 +266,6 @@ impl ThreeWayComparableUnsafe for PtrMember {
             }
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
-    }
-}
-impl LessThanComparableUnsafe for PtrMember {
-    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 pub fn main() {

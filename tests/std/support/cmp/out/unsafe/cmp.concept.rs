@@ -16,6 +16,7 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -48,11 +49,6 @@ impl ThreeWayComparableUnsafe for p1_defaulted_three_way_Version {
             }
         }
         return libcc2rs::STRONG_ORDERING_EQUAL;
-    }
-}
-impl LessThanComparableUnsafe for p1_defaulted_three_way_Version {
-    unsafe fn less(this: *const Self, _a0: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, _a0))
     }
 }
 const _: () = assert!(true, "std::three_way_comparable<Version>");
@@ -102,6 +98,7 @@ pub static mut three_way_calls_1: std::cell::LazyCell<i32> =
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -121,11 +118,6 @@ impl ThreeWayComparableUnsafe for p1_user_written_three_way_Money {
             &((*this).cents),
             &((*other).cents),
         ));
-    }
-}
-impl LessThanComparableUnsafe for p1_user_written_three_way_Money {
-    unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, other))
     }
 }
 const _: () = assert!(true, "std::three_way_comparable<Money>");
@@ -169,6 +161,7 @@ pub unsafe fn test_2() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -187,11 +180,6 @@ impl ThreeWayComparableUnsafe for p1_weaker_category_Temperature {
             &((*this).degrees),
             &((*other).degrees),
         ));
-    }
-}
-impl LessThanComparableUnsafe for p1_weaker_category_Temperature {
-    unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, other))
     }
 }
 const _: () = assert!(true, "std::three_way_comparable<Temperature>");
@@ -224,6 +212,7 @@ pub unsafe fn test_3() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(p1_three_way_without_equality_Rank::operator_cmp)]
@@ -241,13 +230,6 @@ impl p1_three_way_without_equality_Rank {
             &((*this).value),
             &((*other).value),
         ));
-    }
-}
-impl LessThanComparableUnsafe for p1_three_way_without_equality_Rank {
-    unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        libcc2rs::is_lt(p1_three_way_without_equality_Rank::operator_cmp(
-            this, other,
-        ))
     }
 }
 const _: () = assert!(!(false), "!std::three_way_comparable<Rank>");

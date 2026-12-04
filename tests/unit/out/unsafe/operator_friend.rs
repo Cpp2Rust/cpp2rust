@@ -49,6 +49,7 @@ impl ThreeWayComparableUnsafe for DefaultedOrd {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -56,11 +57,6 @@ impl ThreeWayComparableUnsafe for DefaultedOrd {
 #[conversions(copy, move)]
 pub struct DefaultedOrd {
     pub a: i32,
-}
-impl LessThanComparableUnsafe for DefaultedOrd {
-    unsafe fn less(_a0: *const Self, _a1: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(_a0, _a1))
-    }
 }
 impl LessThanComparableUnsafe for Inline {
     unsafe fn less(x: *const Inline, y: *const Inline) -> bool {

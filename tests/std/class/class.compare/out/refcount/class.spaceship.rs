@@ -17,6 +17,7 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -65,11 +66,6 @@ impl ThreeWayComparable for p1_memberwise_in_declaration_order_Date {
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
-    }
-}
-impl LessThanComparable for p1_memberwise_in_declaration_order_Date {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
     }
 }
 pub fn test_0() {
@@ -128,6 +124,7 @@ pub fn test_0() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -174,11 +171,6 @@ impl ThreeWayComparable for p2_common_comparison_category_Reading {
         );
     }
 }
-impl LessThanComparable for p2_common_comparison_category_Reading {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
-    }
-}
 pub fn test_1() {
     let low: Value<p2_common_comparison_category_Reading> =
         Rc::new(RefCell::new(p2_common_comparison_category_Reading {
@@ -218,6 +210,7 @@ pub fn test_1() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(weak_ordering_from_user_operator_Fraction::operator_cmp)]
@@ -239,14 +232,6 @@ impl weak_ordering_from_user_operator_Fraction {
             &({ this.with(|__s| __s.numerator) } * { other.with(|__s| __s.denominator) }),
             &({ other.with(|__s| __s.numerator) } * { this.with(|__s| __s.denominator) }),
         )));
-    }
-}
-impl LessThanComparable for weak_ordering_from_user_operator_Fraction {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(weak_ordering_from_user_operator_Fraction::operator_cmp(
-            this.clone(),
-            other.clone(),
-        ))
     }
 }
 pub fn test_2() {
@@ -343,6 +328,7 @@ pub fn test_2() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(partial_ordering_from_user_operator_Interval::operator_cmp)]
@@ -372,14 +358,6 @@ impl partial_ordering_from_user_operator_Interval {
             return (*libcc2rs::partial_ordering_equivalent().upgrade().deref());
         }
         return (*libcc2rs::partial_ordering_unordered().upgrade().deref());
-    }
-}
-impl LessThanComparable for partial_ordering_from_user_operator_Interval {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(partial_ordering_from_user_operator_Interval::operator_cmp(
-            this.clone(),
-            other.clone(),
-        ))
     }
 }
 pub fn test_3() {

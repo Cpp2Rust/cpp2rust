@@ -53,6 +53,7 @@ pub struct Eq {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
@@ -65,11 +66,6 @@ impl ThreeWayComparableUnsafe for Cmp {
     type Category = libcc2rs::StrongOrdering;
     unsafe fn three_way(this: *const Self, o: *const Cmp) -> libcc2rs::StrongOrdering {
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).v), &((*o).v)));
-    }
-}
-impl LessThanComparableUnsafe for Cmp {
-    unsafe fn less(this: *const Self, o: *const Self) -> bool {
-        libcc2rs::is_lt(ThreeWayComparableUnsafe::three_way(this, o))
     }
 }
 #[repr(C)]

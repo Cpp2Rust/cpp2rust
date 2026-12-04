@@ -34,11 +34,6 @@ impl Pair {
                 && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
     }
 }
-impl LessThanComparable for Pair {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        Pair::operator_lt(this.clone(), other.clone())
-    }
-}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

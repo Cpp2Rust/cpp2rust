@@ -153,11 +153,6 @@ impl table29_other_operator_shapes_Weight {
         return (((*this).grams) < (other.grams));
     }
 }
-impl LessThanComparableUnsafe for table29_other_operator_shapes_Weight {
-    unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        table29_other_operator_shapes_Weight::operator_lt(this, (*other).clone())
-    }
-}
 #[repr(C)]
 #[derive(
     Copy,
@@ -192,6 +187,7 @@ impl LessThanComparableUnsafe for table29_other_operator_shapes_Height {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    LessThanComparableUnsafe,
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(table29_other_operator_shapes_Depth::operator_cmp)]
@@ -209,13 +205,6 @@ impl table29_other_operator_shapes_Depth {
             &((*this).millimeters),
             &((*other).millimeters),
         ));
-    }
-}
-impl LessThanComparableUnsafe for table29_other_operator_shapes_Depth {
-    unsafe fn less(this: *const Self, other: *const Self) -> bool {
-        libcc2rs::is_lt(table29_other_operator_shapes_Depth::operator_cmp(
-            this, other,
-        ))
     }
 }
 pub unsafe fn test_2() {

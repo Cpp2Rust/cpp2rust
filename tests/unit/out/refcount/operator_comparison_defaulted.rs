@@ -38,6 +38,7 @@ pub struct Eq {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -74,11 +75,6 @@ impl ThreeWayComparable for Cmp {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl LessThanComparable for Cmp {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -90,6 +86,7 @@ impl LessThanComparable for Cmp {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -115,11 +112,6 @@ impl ThreeWayComparable for Both {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl LessThanComparable for Both {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -131,6 +123,7 @@ impl LessThanComparable for Both {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(OrdOnly::operator_cmp)]
@@ -155,11 +148,6 @@ impl OrdOnly {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl LessThanComparable for OrdOnly {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(OrdOnly::operator_cmp(this.clone(), _a0.clone()))
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -171,6 +159,7 @@ impl LessThanComparable for OrdOnly {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -196,11 +185,6 @@ impl ThreeWayComparable for Inner {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
 }
-impl LessThanComparable for Inner {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
-    }
-}
 #[derive(
     Copy,
     Clone,
@@ -212,6 +196,7 @@ impl LessThanComparable for Inner {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -246,11 +231,6 @@ impl ThreeWayComparable for Outer {
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
-    }
-}
-impl LessThanComparable for Outer {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
     }
 }
 #[derive(
@@ -302,6 +282,7 @@ impl LessThanComparable for Secondary {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -328,11 +309,6 @@ impl ThreeWayComparable for PtrMember {
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
-    }
-}
-impl LessThanComparable for PtrMember {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
     }
 }
 pub fn main() {
@@ -455,10 +431,10 @@ impl PartiallyOrderedWith for Secondary {
         <Self as LessThanComparable>::less(lhs, rhs)
     }
     fn greater(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        libcc2rs::is_gt(ThreeWayComparable::three_way(lhs.clone(), rhs.clone()))
+        libcc2rs::is_gt(ThreeWayComparable::three_way(lhs, rhs))
     }
     fn less_equal(lhs: Ptr<Self>, rhs: Ptr<Self>) -> bool {
-        libcc2rs::is_lteq(ThreeWayComparable::three_way(lhs.clone(), rhs.clone()))
+        libcc2rs::is_lteq(ThreeWayComparable::three_way(lhs, rhs))
     }
 }
 impl WeaklyEqualityComparableWith for Both {

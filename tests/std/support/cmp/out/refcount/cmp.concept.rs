@@ -17,6 +17,7 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -54,11 +55,6 @@ impl ThreeWayComparable for p1_defaulted_three_way_Version {
             }
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
-    }
-}
-impl LessThanComparable for p1_defaulted_three_way_Version {
-    fn less(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), _a0.clone()))
     }
 }
 const _: () = assert!(true, "std::three_way_comparable<Version>");
@@ -113,6 +109,7 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -134,11 +131,6 @@ impl ThreeWayComparable for p1_user_written_three_way_Money {
             &(this.with(|__s| __s.cents)),
             &(other.with(|__s| __s.cents)),
         ));
-    }
-}
-impl LessThanComparable for p1_user_written_three_way_Money {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), other.clone()))
     }
 }
 const _: () = assert!(true, "std::three_way_comparable<Money>");
@@ -177,6 +169,7 @@ pub fn test_2() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -197,11 +190,6 @@ impl ThreeWayComparable for p1_weaker_category_Temperature {
             &(this.with(|__s| __s.degrees)),
             &(other.with(|__s| __s.degrees)),
         ));
-    }
-}
-impl LessThanComparable for p1_weaker_category_Temperature {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), other.clone()))
     }
 }
 const _: () = assert!(true, "std::three_way_comparable<Temperature>");
@@ -240,6 +228,7 @@ pub fn test_3() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(p1_three_way_without_equality_Rank::operator_cmp)]
@@ -259,14 +248,6 @@ impl p1_three_way_without_equality_Rank {
             &(this.with(|__s| __s.value)),
             &(other.with(|__s| __s.value)),
         ));
-    }
-}
-impl LessThanComparable for p1_three_way_without_equality_Rank {
-    fn less(this: Ptr<Self>, other: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(p1_three_way_without_equality_Rank::operator_cmp(
-            this.clone(),
-            other.clone(),
-        ))
     }
 }
 const _: () = assert!(!(false), "!std::three_way_comparable<Rank>");

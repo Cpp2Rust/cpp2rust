@@ -60,6 +60,7 @@ pub struct Eq {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    LessThanComparable,
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
@@ -77,11 +78,6 @@ impl ThreeWayComparable for Cmp {
             &(this.with(|__s| __s.v)),
             &(o.with(|__s| __s.v)),
         ));
-    }
-}
-impl LessThanComparable for Cmp {
-    fn less(this: Ptr<Self>, o: Ptr<Self>) -> bool {
-        libcc2rs::is_lt(ThreeWayComparable::three_way(this.clone(), o.clone()))
     }
 }
 #[derive(
