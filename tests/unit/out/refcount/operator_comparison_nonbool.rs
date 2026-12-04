@@ -152,26 +152,23 @@ impl CppLess for Mixed {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(explicit, value(bool))]
-#[conversion_function(bool, const_lvalue_ref)]
+#[constructor(constructor_1, explicit, value(bool))]
+#[conversion_function(conversion_function_2, bool, const_lvalue_ref)]
 #[byte_size(1)]
 pub struct MyBool {
     #[offset(0)]
     pub value: bool,
 }
-impl ConstructibleFrom<(bool,)> for MyBool {
-    fn constructor(this: Ptr<Self>, (mut v,): (bool,)) {
+impl MyBool {
+    pub fn constructor_1(this: Ptr<Self>, mut v: bool) {
         field!(this, value).write(v);
     }
-}
-impl ConversionFunction<bool, LvalueRef<Const<MyBool>>> for MyBool {
-    fn conversion_function(this: LvalueRef<Const<MyBool>>, to: Ptr<bool>) {
+    pub fn conversion_function_2(this: LvalueRef<Const<MyBool>>, __return: Ptr<bool>) {
         let this = this.as_pointer();
-        to.write(this.with(|__s| __s.value));
+        __return.write(this.with(|__s| __s.value));
         return;
     }
 }
-impl ImplicitConversionFunction<bool, LvalueRef<Const<MyBool>>> for MyBool {}
 #[derive(
     Copy,
     Clone,
@@ -195,8 +192,8 @@ impl CppLess for Boolish {
     fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
             let __cmp = operator_lt_6(a.read(), b.read());
-            let __v: Value<bool> = Rc::new(RefCell::new(false));
-            MyBool::conversion_function(
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            MyBool::conversion_function_2(
                 <LvalueRef<Const<MyBool>>>::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
@@ -206,15 +203,15 @@ impl CppLess for Boolish {
 }
 pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
-        let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
-        <MyBool as ConstructibleFrom<(bool,)>>::constructor(__v.as_pointer(), ((a.v == b.v),));
+        let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MyBool::constructor_1(__v.as_pointer(), (a.v == b.v));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
-        let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
-        <MyBool as ConstructibleFrom<(bool,)>>::constructor(__v.as_pointer(), ((a.v < b.v),));
+        let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MyBool::constructor_1(__v.as_pointer(), (a.v < b.v));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -230,30 +227,27 @@ pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[constructor(explicit, value(bool))]
-#[conversion_function(bool, const_lvalue_ref)]
+#[constructor(constructor_1, explicit, value(bool))]
+#[conversion_function(conversion_function_3, bool, const_lvalue_ref)]
 #[byte_size(1)]
 pub struct RefBool {
     #[offset(0)]
     pub value: bool,
 }
-impl ConstructibleFrom<(bool,)> for RefBool {
-    fn constructor(this: Ptr<Self>, (mut v,): (bool,)) {
+impl RefBool {
+    pub fn constructor_1(this: Ptr<Self>, mut v: bool) {
         field!(this, value).write(v);
     }
-}
-impl ConversionFunction<bool, LvalueRef<Const<RefBool>>> for RefBool {
-    fn conversion_function(this: LvalueRef<Const<RefBool>>, to: Ptr<bool>) {
+    pub fn conversion_function_3(this: LvalueRef<Const<RefBool>>, __return: Ptr<bool>) {
         let this = this.as_pointer();
-        to.write(this.with(|__s| __s.value));
+        __return.write(this.with(|__s| __s.value));
         return;
     }
 }
-impl ImplicitConversionFunction<bool, LvalueRef<Const<RefBool>>> for RefBool {}
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
-        let __v: Value<RefBool> = Rc::new(RefCell::new(<RefBool>::zero_init()));
-        <RefBool as ConstructibleFrom<(bool,)>>::constructor(__v.as_pointer(), (true,));
+        let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        RefBool::constructor_1(__v.as_pointer(), true);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -336,8 +330,8 @@ fn main_0() -> i32 {
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     assert!({
-        let __v: Value<bool> = Rc::new(RefCell::new(false));
-        MyBool::conversion_function(
+        let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MyBool::conversion_function_2(
             <LvalueRef<Const<MyBool>>>::bind(
                 Rc::new(RefCell::new(({ operator_eq_7(b1, Boolish { v: 1 }) }))).as_pointer(),
             ),
@@ -347,8 +341,8 @@ fn main_0() -> i32 {
     });
     assert!(
         !({
-            let __v: Value<bool> = Rc::new(RefCell::new(false));
-            MyBool::conversion_function(
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            MyBool::conversion_function_2(
                 <LvalueRef<Const<MyBool>>>::bind(
                     Rc::new(RefCell::new(({ operator_lt_6(b2, b1) }))).as_pointer(),
                 ),
@@ -378,8 +372,8 @@ fn main_0() -> i32 {
     let ri1: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 1 }));
     let ri2: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 2 }));
     assert!({
-        let __v: Value<bool> = Rc::new(RefCell::new(false));
-        RefBool::conversion_function(
+        let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        RefBool::conversion_function_3(
             <LvalueRef<Const<RefBool>>>::bind(
                 ({ RefInt::operator_eq(ri1.as_pointer(), ri2.as_pointer()) }),
             ),
@@ -411,8 +405,8 @@ impl WeaklyEqualityComparableWith for Boolish {
     fn equal(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         {
             let __cmp = operator_eq_7(a.read(), b.read());
-            let __v: Value<bool> = Rc::new(RefCell::new(false));
-            MyBool::conversion_function(
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            MyBool::conversion_function_2(
                 <LvalueRef<Const<MyBool>>>::bind(Rc::new(RefCell::new(__cmp)).as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
@@ -429,8 +423,8 @@ impl WeaklyEqualityComparableWith for RefInt {
     fn equal(this: Ptr<Self>, _a0: Ptr<Self>) -> bool {
         {
             let __cmp = RefInt::operator_eq(this.clone(), _a0.clone());
-            let __v: Value<bool> = Rc::new(RefCell::new(false));
-            RefBool::conversion_function(
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            RefBool::conversion_function_3(
                 <LvalueRef<Const<RefBool>>>::bind(__cmp.clone()),
                 Ptr::clone(&__v.as_pointer()),
             );

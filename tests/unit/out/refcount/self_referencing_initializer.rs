@@ -49,7 +49,7 @@ pub struct node {
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(16)]
 pub struct node_with_defaults {
     #[offset(0)]
@@ -58,8 +58,8 @@ pub struct node_with_defaults {
     #[offset(8)]
     pub value: i32,
 }
-impl ConstructibleFrom<()> for node_with_defaults {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl node_with_defaults {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, next).write(Ptr::<node_with_defaults>::null());
         field!(this, value).write(3);
     }

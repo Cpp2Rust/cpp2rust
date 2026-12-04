@@ -9,7 +9,7 @@ use std::rc::Rc;
 pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
-    object_unsafe!(guard, Guard_1, (*mut *const VaArg,), (&mut ap,));
+    object_unsafe!(guard, Guard_1::constructor_1(&mut ap));
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -32,18 +32,17 @@ pub unsafe fn sum_0(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     CopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy)]
+#[conversions(copy, move)]
 pub struct Guard_1 {
     pub ap: *mut *const VaArg,
     pub active: bool,
 }
-impl ConstructibleFromUnsafe<(*mut *const VaArg,)> for Guard_1 {
-    unsafe fn constructor(this: *mut Self, (val,): (*mut *const VaArg,)) {
+impl Guard_1 {
+    pub unsafe fn constructor_1(this: *mut Self, val: *mut *const VaArg) {
         (&raw mut (*this).ap).write(val);
         (&raw mut (*this).active).write(true);
     }
 }
-impl ConvertibleToUnsafe<Guard_1> for *mut *const VaArg {}
 impl DestructibleUnsafe for Guard_1 {
     unsafe fn destroy(this: *mut Self) {
         if (*this).active {}

@@ -10,57 +10,47 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
 )]
-#[conversions(move)]
-#[constructor(value(i32))]
+#[conversions(move = constructor_3)]
+#[constructor(constructor_1, value(i32))]
 pub struct MoveOnly {
     pub v: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for MoveOnly {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl MoveOnly {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
-}
-impl ConvertibleToUnsafe<MoveOnly> for i32 {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for MoveOnly {
-    unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<MoveOnly>,)) {
+    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<MoveOnly>) {
         let o = (o.as_ptr() as *mut MoveOnly);
         (&raw mut (*this).v).write((*o).v);
         (*o).v = 0;
     }
 }
-impl MoveConstructibleUnsafe for MoveOnly {}
-impl ConvertibleToUnsafe<MoveOnly> for RvalueRefUnsafe<MoveOnly> {}
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, ConversionsUnsafe)]
-#[conversions(move)]
+#[conversions(move = constructor_2, default = constructor_1)]
+#[constructor(constructor_3, const_rvalue_ref(ConstMove))]
 pub struct ConstMove {
     pub mark: i32,
 }
-impl ConstructibleFromUnsafe<()> for ConstMove {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl ConstMove {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).mark).write(0);
     }
-}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<ConstMove>,)> for ConstMove {
-    unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<ConstMove>,)) {
+    pub unsafe fn constructor_2(this: *mut Self, o: RvalueRefUnsafe<ConstMove>) {
         let o = (o.as_ptr() as *mut ConstMove);
         (&raw mut (*this).mark).write((((*o).mark) + (1)));
     }
-}
-impl ConvertibleToUnsafe<ConstMove> for RvalueRefUnsafe<ConstMove> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Const<ConstMove>>,)> for ConstMove {
-    unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<Const<ConstMove>>,)) {
+    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<Const<ConstMove>>) {
         let o = (o.as_ptr() as *const ConstMove);
         (&raw mut (*this).mark).write((((*o).mark) + (10)));
     }
 }
-impl ConvertibleToUnsafe<ConstMove> for RvalueRefUnsafe<Const<ConstMove>> {}
 impl Default for ConstMove {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: ConstMove = <ConstMove>::zero_init();
-                <ConstMove as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
+                let mut __v: ConstMove = ZeroInitializationUnsafe::zero_init();
+                ConstMove::constructor_1(&raw mut __v);
                 __v
             }
         }
@@ -70,33 +60,26 @@ impl Default for ConstMove {
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32))]
+#[conversions(copy = constructor_2, move = constructor_3)]
+#[constructor(constructor_1, value(i32))]
 pub struct ThrowingMove {
     pub v: i32,
     pub copies: i32,
     pub moves: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for ThrowingMove {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl ThrowingMove {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
         (&raw mut (*this).copies).write(0);
         (&raw mut (*this).moves).write(0);
     }
-}
-impl ConvertibleToUnsafe<ThrowingMove> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for ThrowingMove {
-    unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<ThrowingMove>>,)) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<ThrowingMove>>) {
         let o = (o.as_ptr() as *const ThrowingMove);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((((*o).copies) + (1)));
         (&raw mut (*this).moves).write((*o).moves);
     }
-}
-impl CopyConstructibleUnsafe for ThrowingMove {}
-impl ConvertibleToUnsafe<ThrowingMove> for LvalueRefUnsafe<Const<ThrowingMove>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for ThrowingMove {
-    unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<ThrowingMove>,)) {
+    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<ThrowingMove>) {
         let o = (o.as_ptr() as *mut ThrowingMove);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((*o).copies);
@@ -104,39 +87,30 @@ impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for ThrowingMove {
         (*o).v = 0;
     }
 }
-impl MoveConstructibleUnsafe for ThrowingMove {}
-impl ConvertibleToUnsafe<ThrowingMove> for RvalueRefUnsafe<ThrowingMove> {}
 #[repr(C)]
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32))]
+#[conversions(copy = constructor_2, move = constructor_3)]
+#[constructor(constructor_1, value(i32))]
 pub struct NoexceptMove {
     pub v: i32,
     pub copies: i32,
     pub moves: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for NoexceptMove {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl NoexceptMove {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
         (&raw mut (*this).copies).write(0);
         (&raw mut (*this).moves).write(0);
     }
-}
-impl ConvertibleToUnsafe<NoexceptMove> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for NoexceptMove {
-    unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<NoexceptMove>>,)) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<NoexceptMove>>) {
         let o = (o.as_ptr() as *const NoexceptMove);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((((*o).copies) + (1)));
         (&raw mut (*this).moves).write((*o).moves);
     }
-}
-impl CopyConstructibleUnsafe for NoexceptMove {}
-impl ConvertibleToUnsafe<NoexceptMove> for LvalueRefUnsafe<Const<NoexceptMove>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for NoexceptMove {
-    unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<NoexceptMove>,)) {
+    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<NoexceptMove>) {
         let o = (o.as_ptr() as *mut NoexceptMove);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((*o).copies);
@@ -144,14 +118,12 @@ impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for NoexceptMove {
         (*o).v = 0;
     }
 }
-impl MoveConstructibleUnsafe for NoexceptMove {}
-impl ConvertibleToUnsafe<NoexceptMove> for RvalueRefUnsafe<NoexceptMove> {}
 pub unsafe fn by_value_0(m: *mut MoveOnly) -> i32 {
     return (*m).v;
 }
 pub unsafe fn make_1(__return: *mut MoveOnly, mut v: i32) {
-    object_unsafe!(m, MoveOnly, (i32,), (v,));
-    ConvertibleToUnsafe::convert(<RvalueRefUnsafe<MoveOnly>>::bind(&mut m), __return);
+    object_unsafe!(m, MoveOnly::constructor_1(v));
+    MoveOnly::constructor_3(__return, RvalueRefUnsafe::bind(&mut m));
     return;
 }
 pub fn main() {
@@ -161,88 +133,78 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, MoveOnly, (i32,), (1,));
-    object_unsafe!(b, MoveOnly, RvalueRefUnsafe::bind(&mut a));
+    object_unsafe!(a, MoveOnly::constructor_1(1));
+    object_unsafe!(b, MoveOnly::constructor_3(RvalueRefUnsafe::bind(&mut a)));
     assert!(((b.v) == (1)));
     assert!(((a.v) == (0)));
-    object_unsafe!(c, MoveOnly = <RvalueRefUnsafe<MoveOnly>>::bind(&mut b));
+    object_unsafe!(c, MoveOnly::constructor_3(RvalueRefUnsafe::bind(&mut b)));
     assert!(((c.v) == (1)));
     assert!(((b.v) == (0)));
-    object_unsafe!(d, MoveOnly, RvalueRefUnsafe::bind(&mut c));
+    object_unsafe!(d, MoveOnly::constructor_3(RvalueRefUnsafe::bind(&mut c)));
     assert!(((d.v) == (1)));
     assert!(((c.v) == (0)));
     object_unsafe!(e, MoveOnly, |e| (unsafe { make_1(e, 5,) }));
     assert!(((e.v) == (5)));
     assert!(
         ((unsafe {
-            let mut _m: MoveOnly = <MoveOnly>::zero_init();
-            <MoveOnly as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut _m, (6,));
+            let mut _m: MoveOnly = ZeroInitializationUnsafe::zero_init();
+            MoveOnly::constructor_1(&raw mut _m, 6);
             by_value_0(&mut _m)
         }) == (6))
     );
     assert!(
         ((unsafe {
-            let mut _m: MoveOnly = <MoveOnly>::zero_init();
-            <MoveOnly as ConstructibleFromUnsafe<(RvalueRefUnsafe<MoveOnly>,)>>::constructor(
-                &raw mut _m,
-                (RvalueRefUnsafe::bind(&mut e),),
-            );
+            let mut _m: MoveOnly = ZeroInitializationUnsafe::zero_init();
+            MoveOnly::constructor_3(&raw mut _m, RvalueRefUnsafe::bind(&mut e));
             by_value_0(&mut _m)
         }) == (5))
     );
     assert!(((e.v) == (0)));
     let mut vec_: Vec<MoveOnly> = Vec::new();
     {
-        let mut __tmp_1: MoveOnly = <MoveOnly>::zero_init();
+        let mut __tmp_1: MoveOnly = ZeroInitializationUnsafe::zero_init();
         match (({
-            <MoveOnly as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __tmp_1, (7,));
+            MoveOnly::constructor_1(&raw mut __tmp_1, 7);
             &mut __tmp_1
         } as *mut MoveOnly),)
         {
             (__tmp_0,) => vec_.push_moved(__tmp_0),
         }
     };
-    object_unsafe!(f, MoveOnly, (i32,), (8,));
+    object_unsafe!(f, MoveOnly::constructor_1(8));
     vec_.push_moved(&mut f);
     assert!(((vec_[(0_usize)].v) == (7)) && ((vec_[(1_usize)].v) == (8)));
     assert!(((f.v) == (0)));
-    object_unsafe!(m, ConstMove);
-    object_unsafe!(
-        m1,
-        ConstMove,
-        (RvalueRefUnsafe<ConstMove>,),
-        (RvalueRefUnsafe::bind(&mut m),)
-    );
-    object_unsafe!(cm, ConstMove);
-    object_unsafe!(
-        m2,
-        ConstMove,
-        (RvalueRefUnsafe<Const<ConstMove>>,),
-        (RvalueRefUnsafe::bind(&cm),)
-    );
+    object_unsafe!(m, ConstMove::constructor_1());
+    object_unsafe!(m1, ConstMove::constructor_2(RvalueRefUnsafe::bind(&mut m)));
+    object_unsafe!(cm, ConstMove::constructor_1());
+    object_unsafe!(m2, ConstMove::constructor_3(RvalueRefUnsafe::bind(&cm)));
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));
-    object_unsafe!(t, ThrowingMove, (i32,), (1,));
-    object_unsafe!(t1, ThrowingMove, LvalueRefUnsafe::bind(&t));
+    object_unsafe!(t, ThrowingMove::constructor_1(1));
+    object_unsafe!(t1, ThrowingMove::constructor_2(LvalueRefUnsafe::bind(&t)));
     assert!(((t1.v) == (1)));
     assert!(((t1.copies) == (1)));
     assert!(((t1.moves) == (0)));
     assert!(((t.v) == (1)));
-    object_unsafe!(n, NoexceptMove, (i32,), (2,));
-    object_unsafe!(n1, NoexceptMove, RvalueRefUnsafe::bind(&mut n));
+    object_unsafe!(n, NoexceptMove::constructor_1(2));
+    object_unsafe!(
+        n1,
+        NoexceptMove::constructor_3(RvalueRefUnsafe::bind(&mut n))
+    );
     assert!(((n1.v) == (2)));
     assert!(((n1.copies) == (0)));
     assert!(((n1.moves) == (1)));
     assert!(((n.v) == (0)));
-    object_unsafe!(g, MoveOnly, (i32,), (3,));
-    object_unsafe!(g1, MoveOnly, RvalueRefUnsafe::bind(&mut g));
+    object_unsafe!(g, MoveOnly::constructor_1(3));
+    object_unsafe!(g1, MoveOnly::constructor_3(RvalueRefUnsafe::bind(&mut g)));
     assert!(((g1.v) == (3)));
     assert!(((g.v) == (0)));
     let mut nv: Vec<NoexceptMove> = Vec::new();
     {
-        let mut __tmp_3: NoexceptMove = <NoexceptMove>::zero_init();
+        let mut __tmp_3: NoexceptMove = ZeroInitializationUnsafe::zero_init();
         match (({
-            <NoexceptMove as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __tmp_3, (4,));
+            NoexceptMove::constructor_1(&raw mut __tmp_3, 4);
             &mut __tmp_3
         } as *mut NoexceptMove),)
         {

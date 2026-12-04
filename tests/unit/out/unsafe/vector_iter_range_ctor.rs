@@ -19,16 +19,15 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct Degrees {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for Degrees {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl Degrees {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
     }
 }
-impl ConvertibleToUnsafe<Degrees> for i32 {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -42,18 +41,17 @@ impl ConvertibleToUnsafe<Degrees> for i32 {}
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i64, const_lvalue_ref)]
+#[conversion_function(conversion_function_1, i64, const_lvalue_ref)]
 pub struct Reading {
     pub raw_: i32,
 }
-impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Reading>>> for Reading {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Reading>>, to: *mut i64) {
+impl Reading {
+    pub unsafe fn conversion_function_1(this: LvalueRefUnsafe<Const<Reading>>, __return: *mut i64) {
         let this = this.as_ptr() as *mut Reading;
-        to.write((((*this).raw_ as i64) * (10_i64)));
+        __return.write((((*this).raw_ as i64) * (10_i64)));
         return;
     }
 }
-impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Reading>>> for Reading {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -68,9 +66,9 @@ unsafe fn main_0() -> i32 {
         let mut __it = src.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_0) {
             __v.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -87,9 +85,9 @@ unsafe fn main_0() -> i32 {
         let mut __it = src.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1) {
             __v.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -106,9 +104,9 @@ unsafe fn main_0() -> i32 {
         let mut __it = src.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_2) {
             __v.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -123,9 +121,9 @@ unsafe fn main_0() -> i32 {
         let mut __it = src1.as_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_3) {
             __v.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -151,9 +149,9 @@ unsafe fn main_0() -> i32 {
         let mut __it = start;
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_5) {
             __v.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<u8>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -190,9 +188,11 @@ unsafe fn main_0() -> i32 {
         let mut __it = (__tmp_9).clone();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_10) {
             __v.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<(i32, i32)>>::bind(
+                    __it.iter_deref(),
+                ),),
             );
             __it.iter_inc();
         }
@@ -212,9 +212,11 @@ unsafe fn main_0() -> i32 {
         let mut __it = (__tmp_12).clone();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_13) {
             __tmp.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __tmp.as_mut_ptr().add(__tmp.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<(i32, i32)>>::bind(
+                    __it.iter_deref(),
+                ),),
             );
             __it.iter_inc();
         }
@@ -232,9 +234,9 @@ unsafe fn main_0() -> i32 {
         let mut __it = ints.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_14) {
             __v.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -248,9 +250,9 @@ unsafe fn main_0() -> i32 {
         let mut __it = readings.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_15) {
             __v.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __v.as_mut_ptr().add(__v.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<Reading>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }

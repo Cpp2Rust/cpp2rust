@@ -32,15 +32,15 @@ pub struct Inner {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
-#[conversions(move)]
+#[conversions(move, default = constructor_1)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(8)]
     pub inner: Option<Value<Inner>>,
 }
-impl ConstructibleFrom<()> for Outer {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Outer {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, inner).write(None);
     }
 }

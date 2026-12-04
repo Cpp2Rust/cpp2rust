@@ -17,7 +17,7 @@ use std::rc::{Rc, Weak};
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct S_int_ {
     #[offset(0)]
@@ -27,9 +27,7 @@ impl S_int_ {
     pub fn set(this: Ptr<Self>, mut v: i32) {
         field!(this, x).write(v);
     }
-}
-impl ConstructibleFrom<()> for S_int_ {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(0);
     }
 }
@@ -43,7 +41,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(p, S_int_);
+    object!(p, S_int_::constructor_1());
     ({ S_int_::set(p.as_pointer(), 3) });
     assert!((({ f_0((p.as_pointer()),) }) == 3));
     return 0;

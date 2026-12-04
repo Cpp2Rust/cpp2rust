@@ -35,24 +35,24 @@ pub fn half_3(mut x: f64) -> f64 {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(bool, const_lvalue_ref, explicit)]
+#[conversion_function(conversion_function_1, bool, const_lvalue_ref, explicit)]
 #[byte_size(4)]
 pub struct Flag {
     #[offset(0)]
     pub v: i32,
 }
-impl ConversionFunction<bool, LvalueRef<Const<Flag>>> for Flag {
-    fn conversion_function(this: LvalueRef<Const<Flag>>, to: Ptr<bool>) {
+impl Flag {
+    pub fn conversion_function_1(this: LvalueRef<Const<Flag>>, __return: Ptr<bool>) {
         let this = this.as_pointer();
-        to.write((this.with(|__s| __s.v) != 0));
+        __return.write((this.with(|__s| __s.v) != 0));
         return;
     }
 }
 pub fn use_4(f: Flag) -> i32 {
     let f: Value<Flag> = Rc::new(RefCell::new(f));
     assert!({
-        let __v: Value<bool> = Rc::new(RefCell::new(false));
-        Flag::conversion_function(
+        let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Flag::conversion_function_1(
             <LvalueRef<Const<Flag>>>::bind(f.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );

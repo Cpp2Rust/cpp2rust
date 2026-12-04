@@ -33,14 +33,14 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_con
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     #[offset(0)]
     pub id: i32,
 }
-impl ConstructibleFrom<()> for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, id).write(0);
     }
 }

@@ -62,7 +62,7 @@ pub struct Writer {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(48)]
 pub struct JPEGData {
     #[offset(0)]
@@ -72,8 +72,8 @@ pub struct JPEGData {
     #[byte_size(24)]
     pub app_data: Vec<Vec<u8>>,
 }
-impl ConstructibleFrom<()> for JPEGData {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl JPEGData {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, com_data).write(Vec::new());
         field!(this, app_data).write(Vec::new());
     }
@@ -98,9 +98,9 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
         while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            Conversions::construct(
+            ConstructibleFrom::construct(
                 __v.as_pointer().decay().offset(__i),
-                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
+                (LvalueRef::<Const<u8>>::bind(__it.borrow().iter_deref()),),
             );
             __it.borrow_mut().iter_inc();
         }
@@ -135,9 +135,9 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                 while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                     let __i = __v.borrow().len();
                     __v.borrow_mut().push(ZeroInitialization::zero_init());
-                    Conversions::construct(
+                    ConstructibleFrom::construct(
                         __v.as_pointer().decay().offset(__i),
-                        &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
+                        (LvalueRef::<Const<u8>>::bind(__it.borrow().iter_deref()),),
                     );
                     __it.borrow_mut().iter_inc();
                 }
@@ -167,9 +167,9 @@ pub fn self_ref_push_6(mut comps: Ptr<Vec<Chunk>>) {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32))]
-#[constructor(value(i32), value(i32))]
+#[conversions(copy, move, default = constructor_1)]
+#[constructor(constructor_2, value(i32))]
+#[constructor(constructor_3, value(i32), value(i32))]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -177,21 +177,16 @@ pub struct Pair {
     #[offset(4)]
     pub second: i32,
 }
-impl ConstructibleFrom<()> for Pair {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Pair {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, first).write(-1_i32);
         field!(this, second).write(-1_i32);
     }
-}
-impl ConstructibleFrom<(i32,)> for Pair {
-    fn constructor(this: Ptr<Self>, (mut a,): (i32,)) {
+    pub fn constructor_2(this: Ptr<Self>, mut a: i32) {
         field!(this, first).write(a);
         field!(this, second).write(0);
     }
-}
-impl ConvertibleTo<Pair> for i32 {}
-impl ConstructibleFrom<(i32, i32)> for Pair {
-    fn constructor(this: Ptr<Self>, (mut a, mut b): (i32, i32)) {
+    pub fn constructor_3(this: Ptr<Self>, mut a: i32, mut b: i32) {
         field!(this, first).write(a);
         field!(this, second).write((b * 2));
     }
@@ -200,8 +195,8 @@ impl Default for Pair {
     fn default() -> Self {
         {
             {
-                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                <Pair as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Pair::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -211,8 +206,8 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<Vec<Pair>>) {
     {
         pairs.with_mut(|__v: &mut Vec<Pair>| {
             __v.push({
-                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                <Pair as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Pair::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         });
@@ -220,8 +215,8 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<Vec<Pair>>) {
     {
         let mut __tmp_4 = {
             {
-                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                <Pair as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (3,));
+                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Pair::constructor_2(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -230,8 +225,8 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<Vec<Pair>>) {
     {
         let mut __tmp_5 = {
             {
-                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                <Pair as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (4, 5));
+                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Pair::constructor_3(__v.as_pointer(), 4, 5);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -242,8 +237,8 @@ pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
     {
         let mut __tmp_6 = {
             {
-                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                <Pair as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (6, 7));
+                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Pair::constructor_3(__v.as_pointer(), 6, 7);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -252,8 +247,8 @@ pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
     {
         queue.with_mut(|__v: &mut Vec<Pair>| {
             __v.push({
-                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                <Pair as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Pair::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         });
@@ -272,8 +267,8 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<Vec<Pair>>) {
     let p: Ptr<Pair> = {
         let mut __tmp_7 = {
             {
-                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                <Pair as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (1, 2));
+                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Pair::constructor_3(__v.as_pointer(), 1, 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -289,8 +284,9 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<Vec<Pair>>) {
             {
                 let mut __tmp_8 = {
                     {
-                        let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                        <Pair as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (4,));
+                        let __v: Value<Pair> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        Pair::constructor_2(__v.as_pointer(), 4);
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
                 };
@@ -324,23 +320,21 @@ pub fn emplace_self_reads_12(mut values: Ptr<Vec<i64>>, mut pairs: Ptr<Vec<Pair>
     {
         let mut __tmp_11 = {
             {
-                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                <Pair as ConstructibleFrom<(i32, i32)>>::constructor(
+                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Pair::constructor_3(
                     __v.as_pointer(),
-                    (
-                        {
-                            pairs.with(|__s| {
-                                (*{
-                                    let __n = __s.len() - 1;
-                                    pairs.decay().offset((__n) as isize)
-                                }
-                                .upgrade()
-                                .deref())
-                                .first
-                            })
-                        },
-                        { (((*pairs.upgrade().deref()).len()) as i32) },
-                    ),
+                    {
+                        pairs.with(|__s| {
+                            (*{
+                                let __n = __s.len() - 1;
+                                pairs.decay().offset((__n) as isize)
+                            }
+                            .upgrade()
+                            .deref())
+                            .first
+                        })
+                    },
+                    { (((*pairs.upgrade().deref()).len()) as i32) },
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
@@ -372,7 +366,7 @@ pub fn emplace_ref_self_read_13(values: Ptr<Vec<i64>>) -> Ptr<i64> {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(32)]
 pub struct Bytes {
     #[offset(0)]
@@ -383,8 +377,8 @@ pub struct Bytes {
     #[array_len(3)]
     pub b: Box<[u8]>,
 }
-impl ConstructibleFrom<()> for Bytes {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Bytes {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(Vec::new());
         field!(this, b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
     }
@@ -411,9 +405,9 @@ pub fn emplace_from_element_14(mut v: Ptr<Vec<Vec<u8>>>) {
                 while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                     let __i = __v.borrow().len();
                     __v.borrow_mut().push(ZeroInitialization::zero_init());
-                    Conversions::construct(
+                    ConstructibleFrom::construct(
                         __v.as_pointer().decay().offset(__i),
-                        &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
+                        (LvalueRef::<Const<u8>>::bind(__it.borrow().iter_deref()),),
                     );
                     __it.borrow_mut().iter_inc();
                 }
@@ -481,14 +475,14 @@ thread_local!(
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(explicit, value(i32))]
+#[constructor(constructor_1, explicit, value(i32))]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
     pub seen: usize,
 }
-impl ConstructibleFrom<(i32,)> for Counted {
-    fn constructor(this: Ptr<Self>, (mut _a0,): (i32,)) {
+impl Counted {
+    pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {
         field!(this, seen).write(
             (*(*all_counted_16.with(Value::clone).borrow())
                 .upgrade()
@@ -497,12 +491,13 @@ impl ConstructibleFrom<(i32,)> for Counted {
         );
     }
 }
+impl Counted {}
 pub fn emplace_counted_17(mut v: Ptr<Vec<Counted>>) {
     {
         let mut __tmp_14 = {
             {
-                let __v: Value<Counted> = Rc::new(RefCell::new(<Counted>::zero_init()));
-                <Counted as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (1,));
+                let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Counted::constructor_1(__v.as_pointer(), 1);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -522,9 +517,9 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
                 while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                     let __i = __v.borrow().len();
                     __v.borrow_mut().push(ZeroInitialization::zero_init());
-                    Conversions::construct(
+                    ConstructibleFrom::construct(
                         __v.as_pointer().decay().offset(__i),
-                        &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
+                        (LvalueRef::<Const<u8>>::bind(__it.borrow().iter_deref()),),
                     );
                     __it.borrow_mut().iter_inc();
                 }
@@ -543,7 +538,7 @@ fn main_0() -> i32 {
     ({ push_param_0((vecs.as_pointer())) });
     assert!(({ ((*vecs.borrow()).len() == 1_usize) }));
     assert!(({ (*vecs.decay().offset(0_usize).upgrade().deref()).is_empty() }));
-    object!(jpg, JPEGData);
+    object!(jpg, JPEGData::constructor_1());
     ({ push_local_from_field_1((jpg.as_pointer()), true) });
     assert!(({ ((*jpg.borrow()).com_data.len() == 1_usize) }));
     assert!(
@@ -690,8 +685,8 @@ fn main_0() -> i32 {
     {
         let mut __tmp_16 = {
             {
-                let __v: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
-                <Pair as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (1, 2));
+                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Pair::constructor_3(__v.as_pointer(), 1, 2);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };

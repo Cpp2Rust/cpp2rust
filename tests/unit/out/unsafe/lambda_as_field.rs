@@ -19,7 +19,7 @@ use std::rc::Rc;
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
@@ -38,7 +38,7 @@ impl DestructibleUnsafe for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     CopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy)]
+#[conversions(copy, move)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
@@ -106,36 +106,24 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
 }
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, ConversionsUnsafe)]
-#[conversions(move)]
+#[conversions(move = constructor_2)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub f: FnPtr<fn(i32) -> i32>,
     pub moves: i32,
 }
-impl ConstructibleFromUnsafe<(FnPtr<fn(i32) -> i32>,)>
-    for Moving__lambda_at_lambda_as_field_cpp_64_12__
-{
-    unsafe fn constructor(this: *mut Self, (mut f,): (FnPtr<fn(i32) -> i32>,)) {
+impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+    pub unsafe fn constructor_1(this: *mut Self, mut f: FnPtr<fn(i32) -> i32>) {
         (&raw mut (*this).f).write(f.copy_from());
         (&raw mut (*this).moves).write(0);
     }
-}
-impl ConvertibleToUnsafe<Moving__lambda_at_lambda_as_field_cpp_64_12__> for FnPtr<fn(i32) -> i32> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)>
-    for Moving__lambda_at_lambda_as_field_cpp_64_12__
-{
-    unsafe fn constructor(
+    pub unsafe fn constructor_2(
         this: *mut Self,
-        (o,): (RvalueRefUnsafe<Moving__lambda_at_lambda_as_field_cpp_64_12__>,),
+        o: RvalueRefUnsafe<Moving__lambda_at_lambda_as_field_cpp_64_12__>,
     ) {
         let o = (o.as_ptr() as *mut Moving__lambda_at_lambda_as_field_cpp_64_12__);
         (&raw mut (*this).f).write((*o).f.move_from());
         (&raw mut (*this).moves).write((((*o).moves) + (1)));
     }
-}
-impl MoveConstructibleUnsafe for Moving__lambda_at_lambda_as_field_cpp_64_12__ {}
-impl ConvertibleToUnsafe<Moving__lambda_at_lambda_as_field_cpp_64_12__>
-    for RvalueRefUnsafe<Moving__lambda_at_lambda_as_field_cpp_64_12__>
-{
 }
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     fn default() -> Self {
@@ -252,18 +240,17 @@ unsafe fn main_0() -> i32 {
     assert!(((unsafe { ww.call(2,) }) == (202)));
     object_unsafe!(
         m,
-        Moving__lambda_at_lambda_as_field_cpp_64_12__,
-        (FnPtr<fn(i32) -> i32>,),
-        (FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
-            unsafe {
-                return ((x) * (2));
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_1(FnPtr::<fn(i32) -> i32>::new(
+            |mut x: i32| -> i32 {
+                unsafe {
+                    return ((x) * (2));
+                }
             }
-        }),)
+        ))
     );
     object_unsafe!(
         m2,
-        Moving__lambda_at_lambda_as_field_cpp_64_12__,
-        RvalueRefUnsafe::bind(&mut m)
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_2(RvalueRefUnsafe::bind(&mut m))
     );
     assert!(((unsafe { m2.f.call(3,) }) == (6)));
     assert!(((m2.moves) == (1)));

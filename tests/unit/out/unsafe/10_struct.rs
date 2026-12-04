@@ -62,18 +62,16 @@ impl Graph {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
-#[constructor(explicit, value(*mut i32 ))]
+#[conversions(copy, move, default = constructor_1)]
+#[constructor(constructor_2, explicit, value(*mut i32 ))]
 pub struct Partial {
     pub p: *mut i32,
 }
-impl ConstructibleFromUnsafe<()> for Partial {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Partial {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).p).write(std::ptr::null_mut());
     }
-}
-impl ConstructibleFromUnsafe<(*mut i32,)> for Partial {
-    unsafe fn constructor(this: *mut Self, (mut q,): (*mut i32,)) {
+    pub unsafe fn constructor_2(this: *mut Self, mut q: *mut i32) {
         (&raw mut (*this).p).write(q);
     }
 }
@@ -100,6 +98,7 @@ impl Default for Partial {
 )]
 #[conversions(copy, move)]
 pub struct Declared {}
+impl Declared {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -129,11 +128,11 @@ unsafe fn main_0() -> i32 {
         adj: std::ptr::null_mut(),
     };
     let mut arr: [i32; 3] = [3, 1, 4];
-    object_unsafe!(it, Partial, (*mut i32,), (arr.as_mut_ptr(),));
+    object_unsafe!(it, Partial::constructor_2(arr.as_mut_ptr()));
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }
-    object_unsafe!(def, Partial);
+    object_unsafe!(def, Partial::constructor_1());
     if !((def.p).is_null()) {
         return 1;
     }

@@ -21,15 +21,15 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(24)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
-impl ConstructibleFrom<()> for Outer {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Outer {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, values).write(Vec::new());
     }
 }
@@ -58,30 +58,29 @@ pub struct H {
     #[offset(0)]
     pub last: i32,
 }
-impl ConstructibleFrom<(LvalueRef<Const<Vec<i32>>>,)> for H {
-    fn constructor(this: Ptr<Self>, (values,): (LvalueRef<Const<Vec<i32>>>,)) {
+impl H {
+    pub fn constructor_1(this: Ptr<Self>, values: LvalueRef<Const<Vec<i32>>>) {
         let values = values.as_pointer();
         field!(this, last).write((index!(values, 3_usize).read()));
     }
 }
-impl ConvertibleTo<H> for LvalueRef<Const<Vec<i32>>> {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
     object!(h, H, |h| {
-        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-        <H as ConstructibleFrom<(LvalueRef<Const<Vec<i32>>>,)>>::constructor(
+        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        H::constructor_1(
             h.clone(),
-            (LvalueRef::bind(
+            LvalueRef::bind(
                 (match {
                     ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
                     __tmp_1.as_pointer()
                 } {
                     __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
                 }),
-            ),),
+            ),
         )
     });
     printf!(b"%d\n", { (*h.borrow()).last });

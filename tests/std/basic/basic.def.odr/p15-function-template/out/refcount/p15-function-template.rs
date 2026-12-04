@@ -30,7 +30,7 @@ thread_local!(
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy = constructor_2, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -55,6 +55,15 @@ impl LifetimeTracked {
             }
         });
     }
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, uses).write(0);
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, uses).write(0);
+        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     pub fn use_(this: Ptr<Self>) {
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
@@ -62,21 +71,6 @@ impl LifetimeTracked {
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl ConstructibleFrom<()> for LifetimeTracked {
-    fn constructor(this: Ptr<Self>, _: ()) {
-        field!(this, uses).write(0);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
-    fn constructor(this: Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
-        let _a0 = _a0.as_pointer();
-        field!(this, uses).write(0);
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyConstructible for LifetimeTracked {}
-impl ConvertibleTo<LifetimeTracked> for LvalueRef<Const<LifetimeTracked>> {}
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
@@ -96,7 +90,7 @@ impl Destructible for LifetimeTracked {
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct AssertsDtorCountAtExit {
     #[offset(0)]
@@ -119,8 +113,9 @@ pub fn count_10() -> i32 {
 thread_local!(
     static t_5: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            <LifetimeTracked as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+            let __v: Value<LifetimeTracked> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            LifetimeTracked::constructor_1(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -135,8 +130,9 @@ thread_local!(
 thread_local!(
     static t_8: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            <LifetimeTracked as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+            let __v: Value<LifetimeTracked> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            LifetimeTracked::constructor_1(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -151,8 +147,9 @@ thread_local!(
 thread_local!(
     static t_11: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            <LifetimeTracked as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+            let __v: Value<LifetimeTracked> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            LifetimeTracked::constructor_1(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -213,8 +210,9 @@ pub fn count_18() -> i32 {
 thread_local!(
     static t_19: Value<LifetimeTracked> = {
         let __static = Rc::new(RefCell::new({
-            let __v: Value<LifetimeTracked> = Rc::new(RefCell::new(<LifetimeTracked>::zero_init()));
-            <LifetimeTracked as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+            let __v: Value<LifetimeTracked> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            LifetimeTracked::constructor_1(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {

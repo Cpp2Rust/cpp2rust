@@ -2398,15 +2398,15 @@ pub fn test_stable_containers_58() {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(24)]
 pub struct Counts_59 {
     #[offset(0)]
     #[byte_size(24)]
     pub counts: Vec<u32>,
 }
-impl ConstructibleFrom<()> for Counts_59 {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Counts_59 {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, counts).write(Vec::new());
     }
 }

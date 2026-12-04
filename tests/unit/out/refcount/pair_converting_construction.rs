@@ -20,18 +20,17 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(4)]
 pub struct Celsius {
     #[offset(0)]
     pub degrees: i32,
 }
-impl ConstructibleFrom<(i32,)> for Celsius {
-    fn constructor(this: Ptr<Self>, (mut d,): (i32,)) {
+impl Celsius {
+    pub fn constructor_1(this: Ptr<Self>, mut d: i32) {
         field!(this, degrees).write(d);
     }
 }
-impl ConvertibleTo<Celsius> for i32 {}
 #[derive(
     Copy,
     Clone,
@@ -46,20 +45,19 @@ impl ConvertibleTo<Celsius> for i32 {}
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i32, const_lvalue_ref)]
+#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
 #[byte_size(4)]
 pub struct Meters {
     #[offset(0)]
     pub value: i32,
 }
-impl ConversionFunction<i32, LvalueRef<Const<Meters>>> for Meters {
-    fn conversion_function(this: LvalueRef<Const<Meters>>, to: Ptr<i32>) {
+impl Meters {
+    pub fn conversion_function_1(this: LvalueRef<Const<Meters>>, __return: Ptr<i32>) {
         let this = this.as_pointer();
-        to.write(this.with(|__s| __s.value));
+        __return.write(this.with(|__s| __s.value));
         return;
     }
 }
-impl ImplicitConversionFunction<i32, LvalueRef<Const<Meters>>> for Meters {}
 #[derive(
     Copy,
     Clone,
@@ -74,19 +72,18 @@ impl ImplicitConversionFunction<i32, LvalueRef<Const<Meters>>> for Meters {}
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(const_lvalue_ref(Celsius))]
+#[constructor(constructor_1, const_lvalue_ref(Celsius))]
 #[byte_size(4)]
 pub struct Label {
     #[offset(0)]
     pub id: i32,
 }
-impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Label {
-    fn constructor(this: Ptr<Self>, (c,): (LvalueRef<Const<Celsius>>,)) {
+impl Label {
+    pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Const<Celsius>>) {
         let c = c.as_pointer();
         field!(this, id).write(c.with(|__s| __s.degrees));
     }
 }
-impl ConvertibleTo<Label> for LvalueRef<Const<Celsius>> {}
 #[derive(
     Copy,
     Clone,
@@ -101,8 +98,8 @@ impl ConvertibleTo<Label> for LvalueRef<Const<Celsius>> {}
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(const_lvalue_ref(Celsius))]
-#[constructor(rvalue_ref(Celsius))]
+#[constructor(constructor_1, const_lvalue_ref(Celsius))]
+#[constructor(constructor_2, rvalue_ref(Celsius))]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
@@ -110,22 +107,18 @@ pub struct Owner {
     #[offset(4)]
     pub copied: i32,
 }
-impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Owner {
-    fn constructor(this: Ptr<Self>, (c,): (LvalueRef<Const<Celsius>>,)) {
+impl Owner {
+    pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Const<Celsius>>) {
         let c = c.as_pointer();
         field!(this, taken).write(0);
         field!(this, copied).write(c.with(|__s| __s.degrees));
     }
-}
-impl ConvertibleTo<Owner> for LvalueRef<Const<Celsius>> {}
-impl ConstructibleFrom<(RvalueRef<Celsius>,)> for Owner {
-    fn constructor(this: Ptr<Self>, (c,): (RvalueRef<Celsius>,)) {
+    pub fn constructor_2(this: Ptr<Self>, c: RvalueRef<Celsius>) {
         let c = c.as_pointer();
         field!(this, taken).write(c.with(|__s| __s.degrees));
         field!(this, copied).write(0);
     }
 }
-impl ConvertibleTo<Owner> for RvalueRef<Celsius> {}
 #[derive(
     Copy,
     Clone,
@@ -140,18 +133,17 @@ impl ConvertibleTo<Owner> for RvalueRef<Celsius> {}
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(value(Celsius))]
+#[constructor(constructor_1, value(Celsius))]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
     pub value: i32,
 }
-impl ConstructibleFrom<(Celsius,)> for Holder {
-    fn constructor(this: Ptr<Self>, (mut c,): (Celsius,)) {
+impl Holder {
+    pub fn constructor_1(this: Ptr<Self>, mut c: Celsius) {
         field!(this, value).write(c.degrees);
     }
 }
-impl ConvertibleTo<Holder> for Celsius {}
 #[derive(
     Copy,
     Clone,
@@ -164,22 +156,21 @@ impl ConvertibleTo<Holder> for Celsius {}
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(4)]
 pub struct Fallback {
     #[offset(0)]
     pub value: i32,
 }
-impl ConstructibleFrom<(i32,)> for Fallback {
-    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
+impl Fallback {
+    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, value).write(v);
     }
 }
-impl ConvertibleTo<Fallback> for i32 {}
-impl ConstructibleFrom<()> for Fallback {
+impl Constructor<()> for Fallback {
     fn constructor(this: Ptr<Self>, _: ()) {
         {
-            <Fallback as ConstructibleFrom<(i32,)>>::constructor(this.clone(), (-1_i32,));
+            Fallback::constructor_1(this.clone(), -1_i32);
         }
     }
 }
@@ -187,8 +178,8 @@ impl Default for Fallback {
     fn default() -> Self {
         {
             {
-                let __v: Value<Fallback> = Rc::new(RefCell::new(<Fallback>::zero_init()));
-                <Fallback as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (-1_i32,));
+                let __v: Value<Fallback> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Fallback::constructor_1(__v.as_pointer(), -1_i32);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -227,27 +218,25 @@ pub struct Counter {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(lvalue_ref(Counter))]
+#[constructor(constructor_1, lvalue_ref(Counter))]
 #[byte_size(4)]
 pub struct Observer {
     #[offset(0)]
     pub seen: i32,
 }
-impl ConstructibleFrom<(LvalueRef<Counter>,)> for Observer {
-    fn constructor(this: Ptr<Self>, (c,): (LvalueRef<Counter>,)) {
+impl Observer {
+    pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Counter>) {
         let c = c.as_pointer();
         field!(this, seen).write(c.with(|__s| __s.hits));
         field!(c, hits).with_mut(|__v| __v.postfix_inc());
     }
 }
-impl ConvertibleTo<Observer> for LvalueRef<Counter> {}
-impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Tag {
-    fn constructor(this: Ptr<Self>, (u,): (LvalueRef<Const<Celsius>>,)) {
+impl Tag {
+    pub fn constructor_1_1(this: Ptr<Self>, u: LvalueRef<Const<Celsius>>) {
         let u = u.as_pointer();
         field!(this, code).write((u.with(|__s| __s.degrees) + 100));
     }
 }
-impl ConvertibleTo<Tag> for LvalueRef<Const<Celsius>> {}
 #[derive(
     Copy,
     Clone,
@@ -262,7 +251,7 @@ impl ConvertibleTo<Tag> for LvalueRef<Const<Celsius>> {}
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(const_lvalue_ref(Celsius))]
+#[constructor(constructor_1_1, const_lvalue_ref(Celsius))]
 #[byte_size(4)]
 pub struct Tag {
     #[offset(0)]
@@ -282,14 +271,14 @@ pub struct Tag {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(value(Ptr< i8 > ))]
+#[constructor(constructor_1, value(Ptr< i8 > ))]
 #[byte_size(4)]
 pub struct Name {
     #[offset(0)]
     pub len: i32,
 }
-impl ConstructibleFrom<(Ptr<i8>,)> for Name {
-    fn constructor(this: Ptr<Self>, (mut s,): (Ptr<i8>,)) {
+impl Name {
+    pub fn constructor_1(this: Ptr<Self>, mut s: Ptr<i8>) {
         field!(this, len).write(0);
         'loop_: while ((elem!(s, this.with(|__s| __s.len)).read()) != 0) {
             field!(this, len).with_mut(|__v| {
@@ -298,7 +287,6 @@ impl ConstructibleFrom<(Ptr<i8>,)> for Name {
         }
     }
 }
-impl ConvertibleTo<Name> for Ptr<i8> {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -312,13 +300,13 @@ fn main_0() -> i32 {
     assert!(({ ((*(*widened.borrow()).1.borrow()) == 2_u32) }));
     let from_ints: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
-            let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-            <Celsius as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (1,));
+            let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Celsius::constructor_1(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
-            let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-            <Celsius as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (2,));
+            let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Celsius::constructor_1(__v.as_pointer(), 2);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
@@ -327,8 +315,8 @@ fn main_0() -> i32 {
     let m: Value<Meters> = Rc::new(RefCell::new(Meters { value: 7 }));
     let from_operators: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
-            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
-            Meters::conversion_function(
+            let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Meters::conversion_function_1(
                 <LvalueRef<Const<Meters>>>::bind(m.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
@@ -336,8 +324,8 @@ fn main_0() -> i32 {
         })),
         Rc::new(RefCell::new(
             ({
-                let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
-                Meters::conversion_function(
+                let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Meters::conversion_function_1(
                     <LvalueRef<Const<Meters>>>::bind(m.as_pointer()),
                     Ptr::clone(&__v.as_pointer()),
                 );
@@ -355,17 +343,17 @@ fn main_0() -> i32 {
         .as_pointer(),)
         {
             (__tmp_0,) => {
-                object!(__first, i64, |__this| Conversions::construct(
+                object!(__first, i64, |__this| ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::rvalue(
+                    (RvalueRef::<i32>::bind(
                         (*__tmp_0.upgrade().deref()).0.as_pointer()
-                    )]
+                    ),)
                 ));
-                object!(__second, f64, |__this| Conversions::construct(
+                object!(__second, f64, |__this| ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::rvalue(
+                    (RvalueRef::<i32>::bind(
                         (*__tmp_0.upgrade().deref()).1.as_pointer()
-                    )]
+                    ),)
                 ));
                 (
                     Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -381,13 +369,17 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(6)),
     )));
     let from_copied_pair: Value<(Value<Celsius>, Value<i64>)> = Rc::new(RefCell::new({
-        object!(__first, Celsius, |__this| Conversions::construct(
+        object!(__first, Celsius, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue((*ints.borrow()).0.as_pointer())]
+            (LvalueRef::<Const<i32>>::bind(
+                (*ints.borrow()).0.as_pointer()
+            ),)
         ));
-        object!(__second, i64, |__this| Conversions::construct(
+        object!(__second, i64, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue((*ints.borrow()).1.as_pointer())]
+            (LvalueRef::<Const<i32>>::bind(
+                (*ints.borrow()).1.as_pointer()
+            ),)
         ));
         (
             Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -401,17 +393,17 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((Meters { value: 9 }))),
     )));
     let from_operator_pair: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new({
-        object!(__first, i32, |__this| Conversions::construct(
+        object!(__first, i32, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue(
+            (LvalueRef::<Const<Meters>>::bind(
                 (*meters.borrow()).0.as_pointer()
-            )]
+            ),)
         ));
-        object!(__second, i32, |__this| Conversions::construct(
+        object!(__second, i32, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue(
+            (LvalueRef::<Const<Meters>>::bind(
                 (*meters.borrow()).1.as_pointer()
-            )]
+            ),)
         ));
         (
             Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -422,28 +414,28 @@ fn main_0() -> i32 {
     assert!(({ ((*(*from_operator_pair.borrow()).1.borrow()) == 9) }));
     let celsius: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
-            let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-            <Celsius as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (10,));
+            let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Celsius::constructor_1(__v.as_pointer(), 10);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
-            let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-            <Celsius as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (11,));
+            let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Celsius::constructor_1(__v.as_pointer(), 11);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
     let from_record_pair: Value<(Value<Label>, Value<Owner>)> = Rc::new(RefCell::new({
-        object!(__first, Label, |__this| Conversions::construct(
+        object!(__first, Label, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue(
+            (LvalueRef::<Const<Celsius>>::bind(
                 (*celsius.borrow()).0.as_pointer()
-            )]
+            ),)
         ));
-        object!(__second, Owner, |__this| Conversions::construct(
+        object!(__second, Owner, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue(
+            (LvalueRef::<Const<Celsius>>::bind(
                 (*celsius.borrow()).1.as_pointer()
-            )]
+            ),)
         ));
         (
             Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -456,30 +448,30 @@ fn main_0() -> i32 {
     let from_moved_record_pair: Value<(Value<Label>, Value<Owner>)> = Rc::new(RefCell::new(
         match (Rc::new(RefCell::new((
             Rc::new(RefCell::new({
-                let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-                <Celsius as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (12,));
+                let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Celsius::constructor_1(__v.as_pointer(), 12);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
             Rc::new(RefCell::new({
-                let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-                <Celsius as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (13,));
+                let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Celsius::constructor_1(__v.as_pointer(), 13);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
         )))
         .as_pointer(),)
         {
             (__tmp_1,) => {
-                object!(__first, Label, |__this| Conversions::construct(
+                object!(__first, Label, |__this| ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::rvalue(
+                    (RvalueRef::<Celsius>::bind(
                         (*__tmp_1.upgrade().deref()).0.as_pointer()
-                    )]
+                    ),)
                 ));
-                object!(__second, Owner, |__this| Conversions::construct(
+                object!(__second, Owner, |__this| ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::rvalue(
+                    (RvalueRef::<Celsius>::bind(
                         (*__tmp_1.upgrade().deref()).1.as_pointer()
-                    )]
+                    ),)
                 ));
                 (
                     Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -492,17 +484,17 @@ fn main_0() -> i32 {
     assert!(({ (*(*from_moved_record_pair.borrow()).1.borrow()).taken } == 13));
     assert!(({ (*(*from_moved_record_pair.borrow()).1.borrow()).copied } == 0));
     let from_by_value_pair: Value<(Value<Holder>, Value<Holder>)> = Rc::new(RefCell::new({
-        object!(__first, Holder, |__this| Conversions::construct(
+        object!(__first, Holder, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue(
+            (LvalueRef::<Const<Celsius>>::bind(
                 (*celsius.borrow()).0.as_pointer()
-            )]
+            ),)
         ));
-        object!(__second, Holder, |__this| Conversions::construct(
+        object!(__second, Holder, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue(
+            (LvalueRef::<Const<Celsius>>::bind(
                 (*celsius.borrow()).1.as_pointer()
-            )]
+            ),)
         ));
         (
             Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -514,30 +506,30 @@ fn main_0() -> i32 {
     let from_moved_by_value_pair: Value<(Value<Holder>, Value<Holder>)> = Rc::new(RefCell::new(
         match (Rc::new(RefCell::new((
             Rc::new(RefCell::new({
-                let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-                <Celsius as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (14,));
+                let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Celsius::constructor_1(__v.as_pointer(), 14);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
             Rc::new(RefCell::new({
-                let __v: Value<Celsius> = Rc::new(RefCell::new(<Celsius>::zero_init()));
-                <Celsius as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (15,));
+                let __v: Value<Celsius> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Celsius::constructor_1(__v.as_pointer(), 15);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
         )))
         .as_pointer(),)
         {
             (__tmp_2,) => {
-                object!(__first, Holder, |__this| Conversions::construct(
+                object!(__first, Holder, |__this| ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::rvalue(
+                    (RvalueRef::<Celsius>::bind(
                         (*__tmp_2.upgrade().deref()).0.as_pointer()
-                    )]
+                    ),)
                 ));
-                object!(__second, Holder, |__this| Conversions::construct(
+                object!(__second, Holder, |__this| ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::rvalue(
+                    (RvalueRef::<Celsius>::bind(
                         (*__tmp_2.upgrade().deref()).1.as_pointer()
-                    )]
+                    ),)
                 ));
                 (
                     Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -548,16 +540,20 @@ fn main_0() -> i32 {
     ));
     assert!(({ (*(*from_moved_by_value_pair.borrow()).0.borrow()).value } == 14));
     assert!(({ (*(*from_moved_by_value_pair.borrow()).1.borrow()).value } == 15));
-    object!(defaulted, Fallback, (i32,), (-1_i32,));
+    object!(defaulted, Fallback::constructor_1(-1_i32));
     assert!(({ (*defaulted.borrow()).value } == -1_i32));
     let from_defaulted_ctor: Value<(Value<Fallback>, Value<i64>)> = Rc::new(RefCell::new({
-        object!(__first, Fallback, |__this| Conversions::construct(
+        object!(__first, Fallback, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue((*ints.borrow()).0.as_pointer())]
+            (LvalueRef::<Const<i32>>::bind(
+                (*ints.borrow()).0.as_pointer()
+            ),)
         ));
-        object!(__second, i64, |__this| Conversions::construct(
+        object!(__second, i64, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue((*ints.borrow()).1.as_pointer())]
+            (LvalueRef::<Const<i32>>::bind(
+                (*ints.borrow()).1.as_pointer()
+            ),)
         ));
         (
             Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -569,11 +565,8 @@ fn main_0() -> i32 {
     let counter: Value<Counter> = Rc::new(RefCell::new(Counter { hits: 3 }));
     let forwarded_mutable_ref: Value<(Value<Observer>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
-            let __v: Value<Observer> = Rc::new(RefCell::new(<Observer>::zero_init()));
-            <Observer as ConstructibleFrom<(LvalueRef<Counter>,)>>::constructor(
-                __v.as_pointer(),
-                (LvalueRef::bind(counter.as_pointer()),),
-            );
+            let __v: Value<Observer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Observer::constructor_1(__v.as_pointer(), LvalueRef::bind(counter.as_pointer()));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new(0)),
@@ -581,17 +574,17 @@ fn main_0() -> i32 {
     assert!(({ (*(*forwarded_mutable_ref.borrow()).0.borrow()).seen } == 3));
     assert!(({ (*counter.borrow()).hits } == 4));
     let from_template_ctor: Value<(Value<Tag>, Value<Tag>)> = Rc::new(RefCell::new({
-        object!(__first, Tag, |__this| Conversions::construct(
+        object!(__first, Tag, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue(
+            (LvalueRef::<Const<Celsius>>::bind(
                 (*celsius.borrow()).0.as_pointer()
-            )]
+            ),)
         ));
-        object!(__second, Tag, |__this| Conversions::construct(
+        object!(__second, Tag, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue(
+            (LvalueRef::<Const<Celsius>>::bind(
                 (*celsius.borrow()).1.as_pointer()
-            )]
+            ),)
         ));
         (
             Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -600,23 +593,20 @@ fn main_0() -> i32 {
     }));
     assert!(({ (*(*from_template_ctor.borrow()).0.borrow()).code } == 110));
     assert!(({ (*(*from_template_ctor.borrow()).1.borrow()).code } == 111));
-    object!(lvalue_source, Celsius, (i32,), (16,));
-    object!(moved_source, Celsius, (i32,), (17,));
+    object!(lvalue_source, Celsius::constructor_1(16));
+    object!(moved_source, Celsius::constructor_1(17));
     let forwarded_records: Value<(Value<Label>, Value<Owner>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
-            let __v: Value<Label> = Rc::new(RefCell::new(<Label>::zero_init()));
-            <Label as ConstructibleFrom<(LvalueRef<Const<Celsius>>,)>>::constructor(
+            let __v: Value<Label> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Label::constructor_1(
                 __v.as_pointer(),
-                (LvalueRef::bind(lvalue_source.as_pointer()),),
+                LvalueRef::bind(lvalue_source.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
-            let __v: Value<Owner> = Rc::new(RefCell::new(<Owner>::zero_init()));
-            <Owner as ConstructibleFrom<(RvalueRef<Celsius>,)>>::constructor(
-                __v.as_pointer(),
-                (RvalueRef::bind(moved_source.as_pointer()),),
-            );
+            let __v: Value<Owner> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Owner::constructor_2(__v.as_pointer(), RvalueRef::bind(moved_source.as_pointer()));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));
@@ -625,19 +615,13 @@ fn main_0() -> i32 {
     assert!(({ (*(*forwarded_records.borrow()).1.borrow()).copied } == 0));
     let from_string_literals: Value<(Value<Name>, Value<Name>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new({
-            let __v: Value<Name> = Rc::new(RefCell::new(<Name>::zero_init()));
-            <Name as ConstructibleFrom<(Ptr<i8>,)>>::constructor(
-                __v.as_pointer(),
-                (Ptr::<i8>::from_string_literal(b"ab"),),
-            );
+            let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Name::constructor_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"ab"));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
         Rc::new(RefCell::new({
-            let __v: Value<Name> = Rc::new(RefCell::new(<Name>::zero_init()));
-            <Name as ConstructibleFrom<(Ptr<i8>,)>>::constructor(
-                __v.as_pointer(),
-                (Ptr::<i8>::from_string_literal(b"cde"),),
-            );
+            let __v: Value<Name> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Name::constructor_1(__v.as_pointer(), Ptr::<i8>::from_string_literal(b"cde"));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })),
     )));

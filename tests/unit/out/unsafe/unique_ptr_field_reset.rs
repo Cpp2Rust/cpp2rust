@@ -33,7 +33,7 @@ pub struct Data {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(move)]
+#[conversions(move, default = constructor_1)]
 pub struct Holder {
     pub data: Option<Box<Data>>,
     pub n: i32,
@@ -46,9 +46,7 @@ impl Holder {
             Some(Box::from_raw(p))
         };
     }
-}
-impl ConstructibleFromUnsafe<()> for Holder {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).data).write(None);
         (&raw mut (*this).n).write(0_i32);
     }
@@ -71,7 +69,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(h, Holder);
+    object_unsafe!(h, Holder::constructor_1());
     h.n = 1;
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     {

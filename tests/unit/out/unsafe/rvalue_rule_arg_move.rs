@@ -19,35 +19,26 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 )]
 #[memberwise(copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
-#[constructor(value(i32))]
+#[conversions(copy = constructor_2, move = constructor_3)]
+#[constructor(constructor_1, value(i32))]
 pub struct Elem {
     pub v: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for Elem {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl Elem {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
-}
-impl ConvertibleToUnsafe<Elem> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Elem {
-    unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<Elem>>,)) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Elem>>) {
         let o = (o.as_ptr() as *const Elem);
         (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-}
-impl CopyConstructibleUnsafe for Elem {}
-impl ConvertibleToUnsafe<Elem> for LvalueRefUnsafe<Const<Elem>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Elem {
-    unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<Elem>,)) {
+    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<Elem>) {
         let o = (o.as_ptr() as *mut Elem);
         (&raw mut (*this).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
-impl MoveConstructibleUnsafe for Elem {}
-impl ConvertibleToUnsafe<Elem> for RvalueRefUnsafe<Elem> {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -60,8 +51,8 @@ unsafe fn main_0() -> i32 {
         let len_0 = v.len();
         v.reserve_exact(4_usize - len_0 as usize);
     };
-    object_unsafe!(a, Elem, (i32,), (1,));
-    object_unsafe!(b, Elem, (i32,), (2,));
+    object_unsafe!(a, Elem::constructor_1(1));
+    object_unsafe!(b, Elem::constructor_1(2));
     {
         let pos = <UnsafeRandomAccessIterator<Elem>>::from(v.end())
             .iter_distance(&UnsafeRandomAccessIterator::Vec(v.as_mut_ptr()))

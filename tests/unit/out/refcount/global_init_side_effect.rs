@@ -23,26 +23,25 @@ thread_local!(
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(1)]
 pub struct S {}
-impl ConstructibleFrom<(i32,)> for S {
-    fn constructor(this: Ptr<Self>, (mut x,): (i32,)) {
+impl S {
+    pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
         total_0.with(|rc| *rc.borrow_mut() += x);
     }
 }
-impl ConvertibleTo<S> for i32 {}
 thread_local!(
     pub static a_1: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        <S as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (1,));
+        let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        S::constructor_1(__v.as_pointer(), 1);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 thread_local!(
     pub static b_2: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        <S as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (10,));
+        let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        S::constructor_1(__v.as_pointer(), 10);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );

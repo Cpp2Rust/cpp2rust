@@ -41,8 +41,8 @@ impl Static {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i32, const_lvalue_ref)]
-#[conversion_function(bool, const_lvalue_ref, explicit)]
+#[conversion_function(conversion_function_5, i32, const_lvalue_ref)]
+#[conversion_function(conversion_function_6, bool, const_lvalue_ref, explicit)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -63,19 +63,14 @@ impl S {
             v: ({ (this.with(|__s| __s.v) * 10) } + { o.with(|__s| __s.v) }),
         };
     }
-}
-impl ConversionFunction<i32, LvalueRef<Const<S>>> for S {
-    fn conversion_function(this: LvalueRef<Const<S>>, to: Ptr<i32>) {
+    pub fn conversion_function_5(this: LvalueRef<Const<S>>, __return: Ptr<i32>) {
         let this = this.as_pointer();
-        to.write(this.with(|__s| __s.v));
+        __return.write(this.with(|__s| __s.v));
         return;
     }
-}
-impl ImplicitConversionFunction<i32, LvalueRef<Const<S>>> for S {}
-impl ConversionFunction<bool, LvalueRef<Const<S>>> for S {
-    fn conversion_function(this: LvalueRef<Const<S>>, to: Ptr<bool>) {
+    pub fn conversion_function_6(this: LvalueRef<Const<S>>, __return: Ptr<bool>) {
         let this = this.as_pointer();
-        to.write((this.with(|__s| __s.v) != 0));
+        __return.write((this.with(|__s| __s.v) != 0));
         return;
     }
 }
@@ -91,8 +86,8 @@ fn main_0() -> i32 {
     assert!((({ S::operator_call_3(s.as_pointer(), 1, 2,) }) == 6));
     assert!(({ ({ S::operator_comma(s.as_pointer(), t.as_pointer(),) }).v } == 34));
     let mut i: i32 = {
-        let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
-        S::conversion_function(
+        let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        S::conversion_function_5(
             <LvalueRef<Const<S>>>::bind(s.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
@@ -101,8 +96,8 @@ fn main_0() -> i32 {
     assert!((i == 3));
     assert!(
         (({
-            let __v: Value<i32> = Rc::new(RefCell::new(0_i32));
-            S::conversion_function(
+            let __v: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            S::conversion_function_5(
                 <LvalueRef<Const<S>>>::bind(s.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
@@ -111,16 +106,16 @@ fn main_0() -> i32 {
             == 4)
     );
     if {
-        let __v: Value<bool> = Rc::new(RefCell::new(false));
-        S::conversion_function(
+        let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        S::conversion_function_6(
             <LvalueRef<Const<S>>>::bind(s.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     } {
         assert!({
-            let __v: Value<bool> = Rc::new(RefCell::new(false));
-            S::conversion_function(
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            S::conversion_function_6(
                 <LvalueRef<Const<S>>>::bind(s.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
@@ -131,8 +126,8 @@ fn main_0() -> i32 {
     }
     let z: Value<S> = Rc::new(RefCell::new(S { v: 0 }));
     assert!({
-        let __v: Value<bool> = Rc::new(RefCell::new(false));
-        S::conversion_function(
+        let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        S::conversion_function_6(
             <LvalueRef<Const<S>>>::bind(s.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
@@ -140,8 +135,8 @@ fn main_0() -> i32 {
     });
     assert!(
         !({
-            let __v: Value<bool> = Rc::new(RefCell::new(false));
-            S::conversion_function(
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            S::conversion_function_6(
                 <LvalueRef<Const<S>>>::bind(z.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
@@ -150,15 +145,15 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            let __v: Value<bool> = Rc::new(RefCell::new(false));
-            S::conversion_function(
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            S::conversion_function_6(
                 <LvalueRef<Const<S>>>::bind(s.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }) && (!({
-            let __v: Value<bool> = Rc::new(RefCell::new(false));
-            S::conversion_function(
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            S::conversion_function_6(
                 <LvalueRef<Const<S>>>::bind(z.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );

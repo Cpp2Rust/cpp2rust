@@ -13,28 +13,22 @@ use std::rc::Rc;
 #[memberwise(move_constructor)]
 #[derive(ConversionsUnsafe)]
 #[conversions(move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    unsafe fn constructor(this: *mut Self, (mut value,): (i32,)) {
+impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
+    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).value).write(value);
     }
 }
-impl ConvertibleToUnsafe<p11_defaulted_move_constructor_is_trivial_MoveOnly> for i32 {}
 pub unsafe fn pass_0(
     mut object: p11_defaulted_move_constructor_is_trivial_MoveOnly,
 ) -> p11_defaulted_move_constructor_is_trivial_MoveOnly {
     return {
         let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
-            <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init();
-        ConvertibleToUnsafe::convert(
-            <RvalueRefUnsafe<p11_defaulted_move_constructor_is_trivial_MoveOnly>>::bind(
-                &mut object,
-            ),
-            &raw mut __v,
-        );
+            ZeroInitializationUnsafe::zero_init();
+        <p11_defaulted_move_constructor_is_trivial_MoveOnly as MoveConstructibleUnsafe>::move_constructor(&raw mut __v, RvalueRefUnsafe::bind(& mut object )) ;
         __v
     };
 }
@@ -42,10 +36,8 @@ pub unsafe fn test_1() {
     let mut result: p11_defaulted_move_constructor_is_trivial_MoveOnly = (unsafe {
         pass_0({
             let mut __v: p11_defaulted_move_constructor_is_trivial_MoveOnly =
-                <p11_defaulted_move_constructor_is_trivial_MoveOnly>::zero_init();
-            <p11_defaulted_move_constructor_is_trivial_MoveOnly as ConstructibleFromUnsafe<(
-                i32,
-            )>>::constructor(&raw mut __v, (7,));
+                ZeroInitializationUnsafe::zero_init();
+            p11_defaulted_move_constructor_is_trivial_MoveOnly::constructor_1(&raw mut __v, 7);
             __v
         })
     });

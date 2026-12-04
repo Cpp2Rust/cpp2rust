@@ -6,20 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<p1_template_constructor_from_own_type_Probe>,)>
-    for p1_template_constructor_from_own_type_Probe
-{
-    unsafe fn constructor(
+impl p1_template_constructor_from_own_type_Probe {
+    pub unsafe fn constructor_2_1(
         this: *mut Self,
-        (u,): (LvalueRefUnsafe<p1_template_constructor_from_own_type_Probe>,),
+        u: LvalueRefUnsafe<p1_template_constructor_from_own_type_Probe>,
     ) {
         let u = (u.as_ptr() as *mut p1_template_constructor_from_own_type_Probe);
         (&raw mut (*this).value).write((((*u).value) + (1)));
     }
-}
-impl ConvertibleToUnsafe<p1_template_constructor_from_own_type_Probe>
-    for LvalueRefUnsafe<p1_template_constructor_from_own_type_Probe>
-{
 }
 #[repr(C)]
 #[derive(
@@ -34,29 +28,29 @@ impl ConvertibleToUnsafe<p1_template_constructor_from_own_type_Probe>
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
-#[constructor(lvalue_ref(p1_template_constructor_from_own_type_Probe))]
+#[constructor(constructor_1, value(i32))]
+#[constructor(
+    constructor_2_1,
+    lvalue_ref(p1_template_constructor_from_own_type_Probe)
+)]
 pub struct p1_template_constructor_from_own_type_Probe {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p1_template_constructor_from_own_type_Probe {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl p1_template_constructor_from_own_type_Probe {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
     }
 }
-impl ConvertibleToUnsafe<p1_template_constructor_from_own_type_Probe> for i32 {}
 pub unsafe fn test_0() {
     object_unsafe!(
         probe,
-        p1_template_constructor_from_own_type_Probe,
-        (i32,),
-        (22,)
+        p1_template_constructor_from_own_type_Probe::constructor_1(22)
     );
     object_unsafe!(
         converted,
-        p1_template_constructor_from_own_type_Probe,
-        (LvalueRefUnsafe<p1_template_constructor_from_own_type_Probe>,),
-        (LvalueRefUnsafe::bind(&mut probe),)
+        p1_template_constructor_from_own_type_Probe::constructor_2_1(LvalueRefUnsafe::bind(
+            &mut probe
+        ))
     );
     assert!(((converted.value) == (23)));
 }
@@ -73,21 +67,20 @@ pub unsafe fn test_0() {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct p1_implicit_conversion_by_constructor_Meters {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p1_implicit_conversion_by_constructor_Meters {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl p1_implicit_conversion_by_constructor_Meters {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
     }
 }
-impl ConvertibleToUnsafe<p1_implicit_conversion_by_constructor_Meters> for i32 {}
 pub unsafe fn test_1() {
     let mut m: p1_implicit_conversion_by_constructor_Meters = {
         let mut __v: p1_implicit_conversion_by_constructor_Meters =
-            <p1_implicit_conversion_by_constructor_Meters>::zero_init();
-        ConvertibleToUnsafe::convert(5, &raw mut __v);
+            ZeroInitializationUnsafe::zero_init();
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(&raw mut __v, 5);
         __v
     };
     assert!(((m.value) == (5)));
@@ -96,14 +89,14 @@ pub unsafe fn test_1() {
         object_unsafe!(
             __first,
             p1_implicit_conversion_by_constructor_Meters,
-            |__this| ConversionsUnsafe::construct(
+            |__this| ConstructibleFromUnsafe::construct(
                 __this,
-                &[overload::Arg::const_lvalue_unsafe(&raw const source.0)]
+                (LvalueRefUnsafe::<Const<i32>>::bind(&raw const source.0),)
             )
         );
-        object_unsafe!(__second, i64, |__this| ConversionsUnsafe::construct(
+        object_unsafe!(__second, i64, |__this| ConstructibleFromUnsafe::construct(
             __this,
-            &[overload::Arg::const_lvalue_unsafe(&raw const source.1)]
+            (LvalueRefUnsafe::<Const<i32>>::bind(&raw const source.1),)
         ));
         (
             move_constructed_unsafe(&raw mut __first),
@@ -117,14 +110,14 @@ pub unsafe fn test_1() {
                 object_unsafe!(
                     __first,
                     p1_implicit_conversion_by_constructor_Meters,
-                    |__this| ConversionsUnsafe::construct(
+                    |__this| ConstructibleFromUnsafe::construct(
                         __this,
-                        &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_0).0)]
+                        (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).0),)
                     )
                 );
-                object_unsafe!(__second, i64, |__this| ConversionsUnsafe::construct(
+                object_unsafe!(__second, i64, |__this| ConstructibleFromUnsafe::construct(
                     __this,
-                    &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_0).1)]
+                    (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).1),)
                 ));
                 (
                     move_constructed_unsafe(&raw mut __first),
@@ -147,25 +140,21 @@ pub unsafe fn test_1() {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(explicit, value(i32))]
+#[constructor(constructor_1, explicit, value(i32))]
 pub struct p2_explicit_constructor_Celsius {
     pub degrees: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p2_explicit_constructor_Celsius {
-    unsafe fn constructor(this: *mut Self, (mut d,): (i32,)) {
+impl p2_explicit_constructor_Celsius {
+    pub unsafe fn constructor_1(this: *mut Self, mut d: i32) {
         (&raw mut (*this).degrees).write(d);
     }
 }
 pub unsafe fn test_2() {
-    object_unsafe!(direct, p2_explicit_constructor_Celsius, (i32,), (3,));
+    object_unsafe!(direct, p2_explicit_constructor_Celsius::constructor_1(3));
     assert!(((direct.degrees) == (3)));
     let mut cast: p2_explicit_constructor_Celsius = {
-        let mut __v: p2_explicit_constructor_Celsius =
-            <p2_explicit_constructor_Celsius>::zero_init();
-        <p2_explicit_constructor_Celsius as ConstructibleFromUnsafe<(i32,)>>::constructor(
-            &raw mut __v,
-            (4,),
-        );
+        let mut __v: p2_explicit_constructor_Celsius = ZeroInitializationUnsafe::zero_init();
+        p2_explicit_constructor_Celsius::constructor_1(&raw mut __v, 4);
         __v
     };
     assert!(((cast.degrees) == (4)));
@@ -173,14 +162,14 @@ pub unsafe fn test_2() {
         match ((&mut (5, 6) as *mut (i32, i32)),) {
             (__tmp_1,) => {
                 object_unsafe!(__first, p2_explicit_constructor_Celsius, |__this| {
-                    ConversionsUnsafe::construct(
+                    ConstructibleFromUnsafe::construct(
                         __this,
-                        &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_1).0)],
+                        (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_1).0),),
                     )
                 });
-                object_unsafe!(__second, i32, |__this| ConversionsUnsafe::construct(
+                object_unsafe!(__second, i32, |__this| ConstructibleFromUnsafe::construct(
                     __this,
-                    &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_1).1)]
+                    (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_1).1),)
                 ));
                 (
                     move_constructed_unsafe(&raw mut __first),
@@ -204,6 +193,7 @@ pub unsafe fn test_2() {
 )]
 #[conversions(copy, move)]
 #[conversion_function(
+    conversion_function_1,
     p2_explicit_constructor_and_conversion_function_Target,
     const_lvalue_ref
 )]
@@ -224,70 +214,50 @@ pub struct p2_explicit_constructor_and_conversion_function_Source {
 )]
 #[conversions(copy, move)]
 #[constructor(
+    constructor_1,
     explicit,
     const_lvalue_ref(p2_explicit_constructor_and_conversion_function_Source)
 )]
-#[constructor(value(i32))]
+#[constructor(constructor_2, value(i32))]
 pub struct p2_explicit_constructor_and_conversion_function_Target {
     pub from: i32,
 }
-impl
-    ConstructibleFromUnsafe<(
-        LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source>>,
-    )> for p2_explicit_constructor_and_conversion_function_Target
-{
-    unsafe fn constructor(
+impl p2_explicit_constructor_and_conversion_function_Target {
+    pub unsafe fn constructor_1(
         this: *mut Self,
-        (_a0,): (LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source>>,),
+        _a0: LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p2_explicit_constructor_and_conversion_function_Source);
         (&raw mut (*this).from).write(1);
     }
-}
-impl ConstructibleFromUnsafe<(i32,)> for p2_explicit_constructor_and_conversion_function_Target {
-    unsafe fn constructor(this: *mut Self, (mut f,): (i32,)) {
+    pub unsafe fn constructor_2(this: *mut Self, mut f: i32) {
         (&raw mut (*this).from).write(f);
     }
 }
-impl ConvertibleToUnsafe<p2_explicit_constructor_and_conversion_function_Target> for i32 {}
-impl
-    ConversionFunctionUnsafe<
-        p2_explicit_constructor_and_conversion_function_Target,
-        LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source>>,
-    > for p2_explicit_constructor_and_conversion_function_Source
-{
-    unsafe fn conversion_function(
+impl p2_explicit_constructor_and_conversion_function_Source {
+    pub unsafe fn conversion_function_1(
         this: LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source>>,
-        to: *mut p2_explicit_constructor_and_conversion_function_Target,
+        __return: *mut p2_explicit_constructor_and_conversion_function_Target,
     ) {
         let this = this.as_ptr() as *mut p2_explicit_constructor_and_conversion_function_Source;
-        <p2_explicit_constructor_and_conversion_function_Target as ConstructibleFromUnsafe<(
-            i32,
-        )>>::constructor(to, (2,));
+        p2_explicit_constructor_and_conversion_function_Target::constructor_2(__return, 2);
         return;
     }
-}
-impl
-    ImplicitConversionFunctionUnsafe<
-        p2_explicit_constructor_and_conversion_function_Target,
-        LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source>>,
-    > for p2_explicit_constructor_and_conversion_function_Source
-{
 }
 pub unsafe fn test_3() {
     let mut source: p2_explicit_constructor_and_conversion_function_Source =
         p2_explicit_constructor_and_conversion_function_Source { value: 0 };
     object_unsafe!(
         direct,
-        p2_explicit_constructor_and_conversion_function_Target,
-        (LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source>>,),
-        (LvalueRefUnsafe::bind(&source),)
+        p2_explicit_constructor_and_conversion_function_Target::constructor_1(
+            LvalueRefUnsafe::bind(&source)
+        )
     );
     assert!(((direct.from) == (1)));
     let mut copied: p2_explicit_constructor_and_conversion_function_Target = {
         let mut __v: p2_explicit_constructor_and_conversion_function_Target =
-            <p2_explicit_constructor_and_conversion_function_Target>::default();
-        p2_explicit_constructor_and_conversion_function_Source::conversion_function(
+            ZeroInitializationUnsafe::zero_init();
+        p2_explicit_constructor_and_conversion_function_Source::conversion_function_1(
             <LvalueRefUnsafe<Const<p2_explicit_constructor_and_conversion_function_Source>>>::bind(
                 &mut source,
             ),

@@ -92,12 +92,12 @@ pub const anon_4_above: anon_4 = 14;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: *const libc::c_char,
 }
-impl ConstructibleFromUnsafe<()> for p9_func_declared_before_function_body_RecordsConstructorName {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl p9_func_declared_before_function_body_RecordsConstructorName {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).name).write(c"RecordsConstructorName".as_ptr());
         assert!((((*this).name) == (c"RecordsConstructorName".as_ptr())));
     }
@@ -107,8 +107,10 @@ impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
         unsafe {
             {
                 let mut __v: p9_func_declared_before_function_body_RecordsConstructorName =
-                    <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init();
-                <p9_func_declared_before_function_body_RecordsConstructorName as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ()) ;
+                    ZeroInitializationUnsafe::zero_init();
+                p9_func_declared_before_function_body_RecordsConstructorName::constructor_1(
+                    &raw mut __v,
+                );
                 __v
             }
         }
@@ -122,7 +124,7 @@ pub unsafe fn test_6() {
     assert!(((unsafe { plain_function_5() }) == (unsafe { plain_function_5() })));
     object_unsafe!(
         object,
-        p9_func_declared_before_function_body_RecordsConstructorName
+        p9_func_declared_before_function_body_RecordsConstructorName::constructor_1()
     );
     assert!(((libc::strcmp(object.name, c"RecordsConstructorName".as_ptr())) == (0)));
     let mut enclosing: *const libc::c_char = c"test".as_ptr();

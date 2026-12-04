@@ -21,7 +21,7 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(24)]
 pub struct MyContainer_int_ {
     #[offset(0)]
@@ -48,9 +48,7 @@ impl MyContainer_int_ {
     pub fn push_back(this: Ptr<Self>, item: Ptr<i32>) {
         CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
     }
-}
-impl ConstructibleFrom<()> for MyContainer_int_ {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, vec_).write(Vec::new());
     }
 }
@@ -69,7 +67,7 @@ impl ConstructibleFrom<()> for MyContainer_int_ {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(24)]
 pub struct MyContainer_char_ {
     #[offset(0)]
@@ -96,9 +94,7 @@ impl MyContainer_char_ {
     pub fn push_back(this: Ptr<Self>, item: Ptr<i8>) {
         CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
     }
-}
-impl ConstructibleFrom<()> for MyContainer_char_ {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, vec_).write(Vec::new());
     }
 }
@@ -117,7 +113,7 @@ impl ConstructibleFrom<()> for MyContainer_char_ {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(24)]
 pub struct MyContainer_float_ {
     #[offset(0)]
@@ -144,9 +140,7 @@ impl MyContainer_float_ {
     pub fn push_back(this: Ptr<Self>, item: Ptr<f32>) {
         CopyConstructible::push_copied(&field_ref!(this, vec_).as_pointer(), (item).clone());
     }
-}
-impl ConstructibleFrom<()> for MyContainer_float_ {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, vec_).write(Vec::new());
     }
 }
@@ -421,7 +415,7 @@ fn main_0() -> i32 {
     assert!((({ Boxed_long_::twice(10_i64,) }) == 20_i64));
     let bl: Value<Boxed_long_> = Rc::new(RefCell::new(Boxed_long_ { value: 7_i64 }));
     assert!((({ Boxed_long_::plus(bl.as_pointer(), 1_i64,) }) == 8_i64));
-    object!(imc, MyContainer_int_);
+    object!(imc, MyContainer_int_::constructor_1());
     assert!(({ MyContainer_int_::empty(imc.as_pointer(),) }));
     ({
         let _item: Value<i32> = Rc::new(RefCell::new(1));
@@ -433,7 +427,7 @@ fn main_0() -> i32 {
     );
     ({ MyContainer_int_::pop_back(imc.as_pointer()) });
     assert!(({ MyContainer_int_::empty(imc.as_pointer(),) }));
-    object!(cmc, MyContainer_char_);
+    object!(cmc, MyContainer_char_::constructor_1());
     assert!(({ MyContainer_char_::empty(cmc.as_pointer(),) }));
     ({
         let _item: Value<i8> = Rc::new(RefCell::new(('a' as i8)));
@@ -446,7 +440,7 @@ fn main_0() -> i32 {
     );
     ({ MyContainer_char_::pop_back(cmc.as_pointer()) });
     assert!(({ MyContainer_char_::empty(cmc.as_pointer(),) }));
-    object!(fmc, MyContainer_float_);
+    object!(fmc, MyContainer_float_::constructor_1());
     assert!(({ MyContainer_float_::empty(fmc.as_pointer(),) }));
     ({
         let _item: Value<f32> = Rc::new(RefCell::new((1_f64 as f32)));

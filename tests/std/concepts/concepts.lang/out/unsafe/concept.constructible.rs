@@ -19,12 +19,12 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(explicit, value(i32))]
+#[constructor(constructor_1, explicit, value(i32))]
 pub struct p1_constructible_from_Meters {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p1_constructible_from_Meters {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl p1_constructible_from_Meters {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
     }
 }
@@ -41,20 +41,18 @@ impl ConstructibleFromUnsafe<(i32,)> for p1_constructible_from_Meters {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i32, const_lvalue_ref, explicit)]
+#[conversion_function(conversion_function_1, i32, const_lvalue_ref, explicit)]
 pub struct p1_constructible_from_Ratio {
     pub numerator: i32,
     pub denominator: i32,
 }
-impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<p1_constructible_from_Ratio>>>
-    for p1_constructible_from_Ratio
-{
-    unsafe fn conversion_function(
+impl p1_constructible_from_Ratio {
+    pub unsafe fn conversion_function_1(
         this: LvalueRefUnsafe<Const<p1_constructible_from_Ratio>>,
-        to: *mut i32,
+        __return: *mut i32,
     ) {
         let this = this.as_ptr() as *mut p1_constructible_from_Ratio;
-        to.write((((*this).numerator) / ((*this).denominator)));
+        __return.write((((*this).numerator) / ((*this).denominator)));
         return;
     }
 }
@@ -71,11 +69,16 @@ pub unsafe fn test_0() {
     );
     let mut converted: (p1_constructible_from_Meters, i32) = {
         object_unsafe!(__first, p1_constructible_from_Meters, |__this| {
-            ConversionsUnsafe::construct(__this, &[overload::Arg::lvalue_unsafe(&raw mut source.0)])
+            ConstructibleFromUnsafe::construct(
+                __this,
+                (LvalueRefUnsafe::<i32>::bind(&raw mut source.0),),
+            )
         });
-        object_unsafe!(__second, i32, |__this| ConversionsUnsafe::construct(
+        object_unsafe!(__second, i32, |__this| ConstructibleFromUnsafe::construct(
             __this,
-            &[overload::Arg::lvalue_unsafe(&raw mut source.1)]
+            (LvalueRefUnsafe::<p1_constructible_from_Ratio>::bind(
+                &raw mut source.1
+            ),)
         ));
         (
             move_constructed_unsafe(&raw mut __first),
@@ -95,30 +98,22 @@ pub unsafe fn test_0() {
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_2, lvalue_ref(p1_copy_constructible_NonConstCopy))]
 pub struct p1_copy_constructible_NonConstCopy {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p1_copy_constructible_NonConstCopy {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl p1_copy_constructible_NonConstCopy {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
     }
-}
-impl ConvertibleToUnsafe<p1_copy_constructible_NonConstCopy> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<p1_copy_constructible_NonConstCopy>,)>
-    for p1_copy_constructible_NonConstCopy
-{
-    unsafe fn constructor(
+    pub unsafe fn constructor_2(
         this: *mut Self,
-        (other,): (LvalueRefUnsafe<p1_copy_constructible_NonConstCopy>,),
+        other: LvalueRefUnsafe<p1_copy_constructible_NonConstCopy>,
     ) {
         let other = (other.as_ptr() as *mut p1_copy_constructible_NonConstCopy);
         (&raw mut (*this).value).write((((*other).value) + (1)));
     }
-}
-impl ConvertibleToUnsafe<p1_copy_constructible_NonConstCopy>
-    for LvalueRefUnsafe<p1_copy_constructible_NonConstCopy>
-{
 }
 const _: () = assert!(
     true,
@@ -130,12 +125,13 @@ const _: () = assert!(
 );
 const _: () = assert!(!(false), "!std::copy_constructible<NonConstCopy>");
 pub unsafe fn test_1() {
-    object_unsafe!(original, p1_copy_constructible_NonConstCopy, (i32,), (1,));
+    object_unsafe!(
+        original,
+        p1_copy_constructible_NonConstCopy::constructor_1(1)
+    );
     object_unsafe!(
         copy,
-        p1_copy_constructible_NonConstCopy,
-        (LvalueRefUnsafe<p1_copy_constructible_NonConstCopy>,),
-        (LvalueRefUnsafe::bind(&mut original),)
+        p1_copy_constructible_NonConstCopy::constructor_2(LvalueRefUnsafe::bind(&mut original))
     );
     assert!(((copy.value) == (2)));
 }

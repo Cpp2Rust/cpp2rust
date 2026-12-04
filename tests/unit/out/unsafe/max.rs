@@ -29,26 +29,21 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy)]
-#[constructor(value(i32))]
+#[conversions(copy = constructor_2, move)]
+#[constructor(constructor_1, value(i32))]
 pub struct Bag {
     pub n: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for Bag {
-    unsafe fn constructor(this: *mut Self, (mut n,): (i32,)) {
+impl Bag {
+    pub unsafe fn constructor_1(this: *mut Self, mut n: i32) {
         (&raw mut (*this).n).write(n);
     }
-}
-impl ConvertibleToUnsafe<Bag> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Bag {
-    unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<Bag>>,)) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Bag>>) {
         let o = (o.as_ptr() as *const Bag);
         (&raw mut (*this).n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
-impl CopyConstructibleUnsafe for Bag {}
-impl ConvertibleToUnsafe<Bag> for LvalueRefUnsafe<Const<Bag>> {}
 impl std::cmp::Ord for Bag {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
@@ -80,7 +75,7 @@ pub unsafe fn operator_lt_4(a: *const Bag, b: *const Bag) -> bool {
     return (((*a).n) < ((*b).n));
 }
 pub unsafe fn make_5(__return: *mut Bag, mut n: i32) {
-    <Bag as ConstructibleFromUnsafe<(i32,)>>::constructor(__return, (n,));
+    Bag::constructor_1(__return, n);
     return;
 }
 pub fn main() {
@@ -163,8 +158,8 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) = 0;
     assert!(
         ({
-            let mut __tmp_5: Bag = <Bag>::zero_init();
-            let mut __tmp_7: Bag = <Bag>::zero_init();
+            let mut __tmp_5: Bag = ZeroInitializationUnsafe::zero_init();
+            let mut __tmp_7: Bag = ZeroInitializationUnsafe::zero_init();
             (((*match (
                 ({
                     (unsafe { make_5(&raw mut __tmp_5, 1) });
@@ -183,8 +178,8 @@ unsafe fn main_0() -> i32 {
             })
             .n) == (2))
         }) && ({
-            let mut __tmp_9: Bag = <Bag>::zero_init();
-            let mut __tmp_11: Bag = <Bag>::zero_init();
+            let mut __tmp_9: Bag = ZeroInitializationUnsafe::zero_init();
+            let mut __tmp_11: Bag = ZeroInitializationUnsafe::zero_init();
             (((*match (
                 ({
                     (unsafe { make_5(&raw mut __tmp_9, 1) });

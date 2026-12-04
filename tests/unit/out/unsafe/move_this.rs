@@ -10,12 +10,24 @@ use std::rc::Rc;
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32))]
+#[conversions(copy = constructor_2, move = constructor_3)]
+#[constructor(constructor_1, value(i32))]
 pub struct Chain {
     pub v: i32,
 }
 impl Chain {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
+        (&raw mut (*this).v).write(v);
+    }
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Chain>>) {
+        let o = (o.as_ptr() as *const Chain);
+        (&raw mut (*this).v).write((((*o).v) + (100)));
+    }
+    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<Chain>) {
+        let o = (o.as_ptr() as *mut Chain);
+        (&raw mut (*this).v).write((((*o).v) + (1)));
+        (*o).v = 0;
+    }
     pub unsafe fn add_4(this: *mut Self, mut n: i32) -> *mut Chain {
         (*this).v += n;
         return &mut (*this);
@@ -25,40 +37,17 @@ impl Chain {
         return &mut (*this);
     }
     pub unsafe fn take(this: *mut Self, __return: *mut Chain) {
-        ConvertibleToUnsafe::convert(<RvalueRefUnsafe<Chain>>::bind(&mut (*this)), __return);
+        Chain::constructor_3(__return, RvalueRefUnsafe::bind(&mut (*this)));
         return;
     }
     pub unsafe fn copy(this: *const Self, __return: *mut Chain) {
-        ConvertibleToUnsafe::convert(<LvalueRefUnsafe<Const<Chain>>>::bind(&(*this)), __return);
+        Chain::constructor_2(__return, LvalueRefUnsafe::bind(&(*this)));
         return;
     }
     pub unsafe fn self_(this: *mut Self) -> *mut Chain {
         return &mut (*this);
     }
 }
-impl ConstructibleFromUnsafe<(i32,)> for Chain {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
-        (&raw mut (*this).v).write(v);
-    }
-}
-impl ConvertibleToUnsafe<Chain> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Chain {
-    unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<Chain>>,)) {
-        let o = (o.as_ptr() as *const Chain);
-        (&raw mut (*this).v).write((((*o).v) + (100)));
-    }
-}
-impl CopyConstructibleUnsafe for Chain {}
-impl ConvertibleToUnsafe<Chain> for LvalueRefUnsafe<Const<Chain>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Chain {
-    unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<Chain>,)) {
-        let o = (o.as_ptr() as *mut Chain);
-        (&raw mut (*this).v).write((((*o).v) + (1)));
-        (*o).v = 0;
-    }
-}
-impl MoveConstructibleUnsafe for Chain {}
-impl ConvertibleToUnsafe<Chain> for RvalueRefUnsafe<Chain> {}
 pub unsafe fn consume_0(c: *mut Chain) -> i32 {
     return (*c).v;
 }
@@ -69,26 +58,23 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, Chain, (i32,), (1,));
+    object_unsafe!(a, Chain::constructor_1(1));
     (unsafe { Chain::add_4(&raw mut (*(unsafe { Chain::add_4(&raw mut a, 1) })), 1) });
     assert!(((a.v) == (3)));
-    object_unsafe!(b0, Chain, (i32,), (5,));
+    object_unsafe!(b0, Chain::constructor_1(5));
     object_unsafe!(
         b,
-        Chain = <RvalueRefUnsafe<Chain>>::bind(
+        Chain::constructor_3(RvalueRefUnsafe::bind(
             (unsafe { Chain::add_5(&mut (*(unsafe { Chain::add_5(&raw mut b0, 1,) })), 1,) })
-        )
+        ))
     );
     assert!(((b.v) == (8)) && ((b0.v) == (0)));
     object_unsafe!(c, Chain, |c| {
-        let mut __tmp_0: Chain = <Chain>::zero_init();
+        let mut __tmp_0: Chain = ZeroInitializationUnsafe::zero_init();
         (unsafe {
             Chain::take(
                 &mut (*{
-                    <Chain as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                        &raw mut __tmp_0,
-                        (10,),
-                    );
+                    Chain::constructor_1(&raw mut __tmp_0, 10);
                     &mut __tmp_0
                 }),
                 c,
@@ -98,18 +84,18 @@ unsafe fn main_0() -> i32 {
     assert!(((c.v) == (11)));
     object_unsafe!(d, Chain, |d| (unsafe { Chain::copy(&raw const c, d,) }));
     assert!(((d.v) == (111)) && ((c.v) == (11)));
-    object_unsafe!(g, Chain, (i32,), (20,));
+    object_unsafe!(g, Chain::constructor_1(20));
     assert!(
         ((unsafe {
-            let mut _c: Chain = <Chain>::zero_init();
-            <Chain as ConstructibleFromUnsafe<(RvalueRefUnsafe<Chain>,)>>::constructor(
+            let mut _c: Chain = ZeroInitializationUnsafe::zero_init();
+            Chain::constructor_3(
                 &raw mut _c,
-                (RvalueRefUnsafe::bind((unsafe { Chain::self_(&raw mut g) })),),
+                RvalueRefUnsafe::bind((unsafe { Chain::self_(&raw mut g) })),
             );
             consume_0(&mut _c)
         }) == (21))
     );
-    object_unsafe!(e, Chain, (i32,), (30,));
+    object_unsafe!(e, Chain::constructor_1(30));
     object_unsafe!(f, Chain, |f| (unsafe { Chain::take(&raw mut e, f,) }));
     assert!(((f.v) == (31)) && ((e.v) == (0)));
     return 0;

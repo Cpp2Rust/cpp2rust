@@ -42,15 +42,15 @@ pub struct Outer_RunInfo {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(24)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
     pub runs: Vec<Outer_RunInfo>,
 }
-impl ConstructibleFrom<()> for Outer {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Outer {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, runs).write(Vec::new());
     }
 }
@@ -59,7 +59,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(o, Outer);
+    object!(o, Outer::constructor_1());
     let info: Value<Outer_RunInfo> = Rc::new(RefCell::new(<Outer_RunInfo>::default()));
     (*info.borrow_mut()).block_idx = 1;
     (*info.borrow_mut()).num_extra_zero_runs = 2;

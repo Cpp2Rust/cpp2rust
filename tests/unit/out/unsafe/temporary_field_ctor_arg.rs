@@ -20,12 +20,12 @@ use std::rc::Rc;
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Outer {
     pub values: Vec<i32>,
 }
-impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Outer {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).values).write(Vec::new());
     }
 }
@@ -51,13 +51,12 @@ pub unsafe fn make_0(__return: *mut Outer) {
 pub struct H {
     pub last: i32,
 }
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Vec<i32>>>,)> for H {
-    unsafe fn constructor(this: *mut Self, (values,): (LvalueRefUnsafe<Const<Vec<i32>>>,)) {
+impl H {
+    pub unsafe fn constructor_1(this: *mut Self, values: LvalueRefUnsafe<Const<Vec<i32>>>) {
         let values = (values.as_ptr() as *const Vec<i32>);
         (&raw mut (*this).last).write((&(*values))[(3_usize)]);
     }
 }
-impl ConvertibleToUnsafe<H> for LvalueRefUnsafe<Const<Vec<i32>>> {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -66,16 +65,16 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object_unsafe!(h, H, |h| {
-        let mut __tmp_0: Outer = <Outer>::zero_init();
-        <H as ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Vec<i32>>>,)>>::constructor(
+        let mut __tmp_0: Outer = ZeroInitializationUnsafe::zero_init();
+        H::constructor_1(
             h,
-            (LvalueRefUnsafe::bind(
+            LvalueRefUnsafe::bind(
                 &(*{
                     (unsafe { make_0(&raw mut __tmp_0) });
                     &mut __tmp_0
                 })
                 .values,
-            ),),
+            ),
         )
     });
     (unsafe { libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (h.last)) });

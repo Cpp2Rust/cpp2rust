@@ -26,7 +26,7 @@ thread_local!(
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -59,21 +59,19 @@ pub fn with_default_3(s: Ptr<S>) -> i32 {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(explicit, by_value(S))]
+#[constructor(constructor_1, explicit, by_value(S))]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
     pub v: i32,
 }
 impl Holder {
-    pub fn add(this: Ptr<Self>, s: Ptr<S>) -> i32 {
-        return (this.with(|__s| __s.v) + s.with(|__s| __s.v));
-    }
-}
-impl ConstructibleFrom<(LvalueRef<S>,)> for Holder {
-    fn constructor(this: Ptr<Self>, (s,): (LvalueRef<S>,)) {
+    pub fn constructor_1(this: Ptr<Self>, s: LvalueRef<S>) {
         let s = s.as_pointer();
         field!(this, v).write(s.with(|__s| __s.v));
+    }
+    pub fn add(this: Ptr<Self>, s: Ptr<S>) -> i32 {
+        return (this.with(|__s| __s.v) + s.with(|__s| __s.v));
     }
 }
 pub fn main() {
@@ -118,10 +116,7 @@ fn main_0() -> i32 {
     {
         object!(h, Holder, |h| {
             let __tmp_0: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
-            <Holder as ConstructibleFrom<(LvalueRef<S>,)>>::constructor(
-                h.clone(),
-                (LvalueRef::bind(__tmp_0.as_pointer()),),
-            )
+            Holder::constructor_1(h.clone(), LvalueRef::bind(__tmp_0.as_pointer()))
         });
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 3)

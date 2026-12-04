@@ -20,34 +20,27 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(4)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     #[offset(0)]
     pub amount: i32,
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
-        return (this.with(|__s| __s.amount) + amount);
-    }
-}
-impl ConstructibleFrom<(i32,)>
-    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
-{
-    fn constructor(this: Ptr<Self>, (mut amount,): (i32,)) {
+    pub fn constructor_1(this: Ptr<Self>, mut amount: i32) {
         field!(this, amount).write((amount + 1));
         amount += 10;
         assert!((amount == 14));
         assert!((this.with(|__s| __s.amount) == 5));
     }
+    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
+        return (this.with(|__s| __s.amount) + amount);
+    }
 }
-impl ConvertibleTo<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter> for i32 {}
 pub fn test_0() {
     object!(
         object,
-        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter,
-        (i32,),
-        (4,)
+        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
     assert!(({ (*object.borrow()).amount } == 5));
     assert!(

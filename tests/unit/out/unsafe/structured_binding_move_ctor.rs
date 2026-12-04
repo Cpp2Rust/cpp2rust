@@ -12,30 +12,24 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32), value(i32))]
+#[conversions(copy = constructor_2, move = constructor_3)]
+#[constructor(constructor_1, value(i32), value(i32))]
 pub struct Movable {
     pub x: i32,
     pub y: i32,
 }
-impl ConstructibleFromUnsafe<(i32, i32)> for Movable {
-    unsafe fn constructor(this: *mut Self, (mut x, mut y): (i32, i32)) {
+impl Movable {
+    pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
     }
-}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Movable {
-    unsafe fn constructor(this: *mut Self, (other,): (LvalueRefUnsafe<Const<Movable>>,)) {
+    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRefUnsafe<Const<Movable>>) {
         let other = (other.as_ptr() as *const Movable);
         (&raw mut (*this).x).write((*other).x);
         (&raw mut (*this).y).write((*other).y);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-}
-impl CopyConstructibleUnsafe for Movable {}
-impl ConvertibleToUnsafe<Movable> for LvalueRefUnsafe<Const<Movable>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Movable {
-    unsafe fn constructor(this: *mut Self, (other,): (RvalueRefUnsafe<Movable>,)) {
+    pub unsafe fn constructor_3(this: *mut Self, other: RvalueRefUnsafe<Movable>) {
         let other = (other.as_ptr() as *mut Movable);
         (&raw mut (*this).x).write((*other).x);
         (&raw mut (*this).y).write((*other).y);
@@ -44,8 +38,6 @@ impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Movable {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
 }
-impl MoveConstructibleUnsafe for Movable {}
-impl ConvertibleToUnsafe<Movable> for RvalueRefUnsafe<Movable> {}
 #[repr(C)]
 #[derive(
     Clone,
@@ -60,7 +52,7 @@ impl ConvertibleToUnsafe<Movable> for RvalueRefUnsafe<Movable> {}
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Holder {
     pub xs: Vec<i32>,
     pub ys: Vec<i32>,
@@ -73,9 +65,7 @@ impl Holder {
         });
         return;
     }
-}
-impl ConstructibleFromUnsafe<()> for Holder {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).xs).write(Vec::new());
         (&raw mut (*this).ys).write(Vec::new());
     }
@@ -87,10 +77,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(m, Movable, (i32, i32,), (3, 4,));
+    object_unsafe!(m, Movable::constructor_1(3, 4));
     let mut __decomp_2: Movable = {
-        let mut __v: Movable = <Movable>::zero_init();
-        ConvertibleToUnsafe::convert(<RvalueRefUnsafe<Movable>>::bind(&mut m), &raw mut __v);
+        let mut __v: Movable = ZeroInitializationUnsafe::zero_init();
+        Movable::constructor_3(&raw mut __v, RvalueRefUnsafe::bind(&mut m));
         __v
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)));
@@ -104,7 +94,7 @@ unsafe fn main_0() -> i32 {
         ys: Vec::from([4, 5]),
     };
     let mut __decomp_3: Holder = {
-        let mut __v: Holder = <Holder>::zero_init();
+        let mut __v: Holder = ZeroInitializationUnsafe::zero_init();
         (unsafe { Holder::extract(&raw mut h, &raw mut __v) });
         __v
     };

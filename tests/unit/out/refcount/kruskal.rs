@@ -117,7 +117,7 @@ pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
-#[conversions(move)]
+#[conversions(move, default = constructor_1)]
 #[byte_size(24)]
 pub struct DisjointSet {
     #[offset(0)]
@@ -231,9 +231,7 @@ impl DisjointSet {
                 );
         }
     }
-}
-impl ConstructibleFrom<()> for DisjointSet {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, rank).write(None);
         field!(this, parent).write(None);
         field!(this, n).write(0_i32);
@@ -244,7 +242,7 @@ impl ConstructibleFrom<()> for DisjointSet {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
-#[conversions(move)]
+#[conversions(move, default = constructor_1)]
 #[byte_size(16)]
 pub struct Graph {
     #[offset(0)]
@@ -255,8 +253,8 @@ pub struct Graph {
     #[offset(12)]
     pub E: i32,
 }
-impl ConstructibleFrom<()> for Graph {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Graph {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, edges).write(None);
         field!(this, V).write(0_i32);
         field!(this, E).write(0_i32);

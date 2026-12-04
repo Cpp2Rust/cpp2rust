@@ -75,13 +75,13 @@ pub struct Grid {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Bag {
     pub n: i32,
     pub items: Vec<i32>,
 }
-impl ConstructibleFromUnsafe<()> for Bag {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Bag {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).n).write(0_i32);
         (&raw mut (*this).items).write(Vec::new());
     }
@@ -318,7 +318,7 @@ pub unsafe fn nested_5() {
     assert!(((m[(1) as usize][(1) as usize]) == (42)));
     assert!(((pm) == (&mut m[(1) as usize][(1) as usize] as *mut i32)));
     assert!(((pm) < (&mut m[(2) as usize][(0) as usize] as *mut i32)));
-    object_unsafe!(b, Bag);
+    object_unsafe!(b, Bag::constructor_1());
     if 4_usize > b.items.capacity() as usize {
         let len_0 = b.items.len();
         b.items.reserve_exact(4_usize - len_0 as usize);

@@ -20,15 +20,15 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
-#[constructor(explicit, value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1, explicit, value(i32))]
 #[byte_size(4)]
 pub struct Tracker {
     #[offset(0)]
     pub tag: i32,
 }
-impl ConstructibleFrom<(i32,)> for Tracker {
-    fn constructor(this: Ptr<Self>, (mut tag,): (i32,)) {
+impl Tracker {
+    pub fn constructor_1(this: Ptr<Self>, mut tag: i32) {
         field!(this, tag).write(tag);
         printf!(b"construct %d\n", tag);
     }
@@ -41,8 +41,8 @@ impl Destructible for Tracker {
 thread_local!(
     pub static global_0: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
-            let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            <Tracker as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (1,));
+            let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Tracker::constructor_1(__v.as_pointer(), 1);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -55,14 +55,14 @@ pub fn exit_from_nested_call_1() {
     printf!(b"local static %d\n", {
         (*local_static_2.with(Value::clone).borrow()).tag
     });
-    object!(automatic, Tracker, (i32,), (3,));
+    object!(automatic, Tracker::constructor_1(3));
     libcc2rs::cpp2rust_exit(0);
 }
 thread_local!(
     static local_static_2: Value<Tracker> = {
         let __static = Rc::new(RefCell::new({
-            let __v: Value<Tracker> = Rc::new(RefCell::new(<Tracker>::zero_init()));
-            <Tracker as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (2,));
+            let __v: Value<Tracker> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Tracker::constructor_1(__v.as_pointer(), 2);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {

@@ -63,7 +63,7 @@ pub static mut step_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
@@ -72,9 +72,7 @@ impl p9_static_member_hides_namespace_variable_HasStaticStep {
         (*this).total += amount;
         return (*this).total;
     }
-}
-impl ConstructibleFromUnsafe<()> for p9_static_member_hides_namespace_variable_HasStaticStep {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).total).write(1);
     }
 }
@@ -86,7 +84,7 @@ impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
 pub unsafe fn test_11() {
     object_unsafe!(
         object,
-        p9_static_member_hides_namespace_variable_HasStaticStep
+        p9_static_member_hides_namespace_variable_HasStaticStep::constructor_1()
     );
     assert!(
         ((unsafe {
@@ -131,22 +129,21 @@ pub unsafe fn combine_14(mut first: i32, mut second: i32) -> i32 {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct p9_evaluated_each_time_called_Widget {
     pub id: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p9_evaluated_each_time_called_Widget {
-    unsafe fn constructor(this: *mut Self, (mut id,): (i32,)) {
+impl p9_evaluated_each_time_called_Widget {
+    pub unsafe fn constructor_1(this: *mut Self, mut id: i32) {
         (&raw mut (*this).id).write(id);
     }
 }
-impl ConvertibleToUnsafe<p9_evaluated_each_time_called_Widget> for i32 {}
-impl ConstructibleFromUnsafe<()> for p9_evaluated_each_time_called_Widget {
+impl ConstructorUnsafe<()> for p9_evaluated_each_time_called_Widget {
     unsafe fn constructor(this: *mut Self, _: ()) {
         unsafe {
-            <p9_evaluated_each_time_called_Widget as ConstructibleFromUnsafe<(i32,)>>::constructor(
+            p9_evaluated_each_time_called_Widget::constructor_1(
                 this,
-                ((unsafe { count_default_13() }),),
+                (unsafe { count_default_13() }),
             );
         }
     }
@@ -156,8 +153,11 @@ impl Default for p9_evaluated_each_time_called_Widget {
         unsafe {
             {
                 let mut __v: p9_evaluated_each_time_called_Widget =
-                    <p9_evaluated_each_time_called_Widget>::zero_init();
-                <p9_evaluated_each_time_called_Widget as ConstructibleFromUnsafe<(i32 ,)>>::constructor(&raw mut __v, (( unsafe { count_default_13 ( ) } ) ,)) ;
+                    ZeroInitializationUnsafe::zero_init();
+                p9_evaluated_each_time_called_Widget::constructor_1(
+                    &raw mut __v,
+                    (unsafe { count_default_13() }),
+                );
                 __v
             }
         }
@@ -176,7 +176,7 @@ pub const anon_16_kBonus: anon_16 = 5;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct p9_evaluated_each_time_called_Account {
     pub balance: i32,
 }
@@ -191,9 +191,7 @@ impl p9_evaluated_each_time_called_Account {
     pub unsafe fn set_base(mut value: i32) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)) = value;
     }
-}
-impl ConstructibleFromUnsafe<()> for p9_evaluated_each_time_called_Account {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).balance).write(0);
     }
 }
@@ -216,22 +214,21 @@ pub unsafe fn test_17() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (3)));
     object_unsafe!(
         a,
-        p9_evaluated_each_time_called_Widget,
-        (i32,),
-        ((unsafe { count_default_13() }),)
+        p9_evaluated_each_time_called_Widget::constructor_1((unsafe { count_default_13() }))
     );
-    object_unsafe!(b, p9_evaluated_each_time_called_Widget, (i32,), (40,));
+    object_unsafe!(b, p9_evaluated_each_time_called_Widget::constructor_1(40));
     object_unsafe!(
         c,
-        p9_evaluated_each_time_called_Widget,
-        (i32,),
-        ((unsafe { count_default_13() }),)
+        p9_evaluated_each_time_called_Widget::constructor_1((unsafe { count_default_13() }))
     );
     assert!(((a.id) == (4)));
     assert!(((b.id) == (40)));
     assert!(((c.id) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut defaults_evaluated_12)) == (5)));
-    object_unsafe!(account, p9_evaluated_each_time_called_Account);
+    object_unsafe!(
+        account,
+        p9_evaluated_each_time_called_Account::constructor_1()
+    );
     assert!(
         ((unsafe {
             p9_evaluated_each_time_called_Account::deposit(

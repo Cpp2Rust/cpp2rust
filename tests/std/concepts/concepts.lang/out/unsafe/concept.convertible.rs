@@ -19,16 +19,15 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct p1_convertible_to_Meters {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p1_convertible_to_Meters {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl p1_convertible_to_Meters {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
     }
 }
-impl ConvertibleToUnsafe<p1_convertible_to_Meters> for i32 {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -42,12 +41,12 @@ impl ConvertibleToUnsafe<p1_convertible_to_Meters> for i32 {}
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(explicit, value(i32))]
+#[constructor(constructor_1, explicit, value(i32))]
 pub struct p1_convertible_to_Celsius {
     pub degrees: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p1_convertible_to_Celsius {
-    unsafe fn constructor(this: *mut Self, (mut d,): (i32,)) {
+impl p1_convertible_to_Celsius {
+    pub unsafe fn constructor_1(this: *mut Self, mut d: i32) {
         (&raw mut (*this).degrees).write(d);
     }
 }
@@ -64,26 +63,20 @@ impl ConstructibleFromUnsafe<(i32,)> for p1_convertible_to_Celsius {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i32, const_lvalue_ref)]
+#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
 pub struct p1_convertible_to_Ratio {
     pub numerator: i32,
     pub denominator: i32,
 }
-impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
-    for p1_convertible_to_Ratio
-{
-    unsafe fn conversion_function(
+impl p1_convertible_to_Ratio {
+    pub unsafe fn conversion_function_1(
         this: LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>,
-        to: *mut i32,
+        __return: *mut i32,
     ) {
         let this = this.as_ptr() as *mut p1_convertible_to_Ratio;
-        to.write((((*this).numerator) / ((*this).denominator)));
+        __return.write((((*this).numerator) / ((*this).denominator)));
         return;
     }
-}
-impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>
-    for p1_convertible_to_Ratio
-{
 }
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
 const _: () = assert!(!(false), "!std::convertible_to<int, Celsius>");
@@ -94,11 +87,8 @@ pub unsafe fn to_meters_0(mut meters: p1_convertible_to_Meters) -> p1_convertibl
 pub unsafe fn test_1() {
     let mut meters: p1_convertible_to_Meters = (unsafe {
         to_meters_0({
-            let mut __v: p1_convertible_to_Meters = <p1_convertible_to_Meters>::zero_init();
-            <p1_convertible_to_Meters as ConstructibleFromUnsafe<(i32,)>>::constructor(
-                &raw mut __v,
-                (7,),
-            );
+            let mut __v: p1_convertible_to_Meters = ZeroInitializationUnsafe::zero_init();
+            p1_convertible_to_Meters::constructor_1(&raw mut __v, 7);
             __v
         })
     });
@@ -108,8 +98,8 @@ pub unsafe fn test_1() {
         denominator: 4,
     };
     let mut value: i32 = {
-        let mut __v: i32 = 0_i32;
-        p1_convertible_to_Ratio::conversion_function(
+        let mut __v: i32 = ZeroInitializationUnsafe::zero_init();
+        p1_convertible_to_Ratio::conversion_function_1(
             <LvalueRefUnsafe<Const<p1_convertible_to_Ratio>>>::bind(&mut ratio),
             &raw mut __v,
         );
@@ -127,14 +117,16 @@ pub unsafe fn test_1() {
     {
         (__tmp_0,) => {
             object_unsafe!(__first, p1_convertible_to_Meters, |__this| {
-                ConversionsUnsafe::construct(
+                ConstructibleFromUnsafe::construct(
                     __this,
-                    &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_0).0)],
+                    (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_0).0),),
                 )
             });
-            object_unsafe!(__second, i32, |__this| ConversionsUnsafe::construct(
+            object_unsafe!(__second, i32, |__this| ConstructibleFromUnsafe::construct(
                 __this,
-                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_0).1)]
+                (RvalueRefUnsafe::<p1_convertible_to_Ratio>::bind(
+                    &raw mut (*__tmp_0).1
+                ),)
             ));
             (
                 move_constructed_unsafe(&raw mut __first),
@@ -147,13 +139,13 @@ pub unsafe fn test_1() {
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = (1, (2 as i16));
     let mut converted: (i64, i32) = {
-        object_unsafe!(__first, i64, |__this| ConversionsUnsafe::construct(
+        object_unsafe!(__first, i64, |__this| ConstructibleFromUnsafe::construct(
             __this,
-            &[overload::Arg::lvalue_unsafe(&raw mut source.0)]
+            (LvalueRefUnsafe::<i32>::bind(&raw mut source.0),)
         ));
-        object_unsafe!(__second, i32, |__this| ConversionsUnsafe::construct(
+        object_unsafe!(__second, i32, |__this| ConstructibleFromUnsafe::construct(
             __this,
-            &[overload::Arg::lvalue_unsafe(&raw mut source.1)]
+            (LvalueRefUnsafe::<i16>::bind(&raw mut source.1),)
         ));
         (
             move_constructed_unsafe(&raw mut __first),
@@ -163,13 +155,13 @@ pub unsafe fn test_2() {
     assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
     let mut flags: (bool, f64) = match ((&mut (3, 4) as *mut (i32, i32)),) {
         (__tmp_1,) => {
-            object_unsafe!(__first, bool, |__this| ConversionsUnsafe::construct(
+            object_unsafe!(__first, bool, |__this| ConstructibleFromUnsafe::construct(
                 __this,
-                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_1).0)]
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_1).0),)
             ));
-            object_unsafe!(__second, f64, |__this| ConversionsUnsafe::construct(
+            object_unsafe!(__second, f64, |__this| ConstructibleFromUnsafe::construct(
                 __this,
-                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_1).1)]
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_1).1),)
             ));
             (
                 move_constructed_unsafe(&raw mut __first),

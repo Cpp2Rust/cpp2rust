@@ -39,9 +39,9 @@ fn main_0() -> i32 {
                 while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
                     let __i = __v.borrow().len();
                     __v.borrow_mut().push(ZeroInitialization::zero_init());
-                    Conversions::construct(
+                    ConstructibleFrom::construct(
                         __v.as_pointer().decay().offset(__i),
-                        &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
+                        (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
                     );
                     __it.borrow_mut().iter_inc();
                 }

@@ -20,23 +20,23 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
-#[conversion_function(bool, const_lvalue_ref, explicit)]
+#[conversions(copy, move)]
+#[conversion_function(conversion_function_2, bool, const_lvalue_ref, explicit)]
 #[byte_size(4)]
 pub struct Guard {
     #[offset(0)]
     pub digit: i32,
 }
+impl Guard {
+    pub fn conversion_function_2(this: LvalueRef<Const<Guard>>, __return: Ptr<bool>) {
+        let this = this.as_pointer();
+        __return.write((this.with(|__s| __s.digit) != 0));
+        return;
+    }
+}
 impl Destructible for Guard {
     fn destroy(this: Ptr<Self>) {
         printf!(b"%d ", this.with(|__s| __s.digit));
-    }
-}
-impl ConversionFunction<bool, LvalueRef<Const<Guard>>> for Guard {
-    fn conversion_function(this: LvalueRef<Const<Guard>>, to: Ptr<bool>) {
-        let this = this.as_pointer();
-        to.write((this.with(|__s| __s.digit) != 0));
-        return;
     }
 }
 pub fn step_0(i: Ptr<i32>) {
@@ -171,8 +171,8 @@ fn main_0() -> i32 {
                 Destructible::destroy(__p.as_pointer())
             });
             if !({
-                let __v: Value<bool> = Rc::new(RefCell::new(false));
-                Guard::conversion_function(
+                let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Guard::conversion_function_2(
                     <LvalueRef<Const<Guard>>>::bind(condition.as_pointer()),
                     Ptr::clone(&__v.as_pointer()),
                 );

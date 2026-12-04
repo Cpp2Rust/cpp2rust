@@ -59,7 +59,7 @@ impl Counter {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(40)]
 pub struct S {
     #[offset(0)]
@@ -79,9 +79,7 @@ impl S {
     pub fn bump(this: Ptr<Self>) {
         ({ Counter::add(field_ptr!(this, c), this.with(|__s| __s.tag)) });
     }
-}
-impl ConstructibleFrom<()> for S {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
         field!(this, c).write(<Counter>::default());
         field!(this, arr).write(

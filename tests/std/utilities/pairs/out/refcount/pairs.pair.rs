@@ -85,14 +85,16 @@ pub fn test_2() {
     )));
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
     let converted: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new({
-        object!(__first, i64, |__this| Conversions::construct(
+        object!(__first, i64, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::rvalue((*source.borrow()).0.as_pointer())]
+            (RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),)
         ));
         object!(__second, Option<Value<i32>>, |__this| {
-            Conversions::construct(
+            ConstructibleFrom::construct(
                 __this,
-                &[overload::Arg::rvalue((*source.borrow()).1.as_pointer())],
+                (RvalueRef::<Option<Value<i32>>>::bind(
+                    (*source.borrow()).1.as_pointer(),
+                ),),
             )
         });
         (
@@ -116,14 +118,16 @@ pub fn test_3() {
         Rc::new(RefCell::new(None)),
     )));
     {
-        object!(__first, i64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::rvalue((*source.borrow()).0.as_pointer())
+        object!(__first, i64, |__this| ConvertibleTo::convert(
+            RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),
+            __this
         ));
-        object!(__second, Option<Value<i32>>, |__this| Conversions::convert(
-            __this,
-            overload::Arg::rvalue((*source.borrow()).1.as_pointer())
-        ));
+        object!(__second, Option<Value<i32>>, |__this| {
+            ConvertibleTo::convert(
+                RvalueRef::<Option<Value<i32>>>::bind((*source.borrow()).1.as_pointer()),
+                __this,
+            )
+        });
         MoveAssignable::move_assign(
             (*target.borrow()).0.as_pointer(),
             RvalueRef::<i64>::bind(__first.as_pointer()),

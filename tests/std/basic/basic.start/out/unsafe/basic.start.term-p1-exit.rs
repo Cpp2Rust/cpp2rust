@@ -19,13 +19,13 @@ use std::rc::Rc;
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy)]
-#[constructor(explicit, value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1, explicit, value(i32))]
 pub struct Tracker {
     pub tag: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for Tracker {
-    unsafe fn constructor(this: *mut Self, (mut tag,): (i32,)) {
+impl Tracker {
+    pub unsafe fn constructor_1(this: *mut Self, mut tag: i32) {
         (&raw mut (*this).tag).write(tag);
         (unsafe { libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag)) });
     }
@@ -43,8 +43,8 @@ impl DestructibleUnsafe for Tracker {
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v: Tracker = <Tracker>::zero_init();
-            <Tracker as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
+            let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+            Tracker::constructor_1(&raw mut __v, 1);
             __v
         };
         libcc2rs::register_static_destructor(|| {
@@ -60,14 +60,14 @@ pub unsafe fn exit_from_nested_call_1() {
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).tag),
         )
     });
-    object_unsafe!(automatic, Tracker, (i32,), (3,));
+    object_unsafe!(automatic, Tracker::constructor_1(3));
     libcc2rs::cpp2rust_exit(0);
 }
 static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v: Tracker = <Tracker>::zero_init();
-            <Tracker as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (2,));
+            let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+            Tracker::constructor_1(&raw mut __v, 2);
             __v
         };
         libcc2rs::register_static_destructor(|| {

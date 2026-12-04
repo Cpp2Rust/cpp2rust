@@ -30,7 +30,7 @@ thread_local!(
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy = constructor_2, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -55,6 +55,15 @@ impl LifetimeTracked {
             }
         });
     }
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, uses).write(0);
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, uses).write(0);
+        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     pub fn use_(this: Ptr<Self>) {
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
@@ -62,21 +71,6 @@ impl LifetimeTracked {
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl ConstructibleFrom<()> for LifetimeTracked {
-    fn constructor(this: Ptr<Self>, _: ()) {
-        field!(this, uses).write(0);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for LifetimeTracked {
-    fn constructor(this: Ptr<Self>, (_a0,): (LvalueRef<Const<LifetimeTracked>>,)) {
-        let _a0 = _a0.as_pointer();
-        field!(this, uses).write(0);
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyConstructible for LifetimeTracked {}
-impl ConvertibleTo<LifetimeTracked> for LvalueRef<Const<LifetimeTracked>> {}
 impl Destructible for LifetimeTracked {
     fn destroy(this: Ptr<Self>) {
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
@@ -92,7 +86,7 @@ pub fn test_6() {
     ({ LifetimeTracked::reset() });
     let mut choice: i32 = 9;
     {
-        object!(guard, LifetimeTracked);
+        object!(guard, LifetimeTracked::constructor_1());
         let mut choice: i32 = 0;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
@@ -108,7 +102,7 @@ pub fn test_6() {
     assert!((else_runs_5.with(|rc| *rc.borrow()) == 1));
     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));
     {
-        object!(guard, LifetimeTracked);
+        object!(guard, LifetimeTracked::constructor_1());
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();

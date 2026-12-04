@@ -21,7 +21,7 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -30,8 +30,8 @@ pub struct S {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl ConstructibleFrom<()> for S {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl S {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
         field!(this, v).write(Vec::new());
     }
@@ -60,12 +60,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(local, S);
+    object!(local, S::constructor_1());
     (*local.borrow_mut()).tag = 7;
     ({ run_1((local.as_pointer())) });
     let mut heap: Ptr<S> = {
         let __p = Ptr::alloc(<S>::zero_init());
-        <S as ConstructibleFrom<()>>::constructor(__p.clone(), ());
+        S::constructor_1(__p.clone());
         __p
     };
     field!(heap, tag).write(7);

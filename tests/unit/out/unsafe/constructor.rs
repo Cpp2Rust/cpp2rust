@@ -20,8 +20,8 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy)]
-#[constructor(value(i32))]
+#[conversions(copy, move)]
+#[constructor(constructor_1, value(i32))]
 pub struct S {
     pub v: i32,
 }
@@ -32,16 +32,13 @@ impl S {
     pub unsafe fn mut_method(this: *mut Self) {
         (*this).v += 1;
     }
-}
-impl ConstructibleFromUnsafe<(i32,)> for S {
-    unsafe fn constructor(this: *mut Self, (mut init,): (i32,)) {
+    pub unsafe fn constructor_1(this: *mut Self, mut init: i32) {
         (&raw mut (*this).v).write(init);
         (unsafe { S::mut_method(this) });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
             (unsafe { S::const_method((this).cast_const()) });
     }
 }
-impl ConvertibleToUnsafe<S> for i32 {}
 impl DestructibleUnsafe for S {
     unsafe fn destroy(this: *mut Self) {
         (unsafe { S::mut_method(this) });
@@ -59,29 +56,24 @@ impl DestructibleUnsafe for S {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32), value(i32))]
-#[constructor(value(i32))]
+#[conversions(copy, move, default = constructor_3)]
+#[constructor(constructor_1, value(i32), value(i32))]
+#[constructor(constructor_2, value(i32))]
 pub struct Point {
     pub x: i32,
     pub y: i32,
 }
-impl ConstructibleFromUnsafe<(i32, i32)> for Point {
-    unsafe fn constructor(this: *mut Self, (mut x, mut y): (i32, i32)) {
+impl Point {
+    pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
     }
-}
-impl ConstructibleFromUnsafe<(i32,)> for Point {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
-        <Point as ConstructibleFromUnsafe<(i32, i32)>>::constructor(this, (v, ((v) + (1))));
+    pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
+        Point::constructor_1(this, v, ((v) + (1)));
         (*this).y *= 10;
     }
-}
-impl ConvertibleToUnsafe<Point> for i32 {}
-impl ConstructibleFromUnsafe<()> for Point {
-    unsafe fn constructor(this: *mut Self, _: ()) {
-        <Point as ConstructibleFromUnsafe<(i32,)>>::constructor(this, (4,));
+    pub unsafe fn constructor_3(this: *mut Self) {
+        Point::constructor_2(this, 4);
         (*this).x += 100;
     }
 }
@@ -89,8 +81,8 @@ impl Default for Point {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: Point = <Point>::zero_init();
-                <Point as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
+                let mut __v: Point = ZeroInitializationUnsafe::zero_init();
+                Point::constructor_3(&raw mut __v);
                 __v
             }
         }
@@ -104,15 +96,15 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        object_unsafe!(s, S, (i32,), (3,));
+        object_unsafe!(s, S::constructor_1(3));
         assert!(((s.v) == (4)));
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (8)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) == (18)));
-    object_unsafe!(p, Point);
+    object_unsafe!(p, Point::constructor_3());
     assert!(((p.x) == (104)));
     assert!(((p.y) == (50)));
-    object_unsafe!(q, Point, (i32,), (7,));
+    object_unsafe!(q, Point::constructor_2(7));
     assert!(((q.x) == (7)));
     assert!(((q.y) == (80)));
     return 0;

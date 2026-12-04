@@ -26,39 +26,31 @@ thread_local!(
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
-#[constructor(value(i32))]
-#[conversion_function(bool, const_lvalue_ref, explicit)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, value(i32))]
+#[conversion_function(conversion_function_3, bool, const_lvalue_ref, explicit)]
 #[byte_size(4)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
-impl ConstructibleFrom<(i32,)> for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    fn constructor(this: Ptr<Self>, (mut value,): (i32,)) {
+impl p2_condition_variable_created_each_iteration_ConvertsToBool {
+    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
+    pub fn conversion_function_3(
+        this: LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
+        __return: Ptr<bool>,
+    ) {
+        let this = this.as_pointer();
+        __return.write((this.with(|__s| __s.value) != 0));
+        return;
+    }
 }
-impl ConvertibleTo<p2_condition_variable_created_each_iteration_ConvertsToBool> for i32 {}
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
     fn destroy(this: Ptr<Self>) {
         (*dtorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl
-    ConversionFunction<
-        bool,
-        LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
-    > for p2_condition_variable_created_each_iteration_ConvertsToBool
-{
-    fn conversion_function(
-        this: LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
-        to: Ptr<bool>,
-    ) {
-        let this = this.as_pointer();
-        to.write((this.with(|__s| __s.value) != 0));
-        return;
     }
 }
 pub fn test_2() {
@@ -67,13 +59,11 @@ pub fn test_2() {
     'loop_: loop {
         object!(
             condition,
-            p2_condition_variable_created_each_iteration_ConvertsToBool,
-            (i32,),
-            (remaining,)
+            p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
         if !({
-            let __v: Value<bool> = Rc::new(RefCell::new(false));
-            p2_condition_variable_created_each_iteration_ConvertsToBool::conversion_function(<LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>>::bind(condition .as_pointer() ), Ptr::clone(&__v.as_pointer()));
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            p2_condition_variable_created_each_iteration_ConvertsToBool::conversion_function_3(<LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>>::bind(condition .as_pointer() ), Ptr::clone(&__v.as_pointer()));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }) {
             break;
@@ -108,39 +98,31 @@ thread_local!(
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
-#[constructor(value(i32))]
-#[conversion_function(bool, const_lvalue_ref, explicit)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, value(i32))]
+#[conversion_function(conversion_function_3, bool, const_lvalue_ref, explicit)]
 #[byte_size(4)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
-impl ConstructibleFrom<(i32,)> for p2_continue_destroys_condition_variable_ConvertsToBool {
-    fn constructor(this: Ptr<Self>, (mut value,): (i32,)) {
+impl p2_continue_destroys_condition_variable_ConvertsToBool {
+    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
         (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
+    pub fn conversion_function_3(
+        this: LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
+        __return: Ptr<bool>,
+    ) {
+        let this = this.as_pointer();
+        __return.write((this.with(|__s| __s.value) != 0));
+        return;
+    }
 }
-impl ConvertibleTo<p2_continue_destroys_condition_variable_ConvertsToBool> for i32 {}
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
     fn destroy(this: Ptr<Self>) {
         (*dtorCount_4.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl
-    ConversionFunction<
-        bool,
-        LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
-    > for p2_continue_destroys_condition_variable_ConvertsToBool
-{
-    fn conversion_function(
-        this: LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
-        to: Ptr<bool>,
-    ) {
-        let this = this.as_pointer();
-        to.write((this.with(|__s| __s.value) != 0));
-        return;
     }
 }
 pub fn test_5() {
@@ -150,13 +132,11 @@ pub fn test_5() {
     'loop_: loop {
         object!(
             condition,
-            p2_continue_destroys_condition_variable_ConvertsToBool,
-            (i32,),
-            (remaining,)
+            p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );
         if !({
-            let __v: Value<bool> = Rc::new(RefCell::new(false));
-            p2_continue_destroys_condition_variable_ConvertsToBool::conversion_function(
+            let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            p2_continue_destroys_condition_variable_ConvertsToBool::conversion_function_3(
                 <LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>>::bind(
                     condition.as_pointer(),
                 ),

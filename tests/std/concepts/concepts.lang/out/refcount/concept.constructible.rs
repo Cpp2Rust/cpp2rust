@@ -20,14 +20,14 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(explicit, value(i32))]
+#[constructor(constructor_1, explicit, value(i32))]
 #[byte_size(4)]
 pub struct p1_constructible_from_Meters {
     #[offset(0)]
     pub value: i32,
 }
-impl ConstructibleFrom<(i32,)> for p1_constructible_from_Meters {
-    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
+impl p1_constructible_from_Meters {
+    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, value).write(v);
     }
 }
@@ -45,7 +45,7 @@ impl ConstructibleFrom<(i32,)> for p1_constructible_from_Meters {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i32, const_lvalue_ref, explicit)]
+#[conversion_function(conversion_function_1, i32, const_lvalue_ref, explicit)]
 #[byte_size(8)]
 pub struct p1_constructible_from_Ratio {
     #[offset(0)]
@@ -53,12 +53,13 @@ pub struct p1_constructible_from_Ratio {
     #[offset(4)]
     pub denominator: i32,
 }
-impl ConversionFunction<i32, LvalueRef<Const<p1_constructible_from_Ratio>>>
-    for p1_constructible_from_Ratio
-{
-    fn conversion_function(this: LvalueRef<Const<p1_constructible_from_Ratio>>, to: Ptr<i32>) {
+impl p1_constructible_from_Ratio {
+    pub fn conversion_function_1(
+        this: LvalueRef<Const<p1_constructible_from_Ratio>>,
+        __return: Ptr<i32>,
+    ) {
         let this = this.as_pointer();
-        to.write((this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator)));
+        __return.write((this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator)));
         return;
     }
 }
@@ -78,14 +79,16 @@ pub fn test_0() {
     let converted: Value<(Value<p1_constructible_from_Meters>, Value<i32>)> =
         Rc::new(RefCell::new({
             object!(__first, p1_constructible_from_Meters, |__this| {
-                Conversions::construct(
+                ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::lvalue((*source.borrow()).0.as_pointer())],
+                    (LvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),),
                 )
             });
-            object!(__second, i32, |__this| Conversions::construct(
+            object!(__second, i32, |__this| ConstructibleFrom::construct(
                 __this,
-                &[overload::Arg::lvalue((*source.borrow()).1.as_pointer())]
+                (LvalueRef::<p1_constructible_from_Ratio>::bind(
+                    (*source.borrow()).1.as_pointer()
+                ),)
             ));
             (
                 Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -111,29 +114,21 @@ pub fn test_0() {
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_2, lvalue_ref(p1_copy_constructible_NonConstCopy))]
 #[byte_size(4)]
 pub struct p1_copy_constructible_NonConstCopy {
     #[offset(0)]
     pub value: i32,
 }
-impl ConstructibleFrom<(i32,)> for p1_copy_constructible_NonConstCopy {
-    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
+impl p1_copy_constructible_NonConstCopy {
+    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, value).write(v);
     }
-}
-impl ConvertibleTo<p1_copy_constructible_NonConstCopy> for i32 {}
-impl ConstructibleFrom<(LvalueRef<p1_copy_constructible_NonConstCopy>,)>
-    for p1_copy_constructible_NonConstCopy
-{
-    fn constructor(this: Ptr<Self>, (other,): (LvalueRef<p1_copy_constructible_NonConstCopy>,)) {
+    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<p1_copy_constructible_NonConstCopy>) {
         let other = other.as_pointer();
         field!(this, value).write((other.with(|__s| __s.value) + 1));
     }
-}
-impl ConvertibleTo<p1_copy_constructible_NonConstCopy>
-    for LvalueRef<p1_copy_constructible_NonConstCopy>
-{
 }
 const _: () = assert!(
     true,
@@ -145,12 +140,13 @@ const _: () = assert!(
 );
 const _: () = assert!(!(false), "!std::copy_constructible<NonConstCopy>");
 pub fn test_1() {
-    object!(original, p1_copy_constructible_NonConstCopy, (i32,), (1,));
+    object!(
+        original,
+        p1_copy_constructible_NonConstCopy::constructor_1(1)
+    );
     object!(
         copy,
-        p1_copy_constructible_NonConstCopy,
-        (LvalueRef<p1_copy_constructible_NonConstCopy>,),
-        (LvalueRef::bind(original.as_pointer()),)
+        p1_copy_constructible_NonConstCopy::constructor_2(LvalueRef::bind(original.as_pointer()))
     );
     assert!(({ (*copy.borrow()).value } == 2));
 }

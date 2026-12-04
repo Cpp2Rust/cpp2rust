@@ -64,12 +64,12 @@ pub unsafe fn operator_lt_1(a: *const Key, b: *const Key) -> bool {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Mapped {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<()> for Mapped {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Mapped {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
@@ -78,8 +78,8 @@ impl Default for Mapped {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: Mapped = <Mapped>::zero_init();
-                <Mapped as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
+                let mut __v: Mapped = ZeroInitializationUnsafe::zero_init();
+                Mapped::constructor_1(&raw mut __v);
                 __v
             }
         }

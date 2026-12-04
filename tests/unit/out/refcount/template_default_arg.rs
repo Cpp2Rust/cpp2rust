@@ -17,30 +17,27 @@ use std::rc::{Rc, Weak};
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32))]
+#[conversions(copy, move, default = constructor_1)]
+#[constructor(constructor_2, value(i32))]
 #[byte_size(4)]
 pub struct A {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<()> for A {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl A {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(1);
     }
-}
-impl ConstructibleFrom<(i32,)> for A {
-    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
+    pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
 }
-impl ConvertibleTo<A> for i32 {}
 impl Default for A {
     fn default() -> Self {
         {
             {
-                let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                <A as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+                let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                A::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -57,14 +54,14 @@ impl Default for A {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct B {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<()> for B {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl B {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(2);
     }
 }
@@ -72,8 +69,8 @@ impl Default for B {
     fn default() -> Self {
         {
             {
-                let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                <B as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+                let __v: Value<B> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                B::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -93,18 +90,17 @@ impl Default for B {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(4)]
 pub struct NoDefault {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<(i32,)> for NoDefault {
-    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
+impl NoDefault {
+    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
 }
-impl ConvertibleTo<NoDefault> for i32 {}
 pub fn used_0(mut x: A) -> i32 {
     return x.v;
 }
@@ -131,23 +127,20 @@ pub fn always_given_3(mut x: NoDefault) -> i32 {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(4)]
 pub struct S_NoDefault_ {
     #[offset(0)]
     pub v: i32,
 }
 impl S_NoDefault_ {
+    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
+    }
     pub fn get(this: Ptr<Self>, mut t: NoDefault) -> i32 {
         return (this.with(|__s| __s.v) + t.v);
     }
 }
-impl ConstructibleFrom<(i32,)> for S_NoDefault_ {
-    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
-        field!(this, v).write(v);
-    }
-}
-impl ConvertibleTo<S_NoDefault_> for i32 {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -156,8 +149,8 @@ fn main_0() -> i32 {
     assert!(
         (({
             used_0({
-                let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                <A as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+                let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                A::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 1)
@@ -165,8 +158,8 @@ fn main_0() -> i32 {
     assert!(
         (({
             used_0({
-                let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                <A as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (5,));
+                let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                A::constructor_2(__v.as_pointer(), 5);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)
@@ -174,8 +167,8 @@ fn main_0() -> i32 {
     assert!(
         (({
             used_1({
-                let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                <B as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+                let __v: Value<B> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                B::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 2)
@@ -184,8 +177,8 @@ fn main_0() -> i32 {
         (({
             scaled_2(
                 {
-                    let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                    <A as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (3,));
+                    let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    A::constructor_2(__v.as_pointer(), 3);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
                 (4usize as i32),
@@ -196,8 +189,8 @@ fn main_0() -> i32 {
         (({
             scaled_2(
                 {
-                    let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                    <A as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (3,));
+                    let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    A::constructor_2(__v.as_pointer(), 3);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
                 2,
@@ -207,18 +200,18 @@ fn main_0() -> i32 {
     assert!(
         (({
             always_given_3({
-                let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
-                <NoDefault as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (3,));
+                let __v: Value<NoDefault> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                NoDefault::constructor_1(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 3)
     );
-    object!(s, S_NoDefault_, (i32,), (1,));
+    object!(s, S_NoDefault_::constructor_1(1));
     assert!(
         (({
             S_NoDefault_::get(s.as_pointer(), {
-                let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
-                <NoDefault as ConstructibleFrom<(i32,)>>::constructor(__v.as_pointer(), (4,));
+                let __v: Value<NoDefault> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                NoDefault::constructor_1(__v.as_pointer(), 4);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)

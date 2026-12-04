@@ -16,7 +16,7 @@ use std::rc::Rc;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct S_int_ {
     pub x: i32,
 }
@@ -24,9 +24,7 @@ impl S_int_ {
     pub unsafe fn set(this: *mut Self, mut v: i32) {
         (*this).x = v;
     }
-}
-impl ConstructibleFromUnsafe<()> for S_int_ {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).x).write(0);
     }
 }
@@ -42,7 +40,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(p, S_int_);
+    object_unsafe!(p, S_int_::constructor_1());
     (unsafe { S_int_::set(&raw mut p, 3) });
     assert!(((unsafe { f_0((&mut p as *mut S_int_),) }) == (3)));
     return 0;

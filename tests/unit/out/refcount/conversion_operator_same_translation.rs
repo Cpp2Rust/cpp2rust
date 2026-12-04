@@ -20,29 +20,25 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i8, const_lvalue_ref)]
-#[conversion_function(u8, const_lvalue_ref)]
+#[conversion_function(conversion_function_1, i8, const_lvalue_ref)]
+#[conversion_function(conversion_function_2, u8, const_lvalue_ref)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-impl ConversionFunction<i8, LvalueRef<Const<S>>> for S {
-    fn conversion_function(this: LvalueRef<Const<S>>, to: Ptr<i8>) {
+impl S {
+    pub fn conversion_function_1(this: LvalueRef<Const<S>>, __return: Ptr<i8>) {
         let this = this.as_pointer();
-        to.write((this.with(|__s| __s.v) as i8));
+        __return.write((this.with(|__s| __s.v) as i8));
+        return;
+    }
+    pub fn conversion_function_2(this: LvalueRef<Const<S>>, __return: Ptr<u8>) {
+        let this = this.as_pointer();
+        __return.write(((this.with(|__s| __s.v) + 1) as u8));
         return;
     }
 }
-impl ImplicitConversionFunction<i8, LvalueRef<Const<S>>> for S {}
-impl ConversionFunction<u8, LvalueRef<Const<S>>> for S {
-    fn conversion_function(this: LvalueRef<Const<S>>, to: Ptr<u8>) {
-        let this = this.as_pointer();
-        to.write(((this.with(|__s| __s.v) + 1) as u8));
-        return;
-    }
-}
-impl ImplicitConversionFunction<u8, LvalueRef<Const<S>>> for S {}
 #[derive(
     Copy,
     Clone,
@@ -57,25 +53,25 @@ impl ImplicitConversionFunction<u8, LvalueRef<Const<S>>> for S {}
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i64, const_lvalue_ref)]
+#[conversion_function(conversion_function_1, i64, const_lvalue_ref)]
+#[conversion_function(conversion_function_2, i64, const_lvalue_ref)]
 #[byte_size(4)]
 pub struct T {
     #[offset(0)]
     pub v: i32,
 }
 impl T {
-    pub fn to_i64_2(this: Ptr<Self>) -> i64 {
-        return ((this.with(|__s| __s.v) + 1) as i64);
-    }
-}
-impl ConversionFunction<i64, LvalueRef<Const<T>>> for T {
-    fn conversion_function(this: LvalueRef<Const<T>>, to: Ptr<i64>) {
+    pub fn conversion_function_1(this: LvalueRef<Const<T>>, __return: Ptr<i64>) {
         let this = this.as_pointer();
-        to.write((this.with(|__s| __s.v) as i64));
+        __return.write((this.with(|__s| __s.v) as i64));
+        return;
+    }
+    pub fn conversion_function_2(this: LvalueRef<Const<T>>, __return: Ptr<i64>) {
+        let this = this.as_pointer();
+        __return.write(((this.with(|__s| __s.v) + 1) as i64));
         return;
     }
 }
-impl ImplicitConversionFunction<i64, LvalueRef<Const<T>>> for T {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -83,16 +79,16 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 65 }));
     let mut a: i8 = {
-        let __v: Value<i8> = Rc::new(RefCell::new(0_i8));
-        S::conversion_function(
+        let __v: Value<i8> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        S::conversion_function_1(
             <LvalueRef<Const<S>>>::bind(s.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     let mut b: u8 = {
-        let __v: Value<u8> = Rc::new(RefCell::new(0_u8));
-        S::conversion_function(
+        let __v: Value<u8> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        S::conversion_function_2(
             <LvalueRef<Const<S>>>::bind(s.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
@@ -102,16 +98,16 @@ fn main_0() -> i32 {
     assert!(((b as i32) == ((66 as u8) as i32)));
     assert!(
         ((({
-            let __v: Value<i8> = Rc::new(RefCell::new(0_i8));
-            S::conversion_function(
+            let __v: Value<i8> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            S::conversion_function_1(
                 <LvalueRef<Const<S>>>::bind(s.as_pointer()),
                 Ptr::clone(&__v.as_pointer()),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         } as i32)
             + ({
-                let __v: Value<u8> = Rc::new(RefCell::new(0_u8));
-                S::conversion_function(
+                let __v: Value<u8> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                S::conversion_function_2(
                     <LvalueRef<Const<S>>>::bind(s.as_pointer()),
                     Ptr::clone(&__v.as_pointer()),
                 );
@@ -121,14 +117,21 @@ fn main_0() -> i32 {
     );
     let t: Value<T> = Rc::new(RefCell::new(T { v: 3 }));
     let mut c: i64 = {
-        let __v: Value<i64> = Rc::new(RefCell::new(0_i64));
-        T::conversion_function(
+        let __v: Value<i64> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        T::conversion_function_1(
             <LvalueRef<Const<T>>>::bind(t.as_pointer()),
             Ptr::clone(&__v.as_pointer()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
-    let mut d: i64 = ({ T::to_i64_2(t.as_pointer()) });
+    let mut d: i64 = {
+        let __v: Value<i64> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        T::conversion_function_2(
+            <LvalueRef<Const<T>>>::bind(t.as_pointer()),
+            Ptr::clone(&__v.as_pointer()),
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    };
     assert!((c == 3_i64));
     assert!((d == 4_i64));
     return 0;

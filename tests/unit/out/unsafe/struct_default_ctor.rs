@@ -16,13 +16,13 @@ use std::rc::Rc;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct S {
     pub a: i32,
     pub b: bool,
 }
-impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl S {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).a).write(11);
         (&raw mut (*this).b).write(true);
     }
@@ -31,8 +31,8 @@ impl Default for S {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: S = <S>::zero_init();
-                <S as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
+                let mut __v: S = ZeroInitializationUnsafe::zero_init();
+                S::constructor_1(&raw mut __v);
                 __v
             }
         }
@@ -53,6 +53,7 @@ impl Default for S {
 pub struct Declared {
     pub v: i32,
 }
+impl Declared {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -64,15 +65,15 @@ pub struct Declared {
     Default,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Holder {
     pub items: [S; 2],
 }
-impl ConstructibleFromUnsafe<()> for Holder {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Holder {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).items).write(std::array::from_fn::<_, 2, _>(|_| {
-            let mut __v: S = <S>::zero_init();
-            <S as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
+            let mut __v: S = ZeroInitializationUnsafe::zero_init();
+            S::constructor_1(&raw mut __v);
             __v
         }));
     }
@@ -88,12 +89,12 @@ pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct FromStatic {
     pub v: i32,
 }
-impl ConstructibleFromUnsafe<()> for FromStatic {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl FromStatic {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).v).write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInit_0)));
     }
 }
@@ -115,7 +116,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut d: *mut Declared = std::ptr::null_mut();
     assert!((d).is_null());
-    object_unsafe!(s, S);
+    object_unsafe!(s, S::constructor_1());
     assert!(((s.a) == (11)));
     assert!(((s.b as i32) == (true as i32)));
     let mut h: *mut Holder = Box::leak(
@@ -154,7 +155,7 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
-impl ConstructibleFromUnsafe<()> for Declared {
+impl ConstructorUnsafe<()> for Declared {
     unsafe fn constructor(this: *mut Self, _: ()) {
         unreachable!("Declared::default_constructor is never defined")
     }

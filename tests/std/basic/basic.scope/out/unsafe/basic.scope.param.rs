@@ -19,35 +19,25 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub amount: i32,
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub unsafe fn add(this: *const Self, mut amount: i32) -> i32 {
-        return (((*this).amount) + (amount));
-    }
-}
-impl ConstructibleFromUnsafe<(i32,)>
-    for p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter
-{
-    unsafe fn constructor(this: *mut Self, (mut amount,): (i32,)) {
+    pub unsafe fn constructor_1(this: *mut Self, mut amount: i32) {
         (&raw mut (*this).amount).write(((amount) + (1)));
         amount += 10;
         assert!(((amount) == (14)));
         assert!((((*this).amount) == (5)));
     }
-}
-impl ConvertibleToUnsafe<p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter>
-    for i32
-{
+    pub unsafe fn add(this: *const Self, mut amount: i32) -> i32 {
+        return (((*this).amount) + (amount));
+    }
 }
 pub unsafe fn test_0() {
     object_unsafe!(
         object,
-        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter,
-        (i32,),
-        (4,)
+        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
     assert!(((object.amount) == (5)));
     assert!(

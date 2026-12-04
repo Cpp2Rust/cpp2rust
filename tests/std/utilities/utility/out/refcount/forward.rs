@@ -62,38 +62,33 @@ pub fn test_1() {
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
 )]
-#[conversions(move)]
-#[constructor(value(i32))]
+#[conversions(move = constructor_2)]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(4)]
 pub struct p10_move_constructor_A {
     #[offset(0)]
     pub value: i32,
 }
-impl ConstructibleFrom<(i32,)> for p10_move_constructor_A {
-    fn constructor(this: Ptr<Self>, (mut value,): (i32,)) {
+impl p10_move_constructor_A {
+    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
     }
-}
-impl ConvertibleTo<p10_move_constructor_A> for i32 {}
-impl ConstructibleFrom<(RvalueRef<Self>,)> for p10_move_constructor_A {
-    fn constructor(this: Ptr<Self>, (other,): (RvalueRef<p10_move_constructor_A>,)) {
+    pub fn constructor_2(this: Ptr<Self>, other: RvalueRef<p10_move_constructor_A>) {
         let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }
-impl MoveConstructible for p10_move_constructor_A {}
-impl ConvertibleTo<p10_move_constructor_A> for RvalueRef<p10_move_constructor_A> {}
 pub fn test_2() {
-    object!(source, p10_move_constructor_A, (i32,), (1,));
+    object!(source, p10_move_constructor_A::constructor_1(1));
     object!(
         target,
-        p10_move_constructor_A = <RvalueRef<p10_move_constructor_A>>::bind(source.as_pointer())
+        p10_move_constructor_A::constructor_2(RvalueRef::bind(source.as_pointer()))
     );
     assert!(({ (*target.borrow()).value } == 1));
     assert!(({ (*source.borrow()).value } == 0));
     let values: Value<Vec<p10_move_constructor_A>> = Rc::new(RefCell::new(Vec::new()));
-    object!(element, p10_move_constructor_A, (i32,), (2,));
+    object!(element, p10_move_constructor_A::constructor_1(2));
     MoveConstructible::push_moved(&values.as_pointer(), element.as_pointer());
     assert!(({ (*values.borrow())[0_usize].value } == 2));
     assert!(({ (*element.borrow()).value } == 0));

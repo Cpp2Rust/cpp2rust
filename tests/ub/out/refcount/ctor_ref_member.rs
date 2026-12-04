@@ -19,20 +19,19 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(const_lvalue_ref(i32))]
+#[constructor(constructor_1, const_lvalue_ref(i32))]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
     #[byte_size(8)]
     pub r: Ptr<i32>,
 }
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for S {
-    fn constructor(this: Ptr<Self>, (x,): (LvalueRef<Const<i32>>,)) {
+impl S {
+    pub fn constructor_1(this: Ptr<Self>, x: LvalueRef<Const<i32>>) {
         let x = x.as_pointer();
         field!(this, r).write((x).clone());
     }
 }
-impl ConvertibleTo<S> for LvalueRef<Const<i32>> {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -40,10 +39,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(s, S, |s| {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
-        <S as ConstructibleFrom<(LvalueRef<Const<i32>>,)>>::constructor(
-            s.clone(),
-            (LvalueRef::bind(__tmp_0.as_pointer()),),
-        )
+        S::constructor_1(s.clone(), LvalueRef::bind(__tmp_0.as_pointer()))
     });
     assert!((({ (*s.borrow()).r.clone() }.read()) == 5));
     return 0;

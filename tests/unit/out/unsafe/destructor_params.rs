@@ -21,7 +21,7 @@ pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 pub struct S {
     pub v: i32,
 }
@@ -51,19 +51,17 @@ pub unsafe fn with_default_3(s: *mut S) -> i32 {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(explicit, by_value(S))]
+#[constructor(constructor_1, explicit, by_value(S))]
 pub struct Holder {
     pub v: i32,
 }
 impl Holder {
-    pub unsafe fn add(this: *const Self, s: *mut S) -> i32 {
-        return (((*this).v) + ((*s).v));
-    }
-}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<S>,)> for Holder {
-    unsafe fn constructor(this: *mut Self, (s,): (LvalueRefUnsafe<S>,)) {
+    pub unsafe fn constructor_1(this: *mut Self, s: LvalueRefUnsafe<S>) {
         let s = (s.as_ptr() as *mut S);
         (&raw mut (*this).v).write((*s).v);
+    }
+    pub unsafe fn add(this: *const Self, s: *mut S) -> i32 {
+        return (((*this).v) + ((*s).v));
     }
 }
 pub fn main() {
@@ -116,10 +114,7 @@ unsafe fn main_0() -> i32 {
     {
         object_unsafe!(h, Holder, |h| {
             let mut __tmp_0: S = S { v: 3 };
-            <Holder as ConstructibleFromUnsafe<(LvalueRefUnsafe<S>,)>>::constructor(
-                h,
-                (LvalueRefUnsafe::bind(&mut __tmp_0),),
-            )
+            Holder::constructor_1(h, LvalueRefUnsafe::bind(&mut __tmp_0))
         });
         assert!(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1))

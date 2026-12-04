@@ -11,7 +11,7 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
-#[conversions(move)]
+#[conversions(move, default = constructor_1)]
 #[byte_size(8)]
 pub struct SafePointer {
     #[offset(0)]
@@ -26,9 +26,7 @@ impl SafePointer {
                 __v.prefix_inc();
             });
     }
-}
-impl ConstructibleFrom<()> for SafePointer {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, ptr).write(None);
     }
 }

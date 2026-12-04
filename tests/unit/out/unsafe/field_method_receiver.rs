@@ -51,7 +51,7 @@ impl Counter {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct S {
     pub tag: i32,
     pub c: Counter,
@@ -65,9 +65,7 @@ impl S {
             Counter::add(&raw mut (*this).c, _k)
         });
     }
-}
-impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).tag).write(0_i32);
         (&raw mut (*this).c).write(<Counter>::default());
         (&raw mut (*this).arr).write([<Counter>::default(); 2]);

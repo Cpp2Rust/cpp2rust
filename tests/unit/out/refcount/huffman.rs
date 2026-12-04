@@ -63,7 +63,7 @@ pub fn Swap_0(a: Ptr<MinHeapNode>, b: Ptr<MinHeapNode>) {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(Conversions)]
-#[conversions(move)]
+#[conversions(move, default = constructor_1)]
 #[byte_size(32)]
 pub struct MinHeap {
     #[offset(0)]
@@ -238,9 +238,7 @@ impl MinHeap {
             }
         }
     }
-}
-impl ConstructibleFrom<()> for MinHeap {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, size).write(0_i32);
         field!(this, capacity).write(0_i32);
         field!(this, arr).write(None);

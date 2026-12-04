@@ -19,16 +19,15 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct Degrees {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for Degrees {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl Degrees {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).value).write(v);
     }
 }
-impl ConvertibleToUnsafe<Degrees> for i32 {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -43,9 +42,9 @@ unsafe fn main_0() -> i32 {
         let mut __first = input.as_mut_ptr();
         let mut __out = output.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_0) {
-            object_unsafe!(__value, i32, |__this| ConversionsUnsafe::convert(
-                __this,
-                overload::Arg::lvalue_unsafe(__first.iter_deref())
+            object_unsafe!(__value, i32, |__this| ConvertibleToUnsafe::convert(
+                LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
+                __this
             ));
             MoveAssignableUnsafe::move_assign(
                 __out.iter_deref(),
@@ -62,9 +61,9 @@ unsafe fn main_0() -> i32 {
         let mut __first = input.as_mut_ptr();
         let mut __out = widened.begin();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_1) {
-            object_unsafe!(__value, i64, |__this| ConversionsUnsafe::convert(
-                __this,
-                overload::Arg::lvalue_unsafe(__first.iter_deref())
+            object_unsafe!(__value, i64, |__this| ConvertibleToUnsafe::convert(
+                LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
+                __this
             ));
             MoveAssignableUnsafe::move_assign(
                 __out.iter_deref(),
@@ -77,9 +76,9 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((widened[(0_usize)]) == (1_i64)) && ((widened[(2_usize)]) == (3_i64)));
     let mut constructed: Vec<Degrees> = {
-        let mut __tmp_3: Degrees = <Degrees>::zero_init();
+        let mut __tmp_3: Degrees = ZeroInitializationUnsafe::zero_init();
         match (({
-            <Degrees as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __tmp_3, (0,));
+            Degrees::constructor_1(&raw mut __tmp_3, 0);
             &mut __tmp_3
         } as *const Degrees),)
         {
@@ -91,9 +90,9 @@ unsafe fn main_0() -> i32 {
         let mut __first = input.as_mut_ptr();
         let mut __out = constructed.begin();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_4) {
-            object_unsafe!(__value, Degrees, |__this| ConversionsUnsafe::convert(
-                __this,
-                overload::Arg::lvalue_unsafe(__first.iter_deref())
+            object_unsafe!(__value, Degrees, |__this| ConvertibleToUnsafe::convert(
+                LvalueRefUnsafe::<i32>::bind(__first.iter_deref()),
+                __this
             ));
             MoveAssignableUnsafe::move_assign(
                 __out.iter_deref(),
@@ -112,9 +111,9 @@ unsafe fn main_0() -> i32 {
         let mut __first = wide.as_mut_ptr();
         let mut __out = floating.begin();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__first, &__tmp_5) {
-            object_unsafe!(__value, f64, |__this| ConversionsUnsafe::convert(
-                __this,
-                overload::Arg::lvalue_unsafe(__first.iter_deref())
+            object_unsafe!(__value, f64, |__this| ConvertibleToUnsafe::convert(
+                LvalueRefUnsafe::<i64>::bind(__first.iter_deref()),
+                __this
             ));
             MoveAssignableUnsafe::move_assign(
                 __out.iter_deref(),

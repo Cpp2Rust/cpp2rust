@@ -20,25 +20,24 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct S {}
-impl ConstructibleFromUnsafe<(i32,)> for S {
-    unsafe fn constructor(this: *mut Self, (mut x,): (i32,)) {
+impl S {
+    pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) += x;
     }
 }
-impl ConvertibleToUnsafe<S> for i32 {}
 pub static mut a_1: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: S = <S>::zero_init();
-        <S as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
+        let mut __v: S = ZeroInitializationUnsafe::zero_init();
+        S::constructor_1(&raw mut __v, 1);
         __v
     }
 });
 pub static mut b_2: std::cell::LazyCell<S> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: S = <S>::zero_init();
-        <S as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (10,));
+        let mut __v: S = ZeroInitializationUnsafe::zero_init();
+        S::constructor_1(&raw mut __v, 10);
         __v
     }
 });

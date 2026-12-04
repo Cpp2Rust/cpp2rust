@@ -25,20 +25,18 @@ pub unsafe fn inc_2(x: *mut i32) {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32), value(i32))]
+#[conversions(copy, move, default = constructor_1)]
+#[constructor(constructor_2, value(i32), value(i32))]
 pub struct Point {
     pub x: i32,
     pub y: i32,
 }
-impl ConstructibleFromUnsafe<()> for Point {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Point {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).x).write(0);
         (&raw mut (*this).y).write(0);
     }
-}
-impl ConstructibleFromUnsafe<(i32, i32)> for Point {
-    unsafe fn constructor(this: *mut Self, (mut x, mut y): (i32, i32)) {
+    pub unsafe fn constructor_2(this: *mut Self, mut x: i32, mut y: i32) {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
     }
@@ -47,8 +45,8 @@ impl Default for Point {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: Point = <Point>::zero_init();
-                <Point as ConstructibleFromUnsafe<()>>::constructor(&raw mut __v, ());
+                let mut __v: Point = ZeroInitializationUnsafe::zero_init();
+                Point::constructor_1(&raw mut __v);
                 __v
             }
         }
@@ -428,13 +426,13 @@ unsafe fn main_0() -> i32 {
     assert!((((*not_inserted.0.iter_deref()).1) == (2)));
     m3.emplace(match ((&mut (4, 5) as *mut (i32, i32)),) {
         (__tmp_27,) => {
-            object_unsafe!(__first, i32, |__this| ConversionsUnsafe::construct(
+            object_unsafe!(__first, i32, |__this| ConstructibleFromUnsafe::construct(
                 __this,
-                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_27).0)]
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_27).0),)
             ));
-            object_unsafe!(__second, i32, |__this| ConversionsUnsafe::construct(
+            object_unsafe!(__second, i32, |__this| ConstructibleFromUnsafe::construct(
                 __this,
-                &[overload::Arg::rvalue_unsafe(&raw mut (*__tmp_27).1)]
+                (RvalueRefUnsafe::<i32>::bind(&raw mut (*__tmp_27).1),)
             ));
             (
                 move_constructed_unsafe(&raw mut __first),
@@ -486,8 +484,8 @@ unsafe fn main_0() -> i32 {
     let mut points: UnsafeMap<i32, (i32, Point)> = UnsafeMap::new();
     let mut point_new: (UnsafeBidirectionalIterator<(i32, Point)>, bool) =
         points.try_emplace(key1, || {
-            let mut __v: Point = <Point>::zero_init();
-            <Point as ConstructibleFromUnsafe<(i32, i32)>>::constructor(&raw mut __v, (3, 4));
+            let mut __v: Point = ZeroInitializationUnsafe::zero_init();
+            Point::constructor_2(&raw mut __v, 3, 4);
             __v
         });
     assert!(((point_new.1) as bool));
@@ -520,8 +518,8 @@ unsafe fn main_0() -> i32 {
         )
     };
     points.emplace((key8, {
-        let mut __v: Point = <Point>::zero_init();
-        <Point as ConstructibleFromUnsafe<(i32, i32)>>::constructor(&raw mut __v, (5, 6));
+        let mut __v: Point = ZeroInitializationUnsafe::zero_init();
+        Point::constructor_2(&raw mut __v, 5, 6);
         __v
     }));
     {

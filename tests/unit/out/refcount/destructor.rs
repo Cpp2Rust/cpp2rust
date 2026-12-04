@@ -23,7 +23,7 @@ thread_local!(
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct S {}
 impl Destructible for S {
@@ -46,7 +46,7 @@ impl Destructible for S {
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Defaulted {
     #[offset(0)]
@@ -141,7 +141,7 @@ pub struct ArrayMember {
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct EmptyBody {
     #[offset(0)]
@@ -167,7 +167,7 @@ impl Destructible for EmptyBody {
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Templated_char_ {
     #[offset(0)]
@@ -197,7 +197,7 @@ impl Destructible for Templated_char_ {
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Templated_int_ {
     #[offset(0)]
@@ -227,7 +227,7 @@ impl Destructible for Templated_int_ {
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Copied {
     #[offset(0)]
@@ -259,7 +259,7 @@ thread_local!(
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Tagged {
     #[offset(0)]

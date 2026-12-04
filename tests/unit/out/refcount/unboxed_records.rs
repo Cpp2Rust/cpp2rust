@@ -81,7 +81,7 @@ impl Default for Cookie {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct Counter {
     #[offset(0)]
@@ -93,9 +93,7 @@ impl Counter {
             __v.prefix_inc();
         });
     }
-}
-impl ConstructibleFrom<()> for Counter {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(0);
     }
 }
@@ -163,7 +161,7 @@ fn main_0() -> i32 {
     let field_addr: Value<Inner> = Rc::new(RefCell::new(Inner { a: 0, b: 0 }));
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));
-    object!(counter, Counter);
+    object!(counter, Counter::constructor_1());
     ({ Counter::inc(counter.as_pointer()) });
     assert!(({ (*counter.borrow()).n } == 1));
     return 0;

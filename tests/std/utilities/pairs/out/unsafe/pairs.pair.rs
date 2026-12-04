@@ -78,12 +78,15 @@ pub unsafe fn test_2() {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     let mut converted: (i64, Option<Box<i32>>) = {
-        object_unsafe!(__first, i64, |__this| ConversionsUnsafe::construct(
+        object_unsafe!(__first, i64, |__this| ConstructibleFromUnsafe::construct(
             __this,
-            &[overload::Arg::rvalue_unsafe(&raw mut source.0)]
+            (RvalueRefUnsafe::<i32>::bind(&raw mut source.0),)
         ));
         object_unsafe!(__second, Option<Box<i32>>, |__this| {
-            ConversionsUnsafe::construct(__this, &[overload::Arg::rvalue_unsafe(&raw mut source.1)])
+            ConstructibleFromUnsafe::construct(
+                __this,
+                (RvalueRefUnsafe::<Option<Box<i32>>>::bind(&raw mut source.1),),
+            )
         });
         (
             move_constructed_unsafe(&raw mut __first),
@@ -122,12 +125,15 @@ pub unsafe fn test_3() {
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     let mut target: (i64, Option<Box<i32>>) = (0_i64, None);
     {
-        object_unsafe!(__first, i64, |__this| ConversionsUnsafe::convert(
-            __this,
-            overload::Arg::rvalue_unsafe(&raw mut source.0)
+        object_unsafe!(__first, i64, |__this| ConvertibleToUnsafe::convert(
+            RvalueRefUnsafe::<i32>::bind(&raw mut source.0),
+            __this
         ));
         object_unsafe!(__second, Option<Box<i32>>, |__this| {
-            ConversionsUnsafe::convert(__this, overload::Arg::rvalue_unsafe(&raw mut source.1))
+            ConvertibleToUnsafe::convert(
+                RvalueRefUnsafe::<Option<Box<i32>>>::bind(&raw mut source.1),
+                __this,
+            )
         });
         MoveAssignableUnsafe::move_assign(
             &raw mut target.0,

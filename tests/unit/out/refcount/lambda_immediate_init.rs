@@ -20,7 +20,7 @@ pub fn pick_0(mut x: i32) -> i32 {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -28,8 +28,8 @@ pub struct S {
     #[offset(4)]
     pub k: i32,
 }
-impl ConstructibleFrom<()> for S {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl S {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, j).write(10);
         field!(this, k).write(
             (({
@@ -102,7 +102,7 @@ fn main_0() -> i32 {
         }) == 237)
     );
     assert!((({ pick_0(1,) }) == 1));
-    object!(s, S);
+    object!(s, S::constructor_1());
     assert!(({ (*s.borrow()).k } == 4));
     assert!((g_1.with(|rc| *rc.borrow()) == 10));
     let a: Value<i32> = Rc::new(RefCell::new(2));

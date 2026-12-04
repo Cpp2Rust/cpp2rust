@@ -36,14 +36,14 @@ pub type Empty = bool;
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(1)]
 pub struct HoldsEmpty {
     #[offset(0)]
     pub e: Empty,
 }
-impl ConstructibleFrom<()> for HoldsEmpty {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl HoldsEmpty {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, e).write(<Empty>::default());
     }
 }
@@ -87,7 +87,7 @@ fn main_0() -> i32 {
     let mut sc: Scoped = Scoped_NEG;
     assert!(((sc as i32) == -2_i32));
     assert!((((Scoped_POS as i8) as i32) == 2));
-    object!(he, HoldsEmpty);
+    object!(he, HoldsEmpty::constructor_1());
     assert!(!({ (*he.borrow()).e }));
     let mut ev: Empty = <Empty>::default();
     assert!(((ev as i32) == ({ (*he.borrow()).e } as i32)));

@@ -49,14 +49,14 @@ pub fn operator_lt_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct Mapped {
     #[offset(0)]
     pub value: i32,
 }
-impl ConstructibleFrom<()> for Mapped {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Mapped {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(0);
         (*default_constructions_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -65,8 +65,8 @@ impl Default for Mapped {
     fn default() -> Self {
         {
             {
-                let __v: Value<Mapped> = Rc::new(RefCell::new(<Mapped>::zero_init()));
-                <Mapped as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+                let __v: Value<Mapped> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Mapped::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }

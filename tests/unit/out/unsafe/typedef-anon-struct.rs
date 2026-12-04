@@ -37,12 +37,12 @@ pub struct Outer_RunInfo {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
 }
-impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Outer {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).runs).write(Vec::new());
     }
 }
@@ -53,7 +53,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(o, Outer);
+    object_unsafe!(o, Outer::constructor_1());
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;

@@ -24,37 +24,28 @@ thread_local!(
 )]
 #[memberwise(copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
-#[constructor(value(i32))]
+#[conversions(copy = constructor_2, move = constructor_3)]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<(i32,)> for Elem {
-    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
+impl Elem {
+    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
-}
-impl ConvertibleTo<Elem> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Elem {
-    fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Elem>>,)) {
+    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Elem>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-}
-impl CopyConstructible for Elem {}
-impl ConvertibleTo<Elem> for LvalueRef<Const<Elem>> {}
-impl ConstructibleFrom<(RvalueRef<Self>,)> for Elem {
-    fn constructor(this: Ptr<Self>, (o,): (RvalueRef<Elem>,)) {
+    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Elem>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Elem {}
-impl ConvertibleTo<Elem> for RvalueRef<Elem> {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -67,16 +58,13 @@ fn main_0() -> i32 {
             (*__b0).reserve_exact(4_usize - len_0 as usize);
         }
     });
-    object!(a, Elem, (i32,), (1,));
-    object!(b, Elem, (i32,), (2,));
+    object!(a, Elem::constructor_1(1));
+    object!(b, Elem::constructor_1(2));
     {
         let mut __tmp_0 = { <RandomAccessIterator<Elem>>::from(v.decay().end()) };
         let __a2 = {
-            let __v: Value<Elem> = Rc::new(RefCell::new(<Elem>::zero_init()));
-            <Elem as ConstructibleFrom<(RvalueRef<Elem>,)>>::constructor(
-                __v.as_pointer(),
-                (RvalueRef::bind(a.as_pointer()),),
-            );
+            let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Elem::constructor_3(__v.as_pointer(), RvalueRef::bind(a.as_pointer()));
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         (*v.borrow_mut()).insert(__tmp_0.index(), __a2);

@@ -19,20 +19,22 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct p13_3_member_reads_earlier_member_Pair {
     pub first: i32,
     pub second: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p13_3_member_reads_earlier_member_Pair {
-    unsafe fn constructor(this: *mut Self, (mut first,): (i32,)) {
+impl p13_3_member_reads_earlier_member_Pair {
+    pub unsafe fn constructor_1(this: *mut Self, mut first: i32) {
         (&raw mut (*this).first).write(first);
         (&raw mut (*this).second).write((((*this).first) + (1)));
     }
 }
-impl ConvertibleToUnsafe<p13_3_member_reads_earlier_member_Pair> for i32 {}
 pub unsafe fn test_0() {
-    object_unsafe!(pair, p13_3_member_reads_earlier_member_Pair, (i32,), (5,));
+    object_unsafe!(
+        pair,
+        p13_3_member_reads_earlier_member_Pair::constructor_1(5)
+    );
     assert!(((pair.first) == (5)));
     assert!(((pair.second) == (6)));
 }

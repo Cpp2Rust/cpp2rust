@@ -15,8 +15,8 @@ thread_local!(
 #[derive(
     Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32), value(i32))]
+#[conversions(copy = constructor_2, move = constructor_3)]
+#[constructor(constructor_1, value(i32), value(i32))]
 #[byte_size(8)]
 pub struct Movable {
     #[offset(0)]
@@ -24,24 +24,18 @@ pub struct Movable {
     #[offset(4)]
     pub y: i32,
 }
-impl ConstructibleFrom<(i32, i32)> for Movable {
-    fn constructor(this: Ptr<Self>, (mut x, mut y): (i32, i32)) {
+impl Movable {
+    pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
         field!(this, x).write(x);
         field!(this, y).write(y);
     }
-}
-impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Movable {
-    fn constructor(this: Ptr<Self>, (other,): (LvalueRef<Const<Movable>>,)) {
+    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Movable>>) {
         let other = other.as_pointer();
         field!(this, x).write(other.with(|__s| __s.x));
         field!(this, y).write(other.with(|__s| __s.y));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-}
-impl CopyConstructible for Movable {}
-impl ConvertibleTo<Movable> for LvalueRef<Const<Movable>> {}
-impl ConstructibleFrom<(RvalueRef<Self>,)> for Movable {
-    fn constructor(this: Ptr<Self>, (other,): (RvalueRef<Movable>,)) {
+    pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Movable>) {
         let other = other.as_pointer();
         field!(this, x).write(other.with(|__s| __s.x));
         field!(this, y).write(other.with(|__s| __s.y));
@@ -50,8 +44,6 @@ impl ConstructibleFrom<(RvalueRef<Self>,)> for Movable {
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Movable {}
-impl ConvertibleTo<Movable> for RvalueRef<Movable> {}
 #[derive(
     Clone,
     Record,
@@ -67,7 +59,7 @@ impl ConvertibleTo<Movable> for RvalueRef<Movable> {}
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(48)]
 pub struct Holder {
     #[offset(0)]
@@ -85,9 +77,7 @@ impl Holder {
         });
         return;
     }
-}
-impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, xs).write(Vec::new());
         field!(this, ys).write(Vec::new());
     }
@@ -97,10 +87,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(m, Movable, (i32, i32,), (3, 4,));
+    object!(m, Movable::constructor_1(3, 4));
     let __decomp_2: Value<Movable> = Rc::new(RefCell::new({
-        let __v: Value<Movable> = Rc::new(RefCell::new(<Movable>::zero_init()));
-        ConvertibleTo::convert(<RvalueRef<Movable>>::bind(m.as_pointer()), __v.as_pointer());
+        let __v: Value<Movable> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Movable::constructor_3(__v.as_pointer(), RvalueRef::bind(m.as_pointer()));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
     assert!((moves_1.with(|rc| *rc.borrow()) == 1));
@@ -114,7 +104,7 @@ fn main_0() -> i32 {
         ys: Vec::from([4, 5]),
     }));
     let __decomp_3: Value<Holder> = Rc::new(RefCell::new({
-        let __v: Value<Holder> = Rc::new(RefCell::new(<Holder>::zero_init()));
+        let __v: Value<Holder> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         ({ Holder::extract(h.as_pointer(), Ptr::clone(&__v.as_pointer())) });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));

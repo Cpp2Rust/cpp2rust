@@ -41,7 +41,7 @@ pub struct Pair {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(8)]
 pub struct Holder {
     #[offset(0)]
@@ -53,9 +53,7 @@ impl Holder {
         field!(this, p).write({ (*o.upgrade().deref()) });
         return (this).clone();
     }
-}
-impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, p).write(Pair { a: 0, b: 0 });
     }
 }
@@ -82,14 +80,14 @@ pub fn sum_1(p: Ptr<Pair>) -> i32 {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct Seven {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<()> for Seven {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Seven {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(7);
     }
 }
@@ -111,7 +109,7 @@ fn main_0() -> i32 {
     let mut vec_: Vec<i32> = Vec::from([1, 2, 3]);
     ({ f_0(Vec::from([1, 2, 3, 4])) });
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
-    object!(h, Holder);
+    object!(h, Holder::constructor_1());
     Holder::operator_assign_1(h.as_pointer(), p.as_pointer());
     assert!(({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2));
     assert!((({ sum_1(p.as_pointer(),) }) == 3));

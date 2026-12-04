@@ -34,7 +34,7 @@ pub struct Pair {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Holder {
     pub p: Pair,
 }
@@ -43,9 +43,7 @@ impl Holder {
         (*this).p = (*o);
         return &mut (*this);
     }
-}
-impl ConstructibleFromUnsafe<()> for Holder {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).p).write(Pair { a: 0, b: 0 });
     }
 }
@@ -71,12 +69,12 @@ pub unsafe fn sum_1(p: *const Pair) -> i32 {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Seven {
     pub v: i32,
 }
-impl ConstructibleFromUnsafe<()> for Seven {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Seven {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).v).write(7);
     }
 }
@@ -100,7 +98,7 @@ unsafe fn main_0() -> i32 {
     let mut vec_: Vec<i32> = Vec::from([1, 2, 3]);
     (unsafe { f_0(Vec::from([1, 2, 3, 4])) });
     let mut p: Pair = Pair { a: 1, b: 2 };
-    object_unsafe!(h, Holder);
+    object_unsafe!(h, Holder::constructor_1());
     (unsafe { Holder::operator_assign_1(&raw mut h, &mut p) });
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
     assert!(((unsafe { sum_1(&p,) }) == (3)));

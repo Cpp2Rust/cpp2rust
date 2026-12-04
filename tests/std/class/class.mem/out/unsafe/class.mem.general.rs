@@ -22,7 +22,7 @@ pub const anon_2_reserve: anon_2 = 30;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
 }
@@ -38,9 +38,7 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
     pub unsafe fn minimum(this: *const Self) -> i32 {
         return 2;
     }
-}
-impl ConstructibleFromUnsafe<()> for p7_1_function_body_names_later_member_HasLaterMembers {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).stock).write(9);
     }
 }
@@ -52,7 +50,7 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
 pub unsafe fn test_3() {
     object_unsafe!(
         object,
-        p7_1_function_body_names_later_member_HasLaterMembers
+        p7_1_function_body_names_later_member_HasLaterMembers::constructor_1()
     );
     assert!(
         ((unsafe {
@@ -74,7 +72,7 @@ pub static mut step_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
 }
@@ -83,9 +81,7 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         (*this).total += amount;
         return (*this).total;
     }
-}
-impl ConstructibleFromUnsafe<()> for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).total).write(1);
     }
 }
@@ -97,7 +93,7 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
 pub unsafe fn test_6() {
     object_unsafe!(
         object,
-        p7_2_default_argument_names_later_member_HasLaterStaticStep
+        p7_2_default_argument_names_later_member_HasLaterStaticStep::constructor_1()
     );
     assert!(
         ((unsafe {

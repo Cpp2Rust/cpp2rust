@@ -34,28 +34,23 @@ pub fn pick_3(mut i: i32) -> Ptr<i32> {
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
-#[constructor(value(i32))]
+#[conversions(copy = constructor_2, move)]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(4)]
 pub struct Bag {
     #[offset(0)]
     pub n: i32,
 }
-impl ConstructibleFrom<(i32,)> for Bag {
-    fn constructor(this: Ptr<Self>, (mut n,): (i32,)) {
+impl Bag {
+    pub fn constructor_1(this: Ptr<Self>, mut n: i32) {
         field!(this, n).write(n);
     }
-}
-impl ConvertibleTo<Bag> for i32 {}
-impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Bag {
-    fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Bag>>,)) {
+    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Bag>>) {
         let o = o.as_pointer();
         field!(this, n).write(o.with(|__s| __s.n));
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl CopyConstructible for Bag {}
-impl ConvertibleTo<Bag> for LvalueRef<Const<Bag>> {}
 impl CppLess for Bag {
     fn less(a: Ptr<Self>, b: Ptr<Self>) -> bool {
         operator_lt_4(a.clone(), b.clone())
@@ -65,7 +60,7 @@ pub fn operator_lt_4(a: Ptr<Bag>, b: Ptr<Bag>) -> bool {
     return ({ a.with(|__s| __s.n) } < { b.with(|__s| __s.n) });
 }
 pub fn make_5(__return: Ptr<Bag>, mut n: i32) {
-    <Bag as ConstructibleFrom<(i32,)>>::constructor(__return.clone(), (n,));
+    Bag::constructor_1(__return.clone(), n);
     return;
 }
 pub fn main() {
@@ -162,8 +157,8 @@ fn main_0() -> i32 {
     calls_0.with(|rc| *rc.borrow_mut() = 0);
     assert!(
         ({
-            let __tmp_7: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-            let __tmp_9: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+            let __tmp_7: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_9: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (match (
                 {
                     ({ make_5(Ptr::clone(&__tmp_7.as_pointer()), 1) });
@@ -185,8 +180,8 @@ fn main_0() -> i32 {
             .with(|__s| __s.n)
                 == 2)
         }) && ({
-            let __tmp_11: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
-            let __tmp_13: Value<Bag> = Rc::new(RefCell::new(<Bag>::zero_init()));
+            let __tmp_11: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            let __tmp_13: Value<Bag> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (match (
                 {
                     ({ make_5(Ptr::clone(&__tmp_11.as_pointer()), 1) });

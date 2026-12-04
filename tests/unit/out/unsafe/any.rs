@@ -19,13 +19,13 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32), value(i32))]
+#[constructor(constructor_1, value(i32), value(i32))]
 pub struct Point {
     pub x: i32,
     pub y: i32,
 }
-impl ConstructibleFromUnsafe<(i32, i32)> for Point {
-    unsafe fn constructor(this: *mut Self, (mut x, mut y): (i32, i32)) {
+impl Point {
+    pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
     }
@@ -38,8 +38,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
-        let mut __v: Point = <Point>::zero_init();
-        <Point as ConstructibleFromUnsafe<(i32, i32)>>::constructor(&raw mut __v, (3, 4));
+        let mut __v: Point = ZeroInitializationUnsafe::zero_init();
+        Point::constructor_1(&raw mut __v, 3, 4);
         __v
     }));
     assert!(a.is_some());
@@ -67,8 +67,8 @@ unsafe fn main_0() -> i32 {
     );
     let q: *mut Point = {
         a = Some(Box::new({
-            let mut __v: Point = <Point>::zero_init();
-            <Point as ConstructibleFromUnsafe<(i32, i32)>>::constructor(&raw mut __v, (5, 6));
+            let mut __v: Point = ZeroInitializationUnsafe::zero_init();
+            Point::constructor_1(&raw mut __v, 5, 6);
             __v
         }));
         a.as_mut().unwrap().downcast_mut::<Point>().unwrap()

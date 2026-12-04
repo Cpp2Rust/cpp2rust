@@ -135,39 +135,23 @@ pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new
     Default,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy = constructor_2, move = constructor_3)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)>
-    for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves
-{
-    unsafe fn constructor(
+impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
+    pub unsafe fn constructor_2(
         this: *mut Self,
-        (_a0,): (LvalueRefUnsafe<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,),
+        _a0: LvalueRefUnsafe<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)).prefix_inc();
     }
-}
-impl CopyConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
-impl ConvertibleToUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>
-    for LvalueRefUnsafe<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>
-{
-}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)>
-    for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves
-{
-    unsafe fn constructor(
+    pub unsafe fn constructor_3(
         this: *mut Self,
-        (_a0,): (RvalueRefUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,),
+        _a0: RvalueRefUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();
     }
-}
-impl MoveConstructibleUnsafe for p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
-impl ConvertibleToUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>
-    for RvalueRefUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>
-{
 }
 #[repr(C)]
 #[derive(
@@ -184,6 +168,7 @@ impl ConvertibleToUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }
+impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {}
 pub unsafe fn test_11() {
     let mut pm: isize =
         (::std::mem::offset_of!(p6_data_member_of_rvalue_is_xvalue_HoldsCounted, member) as isize);
@@ -191,24 +176,25 @@ pub unsafe fn test_11() {
         <p6_data_member_of_rvalue_is_xvalue_HoldsCounted>::default();
     object_unsafe!(
         from_lvalue,
-        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves = <LvalueRefUnsafe<
-            Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
-        >>::bind(
-            &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
-                .wrapping_byte_offset(pm)
-                .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(
+            LvalueRefUnsafe::bind(
+                &(*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
+                    .wrapping_byte_offset(pm)
+                    .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
+            )
         )
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (0)));
     object_unsafe!(
         from_xvalue,
-        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves =
-            <RvalueRefUnsafe<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>::bind(
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(
+            RvalueRefUnsafe::bind(
                 &mut (*(&mut holder as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted)
                     .wrapping_byte_offset(pm)
                     .cast::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>())
             )
+        )
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)) == (1)));

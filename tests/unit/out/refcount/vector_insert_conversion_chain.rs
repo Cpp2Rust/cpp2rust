@@ -20,20 +20,19 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i32, const_lvalue_ref)]
+#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
 #[byte_size(4)]
 pub struct Ratio {
     #[offset(0)]
     pub num: i32,
 }
-impl ConversionFunction<i32, LvalueRef<Const<Ratio>>> for Ratio {
-    fn conversion_function(this: LvalueRef<Const<Ratio>>, to: Ptr<i32>) {
+impl Ratio {
+    pub fn conversion_function_1(this: LvalueRef<Const<Ratio>>, __return: Ptr<i32>) {
         let this = this.as_pointer();
-        to.write(this.with(|__s| __s.num));
+        __return.write(this.with(|__s| __s.num));
         return;
     }
 }
-impl ImplicitConversionFunction<i32, LvalueRef<Const<Ratio>>> for Ratio {}
 #[derive(
     Copy,
     Clone,
@@ -48,29 +47,25 @@ impl ImplicitConversionFunction<i32, LvalueRef<Const<Ratio>>> for Ratio {}
     Conversions,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i16, const_lvalue_ref)]
-#[conversion_function(i64, const_lvalue_ref)]
+#[conversion_function(conversion_function_1, i16, const_lvalue_ref)]
+#[conversion_function(conversion_function_2, i64, const_lvalue_ref)]
 #[byte_size(4)]
 pub struct Level {
     #[offset(0)]
     pub raw_: i32,
 }
-impl ConversionFunction<i16, LvalueRef<Const<Level>>> for Level {
-    fn conversion_function(this: LvalueRef<Const<Level>>, to: Ptr<i16>) {
+impl Level {
+    pub fn conversion_function_1(this: LvalueRef<Const<Level>>, __return: Ptr<i16>) {
         let this = this.as_pointer();
-        to.write((this.with(|__s| __s.raw_) as i16));
+        __return.write((this.with(|__s| __s.raw_) as i16));
+        return;
+    }
+    pub fn conversion_function_2(this: LvalueRef<Const<Level>>, __return: Ptr<i64>) {
+        let this = this.as_pointer();
+        __return.write(((this.with(|__s| __s.raw_) as i64) * 100_i64));
         return;
     }
 }
-impl ImplicitConversionFunction<i16, LvalueRef<Const<Level>>> for Level {}
-impl ConversionFunction<i64, LvalueRef<Const<Level>>> for Level {
-    fn conversion_function(this: LvalueRef<Const<Level>>, to: Ptr<i64>) {
-        let this = this.as_pointer();
-        to.write(((this.with(|__s| __s.raw_) as i64) * 100_i64));
-        return;
-    }
-}
-impl ImplicitConversionFunction<i64, LvalueRef<Const<Level>>> for Level {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -88,9 +83,9 @@ fn main_0() -> i32 {
         while <Ptr<Ratio>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = temp_vec.borrow().len();
             temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-            Conversions::construct(
+            ConstructibleFrom::construct(
                 temp_vec.as_pointer().decay().offset(__i),
-                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
+                (LvalueRef::<Const<Ratio>>::bind(__it.borrow().iter_deref()),),
             );
             __it.borrow_mut().iter_inc();
         }
@@ -117,9 +112,9 @@ fn main_0() -> i32 {
         while <Ptr<Level>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = temp_vec.borrow().len();
             temp_vec.borrow_mut().push(ZeroInitialization::zero_init());
-            Conversions::construct(
+            ConstructibleFrom::construct(
                 temp_vec.as_pointer().decay().offset(__i),
-                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
+                (LvalueRef::<Const<Level>>::bind(__it.borrow().iter_deref()),),
             );
             __it.borrow_mut().iter_inc();
         }

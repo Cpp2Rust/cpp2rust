@@ -16,13 +16,13 @@ use std::rc::Rc;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Inner {
     pub x: i32,
     pub y: i32,
 }
-impl ConstructibleFromUnsafe<()> for Inner {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Inner {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).x).write(3);
         (&raw mut (*this).y).write(4);
     }
@@ -42,19 +42,19 @@ impl Default for Inner {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct S {
     pub a: i32,
     pub b: libc::c_char,
     pub c: Inner,
     pub d: Inner,
 }
-impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl S {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).a).write(1);
         (&raw mut (*this).b).write((2 as libc::c_char));
         (&raw mut (*this).c).write(<Inner>::default());
-        <Inner as ConstructibleFromUnsafe<()>>::constructor(&raw mut (*this).d, ());
+        Inner::constructor_1(&raw mut (*this).d);
     }
 }
 impl Default for S {
@@ -81,13 +81,13 @@ impl Default for S {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32), value(i32))]
+#[constructor(constructor_1, value(i32), value(i32))]
 pub struct Boxed_int_ {
     pub v: i32,
     pub tag: i32,
 }
-impl ConstructibleFromUnsafe<(i32, i32)> for Boxed_int_ {
-    unsafe fn constructor(this: *mut Self, (mut x, mut t): (i32, i32)) {
+impl Boxed_int_ {
+    pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut t: i32) {
         (&raw mut (*this).v).write(x);
         (&raw mut (*this).tag).write(t);
     }
@@ -104,14 +104,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(s, S);
+    object_unsafe!(s, S::constructor_1());
     assert!(((s.a) == (1)));
     assert!(((s.b as i32) == (2)));
     assert!(((s.c.x) == (3)));
     assert!(((s.c.y) == (4)));
     assert!(((s.d.x) == (3)));
     assert!(((s.d.y) == (4)));
-    object_unsafe!(boxed, Boxed_int_, (i32, i32,), (5, 9,));
+    object_unsafe!(boxed, Boxed_int_::constructor_1(5, 9));
     assert!(((boxed.v) == (5)));
     assert!(((boxed.tag) == (9)));
     return 0;

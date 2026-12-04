@@ -2163,12 +2163,12 @@ pub unsafe fn test_stable_containers_58() {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Counts_59 {
     pub counts: Vec<u32>,
 }
-impl ConstructibleFromUnsafe<()> for Counts_59 {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Counts_59 {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).counts).write(Vec::new());
     }
 }

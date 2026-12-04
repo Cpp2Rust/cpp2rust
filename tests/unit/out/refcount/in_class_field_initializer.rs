@@ -17,7 +17,7 @@ use std::rc::{Rc, Weak};
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -25,8 +25,8 @@ pub struct Inner {
     #[offset(4)]
     pub y: i32,
 }
-impl ConstructibleFrom<()> for Inner {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Inner {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(3);
         field!(this, y).write(4);
     }
@@ -47,7 +47,7 @@ impl Default for Inner {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(24)]
 pub struct S {
     #[offset(0)]
@@ -61,12 +61,12 @@ pub struct S {
     #[byte_size(8)]
     pub d: Inner,
 }
-impl ConstructibleFrom<()> for S {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl S {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, a).write(1);
         field!(this, b).write(2_i8);
         field!(this, c).write(<Inner>::default());
-        <Inner as ConstructibleFrom<()>>::constructor(field_ptr!(this, d), ());
+        Inner::constructor_1(field_ptr!(this, d));
     }
 }
 impl Default for S {
@@ -94,7 +94,7 @@ impl Default for S {
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32), value(i32))]
+#[constructor(constructor_1, value(i32), value(i32))]
 #[byte_size(8)]
 pub struct Boxed_int_ {
     #[offset(0)]
@@ -102,8 +102,8 @@ pub struct Boxed_int_ {
     #[offset(4)]
     pub tag: i32,
 }
-impl ConstructibleFrom<(i32, i32)> for Boxed_int_ {
-    fn constructor(this: Ptr<Self>, (mut x, mut t): (i32, i32)) {
+impl Boxed_int_ {
+    pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut t: i32) {
         field!(this, v).write(x);
         field!(this, tag).write(t);
     }
@@ -118,14 +118,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, S);
+    object!(s, S::constructor_1());
     assert!(({ (*s.borrow()).a } == 1));
     assert!((({ (*s.borrow()).b } as i32) == 2));
     assert!(({ (*s.borrow()).c.x } == 3));
     assert!(({ (*s.borrow()).c.y } == 4));
     assert!(({ (*s.borrow()).d.x } == 3));
     assert!(({ (*s.borrow()).d.y } == 4));
-    object!(boxed, Boxed_int_, (i32, i32,), (5, 9,));
+    object!(boxed, Boxed_int_::constructor_1(5, 9));
     assert!(({ (*boxed.borrow()).v } == 5));
     assert!(({ (*boxed.borrow()).tag } == 9));
     return 0;

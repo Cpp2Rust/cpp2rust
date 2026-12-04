@@ -34,12 +34,12 @@ pub struct Inner {
 )]
 #[memberwise(move_constructor, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(move)]
+#[conversions(move, default = constructor_1)]
 pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }
-impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl Outer {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).inner).write(None);
     }
 }

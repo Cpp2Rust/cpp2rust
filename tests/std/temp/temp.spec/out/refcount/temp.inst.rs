@@ -17,8 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[constructor(
+    constructor_2,
     explicit,
     const_lvalue_ref(p2_reference_does_not_instantiate_Wrapper_int_)
 )]
@@ -27,17 +28,13 @@ pub struct p2_reference_does_not_instantiate_Member {
     #[offset(0)]
     pub value: i32,
 }
-impl ConstructibleFrom<()> for p2_reference_does_not_instantiate_Member {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl p2_reference_does_not_instantiate_Member {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(1);
     }
-}
-impl ConstructibleFrom<(LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,)>
-    for p2_reference_does_not_instantiate_Member
-{
-    fn constructor(
+    pub fn constructor_2(
         this: Ptr<Self>,
-        (_a0,): (LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,),
+        _a0: LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,
     ) {
         let _a0 = _a0.as_pointer();
         field!(this, value).write(2);
@@ -51,23 +48,23 @@ impl Default for p2_reference_does_not_instantiate_Member {
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Default)]
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
-#[conversions(move)]
+#[conversions(move, default = constructor_1)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Holder {
     #[offset(0)]
     #[byte_size(4)]
     pub member: p2_reference_does_not_instantiate_Member,
 }
-impl ConstructibleFrom<()> for p2_reference_does_not_instantiate_Holder {
-    fn constructor(this: Ptr<Self>, _: ()) {
-        <p2_reference_does_not_instantiate_Member as ConstructibleFrom<()>>::constructor(
-            field_ptr!(this, member),
-            (),
-        );
+impl p2_reference_does_not_instantiate_Holder {
+    pub fn constructor_1(this: Ptr<Self>) {
+        p2_reference_does_not_instantiate_Member::constructor_1(field_ptr!(this, member));
     }
 }
 pub fn test_0() {
-    object!(holder, p2_reference_does_not_instantiate_Holder);
+    object!(
+        holder,
+        p2_reference_does_not_instantiate_Holder::constructor_1()
+    );
     assert!(({ (*holder.borrow()).member.value } == 1));
     (*holder.borrow_mut()).member.value = 3;
     assert!(({ (*holder.borrow()).member.value } == 3));
@@ -80,25 +77,9 @@ fn main_0() -> i32 {
     ({ test_0() });
     return 0;
 }
-#[derive(Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg)]
+#[derive(
+    Clone, Copy, Default, ByteRepr, VaArg, FnPtrArg, ZeroInitialization, Destructible, Conversions,
+)]
 #[byte_size(1)]
 pub struct p2_reference_does_not_instantiate_Wrapper_int_;
-impl libcc2rs::overload::Conversions for p2_reference_does_not_instantiate_Wrapper_int_ {
-    fn table() -> libcc2rs::overload::Table<AnyPtr> {
-        libcc2rs::overload::Table {
-            id: ::std::any::TypeId::of::<p2_reference_does_not_instantiate_Wrapper_int_>(),
-            name: "p2_reference_does_not_instantiate_Wrapper_int_",
-            arithmetic: None,
-            storage: || Ptr::alloc(p2_reference_does_not_instantiate_Wrapper_int_).to_any(),
-            release: |ptr| {
-                ptr.downcast::<p2_reference_does_not_instantiate_Wrapper_int_>()
-                    .delete()
-            },
-            copy: |_, _| {},
-            move_from: |_, _| {},
-            constructors: vec![],
-            conversion_functions: vec![],
-        }
-    }
-}
 pub fn __cpp2rust_init_globals() {}

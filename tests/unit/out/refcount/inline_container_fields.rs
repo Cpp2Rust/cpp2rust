@@ -20,7 +20,7 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(48)]
 pub struct Elem {
     #[offset(0)]
@@ -33,8 +33,8 @@ pub struct Elem {
     #[byte_size(24)]
     pub coeffs: Vec<i16>,
 }
-impl ConstructibleFrom<()> for Elem {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Elem {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, id).write(0_i32);
         field!(this, hist).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, coeffs).write(Vec::new());
@@ -65,7 +65,7 @@ impl Default for Elem {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(88)]
 pub struct State {
     #[offset(0)]
@@ -85,8 +85,8 @@ pub struct State {
     #[byte_size(24)]
     pub rows: Vec<Vec<i32>>,
 }
-impl ConstructibleFrom<()> for State {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl State {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, count).write(0_i32);
         field!(this, grid).write(
             (0..2)
@@ -187,36 +187,28 @@ thread_local!(
     pub static move_assigns_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Swappable, Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy = constructor_2, move = constructor_3, default = constructor_1)]
 #[byte_size(4)]
 pub struct Counted {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<()> for Counted {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Counted {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(0);
     }
-}
-impl ConstructibleFrom<(LvalueRef<Const<Self>>,)> for Counted {
-    fn constructor(this: Ptr<Self>, (o,): (LvalueRef<Const<Counted>>,)) {
+    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-}
-impl CopyConstructible for Counted {}
-impl ConvertibleTo<Counted> for LvalueRef<Const<Counted>> {}
-impl ConstructibleFrom<(RvalueRef<Self>,)> for Counted {
-    fn constructor(this: Ptr<Self>, (o,): (RvalueRef<Counted>,)) {
+    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Counted>) {
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl MoveConstructible for Counted {}
-impl ConvertibleTo<Counted> for RvalueRef<Counted> {}
 impl CopyAssignable for Counted {
     fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) -> Ptr<Counted> {
         let o = o.as_pointer();
@@ -357,7 +349,12 @@ fn main_0() -> i32 {
         ((array_elem!(elems.decay().offset(1_usize), hist, 2).read()) == 5)
             && ((array_elem!(first, hist, 2).read()) == 0)
     );
-    object!(moved, State, RvalueRef::bind(t.as_pointer()));
+    object!(moved, State, |moved| {
+        <State as MoveConstructible>::move_constructor(
+            moved.clone(),
+            RvalueRef::bind(t.as_pointer()),
+        )
+    });
     assert!(
         ({
             ((*moved.borrow()).grid[(0) as usize][(0) as usize] == 100)
@@ -412,7 +409,7 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Counted> = __v.decay();
         for __i in 0..3 {
-            ConstructibleFrom::constructor(
+            Constructor::constructor(
                 __p.offset(__i),
                 (RvalueRef::<Counted>::bind(ca.decay().offset(__i)),),
             );
@@ -473,7 +470,7 @@ fn main_0() -> i32 {
         ));
         let __p: Ptr<Vec<i32>> = __v.decay();
         for __i in 0..2 {
-            ConstructibleFrom::constructor(
+            Constructor::constructor(
                 __p.offset(__i),
                 (RvalueRef::<Vec<i32>>::bind(va.decay().offset(__i)),),
             );

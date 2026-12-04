@@ -19,18 +19,17 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i32, const_lvalue_ref)]
+#[conversion_function(conversion_function_1, i32, const_lvalue_ref)]
 pub struct Ratio {
     pub num: i32,
 }
-impl ConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<Ratio>>> for Ratio {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Ratio>>, to: *mut i32) {
+impl Ratio {
+    pub unsafe fn conversion_function_1(this: LvalueRefUnsafe<Const<Ratio>>, __return: *mut i32) {
         let this = this.as_ptr() as *mut Ratio;
-        to.write((*this).num);
+        __return.write((*this).num);
         return;
     }
 }
-impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<Ratio>>> for Ratio {}
 #[repr(C)]
 #[derive(
     Copy,
@@ -44,27 +43,23 @@ impl ImplicitConversionFunctionUnsafe<i32, LvalueRefUnsafe<Const<Ratio>>> for Ra
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[conversion_function(i16, const_lvalue_ref)]
-#[conversion_function(i64, const_lvalue_ref)]
+#[conversion_function(conversion_function_1, i16, const_lvalue_ref)]
+#[conversion_function(conversion_function_2, i64, const_lvalue_ref)]
 pub struct Level {
     pub raw_: i32,
 }
-impl ConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<Level>>> for Level {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Level>>, to: *mut i16) {
+impl Level {
+    pub unsafe fn conversion_function_1(this: LvalueRefUnsafe<Const<Level>>, __return: *mut i16) {
         let this = this.as_ptr() as *mut Level;
-        to.write(((*this).raw_ as i16));
+        __return.write(((*this).raw_ as i16));
+        return;
+    }
+    pub unsafe fn conversion_function_2(this: LvalueRefUnsafe<Const<Level>>, __return: *mut i64) {
+        let this = this.as_ptr() as *mut Level;
+        __return.write((((*this).raw_ as i64) * (100_i64)));
         return;
     }
 }
-impl ImplicitConversionFunctionUnsafe<i16, LvalueRefUnsafe<Const<Level>>> for Level {}
-impl ConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Level>>> for Level {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Level>>, to: *mut i64) {
-        let this = this.as_ptr() as *mut Level;
-        to.write((((*this).raw_ as i64) * (100_i64)));
-        return;
-    }
-}
-impl ImplicitConversionFunctionUnsafe<i64, LvalueRefUnsafe<Const<Level>>> for Level {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -83,9 +78,9 @@ unsafe fn main_0() -> i32 {
         let mut __it = ratios.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_1) {
             __tmp.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __tmp.as_mut_ptr().add(__tmp.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<Ratio>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }
@@ -104,9 +99,9 @@ unsafe fn main_0() -> i32 {
         let mut __it = levels.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_3) {
             __tmp.push(ZeroInitializationUnsafe::zero_init());
-            ConversionsUnsafe::construct(
+            ConstructibleFromUnsafe::construct(
                 __tmp.as_mut_ptr().add(__tmp.len() - 1),
-                &[overload::Arg::const_lvalue_unsafe(__it.iter_deref())],
+                (LvalueRefUnsafe::<Const<Level>>::bind(__it.iter_deref()),),
             );
             __it.iter_inc();
         }

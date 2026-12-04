@@ -19,21 +19,21 @@ use std::rc::Rc;
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy)]
-#[conversion_function(bool, const_lvalue_ref, explicit)]
+#[conversions(copy, move)]
+#[conversion_function(conversion_function_2, bool, const_lvalue_ref, explicit)]
 pub struct Guard {
     pub digit: i32,
+}
+impl Guard {
+    pub unsafe fn conversion_function_2(this: LvalueRefUnsafe<Const<Guard>>, __return: *mut bool) {
+        let this = this.as_ptr() as *mut Guard;
+        __return.write((((*this).digit) != (0)));
+        return;
+    }
 }
 impl DestructibleUnsafe for Guard {
     unsafe fn destroy(this: *mut Self) {
         (unsafe { libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*this).digit)) });
-    }
-}
-impl ConversionFunctionUnsafe<bool, LvalueRefUnsafe<Const<Guard>>> for Guard {
-    unsafe fn conversion_function(this: LvalueRefUnsafe<Const<Guard>>, to: *mut bool) {
-        let this = this.as_ptr() as *mut Guard;
-        to.write((((*this).digit) != (0)));
-        return;
     }
 }
 pub unsafe fn step_0(i: *mut i32) {
@@ -170,8 +170,8 @@ unsafe fn main_0() -> i32 {
                 DestructibleUnsafe::destroy(__p)
             });
             if !({
-                let mut __v: bool = false;
-                Guard::conversion_function(
+                let mut __v: bool = ZeroInitializationUnsafe::zero_init();
+                Guard::conversion_function_2(
                     <LvalueRefUnsafe<Const<Guard>>>::bind(&mut condition),
                     &raw mut __v,
                 );

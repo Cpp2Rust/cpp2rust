@@ -37,9 +37,9 @@ pub fn size_t_in_rules_3() {
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         let mut __out = (dst.decay()).reinterpret_cast::<u64>();
         while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
-            object!(__value, u64, |__this| Conversions::convert(
-                __this,
-                overload::Arg::lvalue(__first.borrow().iter_deref())
+            object!(__value, u64, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
+                __this
             ));
             MoveAssignable::move_assign(
                 __out.iter_deref(),
@@ -69,7 +69,7 @@ pub fn size_t_in_rules_3() {
         ));
         let __p: Ptr<u64> = __v.decay();
         for __i in 0..3 {
-            ConstructibleFrom::constructor(
+            Constructor::constructor(
                 __p.offset(__i),
                 (RvalueRef::<u64>::bind(ar2.decay().offset(__i)),),
             );
@@ -150,17 +150,17 @@ pub fn size_t_in_rules_3() {
         .as_pointer(),)
         {
             (__tmp_5,) => {
-                object!(__first, u64, |__this| Conversions::construct(
+                object!(__first, u64, |__this| ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::rvalue(
+                    (RvalueRef::<i32>::bind(
                         (*__tmp_5.upgrade().deref()).0.as_pointer()
-                    )]
+                    ),)
                 ));
-                object!(__second, u64, |__this| Conversions::construct(
+                object!(__second, u64, |__this| ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::rvalue(
+                    (RvalueRef::<i32>::bind(
                         (*__tmp_5.upgrade().deref()).1.as_pointer()
-                    )]
+                    ),)
                 ));
                 (
                     Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -174,13 +174,13 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new(6)),
     )));
     let p3: Value<(Value<u64>, Value<u64>)> = Rc::new(RefCell::new({
-        object!(__first, u64, |__this| Conversions::construct(
+        object!(__first, u64, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue((*pi.borrow()).0.as_pointer())]
+            (LvalueRef::<Const<i32>>::bind((*pi.borrow()).0.as_pointer()),)
         ));
-        object!(__second, u64, |__this| Conversions::construct(
+        object!(__second, u64, |__this| ConstructibleFrom::construct(
             __this,
-            &[overload::Arg::const_lvalue((*pi.borrow()).1.as_pointer())]
+            (LvalueRef::<Const<i32>>::bind((*pi.borrow()).1.as_pointer()),)
         ));
         (
             Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -188,13 +188,13 @@ pub fn size_t_in_rules_3() {
         )
     }));
     {
-        object!(__first, u64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::const_lvalue((*pi.borrow()).0.as_pointer())
+        object!(__first, u64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind((*pi.borrow()).0.as_pointer()),
+            __this
         ));
-        object!(__second, u64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::const_lvalue((*pi.borrow()).1.as_pointer())
+        object!(__second, u64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind((*pi.borrow()).1.as_pointer()),
+            __this
         ));
         MoveAssignable::move_assign(
             (*p.borrow()).0.as_pointer(),
@@ -212,13 +212,13 @@ pub fn size_t_in_rules_3() {
     .as_pointer(),)
     {
         (__tmp_6,) => {
-            object!(__first, u64, |__this| Conversions::convert(
-                __this,
-                overload::Arg::rvalue((*__tmp_6.upgrade().deref()).0.as_pointer())
+            object!(__first, u64, |__this| ConvertibleTo::convert(
+                RvalueRef::<i32>::bind((*__tmp_6.upgrade().deref()).0.as_pointer()),
+                __this
             ));
-            object!(__second, u64, |__this| Conversions::convert(
-                __this,
-                overload::Arg::rvalue((*__tmp_6.upgrade().deref()).1.as_pointer())
+            object!(__second, u64, |__this| ConvertibleTo::convert(
+                RvalueRef::<i32>::bind((*__tmp_6.upgrade().deref()).1.as_pointer()),
+                __this
             ));
             MoveAssignable::move_assign(
                 (*p.borrow()).0.as_pointer(),
@@ -261,9 +261,9 @@ pub fn size_t_in_rules_3() {
         while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
             let __i = __v.borrow().len();
             __v.borrow_mut().push(ZeroInitialization::zero_init());
-            Conversions::construct(
+            ConstructibleFrom::construct(
                 __v.as_pointer().decay().offset(__i),
-                &[overload::Arg::const_lvalue(__it.borrow().iter_deref())],
+                (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
             );
             __it.borrow_mut().iter_inc();
         }

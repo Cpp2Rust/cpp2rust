@@ -21,40 +21,30 @@ pub static mut dtorCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy)]
-#[constructor(value(i32))]
-#[conversion_function(bool, const_lvalue_ref, explicit)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, value(i32))]
+#[conversion_function(conversion_function_3, bool, const_lvalue_ref, explicit)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)>
-    for p2_condition_variable_created_each_iteration_ConvertsToBool
-{
-    unsafe fn constructor(this: *mut Self, (mut value,): (i32,)) {
+impl p2_condition_variable_created_each_iteration_ConvertsToBool {
+    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
-}
-impl ConvertibleToUnsafe<p2_condition_variable_created_each_iteration_ConvertsToBool> for i32 {}
-impl DestructibleUnsafe for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    unsafe fn destroy(this: *mut Self) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
-    }
-}
-impl
-    ConversionFunctionUnsafe<
-        bool,
-        LvalueRefUnsafe<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
-    > for p2_condition_variable_created_each_iteration_ConvertsToBool
-{
-    unsafe fn conversion_function(
+    pub unsafe fn conversion_function_3(
         this: LvalueRefUnsafe<Const<p2_condition_variable_created_each_iteration_ConvertsToBool>>,
-        to: *mut bool,
+        __return: *mut bool,
     ) {
         let this =
             this.as_ptr() as *mut p2_condition_variable_created_each_iteration_ConvertsToBool;
-        to.write((((*this).value) != (0)));
+        __return.write((((*this).value) != (0)));
         return;
+    }
+}
+impl DestructibleUnsafe for p2_condition_variable_created_each_iteration_ConvertsToBool {
+    unsafe fn destroy(this: *mut Self) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
     }
 }
 pub unsafe fn test_2() {
@@ -63,13 +53,11 @@ pub unsafe fn test_2() {
     'loop_: loop {
         object_unsafe!(
             condition,
-            p2_condition_variable_created_each_iteration_ConvertsToBool,
-            (i32,),
-            (remaining,)
+            p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
         if !({
-            let mut __v: bool = false;
-            p2_condition_variable_created_each_iteration_ConvertsToBool::conversion_function(<LvalueRefUnsafe<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>>::bind(& mut condition ), &raw mut __v);
+            let mut __v: bool = ZeroInitializationUnsafe::zero_init();
+            p2_condition_variable_created_each_iteration_ConvertsToBool::conversion_function_3(<LvalueRefUnsafe<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>>::bind(& mut condition ), &raw mut __v);
             __v
         }) {
             break;
@@ -101,37 +89,29 @@ pub static mut dtorCount_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 )]
 #[memberwise(copy_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy)]
-#[constructor(value(i32))]
-#[conversion_function(bool, const_lvalue_ref, explicit)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, value(i32))]
+#[conversion_function(conversion_function_3, bool, const_lvalue_ref, explicit)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for p2_continue_destroys_condition_variable_ConvertsToBool {
-    unsafe fn constructor(this: *mut Self, (mut value,): (i32,)) {
+impl p2_continue_destroys_condition_variable_ConvertsToBool {
+    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)).prefix_inc();
     }
+    pub unsafe fn conversion_function_3(
+        this: LvalueRefUnsafe<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
+        __return: *mut bool,
+    ) {
+        let this = this.as_ptr() as *mut p2_continue_destroys_condition_variable_ConvertsToBool;
+        __return.write((((*this).value) != (0)));
+        return;
+    }
 }
-impl ConvertibleToUnsafe<p2_continue_destroys_condition_variable_ConvertsToBool> for i32 {}
 impl DestructibleUnsafe for p2_continue_destroys_condition_variable_ConvertsToBool {
     unsafe fn destroy(this: *mut Self) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)).prefix_inc();
-    }
-}
-impl
-    ConversionFunctionUnsafe<
-        bool,
-        LvalueRefUnsafe<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
-    > for p2_continue_destroys_condition_variable_ConvertsToBool
-{
-    unsafe fn conversion_function(
-        this: LvalueRefUnsafe<Const<p2_continue_destroys_condition_variable_ConvertsToBool>>,
-        to: *mut bool,
-    ) {
-        let this = this.as_ptr() as *mut p2_continue_destroys_condition_variable_ConvertsToBool;
-        to.write((((*this).value) != (0)));
-        return;
     }
 }
 pub unsafe fn test_5() {
@@ -141,13 +121,11 @@ pub unsafe fn test_5() {
     'loop_: loop {
         object_unsafe!(
             condition,
-            p2_continue_destroys_condition_variable_ConvertsToBool,
-            (i32,),
-            (remaining,)
+            p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );
         if !({
-            let mut __v: bool = false;
-            p2_continue_destroys_condition_variable_ConvertsToBool::conversion_function(<LvalueRefUnsafe<Const<p2_continue_destroys_condition_variable_ConvertsToBool >>>::bind(& mut condition ), &raw mut __v);
+            let mut __v: bool = ZeroInitializationUnsafe::zero_init();
+            p2_continue_destroys_condition_variable_ConvertsToBool::conversion_function_3(<LvalueRefUnsafe<Const<p2_continue_destroys_condition_variable_ConvertsToBool >>>::bind(& mut condition ), &raw mut __v);
             __v
         }) {
             break;

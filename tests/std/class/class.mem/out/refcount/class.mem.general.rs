@@ -25,7 +25,7 @@ pub const anon_2_reserve: anon_2 = 30;
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     #[offset(0)]
@@ -43,9 +43,7 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
     pub fn minimum(this: Ptr<Self>) -> i32 {
         return 2;
     }
-}
-impl ConstructibleFrom<()> for p7_1_function_body_names_later_member_HasLaterMembers {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, stock).write(9);
     }
 }
@@ -57,7 +55,7 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
 pub fn test_3() {
     object!(
         object,
-        p7_1_function_body_names_later_member_HasLaterMembers
+        p7_1_function_body_names_later_member_HasLaterMembers::constructor_1()
     );
     assert!(
         (({
@@ -84,7 +82,7 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     #[offset(0)]
@@ -97,9 +95,7 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         };
         return this.with(|__s| __s.total);
     }
-}
-impl ConstructibleFrom<()> for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, total).write(1);
     }
 }
@@ -111,7 +107,7 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
 pub fn test_6() {
     object!(
         object,
-        p7_2_default_argument_names_later_member_HasLaterStaticStep
+        p7_2_default_argument_names_later_member_HasLaterStaticStep::constructor_1()
     );
     assert!(
         (({

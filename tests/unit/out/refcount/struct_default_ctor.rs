@@ -17,7 +17,7 @@ use std::rc::{Rc, Weak};
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -25,8 +25,8 @@ pub struct S {
     #[offset(4)]
     pub b: bool,
 }
-impl ConstructibleFrom<()> for S {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl S {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, a).write(11);
         field!(this, b).write(true);
     }
@@ -35,8 +35,8 @@ impl Default for S {
     fn default() -> Self {
         {
             {
-                let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-                <S as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+                let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                S::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -60,10 +60,11 @@ pub struct Declared {
     #[offset(0)]
     pub v: i32,
 }
+impl Declared {}
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]
@@ -71,11 +72,11 @@ pub struct Holder {
     #[array_len(2)]
     pub items: Box<[S]>,
 }
-impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Holder {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, items).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
-            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            <S as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+            let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            S::constructor_1(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })));
     }
@@ -103,14 +104,14 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct FromStatic {
     #[offset(0)]
     pub v: i32,
 }
-impl ConstructibleFrom<()> for FromStatic {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl FromStatic {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(kInit_0.with(|rc| *rc.borrow()));
     }
 }
@@ -130,7 +131,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut d: Ptr<Declared> = Ptr::<Declared>::null();
     assert!((d).is_null());
-    object!(s, S);
+    object!(s, S::constructor_1());
     assert!(({ (*s.borrow()).a } == 11));
     assert!((({ (*s.borrow()).b } as i32) == (true as i32)));
     let mut h: Ptr<Holder> = Ptr::alloc_array(
@@ -149,7 +150,7 @@ fn main_0() -> i32 {
     fs.delete();
     return 0;
 }
-impl ConstructibleFrom<()> for Declared {
+impl Constructor<()> for Declared {
     fn constructor(this: Ptr<Self>, _: ()) {
         unreachable!("Declared::default_constructor is never defined")
     }

@@ -47,20 +47,14 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: Option<unsafe fn(bool) -> u64>,
 }
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Option<unsafe fn(bool) -> u64>>>,)>
-    for HashHolder_unsigned_long__ptr__bool__
-{
-    unsafe fn constructor(
+impl HashHolder_unsigned_long__ptr__bool__ {
+    pub unsafe fn constructor_1(
         this: *mut Self,
-        (h,): (LvalueRefUnsafe<Const<Option<unsafe fn(bool) -> u64>>>,),
+        h: LvalueRefUnsafe<Const<Option<unsafe fn(bool) -> u64>>>,
     ) {
         let h = (h.as_ptr() as *const Option<unsafe fn(bool) -> u64>);
         (&raw mut (*this).h).write((*h));
     }
-}
-impl ConvertibleToUnsafe<HashHolder_unsigned_long__ptr__bool__>
-    for LvalueRefUnsafe<Const<Option<unsafe fn(bool) -> u64>>>
-{
 }
 pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn add_to_total_8(mut x: i32) {
@@ -109,9 +103,10 @@ unsafe fn main_0() -> i32 {
             Option<unsafe fn(bool) -> usize>,
             Option<unsafe fn(bool) -> u64>,
         >(Some(identity_hash_6));
-        <HashHolder_unsigned_long__ptr__bool__ as ConstructibleFromUnsafe<(
-            LvalueRefUnsafe<Const<Option<unsafe fn(bool) -> u64>>>,
-        )>>::constructor(hh, (LvalueRefUnsafe::bind(&mut __tmp_0),))
+        HashHolder_unsigned_long__ptr__bool__::constructor_1(
+            hh,
+            LvalueRefUnsafe::bind(&mut __tmp_0),
+        )
     });
     assert!(((unsafe { (hh.h).unwrap()(true,) }) == (1_u64)));
     let mut handler: Option<unsafe fn(i32)> = Some(add_to_total_8);

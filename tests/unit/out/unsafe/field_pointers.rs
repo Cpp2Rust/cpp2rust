@@ -54,7 +54,7 @@ pub struct Header {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct Outer {
     pub x: i32,
     pub inner: Inner,
@@ -76,9 +76,7 @@ impl Outer {
             (*this).v.push_moved(&mut __tmp_0)
         };
     }
-}
-impl ConstructibleFromUnsafe<()> for Outer {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).x).write(0_i32);
         (&raw mut (*this).inner).write(<Inner>::default());
         (&raw mut (*this).items).write([<Inner>::default(); 3]);

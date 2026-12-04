@@ -35,12 +35,12 @@ pub type Empty = bool;
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct HoldsEmpty {
     pub e: Empty,
 }
-impl ConstructibleFromUnsafe<()> for HoldsEmpty {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl HoldsEmpty {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).e).write(false);
     }
 }
@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
     let mut sc: Scoped = Scoped_NEG;
     assert!(((sc as i32) == (-2_i32)));
     assert!((((Scoped_POS as i8) as i32) == (2)));
-    object_unsafe!(he, HoldsEmpty);
+    object_unsafe!(he, HoldsEmpty::constructor_1());
     assert!(!(he.e));
     let mut ev: Empty = false;
     assert!(((ev as i32) == (he.e as i32)));

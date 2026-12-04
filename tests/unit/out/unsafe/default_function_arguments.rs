@@ -23,20 +23,19 @@ pub unsafe fn baz_1(mut a: *mut i32, mut b: *mut i32) -> bool {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct Bar {
     pub v: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for Bar {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl Bar {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
 }
-impl ConvertibleToUnsafe<Bar> for i32 {}
-impl ConstructibleFromUnsafe<()> for Bar {
+impl ConstructorUnsafe<()> for Bar {
     unsafe fn constructor(this: *mut Self, _: ()) {
         unsafe {
-            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(this, (1,));
+            Bar::constructor_1(this, 1);
         }
     }
 }
@@ -44,8 +43,8 @@ impl Default for Bar {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: Bar = <Bar>::zero_init();
-                <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
+                let mut __v: Bar = ZeroInitializationUnsafe::zero_init();
+                Bar::constructor_1(&raw mut __v, 1);
                 __v
             }
         }
@@ -63,8 +62,8 @@ pub unsafe fn by_ref_5(b: *const Bar) -> i32 {
 }
 pub static mut global_bar_6: std::cell::LazyCell<Bar> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: Bar = <Bar>::zero_init();
-        <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (9,));
+        let mut __v: Bar = ZeroInitializationUnsafe::zero_init();
+        Bar::constructor_1(&raw mut __v, 9);
         __v
     }
 });
@@ -90,12 +89,12 @@ pub unsafe fn first_9(r: *mut [i32; 3]) -> i32 {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(explicit, value(i32))]
+#[constructor(constructor_1, explicit, value(i32))]
 pub struct Holder_int_ {
     pub v: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for Holder_int_ {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl Holder_int_ {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
 }
@@ -121,13 +120,13 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (true as i32))
     );
-    object_unsafe!(b, Bar, (i32,), (1,));
+    object_unsafe!(b, Bar::constructor_1(1));
     assert!(((b.v) == (1)));
     {
-        let mut __tmp_0: Bar = <Bar>::zero_init();
+        let mut __tmp_0: Bar = ZeroInitializationUnsafe::zero_init();
         assert!(
             (((*{
-                <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __tmp_0, (2,));
+                Bar::constructor_1(&raw mut __tmp_0, 2);
                 &mut __tmp_0
             })
             .v) == (2))
@@ -135,18 +134,18 @@ unsafe fn main_0() -> i32 {
     };
     let mut arr: [Bar; 3] = [
         {
-            let mut __v: Bar = <Bar>::zero_init();
-            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
+            let mut __v: Bar = ZeroInitializationUnsafe::zero_init();
+            Bar::constructor_1(&raw mut __v, 1);
             __v
         },
         {
-            let mut __v: Bar = <Bar>::zero_init();
-            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
+            let mut __v: Bar = ZeroInitializationUnsafe::zero_init();
+            Bar::constructor_1(&raw mut __v, 1);
             __v
         },
         {
-            let mut __v: Bar = <Bar>::zero_init();
-            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (1,));
+            let mut __v: Bar = ZeroInitializationUnsafe::zero_init();
+            Bar::constructor_1(&raw mut __v, 1);
             __v
         },
     ];
@@ -158,15 +157,15 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2)) == (1)));
     assert!(
         ((unsafe {
-            let mut _b: Bar = <Bar>::zero_init();
-            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut _b, (7,));
+            let mut _b: Bar = ZeroInitializationUnsafe::zero_init();
+            Bar::constructor_1(&raw mut _b, 7);
             by_ref_5(&mut _b)
         }) == (7))
     );
     assert!(
         ((unsafe {
-            let mut _b: Bar = <Bar>::zero_init();
-            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut _b, (3,));
+            let mut _b: Bar = ZeroInitializationUnsafe::zero_init();
+            Bar::constructor_1(&raw mut _b, 3);
             by_ref_5(&mut _b)
         }) == (3))
     );
@@ -177,12 +176,12 @@ unsafe fn main_0() -> i32 {
     );
     assert!(
         ((unsafe {
-            let mut _b: Bar = <Bar>::zero_init();
-            <Bar as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut _b, (4,));
+            let mut _b: Bar = ZeroInitializationUnsafe::zero_init();
+            Bar::constructor_1(&raw mut _b, 4);
             by_global_ref_7(&mut _b)
         }) == (4))
     );
-    object_unsafe!(h, Holder_int_, (i32,), (4,));
+    object_unsafe!(h, Holder_int_::constructor_1(4));
     assert!(((h.v) == (4)));
     assert!(((unsafe { shifted_8(3, -1_i32,) }) == (2)));
     assert!(((unsafe { shifted_8(3, 4,) }) == (7)));

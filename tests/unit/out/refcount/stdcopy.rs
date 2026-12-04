@@ -20,18 +20,17 @@ use std::rc::{Rc, Weak};
     Conversions,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(4)]
 pub struct Degrees {
     #[offset(0)]
     pub value: i32,
 }
-impl ConstructibleFrom<(i32,)> for Degrees {
-    fn constructor(this: Ptr<Self>, (mut v,): (i32,)) {
+impl Degrees {
+    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, value).write(v);
     }
 }
-impl ConvertibleTo<Degrees> for i32 {}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -45,9 +44,9 @@ fn main_0() -> i32 {
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = output.decay();
         while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
-            object!(__value, i32, |__this| Conversions::convert(
-                __this,
-                overload::Arg::lvalue(__first.borrow().iter_deref())
+            object!(__value, i32, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
+                __this
             ));
             MoveAssignable::move_assign(
                 __out.iter_deref(),
@@ -68,9 +67,9 @@ fn main_0() -> i32 {
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = widened.decay().begin();
         while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
-            object!(__value, i64, |__this| Conversions::convert(
-                __this,
-                overload::Arg::lvalue(__first.borrow().iter_deref())
+            object!(__value, i64, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
+                __this
             ));
             MoveAssignable::move_assign(
                 __out.iter_deref(),
@@ -85,9 +84,9 @@ fn main_0() -> i32 {
         ({ (*widened.borrow())[0_usize] } == 1_i64) && ({ (*widened.borrow())[2_usize] } == 3_i64)
     );
     let constructed: Value<Vec<Degrees>> = Rc::new(RefCell::new({
-        let __tmp_1: Value<Degrees> = Rc::new(RefCell::new(<Degrees>::zero_init()));
+        let __tmp_1: Value<Degrees> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         match ({
-            <Degrees as ConstructibleFrom<(i32,)>>::constructor(__tmp_1.as_pointer(), (0,));
+            Degrees::constructor_1(__tmp_1.as_pointer(), 0);
             __tmp_1.as_pointer()
         },)
         {
@@ -101,9 +100,9 @@ fn main_0() -> i32 {
         let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(input.decay().offset((3) as isize)));
         let mut __out = constructed.decay().begin();
         while <Ptr<i32>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
-            object!(__value, Degrees, |__this| Conversions::convert(
-                __this,
-                overload::Arg::lvalue(__first.borrow().iter_deref())
+            object!(__value, Degrees, |__this| ConvertibleTo::convert(
+                LvalueRef::<i32>::bind(__first.borrow().iter_deref()),
+                __this
             ));
             MoveAssignable::move_assign(
                 __out.iter_deref(),
@@ -129,9 +128,9 @@ fn main_0() -> i32 {
         let __last: Value<Ptr<i64>> = Rc::new(RefCell::new(wide.decay().offset((2) as isize)));
         let mut __out = floating.decay().begin();
         while <Ptr<i64>>::not_equal(__first.as_pointer(), __last.as_pointer()) {
-            object!(__value, f64, |__this| Conversions::convert(
-                __this,
-                overload::Arg::lvalue(__first.borrow().iter_deref())
+            object!(__value, f64, |__this| ConvertibleTo::convert(
+                LvalueRef::<i64>::bind(__first.borrow().iter_deref()),
+                __this
             ));
             MoveAssignable::move_assign(
                 __out.iter_deref(),

@@ -104,7 +104,7 @@ impl Default for Grid {
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(32)]
 pub struct Bag {
     #[offset(0)]
@@ -113,8 +113,8 @@ pub struct Bag {
     #[byte_size(24)]
     pub items: Vec<i32>,
 }
-impl ConstructibleFrom<()> for Bag {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Bag {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(0_i32);
         field!(this, items).write(Vec::new());
     }
@@ -388,7 +388,7 @@ pub fn nested_5() {
     assert!(({ ((*m.borrow())[(1) as usize][(1) as usize] == 42) }));
     assert!(({ (pm).clone() } == { (m.decay().offset(1).decay().offset(1)) }));
     assert!(({ (pm).clone() } < { (m.decay().offset(2).decay().offset(0)) }));
-    object!(b, Bag);
+    object!(b, Bag::constructor_1());
     if 4_usize > (*b.borrow()).items.capacity() as usize {
         let len_0 = (*b.borrow()).items.len();
         (*b.borrow_mut())

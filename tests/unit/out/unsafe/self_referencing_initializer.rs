@@ -49,13 +49,13 @@ pub struct node {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct node_with_defaults {
     pub next: *mut node_with_defaults,
     pub value: i32,
 }
-impl ConstructibleFromUnsafe<()> for node_with_defaults {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl node_with_defaults {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).next).write(std::ptr::null_mut());
         (&raw mut (*this).value).write(3);
     }

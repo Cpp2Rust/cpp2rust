@@ -26,8 +26,8 @@ pub fn inc_2(x: Ptr<i32>) {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32), value(i32))]
+#[conversions(copy, move, default = constructor_1)]
+#[constructor(constructor_2, value(i32), value(i32))]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -35,14 +35,12 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-impl ConstructibleFrom<()> for Point {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Point {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(0);
         field!(this, y).write(0);
     }
-}
-impl ConstructibleFrom<(i32, i32)> for Point {
-    fn constructor(this: Ptr<Self>, (mut x, mut y): (i32, i32)) {
+    pub fn constructor_2(this: Ptr<Self>, mut x: i32, mut y: i32) {
         field!(this, x).write(x);
         field!(this, y).write(y);
     }
@@ -51,8 +49,8 @@ impl Default for Point {
     fn default() -> Self {
         {
             {
-                let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                <Point as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ());
+                let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Point::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -702,17 +700,17 @@ fn main_0() -> i32 {
             .as_pointer(),)
             {
                 (__tmp_58,) => {
-                    object!(__first, i32, |__this| Conversions::construct(
+                    object!(__first, i32, |__this| ConstructibleFrom::construct(
                         __this,
-                        &[overload::Arg::rvalue(
+                        (RvalueRef::<i32>::bind(
                             (*__tmp_58.upgrade().deref()).0.as_pointer()
-                        )]
+                        ),)
                     ));
-                    object!(__second, i32, |__this| Conversions::construct(
+                    object!(__second, i32, |__this| ConstructibleFrom::construct(
                         __this,
-                        &[overload::Arg::rvalue(
+                        (RvalueRef::<i32>::bind(
                             (*__tmp_58.upgrade().deref()).1.as_pointer()
-                        )]
+                        ),)
                     ));
                     (
                         Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -829,8 +827,8 @@ fn main_0() -> i32 {
             (
                 Rc::new(RefCell::new(copy_constructed(key1.as_pointer().clone()))),
                 Rc::new(RefCell::new({
-                    let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                    <Point as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (3, 4));
+                    let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Point::constructor_2(__v.as_pointer(), 3, 4);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })),
             )
@@ -876,8 +874,8 @@ fn main_0() -> i32 {
             (
                 Rc::new(RefCell::new(({ (*key8.borrow()) }))),
                 Rc::new(RefCell::new({
-                    let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                    <Point as ConstructibleFrom<(i32, i32)>>::constructor(__v.as_pointer(), (5, 6));
+                    let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Point::constructor_2(__v.as_pointer(), 5, 6);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })),
             )

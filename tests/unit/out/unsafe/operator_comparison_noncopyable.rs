@@ -16,16 +16,15 @@ pub unsafe fn operator_lt_0(x: *const S, y: *const S) -> bool {
 #[memberwise(move_constructor)]
 #[derive(ConversionsUnsafe)]
 #[conversions(move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct S {
     data_: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for S {
-    unsafe fn constructor(this: *mut Self, (mut data,): (i32,)) {
+impl S {
+    pub unsafe fn constructor_1(this: *mut Self, mut data: i32) {
         (&raw mut (*this).data_).write(data);
     }
 }
-impl ConvertibleToUnsafe<S> for i32 {}
 impl std::cmp::Ord for S {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         unsafe {
@@ -59,9 +58,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, S, (i32,), (1,));
-    object_unsafe!(b, S, (i32,), (2,));
-    object_unsafe!(c, S, (i32,), (1,));
+    object_unsafe!(a, S::constructor_1(1));
+    object_unsafe!(b, S::constructor_1(2));
+    object_unsafe!(c, S::constructor_1(1));
     assert!(
         (unsafe {
             let _x: *const S = &a;

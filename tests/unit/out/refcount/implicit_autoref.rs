@@ -21,15 +21,15 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(Conversions)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(24)]
 pub struct Holder {
     #[offset(0)]
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl ConstructibleFrom<()> for Holder {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Holder {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(Vec::new());
     }
 }
@@ -53,7 +53,7 @@ fn main_0() -> i32 {
     let mut p: Ptr<Vec<i32>> = (v.as_pointer());
     let mut a: i32 = (index!(p, 0_usize).read());
     index!(p, 1_usize).write(30);
-    object!(h, Holder);
+    object!(h, Holder::constructor_1());
     ({
         let __tmp_2: Value<i32> = Rc::new(RefCell::new(40));
         MoveConstructible::push_moved(

@@ -63,21 +63,19 @@ impl Graph {
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
 )]
-#[conversions(copy, move)]
-#[constructor(explicit, value(Ptr< i32 > ))]
+#[conversions(copy, move, default = constructor_1)]
+#[constructor(constructor_2, explicit, value(Ptr< i32 > ))]
 #[byte_size(8)]
 pub struct Partial {
     #[offset(0)]
     #[byte_size(8)]
     pub p: Ptr<i32>,
 }
-impl ConstructibleFrom<()> for Partial {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl Partial {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, p).write(Ptr::<i32>::null());
     }
-}
-impl ConstructibleFrom<(Ptr<i32>,)> for Partial {
-    fn constructor(this: Ptr<Self>, (mut q,): (Ptr<i32>,)) {
+    pub fn constructor_2(this: Ptr<Self>, mut q: Ptr<i32>) {
         field!(this, p).write((q).clone());
     }
 }
@@ -106,6 +104,7 @@ impl Default for Partial {
 #[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Declared {}
+impl Declared {}
 #[derive(
     Clone,
     Record,
@@ -137,11 +136,11 @@ fn main_0() -> i32 {
         adj: Ptr::<Ptr<GraphNode>>::null(),
     };
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
-    object!(it, Partial, (Ptr<i32>,), (arr.decay(),));
+    object!(it, Partial::constructor_2(arr.decay()));
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
     }
-    object!(def, Partial);
+    object!(def, Partial::constructor_1());
     if !(({ (*def.borrow()).p.clone() }).is_null()) {
         return 1;
     }

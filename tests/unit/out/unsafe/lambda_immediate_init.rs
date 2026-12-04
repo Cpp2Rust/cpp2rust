@@ -19,13 +19,13 @@ pub unsafe fn pick_0(mut x: i32) -> i32 {
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct S {
     pub j: i32,
     pub k: i32,
 }
-impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl S {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).j).write(10);
         (&raw mut (*this).k).write(
             ((unsafe {
@@ -98,7 +98,7 @@ unsafe fn main_0() -> i32 {
         }) == (237))
     );
     assert!(((unsafe { pick_0(1,) }) == (1)));
-    object_unsafe!(s, S);
+    object_unsafe!(s, S::constructor_1());
     assert!(((s.k) == (4)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_1)) == (10)));
     let mut a: i32 = 2;

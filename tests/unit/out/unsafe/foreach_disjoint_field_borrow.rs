@@ -20,13 +20,13 @@ use std::rc::Rc;
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
 #[derive(ConversionsUnsafe)]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct S {
     pub v: Vec<i32>,
     pub a: i32,
 }
-impl ConstructibleFromUnsafe<()> for S {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl S {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).v).write(Vec::new());
         (&raw mut (*this).a).write(0_i32);
     }
@@ -38,7 +38,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(s, S);
+    object_unsafe!(s, S::constructor_1());
     {
         let mut __tmp_0: i32 = 1;
         s.v.push_moved(&mut __tmp_0)

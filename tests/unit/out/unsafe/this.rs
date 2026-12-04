@@ -19,14 +19,34 @@ use std::rc::Rc;
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
-#[constructor(value(i32 ), value(*mut S ))]
-#[constructor(value(i32 ), value(*const S ))]
+#[constructor(constructor_1, value(i32))]
+#[constructor(constructor_2, value(i32 ), value(*mut S ))]
+#[constructor(constructor_3, value(i32 ), value(*const S ))]
 pub struct S {
     pub a_: i32,
     pub self__: *mut S,
 }
 impl S {
+    pub unsafe fn constructor_1(this: *mut Self, mut a: i32) {
+        (&raw mut (*this).a_).write(a);
+        (&raw mut (*this).self__).write(std::ptr::null_mut());
+    }
+    pub unsafe fn constructor_2(this: *mut Self, mut a: i32, mut other: *mut S) {
+        (&raw mut (*this).a_).write(a);
+        (&raw mut (*this).self__).write(std::ptr::null_mut());
+        if ((this) == (other)) {
+            (*this).self__ = std::ptr::null_mut();
+        } else {
+            (*this).self__ = other;
+        }
+    }
+    pub unsafe fn constructor_3(this: *mut Self, mut a: i32, mut other: *const S) {
+        (&raw mut (*this).a_).write(a);
+        (&raw mut (*this).self__).write(std::ptr::null_mut());
+        if (((this).cast_const()) == (other)) {
+            (*this).self__ = std::ptr::null_mut();
+        }
+    }
     pub unsafe fn returns_this_reference(this: *mut Self) -> *mut S {
         return &mut (*this);
     }
@@ -68,8 +88,8 @@ impl S {
     }
     pub unsafe fn reset(this: *mut Self) {
         (*this) = {
-            let mut __v: S = <S>::zero_init();
-            <S as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (0,));
+            let mut __v: S = ZeroInitializationUnsafe::zero_init();
+            S::constructor_1(&raw mut __v, 0);
             __v
         };
     }
@@ -90,33 +110,6 @@ impl S {
         return true;
     }
 }
-impl ConstructibleFromUnsafe<(i32,)> for S {
-    unsafe fn constructor(this: *mut Self, (mut a,): (i32,)) {
-        (&raw mut (*this).a_).write(a);
-        (&raw mut (*this).self__).write(std::ptr::null_mut());
-    }
-}
-impl ConvertibleToUnsafe<S> for i32 {}
-impl ConstructibleFromUnsafe<(i32, *mut S)> for S {
-    unsafe fn constructor(this: *mut Self, (mut a, mut other): (i32, *mut S)) {
-        (&raw mut (*this).a_).write(a);
-        (&raw mut (*this).self__).write(std::ptr::null_mut());
-        if ((this) == (other)) {
-            (*this).self__ = std::ptr::null_mut();
-        } else {
-            (*this).self__ = other;
-        }
-    }
-}
-impl ConstructibleFromUnsafe<(i32, *const S)> for S {
-    unsafe fn constructor(this: *mut Self, (mut a, mut other): (i32, *const S)) {
-        (&raw mut (*this).a_).write(a);
-        (&raw mut (*this).self__).write(std::ptr::null_mut());
-        if (((this).cast_const()) == (other)) {
-            (*this).self__ = std::ptr::null_mut();
-        }
-    }
-}
 pub unsafe fn bump_0(mut p: *mut S) {
     (*p).a_.postfix_inc();
 }
@@ -133,17 +126,16 @@ pub unsafe fn bump_0(mut p: *mut S) {
     ConversionsUnsafe,
 )]
 #[conversions(copy, move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 pub struct D {
     pub a_: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for D {
-    unsafe fn constructor(this: *mut Self, (mut a,): (i32,)) {
+impl D {
+    pub unsafe fn constructor_1(this: *mut Self, mut a: i32) {
         (&raw mut (*this).a_).write(a);
         (*this).a_ *= 2;
     }
 }
-impl ConvertibleToUnsafe<D> for i32 {}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -151,7 +143,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(s, S, (i32,), (1,));
+    object_unsafe!(s, S::constructor_1(1));
     let ref_: *mut S = (unsafe { S::returns_this_reference(&raw mut s) });
     (*ref_).a_.postfix_inc();
     assert!(((s.a_) == (2)));
@@ -171,11 +163,11 @@ unsafe fn main_0() -> i32 {
     assert!(((s.a_) == (8)));
     (unsafe { S::bump_me(&raw mut s) });
     assert!(((s.a_) == (9)));
-    object_unsafe!(d, D, (i32,), (3,));
+    object_unsafe!(d, D::constructor_1(3));
     assert!(((d.a_) == (6)));
     let cr: *const S = (unsafe { S::cref(&raw const s) });
     assert!((((*cr).a_) == (9)));
-    object_unsafe!(t, S, (i32,), (0,));
+    object_unsafe!(t, S::constructor_1(0));
     assert!(
         (unsafe {
             let _o: *const S = (&mut s as *mut S).cast_const();
@@ -185,7 +177,7 @@ unsafe fn main_0() -> i32 {
     assert!(!(unsafe { S::is(&raw const s, (&mut t as *mut S).cast_const(),) }));
     let mut p: *mut S = {
         let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
-        <S as ConstructibleFromUnsafe<(i32,)>>::constructor(__p, (1,));
+        S::constructor_1(__p, 1);
         __p
     };
     let mut q: *mut S = (unsafe { S::returns_this_pointer(&raw mut (*p)) });
@@ -199,7 +191,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut h: *mut S = {
         let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
-        <S as ConstructibleFromUnsafe<(i32,)>>::constructor(__p, (5,));
+        S::constructor_1(__p, 5);
         __p
     };
     (unsafe { S::destroy(&raw mut (*h)) });
@@ -220,21 +212,21 @@ unsafe fn main_0() -> i32 {
         }) as i32)
             == (false as i32))
     );
-    object_unsafe!(other, S, (i32,), (22,));
+    object_unsafe!(other, S::constructor_1(22));
     assert!(
         (((unsafe { S::copy_if_different(&raw mut s, (&mut other as *mut S),) }) as i32)
             == (true as i32))
     );
     assert!(((s.a_) == (other.a_)));
     assert!(((s.self__) == (other.self__)));
-    object_unsafe!(u, S, (i32, *mut S,), (1, (&mut s as *mut S),));
+    object_unsafe!(u, S::constructor_2(1, (&mut s as *mut S)));
     assert!(((u.self__) == (&mut s as *mut S)));
     let s_const: S = {
-        let mut __v: S = <S>::zero_init();
-        <S as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut __v, (100,));
+        let mut __v: S = ZeroInitializationUnsafe::zero_init();
+        S::constructor_1(&raw mut __v, 100);
         __v
     };
-    object_unsafe!(u1, S, (i32, *const S,), (1, (&s_const as *const S),));
+    object_unsafe!(u1, S::constructor_3(1, (&s_const as *const S)));
     assert!((u1.self__).is_null());
     return 0;
 }

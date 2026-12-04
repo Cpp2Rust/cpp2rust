@@ -30,12 +30,12 @@ pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_con
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     pub id: i32,
 }
-impl ConstructibleFromUnsafe<()> for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).id).write(0);
     }
 }

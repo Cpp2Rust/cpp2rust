@@ -13,33 +13,26 @@ pub const Overload_kRvalueOverload: Overload = 2;
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, Default, ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
-#[constructor(value(i32))]
+#[conversions(copy = constructor_2, move = constructor_3)]
+#[constructor(constructor_1, value(i32))]
 pub struct Tracked {
     pub v: i32,
     pub copies: i32,
     pub moves: i32,
 }
-impl ConstructibleFromUnsafe<(i32,)> for Tracked {
-    unsafe fn constructor(this: *mut Self, (mut v,): (i32,)) {
+impl Tracked {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
         (&raw mut (*this).copies).write(0);
         (&raw mut (*this).moves).write(0);
     }
-}
-impl ConvertibleToUnsafe<Tracked> for i32 {}
-impl ConstructibleFromUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for Tracked {
-    unsafe fn constructor(this: *mut Self, (o,): (LvalueRefUnsafe<Const<Tracked>>,)) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Tracked>>) {
         let o = (o.as_ptr() as *const Tracked);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((((*o).copies) + (1)));
         (&raw mut (*this).moves).write((*o).moves);
     }
-}
-impl CopyConstructibleUnsafe for Tracked {}
-impl ConvertibleToUnsafe<Tracked> for LvalueRefUnsafe<Const<Tracked>> {}
-impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Tracked {
-    unsafe fn constructor(this: *mut Self, (o,): (RvalueRefUnsafe<Tracked>,)) {
+    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRefUnsafe<Tracked>) {
         let o = (o.as_ptr() as *mut Tracked);
         (&raw mut (*this).v).write((*o).v);
         (&raw mut (*this).copies).write((*o).copies);
@@ -47,8 +40,6 @@ impl ConstructibleFromUnsafe<(RvalueRefUnsafe<Self>,)> for Tracked {
         (*o).v = 0;
     }
 }
-impl MoveConstructibleUnsafe for Tracked {}
-impl ConvertibleToUnsafe<Tracked> for RvalueRefUnsafe<Tracked> {}
 pub unsafe fn chosen_overload_0(_a0: *const Tracked) -> Overload {
     return Overload_kLvalueOverload;
 }
@@ -78,37 +69,37 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, Tracked, (i32,), (3,));
+    object_unsafe!(a, Tracked::constructor_1(3));
     assert!(
         (((unsafe { forward_by_decltype_2(&mut a,) }) as i32) == (Overload_kLvalueOverload as i32))
     );
     assert!(((a.v) == (3)));
     assert!(
         (((unsafe {
-            let mut _x: Tracked = <Tracked>::zero_init();
-            <Tracked as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut _x, (4,));
+            let mut _x: Tracked = ZeroInitializationUnsafe::zero_init();
+            Tracked::constructor_1(&raw mut _x, 4);
             forward_by_decltype_3(&mut _x)
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    object_unsafe!(b, Tracked, (i32,), (5,));
+    object_unsafe!(b, Tracked::constructor_1(5));
     assert!(
         (((unsafe { forward_abbreviated_4(&mut b,) }) as i32) == (Overload_kLvalueOverload as i32))
     );
     assert!(((b.v) == (5)));
     assert!(
         (((unsafe {
-            let mut _x: Tracked = <Tracked>::zero_init();
-            <Tracked as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut _x, (6,));
+            let mut _x: Tracked = ZeroInitializationUnsafe::zero_init();
+            Tracked::constructor_1(&raw mut _x, 6);
             forward_abbreviated_5(&mut _x)
         }) as i32)
             == (Overload_kRvalueOverload as i32))
     );
-    object_unsafe!(c, Tracked, (i32,), (7,));
+    object_unsafe!(c, Tracked::constructor_1(7));
     assert!(
         ((unsafe {
-            let mut _args_1: Tracked = <Tracked>::zero_init();
-            <Tracked as ConstructibleFromUnsafe<(i32,)>>::constructor(&raw mut _args_1, (8,));
+            let mut _args_1: Tracked = ZeroInitializationUnsafe::zero_init();
+            Tracked::constructor_1(&raw mut _args_1, 8);
             forward_abbreviated_pack_6(&mut c, &mut _args_1)
         }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
     );

@@ -414,7 +414,7 @@ pub fn test_21() {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     #[offset(0)]
@@ -422,8 +422,8 @@ pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     #[offset(4)]
     pub five: i32,
 }
-impl ConstructibleFrom<()> for p9_1_2_zero_then_default_initialized_WithDefaultMember {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl p9_1_2_zero_then_default_initialized_WithDefaultMember {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, zeroed).write(0_i32);
         field!(this, five).write(5);
     }
@@ -449,14 +449,14 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     #[offset(0)]
     pub untouched: i32,
 }
-impl ConstructibleFrom<()> for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, untouched).write(0_i32);
     }
 }
@@ -465,10 +465,10 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
         {
             {
                 let __v: Value<p9_1_2_zero_then_default_initialized_LeavesMemberAlone> =
-                    Rc::new(RefCell::new(
-                        <p9_1_2_zero_then_default_initialized_LeavesMemberAlone>::zero_init(),
-                    ));
-                <p9_1_2_zero_then_default_initialized_LeavesMemberAlone as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ()) ;
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                p9_1_2_zero_then_default_initialized_LeavesMemberAlone::constructor_1(
+                    __v.as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -486,7 +486,7 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     Default,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     #[offset(0)]
@@ -495,22 +495,24 @@ pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     #[byte_size(4)]
     pub member: p9_1_2_zero_then_default_initialized_LeavesMemberAlone,
 }
-impl ConstructibleFrom<()> for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, number).write(0_i32);
-        <p9_1_2_zero_then_default_initialized_LeavesMemberAlone as ConstructibleFrom<()>>::constructor(field_ptr!(this, member), ()) ;
+        p9_1_2_zero_then_default_initialized_LeavesMemberAlone::constructor_1(field_ptr!(
+            this, member
+        ));
     }
 }
 pub fn test_22() {
     object!(
         value,
-        p9_1_2_zero_then_default_initialized_WithDefaultMember
+        p9_1_2_zero_then_default_initialized_WithDefaultMember::constructor_1()
     );
     assert!(({ (*value.borrow()).zeroed } == 0));
     assert!(({ (*value.borrow()).five } == 5));
     let mut heap: Ptr<p9_1_2_zero_then_default_initialized_WithDefaultMember> = {
         let __p = Ptr::alloc(<p9_1_2_zero_then_default_initialized_WithDefaultMember>::zero_init());
-        <p9_1_2_zero_then_default_initialized_WithDefaultMember as ConstructibleFrom<()>>::constructor(__p.clone(), ()) ;
+        p9_1_2_zero_then_default_initialized_WithDefaultMember::constructor_1(__p.clone());
         __p
     };
     assert!((heap.with(|__s| __s.zeroed) == 0));
@@ -518,14 +520,14 @@ pub fn test_22() {
     heap.delete();
     object!(
         holder,
-        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone
+        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone::constructor_1()
     );
     assert!(({ (*holder.borrow()).number } == 0));
     assert!(({ (*holder.borrow()).member.untouched } == 0));
     let mut heap_holder: Ptr<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone> = {
         let __p =
             Ptr::alloc(<p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone>::zero_init());
-        <p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone as ConstructibleFrom<()>>::constructor(__p.clone(), ()) ;
+        p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone::constructor_1(__p.clone());
         __p
     };
     assert!((heap_holder.with(|__s| __s.number) == 0));

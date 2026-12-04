@@ -15,18 +15,17 @@ pub fn operator_lt_0(x: Ptr<S>, y: Ptr<S>) -> bool {
 #[memberwise(move_constructor)]
 #[derive(Conversions)]
 #[conversions(move)]
-#[constructor(value(i32))]
+#[constructor(constructor_1, value(i32))]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     data_: i32,
 }
-impl ConstructibleFrom<(i32,)> for S {
-    fn constructor(this: Ptr<Self>, (mut data,): (i32,)) {
+impl S {
+    pub fn constructor_1(this: Ptr<Self>, mut data: i32) {
         field!(this, data_).write(data);
     }
 }
-impl ConvertibleTo<S> for i32 {}
 impl CppLess for S {
     fn less(x: Ptr<Self>, y: Ptr<Self>) -> bool {
         operator_lt_0(x.clone(), y.clone())
@@ -37,9 +36,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(a, S, (i32,), (1,));
-    object!(b, S, (i32,), (2,));
-    object!(c, S, (i32,), (1,));
+    object!(a, S::constructor_1(1));
+    object!(b, S::constructor_1(2));
+    object!(c, S::constructor_1(1));
     assert!(({ WeaklyEqualityComparableWith::equal(a.as_pointer(), c.as_pointer(),) }));
     assert!(({ operator_lt_0(a.as_pointer(), b.as_pointer(),) }));
     assert!(!({ operator_lt_0(b.as_pointer(), a.as_pointer(),) }));

@@ -88,15 +88,15 @@ pub const anon_4_above: anon_4 = 14;
 #[derive(
     Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(8)]
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     #[offset(0)]
     #[byte_size(8)]
     pub name: Ptr<i8>,
 }
-impl ConstructibleFrom<()> for p9_func_declared_before_function_body_RecordsConstructorName {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl p9_func_declared_before_function_body_RecordsConstructorName {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
         assert!(
             (this.with(|__s| __s.name.clone())
@@ -109,10 +109,10 @@ impl Default for p9_func_declared_before_function_body_RecordsConstructorName {
         {
             {
                 let __v: Value<p9_func_declared_before_function_body_RecordsConstructorName> =
-                    Rc::new(RefCell::new(
-                        <p9_func_declared_before_function_body_RecordsConstructorName>::zero_init(),
-                    ));
-                <p9_func_declared_before_function_body_RecordsConstructorName as ConstructibleFrom<()>>::constructor(__v.as_pointer(), ()) ;
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                p9_func_declared_before_function_body_RecordsConstructorName::constructor_1(
+                    __v.as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -142,7 +142,7 @@ pub fn test_6() {
     assert!((({ plain_function_5() }) == ({ plain_function_5() })));
     object!(
         object,
-        p9_func_declared_before_function_body_RecordsConstructorName
+        p9_func_declared_before_function_body_RecordsConstructorName::constructor_1()
     );
     assert!(
         ({

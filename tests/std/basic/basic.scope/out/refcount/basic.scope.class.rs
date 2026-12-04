@@ -20,7 +20,7 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct p1_member_hides_namespace_variable_HasBalance {
     #[offset(0)]
@@ -37,9 +37,7 @@ impl p1_member_hides_namespace_variable_HasBalance {
         balance_0.with(|rc| *rc.borrow_mut() += amount);
         return balance_0.with(|rc| *rc.borrow());
     }
-}
-impl ConstructibleFrom<()> for p1_member_hides_namespace_variable_HasBalance {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, balance).write(7);
     }
 }
@@ -49,7 +47,10 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
     }
 }
 pub fn test_1() {
-    object!(object, p1_member_hides_namespace_variable_HasBalance);
+    object!(
+        object,
+        p1_member_hides_namespace_variable_HasBalance::constructor_1()
+    );
     assert!(
         (({ p1_member_hides_namespace_variable_HasBalance::deposit(object.as_pointer(), 3,) })
             == 10)
@@ -78,14 +79,14 @@ thread_local!(
     TriviallyCopyable,
     Conversions,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 #[byte_size(4)]
 pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     #[offset(0)]
     pub held: i32,
 }
-impl ConstructibleFrom<()> for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    fn constructor(this: Ptr<Self>, _: ()) {
+impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, held).write(1);
     }
 }
@@ -113,7 +114,7 @@ pub fn test_5() {
     assert!((total_4.with(|rc| *rc.borrow()) == 7));
     object!(
         object,
-        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal
+        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::constructor_1()
     );
     assert!(
         (({

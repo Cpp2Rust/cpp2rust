@@ -20,7 +20,7 @@ use std::rc::{Rc, Weak};
 )]
 #[memberwise(copy_assign)]
 #[derive(Conversions)]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     #[offset(0)]
@@ -43,7 +43,7 @@ impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     Copyable,
     Conversions,
 )]
-#[conversions(copy)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     #[offset(0)]
@@ -123,7 +123,7 @@ impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     }
 }
 #[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Conversions)]
-#[conversions(move)]
+#[conversions(move = constructor_2)]
 #[byte_size(8)]
 pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     #[offset(0)]
@@ -132,28 +132,20 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     #[offset(4)]
     pub moves: i32,
 }
-impl ConstructibleFrom<(FnPtr<fn(i32) -> i32>,)> for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    fn constructor(this: Ptr<Self>, (f,): (FnPtr<fn(i32) -> i32>,)) {
+impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
+    pub fn constructor_1(this: Ptr<Self>, f: FnPtr<fn(i32) -> i32>) {
         let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
         field!(this, f).write((*f.borrow()).copy_from());
         field!(this, moves).write(0);
     }
-}
-impl ConvertibleTo<Moving__lambda_at_lambda_as_field_cpp_64_12__> for FnPtr<fn(i32) -> i32> {}
-impl ConstructibleFrom<(RvalueRef<Self>,)> for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    fn constructor(
+    pub fn constructor_2(
         this: Ptr<Self>,
-        (o,): (RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__>,),
+        o: RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__>,
     ) {
         let o = o.as_pointer();
         field!(this, f).write((*o.upgrade().deref()).f.move_from());
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
     }
-}
-impl MoveConstructible for Moving__lambda_at_lambda_as_field_cpp_64_12__ {}
-impl ConvertibleTo<Moving__lambda_at_lambda_as_field_cpp_64_12__>
-    for RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__>
-{
 }
 impl Default for Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     fn default() -> Self {
@@ -273,18 +265,19 @@ fn main_0() -> i32 {
     assert!(({ (({ (*ww.borrow()).call(2,) }) == 202) }));
     object!(
         m,
-        Moving__lambda_at_lambda_as_field_cpp_64_12__,
-        (FnPtr<fn(i32) -> i32>,),
-        (FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
-            {
-                return (x * 2);
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_1(FnPtr::<fn(i32) -> i32>::new(
+            |mut x: i32| -> i32 {
+                {
+                    return (x * 2);
+                }
             }
-        }),)
+        ))
     );
     object!(
         m2,
-        Moving__lambda_at_lambda_as_field_cpp_64_12__,
-        RvalueRef::bind(m.as_pointer())
+        Moving__lambda_at_lambda_as_field_cpp_64_12__::constructor_2(RvalueRef::bind(
+            m.as_pointer()
+        ))
     );
     assert!(({ (({ (*m2.borrow()).f.call(3,) }) == 6) }));
     assert!(({ (*m2.borrow()).moves } == 1));

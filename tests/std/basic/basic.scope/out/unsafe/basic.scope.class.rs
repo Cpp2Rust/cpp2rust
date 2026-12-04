@@ -17,7 +17,7 @@ pub static mut balance_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct p1_member_hides_namespace_variable_HasBalance {
     pub balance: i32,
 }
@@ -30,9 +30,7 @@ impl p1_member_hides_namespace_variable_HasBalance {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0)) += amount;
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0));
     }
-}
-impl ConstructibleFromUnsafe<()> for p1_member_hides_namespace_variable_HasBalance {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).balance).write(7);
     }
 }
@@ -42,7 +40,10 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
     }
 }
 pub unsafe fn test_1() {
-    object_unsafe!(object, p1_member_hides_namespace_variable_HasBalance);
+    object_unsafe!(
+        object,
+        p1_member_hides_namespace_variable_HasBalance::constructor_1()
+    );
     assert!(
         ((unsafe { p1_member_hides_namespace_variable_HasBalance::deposit(&raw mut object, 3,) })
             == (10))
@@ -68,12 +69,12 @@ pub static mut initial_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     TriviallyCopyableUnsafe,
     ConversionsUnsafe,
 )]
-#[conversions(copy, move)]
+#[conversions(copy, move, default = constructor_1)]
 pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub held: i32,
 }
-impl ConstructibleFromUnsafe<()> for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).held).write(1);
     }
 }
@@ -98,7 +99,7 @@ pub unsafe fn test_5() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_4)) == (7)));
     object_unsafe!(
         object,
-        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal
+        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::constructor_1()
     );
     assert!(
         ((unsafe {

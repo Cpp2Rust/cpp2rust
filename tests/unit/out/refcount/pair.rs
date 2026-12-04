@@ -31,17 +31,17 @@ fn main_0() -> i32 {
         .as_pointer(),)
         {
             (__tmp_0,) => {
-                object!(__first, f64, |__this| Conversions::construct(
+                object!(__first, f64, |__this| ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::rvalue(
+                    (RvalueRef::<i32>::bind(
                         (*__tmp_0.upgrade().deref()).0.as_pointer()
-                    )]
+                    ),)
                 ));
-                object!(__second, i32, |__this| Conversions::construct(
+                object!(__second, i32, |__this| ConstructibleFrom::construct(
                     __this,
-                    &[overload::Arg::rvalue(
+                    (RvalueRef::<i32>::bind(
                         (*__tmp_0.upgrade().deref()).1.as_pointer()
-                    )]
+                    ),)
                 ));
                 (
                     Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
@@ -70,13 +70,13 @@ fn main_0() -> i32 {
         .as_pointer(),
     ) {
         (__tmp_1, __tmp_2) => {
-            object!(__first, Ptr<i32>, |__this| Conversions::convert(
-                __this,
-                overload::Arg::rvalue((*__tmp_2.upgrade().deref()).0.as_pointer())
+            object!(__first, Ptr<i32>, |__this| ConvertibleTo::convert(
+                RvalueRef::<Ptr<i32>>::bind((*__tmp_2.upgrade().deref()).0.as_pointer()),
+                __this
             ));
-            object!(__second, u64, |__this| Conversions::convert(
-                __this,
-                overload::Arg::rvalue((*__tmp_2.upgrade().deref()).1.as_pointer())
+            object!(__second, u64, |__this| ConvertibleTo::convert(
+                RvalueRef::<u32>::bind((*__tmp_2.upgrade().deref()).1.as_pointer()),
+                __this
             ));
             MoveAssignable::move_assign(
                 (*__tmp_1.upgrade().deref()).0.as_pointer(),
@@ -154,13 +154,13 @@ fn main_0() -> i32 {
     )));
     let mut pw: Ptr<i64> = ((*w.borrow()).0.as_pointer());
     {
-        object!(__first, i64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::const_lvalue((*narrow.borrow()).0.as_pointer())
+        object!(__first, i64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind((*narrow.borrow()).0.as_pointer()),
+            __this
         ));
-        object!(__second, i64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::const_lvalue((*narrow.borrow()).1.as_pointer())
+        object!(__second, i64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind((*narrow.borrow()).1.as_pointer()),
+            __this
         ));
         MoveAssignable::move_assign(
             (*w.borrow()).0.as_pointer(),
@@ -177,13 +177,13 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(6)),
     )));
     {
-        object!(__first, i64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::rvalue((*m.borrow()).0.as_pointer())
+        object!(__first, i64, |__this| ConvertibleTo::convert(
+            RvalueRef::<i32>::bind((*m.borrow()).0.as_pointer()),
+            __this
         ));
-        object!(__second, i64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::rvalue((*m.borrow()).1.as_pointer())
+        object!(__second, i64, |__this| ConvertibleTo::convert(
+            RvalueRef::<i32>::bind((*m.borrow()).1.as_pointer()),
+            __this
         ));
         MoveAssignable::move_assign(
             (*w.borrow()).0.as_pointer(),
@@ -216,13 +216,13 @@ fn main_0() -> i32 {
     .borrow_mut()) = 8;
     assert!(({ ((*(*d.borrow()).0.borrow()) == 8) && ((*(*d.borrow()).1.borrow()) == 4) }));
     (*(*{
-        object!(__first, i64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::const_lvalue((*narrow.borrow()).0.as_pointer())
+        object!(__first, i64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind((*narrow.borrow()).0.as_pointer()),
+            __this
         ));
-        object!(__second, i64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::const_lvalue((*narrow.borrow()).1.as_pointer())
+        object!(__second, i64, |__this| ConvertibleTo::convert(
+            LvalueRef::<Const<i32>>::bind((*narrow.borrow()).1.as_pointer()),
+            __this
         ));
         MoveAssignable::move_assign(
             (*w.borrow()).0.as_pointer(),
@@ -240,13 +240,13 @@ fn main_0() -> i32 {
     .borrow_mut()) = 9_i64;
     assert!(({ ((*(*w.borrow()).0.borrow()) == 3_i64) && ((*(*w.borrow()).1.borrow()) == 9_i64) }));
     (*(*{
-        object!(__first, i64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::rvalue((*narrow.borrow()).0.as_pointer())
+        object!(__first, i64, |__this| ConvertibleTo::convert(
+            RvalueRef::<i32>::bind((*narrow.borrow()).0.as_pointer()),
+            __this
         ));
-        object!(__second, i64, |__this| Conversions::convert(
-            __this,
-            overload::Arg::rvalue((*narrow.borrow()).1.as_pointer())
+        object!(__second, i64, |__this| ConvertibleTo::convert(
+            RvalueRef::<i32>::bind((*narrow.borrow()).1.as_pointer()),
+            __this
         ));
         MoveAssignable::move_assign(
             (*w.borrow()).0.as_pointer(),
