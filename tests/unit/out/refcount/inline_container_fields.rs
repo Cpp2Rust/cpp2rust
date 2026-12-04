@@ -213,7 +213,9 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<State> = Rc::new(RefCell::new(State {
         count: 0_i32,
-        grid: Box::new(std::array::from_fn::<_, 2, _>(|_| Default::default())),
+        grid: (0..2)
+            .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
+            .collect::<Box<[Box<[i32]>]>>(),
         arr: Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| 0_i32)),
         elems: Vec::new(),
         rows: Vec::new(),
@@ -355,7 +357,9 @@ fn main_0() -> i32 {
     );
     let assigned: Value<State> = Rc::new(RefCell::new(State {
         count: 0_i32,
-        grid: Box::new(std::array::from_fn::<_, 2, _>(|_| Default::default())),
+        grid: (0..2)
+            .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
+            .collect::<Box<[Box<[i32]>]>>(),
         arr: Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| 0_i32)),
         elems: Vec::new(),
         rows: Vec::new(),
