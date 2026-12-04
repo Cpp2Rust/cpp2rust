@@ -251,7 +251,7 @@ fn main_0() -> i32 {
                                                                             m.as_pointer(),
                                                                             &key.as_pointer(),
                                                                             || {
-                                                                                (Rc::new(RefCell::new(copy_constructed(key .as_pointer() .clone()))), Rc::new(RefCell::new((__tmp_2.read()) )))
+                                                                                ( Rc::new(RefCell::new(copy_constructed(key .as_pointer() .clone()))), Rc::new(RefCell::new((__tmp_2.read()) )), )
                                                                             },
                                                                         );
                                                                     (
@@ -277,7 +277,7 @@ fn main_0() -> i32 {
                                                                             m.as_pointer(),
                                                                             &key.as_pointer(),
                                                                             || {
-                                                                                (Rc::new(RefCell::new(copy_constructed(key .as_pointer() .clone()))), Rc::new(RefCell::new((__tmp_4.read()) )))
+                                                                                ( Rc::new(RefCell::new(copy_constructed(key .as_pointer() .clone()))), Rc::new(RefCell::new((__tmp_4.read()) )), )
                                                                             },
                                                                         );
                                                                     (

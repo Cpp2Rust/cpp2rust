@@ -162,8 +162,6 @@ pub fn test_strftime_5() {
         ({
             let mut __tmp_4 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
-            // jiff formats UTF-8, so the bytes of the format that are not UTF-8 are
-            // copied.
             let __text = match __dt {
                 Ok(__d) => {
                     Ptr::<i8>::from_string_literal(b"%Y-%m-%d %H:%M:%S").with_c_bytes(|__fmt| {
@@ -193,8 +191,6 @@ pub fn test_strftime_5() {
         ({
             let mut __tmp_5 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
-            // jiff formats UTF-8, so the bytes of the format that are not UTF-8 are
-            // copied.
             let __text = match __dt {
                 Ok(__d) => {
                     Ptr::<i8>::from_string_literal(b"%a, %d %b %Y %T").with_c_bytes(|__fmt| {
@@ -224,8 +220,6 @@ pub fn test_strftime_5() {
         ({
             let mut __tmp_6 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
-            // jiff formats UTF-8, so the bytes of the format that are not UTF-8 are
-            // copied.
             let __text = match __dt {
                 Ok(__d) => Ptr::<i8>::from_string_literal(b"day %j 100%%").with_c_bytes(|__fmt| {
                     __fmt
@@ -253,8 +247,6 @@ pub fn test_strftime_5() {
         ({
             let mut __tmp_7 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
-            // jiff formats UTF-8, so the bytes of the format that are not UTF-8 are
-            // copied.
             let __text = match __dt {
                 Ok(__d) => Ptr::<i8>::from_string_literal(b"%e").with_c_bytes(|__fmt| {
                     __fmt
@@ -282,8 +274,6 @@ pub fn test_strftime_5() {
         ({
             let mut __tmp_8 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
-            // jiff formats UTF-8, so the bytes of the format that are not UTF-8 are
-            // copied.
             let __text = match __dt {
                 Ok(__d) => {
                     Ptr::<i8>::from_string_literal(b"\xff%Y\xc3\xa9").with_c_bytes(|__fmt| {
@@ -331,8 +321,6 @@ pub fn test_strftime_5() {
         ({
             let mut __tmp_9 = { small.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
-            // jiff formats UTF-8, so the bytes of the format that are not UTF-8 are
-            // copied.
             let __text = match __dt {
                 Ok(__d) => Ptr::<i8>::from_string_literal(b"%Y-%m-%d").with_c_bytes(|__fmt| {
                     __fmt

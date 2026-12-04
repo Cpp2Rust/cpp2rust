@@ -63,7 +63,6 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_2 = { (buf.decay()).to_any() };
             if libc::AF_INET == libc::AF_INET {
-                // The address is ASCII, so invalid UTF-8 is not an address.
                 match Ptr::<i8>::from_string_literal(b"1.2.3.4").with_c_bytes(|__s| {
                     str::from_utf8(__s).ok()?.parse::<std::net::Ipv4Addr>().ok()
                 }) {
@@ -105,7 +104,6 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_3 = { (buf.decay()).to_any() };
             if libc::AF_INET == libc::AF_INET {
-                // The address is ASCII, so invalid UTF-8 is not an address.
                 match Ptr::<i8>::from_string_literal(b"999.1.1.1").with_c_bytes(|__s| {
                     str::from_utf8(__s).ok()?.parse::<std::net::Ipv4Addr>().ok()
                 }) {
@@ -139,7 +137,6 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_4 = { (buf.decay()).to_any() };
             if libc::AF_INET == libc::AF_INET {
-                // The address is ASCII, so invalid UTF-8 is not an address.
                 match Ptr::<i8>::from_string_literal(b"not an ip").with_c_bytes(|__s| {
                     str::from_utf8(__s).ok()?.parse::<std::net::Ipv4Addr>().ok()
                 }) {
@@ -173,7 +170,6 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_5 = { (buf.decay()).to_any() };
             if libc::AF_INET6 == libc::AF_INET {
-                // The address is ASCII, so invalid UTF-8 is not an address.
                 match Ptr::<i8>::from_string_literal(b"::1").with_c_bytes(|__s| {
                     str::from_utf8(__s).ok()?.parse::<std::net::Ipv4Addr>().ok()
                 }) {
@@ -213,7 +209,6 @@ fn main_0() -> i32 {
         ({
             let mut __tmp_6 = { (buf.decay()).to_any() };
             if libc::AF_INET6 == libc::AF_INET {
-                // The address is ASCII, so invalid UTF-8 is not an address.
                 match Ptr::<i8>::from_string_literal(b"2001:db8::5").with_c_bytes(|__s| {
                     str::from_utf8(__s).ok()?.parse::<std::net::Ipv4Addr>().ok()
                 }) {

@@ -52,8 +52,6 @@ pub fn test_ipv4_literal_0() {
                     __addrs.push(::std::net::IpAddr::V4(::std::net::Ipv4Addr::UNSPECIFIED));
                 }
             } else {
-                // A host name that is not UTF-8 is not found, as the resolver takes a
-                // str.
                 match Ptr::<i8>::from_string_literal(b"127.0.0.1")
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
@@ -199,8 +197,6 @@ pub fn test_ipv6_literal_1() {
                     __addrs.push(::std::net::IpAddr::V4(::std::net::Ipv4Addr::UNSPECIFIED));
                 }
             } else {
-                // A host name that is not UTF-8 is not found, as the resolver takes a
-                // str.
                 match Ptr::<i8>::from_string_literal(b"::1")
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
@@ -338,8 +334,6 @@ pub fn test_null_hints_2() {
                     __addrs.push(::std::net::IpAddr::V4(::std::net::Ipv4Addr::UNSPECIFIED));
                 }
             } else {
-                // A host name that is not UTF-8 is not found, as the resolver takes a
-                // str.
                 match Ptr::<i8>::from_string_literal(b"127.0.0.1")
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
