@@ -25,7 +25,9 @@ pub fn strlen_1(mut s: Ptr<i8>) -> i32 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct Row {
     #[offset(0)]

@@ -20,14 +20,17 @@ use std::rc::{Rc, Weak};
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Inner {
     #[offset(0)]
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
-impl DefaultConstructible for Inner {
-    fn default_constructor(this: Ptr<Self>) {
+impl Inner {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, values).write(Vec::new());
     }
 }
@@ -44,6 +47,9 @@ impl DefaultConstructible for Inner {
     Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(56)]
 pub struct Outer {
     #[offset(0)]
@@ -57,10 +63,10 @@ pub struct Outer {
     #[array_len(8)]
     pub name: Box<[i8]>,
 }
-impl DefaultConstructible for Outer {
-    fn default_constructor(this: Ptr<Self>) {
+impl Outer {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, values).write(Vec::new());
-        DefaultConstructible::default_constructor(field_ptr!(this, inner));
+        Inner::constructor_1(field_ptr!(this, inner));
         field!(this, name).write((0..8).map(|_| 0_i8).collect::<Box<[i8]>>());
     }
 }
@@ -103,7 +109,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let mut member: i32 = {
-        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         ({
             sum_1(
                 (match {
@@ -116,7 +122,7 @@ fn main_0() -> i32 {
         })
     };
     let mut nested: i32 = {
-        let __tmp_3: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        let __tmp_3: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         ({
             sum_1(
                 (match {
@@ -129,7 +135,7 @@ fn main_0() -> i32 {
         })
     };
     let mut element: i32 = {
-        let __tmp_6: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        let __tmp_6: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         (match (
             (match {
                 ({ make_0(Ptr::clone(&__tmp_6.as_pointer()), calls.as_pointer()) });
@@ -149,7 +155,7 @@ fn main_0() -> i32 {
         .read())
     };
     let mut length: usize = {
-        let __tmp_9: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        let __tmp_9: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         (match {
             ({ make_0(Ptr::clone(&__tmp_9.as_pointer()), calls.as_pointer()) });
             __tmp_9.as_pointer()

@@ -89,7 +89,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct P_4 {
     #[offset(0)]

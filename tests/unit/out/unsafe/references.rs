@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,
@@ -32,7 +34,9 @@ pub struct Pair {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Nested {
     pub p: Pair,
 }

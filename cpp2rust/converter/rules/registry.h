@@ -47,9 +47,6 @@ std::string InitAliasName(Model model, const std::string &name);
 clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
                                unsigned n);
 
-clang::QualType GetConversionSourceType(clang::ASTContext &ctx,
-                                        const clang::Expr *expr, unsigned to);
-
 bool HasExprRule(const clang::FunctionDecl *decl);
 bool IsLibcPassthrough(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ReturnsPointer(clang::ASTContext &ctx, const clang::Expr *expr);

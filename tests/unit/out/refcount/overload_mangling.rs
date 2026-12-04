@@ -30,7 +30,9 @@ pub fn twice_2(mut n: i32) -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Access_S_ {}
 impl Access_S_ {
@@ -58,7 +60,9 @@ impl Access_S_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -152,7 +156,9 @@ impl S {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Box_ {
     #[offset(0)]

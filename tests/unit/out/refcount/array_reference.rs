@@ -70,7 +70,9 @@ pub fn pick_10(s: Ptr<i8>) -> Ptr<i8> {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]

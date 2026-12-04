@@ -14,19 +14,20 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     #[offset(0)]
     pub amount: i32,
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub fn construct(this: Ptr<Self>, mut amount: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut amount: i32) {
         field!(this, amount).write((amount + 1));
         amount += 10;
         assert!((amount == 14));
@@ -39,7 +40,7 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
 pub fn test_0() {
     object!(
         object,
-        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter(4)
+        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
     assert!(({ (*object.borrow()).amount } == 5));
     assert!(

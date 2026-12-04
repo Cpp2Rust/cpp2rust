@@ -25,7 +25,9 @@ pub unsafe fn scaled_2(v: *const V, mut k: f64) -> f64 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct V {
     pub x: i32,
 }
@@ -42,7 +44,9 @@ pub unsafe fn get_3(w: *const W_int_) -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct W_int_ {
     pub x: i32,
 }
@@ -59,7 +63,9 @@ pub unsafe fn get_4(w: *const W_long_) -> i64 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct W_long_ {
     pub x: i64,
 }
@@ -73,7 +79,9 @@ pub struct W_long_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct D {
     pub x: i32,
 }

@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p4_reference_const_cast_Pair {
     pub x: i32,
 }

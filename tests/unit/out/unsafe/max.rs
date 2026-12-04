@@ -20,7 +20,6 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     MoveConstructibleUnsafe,
@@ -29,17 +28,18 @@ pub unsafe fn pick_3(mut i: i32) -> *mut i32 {
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, LvalueRefUnsafe<Const<Bag >>)]
 pub struct Bag {
     pub n: i32,
 }
 impl Bag {
-    pub unsafe fn construct(this: *mut Self, mut n: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut n: i32) {
         (&raw mut (*this).n).write(n);
     }
-}
-impl CopyConstructibleUnsafe for Bag {
-    unsafe fn copy_constructor(this: *mut Self, o: LvalueRefUnsafe<Const<Bag>>) {
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRefUnsafe<Const<Bag>>) {
         let o = (o.as_ptr() as *const Bag);
         (&raw mut (*this).n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
@@ -51,7 +51,7 @@ impl LessThanComparableUnsafe for Bag {
     }
 }
 pub unsafe fn make_4(__return: *mut Bag, mut n: i32) {
-    Bag::construct(__return, n);
+    Bag::constructor_1(__return, n);
     return;
 }
 pub fn main() {
@@ -165,8 +165,8 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) = 0;
     assert!(
         ({
-            let mut __tmp_5: Bag = <Bag>::zero_init();
-            let mut __tmp_7: Bag = <Bag>::zero_init();
+            let mut __tmp_5: Bag = ZeroInitializationUnsafe::zero_init();
+            let mut __tmp_7: Bag = ZeroInitializationUnsafe::zero_init();
             (((*match (
                 ({
                     (unsafe { make_4(&raw mut __tmp_5, 1) });
@@ -189,8 +189,8 @@ unsafe fn main_0() -> i32 {
             })
             .n) == (2))
         }) && ({
-            let mut __tmp_9: Bag = <Bag>::zero_init();
-            let mut __tmp_11: Bag = <Bag>::zero_init();
+            let mut __tmp_9: Bag = ZeroInitializationUnsafe::zero_init();
+            let mut __tmp_11: Bag = ZeroInitializationUnsafe::zero_init();
             (((*match (
                 ({
                     (unsafe { make_4(&raw mut __tmp_9, 1) });

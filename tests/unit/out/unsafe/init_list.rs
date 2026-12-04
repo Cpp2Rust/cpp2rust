@@ -17,13 +17,25 @@ pub unsafe fn f_0(mut list: Vec<i32>) {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Pair {
     pub a: i32,
     pub b: i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Holder {
     pub p: Pair,
 }
@@ -32,9 +44,7 @@ impl Holder {
         (*this).p = (*o);
         return &mut (*this);
     }
-}
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).p).write(Pair { a: 0, b: 0 });
     }
 }
@@ -51,12 +61,22 @@ pub unsafe fn sum_1(p: *const Pair) -> i32 {
     return (((*p).a) + ((*p).b));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Seven {
     pub v: i32,
 }
-impl DefaultConstructibleUnsafe for Seven {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Seven {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).v).write(7);
     }
 }
@@ -80,7 +100,7 @@ unsafe fn main_0() -> i32 {
     let mut vec_: Vec<i32> = Vec::from([1, 2, 3]);
     (unsafe { f_0(Vec::from([1, 2, 3, 4])) });
     let mut p: Pair = Pair { a: 1, b: 2 };
-    object_unsafe!(h, Holder);
+    object_unsafe!(h, Holder::constructor_1());
     (unsafe { Holder::operator_assign_1(&raw mut h, &mut p) });
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
     assert!(((unsafe { sum_1(&p,) }) == (3)));

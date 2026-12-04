@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut i32 {
@@ -45,7 +47,9 @@ impl TestAllocator_int_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
     pub unsafe fn allocate(this: *mut Self, mut n: usize) -> *mut f64 {
@@ -315,10 +319,14 @@ unsafe fn main_0() -> i32 {
     let mut src: [u32; 3] = [1_u32, 2_u32, 3_u32];
     let mut v9: Vec<u32> = {
         let mut __tmp_16 = { src.as_mut_ptr().offset((3) as isize) };
-        let mut __v = Vec::new();
+        let mut __v: Vec<u32> = Vec::new();
         let mut __it = src.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_16) {
-            __v.push((*__it.iter_deref()));
+            __v.push(ZeroInitializationUnsafe::zero_init());
+            ConstructibleFromUnsafe::construct(
+                __v.as_mut_ptr().add(__v.len() - 1),
+                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
+            );
             __it.iter_inc();
         }
         __v
@@ -330,10 +338,14 @@ unsafe fn main_0() -> i32 {
     );
     let mut v10: Vec<u64> = {
         let mut __tmp_17 = { src.as_mut_ptr().offset((3) as isize) };
-        let mut __v = Vec::new();
+        let mut __v: Vec<u64> = Vec::new();
         let mut __it = src.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_17) {
-            __v.push(((*__it.iter_deref()) as u64));
+            __v.push(ZeroInitializationUnsafe::zero_init());
+            ConstructibleFromUnsafe::construct(
+                __v.as_mut_ptr().add(__v.len() - 1),
+                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
+            );
             __it.iter_inc();
         }
         __v
@@ -345,10 +357,14 @@ unsafe fn main_0() -> i32 {
     );
     let mut v11: Vec<i32> = {
         let mut __tmp_18 = { src.as_mut_ptr().offset((3) as isize) };
-        let mut __v = Vec::new();
+        let mut __v: Vec<i32> = Vec::new();
         let mut __it = src.as_mut_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_18) {
-            __v.push(((*__it.iter_deref()) as i32));
+            __v.push(ZeroInitializationUnsafe::zero_init());
+            ConstructibleFromUnsafe::construct(
+                __v.as_mut_ptr().add(__v.len() - 1),
+                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
+            );
             __it.iter_inc();
         }
         __v
@@ -358,10 +374,14 @@ unsafe fn main_0() -> i32 {
     let src1: [u32; 3] = [1_u32, 2_u32, 3_u32];
     let mut v12: Vec<u32> = {
         let mut __tmp_19 = { src1.as_ptr().add(src1.len()) };
-        let mut __v = Vec::new();
+        let mut __v: Vec<u32> = Vec::new();
         let mut __it = src1.as_ptr();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_19) {
-            __v.push((*__it.iter_deref()));
+            __v.push(ZeroInitializationUnsafe::zero_init());
+            ConstructibleFromUnsafe::construct(
+                __v.as_mut_ptr().add(__v.len() - 1),
+                (LvalueRefUnsafe::<Const<u32>>::bind(__it.iter_deref()),),
+            );
             __it.iter_inc();
         }
         __v
@@ -376,10 +396,14 @@ unsafe fn main_0() -> i32 {
     let mut len: usize = 5_usize;
     let mut v13: Vec<u8> = {
         let mut __tmp_20 = { start.offset((len) as isize) };
-        let mut __v = Vec::new();
+        let mut __v: Vec<u8> = Vec::new();
         let mut __it = start;
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_20) {
-            __v.push((*__it.iter_deref()));
+            __v.push(ZeroInitializationUnsafe::zero_init());
+            ConstructibleFromUnsafe::construct(
+                __v.as_mut_ptr().add(__v.len() - 1),
+                (LvalueRefUnsafe::<Const<u8>>::bind(__it.iter_deref()),),
+            );
             __it.iter_inc();
         }
         __v

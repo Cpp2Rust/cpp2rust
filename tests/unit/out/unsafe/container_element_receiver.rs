@@ -21,6 +21,8 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Holder {
     pub ref_: *mut Vec<i32>,
     pub vec_: Vec<i32>,

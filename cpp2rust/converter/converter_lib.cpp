@@ -871,12 +871,12 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
                : nullptr;
   }
   const char *name = GetCopyOrMoveName(method);
+  auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
   if (!name || method->isDeleted() || method->isVirtual() ||
-      !CanUseCopyOrMoveName(method, name) ||
+      (!ctor && !CanUseCopyOrMoveName(method, name)) ||
       (!IsUserWrittenMember(method) && !IsTranslatedSpecialMember(method))) {
     return nullptr;
   }
-  auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
   if (!ctor && !method->getReturnType()->isLValueReferenceType()) {
     return nullptr;
   }
@@ -894,6 +894,18 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
     return is_copy ? &kCopyConstructible : &kMoveConstructible;
   }
   return is_copy ? &kCopyAssignable : &kMoveAssignable;
+}
+
+bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl) {
+  auto *ctor = clang::dyn_cast_or_null<clang::CXXConstructorDecl>(decl);
+  if (!ctor || ctor->isDeleted() || ctor->isVariadic() ||
+      ctor->getNumParams() == 0 || GetRecordTrait(ctor)) {
+    return false;
+  }
+  auto *record = ctor->getParent();
+  return IsUserDefinedDecl(record) && !record->isLambda() &&
+         !record->isAbstract() && !record->isDependentContext() &&
+         !record->isUnion();
 }
 
 const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl) {
@@ -1029,23 +1041,22 @@ bool MovesRuleArg(clang::Expr *expr, unsigned arg_idx, clang::Expr *arg,
   return moved && !clang::isa<clang::MaterializeTemporaryExpr>(arg);
 }
 
-static bool
-IsImplicitConvertingConstructor(const clang::CXXConstructorDecl *ctor) {
+static bool IsOneArgumentConstructor(const clang::CXXConstructorDecl *ctor) {
   return !ctor->isCopyOrMoveConstructor() && !ctor->isImplicit() &&
          !ctor->isDeleted() && ctor->hasBody() && ctor->getNumParams() == 1 &&
-         ctor->isConvertingConstructor(/*AllowExplicit=*/false);
+         ctor->isConvertingConstructor(/*AllowExplicit=*/true);
 }
 
 void ForEachConvertingConstructor(
     clang::CXXRecordDecl *decl,
     llvm::function_ref<void(clang::CXXConstructorDecl *)> fn) {
   for (auto *ctor : decl->ctors()) {
-    if (IsImplicitConvertingConstructor(ctor)) {
+    if (IsOneArgumentConstructor(ctor)) {
       fn(ctor);
     }
   }
   for (auto *ctor : GetTemplateInstantiatedCtors(decl)) {
-    if (IsImplicitConvertingConstructor(ctor)) {
+    if (IsOneArgumentConstructor(ctor)) {
       fn(ctor);
     }
   }
@@ -1485,6 +1496,103 @@ unsigned GetCtorIndex(clang::CXXConstructorDecl *ctor) {
     return vec.size();
   }
   return static_cast<unsigned>(std::distance(vec.begin(), it) + 1);
+}
+
+const RecordTrait *GetMethodTrait(const clang::FunctionDecl *decl) {
+  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(decl);
+  return method && !clang::isa<clang::CXXConstructorDecl>(method)
+             ? GetRecordTrait(method)
+             : nullptr;
+}
+
+bool IsReferenceToObject(clang::QualType type) {
+  if (!type->isReferenceType()) {
+    return false;
+  }
+  auto pointee = type->getPointeeType();
+  auto *record = pointee->getAsCXXRecordDecl();
+  return !pointee->isFunctionType() && !pointee->isArrayType() &&
+         !IsVaListType(pointee) && !(record && IsAbstractUserClass(record));
+}
+
+bool HasConversionsTable(clang::QualType type) {
+  if (IsVaListType(type.getNonReferenceType())) {
+    return false;
+  }
+  type = type.getNonReferenceType().getCanonicalType();
+  if (type->isArithmeticType() && !type->isEnumeralType()) {
+    return true;
+  }
+  if (type->isPointerType()) {
+    return HasConversionsTable(type->getPointeeType());
+  }
+  auto *record = type->getAsCXXRecordDecl();
+  return record && record->isCompleteDefinition() &&
+         IsUserDefinedDecl(record) && !record->isLambda() &&
+         !record->isAbstract() && !record->isUnion() &&
+         !record->isDependentContext();
+}
+
+bool UsesPointerMarker(clang::QualType type) {
+  return type->isPointerType() && HasConversionsTable(type) &&
+         !type->getPointeeType().isVolatileQualified();
+}
+
+bool IsTableConversionFunction(const clang::CXXConversionDecl *conversion) {
+  auto *record = conversion->getParent();
+  auto type = conversion->getConversionType();
+  return IsUserDefinedDecl(record) && !record->isLambda() &&
+         !record->isDependentContext() && !IsAbstractUserClass(record) &&
+         !conversion->isDeleted() && !conversion->isVirtual() &&
+         !type->isReferenceType() && HasConversionsTable(type) &&
+         !conversion->getMethodQualifiers().hasVolatile();
+}
+
+std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl) {
+  auto *ctor = clang::dyn_cast_or_null<clang::CXXConstructorDecl>(decl);
+  if (!ctor || IsDerivedCopyOrMove(ctor) ||
+      (!GetRecordTrait(ctor) && !IsConstructibleFromConstructor(ctor))) {
+    return std::nullopt;
+  }
+  if (ctor->getPrimaryTemplate()) {
+    return std::format(
+        "constructor_{}_{}", GetDeclaredCtorIndex(ctor),
+        GetCtorIndex(const_cast<clang::CXXConstructorDecl *>(ctor)));
+  }
+  return std::format("constructor_{}", GetDeclaredCtorIndex(ctor));
+}
+
+bool IsEmittedConstructor(clang::CXXConstructorDecl *ctor) {
+  return IsEmittableMethod(ctor) && IsConvertedConstructor(ctor) &&
+         !IsDerivedCopyOrMove(ctor) && ctor->isDefined();
+}
+
+unsigned GetDeclaredCtorIndex(const clang::CXXConstructorDecl *ctor) {
+  const clang::Decl *target = ctor->getCanonicalDecl();
+  if (auto *tmpl = ctor->getPrimaryTemplate()) {
+    target = tmpl->getCanonicalDecl();
+  }
+  unsigned declared = 0;
+  for (auto *decl : ctor->getParent()->decls()) {
+    if (decl->isImplicit()) {
+      continue;
+    }
+    auto *templated = decl;
+    if (auto *tmpl = clang::dyn_cast<clang::FunctionTemplateDecl>(decl)) {
+      templated = tmpl->getTemplatedDecl();
+    }
+    if (!clang::isa<clang::CXXConstructorDecl>(templated)) {
+      continue;
+    }
+    ++declared;
+    if (decl->getCanonicalDecl() == target) {
+      return declared;
+    }
+  }
+  if (ctor->isDefaultConstructor()) {
+    return declared + 1;
+  }
+  return declared + (ctor->isCopyConstructor() ? 2 : 3);
 }
 
 clang::CXXConstructorDecl *
@@ -3220,6 +3328,23 @@ const char *GetConstCastSuffix(clang::QualType to, clang::QualType from) {
     return nullptr;
   }
   return to.isConstQualified() ? ".cast_const()" : ".cast_mut()";
+}
+
+bool HasConstructor(const clang::CXXRecordDecl *decl, bool is_move) {
+  if (is_move ? decl->needsImplicitMoveConstructor()
+              : decl->needsImplicitCopyConstructor()) {
+    return is_move ? !decl->defaultedMoveConstructorIsDeleted()
+                   : !decl->defaultedCopyConstructorIsDeleted();
+  }
+  return llvm::any_of(decl->ctors(), [&](auto *ctor) {
+    if (ctor->isDeleted()) {
+      return false;
+    }
+    unsigned quals = 0;
+    return is_move ? ctor->isMoveConstructor()
+                   : ctor->isCopyConstructor(quals) &&
+                         (quals & clang::Qualifiers::Const);
+  });
 }
 
 } // namespace cpp2rust

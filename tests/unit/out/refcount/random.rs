@@ -15,7 +15,9 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(72)]
 pub struct Pair {
     #[offset(0)]
@@ -93,7 +95,9 @@ pub fn zero_0() -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct X1 {}
 pub fn foo_1(mut x1: i32, x2: Ptr<i32>, mut x3: Ptr<i32>, p2: Ptr<Pair>, mut p3: Ptr<Pair>) {}

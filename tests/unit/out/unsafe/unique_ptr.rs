@@ -16,6 +16,9 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct SafePointer {
     pub ptr: Option<Box<i32>>,
 }
@@ -27,9 +30,7 @@ impl SafePointer {
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
         .prefix_inc();
     }
-}
-impl DefaultConstructibleUnsafe for SafePointer {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).ptr).write(None);
     }
 }
@@ -43,7 +44,9 @@ impl DefaultConstructibleUnsafe for SafePointer {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Pair {
     pub x: i32,
     pub y: i32,

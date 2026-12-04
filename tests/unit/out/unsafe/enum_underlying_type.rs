@@ -26,12 +26,22 @@ pub const Scoped_NEG: Scoped = -2;
 pub const Scoped_POS: Scoped = 2;
 pub type Empty = bool;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct HoldsEmpty {
     pub e: Empty,
 }
-impl DefaultConstructibleUnsafe for HoldsEmpty {
-    unsafe fn default_constructor(this: *mut Self) {
+impl HoldsEmpty {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).e).write(false);
     }
 }
@@ -73,7 +83,7 @@ unsafe fn main_0() -> i32 {
     let mut sc: Scoped = Scoped_NEG;
     assert!(((sc as i32) == (-2_i32)));
     assert!((((Scoped_POS as i8) as i32) == (2)));
-    object_unsafe!(he, HoldsEmpty);
+    object_unsafe!(he, HoldsEmpty::constructor_1());
     assert!(!(he.e));
     let mut ev: Empty = false;
     assert!(((ev as i32) == (he.e as i32)));

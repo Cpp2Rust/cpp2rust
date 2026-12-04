@@ -25,6 +25,8 @@ thread_local!(
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -56,6 +58,8 @@ impl Destructible for S {
     Swappable,
 )]
 #[memberwise(move_assign, copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
@@ -89,19 +93,19 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         ({ make_2(Ptr::clone(&__v.as_pointer()), 1) });
     };
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 1));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     &({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         ({ make_2(Ptr::clone(&__v.as_pointer()), 2) });
     });
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 2));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     let mut x: i32 = {
-        let __tmp_0: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        let __tmp_0: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         {
             ({ make_2(Ptr::clone(&__tmp_0.as_pointer()), 3) });
             __tmp_0.as_pointer()
@@ -114,7 +118,7 @@ fn main_0() -> i32 {
     );
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        let __tmp_1: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        let __tmp_1: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         x = ({
             S::get({
                 ({ make_2(Ptr::clone(&__tmp_1.as_pointer()), 4) });
@@ -128,7 +132,7 @@ fn main_0() -> i32 {
     );
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        let __tmp_2: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        let __tmp_2: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         x = {
             ({ make_outer_3(Ptr::clone(&__tmp_2.as_pointer())) });
             __tmp_2.as_pointer()
@@ -144,7 +148,7 @@ fn main_0() -> i32 {
     assert!((x == 5) && (destroyed_0.with(|rc| *rc.borrow()) == 1));
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     x = ({
-        let _s: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        let _s: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         ({ make_2(Ptr::clone(&_s.as_pointer()), 6) });
         use_4(_s.as_pointer())
     });
@@ -165,7 +169,7 @@ fn main_0() -> i32 {
     x = {
         (if (x == 3) {
             {
-                let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+                let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 ({ make_2(Ptr::clone(&__v.as_pointer()), 9) });
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
@@ -180,7 +184,7 @@ fn main_0() -> i32 {
     );
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        let __tmp_3: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+        let __tmp_3: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         ({ make_2(Ptr::clone(&__tmp_3.as_pointer()), 11) });
         let r: Ptr<S> = __tmp_3.as_pointer();
         assert!((destroyed_0.with(|rc| *rc.borrow()) == 0) && (r.with(|__s| __s.v) == 11));
@@ -192,7 +196,7 @@ fn main_0() -> i32 {
         let _dtor_s =
             std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
         ({
-            let _arg0: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
+            let _arg0: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             ({ make_2(Ptr::clone(&_arg0.as_pointer()), 13) });
             assign!(s = _arg0)
         });

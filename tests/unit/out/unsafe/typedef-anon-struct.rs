@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Outer_RunInfo {
     pub block_idx: i32,
     pub num_extra_zero_runs: i32,
@@ -34,11 +36,14 @@ pub struct Outer_RunInfo {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Outer {
     pub runs: Vec<Outer_RunInfo>,
 }
-impl DefaultConstructibleUnsafe for Outer {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Outer {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).runs).write(Vec::new());
     }
 }
@@ -49,7 +54,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(o, Outer);
+    object_unsafe!(o, Outer::constructor_1());
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;

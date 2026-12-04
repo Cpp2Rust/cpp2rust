@@ -19,21 +19,23 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[conversion_function(to_bool, LvalueRef<Const<p2_condition_variable_created_each_iteration_ConvertsToBool >>, bool , explicit)]
 #[byte_size(4)]
 pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
-    pub fn construct(this: Ptr<Self>, mut value: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -52,7 +54,7 @@ pub fn test_2() {
     'loop_: loop {
         object!(
             condition,
-            p2_condition_variable_created_each_iteration_ConvertsToBool(remaining)
+            p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
         if !({
             p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(
@@ -84,21 +86,23 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i32, construct, value)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(constructor_1, i32)]
+#[conversion_function(to_bool, LvalueRef<Const<p2_continue_destroys_condition_variable_ConvertsToBool >>, bool , explicit)]
 #[byte_size(4)]
 pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     #[offset(0)]
     pub value: i32,
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
-    pub fn construct(this: Ptr<Self>, mut value: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, value).write(value);
         (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -118,7 +122,7 @@ pub fn test_5() {
     'loop_: loop {
         object!(
             condition,
-            p2_continue_destroys_condition_variable_ConvertsToBool(remaining)
+            p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );
         if !({
             p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(condition.as_pointer())

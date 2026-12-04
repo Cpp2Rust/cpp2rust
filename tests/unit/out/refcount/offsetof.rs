@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct Layout {
     #[offset(0)]
@@ -36,7 +38,9 @@ pub struct Layout {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(66)]
 pub struct Frame {
     #[offset(0)]

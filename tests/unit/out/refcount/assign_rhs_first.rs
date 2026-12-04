@@ -25,7 +25,9 @@ pub fn advance_1() -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]

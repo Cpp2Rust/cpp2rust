@@ -20,7 +20,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct table29_member_operator_Version {
     #[offset(0)]
@@ -179,7 +181,9 @@ pub fn test_1() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Weight {
     #[offset(0)]
@@ -206,7 +210,9 @@ impl LessThanComparable for table29_other_operator_shapes_Weight {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Height {
     #[offset(0)]
@@ -234,6 +240,8 @@ impl LessThanComparable for table29_other_operator_shapes_Height {
     PartiallyOrderedWith,
 )]
 #[three_way(table29_other_operator_shapes_Depth::operator_cmp)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Depth {
     #[offset(0)]
@@ -334,7 +342,9 @@ pub fn test_2() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct pairs_spec_p3_members_order_pairs_Rank {
     #[offset(0)]

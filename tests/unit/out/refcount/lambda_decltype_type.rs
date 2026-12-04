@@ -6,7 +6,11 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     #[offset(0)]
@@ -35,9 +39,7 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         array_elem!(this, items, i).write(v);
         field!(this, size).with_mut(|__v| __v.postfix_inc());
     }
-}
-impl DefaultConstructible for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, size).write(0);
         field!(this, cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
@@ -64,7 +66,11 @@ impl Default for Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     #[offset(0)]
@@ -93,9 +99,7 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
         array_elem!(this, items, i).write(v);
         field!(this, size).with_mut(|__v| __v.postfix_inc());
     }
-}
-impl DefaultConstructible for Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, size).write(0);
         field!(this, cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
@@ -135,14 +139,20 @@ fn main_0() -> i32 {
                 }
             },
         )));
-    object!(desc, Sorted__lambda_at_lambda_decltype_type_cpp_22_18__);
+    object!(
+        desc,
+        Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::constructor_1()
+    );
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(desc.as_pointer(), 2) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(desc.as_pointer(), 7) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(desc.as_pointer(), 4) });
     assert!(((array_elem!(desc.as_pointer(), items, 0).read()) == 7));
     assert!(((array_elem!(desc.as_pointer(), items, 1).read()) == 4));
     assert!(((array_elem!(desc.as_pointer(), items, 2).read()) == 2));
-    object!(asc, Sorted__lambda_at_lambda_decltype_type_cpp_19_23__);
+    object!(
+        asc,
+        Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::constructor_1()
+    );
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(asc.as_pointer(), 2) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(asc.as_pointer(), 7) });
     ({ Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(asc.as_pointer(), 4) });

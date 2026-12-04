@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p6_2_zero_initialized_padding_Padded {
     #[offset(0)]
@@ -36,7 +38,9 @@ pub struct p6_2_zero_initialized_padding_Padded {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p6_2_zero_initialized_padding_TailPadded {
     #[offset(0)]
@@ -55,7 +59,9 @@ pub struct p6_2_zero_initialized_padding_TailPadded {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct p6_2_zero_initialized_padding_HoldsPadded {
     #[offset(0)]

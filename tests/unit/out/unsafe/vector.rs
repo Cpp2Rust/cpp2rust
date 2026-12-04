@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct S {
     pub x: i32,
 }
@@ -34,12 +36,15 @@ pub unsafe fn copy_0(mut copy_vector: Vec<i32>) {}
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Foo {
     pub a: Vec<i32>,
     pub b: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for Foo {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Foo {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).a).write(Vec::new());
         (&raw mut (*this).b).write(Vec::new());
     }
@@ -51,17 +56,18 @@ impl DefaultConstructibleUnsafe for Foo {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 pub struct Wrapped {
     pub v: i32,
 }
 impl Wrapped {
-    pub unsafe fn construct(this: *mut Self, mut v: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
     }
 }
@@ -183,10 +189,14 @@ unsafe fn main_0() -> i32 {
         let mut __tmp_9 = { src.end() };
         let __off =
             __tmp_7.iter_distance(&UnsafeRandomAccessIterator::Vec(v2.as_mut_ptr())) as usize;
-        let mut __tmp = Vec::new();
+        let mut __tmp: Vec<i32> = Vec::new();
         let mut __it = (__tmp_8).clone();
         while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_9) {
-            __tmp.push((*__it.iter_deref()));
+            __tmp.push(ZeroInitializationUnsafe::zero_init());
+            ConstructibleFromUnsafe::construct(
+                __tmp.as_mut_ptr().add(__tmp.len() - 1),
+                (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+            );
             __it.iter_inc();
         }
         v2.splice(__off..__off, __tmp);
@@ -418,7 +428,7 @@ unsafe fn main_0() -> i32 {
         ((((v10.len()) == (1_usize)) && ((v10[(0_usize)]) == (4))) && ((v11.len()) == (3_usize)))
             && ((v11[(2_usize)]) == (3))
     );
-    object_unsafe!(foo, Foo);
+    object_unsafe!(foo, Foo::constructor_1());
     {
         let mut __tmp_15: i32 = 5;
         foo.a.push_moved(&mut __tmp_15)
@@ -507,10 +517,14 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_20 = { ints.as_mut_ptr().offset((3) as isize) };
             let __off = __tmp_19.iter_distance(&UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr()))
                 as usize;
-            let mut __tmp = Vec::new();
+            let mut __tmp: Vec<i64> = Vec::new();
             let mut __it = ints.as_mut_ptr();
             while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_20) {
-                __tmp.push(((*__it.iter_deref()) as i64));
+                __tmp.push(ZeroInitializationUnsafe::zero_init());
+                ConstructibleFromUnsafe::construct(
+                    __tmp.as_mut_ptr().add(__tmp.len() - 1),
+                    (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+                );
                 __it.iter_inc();
             }
             longs.splice(__off..__off, __tmp);
@@ -528,10 +542,14 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_23 = { more.end() };
             let __off = __tmp_21.iter_distance(&UnsafeRandomAccessIterator::Vec(longs.as_mut_ptr()))
                 as usize;
-            let mut __tmp = Vec::new();
+            let mut __tmp: Vec<i64> = Vec::new();
             let mut __it = (__tmp_22).clone();
             while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_23) {
-                __tmp.push(((*__it.iter_deref()) as i64));
+                __tmp.push(ZeroInitializationUnsafe::zero_init());
+                ConstructibleFromUnsafe::construct(
+                    __tmp.as_mut_ptr().add(__tmp.len() - 1),
+                    (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+                );
                 __it.iter_inc();
             }
             longs.splice(__off..__off, __tmp);
@@ -545,10 +563,14 @@ unsafe fn main_0() -> i32 {
             let __off = __tmp_24
                 .iter_distance(&UnsafeRandomAccessIterator::Vec(doubles.as_mut_ptr()))
                 as usize;
-            let mut __tmp = Vec::new();
+            let mut __tmp: Vec<f64> = Vec::new();
             let mut __it = ints.as_mut_ptr();
             while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_25) {
-                __tmp.push(((*__it.iter_deref()) as f64));
+                __tmp.push(ZeroInitializationUnsafe::zero_init());
+                ConstructibleFromUnsafe::construct(
+                    __tmp.as_mut_ptr().add(__tmp.len() - 1),
+                    (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+                );
                 __it.iter_inc();
             }
             doubles.splice(__off..__off, __tmp);
@@ -562,10 +584,14 @@ unsafe fn main_0() -> i32 {
             let __off = __tmp_26
                 .iter_distance(&UnsafeRandomAccessIterator::Vec(wrapped.as_mut_ptr()))
                 as usize;
-            let mut __tmp = Vec::new();
+            let mut __tmp: Vec<Wrapped> = Vec::new();
             let mut __it = ints.as_mut_ptr();
             while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_27) {
-                __tmp.push(<Wrapped as CppFromUnsafe<i32>>::cpp_from(__it.iter_deref()));
+                __tmp.push(ZeroInitializationUnsafe::zero_init());
+                ConstructibleFromUnsafe::construct(
+                    __tmp.as_mut_ptr().add(__tmp.len() - 1),
+                    (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+                );
                 __it.iter_inc();
             }
             wrapped.splice(__off..__off, __tmp);
@@ -579,10 +605,14 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_30 = { more.end() };
             let __off = __tmp_28.iter_distance(&UnsafeRandomAccessIterator::Vec(same.as_mut_ptr()))
                 as usize;
-            let mut __tmp = Vec::new();
+            let mut __tmp: Vec<i32> = Vec::new();
             let mut __it = (__tmp_29).clone();
             while WeaklyEqualityComparableWithUnsafe::not_equal(&__it, &__tmp_30) {
-                __tmp.push((*__it.iter_deref()));
+                __tmp.push(ZeroInitializationUnsafe::zero_init());
+                ConstructibleFromUnsafe::construct(
+                    __tmp.as_mut_ptr().add(__tmp.len() - 1),
+                    (LvalueRefUnsafe::<Const<i32>>::bind(__it.iter_deref()),),
+                );
                 __it.iter_inc();
             }
             same.splice(__off..__off, __tmp);

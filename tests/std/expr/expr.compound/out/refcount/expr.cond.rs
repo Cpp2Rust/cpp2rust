@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p7_4_pointer_to_member_and_null_HasTwoInts {
     #[offset(0)]

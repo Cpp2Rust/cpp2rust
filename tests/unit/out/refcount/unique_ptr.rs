@@ -10,6 +10,9 @@ use std::rc::{Rc, Weak};
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct SafePointer {
     #[offset(0)]
@@ -24,9 +27,7 @@ impl SafePointer {
                 __v.prefix_inc();
             });
     }
-}
-impl DefaultConstructible for SafePointer {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, ptr).write(None);
     }
 }
@@ -41,7 +42,9 @@ impl DefaultConstructible for SafePointer {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]

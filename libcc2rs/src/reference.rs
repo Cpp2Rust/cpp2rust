@@ -8,10 +8,10 @@ use crate::capture::{
     Destructible, DestructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
 };
 use crate::constructor::{
-    CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Swappable,
+    CopyAssignable, CopyAssignableUnsafe, MoveAssignable, MoveAssignableUnsafe, Swappable,
     SwappableUnsafe,
 };
+use crate::conversion::{Constructor, ConstructorUnsafe};
 use crate::rc::Ptr;
 use crate::reinterpret::ByteRepr;
 
@@ -88,20 +88,20 @@ macro_rules! reference {
             }
         }
 
-        impl<T: Cv + 'static> MoveConstructible for $name<T>
+        impl<T: Cv + 'static> Constructor<(RvalueRef<Self>,)> for $name<T>
         where
             T::Object: ByteRepr,
         {
-            fn move_constructor(this: Ptr<Self>, src: RvalueRef<Self>) {
+            fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
                 this.write(src.as_pointer().with(Self::clone));
             }
         }
 
-        impl<T: Cv + 'static> CopyConstructible for $name<T>
+        impl<T: Cv + 'static> Constructor<(LvalueRef<Const<Self>>,)> for $name<T>
         where
             T::Object: ByteRepr,
         {
-            fn copy_constructor(this: Ptr<Self>, src: LvalueRef<Const<Self>>) {
+            fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
                 this.write(src.as_pointer().with(Self::clone));
             }
         }
@@ -229,21 +229,28 @@ macro_rules! reference_unsafe {
             }
         }
 
+        impl<T> crate::ZeroInitializationUnsafe for $name<T> {
+            #[inline]
+            unsafe fn zero_init() -> Self {
+                Self(std::ptr::null_mut(), PhantomData)
+            }
+        }
+
         impl<T> fmt::Debug for $name<T> {
             fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
                 self.0.fmt(f)
             }
         }
 
-        impl<T> MoveConstructibleUnsafe for $name<T> {
-            unsafe fn move_constructor(this: *mut Self, src: RvalueRefUnsafe<Self>) {
+        impl<T> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for $name<T> {
+            unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
                 let src = src.as_ptr();
                 unsafe { std::ptr::write(this, *src) }
             }
         }
 
-        impl<T> CopyConstructibleUnsafe for $name<T> {
-            unsafe fn copy_constructor(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) {
+        impl<T> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $name<T> {
+            unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
                 let src = src.as_const_ptr();
                 unsafe { std::ptr::write(this, *src) }
             }
@@ -295,6 +302,83 @@ macro_rules! reference_unsafe {
 
 reference_unsafe!(LvalueRefUnsafe);
 reference_unsafe!(RvalueRefUnsafe);
+
+pub struct Pointer<T: Cv>(Ptr<T::Object>);
+
+impl<T: Cv> Pointer<T> {
+    #[inline]
+    pub fn bind(ptr: Ptr<T::Object>) -> Self {
+        Self(ptr)
+    }
+
+    #[inline]
+    pub fn as_pointer(&self) -> Ptr<T::Object> {
+        self.0.clone()
+    }
+}
+
+pub trait CvUnsafe {
+    type Object;
+}
+
+impl<T: crate::ConversionsUnsafe> CvUnsafe for T {
+    type Object = T;
+}
+
+impl<T: crate::ConversionsUnsafe> CvUnsafe for Const<T> {
+    type Object = T;
+}
+
+pub struct PointerUnsafe<T: CvUnsafe>(*mut T::Object);
+
+impl<T: CvUnsafe> PointerUnsafe<T> {
+    #[inline]
+    pub fn bind(ptr: *const T::Object) -> Self {
+        Self(ptr.cast_mut())
+    }
+
+    #[inline]
+    pub fn as_ptr(&self) -> *mut T::Object {
+        self.0
+    }
+}
+
+pub struct ParameterObject<T>(Ptr<T>);
+
+impl<T> ParameterObject<T> {
+    #[inline]
+    pub fn bind(ptr: Ptr<T>) -> Self {
+        Self(ptr)
+    }
+
+    #[inline]
+    pub fn as_pointer(&self) -> Ptr<T> {
+        self.0.clone()
+    }
+}
+
+pub struct ParameterObjectUnsafe<T>(*mut T);
+
+impl<T> ParameterObjectUnsafe<T> {
+    #[inline]
+    pub fn bind(ptr: *mut T) -> Self {
+        Self(ptr)
+    }
+
+    #[inline]
+    pub fn as_ptr(&self) -> *mut T {
+        self.0
+    }
+}
+
+impl<T> Clone for ParameterObjectUnsafe<T> {
+    #[inline]
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<T> Copy for ParameterObjectUnsafe<T> {}
 
 impl<T: CopyAssignableUnsafe> CopyAssignableUnsafe for LvalueRefUnsafe<T> {
     unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {

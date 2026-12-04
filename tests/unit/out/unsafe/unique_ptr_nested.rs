@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Inner {
     pub x: i32,
     pub y: i32,
@@ -31,11 +33,14 @@ pub struct Inner {
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }
-impl DefaultConstructibleUnsafe for Outer {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Outer {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).inner).write(None);
     }
 }

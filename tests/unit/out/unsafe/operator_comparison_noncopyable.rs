@@ -13,20 +13,17 @@ impl LessThanComparableUnsafe for S {
 }
 #[repr(C)]
 #[derive(
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    CppFromUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    Default,
+    FnPtrArg, ZeroInitializationUnsafe, DefaultInitializableUnsafe, MemberwiseUnsafe, Default,
 )]
 #[memberwise(move_constructor)]
-#[cpp_from(i32, construct, value)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(constructor_1, i32)]
 pub struct S {
     data_: i32,
 }
 impl S {
-    pub unsafe fn construct(this: *mut Self, mut data: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut data: i32) {
         (&raw mut (*this).data_).write(data);
     }
 }
@@ -37,9 +34,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(a, S(1));
-    object_unsafe!(b, S(2));
-    object_unsafe!(c, S(1));
+    object_unsafe!(a, S::constructor_1(1));
+    object_unsafe!(b, S::constructor_1(2));
+    object_unsafe!(c, S::constructor_1(1));
     assert!(
         (unsafe {
             let _x: *const S = &a;

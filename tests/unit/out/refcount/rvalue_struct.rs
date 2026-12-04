@@ -17,7 +17,10 @@ use std::rc::{Rc, Weak};
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32, i32)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -26,7 +29,7 @@ pub struct S {
     pub b: i32,
 }
 impl S {
-    pub fn construct(this: Ptr<Self>, mut a: i32, mut b: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut a: i32, mut b: i32) {
         field!(this, a).write(a);
         field!(this, b).write(b);
     }
@@ -36,7 +39,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s1, S(1, 2));
+    object!(s1, S::constructor_1(1, 2));
     let s2: Ptr<S> = s1.as_pointer();
     assert!((s2.with(|__s| __s.a) == 1));
     assert!((s2.with(|__s| __s.b) == 2));

@@ -318,6 +318,12 @@ const char *ConverterRefCount::GetReferenceMarker(bool is_rvalue) const {
   return is_rvalue ? "RvalueRef" : "LvalueRef";
 }
 
+const char *ConverterRefCount::GetParameterObjectMarker() const {
+  return "ParameterObject";
+}
+
+const char *ConverterRefCount::GetPointerMarker() const { return "Pointer"; }
+
 std::string ConverterRefCount::CollapseReference(std::string_view result,
                                                  clang::QualType, bool) {
   return std::format("{}.with(|__r| __r.as_pointer())", result);
@@ -651,11 +657,11 @@ ConverterRefCount::GetComparisonArg(const clang::ParmVarDecl *param,
   if (IsTriviallyCopyable(decl)) {
     return std::format("{}.read()", value);
   }
-  return std::format("{{ {} {}::{}({}, LvalueRef::bind({}.clone())); {} }}",
-                     CreatePlacementStorage(GetRecordName(decl)),
-                     GetCopyOrMoveTraitName(kCopyConstructible),
-                     kCopyConstructible.method, GetPlacementReceiver(), value,
-                     TakePlacementValue());
+  auto record = GetRecordName(decl);
+  return std::format("{{ {} <{} as CopyConstructible>::copy_constructor({}, "
+                     "LvalueRef::bind({}.clone())); {} }}",
+                     CreatePlacementStorage(record), record,
+                     GetPlacementReceiver(), value, TakePlacementValue());
 }
 
 std::string ConverterRefCount::GetComparisonResultReceiver(
@@ -855,6 +861,10 @@ bool ConverterRefCount::VisitFieldDecl(clang::FieldDecl *decl) {
   }
   PushConversionKind push(*this, ConversionKind::Pointee);
   return Converter::VisitFieldDecl(decl);
+}
+
+const char *ConverterRefCount::GetConversionsTrait() const {
+  return "Conversions";
 }
 
 std::string
@@ -2334,20 +2344,12 @@ ConverterRefCount::GetStructAttributes(const clang::RecordDecl *decl) {
   }
   attrs.emplace_back("FnPtrArg");
 
-  if (HasImplicitConversions(decl)) {
-    attrs.emplace_back("CppFrom");
-  }
-
   AddSpecialMemberDerives(decl, attrs);
 
   if (RecordDerivesDefault(decl)) {
     attrs.emplace_back("Default");
   }
   return attrs;
-}
-
-const char *ConverterRefCount::GetConversionTraitName() const {
-  return "CppFrom";
 }
 
 const RecordTraitSpelling &
@@ -3561,7 +3563,7 @@ bool ConverterRefCount::ShouldConvertMethod(const clang::CXXMethodDecl *decl) {
 
 bool ConverterRefCount::ReceivesThis() const {
   auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(curr_function_);
-  return method && GetRecordTrait(method);
+  return method && (GetMethodTrait(method) || GetInitMethod(method));
 }
 
 const char *ConverterRefCount::SelfName() const {
@@ -3663,9 +3665,9 @@ const char *ConverterRefCount::GetConstructorWrite() const {
 std::string
 ConverterRefCount::CreatePlacementStorage(const std::string &record_name,
                                           std::string_view name) const {
-  return std::format(
-      "let {1}: Value<{0}> = Rc::new(RefCell::new(<{0}>::zero_init()));",
-      record_name, name);
+  return std::format("let {1}: Value<{0}> = "
+                     "Rc::new(RefCell::new(ZeroInitialization::zero_init()));",
+                     record_name, name);
 }
 
 std::string
@@ -3692,13 +3694,20 @@ const char *ConverterRefCount::TakePlacementValue() const {
   return "Rc::try_unwrap(__v).ok().unwrap().into_inner()";
 }
 
-const char *ConverterRefCount::GetReturnSlotReceiver() const {
-  return "__return.clone()";
+std::string
+ConverterRefCount::GetReturnSlotReceiver(std::string_view slot) const {
+  return std::format("{}.clone()", slot);
 }
 
 std::string
 ConverterRefCount::GetReturnSlotArg(std::string_view receiver) const {
   return std::format("Ptr::clone(&{})", receiver);
+}
+
+std::string
+ConverterRefCount::GetParamTypeAsString(const clang::ParmVarDecl *param) {
+  PushConversionKind push(*this, VarConversionKind(param));
+  return ToString(GetConvertedVarType(param));
 }
 
 bool ConverterRefCount::VisitCXXThisExpr(

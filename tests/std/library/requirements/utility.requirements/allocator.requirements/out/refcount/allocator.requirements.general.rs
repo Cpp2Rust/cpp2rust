@@ -17,17 +17,31 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int___rebind_std_pair_const_int__int__ {}
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p16_rebind_member_Alloc_std_pair_const_int__int__ {
     #[offset(0)]
     pub id: i32,
 }
-impl DefaultConstructible for p16_rebind_member_Alloc_std_pair_const_int__int__ {
-    fn default_constructor(this: Ptr<Self>) {
+impl p16_rebind_member_Alloc_std_pair_const_int__int__ {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, id).write(0);
     }
 }
@@ -70,7 +84,9 @@ pub fn test_0() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p18_rebind_to_container_node_Alloc_std_pair_const_int__int__ {}
 pub fn test_1() {

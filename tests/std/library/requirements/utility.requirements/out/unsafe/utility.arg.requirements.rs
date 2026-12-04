@@ -17,7 +17,9 @@ pub static mut less_calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct table29_member_operator_Version {
     pub major: i32,
     pub minor: i32,
@@ -137,7 +139,9 @@ pub unsafe fn test_1() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct table29_other_operator_shapes_Weight {
     pub grams: i32,
 }
@@ -164,7 +168,9 @@ impl LessThanComparableUnsafe for table29_other_operator_shapes_Weight {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct table29_other_operator_shapes_Height {
     pub millimeters: i32,
 }
@@ -189,6 +195,8 @@ impl LessThanComparableUnsafe for table29_other_operator_shapes_Height {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(table29_other_operator_shapes_Depth::operator_cmp)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct table29_other_operator_shapes_Depth {
     pub millimeters: i32,
 }
@@ -276,7 +284,9 @@ pub unsafe fn test_2() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct pairs_spec_p3_members_order_pairs_Rank {
     pub value: i32,
 }

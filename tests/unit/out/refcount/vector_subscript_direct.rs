@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -44,6 +46,9 @@ impl Point {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(48)]
 pub struct Holder {
     #[offset(0)]
@@ -53,8 +58,8 @@ pub struct Holder {
     #[byte_size(24)]
     pub points: Vec<Point>,
 }
-impl DefaultConstructible for Holder {
-    fn default_constructor(this: Ptr<Self>) {
+impl Holder {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, values).write(Vec::new());
         field!(this, points).write(Vec::new());
     }
@@ -115,7 +120,7 @@ fn main_0() -> i32 {
     p.write(9);
     assert!(({ (*v.borrow())[2_usize] } == 9));
     assert!((({ sum_ref_1(v.as_pointer(),) }) == ((((3 + 0) + 9) + 42) + 5)));
-    object!(h, Holder);
+    object!(h, Holder::constructor_1());
     (*h.borrow_mut()).values.resize_with(2_usize, || 0_i32);
     vec_elem!(h.as_pointer(), values, 1_usize).write(6);
     ({

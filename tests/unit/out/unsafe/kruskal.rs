@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Edge {
     pub u: i32,
     pub v: i32,
@@ -182,6 +184,9 @@ pub unsafe fn quicksort_1(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct DisjointSet {
     pub rank: Option<Box<[i32]>>,
     pub parent: Option<Box<[i32]>>,
@@ -291,9 +296,7 @@ impl DisjointSet {
                 + (1));
         }
     }
-}
-impl DefaultConstructibleUnsafe for DisjointSet {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).rank).write(None);
         (&raw mut (*this).parent).write(None);
         (&raw mut (*this).n).write(0_i32);
@@ -309,13 +312,16 @@ impl DefaultConstructibleUnsafe for DisjointSet {
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct Graph {
     pub edges: Option<Box<[Edge]>>,
     pub V: i32,
     pub E: i32,
 }
-impl DefaultConstructibleUnsafe for Graph {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Graph {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).edges).write(None);
         (&raw mut (*this).V).write(0_i32);
         (&raw mut (*this).E).write(0_i32);

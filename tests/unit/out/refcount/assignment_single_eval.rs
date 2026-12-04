@@ -820,7 +820,9 @@ pub fn test_reference_members_9() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Slot_6 {
     #[offset(0)]
@@ -837,7 +839,9 @@ pub struct Slot_6 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Slot_8 {
     #[offset(0)]
@@ -854,7 +858,9 @@ pub struct Slot_8 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Slot_10 {
     #[offset(0)]
@@ -929,7 +935,9 @@ pub fn test_pointer_elements_11() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Holder_12 {
     #[offset(0)]
@@ -973,7 +981,9 @@ pub fn test_reference_pointer_13() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Node_14 {
     #[offset(0)]
@@ -1081,7 +1091,9 @@ pub fn test_reference_subfields_18() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Index_16 {
     #[offset(0)]
@@ -1097,7 +1109,9 @@ pub struct Index_16 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Slot_17 {
     #[offset(0)]
@@ -1115,7 +1129,9 @@ pub struct Slot_17 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(2)]
 pub struct Index_19 {
     #[offset(0)]
@@ -1131,7 +1147,9 @@ pub struct Index_19 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Slot_20 {
     #[offset(0)]
@@ -1184,7 +1202,9 @@ pub fn observe_24(mut assigned: i32, mut stored: Ptr<i32>) -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct GlobalRecord_Inner {
     #[offset(0)]
@@ -1201,7 +1221,9 @@ pub struct GlobalRecord_Inner {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct GlobalRecord {
     #[offset(0)]
@@ -1457,7 +1479,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Record_32 {
     #[offset(0)]
@@ -1473,7 +1497,9 @@ pub struct Record_32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Link_33 {
     #[offset(0)]
@@ -1495,7 +1521,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
@@ -1751,7 +1779,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct IndexedMember {
     #[offset(0)]
@@ -2122,7 +2152,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct PointerSelector {
     #[offset(0)]
@@ -2365,14 +2397,17 @@ pub fn test_stable_containers_58() {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Counts_59 {
     #[offset(0)]
     #[byte_size(24)]
     pub counts: Vec<u32>,
 }
-impl DefaultConstructible for Counts_59 {
-    fn default_constructor(this: Ptr<Self>) {
+impl Counts_59 {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, counts).write(Vec::new());
     }
 }
@@ -2387,7 +2422,9 @@ impl DefaultConstructible for Counts_59 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair_60 {
     #[offset(0)]
@@ -2709,7 +2746,9 @@ fn main_0() -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Index_62 {
     #[offset(0)]
@@ -2724,7 +2763,9 @@ pub struct Index_62 {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct Owner_63 {
     #[offset(0)]

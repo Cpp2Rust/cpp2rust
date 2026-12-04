@@ -18,7 +18,9 @@ pub static mut default_constructions_0: std::cell::LazyCell<i32> =
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Key {
     pub order: i32,
     pub identity: i32,
@@ -29,12 +31,22 @@ impl LessThanComparableUnsafe for Key {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Mapped {
     pub value: i32,
 }
-impl DefaultConstructibleUnsafe for Mapped {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Mapped {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).value).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)).prefix_inc();
     }
@@ -43,8 +55,8 @@ impl Default for Mapped {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: Mapped = <Mapped>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                let mut __v: Mapped = ZeroInitializationUnsafe::zero_init();
+                Mapped::constructor_1(&raw mut __v);
                 __v
             }
         }

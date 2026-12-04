@@ -30,17 +30,22 @@ fn main_0() -> i32 {
         let mut __tmp_0 = { ({ select_rows_0((alias).clone(), (calls.as_pointer())) }) };
         let mut __tmp_1 = {
             {
-                let mut __v = Vec::new();
+                let __v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
                 let __it: Value<Ptr<i32>> =
                     Rc::new(RefCell::new((alias).decay().offset(0_usize).decay()));
                 let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(
                     (alias).decay().offset(0_usize).decay().offset((3) as isize),
                 ));
                 while <Ptr<i32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-                    __v.push((__it.borrow().iter_deref().read()));
+                    let __i = __v.borrow().len();
+                    __v.borrow_mut().push(ZeroInitialization::zero_init());
+                    ConstructibleFrom::construct(
+                        __v.as_pointer().decay().offset(__i),
+                        (LvalueRef::<Const<i32>>::bind(__it.borrow().iter_deref()),),
+                    );
                     __it.borrow_mut().iter_inc();
                 }
-                __v
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         __tmp_0.with_mut(|__v: &mut Vec<Vec<i32>>| __v.push(__tmp_1))

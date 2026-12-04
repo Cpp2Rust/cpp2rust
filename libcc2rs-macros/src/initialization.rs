@@ -5,7 +5,7 @@ use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
 use quote::quote;
 use syn::punctuated::Punctuated;
-use syn::{Data, DeriveInput, Expr, Field, Fields, Ident, Index, Token, parse_macro_input};
+use syn::{Data, DeriveInput, Expr, Field, Fields, Index, Token, parse_macro_input};
 
 // The zero-initialized value of `field`. An array, whose length is
 // not part of its type, has one array_len argument per dimension.
@@ -67,27 +67,4 @@ pub fn expand_unsafe(input: TokenStream) -> TokenStream {
         }
     }
     .into()
-}
-
-pub(crate) fn construct(
-    is_unsafe: bool,
-    name: &Ident,
-    method: &Ident,
-    args: TokenStream2,
-) -> TokenStream2 {
-    if is_unsafe {
-        quote! {{
-            let mut __v: Self = <Self as ::libcc2rs::ZeroInitializationUnsafe>::zero_init();
-            #name::#method(&raw mut __v, #args);
-            __v
-        }}
-    } else {
-        quote! {{
-            let __v: ::libcc2rs::Value<Self> = ::std::rc::Rc::new(::std::cell::RefCell::new(
-                <Self as ::libcc2rs::ZeroInitialization>::zero_init(),
-            ));
-            #name::#method(::libcc2rs::AsPointer::as_pointer(&__v), #args);
-            ::std::rc::Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }}
-    }
 }

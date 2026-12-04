@@ -13,12 +13,15 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(i32, construct_1, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
+#[constructor(constructor_2, i32 , Pointer<S >)]
+#[constructor(constructor_3, i32 , Pointer<Const<S >>)]
 #[byte_size(16)]
 pub struct S {
     #[offset(0)]
@@ -28,11 +31,12 @@ pub struct S {
     pub self__: Ptr<S>,
 }
 impl S {
-    pub fn construct_1(this: Ptr<Self>, mut a: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut a: i32) {
         field!(this, a_).write(a);
         field!(this, self__).write(Ptr::<S>::null());
     }
-    pub fn construct_2(this: Ptr<Self>, mut a: i32, mut other: Ptr<S>) {
+    pub fn constructor_2(this: Ptr<Self>, mut a: i32, other: Pointer<S>) {
+        let mut other = other.as_pointer();
         field!(this, a_).write(a);
         field!(this, self__).write(Ptr::<S>::null());
         if (this == other) {
@@ -41,7 +45,8 @@ impl S {
             field!(this, self__).write((other).clone());
         }
     }
-    pub fn construct_3(this: Ptr<Self>, mut a: i32, mut other: Ptr<S>) {
+    pub fn constructor_3(this: Ptr<Self>, mut a: i32, other: Pointer<Const<S>>) {
+        let mut other = other.as_pointer();
         field!(this, a_).write(a);
         field!(this, self__).write(Ptr::<S>::null());
         if (this == other) {
@@ -84,8 +89,8 @@ impl S {
     }
     pub fn reset(this: Ptr<Self>) {
         let __rhs = {
-            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            S::construct_1(__v.as_pointer(), 0);
+            let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            S::constructor_1(__v.as_pointer(), 0);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
         this.write(__rhs);
@@ -118,19 +123,20 @@ pub fn bump_0(mut p: Ptr<S>) {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct D {
     #[offset(0)]
     pub a_: i32,
 }
 impl D {
-    pub fn construct(this: Ptr<Self>, mut a: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut a: i32) {
         field!(this, a_).write(a);
         {
             field!(this, a_).with_mut(|__v| *__v = *__v * 2)
@@ -142,7 +148,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, S::construct_1(1));
+    object!(s, S::constructor_1(1));
     let ref_: Ptr<S> = ({ S::returns_this_reference(s.as_pointer()) });
     field!(ref_, a_).with_mut(|__v| __v.postfix_inc());
     assert!(({ (*s.borrow()).a_ } == 2));
@@ -160,16 +166,16 @@ fn main_0() -> i32 {
     assert!(({ (*s.borrow()).a_ } == 8));
     ({ S::bump_me(s.as_pointer()) });
     assert!(({ (*s.borrow()).a_ } == 9));
-    object!(d, D(3));
+    object!(d, D::constructor_1(3));
     assert!(({ (*d.borrow()).a_ } == 6));
     let cr: Ptr<S> = ({ S::cref(s.as_pointer()) });
     assert!((cr.with(|__s| __s.a_) == 9));
-    object!(t, S::construct_1(0));
+    object!(t, S::constructor_1(0));
     assert!(({ S::is(s.as_pointer(), (s.as_pointer()),) }));
     assert!(!({ S::is(s.as_pointer(), (t.as_pointer()),) }));
     let mut p: Ptr<S> = {
         let __p = Ptr::alloc(<S>::zero_init());
-        S::construct_1(__p.clone(), 1);
+        S::constructor_1(__p.clone(), 1);
         __p
     };
     let mut q: Ptr<S> = ({ S::returns_this_pointer((p).clone()) });
@@ -178,7 +184,7 @@ fn main_0() -> i32 {
     p.delete();
     let mut h: Ptr<S> = {
         let __p = Ptr::alloc(<S>::zero_init());
-        S::construct_1(__p.clone(), 5);
+        S::constructor_1(__p.clone(), 5);
         __p
     };
     ({ S::destroy((h).clone()) });
@@ -192,21 +198,24 @@ fn main_0() -> i32 {
         ((({ S::copy_if_different_const(s.as_pointer(), (s.as_pointer()),) }) as i32)
             == (false as i32))
     );
-    object!(other, S::construct_1(22));
+    object!(other, S::constructor_1(22));
     assert!(
         ((({ S::copy_if_different(s.as_pointer(), (other.as_pointer()),) }) as i32)
             == (true as i32))
     );
     assert!(({ (*s.borrow()).a_ } == { (*other.borrow()).a_ }));
     assert!(({ { (*s.borrow()).self__.clone() } } == { { (*other.borrow()).self__.clone() } }));
-    object!(u, S::construct_2(1, (s.as_pointer())));
+    object!(u, S::constructor_2(1, Pointer::bind((s.as_pointer()))));
     assert!(({ { (*u.borrow()).self__.clone() } } == { (s.as_pointer()) }));
     let s_const: Value<S> = Rc::new(RefCell::new({
-        let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-        S::construct_1(__v.as_pointer(), 100);
+        let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        S::constructor_1(__v.as_pointer(), 100);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
-    object!(u1, S::construct_3(1, (s_const.as_pointer())));
+    object!(
+        u1,
+        S::constructor_3(1, Pointer::bind((s_const.as_pointer())))
+    );
     assert!(({ (*u1.borrow()).self__.clone() }).is_null());
     return 0;
 }

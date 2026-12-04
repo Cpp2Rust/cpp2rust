@@ -6,7 +6,7 @@ use proc_macro::TokenStream;
 mod assign;
 mod byte_repr;
 mod constructor;
-mod cpp_from;
+mod conversions;
 mod destructor;
 mod fn_ptr_arg;
 mod goto;
@@ -338,6 +338,19 @@ pub fn derive_default_initializable_unsafe(input: TokenStream) -> TokenStream {
     impls
 }
 
+#[proc_macro_derive(Conversions, attributes(conversions, constructor, conversion_function))]
+pub fn derive_conversions(input: TokenStream) -> TokenStream {
+    conversions::expand(input, false)
+}
+
+#[proc_macro_derive(
+    ConversionsUnsafe,
+    attributes(conversions, constructor, conversion_function)
+)]
+pub fn derive_conversions_unsafe(input: TokenStream) -> TokenStream {
+    conversions::expand(input, true)
+}
+
 #[proc_macro_derive(Destructible, attributes(destroy))]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {
     destructor::expand(input, false)
@@ -348,13 +361,6 @@ pub fn derive_destructible_unsafe(input: TokenStream) -> TokenStream {
     destructor::expand(input, true)
 }
 
-//     #[derive(CppFrom)]
-//     #[cpp_from(i32, new, value)]
-//     #[cpp_into(i32, to_i32)]
-//     pub struct S { ... }
-//
-// Encodes the C++ converting construction and conversion operators in rules.
-
 #[proc_macro_derive(PartiallyOrderedWith, attributes(three_way))]
 pub fn derive_partially_ordered_with(input: TokenStream) -> TokenStream {
     partially_ordered::expand(input, false)
@@ -363,14 +369,4 @@ pub fn derive_partially_ordered_with(input: TokenStream) -> TokenStream {
 #[proc_macro_derive(PartiallyOrderedWithUnsafe, attributes(three_way))]
 pub fn derive_partially_ordered_with_unsafe(input: TokenStream) -> TokenStream {
     partially_ordered::expand(input, true)
-}
-
-#[proc_macro_derive(CppFrom, attributes(cpp_from, cpp_from_move, cpp_into))]
-pub fn derive_cpp_from(input: TokenStream) -> TokenStream {
-    cpp_from::expand(input, false)
-}
-
-#[proc_macro_derive(CppFromUnsafe, attributes(cpp_from, cpp_from_move, cpp_into))]
-pub fn derive_cpp_from_unsafe(input: TokenStream) -> TokenStream {
-    cpp_from::expand(input, true)
 }

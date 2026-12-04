@@ -25,6 +25,8 @@ thread_local!(
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -36,11 +38,13 @@ impl Destructible for S {
         last_1.with(|rc| *rc.borrow_mut() = this.with(|__s| __s.v));
     }
 }
-pub fn by_value_2(s: Ptr<S>) -> i32 {
+pub fn by_value_2(s: ParameterObject<S>) -> i32 {
+    let s = s.as_pointer();
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
     return s.with(|__s| __s.v);
 }
-pub fn with_default_3(s: Ptr<S>) -> i32 {
+pub fn with_default_3(s: ParameterObject<S>) -> i32 {
+    let s = s.as_pointer();
     return s.with(|__s| __s.v);
 }
 #[derive(
@@ -54,17 +58,22 @@ pub fn with_default_3(s: Ptr<S>) -> i32 {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(constructor_1, explicit, ParameterObject<S >)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
     pub v: i32,
 }
 impl Holder {
-    pub fn construct(this: Ptr<Self>, s: Ptr<S>) {
+    pub fn constructor_1(this: Ptr<Self>, s: ParameterObject<S>) {
+        let s = s.as_pointer();
         field!(this, v).write(s.with(|__s| __s.v));
     }
-    pub fn add(this: Ptr<Self>, s: Ptr<S>) -> i32 {
+    pub fn add(this: Ptr<Self>, s: ParameterObject<S>) -> i32 {
+        let s = s.as_pointer();
         return (this.with(|__s| __s.v) + s.with(|__s| __s.v));
     }
 }
@@ -81,7 +90,7 @@ fn main_0() -> i32 {
             ({
                 (({
                     let _s: Value<S> = Rc::new(RefCell::new((*s.borrow()).clone()));
-                    by_value_2(_s.as_pointer())
+                    by_value_2(ParameterObject::bind(_s.as_pointer()))
                 }) == 1)
             })
         );
@@ -94,7 +103,7 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _s: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
-            by_value_2(_s.as_pointer())
+            by_value_2(ParameterObject::bind(_s.as_pointer()))
         }) == 2)
     );
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 2));
@@ -102,7 +111,7 @@ fn main_0() -> i32 {
     assert!(
         (({
             let _s: Value<S> = Rc::new(RefCell::new(S { v: 5 }));
-            with_default_3(_s.as_pointer())
+            with_default_3(ParameterObject::bind(_s.as_pointer()))
         }) == 5)
     );
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 5));
@@ -110,7 +119,7 @@ fn main_0() -> i32 {
     {
         object!(h, Holder, |h| {
             let __tmp_0: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
-            Holder::construct(h.clone(), __tmp_0.as_pointer())
+            Holder::constructor_1(h.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
         });
         assert!(
             (destroyed_0.with(|rc| *rc.borrow()) == 1) && (last_1.with(|rc| *rc.borrow()) == 3)
@@ -118,7 +127,7 @@ fn main_0() -> i32 {
         assert!(
             (({
                 let _s: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-                Holder::add(h.as_pointer(), _s.as_pointer())
+                Holder::add(h.as_pointer(), ParameterObject::bind(_s.as_pointer()))
             }) == 7)
         );
         assert!(

@@ -25,7 +25,9 @@ pub unsafe fn twice_2(mut n: i32) -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Access_S_ {}
 impl Access_S_ {
     pub unsafe fn get_1(this: *mut Self, mut p: *mut S) -> i32 {
@@ -51,7 +53,9 @@ impl Access_S_ {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct S {
     pub base: i32,
 }
@@ -146,7 +150,9 @@ impl S {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Box_ {
     pub v: i32,
 }

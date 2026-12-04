@@ -21,14 +21,17 @@ pub fn unused_param_0(mut x: i32) {}
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct NonTrivial {
     #[offset(0)]
     #[byte_size(24)]
     pub data: Vec<i32>,
 }
-impl DefaultConstructible for NonTrivial {
-    fn default_constructor(this: Ptr<Self>) {
+impl NonTrivial {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, data).write(Vec::new());
     }
 }
@@ -52,7 +55,9 @@ pub fn bump_and_return_4() -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Holder {
     #[offset(0)]
@@ -62,14 +67,17 @@ pub struct Holder {
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct NonCopyable {
     #[offset(0)]
     #[byte_size(8)]
     pub value: Option<Value<i32>>,
 }
-impl DefaultConstructible for NonCopyable {
-    fn default_constructor(this: Ptr<Self>) {
+impl NonCopyable {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, value).write(None);
     }
 }
@@ -121,7 +129,7 @@ fn main_0() -> i32 {
     let mut arr: [i32; 3] = [1, 2, 3];
     let h: Value<Holder> = Rc::new(RefCell::new(Holder { field: 17 }));
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    object!(nt, NonTrivial);
+    object!(nt, NonTrivial::constructor_1());
     ({ unused_ref_param_1(nt.as_pointer()) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     let g: Value<NonCopyable> = Rc::new(RefCell::new(NonCopyable {

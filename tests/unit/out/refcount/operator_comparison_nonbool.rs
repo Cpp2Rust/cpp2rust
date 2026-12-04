@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct X {
     #[offset(0)]
@@ -57,7 +59,9 @@ pub fn operator_ge_3(mut a: X, mut b: X) -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Result {
     #[offset(0)]
@@ -74,7 +78,9 @@ pub struct Result {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Custom {
     #[offset(0)]
@@ -98,7 +104,9 @@ impl Custom {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Mixed {
     #[offset(0)]
@@ -138,19 +146,21 @@ impl LessThanComparable for Mixed {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_into(bool, to_bool)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, explicit, bool)]
+#[conversion_function(to_bool, LvalueRef<Const<MyBool >>, bool )]
 #[byte_size(1)]
 pub struct MyBool {
     #[offset(0)]
     pub value: bool,
 }
 impl MyBool {
-    pub fn construct(this: Ptr<Self>, mut v: bool) {
+    pub fn constructor_1(this: Ptr<Self>, mut v: bool) {
         field!(this, value).write(v);
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
@@ -168,7 +178,9 @@ impl MyBool {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Boolish {
     #[offset(0)]
@@ -184,15 +196,15 @@ impl LessThanComparable for Boolish {
 }
 pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
-        let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
-        MyBool::construct(__v.as_pointer(), (a.v == b.v));
+        let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MyBool::constructor_1(__v.as_pointer(), (a.v == b.v));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
 pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
-        let __v: Value<MyBool> = Rc::new(RefCell::new(<MyBool>::zero_init()));
-        MyBool::construct(__v.as_pointer(), (a.v < b.v));
+        let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MyBool::constructor_1(__v.as_pointer(), (a.v < b.v));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
@@ -201,21 +213,22 @@ pub fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     ByteRepr,
     ZeroInitialization,
     FnPtrArg,
-    CppFrom,
     DefaultInitializable,
     Memberwise,
     MoveAssignable,
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_into(bool, to_bool)]
+#[derive(Conversions)]
+#[constructor(constructor_1, explicit, bool)]
+#[conversion_function(to_bool, LvalueRef<Const<RefBool >>, bool )]
 #[byte_size(1)]
 pub struct RefBool {
     #[offset(0)]
     pub value: bool,
 }
 impl RefBool {
-    pub fn construct(this: Ptr<Self>, mut v: bool) {
+    pub fn constructor_1(this: Ptr<Self>, mut v: bool) {
         field!(this, value).write(v);
     }
     pub fn to_bool(this: Ptr<Self>) -> bool {
@@ -224,8 +237,8 @@ impl RefBool {
 }
 thread_local!(
     pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
-        let __v: Value<RefBool> = Rc::new(RefCell::new(<RefBool>::zero_init()));
-        RefBool::construct(__v.as_pointer(), true);
+        let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        RefBool::constructor_1(__v.as_pointer(), true);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
@@ -240,7 +253,9 @@ thread_local!(
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct RefInt {
     #[offset(0)]

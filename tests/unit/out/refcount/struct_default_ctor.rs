@@ -6,7 +6,19 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -14,8 +26,8 @@ pub struct S {
     #[offset(4)]
     pub b: bool,
 }
-impl DefaultConstructible for S {
-    fn default_constructor(this: Ptr<Self>) {
+impl S {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, a).write(11);
         field!(this, b).write(true);
     }
@@ -24,22 +36,37 @@ impl Default for S {
     fn default() -> Self {
         {
             {
-                let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                S::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
     }
 }
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Default,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Declared {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+impl Declared {}
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]
@@ -47,11 +74,11 @@ pub struct Holder {
     #[array_len(2)]
     pub items: Box<[S]>,
 }
-impl DefaultConstructible for Holder {
-    fn default_constructor(this: Ptr<Self>) {
+impl Holder {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, items).write(Box::new(std::array::from_fn::<_, 2, _>(|_| {
-            let __v: Value<S> = Rc::new(RefCell::new(<S>::zero_init()));
-            DefaultConstructible::default_constructor(__v.as_pointer());
+            let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            S::constructor_1(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })));
     }
@@ -68,14 +95,26 @@ impl Default for Holder {
 thread_local!(
     pub static kInit_0: Value<i32> = Rc::new(RefCell::new(3));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct FromStatic {
     #[offset(0)]
     pub v: i32,
 }
-impl DefaultConstructible for FromStatic {
-    fn default_constructor(this: Ptr<Self>) {
+impl FromStatic {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(kInit_0.with(|rc| *rc.borrow()));
     }
 }
@@ -95,7 +134,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut d: Ptr<Declared> = Ptr::<Declared>::null();
     assert!((d).is_null());
-    object!(s, S);
+    object!(s, S::constructor_1());
     assert!(({ (*s.borrow()).a } == 11));
     assert!((({ (*s.borrow()).b } as i32) == (true as i32)));
     let mut h: Ptr<Holder> = Ptr::alloc_array(
@@ -114,8 +153,8 @@ fn main_0() -> i32 {
     fs.delete();
     return 0;
 }
-impl DefaultConstructible for Declared {
-    fn default_constructor(this: Ptr<Self>) {
+impl Constructor<()> for Declared {
+    fn constructor(this: Ptr<Self>, _: ()) {
         unreachable!("Declared::default_constructor is never defined")
     }
 }

@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Counter {
     pub n: i32,
 }
@@ -48,6 +50,9 @@ impl Counter {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct S {
     pub tag: i32,
     pub c: Counter,
@@ -61,9 +66,7 @@ impl S {
             Counter::add(&raw mut (*this).c, _k)
         });
     }
-}
-impl DefaultConstructibleUnsafe for S {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).tag).write(0_i32);
         (&raw mut (*this).c).write(<Counter>::default());
         (&raw mut (*this).arr).write([<Counter>::default(); 2]);

@@ -15,7 +15,9 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(144)]
 pub struct Pointers {
     #[offset(0)]
@@ -61,7 +63,9 @@ impl Default for Pointers {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(440)]
 pub struct SmallArrays {
     #[offset(0)]
@@ -105,7 +109,9 @@ impl Default for SmallArrays {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(132)]
 pub struct BigArray {
     #[offset(0)]

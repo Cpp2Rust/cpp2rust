@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Point {
     #[offset(0)]
@@ -34,7 +36,9 @@ pub struct Point {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Box_int_ {
     #[offset(0)]
@@ -56,7 +60,9 @@ impl Box_int_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Box_Point_ {
     #[offset(0)]
@@ -79,7 +85,9 @@ impl Box_Point_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Deduced_int_ {
     #[offset(0)]
@@ -101,7 +109,9 @@ impl Deduced_int_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Deduced_Point_ {
     #[offset(0)]

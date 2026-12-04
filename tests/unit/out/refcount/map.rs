@@ -15,7 +15,20 @@ pub fn bar_1(x: Ptr<u32>) {
 pub fn inc_2(x: Ptr<i32>) {
     x.with_mut(|__v| __v.postfix_inc());
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, i32, i32)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -24,23 +37,21 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn construct_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, x).write(x);
-        field!(this, y).write(y);
-    }
-}
-impl DefaultConstructible for Point {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(0);
         field!(this, y).write(0);
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut x: i32, mut y: i32) {
+        field!(this, x).write(x);
+        field!(this, y).write(y);
     }
 }
 impl Default for Point {
     fn default() -> Self {
         {
             {
-                let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Point::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -689,14 +700,24 @@ fn main_0() -> i32 {
             )))
             .as_pointer(),)
             {
-                (__tmp_58,) => (
-                    Rc::new(RefCell::new(
-                        ((*__tmp_58.upgrade().deref()).0.as_pointer().read()),
-                    )),
-                    Rc::new(RefCell::new(
-                        ((*__tmp_58.upgrade().deref()).1.as_pointer().read()),
-                    )),
-                ),
+                (__tmp_58,) => {
+                    object!(__first, i32, |__this| ConstructibleFrom::construct(
+                        __this,
+                        (RvalueRef::<i32>::bind(
+                            (*__tmp_58.upgrade().deref()).0.as_pointer()
+                        ),)
+                    ));
+                    object!(__second, i32, |__this| ConstructibleFrom::construct(
+                        __this,
+                        (RvalueRef::<i32>::bind(
+                            (*__tmp_58.upgrade().deref()).1.as_pointer()
+                        ),)
+                    ));
+                    (
+                        Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
+                        Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
+                    )
+                }
             }
         };
         let (__it, __inserted) =
@@ -807,8 +828,8 @@ fn main_0() -> i32 {
             (
                 Rc::new(RefCell::new(copy_constructed(key1.as_pointer().clone()))),
                 Rc::new(RefCell::new({
-                    let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                    Point::construct_1(__v.as_pointer(), 3, 4);
+                    let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Point::constructor_2(__v.as_pointer(), 3, 4);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })),
             )
@@ -854,8 +875,8 @@ fn main_0() -> i32 {
             (
                 Rc::new(RefCell::new(({ (*key8.borrow()) }))),
                 Rc::new(RefCell::new({
-                    let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                    Point::construct_1(__v.as_pointer(), 5, 6);
+                    let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Point::constructor_2(__v.as_pointer(), 5, 6);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })),
             )

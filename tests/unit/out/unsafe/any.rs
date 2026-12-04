@@ -16,13 +16,16 @@ use std::rc::Rc;
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32, i32)]
 pub struct Point {
     pub x: i32,
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn construct(this: *mut Self, mut x: i32, mut y: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
         (&raw mut (*this).x).write(x);
         (&raw mut (*this).y).write(y);
     }
@@ -35,8 +38,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
-        let mut __v: Point = <Point>::zero_init();
-        Point::construct(&raw mut __v, 3, 4);
+        let mut __v: Point = ZeroInitializationUnsafe::zero_init();
+        Point::constructor_1(&raw mut __v, 3, 4);
         __v
     }));
     assert!(a.is_some());
@@ -64,8 +67,8 @@ unsafe fn main_0() -> i32 {
     );
     let q: *mut Point = {
         a = Some(Box::new({
-            let mut __v: Point = <Point>::zero_init();
-            Point::construct(&raw mut __v, 5, 6);
+            let mut __v: Point = ZeroInitializationUnsafe::zero_init();
+            Point::constructor_1(&raw mut __v, 5, 6);
             __v
         }));
         a.as_mut().unwrap().downcast_mut::<Point>().unwrap()

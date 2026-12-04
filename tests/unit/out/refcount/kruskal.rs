@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Edge {
     #[offset(0)]
@@ -114,6 +116,9 @@ pub fn quicksort_1(arr: Ptr<Option<Value<Box<[Edge]>>>>, mut start: i32, mut end
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct DisjointSet {
     #[offset(0)]
@@ -227,9 +232,7 @@ impl DisjointSet {
                 );
         }
     }
-}
-impl DefaultConstructible for DisjointSet {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, rank).write(None);
         field!(this, parent).write(None);
         field!(this, n).write(0_i32);
@@ -239,6 +242,9 @@ impl DefaultConstructible for DisjointSet {
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Graph {
     #[offset(0)]
@@ -249,8 +255,8 @@ pub struct Graph {
     #[offset(12)]
     pub E: i32,
 }
-impl DefaultConstructible for Graph {
-    fn default_constructor(this: Ptr<Self>) {
+impl Graph {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, edges).write(None);
         field!(this, V).write(0_i32);
         field!(this, E).write(0_i32);

@@ -19,7 +19,9 @@ pub const Overload_kConstOverload: Overload = 2;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct S {
     pub v: i32,
 }

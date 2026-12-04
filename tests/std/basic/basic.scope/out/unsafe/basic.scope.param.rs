@@ -13,17 +13,18 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
     pub amount: i32,
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub unsafe fn construct(this: *mut Self, mut amount: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut amount: i32) {
         (&raw mut (*this).amount).write(((amount) + (1)));
         amount += 10;
         assert!(((amount) == (14)));
@@ -36,7 +37,7 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
 pub unsafe fn test_0() {
     object_unsafe!(
         object,
-        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter(4)
+        p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
     assert!(((object.amount) == (5)));
     assert!(

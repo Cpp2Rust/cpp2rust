@@ -22,7 +22,9 @@ pub unsafe fn advance_1() -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct S {
     pub ptr: *mut i32,
 }

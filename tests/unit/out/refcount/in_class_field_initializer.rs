@@ -6,7 +6,19 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -14,8 +26,8 @@ pub struct Inner {
     #[offset(4)]
     pub y: i32,
 }
-impl DefaultConstructible for Inner {
-    fn default_constructor(this: Ptr<Self>) {
+impl Inner {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(3);
         field!(this, y).write(4);
     }
@@ -25,7 +37,19 @@ impl Default for Inner {
         { Inner { x: 3, y: 4 } }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct S {
     #[offset(0)]
@@ -39,12 +63,12 @@ pub struct S {
     #[byte_size(8)]
     pub d: Inner,
 }
-impl DefaultConstructible for S {
-    fn default_constructor(this: Ptr<Self>) {
+impl S {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, a).write(1);
         field!(this, b).write(2_i8);
         field!(this, c).write(<Inner>::default());
-        DefaultConstructible::default_constructor(field_ptr!(this, d));
+        Inner::constructor_1(field_ptr!(this, d));
     }
 }
 impl Default for S {
@@ -69,7 +93,10 @@ impl Default for S {
     FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32, i32)]
 #[byte_size(8)]
 pub struct Boxed_int_ {
     #[offset(0)]
@@ -78,7 +105,7 @@ pub struct Boxed_int_ {
     pub tag: i32,
 }
 impl Boxed_int_ {
-    pub fn construct(this: Ptr<Self>, mut x: i32, mut t: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut t: i32) {
         field!(this, v).write(x);
         field!(this, tag).write(t);
     }
@@ -93,14 +120,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, S);
+    object!(s, S::constructor_1());
     assert!(({ (*s.borrow()).a } == 1));
     assert!((({ (*s.borrow()).b } as i32) == 2));
     assert!(({ (*s.borrow()).c.x } == 3));
     assert!(({ (*s.borrow()).c.y } == 4));
     assert!(({ (*s.borrow()).d.x } == 3));
     assert!(({ (*s.borrow()).d.y } == 4));
-    object!(boxed, Boxed_int_(5, 9));
+    object!(boxed, Boxed_int_::constructor_1(5, 9));
     assert!(({ (*boxed.borrow()).v } == 5));
     assert!(({ (*boxed.borrow()).tag } == 9));
     return 0;

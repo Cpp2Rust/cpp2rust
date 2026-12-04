@@ -31,6 +31,10 @@ public:
 
   const char *GetReferenceMarker(bool is_rvalue) const override;
 
+  const char *GetParameterObjectMarker() const override;
+
+  const char *GetPointerMarker() const override;
+
   std::string CollapseReference(std::string_view result,
                                 clang::QualType referred,
                                 bool is_place) override;
@@ -116,7 +120,11 @@ public:
 
   const char *TakePlacementValue() const override;
 
-  const char *GetReturnSlotReceiver() const override;
+  std::string GetReturnSlotReceiver(std::string_view slot) const override;
+
+  const char *GetConversionsTrait() const override;
+
+  std::string GetParamTypeAsString(const clang::ParmVarDecl *param) override;
 
   std::string GetReturnSlotArg(std::string_view receiver) const override;
 
@@ -526,8 +534,6 @@ private:
 
   std::string DerefPtrExpr(std::string_view ptr_expr,
                            clang::QualType pointee_type) override;
-
-  const char *GetConversionTraitName() const override;
 
   const RecordTraitSpelling &
   GetRecordTraitSpelling(const RecordTrait &trait) const override;

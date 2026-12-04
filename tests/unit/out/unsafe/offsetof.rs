@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Layout {
     pub a: u8,
     pub b: u32,
@@ -31,7 +33,9 @@ pub struct Layout {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Frame {
     pub tag: u16,
     pub body: [libc::c_char; 64],

@@ -65,7 +65,12 @@ mod reference;
 pub use reference::*;
 
 mod conversion;
-pub use conversion::{CppFrom, CppFromUnsafe};
+pub mod overload;
+pub use conversion::{Constructor, ConstructorUnsafe};
+pub use overload::{
+    ConstructibleFrom, ConstructibleFromUnsafe, Conversions, ConversionsUnsafe, ConvertibleTo,
+    ConvertibleToUnsafe,
+};
 
 mod initialization;
 pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
@@ -132,8 +137,8 @@ mod format;
 pub use format::*;
 
 pub use libcc2rs_macros::{
-    ByteRepr, CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
-    Copyable, CopyableUnsafe, CppFrom, CppFromUnsafe, DefaultConstructible,
+    ByteRepr, Conversions, ConversionsUnsafe, CopyAssignable, CopyAssignableUnsafe,
+    CopyConstructible, CopyConstructibleUnsafe, Copyable, CopyableUnsafe, DefaultConstructible,
     DefaultConstructibleUnsafe, DefaultInitializable, DefaultInitializableUnsafe, Destructible,
     DestructibleUnsafe, FnPtrArg, Memberwise, MemberwiseUnsafe, Movable, MovableUnsafe,
     MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe,

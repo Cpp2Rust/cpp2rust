@@ -18,12 +18,15 @@ use std::rc::Rc;
     SwappableUnsafe,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct UserDefined {
     pub a: [i32; 1],
     pub v: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for UserDefined {
-    unsafe fn default_constructor(this: *mut Self) {
+impl UserDefined {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).a).write(std::array::from_fn::<_, 1, _>(|_| 0_i32));
         (&raw mut (*this).v).write(Vec::new());
     }
@@ -47,7 +50,9 @@ impl Default for UserDefined {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,
 }
@@ -87,7 +92,7 @@ unsafe fn main_0() -> i32 {
     let mut st: ::libc::stat = std::mem::zeroed();
     st.st_size = (1024 as ::libc::off_t);
     assert!(((st.st_size) == (1024 as ::libc::off_t)));
-    object_unsafe!(ud, UserDefined);
+    object_unsafe!(ud, UserDefined::constructor_1());
     ud.a[(0_usize)] = 3;
     assert!(((ud.a[(0_usize)]) == (3)));
     assert!(((ud.v.len()) == (0_usize)));

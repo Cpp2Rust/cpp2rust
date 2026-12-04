@@ -7,13 +7,23 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct S {
     pub a: i32,
     pub b: bool,
 }
-impl DefaultConstructibleUnsafe for S {
-    unsafe fn default_constructor(this: *mut Self) {
+impl S {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).a).write(11);
         (&raw mut (*this).b).write(true);
     }
@@ -22,8 +32,8 @@ impl Default for S {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: S = <S>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                let mut __v: S = ZeroInitializationUnsafe::zero_init();
+                S::constructor_1(&raw mut __v);
                 __v
             }
         }
@@ -31,35 +41,63 @@ impl Default for S {
 }
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Declared {
     pub v: i32,
 }
+impl Declared {}
 #[repr(C)]
 #[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Holder {
     pub items: [S; 2],
 }
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Holder {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).items).write(std::array::from_fn::<_, 2, _>(|_| {
-            let mut __v: S = <S>::zero_init();
-            DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+            let mut __v: S = ZeroInitializationUnsafe::zero_init();
+            S::constructor_1(&raw mut __v);
             __v
         }));
     }
 }
 pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct FromStatic {
     pub v: i32,
 }
-impl DefaultConstructibleUnsafe for FromStatic {
-    unsafe fn default_constructor(this: *mut Self) {
+impl FromStatic {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).v).write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInit_0)));
     }
 }
@@ -81,7 +119,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut d: *mut Declared = std::ptr::null_mut();
     assert!((d).is_null());
-    object_unsafe!(s, S);
+    object_unsafe!(s, S::constructor_1());
     assert!(((s.a) == (11)));
     assert!(((s.b as i32) == (true as i32)));
     let mut h: *mut Holder = Box::leak(
@@ -120,8 +158,8 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
-impl DefaultConstructibleUnsafe for Declared {
-    unsafe fn default_constructor(this: *mut Self) {
+impl ConstructorUnsafe<()> for Declared {
+    unsafe fn constructor(this: *mut Self, _: ()) {
         unreachable!("Declared::default_constructor is never defined")
     }
 }

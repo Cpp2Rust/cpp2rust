@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Inner {
     pub a: i32,
     pub name: [libc::c_char; 8],
@@ -31,7 +33,9 @@ pub struct Inner {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Header {
     pub tag: i32,
     pub size: i16,
@@ -49,6 +53,9 @@ pub struct Header {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Outer {
     pub x: i32,
     pub inner: Inner,
@@ -70,9 +77,7 @@ impl Outer {
             (*this).v.push_moved(&mut __tmp_0)
         };
     }
-}
-impl DefaultConstructibleUnsafe for Outer {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).x).write(0_i32);
         (&raw mut (*this).inner).write(<Inner>::default());
         (&raw mut (*this).items).write([<Inner>::default(); 3]);

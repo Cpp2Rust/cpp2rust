@@ -16,7 +16,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(24)]
 pub struct MinHeapNode {
     #[offset(0)]
@@ -60,6 +62,9 @@ pub fn Swap_0(a: Ptr<MinHeapNode>, b: Ptr<MinHeapNode>) {
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct MinHeap {
     #[offset(0)]
@@ -234,9 +239,7 @@ impl MinHeap {
             }
         }
     }
-}
-impl DefaultConstructible for MinHeap {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, size).write(0_i32);
         field!(this, capacity).write(0_i32);
         field!(this, arr).write(None);

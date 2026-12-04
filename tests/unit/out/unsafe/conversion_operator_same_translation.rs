@@ -13,13 +13,14 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
-#[cpp_into(libc::c_char, to_libcc_char)]
-#[cpp_into(u8, to_u8)]
+#[conversions(copy, move)]
+#[conversion_function(to_libcc_char, LvalueRefUnsafe<Const<S >>, libc::c_char )]
+#[conversion_function(to_u8, LvalueRefUnsafe<Const<S >>, u8 )]
 pub struct S {
     pub v: i32,
 }
@@ -38,12 +39,14 @@ impl S {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
-#[cpp_into(i64, to_i64_1)]
+#[conversions(copy, move)]
+#[conversion_function(to_i64_1, LvalueRefUnsafe<Const<T >>, i64 )]
+#[conversion_function(to_i64_2, LvalueRefUnsafe<Const<T >>, i64 )]
 pub struct T {
     pub v: i32,
 }

@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Lt {
     pub v: i32,
 }
@@ -35,7 +37,9 @@ impl LessThanComparableUnsafe for Lt {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Eq {
     pub v: i32,
 }
@@ -52,6 +56,8 @@ pub struct Eq {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Cmp {
     pub v: i32,
 }
@@ -76,7 +82,9 @@ impl LessThanComparableUnsafe for Cmp {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Free {
     pub v: i32,
 }
@@ -95,7 +103,9 @@ impl LessThanComparableUnsafe for Free {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Wrapped_int_ {
     pub v: i32,
 }

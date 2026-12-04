@@ -17,7 +17,10 @@ use std::rc::{Rc, Weak};
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32, i32)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -26,7 +29,7 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn construct(this: Ptr<Self>, mut x: i32, mut y: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
         field!(this, x).write(x);
         field!(this, y).write(y);
     }
@@ -38,8 +41,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<Option<Rc<dyn std::any::Any>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-            let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-            Point::construct(__v.as_pointer(), 3, 4);
+            let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Point::constructor_1(__v.as_pointer(), 3, 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         })))));
     assert!(({ (*a.borrow()).is_some() }));
@@ -78,8 +81,8 @@ fn main_0() -> i32 {
     let q: Ptr<Point> = {
         let mut __tmp_2 = {
             {
-                let __v: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
-                Point::construct(__v.as_pointer(), 5, 6);
+                let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Point::constructor_1(__v.as_pointer(), 5, 6);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };

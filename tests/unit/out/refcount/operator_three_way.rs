@@ -20,6 +20,8 @@ use std::rc::{Rc, Weak};
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]

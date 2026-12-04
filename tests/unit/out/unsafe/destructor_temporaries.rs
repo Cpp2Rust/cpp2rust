@@ -20,6 +20,8 @@ pub static mut last_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
 pub struct S {
     pub v: i32,
 }
@@ -48,6 +50,8 @@ impl DestructibleUnsafe for S {
     SwappableUnsafe,
 )]
 #[memberwise(move_assign, copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct Outer {
     #[destroy]
     pub inner: S,
@@ -79,7 +83,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut __v: S = <S>::zero_init();
+        let mut __v: S = ZeroInitializationUnsafe::zero_init();
         (unsafe { make_2(&raw mut __v, 1) });
     };
     assert!(
@@ -88,7 +92,7 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     &({
-        let mut __v: S = <S>::zero_init();
+        let mut __v: S = ZeroInitializationUnsafe::zero_init();
         (unsafe { make_2(&raw mut __v, 2) });
     });
     assert!(
@@ -97,7 +101,7 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     let mut x: i32 = {
-        let mut __tmp_0: S = <S>::zero_init();
+        let mut __tmp_0: S = ZeroInitializationUnsafe::zero_init();
         (*{
             (unsafe { make_2(&raw mut __tmp_0, 3) });
             &mut __tmp_0
@@ -110,7 +114,7 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        let mut __tmp_1: S = <S>::zero_init();
+        let mut __tmp_1: S = ZeroInitializationUnsafe::zero_init();
         x = (unsafe {
             S::get(
                 &(*{
@@ -126,7 +130,7 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        let mut __tmp_2: Outer = <Outer>::zero_init();
+        let mut __tmp_2: Outer = ZeroInitializationUnsafe::zero_init();
         x = (*{
             (unsafe { make_outer_3(&raw mut __tmp_2) });
             &mut __tmp_2
@@ -143,7 +147,7 @@ unsafe fn main_0() -> i32 {
     assert!(((x) == (5)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (1)));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     x = (unsafe {
-        let mut _s: S = <S>::zero_init();
+        let mut _s: S = ZeroInitializationUnsafe::zero_init();
         (unsafe { make_2(&raw mut _s, 6) });
         use_4(&mut _s)
     });
@@ -163,7 +167,7 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     x = (if ((x) == (3)) {
         {
-            let mut __v: S = <S>::zero_init();
+            let mut __v: S = ZeroInitializationUnsafe::zero_init();
             (unsafe { make_2(&raw mut __v, 9) });
             __v
         }
@@ -177,7 +181,7 @@ unsafe fn main_0() -> i32 {
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        let mut __tmp_3: S = <S>::zero_init();
+        let mut __tmp_3: S = ZeroInitializationUnsafe::zero_init();
         (unsafe { make_2(&raw mut __tmp_3, 11) });
         let r: *const S = &mut __tmp_3;
         assert!(
@@ -196,7 +200,7 @@ unsafe fn main_0() -> i32 {
             DestructibleUnsafe::destroy(__p)
         });
         (unsafe {
-            let mut _arg0: S = <S>::zero_init();
+            let mut _arg0: S = ZeroInitializationUnsafe::zero_init();
             (unsafe { make_2(&raw mut _arg0, 13) });
             assign_unsafe!(s = _arg0)
         });

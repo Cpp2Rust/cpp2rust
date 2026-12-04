@@ -100,6 +100,8 @@ find_program(RUFF NAMES ruff)
 file(GLOB_RECURSE ALL_CXX_SOURCES
      cpp2rust/*.cpp cpp2rust/*.h rules/*.cpp rules/*.c rules/*.h tests/*.cpp tests/*.c)
 
+file(GLOB_RECURSE RULE_RUST_SOURCES rules/*/*.rs)
+
 set(PYTHON_SOURCES ${PROJECT_SOURCE_DIR}/tests/lit/lit/formats/Cpp2RustTest.py)
 
 # `clippy --fix` downgrades -Dwarnings errors back to warnings, and manifest
@@ -109,6 +111,7 @@ set(CLIPPY_ENV CARGO_BUILD_WARNINGS=deny)
 add_custom_target("format"
                   COMMAND ${CLANG_FORMAT} -i ${ALL_CXX_SOURCES}
                   COMMAND cargo +${RUST_STABLE_VERSION} fmt --manifest-path ${PROJECT_SOURCE_DIR}/rules/Cargo.toml
+                  COMMAND rustfmt +${RUST_STABLE_VERSION} --edition 2024 ${RULE_RUST_SOURCES}
                   COMMAND cargo +${RUST_NIGHTLY_VERSION} fmt --manifest-path ${PROJECT_SOURCE_DIR}/rule-preprocessor/Cargo.toml
                   COMMAND cargo +${RUST_STABLE_VERSION} fmt --manifest-path ${PROJECT_SOURCE_DIR}/libcc2rs/Cargo.toml
                   COMMAND cargo +${RUST_STABLE_VERSION} fmt --manifest-path ${PROJECT_SOURCE_DIR}/libcc2rs-macros/Cargo.toml

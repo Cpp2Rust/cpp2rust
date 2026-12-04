@@ -16,7 +16,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct list_head {
     #[offset(0)]
@@ -33,7 +35,9 @@ pub struct list_head {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct node {
     #[offset(0)]
@@ -42,7 +46,11 @@ pub struct node {
     #[byte_size(8)]
     pub value_ptr: Ptr<i32>,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct node_with_defaults {
     #[offset(0)]
@@ -51,8 +59,8 @@ pub struct node_with_defaults {
     #[offset(8)]
     pub value: i32,
 }
-impl DefaultConstructible for node_with_defaults {
-    fn default_constructor(this: Ptr<Self>) {
+impl node_with_defaults {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, next).write(Ptr::<node_with_defaults>::null());
         field!(this, value).write(3);
     }

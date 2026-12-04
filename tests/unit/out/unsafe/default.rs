@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Pointers {
     pub x1: *mut i32,
     pub x2: *const i32,
@@ -34,7 +36,9 @@ pub struct Pointers {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct SmallArrays {
     pub a: [i32; 32],
     pub f: Option<unsafe fn(i32) -> i32>,
@@ -50,7 +54,9 @@ pub struct SmallArrays {
     ZeroInitializationUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct BigArray {
     pub a: [i32; 33],
 }

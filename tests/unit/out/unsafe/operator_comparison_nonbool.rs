@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct X {
     pub v: i32,
 }
@@ -53,7 +55,9 @@ pub unsafe fn operator_ge_3(mut a: X, mut b: X) -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Result {
     pub r: i32,
 }
@@ -67,7 +71,9 @@ pub struct Result {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Custom {
     pub v: i32,
 }
@@ -88,7 +94,9 @@ impl Custom {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Mixed {
     pub v: i32,
 }
@@ -117,17 +125,19 @@ impl LessThanComparableUnsafe for Mixed {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
-#[cpp_into(bool, to_bool)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, explicit, bool)]
+#[conversion_function(to_bool, LvalueRefUnsafe<Const<MyBool >>, bool )]
 pub struct MyBool {
     pub value: bool,
 }
 impl MyBool {
-    pub unsafe fn construct(this: *mut Self, mut v: bool) {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: bool) {
         (&raw mut (*this).value).write(v);
     }
     pub unsafe fn to_bool(this: *const Self) -> bool {
@@ -144,7 +154,9 @@ impl MyBool {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Boolish {
     pub v: i32,
 }
@@ -158,15 +170,15 @@ impl LessThanComparableUnsafe for Boolish {
 }
 pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
-        let mut __v: MyBool = <MyBool>::zero_init();
-        MyBool::construct(&raw mut __v, ((a.v) == (b.v)));
+        let mut __v: MyBool = ZeroInitializationUnsafe::zero_init();
+        MyBool::constructor_1(&raw mut __v, ((a.v) == (b.v)));
         __v
     };
 }
 pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
-        let mut __v: MyBool = <MyBool>::zero_init();
-        MyBool::construct(&raw mut __v, ((a.v) < (b.v)));
+        let mut __v: MyBool = ZeroInitializationUnsafe::zero_init();
+        MyBool::constructor_1(&raw mut __v, ((a.v) < (b.v)));
         __v
     };
 }
@@ -174,19 +186,20 @@ pub unsafe fn operator_lt_6(mut a: Boolish, mut b: Boolish) -> MyBool {
 #[derive(
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     MoveAssignableUnsafe,
     Default,
 )]
 #[memberwise(copy_assign)]
-#[cpp_into(bool, to_bool)]
+#[derive(ConversionsUnsafe)]
+#[constructor(constructor_1, explicit, bool)]
+#[conversion_function(to_bool, LvalueRefUnsafe<Const<RefBool >>, bool )]
 pub struct RefBool {
     pub value: bool,
 }
 impl RefBool {
-    pub unsafe fn construct(this: *mut Self, mut v: bool) {
+    pub unsafe fn constructor_1(this: *mut Self, mut v: bool) {
         (&raw mut (*this).value).write(v);
     }
     pub unsafe fn to_bool(this: *const Self) -> bool {
@@ -195,8 +208,8 @@ impl RefBool {
 }
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
-        let mut __v: RefBool = <RefBool>::zero_init();
-        RefBool::construct(&raw mut __v, true);
+        let mut __v: RefBool = ZeroInitializationUnsafe::zero_init();
+        RefBool::constructor_1(&raw mut __v, true);
         __v
     }
 });
@@ -210,7 +223,9 @@ pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::n
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct RefInt {
     pub v: i32,
 }

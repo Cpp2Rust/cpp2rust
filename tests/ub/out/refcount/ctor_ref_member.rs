@@ -13,12 +13,13 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(i32, construct, ptr)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, LvalueRef<Const<i32 >>)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -26,7 +27,8 @@ pub struct S {
     pub r: Ptr<i32>,
 }
 impl S {
-    pub fn construct(this: Ptr<Self>, x: Ptr<i32>) {
+    pub fn constructor_1(this: Ptr<Self>, x: LvalueRef<Const<i32>>) {
+        let x = x.as_pointer();
         field!(this, r).write((x).clone());
     }
 }
@@ -37,7 +39,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(s, S, |s| {
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(5));
-        S::construct(s.clone(), __tmp_0.as_pointer())
+        S::constructor_1(s.clone(), LvalueRef::bind(__tmp_0.as_pointer()))
     });
     assert!((({ (*s.borrow()).r.clone() }.read()) == 5));
     return 0;

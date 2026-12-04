@@ -29,6 +29,10 @@ thread_local!(
     Swappable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, LvalueRef<Const<LifetimeTracked >>)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -53,24 +57,20 @@ impl LifetimeTracked {
             }
         });
     }
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, uses).write(0);
+        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
+    }
+    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, uses).write(0);
+        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
+    }
     pub fn use_(this: Ptr<Self>) {
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
         (*useCount_3.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl DefaultConstructible for LifetimeTracked {
-    fn default_constructor(this: Ptr<Self>) {
-        field!(this, uses).write(0);
-        (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
-    }
-}
-impl CopyConstructible for LifetimeTracked {
-    fn copy_constructor(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
-        let _a0 = _a0.as_pointer();
-        field!(this, uses).write(0);
-        (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for LifetimeTracked {
@@ -94,14 +94,15 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     TriviallyDefaultConstructible,
     Memberwise,
     CopyConstructible,
     Movable,
 )]
 #[memberwise(copy_assign)]
-#[cpp_into(i32, to_i32)]
+#[derive(Conversions)]
+#[conversions(copy)]
+#[conversion_function(to_i32, LvalueRef<Const<p2_condition_variable_lives_for_whole_statement_ConvertsToInt >>, i32 )]
 #[byte_size(4)]
 pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     #[offset(0)]
@@ -161,7 +162,7 @@ pub fn test_10() {
     ({ LifetimeTracked::reset() });
     let mut selector: i32 = 9;
     {
-        object!(guard, LifetimeTracked);
+        object!(guard, LifetimeTracked::constructor_1());
         let mut selector: i32 = 2;
         'switch: {
             match { selector } {

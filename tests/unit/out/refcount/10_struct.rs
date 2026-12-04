@@ -16,7 +16,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct GraphNode {
     #[offset(0)]
@@ -35,7 +37,9 @@ pub struct GraphNode {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Graph {
     #[offset(0)]
@@ -56,7 +60,12 @@ impl Graph {
         }));
     }
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable, Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, explicit, Pointer<i32 >)]
 #[byte_size(8)]
 pub struct Partial {
     #[offset(0)]
@@ -64,13 +73,12 @@ pub struct Partial {
     pub p: Ptr<i32>,
 }
 impl Partial {
-    pub fn construct_1(this: Ptr<Self>, mut q: Ptr<i32>) {
-        field!(this, p).write((q).clone());
-    }
-}
-impl DefaultConstructible for Partial {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, p).write(Ptr::<i32>::null());
+    }
+    pub fn constructor_2(this: Ptr<Self>, q: Pointer<i32>) {
+        let mut q = q.as_pointer();
+        field!(this, p).write((q).clone());
     }
 }
 impl Default for Partial {
@@ -93,7 +101,9 @@ impl Default for Partial {
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Declared {}
 impl Declared {}
@@ -107,7 +117,9 @@ impl Declared {}
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct S {
     #[offset(0)]
@@ -126,11 +138,11 @@ fn main_0() -> i32 {
         adj: Ptr::<Ptr<GraphNode>>::null(),
     };
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([3, 1, 4])));
-    object!(it, Partial::construct_1(arr.decay()));
+    object!(it, Partial::constructor_2(Pointer::bind(arr.decay())));
     if ({ { (*it.borrow()).p.clone() } } != { arr.decay() }) {
         return 1;
     }
-    object!(def, Partial);
+    object!(def, Partial::constructor_1());
     if !(({ (*def.borrow()).p.clone() }).is_null()) {
         return 1;
     }

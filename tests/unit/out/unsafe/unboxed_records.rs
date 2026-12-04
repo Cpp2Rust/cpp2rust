@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Inner {
     pub a: i32,
     pub b: i32,
@@ -31,7 +33,9 @@ pub struct Inner {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Cookie {
     pub x: i32,
     pub data: *mut i32,
@@ -40,7 +44,17 @@ pub struct Cookie {
     pub arr: [i32; 4],
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Counter {
     pub n: i32,
 }
@@ -48,9 +62,7 @@ impl Counter {
     pub unsafe fn inc(this: *mut Self) {
         (*this).n.prefix_inc();
     }
-}
-impl DefaultConstructibleUnsafe for Counter {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).n).write(0);
     }
 }
@@ -121,7 +133,7 @@ unsafe fn main_0() -> i32 {
     let mut field_addr: Inner = Inner { a: 0, b: 0 };
     (unsafe { set_0((&mut field_addr.b as *mut i32), 7) });
     assert!(((field_addr.b) == (7)));
-    object_unsafe!(counter, Counter);
+    object_unsafe!(counter, Counter::constructor_1());
     (unsafe { Counter::inc(&raw mut counter) });
     assert!(((counter.n) == (1)));
     return 0;

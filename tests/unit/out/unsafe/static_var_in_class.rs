@@ -17,7 +17,9 @@ static mut inner_const_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct C {}
 impl C {
     pub unsafe fn get(this: *mut Self) -> i32 {
@@ -37,7 +39,9 @@ pub const anon_3_kValue: anon_3 = 3;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct S {}
 impl S {
     pub unsafe fn f() -> i32 {

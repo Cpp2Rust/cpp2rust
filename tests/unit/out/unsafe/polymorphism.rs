@@ -19,7 +19,9 @@ pub unsafe trait Animal {
     DefaultInitializableUnsafe,
     CopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Dog {}
 #[repr(C)]
 #[derive(
@@ -31,7 +33,9 @@ pub struct Dog {}
     DefaultInitializableUnsafe,
     CopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Cat {}
 impl Cat {
     unsafe fn meow(this: *const Self) -> bool {

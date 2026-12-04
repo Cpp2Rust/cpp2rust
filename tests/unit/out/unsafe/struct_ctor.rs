@@ -16,13 +16,16 @@ use std::rc::Rc;
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32, i32)]
 pub struct StructWithCtor {
     x1_: i32,
     x2_: i32,
 }
 impl StructWithCtor {
-    pub unsafe fn construct(this: *mut Self, mut x1: i32, mut x2: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut x1: i32, mut x2: i32) {
         (&raw mut (*this).x1_).write(x1);
         (&raw mut (*this).x2_).write(x2);
         (*this).x1_.prefix_inc();
@@ -45,38 +48,49 @@ pub unsafe fn foo_0(x: *mut i32) -> *mut i32 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 pub struct Value_ {
     pub v: i32,
 }
 impl Value_ {
-    pub unsafe fn construct(this: *mut Self, mut u: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut u: i32) {
         (&raw mut (*this).v).write(u);
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Ptr_ {
     pub v1: Value_,
     pub v2: Value_,
 }
-impl DefaultConstructibleUnsafe for Ptr_ {
-    unsafe fn default_constructor(this: *mut Self) {
-        Value_::construct(&raw mut (*this).v1, 11);
-        Value_::construct(&raw mut (*this).v2, 22);
+impl Ptr_ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        Value_::constructor_1(&raw mut (*this).v1, 11);
+        Value_::constructor_1(&raw mut (*this).v2, 22);
     }
 }
 impl Default for Ptr_ {
     fn default() -> Self {
         unsafe {
             {
-                let mut __v: Ptr_ = <Ptr_>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                let mut __v: Ptr_ = ZeroInitializationUnsafe::zero_init();
+                Ptr_::constructor_1(&raw mut __v);
                 __v
             }
         }
@@ -89,14 +103,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(struct_with_ctor, StructWithCtor(1, 2));
+    object_unsafe!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let mut x: i32 = 3;
     assert!(
         (((*(unsafe { foo_0(&mut x,) })) == (3))
             && ((*(unsafe { StructWithCtor::x1(&raw const struct_with_ctor,) })) == (2)))
             && ((*(unsafe { StructWithCtor::x2(&raw const struct_with_ctor,) })) == (1))
     );
-    object_unsafe!(p, Ptr_);
+    object_unsafe!(p, Ptr_::constructor_1());
     assert!(((p.v1.v) == (11)));
     assert!(((p.v2.v) == (22)));
     return 0;

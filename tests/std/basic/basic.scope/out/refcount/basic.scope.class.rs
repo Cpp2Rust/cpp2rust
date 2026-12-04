@@ -9,7 +9,19 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static balance_0: Value<i32> = Rc::new(RefCell::new(50));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p1_member_hides_namespace_variable_HasBalance {
     #[offset(0)]
@@ -26,9 +38,7 @@ impl p1_member_hides_namespace_variable_HasBalance {
         balance_0.with(|rc| *rc.borrow_mut() += amount);
         return balance_0.with(|rc| *rc.borrow());
     }
-}
-impl DefaultConstructible for p1_member_hides_namespace_variable_HasBalance {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, balance).write(7);
     }
 }
@@ -38,7 +48,10 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
     }
 }
 pub fn test_1() {
-    object!(object, p1_member_hides_namespace_variable_HasBalance);
+    object!(
+        object,
+        p1_member_hides_namespace_variable_HasBalance::constructor_1()
+    );
     assert!(
         (({ p1_member_hides_namespace_variable_HasBalance::deposit(object.as_pointer(), 3,) })
             == 10)
@@ -56,14 +69,26 @@ pub fn test_1() {
 thread_local!(
     pub static initial_2: Value<i32> = Rc::new(RefCell::new(100));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     #[offset(0)]
     pub held: i32,
 }
-impl DefaultConstructible for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    fn default_constructor(this: Ptr<Self>) {
+impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, held).write(1);
     }
 }
@@ -91,7 +116,7 @@ pub fn test_5() {
     assert!((total_4.with(|rc| *rc.borrow()) == 7));
     object!(
         object,
-        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal
+        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::constructor_1()
     );
     assert!(
         (({

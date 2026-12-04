@@ -6,7 +6,9 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 fn t1<T1: DefaultConstructible + ZeroInitialization, const T2: usize>() -> Box<[T1]> {
-    Box::<[T1]>::from(std::array::from_fn::<_, T2, _>(|_| <T1>::default_constructed()))
+    Box::<[T1]>::from(std::array::from_fn::<_, T2, _>(|_| {
+        <T1>::default_constructed()
+    }))
 }
 
 fn t4<T1>() -> Ptr<T1> {
@@ -32,11 +34,12 @@ fn f3<T1>(a0: Ptr<T1>) -> Ptr<T1> {
 fn f4<T1: ZeroInitialization + MoveConstructible + ByteRepr, const T2: usize>(
     a0: Ptr<T1>,
 ) -> Box<[T1]> {
-    let __v: Value<Box<[T1]>> =
-        Rc::new(RefCell::new((0..T2).map(|_| T1::zero_init()).collect()));
+    let __v: Value<Box<[T1]>> = Rc::new(RefCell::new(
+        (0..T2).map(|_| ZeroInitialization::zero_init()).collect(),
+    ));
     let __p: Ptr<T1> = __v.decay();
     for __i in 0..T2 {
-        MoveConstructible::move_constructor(__p.offset(__i), RvalueRef::bind(a0.offset(__i)));
+        Constructor::constructor(__p.offset(__i), (RvalueRef::<T1>::bind(a0.offset(__i)),));
     }
     Rc::try_unwrap(__v).ok().unwrap().into_inner()
 }
@@ -52,7 +55,9 @@ fn f5<T1: MoveAssignable + ByteRepr, const T2: usize>(
 }
 
 fn f6<T1: ZeroInitialization + CopyConstructible, const T2: usize>(a0: Ptr<T1>) -> Box<[T1]> {
-    (0..T2).map(|__i| copy_constructed(a0.offset(__i))).collect()
+    (0..T2)
+        .map(|__i| copy_constructed(a0.offset(__i)))
+        .collect()
 }
 
 fn f7<T1: CopyAssignable + ByteRepr, const T2: usize>(

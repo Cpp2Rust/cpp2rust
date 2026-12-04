@@ -135,6 +135,13 @@ fn f26<T1: CppBidirectionalIterator<T2>, T2>(a0: &mut T1) -> &mut T1 {
     a0
 }
 
-fn f27<T1: CppInputIterator<T3> + WeaklyEqualityComparableWith<T2>, T2: CppInputIterator<T3> + WeaklyEqualityComparableWith<T1>, T3>(a0: Ptr<T1>, a1: Ptr<T2>) -> bool {
+fn f27<
+    T1: CppInputIterator<T3> + WeaklyEqualityComparableWith<T2>,
+    T2: CppInputIterator<T3> + WeaklyEqualityComparableWith<T1>,
+    T3,
+>(
+    a0: Ptr<T1>,
+    a1: Ptr<T2>,
+) -> bool {
     WeaklyEqualityComparableWith::equal(a0, a1)
 }

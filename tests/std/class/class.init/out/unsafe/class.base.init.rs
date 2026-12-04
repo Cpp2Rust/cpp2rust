@@ -13,24 +13,28 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 pub struct p13_3_member_reads_earlier_member_Pair {
     pub first: i32,
     pub second: i32,
 }
 impl p13_3_member_reads_earlier_member_Pair {
-    pub unsafe fn construct(this: *mut Self, mut first: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut first: i32) {
         (&raw mut (*this).first).write(first);
         (&raw mut (*this).second).write((((*this).first) + (1)));
     }
 }
 pub unsafe fn test_0() {
-    object_unsafe!(pair, p13_3_member_reads_earlier_member_Pair(5));
+    object_unsafe!(
+        pair,
+        p13_3_member_reads_earlier_member_Pair::constructor_1(5)
+    );
     assert!(((pair.first) == (5)));
     assert!(((pair.second) == (6)));
 }

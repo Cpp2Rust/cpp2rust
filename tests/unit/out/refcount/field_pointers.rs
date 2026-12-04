@@ -15,7 +15,9 @@ use std::rc::{Rc, Weak};
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct Inner {
     #[offset(0)]
@@ -46,7 +48,9 @@ impl Default for Inner {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Header {
     #[offset(0)]
@@ -67,6 +71,9 @@ pub struct Header {
     Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(104)]
 pub struct Outer {
     #[offset(0)]
@@ -102,9 +109,7 @@ impl Outer {
             MoveConstructible::push_moved(&field_ref!(this, v).as_pointer(), __tmp_0.as_pointer())
         });
     }
-}
-impl DefaultConstructible for Outer {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(0_i32);
         field!(this, inner).write(<Inner>::default());
         field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());

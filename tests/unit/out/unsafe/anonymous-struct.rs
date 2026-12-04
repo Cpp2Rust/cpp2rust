@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Outer_Named {
     pub a: i32,
     pub b: i32,
@@ -31,7 +33,9 @@ pub struct Outer_Named {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct anon_0 {
     pub c: i32,
     pub d: i32,
@@ -46,7 +50,9 @@ pub struct anon_0 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct anon_1 {
     pub g: i32,
     pub h: i32,
@@ -61,7 +67,9 @@ pub struct anon_1 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct anon_2 {
     pub e: i32,
     pub f: i32,
@@ -76,7 +84,9 @@ pub struct anon_2 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct anon_4 {
     pub j: i32,
 }
@@ -90,7 +100,9 @@ pub struct anon_4 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct anon_5 {
     pub k: i32,
 }
@@ -104,7 +116,9 @@ pub struct anon_5 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct anon_3 {
     pub i: i32,
     pub inner_named: anon_4,
@@ -120,7 +134,9 @@ pub struct anon_3 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Outer {
     pub named: Outer_Named,
     pub anonymous_named_0: anon_0,
@@ -185,7 +201,9 @@ unsafe fn main_0() -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct anon_6 {
     pub x: i32,
     pub z: i32,

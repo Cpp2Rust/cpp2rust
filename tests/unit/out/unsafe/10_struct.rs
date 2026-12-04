@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct GraphNode {
     pub dst: u32,
     pub next: *mut GraphNode,
@@ -31,7 +33,9 @@ pub struct GraphNode {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Graph {
     pub V: u32,
     pub adj: *mut *mut GraphNode,
@@ -49,18 +53,28 @@ impl Graph {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, explicit, PointerUnsafe<i32 >)]
 pub struct Partial {
     pub p: *mut i32,
 }
 impl Partial {
-    pub unsafe fn construct_1(this: *mut Self, mut q: *mut i32) {
-        (&raw mut (*this).p).write(q);
-    }
-}
-impl DefaultConstructibleUnsafe for Partial {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).p).write(std::ptr::null_mut());
+    }
+    pub unsafe fn constructor_2(this: *mut Self, q: PointerUnsafe<i32>) {
+        let mut q = (q.as_ptr() as *mut i32);
+        (&raw mut (*this).p).write(q);
     }
 }
 impl Default for Partial {
@@ -82,7 +96,9 @@ impl Default for Partial {
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Declared {}
 impl Declared {}
 #[repr(C)]
@@ -95,7 +111,9 @@ impl Declared {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct S {
     pub i: i32,
     pub d: *mut Declared,
@@ -112,11 +130,14 @@ unsafe fn main_0() -> i32 {
         adj: std::ptr::null_mut(),
     };
     let mut arr: [i32; 3] = [3, 1, 4];
-    object_unsafe!(it, Partial::construct_1(arr.as_mut_ptr()));
+    object_unsafe!(
+        it,
+        Partial::constructor_2(PointerUnsafe::bind(arr.as_mut_ptr()))
+    );
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }
-    object_unsafe!(def, Partial);
+    object_unsafe!(def, Partial::constructor_1());
     if !((def.p).is_null()) {
         return 1;
     }

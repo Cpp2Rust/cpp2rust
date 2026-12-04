@@ -14,12 +14,13 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 #[byte_size(8)]
 pub struct p13_3_member_reads_earlier_member_Pair {
     #[offset(0)]
@@ -28,13 +29,16 @@ pub struct p13_3_member_reads_earlier_member_Pair {
     pub second: i32,
 }
 impl p13_3_member_reads_earlier_member_Pair {
-    pub fn construct(this: Ptr<Self>, mut first: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut first: i32) {
         field!(this, first).write(first);
         field!(this, second).write((this.with(|__s| __s.first) + 1));
     }
 }
 pub fn test_0() {
-    object!(pair, p13_3_member_reads_earlier_member_Pair(5));
+    object!(
+        pair,
+        p13_3_member_reads_earlier_member_Pair::constructor_1(5)
+    );
     assert!(({ (*pair.borrow()).first } == 5));
     assert!(({ (*pair.borrow()).second } == 6));
 }

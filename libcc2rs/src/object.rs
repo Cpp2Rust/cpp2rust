@@ -153,7 +153,7 @@ macro_rules! object {
     };
     ($name:ident, $ty:ty, LvalueRef::bind($src:expr)) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
-        $crate::CopyConstructible::copy_constructor(
+        <$ty as $crate::CopyConstructible>::copy_constructor(
             $crate::AsPointer::<$ty>::as_pointer(&$name),
             $crate::LvalueRef::bind($src),
         );
@@ -169,7 +169,7 @@ macro_rules! object {
     };
     ($name:ident, $ty:ty) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();
-        $crate::DefaultConstructible::default_constructor(
+        <$ty as $crate::DefaultConstructible>::default_constructor(
             $crate::AsPointer::<$ty>::as_pointer(&$name),
         );
         $crate::object!(@guard $name);
@@ -206,7 +206,7 @@ macro_rules! object_unsafe {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {
-            $crate::CopyConstructibleUnsafe::copy_constructor(
+            <$ty as $crate::CopyConstructibleUnsafe>::copy_constructor(
                 &raw mut $name,
                 $crate::LvalueRefUnsafe::bind::<$ty>($src),
             )
@@ -217,7 +217,7 @@ macro_rules! object_unsafe {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {
-            $crate::MoveConstructibleUnsafe::move_constructor(
+            <$ty as $crate::MoveConstructibleUnsafe>::move_constructor(
                 &raw mut $name,
                 $crate::RvalueRefUnsafe::bind::<$ty>($src),
             )
@@ -228,7 +228,7 @@ macro_rules! object_unsafe {
         let mut $name: $ty = <$ty as $crate::ZeroInitializationUnsafe>::zero_init();
         #[allow(unused_unsafe)]
         unsafe {
-            $crate::DefaultConstructibleUnsafe::default_constructor(&raw mut $name)
+            <$ty as $crate::DefaultConstructibleUnsafe>::default_constructor(&raw mut $name)
         };
         $crate::object_unsafe!(@guard $name);
     };

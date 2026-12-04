@@ -20,14 +20,17 @@ use std::rc::{Rc, Weak};
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Outer {
     #[offset(0)]
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
-impl DefaultConstructible for Outer {
-    fn default_constructor(this: Ptr<Self>) {
+impl Outer {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, values).write(Vec::new());
     }
 }
@@ -45,19 +48,20 @@ pub fn make_0(__return: Ptr<Outer>) {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(Vec<i32 > , construct, ptr)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct H {
     #[offset(0)]
     pub last: i32,
 }
 impl H {
-    pub fn construct(this: Ptr<Self>, values: Ptr<Vec<i32>>) {
+    pub fn constructor_1(this: Ptr<Self>, values: LvalueRef<Const<Vec<i32>>>) {
+        let values = values.as_pointer();
         field!(this, last).write((index!(values, 3_usize).read()));
     }
 }
@@ -67,15 +71,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(h, H, |h| {
-        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-        H::construct(
+        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        H::constructor_1(
             h.clone(),
-            (match {
-                ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
-                __tmp_1.as_pointer()
-            } {
-                __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
-            }),
+            LvalueRef::bind(
+                (match {
+                    ({ make_0(Ptr::clone(&__tmp_1.as_pointer())) });
+                    __tmp_1.as_pointer()
+                } {
+                    __tmp_0 => field_ref!(__tmp_0, values).as_pointer(),
+                }),
+            ),
         )
     });
     printf!(b"%d\n", { (*h.borrow()).last });

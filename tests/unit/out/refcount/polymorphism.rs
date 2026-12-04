@@ -20,7 +20,9 @@ pub trait Animal {
     DefaultInitializable,
     Copyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Dog {}
 #[derive(
@@ -34,7 +36,9 @@ pub struct Dog {}
     DefaultInitializable,
     Copyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Cat {}
 impl Cat {

@@ -19,11 +19,14 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Inner {
     pub values: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for Inner {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Inner {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).values).write(Vec::new());
     }
 }
@@ -40,14 +43,17 @@ impl DefaultConstructibleUnsafe for Inner {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Outer {
     pub values: Vec<i32>,
     pub inner: Inner,
 }
-impl DefaultConstructibleUnsafe for Outer {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Outer {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).values).write(Vec::new());
-        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).inner);
+        Inner::constructor_1(&raw mut (*this).inner);
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {
@@ -70,8 +76,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        let mut __tmp_0: Outer = <Outer>::zero_init();
-        let mut __tmp_1: Outer = <Outer>::zero_init();
+        let mut __tmp_0: Outer = ZeroInitializationUnsafe::zero_init();
+        let mut __tmp_1: Outer = ZeroInitializationUnsafe::zero_init();
         (unsafe {
             libc::printf(
                 c"%d\n".as_ptr() as *const libc::c_char,

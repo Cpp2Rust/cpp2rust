@@ -68,12 +68,22 @@ pub unsafe fn bump_18() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_17)).prefix_inc());
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Record_19 {
     pub id: i32,
 }
-impl DefaultConstructibleUnsafe for Record_19 {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Record_19 {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).id).write(100);
     }
 }
@@ -87,7 +97,7 @@ pub unsafe fn test_21() {
     assert!(((unsafe { bump_18() }) == (2)));
     assert!(((unsafe { bump_in_b_22() }) == (51)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut counter_17)) == (2)));
-    object_unsafe!(record, Record_19);
+    object_unsafe!(record, Record_19::constructor_1());
     assert!(((record.id) == (100)));
     assert!(((unsafe { record_id_in_b_23() }) == (200)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut depth_20)) == (3)));
@@ -115,7 +125,9 @@ pub unsafe fn test_29() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Tally_31 {}
 impl Tally_31 {
     pub unsafe fn add(this: *mut Self, mut amount: i32) -> i32 {
@@ -140,7 +152,9 @@ pub unsafe fn test_33() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p5_members_of_class_with_external_linkage_Ledger {}
 pub unsafe fn test_36() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut balance_35)) == (50)));
@@ -189,11 +203,11 @@ pub unsafe fn test_49() {
 static mut count_46: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 static mut count_48: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub unsafe fn first_key_51() -> i32 {
-    object_unsafe!(entry, Entry_52);
+    object_unsafe!(entry, Entry_52::constructor_1());
     return entry.key;
 }
 pub unsafe fn second_key_plus_value_53() -> i32 {
-    object_unsafe!(entry, Entry_54);
+    object_unsafe!(entry, Entry_54::constructor_1());
     return ((entry.key) + (entry.value));
 }
 pub unsafe fn test_55() {
@@ -202,12 +216,22 @@ pub unsafe fn test_55() {
     assert!(((unsafe { key_in_b_56() }) == (400)));
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Entry_52 {
     pub key: i32,
 }
-impl DefaultConstructibleUnsafe for Entry_52 {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Entry_52 {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).key).write(1);
     }
 }
@@ -217,13 +241,23 @@ impl Default for Entry_52 {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Entry_54 {
     pub key: i32,
     pub value: i32,
 }
-impl DefaultConstructibleUnsafe for Entry_54 {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Entry_54 {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).key).write(2);
         (&raw mut (*this).value).write(30);
     }
@@ -316,13 +350,23 @@ pub unsafe fn bump_64() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut counter_63)).prefix_inc());
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Record_65 {
     pub id: i64,
     pub extra: i32,
 }
-impl DefaultConstructibleUnsafe for Record_65 {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Record_65 {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).id).write(200_i64);
         (&raw mut (*this).extra).write(1);
     }
@@ -342,7 +386,7 @@ pub unsafe fn bump_in_b_22() -> i32 {
     return (unsafe { bump_64() });
 }
 pub unsafe fn record_id_in_b_23() -> i32 {
-    object_unsafe!(record, Record_65);
+    object_unsafe!(record, Record_65::constructor_1());
     return (record.id as i32);
 }
 pub unsafe fn depth_in_b_24() -> i32 {
@@ -368,7 +412,9 @@ pub unsafe fn raise_30(mut by: i32) -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Tally_67 {}
 impl Tally_67 {
     pub unsafe fn add(this: *mut Self, mut amount: i32) -> i32 {
@@ -402,16 +448,26 @@ pub unsafe fn next_in_b_50() -> i32 {
 }
 static mut count_70: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn key_in_b_56() -> i32 {
-    object_unsafe!(entry, Entry_71);
+    object_unsafe!(entry, Entry_71::constructor_1());
     return (entry.key as i32);
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct Entry_71 {
     pub key: i64,
 }
-impl DefaultConstructibleUnsafe for Entry_71 {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Entry_71 {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).key).write(400_i64);
     }
 }

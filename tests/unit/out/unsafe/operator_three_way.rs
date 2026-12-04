@@ -19,6 +19,8 @@ use std::rc::Rc;
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct S {
     pub v: i32,
 }

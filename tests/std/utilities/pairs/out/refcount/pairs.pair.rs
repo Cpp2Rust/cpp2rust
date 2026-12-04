@@ -84,12 +84,24 @@ pub fn test_2() {
         Rc::new(RefCell::new(Ptr::alloc(81).to_owned_opt())),
     )));
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
-    let converted: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(
-            (((*source.borrow()).0.as_pointer().read()) as i64),
-        )),
-        Rc::new(RefCell::new(cpp_move!((*source.borrow()).1.as_pointer()))),
-    )));
+    let converted: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new({
+        object!(__first, i64, |__this| ConstructibleFrom::construct(
+            __this,
+            (RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),)
+        ));
+        object!(__second, Option<Value<i32>>, |__this| {
+            ConstructibleFrom::construct(
+                __this,
+                (RvalueRef::<Option<Value<i32>>>::bind(
+                    (*source.borrow()).1.as_pointer(),
+                ),),
+            )
+        });
+        (
+            Rc::new(RefCell::new(move_constructed(&__first.as_pointer()))),
+            Rc::new(RefCell::new(move_constructed(&__second.as_pointer()))),
+        )
+    }));
     assert!(({ ((*(*converted.borrow()).0.borrow()) == 0_i64) }));
     assert!(({ ({ (*(*converted.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
     assert!(((({ (*(*converted.borrow()).1.borrow()).as_pointer() }).read()) == 81));
@@ -106,10 +118,24 @@ pub fn test_3() {
         Rc::new(RefCell::new(None)),
     )));
     {
-        let __first = (((*source.borrow()).0.as_pointer().read()) as i64);
-        let __second = cpp_move!((*source.borrow()).1.as_pointer());
-        *(*target.borrow()).0.borrow_mut() = __first;
-        *(*target.borrow()).1.borrow_mut() = __second;
+        object!(__first, i64, |__this| ConvertibleTo::convert(
+            RvalueRef::<i32>::bind((*source.borrow()).0.as_pointer()),
+            __this
+        ));
+        object!(__second, Option<Value<i32>>, |__this| {
+            ConvertibleTo::convert(
+                RvalueRef::<Option<Value<i32>>>::bind((*source.borrow()).1.as_pointer()),
+                __this,
+            )
+        });
+        MoveAssignable::move_assign(
+            (*target.borrow()).0.as_pointer(),
+            RvalueRef::<i64>::bind(__first.as_pointer()),
+        );
+        MoveAssignable::move_assign(
+            (*target.borrow()).1.as_pointer(),
+            RvalueRef::<Option<Value<i32>>>::bind(__second.as_pointer()),
+        );
     };
     assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
     assert!(({ ({ (*(*target.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));

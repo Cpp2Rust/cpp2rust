@@ -13,11 +13,12 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 #[byte_size(16)]
 pub struct p1_default_member_initializer_names_object_Holder {
     #[offset(0)]
@@ -27,7 +28,7 @@ pub struct p1_default_member_initializer_names_object_Holder {
     pub value: i32,
 }
 impl p1_default_member_initializer_names_object_Holder {
-    pub fn construct(this: Ptr<Self>, mut value: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, self_).write((this).clone());
         field!(this, value).write(value);
         assert!((this.with(|__s| __s.self_.clone()) == this));
@@ -40,7 +41,10 @@ impl Default for p1_default_member_initializer_names_object_Holder {
     }
 }
 pub fn test_0() {
-    object!(holder, p1_default_member_initializer_names_object_Holder(4));
+    object!(
+        holder,
+        p1_default_member_initializer_names_object_Holder::constructor_1(4)
+    );
     assert!(({ (*holder.borrow()).value } == 4));
 }
 #[derive(
@@ -50,12 +54,13 @@ pub fn test_0() {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 #[byte_size(16)]
 pub struct p1_mem_initializer_names_object_Holder {
     #[offset(0)]
@@ -65,7 +70,7 @@ pub struct p1_mem_initializer_names_object_Holder {
     pub value: i32,
 }
 impl p1_mem_initializer_names_object_Holder {
-    pub fn construct(this: Ptr<Self>, mut value: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
         field!(this, self_).write((this).clone());
         field!(this, value).write(value);
         assert!((this.with(|__s| __s.self_.clone()) == this));
@@ -76,7 +81,10 @@ impl p1_mem_initializer_names_object_Holder {
     }
 }
 pub fn test_1() {
-    object!(holder, p1_mem_initializer_names_object_Holder(4));
+    object!(
+        holder,
+        p1_mem_initializer_names_object_Holder::constructor_1(4)
+    );
     assert!(({ (*holder.borrow()).value } == 5));
 }
 #[derive(
@@ -89,7 +97,9 @@ pub fn test_1() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct p1_this_is_a_copy_of_the_pointer_Node {
     #[offset(0)]

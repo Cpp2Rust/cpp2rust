@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Static {}
 impl Static {
     pub unsafe fn operator_call(mut a: i32, mut b: i32) -> i32 {
@@ -30,12 +32,14 @@ impl Static {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
-#[cpp_into(i32, to_i32)]
+#[conversions(copy, move)]
+#[conversion_function(to_i32, LvalueRefUnsafe<Const<S >>, i32 )]
+#[conversion_function(to_bool, LvalueRefUnsafe<Const<S >>, bool , explicit)]
 pub struct S {
     pub v: i32,
 }

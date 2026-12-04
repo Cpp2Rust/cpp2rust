@@ -11,7 +11,7 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     let n: Value<i32> = Rc::new(RefCell::new(n));
     let ap: Value<Ptr<VaArg>> = Rc::new(RefCell::new(Ptr::<VaArg>::default()));
     (*ap.borrow_mut()) = __args.decay();
-    object!(guard, Guard_1(ap.as_pointer()));
+    object!(guard, Guard_1::constructor_1(ap.as_pointer()));
     let mut total: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -31,11 +31,11 @@ pub fn sum_0(n: i32, __args: Box<[VaArg]>) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     Copyable,
+    Conversions,
 )]
-#[cpp_from(Ptr<VaArg> , construct, mut_ptr)]
+#[conversions(copy)]
 #[byte_size(16)]
 pub struct Guard_1 {
     #[offset(0)]
@@ -45,7 +45,7 @@ pub struct Guard_1 {
     pub active: bool,
 }
 impl Guard_1 {
-    pub fn construct(this: Ptr<Self>, val: Ptr<Ptr<VaArg>>) {
+    pub fn constructor_1(this: Ptr<Self>, val: Ptr<Ptr<VaArg>>) {
         field!(this, ap).write((val).clone());
         field!(this, active).write(true);
     }
@@ -85,7 +85,9 @@ pub fn sum_ptr_2(n: i32, __args: Box<[VaArg]>) -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Cursor_3 {
     #[offset(0)]

@@ -26,7 +26,9 @@ pub unsafe fn strlen_1(mut s: *mut libc::c_char) -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Row {
     pub a: [i32; 3],
 }

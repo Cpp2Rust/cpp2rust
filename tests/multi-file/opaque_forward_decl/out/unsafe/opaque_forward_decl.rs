@@ -38,6 +38,15 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub unsafe fn touch_0(mut c: *mut container) {}
-#[derive(Clone, Copy, Default, VaArg, FnPtrArg)]
+#[derive(
+    Clone,
+    Copy,
+    Default,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    ConversionsUnsafe,
+)]
 pub struct opaque;
 pub unsafe fn __cpp2rust_init_globals() {}

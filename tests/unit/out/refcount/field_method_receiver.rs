@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Counter {
     #[offset(0)]
@@ -56,6 +58,9 @@ impl Counter {
     Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(40)]
 pub struct S {
     #[offset(0)]
@@ -75,9 +80,7 @@ impl S {
     pub fn bump(this: Ptr<Self>) {
         ({ Counter::add(field_ptr!(this, c), this.with(|__s| __s.tag)) });
     }
-}
-impl DefaultConstructible for S {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
         field!(this, c).write(<Counter>::default());
         field!(this, arr).write(

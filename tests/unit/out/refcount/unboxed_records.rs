@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Inner {
     #[offset(0)]
@@ -34,7 +36,9 @@ pub struct Inner {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(48)]
 pub struct Cookie {
     #[offset(0)]
@@ -66,7 +70,19 @@ impl Default for Cookie {
         }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Counter {
     #[offset(0)]
@@ -78,9 +94,7 @@ impl Counter {
             __v.prefix_inc();
         });
     }
-}
-impl DefaultConstructible for Counter {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(0);
     }
 }
@@ -148,7 +162,7 @@ fn main_0() -> i32 {
     let field_addr: Value<Inner> = Rc::new(RefCell::new(Inner { a: 0, b: 0 }));
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));
-    object!(counter, Counter);
+    object!(counter, Counter::constructor_1());
     ({ Counter::inc(counter.as_pointer()) });
     assert!(({ (*counter.borrow()).n } == 1));
     return 0;

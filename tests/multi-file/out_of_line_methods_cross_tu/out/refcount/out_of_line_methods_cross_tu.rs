@@ -19,6 +19,8 @@ use std::rc::{Rc, Weak};
     Movable,
 )]
 #[memberwise(copy_assign)]
+#[derive(Conversions)]
+#[conversions(copy)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -29,7 +31,10 @@ impl S {
         return this.with(|__s| __s.v);
     }
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default)]
+#[derive(
+    Record, ByteRepr, ZeroInitialization, FnPtrArg, DefaultInitializable, Default, Conversions,
+)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]
@@ -50,7 +55,9 @@ pub trait Base {
     DefaultInitializable,
     Copyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct Derived {
     #[offset(8)]
@@ -68,7 +75,9 @@ impl Derived {}
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Pair {
     #[offset(0)]
@@ -84,18 +93,18 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, S(1));
+    object!(s, S::constructor_1(1));
     assert!((({ S::get(s.as_pointer(),) }) == 1));
     ({ S::set(s.as_pointer(), 4) });
     assert!((({ S::get(s.as_pointer(),) }) == 4));
     assert!((({ S::add(s.as_pointer(), 2,) }) == 6));
-    object!(m, M(2));
-    object!(n, M, RvalueRef::bind(m.as_pointer()));
+    object!(m, M::constructor_1(2));
+    object!(n, M::constructor_2(RvalueRef::bind(m.as_pointer())));
     assert!(({ (*n.borrow()).v } == 2));
-    object!(c, M, LvalueRef::bind(n.as_pointer()));
+    object!(c, M::constructor_3(LvalueRef::bind(n.as_pointer())));
     assert!(({ (*c.borrow()).v } == 3));
     assert!((({ move_m_1(5,) }) == 5));
-    object!(derived, Derived(3));
+    object!(derived, Derived::constructor_1(3));
     let mut base: PtrDyn<dyn Base> = (derived.as_pointer()).to_dyn::<dyn Base>(|w| w);
     assert!((({ (*base.upgrade().deref_mut()).apply(5,) }) == 15));
     let pair: Value<Pair> = Rc::new(RefCell::new(Pair {
@@ -107,29 +116,25 @@ fn main_0() -> i32 {
     return 0;
 }
 impl S {
-    pub fn construct(this: Ptr<Self>, mut x: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
         field!(this, v).write(x);
     }
 }
 impl M {
-    pub fn construct(this: Ptr<Self>, mut x: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
         field!(this, v).write(x);
     }
-}
-impl MoveConstructible for M {
-    fn move_constructor(this: Ptr<Self>, _a0: RvalueRef<M>) {
+    pub fn constructor_2(this: Ptr<Self>, _a0: RvalueRef<M>) {
         let _a0 = _a0.as_pointer();
         field!(this, v).write({ (*_a0.upgrade().deref()).v });
     }
-}
-impl CopyConstructible for M {
-    fn copy_constructor(this: Ptr<Self>, o: LvalueRef<Const<M>>) {
+    pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<M>>) {
         let o = o.as_pointer();
         field!(this, v).write((o.with(|__s| __s.v) + 1));
     }
 }
 impl Derived {
-    pub fn construct(this: Ptr<Self>, mut factor: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut factor: i32) {
         field!(this, factor).write(factor);
     }
 }
@@ -151,14 +156,26 @@ impl S {
     }
 }
 impl M {}
+impl M {}
+impl M {}
 pub fn move_m_1(mut x: i32) -> i32 {
-    object!(m, M(x));
-    object!(n, M, RvalueRef::bind(m.as_pointer()));
+    object!(m, M::constructor_1(x));
+    object!(n, M::constructor_2(RvalueRef::bind(m.as_pointer())));
     return { (*n.borrow()).v };
 }
 impl Derived {}
 pub fn pair_sum_2(mut p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for M {
+    fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {
+        unreachable!("M::copy_constructor is never defined")
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for M {
+    fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,)) {
+        unreachable!("M::move_constructor is never defined")
+    }
 }
 impl Base for Derived {
     fn apply(&mut self, mut x: i32) -> i32 {

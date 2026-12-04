@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Data {
     pub v: i32,
 }
@@ -30,6 +32,9 @@ pub struct Data {
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct Holder {
     pub data: Option<Box<Data>>,
     pub n: i32,
@@ -42,9 +47,7 @@ impl Holder {
             Some(Box::from_raw(p))
         };
     }
-}
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).data).write(None);
         (&raw mut (*this).n).write(0_i32);
     }
@@ -67,7 +70,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(h, Holder);
+    object_unsafe!(h, Holder::constructor_1());
     h.n = 1;
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     {

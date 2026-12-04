@@ -1,47 +1,17 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::rc::Ptr;
 
-pub trait CppFrom<S>: Sized {
-    fn cpp_from(src: Ptr<S>) -> Self;
-
-    fn cpp_from_move(src: Ptr<S>) -> Self {
-        Self::cpp_from(src)
-    }
+pub trait Constructor<Args>: Destructible {
+    fn constructor(this: Ptr<Self>, args: Args);
 }
 
-pub trait CppFromUnsafe<S>: Sized {
+pub trait ConstructorUnsafe<Args>: DestructibleUnsafe {
     /// # Safety
-    /// `src` must point to a live value.
-    unsafe fn cpp_from(src: *const S) -> Self;
-
-    /// # Safety
-    /// `src` must point to a live value.
-    unsafe fn cpp_from_move(src: *mut S) -> Self {
-        unsafe { Self::cpp_from(src) }
-    }
-}
-
-// The construction of a T from a T, by its copy or move constructor.
-impl<T: crate::ZeroInitialization + crate::CopyConstructible> CppFrom<T> for T {
-    fn cpp_from(src: Ptr<T>) -> T {
-        crate::copy_constructed(src)
-    }
-
-    fn cpp_from_move(src: Ptr<T>) -> T {
-        crate::move_constructed(&src)
-    }
-}
-
-impl<T: crate::CopyConstructibleUnsafe> CppFromUnsafe<T> for T {
-    unsafe fn cpp_from(src: *const T) -> T {
-        unsafe { crate::copy_constructed_unsafe(src) }
-    }
-
-    unsafe fn cpp_from_move(src: *mut T) -> T {
-        unsafe { crate::move_constructed_unsafe(src) }
-    }
+    /// `self` is storage for an object, and `args` refer to live objects.
+    unsafe fn constructor(this: *mut Self, args: Args);
 }
 
 #[macro_export]

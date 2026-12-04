@@ -16,11 +16,14 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct Holder {
     pub val: Option<Box<i32>>,
 }
-impl DefaultConstructibleUnsafe for Holder {
-    unsafe fn default_constructor(this: *mut Self) {
+impl Holder {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).val).write(None);
     }
 }
@@ -43,7 +46,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(h, Holder);
+    object_unsafe!(h, Holder::constructor_1());
     {
         h.val = Some(Box::new(10)).take();
     };

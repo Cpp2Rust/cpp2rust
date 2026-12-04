@@ -18,11 +18,14 @@ use std::rc::Rc;
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
+#[constructor(constructor_1, explicit, i32)]
 pub struct Tracker {
     pub tag: i32,
 }
 impl Tracker {
-    pub unsafe fn construct(this: *mut Self, mut tag: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut tag: i32) {
         (&raw mut (*this).tag).write(tag);
         (unsafe { libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag)) });
     }
@@ -53,6 +56,8 @@ impl DestructibleUnsafe for Tracker {
     SwappableUnsafe,
 )]
 #[memberwise(move_assign, copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct HoldsTracker {
     #[destroy]
     pub member: Tracker,
@@ -67,15 +72,17 @@ pub struct HoldsTracker {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct TriviallyDestructible {
     pub value: i32,
 }
 pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&raw mut __v, 1);
+            let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+            Tracker::constructor_1(&raw mut __v, 1);
             __v
         };
         libcc2rs::register_static_destructor(|| {
@@ -100,8 +107,8 @@ static mut never_constructed_2: std::cell::LazyCell<Tracker> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static = {
-                let mut __v: Tracker = <Tracker>::zero_init();
-                Tracker::construct(&raw mut __v, 100);
+                let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+                Tracker::constructor_1(&raw mut __v, 100);
                 __v
             };
             libcc2rs::register_static_destructor(|| {
@@ -118,8 +125,8 @@ pub unsafe fn local_static_during_global_init_4() -> *const Tracker {
 pub static mut before_6: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&raw mut __v, 2);
+            let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+            Tracker::constructor_1(&raw mut __v, 2);
             __v
         };
         libcc2rs::register_static_destructor(|| {
@@ -131,8 +138,8 @@ pub static mut before_6: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
 pub static mut after_7: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(
+            let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+            Tracker::constructor_1(
                 &raw mut __v,
                 (((*(unsafe { local_static_during_global_init_4() })).tag) + (1)),
             );
@@ -148,8 +155,8 @@ pub static mut holder_8: std::cell::LazyCell<HoldsTracker> = std::cell::LazyCell
     {
         let __static = HoldsTracker {
             member: {
-                let mut __v: Tracker = <Tracker>::zero_init();
-                Tracker::construct(&raw mut __v, 5);
+                let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+                Tracker::constructor_1(&raw mut __v, 5);
                 __v
             },
         };
@@ -171,13 +178,15 @@ pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
 pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&raw mut __v, 7);
+            let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+            Tracker::constructor_1(&raw mut __v, 7);
             __v
         };
         libcc2rs::register_static_destructor(|| {
@@ -192,8 +201,8 @@ pub static mut capturing_11: std::cell::LazyCell<FnPtr<fn() -> i32>> =
             let __static = lambda_unsafe!(
                 {
                     let captured: Tracker = {
-                        let mut __v: Tracker = <Tracker>::zero_init();
-                        Tracker::construct(&raw mut __v, 8);
+                        let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+                        Tracker::constructor_1(&raw mut __v, 8);
                         __v
                     };
                 },
@@ -237,8 +246,8 @@ pub unsafe fn test_14() {
 static mut during_init_5: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&raw mut __v, 3);
+            let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+            Tracker::constructor_1(&raw mut __v, 3);
             __v
         };
         libcc2rs::register_static_destructor(|| {
@@ -252,8 +261,8 @@ static mut during_init_5: std::cell::LazyCell<Tracker> = std::cell::LazyCell::ne
 static mut during_main_13: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static = {
-            let mut __v: Tracker = <Tracker>::zero_init();
-            Tracker::construct(&raw mut __v, 9);
+            let mut __v: Tracker = ZeroInitializationUnsafe::zero_init();
+            Tracker::constructor_1(&raw mut __v, 9);
             __v
         };
         libcc2rs::register_static_destructor(|| {

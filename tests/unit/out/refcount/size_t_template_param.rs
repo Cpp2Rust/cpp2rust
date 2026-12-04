@@ -18,19 +18,21 @@ pub fn array_ref_0(a: Ptr<u64>) -> u64 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(Ptr< u64 > , construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, Pointer<Const<u64 >>)]
 #[byte_size(8)]
 pub struct PtrCtor_unsigned_long_ {
     #[offset(0)]
     pub v: u64,
 }
 impl PtrCtor_unsigned_long_ {
-    pub fn construct(this: Ptr<Self>, mut p: Ptr<u64>) {
+    pub fn constructor_1(this: Ptr<Self>, p: Pointer<Const<u64>>) {
+        let mut p = p.as_pointer();
         field!(this, v).write((elem!(p, 1).read()));
     }
 }
@@ -42,19 +44,21 @@ impl PtrCtor_unsigned_long_ {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(u64, construct, ptr)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, LvalueRef<Const<u64 >>)]
 #[byte_size(8)]
 pub struct RefCtor_unsigned_long_ {
     #[offset(0)]
     pub v: u64,
 }
 impl RefCtor_unsigned_long_ {
-    pub fn construct(this: Ptr<Self>, x: Ptr<u64>) {
+    pub fn constructor_1(this: Ptr<Self>, x: LvalueRef<Const<u64>>) {
+        let x = x.as_pointer();
         field!(this, v).write((x.read()).wrapping_add(1_u64));
     }
 }
@@ -78,13 +82,17 @@ fn main_0() -> i32 {
     let a2: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::new([4_usize, 5_usize])));
     object!(
         pc,
-        PtrCtor_unsigned_long_((a2.decay()).reinterpret_cast::<u64>())
+        PtrCtor_unsigned_long_::constructor_1(Pointer::bind(
+            (a2.decay()).reinterpret_cast::<u64>()
+        ))
     );
     assert!(({ (*pc.borrow()).v } == 5_u64));
     let v1: Value<usize> = Rc::new(RefCell::new(6_usize));
     object!(
         rc,
-        RefCtor_unsigned_long_((v1.as_pointer()).reinterpret_cast::<u64>())
+        RefCtor_unsigned_long_::constructor_1(LvalueRef::bind(
+            (v1.as_pointer()).reinterpret_cast::<u64>()
+        ))
     );
     assert!(({ (*rc.borrow()).v } == 7_u64));
     assert!((({ neg_ll_1() }) == (-9000000_i32 as i64)));

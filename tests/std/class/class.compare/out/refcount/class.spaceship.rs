@@ -20,6 +20,8 @@ use std::rc::{Rc, Weak};
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(12)]
 pub struct p1_memberwise_in_declaration_order_Date {
     #[offset(0)]
@@ -129,6 +131,8 @@ pub fn test_0() {
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct p2_common_comparison_category_Reading {
     #[offset(0)]
@@ -217,6 +221,8 @@ pub fn test_1() {
     PartiallyOrderedWith,
 )]
 #[three_way(weak_ordering_from_user_operator_Fraction::operator_cmp)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct weak_ordering_from_user_operator_Fraction {
     #[offset(0)]
@@ -340,6 +346,8 @@ pub fn test_2() {
     PartiallyOrderedWith,
 )]
 #[three_way(partial_ordering_from_user_operator_Interval::operator_cmp)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct partial_ordering_from_user_operator_Interval {
     #[offset(0)]

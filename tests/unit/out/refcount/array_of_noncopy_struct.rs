@@ -19,6 +19,9 @@ use std::rc::{Rc, Weak};
     Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct NonCopy {
     #[offset(0)]
@@ -27,8 +30,8 @@ pub struct NonCopy {
     #[offset(24)]
     pub tag: i32,
 }
-impl DefaultConstructible for NonCopy {
-    fn default_constructor(this: Ptr<Self>) {
+impl NonCopy {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, data).write(Vec::new());
         field!(this, tag).write(0);
     }
@@ -50,8 +53,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let arr: Value<Box<[NonCopy]>> = Rc::new(RefCell::new(Box::new(
         std::array::from_fn::<_, 3, _>(|_| {
-            let __v: Value<NonCopy> = Rc::new(RefCell::new(<NonCopy>::zero_init()));
-            DefaultConstructible::default_constructor(__v.as_pointer());
+            let __v: Value<NonCopy> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            NonCopy::constructor_1(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }),
     )));

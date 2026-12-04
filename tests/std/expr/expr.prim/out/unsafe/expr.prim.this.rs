@@ -13,17 +13,18 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 pub struct p1_default_member_initializer_names_object_Holder {
     pub self_: *mut p1_default_member_initializer_names_object_Holder,
     pub value: i32,
 }
 impl p1_default_member_initializer_names_object_Holder {
-    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).self_).write(this);
         (&raw mut (*this).value).write(value);
         assert!((((*this).self_) == (this)));
@@ -36,7 +37,10 @@ impl Default for p1_default_member_initializer_names_object_Holder {
     }
 }
 pub unsafe fn test_0() {
-    object_unsafe!(holder, p1_default_member_initializer_names_object_Holder(4));
+    object_unsafe!(
+        holder,
+        p1_default_member_initializer_names_object_Holder::constructor_1(4)
+    );
     assert!(((holder.value) == (4)));
 }
 #[repr(C)]
@@ -46,18 +50,19 @@ pub unsafe fn test_0() {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     DefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 pub struct p1_mem_initializer_names_object_Holder {
     pub self_: *mut p1_mem_initializer_names_object_Holder,
     pub value: i32,
 }
 impl p1_mem_initializer_names_object_Holder {
-    pub unsafe fn construct(this: *mut Self, mut value: i32) {
+    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
         (&raw mut (*this).self_).write(this);
         (&raw mut (*this).value).write(value);
         assert!((((*this).self_) == (this)));
@@ -66,7 +71,10 @@ impl p1_mem_initializer_names_object_Holder {
     }
 }
 pub unsafe fn test_1() {
-    object_unsafe!(holder, p1_mem_initializer_names_object_Holder(4));
+    object_unsafe!(
+        holder,
+        p1_mem_initializer_names_object_Holder::constructor_1(4)
+    );
     assert!(((holder.value) == (5)));
 }
 #[repr(C)]
@@ -79,7 +87,9 @@ pub unsafe fn test_1() {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p1_this_is_a_copy_of_the_pointer_Node {
     pub value: i32,
     pub next: *mut p1_this_is_a_copy_of_the_pointer_Node,

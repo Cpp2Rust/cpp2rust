@@ -13,12 +13,13 @@ use std::rc::Rc;
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    CppFromUnsafe,
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
-#[cpp_into(i64, to_i64, mut_ptr)]
+#[conversions(copy, move)]
+#[conversion_function(to_i64, LvalueRefUnsafe<p2_non_const_conversion_function_Gauge >, i64 )]
 pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,
 }
@@ -35,6 +36,131 @@ pub unsafe fn test_0() {
     assert!(((converted) == (21_i64)));
     assert!(((gauge.value) == (21_i64)));
 }
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[conversion_function(to_i32, LvalueRefUnsafe<Const<p2_implicit_conversion_function_Ratio >>, i32 )]
+pub struct p2_implicit_conversion_function_Ratio {
+    pub numerator: i32,
+    pub denominator: i32,
+}
+impl p2_implicit_conversion_function_Ratio {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
+        return (((*this).numerator) / ((*this).denominator));
+    }
+}
+pub unsafe fn test_1() {
+    let mut ratio: p2_implicit_conversion_function_Ratio = p2_implicit_conversion_function_Ratio {
+        numerator: 9,
+        denominator: 3,
+    };
+    let mut value: i32 =
+        (unsafe { p2_implicit_conversion_function_Ratio::to_i32(&raw const ratio) });
+    assert!(((value) == (3)));
+    let mut source: (
+        p2_implicit_conversion_function_Ratio,
+        p2_implicit_conversion_function_Ratio,
+    ) = (
+        (p2_implicit_conversion_function_Ratio {
+            numerator: 8,
+            denominator: 2,
+        }),
+        (p2_implicit_conversion_function_Ratio {
+            numerator: 6,
+            denominator: 3,
+        }),
+    );
+    let mut converted: (i32, i64) = {
+        object_unsafe!(__first, i32, |__this| ConstructibleFromUnsafe::construct(
+            __this,
+            (LvalueRefUnsafe::<
+                Const<p2_implicit_conversion_function_Ratio>,
+            >::bind(&raw const source.0),)
+        ));
+        object_unsafe!(__second, i64, |__this| ConstructibleFromUnsafe::construct(
+            __this,
+            (LvalueRefUnsafe::<
+                Const<p2_implicit_conversion_function_Ratio>,
+            >::bind(&raw const source.1),)
+        ));
+        (
+            move_constructed_unsafe(&raw mut __first),
+            move_constructed_unsafe(&raw mut __second),
+        )
+    };
+    assert!(((converted.0) == (4)) && ((converted.1) == (2_i64)));
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[conversion_function(to_bool, LvalueRefUnsafe<Const<p2_explicit_conversion_function_Flag >>, bool , explicit)]
+pub struct p2_explicit_conversion_function_Flag {
+    pub value: i32,
+}
+impl p2_explicit_conversion_function_Flag {
+    pub unsafe fn to_bool(this: *const Self) -> bool {
+        return (((*this).value) != (0));
+    }
+}
+pub unsafe fn test_2() {
+    let mut on: p2_explicit_conversion_function_Flag =
+        p2_explicit_conversion_function_Flag { value: 1 };
+    let mut off: p2_explicit_conversion_function_Flag =
+        p2_explicit_conversion_function_Flag { value: 0 };
+    assert!((unsafe { p2_explicit_conversion_function_Flag::to_bool(&raw const on,) }));
+    assert!(!(unsafe { p2_explicit_conversion_function_Flag::to_bool(&raw const off,) }));
+    let mut cast: bool = (unsafe { p2_explicit_conversion_function_Flag::to_bool(&raw const on) });
+    assert!(cast);
+}
+#[repr(C)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+    Default,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+pub struct p1_conversion_function_to_reference_Holder {
+    pub value: i32,
+}
+impl p1_conversion_function_to_reference_Holder {
+    pub unsafe fn to_pmuti32(this: *mut Self) -> *mut i32 {
+        return &mut (*this).value;
+    }
+}
+pub unsafe fn test_3() {
+    let mut holder: p1_conversion_function_to_reference_Holder =
+        p1_conversion_function_to_reference_Holder { value: 1 };
+    let ref_: *mut i32 =
+        (unsafe { p1_conversion_function_to_reference_Holder::to_pmuti32(&raw mut holder) });
+    (*ref_) = 5;
+    assert!(((holder.value) == (5)));
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -43,6 +169,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     (unsafe { test_0() });
+    (unsafe { test_1() });
+    (unsafe { test_2() });
+    (unsafe { test_3() });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

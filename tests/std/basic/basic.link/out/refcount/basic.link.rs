@@ -75,14 +75,26 @@ thread_local!(
 pub fn bump_18() -> i32 {
     return (*(*counter_17.with(Value::clone).borrow_mut()).prefix_inc());
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Record_19 {
     #[offset(0)]
     pub id: i32,
 }
-impl DefaultConstructible for Record_19 {
-    fn default_constructor(this: Ptr<Self>) {
+impl Record_19 {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, id).write(100);
     }
 }
@@ -98,7 +110,7 @@ pub fn test_21() {
     assert!((({ bump_18() }) == 2));
     assert!((({ bump_in_b_22() }) == 51));
     assert!((counter_17.with(|rc| *rc.borrow()) == 2));
-    object!(record, Record_19);
+    object!(record, Record_19::constructor_1());
     assert!(({ (*record.borrow()).id } == 100));
     assert!((({ record_id_in_b_23() }) == 200));
     assert!((depth_20.with(|rc| *rc.borrow()) == 3));
@@ -127,7 +139,9 @@ pub fn test_29() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Tally_31 {}
 impl Tally_31 {
@@ -156,7 +170,9 @@ pub fn test_33() {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct p5_members_of_class_with_external_linkage_Ledger {}
 pub fn test_36() {
@@ -212,11 +228,11 @@ thread_local!(
     static count_48: Value<i32> = Rc::new(RefCell::new(1));
 );
 pub fn first_key_51() -> i32 {
-    object!(entry, Entry_52);
+    object!(entry, Entry_52::constructor_1());
     return { (*entry.borrow()).key };
 }
 pub fn second_key_plus_value_53() -> i32 {
-    object!(entry, Entry_54);
+    object!(entry, Entry_54::constructor_1());
     return ({ (*entry.borrow()).key } + { (*entry.borrow()).value });
 }
 pub fn test_55() {
@@ -224,14 +240,26 @@ pub fn test_55() {
     assert!((({ second_key_plus_value_53() }) == 32));
     assert!((({ key_in_b_56() }) == 400));
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Entry_52 {
     #[offset(0)]
     pub key: i32,
 }
-impl DefaultConstructible for Entry_52 {
-    fn default_constructor(this: Ptr<Self>) {
+impl Entry_52 {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, key).write(1);
     }
 }
@@ -240,7 +268,19 @@ impl Default for Entry_52 {
         { Entry_52 { key: 1 } }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Entry_54 {
     #[offset(0)]
@@ -248,8 +288,8 @@ pub struct Entry_54 {
     #[offset(4)]
     pub value: i32,
 }
-impl DefaultConstructible for Entry_54 {
-    fn default_constructor(this: Ptr<Self>) {
+impl Entry_54 {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, key).write(2);
         field!(this, value).write(30);
     }
@@ -364,7 +404,19 @@ thread_local!(
 pub fn bump_64() -> i32 {
     return (*(*counter_63.with(Value::clone).borrow_mut()).prefix_inc());
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Record_65 {
     #[offset(0)]
@@ -372,8 +424,8 @@ pub struct Record_65 {
     #[offset(8)]
     pub extra: i32,
 }
-impl DefaultConstructible for Record_65 {
-    fn default_constructor(this: Ptr<Self>) {
+impl Record_65 {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, id).write(200_i64);
         field!(this, extra).write(1);
     }
@@ -395,7 +447,7 @@ pub fn bump_in_b_22() -> i32 {
     return ({ bump_64() });
 }
 pub fn record_id_in_b_23() -> i32 {
-    object!(record, Record_65);
+    object!(record, Record_65::constructor_1());
     return ({ (*record.borrow()).id } as i32);
 }
 pub fn depth_in_b_24() -> i32 {
@@ -425,7 +477,9 @@ pub fn raise_30(mut by: i32) -> i32 {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Tally_67 {}
 impl Tally_67 {
@@ -470,17 +524,29 @@ thread_local!(
     static count_70: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn key_in_b_56() -> i32 {
-    object!(entry, Entry_71);
+    object!(entry, Entry_71::constructor_1());
     return ({ (*entry.borrow()).key } as i32);
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Entry_71 {
     #[offset(0)]
     pub key: i64,
 }
-impl DefaultConstructible for Entry_71 {
-    fn default_constructor(this: Ptr<Self>) {
+impl Entry_71 {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, key).write(400_i64);
     }
 }

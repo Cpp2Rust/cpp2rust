@@ -464,19 +464,6 @@ clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
   return iteratorElementType(ctx, GetGenericType(ctx, expr, iterator));
 }
 
-clang::QualType GetConversionSourceType(clang::ASTContext &ctx,
-                                        const clang::Expr *expr, unsigned to) {
-  auto rule = Search(ctx, expr).first;
-  assert(rule && "expression must have a translation rule");
-  for (const auto &bound : rule->generics.at(to - 1)) {
-    if (bound.trait_name == "CppFrom" || bound.trait_name == "CppFromUnsafe") {
-      assert(bound.args.size() == 1 && "CppFrom takes one generic");
-      return GetGenericType(ctx, expr, bound.args[0]);
-    }
-  }
-  llvm::report_fatal_error("converted generic has no CppFrom bound");
-}
-
 clang::QualType GetInitType(clang::ASTContext &ctx, const clang::Expr *expr) {
   auto match = findExpr(expr);
   assert(match.rule_decl && "expression must have a translation rule");

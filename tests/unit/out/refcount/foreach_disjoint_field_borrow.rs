@@ -20,6 +20,9 @@ use std::rc::{Rc, Weak};
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -28,8 +31,8 @@ pub struct S {
     #[offset(24)]
     pub a: i32,
 }
-impl DefaultConstructible for S {
-    fn default_constructor(this: Ptr<Self>) {
+impl S {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(Vec::new());
         field!(this, a).write(0_i32);
     }
@@ -39,7 +42,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(s, S);
+    object!(s, S::constructor_1());
     ({
         let __tmp_0: Value<i32> = Rc::new(RefCell::new(1));
         MoveConstructible::push_moved(

@@ -19,6 +19,9 @@ use std::rc::{Rc, Weak};
     Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct UserDefined {
     #[offset(0)]
@@ -29,8 +32,8 @@ pub struct UserDefined {
     #[byte_size(24)]
     pub v: Vec<i32>,
 }
-impl DefaultConstructible for UserDefined {
-    fn default_constructor(this: Ptr<Self>) {
+impl UserDefined {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
             0_i32
         })));
@@ -56,7 +59,9 @@ impl Default for UserDefined {
     FnPtrArg,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(16)]
 pub struct FieldIsLibcType {
     #[offset(0)]
@@ -97,7 +102,7 @@ fn main_0() -> i32 {
     let st: Value<libcc2rs::Stat> = Rc::new(RefCell::new(Default::default()));
     (*st.borrow_mut()).st_size = (1024 as ::libc::off_t);
     assert!(({ (*st.borrow()).st_size } == (1024 as ::libc::off_t)));
-    object!(ud, UserDefined);
+    object!(ud, UserDefined::constructor_1());
     elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).write(3);
     assert!(((elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).read()) == 3));
     assert!(({ ((*ud.borrow()).v.len() == 0_usize) }));

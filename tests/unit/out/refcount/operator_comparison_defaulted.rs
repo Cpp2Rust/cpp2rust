@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Eq {
     #[offset(0)]
@@ -39,6 +41,8 @@ pub struct Eq {
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Cmp {
     #[offset(0)]
@@ -89,6 +93,8 @@ impl LessThanComparable for Cmp {
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Both {
     #[offset(0)]
@@ -128,6 +134,8 @@ impl LessThanComparable for Both {
     PartiallyOrderedWith,
 )]
 #[three_way(OrdOnly::operator_cmp)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct OrdOnly {
     #[offset(0)]
@@ -166,6 +174,8 @@ impl LessThanComparable for OrdOnly {
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Inner {
     #[offset(0)]
@@ -205,6 +215,8 @@ impl LessThanComparable for Inner {
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct Outer {
     #[offset(0)]
@@ -252,7 +264,9 @@ impl LessThanComparable for Outer {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Secondary {
     #[offset(0)]
@@ -291,6 +305,8 @@ impl LessThanComparable for Secondary {
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct PtrMember {
     #[offset(0)]

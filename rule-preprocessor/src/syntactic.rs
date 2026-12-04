@@ -286,6 +286,14 @@ impl<'a> FragmentCtx<'a> {
             self.pending_close_parens -= 1;
             return;
         }
+        match token.kind() {
+            SyntaxKind::COMMENT => return,
+            SyntaxKind::WHITESPACE if token.text().contains('\n') => {
+                self.text_buf.push(' ');
+                return;
+            }
+            _ => {}
+        }
         if token.kind() == SyntaxKind::IDENT {
             if let Some(param) = self.params.iter().find(|p| p.name == token.text()) {
                 if param.is_va_args {

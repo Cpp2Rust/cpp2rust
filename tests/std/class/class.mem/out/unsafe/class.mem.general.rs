@@ -13,7 +13,17 @@ pub unsafe fn minimum_1() -> i32 {
 pub type anon_2 = u32;
 pub const anon_2_reserve: anon_2 = 30;
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
 }
@@ -29,9 +39,7 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
     pub unsafe fn minimum(this: *const Self) -> i32 {
         return 2;
     }
-}
-impl DefaultConstructibleUnsafe for p7_1_function_body_names_later_member_HasLaterMembers {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).stock).write(9);
     }
 }
@@ -43,7 +51,7 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
 pub unsafe fn test_3() {
     object_unsafe!(
         object,
-        p7_1_function_body_names_later_member_HasLaterMembers
+        p7_1_function_body_names_later_member_HasLaterMembers::constructor_1()
     );
     assert!(
         ((unsafe {
@@ -56,7 +64,17 @@ pub unsafe fn test_3() {
 pub static mut step_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 pub static mut step_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 4 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
 }
@@ -65,9 +83,7 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         (*this).total += amount;
         return (*this).total;
     }
-}
-impl DefaultConstructibleUnsafe for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).total).write(1);
     }
 }
@@ -79,7 +95,7 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
 pub unsafe fn test_6() {
     object_unsafe!(
         object,
-        p7_2_default_argument_names_later_member_HasLaterStaticStep
+        p7_2_default_argument_names_later_member_HasLaterStaticStep::constructor_1()
     );
     assert!(
         ((unsafe {

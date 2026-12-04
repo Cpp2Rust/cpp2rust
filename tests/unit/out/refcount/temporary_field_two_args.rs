@@ -20,14 +20,17 @@ use std::rc::{Rc, Weak};
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct Inner {
     #[offset(0)]
     #[byte_size(24)]
     pub values: Vec<i32>,
 }
-impl DefaultConstructible for Inner {
-    fn default_constructor(this: Ptr<Self>) {
+impl Inner {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, values).write(Vec::new());
     }
 }
@@ -45,6 +48,9 @@ impl DefaultConstructible for Inner {
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(48)]
 pub struct Outer {
     #[offset(0)]
@@ -54,10 +60,10 @@ pub struct Outer {
     #[byte_size(24)]
     pub inner: Inner,
 }
-impl DefaultConstructible for Outer {
-    fn default_constructor(this: Ptr<Self>) {
+impl Outer {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, values).write(Vec::new());
-        DefaultConstructible::default_constructor(field_ptr!(this, inner));
+        Inner::constructor_1(field_ptr!(this, inner));
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
@@ -78,8 +84,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
-        let __tmp_3: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+        let __tmp_1: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        let __tmp_3: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         printf!(
             b"%d\n",
             ({

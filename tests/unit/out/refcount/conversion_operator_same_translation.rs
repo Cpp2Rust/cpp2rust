@@ -14,13 +14,14 @@ use std::rc::{Rc, Weak};
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_into(i8, to_i8)]
-#[cpp_into(u8, to_u8)]
+#[conversions(copy, move)]
+#[conversion_function(to_i8, LvalueRef<Const<S >>, i8 )]
+#[conversion_function(to_u8, LvalueRef<Const<S >>, u8 )]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -42,12 +43,14 @@ impl S {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_into(i64, to_i64_1)]
+#[conversions(copy, move)]
+#[conversion_function(to_i64_1, LvalueRef<Const<T >>, i64 )]
+#[conversion_function(to_i64_2, LvalueRef<Const<T >>, i64 )]
 #[byte_size(4)]
 pub struct T {
     #[offset(0)]

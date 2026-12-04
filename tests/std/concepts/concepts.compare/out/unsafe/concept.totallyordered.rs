@@ -22,7 +22,9 @@ pub static mut greater_equal_calls_2: std::cell::LazyCell<i32> =
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p1_each_relation_is_an_operator_Score {
     pub points: i32,
 }
@@ -64,6 +66,8 @@ pub unsafe fn test_3() {
     PartiallyOrderedWithUnsafe,
 )]
 #[three_way(ThreeWayComparableUnsafe::three_way)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
 pub struct p1_relations_from_three_way_Level {
     pub depth: i32,
 }
@@ -125,7 +129,9 @@ pub static mut greater_calls_5: std::cell::LazyCell<i32> =
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct p1_operator_preferred_over_three_way_Level {
     pub depth: i32,
 }

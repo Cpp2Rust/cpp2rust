@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct Static {}
 impl Static {
@@ -33,12 +35,14 @@ impl Static {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_into(i32, to_i32)]
+#[conversions(copy, move)]
+#[conversion_function(to_i32, LvalueRef<Const<S >>, i32 )]
+#[conversion_function(to_bool, LvalueRef<Const<S >>, bool , explicit)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]

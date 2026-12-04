@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct Data {
     #[offset(0)]
@@ -27,6 +29,9 @@ pub struct Data {
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]
@@ -39,9 +44,7 @@ impl Holder {
     pub fn set(this: Ptr<Self>, mut p: Ptr<Data>) {
         field_ptr!(this, data).write(p.to_owned_opt());
     }
-}
-impl DefaultConstructible for Holder {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, data).write(None);
         field!(this, n).write(0_i32);
     }
@@ -62,7 +65,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(h, Holder);
+    object!(h, Holder::constructor_1());
     (*h.borrow_mut()).n = 1;
     let mut hp: Ptr<Holder> = (h.as_pointer());
     field_ptr!(hp, data).write(Ptr::alloc(Data { v: 3 }).to_owned_opt());

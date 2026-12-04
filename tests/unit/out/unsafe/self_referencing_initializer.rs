@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct list_head {
     pub next: *mut list_head,
 }
@@ -30,19 +32,31 @@ pub struct list_head {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct node {
     pub value: i32,
     pub value_ptr: *mut i32,
 }
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct node_with_defaults {
     pub next: *mut node_with_defaults,
     pub value: i32,
 }
-impl DefaultConstructibleUnsafe for node_with_defaults {
-    unsafe fn default_constructor(this: *mut Self) {
+impl node_with_defaults {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).next).write(std::ptr::null_mut());
         (&raw mut (*this).value).write(3);
     }

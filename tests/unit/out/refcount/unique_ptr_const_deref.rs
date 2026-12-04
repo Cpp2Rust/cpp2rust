@@ -10,14 +10,17 @@ use std::rc::{Rc, Weak};
     Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Conversions)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Holder {
     #[offset(0)]
     #[byte_size(8)]
     pub val: Option<Value<i32>>,
 }
-impl DefaultConstructible for Holder {
-    fn default_constructor(this: Ptr<Self>) {
+impl Holder {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, val).write(None);
     }
 }
@@ -32,7 +35,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(h, Holder);
+    object!(h, Holder::constructor_1());
     {
         (*h.borrow_mut()).val = Some(Rc::new(RefCell::new(10))).take();
     };

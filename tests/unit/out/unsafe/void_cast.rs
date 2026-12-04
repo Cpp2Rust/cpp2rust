@@ -20,11 +20,14 @@ pub unsafe fn unused_param_0(mut x: i32) {}
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct NonTrivial {
     pub data: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for NonTrivial {
-    unsafe fn default_constructor(this: *mut Self) {
+impl NonTrivial {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).data).write(Vec::new());
     }
 }
@@ -46,7 +49,9 @@ pub unsafe fn bump_and_return_4() -> i32 {
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct Holder {
     pub field: i32,
 }
@@ -60,11 +65,14 @@ pub struct Holder {
     Default,
 )]
 #[memberwise(move_constructor, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(move)]
+#[constructor(constructor_1)]
 pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }
-impl DefaultConstructibleUnsafe for NonCopyable {
-    unsafe fn default_constructor(this: *mut Self) {
+impl NonCopyable {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).value).write(None);
     }
 }
@@ -118,7 +126,7 @@ unsafe fn main_0() -> i32 {
     let mut arr: [i32; 3] = [1, 2, 3];
     let mut h: Holder = Holder { field: 17 };
     let mut hp: *mut Holder = (&mut h as *mut Holder);
-    object_unsafe!(nt, NonTrivial);
+    object_unsafe!(nt, NonTrivial::constructor_1());
     (unsafe { unused_ref_param_1(&nt) });
     (unsafe { unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const()) });
     let mut g: NonCopyable = NonCopyable {

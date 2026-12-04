@@ -7,52 +7,38 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(
-    Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, CppFrom, TriviallyCopyable,
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
 )]
-#[cpp_from(i32, construct_1, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[constructor(constructor_2, i32)]
 #[byte_size(4)]
 pub struct A {
     #[offset(0)]
     pub v: i32,
 }
 impl A {
-    pub fn construct_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
-    }
-}
-impl DefaultConstructible for A {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, v).write(1);
+    }
+    pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
+        field!(this, v).write(v);
     }
 }
 impl Default for A {
     fn default() -> Self {
         {
             {
-                let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
-#[byte_size(4)]
-pub struct B {
-    #[offset(0)]
-    pub v: i32,
-}
-impl DefaultConstructible for B {
-    fn default_constructor(this: Ptr<Self>) {
-        field!(this, v).write(2);
-    }
-}
-impl Default for B {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                A::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -66,19 +52,54 @@ impl Default for B {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
+#[byte_size(4)]
+pub struct B {
+    #[offset(0)]
+    pub v: i32,
+}
+impl B {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, v).write(2);
+    }
+}
+impl Default for B {
+    fn default() -> Self {
+        {
+            {
+                let __v: Value<B> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                B::constructor_1(__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
+    }
+}
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct NoDefault {
     #[offset(0)]
     pub v: i32,
 }
 impl NoDefault {
-    pub fn construct(this: Ptr<Self>, mut v: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
 }
@@ -102,19 +123,20 @@ pub fn always_given_3(mut x: NoDefault) -> i32 {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct S_NoDefault_ {
     #[offset(0)]
     pub v: i32,
 }
 impl S_NoDefault_ {
-    pub fn construct(this: Ptr<Self>, mut v: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
     pub fn get(this: Ptr<Self>, mut t: NoDefault) -> i32 {
@@ -129,8 +151,8 @@ fn main_0() -> i32 {
     assert!(
         (({
             used_0({
-                let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                A::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 1)
@@ -138,8 +160,8 @@ fn main_0() -> i32 {
     assert!(
         (({
             used_0({
-                let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                A::construct_1(__v.as_pointer(), 5);
+                let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                A::constructor_2(__v.as_pointer(), 5);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)
@@ -147,8 +169,8 @@ fn main_0() -> i32 {
     assert!(
         (({
             used_1({
-                let __v: Value<B> = Rc::new(RefCell::new(<B>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                let __v: Value<B> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                B::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 2)
@@ -157,8 +179,8 @@ fn main_0() -> i32 {
         (({
             scaled_2(
                 {
-                    let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                    A::construct_1(__v.as_pointer(), 3);
+                    let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    A::constructor_2(__v.as_pointer(), 3);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
                 (4usize as i32),
@@ -169,8 +191,8 @@ fn main_0() -> i32 {
         (({
             scaled_2(
                 {
-                    let __v: Value<A> = Rc::new(RefCell::new(<A>::zero_init()));
-                    A::construct_1(__v.as_pointer(), 3);
+                    let __v: Value<A> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    A::constructor_2(__v.as_pointer(), 3);
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 },
                 2,
@@ -180,18 +202,18 @@ fn main_0() -> i32 {
     assert!(
         (({
             always_given_3({
-                let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
-                NoDefault::construct(__v.as_pointer(), 3);
+                let __v: Value<NoDefault> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                NoDefault::constructor_1(__v.as_pointer(), 3);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 3)
     );
-    object!(s, S_NoDefault_(1));
+    object!(s, S_NoDefault_::constructor_1(1));
     assert!(
         (({
             S_NoDefault_::get(s.as_pointer(), {
-                let __v: Value<NoDefault> = Rc::new(RefCell::new(<NoDefault>::zero_init()));
-                NoDefault::construct(__v.as_pointer(), 4);
+                let __v: Value<NoDefault> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                NoDefault::constructor_1(__v.as_pointer(), 4);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         }) == 5)

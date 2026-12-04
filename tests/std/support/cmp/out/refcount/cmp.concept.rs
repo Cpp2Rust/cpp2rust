@@ -20,6 +20,8 @@ use std::rc::{Rc, Weak};
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p1_defaulted_three_way_Version {
     #[offset(0)]
@@ -114,6 +116,8 @@ thread_local!(
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_user_written_three_way_Money {
     #[offset(0)]
@@ -176,6 +180,8 @@ pub fn test_2() {
     PartiallyOrderedWith,
 )]
 #[three_way(ThreeWayComparable::three_way)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(8)]
 pub struct p1_weaker_category_Temperature {
     #[offset(0)]
@@ -237,6 +243,8 @@ pub fn test_3() {
     PartiallyOrderedWith,
 )]
 #[three_way(p1_three_way_without_equality_Rank::operator_cmp)]
+#[derive(Conversions)]
+#[conversions(copy, move)]
 #[byte_size(4)]
 pub struct p1_three_way_without_equality_Rank {
     #[offset(0)]

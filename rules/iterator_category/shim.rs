@@ -185,28 +185,41 @@ macro_rules! uninhabited_iterator {
             }
         }
 
-        impl<T: 'static> crate::MoveConstructible for $name<T> {
-            fn move_constructor(_: Ptr<Self>, src: crate::RvalueRef<Self>) {
+        impl<T: 'static> crate::Constructor<(crate::RvalueRef<Self>,)> for $name<T> {
+            fn constructor(_: Ptr<Self>, (src,): (crate::RvalueRef<Self>,)) {
                 src.as_pointer().with(|it| it.never())
             }
         }
 
-        impl<T: 'static> crate::CopyConstructible for $name<T> {
-            fn copy_constructor(_: Ptr<Self>, src: crate::LvalueRef<crate::Const<Self>>) {
+        impl<T: 'static> crate::Constructor<(crate::LvalueRef<crate::Const<Self>>,)> for $name<T> {
+            fn constructor(_: Ptr<Self>, (src,): (crate::LvalueRef<crate::Const<Self>>,)) {
                 src.as_pointer().with(|it| it.never())
             }
         }
 
-        impl<T> crate::MoveConstructibleUnsafe for $name<T> {
-            unsafe fn move_constructor(_: *mut Self, src: crate::RvalueRefUnsafe<Self>) {
+        impl<T> crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<Self>,)> for $name<T> {
+            unsafe fn constructor(_: *mut Self, (src,): (crate::RvalueRefUnsafe<Self>,)) {
                 unsafe { (*src.as_ptr()).never() }
             }
         }
 
-        impl<T> crate::CopyConstructibleUnsafe for $name<T> {
-            unsafe fn copy_constructor(_: *mut Self, src: crate::LvalueRefUnsafe<crate::Const<Self>>) {
+        impl<T> crate::ConstructorUnsafe<(crate::LvalueRefUnsafe<crate::Const<Self>>,)>
+            for $name<T>
+        {
+            unsafe fn constructor(
+                _: *mut Self,
+                (src,): (crate::LvalueRefUnsafe<crate::Const<Self>>,),
+            ) {
                 unsafe { (*src.as_const_ptr()).never() }
             }
+        }
+
+        impl<T> crate::Destructible for $name<T> {
+            fn destroy(_: Ptr<Self>) {}
+        }
+
+        impl<T> crate::DestructibleUnsafe for $name<T> {
+            unsafe fn destroy(_: *mut Self) {}
         }
     };
 }

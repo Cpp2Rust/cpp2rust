@@ -8,7 +8,17 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut balance_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 50 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p1_member_hides_namespace_variable_HasBalance {
     pub balance: i32,
 }
@@ -21,9 +31,7 @@ impl p1_member_hides_namespace_variable_HasBalance {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0)) += amount;
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut balance_0));
     }
-}
-impl DefaultConstructibleUnsafe for p1_member_hides_namespace_variable_HasBalance {
-    unsafe fn default_constructor(this: *mut Self) {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).balance).write(7);
     }
 }
@@ -33,7 +41,10 @@ impl Default for p1_member_hides_namespace_variable_HasBalance {
     }
 }
 pub unsafe fn test_1() {
-    object_unsafe!(object, p1_member_hides_namespace_variable_HasBalance);
+    object_unsafe!(
+        object,
+        p1_member_hides_namespace_variable_HasBalance::constructor_1()
+    );
     assert!(
         ((unsafe { p1_member_hides_namespace_variable_HasBalance::deposit(&raw mut object, 3,) })
             == (10))
@@ -50,12 +61,22 @@ pub unsafe fn test_1() {
 }
 pub static mut initial_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 #[repr(C)]
-#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyCopyableUnsafe,
+    ConversionsUnsafe,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub held: i32,
 }
-impl DefaultConstructibleUnsafe for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    unsafe fn default_constructor(this: *mut Self) {
+impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).held).write(1);
     }
 }
@@ -80,7 +101,7 @@ pub unsafe fn test_5() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_4)) == (7)));
     object_unsafe!(
         object,
-        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal
+        p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::constructor_1()
     );
     assert!(
         ((unsafe {

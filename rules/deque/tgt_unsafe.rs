@@ -58,7 +58,10 @@ unsafe fn f9<T1>(a0: &mut Vec<T1>) -> Vec<T1> {
     move_constructed_unsafe(&mut *a0)
 }
 
-unsafe fn f10<'a, T1: CopyConstructibleUnsafe>(a0: &'a mut Vec<T1>, a1: *const Vec<T1>) -> &'a mut Vec<T1> {
+unsafe fn f10<'a, T1: CopyConstructibleUnsafe>(
+    a0: &'a mut Vec<T1>,
+    a1: *const Vec<T1>,
+) -> &'a mut Vec<T1> {
     CopyAssignableUnsafe::copy_assign(&raw mut *a0, LvalueRefUnsafe::bind(a1));
     a0
 }

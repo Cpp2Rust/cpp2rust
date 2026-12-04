@@ -18,6 +18,9 @@ use std::rc::Rc;
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy)]
+#[conversion_function(to_bool, LvalueRefUnsafe<Const<Guard >>, bool , explicit)]
 pub struct Guard {
     pub digit: i32,
 }

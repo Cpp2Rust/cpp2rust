@@ -17,7 +17,9 @@ use std::rc::{Rc, Weak};
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
@@ -39,7 +41,9 @@ impl TestAllocator_int_ {
     TriviallyDefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
 #[byte_size(1)]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
@@ -398,51 +402,71 @@ fn main_0() -> i32 {
     ({ fn_1(v7.as_pointer(), copy_constructed(v8.as_pointer())) });
     let src: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
     let mut v9: Vec<u32> = {
-        let mut __v = Vec::new();
+        let __v: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push((__it.borrow().iter_deref().read()));
+            let __i = __v.borrow().len();
+            __v.borrow_mut().push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
+                __v.as_pointer().decay().offset(__i),
+                (LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),),
+            );
             __it.borrow_mut().iter_inc();
         }
-        __v
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((v9.len() == 3_usize));
     assert!(((v9[0_usize] == 1_u32) && (v9[1_usize] == 2_u32)) && (v9[2_usize] == 3_u32));
     let mut v10: Vec<u64> = {
-        let mut __v = Vec::new();
+        let __v: Value<Vec<u64>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push(((__it.borrow().iter_deref().read()) as u64));
+            let __i = __v.borrow().len();
+            __v.borrow_mut().push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
+                __v.as_pointer().decay().offset(__i),
+                (LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),),
+            );
             __it.borrow_mut().iter_inc();
         }
-        __v
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((v10.len() == 3_usize));
     assert!(((v10[0_usize] == 1_u64) && (v10[1_usize] == 2_u64)) && (v10[2_usize] == 3_u64));
     let mut v11: Vec<i32> = {
-        let mut __v = Vec::new();
+        let __v: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src.decay().offset((3) as isize)));
         while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push(((__it.borrow().iter_deref().read()) as i32));
+            let __i = __v.borrow().len();
+            __v.borrow_mut().push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
+                __v.as_pointer().decay().offset(__i),
+                (LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),),
+            );
             __it.borrow_mut().iter_inc();
         }
-        __v
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((v11.len() == 3_usize));
     assert!(((v11[0_usize] == 1) && (v11[1_usize] == 2)) && (v11[2_usize] == 3));
     let src1: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([1_u32, 2_u32, 3_u32])));
     let mut v12: Vec<u32> = {
-        let mut __v = Vec::new();
+        let __v: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay()));
         let __last: Value<Ptr<u32>> = Rc::new(RefCell::new(src1.decay().to_end()));
         while <Ptr<u32>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push((__it.borrow().iter_deref().read()));
+            let __i = __v.borrow().len();
+            __v.borrow_mut().push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
+                __v.as_pointer().decay().offset(__i),
+                (LvalueRef::<Const<u32>>::bind(__it.borrow().iter_deref()),),
+            );
             __it.borrow_mut().iter_inc();
         }
-        __v
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((v12.len() == 3_usize));
     assert!(((v12[0_usize] == 1_u32) && (v12[1_usize] == 2_u32)) && (v12[2_usize] == 3_u32));
@@ -451,14 +475,19 @@ fn main_0() -> i32 {
     let mut start: Ptr<u8> = buf.decay();
     let mut len: usize = 5_usize;
     let mut v13: Vec<u8> = {
-        let mut __v = Vec::new();
+        let __v: Value<Vec<u8>> = Rc::new(RefCell::new(Vec::new()));
         let __it: Value<Ptr<u8>> = Rc::new(RefCell::new((start).clone()));
         let __last: Value<Ptr<u8>> = Rc::new(RefCell::new(start.offset((len) as isize)));
         while <Ptr<u8>>::not_equal(__it.as_pointer(), __last.as_pointer()) {
-            __v.push((__it.borrow().iter_deref().read()));
+            let __i = __v.borrow().len();
+            __v.borrow_mut().push(ZeroInitialization::zero_init());
+            ConstructibleFrom::construct(
+                __v.as_pointer().decay().offset(__i),
+                (LvalueRef::<Const<u8>>::bind(__it.borrow().iter_deref()),),
+            );
             __it.borrow_mut().iter_inc();
         }
-        __v
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
     assert!((v13.len() == 5_usize));
     assert!(((v13[0_usize] as i32) == 10) && ((v13[4_usize] as i32) == 50));

@@ -14,7 +14,19 @@ pub fn minimum_1() -> i32 {
 }
 pub type anon_2 = u32;
 pub const anon_2_reserve: anon_2 = 30;
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     #[offset(0)]
@@ -32,9 +44,7 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
     pub fn minimum(this: Ptr<Self>) -> i32 {
         return 2;
     }
-}
-impl DefaultConstructible for p7_1_function_body_names_later_member_HasLaterMembers {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, stock).write(9);
     }
 }
@@ -46,7 +56,7 @@ impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
 pub fn test_3() {
     object!(
         object,
-        p7_1_function_body_names_later_member_HasLaterMembers
+        p7_1_function_body_names_later_member_HasLaterMembers::constructor_1()
     );
     assert!(
         (({
@@ -62,7 +72,19 @@ thread_local!(
 thread_local!(
     pub static step_5: Value<i32> = Rc::new(RefCell::new(4));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     #[offset(0)]
@@ -75,9 +97,7 @@ impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
         };
         return this.with(|__s| __s.total);
     }
-}
-impl DefaultConstructible for p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    fn default_constructor(this: Ptr<Self>) {
+    pub fn constructor_1(this: Ptr<Self>) {
         field!(this, total).write(1);
     }
 }
@@ -89,7 +109,7 @@ impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
 pub fn test_6() {
     object!(
         object,
-        p7_2_default_argument_names_later_member_HasLaterStaticStep
+        p7_2_default_argument_names_later_member_HasLaterStaticStep::constructor_1()
     );
     assert!(
         (({

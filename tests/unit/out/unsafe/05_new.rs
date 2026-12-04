@@ -16,7 +16,9 @@ use std::rc::Rc;
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct A {}
 #[repr(C)]
 #[derive(
@@ -28,7 +30,9 @@ pub struct A {}
     TriviallyDefaultConstructibleUnsafe,
     TriviallyCopyableUnsafe,
     Default,
+    ConversionsUnsafe,
 )]
+#[conversions(copy, move)]
 pub struct D {}
 impl D {
     pub unsafe fn operator_call(this: *const Self, mut ptr: *const A) {

@@ -109,6 +109,7 @@ struct RecordTraitSpelling {
   const char *name;
   const char *signature = nullptr;
   const char *receiver = nullptr;
+  const char *constructor = nullptr;
 };
 
 struct RecordTrait {
@@ -119,27 +120,28 @@ struct RecordTrait {
 
 inline constexpr RecordTrait kDefaultConstructible{
     "default_constructor",
-    {"DefaultConstructible", "fn default_constructor(this: Ptr<Self>)",
-     "this.clone()"},
+    {"DefaultConstructible", "fn constructor(this: Ptr<Self>, _: ())",
+     "this.clone()", "Constructor<()>"},
     {"DefaultConstructibleUnsafe",
-     "unsafe fn default_constructor(this: *mut Self)", "this"}};
+     "unsafe fn constructor(this: *mut Self, _: ())", "this",
+     "ConstructorUnsafe<()>"}};
 inline constexpr RecordTrait kCopyConstructible{
     "copy_constructor",
     {"CopyConstructible",
-     "fn copy_constructor(this: Ptr<Self>, _: LvalueRef<Const<Self>>)",
-     "this.clone()"},
+     "fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,))",
+     "this.clone()", "Constructor<(LvalueRef<Const<Self>>,)>"},
     {"CopyConstructibleUnsafe",
-     "unsafe fn copy_constructor(this: *mut Self, _: "
-     "LvalueRefUnsafe<Const<Self>>)",
-     "this"}};
+     "unsafe fn constructor(this: *mut Self, _: "
+     "(LvalueRefUnsafe<Const<Self>>,))",
+     "this", "ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)>"}};
 inline constexpr RecordTrait kMoveConstructible{
     "move_constructor",
     {"MoveConstructible",
-     "fn move_constructor(this: Ptr<Self>, _: RvalueRef<Self>)",
-     "this.clone()"},
+     "fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,))", "this.clone()",
+     "Constructor<(RvalueRef<Self>,)>"},
     {"MoveConstructibleUnsafe",
-     "unsafe fn move_constructor(this: *mut Self, _: RvalueRefUnsafe<Self>)",
-     "this"}};
+     "unsafe fn constructor(this: *mut Self, _: (RvalueRefUnsafe<Self>,))",
+     "this", "ConstructorUnsafe<(RvalueRefUnsafe<Self>,)>"}};
 inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
     {"CopyAssignable",
@@ -235,6 +237,10 @@ inline constexpr RecordTrait kMemberwise{
     nullptr, {"Memberwise"}, {"MemberwiseUnsafe"}};
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
+
+const RecordTrait *GetMethodTrait(const clang::FunctionDecl *decl);
+
+bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl);
 
 const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 
@@ -395,6 +401,20 @@ GetTemplateInstantiatedCtors(clang::CXXRecordDecl *decl);
 unsigned GetNumberOfConvertingCtors(clang::CXXRecordDecl *decl);
 
 unsigned GetCtorIndex(clang::CXXConstructorDecl *ctor);
+
+unsigned GetDeclaredCtorIndex(const clang::CXXConstructorDecl *ctor);
+
+bool IsReferenceToObject(clang::QualType type);
+
+bool HasConversionsTable(clang::QualType type);
+
+bool UsesPointerMarker(clang::QualType type);
+
+std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl);
+
+bool IsTableConversionFunction(const clang::CXXConversionDecl *conversion);
+
+bool IsEmittedConstructor(clang::CXXConstructorDecl *ctor);
 
 clang::CXXConstructorDecl *
 GetUserDefinedDefaultConstructor(const clang::CXXRecordDecl *decl);
@@ -663,5 +683,7 @@ void ReplaceAll(std::string &str, std::string_view from, std::string_view to);
 // The method that casts a pointer to from into a pointer to to when only
 // their constness differs, or nullptr if it doesn't.
 const char *GetConstCastSuffix(clang::QualType to, clang::QualType from);
+
+bool HasConstructor(const clang::CXXRecordDecl *decl, bool is_move);
 
 } // namespace cpp2rust

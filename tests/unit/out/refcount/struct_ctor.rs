@@ -17,7 +17,10 @@ use std::rc::{Rc, Weak};
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32, i32)]
 #[byte_size(8)]
 pub struct StructWithCtor {
     #[offset(0)]
@@ -26,7 +29,7 @@ pub struct StructWithCtor {
     x2_: i32,
 }
 impl StructWithCtor {
-    pub fn construct(this: Ptr<Self>, mut x1: i32, mut x2: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut x1: i32, mut x2: i32) {
         field!(this, x1_).write(x1);
         field!(this, x2_).write(x2);
         field!(this, x1_).with_mut(|__v| {
@@ -54,23 +57,36 @@ pub fn foo_0(x: Ptr<i32>) -> Ptr<i32> {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    CppFrom,
     DefaultConstructible,
     TriviallyCopyable,
     Default,
+    Conversions,
 )]
-#[cpp_from(i32, construct, value)]
+#[conversions(copy, move)]
+#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct Value_ {
     #[offset(0)]
     pub v: i32,
 }
 impl Value_ {
-    pub fn construct(this: Ptr<Self>, mut u: i32) {
+    pub fn constructor_1(this: Ptr<Self>, mut u: i32) {
         field!(this, v).write(u);
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyCopyable,
+    Conversions,
+)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct Ptr_ {
     #[offset(0)]
@@ -80,18 +96,18 @@ pub struct Ptr_ {
     #[byte_size(4)]
     pub v2: Value_,
 }
-impl DefaultConstructible for Ptr_ {
-    fn default_constructor(this: Ptr<Self>) {
-        Value_::construct(field_ptr!(this, v1), 11);
-        Value_::construct(field_ptr!(this, v2), 22);
+impl Ptr_ {
+    pub fn constructor_1(this: Ptr<Self>) {
+        Value_::constructor_1(field_ptr!(this, v1), 11);
+        Value_::constructor_1(field_ptr!(this, v2), 22);
     }
 }
 impl Default for Ptr_ {
     fn default() -> Self {
         {
             {
-                let __v: Value<Ptr_> = Rc::new(RefCell::new(<Ptr_>::zero_init()));
-                DefaultConstructible::default_constructor(__v.as_pointer());
+                let __v: Value<Ptr_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Ptr_::constructor_1(__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -102,14 +118,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(struct_with_ctor, StructWithCtor(1, 2));
+    object!(struct_with_ctor, StructWithCtor::constructor_1(1, 2));
     let x: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
         (((({ foo_0(x.as_pointer(),) }).read()) == 3)
             && ((({ StructWithCtor::x1(struct_with_ctor.as_pointer(),) }).read()) == 2))
             && ((({ StructWithCtor::x2(struct_with_ctor.as_pointer(),) }).read()) == 1)
     );
-    object!(p, Ptr_);
+    object!(p, Ptr_::constructor_1());
     assert!(({ (*p.borrow()).v1.v } == 11));
     assert!(({ (*p.borrow()).v2.v } == 22));
     return 0;

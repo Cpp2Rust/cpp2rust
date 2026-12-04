@@ -19,12 +19,15 @@ use std::rc::Rc;
     Default,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(ConversionsUnsafe)]
+#[conversions(copy, move)]
+#[constructor(constructor_1)]
 pub struct S {
     pub tag: i32,
     pub v: Vec<i32>,
 }
-impl DefaultConstructibleUnsafe for S {
-    unsafe fn default_constructor(this: *mut Self) {
+impl S {
+    pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).tag).write(0_i32);
         (&raw mut (*this).v).write(Vec::new());
     }
@@ -55,12 +58,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object_unsafe!(local, S);
+    object_unsafe!(local, S::constructor_1());
     local.tag = 7;
     (unsafe { run_1((&mut local as *mut S)) });
     let mut heap: *mut S = {
         let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
-        DefaultConstructibleUnsafe::default_constructor(__p);
+        S::constructor_1(__p);
         __p
     };
     (*heap).tag = 7;
