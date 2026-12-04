@@ -7327,8 +7327,10 @@ void Converter::EmitConversionsAttrs(const clang::CXXRecordDecl *decl) {
     return;
   }
   StrCat(std::format("#[derive({})]", GetConversionsTrait()));
-  std::vector<clang::CXXConstructorDecl *> ctors(decl->ctors().begin(),
-                                                 decl->ctors().end());
+  std::vector<clang::CXXConstructorDecl *> ctors;
+  for (auto *ctor : decl->ctors()) {
+    ctors.push_back(ctor);
+  }
   for (auto *ctor :
        GetTemplateInstantiatedCtors(const_cast<clang::CXXRecordDecl *>(decl))) {
     ctors.push_back(ctor);
